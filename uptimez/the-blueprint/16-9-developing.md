@@ -109,7 +109,7 @@ Stop 4 is answered 1. The stamp miss does not get a version: the words stay CUST
 
 `bp_sound_v3.mp4` is those packets with the v2 times. −15.2 LUFS. Whisper 43 of 43 and 37 of 37. A bare mix still rebuilds `bp_sound_v1_nonight` at md5 `ce8403457c981d5f1d05cd8c01e5cd5e`.
 
-`bp_pic_v4.mp4`, 27 Nov 2026. The note is `rough/bp_pic_v4_note.md`. Sheet look on (`SHEET`, `MOM_ARMS`). Watched the same day against `rough_work/pic_use/`. Shred, card and tape stayed `point`. `bp_pic_v5` is the clutch pass on those three holds. No `bp_sound_v4` until that picture is watched.
+`bp_pic_v4.mp4`, 27 Nov 2026. The note is `rough/bp_pic_v4_note.md`. Sheet look on (`SHEET`, `MOM_ARMS`). Watched the same day against `rough_work/pic_use/`. Shred, card and tape stayed `point`. `bp_pic_v5` is the clutch pass on those three holds, watched 27 Nov 2026. The mix is `bp_sound_v4` on `bp_pic_v5`.
 
 ## What stays put
 

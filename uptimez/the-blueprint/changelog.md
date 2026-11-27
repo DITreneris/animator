@@ -15,13 +15,17 @@ The picture is locked. The film is not. The set source of truth is [`set-16x9.md
 | Layouts and motion | `layouts/` and `motion/*_v2.mp4` are on this room. The other `motion/` files are the old coordinates |
 | Night | Approved 25 Nov 2026. `stills/bp_still_night.png` `31e044d813fe94ead453458d7b71d5fe`. NIGHT (560, 360, 1.85) is in `set-16x9.md` |
 | Drawing audit | `/quality-assurance-agent`. Live `bp_draw_audit.py` exits 0. `--plant` exits 1 with the eight old fails. `--lines` exits 0 with shot 10's two off-screen speakers as OPEN; `--lines --picture` exits 0. `--hands` exits 0; `--hands --plant` exits 1. That hands check measures the boxes `bp_picture.py` just built. `--grips` exits 0 on the hand stills; `--grips --plant` exits 1. A named action is not a hand pass. The still is opened beside the previous picture |
-| Series code | Merged `origin/main` `2205945` (The Offer, PR #141) at `2ce3e7e`. Branch point stays `d14139b`. Pinch flags and `PHONE_RIM` default off. `ik2` is unchanged. `bp_picture.py look` exits 0 after the merge. `bp_pic_v4.mp4` md5 `fd263e1eee822917db682d15fe5ac2a8` and the no-night `6bb05a079721c02bebe560afccdbe2a9` did not move. Locked stills `25111ff3`, `da34775d`, `0a25fcc6`, `31e044d8` |
+| Series code | Merged `origin/main` `2205945` (The Offer, PR #141) at `2ce3e7e`. Branch point stays `d14139b`. Pinch flags and `PHONE_RIM` default off. `ik2` is unchanged. `bp_picture.py look` exits 0 after the merge. `bp_pic_v4.mp4` md5 `fd263e1eee822917db682d15fe5ac2a8` and the no-night `6bb05a079721c02bebe560afccdbe2a9` did not move. Locked stills `25111ff3`, `da34775d`, `0a25fcc6`, `31e044d8`. Tag `uptimez-blueprint-pic-v4` stays on `713601b`. The set hooks (`SHEET`, `MOM_ARMS`, `SKIP_PORTRAIT`, `HAND_JOB`) are on the branch tip after that tag, and a rebuild uses the tip |
 | Picture | `bp_pic_v5.mp4` (400 s) and `bp_pic_v5_nonight.mp4` (360 s), watched 27 Nov 2026. md5 `91889e7a1ed4d8a62e42239fc14cc19a` / no-night `3fcec6b6bda3f4526913424c40ca0daf`. Clutch on shred, card and tape. Sheet look stays on. Budget `bp_pic_v1` to `v5`, five spent. Tag `uptimez-blueprint-pic-v4` pins watched v4. Note `rough/bp_pic_v5_note.md` |
 | Hands | Four stills in `rough_work/pic_hands/`. v5 motion uses `clutch` on shred, card and tape. v4 motion stayed `point`. Pam's clutch is 0.70 of width 18. Don's clutch scale 0.72. The card in the air has no hand. The old phone drawing is `bp_hand_plant_phone.png` |
 | Sheet look | Approved 26 Nov 2026. `rough_work/pic_use/`. Watched on v4 the same day as the safety lock. The four locked stills kept their md5 |
 | Next | Cold watch on `bp_sound_v4` if wanted. Sound budget one left (`bp_sound_v5`). SCREEN, BIN, VOID, and the new axes stay unasked. No public master until the Kokoro licence is decided |
 
 ## Log
+
+### 2026-11-27 — set hooks on the branch tip
+
+`bp_set.py`, `bp_frame.py`, `bp_scenes.py`, `bp_draw_audit.py` and `bp_hand_sheet_v4.py` are the calls `bp_picture.py` already makes: `SHEET`, `MOM_ARMS`, `SKIP_PORTRAIT`, `HAND_JOB`, and `_phone_b(..., screen=None)`. They were only in the working tree. Tag `uptimez-blueprint-pic-v4` stays on `713601b`. A rebuild is this commit, not the tag. `write_timing` refuses to overwrite an existing file. `bp_sound.placed` reads `bp_sound_v1_timing.json` and creates it only when it is missing. That file stays `74f55afb586fcbb0f5b643063b0279bf`. Budgets stay 5. Not pushed.
 
 ### 2026-11-27 — sound v4 on picture v5
 

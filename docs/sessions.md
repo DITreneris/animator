@@ -53,12 +53,14 @@ What has been made so far, chat by chat, and what is in this repo. Dates are 202
 | 21–23 Nov | **Hoodyz: Says Here v4 + He Always Said Thank You v2** | *Says Here You Were Our Boss* `v4/`: animated `NEW CHAT` loop (20 s). *He Always Said Thank You* `v2/`: 15.8 s seamless squad loop with Tomas's voice, two-bone IK arms and `safe.py` safe-zone gate | ✅ `hoodyz/says-here-boss/v4/`, `hoodyz/thank-you/v2/` |
 | 23–24 Nov | **Hoodyz: Just One Line + Remove the Bottleneck** | *Just One Line* (`HIS FIX`, 16.8 s): one-line task escalates into a 6-hit fight and `47 FILES CHANGED`, HARV stamps `APPROVED`, nightmare loop, audited `cover_v2.png` + `POST.md`. *Remove the Bottleneck* (`HIS TEAM`, 15.67 s): four tiny AIs crate Hoody as the bottleneck (`rough/rough8.mp4`, audited covers + `final/POST.md`) | ✅ `hoodyz/just-one-line/` · 🛠 `hoodyz/remove-the-bottleneck/` |
 | 24 Nov | **Repo strategic audit + SOT sync** | Deep forensic audit, SWOT, Kiss-Marry-Kill, and Horizon 0–3 roadmap on Cursor Canvas. Locked **A1 + A2** North Star (Omnichannel Demand Flywheel into `promptanatomy.app` / `.blog` → 5-locale dubbing) and **immutable `git tag` version pinning** for new episodes | ✅ |
+| 25–27 Nov | **UptimeZ: The Blueprint (16:9)** | Set locked 25 Nov (`set-16x9.md`, four stills). Silent roughs `bp_rough_v2`–`v5` (v5 is the last, 400 s; v1 is the old room). Picture budget spent at `bp_pic_v5` (sheet look, clutch on shred, card and tape; watched 27 Nov). Current mix `bp_sound_v4.mp4` on that picture, −15.2 LUFS, local only. One sound version left (`bp_sound_v5`). Tag `uptimez-blueprint-pic-v4` (`713601b`) is the v4 watch bookmark. A rebuild is the branch tip, which has the set hooks. No public master until the Kokoro licence is decided | 🛠 `uptimez/the-blueprint/` |
 | 7 Nov | **The List added** | `the-list/`: source, six trimmed voice lines, Permanent Marker font, history stills; rebuild matches the released video exactly | ✅ |
 | 4–7 Nov | **Repo setup** | This repo: structure, build docs, Anton font + OFL, first push | ✅ |
 
 ## Next ideas
 
 - **UptimeZ Civil War & active episodes**:
+  - **The Blueprint (16:9 pilot)**: `bp_sound_v4.mp4` on `bp_pic_v5` is the current cut (`the-blueprint/rough/bp_sound_v4_note.md`). Picture budget spent. One sound version left (`bp_sound_v5`). Tag `uptimez-blueprint-pic-v4` (`713601b`) bookmarks the v4 watch. No public master until the Kokoro licence is decided
   - **Ep. 11 (*One Star*)**: optional native 1080 render from approved master v13 (`one_star_master_v13_540.mp4`) before posting
   - **Ep. 12 (*Daddy's Home*)**: apply `daddys-home-fix-plan-v1.md` across remaining scenes, trim under the 90 s hard ceiling, render 1080 master + cover
   - **Ep. 13 (*The Offer*)**: cold-viewer check on the v39 `of_ui.py` rough cut, final master + cover
