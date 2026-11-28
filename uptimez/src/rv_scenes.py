@@ -342,6 +342,29 @@ TEXT["3.7"]["picture"] += (". **Cut-in (Tomas 28 Nov, the hand review):** an ins
 TEXT["6.10"]["picture"] = ("Father turns the tag: **REVIEW · TODAY → REVIEW · TOMORROW**. He folds his chair and "
                            "leaves with the report and the Client's card, the invoice in his pocket. **The spilled "
                            "tail of the report stays on the floor**")
+# ---- 28 Nov, board v1's G4 (3 cold viewers, beats 3/5): Tomas /grill-me, seven fixes, to the shot list first -------
+TEXT["1.1"]["picture"] += (". **Board key b:** the throne rolled back with the card in the gripper, Don on the floor "
+                           "where its front was (the fall's cause in a still: 1.2 read 'why is he on the floor' 2/3)")
+TEXT["1.3"]["picture"] = ("Behind the counter, in her monitor's glow, **Pam reads a plain notebook** (MY GARAGES, episode "
+                          "15's, read 'what is it' 3/3: its title stays out). She looks at the raised cup and turns the "
+                          "page. Her mustard mug sits by the coffee machine (needle green)")
+TEXT["1.6"]["picture"] += (". **The Client looks up at his own portrait, OUR FIRST CLIENT, whole in the frame** (who he "
+                           "is: 2/3 could not place him)")
+TEXT["1.7"]["picture"] += (". **Father himself is in the close, his arm out to the tag** (whose hand: 3/3 unsure)")
+TEXT["2.1"]["picture"] = ("Don scrambles up. Sofía is quicker: she sits in the throne, chin up, legs crossing. **Father "
+                          "raises his palm to her: no** (the same gesture he gives the robot at 2.3: one sign for a "
+                          "rejection, twice; his eyes going past her read 0/3)")
+TEXT["2.6"]["picture"] = ("The robot's face: **one big oil drop on its cheek, a dark wet trail down from its eye** (read "
+                          "'a wink' 2/3 when small at the eye). Then the screen goes flat: NOTED.")
+TEXT["3.7"]["picture"] = ("**Three keys, cause then effect in one frame each** (the catch read 0/3: 'drank it and passed "
+                          "out'). **a:** the machine shakes; Pam's mug tips off the counter's edge; the Client, on his "
+                          "feet, has his eyes on it. **b:** he is dropping flat, his open palm up; **the mug in the "
+                          "air above it**. **c:** a jet of steam with a hiss where his head was; the mug stands on his "
+                          "palm, caught, his eyes shut. **Cut-in:** his hand alone, the mug on the level palm, not a "
+                          "drop spilled")
+TEXT["4.1"]["picture"] = ("Father props the Client's name card on the throne's seat: **the card carries the Client's "
+                          "photograph (the portrait's), not a wrench**; his other hand points back at the counter, "
+                          "where the Client lies (whom he wants read 'the robot' 3/3)")
 TEXT["7.1"].update(setup="S4 · M", picture=(
     "The room empties. Don unhooks the tag, **folds it the same way as frame 0, and wedges it under the front-left "
     "caster**. He picks up the spilled tail of the report, folds it once, lies down ACROSS the throne, legs over the "
@@ -486,8 +509,9 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "1.4": "father: clutch, quiet; don: quiet, saucer_hold; pam: quiet, -",
     "1.5a": "client: -, pinch", "1.5b": "client: -, quiet",
     "1.6": "father: quiet, quiet",
-    "1.7a": "father: -, pinch",
-    "2.1": "don: palm, palm; father: quiet, quiet; sofia: quiet, quiet; pam: quiet, -",
+    "1.1b": "don: quiet, quiet",
+    "1.7a": "father: pinch, -", "1.7b": "father: quiet, -",
+    "2.1": "don: palm, palm; father: palm, quiet; sofia: quiet, quiet; pam: quiet, -",
     "2.2": "sofia: quiet, quiet",
     "2.3": "father: palm, quiet",
     "2.5": "sofia: quiet, quiet",
@@ -496,23 +520,24 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "3.2": "don: quiet, quiet; pam: quiet, quiet",
     "3.4": "don: quiet, point",
     "3.6": "don: quiet, quiet; pam: quiet, quiet",
-    "3.7a": "client: -, palm; pam: quiet, quiet",
-    "3.7b": "client: -, saucer_hold; pam: quiet, quiet",
-    "3.7c": "client: -, saucer_hold",
+    "3.7a": "pam: quiet, quiet",
+    "3.7b": "client: -, palm; pam: quiet, quiet",
+    "3.7c": "client: -, saucer_hold; pam: quiet, quiet",
+    "3.7d": "client: -, saucer_hold",
     "3.9": "don: quiet, quiet; father: quiet, quiet; pam: quiet, -",
     "3.10": "father: quiet, quiet",
-    "4.1": "father: quiet, quiet; don: quiet, quiet",
+    "4.1": "father: quiet, point; don: quiet, quiet",
     "4.2": "father: quiet, point; client: -, saucer_hold; pam: quiet, quiet",
     "4.3a": "don: palm, palm", "4.3b": "don: quiet, quiet",
     "4.4a": "pam: quiet, quiet", "4.4b": "pam: quiet, quiet",
     "4.5": "don: quiet, quiet; father: quiet, quiet; sofia: quiet, quiet",
     "5.2": "don: -, palm; father: quiet, quiet",
-    "5.3": "father: clutch, quiet",
-    "5.5": "father: clutch, clutch",
+    "5.3": "father: pinch, quiet",
+    "5.5": "father: pinch, quiet",
     "5.7": "don: quiet, quiet",
     "5.9": "father: quiet, quiet",
     "5.10": "don: quiet, palm",
-    "5.11": "father: clutch, clutch",
+    "5.11": "father: pinch, pinch",
     "6.1": "don: quiet, quiet; father: quiet, quiet",
     "6.3": "don: quiet, quiet; father: quiet, quiet; sofia: quiet, quiet; pam: quiet, quiet",
     "6.4": "don: quiet, quiet", "6.5": "don: quiet, point", "6.6": "don: quiet, point",

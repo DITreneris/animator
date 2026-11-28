@@ -233,3 +233,76 @@ Every stop sends the file, one line on what changed, the gates passed with evide
   - 6.4 is now a medium close: Don, the $49,999 and APPROVER: CEO with his face in one frame. At 4.2 no camera kept the tag whole or out. This changes the shot, for Tomas.
 - **Cold read at 270, 8 stills, 2 viewers.** The price read in every still that shows it (6/8); "large and clear" in 5.9. The robot's screen overlaps the card's corner in 6.1 (the letters stay whole).
 - **Canon.** DITreneris/uptimez `hands-function-rule` 67192ac: CANON.md "Props". Lesson 251.
+
+#### The tape after episode 15 (Tomas 28 Nov, /grill-me): whole, as seen
+- In episode 15's frames: S8 (the last shot, through the glass) draws the line whole (S8 v4: "the fight is across it"). S8r end has its gap right under the throne's base, hidden by it. No front-desk floor shot draws a gap. Don's strip became Pam's tape medal.
+- Episode 16 keeps the line whole. No frame changes. The `tape` check stays as it is.
+
+#### The held-sheet gesture by silhouette, with the canon's hands (28 Nov)
+- **Silhouette test, 3 variants, 2 viewers.** A narrow sheet held up in a `pinch` at its corner, the raised forearm beside it, read 2/2. A `clutch` on the lap read 1/2. `board_two` before the chest read "a sticker" 2/2.
+- **Applied to:** 5.3, 5.5 (one hand, reading), 5.11 (both hands raised), 7.1a (the tag's cord). `held_sheet`'s pinch now:
+  - finds its fingertips from the drawn hand (`pinch_tip`);
+  - runs the corner under the fingers;
+  - drops the cut-out's offset shadow on a held thing (`no_cut_shadow`).
+- **Film cold rounds (2, G6).** Round 2: 5.3, 5.5, the 5.11 card and 7.1a read as held 1-2/2. The 5.11 report floated, fixed after the round, not re-tested. One viewer still reads the shared hand pose as "stamped". Hand jobs: 5.3 pinch, 5.5 pinch+quiet, 5.11 pinch+pinch.
+
+#### Stage 5 Board v1 (28 Nov, Tomas /grill-me "5 Board pagal procesa")
+- **`src/rv_board.py`:** 60 key frames (52 shots, two keys where the scene file has them), each through every frame check.
+  - Per act under an app mock: `rv_board_act<N>_v1.png`, gitignored like the layouts.
+  - Neutral cold sheets (numbers and times only).
+- **New checks, in the camera search too:**
+  - HELD: a held story prop whole and in the frame.
+  - ZONE: held props and the canon signs out of the bottom quarter and the button column.
+  - First run: 3.10 (the cup) and 5.11 (the report), both reframed. Now 0 fails.
+- **G4, whole board, 3 cold viewers** (the intended reading written first):
+
+| Beat | Intended | Read |
+|---|---|---|
+| 1 | Don asleep in the $49,999 throne, the review TOMORROW -> TODAY, Father arrives | 3/3 (whose hand turns the tag: 3/3 unsure) |
+| 2 | The rejections: Sofía in the throne turned down, the robot quits HR to apply, the tear, NOTED. | POSITION VACANT and NOTED. read; Sofía's rejection 0/3; the tear "a wink" 2/3: missed |
+| 3 | Don jabs HUMAN APPROVAL REQUIRED, the machine blows, the Client catches the mug, Father notices | the jab and the blow-up 3/3; the catch 0/3 ("drank it and passed out", "how was he knocked down?"): misread |
+| 4 | UPTIME 100%, SALARY $0 against the $80 bill and the $49,999 | 3/3 |
+| 5 | The robot as APPROVER: CEO with Don's face, Don holds back to keep his chair, back to sleep | 3/3 ("only Don can sign off his replacement; he stalls") |
+
+- **G4 verdict.** The loop reads 3/3. Beats 3/5 for each viewer: **G4 fails** (pass = 4/5).
+- **Shared non-beat misreads:**
+  - Pam's MY GARAGES calendar, 3/3 "what is it".
+  - The CLIENT card on the seat, 3/3 unclear.
+  - Don on the floor with the tray at 1.2, 2/3 (the fall is 1.1's motion).
+  - Who the big man in white is, 2/3.
+- **Direct questions:**
+  - Q2: the robot 3/3, the CLIENT card making 1 unsure.
+  - Q4: "the approver must be the CEO, Don" 3/3.
+  - Q5: read 3/3.
+
+#### Board v2 (28 Nov): G6 triage of the G4 fail, Tomas /grill-me, seven fixes, round 2
+- **Fixes, shot list first (`rv_scenes` TEXT and HANDS):**
+  - 1.1 gets a board key b: the throne rolled back, the card in the gripper, Don on the floor.
+  - 1.3: Pam reads a plain notebook (MY GARAGES out).
+  - 1.6: the Client looks up at his portrait, whole in frame.
+  - 1.7: Father himself is in the close, his arm out to the tag (canon pinch; hand withdrawn in b).
+  - 2.1: Father's palm to Sofía, the same gesture as 2.3.
+  - 2.6: the oil drop larger, on the cheek, with a trail and a light rim.
+  - 3.7: three keys plus the insert: the mug goes over with the Client on his feet; he drops and the mug is in the air over his palm; the catch and the steam.
+  - 4.1: the name card carries the Client's photograph (the portrait's own drawing, `rv_props.FACE`), larger on the seat; Father's other hand points back at the counter. The Client is not in that frame: the counter is 450 units from the throne; 4.2 shows him next.
+- **Gates:** 62 frames, 0 fails; hands and props 0 faults.
+- **G4 round 2, 3 new viewers, generic prompt plus nine targeted questions:**
+
+| Beat | Round 1 | Round 2 |
+|---|---|---|
+| 1 Don asleep, TOMORROW -> TODAY, Father arrives | 3/3 | 3/3 |
+| 2 The rejections | missed | Sofía tries the chair and gives it up 3/3; the tear "one large teardrop" 3/3; "tries HR, then the client, then the robot" 3/3. Father's palm to her: 1/3 "waving her off", 2/3 "no clear reaction" |
+| 3 The jab, the blow-up, the Client's catch | misread 0/3 | the Client named as the client 3/3 (portrait and card); the catch 1/3 ("catches it lying down"), 2/3 still "faints holding it"; why he drops: unread |
+| 4 UPTIME 100 %, SALARY $0, the $80 | 3/3 | 3/3 |
+| 5 APPROVER: CEO, Don holds back, the loop | 3/3 | 3/3 ("approving would give away his own chair") |
+
+- **Verdict:** beats 5/5, 4/5, 4/5. **G4 passes** (4 of 5 each), with beat 3's catch still 1/3.
+- **Also read now:** whose card and what it means 3/3; whom Father wants: "the client first, then the robot after the bill and the numbers" 3/3 (the intended turn).
+- **Still open after two rounds (G6: no third round on stills):**
+  - The catch and why the Client drops: motion test M2, already planned.
+  - How Don gets to the floor: 0/3 name the robot's pull. The 1.1 slide is motion test M1.
+  - The 1.5 washer insert, "whose hand, what is it doing" 3/3.
+  - 3.8's cup after the yellow mug, "whose cup" 2/3.
+  - Don's hover at 6.5-6.7, "approves or refuses" 2/3 in stills (M4).
+  - The report's tail on the floor at the end, 2/3.
+- **Next by the plan:** outside review round 1 on board v2, then stage 6 motion tests (M1, M2, M4 carry the open reads).

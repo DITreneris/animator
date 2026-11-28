@@ -68,24 +68,24 @@ Size: W wide, M medium, MC medium close, C close, I insert. Lines are in speech 
 
 | Shot | Time | Len | Setup · size | Picture and action | Reaction · hold | Line | Sound |
 |---|---|---|---|---|---|---|---|
-| 1.1 | 0:00.0 | 1.60 | S4 · M | **Frame 0 (K1 v6), night:** Don asleep ACROSS the throne, his back against its left armrest, chin down, legs over the right one; a folded paper (last night's report tail) over his belly like a blanket; the folded tag wedges the front-left caster. **0:00.4 the robot's gripper, from behind the throne, pulls the card; 0:00.6 the throne rolls back** and Don slides off its front, the paper with him | — | — | (from the loop's end: a soft hum) caster squeak; a slither |
+| 1.1 | 0:00.0 | 1.60 | S4 · M | **Frame 0 (K1 v6), night:** Don asleep ACROSS the throne, his back against its left armrest, chin down, legs over the right one; a folded paper (last night's report tail) over his belly like a blanket; the folded tag wedges the front-left caster. **0:00.4 the robot's gripper, from behind the throne, pulls the card; 0:00.6 the throne rolls back** and Don slides off its front, the paper with him. **Board key b:** the throne rolled back with the card in the gripper, Don on the floor where its front was (the fall's cause in a still: 1.2 read 'why is he on the floor' 2/3) | — | — | (from the loop's end: a soft hum) caster squeak; a slither |
 | 1.2 | 0:01.6 | 2.06 | S4 · C | Don on his back on the floor, eyes still shut, the folded paper beside him; **he raises the empty cup straight up**, like a baby bird | the cup stays up; 0.5 s | **DON: "Pam! Coffee."** | a night hum |
-| 1.3 | 0:03.7 | 1.20 | S6 · M | Behind the counter, in her monitor's glow, Pam holds the MY GARAGES blueprint open. She looks at the raised cup and **turns to the next page**. Her mustard mug sits by the coffee machine (needle green) | — | — | a page turn |
+| 1.3 | 0:03.7 | 1.20 | S6 · M | Behind the counter, in her monitor's glow, **Pam reads a plain notebook** (MY GARAGES, episode 15's, read 'what is it' 3/3: its title stays out). She looks at the raised cup and turns the page. Her mustard mug sits by the coffee machine (needle green) | — | — | a page turn |
 | 1.4 | 0:04.9 | 2.73 | S1 · W | Polished shoes and the burgundy hem walk in (A). **Father unfolds a cheap folding chair on the tape**, beside the throne. Don still on the floor, cup up. Behind the throne the robot hooks the tag (REVIEW · TOMORROW) back on the throne's back by its string, tidy | Father glances at the throne, then at his chair | **FATHER: "Executive."** | a folding-chair clack |
 | 1.5 | 0:07.6 | 1.00 | S3 · I | **Insert (Tomas 28 Nov: the reaching arm failed two layout rounds):** the folding chair's short leg, a gap under it. The Client's hand comes in from the edge, a rolled white sleeve, a washer between its fingers, and **pushes it under the leg**; the leg settles; the hand withdraws | — | — | a washer's tink |
-| 1.6 | 0:08.6 | 1.20 | S3 · M | Father sits and **leans hard to one side**; the chair doesn't budge. His eyes go to the gold throne, then to the Client | the Client back on his feet behind the counter; 0.5 s | — | a creak that doesn't come |
-| 1.7 | 0:09.8 | 0.80 | S3 · I | The ringed hand turns the tag on the throne's back: **REVIEW · TOMORROW → REVIEW · TODAY** | the tag swings, settles | — | tag flick |
+| 1.6 | 0:08.6 | 1.20 | S3 · M | Father sits and **leans hard to one side**; the chair doesn't budge. His eyes go to the gold throne, then to the Client. **The Client looks up at his own portrait, OUR FIRST CLIENT, whole in the frame** (who he is: 2/3 could not place him) | the Client back on his feet behind the counter; 0.5 s | — | a creak that doesn't come |
+| 1.7 | 0:09.8 | 0.80 | S3 · I | The ringed hand turns the tag on the throne's back: **REVIEW · TOMORROW → REVIEW · TODAY**. **Father himself is in the close, his arm out to the tag** (whose hand: 3/3 unsure) | the tag swings, settles | — | tag flick |
 
 ### Act II · the rejections (0:10.6–0:18.8)
 
 | Shot | Time | Len | Setup · size | Picture and action | Reaction · hold | Line | Sound |
 |---|---|---|---|---|---|---|---|
-| 2.1 | 0:10.6 | 1.20 | S1 · W | Don scrambles up. **Sofía is quicker:** she sits in the throne, chin up, legs crossing. **Father's eyes go past her before she is down** | she finishes sitting anyway | — | a cushion's puff |
+| 2.1 | 0:10.6 | 1.20 | S1 · W | Don scrambles up. Sofía is quicker: she sits in the throne, chin up, legs crossing. **Father raises his palm to her: no** (the same gesture he gives the robot at 2.3: one sign for a rejection, twice; his eyes going past her read 0/3) | she finishes sitting anyway | — | a cushion's puff |
 | 2.2 | 0:11.8 | 0.80 | S3 · MC | Sofía gets up, smoothing her skirt; **her eyes are already on the robot** | — | — | heels |
 | 2.3 | 0:12.6 | 1.40 | S2 · M | The robot rolls up, holding out a report. **Father raises his palm** before it can present it. The robot slowly retracts the report | — | — | a servo whine down |
 | 2.4 | 0:14.0 | 0.80 | S3 · I | The robot's screen: **POSITION VACANT** (it left HR to apply) | — | — | a soft blip |
 | 2.5 | 0:14.8 | 2.22 | S3 · MC | **Sofía's eyes snap to the screen; she pivots on the spot:** unpins the HR card from its chest, pins it on her jacket, checks it hangs straight, and points the robot to the corner | the robot looks at the corner | **SOFÍA (professional): "We'll be in touch."** | a pin's click |
-| 2.6 | 0:17.0 | 1.00 | S3 · C | The robot's face: **one oil drop rolls down**. Then the screen goes flat: **NOTED.** | 0.5 s | — | a drip; a flat beep |
+| 2.6 | 0:17.0 | 1.00 | S3 · C | The robot's face: **one big oil drop on its cheek, a dark wet trail down from its eye** (read 'a wink' 2/3 when small at the eye). Then the screen goes flat: NOTED. | 0.5 s | — | a drip; a flat beep |
 | 2.7 | 0:18.0 | 0.80 | S1 · W | It rolls to its station in A, the report still in its gripper | Don watches it go, pleased | — | a wheel |
 
 ### Act III · the coffee (0:18.8–0:32.9)
@@ -98,7 +98,7 @@ Size: W wide, M medium, MC medium close, C close, I insert. Lines are in speech 
 | 3.4 | 0:24.7 | 1.59 | S6 · MC | **Don, eyes on Father, not the panel, jabs the button with a fingertip** (gesture 1) | — | **DON: "Approved."** · **PANEL: "Human approval required."** comes first, under 3.3 | the button's click |
 | 3.5 | 0:26.3 | 1.00 | S6 · I | The needle swings into the yellow; **the machine shudders a step toward the counter edge** | — | — | a rising gurgle |
 | 3.6 | 0:27.3 | 0.60 | S6 · MC | A small **tick** from the machine: **only the Client's head turns** | Don hasn't heard | — | tick |
-| 3.7 | 0:27.9 | 1.40 | S6 · M | **A visible jet of steam with a hiss.** The Client is already dropping flat below the counter, eyes shut; his hand, without looking, **catches Pam's mug by its handle** as it slides off the edge. **Cut-in (Tomas 28 Nov, the hand review):** an insert of his hand alone, up from the frame's edge, the watch on its strap, the mug standing on his level palm, a waiter's catch, the coffee level, the steam drifting over it (3.7's last 0.6 s) | Pam, behind the counter, looks at the hand holding her mug | — | hiss; a soft catch, no smash |
+| 3.7 | 0:27.9 | 1.40 | S6 · M | **Three keys, cause then effect in one frame each** (the catch read 0/3: 'drank it and passed out'). **a:** the machine shakes; Pam's mug tips off the counter's edge; the Client, on his feet, has his eyes on it. **b:** he is dropping flat, his open palm up; **the mug in the air above it**. **c:** a jet of steam with a hiss where his head was; the mug stands on his palm, caught, his eyes shut. **Cut-in:** his hand alone, the mug on the level palm, not a drop spilled | Pam, behind the counter, looks at the hand holding her mug | — | hiss; a soft catch, no smash |
 | 3.8 | 0:29.3 | 1.20 | S6 · I | The cup: the coffee drops in **one tar-like glug**; the spoon stands upright in it by itself | — | — | glug |
 | 3.9 | 0:30.5 | 1.60 | S1 · W | Don carries the cup back over his tape and **sets it on the throne's armrest** beside Father's chair | Father doesn't touch it; 0.6 s | — | a saucerless clack |
 | 3.10 | 0:32.1 | 0.80 | S3 · C | Father's eyes: the cup, then away | — | — | — |
@@ -107,7 +107,7 @@ Size: W wide, M medium, MC medium close, C close, I insert. Lines are in speech 
 
 | Shot | Time | Len | Setup · size | Picture and action | Reaction · hold | Line | Sound |
 |---|---|---|---|---|---|---|---|
-| 4.1 | 0:32.9 | 1.60 | S1 · W | Father props the **Client's name card** (wrench pictogram, his name) on the throne's seat | Don's face falls: he is losing the chair | — | card on leather |
+| 4.1 | 0:32.9 | 1.60 | S1 · W | Father props the Client's name card on the throne's seat: **the card carries the Client's photograph (the portrait's), not a wrench**; his other hand points back at the counter, where the Client lies (whom he wants read 'the robot' 3/3) | Don's face falls: he is losing the chair | — | card on leather |
 | 4.2 | 0:34.5 | 2.37 | S6 · MC | Father leans to the Client, flat under the counter, the mug still in his hand. **A barely visible smile, for the Client only** | — | **FATHER: "Good hands."** | — |
 | 4.3 | 0:36.9 | 1.00 | S4 · MC | **Don has seen the smile. He looks down at his own hands** | 0.6 s | — | — |
 | 4.4 | 0:37.9 | 2.72 | S6 · M | Pam, **her eyes going from Father to the robot in the corner**, the refused report in its gripper | — | **PAM: "Did anyone review the business?"** | — |

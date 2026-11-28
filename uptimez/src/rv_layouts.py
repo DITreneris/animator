@@ -130,28 +130,77 @@ nc._shadow = _shadow_v3
 FATHER_SKIN = (0.94, 0.80, 0.68)
 
 
-def held_sheet(k, h, draw_sheet, name, half_w=20, down=40, pose="CLUTCH", **_old):
+def held_sheet(k, h, draw_sheet, name, half_w=20, down=40, pose="CLUTCH", corner=True, **_old):
     """a sheet, card, tag or chair in a hand the rig freed (rh.without_hands), BY THE CANON'S FUNCTION (28 Nov, outside
     review: "vis dar nesilaikom ranku canon"): the thing first, then the hand over it.
       CLUTCH  row clutch -> of_cast.clutch: the back of the hand on the thing's top edge, four fingers down over its
               front, the thumb under; draw_sheet(k, P) puts the thing's TOP EDGE at P (its middle under the hand).
-      PINCH   row pinch -> hands_ps "pinch" (hands_v4's sheet shape): draw_sheet(k, P) puts the thing at the fingertips P.
+      PINCH   row pinch -> hands_ps "pinch" (hands_v4's sheet shape) at the sheet's top INNER corner, the sheet hanging
+              outward from the fingertips, the raised forearm beside it, not behind it (silhouette test 28 Nov, canon
+              hands: 2/2 over a clutch on the lap and board_two before the chest, "sticker" 2/2). draw_sheet(k, P)
+              gets the sheet's top-edge middle, as for CLUTCH; corner=False: the thing hangs from the tip (a tag).
     Declared to the gate (its AIR rule). The forearm reaches the hand from behind the thing, or from above it."""
     import hands_ps as hp
     if pose == "CLUTCH":
         P = rh.clutch(k, h)
     else:
-        x, y, d, w = rh._local(k, h)
-        P = (x + d[0] * 0.95 * w, y + d[1] * 0.95 * w)
+        P = pinch_tip(k, h)
+    w_ = rh._local(k, h)[3]                                     # cold round 1 (28 Nov): the corner only touching the
+    under = 0.55 if h["arm"] < 0 else 1.0                       # cold round 2: the screen-right pinch (its palm to
+    Q = (P[0] + h["arm"] * (half_w - under * w_), P[1] - 0.40 * w_) if (pose != "CLUTCH" and corner) else P   # us) needs more
+                                                                # tip read "stuck on"; now the corner runs under the
+                                                                # thumb and fingers, so they lie over its face
     if nc._PASS[0] != "mask":
-        rh.prop(k, name, P[0] - half_w - 4, P[1] - 8, 2 * half_w + 8, down + 10)
-        draw_sheet(k, P)
+        wx_ = rh._local(k, h)[0]                                 # the gate measures a hands_ps hand at its wrist
+        x0_ = min(P[0], Q[0] - half_w, wx_) - 4
+        x1_ = max(P[0], Q[0] + half_w, wx_) + 4
+        rh.prop(k, name, x0_, P[1] - 8, x1_ - x0_, down + 10)
+        with no_cut_shadow():                                   # a sheet held in the air casts no offset shadow (cold
+            draw_sheet(k, Q)                                    # r2: "a sticker over a second card", "a framed sign")
     if pose == "CLUTCH":
         rh.clutch_draw(k, h, P)
     else:
         x, y, d, w = rh._local(k, h)
         hp.draw(k, "pinch", x, y, w, h["skin"], d, h["arm"])
     return P
+
+
+class no_cut_shadow(object):
+    """kit.cut without its offset drop shadow, for a thing held in a hand (the shadow belongs to cut-outs on a wall)."""
+    def __enter__(self):
+        self.keep = kit.cut
+        keep = self.keep
+        kit.cut = lambda k_, pts, fill, shadow=True, **kw: keep(k_, pts, fill, shadow=False, **kw)
+        return self
+
+    def __exit__(self, *a):
+        kit.cut = self.keep
+
+
+def pinch_tip(k, h):
+    """where hands_ps's pinch (hands_v4's shape, hands_lr's side) really puts its fingertips: the hand drawn alone on a
+    probe page under the same matrix, the ink farthest along the forearm. (0.95 w along the forearm missed the right
+    hand's tips by half a hand: its fingers turn in, the sheet hung beside them, "stuck on".)"""
+    import hands_ps as hp
+    import hands_lr
+    import da_hand_gate as g
+    import numpy as np
+    x, y, d, w = rh._local(k, h)
+    m = k.c.get_matrix()
+    probe = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); pc = cairo.Context(probe); pc.set_matrix(m)
+    n = len(hands_lr.LOG)
+    with g.paused():
+        hp.draw(Ctx(pc, 0), "pinch", x, y, w, (0.9, 0.7, 0.6), d, h["arm"])
+    del hands_lr.LOG[n:]
+    a = np.ndarray((H, W, 4), np.uint8, probe.get_data())[..., 3] > 128
+    ys, xs = np.nonzero(a)
+    if not len(xs):
+        return (x + d[0] * 0.95 * w, y + d[1] * 0.95 * w)
+    dx, dy = m.transform_distance(*d); nrm = math.hypot(dx, dy) or 1
+    proj = xs * dx / nrm + ys * dy / nrm
+    i = int(np.argmax(proj))
+    inv = cairo.Matrix(*m); inv.invert()
+    return inv.transform_point(float(xs[i]), float(ys[i]))
 
 
 def tapered(draw):
@@ -184,8 +233,49 @@ def glows_room(robot_screen=None, throne=True):
 
 # ---- Act I ------------------------------------------------------------------------------------------------------------
 def s11():
-    """1.1 frame 0: the locked K1 v6 (rv_keys.k1, the same code at both ends)."""
-    return dict(file=os.path.join(EP, "rv_K1_v8.png"))
+    """1.1 frame 0: the locked K1 (rv_keys.k1, the same code at both ends). Board v2 key b (G4: 1.2 read "why is he on
+    the floor" 2/3): the fall's cause in a still: the throne rolled back, the card in the gripper, Don on the floor
+    where its front was, the paper with him."""
+    import rv_keys as rk
+    DX = 60
+    def draw(k):
+        keep_t = pss.throne                                     # the room's own throne off: only the rolled one (5.10's way)
+        pss.throne = lambda *a, **kw: None
+        try:
+            nc._room(k, pam_behind=False)
+        finally:
+            pss.throne = keep_t
+        keep = pss.THRONE
+        tip = (TX - 118, F - 6)
+        def thr():
+            c = k.c
+            rk._robot_arm_from_behind(k, tip, behind=True, side=-1)
+            pss.THRONE = (keep[0] + DX, keep[1], keep[2])
+            try:
+                pss.throne(k)
+            finally:
+                pss.THRONE = keep
+            c.set_source_rgb(*INK); c.set_line_width(2.4); c.set_line_cap(1)      # it rolled: marks behind the casters
+            for i in range(3):
+                c.move_to(TX - 66 + i * 16, F + 14 - i * 5); c.line_to(TX - 30 + i * 16, F + 14 - i * 5); c.stroke()
+            c.set_line_cap(0)
+            c.save(); c.translate(tip[0] + 36, tip[1] - 6); c.rotate(-0.25)
+            rk._card_under_caster(k, 0, 0, 1.45); c.restore()                    # the card, pulled, in its jaws
+            rk._robot_arm_from_behind(k, tip, behind=False, side=-1)
+            pr.report(k, TX - 150, F + 112, 0.55)
+        drawn(thr)
+        o = rpo.don_on_back(k, TX - 40, F + 96, SC["don"], "B", cup=False, arm=(-8, 0, 8, 0))
+        return {"don": (o["head"][0], o["head"][1], R["don"] * SC["don"])}
+    g, li = glows_room()
+    def rim(k_):
+        keep = pss.THRONE; pss.THRONE = (keep[0] + DX, keep[1], keep[2])
+        try:
+            pss.throne(k_)
+        finally:
+            pss.THRONE = keep
+    POSE["1.1"] = "b: the throne rolled back, the card in the gripper, Don on the floor (don_on_back B, hands quiet)"
+    return [dict(file=os.path.join(EP, "rv_K1_v8.png")),
+            dict(cam=(TX - 10, F - 10, 1.7), draw=draw, glows=g, lights=li, rim=rim)]
 
 
 def don_on_back(k, x, f, cup=True):
@@ -221,7 +311,15 @@ def s13():
     """1.3 S6 M: Pam behind the counter in her monitor's glow, MY GARAGES open; her mug by the machine, needle green."""
     def draw(k):
         h = nc._room(k, pam_behind=True)
-        drawn(lambda: dpr.plan_open_v2(k, nc.MON[0] + 22, F - 96, 0.62))
+        def notebook():                                         # board v2: a plain open notebook (MY GARAGES 3/3 unread)
+            c = k.c; x0, y0 = nc.MON[0] + 20, F - 158
+            for sx in (-1, 1):
+                kit.cut(k, [(x0, y0 - 16), (x0 + sx * 34, y0 - 20), (x0 + sx * 36, y0 + 18), (x0, y0 + 22)],
+                        (0.98, 0.97, 0.92), shadow=False, lw=1.8)
+                c.set_source_rgb(0.45, 0.45, 0.5); c.set_line_width(1.0)
+                for j in range(4):
+                    c.move_to(x0 + sx * 6, y0 - 8 + j * 7); c.line_to(x0 + sx * 30, y0 - 10 + j * 7); c.stroke()
+        drawn(notebook)
         drawn(lambda: dial(k, "1.3"))
         h2 = {}
         if "pam" in h:
@@ -330,7 +428,7 @@ def s16():
     def draw(k):
         nc._room(k, pam_behind=False)
         nc._shadow(k, 700, F + 6, 34)
-        o_c = cp.client(k, 700, F + 4, SC["client"], look=(-1, 0))
+        o_c = cp.client(k, 700, F + 4, SC["client"], look=(-1, -1.0))   # board v2: up at his own portrait
         drawn(lambda: pss.throne(k))
         drawn(lambda: pr.folding_chair(k, LINE_X, F + 30, CHAIR_S, "open"))
         o = rpo.father_folding(k, LINE_X, F + 30, SC["father"], "B", lean_side=-0.16, chair_s=CHAIR_S,
@@ -339,8 +437,8 @@ def s16():
         h["client"] = head(o_c, "client")
         return h
     g, li = glows_room()
-    POSE["1.6"] = "father_folding B (silhouette 2/2), head level"
-    return dict(cam=(LINE_X + 40, F - 120, 1.45), draw=draw, glows=g, lights=li)
+    POSE["1.6"] = "father_folding B (silhouette 2/2), head level; the Client's eyes up at his portrait, whole in frame"
+    return dict(cam=(LINE_X + 10, F - 190, 1.25), draw=draw, glows=g, lights=li)
 
 
 def s17():
@@ -368,22 +466,21 @@ def s17():
                 c.save(); c.translate(hx, hy - 66); c.rotate(swing); c.translate(-hx, -(hy - 66))
                 pr.review_tag(k, hx, hy - 66, 1.25, word)
                 c.restore()
-                if word == "TOMORROW":                                         # the ringed hand at its corner: the
-                    import hand_lib_v4 as hl                                   # library's PINCH (canon: thumb and index
-                    tip = (hx + 56, hy + 2)                                    # meeting), the wrist stub and velvet
-                    wr = (tip[0] + 1.28 * 20, tip[1] - 2)                      # sleeve out of the frame's right edge
-                    kit.cut(k, [(wr[0] + 150, wr[1] - 30), (wr[0] + 150, wr[1] + 16), (wr[0] + 22, wr[1] + 11),
-                                (wr[0] + 22, wr[1] - 11)], (0.45, 0.10, 0.16), lw=2)          # the sleeve, tapering
-                    kit.cut(k, [(wr[0] + 24, wr[1] - 8), (wr[0] + 24, wr[1] + 8), (wr[0] - 2, wr[1] + 6),
-                                (wr[0] - 2, wr[1] - 6)], FATHER_SKIN, shadow=False, lw=2)     # the wrist, narrower
-                    rh.prop(k, "the tag", hx - 62, hy - 66, wr[0] + 4 - (hx - 62), 90)   # to the pinch's root: the
-                                                                       # gate measures a hands_ps hand at its wrist
-                    import hands_ps as hp                              # 28 Nov: row pinch by its function
-                    hp.draw(k, "pinch", wr[0], wr[1], 24, FATHER_SKIN, (-1, 0.03), 1)
-                    kit.ellipse(k, wr[0] - 10, wr[1] + 4, 3, 3, (0.93, 0.74, 0.22), 4732, shadow=False, lw=1)   # the ring
             drawn(back_and_tag)
+            # board v2 (G4: whose hand, 3/3 unsure): Father himself in the close, standing at the throne's back, his
+            # arm out to the tag: the canon pinch on its corner (a), his hand withdrawn (b)
+            import hands_ps as hp
+            fx, ff = hx + 160, hy + 262
+            reach = word == "TOMORROW"
+            o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, ff, 1.0, pose=(-40, -62, 14, 0) if reach else
+                                                             (-20, 0, 14, 0), look=(-1, 0.25)), (0,) if reach else ())
+            if reach:
+                x_, y_, d_, w_ = rh._local(k, held[0])
+                if nc._PASS[0] != "mask":
+                    rh.prop(k, "the tag", hx - 62, hy - 66, max(x_, hx + 62) + 6 - (hx - 62), 110)
+                hp.draw(k, "pinch", x_, y_, w_, held[0]["skin"], d_, held[0]["arm"])
             return {}
-        return dict(cam=(TX, F - 320, 3.0), draw=draw, glows=[], lights=[(TX, F - 300, 200, 0.6)],
+        return dict(cam=(TX + 58, F - 350, 1.85), draw=draw, glows=[], lights=[(TX, F - 300, 200, 0.6)],
                     rim=lambda k_: None, search=False)
     return [key("TOMORROW", 0.05), key("TODAY", -0.10)]
 
@@ -434,7 +531,9 @@ def s21():
         nc._room(k)
         drawn(lambda: pss.throne(k))
         h = {"sofia": sofia_in_throne(k, "smile", (0.3, -0.5))}
-        h["father"] = father_on_chair(k, look=(-1, -0.2))
+        o_f = rpo.father_folding(k, LINE_X, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=(-1, -0.2),
+                                 arms=(-75, -55, 30, -26), hands=("palm", "quiet"))   # board v2: the palm, as 2.3
+        h["father"] = (o_f["head"][0], o_f["head"][1], R["father"] * SC["father"])
         nc._shadow(k, 340, F + 70, 34)
         h["don"] = head(dp.don(k, 340, F + 68, SC["don"], (-62, -36, 62, 36), "shock", look=(1, -0.2),
                                hands=("palm", "palm")), "don")
@@ -503,11 +602,11 @@ def robot_close(screen_kind=None, badge=True, drop=False, flat=False):
             if drop:                                            # one oil drop rolling down its face (v2: from its eye,
                 c = k.c                                          # a wet trail above it: a tear, not a crack)
                 c.set_source_rgba(0.12, 0.11, 0.10, 0.55); c.set_line_width(3); c.set_line_cap(1)
-                c.move_to(sx + 9, sy - 8); c.line_to(sx + 9, sy + 2); c.stroke(); c.set_line_cap(0)
-                c = k.c
-                c.save(); c.translate(sx + 9, sy + 4); c.scale(1.8, 1.8)               # v2: big enough at 270
+                c.move_to(sx + 9, sy - 8); c.line_to(sx + 14, sy + 6); c.stroke(); c.set_line_cap(0)
+                c = k.c                                          # board v2 ("a wink" 2/3): on its cheek, well below
+                c.save(); c.translate(sx + 15, sy + 15); c.scale(2.1, 2.1)             # the eye, bigger, a long trail
                 c.move_to(0, -6); c.curve_to(5, 0, 5, 6, 0, 7); c.curve_to(-5, 6, -5, 0, 0, -6); c.close_path()
-                c.set_source_rgb(0.12, 0.11, 0.10); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1); c.stroke()
+                c.set_source_rgb(0.12, 0.11, 0.10); c.fill_preserve(); c.set_source_rgb(0.62, 0.66, 0.72); c.set_line_width(0.9); c.stroke()
                 c.set_source_rgba(1, 1, 1, 0.9 if LIGHT_V3[0] else 0.7)
                 c.arc(-1.5, 1, 1.4, 0, 2 * math.pi); c.fill()     # its glint (v3: brighter)
                 c.restore()
@@ -749,6 +848,7 @@ def client_flat(k, x, floor, mug_hand=None):
     elbow = (sh[0] + co.LN1 * s_ * 0.92, floor - 4)
     hand_pt = (elbow[0], elbow[1] - co.LN2 * s_ * 0.98)         # the forearm straight up
     near = hand_pt                                              # v2b: the same arm in both keys (a: open, b: the mug)
+    PALM[0] = hand_pt
     far = (T[0] + (co.BT + 90) * s_, T[1] - 18 * s_)           # v2b: inside his chest, out of sight ("a loose hand")
     def body_shadow():                                          # v3b (the review: "no contact under the head, shoulders,
         c.save(); c.translate(T[0] + (co.HY * 0.5) * s_, floor + 2)   # back and heels"): one long soft shadow under him
@@ -780,15 +880,36 @@ def s37():
     def key(stage):
         def draw(k):
             h = counter_people(k)
-            if stage == "a":
-                h["client"] = client_flat(k, 900, F + 80, mug_hand=None)
+            if stage == "a":                                    # board v2: on his feet, his eyes on the mug going over
+                nc._shadow(k, 606, F + 10, 34)                  # (clear of his face: at 640 it read as drinking)
+                h["client"] = head(cp.client(k, 606, F + 8, SC["client"], look=(1, -0.1)), "client")
                 def tip():
                     cups.install()
-                    c = k.c; c.save(); c.translate(MUG_AT[0] - 30, MB + 4); c.rotate(-0.6)
+                    c = k.c; c.save(); c.translate(MUG_AT[0] - 6, MB + 4); c.rotate(-0.6)
                     cups.mug(k, 0, 0, cups.MUG_FLOOR * 0.9, handle=-1, kind="mustard")
                     c.restore()
+                    c.set_source_rgb(0.98, 0.95, 0.80); c.set_line_width(3); c.set_line_cap(1)   # the machine shaking
+                    for sx_ in (-1, 1):
+                        for j_ in range(2):
+                            c.move_to(MX + sx_ * (70 + 9 * j_) * MS, MB - 150 * MS)
+                            c.line_to(MX + sx_ * (70 + 9 * j_) * MS, MB - 40 * MS); c.stroke()
+                    c.set_line_cap(0)
                     dial(k, "3.6")
                 drawn(tip)
+            elif stage == "b":                                  # dropping flat, the palm open: the mug in the air above it
+                h["client"] = client_flat(k, 900, F + 80, mug_hand=None)
+                def fall():
+                    cups.install()
+                    px_, py_ = PALM[0]
+                    c = k.c; c.save(); c.translate(px_ - 6, py_ - 64); c.rotate(-0.25)
+                    cups.mug(k, 0, 0, cups.MUG_FLOOR * 0.9, handle=-1, kind="mustard")
+                    c.restore()
+                    c.set_source_rgb(0.98, 0.95, 0.80); c.set_line_width(2.6); c.set_line_cap(1)
+                    for dx_ in (-14, 0, 14):                    # its fall: three marks above it, from the counter's edge
+                        c.move_to(px_ - 6 + dx_, py_ - 132); c.line_to(px_ - 6 + dx_, py_ - 100); c.stroke()
+                    c.set_line_cap(0)
+                    dial(k, "3.6")
+                drawn(fall)
             else:
                 h["client"] = client_flat(k, 900, F + 80, mug_hand=(MUG_AT[0] + 10, MB + 50))
                 def steam_():
@@ -797,7 +918,7 @@ def s37():
                 drawn(steam_)
             return h
         g, li = glows_room()
-        return dict(cam=(760, F - 50, 1.55), draw=draw, glows=g, lights=li)
+        return dict(cam=(728 if stage == "a" else 760, F - 50, 1.55), draw=draw, glows=g, lights=li)
     def insert():
         """c (Tomas 28 Nov, after two attempts at the lying hand): an insert, the hand alone: his forearm up from the
         frame's bottom edge (the owner implied: he lies below; rules: "at the frame's edge, a hand with a short wrist
@@ -826,8 +947,11 @@ def s37():
             return {}
         return dict(cam=(P[0] + 20, P[1] - 20, 4.2), draw=draw, glows=[(P[0], P[1] - 40, 50, 40, bp.NIGHT_WARM, 0.25)],
                     lights=[(P[0], P[1] - 40, 160, 0.9)], search=False, no_pool=True, insert=True)
-    POSE["3.7"] = "v2: a: down BEFORE the steam, b: the catch; c: the insert of the hand (CUP_GRIP)"
-    return [key("a"), key("b"), insert()]
+    POSE["3.7"] = "board v2: a: the mug goes over, his eyes on it; b: dropping, the mug in the air over his palm; c: the catch, the steam; d: the insert"
+    return [key("a"), key("b"), key("c"), insert()]
+
+
+PALM = [(0, 0)]                                                # client_flat's raised palm, for the falling mug
 
 
 def steam(k, x, y, seed=4820):
@@ -908,13 +1032,13 @@ def s310():
         drawn(lambda: (cups.install(), cups.cup_saucer(k, TX + 66, SEAT_Y - 40, cups.CUP_FLOOR, state="rest")))
         return h
     g, li = glows_room()
-    return dict(cam=(LINE_X - 30, F - 200, 2.8), draw=draw, glows=g, lights=li)
+    return dict(cam=(LINE_X - 30, F - 150, 2.8), draw=draw, glows=g, lights=li)   # board G3: the cup above the bottom quarter
 
 
 
 # ---- Act IV: almost decided --------------------------------------------------------------------------------------------
 def card_on_seat(k):
-    pr.name_card(k, TX, SEAT_Y - 2, 0.42)                       # the Client's tent card on the throne's seat
+    pr.name_card(k, TX, SEAT_Y - 2, 0.62)                       # board v2: larger, his photograph on it                       # the Client's tent card on the throne's seat
 
 
 def s41():
@@ -923,9 +1047,9 @@ def s41():
         nc._room(k)
         drawn(lambda: pss.throne(k))
         drawn(lambda: card_on_seat(k))
-        o = rpo.father_folding(k, LINE_X, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=(-1, 0.3),
-                               arms=(-58, -32, 30, -26), hands=("quiet", "quiet"))
-        h = {"father": (o["head"][0], o["head"][1], R["father"] * SC["father"])}
+        o = rpo.father_folding(k, LINE_X, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=(1, 0.2),
+                               arms=(-58, -32, 70, 20), hands=("quiet", "point"))   # board v2: one hand leaving the
+        h = {"father": (o["head"][0], o["head"][1], R["father"] * SC["father"])}    # card, the other back at the counter
         nc._shadow(k, 360, F + 80, 34)
         h["don"] = head(dp.don(k, 360, F + 78, SC["don"], "stand", "panic", look=(1, 0.3)), "don")
         return h
@@ -1086,10 +1210,10 @@ def s53():
             o = rp.robot(k, rx, F + 28, SC["robot"], arms=((-8, 0), (52, 46)), look=(1, -0.2))
         gx, gy = o["hands"][1]
         of = rpo.father_folding(k, LINE_X + 10, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=(-1, 0.3),
-                                arms=(-20, -90, 30, -26), hold=(0,))   # v5: elbow bent, the sheet at
+                                arms=(-30, -125, 30, -26), hold=(0,))   # v5: elbow bent, the sheet at
                                                                                             # his chest (was a pole, cold 1/2)
-        held_sheet(k, of["held"][0], lambda k_, P: pr.invoice(k_, P[0] - 12, P[1] + 58 * 0.45, 0.45, ang=0.0),
-                   "the invoice", 22, 52)                     # canon clutch on its top edge near the corner, the words
+        held_sheet(k, of["held"][0], lambda k_, P: pr.invoice(k_, P[0], P[1] + 58 * 0.45, 0.45, ang=0.0),
+                   "the invoice", 20, 52, pose="PINCH")                     # canon clutch on its top edge near the corner, the words
                                                                      # clear (28 Nov)
         return {"robot": head(o, "robot", "screen"), "father": (of["head"][0], of["head"][1], R["father"] * SC["father"])}
     g, li = glows_room(robot_screen=(LINE_X - 170, F - 40))
@@ -1115,22 +1239,14 @@ def s55():
     def draw(k):
         nc._room(k, pam_behind=False)
         drawn(lambda: pss.throne(k))
-        of = rpo.father_folding(k, LINE_X + 10, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=(0, 1.0),
-                                arms=(-30, 70, 30, -70), hold=(0, 1))
-        hx, hy = of["head"]
-        import hands_v4 as hv                                   # row board_two, its canon function (28 Nov)
-        PL = rh.clutch(k, of["held"][0]); PR = rh.clutch(k, of["held"][1])
-        w = rh._local(k, of["held"][0])[3]
-        mx, my = (PL[0] + PR[0]) / 2, (PL[1] + PR[1]) / 2
-        bw = abs(PR[0] - PL[0]) + 0.84 * w                      # the clutches land on the two upper corners
-        sw = bw / 60.0; bh = 40 * sw
-        if nc._PASS[0] != "mask":
-            rh.prop(k, "the report", mx - bw / 2 - 4, my - 8, bw + 8, bh + 12)
-        hv.board_two(k, mx, my + bh / 2, bw, bh, 0.0, w, of["held"][0]["skin"], of["held"][1]["skin"],
-                     lambda k_: pr.report(k_, mx, my + bh / 2, sw) if nc._PASS[0] != "mask" else None)
+        of = rpo.father_folding(k, LINE_X + 10, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=(-0.7, -0.2),
+                                arms=(-30, -125, 30, -26), hold=(0,))   # 28 Nov: one hand, the report held up
+        hx, hy = of["head"]                                     # beside him in a pinch at its corner (board_two before
+        held_sheet(k, of["held"][0], lambda k_, P: pr.report(k_, P[0], P[1] + 20 * 0.75, 0.75), "the report", 22, 32,
+                   pose="PINCH")                                # the chest read "a sticker" 2/2, cold and silhouette)
         return {"father": (hx, hy, R["father"] * SC["father"])}
     g, li = glows_room()
-    POSE["5.5"] = "reading: the report in two hands (hands_v4.board_two: a clutch at each upper corner)"
+    POSE["5.5"] = "reading: the report held up beside him in a pinch at its corner, his eyes on it"
     return dict(cam=(LINE_X + 10, F - 120, 2.4), draw=draw, glows=g, lights=li)
 
 
@@ -1232,18 +1348,19 @@ def s511():
         of = rpo.father_folding(k, LINE_X + 10, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=(-0.4, 0.3),
                                 arms=ARMS511, hold=(0, 1))
         hx, hy = of["head"]
-        held_sheet(k, of["held"][0], lambda k_, P: pr.name_card(k_, P[0] - 14, P[1] + 50 * 0.5, 0.5), "the Client's card",
-                   26, 30)
-        held_sheet(k, of["held"][1], lambda k_, P: pr.report(k_, P[0], P[1] + 20 * 0.7, 0.7), "the report", 22, 30)
+        held_sheet(k, of["held"][0], lambda k_, P: pr.name_card(k_, P[0], P[1] + 50 * 0.5, 0.5), "the Client's card",
+                   26, 30, pose="PINCH")                        # 28 Nov: both held up in a pinch at the corner, the
+        held_sheet(k, of["held"][1], lambda k_, P: pr.report(k_, P[0], P[1] + 20 * 0.7, 0.7), "the report", 22, 30,
+                   pose="PINCH")                                # forearms beside them (silhouette test 2/2)
         drawn(lambda: dial(k, "5.11"))
         return {"father": (hx, hy, R["father"] * SC["father"])}
     g, li = glows_room()
-    POSE["5.11"] = "the card held up by its top edge, the report on his knee held by its top edge, his eyes on the card"
-    return dict(cam=CAM511[0], draw=tapered(draw), glows=g, lights=li, search=False)
+    POSE["5.11"] = "the card and the report held up apart, each in a pinch at its corner, his eyes between them"
+    return dict(cam=CAM511[0], draw=tapered(draw), glows=g, lights=li)   # the search: signs, held props, zones
 
 
-ARMS511 = (-5, -110, 25, -50)    # sandbox 28 Nov, 4 trials: the card whole, the palm on the knee
-CAM511 = [(LINE_X - 2, F - 110, 2.6)]   # by hand: the plaque out above, the floor tape out below (G3)
+ARMS511 = (-25, -125, 25, 125)   # 28 Nov: both forearms raised, beside the sheets (the pinch row)
+CAM511 = [(LINE_X + 10, F - 110, 2.35)]   # by hand: the plaque out above, the floor tape out below (G3)
 
 
 # ---- Act VI: human approval required -----------------------------------------------------------------------------------
@@ -1418,7 +1535,7 @@ def s71():
             o, held = rh.without_hands(k, lambda: dp.don(k, TX - 110, F + 38, SC["don"], (-8, 0, 40, 60), "neutral",
                                                          look=(1, 1.0), hands=False), (1,))
             held_sheet(k, held[1], lambda k_, P: pr.review_tag(k_, P[0], P[1], 0.5), "the tag", 26, 36,
-                       pose="PINCH")                            # hands_ps pinch at the string's top (28 Nov)
+                       pose="PINCH", corner=False)                            # hands_ps pinch at the string's top (28 Nov)
             return {"don": head(o, "don")}
         g, li = glows_room()
         return dict(cam=(TX - 60, F - 110, 2.0), draw=draw, glows=g, lights=li)
@@ -1477,12 +1594,17 @@ def geometry(sid, cam, draw):
     c.save(); sbv.view(c, *cam)
     nc.NO_THRONE_CONFETTI[0] = True
     pr.begin_frame()
+    import da_hand_gate as g
+    del g.PROPS[:]
     try:
         heads = draw(k) or {}
     finally:
         nc.NO_THRONE_CONFETTI[0] = False
     c.restore()
-    return checks(sid, cam, c.texts, heads) + pr.cover_faults(s)   # the search also keeps the canon signs whole or out
+    held = ["HELD '%s' not whole in the frame (a held story prop: whole and in)" % p_[0] for p_ in g.PROPS
+            if p_[1] < 0 or p_[3] > W or p_[2] < 0 or p_[4] > H]
+    return checks(sid, cam, c.texts, heads) + pr.cover_faults(s) + held + zone_faults()   # signs whole or out,
+                                                                                         # held props in, zones clear
 
 
 HAND_FAULTS = {}                                               # label -> the hand gate's faults (rv_hands, da_hand_gate)
@@ -1570,7 +1692,27 @@ def render(sid, spec=None):
             rn.RIM_SEEN[0] = False; rn.FLOOR_END[0] = True; rn.CAST_LIGHT[0] = None
     finally:
         nc.NO_THRONE_CONFETTI[0] = False
-    return s, checks(sid, cam, c.texts, heads) + pr.cover_faults(s)
+    return s, checks(sid, cam, c.texts, heads) + pr.cover_faults(s) + zone_faults()
+
+
+def zone_faults():
+    """G3 (board, 28 Nov): every story prop out of the phone's dead zones, the bottom quarter (y > 720) and the button
+    column (x > 470, y 380-860): the held things (the gate's declared props, from the frame's hand pass) and the canon
+    signs (rv_props' price and REVIEW card). Inserts are the prop itself and are exempt."""
+    if INSERT[0]:
+        return []
+    import da_hand_gate as g
+    boxes = [(p_[0], p_[1], p_[2], p_[3], p_[4]) for p_ in g.PROPS]
+    boxes += [(r[0], r[4][0], r[4][1], r[4][2], r[4][3]) for r in pr.RECORDED if r[4]]
+    out = []
+    for name, x0, y0, x1, y1 in boxes:
+        if x1 < 0 or y1 < 0 or x0 > W or y0 > H:
+            continue
+        bottom = y1 > 720 and min(y1, H) - max(y0, 720) > 0.5 * (min(y1, H) - max(y0, 0))
+        column = x1 > 470 and y1 > 380 and y0 < 860 and (min(x1, W) - max(x0, 470)) > 0.3 * (min(x1, W) - max(x0, 0))
+        if bottom or column:
+            out.append("ZONE '%s' in the %s" % (name, "bottom quarter" if bottom else "button column"))
+    return out
 
 
 LABEL = [None]                                                 # the key's label while the sheet renders it
