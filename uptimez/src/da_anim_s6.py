@@ -32,7 +32,7 @@ from da_layouts import F, MARKS, SC, dp, pm, ds, kit, rig_hands, shadow, tilted,
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 10
+VER = 14
 T0 = 43.44
 SHOTS = [("6.1", 1.4), ("6.2", 1.2), ("6.3", 1.0), ("6.4", 2.23), ("6.5", 1.0), ("6.6", 1.0), ("6.7", 1.1),
          ("6.8", 2.72), ("6.8b", 0.6)]
@@ -89,7 +89,8 @@ def medal(k, x, y, ang=None, prop=False):
 
 
 def medal_at(px, pf):
-    return (px - 9, pf - 104)                                          # on her cardigan, over her heart
+    return (px - 6, pf - 84)                                           # on her cardigan (28 Nov arm test: lower, so her hand
+                                                                       # reaches it with the elbow hanging, 6.7)
 
 
 def don_rig(x, f, face, look, chin=0):
@@ -142,6 +143,8 @@ def s62_cast(t):
         shadow(k_, px, pf + 2, 32)
         reach = ease(seg(td, 0.0, 0.33))                               # the page comes out to him
         T = (px - 40 - 30 * reach, pf - 132 - 6 * reach)                # (below his headset: the cold test lost it behind the page)
+        if L.ELBOW_RULE[0]:                                            # option 1: held out with a bent elbow, a little lower
+            T = (px - 40 - 16 * reach, pf - 122 - 4 * reach)
         mouth = "A" if talking("6.2", t) else None
         op = rig_hands(k_, lambda kk, a4: pam_held(kk, px, pf, SC["pam"], a4, "neutral", (-1, 0.3), mug=False,
                                                    mouth=mouth), SC["pam"], {-1: page_job(T)}, sex="f", skin=FEMALE)
@@ -165,7 +168,10 @@ def s64_cast(t):
         M = medal_at(px, pf)
         joy = td >= 0.47
         step = ease(seg(td, 0.8, 1.13))                                # a half step in to her with it
-        x = x0 + 16 * step - 16 * ease(seg(td, 1.47, 1.8)); L.DON_FEET[0] = (x, f)
+        if L.ELBOW_RULE[0]:                                            # (arm test v10: 3/3 "a sleeve stuck to the badge":
+            step = ease(seg(td, 0.55, 0.87))                           # the step comes first, the badge goes out after)
+        st_ = 30 if L.ELBOW_RULE[0] else 16                            # (arm test v9: 16 left his arm a pole to her chest)
+        x = x0 + st_ * step - st_ * ease(seg(td, 1.47, 1.8)); L.DON_FEET[0] = (x, f)
         has = 0.6 <= td < 1.2                                          # the strip in his fingers
         pat = 1.2 <= td < 1.4
         on_her = td >= 1.2
@@ -195,7 +201,7 @@ def s64_cast(t):
         shadow(k_, px, pf + 2, 32)
         plook = (-1, 0.3) if td < 1.27 else (-0.3, 1.0)                # then down at her medal
         op = rig_hands(k_, lambda kk, a4: pam_held(kk, px, pf, SC["pam"], a4, "neutral" if td < 1.27 else "doubt", plook,
-                                                   mug=False), SC["pam"], {-1: page_job((px - 70, pf - 166))},
+                                                   mug=False), SC["pam"], {-1: page_job((px - 46, pf - 108) if L.ELBOW_RULE[0] else (px - 70, pf - 166))},
                        sex="f", skin=FEMALE)
         h["pam"] = _head(op, "pam")
         if on_her:
@@ -210,7 +216,7 @@ def S_pinch(target, rig, scale):
     return pinch_at(target, rig, scale, 1, 1)
 
 
-def pinch_at(target, rig, scale, arm, out, others=None, **kw):
+def pinch_at(target, rig, scale, arm, out, others=None, elbow=None, **kw):
     """a PINCH job whose fingertips land on `target`: the wrist found by probing where the tip goes (2 passes)."""
     import da_hand_gate as g_
     T = (target[0] + 10 * arm, target[1] + 12)
@@ -219,6 +225,8 @@ def pinch_at(target, rig, scale, arm, out, others=None, **kw):
         jobs = dict(others or {})
         jobs[arm] = dict(T=T, pose="PINCH", out=out, reach=True, contact="tip",
                          obj=lambda kk, P, w: got.__setitem__("P", P))
+        if elbow:
+            jobs[arm]["elbow"] = elbow
         with g_.paused():
             kk = kit.Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 8, 8)), 0)
             rig_hands(kk, rig, scale, jobs, **kw)
@@ -227,10 +235,14 @@ def pinch_at(target, rig, scale, arm, out, others=None, **kw):
     got = {}
     jobs = dict(others or {})
     jobs[arm] = dict(T=T, pose="PINCH", out=out, reach=True, contact="tip", obj=lambda kk, P, w: got.__setitem__("P", P))
+    if elbow:
+        jobs[arm]["elbow"] = elbow
     with g_.paused():
         kk = kit.Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 8, 8)), 0)
         rig_hands(kk, rig, scale, jobs, **kw)
     j = dict(T=T, pose="PINCH", out=out, reach=True)
+    if elbow:
+        j["elbow"] = elbow
     j["miss"] = (got["P"][0] - target[0], got["P"][1] - target[1])   # where the arm could not take it: the prop follows
     return j
 
@@ -366,7 +378,10 @@ def s63_surface(t):
     g.jobs(("pam", "L", "pinch", "PINCH: her fingers on the page's corner"))
     g.prop(k_, "page", 60, 250, 460, 470)
     c.set_source_rgb(0.72, 0.63, 0.50); c.paint()
-    kit.cut(k_, [(-40, 700), (170, 640), (200, 760), (-40, 860)], (0.40, 0.24, 0.50), lw=3)
+    if L.ELBOW_RULE[0]:                                                # (arm test v9: the sleeve ended away from the wrist,
+        kit.cut(k_, [(-123, 899), (158, 622), (204, 668), (-73, 949)], (0.40, 0.24, 0.50), lw=3)   # the hand floated: now
+    else:                                                              # the cuff square to the forearm, at the wrist)
+        kit.cut(k_, [(-40, 700), (170, 640), (200, 760), (-40, 860)], (0.40, 0.24, 0.50), lw=3)
     L.dpr.minutes(k_, 290, 470, 2.9, -0.04)
     hl.LWS[0] = 2.6
     hl.draw_lr(k_, "PINCH", 186, 640, (0.7, -0.7), 58, FEMALE, -1)
@@ -427,8 +442,10 @@ def s67_cast(t):
                                       mouth="M")
         jobs = {}
         if on:
-            corner = (M[0] + 12 * math.cos(ang), M[1] + 5 + 12 * math.sin(ang))   # its near corner: her other hand (the
-            jobs[1] = pinch_at(corner, rig, SC["pam"], 1, 1, sex="f", skin=FEMALE)   # same-side arm folds into a knot)
+            corner = (M[0] + 12 * math.cos(ang), M[1] + 6 + 12 * math.sin(ang))   # (arm test 28 Nov: across her body 1/2;
+            jobs[1] = pinch_at(corner, rig, SC["pam"], 1, 1, sex="f", skin=FEMALE)   # her own side's hand cannot reach a badge
+            jobs[1]["elbow"] = "down"                                  # under its own shoulder) her other hand, from below: the
+                                                                       # elbow hangs by her side, the forearm up, not across
         o = rig_hands(k_, rig, SC["pam"], jobs, sex="f", skin=FEMALE)
         medal(k_, M[0], M[1], ang=ang)
         return {"pam": _head(o, "pam")}

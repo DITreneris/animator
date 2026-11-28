@@ -47,12 +47,19 @@ def _seg(t, a, b):
     return min(1.0, max(0.0, (t - a) / (b - a)))
 
 
+def _ik_lowR(SR, W, r1):
+    """(Tomas's deep audit 28 Nov: "a pole at his ear", "a < at his belly") the cup arm's elbow hangs: of the two IK
+    solutions, the one whose upper arm points most down; the screen-right side by x put it up beside his head."""
+    two = [r8._ik(SR, W, r1, r1, o_) for o_ in (1, -1)]
+    return max(two, key=lambda a_: math.cos(math.radians(a_[0])))
+
+
 def _wrist_for(SR, r1, Hh, side_guess=1):
     """the cup hand's wrist that puts the CUP_GRIP's handle contact on Hh (a few fixed-point steps through the IK)."""
     import hands_lr as lr
     W = (Hh[0] - 18, Hh[1] + 10)
     for _ in range(6):
-        a = r8._ik(SR, W, r1, r1, +1)
+        a = _ik_lowR(SR, W, r1)
         d = (math.sin(math.radians(sum(a))), math.cos(math.radians(sum(a))))
         ang = math.atan2(d[1], d[0]); side = lr.side(+1, d)
         P = hl.to_screen("CUP_GRIP", W[0], W[1], ang, S.HW, side, hl.contact("CUP_GRIP", "handle"))
@@ -71,7 +78,11 @@ def _scene(k, WR, WL, reachL, cup_pose, look, jig=(0, 0), slop=0.0, cup_on_sauce
     ds._tape_seam(c)
     lg = r8._arm_log(lambda k_: dp.don(k_, x, f, s, (0, 0, 0, 0), "neutral", look, hands=False))
     (SL, l1, _), (SR, r1, _) = lg[0], lg[1]
-    aR = r8._ik(SR, WR, r1, r1, +1)
+    aR = _ik_lowR(SR, WR, r1)
+    if __import__("da_layouts").ELBOW_RULE[0]:                 # (option 1: the saucer arm keeps a bent elbow, not a pole)
+        d_ = math.hypot(WL[0] - SL[0], WL[1] - SL[1])
+        if d_ > 1.85 * l1:
+            WL = (SL[0] + (WL[0] - SL[0]) * 1.85 * l1 / d_, SL[1] + (WL[1] - SL[1]) * 1.85 * l1 / d_)
     aL = S._ik_low(SL, WL, l1)
 
     def fk(S_, a, ln):                                         # where the arm really ends (a wrist past its reach

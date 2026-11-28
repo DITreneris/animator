@@ -30,7 +30,7 @@ from da_layouts import F, MARKS, SC, dp, sd, ds, kit, rig_hands, shadow, tilted,
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 12
+VER = 15
 import da_runner as RN                                             # noqa: E402
 T0 = 34.44
 SHOTS = [("5.2", 2.8), ("5.3", 2.0), ("5.3b", 0.6), ("5.4", 2.6)]   # 5.1 plays in scene 4 now (story chain v1, fix A)
@@ -117,7 +117,9 @@ def s51_surface(t):
 def s52_surface(t):
     import da_s52_anim as S52
     import da_hand_gate as g
-    g.arms_ok("5.2: drinking, the cup at his mouth: the elbow folds as it must")   # (FOLD/ELBOW, written exception)
+    td_ = math.floor(t * 15 + 1e-6) / 15.0                            # (only the drawings of the lift, the sip and the
+    if 0.93 <= td_ < 2.27:                                             # lowering: lesson 257, the size of the moment)
+        g.arms_ok("5.2: the cup lifted to his mouth, the sip, lowered: the elbow hangs in front, folded as it must")
     return S52.frame(t, 1)                                             # (unlocked 28 Nov: gated like the rest)
 
 
@@ -145,6 +147,8 @@ def s53_cast(t):
         if td > 0.96:                                                  # his skid on the floor
             c.set_source_rgba(0.25, 0.18, 0.12, 0.55); c.set_line_cap(1); c.set_line_width(4)
             c.new_path(); c.move_to(xs, f); c.line_to(x - 30, f); c.stroke(); c.set_line_cap(0)
+        if td >= 0.48:                                                 # (set before the probes, lesson 257)
+            g.arms_ok("5.3: the fall: his arms fly out straight as he goes over and land splayed on the floor")
         old = sd.CLIPS_V2[0]; sd.CLIPS_V2[0] = True
         try:
             for i, (cx, cy, a) in enumerate(clips0):

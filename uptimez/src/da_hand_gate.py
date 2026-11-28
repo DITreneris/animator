@@ -353,6 +353,10 @@ def check(tol=3.0):
         th = math.degrees(math.acos(max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / n_))))
         if th < 60:
             out.append("FOLD an elbow folded to %d deg, hand at (%d, %d)" % (th, a["h"][0], a["h"][1]))
+        fore = (a["a1"] + a["a2"]) % 360                        # STRAIGHT (arm test 2: "poles"): opened past 155 deg
+        hangs = min(fore, 360 - fore) <= 25                     # and not hanging at the side
+        if th > 145 and not hangs and a["h"][1] > a["s"][1] - 20:
+            out.append("STRAIGHT an arm held out straight (%d deg), hand at (%d, %d)" % (th, a["h"][0], a["h"][1]))
     for a in (ARMS if ((ELBOW_ON[0] or ARM_RULES[0]) and not ARMS_OK[0]) else ()):   # opt-in per shot: a raised elbow is right for drinking or
         if ARM_RULES[0] and a["robot"]:                        # (the robot's arms are a mechanism: not this rule)
             continue

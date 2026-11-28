@@ -148,6 +148,9 @@ def mom(k, mark, pose="fists", face="unimpressed", look=(0, 0), **kw):
             s_ = SC["mom"]
             if pose == "fists":                                # the fists on her hips, the knuckles in
                 jobs = {a: dict(T=(x + a * 60 * s_, f + (mfs.WAIST - 6) * s_), pose="FIST", out=a) for a in (-1, 1)}
+                if ELBOW_RULE[0]:                              # (arm test v9: the corridor's "elbow down" folded her
+                    for a in (-1, 1):                          # akimbo into an X across the coat: the elbows go out)
+                        jobs[a]["elbow"] = "out"
             else:                                              # folded: each hand on the other arm, the forearms crossed
                 jobs = {-1: dict(T=(x + 30 * s_, f + (mfs.BT + 46) * s_), pose="CLUTCH", out=-1),
                         1: dict(T=(x - 30 * s_, f + (mfs.BT + 56) * s_), pose="CLUTCH", out=1)}
@@ -176,6 +179,7 @@ def pam(k, mark, pose="stand", face="neutral", look=(0, 0), **kw):
 MALE, FEMALE = (0.96, 0.78, 0.66), (0.99, 0.86, 0.66)
 
 
+ELBOW_OUT = [False]    # opt-in (arm test v9): under ELBOW_RULE, the elbow away from the body (see rig_hands)
 ELBOW_RULE = [False]   # opt-in (the anim scenes turn it on): a job's elbow hangs under the shoulder-wrist line
 
 
@@ -205,6 +209,12 @@ def rig_hands(k, draw, scale, jobs, sex="m", skin=MALE):
         else:
             T[arm] = j["T"]
             d_ = math.hypot(T[arm][0] - S_[0], T[arm][1] - S_[1])
+            if ELBOW_RULE[0] and not j.get("near") and not __import__("da_hand_gate").ARMS_OK[0] and d_ > 1.85 * l_ \
+                    and T[arm][1] > S_[1] - 0.5 * l_:
+                # (arm test 2, 28 Nov: the 60 % rule's other side, "poles") the corridor's top: an elbow opened past ~145
+                # degrees reads as a pole; the hand comes in along the same line (a hand above the head may stretch)
+                T[arm] = (S_[0] + (T[arm][0] - S_[0]) * 1.85 * l_ / d_, S_[1] + (T[arm][1] - S_[1]) * 1.85 * l_ / d_)
+                d_ = 1.85 * l_
             if ELBOW_RULE[0] and not j.get("near") and not __import__("da_hand_gate").ARMS_OK[0] and 0 < d_ < 1.2 * l_:
                 # (Tomas's deep audit 28 Nov: the minimum distance) a hand nearer the shoulder than 60 % of the arm
                 # folds the elbow under ~74 degrees: it goes out along the same line, and what it holds goes with it
@@ -220,6 +230,16 @@ def rig_hands(k, draw, scale, jobs, sex="m", skin=MALE):
                 # opt-in (28 Nov, 4.1 review; ELBOW_RULE: Tomas's deep audit, every job in the episode's scenes)
                 two = [r8._ik(S_, T[arm], l_, l_, o_) for o_ in (1, -1)]   # shoulder-wrist; on a level reach the side by
                 ang[arm] = max(two, key=lambda a_: math.cos(math.radians(a_[0])))   # x picks one at random (a raised V)
+                if ELBOW_OUT[0] and rule and j.get("elbow") is None:
+                    # opt-in (arm test v9): the lowest elbow lay across her own cardigan, the upper arm lost on it, the
+                    # forearm a pole from her chest (Pam's mugs; Mom's akimbo); of the two elbows under the shoulder, the
+                    # one away from the body's middle, where the upper arm shows against the room
+                    mid = (SL[0] + SR[0]) / 2
+                    E_ = [(a_, (S_[0] + l_ * math.sin(math.radians(a_[0])), S_[1] + l_ * math.cos(math.radians(a_[0]))))
+                          for a_ in two]
+                    low = [(a_, e_) for a_, e_ in E_ if e_[1] - S_[1] >= 0.35 * abs(e_[0] - S_[0]) and e_[1] > S_[1]]   # (no chicken wing)
+                    if low:
+                        ang[arm] = max(low, key=lambda ae: abs(ae[1][0] - mid))[0]
             if math.hypot(T[arm][0] - S_[0], T[arm][1] - S_[1]) <= 2.0 * l_:
                 touch(*T[arm])                                  # a hand counts only where the arm gets it (the audit
             elif GROUND["on"][0]:                               # 27 Nov, 3.2: a hand drawn apart, at the jug)

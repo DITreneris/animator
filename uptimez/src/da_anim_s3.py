@@ -28,7 +28,7 @@ from da_layouts import F, MARKS, SC, dp, pm, ds, kit, rig_hands, shadow, _head  
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 13
+VER = 15
 T0 = 16.28
 SHOTS = [("3.1", 1.61), ("3.2", 1.2), ("3.2b", 0.7), ("3.3", 2.4), ("3.3r", 0.6), ("3.4", 4.15), ("3.5", 1.6)]
 drawn = A.drawn
@@ -252,8 +252,13 @@ def s33_parts(t):
             k_.c.save(); k_.c.rectangle(cx_ - 300, 0, 300 + 30 * max(crack, 0.3), 2000); k_.c.clip()
             kit.cut(k_, [(cx_ + 40, HT[1] - 12), (HT[0] - 4, HT[1] - 10), (HT[0] - 4, HT[1] + 10), (cx_ + 40, HT[1] + 12)],
                     skin, lw=2.2)                                     # the wrist into the hand: no gap to the cuff
-            kit.cut(k_, [(cx_ + 40, HT[1] - 15), (cx_ + 6, HT[1] - 14), (cx_ + 6, HT[1] + 14), (cx_ + 40, HT[1] + 15)],
-                    (0.97, 0.97, 0.95), lw=2.2)                       # his white T-shirt's sleeve, in the crack
+            if L.ELBOW_RULE[0]:                                        # (arm test v9: "a hand on a white block": the
+                kit.cut(k_, [(cx_ + 40, HT[1] - 12), (cx_ + 10, HT[1] - 11), (cx_ + 4, HT[1] - 6), (cx_ + 4, HT[1] + 7),
+                             (cx_ + 10, HT[1] + 12), (cx_ + 40, HT[1] + 13)],
+                        (0.76, 0.74, 0.70), lw=2.2)                   # sleeve in the crack's shade, as thick as the
+            else:                                                      # wrist, its cuff rounded)
+                kit.cut(k_, [(cx_ + 40, HT[1] - 15), (cx_ + 6, HT[1] - 14), (cx_ + 6, HT[1] + 14), (cx_ + 40, HT[1] + 15)],
+                        (0.97, 0.97, 0.95), lw=2.2)                   # his white T-shirt's sleeve, in the crack
             k_.c.restore()
             hl.draw_lr(k_, "GRAB" if (take or got) else "PALM", HT[0], HT[1], (-1, 0.0 if (take or got) else -0.4), cw,   # (retest: fingers up, clear of the crack)
                        skin, 1)
@@ -465,6 +470,7 @@ def build():
     import da_arms
     da_arms.setup(); hv.enable(); g.install(); cu.install(); A._SETUP.append(1)
     g.ARM_RULES[0] = True; L.ELBOW_RULE[0] = True                     # (Tomas's deep audit 28 Nov: every arm, every drawing)
+    L.ELBOW_OUT[0] = True                                             # (arm test v9: the mug arms, elbow away from the body)
     for sid, _ in SHOTS:
         if sid not in ("3.2b", "3.5", "3.3r"):                         # (3.3r: 3.1's camera)
             CAMS[sid] = camera_of(sid)

@@ -32,7 +32,7 @@ from da_layouts import F, MARKS, SC, dp, ds, kit, rig_hands, shadow, _head  # no
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 9
+VER = 11
 T0 = 27.84
 SHOTS = [("4.1", 1.6), ("5.1", 1.4), ("4.2", 3.0), ("4.2b", 0.8), ("4.3", 1.6)]   # story chain v1: 5.1 here (fix A)
 drawn = A.drawn

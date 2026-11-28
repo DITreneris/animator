@@ -30,7 +30,7 @@ from da_layouts import F, MARKS, SC, dp, sd, ds, kit, rig_hands, shadow, tilted,
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 9
+VER = 11
 T0 = 55.39
 SHOTS = [("7.2", 2.8), ("7.3", 4.15), ("7.4", 3.0)]
 drawn = A.drawn
@@ -80,8 +80,9 @@ def s72_cast(t):
                  ("pam", "L", "pinch", "PINCH: the mask at her face"),
                  ("pam", "R", "palm" if stick else "quiet", "quiet -> palm: his tape medal pressed onto his bowed head")), k_)
         shadow(k_, x, f + 2, 40)
-        jobs = {1: dict(T=(x + (60 + 130 * roll) * s_, f - (150 + 50 * roll) * s_), pose="PALM", out=1, reach=True),
-                -1: dict(T=(x + (20 + 120 * roll) * s_, f - (130 + 30 * roll) * s_), pose="PALM", out=-1, reach=True)}
+        jobs = {1: dict(T=(x + (60 + 82 * roll) * s_, f - (150 + 34 * roll) * s_), pose="PALM", out=1, reach=True),   # (arm
+                -1: dict(T=(x + (20 + 74 * roll) * s_, f - (130 + 18 * roll) * s_), pose="PALM", out=-1, reach=True)}  # test 28 Nov:
+                                                                       # at full stretch "long poles with no elbow" 2/2)
         kit.MOUTH[0] = 0.8 if talking("7.2", t) else None
         draw = lambda: rig_hands(k_, don_rig(x, f, "grin" if seen else "happy", (0.2, -1.0) if seen else (1, 0.3)), s_, jobs)
         hy = f - 150 * s_
