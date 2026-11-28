@@ -1169,3 +1169,20 @@ Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems
 - **The worktree was 15 commits behind** the episode it reuses (rough cut v1–v4). Fetch the branch, not only main, before an audit. The rebuild was md5-identical, so nothing shared had changed, but that had to be checked.
 - **A chosen position failed on the floor plan.** The ticket under the armrest (style B) kept the crown free for the REVIEW card, but Don's mark and the robot stood in front of it in 9 shots. G3 only knew the frame's edge. Rule COVER now fails a sign a person covers: the sign is drawn alone under its own matrix, then the finished frame is checked at its red letters. A planted 60 % cover must fail. On the crown (style A, as episode 15) the 270 px read names the price in 6 of 8 stills, and it is "large and clear" in 5.9.
 - **The canon had no props page.** It does now (CANON.md "Props"): each recurring prop, its function and flags, its latest frames, and what is retired. A gate (PROP) fails a retired function.
+
+## 252. *Approved.* motion: the hand gate never ran, and it never read the gesture (28 Nov)
+
+- **The motion harness skipped the gate.**
+  - `rv_motion.build` rendered through `rv_layouts.render` without a LABEL, so `hand_pass` never ran.
+  - Three motion tests (M1, M2, M4 v1-v2) went to cold viewers unchecked. Tomas saw it: "rankos vis dar nesilaiko kanono".
+  - Every new harness runs the gate on every drawing (`rv_motion.py gate`), and in-betweens declare their own rows.
+- **Counting jobs is not checking the canon.**
+  - The gate passed a `point` 48° up beside the face, a press straight up (3.4), and fists hanging beside the hips ("flippers"), because each was logged under the right name.
+  - `rv_hands.gesture_faults` now reads the drawn hand: the angle of a `point`, the aim and gap of a raised point, and a fist's place on the hip.
+  - First run on the board, with the plants failing: 5 shots failed that had passed.
+- **Check the geometry before offering a staging.** "The robot leans to Don" was offered and chosen, then measured: the screen pivots onto his head. Measure first, then ask.
+- **A new row from a silhouette test, then the gate's tolerance from the row.** The raised point won 2/2; its gate (aim within 15°, the tip short by a quarter to one and a quarter of the hand) is written in the canon row.
+- **The rig's arm, not the pose.** After the poses passed, two viewers still saw "a tube out of his chest".
+  - The cause: one width (17), with the shoulder under his big head.
+  - The episode-side opt-in (`rv_hands.TAPER`, `SHOULDER`) tapers the arm (episode 15's widths) and pivots a raised arm at the torso's top corner. After it: "from the shoulder" 2/2.
+  - Still "long, stiff" 2/2: a 22° elbow does not show on a straight reach.

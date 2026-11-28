@@ -306,3 +306,95 @@ Every stop sends the file, one line on what changed, the gates passed with evide
   - Don's hover at 6.5-6.7, "approves or refuses" 2/3 in stills (M4).
   - The report's tail on the floor at the end, 2/3.
 - **Next by the plan:** outside review round 1 on board v2, then stage 6 motion tests (M1, M2, M4 carry the open reads).
+
+#### Stage 6 motion tests: M1, the 0:01 joke (28 Nov, Tomas "darom"; outside review round 1 still to come from Tomas)
+- **`src/rv_motion.py`** (episode 15's `da_motion` as model): 15 drawings/s, 30 fps, every frame through `rv_layouts.render` and its checks; the mp4 and an 8 fps strip.
+- **v1:** the pull, a 60-unit roll, Don's slide. 2 viewers: "nothing makes him fall", "the grey arm does nothing", "the chair doesn't move", the landing a teleport below the floor line.
+- **v2:** a yank, a 110/85-unit roll with speed lines, a slide in four drawings onto the floor under the seat. "Slumps off in his sleep" 2/2; the card read as "a TOMORROW sign on a grey stick" 2/2.
+- **v3:** the cartoon premise. The card whipped out and spinning; the throne shoots 150 units out from under him; he hangs asleep in the air, then drops. **"The chair is pulled out from under him" 2/2.** Still unread: who or what pulled it (the card as a wedge under the caster 0/2). The hang too long 2/2; 12 -> 13 sitting-to-lying with no in-betweens 2/2; his head cut by the left edge 1/2; dead air after.
+- **Three versions spent** (the plan's budget for each test): back to Tomas. The wedge under the caster does not read at this scale; the premise needs his call.
+- **M1 v4 (Tomas: "the arm pulls the throne").** The robot's arm comes in level from beyond the left edge, its jaws close on the back's gold edge, and it yanks the throne left off the card. The card stays on the floor; the loop's prop is unchanged. Don hangs three drawings, drops turning in three, lands with a puff behind him.
+  - **Cold, 2 viewers:** "the robot arm pulls the chair away" 2/2; the joke "frames 7-8: the chair gone, he hangs in mid-air, the price tag shows" 1/2. **M1 passes.**
+  - **For the animation (polish, not a premise):**
+    - the yank in one jump, 6 -> 7: give it 4-5 drawings;
+    - the arm arrives fully stretched: a wind-up;
+    - his snap from the turning sprawl to the lying pose, 10 -> 11: an in-between;
+    - the card hidden under him once he lies.
+
+#### Stage 6 motion tests: M2, the catch (28 Nov, Tomas "Rv motion")
+- **Intended, 5 beats:** (1) the needle jumps to red, the Client looks; (2) the machine shakes and the mug tips; (3) he dives for the mug; (4) the steam jet fires through where his head was; (5) the mug lands upright on his palm, lucky.
+- **v1:** the mug hit his head and floated.
+- **v2:** a cut from standing to lying. **The catch read 2/2 ("a desperate dive to save it").** Faults: the jump with no in-betweens 2/2; the steam unconnected 2/2; the tick "<" unread.
+- **v3:** five dive drawings (the standing rig tilted about his feet), the needle jumps, the jet fires at 0.67 through his head height, the mug lands at 1.07.
+  - **Cold, 2 viewers: 2/5 beats.** Read: the shake and tip 2/2, the catch on his palm, "lucky" 2/2.
+  - **Regressed:** the dive. The stiff tilt reads "falls asleep, goes over like a plank" (A) or "the mug bonks him" (B). Nobody reads a dive now; v2 did.
+  - **Missed:** the needle 0/2. The jet "never touches him, goes over his head" 2/2, so the near miss doesn't read.
+  - **Shared faults (staging):**
+    - he floats flat in mid-air at counter height, frames 9-10, 2/2;
+    - the jet crosses the assistant's face and she doesn't react 2/2;
+    - the jet is frozen and full length at once;
+    - the mug jumps from the counter into the air, 10 -> 11;
+    - the lying rig reads as a different drawing (B);
+    - he snaps upright again in frame 7 (A).
+- **Lesson:** in-betweens made by tilting the standing rig are not a dive. A dive needs its own pose: knees bent, arms reaching for the mug. Without it, more drawings read worse than v2's cut.
+- **Three versions spent:** back to Tomas.
+- **Tomas: postponed to the animation stage.** v2 proved the catch reads. The dive pose (knees, an arm reaching), the jet past his head and not across the assistant, and the mug's fall off the counter edge are fixed there. Next: M4.
+
+#### Stage 6 motion tests: M4, the hover (28 Nov)
+- **Intended, 5 beats:** (1) Don reads the screen; (2) his finger rises to press and hovers; (3) his eyes go up to the crown, shock (his own face on APPROVER: CEO); (4) the finger freezes and pulls back; (5) fists on hips: he refuses.
+- **`m4` in `rv_motion.py`:** 6.5-6.7 in one camera (`don_close`, 2.4), the arm on keyed angles, 2.8 s.
+- **v1:** a straight interpolation. **Cold, 2 viewers:** the reach to press and "he doesn't press" 2/2, the shock 2/2.
+  - The arm swept low and level: "he reaches for the knob on the robot's base" 2/2, and the pull back read as "a second reach" 2/2.
+  - The ending: "Nope, not doing that" 1/2, "resigned or defiant" 1/2.
+- **v2:** the arm rises with the elbow bent (the finger by his shoulder), then extends. It pulls back by the wrist and swings in across his chest to the hips, never toward the robot.
+  - **Cold, 2 fresh viewers:** the reach to poke or press the approver 2/2; "never touches it, pulls back" 2/2; the shock at full reach 2/2; his own face on the screen 1/2 (only zoomed in); the ending "backed down or standing his ground" 2/2 open.
+  - **The open read from board v2 ("approves or refuses") is answered: he doesn't approve, 2/2 in both versions.** M4 passes at 4/5 and 3.5/5. Beat 5 (a refusal, not a shrug) is left to the voice and the next shots: the two seconds of silence, then 6.8.
+  - **For the animation (polish):**
+    - the fingertip aims at the screen, not the chest under it, 2/2;
+    - the screen face is too small to read as Don at feed size, 2/2 (the 6.4 push-in carries it; check it there);
+    - the 4 -> 5 pop: one more rising drawing;
+    - frame 18's bent wrist on the chest: one more drawing on the way to the hip.
+
+#### M4 v3: on the canon (28 Nov, Tomas "rankos vis dar nesilaiko kanono")
+- **Why v1-v2 broke the canon unseen:**
+  - `rv_motion.build` rendered without a LABEL, so `hand_pass` never ran on any motion test (M1, M2, M4).
+  - The gate counted jobs by name and never read the gesture.
+- **The gate now:**
+  - `rv_motion.py gate` runs `hand_pass` on every drawing; in-betweens declare their rows (`6.5r`, `6.7r` in `rv_scenes.HANDS`).
+  - `rv_hands.gesture_faults`:
+    - POINT: `point` within 20° of level;
+    - the raised row: aimed within 15° at the screen's middle, the tip short of it by 0.25-1.25 of a hand;
+    - HIPS: each fist on the hip, 0.6-1.15 of the torso's half width.
+  - Planted: board v2's 6.5/6.6 (48°, tip 65 short) and 6.7 (fists at 1.47) fail.
+  - Also found on the board: **3.4** (`point` straight down, the canon's row is `point_t`) and **4.2** (24°); not yet fixed.
+- **Tomas:**
+  - the robot leans: impossible (the screen pivots onto Don's head);
+  - a new row, "Fingertip, raised to a thing above the head". Silhouette test, three arms at 270 px: the straight reach 2/2, over a 45° arm stopping short and an L-arm ("raising a hand, hailing"). The row is in the canon's `docs/rules-hands-and-phones.md` (branch `hands-function-rule`, not committed).
+- **Board:**
+  - `CANON_6`: 6.5/6.6 `RAISED` (130, 24), Don 10 nearer (`DX_6`);
+  - 6.7 `HIPS2` (62, -105), fists on the hips;
+  - the gate passes all three; `CANON_6 = False` gives board v2.
+- **M4 v3:**
+  - quiet hand on the rise (forearm up by the chest, then out along one line), points on arrival, curls back, down to hanging, fists on the hips;
+  - gate 0 faults.
+  - **Cold, 2 fresh viewers:** about to press the screen 2/2, doesn't 2/2, the shock 2/2, "not approving / absolutely not" 2/2. **5/5 and 4.5/5: M4 passes.**
+- **Hand faults the gate cannot see yet (2/2), all in the rig's arm drawing, not the pose:**
+  - the raised arm "a long straight even tube, a pole" and "comes out of the middle of his chest": the vest covers the shoulder;
+  - 19: the arms snap to the hips (in-betweens);
+  - 1/2: the rising fist reads as a punch; 17's L-arm as "a second arm"; the price tag's gold ring behind his knuckles.
+
+#### The rest of the canon pass (28 Nov, Tomas "1, 2, 3")
+- **3.4:** the press was a finger straight up at the panel's corner beside his face; no row fits (board v1-v2 "raises a hand / waves" 2/2 twice). Now a level `point` ("Fingertip, level") on the green button, Don beside the machine, camera (MX-66, MB-60, 2.45) so the panel and the dial stay whole.
+- **4.2:** Father's finger down at the mug: `point_t` ("Fingertip, down").
+- Flag `POINT_T` (False: board v2). The board's gate: 0 frames with hand faults.
+- **The rig's arm, opt-in from the episode** (`rv_hands.TAPER`, `SHOULDER`; `acts_ob.py` not edited):
+  - one cut-out, tapered with episode 15's widths;
+  - a raised arm pivots at the torso's top corner, so it rises from behind his head's edge.
+- **M4 v4 and v4b** (same motion as v3, the arm only; 4 fresh viewers):
+  - v4, taper only: "a tube out of his chest" 2/2;
+  - v4b, with the shoulder: "from the shoulder" 2/2.
+  - **Still open, for the animation stage:**
+    - the straight reach "long, stiff, no visible elbow" 2/2;
+    - the robot's grey arm behind his hand, read as "gripping a pole" in 5 and 18 (1/2): tangency, move the hand or the reach;
+    - snaps 4 -> 5 and 18 -> 19 (2/2): more drawings on the rise and the drop;
+    - frames 6 and 17, the upper arm level, read "from the chest" (1/2).

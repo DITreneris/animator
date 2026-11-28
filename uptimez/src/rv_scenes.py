@@ -527,7 +527,7 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "3.9": "don: quiet, quiet; father: quiet, quiet; pam: quiet, -",
     "3.10": "father: quiet, quiet",
     "4.1": "father: quiet, point; don: quiet, quiet",
-    "4.2": "father: quiet, point; client: -, saucer_hold; pam: quiet, quiet",
+    "4.2": "father: quiet, point_t; client: -, saucer_hold; pam: quiet, quiet",
     "4.3a": "don: palm, palm", "4.3b": "don: quiet, quiet",
     "4.4a": "pam: quiet, quiet", "4.4b": "pam: quiet, quiet",
     "4.5": "don: quiet, quiet; father: quiet, quiet; sofia: quiet, quiet",
@@ -542,6 +542,8 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "6.3": "don: quiet, quiet; father: quiet, quiet; sofia: quiet, quiet; pam: quiet, quiet",
     "6.4": "don: quiet, quiet", "6.5": "don: quiet, point", "6.6": "don: quiet, point",
     "6.7": "don: fist, fist",
+    "6.5r": "don: quiet, quiet", "6.7r": "don: quiet, quiet",   # M4's in-betweens: the hand is quiet while the arm moves
+                                                                # (canon: raised point "points only on arrival")
     "6.8": "sofia: quiet, quiet",
     "6.9": "don: fist, fist; father: quiet, quiet",
     "6.10": "father: clutch, quiet; don: fist, fist",

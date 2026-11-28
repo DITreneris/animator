@@ -30,6 +30,9 @@ def setup():
     import hands_ps as hp
     import da_hand_gate as g
     da_arms._fix = lambda arm, d: arm                           # 1: hands_lr decides the side, alone
+    if TAPER[0]:                                                # 4: the canon's arm, tapered, in one cut-out
+        import acts_ob as ac
+        ac.arm = arm_tapered
     hands_lr.setup()
     hv.enable()                                                 # 2
     keep = hp.reset
@@ -272,3 +275,119 @@ def _dedupe():
 if __name__ == "__main__":
     import sys
     sys.exit(0 if selftest() else 1)
+
+
+# ---- GESTURE (28 Nov, Tomas after M4 v2: "rankos vis dar nesilaiko kanono"): the gate counted jobs by name and never
+# read the gesture. Two canon rules it now reads on the drawn hands (device units, after the camera):
+#   POINT  "Fingertip, level" (rules: pointing level reads; up beside the face reads as a phone call or counting): a
+#          `point` whose forearm is more than POINT_TOL degrees off level is a fault (`point_t` is the down/insert row).
+#   HIPS   "Standing: fists on the hips, elbows out": in a shot whose pose is "fists on hips", each fist on the side
+#          of his body: |fist x - body x| between 0.6 and 1.15 of the torso's half width (46 x scale). Beside it is a
+#          flipper (M4 v2 cold: "the hands point down like little flippers"); nearer, the fists meet in front.
+POINT_TOL = 20.0
+TORSO_HALF = 46.0
+
+
+RAISED_AT = {"6.5": "robot", "6.6": "robot"}                  # shots using the canon's raised row: point at whose screen
+
+
+def gesture_faults(bodies, hips=False, raised=None):
+    """bodies: {who: (x, y, scale[, radius])} in device units, the figure's head (the robot's: its screen); hips: the
+    shot's pose is fists on hips; raised: the figure a raised point must aim at (canon row "Fingertip, raised"): the
+    finger within 15 deg of the line to its middle, the tip short of its edge by 0.25-1.25 of the hand's width (a finger
+    at a sign reads as holding it; Don's arm cannot reach nearer without standing under the screen: 6.5, 28 Nov)."""
+    import math
+    import da_hand_gate as g
+    out = []
+    for h in g.HANDS:
+        if h["g"] == "point" and raised and raised in bodies:
+            tx, ty = bodies[raised][:2]
+            rad = bodies[raised][3] if len(bodies[raised]) > 3 else 0.0
+            hx, hy = h["at"]; dx, dy = h["d"]
+            tip = (hx + dx * h["w"], hy + dy * h["w"])
+            aim = math.degrees(math.atan2(ty - hy, tx - hx)); dirn = math.degrees(math.atan2(dy, dx))
+            off = abs((dirn - aim + 180) % 360 - 180)
+            gap = math.hypot(tx - tip[0], ty - tip[1]) - rad
+            if off > 15 or not 0.25 * h["w"] <= gap <= 1.25 * h["w"]:
+                out.append("GESTURE raised point at (%d, %d): %.0f deg off the %s's middle, tip %.0f from its edge "
+                           "(canon: aimed within 15, the tip %.0f-%.0f short)" % (hx, hy, off, raised, gap, 0.25 * h["w"],
+                                                                              1.25 * h["w"]))
+            continue
+        if h["g"] == "point":
+            a = abs(math.degrees(math.asin(max(-1.0, min(1.0, h["d"][1])))))
+            if a > POINT_TOL:
+                out.append("GESTURE point at (%d, %d) %.0f deg off level (canon: fingertip, level; down is point_t)"
+                           % (h["at"][0], h["at"][1], a))
+    if hips:
+        for h in g.HANDS:
+            if h["g"] != "fist" or not bodies:
+                continue
+            who, (bx, by, bs) = min(((w_, b_[:3]) for w_, b_ in bodies.items()), key=lambda kv: abs(kv[1][0] - h["at"][0]))
+            hw = TORSO_HALF * bs
+            r = abs(h["at"][0] - bx) / hw
+            if not 0.6 <= r <= 1.15 or h["at"][1] < by:
+                out.append("GESTURE %s's fist at (%d, %d) not on the hip (%.2f of the half width; on the hip 0.6-1.15)"
+                           % (who, h["at"][0], h["at"][1], r))
+    return out
+
+
+# ---- 4 TAPER (28 Nov, M4 v3 cold 2/2: "one long, straight, even white tube, a pole"; rules, "The arm": the wrist
+# narrower than the forearm, the upper arm wider, a real elbow). Don's rig draws his arms with acts_ob.arm (one cut-out,
+# one width 17), swapped in by acts_ob.arms() inside don_ps, so episode 15's da_arms.tapered() (a kit.arm patch) never
+# reaches him. Opt-in: acts_ob.arm is replaced from the episode by the same one cut-out with episode 15's widths
+# (w + 3 at the shoulder, w + 1 at the elbow, w - 4 at the wrist). acts_ob.py is not edited; films that shipped keep it.
+TAPER = [True]
+
+
+SHOULDER = [True]   # 4b (28 Nov, M4 v4 cold 2/2: the raised arm "grows out of the chest near the badge"): an arm raised
+                    # past 45 deg is pivoted at the torso's top corner (up 14, out 4, eased in from 45 to 90 deg), so it
+                    # rises from behind his head's edge like a shoulder, not from under the chin by the badge.
+
+
+def arm_tapered(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
+    import math
+    import kit
+    from kit import cut, ellipse
+    d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+    side = 1 if sx > 0 else -1
+    up = max(0.0, min(1.0, (abs(a1) - 45) / 45.0)) if SHOULDER[0] else 0.0
+    if up > 0:
+        sx += side * 4 * up                                     # the pivot up and out to the torso's top corner (kit.person:
+        sy -= 14 * up                                           # body_top), behind his head's lower edge: a raised arm
+                                                                # rises from the shoulder beside the head, not the chest
+    d1, d2 = d(a1), d(a1 + a2)
+    ex, ey = sx + d1[0] * ln, sy + d1[1] * ln
+    hx, hy = ex + d2[0] * ln, ey + d2[1] * ln
+    hs, he, hw = (w + 3) / 2.0, (w + 1) / 2.0, (w - 4) / 2.0
+    n1, n2 = (-d1[1], d1[0]), (-d2[1], d2[0])
+    turn = d1[0] * d2[1] - d1[1] * d2[0]
+    sg = 1 if turn >= 0 else -1
+    inner, outer = [], []
+    if abs(a2) > 4:
+        mx, my = n1[0] + n2[0], n1[1] + n2[1]
+        m = math.hypot(mx, my) or 1.0
+        cosh = max(0.45, m / 2.0)
+        inner = [(ex + sg * mx / m * he / cosh, ey + sg * my / m * he / cosh)]
+        b1, b2 = math.atan2(-sg * n1[1], -sg * n1[0]), math.atan2(-sg * n2[1], -sg * n2[0])
+        dd = (b2 - b1 + math.pi) % (2 * math.pi) - math.pi
+        outer = [(ex + he * math.cos(b1 + dd * i / 4.0), ey + he * math.sin(b1 + dd * i / 4.0)) for i in range(5)]
+    else:
+        inner = [(ex + sg * n1[0] * he, ey + sg * n1[1] * he)]
+        outer = [(ex - sg * n1[0] * he, ey - sg * n1[1] * he)]
+    b0 = math.atan2(sg * n1[1], sg * n1[0])
+    back = math.atan2(-d1[1], -d1[0])
+    dd = (back - b0 + math.pi) % (2 * math.pi) - math.pi
+    cap = [(sx + hs * math.cos(b0 + 2 * dd * i / 4.0), sy + hs * math.sin(b0 + 2 * dd * i / 4.0)) for i in range(4, -1, -1)]
+    pts = cap + inner + [(hx + sg * n2[0] * hw, hy + sg * n2[1] * hw), (hx - sg * n2[0] * hw, hy - sg * n2[1] * hw)] + outer[::-1]
+    cut(k, pts, col, shadow=False, lw=2)
+    if kit.ARM_RIM[0] and sum(col) < 0.6:
+        c = k.c
+        c.new_path(); c.move_to(*pts[0])
+        for q in pts[1:]:
+            c.line_to(*q)
+        c.close_path(); c.set_source_rgb(*kit.ARM_RIM[0]); c.set_line_width(2.2); c.stroke()
+    if kit.HAND[0]:
+        kit.HAND[0](k, hx, hy, w * 1.15, skin, seed, d2, 1 if a2 >= 0 else -1)
+    else:
+        ellipse(k, hx, hy, w * 0.6, w * 0.6, skin, seed, shadow=False, lw=2)
+    return hx, hy

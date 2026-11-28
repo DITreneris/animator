@@ -777,15 +777,17 @@ def s34():
             dial(k, "3.4")
         drawn(panel)
         c = k.c
-        dx, dy = 38.4, -200.1                                    # the point hand's place on the rig (pose below), measured
+        dx, dy = (96.4, -136.9) if POINT_T[0] else (38.4, -200.1)   # the fingertip's place on the rig (pose below), measured
         x, f = bx - dx, by - dy + 4
         c.save(); c.rectangle(x - 400, f - 2000, 800, 2000 - (f - MB) + 10); c.clip()   # behind the counter's top: his
-        o = dp.don(k, x, f, SC["don"], (-8, 0, 150, 30), "grin", (-1, -0.2), hands=("relax", "point"))  # eyes open (v3b)
+        o = dp.don(k, x, f, SC["don"], (-8, 0, 70, 20) if POINT_T[0] else (-8, 0, 150, 30), "grin", (-1, -0.2),
+                   hands=("relax", "point"))                                                # eyes open (v3b)
         c.restore()
         return {"don": head(o, "don")}
     g = [(MX, MB - 80, 50, 40, bp.NIGHT_MONITOR, 0.4)]
     POSE["3.4"] = "v3: leaning over the counter, the fingertip on the button, his face to Father"
-    return dict(cam=(MX - 50, MB - 70, 3.0), draw=draw, glows=g, lights=[(MX, MB - 80, 160, 1.0)])
+    return dict(cam=(MX - 66, MB - 60, 2.45) if POINT_T[0] else (MX - 50, MB - 70, 3.0), draw=draw, glows=g,
+                lights=[(MX, MB - 80, 160, 1.0)])
 
 
 def s35():
@@ -1080,7 +1082,8 @@ def s42():
         h["client"] = client_flat(k, 900, F + 80, mug_hand=True)
         nc._shadow(k, 650, F + 30, 34)
         def fa():
-            o_ = rh.father(k, 650, F + 28, SC["father"], hands=("quiet", "point"), pose=(-8, 0, 50, 30), look=(1, 1.0))
+            o_ = rh.father(k, 650, F + 28, SC["father"], hands=("quiet", "point_t" if POINT_T[0] else "point"),
+                           pose=(-8, 0, 50, 30), look=(1, 1.0))
             father_smile(k, o_, SC["father"])
             return o_
         o = L.tilted(k, 650, F + 28, 0.24, fa)
@@ -1375,6 +1378,16 @@ def robot_in_throne(k, kind, look=(1, 0)):
     return head(r, "robot", "screen")
 
 
+RAISED = (-8, 0, 130, 24)   # 28 Nov, Tomas "rankos vis dar nesilaiko kanono": the canon's new row, "Fingertip, raised to a
+                            # thing above the head": the arm straight up at the screen's middle (silhouette test 2/2)
+HIPS2 = (-62, 105, 62, -105)  # 28 Nov: the fists ON his hips, knuckles in (the gate's GESTURE HIPS: HIPS hung them beside
+                              # the hips, 1.47 of the half width, "little flippers" in M4's cold test)
+POINT_T = [True]              # 28 Nov, the gate's GESTURE on the board: 4.2's finger down at the mug on the canon's row
+                              # "Fingertip, down" (`point_t`, no thumb); 3.4's press was a finger straight UP at the
+                              # panel's corner beside his face (no row; "raises a hand / waves" 2/2 twice): now a level
+                              # `point` (the row "Fingertip, level") on the button, Don beside the machine. False: board v2
+CANON_6 = [True]              # 6.5-6.7 on the rows above; False: the board v2 drawings (RAISED 118/20 and HIPS)
+DX_6 = 10                     # with them, Don 10 nearer the throne: the tip short of the screen's edge by about a finger
 HIPS = (-62, 80, 62, -80)   # fists on the hips, elbows out (rules: no crossed forearms; don_ps "vest" read as
                             # "crossed arms / hugging himself", cold 6.7 v1; three trials on a sheet, this one at the waist)
 
@@ -1422,13 +1435,13 @@ def s63():
     return dict(cam=(500, F - 110, 1.15), draw=draw, glows=g, lights=li)
 
 
-def don_close(arm=None, hands=("relax", "relax"), look=(1, -0.2), face="neutral", size=2.6, dy=0):
+def don_close(arm=None, hands=("relax", "relax"), look=(1, -0.2), face="neutral", size=2.6, dy=0, dx=0):
     def draw(k):
         nc._room(k, pam_behind=False)
         drawn(lambda: pss.throne(k))
         h = {"robot": robot_in_throne(k, "APPROVER: CEO")}
-        nc._shadow(k, TX - 100, F + 70, 34)
-        o = dp.don(k, TX - 100, F + 68, SC["don"], arm or "stand", face, look=look, hands=hands)
+        nc._shadow(k, TX - 100 + dx, F + 70, 34)
+        o = dp.don(k, TX - 100 + dx, F + 68, SC["don"], arm or "stand", face, look=look, hands=hands)
         h["don"] = head(o, "don")
         return h
     g, li = glows_room(robot_screen=(TX, SEAT_Y - 55))
@@ -1446,19 +1459,21 @@ def s64():
 def s65():
     """6.5 S4 MC: his fingertip rises toward the screen, the same gesture as 3.4, and hovers."""
     POSE["6.5"] = "the point toward the screen, clearly apart (rules: no finger at a sign)"
-    return don_close(arm=(-8, 0, 118, 20), hands=("relax", "point"), look=(1, -0.5), face="neutral")
+    return don_close(arm=RAISED if CANON_6[0] else (-8, 0, 118, 20), hands=("relax", "point"), look=(1, -0.5),
+                     face="neutral", dx=DX_6 if CANON_6[0] else 0)
 
 
 def s66():
     """6.6 S4 MC: his eyes go to the robot in his throne (v2: up to the crown: HIS chair). The hand freezes."""
     POSE["6.6"] = "v2: his eyes up to the crown, the finger frozen"
-    return don_close(arm=(-8, 0, 118, 20), hands=("relax", "point"), look=(0.6, -1.0), face="shock", dy=-40)
+    return don_close(arm=RAISED if CANON_6[0] else (-8, 0, 118, 20), hands=("relax", "point"), look=(0.6, -1.0),
+                     face="shock", dy=-40, dx=DX_6 if CANON_6[0] else 0)
 
 
 def s67():
     """6.7 S4 M: the hand pulls back. Fists on his hips. Two full seconds of silence."""
     POSE["6.7"] = "fists on hips (rules: standing, fists on the hips, elbows out)"
-    return don_close(arm=HIPS, hands=("fist", "fist"), look=(1, -0.2), face="neutral", size=2.0)
+    return don_close(arm=HIPS2 if CANON_6[0] else HIPS, hands=("fist", "fist"), look=(1, -0.2), face="neutral", size=2.0, dx=DX_6 if CANON_6[0] else 0)
 
 
 def s68():
@@ -1621,12 +1636,19 @@ def hand_pass(label, sid, cam, draw):
     try:
         import hands_lr
         with hands_lr.shot():
-            draw(k)
+            h = draw(k) or {}
+        bodies = {}                                             # GESTURE: the heads in device units, with each scale
+        for who, v in h.items():
+            if isinstance(v, tuple) and len(v) == 3 and who in SC:
+                bx, by = c.user_to_device(v[0], v[1])
+                bodies[who] = (bx, by, SC[who] * c.get_matrix()[0], v[2] * c.get_matrix()[0] if who == "robot" else 0.0)
     finally:
         nc.NO_THRONE_CONFETTI[0] = False
     c.restore()
     HAND_DRAWN[label] = rh.drawn()
-    HAND_FAULTS[label] = rh.check(getattr(sc, "HANDS", {}).get(label))
+    hips = dict(getattr(sc, "CHANGES", {}).get(label.rstrip("abcd"), {})).get("don_pose") == "fists on hips"
+    HAND_FAULTS[label] = rh.check(getattr(sc, "HANDS", {}).get(label)) + rh.gesture_faults(
+        {w: b_ for w, b_ in bodies.items() if w == "don"} if hips else bodies, hips, rh.RAISED_AT.get(label))
     return HAND_FAULTS[label]
 
 
