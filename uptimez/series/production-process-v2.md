@@ -103,6 +103,8 @@ New or changed against v1 in **bold**.
 | 11 | Master and cover | 1080 master, cover | G5 on the final file; ffprobe; PSNR against the 540; cover at 120 px | | **7** |
 | 12 | Close | film doc as built, lessons, README / INDEX / STORYLINE rows, **CANON.md rows for new props and sets**, a git tag | a pull request per episode when Tomas asks | | |
 
+**Order note (29 Nov, first use on Office Noir 5):** stage 3 splits. **3a, the sheets for new character looks, comes before the talking board** (lesson 86: a new look goes on a sheet before it goes into any film or animatic); 3b, sets and props, comes after it. The board uses real rigs; only its sets are sketch-level.
+
 Seven stops instead of five: the concept and the talking board are the two added. Both are cheap to change at; every stop after them costs a render.
 
 ## 4. What every stop sends

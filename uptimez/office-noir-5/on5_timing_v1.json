@@ -1,0 +1,429 @@
+{
+ "script": "office-noir-5-script-v4.md",
+ "narration": "A",
+ "narration_note": "af_bella, 2 semitones down, Noir 4's narrator chain",
+ "length": 79.03,
+ "planned": 76.9,
+ "lines": {
+  "n1": {
+   "key": "n1",
+   "shot": "1.3",
+   "who": "SOFIA_N",
+   "text": "One message.",
+   "len": 1.02,
+   "asr": [
+    "One message.",
+    "One message",
+    "one message"
+   ],
+   "ok": 3,
+   "lead": 0.3
+  },
+  "n2": {
+   "key": "n2",
+   "shot": "4.1",
+   "who": "SOFIA_N",
+   "text": "One boss.",
+   "len": 0.9,
+   "asr": [
+    "one boss",
+    "One boss",
+    "one boss"
+   ],
+   "ok": 3,
+   "lead": 0.5
+  },
+  "n3": {
+   "key": "n3",
+   "shot": "5.2",
+   "who": "SOFIA_N",
+   "text": "One glass.",
+   "len": 0.93,
+   "asr": [
+    "One glass",
+    "One glass",
+    "One glass."
+   ],
+   "ok": 3,
+   "lead": 1.9
+  },
+  "n4": {
+   "key": "n4",
+   "shot": "5.9",
+   "who": "SOFIA_N",
+   "text": "One key.",
+   "len": 0.95,
+   "asr": [
+    "one key",
+    "One key.",
+    "one key"
+   ],
+   "ok": 3,
+   "lead": 1.6
+  },
+  "n5": {
+   "key": "n5",
+   "shot": "6.4",
+   "who": "SOFIA_N",
+   "text": "One office.",
+   "len": 0.98,
+   "asr": [
+    "one office",
+    "One office",
+    "one office"
+   ],
+   "ok": 3,
+   "lead": 1.6
+  },
+  "c1": {
+   "key": "c1",
+   "shot": "5.5",
+   "who": "CLIENT",
+   "text": "To the lady.",
+   "len": 0.94,
+   "asr": [
+    "to the lady.",
+    "to the lady.",
+    "to the lady."
+   ],
+   "ok": 3,
+   "lead": 0.5
+  },
+  "d1": {
+   "key": "d1",
+   "shot": "6.6",
+   "who": "DON",
+   "text": "Who authorized this?",
+   "len": 1.49,
+   "asr": [
+    "who authorized this.",
+    "who authorized this.",
+    "who authorized this."
+   ],
+   "ok": 3,
+   "lead": 0.8
+  },
+  "m1": {
+   "key": "m1",
+   "shot": "7.2",
+   "who": "MOM",
+   "text": "Who authorized this?",
+   "len": 1.83,
+   "asr": [
+    "Who authorised this?",
+    "Who authorised this?",
+    "Who Authorised This?"
+   ],
+   "ok": 3,
+   "lead": 0.5
+  },
+  "p1": {
+   "key": "p1",
+   "shot": "7.4",
+   "who": "PAM",
+   "text": "Some steal. Others knit.",
+   "len": 1.9,
+   "asr": [
+    "Some steal others knit.",
+    "Some steal others knit.",
+    "Some steal others knit."
+   ],
+   "ok": 3,
+   "lead": 0.3
+  }
+ },
+ "shots": [
+  {
+   "shot": "1.1",
+   "start": 0.0,
+   "planned": 1.0,
+   "what": "Frame 0, held 0.5 s",
+   "dur": 1.0
+  },
+  {
+   "shot": "1.2",
+   "start": 1.0,
+   "planned": 1.2,
+   "what": "The umbrella pops open; under it a bent granny, knitting, the red hat;",
+   "dur": 1.2
+  },
+  {
+   "shot": "1.3",
+   "start": 2.2,
+   "planned": 1.5,
+   "what": "A message from DON, his face beside it: ",
+   "line": "n1",
+   "who": "SOFIA_N",
+   "text": "One message.",
+   "line_start": 2.5,
+   "line_len": 1.02,
+   "asr_ok": 3,
+   "dur": 1.82
+  },
+  {
+   "shot": "1.4",
+   "start": 4.02,
+   "planned": 2.6,
+   "what": "She pockets the phone and hurries out",
+   "dur": 2.6
+  },
+  {
+   "shot": "2.1",
+   "start": 6.62,
+   "planned": 2.0,
+   "what": "A row of garage doors, graffiti",
+   "dur": 2.0
+  },
+  {
+   "shot": "2.3",
+   "start": 8.62,
+   "planned": 1.6,
+   "what": "An empty bench",
+   "dur": 1.6
+  },
+  {
+   "shot": "3.1",
+   "start": 10.22,
+   "planned": 1.8,
+   "what": "The zebra, headlights",
+   "dur": 1.8
+  },
+  {
+   "shot": "3.3",
+   "start": 12.02,
+   "planned": 1.6,
+   "what": "The granny in the middle of the crossing: the umbrella still open, one",
+   "dur": 1.6
+  },
+  {
+   "shot": "3.4",
+   "start": 13.62,
+   "planned": 0.8,
+   "what": "The car honks",
+   "dur": 0.8
+  },
+  {
+   "shot": "4.1",
+   "start": 14.42,
+   "planned": 1.6,
+   "what": "The square, the club's marquee across it",
+   "line": "n2",
+   "who": "SOFIA_N",
+   "text": "One boss.",
+   "line_start": 14.92,
+   "line_len": 0.9,
+   "asr_ok": 3,
+   "dur": 1.9
+  },
+  {
+   "shot": "4.2",
+   "start": 16.32,
+   "planned": 1.4,
+   "what": "She stops",
+   "dur": 1.4
+  },
+  {
+   "shot": "4.3",
+   "start": 17.72,
+   "planned": 1.6,
+   "what": "She drops one coin into the hat on the stones from shoulder height",
+   "dur": 1.6
+  },
+  {
+   "shot": "5.1",
+   "start": 19.32,
+   "planned": 3.0,
+   "what": "The hall",
+   "dur": 3.0
+  },
+  {
+   "shot": "5.2",
+   "start": 22.32,
+   "planned": 3.4,
+   "what": "A pill bottle in her hands; the cap will not turn",
+   "line": "n3",
+   "who": "SOFIA_N",
+   "text": "One glass.",
+   "line_start": 24.22,
+   "line_len": 0.93,
+   "asr_ok": 3,
+   "dur": 3.4
+  },
+  {
+   "shot": "5.3",
+   "start": 25.72,
+   "planned": 1.6,
+   "what": "Mid-pose, without looking, Pam-Cat catches the cap in one glove",
+   "dur": 1.6
+  },
+  {
+   "shot": "5.4",
+   "start": 27.32,
+   "planned": 3.0,
+   "what": "An umbrella opens in front of the table like a curtain, the knitting, ",
+   "dur": 3.0
+  },
+  {
+   "shot": "5.5",
+   "start": 30.32,
+   "planned": 3.2,
+   "what": "The Client lifts the glass to her and drinks it down",
+   "line": "c1",
+   "who": "CLIENT",
+   "text": "To the lady.",
+   "line_start": 30.82,
+   "line_len": 0.94,
+   "asr_ok": 3,
+   "dur": 3.2
+  },
+  {
+   "shot": "5.6",
+   "start": 33.52,
+   "planned": 2.4,
+   "what": "He nods off smiling and slides sideways onto her shoulder",
+   "dur": 2.4
+  },
+  {
+   "shot": "5.7",
+   "start": 35.92,
+   "planned": 3.0,
+   "what": "Behind the umbrella Mom leans to Father's ear",
+   "dur": 3.0
+  },
+  {
+   "shot": "5.8",
+   "start": 38.92,
+   "planned": 3.4,
+   "what": "His face to the stage",
+   "dur": 3.4
+  },
+  {
+   "shot": "5.9",
+   "start": 42.32,
+   "planned": 3.2,
+   "what": "Without looking down she catches the ring on the toe of her shoe, flip",
+   "line": "n4",
+   "who": "SOFIA_N",
+   "text": "One key.",
+   "line_start": 43.92,
+   "line_len": 0.95,
+   "asr_ok": 3,
+   "dur": 3.2
+  },
+  {
+   "shot": "5.10",
+   "start": 45.52,
+   "planned": 2.8,
+   "what": "Father's eyes leave Sof\u00eda and travel to the door: Santa Don, peering i",
+   "dur": 2.8
+  },
+  {
+   "shot": "6.1",
+   "start": 48.32,
+   "planned": 2.4,
+   "what": "Don the cop (Noir 4's cap and white gloves) steps out, the Santa beard",
+   "dur": 2.4
+  },
+  {
+   "shot": "6.2",
+   "start": 50.72,
+   "planned": 2.2,
+   "what": "He shakes the glove; the beard goes onto the torch",
+   "dur": 2.2
+  },
+  {
+   "shot": "6.3",
+   "start": 52.92,
+   "planned": 2.6,
+   "what": "She leans in at the beard on the torch, one eyebrow up",
+   "dur": 2.6
+  },
+  {
+   "shot": "6.4",
+   "start": 55.52,
+   "planned": 3.0,
+   "what": "He sits her on a chair, pulls the booth's lamp down over her, and walk",
+   "line": "n5",
+   "who": "SOFIA_N",
+   "text": "One office.",
+   "line_start": 57.12,
+   "line_len": 0.98,
+   "asr_ok": 3,
+   "dur": 3.08
+  },
+  {
+   "shot": "6.5",
+   "start": 58.6,
+   "planned": 3.0,
+   "what": "A second circle",
+   "dur": 3.0
+  },
+  {
+   "shot": "6.6",
+   "start": 61.6,
+   "planned": 3.4,
+   "what": "He holds the keys up between them",
+   "line": "d1",
+   "who": "DON",
+   "text": "Who authorized this?",
+   "line_start": 62.4,
+   "line_len": 1.49,
+   "asr_ok": 3,
+   "dur": 3.4
+  },
+  {
+   "shot": "6.7",
+   "start": 65.0,
+   "planned": 3.4,
+   "what": "She lifts one finger and points at him",
+   "dur": 3.4
+  },
+  {
+   "shot": "7.1",
+   "start": 68.4,
+   "planned": 2.1,
+   "what": "The office (the front desk set), a table",
+   "dur": 2.1
+  },
+  {
+   "shot": "7.2",
+   "start": 70.5,
+   "planned": 2.6,
+   "what": "Mom, knitting, does not look up",
+   "line": "m1",
+   "who": "MOM",
+   "text": "Who authorized this?",
+   "line_start": 71.0,
+   "line_len": 1.83,
+   "asr_ok": 3,
+   "dur": 2.83
+  },
+  {
+   "shot": "7.3",
+   "start": 73.33,
+   "planned": 2.0,
+   "what": "From her needles the red knitting runs along the table: a scarf, round",
+   "dur": 2.0
+  },
+  {
+   "shot": "7.4",
+   "start": 75.33,
+   "planned": 1.5,
+   "what": "Pam sets a coffee down by Mom's knitting",
+   "line": "p1",
+   "who": "PAM",
+   "text": "Some steal. Others knit.",
+   "line_start": 75.63,
+   "line_len": 1.9,
+   "asr_ok": 3,
+   "dur": 2.7
+  },
+  {
+   "shot": "7.5",
+   "start": 78.03,
+   "planned": 1.0,
+   "what": "Past Don to the window: rain on the glass, a street lamp",
+   "dur": 1.0
+  }
+ ]
+}

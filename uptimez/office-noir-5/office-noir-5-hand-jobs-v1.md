@@ -71,3 +71,12 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 1. Tomas's notes on this table.
 2. Silhouette tests for `knit`, `trumpet`, `hush`; a still for the hook in 2.1.
 3. The film's hand gate reads this table by shot; a hand not on its shot's list fails.
+
+## Added 29 Nov (the umbrella prop v2, `src/umbrella_on5.py`)
+
+| Shot | Who | Hand | Job | Row |
+|---|---|---|---|---|
+| 1.2, 5.4 | Mom | R | the thumb on the umbrella's press button | **pending: `press`** |
+| 5.4 (agent) | Mom | R | leaning on the umbrella as a cane, the palm over the duck's head | **pending: `cane`** |
+| 5.4 (closing) | Mom | L | doing up the strap | `pinch` |
+| every grip | Mom | R | the handle: back of the hand behind it, fingers in front, sleeve and wrist in | `handle_grip` (of_cast), glove 0.24 grey |
