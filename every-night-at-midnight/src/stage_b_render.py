@@ -86,6 +86,11 @@ import frame as frm
 def decor2():
     o=Image.fromarray(np.clip(frm.out,0,255).astype('uint8'))
     frm.title(o,'Cinzel.ttf',36,86,9,9,186,276)
+    # small credit line under the title: inside the platforms' safe zone, same font, dimmer gold
+    from PIL import ImageDraw, ImageFont
+    d=ImageDraw.Draw(o); f=ImageFont.truetype(frm.F+'Cinzel.ttf',28); t='PROMPTANATOMY.APP'; tr=7
+    ws=[d.textlength(c,font=f) for c in t]; x=540-(sum(ws)+tr*(len(t)-1))/2; asc=f.getbbox('M')[1]
+    for c,w in zip(t,ws): d.text((x,372-asc),c,font=f,fill=(168,128,76)); x+=w+tr
     a=np.asarray(o).astype(float); frm.age_gold(a,0,429); frm.age_gold(a,429+1062,1920)
     return Image.fromarray(a.astype('uint8'))
 D=decor2()
