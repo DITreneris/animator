@@ -68,6 +68,6 @@ The 88 source PNGs (~720 MB) stay local; `sources/` is git-ignored. Names expect
 
 ## Status
 
-v24 delivered 29 Nov: 7.5 s, picture and music on the same bars, seam step 6.4 against a median of 4.6, −14.2 LUFS, peak −1.1 dBFS. Known: three steps above 10 remain where a pose changes (the mouth opening at 2.5 s, her head going under the teeth at 3.1 s, the cloak dropping from her shoulders at 6.4 s); the flash at 4.5 s adds two more on purpose. She does not turn during the swallow itself, because those frames have her and the devil in one drawing. The waltz is original, in the manner of Saint-Saëns' *Danse macabre*.
+v25 delivered 29 Nov: 7.5 s, picture and music on the same bars, seam step 6.4 against a median of 4.6. Encoded for posting: H.264 High, BT.709 tagged (limited range), CRF 16 capped at 14 Mbit/s, light temporal grain; audio about −14.5 LUFS with the peak below −1 dBFS. The grin frames (0017–0019 and their in-betweens, from smaller sources) get an unsharp mask. Known: three steps above 10 remain where a pose changes (the mouth opening, her head going under the teeth, the cloak dropping from her shoulders); the flash at the bite adds two more on purpose. She does not turn during the swallow itself. Not yet shown to people with sound on. `NOM2=1` builds the variant without the dissolving-cloak bridge frame. The waltz is original, in the manner of Saint-Saëns' *Danse macabre*.
 
 Lessons: [`docs/lessons.md`](../docs/lessons.md) §252.

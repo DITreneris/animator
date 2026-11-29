@@ -57,7 +57,7 @@ for l in L:
     seq.append(l)
     if l=='T17': seq+=['T18','T19','T21','M1']
     if l=='0009': seq+=['0009a','0009b','0009c']
-    if l=='0033': seq+=['B1','M2']
+    if l=='0033': seq+=['B1']+([] if os.environ.get('NOM2') else ['M2'])
 def spread(n,total):
     base=[total//n]*n
     r=total-sum(base)
@@ -131,9 +131,12 @@ def light(img,c):
     return img
 shutil.rmtree('out',ignore_errors=True); os.makedirs('out'); c=0
 for l,tk in zip(seq,T):
-    im=D.copy(); im.paste(Image.fromarray(np.clip(W[l],0,255).astype('uint8')),(9,429))
+    w=W[l]
+    if l[:4] in ('0017','0018','0019'):   # the grin comes from smaller sources: unsharp mask to match the rest
+        w=w+0.9*(w-cv2.GaussianBlur(w,(0,0),1.6))
+    im=D.copy(); im.paste(Image.fromarray(np.clip(w,0,255).astype('uint8')),(9,429))
     base=grade(np.asarray(im).astype(np.float32))+paper
     for _ in range(tk):
         Image.fromarray(np.clip(light(base,c)+dust(c),0,255).astype('uint8')).save(f'out/f{c:03d}.png'); c+=1
-subprocess.run("ffmpeg -y -loglevel error -framerate 30 -i out/f%03d.png -i macabre_loop.wav -vf noise=alls=7:allf=t+u -c:v libx264 -pix_fmt yuv420p -crf 15 -preset slow -c:a aac -b:a 192k -shortest -movflags +faststart every_night_at_midnight_1080.mp4",shell=True,check=True)
-subprocess.run("ffmpeg -y -loglevel error -stream_loop 2 -framerate 30 -i out/f%03d.png -i macabre_loop_x3.wav -vf scale=540:960:flags=lanczos,noise=alls=5:allf=t+u -c:v libx264 -pix_fmt yuv420p -crf 16 -preset slow -c:a aac -b:a 192k -shortest -movflags +faststart every_night_at_midnight_540_x3.mp4",shell=True,check=True)
+subprocess.run("ffmpeg -y -loglevel error -framerate 30 -i out/f%03d.png -i macabre_loop.wav -vf noise=alls=4:allf=t+u,scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -pix_fmt yuv420p -crf 16 -maxrate 14M -bufsize 28M -preset slow -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 192k -shortest -movflags +faststart every_night_at_midnight_1080.mp4",shell=True,check=True)
+subprocess.run("ffmpeg -y -loglevel error -stream_loop 2 -framerate 30 -i out/f%03d.png -i macabre_loop_x3.wav -vf scale=540:960:flags=lanczos:out_color_matrix=bt709:out_range=tv,noise=alls=3:allf=t+u -c:v libx264 -pix_fmt yuv420p -crf 20 -maxrate 6M -bufsize 12M -preset slow -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 192k -shortest -movflags +faststart every_night_at_midnight_540_x3.mp4",shell=True,check=True)

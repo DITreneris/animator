@@ -1189,4 +1189,5 @@ A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 A
 - **Inpaint on the frame you are filling, not the one you match.** A, the devil forming, failed twice as a fresh generation (thin brown wisps, steps of 16–20). Asked for "the same solid dark red mass, a dome, no mouth yet" with a mask on 0004, it came back in our style on the first try.
 - **One layer, one look.** Two kinds of smoke (patchy, then solid) read as a jump even when the dancer didn't move. Cutting the dome out once and growing it behind every spin frame made one shape that darkens.
 - **Accents in light, not only in sound.** A swell on each downbeat and a 0.2 s red flash at the bite tie the picture to the bell and boom; build them on the frame clock (`c % 45`) so they loop with the picture.
+- **Audit the file, not only the picture.** v24 was 86 MB for 7.5 s (91 Mbit/s: heavy temporal noise at CRF 15), had no colour tags and an RGB→YUV conversion left at the BT.601 default, and peaked at −0.9 dBFS. None of it showed in a frame check. Run ffprobe and a loudness pass before calling a render final.
 

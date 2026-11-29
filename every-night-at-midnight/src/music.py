@@ -61,7 +61,7 @@ for cyc in range(3):
 ir_t=np.arange(int(1.4*SR))/SR; ir=rng.normal(0,1,len(ir_t))*np.exp(-ir_t/0.45); ir[0]=0; ir/=np.abs(ir).sum()/7
 n2=len(buf)+len(ir); wet=np.fft.irfft(np.fft.rfft(buf,n2)*np.fft.rfft(ir,n2))[:len(buf)]
 mix=(buf+0.45*wet)[L:2*L]
-dl=int(0.013*SR); st=np.stack([mix,np.roll(mix,dl)*0.9+mix*0.1],1); st/=np.abs(st).max()/0.89
+dl=int(0.013*SR); st=np.stack([mix,np.roll(mix,dl)*0.9+mix*0.1],1); st/=np.abs(st).max()/0.85
 pcm=(st*32767).astype(np.int16)
 for name,data in [('macabre_loop.wav',pcm),('macabre_loop_x3.wav',np.concatenate([pcm]*3))]:
     with wave.open(name,'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(data.tobytes())
