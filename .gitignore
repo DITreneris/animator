@@ -95,3 +95,6 @@ POST_PACK.md
 post_pack.json
 carousel_*.pdf
 comic_grid_*.png
+
+# Every Night at Midnight: source frames (AI-generated, ~700 MB) stay local
+every-night-at-midnight/sources/

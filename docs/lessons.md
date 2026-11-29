@@ -1169,3 +1169,19 @@ Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems
 - **The worktree was 15 commits behind** the episode it reuses (rough cut v1–v4). Fetch the branch, not only main, before an audit. The rebuild was md5-identical, so nothing shared had changed, but that had to be checked.
 - **A chosen position failed on the floor plan.** The ticket under the armrest (style B) kept the crown free for the REVIEW card, but Don's mark and the robot stood in front of it in 9 shots. G3 only knew the frame's edge. Rule COVER now fails a sign a person covers: the sign is drawn alone under its own matrix, then the finished frame is checked at its red letters. A planted 60 % cover must fail. On the crown (style A, as episode 15) the 270 px read names the price in 6 of 8 stills, and it is "large and clear" in 5.9.
 - **The canon had no props page.** It does now (CANON.md "Props"): each recurring prop, its function and flags, its latest frames, and what is retired. A gate (PROP) fails a retired function.
+
+## 252. *Every Night at Midnight*: a loop from generated frames (28–29 Nov)
+
+A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 AI-generated frames (`every-night-at-midnight/`). About a hundred frames were generated during the work; several rounds were spent on fixes that undid the point of the film.
+
+- **Know what the film is before fixing it.** The essence was "she spins in a spiral and the devil swallows her mid-spin". The v04 fix for a size drift replaced the return 0035–0051 with a new set that ended in profile, and the spin through the front was gone. Three versions later Tomas: "I had better three hours ago." Before replacing a stretch, list what it does for the story, not only what is wrong with it.
+- **Whole-frame difference hides what the eye follows.** A seam of 3.7 passed while the dancer grew and shrank. Measure the subject (height, tutu width, toe point) and look at her at the seam, as Tomas asked from the start.
+- **Normalise a drawn figure by two measures.** Height to the hands alone left the return frames bigger, because they are drawn with a wider tutu. The geometric mean of the height and tutu-width ratios, smoothed over neighbours and anchored at the pointe, held her size through the turn.
+- **Ramps hide a scale change, jumps show it.** The devil's cloak shrinks to the dancer's size over six frames, and the spin grows 11 % over 1.2 s to meet the swallow frames. Changed at a cut, the same amounts read as "she jumps".
+- **A hold is a pause.** Eight copies of the grin read as a freeze at 0:03. Hold with frames that move (the devil in-betweens shown slower), or don't hold.
+- **In-betweens between two identical poses add standing, not motion.** The 17 smoke in-betweens all had the same profile pose. Used as frames they stretched a 0.5 s stand to 2 s; used as a smoke layer behind a turning dancer they became the spiral.
+- **A full turn can be made from half of one.** Back → profile → front, mirrored and reversed, gives front → other profile → back in the same direction.
+- **Generate on the frame you want to match.** Asked to "match 0001", the generator redrew the stage and kept its own style when it started from its own frame. Edits on 0001 itself (inpaint, mask on one part) came back in our style. Say which image is the base, not only which is the reference.
+- **Optical-flow morphs work for the same pose, not for a move.** A morph between two drawings of the same pose in two styles was clean; across a leg move or a cloak drop it doubled the limbs. Reject a morph that shows two of anything.
+- **Check repo history before asking for frames.** The return already was a pirouette; a new one was generated before that was noticed.
+- **A loop's sound must loop too.** Render the music over three cycles and keep the middle one, so reverb tails cross the seam. Put the accents on the bars and move the picture to them.
