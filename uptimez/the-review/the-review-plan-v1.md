@@ -443,3 +443,63 @@ Every stop sends the file, one line on what changed, the gates passed with evide
 - **Gates now:** board 0 hand and 0 picture faults; M1, M2, M4 0.
 - **Process:** a still to Tomas before every new render (rules-hands 4; M4 v5-v7 broke it).
 - **Canon:** rule 5 points to `picture_pass` (`--hands` no longer exists); a rig's own hand hook is a second hand system; the arm patches (`TAPER`, `SHOULDER`, `ELBOW`). Branch `hands-picture-check`.
+
+#### M3 and M5 (29 Nov, Tomas "Proceed"; key poses approved before motion, rules-hands 4)
+- **M3, 5.2, intended:**
+  1. the robot spits out a long report;
+  2. it runs along the floor to Don's feet;
+  3. Don backs away;
+  4. the paper keeps coming after him;
+  5. he is flooded by the paperwork.
+- **M5, 6.9, intended:**
+  1. the robot sits still in the throne;
+  2. it rises stiffly;
+  3. it climbs down off the seat;
+  4. it moves aside, the throne left empty;
+  5. formally making way for Don.
+- Gate on every drawing: 0 faults (hand, gesture, picture). 6.9 and 6.10 moved to `HIPS2` (the hips gate now covers them: both had flipper fists).
+- **v1 cold (2 + 2 viewers):**
+  - **M3:** the report out and to his feet 2/2. But: he was "shocked before anything happens" and in "a frozen T-pose shrug" 2/2; he "tips like a plank and slides, no step" 2/2; the paper "stops before he moves" 2/2. 2/5.
+  - **M5:** still in the throne 2/2; out of it "a pop, a teleport" 2/2; the throne left empty 2/2. Its leaving read as "it chose Don, loyal" 2/2. About 2.5/5.
+- **v2:**
+  - **M3:** Don at rest until the paper reaches him, then the shock and palms up; a knee per step; the paper's tip laid at his new feet after each step.
+  - **M5:** three servo jerks up, to the cushion's edge, lowered over 0.6 s, a bow and an arm out to the empty throne ("after you"). The rig's `lean` is not degrees (-1.5 laid Don flat).
+- **v2 cold:**
+  - **M3, about 4/5:** the report 2/2, to his feet 2/2, "helpless, it never ends" 2/2, follows him 1.5/2, backs away 1/2. Faults:
+    - the knee lifted toward the paper reads "a kick / a stomp" 2/2;
+    - he jumps left with no step 2/2;
+    - the paper's rise from the robot is "a stiff board standing up" 2/2;
+    - the shrug is frozen 2/2.
+  - **M5, about 2/5:** off the seat is "a hop, it floats" 2/2; "it chose Don, loyalty" again 2/2 (second time); its arm out is "a pole / a stick" 2/2; Don doesn't react 2/2. COVER: the tag 41 % visible for one drawing (1.27).
+- **v3 is the last of each budget:** back to Tomas.
+- **v3** (Tomas /grill-me: Don steps BACK, not a knee forward; the robot goes to the side away from Don):
+  - **M3:** foot-fall bobs and a sway, no knee; the report from behind the robot at its gripper height, its tip laid at his feet.
+  - **M5:** three jerks up; down the seat's front; aside to the right between the throne and Father (his chair moved 70 right for this shot); a bow, its near arm bent out to the throne. Gate 0; key stills looked at before the render.
+- **v3 cold:**
+  - **M3, 5/5 and 3/5 (passes, about 4):** the report, to his feet, stunned 2/2; "backs away and the bill follows, chasing him" 1/2 ("barely moves" 1/2). Faults for the animation stage:
+    - no steps, "slides like on a dolly" 2/2: the rig has no stepping leg; a walk needs the pose sandbox;
+    - the paper's rise from the robot "a column / a leash" 2/2;
+    - its first curl "a speech bubble" 2/2;
+    - the arms pop up in one drawing.
+  - **M5, about 3/5:** in the throne, the slow rise, the throne left empty 2/2. But:
+    - off the seat "floats, levitates" 2/2. Third time (a teleport, a hop, a float): rule 7, change the gesture;
+    - the meaning "picks the old man's side" 1/2 and "the throne is yours now, standing with him" 1/2: standing beside Father reads as joining him;
+    - its arm out "a rod / holding the chair's lever" 2/2.
+- **Budgets spent:** back to Tomas.
+- **M5, new gesture (Tomas /grill-me: the throne sinks; rule 7 after three "float" reads).**
+  - `rv_motion.throne_sunk` draws it in two passes: the base below the column, the rest moved down `d` with the tag drawn once. The room's own throne is turned off, as in 1.1b.
+  - **v4g:** the robot telescopes its arm to the throne's lever, the seat sinks, it rolls off and out to the right.
+    - Cold: the sink "a gas-lift chair going down" 1/2 ("shakes, sinks" 1/2).
+    - The telescope reads "a pole, a cane" 2/2, and the lever's knob stays "a red dot on the floor" 2/2.
+    - It "hangs beside the chair" at the step off 2/2.
+    - It "jumps" on the way out 2/2.
+  - **v5g:** the pull short and before the sink; the step off without a tilt; a bow to Don; out over 1.0 s.
+    - Cold: the sink 1.5/2 ("the chair rises again" 1/2).
+    - Off the seat "floats" 1/2, "one-frame teleport" 1/2.
+    - The arm and the lever still "a rod / a cane, a red-tipped stick by Father" 2/2.
+    - Passing Father "in his lap / to his side" 1/2.
+    - Leaving reads "a snub to Don / the chair a pointless upsell" 2/2.
+    - G3: its face crosses the button rail on the way out (3.13).
+- **Not converging (two rounds on the new gesture):** stopped and reported.
+  - In five versions, no viewer has read "it makes way for Don" mute. What reads every time is the empty, priced throne.
+- **Tomas: M5 closed to the animatic with sound, on v3** (`rv_motion.M5_KEEP = "v3"`; the sinking throne stays as `m5_sink`). M3 accepted at v3. Motion tests M1-M5 are done. What is left for the animation stage is listed under each.

@@ -244,6 +244,189 @@ def path4(keys, t):
     return keys[-1][1]
 
 
+def m3(t):
+    """M3, 5.2 (S1 W): the robot spits out the report; it runs LEFT along the floor to Don's shoes; Don steps back, the
+    paper follows; another step, more paper.
+    v2 (cold v1: shocked too early, a frozen T-pose shrug, "a plank that slides", the paper stops first).
+    v3 (cold v2 2/2: the knee lifted toward the paper "a kick, a stomp"; "jumps left, no step"; the paper's rise "a
+    stiff board standing up"; the shrug frozen. Tomas /grill-me: a step BACK, not a knee forward): each step is two
+    little foot-falls, his body bobbing and swaying back as he goes, no knee; the strip comes out from behind the
+    robot's base (drawn first, so its drop is hidden: no standing board); his palms tremble.
+    0-0.55 the strip runs to his shoes; 0.45-0.65 he looks down; 0.65 the shock, palms up; 0.85-1.15 step 1;
+    1.15-1.40 the paper catches up; 1.45-1.75 step 2; 1.75-2.00 the paper again; held to 2.4."""
+    rx = L.LINE_X - 110
+    s1, s2 = seg(t, 0.85, 1.15), seg(t, 1.45, 1.75)
+    step = 45 * ease(s1) + 45 * ease(s2)
+    bob = 5 * (abs(math.sin(2 * math.pi * s1)) + abs(math.sin(2 * math.pi * s2)))   # two foot-falls a step
+    sway = -0.05 * (math.sin(math.pi * s1) + math.sin(math.pi * s2))                # leaning back as he goes
+    arms_up = ease(seg(t, 0.65, 0.80))
+    shake = 4 * math.sin(t * 55) if t >= 0.80 else 0.0
+    arm = tuple(a_ + (b_ - a_) * arms_up for a_, b_ in zip((-8, 0, 8, 0), (-20, -100, 20, 100)))
+    arm = (arm[0], arm[1] + shake, arm[2], arm[3] - shake)
+    dx0 = rx - 165
+    feet_at = [dx0, dx0 - 45, dx0 - 90]
+
+    def run_to(x_tip, gx):
+        need = (gx - x_tip) / 0.9 - 20
+        return need / 260.0 if need <= 260 else 1.0 + (need - 260) / 70.0
+
+    def draw(k):
+        c = k.c
+        nc._room(k)
+        L.drawn(lambda: pss.throne(k))
+        h = {"father": L.father_on_chair(k, look=(-1, 0.4))}
+        gx, gy = rx - 40, F - 48                            # from its gripper height, drawn BEHIND it: only a short
+                                                            # loop shows under its base (v2: "a stiff board")
+        u0 = run_to(feet_at[0] - 25, gx) * ease(seg(t, 0.0, 0.55))
+        u1, u2 = run_to(feet_at[1] - 25, gx), run_to(feet_at[2] - 25, gx)
+        unfurl = u0
+        if t >= 1.15:
+            unfurl = run_to(feet_at[0] - 25, gx) + (u1 - run_to(feet_at[0] - 25, gx)) * ease(seg(t, 1.15, 1.40))
+        if t >= 1.75:
+            unfurl = u1 + (u2 - u1) * ease(seg(t, 1.75, 2.00))
+
+        def strip():                                        # mirrored: the run goes to screen left; behind the robot
+            c.save(); c.translate(gx, gy); c.scale(-1, 1)
+            pr.report(k, 0, 0, 0.9, unfurl=max(0.02, unfurl))
+            c.restore()
+        L.drawn(strip)
+        with L.no_badge():
+            nc._shadow(k, rx, F + 30, 26)
+            o = L.rp.robot(k, rx, F + 28, SC["robot"], arms=((-8, 0), (8, 0)), look=(-1, 0.2))
+        h["robot"] = L.head(o, "robot", "screen")
+        dx = dx0 - step
+        nc._shadow(k, dx, F + 90, 34)
+        look = (0.3, 0.9) if t >= 0.45 else (1, 0.2)
+        face = "shock" if t >= 0.65 else "neutral"
+        hands = ("palm", "palm") if t >= 0.65 else ("quiet", "quiet")
+        h["don"] = L.head(L.L.tilted(k, dx, F + 88 - bob, sway, lambda: L.dp.don(k, dx, F + 88 - bob, SC["don"], arm, face,
+                                                                                look=look, hands=hands)), "don")
+        return h
+    g, li = L.glows_room(robot_screen=(rx, F - 40))
+    return dict(cam=(300, F - 70, 1.25), draw=draw, glows=g, lights=li, search=False)   # still; Father off right (his
+                                                                # face sat in the button rail: G3), one hand of his in
+
+
+def throne_sunk(k, d, cut=None):
+    """The throne with its gas lift let down by d (world units): the casters and the base stay; the seat, the back,
+    the crown and the tag drop by d over the column. Two passes of pss.throne: the base below the cut (its tag off:
+    the tag is redrawn late wherever it was drawn), then the whole throne set d lower (pss.THRONE), clipped above
+    the cut + d."""
+    c = k.c
+    cut = cut if cut is not None else L.SEAT_Y + 58
+    import dh_props as dhp
+    keep_tag, keep_th, keep_t2 = pss.price_tag, pss.THRONE, dhp.TAG[0]
+    try:
+        pss.price_tag = lambda *a, **kw: None
+        dhp.TAG[0] = False                                  # the swing ticket on the crown (drawn outside the clip)
+        c.save(); c.rectangle(-2000, cut, 6000, 4000); c.clip(); pss.throne(k); c.restore()
+    finally:
+        pss.price_tag = keep_tag
+        dhp.TAG[0] = keep_t2
+    try:
+        pss.THRONE = (keep_th[0], keep_th[1] + d, keep_th[2])
+        c.save(); c.rectangle(-2000, -4000, 6000, cut + d + 4000); c.clip(); pss.throne(k); c.restore()
+    finally:
+        pss.THRONE = keep_th
+
+def m5_sink(t):
+    """M5, 6.9 (S1 W): the robot leaves the throne, formal to the last, and the throne is left empty for Don.
+    v1-v3 (climbing off the seat read "a teleport", "a hop", "it floats" 2/2 each time; beside Father "it joins his
+    side"). v4, a new gesture (rule 7; Tomas /grill-me 29 Nov, "the throne sinks"): seated, the robot telescopes its
+    arm down to the throne's own lever (the red knob), the gas lift lets the seat down onto the casters with it on it,
+    it tips forward off the low seat (a 27-unit curb, its wheel always touching), and rolls out of the frame to the
+    right, past Father, without stopping. The empty, sunk throne is held; Don's eyes go to it.
+    v5g: 0-0.45 still; 0.45-0.95 the telescope to the lever, the pull, back; 0.95-1.55 the seat sinks; 1.65-2.05 off
+    the low seat; 2.15-2.55 a bow to Don; 2.65-3.65 out of the frame to the right; held to 4.2."""
+    # v5g (cold v4g 2/2: the telescope "a pole, a cane" held for 1.6 s; "it hangs beside the chair" at the step off;
+    # "it jumps" on the way out; Don "passed over"): the telescope out, a pull, back, BEFORE the sink (0.45-0.95); the
+    # step off without the tilt about its wheel; a stiff bow to Don on the floor; out of the frame over 1.0 s
+    tel = ease(seg(t, 0.45, 0.62)) * (1 - ease(seg(t, 0.80, 0.95)))
+    sink = 55 * ease(seg(t, 0.95, 1.55))
+    off = ease(seg(t, 1.65, 2.05))
+    bow = math.sin(math.pi * seg(t, 2.15, 2.55))
+    out = ease(seg(t, 2.65, 3.65))
+    sx, sy = L.TX, L.SEAT_Y + 4
+    x = sx - 40 * off + 440 * out
+    y = sy + sink + (F + 28 - sy - 55) * off
+    tilt = -0.20 * bow                                         # the bow, toward Don
+    knob = (524.8, 766.1)
+
+    def draw(k):
+        c = k.c
+        keep_t = pss.throne                                     # the room's own throne off: only the sunk one (1.1b's way)
+        pss.throne = lambda *a, **kw: None
+        try:
+            nc._room(k)
+        finally:
+            pss.throne = keep_t
+        h = {}
+        L.drawn(lambda: throne_sunk(k, sink))
+        h["father"] = L.father_on_chair(k, look=(-1, 0) if t < 2.65 else (-1, 0.2))
+        with L.no_badge():
+            if t >= 1.55:
+                nc._shadow(k, x, F + 30, 26)
+            o = L.rp.robot(k, x, y, SC["robot"], tilt=tilt, look=(0, 0), arms=((-8, 0), (30, 50)))
+            if tel > 0:                                     # its telescope from the gripper to the knob (the robot's
+                hx, hy = o["hands"][1]                      # own arm, robot_ps.telescope)
+                kx, ky = knob[0], knob[1] + 6 * math.sin(math.pi * seg(t, 0.62, 0.80))   # the pull
+                dist = math.hypot(kx - hx, ky - hy)
+                ang = math.atan2(kx - hx, -(ky - hy))
+                L.rp.telescope(k, hx, hy, SC["robot"], tel * dist / (230 * SC["robot"]), angle=ang)
+        h["robot"] = L.head(o, "robot", "screen")
+        nc._shadow(k, 290, F + 80, 34)
+        look = (1, -0.2) if t < 1.65 else (0.8, 0.6) if t < 3.0 else (1, 0.1)   # the robot, its bow, then the seat
+        h["don"] = L.head(L.dp.don(k, 290, F + 78, SC["don"], L.HIPS2, "neutral", look=look,
+                                   hands=("fist", "fist")), "don")
+        return h
+    g, li = L.glows_room(robot_screen=(x, y - 70))
+    return dict(cam=(420, F - 110, 1.32), draw=draw, glows=g, lights=li, search=False,
+                rim=lambda k_: throne_sunk(k_, sink))           # the warm rim on the sunk throne (one tag, not two)
+
+M5_KEEP = ["v3"]   # Tomas 29 Nov: M5 closed to the animatic with sound on v3; "sink": the throne-sinks gesture (v4g-v5g)
+
+
+def m5(t):
+    return m5_v3(t) if M5_KEEP[0] == "v3" else m5_sink(t)
+
+
+def m5_v3(t):
+    """M5 v3 (kept): three servo jerks up; to the cushion's edge, down the seat's front; aside to the right between
+    the throne and Father (his chair 70 right); a stiff bow, its near arm bent out to the empty throne. Cold v3:
+    the slow rise and the empty throne 2/2; off the seat "floats" 2/2; "joins the old man's side" 1/2. The meaning
+    (it makes way for Don) goes to the animatic with sound: the servo whine, the pause, 6.10."""
+    jerk = sum(0.33 * ease(seg(t, 0.45 + 0.17 * i, 0.55 + 0.17 * i)) for i in range(3))
+    edge = ease(seg(t, 0.95, 1.20))
+    d_ = seg(t, 1.20, 1.55)
+    down = d_ * d_
+    bounce = 5 * math.sin(math.pi * seg(t, 1.55, 1.65))
+    aside = ease(seg(t, 1.70, 2.15))
+    bow = ease(seg(t, 2.20, 2.45))
+    arm_out = ease(seg(t, 2.25, 2.55))
+    sx, sy = L.TX, L.SEAT_Y + 4
+    ex = sx - 34
+    x = sx + (ex - sx) * edge + 120 * aside
+    y = sy - 12 * jerk * (1 - edge) + (F + 28 - sy) * down - bounce
+    tilt = -0.18 * bow
+
+    def draw(k):
+        nc._room(k)
+        L.drawn(lambda: pss.throne(k))
+        h = {"father": L.father_on_chair(k, look=(-1, 0), dx=70)}
+        with L.no_badge():
+            nc._shadow(k, x, F + 30, 26 if t >= 1.2 else 0.1)
+            arms = ((-8 - 62 * arm_out, -40 * min(1.0, 4 * arm_out)), (8, 0))
+            o = L.rp.robot(k, x, y, SC["robot"], tilt=tilt, look=(0, 0), arms=arms)
+        h["robot"] = L.head(o, "robot", "screen")
+        nc._shadow(k, 290, F + 80, 34)
+        look = (1, -0.2) if t < 1.2 else (1, 0.2) if t < 2.5 else (1, -0.5)
+        h["don"] = L.head(L.dp.don(k, 290, F + 78, SC["don"], L.HIPS2, "neutral", look=look,
+                                   hands=("fist", "fist")), "don")
+        return h
+    g, li = L.glows_room(robot_screen=(x, y - 70))
+    return dict(cam=(440, F - 110, 1.25), draw=draw, glows=g, lights=li, search=False)
+
+
 OPEN_WAY = [False]   # M4 v7, Tomas 29 Nov: back to v6 (the fist on the way); True: v7's open hand
 
 
@@ -287,6 +470,8 @@ def m4(t):
 
 TESTS = {"M1": dict(fn=m1, sid="1.1", dur=1.6, v=4, label=lambda t: "1.1b"),
          "M2": dict(fn=m2, sid="3.7", dur=1.8, v=3, label=lambda t: "3.7ms" if t < 0.87 else "3.7ml"),
+         "M3": dict(fn=m3, sid="5.2", dur=2.4, v=3, label=lambda t: "5.2q" if t < 0.65 else "5.2m"),
+         "M5": dict(fn=m5, sid="6.9", dur=3.0, v=3, label=lambda t: "6.9m"),
          "M4": dict(fn=m4, sid="6.5", dur=3.05, v=6,
                    label=lambda t: "6.5r" if t < 0.33 else ("6.5o" if OPEN_WAY[0] else "6.5r") if t < 0.72 else "6.5" if t < 1.12
                    else "6.6" if t < 1.59 else ("6.7o" if OPEN_WAY[0] else "6.7r") if t < 1.99 else "6.7r" if t < 2.20

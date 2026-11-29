@@ -544,6 +544,9 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "6.7": "don: fist, fist",
     "6.5r": "don: quiet, quiet", "6.7r": "don: quiet, quiet",
     "6.5o": "don: quiet, palm", "6.7o": "don: quiet, palm",
+    "5.2m": "don: palm, palm; father: quiet",
+    "5.2q": "don: quiet, quiet; father: quiet",                          # M3 v2: at rest until the shock                                           # M3: both palms out toward the paper
+    "6.9m": "don: fist, fist; father: quiet, quiet",                     # M5: fists on the hips (HIPS2)
     "3.7ms": "client: quiet, quiet; pam: quiet, quiet; don: quiet",     # M2 (29 Nov): standing and the dive, Don's
     "3.7ml": "client: -, palm; pam: quiet, quiet; don: quiet",          # other hand out of frame; lying, the palm     # 29 Nov (M4 v6: a fist passing the robot's shoulder "grips
                                                                 # its arm" 2/2): the hand travels open (the row "Open hand")   # M4's in-betweens: the hand is quiet while the arm moves

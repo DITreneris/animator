@@ -520,8 +520,8 @@ def sofia_in_throne(k, face="smile", look=(0, -0.3)):
     return head(o, "sofia")
 
 
-def father_on_chair(k, look=(-1, 0)):
-    o = rpo.father_folding(k, LINE_X, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=look)
+def father_on_chair(k, look=(-1, 0), dx=0):
+    o = rpo.father_folding(k, LINE_X + dx, F + 30, SC["father"], "B", chair_s=CHAIR_S, look=look)
     return (o["head"][0], o["head"][1], R["father"] * SC["father"])
 
 
@@ -1387,6 +1387,7 @@ POINT_T = [True]              # 28 Nov, the gate's GESTURE on the board: 4.2's f
                               # "Fingertip, down" (`point_t`, no thumb); 3.4's press was a finger straight UP at the
                               # panel's corner beside his face (no row; "raises a hand / waves" 2/2 twice): now a level
                               # `point` (the row "Fingertip, level") on the button, Don beside the machine. False: board v2
+HIPS_LABELS = {"6.9", "6.10", "6.9m"}
 CANON_6 = [True]              # 6.5-6.7 on the rows above; False: the board v2 drawings (RAISED 118/20 and HIPS)
 DX_6 = 18                     # with them, Don 18 nearer the throne: the tip short of the screen's edge by about a finger
 ROBOT_ARMS_6 = ((30, 20), (40, -30))  # 29 Nov, Tomas /grill-me "both on the far armrest": the screen-left arm across its
@@ -1512,7 +1513,7 @@ def s69():
         h = {"robot": head(o, "robot", "screen")}
         h["father"] = father_on_chair(k, look=(-1, 0))
         nc._shadow(k, 330, F + 80, 34)
-        h["don"] = head(dp.don(k, 330, F + 78, SC["don"], HIPS, "neutral", look=(1, -0.2), hands=("fist", "fist")), "don")
+        h["don"] = head(dp.don(k, 330, F + 78, SC["don"], HIPS2 if CANON_6[0] else HIPS, "neutral", look=(1, -0.2), hands=("fist", "fist")), "don")
         return h
     g, li = glows_room(robot_screen=(TX - 80, F - 40))
     POSE["6.9"] = "beside the throne, stepped aside: key pose"
@@ -1532,7 +1533,7 @@ def s610():
                                                               "folded"), "the folded chair", 14, 130)
         h = {"father": head(o, "father")}
         nc._shadow(k, TX - 110, F + 80, 34)
-        h["don"] = head(dp.don(k, TX - 110, F + 78, SC["don"], HIPS, "neutral", look=(1, 0), hands=("fist", "fist")), "don")
+        h["don"] = head(dp.don(k, TX - 110, F + 78, SC["don"], HIPS2 if CANON_6[0] else HIPS, "neutral", look=(1, 0), hands=("fist", "fist")), "don")
         return h
     g, li = glows_room()
     POSE["6.10"] = "Father leaving, the folded chair in his clutch"
@@ -1650,7 +1651,8 @@ def hand_pass(label, sid, cam, draw):
         nc.NO_THRONE_CONFETTI[0] = False
     c.restore()
     HAND_DRAWN[label] = rh.drawn()
-    hips = dict(getattr(sc, "CHANGES", {}).get(label.rstrip("abcd"), {})).get("don_pose") == "fists on hips"
+    hips = dict(getattr(sc, "CHANGES", {}).get(label.rstrip("abcd"), {})).get("don_pose") == "fists on hips" \
+        or label in HIPS_LABELS                                 # shots whose Don stands fists on hips (6.9, 6.10, M5)
     HAND_FAULTS[label] = rh.check(getattr(sc, "HANDS", {}).get(label)) + rh.gesture_faults(
         {w: b_ for w, b_ in bodies.items() if w == "don"} if hips else bodies, hips, rh.RAISED_AT.get(label))
     return HAND_FAULTS[label]
