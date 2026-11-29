@@ -220,24 +220,35 @@ FILES = {"v9": ("da_s8_final_v9.png", "da_s8r_frame0_v4.png", "da_push91_strip_v
          "v11": ("da_s8_final_v11.png", "da_s8r_frame0_v5.png", "da_push91_strip_v4.png", "da_pull81_strip_v3.png"),
          "v12": ("da_s8_final_v12.png", "da_s8r_frame0_v5.png", "da_push91_strip_v5.png", "da_pull81_strip_v4.png"),
          "v13": ("da_s8_final_v13.png", "da_s8r_frame0_v5.png", "da_push91_strip_v6.png", "da_pull81_strip_v5.png"),
-         "v14": ("da_s8_final_v14.png", "da_s8r_frame0_v5.png", "da_push91_strip_v7.png", "da_pull81_strip_v6.png")}
+         "v14": ("da_s8_final_v14.png", "da_s8r_frame0_v5.png", "da_push91_strip_v7.png", "da_pull81_strip_v6.png"),
+         "v15": ("da_s8_final_v15.png", "da_s8r_frame0_v5.png", "da_push91_strip_v8.png", "da_pull81_strip_v7.png"),
+         "v16": ("da_s8_final_v16.png", "da_s8r_frame0_v5.png", "da_push91_strip_v9.png", "da_pull81_strip_v8.png"),
+         "v17": ("da_s8_final_v17.png", "da_s8r_frame0_v5.png", "da_push91_strip_v10.png", "da_pull81_strip_v9.png")}
 
 
 def setup(out_dir):
     import da_arms
     da_arms.setup()
     s8.V5[0] = s8.V6[0] = s8.V8[0] = s8.V9[0] = True; ds.MUG_V2[0] = True
-    if V[0] in ("v10", "v11", "v12", "v13", "v14"):
+    if V[0] in ("v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"):
         s8.CHAIR_VARIANT[0] = "L"; ds.NAME_BADGES[0] = False; s8.S8R_FILE[0] = FILES[V[0]][1]
-    if V[0] in ("v11", "v12", "v13", "v14"):
+    if V[0] in ("v11", "v12", "v13", "v14", "v15", "v16", "v17"):
         s8.GLASS_SOFT[0] = 0.62
-    if V[0] == "v14":                                          # v13 + Pam's hands on the canon (Tomas's deep audit)
+    if V[0] in ("v14", "v15", "v16", "v17"):                                 # v13 + Pam's hands on the canon (Tomas's deep audit)
         import da_cups as cu
         import hands_v4 as hv
         hv.enable()
         s8.S8_SOFIA_V5[0] = True; s8.PAM_V4[0] = True
         s8.MUG_FN[0] = lambda k, x, y, s_: cu.mug(k, x, y, s_, handle=-1, state="rest")
         s8.MUG_AT[0] = s8.V13_MUG; s8.MUG_STEAM[0] = True
+        s8.PAM_CORNERS[0] = V[0] in ("v15", "v16", "v17")        # v15: she holds the plan by its corners
+        if V[0] == "v17":                                      # v17: the big mug held up before her chest
+            import da_cups as cu_
+            cu_.install()
+            s8.MUG_FN[0] = lambda k, x, y, s: None; s8.MUG_STEAM[0] = False; s8.PAM_HOLD[0] = True
+            s8.PAM_RIGHT[0] = cu_.by_handle(s8.HOLD_AT, 1.0, out=1, name="big mug", got=s8.HOLD_GOT)
+        if V[0] == "v16":                                      # v16: the big mug at her side, her hand on it
+            s8.MUG_AT[0] = s8.V16_MUG; s8.PAM_RIGHT[0] = ((s8.V16_MUG[0] - 28, s8.V16_MUG[1] - 18), "CUP_GRIP")
     if V[0] == "v13":                                          # v12 + the big mug before Pam, steaming (story chain fix E)
         import da_cups as cu
         s8.S8_SOFIA_V5[0] = True

@@ -32,7 +32,7 @@ from da_layouts import F, MARKS, SC, dp, pm, ds, kit, rig_hands, shadow, tilted,
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 14
+VER = 16
 T0 = 43.44
 SHOTS = [("6.1", 1.4), ("6.2", 1.2), ("6.3", 1.0), ("6.4", 2.23), ("6.5", 1.0), ("6.6", 1.0), ("6.7", 1.1),
          ("6.8", 2.72), ("6.8b", 0.6)]
@@ -275,6 +275,11 @@ def page_holes(k, cx, cy, n=0, ang=0.0, s=PS):
     return pts
 
 
+NO_POKE_OK = [True]    # (Tomas 28 Nov, 56 s: the elbow over his shoulder came from the page changing hands at shoulder
+CHEST = [14, -96]      # height, not from the poke: under ELBOW_RULE the page changes hands lower and the poke needs no
+HAND_OVER = [60, -125]  # written exception; with the rule off, as before)
+
+
 def s68_cast(t):
     """v2 (Tomas 28 Nov: no gag built on sound; option 1): Don takes her page, pokes two eye holes through it with his
     finger and hands it back, a spy's mask; she holds it up to her face. The whisper is gone; "Keep infiltrating." may
@@ -298,7 +303,11 @@ def s68_cast(t):
             phx, phy, pr_ = _head(rig_hands(kk, lambda k2, a4: pam_held(k2, px, pf, SC["pam"], a4, "neutral", (-1, 0.1),
                                                                        mug=False), SC["pam"], {}, sex="f", skin=FEMALE), "pam")
         H = (x + 62, f - 150)                                          # where the page changes hands, between them
+        if L.ELBOW_RULE[0] and NO_POKE_OK[0]:
+            H = (x + HAND_OVER[0], f + HAND_OVER[1])
         chest = (x + 14, f - 96)                                       # the page's middle at his belly, under his face
+        if L.ELBOW_RULE[0] and NO_POKE_OK[0]:
+            chest = (x + CHEST[0], f + CHEST[1])
         face_c = (phx, phy - HOLE_DY + 1)                              # the page's middle with its holes on her eyes
         n = 0 if td < 0.8 else (1 if td < 1.07 else 2)
         his = 0.33 <= td < 1.6
@@ -322,7 +331,7 @@ def s68_cast(t):
         # Don
         shadow(k_, x, f + 2, 40)
         dj = {}
-        if 0.67 <= td < 1.13:                                          # (before any probe: the probes must solve as the drawing)
+        if 0.67 <= td < 1.13 and not (L.ELBOW_RULE[0] and NO_POKE_OK[0]):   # (before any probe: the probes must solve as the drawing)
             __import__("da_hand_gate").arms_ok("6.8: poking holes in the page he holds at his chest: the poking arm folds")
         if his:
             corner = (pc[0] + 40 * PS - 4, pc[1] - 60 * PS + 2)        # its top right corner, in his fingertips
@@ -345,6 +354,8 @@ def s68_cast(t):
         pj = {}
         if not his:
             hold = (pc[0] - 18, pc[1] + 28) if td >= 1.6 else (pc[0] + 40 * PS - 3, pc[1] - 60 * PS + 6)
+            if td >= 1.6 and L.ELBOW_RULE[0]:                          # (arm test v10: as 6.8b, the mask at her face)
+                g_.arms_ok("6.8: the mask at her own face: the hand by her shoulder, the elbow folded")
             pj[-1] = pinch_at(hold, lambda k2, a4: pam_held(k2, px, pf, SC["pam"], a4, "neutral", (-1, 0.1), mug=False),
                               SC["pam"], -1, -1, sex="f", skin=FEMALE)   # (her screen-left hand, on the page's near edge)
             pc = (pc[0] + pj[-1]["miss"][0], pc[1] + pj[-1]["miss"][1])
@@ -469,7 +480,9 @@ def s68b_cast(t):
         shadow(k_, px, pf + 2, 32)
         look = (-1, 0.0)
         hold = (pc[0] - 18, pc[1] + 28)                                # its lower near corner (the hold her arm reaches)
-        rigp = lambda kk2, a4: pam_held(kk2, px, pf, SC["pam"], a4, "neutral", look, mug=False)
+        if L.ELBOW_RULE[0]:                                            # (arm test v10: the corridor's floor pushed her hand
+            g_.arms_ok("6.8b: the mask at her own face: the hand by her shoulder, the elbow folded")   # out, the mask
+        rigp = lambda kk2, a4: pam_held(kk2, px, pf, SC["pam"], a4, "neutral", look, mug=False)       # beside her eyes)
         pj = pinch_at(hold, rigp, SC["pam"], -1, -1, sex="f", skin=FEMALE)
         pc = (pc[0] + pj["miss"][0], pc[1] + pj["miss"][1])
         o = rig_hands(k_, rigp, SC["pam"], {-1: pj}, sex="f", skin=FEMALE)

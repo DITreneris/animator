@@ -30,7 +30,7 @@ from da_layouts import F, MARKS, SC, dp, sd, ds, kit, rig_hands, shadow, tilted,
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 11
+VER = 16
 T0 = 55.39
 SHOTS = [("7.2", 2.8), ("7.3", 4.15), ("7.4", 3.0)]
 drawn = A.drawn
@@ -152,7 +152,71 @@ OUTS = {"stand": _out_don((-8, 0, 8, 0), "happy"), "up": _out_don((-10, 0, 168, 
         "out": _out_don((-8, 0, 130, 20), "happy")}
 
 
+PAM_TAKES = [False]          # opt-in (Tomas 28 Nov): Pam takes the big mug in 7.3; the build turns it on
+MUG_FROM, MUG_TO = (360, 662), (334, 662)
+
+
+FACE = [2.1, 2.5, ("probe_r", (0.9, 0.5)), 2.8, (44, 615)]   # her close: from, to, (face, look), zoom, centre
+INS_W = [30, 0]
+INS = (2.5, 3.25)            # (Tomas 29 Nov) the take, cut in close: cold test v13 saw the wide-shot take 0/3
+
+
+def s73_insert(u_t):
+    """7.3i, 0.75 s close on the desk: Pam's hand on the big mug's handle draws it away from Father's hand, to her."""
+    import hand_lib_v4 as hl
+    import da_cups as cu
+    import da_hand_gate as g
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, L.W, L.H)
+    c = cairo.Context(surf); k_ = kit.Ctx(c, 0)
+    c.set_source_rgb(0.66, 0.49, 0.32); c.paint()                     # the desk's top, close
+    c.set_source_rgb(0.58, 0.42, 0.27); c.set_line_width(3)
+    for y_ in (300, 470, 820):                                         # its grain
+        c.move_to(0, y_); c.curve_to(180, y_ - 14, 360, y_ + 12, 540, y_ - 6); c.stroke()
+    kit.cut(k_, [(-10, 760), (150, 700), (230, 980), (-10, 980)], (0.16, 0.42, 0.80), lw=3)   # the plan's corner
+    c.set_source_rgb(1, 1, 1); c.set_line_width(3)
+    for i_ in range(3):
+        c.move_to(20 + 40 * i_, 800 + 6 * i_); c.line_to(60 + 40 * i_, 788 + 6 * i_); c.stroke()
+    s_ = 3.2
+    u = ease(seg(u_t, 0.08, 0.62))
+    mx, my = 372 - 150 * u, 640
+    u = ease(seg(u_t, 0.16, 0.62)); mx = 372 - 440 * u                # (after his grip lets go: out of the frame to her side)
+    hold_ = seg(u_t, 0.0, 0.16) < 1                                   # (v14 re-test 0/3 "taking or serving?": his hand
+    fx = 452 - 70 * ease(seg(u_t, 0.1, 0.5))                           # holds the mug's body first; she pulls it out of
+    kit.cut(k_, [(560, 520), (fx, 560), (fx + 18, 650), (560, 630)], (0.47, 0.07, 0.12), lw=3)   # it; his hand follows
+    hl.LWS[0] = 2.6                                                    # a little and stays in the air, grabbing nothing)
+    if hold_:
+        hl.draw_lr(k_, "GRAB", fx, 606, (-1.0, 0.1), 66, L.MALE, 1)
+    else:                                                              # (the mug gone: his hand open, reaching after it)
+        hl.draw_lr(k_, "PALM", fx, 606, (-1.0, 0.1), 66, L.MALE, 1)
+    fj = ("father", "R", "grab", "GRAB: the mug's body") if hold_ else ("father", "R", "palm", "PALM: open after it")
+    if 372 - 440 * ease(seg(u_t, 0.16, 0.62)) > 120:                    # (her fist leaves the frame first, with the mug)
+        g.jobs(("pam", "R", "pinch_pinky", "CUP_GRIP: the big mug's handle"), fj)
+    else:
+        g.jobs(fj)
+    g.prop(k_, "big mug", mx - 40 * s_, my - 40 * s_, 80 * s_, 40 * s_)
+    cu.mug(k_, mx, my, s_, handle=-1, state="held" if mx > 120 else "rest", name="big mug")   # (her fist out of frame:
+                                                                       # it slides on the desk)
+    c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(5); c.set_line_cap(1)
+    for dx in (-24, 6, 32):                                            # hot
+        c.new_path(); c.move_to(mx + dx, my - 150)
+        c.curve_to(mx + dx - 14, my - 175, mx + dx + 14, my - 200, mx + dx, my - 228); c.stroke()
+    c.set_line_cap(0)
+    gx, gy = mx - cu.HC * s_, my - 15 * s_                             # the handle's grip
+    import hands_lr as lr
+    sd_ = lr.side(1, (1.0, 0.0))
+    cx_, cy_ = hl.contact("CUP_GRIP", "handle")
+    wx, wy = gx - 66 * cx_, gy - sd_ * 66 * cy_                        # the wrist that puts the fist's grip on the ring
+    kit.cut(k_, [(-40, wy - 40), (wx + 6, wy - 24), (wx + 8, wy + 22), (-40, wy + 40)], (0.40, 0.24, 0.50), lw=3)
+    hl.draw_lr(k_, "CUP_GRIP", wx, wy, (1.0, 0.0), 66, L.FEMALE, 1)    # her sleeve from her side, the fist on it
+    cu.thumb_on_handle(k_, mx, my, s_, -1, 66, L.FEMALE)
+    hl.LWS[0] = 1.0
+    return surf
+
+
 def s73_surface(t):
+    if PAM_TAKES[0] and INS[0] <= drawn(t) < INS[1]:
+        return s73_insert(drawn(t) - INS[0])
+
     import da_s8 as s8
     import dh_cast as dhc
     import da_hand_gate as g
@@ -166,6 +230,25 @@ def s73_surface(t):
     talk = talking("7.3b", t)
     nod = 5.0 * math.sin(math.pi * seg(td, 3.3, 3.7)) if 3.3 <= td < 3.7 else 0.0
     keep_plan, keep_floor, keep_father = s8.PLAN_AT, L.s8r_floor, dhc.father
+    mug_ = None
+    if PAM_TAKES[0]:                                                   # (Tomas 28 Nov /grill-me, "Pam chooses": she reaches
+        reach_ = ease(seg(td, 2.2, 2.45)); pull = ease(seg(td, 2.5, 3.25))  # for the big mug by Father and draws it to her;
+        lean = 16 * ease(seg(td, 1.85, 2.1)) * (1 - pull)                # she leans in, sits back with it; the pull is the insert)
+        mx_ = MUG_FROM[0] + (MUG_TO[0] - MUG_FROM[0]) * pull
+        mug_ = (mx_, MUG_TO[1])
+        grip = (mx_ - 28, MUG_TO[1] - 18)
+        px_, py_ = keep_plan[0], keep_plan[1]
+        corner = (px_ + 72, py_ - 30)
+        keep_pam = (s8.PAM_V4[0], s8.PAM_CORNERS[0], s8.PAM_RIGHT[0], s8.PAM_HOLD[0])
+        s8.PAM_V4[0] = True; s8.PAM_CORNERS[0] = True
+        keep_at = s8.PAM_AT; s8.PAM_AT = (keep_at[0] + lean, keep_at[1], keep_at[2])
+        if td >= 2.2:
+            s8.PAM_RIGHT[0] = ((corner[0] + (grip[0] - corner[0]) * reach_, corner[1] + (grip[1] - corner[1]) * reach_),
+                               "RELAXED" if reach_ < 1 else "CUP_GRIP")
+        if td >= INS[1]:                                               # (v14 re-test: after the insert she holds it up
+            import da_cups as cu_                                      # before her chest, as in 8.1 and the last image)
+            mug_ = None; s8.PAM_HOLD[0] = True
+            s8.PAM_RIGHT[0] = cu_.by_handle(s8.HOLD_AT, 1.0, out=1, name="big mug", got=s8.HOLD_GOT)
     s8.PLAN_AT = (keep_plan[0] - 96 * (1 - slide), keep_plan[1], keep_plan[2])
 
     def floor(cast):
@@ -189,7 +272,15 @@ def s73_surface(t):
     c.set_source_rgb(*kit.WALL); c.paint()
     try:
         def draw(k_):
-            hh = L.s8_compose(k_, pam_in=True, plan="open", client="over", outside=OUTS[wave])
+            if mug_:
+                keep_m = L.S8_MUG[0]
+                L.S8_MUG[0] = lambda kk, x_, y_, s__: cu.mug(kk, x_, y_, s__, handle=-1, state="rest")
+                try:
+                    hh = L.s8_compose(k_, pam_in=True, plan="open", client="over", outside=OUTS[wave], mug=True, mug_at=mug_)
+                finally:
+                    L.S8_MUG[0] = keep_m
+            else:
+                hh = L.s8_compose(k_, pam_in=True, plan="open", client="over", outside=OUTS[wave])
             if 0.1 < slide < 0.95:                                     # its slide marks
                 cc = k_.c; cc.set_source_rgb(*L.INK); cc.set_line_width(2.2); cc.set_line_cap(1)
                 for yy in (652, 668, 684):
@@ -197,9 +288,19 @@ def s73_surface(t):
                 cc.set_line_cap(0)
             return hh
         with g.paused():                                               # S8's layers: their own gate (as 3.5)
-            L.crop(k, 1.12, 262, 548, draw)                           # (wider than the layout's 1.35: the glass and Don in it)
+            if PAM_TAKES[0] and FACE[0] <= td < INS[0]:                # (Tomas 29 Nov: her face deciding, before the take:
+                s8.PAM_FACE[0] = FACE[2]                               # v15 re-test, "no viewer saw her face decide")
+                try:
+                    L.crop(k, FACE[3], s8.PAM_AT[0] + FACE[4][0], FACE[4][1], draw)
+                finally:
+                    s8.PAM_FACE[0] = None
+            else:
+                L.crop(k, 1.12, 262, 548, draw)                       # (wider than the layout's 1.35: the glass and Don in it)
     finally:
         s8.PLAN_AT, L.s8r_floor, dhc.father = keep_plan, keep_floor, keep_father
+        if PAM_TAKES[0]:
+            s8.PAM_V4[0], s8.PAM_CORNERS[0], s8.PAM_RIGHT[0], s8.PAM_HOLD[0] = keep_pam
+            s8.PAM_AT = keep_at
         dhc.FATHER_NOD[0] = 0.0
     g.nohands()
     _S73[n] = surf
@@ -363,6 +464,7 @@ def build():
     import da_arms
     da_arms.setup(); hv.enable(); g.install(); cu.install(); A._SETUP.append(1)
     g.ARM_RULES[0] = True; L.ELBOW_RULE[0] = True                     # (Tomas's deep audit 28 Nov: every arm, every drawing)
+    PAM_TAKES[0] = True                                               # (Tomas 28 Nov: Pam takes the big mug in 7.3)
     __import__("da_s8").PAM_V4[0] = True                              # Pam's office hands on the canon (7.3)
     for sid in ("7.2", "7.4"):
         CAMS[sid] = camera_of(sid)

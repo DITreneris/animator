@@ -441,7 +441,15 @@ def props(k):
     """L8 alone, at their places (the sheet; the frame calls the same)."""
     blueprint(k, *PLAN_AT)
     mx_, my_ = MUG_AT[0] or (378, 702)
-    prop_shadow(k, mx_ + 6, my_, 18); (MUG_FN[0] or ds.pam_mug)(k, mx_, my_, 1.15)
+    if not PAM_HOLD[0]:                                        # (v17: the mug is in her hand, no mug on the desk)
+        prop_shadow(k, mx_ + 6, my_, 18); (MUG_FN[0] or ds.pam_mug)(k, mx_, my_, 1.15)
+    if PAM_HOLD[0] and HOLD_GOT.get("base"):                   # (29 Nov) the mug she holds up before her, hot
+        bx_, by_ = HOLD_GOT["base"]
+        c = k.c; c.set_source_rgba(1, 1, 1, 0.6); c.set_line_width(1.8); c.set_line_cap(1)
+        for dx in (-6, 2, 9):                                  # (short: not across her glasses)
+            c.new_path(); c.move_to(bx_ + dx, by_ - 36)
+            c.curve_to(bx_ + dx - 3, by_ - 40, bx_ + dx + 3, by_ - 44, bx_ + dx, by_ - 48); c.stroke()
+        c.set_line_cap(0)
     if MUG_STEAM[0]:                                           # opt-in (v13): it is hers now, and hot
         c = k.c; c.set_source_rgba(1, 1, 1, 0.75); c.set_line_width(2.2); c.set_line_cap(1)
         for dx in (-7, 2, 10):
@@ -608,12 +616,25 @@ def _pam_lib(k, kw):
     jobs = {-1: dict(T=(px - 92, PLAN_AT[1] - 18), pose="PALM", out=-1, elbow="down", near=True),   # the plan's sides,
             1: dict(T=(px + 70, PLAN_AT[1] - 22), pose="PALM", out=1, elbow="down", near=True)}    # where the locked pose's
                                                                                                     # hands are (v13), with it
+    if PAM_CORNERS[0]:                                         # v15 (Tomas 28 Nov, after arm test v9: the left hand hung
+        (lx, ly), (rx, ry), pose_ = PAM_CORNERS[1:4]           # off the plan, by the Client's cuff): both hands hold the
+        jobs = {-1: dict(T=(px + lx, PLAN_AT[1] + ly), pose=pose_, out=-1, elbow="down", near=True),   # plan's top
+                1: dict(T=(px + rx, PLAN_AT[1] + ry), pose=pose_, out=1, elbow="down", near=True)}     # corners
+        if len(PAM_CORNERS) > 5:
+            jobs[-1]["elbow"] = PAM_CORNERS[5]                 # (the left elbow out to her side, above the plan's edge)
+    if PAM_RIGHT[0]:                                           # (Tomas 28 Nov, "Pam chooses": her right hand goes to the
+        if isinstance(PAM_RIGHT[0], dict):                     # big mug and draws it to her: the wrist and pose, per drawing;
+            jobs[1] = dict(dict(elbow="down"), **PAM_RIGHT[0], near=True)   # or a whole job: the mug in her hand, da_cups)
+        else:
+            T_, pose_r = PAM_RIGHT[0]
+            jobs[1] = dict(T=T_, pose=pose_r, out=1, elbow="down", near=True, reach=True)
 
     def draw(kk, a4):
         cur, orig = kit.HAND[0], hp_.hand
         hp_.hand = cur
         try:
-            return pm.pam(kk, x, feet, s, a4, "neutral", (0.1, 1.0), mug=False, **kw)
+            fc_, lk_ = PAM_FACE[0] or ("neutral", (0.1, 1.0))   # (opt-in: 7.3's close on her deciding)
+            return pm.pam(kk, x, feet, s, a4, fc_, lk_, mug=False, **kw)
         finally:
             hp_.hand = orig
     o = L_.rig_hands(k, draw, s, jobs, sex="f", skin=L_.FEMALE)
@@ -622,6 +643,13 @@ def _pam_lib(k, kw):
 
 
 PAM_LIB_HANDS = [None]
+V16_MUG = (334, 662)   # v16: the big mug at her side of the desk (7.3 ends with it there)
+HOLD_AT = (236, 630)   # v17: her right fist's grip, the mug held up before her chest
+HOLD_GOT = {}
+PAM_FACE = [None]   # opt-in (29 Nov): (face, look) for her in the PAM_V4 drawing
+PAM_HOLD = [False]   # opt-in (29 Nov): her right hand holds the big mug up before her (PAM_RIGHT a da_cups job)
+PAM_RIGHT = [None]   # opt-in: ((x, y) wrist, pose) for her right hand (the mug)
+PAM_CORNERS = [False, (-62, -24), (72, -30), "PINCH", (14, 2), "side"]   # v15: Tomas 28 Nov "laiko kampus"   # opt-in: the wrists (from the plan's middle), the pose
 
 
 def pam_hands_over(k):
@@ -635,12 +663,57 @@ def pam_hands_over(k):
     else:
         hands = pm.pam(_scratch(), x, feet, s, _pam_pose(), "neutral", (0.1, 1.0), mug=False)["hands"]
     c = k.c
+    if PAM_V4[0] and PAM_CORNERS[0]:                           # corners: each forearm lies on the plan to its corner,
+        _pam_forearms_over(k, hands)                           # drawn again along a strip (a box cut the sleeve square)
+        return
     c.save(); c.new_path()
     for hx, hy in hands:
-        if PAM_V4[0]:                                          # the library hand only (a strip from the desk's edge
+        if PAM_V4[0] and PAM_CORNERS[0]:                       # (corners: the sleeve over the title hid "MY")
+            c.rectangle(hx - PAM_CORNERS[4][0], hy - PAM_CORNERS[4][1], 2 * PAM_CORNERS[4][0], PAM_CORNERS[4][1] + 26)
+        elif PAM_V4[0]:                                        # the library hand only (a strip from the desk's edge
             c.rectangle(hx - 20, hy - 9, 40, 34)               # showed a piece of sleeve floating over the plan)
         else:
             c.rectangle(hx - 16, DESK_TOP_Y - 6, 32, hy - DESK_TOP_Y + 20)
+    c.clip()
+    pam_taking(k)
+    c.restore()
+
+
+def _pam_forearms_over(k, hands):
+    """PAM_CORNERS: her forearms (elbow to wrist, as kit.arm draws them) and hands, clipped to a strip along each forearm
+    plus a small round the hand, drawn again over the plan."""
+    import math as m_
+    import acts_ob as ac
+    segs = []
+    olds = (kit.arm, ac.arm)
+
+    def wrap(fn):
+        def arm(k_, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
+            M = k_.c.get_matrix()
+            e = (sx + ln * m_.sin(m_.radians(a1)), sy + ln * m_.cos(m_.radians(a1)))
+            wr = (e[0] + ln * m_.sin(m_.radians(a1 + a2)), e[1] + ln * m_.cos(m_.radians(a1 + a2)))
+            segs.append((M.transform_point(*e), M.transform_point(*wr), w * m_.hypot(M.xx, M.yx)))
+            return fn(k_, sx, sy, a1, a2, col, skin, seed, ln=ln, w=w)
+        return arm
+    kit.arm, ac.arm = wrap(kit.arm), wrap(ac.arm)
+    try:
+        _pam_lib(_scratch(), {})
+    finally:
+        kit.arm, ac.arm = olds
+    c = k.c
+    if PAM_HOLD[0]:                                            # the mug held up before her: her right arm and the mug
+        mid_ = PAM_AT[0]                                       # stay as drawn with her, above the plan (not redrawn)
+        hands = [h_ for h_ in hands if h_[0] < mid_]
+        segs = [sg for sg in segs if sg[1][0] < mid_]
+    c.save(); c.new_path()
+    for hx, hy in hands:
+        c.arc(hx, hy + 6, PAM_CORNERS[4][0], 0, 2 * m_.pi); c.close_path()
+    for (e, wr, w) in segs:                                     # (the scratch has no transform: k's user units)
+        dx, dy = wr[0] - e[0], wr[1] - e[1]; n = m_.hypot(dx, dy) or 1
+        hw = 0.62 * w; nx, ny = -dy / n * hw, dx / n * hw
+        e2 = (e[0] - dx * 0.08, e[1] - dy * 0.08)               # the whole forearm, from the elbow, over the plan
+        c.move_to(e2[0] + nx, e2[1] + ny); c.line_to(wr[0] + nx, wr[1] + ny); c.line_to(wr[0] - nx, wr[1] - ny)
+        c.line_to(e2[0] - nx, e2[1] - ny); c.close_path()
     c.clip()
     pam_taking(k)
     c.restore()
@@ -666,6 +739,8 @@ def frame(k):
     desk(k); props(k)
     pam_hands_over(k)
     heads.update(client_over_desk(k))
+    if PAM_CORNERS[0]:                                         # her left hand over the Client's arm (the corner is his side)
+        pam_hands_over(k)
     light(k)
     return heads
 
@@ -740,6 +815,44 @@ if __name__ == "__main__":
         MUG_AT[0] = V13_MUG; MUG_STEAM[0] = True; PAM_V4[0] = True
         with ds.no_badges():
             still(os.path.join(out, "da_s8_final_v14.png"))
+    elif sys.argv[1] == "frame17":
+        import da_arms
+        import da_cups as cu
+        import hands_v4 as hv
+        da_arms.setup(); hv.enable(); cu.install()             # v17 (Tomas 29 Nov /grill-me): v16, but she holds the big
+        V5[0] = True; V6[0] = True; V8[0] = True; V9[0] = True; ds.MUG_V2[0] = True   # mug up before her chest
+        CHAIR_VARIANT[0] = "L"; ds.NAME_BADGES[0] = False; GLASS_SOFT[0] = 0.62
+        S8R_FILE[0] = "da_s8r_frame0_v5.png"; S8_SOFIA_V5[0] = True
+        MUG_FN[0] = lambda k, x, y, s: None; MUG_STEAM[0] = False
+        PAM_V4[0] = True; PAM_CORNERS[0] = True; PAM_HOLD[0] = True
+        PAM_RIGHT[0] = cu.by_handle(HOLD_AT, 1.0, out=1, name="big mug", got=HOLD_GOT)
+        with ds.no_badges():
+            still(os.path.join(out, "da_s8_final_v17.png"))
+    elif sys.argv[1] == "frame16":
+        import da_arms
+        import da_cups as cu
+        import hands_v4 as hv
+        da_arms.setup(); hv.enable()                           # v16 (Tomas 28 Nov /grill-me, "Pam chooses"): v15 + the big
+        V5[0] = True; V6[0] = True; V8[0] = True; V9[0] = True; ds.MUG_V2[0] = True   # mug drawn to her side, her hand on it
+        CHAIR_VARIANT[0] = "L"; ds.NAME_BADGES[0] = False; GLASS_SOFT[0] = 0.62
+        S8R_FILE[0] = "da_s8r_frame0_v5.png"; S8_SOFIA_V5[0] = True
+        MUG_FN[0] = lambda k, x, y, s: cu.mug(k, x, y, s, handle=-1, state="rest")
+        MUG_AT[0] = V16_MUG; MUG_STEAM[0] = True; PAM_V4[0] = True; PAM_CORNERS[0] = True
+        PAM_RIGHT[0] = ((V16_MUG[0] - 28, V16_MUG[1] - 18), "CUP_GRIP")
+        with ds.no_badges():
+            still(os.path.join(out, "da_s8_final_v16.png"))
+    elif sys.argv[1] == "frame15":
+        import da_arms
+        import da_cups as cu
+        import hands_v4 as hv
+        da_arms.setup(); hv.enable()                           # v15 (Tomas 28 Nov, after arm test v9): v14 + Pam holds the
+        V5[0] = True; V6[0] = True; V8[0] = True; V9[0] = True; ds.MUG_V2[0] = True   # plan by its corners
+        CHAIR_VARIANT[0] = "L"; ds.NAME_BADGES[0] = False; GLASS_SOFT[0] = 0.62
+        S8R_FILE[0] = "da_s8r_frame0_v5.png"; S8_SOFIA_V5[0] = True
+        MUG_FN[0] = lambda k, x, y, s: cu.mug(k, x, y, s, handle=-1, state="rest")
+        MUG_AT[0] = V13_MUG; MUG_STEAM[0] = True; PAM_V4[0] = True; PAM_CORNERS[0] = True
+        with ds.no_badges():
+            still(os.path.join(out, "da_s8_final_v15.png"))
     elif sys.argv[1] == "frame13":
         import da_arms
         import da_cups as cu
