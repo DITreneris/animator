@@ -30,7 +30,7 @@ from da_layouts import F, MARKS, SC, dp, sd, ds, kit, rig_hands, shadow, tilted,
 from da_motion import ease, ease_out, seg, frame, camera_of, FPS, DRAW  # noqa: E402
 
 EP = os.path.join(HERE, "..", "the-double-agent")
-VER = 16
+VER = 20
 T0 = 55.39
 SHOTS = [("7.2", 2.8), ("7.3", 4.15), ("7.4", 3.0)]
 drawn = A.drawn
@@ -71,6 +71,10 @@ def s72_cast(t):
         ang = 0.40 * ease(seg(td, 0.13, 0.53))                         # the bow, at the waist
         roll = ease(seg(td, 0.2, 0.67))                                # his arms roll out toward the office
         t_stick = 0.5 + 2.2 * (60 / 190.0)                             # when she is beside his bowed head
+        if L.ELBOW_RULE[0]:                                            # (Tomas 29 Nov: he bows deeper for his crown, his
+            ang += DEEP[0] * ease(seg(td, t_stick - 0.5, t_stick - 0.15)) \
+                * (1 - ease(seg(td, t_stick + 0.47, t_stick + 0.8)))  # head down to her reach: her arm bent, the star
+                                                                       # in her hand all the way)
         carry = S6.ease(S6.seg(td, t_stick - 0.4, t_stick))             # she lifts it off her cardigan, in plain view
         HOLD = 0.4                                                     # (rough cut test 28 Nov, 3/3 "he took her star"): she
         stick = t_stick - 0.4 <= td < t_stick + HOLD + 0.07            # stops, her palm stays on his head 0.4 s, his eyes
@@ -83,15 +87,32 @@ def s72_cast(t):
         jobs = {1: dict(T=(x + (60 + 82 * roll) * s_, f - (150 + 34 * roll) * s_), pose="PALM", out=1, reach=True),   # (arm
                 -1: dict(T=(x + (20 + 74 * roll) * s_, f - (130 + 18 * roll) * s_), pose="PALM", out=-1, reach=True)}  # test 28 Nov:
                                                                        # at full stretch "long poles with no elbow" 2/2)
+        if L.ELBOW_RULE[0]:                                            # (cold test v13: still "stiff poles" 2/3: nearer,
+            jobs[1]["T"] = (x + (52 + 58 * roll) * s_, f - (146 + 22 * roll) * s_)   # elbows bent, a host's welcome)
+            jobs[-1]["T"] = (x + (22 + 50 * roll) * s_, f - (128 + 10 * roll) * s_)
         kit.MOUTH[0] = 0.8 if talking("7.2", t) else None
         draw = lambda: rig_hands(k_, don_rig(x, f, "grin" if seen else "happy", (0.2, -1.0) if seen else (1, 0.3)), s_, jobs)
         hy = f - 150 * s_
         try:
-            c.save(); c.rectangle(-5000, hy, 10000, 5000); c.clip()    # his legs, upright (L.bow, the gate paused for
+            c.save()                                                   # his legs, upright (L.bow, the gate paused for
+            if L.ELBOW_RULE[0]:                                        # (v18 check 2/2: his arms below the waist line
+                c.rectangle(x - 30 * s_, hy, 60 * s_, 5000)            # came from this unbowed pass: a straight stick, a
+            else:                                                      # cut sleeve: the legs only)
+                c.rectangle(-5000, hy, 10000, 5000)
+            c.clip()
             with g_.paused():                                          # this first pass)
                 draw()
             c.restore()
-            c.save(); c.rectangle(-5000, -5000, 10000, hy + 5000 + 2); c.clip()
+            c.save()
+            if L.ELBOW_RULE[0]:                                        # (the bowed pass above the waist, and round his two
+                c.rectangle(-5000, -5000, 10000, hy + 5000 + 2)        # hands below it: the arms whole, the legs upright)
+                for j_ in jobs.values():
+                    tx, ty = j_["T"][0] - x, j_["T"][1] - hy
+                    rx = x + tx * math.cos(ang) - ty * math.sin(ang); ry = hy + tx * math.sin(ang) + ty * math.cos(ang)
+                    c.new_sub_path(); c.arc(rx, ry, 46 * s_, 0, 2 * math.pi)
+                c.clip()
+            else:
+                c.rectangle(-5000, -5000, 10000, hy + 5000 + 2); c.clip()
             c.translate(x, hy); c.rotate(ang); c.translate(-x, -hy); o = draw(); c.restore()
         finally:
             kit.MOUTH[0] = None
@@ -115,11 +136,24 @@ def s72_cast(t):
         c.save(); c.translate(0, -3 * abs(step))
         dh = h["don"]
         top = (dh[0] + 6, dh[1] - dh[2] * 0.9)                         # the top of his bowed head
+        if L.ELBOW_RULE[0] and DEEP[0]:                                # (the deeper bow tips his head: its crown along
+            top = (dh[0] + dh[2] * 0.9 * math.sin(ang), dh[1] - dh[2] * 0.9 * math.cos(ang))   # his bowed axis)
         pjobs = {-1: pj}
+        drop = L.ELBOW_RULE[0] and t_stick + HOLD + 0.07 <= td < t_stick + HOLD + 0.4   # (her hand comes down in 3-4
+        if drop:                                                                      # drawings, not a cut)
+            u_ = ease(seg(td, t_stick + HOLD + 0.07, t_stick + HOLD + 0.4))
+            a0 = (top[0] + HAND_ON[0], top[1] + HAND_ON[1]); a1 = (px + 22, pf - 60)
+            pjobs[1] = dict(T=(a0[0] + (a1[0] - a0[0]) * u_, a0[1] + (a1[1] - a0[1]) * u_), pose="RELAXED", out=1,
+                            reach=True, elbow="out")
         if stick:
             a_ = (px + 34, pf - 96)
-            hT = (a_[0] + (top[0] + 14 - a_[0]) * carry, a_[1] + (top[1] + 10 - a_[1]) * carry)
+            if L.ELBOW_RULE[0]:                                        # (v19 check 2/2: her arm a pole, out then up: it
+                a_ = (px + 20, pf - 84)                                # starts at her chest, bent)
+            ox_, oy_ = (HAND_ON[0], HAND_ON[1]) if L.ELBOW_RULE[0] else (14, 10)   # (her palm on the star, not his face)
+            hT = (a_[0] + (top[0] + ox_ - a_[0]) * carry, a_[1] + (top[1] + oy_ - a_[1]) * carry)
             pjobs[1] = dict(T=hT, pose="PALM", out=1, reach=True)
+            if L.ELBOW_RULE[0]:
+                pjobs[1]["elbow"] = "out"                              # with the elbow out to her side, not a pole up)
         op = rig_hands(k_, rigp, SC["pam"], pjobs, sex="f", skin=FEMALE)
         if not stuck:
             if stick:
@@ -157,6 +191,8 @@ MUG_FROM, MUG_TO = (360, 662), (334, 662)
 
 
 FACE = [2.1, 2.5, ("probe_r", (0.9, 0.5)), 2.8, (44, 615)]   # her close: from, to, (face, look), zoom, centre
+HAND_ON = [14, 10]   # 7.2: her wrist from the crown point
+DEEP = [0.0]      # 7.2: the extra bow for the crown (radians)
 INS_W = [30, 0]
 INS = (2.5, 3.25)            # (Tomas 29 Nov) the take, cut in close: cold test v13 saw the wide-shot take 0/3
 
