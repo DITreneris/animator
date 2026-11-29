@@ -41,6 +41,10 @@ About 5 minutes. The rebuild from this folder was checked frame by frame against
 | 7 | `music.py` | `macabre_loop.wav` (+ `_x3`): 7.5 s waltz rendered over three cycles so reverb tails wrap the seam |
 | 8 | `stage_b_render.py` | `out/`: 225 frames timed to the bars; the devil silhouette growing behind the spin; two optical-flow bridges (horns growing, cloak dissolving); spotlight grade with a downbeat swell and the bite flash; paper grain; dust motes; the MP4s |
 
+| 9 | `social_cut.py` | `every_night_at_midnight_social_1080.mp4` (+ `_540_x3`): the posted cut, started one bar in (1.5 s); `every_night_at_midnight_cover.png` (3.0 s) |
+
+**The posted cut starts at 1.5 s.** Picture and music are rotated by the same bar, so the seam does not move and the music still starts on a downbeat. The first frame already has the devil's shadow behind her, the mouth opens at 1.0 s and the teeth close at 3.0 s: inside the first three seconds that the platforms measure. The cover is her reaching up into the open mouth.
+
 `scales.json` holds the per-frame scale and anchor for the turning frames (step 5 reads it). The other modules: `comp.py`/`comp2.py` (alpha from the difference to the plate), `meas.py` (dancer height, tutu width, toe point), `place2.py` (scale about the pointe), `spin.py` (smoke layer cut from the start in-betweens), `bridge.py` (step metric and the DIS-flow morph, used only between two drawings of the same pose), `segw.py` (window crop and dancer cut-out for generated frames), `frame.py`/`decor.py` (art-deco frame and Cinzel title).
 
 ## Sources (not in the repo)
