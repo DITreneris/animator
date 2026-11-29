@@ -40,7 +40,10 @@ BROLLY = (0.07, 0.07, 0.08)
 BROLLY_RIB = (0.36, 0.36, 0.40)
 NEEDLE = (0.78, 0.78, 0.82)
 ARM_RIM = (0.46, 0.46, 0.50)
-ACCENTS = [(RED, 1.0), (RED_DARK, 1.0)]                    # for engine_on.accent_pass: only the yarn keeps its colour
+GOLD = (0.88, 0.68, 0.22)                                  # the second accent (Tomas, 29 Nov): Sofia's hoops, Father's keys, the trumpet
+GOLD_DARK = (0.60, 0.44, 0.12)
+GOLD_HI = (1.0, 0.90, 0.58)
+ACCENTS = [(RED, 1.0), (RED_DARK, 1.0), (GOLD, 1.0), (GOLD_DARK, 1.0), (GOLD_HI, 1.0)]   # engine_on.accent_pass: the yarn's red, the gold
 YARN_END = (-30, HY - 70)                                  # the hat's loose end, in her units
 
 

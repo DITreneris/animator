@@ -80,3 +80,7 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 | 5.4 (agent) | Mom | R | leaning on the umbrella as a cane, the palm over the duck's head | **pending: `cane`** |
 | 5.4 (closing) | Mom | L | doing up the strap | `pinch` |
 | every grip | Mom | R | the handle: back of the hand behind it, fingers in front, sleeve and wrist in | `handle_grip` (of_cast), glove 0.24 grey |
+
+## Silhouette tests (29 Nov)
+
+- `trumpet`: tested (`tests/on5_silhouette_trumpet_v1.md`): pose 2, level, the mouthpiece at the mouth, one hand on the valves, the other under the bell; read as playing 2/2. Hands themselves not read (2/2): the Santa sleeves get fur cuffs in Don v2. Row: **trumpet (level)**, episode table only; the canon page is not changed.

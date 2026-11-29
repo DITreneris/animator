@@ -92,6 +92,7 @@ Don promises Sofía an office for Father's keys. She thinks she has been trusted
 ## Rules of staging
 
 - **Black and white with one red: Mom's yarn** (her hat, the thread, the knitting, the board's threads and pins, nothing else).
+- **Gold, the second accent (Tomas, 29 Nov):** Sofía's hoop earrings, Father's keys, Santa Don's trumpet. Nothing else is gold. The keys end gold on the red yarn: the two accents meet in one frame.
 - **Mom is the smartest person in every room** (Miss Marple × Kingsman × Sherlock): calm, never angry, never effortful; the face is `keen`, not `glare`. Colour comes back only in the meeting.
 - **The narration counts in ones; the picture shows more than one.** Two glasses, a whole ring of keys, two disguises on one boss. Narration cards at the top, typewriter, as in Noir 2–4 (`on3_animatic._card`). It stops for good at "One office."
 - **The knitting is longer in every place:** a few rows in the alley, a hand's length at the garages, a forearm at the crossing, an arm in the club, a scarf in the meeting.
@@ -130,7 +131,7 @@ Don promises Sofía an office for Father's keys. She thinks she has been trusted
 
 | Shot | Time | Size | What we see | Line | Action → reaction | Eyeline |
 |---|---|---|---|---|---|---|
-| 4.1 | 14.4 +1.6 | wide | The square, the club's marquee across it. Santa Don slumped on a crate, the beard askew, a trumpet, his hat on the stones with three coins. A sagging tune | N: "One boss." | | Sofía to him |
+| 4.1 | 14.4 +1.6 | wide | The square, the club's marquee across it. Santa Don slumped on a crate, the beard on his chin, a gold trumpet held level at his mouth, his hat on the stones with three coins. A sagging tune | N: "One boss." | | Sofía to him |
 | 4.2 | 16.0 +1.4 | two-shot | She stops. Under the Santa coat: his vest, the ketchup stain. He pulls the Santa hat down to his eyebrows and plays louder | | she knows him → he hides under the hat | she to the stain; he anywhere else |
 | 4.3 | 17.4 +1.6 | medium, low | She drops one coin into the hat on the stones from shoulder height. Clink; his note dives. He bows; the beard stretches down on its elastic and snaps back onto his chin. She is already walking to the club door | | the coin → the bow → the snap | Don to the coin |
 
