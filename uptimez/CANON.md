@@ -1,6 +1,6 @@
-# UptimeZ canon: scenes, characters, hands
+# UptimeZ canon: scenes, characters, hands, bubbles, legs
 
-Where the current scenes, character looks and hands are, for a person or an agent about to draw. This page only points. If it disagrees with a page it links, the linked page wins. The story's canon is [`STORYLINE.md`](STORYLINE.md) (premise, cast, canon locks).
+Where the current scenes, character looks, hands and speech bubbles are, for a person or an agent about to draw. This page only points. If it disagrees with a page it links, the linked page wins. The story's canon is [`STORYLINE.md`](STORYLINE.md) (premise, cast, canon locks).
 
 ## Scenes
 
@@ -38,3 +38,17 @@ On the sheet, `grab`, `pinch`, `fist` and `phone_grip` are drawn by the sheet sc
 4. Change that row's entry in `ACCEPTED` and run `python3 bp_hand_sheet_v4.py`. It refuses to write unless every other row matches its source sheet pixel for pixel, the earlier sheets are unchanged, the locked stills keep their checksums, and there is no nail red.
 
 The earlier sheets stay as history: `bp_hand_classes.png` (v1), `_v2.png`, and `_v3.png` (a regression: thin fingers on `grab`, small stubs on `pinch`; rolled back).
+
+## Bubbles
+
+- **Rules and the place table:** [`../docs/rules-bubbles.md`](../docs/rules-bubbles.md). Name the place (`side`, `reframe`, `overhead`, `above`, `card`) before drawing. A new place is a new row on that page. An episode does not get its own bubble file.
+- **The picture of the table:** [`the-blueprint/rough_work/canon/bp_canon_sheet_v1.png`](the-blueprint/rough_work/canon/bp_canon_sheet_v1.png). Side, overhead, the antenna, the card, reframe, and above. Open that sheet. The side tip is on cheek skin and the earring hangs below the tail. If the sheet disagrees with the rules page, the page wins.
+- **Where to check:** [`../docs/bubbles-where-to-check.md`](../docs/bubbles-where-to-check.md). A map of the drawer, the gate, and the 27 Nov outside sources. The rules page wins.
+- **The drawer for a new episode:** `src/speech.py` `speech.draw`. The check is `src/speech_gate.py`. Tail 10–20 user pixels, type Lilita One at size 26, widest row 220.
+- **Films already shipped** keep `bc_sb.bubble`, `kit.bubble`, `fs_animatic.speech`, or `xmas_bubbles`. Do not point them at `speech.draw`.
+
+## Legs
+
+- **Rules and the job table:** [`../docs/rules-legs.md`](../docs/rules-legs.md). Name the job (`stand`, `front`, `side`, `onto a mark`, `under`, `off the frame`) before drawing. A new job is a new row on that page. An episode does not get its own legs file.
+- **The picture of the cycle:** [`the-blueprint/rough_work/pic_legs/`](the-blueprint/rough_work/pic_legs/). Signed 28 Nov 2026. Don, the Client, Sofía, Pam, and Mom, one PNG per pose. Front is the office body, and the two hips stay under the clothes. The gap opens where the inner edges separate. Side is one hip. Both are `src/bp_leg_side.py`. Films still call the job-table functions, including `on4_scenes.stepped`.
+- **The pass** is the PNG, and the stance foot at 0 px of slide. `uz_check` limbs counts arms. On the Blueprint step back, `bp_picture.py walk` reads `bp_walk_back_pass.png`. A green walk is not a pass of `bp_walk_back_mid.png`. `walk --plant` exits 1.

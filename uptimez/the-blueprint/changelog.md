@@ -14,14 +14,111 @@ The picture is locked. The film is not. The set source of truth is [`set-16x9.md
 | Voices | `src/bp_voices/`: 37 shipped takes copied byte for byte, 6 new night takes (local only). Stop 2 package `voices/bp_stop2_voices.md` |
 | Layouts and motion | `layouts/` and `motion/*_v2.mp4` are on this room. The other `motion/` files are the old coordinates |
 | Night | Approved 25 Nov 2026. `stills/bp_still_night.png` `31e044d813fe94ead453458d7b71d5fe`. NIGHT (560, 360, 1.85) is in `set-16x9.md` |
-| Drawing audit | `/quality-assurance-agent`. Live `bp_draw_audit.py` exits 0. `--plant` exits 1 with the eight old fails. `--lines` exits 0 with shot 10's two off-screen speakers as OPEN; `--lines --picture` exits 0. `--hands` exits 0; `--hands --plant` exits 1. That hands check measures the boxes `bp_picture.py` just built. `--grips` exits 0 on the hand stills; `--grips --plant` exits 1. A named action is not a hand pass. The still is opened beside the previous picture |
+| Drawing audit | `/quality-assurance-agent`. Live `bp_draw_audit.py` exits 0. `--plant` exits 1 with the eight old fails. `--lines` exits 0 with shot 10's two off-screen speakers as OPEN; `--lines --picture` exits 0. `--hands` exits 0; `--hands --plant` exits 1. That hands check measures the boxes `bp_picture.py` just built. `--grips` exits 0 on the hand stills; `--grips --plant` exits 1. A named action is not a hand pass. `bp_picture.py walk` reads `bp_walk_back_pass.png`. A green walk is not a pass of `bp_walk_back_mid.png`. `walk --plant` exits 1. The still is opened beside the previous picture |
 | Series code | Merged `origin/main` `2205945` (The Offer, PR #141) at `2ce3e7e`. Branch point stays `d14139b`. Pinch flags and `PHONE_RIM` default off. `ik2` is unchanged. `bp_picture.py look` exits 0 after the merge. `bp_pic_v4.mp4` md5 `fd263e1eee822917db682d15fe5ac2a8` and the no-night `6bb05a079721c02bebe560afccdbe2a9` did not move. Locked stills `25111ff3`, `da34775d`, `0a25fcc6`, `31e044d8`. Tag `uptimez-blueprint-pic-v4` stays on `713601b`. The set hooks (`SHEET`, `MOM_ARMS`, `SKIP_PORTRAIT`, `HAND_JOB`) are on the branch tip after that tag, and a rebuild uses the tip |
-| Picture | `bp_pic_v5.mp4` (400 s) and `bp_pic_v5_nonight.mp4` (360 s), watched 27 Nov 2026. md5 `91889e7a1ed4d8a62e42239fc14cc19a` / no-night `3fcec6b6bda3f4526913424c40ca0daf`. Clutch on shred, card and tape. Sheet look stays on. Budget `bp_pic_v1` to `v5`, five spent. Tag `uptimez-blueprint-pic-v4` pins watched v4. Note `rough/bp_pic_v5_note.md` |
+| Picture | Watched cut `bp_pic_v7.mp4` (400 s) and `bp_pic_v7_nonight.mp4` (360 s), watched 29 Nov 2026: pass. md5 `05d77a3bf64b479a2a66f68730aa8cf7` / no-night `a59cd05162a8f47ff1fcf4e99819b02e`. Shot 04 frame 2449, swing sole y 861, stance sole y 907, gap 46, stance x 225. One boot is up. Note `rough/bp_pic_v7_note.md`. `bp_pic_v6` (md5 `60a2e935d7027eb329bae3b38fff9072`) stays the failed watch: both boots on the floor. Previous watched cut `bp_pic_v5` stays `91889e7a1ed4d8a62e42239fc14cc19a` / no-night `3fcec6b6bda3f4526913424c40ca0daf`. Budget five. Clutch and the sheet look stay on. Tag `uptimez-blueprint-pic-v4` pins watched v4. |
 | Hands | Four stills in `rough_work/pic_hands/`. v5 motion uses `clutch` on shred, card and tape. v4 motion stayed `point`. Pam's clutch is 0.70 of width 18. Don's clutch scale 0.72. The card in the air has no hand. The old phone drawing is `bp_hand_plant_phone.png` |
+| Legs | Signed 28 Nov 2026. Forty stills in `rough_work/pic_legs/`. The gap opens at the seam. Films still call `on4_scenes.stepped`. The step-back lift is `rough_work/pic_v6/bp_walk_back_pass.png`, gap 47. `bp_walk_back_mid.png` stays the old fail, gap 19, md5 `4f4dca3a`. `walk` exits 0 when the pass still matches the surface. `walk --plant` exits 1 |
 | Sheet look | Approved 26 Nov 2026. `rough_work/pic_use/`. Watched on v4 the same day as the safety lock. The four locked stills kept their md5 |
-| Next | Cold watch on `bp_sound_v4` if wanted. Sound budget one left (`bp_sound_v5`). SCREEN, BIN, VOID, and the new axes stay unasked. No public master until the Kokoro licence is decided |
+| Next | Stage 8 is closed. 6:40 stays. The v7 watch passed 29 Nov 2026. The watched cut is `bp_pic_v7`. Version 8 stays refused. Sound budget one left (`bp_sound_v5`), and it is not mixed on. The slide plant is still unbuilt and needs its own reason page. SCREEN, BIN, VOID, and the new axes stay unasked. Kokoro-82M v1.0 is Apache-2.0 (28 Nov 2026, `docs/licenses/kokoro.md`). A public master is still unmade |
 
 ## Log
+
+### 2026-11-29 — walk names the pass still
+
+`python bp_picture.py walk` reads the step-back lift from `bp_walk_back_pass.png`. The surface gap is 47 and the file gap is 47. `bp_walk_back_mid.png` stays the old fail, md5 `4f4dca3a`, gap 19. `walk --plant` exits 1 because 19 and 47 disagree. A bare `walk` exits 0. No picture. `bp_sound_v5` is not mixed on. Version 8 is refused. Lesson 250. The skill, the command, `CLAUDE.md` and the production process say the same thing.
+
+### 2026-11-29 — picture v7 watched, pass
+
+Shot 04 absolute frame 2449, taken again from `bp_pic_v7.mp4`, matched `bp_v7_shot04_f49.png` (`a7c0795d`). Swing sole y 861, stance sole y 907, gap 46, stance x 225. The pass still is the same lift: stance sole y 908, gap 47. One boot is up, over the mat. The stance boot is on the beige. The watched cut is `bp_pic_v7`. `bp_pic_v6` stayed `60a2e935`. `bp_pic_v5` stayed `91889e7a`. `bp_sound_v5` is not mixed on. Version 8 is refused. The slide plant is not built. Note `rough/bp_pic_v7_note.md`.
+
+### 2026-11-29 — the boot pair
+
+The check takes the flat sole that contains x 225 and the nearest other flat sole. On the v7 frame that pair is y 861 and y 907, gap 46. `back` keeps an existing `bp_walk_back_pass.png`. The strip requires frame 67, the next contact, to have both soles down. `walk` compares the frame it just drew with the v5 stand. No picture.
+
+### 2026-11-29 — picture v7
+
+The strip of shot 04's first step passed, then `bp_pic_v7.mp4` md5 `05d77a3bf64b479a2a66f68730aa8cf7` and the no-night `a59cd05162a8f47ff1fcf4e99819b02e`. Shot 04 local frame 49 is absolute frame 2449. The swing sole is y 861, the stance sole y 907, gap 46, x 225. The watched cut stays v5. `bp_pic_v6` stayed `60a2e935`. `bp_walk_back_mid.png` stayed `4f4dca3a`. The signed pass stayed `c9271f28`. `bp_sound_v5` is not mixed on. Version 8 is refused. Reason `rough/bp_pic_v7.md`. Note `rough/bp_pic_v7_note.md`.
+
+### 2026-11-29 — shot 04 pass still
+
+`rough_work/pic_v6/bp_walk_back_pass.png`, frame 49. The step-back pass adds 0.15 of the hip on top of the signed −0.10. The swing sole is raster y 861, the stance sole y 908, x 225. The swing boot is on the mat. Shot 01 was not redrawn. `bp_walk_back_mid.png` stayed `4f4dca3a`. The signed pass stayed `c9271f28`. The extra lift is 0 at the down edge, full by mid-pass, and eases off across the up pose. `walk` keeps an existing mid file. `back` exits 1 unless the swing sole is at least 30 px above the stance sole. No picture. `bp_sound_v5` is not mixed on. Note `rough/bp_pic_v6_note.md`.
+
+### 2026-11-28 — picture v6 watched, fail
+
+Shot 01 lifts one boot. Shot 04's pass, `bp_walk_back_mid.png`, leaves both boot soles on the beige floor, raster y 908. The signed pass lifts one foot. The stance numbers stay: arrive sole x 135 then 135, step-back 225 then 225. The watched cut stays `bp_pic_v5`. Nothing was rendered. `bp_sound_v5` is not mixed on. Note `rough/bp_pic_v6_note.md`.
+
+### 2026-11-28 — picture v6 re-rendered before the watch
+
+The body eases. The sole stays. `bp_pic_v6.mp4` md5 `60a2e935d7027eb329bae3b38fff9072`. The no-night md5 `9c3d1a99671bb3700bcd88f5f4574afa`. The watched cut stays `bp_pic_v5`. `bp_sound_v5` is not mixed on.
+
+### 2026-11-28 — picture v6, the Client's two walks
+
+`bp_pic_v6.mp4` is 400 s, md5 `4c7fdbc51c9fa070d200865f76c3b00c`. The no-night is 360 s, md5 `87270fb12bb04d0a2983d09fa2eaf0fa`. Shots 01 and 04 draw the signed front legs on the plant. The watched cut stays `bp_pic_v5` (`91889e7a…`). `bp_sound_v5` is not mixed on. Note `rough/bp_pic_v6_note.md`.
+
+### 2026-11-28 — one picture past the budget
+
+The reason is `rough/bp_one_picture.md`. Shots 01 and 04 walk the Client in the stand pose for the first 90 frames. The signed legs are `bp_leg_side`. The front row of `docs/rules-legs.md` still names `on4_scenes.stepped`. No version spent. `bp_pic_v5` stays `91889e7a…`. `bp_sound_v5` stays unspent.
+
+### 2026-11-28 — legs closed
+
+Tomas signed the pass frames. The forty stills in `rough_work/pic_legs/` are the locked leg picture. Films still call `on4_scenes.stepped`. No picture version spent. Locked stills unchanged.
+
+### 2026-11-28 — side tip above the earring
+
+The canon sheet was redrawn. Side "Oh..." aims at (608, 298). The tip pixel is skin, and the pendant gold is about (606, 332), so the earring hangs 34 px under the tail. Overhead is Don's "Approved." within 18 px of the crown. The antenna is "Zero results." at mono 24, the tip on the glow. The card stays (664, 24, 865, 102): wall only, clear of Sofía, Don, and the robot, including the hair above the disc. Reframe is the measured 98 px gap and no bubble. Above is still 53 px under the crown against a tail max of 20. `bp_canon_check.py` writes `rough_work/canon/bp_canon_sheet_v1.png` only when all six pass. A miss leaves the sheet and the pass frames, and a missing `*_fail.png` is not copied. The fail plants stay the pearl tip in the gold and the card on the Client's hair. `docs/rules-bubbles.md` says the earring hangs below the tail, and that this script refuses those three on the sheet. `speech.py` and `speech_gate.py` were not changed. Locked stills unchanged. No picture version spent.
+
+### 2026-11-28 — bubble sheet read
+
+The 27 Nov sheet was read against the place table. Side "Oh..." has a skin pixel at the tip and the tail still meets the earring hook. `bp_canon_check.py` exits 0 on that still: the gold test is a 14 px disk and the hook is ink. The same script reads `speech._metrics`, so a size squeezed inside `draw()` is still reported as 26, or 24 for the robot. The card check samples skin and gold and does not receive heads. The lines that said the script refuses those three were ahead of the code. `speech.py` and `speech_gate.py` were not changed. No picture version spent.
+
+### 2026-11-28 — leg stills redrawn after the walk review
+
+The five-person review failed the sole, the passing knee, and the front row. `rough_work/pic_legs/` was redrawn. Forty PNGs. Don, the Client, Sofía, Pam, and Mom. The sole is the contact and stays at x 0. The ankle sits inside the shoe. The passing knee is lower. Front is the office body with two hips, not a lifted trouser half. `on4_scenes.stepped` is unchanged and the films still call it. Pick a Side's gold heel stays the insert on `ps_sofia_v2.png`. No picture version spent. Locked stills unchanged.
+
+### 2026-11-28 — the pelvis shape came off the front stills
+
+The next look failed the join. A trapezoid was drawn on the hips, and a paper mask from the hip cut the jacket and a hand. The hips stay in the skeleton. On the front stills they sit under the clothes, and no pelvis shape is drawn. The old legs are covered only below the hem. Thighs start under that hem. Contact knees are straight. `on4_scenes.stepped` is still the film function. Side stills stay hip-down. No picture version spent. Locked stills unchanged.
+
+### 2026-11-28 — front shoes
+
+The front foot was one wedge. Each person now has a toe line and a heel on the sole. Don's two shoes sit apart. The Client's old trouser edge is covered below the jacket. Sofia's coat is the same length. `on4_scenes.stepped` is unchanged. No picture version spent. Locked stills unchanged.
+
+### 2026-11-28 — front feet redrawn
+
+The wedge still read as a block, and the shoe stretched up to the toe-up ankle. The front pant now tapers into a closed shoe of fixed height. Don, the Client, Sofía, Pam, and Mom each have their own foot. The heel sits on the sole. Sofia's coat is the same length. `on4_scenes.stepped` is unchanged. No picture version spent. Locked stills unchanged.
+
+### 2026-11-28 — old shoes covered
+
+The office shoes were still painted below the floor. The front still clips that column from the hem to the bottom of the page, and it also stops the office body at the floor line, because a sliver of the old shoe sat just outside the column. The new sole stops on the floor. `on4_scenes.stepped` is unchanged. Locked stills unchanged. No picture version spent.
+
+### 2026-11-28 — one pant top
+
+The front thighs were two polygons with paper between them; one leg-coloured fill now closes that gap from the hem, only the Client's thigh is wider, `on4_scenes.stepped` is unchanged, and no picture version is spent.
+
+### 2026-11-28 — thigh gap to the knee
+
+The thigh fill stopped while the legs were still apart; it now runs to just above the higher knee, or the higher shoe opening, and the render exits 1 if paper remains in that band. No picture version spent.
+
+### 2026-11-28 — the gap opens at the seam
+
+That fill closed on a horizontal bar; the gap now starts where the inner edges separate, Mom's and Sofía's old shoes sit inside the erase column, and a leg-coloured chord or a shoe outside the new footprints exits 1. No picture version spent.
+
+### 2026-11-27 — bubble canon sheet
+
+The place table has a picture: `rough_work/canon/bp_canon_sheet_v1.png`. Side is "Oh..." on Sofía's cheek, overhead is Don's "Approved.", the antenna is "Zero results.", the card is Mom in empty wall, reframe is the 91 px gap with no bubble, and above is the 53-against-20 measurement. The earlier side and card stay as `*_fail.png`. `speech.py` and `speech_gate.py` were not changed. Locked stills unchanged. No picture version spent.
+
+### 2026-11-27 — bubble check rows
+
+Tomas said to update the check. `docs/rules-bubbles.md` now says `above` is unavailable when the mouth is more than 20 px under the hair crown, the tip is on skin, a named card sits in empty wall, and a painted size under 26 is a reframe. The quality-assurance skill, its command, `CLAUDE.md` and the production process say the same. `speech.py` and `speech_gate.py` were not changed. No plant yet for the earring, the card on hair, or the small type. The PNG is the check. No picture.
+
+### 2026-11-27 — no bubble canon
+
+Tomas did not choose a speech-bubble canon, and one was not made. `docs/rules-bubbles.md` and the stills in `rough_work/canon/` were a check, not a decision. The V3 skin was not picked. `speech.py` was not changed. No picture. No `bp_sound_v5`.
+
+### 2026-11-27 — stage 8 closed on the watches already filed
+
+The five reads are in `rough/bp_sound_v4_note.md`. The Client lost the garages blueprint. Don shreds it. The search stays at 0. The woman at the desk finds it. The robot stamps CUSTOMER SUCCESS. The cut stays 400 s. `bp_sound_v5` is unspent. No render.
 
 ### 2026-11-27 — set hooks on the branch tip
 
@@ -148,7 +245,7 @@ The note is `rough/bp_sound_v1_note.md`.
 
 ### 2026-11-26 — decisions before the picture pass
 
-- The six night takes stay in the local rough. The Kokoro licence is still open, so they are not a public master.
+- The six night takes were held in the local rough while the Kokoro licence was open. Decided 28 Nov 2026: Kokoro-82M v1.0 is Apache-2.0 (`docs/licenses/kokoro.md`), so these takes may ship in a public master. The master is still unmade.
 - "Paid $999" stays. It is the shipped One Star take, heard 3 of 3 in the mix. "A thousand dollars" and "1K" were asked and not used.
 - Shot 10's two off-screen voices are accepted on `bp_sound_v1` only. The picture pass puts shot 10 on PUSH. `SHOTS` is not changed, so a rebuild of rough v5 is still COUNTER.
 - The long silent tails after the last line are not filled by stretching the dialogue.
@@ -310,4 +407,4 @@ Audits, in order, stills only:
 - Colour. Blinds quieter, four floor seams, thicker top, three greens on the ficus, CEO wood lighter. Audit 8.3. Stop adding decoration.
 - Logo. `UPTIMEZ INC.` lockup at (330, 18), between the screen and the portrait. Wide only.
 
-`bp_rough_v1` was not re-rendered on any of these passes. Kokoro's commercial licence is still unconfirmed, so there is no public master.
+`bp_rough_v1` was not re-rendered on any of these passes. No public master was cut here. Kokoro-82M v1.0 was confirmed Apache-2.0 on 28 Nov 2026 (`docs/licenses/kokoro.md`).

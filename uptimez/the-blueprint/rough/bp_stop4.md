@@ -4,7 +4,7 @@ Tomas's stop for the rough with sound, on the picture that passed.
 
 - File: `bp_sound_v2.mp4` (400 s, 12000 frames). No-night: `bp_sound_v2_nonight.mp4` (360 s, 10800 frames).
 - Picture: `bp_pic_v2.mp4`. Notes `rough/bp_pic_v1_note.md` and `rough/bp_pic_v2_note.md`.
-- Local only. The six night lines are Kokoro, and that licence is still open.
+- The six night lines are Kokoro. On 26 Nov they stayed local because the licence was open. Decided 28 Nov 2026: Kokoro-82M v1.0 is Apache-2.0 (`docs/licenses/kokoro.md`). A public master is still unmade.
 
 What changed: the same dry takes now sit on a picture with a bubble on the speaker, a dull zero until shot 07's Approved, Don's hand putting the page in the shredder after the promise, and Pam's hand on the card after "Check your pocket." Shot 10 is on PUSH. `bp_sound_v1` stays the v5 picture.
 

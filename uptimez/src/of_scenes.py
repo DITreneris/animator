@@ -1521,11 +1521,17 @@ def ease_(u):
 
 
 def ik2(hand, shoulder, l1, l2, side):
-    """the elbow of a two-bone arm with FIXED lengths (shoulder->elbow l1, elbow->hand l2); side picks the bend."""
+    """the elbow of a two-bone arm with FIXED lengths (shoulder->elbow l1, elbow->hand l2); side picks the bend.
+    A hand on the shoulder has no direction: the bend goes down the page, and the reach stays inside the bones."""
     dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
-    d = max(1e-6, min(math.hypot(dx, dy), l1 + l2 - 0.5))
+    reach = math.hypot(dx, dy)
+    if reach > 0.0:
+        d = max(1e-6, min(reach, l1 + l2 - 0.5))
+        ux, uy = dx / reach, dy / reach
+    else:
+        d = min(max(abs(l1 - l2) + 0.5, 1e-6), l1 + l2 - 0.5)
+        ux, uy = 0.0, 1.0
     a = (l1 * l1 - l2 * l2 + d * d) / (2 * d); h = math.sqrt(max(0.0, l1 * l1 - a * a))
-    ux, uy = dx / math.hypot(dx, dy), dy / math.hypot(dx, dy)
     return (shoulder[0] + ux * a - uy * h * side, shoulder[1] + uy * a + ux * h * side)
 
 

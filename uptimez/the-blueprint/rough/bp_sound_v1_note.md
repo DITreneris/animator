@@ -55,5 +55,5 @@ None of these is a sound fault that a second mix of this picture could fix: they
 
 - **Shot 10, on this file.** "Paid $999…" (the Client) and "Reply drafted…" (the robot) are spoken from outside COUNTER (world x 426 to 1034). Listed by name as OPEN in `bp_draw_audit.py`, because that check reads `SHOTS`. Stop 2 accepted them here. `bp_pic_v2` puts the shot on PUSH.
 - **Shot 03 and shot 11, on this file, play their beat before the talk.** The v5 picture lays every insert at the start of its shot, so the shred lands before "Here, you will never lose anything again", and the pocket flies before "Is this a joke?" and "Check your pocket." `bp_pic_v2` moves both inserts to after the lines that name them.
-- **The night lines are local only** (the Kokoro licence). Two of them are given to Kokoro differently from how they are written; see the ledger.
+- **The night lines may ship** (Kokoro-82M v1.0, Apache-2.0, decided 28 Nov 2026, `docs/licenses/kokoro.md`). On this rough they were held local. Two of them are given to Kokoro differently from how they are written; see the ledger.
 - The slate band still prints one line per shot. It is the rough's slate, not a caption.

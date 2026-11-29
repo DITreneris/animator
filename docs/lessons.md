@@ -1152,3 +1152,13 @@ The drawing was wrong and every check that was asked said it was fine. Three dif
 - **The cold watch asks the plot.** Viewers on the Blueprint picture were asked what Don does with the page. Both said he shreds it. The sheet moved, and a hand-shaped mark sat on it. They were not asked whether the mark was his hand. A story pass is not a hand pass. The hand passes when the still shows the job's shape, from `docs/rules-hands-and-phones.md`, on the hand the pose returns.
 
 The page's section 0 already said a check that measures its own boxes does not count. The audit skill's limb row was still "more than two arms", so an agent following the skill could mark the hand ok. The skill, the command, and this lesson now say the same thing.
+
+## 250. A green walk passed the wrong still (29 Nov)
+
+`bp_picture.py walk` drew the lifted sole and measured that surface. `_keep_png` then left `rough_work/pic_v6/bp_walk_back_mid.png` on disk. That file is the v6 fail, md5 `4f4dca3a`: both boots on the beige, detector gap 19. The surface and `bp_walk_back_pass.png` are gap 47. A green walk was the file nobody had opened.
+
+- **The lift is the pass still.** `walk` exits 1 when `bp_walk_back_pass.png` does not match the surface it just drew. The mid file stays the old fail.
+- **The plant is the old gap.** `walk --plant` exits 1 because 19 and 47 disagree. A check that exits 0 on the mid file has missed.
+- **A green walk does not pass the mid file.** The pass is the PNG against `docs/rules-legs.md`, and the stance foot at 0 px of slide.
+
+The skill, the command, `uptimez/CLAUDE.md` and the production process say the same thing.

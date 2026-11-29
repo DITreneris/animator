@@ -23,6 +23,13 @@ rectangle phone stays on v3. Shred, the card and the tape stay point. write_timi
 v5: the same times as v4. Sheet look stays on. Shred, the card and the tape use clutch (Holding an edge).
 v1–v4 keep the point path. write_timing() is not called.
 
+v6: the one picture past the budget. The same times as v5. The Client's arrival and step back use the
+signed front legs. v1–v5 keep stand. write_timing() is not called. bp_sound_v5 is not mixed on.
+Watched, and shot 04's pass failed. The file stays.
+
+v7: the picture bp_pic_v7.md names. The same times as v6. The step back adds the extra rise from the
+strip. v6 is not rewritten. Version 8 is refused. write_timing() is not called. bp_sound_v5 is not mixed on.
+
   python3 bp_picture.py plant     -> the bubble, the gap and the zero, each on a known wrong frame; exit 1 unless all three fail
   python3 bp_picture.py bubbles   -> speech_gate on one frame of every line; exit 1 on a fault
   python3 bp_picture.py beats     -> the fall, the firing and the matching; exit 1 on a fault
@@ -32,7 +39,12 @@ v1–v4 keep the point path. write_timing() is not called.
   python3 bp_picture.py handstills -> the four stills only, full size and 270 px
   python3 bp_picture.py use       -> the sheet look and phone v4b, new files only; exit 1 if a lock moves
   python3 bp_picture.py look      -> the v4 checks; exit 1 on a fault. Does not render.
+  python3 bp_picture.py walk      -> the stance sole does not slide. The step-back lift is bp_walk_back_pass.png. The mid file stays. Exit 1 if that still's gap disagrees
+  python3 bp_picture.py walk --plant -> the old mid still disagrees with the lift; exit 1 when that miss is caught
+  python3 bp_picture.py back      -> shot 04 pass only, bp_walk_back_pass.png; does not render
+  python3 bp_picture.py strip     -> shot 04's first step, five new files; frame 49 is measured, not rewritten
   python3 bp_picture.py render 1  -> bp_pic_v1.mp4 and bp_pic_v1_nonight.mp4
+  python3 bp_picture.py render 6  -> bp_pic_v6.mp4 and bp_pic_v6_nonight.mp4
 """
 import hashlib
 import json
@@ -48,6 +60,9 @@ import bp_frame as fr
 import bp_scenes as bs
 
 PIC_BUDGET = 5
+# The one file the current reason names. Not a new budget. 6 is the failed film and stays.
+# 8 is still refused.
+PAST = 7
 FPS = bs.FPS
 # Shot 10 only. PUSH holds the Client (132), the robot (248) and Don (476). COUNTER does not.
 PUSH_SHOTS = {"10": "PUSH"}
@@ -75,7 +90,7 @@ def _refuse(path, allow_create=False):
 
 
 def out_path(version, cut):
-    if not 1 <= version <= PIC_BUDGET:
+    if version != PAST and not 1 <= version <= PIC_BUDGET:
         raise SystemExit("the picture pass has a budget of %d versions; refused %d" % (PIC_BUDGET, version))
     path = os.path.join(bs.EP, "bp_pic_v%d%s.mp4" % (version, "_nonight" if cut == "nonight" else ""))
     _refuse(path)
@@ -442,6 +457,32 @@ def write_v5_timing():
     return _write_timing_once(path, data)
 
 
+def write_v6_timing():
+    """The v5 times, under the v6 name. Earlier timing files are only read. write_timing() is not called."""
+    path = timing_path(6)
+    if os.path.isfile(path):
+        return path
+    src_path = timing_path(5)
+    if not os.path.isfile(src_path):
+        raise SystemExit("no timing %s" % os.path.basename(src_path))
+    data = json.load(open(src_path, encoding="utf-8"))
+    data["picture"] = "bp_pic_v6"
+    return _write_timing_once(path, data)
+
+
+def write_v7_timing():
+    """The v6 times, under the v7 name. Earlier timing files are only read. write_timing() is not called."""
+    path = timing_path(7)
+    if os.path.isfile(path):
+        return path
+    src_path = timing_path(6)
+    if not os.path.isfile(src_path):
+        raise SystemExit("no timing %s" % os.path.basename(src_path))
+    data = json.load(open(src_path, encoding="utf-8"))
+    data["picture"] = "bp_pic_v7"
+    return _write_timing_once(path, data)
+
+
 # Shot 01. The wall peg is fs.portrait. It lands beside Don's feet, clear of his face and of the Client.
 FALL_FROM = (508.0, 128.0)
 FALL_TO = (400.0, 478.0)
@@ -604,7 +645,7 @@ def _v3_maker(shot, kind, extra, version=3):
             t = i / float(max(1, n - 1))
 
             def world(c, t=t, i=i, n=n):
-                bs._place_client(c, bs._walk_x(bs.ARRIVE, i, n))
+                bs._place_client(c, bs._walk_x(bs.ARRIVE, i, n), bs.ARRIVE[0], 1, bs.ARRIVE[1])
                 _falling_portrait(c, t)
             return _compose(base, cam, world)
         return draw
@@ -950,23 +991,31 @@ def _mom_joined():
 
 
 class _Look:
-    """v4 paints the signed sheet. v1 to v3 leave SHEET and MOM_ARMS as they were."""
+    """v4 paints the signed sheet. v1 to v3 leave SHEET and MOM_ARMS as they were.
+
+    The picture PAST names turns the Client's two walks on. v1 to v5 leave WALK_LEG off.
+    """
 
     def __init__(self, version):
         self.version = version
         self.saved = None
+        self.walk = None
 
     def __enter__(self):
         import bp_set
         self.bp = bp_set
         self.saved = (bp_set.SHEET[0], bp_set.MOM_ARMS[0])
+        self.walk = bs.WALK_LEG[0]
         if self.version >= 4:
             bp_set.SHEET[0] = True
             bp_set.MOM_ARMS[0] = _mom_joined()
+        if self.version == PAST:
+            bs.WALK_LEG[0] = True
         return self
 
     def __exit__(self, *exc):
         self.bp.SHEET[0], self.bp.MOM_ARMS[0] = self.saved
+        bs.WALK_LEG[0] = self.walk
         return False
 
 
@@ -1085,6 +1134,8 @@ def _bed(parts, out, seconds):
 
 
 def render(version=1, cut="full"):
+    if version == PAST:
+        write_v7_timing()
     with _look(version):
         return _render(version, cut)
 
@@ -2179,6 +2230,540 @@ def v5_gate():
     return 1 if faults else 0
 
 
+def _phase_at(ends, sign, i):
+    return bs._walk_phase(bs._walk_x(ends, i, bs.WALK_N), ends[0], sign, ends[1])
+
+
+def _pass_pair(ends, sign, want="pass"):
+    """The latest two consecutive frames of one plant, both on the named pose."""
+    n = bs.WALK_N
+    found = None
+    for i in range(1, n):
+        plant, pose, _frac, _step = _phase_at(ends, sign, i)
+        prev, pose_prev, _frac2, _step2 = _phase_at(ends, sign, i - 1)
+        if pose == want and pose_prev == want and plant == prev:
+            found = i
+    if found is None:
+        raise SystemExit("no %s pair" % want)
+    return found
+
+
+def _pose_span(ends, sign, step_n):
+    """First contact frame and last up frame of one step."""
+    contact = up = None
+    for i in range(bs.WALK_N):
+        _plant, pose, _frac, n = _phase_at(ends, sign, i)
+        if n != step_n:
+            continue
+        if pose == "contact" and contact is None:
+            contact = i
+        if pose == "up":
+            up = i
+    if contact is None or up is None:
+        raise SystemExit("step %s has no contact and up" % step_n)
+    return contact, up
+
+
+def _plant_edge(ends, sign):
+    """Last frame of the first plant and first frame of the next."""
+    last = first = None
+    for i in range(bs.WALK_N):
+        _plant, _pose, _frac, n = _phase_at(ends, sign, i)
+        if n == 0:
+            last = i
+        elif n == 1 and first is None:
+            first = i
+    if last is None or first is None:
+        raise SystemExit("no plant edge")
+    return last, first
+
+
+def _walk_surface(kind, i, version):
+    sid = "01" if kind == "arrive" else "04"
+    shot = drawn(_shot(sid))
+    draw, (cam, _) = maker(shot, kind, True, version)
+    return draw(i, bs.WALK_N), cam
+
+
+def _sole_median(surf, cam, feet_y, world_x, x_pad=14, y_above=3.2):
+    """Median raster x of the Client's sole, in a window on one foot. None when that window is empty."""
+    import bp_leg_side as side
+    sole = side.COSTUME["client"]["sole"]
+    tr, tg, tb = (int(round(c * 255)) for c in sole)
+    surf.flush()
+    buf = np.ndarray((surf.get_height(), surf.get_stride() // 4, 4), np.uint8, surf.get_data())
+    left, top = _px(cam, world_x - x_pad, feet_y - y_above)
+    right, bot = _px(cam, world_x + x_pad, feet_y + 0.6)
+    ya, yb = sorted((int(top), int(bot)))
+    xa, xb = sorted((int(left), int(right)))
+    ya, yb = max(0, ya), min(buf.shape[0], yb + 1)
+    xa, xb = max(0, xa), min(buf.shape[1], xb + 1)
+    xs = []
+    for y in range(ya, yb):
+        row = buf[y]
+        for x in range(xa, xb):
+            b, g, r = int(row[x, 0]), int(row[x, 1]), int(row[x, 2])
+            if max(abs(r - tr), abs(g - tg), abs(b - tb)) <= 20:
+                xs.append(x)
+    if not xs:
+        return None
+    xs.sort()
+    return xs[len(xs) // 2]
+
+
+def _jacket_median(surf, cam, feet_y, world_x):
+    """Median raster x of the Client's jacket through the chest. None when the window is empty."""
+    tr, tg, tb = 112, 125, 79
+    surf.flush()
+    buf = np.ndarray((surf.get_height(), surf.get_stride() // 4, 4), np.uint8, surf.get_data())
+    left, top = _px(cam, world_x - 70, feet_y - 155)
+    right, bot = _px(cam, world_x + 70, feet_y - 75)
+    ya, yb = sorted((int(top), int(bot)))
+    xa, xb = sorted((int(left), int(right)))
+    ya, yb = max(0, ya), min(buf.shape[0], yb + 1)
+    xa, xb = max(0, xa), min(buf.shape[1], xb + 1)
+    xs = []
+    for y in range(ya, yb):
+        row = buf[y]
+        for x in range(xa, xb):
+            b, g, r = int(row[x, 0]), int(row[x, 1]), int(row[x, 2])
+            if max(abs(r - tr), abs(g - tg), abs(b - tb)) <= 18:
+                xs.append(x)
+    if not xs:
+        return None
+    xs.sort()
+    return xs[len(xs) // 2]
+
+
+def _world_dx(cam, raster_a, raster_b):
+    _cx, _cy, z = cam
+    return (raster_a - raster_b) / (fr.SCALE * z)
+
+
+def _mae(path_a, path_b):
+    from PIL import Image
+    a = np.asarray(Image.open(path_a).convert("RGB"), dtype=np.int16)
+    b = np.asarray(Image.open(path_b).convert("RGB"), dtype=np.int16)
+    if a.shape != b.shape:
+        return None
+    return float(np.mean(np.abs(a - b)))
+
+
+def _mae_surf(surf, path):
+    """The surface just drawn against a file. The file is not replaced."""
+    from PIL import Image
+    surf.flush()
+    width, height = surf.get_width(), surf.get_height()
+    buf = np.ndarray((height, surf.get_stride() // 4, 4), np.uint8, surf.get_data())
+    live = buf[:, :width, [2, 1, 0]].astype(np.int16)
+    disk = np.asarray(Image.open(path).convert("RGB"), dtype=np.int16)
+    if live.shape != disk.shape:
+        return None
+    return float(np.mean(np.abs(live - disk)))
+
+
+def _refusal(version):
+    try:
+        out_path(version, "full")
+    except SystemExit as err:
+        return str(err)
+    return ""
+
+
+def _keep_png(surf, path):
+    """Leave a file that is already on disk. walk_gate measures the surface in memory."""
+    if os.path.isfile(path):
+        print("kept %s" % os.path.basename(path), flush=True)
+        return
+    surf.write_to_png(path)
+
+
+def _boot_runs(surf):
+    """Flat-enough columns of boot leather, as runs of (x, sole_y). A leg is not a sole."""
+    surf.flush()
+    buf = np.ndarray((surf.get_height(), surf.get_stride() // 4, 4), np.uint8, surf.get_data())
+    y1 = min(buf.shape[0], 980)
+    x1 = min(buf.shape[1], 360)
+    cols = []
+    for x in range(120, x1):
+        bottom = None
+        for y in range(y1 - 1, 779, -1):
+            b, g, r = int(buf[y, x, 0]), int(buf[y, x, 1]), int(buf[y, x, 2])
+            if 90 <= r <= 170 and 45 <= g <= 110 and 20 <= b <= 80 and r > g + 25:
+                bottom = y
+                break
+        if bottom is not None:
+            cols.append((x, bottom))
+    runs = []
+    run = []
+    for x, y in cols:
+        if run and x != run[-1][0] + 1:
+            runs.append(run)
+            run = []
+        run.append((x, y))
+    if run:
+        runs.append(run)
+    return [r for r in runs if len(r) >= 8]
+
+
+def _run_box(run):
+    ys = [p[1] for p in run]
+    return max(ys), min(ys), run[0][0], run[-1][0]
+
+
+def _flat_run(run):
+    sole, top, _x0, _x1 = _run_box(run)
+    return sole - top <= 10
+
+
+def _nearest_sole_gap(surf):
+    """Y gap of the two closest flat soles in the Client's band. None when the pair is missing."""
+    runs = [r for r in _boot_runs(surf) if _flat_run(r) and r[-1][0] >= 130 and r[0][0] <= 270]
+    best = None
+    for i, a in enumerate(runs):
+        for b in runs[i + 1:]:
+            if a[-1][0] < b[0][0]:
+                apart = b[0][0] - a[-1][0]
+            elif b[-1][0] < a[0][0]:
+                apart = a[0][0] - b[-1][0]
+            else:
+                apart = 0
+            if apart > 40:
+                continue
+            gap = abs(_run_box(a)[0] - _run_box(b)[0])
+            if best is None or apart < best[0]:
+                best = (apart, gap)
+    if best is None:
+        return None
+    return best[1]
+
+
+def _sole_gap(surf):
+    """Swing sole y, stance sole y, the gap, and whether x 225 is inside the stance boot."""
+    bottoms = _boot_bottoms(surf)
+    if not bottoms:
+        return None
+    swing_y = bottoms[0][0]
+    stance_y, x0, x1 = bottoms[1]
+    return swing_y, stance_y, stance_y - swing_y, x0 <= 225 <= x1
+
+
+def _boot_bottoms(surf):
+    """The other sole, then the sole that contains x 225. Each is (sole_y, x0, x1).
+
+    The swing sole is the nearest other flat run, not the widest gap in the window.
+    One merged run reports its top and its bottom. None when that pair is missing.
+    """
+    runs = _boot_runs(surf)
+    holding = [r for r in runs if r[0][0] <= 225 <= r[-1][0]]
+    if len(holding) != 1:
+        return None
+    stance = holding[0]
+    sole, top, x0, x1 = _run_box(stance)
+    if not _flat_run(stance):
+        if sole - top < 8:
+            return None
+        return [(top, x0, x1), (sole, x0, x1)]
+
+    def apart(run):
+        if run[-1][0] < stance[0][0]:
+            return stance[0][0] - run[-1][0]
+        if run[0][0] > stance[-1][0]:
+            return run[0][0] - stance[-1][0]
+        return 0
+
+    near = [r for r in runs if r is not stance and _flat_run(r) and apart(r) <= 40]
+    if not near:
+        return None
+    swing = min(near, key=apart)
+    w_sole, _top, wx0, wx1 = _run_box(swing)
+    return [(w_sole, wx0, wx1), (sole, x0, x1)]
+
+
+def _step0_marks():
+    """Contact, last down, first pass, the accepted pass, first up, and the landing. Step 0 of the step back."""
+    contact = down = rise = up = None
+    for i in range(bs.WALK_N):
+        _plant, pose, _frac, n = _phase_at(bs.STEP_BACK, -1, i)
+        if n != 0:
+            continue
+        if pose == "contact" and contact is None:
+            contact = i
+        if pose == "down":
+            down = i
+        if pose == "pass" and rise is None:
+            rise = i
+        if pose == "up" and up is None:
+            up = i
+    land, _first = _plant_edge(bs.STEP_BACK, -1)
+    passed = _pass_pair(bs.STEP_BACK, -1, "pass")
+    marks = (("contact", contact), ("down", down), ("rise", rise),
+             ("pass", passed), ("up", up), ("land", land))
+    if any(i is None for _label, i in marks):
+        raise SystemExit("step 0 is missing a pose")
+    return marks
+
+
+def _foot_read(surf, cam, plant):
+    """Stance sole x, and the boot gap. The stance sole is the flat run that contains x 225."""
+    import bp_set
+    sole = _sole_median(surf, cam, bp_set.CLIENT[1], plant, x_pad=9)
+    bottoms = _boot_bottoms(surf)
+    swing_y = stance_y = gap = None
+    holds = False
+    if bottoms:
+        swing_y = bottoms[0][0]
+        stance_y, x0, x1 = bottoms[1]
+        holds = x0 <= 225 <= x1
+        gap = stance_y - swing_y
+    return sole, swing_y, stance_y, gap, holds
+
+
+def back_strip():
+    """Shot 04's first step. Five new files. Frame 49 is measured and not written."""
+    directory = os.path.join(bs.EP, "rough_work", "pic_v6")
+    os.makedirs(directory, exist_ok=True)
+    names = {
+        "contact": "bp_walk_back_contact_strip.png",
+        "down": "bp_walk_back_down.png",
+        "rise": "bp_walk_back_rise.png",
+        "up": "bp_walk_back_up.png",
+        "land": "bp_walk_back_land.png",
+    }
+    read = {}
+    with _look(PAST):
+        for label, i in _step0_marks():
+            surf, cam = _walk_surface("back", i, PAST)
+            plant, pose, frac, _n = _phase_at(bs.STEP_BACK, -1, i)
+            sole, swing_y, stance_y, gap, holds = _foot_read(surf, cam, plant)
+            lift = bs._back_swing_lift(pose, frac)
+            read[label] = (i, pose, frac, lift, sole, gap, holds)
+            print("strip %s frame %d pose %s frac %.3f lift %.3f stance sole x %s swing y %s stance y %s gap %s" % (
+                label, i, pose, frac, lift, sole, swing_y, stance_y, gap), flush=True)
+            if label == "pass":
+                continue
+            path = os.path.join(directory, names[label])
+            surf.write_to_png(path)
+            print(path, flush=True)
+        plant_i = _plant_edge(bs.STEP_BACK, -1)[1]
+        surf, _cam = _walk_surface("back", plant_i, PAST)
+        _plant, pose, frac, _n = _phase_at(bs.STEP_BACK, -1, plant_i)
+        gap = _nearest_sole_gap(surf)
+        read["plant"] = (plant_i, pose, frac, 0.0, None, gap, False)
+        print("strip plant frame %d pose %s frac %.3f gap %s" % (plant_i, pose, frac, gap), flush=True)
+    if bs.WALK_LEG[0]:
+        print("WALK_LEG left on", flush=True)
+        return 1
+    _i, pose, _frac, _lift, sole, gap, holds = read["pass"]
+    down_gap = read["down"][5]
+    rise_gap = read["rise"][5]
+    up_gap = read["up"][5]
+    _li, _lp, _lf, _ll, land_sole, land_gap, _lh = read["land"]
+    faults = []
+    if pose != "pass" or sole != 225 or not holds or gap is None or gap < 30:
+        faults.append("frame 49")
+    if down_gap is None or down_gap >= 30:
+        faults.append("down already up")
+    if rise_gap is None or down_gap is None or gap is None or not (down_gap < rise_gap < gap):
+        faults.append("rise is not between")
+    if up_gap is None or gap is None or abs(up_gap - gap) > 15:
+        faults.append("up dropped")
+    if land_gap is None or land_gap >= 30 or land_sole != 225 or land_gap >= gap:
+        faults.append("landing")
+    plant_gap = read["plant"][5]
+    if plant_gap is None or plant_gap >= 8:
+        faults.append("plant not down")
+    if faults:
+        print("strip FAIL " + "; ".join(faults), flush=True)
+        return 1
+    print("strip PASS", flush=True)
+    return 0
+
+
+def back_pass_still():
+    """Shot 04's pass, one new file. Does not rewrite the watched mid or either film."""
+    import bp_set
+    i = _pass_pair(bs.STEP_BACK, -1, "pass")
+    with _look(PAST):
+        surf, cam = _walk_surface("back", i, PAST)
+    if bs.WALK_LEG[0]:
+        print("WALK_LEG left on", flush=True)
+        return 1
+    directory = os.path.join(bs.EP, "rough_work", "pic_v6")
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, "bp_walk_back_pass.png")
+    plant, pose, frac, _step = _phase_at(bs.STEP_BACK, -1, i)
+    sole = _sole_median(surf, cam, bp_set.CLIENT[1], plant, x_pad=9)
+    bottoms = _boot_bottoms(surf)
+    swing_y = stance_y = gap = None
+    stance_holds = False
+    if bottoms:
+        swing_y = bottoms[0][0]
+        stance_y, x0, x1 = bottoms[1]
+        stance_holds = x0 <= 225 <= x1
+        gap = stance_y - swing_y
+    print("back pass frame %d pose %s frac %.3f lift %s stance sole x %s swing y %s stance y %s gap %s" % (
+        i, pose, frac, bs.BACK_PASS_LIFT, sole, swing_y, stance_y, gap), flush=True)
+    if sole != 225 or not stance_holds or gap is None or gap < 30 or not bs.BACK_PASS_LIFT:
+        print("back pass FAIL", flush=True)
+        return 1
+    _keep_png(surf, path)
+    print(path, flush=True)
+    return 0
+
+
+def walk_gate(plant_mode=False):
+    """Mid-step of each walk. The stance sole does not move. v5's frame stays the stand.
+
+    The step-back lift is bp_walk_back_pass.png. bp_walk_back_mid.png stays the old fail.
+    """
+    import bp_set
+    faults = []
+    directory = os.path.join(bs.EP, "rough_work", "pic_v6")
+    os.makedirs(directory, exist_ok=True)
+    feet = bp_set.CLIENT[1]
+    back_pair = None
+    old_mid = None
+    with _look(PAST):
+        for kind, ends, sign in (("arrive", bs.ARRIVE, 1), ("back", bs.STEP_BACK, -1)):
+            i = _pass_pair(ends, sign, "pass")
+            mid, cam = _walk_surface(kind, i, PAST)
+            prev, _cam = _walk_surface(kind, i - 1, PAST)
+            mid_path = os.path.join(directory, "bp_walk_%s_mid.png" % kind)
+            prev_path = os.path.join(directory, "bp_walk_%s_prev.png" % kind)
+            _keep_png(mid, mid_path)
+            _keep_png(prev, prev_path)
+            named = mid_path
+            if kind == "back":
+                named = os.path.join(directory, "bp_walk_back_pass.png")
+                back_pair = _sole_gap(mid)
+                disk = _sole_gap(cairo.ImageSurface.create_from_png(named)) if os.path.isfile(named) else None
+                old_mid = _sole_gap(cairo.ImageSurface.create_from_png(mid_path)) if os.path.isfile(mid_path) else None
+                gap = None if back_pair is None else back_pair[2]
+                print("back surface swing y %s stance y %s gap %s" % (
+                    None if back_pair is None else back_pair[0],
+                    None if back_pair is None else back_pair[1], gap), flush=True)
+                print("back pass %s gap %s" % (os.path.basename(named), None if disk is None else disk[2]), flush=True)
+                print("kept %s is the old fail, not the lift" % os.path.basename(mid_path), flush=True)
+                if back_pair is None or gap < 30 or not back_pair[3]:
+                    faults.append("back swing sole not up")
+                if disk != back_pair:
+                    faults.append("back pass still gap %s surface %s" % (
+                        None if disk is None else disk[2], gap))
+                got = _md5(mid_path) if os.path.isfile(mid_path) else None
+                if got != "4f4dca3aa5a77efbbabe3b1d1918b698":
+                    faults.append("back mid still changed")
+            plant, _pose, _frac, _step = _phase_at(ends, sign, i)
+            a = _sole_median(mid, cam, feet, plant)
+            b = _sole_median(prev, cam, feet, plant)
+            slide = None if a is None or b is None else a - b
+            print("%s frame %d sole x %s then %s  slide %s" % (kind, i, b, a, slide), flush=True)
+            print(named)
+            if slide != 0:
+                faults.append("%s pass sole slide %s" % (kind, slide))
+            contact_i, up_i = _pose_span(ends, sign, 0)
+            contact, _cam = _walk_surface(kind, contact_i, PAST)
+            up, _cam = _walk_surface(kind, up_i, PAST)
+            _keep_png(contact, os.path.join(directory, "bp_walk_%s_contact.png" % kind))
+            plant_c, _pose, _frac, _step = _phase_at(ends, sign, contact_i)
+            plant_u, _pose, _frac, _step = _phase_at(ends, sign, up_i)
+            sole_c = _sole_median(contact, cam, feet, plant_c, x_pad=9)
+            sole_u = _sole_median(up, cam, feet, plant_u, x_pad=9)
+            held = None if sole_c is None or sole_u is None or plant_c != plant_u else sole_u - sole_c
+            print("%s contact %d up %d sole %s then %s  slide %s" % (
+                kind, contact_i, up_i, sole_c, sole_u, held), flush=True)
+            if held != 0:
+                faults.append("%s stance sole across the plant %s" % (kind, held))
+            last_i, first_i = _plant_edge(ends, sign)
+            last, _cam = _walk_surface(kind, last_i, PAST)
+            first, _cam = _walk_surface(kind, first_i, PAST)
+            next_plant, _pose, _frac, _step = _phase_at(ends, sign, first_i)
+            swing = _sole_median(last, cam, feet, next_plant, y_above=16)
+            stance = _sole_median(first, cam, feet, next_plant)
+            land = None if swing is None or stance is None else abs(swing - stance)
+            print("%s footfall frames %d %d sole %s then %s  gap %s" % (
+                kind, last_i, first_i, swing, stance, land), flush=True)
+            if land is None or land > 1:
+                faults.append("%s footfall gap %s" % (kind, land))
+        for kind, ends, i0, i1 in (("arrive", bs.ARRIVE, 41, 42), ("back", bs.STEP_BACK, 66, 67)):
+            before, cam = _walk_surface(kind, i0, PAST)
+            after, _cam = _walk_surface(kind, i1, PAST)
+            x0 = bs._walk_x(ends, i0, bs.WALK_N)
+            x1 = bs._walk_x(ends, i1, bs.WALK_N)
+            j0 = _jacket_median(before, cam, feet, x0)
+            j1 = _jacket_median(after, cam, feet, x1)
+            moved = None if j0 is None or j1 is None else abs(_world_dx(cam, j1, j0))
+            print("%s body frames %d %d jacket %s then %s  move %s" % (
+                kind, i0, i1, j0, j1, moved), flush=True)
+            if moved is None or moved > 2:
+                faults.append("%s body jump %s" % (kind, moved))
+    if bs.WALK_LEG[0]:
+        faults.append("WALK_LEG left on")
+    with _look(5):
+        off, _cam = _walk_surface("arrive", 45, 5)
+    if bs.WALK_LEG[0]:
+        faults.append("WALK_LEG on after v5")
+    off_path = os.path.join(directory, "bp_walk_v5_f45.png")
+    _keep_png(off, off_path)
+    grabbed = os.path.join(directory, "bp_pic_v5_f45.png")
+    subprocess.check_call([
+        "ffmpeg", "-y", "-v", "error", "-i", os.path.join(bs.EP, "bp_pic_v5.mp4"),
+        "-vf", "select=eq(n\\,45)", "-vframes", "1", grabbed])
+    mae = _mae(off_path, grabbed)
+    print("v5 frame 45 mae %s" % mae, flush=True)
+    if mae is None or mae > 8:
+        faults.append("v5 frame 45 mae %s" % mae)
+    on, _cam = None, None
+    with _look(PAST):
+        on, _cam = _walk_surface("arrive", 45, PAST)
+    on_path = os.path.join(directory, "bp_walk_v6_f45.png")
+    _keep_png(on, on_path)
+    moved = _mae_surf(on, off_path)
+    print("walk vs stand mae %s" % moved, flush=True)
+    if moved is None or moved < 0.4:
+        faults.append("the walk did not change frame 45")
+    v5_msg = _refusal(5)
+    v8_msg = _refusal(8)
+    print("overwrite v5: %s" % v5_msg, flush=True)
+    print("version 8: %s" % v8_msg, flush=True)
+    if "bp_pic_v5.mp4" not in v5_msg:
+        faults.append("v5 overwrite was not refused")
+    if "refused 8" not in v8_msg:
+        faults.append("version 8 was not refused")
+    v6_path = os.path.join(bs.EP, "bp_pic_v6.mp4")
+    if os.path.isfile(v6_path):
+        v6_msg = _refusal(6)
+        print("v6: %s" % v6_msg, flush=True)
+        if "refused 6" not in v6_msg and "bp_pic_v6.mp4" not in v6_msg:
+            faults.append("v6 was not refused")
+        if _md5(v6_path) != "60a2e935d7027eb329bae3b38fff9072":
+            faults.append("v6 md5 changed")
+    v7_path = os.path.join(bs.EP, "bp_pic_v7.mp4")
+    if os.path.isfile(v7_path):
+        v7_msg = _refusal(7)
+        print("overwrite v7: %s" % v7_msg, flush=True)
+        if "bp_pic_v7.mp4" not in v7_msg:
+            faults.append("v7 overwrite was not refused")
+    else:
+        try:
+            out_path(7, "full")
+        except SystemExit as err:
+            faults.append("version 7 was refused: %s" % err)
+    stills = all(_md5(os.path.join(bs.EP, "stills", name)) == want for name, want in LOCKED.items())
+    print("locked stills %s" % ("unchanged" if stills else "CHANGED"), flush=True)
+    if not stills:
+        faults.append("locked stills changed")
+    print("WALK " + ("FAIL " + "; ".join(faults) if faults else "PASS"), flush=True)
+    if plant_mode:
+        caught = (old_mid is not None and back_pair is not None and old_mid[2] != back_pair[2])
+        print("plant: old mid gap %s surface gap %s %s" % (
+            None if old_mid is None else old_mid[2],
+            None if back_pair is None else back_pair[2],
+            "caught" if caught else "MISSED"), flush=True)
+        return 1 if caught and not faults else 0
+    return 1 if faults else 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "plant"
     if cmd == "plant":
@@ -2193,6 +2778,12 @@ if __name__ == "__main__":
         sys.exit(look_gate())
     elif cmd == "v5":
         sys.exit(v5_gate())
+    elif cmd == "walk":
+        sys.exit(walk_gate("--plant" in sys.argv))
+    elif cmd == "back":
+        sys.exit(back_pass_still())
+    elif cmd == "strip":
+        sys.exit(back_strip())
     elif cmd == "render":
         version = int(sys.argv[2]) if len(sys.argv) > 2 else 1
         render(version, "full")
@@ -2204,4 +2795,4 @@ if __name__ == "__main__":
     elif cmd == "handstills":
         handstills()
     else:
-        raise SystemExit("plant | bubbles [full|nonight] [version] | beats | look | v5 | render <version> | grips | handstills | use")
+        raise SystemExit("plant | bubbles [full|nonight] [version] | beats | look | v5 | walk | back | strip | render <version> | grips | handstills | use")

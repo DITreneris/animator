@@ -649,10 +649,18 @@ def _encode(path, draw_frame, nframes):
     return path
 
 
-# Door opening to the home, then a short step back toward the opening. Pose stays stand.
+# Door opening to the home, then a short step back toward the opening.
+# The pose stays stand unless WALK_LEG is on.
 ARRIVE = (48, 132)
 STEP_BACK = (132, 80)
+# Extra rise, in hip lengths, on the step back. The signed pass is already -0.10.
+# It rises across the first half of pass, holds through the end of pass, and eases off across up
+# so the landing is the signed sole. Arrival does not use this. The signed cycle is not changed.
+BACK_PASS_LIFT = 0.15
 WALK_N = 90
+# Off, every picture through v5 draws stand. The picture PAST names turns this on.
+WALK_LEG = [False]
+WALK_POSES = ("contact", "down", "pass", "up")
 CROP_N = 90
 # Shot 08 is 30 s. Four reads fill it. 225 frames is 7.5 s.
 WEEK_N = 225
@@ -663,13 +671,107 @@ WEEK_AT = (700, 196)
 CROPS = {"zero": "ZERO", "stampword": "STAMP", "strips": "PLAN"}
 
 
-def _place_client(c, x):
-    """The room Client, at a path x. Same scale, same face, same stand pose."""
+def _walk_step():
+    """One signed front step, in world px. 0.42 of the Client hip, at his home scale."""
+    import bp_leg_side as side
+    import bp_set
+    return 0.42 * side.COSTUME["client"]["hip"] * bp_set.CLIENT[2]
+
+
+def _back_swing_lift(pose, frac):
+    """Hip lengths of extra rise. Zero at the down edge, full from mid-pass through the start of up."""
+    if pose == "pass":
+        t = (frac - 0.5) / 0.125
+        if t < 0.0:
+            t = 0.0
+        if t > 1.0:
+            t = 1.0
+        return BACK_PASS_LIFT * t
+    if pose == "up":
+        t = (frac - 0.75) / 0.25
+        if t < 0.0:
+            t = 0.0
+        if t > 1.0:
+            t = 1.0
+        return BACK_PASS_LIFT * (1.0 - t)
+    return 0.0
+
+
+def _on_path(v, x0, x1):
+    lo, hi = (x0, x1) if x0 <= x1 else (x1, x0)
+    return min(hi, max(lo, v))
+
+
+def _walk_phase(x, x0, sign, x1=None):
+    """Mid-step plant, pose, fraction, and step index. The plant holds for the step."""
+    step = _walk_step()
+    traveled = abs(x - x0)
+    n = int(traveled / step) if step else 0
+    frac = 0.0 if not step else (traveled - n * step) / step
+    if frac < 0.0:
+        frac = 0.0
+    if frac >= 1.0:
+        frac = 0.999
+    pose = WALK_POSES[min(3, int(frac * 4))]
+    raw = x0 + (n + 0.5) * step * sign
+    plant = raw if x1 is None else _on_path(raw, x0, x1)
+    return plant, pose, frac, n
+
+
+def _swing_world(x0, sign, x1, n, frac):
+    """The swing ankle moves from the previous plant to the next across the step."""
+    step = _walk_step()
+
+    def at(k):
+        raw = x0 + (k + 0.5) * step * sign
+        return raw if x1 is None else _on_path(raw, x0, x1)
+
+    prev, nxt = at(n - 1), at(n + 1)
+    return prev + frac * (nxt - prev)
+
+
+def _drawn_x(x, x0, sign, x1):
+    """Leg origin, pose, drawn body x, and the swing ankle's world x.
+
+    The body is the eased x. The stance ankle stays on the mid-step plant.
+    """
+    import bp_leg_side as side
+    import bp_set
+    plant, pose_name, frac, n = _walk_phase(x, x0, sign, x1)
+    scale = bp_set.CLIENT[2]
+    spec = side.COSTUME["client"]
+    gap = side._gap(spec["hip"])
+    shift = side._shift(pose_name, gap)
+    origin = plant - side.stance_local("client", pose_name, sign) * scale
+    return origin, pose_name, x + shift * scale, _swing_world(x0, sign, x1, n, frac)
+
+
+def _place_client(c, x, x0=None, sign=1, x1=None):
+    """The room Client, at a path x. Same scale, same face.
+
+    Stand, unless WALK_LEG is on and this call names the walk's start and end.
+    The hold does not pass a start, so he is standing at home once the hold begins.
+    """
     import fs_storyboard_v17 as sb
     import bp_set
     k = kit.Ctx(c, 0)
-    bp_set._contact(k, x, bp_set.CLIENT[1], 36)
-    sb.client(k, x, bp_set.CLIENT[1], bp_set.CLIENT[2], "stand", "confident", (0.9, 0))
+    feet, scale = bp_set.CLIENT[1], bp_set.CLIENT[2]
+    if not WALK_LEG[0] or x0 is None:
+        bp_set._contact(k, x, feet, 36)
+        sb.client(k, x, feet, scale, "stand", "confident", (0.9, 0))
+        return
+    import bp_leg_side as side
+    origin, pose, body_x, swing = _drawn_x(x, x0, sign, x1)
+    _plant, _pose, frac, _n = _walk_phase(x, x0, sign, x1)
+    bp_set._contact(k, body_x, feet, 36)
+
+    def body(bk, bx, bfeet, s):
+        with bp_set.look():
+            sb.client(bk, bx, bfeet, s, "stand", "confident", (0.9, 0))
+
+    lift = _back_swing_lift(pose, frac) * side.COSTUME["client"]["hip"] if sign < 0 else 0.0
+    side.front(k, origin, feet, scale, "client", pose, body, root=x, forward=sign, swing=swing,
+               swing_lift=lift)
 
 
 def _walk_x(ends, i, n):
@@ -742,10 +844,10 @@ def _motion_draw(kind, n_base_shot, extra=None, after=None):
         c.clip()
         fr.view(c, *CAM[shot["cam"]])
         if kind == "arrive":
-            _place_client(c, _walk_x(ARRIVE, i, n))
+            _place_client(c, _walk_x(ARRIVE, i, n), ARRIVE[0], 1, ARRIVE[1])
             frame_fall(c, min(1.0, i / 59.0))
         elif kind == "back":
-            _place_client(c, _walk_x(STEP_BACK, i, n))
+            _place_client(c, _walk_x(STEP_BACK, i, n), STEP_BACK[0], -1, STEP_BACK[1])
         else:
             fn(c, i / max(1, n - 1))
         if after is not None:

@@ -72,6 +72,8 @@ POSES = {   # (left upper, left fore, right upper, right fore): kit arm angles, 
     "press": (-8, 0, 128, -18),         # v2: her flat hand on the glass
 }
 SLEEVE_CUFF = (0.58, 0.07, 0.32)
+# None, or (local x, local y, drawer). Off, arm_long draws the oval and the nail.
+WRIST = [None]
 
 
 def earring(k, x, y, lgx=0.0, spark=0.0, seed=0):
@@ -117,7 +119,7 @@ def sofia(k, x, feet, s=1.0, pose="stand", face_kind="smile", look=(0, 0), lag=(
     bt, hy = BODY_TOP, HY
     lgx, lgy = lag
     ponytail(k, hy, lgx, lgy, seed + 1)                                           # behind everything
-    a = POSES.get(pose) or kit.ARM_POSES[pose]
+    a = pose if isinstance(pose, tuple) else (POSES.get(pose) or kit.ARM_POSES[pose])
     if pose == "behind":                                                          # the tablet, hidden behind her back
         so.tablet(k, 46, bt + 92, 0.25, "back", seed + 80)
     # legs: dark tights, then the knee-high boots
@@ -220,9 +222,14 @@ def arm_long(k, sx, sy, a1, a2, seed, ln=48, w=15):
     cx, cy = hx - math.cos(g) * 9, hy - math.sin(g) * 9
     cut(k, [(cx + nx, cy + ny), (hx - math.cos(g) * 3 + nx, hy - math.sin(g) * 3 + ny),
             (hx - math.cos(g) * 3 - nx, hy - math.sin(g) * 3 - ny), (cx - nx, cy - ny)], SLEEVE_CUFF, shadow=False, lw=1.8)
-    ellipse(k, hx + math.cos(g) * 3, hy + math.sin(g) * 3, w * 0.58, w * 0.58, SKIN, seed, shadow=False, lw=2)
+    px, py = hx + math.cos(g) * 3, hy + math.sin(g) * 3
+    mark = WRIST[0]
+    if mark is not None and math.hypot(px - mark[0], py - mark[1]) < 22:
+        mark[2](k, px, py, w, seed)
+        return px, py
+    ellipse(k, px, py, w * 0.58, w * 0.58, SKIN, seed, shadow=False, lw=2)
     ellipse(k, hx + math.cos(g) * 10, hy + math.sin(g) * 10, 3.2, 3.2, RED, seed + 1, shadow=False, outline=False)
-    return hx + math.cos(g) * 3, hy + math.sin(g) * 3
+    return px, py
 
 
 # ---------------------------------------------------------------- v2: her own faces
