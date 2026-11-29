@@ -43,6 +43,20 @@ her arrests her to save himself.
 4. Silent Father: one look, one slide of the keys, never a punchline
 5. The mirrored question, from the club to the meeting
 
+## The run: one gag per place (Tomas, 29 Nov)
+
+The run must not die like Noir 4's middle: each place gets its own joke, about 4–5 s each.
+
+| Time | Place | Gag | Switch |
+|---|---|---|---|
+| 7–11 s | Garages | Mom hooks the umbrella's handle on a garage roof's edge and swings up. Sofía turns: an empty bench, the umbrella still swaying above it | 2: a closer look |
+| 11–15 s | Crossing | Headlights; Mom opens the umbrella as a shield and pushes off the car. Sofía spins round: a granny, the umbrella still open, a knitting needle still moving | 3: nearly caught |
+| 15–20 s | Square | Santa Don, worn out by January, plays the trumpet for coins. Sofía knows him, drops a coin in his hat, and his note dives: her counter-move | |
+
+## Colour
+
+**The one red in the dream is Mom's yarn.** Everything else is black and white, Sofía's lips included. The yarn shows in every place she has passed (on a railing, at the crossing, under the club table), so at the end the keys on the red yarn read at a glance. Colour comes back only in the meeting room.
+
 ## Open (next step)
 
 - the script with every line (Sofía's narration about the office, Don's message, Don's and Mom's question), as an .md first
