@@ -41,7 +41,7 @@ About 5 minutes. The rebuild from this folder was checked frame by frame against
 | 7 | `music.py` | `macabre_loop.wav` (+ `_x3`): 7.5 s waltz rendered over three cycles so reverb tails wrap the seam |
 | 8 | `stage_b_render.py` | `out/`: 225 frames timed to the bars; the devil silhouette growing behind the spin; two optical-flow bridges (horns growing, cloak dissolving); spotlight grade with a downbeat swell and the bite flash; paper grain; dust motes; the MP4s |
 
-| 9 | `social_cut.py` | `every_night_at_midnight_social_1080.mp4` (+ `_540_x3`): the posted cut, started one bar in (1.5 s); `every_night_at_midnight_cover.png` (3.0 s) |
+| 9 | `social_cut.py` | `every_night_at_midnight_social_1080.mp4` (7.5 s, for TikTok / Reels / Shorts, which loop it themselves), `_social_1080_x3.mp4` (22.5 s, three seamless cycles, for places that do not loop) and `_540_x3` (review): the posted cut, started one bar in (1.5 s); `every_night_at_midnight_cover.png` (3.0 s) |
 
 **The posted cut starts at 1.5 s.** Picture and music are rotated by the same bar, so the seam does not move and the music still starts on a downbeat. The first frame already has the devil's shadow behind her, the mouth opens at 1.0 s and the teeth close at 3.0 s: inside the first three seconds that the platforms measure. The cover is her reaching up into the open mouth.
 
