@@ -1185,3 +1185,8 @@ A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 A
 - **Optical-flow morphs work for the same pose, not for a move.** A morph between two drawings of the same pose in two styles was clean; across a leg move or a cloak drop it doubled the limbs. Reject a morph that shows two of anything.
 - **Check repo history before asking for frames.** The return already was a pirouette; a new one was generated before that was noticed.
 - **A loop's sound must loop too.** Render the music over three cycles and keep the middle one, so reverb tails cross the seam. Put the accents on the bars and move the picture to them.
+- **New frames need new time.** v21 added five frames to the devil forming without lengthening it; each was on screen for 0.07 s and Tomas saw "everything gets eaten". v22 gave that stretch 2.5 s by making the loop five bars.
+- **Inpaint on the frame you are filling, not the one you match.** A, the devil forming, failed twice as a fresh generation (thin brown wisps, steps of 16–20). Asked for "the same solid dark red mass, a dome, no mouth yet" with a mask on 0004, it came back in our style on the first try.
+- **One layer, one look.** Two kinds of smoke (patchy, then solid) read as a jump even when the dancer didn't move. Cutting the dome out once and growing it behind every spin frame made one shape that darkens.
+- **Accents in light, not only in sound.** A swell on each downbeat and a 0.2 s red flash at the bite tie the picture to the bell and boom; build them on the frame clock (`c % 45`) so they loop with the picture.
+

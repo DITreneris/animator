@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=48000; DUR=6.0; B=0.5
+SR=48000; DUR=7.5; B=0.5
 rng=np.random.default_rng(5)
 def hz(n):
     names={'C':0,'C#':1,'Db':1,'D':2,'D#':3,'Eb':3,'E':4,'F':5,'F#':6,'G':7,'G#':8,'Ab':8,'A':9,'Bb':10,'B':11}
@@ -41,15 +41,16 @@ def at(b,s): ev.append((b*B,s))
 # bar1: spin, G minor waltz
 for b,n in [(0,'D5'),(1,'G5'),(2,'Bb5')]: at(b,xylo(hz(n),.45)); at(b,box(hz(n),.35))
 at(2.5,xylo(hz('A5'),.3))
-# bar2: mouth opens, chromatic creep
-for b,n in [(3,'A5'),(3.5,'G#5'),(4,'G5'),(4.5,'F#5'),(5,'G5'),(5.5,'Eb5')]: at(b,xylo(hz(n),.4)); at(b,box(hz(n),.22))
-# bar3: the bite - tritone, midnight bell, boom; then bones
-at(6,bow([hz('A4'),hz('Eb5')],.32,1.4)); at(6,bell(hz('D4'),.55)); at(6,boom(.75))
-for b,n in [(7,'D5'),(7.5,'C#5'),(8,'C5'),(8.5,'B4')]: at(b,xylo(hz(n),.5))
-# bar4: ballerina returns, resolve to dominant
-for b,n in [(9,'Bb4'),(10,'A4'),(11,'F#4'),(11.5,'A4')]: at(b,xylo(hz(n),.35)); at(b,box(hz(n),.35))
-# bass pizz + offbeat chords
-for bar,(bn,ch) in enumerate([('G2',['Bb3','D4']),('D2',['C4','F#4']),('Eb2',['A3','C4']),('D2',['F#3','C4'])]):
+# bar2: spin goes on, the theme climbs (C minor)
+for b,n in [(3,'C6'),(4,'Bb5'),(5,'G5'),(5.5,'Eb5')]: at(b,xylo(hz(n),.42)); at(b,box(hz(n),.33))
+# bar3: the devil forms, chromatic creep
+for b,n in [(6,'A5'),(6.5,'G#5'),(7,'G5'),(7.5,'F#5'),(8,'G5'),(8.5,'Eb5')]: at(b,xylo(hz(n),.4)); at(b,box(hz(n),.22))
+# bar4: the bite - tritone, midnight bell, boom; then bones
+at(9,bow([hz('A4'),hz('Eb5')],.32,1.4)); at(9,bell(hz('D4'),.55)); at(9,boom(.75))
+for b,n in [(10,'D5'),(10.5,'C#5'),(11,'C5'),(11.5,'B4')]: at(b,xylo(hz(n),.5))
+# bar5: ballerina returns, resolve to dominant
+for b,n in [(12,'Bb4'),(13,'A4'),(14,'F#4'),(14.5,'A4')]: at(b,xylo(hz(n),.35)); at(b,box(hz(n),.35))
+for bar,(bn,ch) in enumerate([('G2',['Bb3','D4']),('C3',['Eb4','G4']),('D2',['C4','F#4']),('Eb2',['A3','C4']),('D2',['F#3','C4'])]):
     at(bar*3,pizz(hz(bn),.6))
     for k in (1,2):
         for c in ch: at(bar*3+k,pizz(hz(c),.18,0.6))
