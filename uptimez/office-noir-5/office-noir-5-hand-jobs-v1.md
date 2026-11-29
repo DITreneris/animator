@@ -1,0 +1,73 @@
+# Office Noir 5: The Red Thread — hand jobs v1 (29 Nov)
+
+Every hand of script v4, listed before any is drawn (rules page, section 0, step 0). Rows are named from the job table in the canon repo's `docs/rules-hands-and-phones.md`; this file does not copy that page. **The canon hands page is not changed** (Tomas, 27 and 29 Nov): a job with no row is marked **pending** here and gets the silhouette test (three black silhouettes, 270 px, two cold viewers) before it is drawn. A hand not named below is `quiet`.
+
+Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v4c")` with `ALL_V4C`, gloves in `hands_ps` glove mode (Mom's black, the cop's white), the film's own hand gate on every drawing.
+
+## The table
+
+| Shot | Who | Hand | Job | Row |
+|---|---|---|---|---|
+| 1.1 | Sofía | R | her phone, lit | `phone_grip` (v4c) |
+| 1.1 | Mom, agent | R | the shut umbrella held like a sword | `handle_grip` |
+| 1.2 | Mom, granny | L | the open umbrella's handle | `handle_grip` |
+| 1.2 | Mom, granny | both | knitting: a needle in each hand | **pending: `knit`** |
+| 1.3 | Sofía | R | the phone, insert, thumb off KEYS = OFFICE | `phone_grip` (v4c), her sleeve in frame |
+| 1.4 | Sofía | R | the phone into her pocket | `grab` |
+| 2.1 | Mom, agent | R | the umbrella's handle hooked on the roof, her weight on it | `handle_grip` (arm straight up: check the pole rule) |
+| 2.3 | Mom | both | fingertips on the roof's edge | `clutch` |
+| 3.1 | Mom, agent | both | the open umbrella pushed at the bonnet | `handle_grip` + `palm` on the shaft |
+| 3.3 | Mom, granny | L, R | the umbrella; one needle moving | `handle_grip`; **pending: `knit`** (one hand) |
+| 3.4 | Mom, granny | R | two raps on the bonnet with the shut umbrella | `handle_grip` |
+| 4.1 | Santa Don | both | the trumpet | **pending: `trumpet`** (one hand on the valves, one under) |
+| 4.2 | Santa Don | L | pulls his hat down by the brim | `clutch` |
+| 4.3 | Sofía | R | the coin, dropped from shoulder height | `pinch`, then `palm` open |
+| 5.2 | Sofía | both | the pill bottle; the cap will not turn | `grab` (bottle) + `grab` (cap) |
+| 5.2 | Sofía | L | the bottle at her teeth | `grab`; the mouth is a face job, not a hand |
+| 5.2 | Sofía | R | two pills into the glass | `pinch`, her sleeve in frame |
+| 5.3 | Pam-Cat | R | catches the cap without looking | `grab` |
+| 5.3 | Pam-Cat | L | a finger laid on her lips | **pending: `hush`** (a raised point beside the face failed the gesture gate in episode 16) |
+| 5.4 | Mom, agent | both | two glasses swapped under the umbrella's edge, black gloves | `grab` × 2 |
+| 5.4 | Mom, granny | both | knitting again | **pending: `knit`** |
+| 5.5 | the Client | R | lifts the glass to her, drinks | `grab` |
+| 5.6 | the Client | R | his cheek on his fist | `fist` |
+| 5.6 | Sofía | R | props him upright with one finger | `point` |
+| 5.7 | Mom | L | her hand cupped at Father's ear | `palm` |
+| 5.8 | Father | R | slides the keys across the table, the ringed hand flat | `palm`, his sleeve and chin in frame |
+| 5.9 | Sofía | R | the key ring caught in the air after her shoe flips it; held up | `grab`, then `pinch` (the ring) |
+| 5.10 | Santa Don | R | on the door's edge, peering | `clutch` |
+| 5.10 | Don, half-changed | R | one white glove on | `quiet` (glove) |
+| 6.1 | Don the cop | R | feels the beard on his cap, pulls it off | `grab` |
+| 6.2 | Don the cop | R, L | shakes the glove; the torch | `palm` (shake); `handle_grip` (torch) |
+| 6.2 | Sofía | R | the keys up, then behind her back | `pinch` |
+| 6.3 | Don the cop | L | the torch behind his back | `handle_grip` |
+| 6.4 | Don the cop | R | pulls the booth's lamp down | `handle_grip` |
+| 6.4 | the guards | both | arms folded | `quiet` (tucked: check `tuck` is not used; it is a retired shape) |
+| 6.5 | Don the cop | R | round behind her, comes up with the keys | `pinch`, the owner in frame |
+| 6.6 | Don the cop | R | the keys held up between them | `pinch` |
+| 6.7 | Sofía | R | points at him, level | `point` |
+| 7.1 | Sofía | R | asleep, the finger out; it knocks the cup | `point`, then `quiet` |
+| 7.2 | Mom | both | knitting, in colour | **pending: `knit`** |
+| 7.3 | Don | both | pulls his vest straight | `clutch` × 2 (the vest's hem) |
+| 7.4 | Pam | R | sets a cup down | `grab` |
+
+## Pending rows (4)
+
+| Job | Where | Why it has no row | Test |
+|---|---|---|---|
+| `knit` | 1.2, 3.3, 5.4, 7.2 | two thin tools, one per hand, tips crossing; `pinch` twice may read as two pens | three silhouettes: needles crossed low at the lap; needles high with the knitting hanging; one hand only moving |
+| `trumpet` | 4.1 | an instrument at the mouth, two hands; near `handle_grip` but the prop is at the face (no prop over the face: the bell points down and away) | three silhouettes: side on, bell down; three-quarters; one-handed |
+| `hush` | 5.3 | a fingertip on the lips is a hand at the face; the raised `point` row is for a thing above the head | three silhouettes: the finger across closed lips, side on; three-quarters with the wink; the finger an inch off the lips |
+| umbrella as a hook (2.1) | 2.1 | `handle_grip` exists, but here the arm hangs her whole weight straight up | not a new row if the still passes: the elbow bent 20° or more, or it is a pole |
+
+## Not hands, but checked with them
+
+- **Feet:** the keys caught on Sofía's shoe (5.9) and the granny's foot in the air (3.3) are leg poses; planted foot rule applies.
+- **Faces:** teeth on the cap (5.2), the wink (5.3), the beard's snap (4.3): no hand or prop over an eye in a reaction shot.
+- **Inserts:** 1.3, 5.2 (pills), 5.8, 6.5 each keep the owner in frame (a sleeve, a chin, a shoulder); none is a hand alone mid-frame.
+
+## Next
+
+1. Tomas's notes on this table.
+2. Silhouette tests for `knit`, `trumpet`, `hush`; a still for the hook in 2.1.
+3. The film's hand gate reads this table by shot; a hand not on its shot's list fails.
