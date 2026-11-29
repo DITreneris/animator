@@ -1889,3 +1889,149 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["hands"]:
         sys.exit(1 if hands_report() else 0)
     sys.exit(0 if main(sys.argv[1:]) else 1)
+
+
+# ---- PICTURE (29 Nov, rules-hands 5: "the check reads the picture"; Tomas "ar ranku laikomes pagal canona?"). The hand
+# gate reads what the canon's hand functions log, so a hand drawn by anything else is invisible to it: the Client's
+# oily hands (client_ps.hand -> of_cast.cartoon_hand, episode 13) passed every shot. This pass draws the frame twice,
+# the second time with every canon hand function (hands_ps.draw, of_cast.clutch / handle_grip / phone_grip, hands_v4's
+# rows through them) painted in a flag colour. It then reads the picture: each person's skin is sampled from his face,
+# and every skin-coloured shape outside the heads, of a hand's size, must touch a flagged hand. One that does not is a
+# hand the canon did not draw.
+FLAG = (1.0, 0.0, 1.0)
+DEBUG_HEADS = [None]
+DEBUG_GAPS = []
+GAP_OK = [0.85]  # a shape this near a canon hand (x its width) is its wrist or forearm (a watch between: 0.78)
+
+
+def _flagged(draw, k):
+    import hands_ps as hp
+    import of_cast as oc
+    saved = {}
+
+    def wrap(mod, name, pos):
+        f = getattr(mod, name)
+        saved[(mod, name)] = f
+
+        def g(*a, **kw):
+            a = list(a)
+            if "skin" in kw:
+                kw["skin"] = FLAG
+            elif len(a) > pos:
+                a[pos] = FLAG
+            else:
+                kw["skin"] = FLAG
+            return f(*a, **kw)
+        setattr(mod, name, g)
+    wrap(hp, "draw", 5)
+    for nm in ("clutch", "handle_grip", "phone_grip"):
+        wrap(oc, nm, {"clutch": 4, "handle_grip": 5, "phone_grip": 6}[nm])
+    try:                                                        # the library hand, for the canon's pending rows only (the
+        import hand_lib_v4 as hl_                               # FUNC gate fails it on any other job)
+        wrap(hl_, "draw_lr", 6)
+    except ImportError:
+        pass
+    try:
+        return draw(k)
+    finally:
+        for (mod, name), f in saved.items():
+            setattr(mod, name, f)
+
+
+PICTURE_ALLOW = {                                              # looked at, not hands (29 Nov): the set or clothes in a
+    "3.6": [((338, 455), "the counter's face, the Client's skin tone")],   # skin tone, within his reach
+    "7.1": [((371, 432), "Don's khaki knee")],
+}
+
+
+def picture_pass(sid, cam, draw, plant=None, save=None):
+    """-> faults: skin shapes of a hand's size, outside the heads, that no canon hand function drew."""
+    import numpy as np
+    from scipy import ndimage
+    import hands_lr
+    out = []
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(s); k = Ctx(c, 0)
+    c.set_source_rgb(1, 1, 1); c.paint()
+    c.save(); sbv.view(c, *cam)
+    nc.NO_THRONE_CONFETTI[0] = True
+    try:
+        with hands_lr.shot():
+            h = _flagged(plant or draw, k) or {}
+        heads = {}
+        for who, v in h.items():
+            if isinstance(v, tuple) and len(v) == 3 and who in SC:     # the robot's too: its screen shows Don's face
+                bx, by = c.user_to_device(v[0], v[1])
+                heads[who] = (bx, by, v[2] * c.get_matrix()[0])
+        zoom = c.get_matrix()[0]
+    finally:
+        nc.NO_THRONE_CONFETTI[0] = False
+    c.restore()
+    s.flush()
+    a = np.frombuffer(s.get_data(), np.uint8).reshape(H, s.get_stride() // 4, 4)[:, :W, :3][:, :, ::-1] / 255.0
+    if save:
+        s.write_to_png(save)
+    flag = (a[:, :, 0] > 0.9) & (a[:, :, 1] < 0.15) & (a[:, :, 2] > 0.9)
+    flag_dist = ndimage.distance_transform_edt(~flag)           # px to the nearest canon hand
+    DEBUG_HEADS[:] = [heads]
+    head_mask = np.zeros((H, W), bool)
+    yy, xx = np.mgrid[0:H, 0:W]
+    skins = {}
+    for who, (bx, by, r) in heads.items():
+        head_mask |= (xx - bx) ** 2 + (yy - by) ** 2 < (2.0 * r) ** 2   # the face, the neck, the ears, a bald dome
+        if who == "robot":
+            continue
+        disc = (xx - bx) ** 2 + (yy - by) ** 2 < (0.7 * r) ** 2   # his skin: the commonest light colour on his face
+        px_ = a[disc]
+        px_ = px_[px_.sum(1) > 1.5]
+        if len(px_):
+            q = np.round(px_ * 20).astype(int)
+            vals, cnt = np.unique(q, axis=0, return_counts=True)
+            mode = vals[cnt.argmax()]
+            skins[who] = px_[(q == mode).all(1)].mean(0)
+    hand_area = (17 * SC.get("don", 0.6) * zoom) ** 2
+    for who, col in skins.items():
+        m = (np.abs(a - col).max(2) < 0.045) & ~head_mask
+        lab, n = ndimage.label(m)
+        for i, sl in enumerate(ndimage.find_objects(lab), 1):
+            comp = lab[sl] == i
+            area = comp.sum()
+            if area < 0.25 * hand_area or area > 6 * hand_area:
+                continue
+            gap = flag_dist[sl][comp].min()
+            DEBUG_GAPS.append((who, int(sl[1].start + comp.shape[1] / 2), int(sl[0].start + comp.shape[0] / 2), round(gap, 1)))
+            if gap <= GAP_OK[0] * 17 * SC.get("don", 0.6) * zoom:
+                continue
+            ys_, xs_ = np.nonzero(comp)                         # a forearm (between a cuff or a watch and the hand) is
+            if len(xs_) > 5:                                    # long; a hand is not (2.4 to 1 at most)
+                ev = np.linalg.eigvalsh(np.cov(np.vstack([xs_, ys_])))
+                if ev[0] > 0 and (ev[1] / ev[0]) ** 0.5 > 2.4:
+                    continue
+            cy, cx = ndimage.center_of_mass(comp)
+            bx, by, r = heads[who]                              # only on his own body: within his reach of his head
+            px, py = sl[1].start + cx, sl[0].start + cy         # (the set's wood, a portrait, a lamp are not hands)
+            if not (abs(px - bx) < 3.5 * r and by - 1.0 * r < py < by + 7.0 * r):
+                continue
+            if any(abs(px - ax) < 25 and abs(py - ay) < 25 for (ax, ay), _ in PICTURE_ALLOW.get(sid, [])):
+                continue
+            out.append("PICTURE a %s-skin shape at (%d, %d), %d px, that no canon hand function drew (rules-hands 5: "
+                       "one hand for the cast)" % (who, sl[1].start + cx, sl[0].start + cy, area))
+    return out
+
+
+
+def picture_selftest():
+    """the plant: the Client's own cartoon hands back (client_ps.hand) must fail 1.6; the canon's must pass it."""
+    import client_ps
+    sp = specs("1.6")[0]
+    cam = search("1.6", sp) if sp.get("search", True) else sp["cam"]
+    ok_now = not picture_pass("1.6", cam, sp["draw"])
+    keep = client_ps.hand
+    client_ps.hand = rh.CLIENT_ORIG[0]
+    try:
+        planted = picture_pass("1.6", cam, sp["draw"])
+    finally:
+        client_ps.hand = keep
+    print("canon hands:", "PASS" if ok_now else "FAIL", "| planted cartoon hands:", "FAIL (as it must)" if planted else
+          "PASS (the check is blind)")
+    return ok_now and bool(planted)

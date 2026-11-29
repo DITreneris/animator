@@ -30,6 +30,10 @@ def setup():
     import hands_ps as hp
     import da_hand_gate as g
     da_arms._fix = lambda arm, d: arm                           # 1: hands_lr decides the side, alone
+    if CLIENT_CANON[0]:                                         # 5: the Client's hands through hands_ps
+        import client_ps
+        CLIENT_ORIG[0] = client_ps.hand
+        client_ps.hand = client_hand
     if TAPER[0]:                                                # 4: the canon's arm, tapered, in one cut-out
         import acts_ob as ac
         ac.arm = arm_tapered
@@ -149,7 +153,8 @@ def selftest():
 def _other_figure(fault):
     """hands_lr.check pairs a hand with the NEAREST other hand; two people standing close get paired across (3.9: Don's
     right hand with Father's left) and a correct hand is reported "turned away from the body". Such a fault is dropped
-    only when the hand is right against its own partner, the hand logged next to it by the same rig."""
+    only when the hand is right against its own partner, the hand logged next to it by the same rig (within 8 hand
+    widths: the Client's hands hang 6.3 widths apart, 29 Nov)."""
     import re
     import hands_lr
     m = re.match(r"THUMB hands_lr: \((\d+), (\d+), 'thumb turned away from the body'\)", fault)
@@ -160,7 +165,7 @@ def _other_figure(fault):
     r = rows.get(idx)
     for j in (idx - 1, idx + 1):
         n = rows.get(j)
-        if r and n and abs(n[2][0] - r[2][0]) < 6 * r[6] and abs(n[2][1] - r[2][1]) < 2.5 * r[6] \
+        if r and n and abs(n[2][0] - r[2][0]) < 8 * r[6] and abs(n[2][1] - r[2][1]) < 2.5 * r[6] \
                 and r[5] == hands_lr._sgn(n[2][0] - r[2][0]) and n[5] == hands_lr._sgn(r[2][0] - n[2][0]):
             return True                                         # thumbs toward each other: mirrored, toward the body
     return False
@@ -408,3 +413,28 @@ def arm_tapered(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
 
 ELBOW = [True]      # 4c (29 Nov, Tomas /grill-me after "a tube, no elbow" three times, v4 / v4b / v5): the drawing, not
                     # the angle: a bent arm (over 15 deg) gets a crease at the elbow's inside corner, two short ink folds
+
+
+# ---- 5 CLIENT_CANON (29 Nov, the picture pass, rules-hands 5): the Client's hands were client_ps.hand, episode 13's
+# cartoon hand (of_cast.cartoon_hand) and its own point and palm, in every shot he stands in (1.6, 3.2, 3.6, 3.7a-c,
+# 4.2, 6.3). The gate never saw them: they log nothing. Now they go through hands_ps (one hand for the cast): the rig's
+# styles map to the canon's rows, and its default ("fist", asked by no shot) is the canon's rest, `quiet`.
+# client_ps.py is not edited; the films that shipped keep their hands.
+CLIENT_CANON = [True]
+CLIENT_ORIG = [None]                                            # client_ps's own hand: the plant
+CLIENT_ROW = {"fist": "quiet", "point": "point", "palm": "palm"}
+
+
+def client_hand(k, hx, hy, w, skin, seed, d, side):
+    import client_ps
+    import hands_ps as hp
+    g = CLIENT_ROW.get(client_ps._STYLE.get("now", "fist"), "quiet")
+    if skin == client_ps.OIL:
+        skin = client_ps.HAND_OIL
+    xx = k.c.get_matrix()[0]                                    # the screen side (rules-hands: `arm` is the screen side,
+    arm = (1 if hx > 0 else -1) * (1 if xx > 0 or not MIRROR_FIX[0] else -1)   # -1 screen-left): the rig draws about its centre
+    return hp.draw(k, g, hx, hy, w, skin, d, ARM_SIGN[0] * arm)
+
+
+ARM_SIGN = [1]
+MIRROR_FIX = [False]   # a mirrored Client keeps the rig side: hands_ps reads the forearm in the rig's own (mirrored) units

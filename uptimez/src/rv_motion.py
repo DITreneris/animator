@@ -3,13 +3,13 @@
 Each test is the hardest moment of one beat at film rate: drawings change 15 times a second (acting), frames at
 30 fps; anticipation -> action -> settle -> hold. The world, the rigs, the night lock and every frame check are the
 layouts' (rv_layouts.render); only the cast and the props move. Episode 15's da_motion is the model (its build: the
-mp4 and an 8 fps strip for the cold viewers).
+mp4 and a 10 fps strip of the encoded file for the cold viewers).
 
   M1  1.1  the 0:01 joke: the robot's gripper pulls the card from under the caster, the throne rolls back off it,
            Don slides off its front onto the floor (board v2: "how does he end up on the floor" 0/3 name the pull)
 
   M2  3.6-3.7  the tick, his head turns, the mug tips, he dives under it, it lands on his palm, the steam
-  python3 rv_motion.py M1   ->  ../the-review/rv_motion_M1_v1.mp4 and rv_motion_M1_v1_8fps.png
+  python3 rv_motion.py M1   ->  ../the-review/rv_motion_M1_v1.mp4 and rv_motion_M1_v1_10fps.png
 """
 import math
 import os
@@ -116,9 +116,14 @@ def m1(t):
         c.save()
         c.translate(20 * fall, (floor_y - 30 - hip[1]) * fall * fall)
         c.translate(*hip); c.rotate(-1.1 * fall * fall); c.translate(-hip[0], -hip[1])
-        rpo.don_sprawl(k, "B", report=True)
+        o = rpo.don_sprawl(k, "B", report=True)
+        v_ = rpo.SPRAWL["B"]                                    # his head where it is drawn (the picture pass masks faces):
+        hd, (px_, py_) = o["head"], v_["hip"]                   # don_sprawl tilts the rig about his hip
+        ca, sa = math.cos(v_["tilt"]), math.sin(v_["tilt"])
+        dv = c.user_to_device(px_ + (hd[0] - px_) * ca - (hd[1] - py_) * sa, py_ + (hd[0] - px_) * sa + (hd[1] - py_) * ca)
         c.restore()
-        return {"don": (TX - 40, F - 200, R["don"] * SC["don"])}
+        hx_, hy_ = c.device_to_user(*dv)
+        return {"don": (hx_, hy_, R["don"] * SC["don"])}
 
     g = [(TX - 70, F - 120, 70, 90, L.bp.NIGHT_MONITOR, 0.40)]
     li = [(TX - 70, F - 120, 180, 1.0), (nc.DOOR[0], nc.DOOR[1], 260, 0.4)]
@@ -167,7 +172,9 @@ def m2(t):
             nc._shadow(k, 606, F + 10, 34)
             o = L.L.tilted(k, 606, F + 8, ang,
                            lambda: L.cp.client(k, 606, F + 8, SC["client"], look=(1, -0.6) if turn else (-1, 0)))
-            h["client"] = L.head(o, "client")
+            hx_, hy_, hr_ = L.head(o, "client")                 # the head turned with him (the picture pass masks faces)
+            ca, sa = math.cos(ang), math.sin(ang)
+            h["client"] = (606 + (hx_ - 606) * ca - (hy_ - F - 8) * sa, F + 8 + (hx_ - 606) * sa + (hy_ - F - 8) * ca, hr_)
         if nc._PASS[0] != "mask":
             L.dial(k, "3.6" if t < 0.13 else "3.7")             # the needle jumps to red: the warning
             if tick:
@@ -279,7 +286,7 @@ def m4(t):
     return sp
 
 TESTS = {"M1": dict(fn=m1, sid="1.1", dur=1.6, v=4, label=lambda t: "1.1b"),
-         "M2": dict(fn=m2, sid="3.7", dur=1.8, v=3, label=lambda t: "3.6" if t < 0.53 else "3.7b"),
+         "M2": dict(fn=m2, sid="3.7", dur=1.8, v=3, label=lambda t: "3.7ms" if t < 0.87 else "3.7ml"),
          "M4": dict(fn=m4, sid="6.5", dur=3.05, v=6,
                    label=lambda t: "6.5r" if t < 0.33 else ("6.5o" if OPEN_WAY[0] else "6.5r") if t < 0.72 else "6.5" if t < 1.12
                    else "6.6" if t < 1.59 else ("6.7o" if OPEN_WAY[0] else "6.7r") if t < 1.99 else "6.7r" if t < 2.20
@@ -303,6 +310,7 @@ def gate(name, plant=None):
         lab = spec["label"](t)
         cam = sp["cam"]
         out += [(round(t, 2), lab, f) for f in L.hand_pass(lab, spec["sid"], cam, sp["draw"])]
+        out += [(round(t, 2), lab, f) for f in L.picture_pass(spec["sid"], cam, sp["draw"])]   # rules-hands 5: the picture
     return out
 
 
@@ -325,14 +333,18 @@ def build(name):
             subprocess.run(["cp", keep, path], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(tmp, "%03d.png"),
                     "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", out], check=True)
-    step = FPS // 8
-    picks = list(range(0, n, step))
+    # the strip: 10 fps out of the ENCODED file (rules-hands 6: "a 10 fps strip of the encoded file"; until 29 Nov it was
+    # cut from the PNGs and named "8fps" while it was 10)
+    dec = os.path.join(tmp, "dec")
+    os.makedirs(dec, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "fps=10", os.path.join(dec, "%03d.png")], check=True)
+    picks = sorted(f for f in os.listdir(dec) if f.endswith(".png"))
     tw, th = 240, 427
     S = Image.new("RGB", (len(picks) * (tw + 6) + 6, th + 34), (245, 244, 240)); d = ImageDraw.Draw(S)
-    for j, i in enumerate(picks):
-        im = Image.open(os.path.join(tmp, "%03d.png" % i)).convert("RGB").resize((tw, th), Image.LANCZOS)
+    for j, f in enumerate(picks):
+        im = Image.open(os.path.join(dec, f)).convert("RGB").resize((tw, th), Image.LANCZOS)
         S.paste(im, (6 + j * (tw + 6), 28)); d.text((8 + j * (tw + 6), 6), "%d" % (j + 1), fill=(20, 20, 20))
-    png = os.path.join(EP, "rv_motion_%s_v%s_8fps.png" % (name, spec["v"]))
+    png = os.path.join(EP, "rv_motion_%s_v%s_10fps.png" % (name, spec["v"]))
     S.save(png)
     for f in fails:
         print("FAIL", f)

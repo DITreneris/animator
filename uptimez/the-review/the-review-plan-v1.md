@@ -430,3 +430,16 @@ Every stop sends the file, one line on what changed, the gates passed with evide
   - the snaps.
   Gate: M1 0, M4 0; the board has 0 frames with hand faults.
   **M2 has 27 JOB faults** (3.6/3.7b's rows don't list what the in-betweens draw: the dive, Pam). It was postponed to the animation stage with the rest of M2; its rows get written then.
+
+#### Hands canon audit (29 Nov, Tomas "ar ranku laikomes pagal canona?", then "tvarkom")
+- **The 10 fps strip** now comes from the encoded mp4 (rules-hands 6). It was cut from the PNGs and named "8fps".
+- **The picture check** (rules-hands 5): `rv_layouts.picture_pass`, plant `picture_selftest` (it must fail the Client's old hands, and does).
+  - It runs on the board and on every motion drawing (`rv_motion.py gate`).
+  - Two looked-at false positives are listed in `PICTURE_ALLOW` (the counter's face in 3.6, Don's khaki knee in 7.1b).
+- **What it found: the Client's own hands.** `client_ps.hand` (episode 13's cartoon hand) appeared in 1.6, 3.2, 3.6, 3.7a-c, 4.2, 6.3 and M2. The name gate never saw them.
+  - Now `rv_hands.CLIENT_CANON` routes them through `hands_ps`, at rest `quiet`, with the screen side for `hands_lr`. The thumb partner test is widened to 8 hand widths (his hands hang 6.3 apart).
+  - Rows added: 1.6, 3.2, 3.6, 3.7a, 6.3; M2 has its own (`3.7ms`, `3.7ml`). M1 and M2 heads follow the tilt, so the faces are masked.
+  - Before/after sheet: `the-review/rv_client_hands_canon_v1.png` (gitignored).
+- **Gates now:** board 0 hand and 0 picture faults; M1, M2, M4 0.
+- **Process:** a still to Tomas before every new render (rules-hands 4; M4 v5-v7 broke it).
+- **Canon:** rule 5 points to `picture_pass` (`--hands` no longer exists); a rig's own hand hook is a second hand system; the arm patches (`TAPER`, `SHOULDER`, `ELBOW`). Branch `hands-picture-check`.

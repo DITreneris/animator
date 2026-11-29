@@ -508,7 +508,7 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "1.3": "pam: quiet, quiet",
     "1.4": "father: clutch, quiet; don: quiet, saucer_hold; pam: quiet, -",
     "1.5a": "client: -, pinch", "1.5b": "client: -, quiet",
-    "1.6": "father: quiet, quiet",
+    "1.6": "father: quiet, quiet; client: quiet, quiet",
     "1.1b": "don: quiet, quiet",
     "1.7a": "father: pinch, -", "1.7b": "father: quiet, -",
     "2.1": "don: palm, palm; father: palm, quiet; sofia: quiet, quiet; pam: quiet, -",
@@ -517,10 +517,10 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "2.5": "sofia: quiet, quiet",
     "2.7": "don: quiet, quiet; father: quiet, quiet",
     "3.1": "don: quiet, quiet; father: quiet, quiet; pam: quiet, quiet",
-    "3.2": "don: quiet, quiet; pam: quiet, quiet",
+    "3.2": "don: quiet, quiet; pam: quiet, quiet; client: quiet, quiet",
     "3.4": "don: quiet, point",
-    "3.6": "don: quiet, quiet; pam: quiet, quiet",
-    "3.7a": "pam: quiet, quiet",
+    "3.6": "don: quiet, quiet; pam: quiet, quiet; client: quiet, quiet",
+    "3.7a": "pam: quiet, quiet; client: quiet, quiet",
     "3.7b": "client: -, palm; pam: quiet, quiet",
     "3.7c": "client: -, saucer_hold; pam: quiet, quiet",
     "3.7d": "client: -, saucer_hold",
@@ -539,11 +539,13 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "5.10": "don: quiet, palm",
     "5.11": "father: pinch, pinch",
     "6.1": "don: quiet, quiet; father: quiet, quiet",
-    "6.3": "don: quiet, quiet; father: quiet, quiet; sofia: quiet, quiet; pam: quiet, quiet",
+    "6.3": "don: quiet, quiet; father: quiet, quiet; sofia: quiet, quiet; pam: quiet, quiet; client: quiet",
     "6.4": "don: quiet, quiet", "6.5": "don: quiet, point", "6.6": "don: quiet, point",
     "6.7": "don: fist, fist",
     "6.5r": "don: quiet, quiet", "6.7r": "don: quiet, quiet",
-    "6.5o": "don: quiet, palm", "6.7o": "don: quiet, palm",     # 29 Nov (M4 v6: a fist passing the robot's shoulder "grips
+    "6.5o": "don: quiet, palm", "6.7o": "don: quiet, palm",
+    "3.7ms": "client: quiet, quiet; pam: quiet, quiet; don: quiet",     # M2 (29 Nov): standing and the dive, Don's
+    "3.7ml": "client: -, palm; pam: quiet, quiet; don: quiet",          # other hand out of frame; lying, the palm     # 29 Nov (M4 v6: a fist passing the robot's shoulder "grips
                                                                 # its arm" 2/2): the hand travels open (the row "Open hand")   # M4's in-betweens: the hand is quiet while the arm moves
                                                                 # (canon: raised point "points only on arrival")
     "6.8": "sofia: quiet, quiet",

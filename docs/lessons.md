@@ -1186,3 +1186,13 @@ Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems
   - The cause: one width (17), with the shoulder under his big head.
   - The episode-side opt-in (`rv_hands.TAPER`, `SHOULDER`) tapers the arm (episode 15's widths) and pivots a raised arm at the torso's top corner. After it: "from the shoulder" 2/2.
   - Still "long, stiff" 2/2: a 22° elbow does not show on a straight reach.
+
+## 253. *Approved.* hands: the name gate cannot see a hand that logs nothing (29 Nov)
+
+- **What happened.** Tomas asked whether we were following the hands canon. The audit found the Client's hands were episode 13's cartoon hand (`client_ps.hand`) in 8 board shots and in M2. Every gate passed, because a rig's own hand hook writes nothing to the gate's log.
+- **The rule existed:** rules-hands 5, "the check reads the picture". The tool it named (`bp_draw_audit.py --hands`) no longer exists.
+- **Now `rv_layouts.picture_pass`.** It draws the frame with the canon's hand functions in a flag colour, samples each person's skin from his face, and fails skin shapes of a hand's size within his reach that touch no flagged hand. It is planted on the Client's old hands.
+- **Calibration that mattered:**
+  - a forearm between a watch and the hand (gap 0.78 of a hand: allowed up to 0.85);
+  - a turned head is masked only if the drawing reports where the head really is (M1, M2);
+  - skin is sampled as the face's commonest colour, not its median.
