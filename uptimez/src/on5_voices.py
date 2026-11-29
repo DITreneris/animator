@@ -43,6 +43,11 @@ def spoken():
             ("p1", "PAM", "Some steal. Others knit.", pam_line())]
 
 
+def granny_line(speed=0.92):
+    """m0, 1.2 (script v6, Tomas 29 Nov: Sofia knows Mom, so the line is Mom's): the granny, sweet and quiet, voice F."""
+    return bc.mom("Just a granny, dear.", speed)
+
+
 def pam_line(gap=0.35):
     """One take with a comma at Pam's pace 1.00, the pause opened at the envelope's dip (a word boundary). Item by item,
     "steal" is heard as "steel / stealer" and "knit" as "net" at every pace (29 Nov, 24 takes); in one phrase at 1.00 it is 3 of 3."""

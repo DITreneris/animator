@@ -84,3 +84,6 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 ## Silhouette tests (29 Nov)
 
 - `trumpet`: tested (`tests/on5_silhouette_trumpet_v1.md`): pose 2, level, the mouthpiece at the mouth, one hand on the valves, the other under the bell; read as playing 2/2. Hands themselves not read (2/2): the Santa sleeves get fur cuffs in Don v2. Row: **trumpet (level)**, episode table only; the canon page is not changed.
+- `doff` (29 Nov, Don v3): the bow (4.3) read 0/2 three times (v1, v2 squash; v3 hip turn), so the gesture changed (Tomas: the hat off). Silhouette test, 3 variants, 2 cold viewers: **raised above the head** read as "hats off, thanks" 2/2; held out to the side read as "passing the hat for tips" 2/2 (a possible coin gag, not the bow); at the chest read as nothing 2/2. Row: **doff (raised)**, `grab` on the brim's middle; episode table only.
+- `torch` on the shoulder (Don v3): `handle_grip` (canon v5b) at the chest, the torch over the shoulder; cold 1/2 ("clutched to the chest", "a baton").
+- The beard's contacts (Don v3): pinched by its elastic (`pinch`) 2/2; wound on the torch 2/2; over the cap badge 1/2; Sofía's shoulder 0/2 ("glued to her chest"), so it now hooks on her earring (Tomas), not yet tested.

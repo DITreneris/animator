@@ -1,4 +1,13 @@
-"""v2 (29 Nov, after the outside review 7.5/10 and Tomas's "proceed"; v1 is don_on5_v1.py, its sheet kept):
+"""v3 (29 Nov, Tomas's "1, 2, 3", after the second review 6.5/10; v2 is don_on5_v2.py, its sheet kept):
+- the bow (4.3) is a HIP ROTATION: the legs planted, everything above the waist turns about the hip, the head its own
+  size (v2 squashed it), the arms hanging plumb, the beard hanging plumb from his chin on a stretched elastic (it lags);
+- the cheeks puff the head's own outline (4.2), not two discs inside it;
+- the beard TOUCHES what holds it: its elastic hooked over the cap badge; pinched in his glove (pinch row); wound round
+  the torch's barrel; over Sofia's shoulder, the elastic across the top of it;
+- the trumpet: one hand on the valves (grab), the other palm up under the bell (palm row);
+- the torch on his shoulder in a fist (handle_grip row, canon v5b), the elbow down;
+- the coat in parts: the sleeves a lighter red than the body panels, a seam at each armhole, a lining inside the open front.
+v2 (29 Nov, after the outside review 7.5/10 and Tomas's "proceed"; v1 is don_on5_v1.py, its sheet kept):
 - ONE beard: the same silhouette, size, toothed top edge and elastic everywhere (chin, cap, glove, torch, her shoulder);
 - the trumpet GOLD (the second accent, mom_on5.GOLD) and held LEVEL, the mouthpiece at his lips, one hand on the valves,
   the other under the bell (silhouette test v1: 2/2); the Santa coat's own wide sleeves with white fur cuffs (the test's
@@ -38,6 +47,8 @@ from kit import INK, cut, ellipse
 
 SANTA = (0.66, 0.16, 0.18)                                  # not mom_on5.RED: the accent pass turns it grey
 SANTA_DARK = (0.46, 0.10, 0.12)
+SLEEVE = (0.80, 0.24, 0.26)                                  # v3: the sleeves lighter than the body panels (parts read in grey)
+LINING = (0.86, 0.62, 0.58)                                  # v3: the coat's lining, inside the open front
 FUR = (0.95, 0.94, 0.91)
 FUR_SHADE = (0.72, 0.71, 0.68)
 BRASS = m5.GOLD                                             # v2: gold, the dream's second accent
@@ -85,7 +96,7 @@ def _santa_arm(orig):
     def arm(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
         hand = kit.HAND[0]; kit.HAND[0] = None
         try:
-            h = orig(k, sx, sy, a1, a2, SANTA, skin, seed, ln, w * 1.55)
+            h = orig(k, sx, sy, a1, a2, SLEEVE, skin, seed, ln, w * 1.55)
         finally:
             kit.HAND[0] = hand
         d = (math.sin(math.radians(a1 + a2)), math.cos(math.radians(a1 + a2)))
@@ -128,6 +139,10 @@ def _santa_costume(orig):
                 panel = [(sx * 34, bt - 4), (sx * 58, bt + 2), (sx * 76, hem), (sx * 36, hem), (sx * 40, bt + 150)]
                 cut(k, panel, SANTA, shadow=False, lw=2.2)
                 c = k.c
+                cut(k, [(sx * 34, bt + 4), (sx * 46, bt + 8), (sx * 50, hem - 4), (sx * 38, hem - 4), (sx * 42, bt + 150)],
+                    LINING, shadow=False, lw=1.6)                                               # v3: the lining, inside the front
+                c.set_source_rgb(*INK); c.set_line_width(2.2)                                   # v3: the armhole seam
+                c.new_path(); c.move_to(sx * 40, bt - 4); c.curve_to(sx * 60, bt + 10, sx * 64, bt + 40, sx * 58, bt + 62); c.stroke()
                 c.set_source_rgb(*SANTA_DARK); c.set_line_width(2.0)
                 c.new_path(); c.move_to(sx * 56, bt + 40); c.curve_to(sx * 60, bt + 110, sx * 66, bt + 170, sx * 68, hem - 8); c.stroke()
                 _fur(k, [(sx * 36, bt - 2), (sx * 40, bt + 150), (sx * 38, hem)], 12)        # the open front's trim
@@ -183,13 +198,40 @@ def _beard_shape(c, top):
         c.new_path(); c.move_to(dx, top + 14); c.curve_to(dx + 4, top + 34, dx - 4, top + 50, dx, top + 66); c.stroke()
 
 
-def beard_loose(k, x, y, s, ang=0.0):
+def beard_draped(k, sx_, sy_, s, side=1):
+    """v3: the beard over someone's shoulder: (sx_, sy_) the top of the shoulder; the elastic across it, the beard hanging
+    down the front of the shoulder, its top edge just under the shoulder line."""
+    c = k.c
+    bx, by = sx_ + side * 16 * s, sy_ + 14 * s
+    c.set_source_rgb(*INK); c.set_line_width(2.0 * s)
+    for d in (-1, 1):                                    # the elastic, over the shoulder's top and down behind
+        c.new_path(); c.move_to(bx + d * 26 * s, by + 4 * s); c.curve_to(bx + d * 18 * s, sy_ - 10 * s, sx_ - side * 20 * s, sy_ - 8 * s, sx_ - side * 30 * s, sy_ + 6 * s); c.stroke()
+    beard_loose(k, bx, by, s, side * 0.12, loops=False)
+
+
+SOFIA_EAR = (53, 30)                                      # her screen-right earring's stem, in her units from her head's centre
+
+
+def beard_earring(k, head, s_her, s, side=1):
+    """v3b (Tomas 29 Nov): the beard's elastic hooked on Sofia's earring; the beard hangs beside her neck, clear of her face."""
+    c = k.c
+    hx, hy = head
+    ex, ey = hx + side * SOFIA_EAR[0] * s_her, hy + SOFIA_EAR[1] * s_her
+    bx, by = ex + side * 26 * s, ey + 40 * s
+    c.set_source_rgb(*INK); c.set_line_width(2.0 * s)
+    for d in (-1, 1):
+        c.new_path(); c.move_to(ex + d * 1.5 * s, ey); c.line_to(bx + d * 26 * s, by + 4 * s); c.stroke()
+    beard_loose(k, bx, by, s, side * 0.10, loops=False)
+    c.new_path(); c.arc(ex, ey + 2 * s, 4 * s, math.pi, 2 * math.pi); c.set_line_width(2.4 * s); c.stroke()   # over the stem
+
+
+def beard_loose(k, x, y, s, ang=0.0, loops=True):
     """v2: the ONE beard off his face: the same silhouette and size as on his chin (no shrinking), (x, y) where its top edge
     is stuck, the elastic hanging in two loops below it."""
     c = k.c
     c.save(); c.translate(x, y); c.rotate(ang); c.scale(s * 0.86, s * 0.86)
     c.set_source_rgb(*INK); c.set_line_width(1.8)                       # the elastic, two loose loops
-    for sx in (-1, 1):
+    for sx in ((-1, 1) if loops else ()):              # v3 contacts draw their own elastic (cold test: the loops read as a copy)
         c.new_path(); c.move_to(sx * 34, 2); c.curve_to(sx * 60, 30, sx * 56, 70, sx * 30, 64); c.stroke()
     c.translate(0, -58)
     _beard_shape(c, 58)
@@ -199,6 +241,8 @@ def beard_loose(k, x, y, s, ang=0.0):
 def trumpet(k, x, y, s, ang=0.0):
     """A brass trumpet, the mouthpiece at (x, y), the bell along ang (pointing down and away from his face)."""
     c = k.c
+    BRASS, _bd, _bh = m5.GOLD_NOW[0]                                # the gold in force (m5.GOLD_NOW; antique from 29 Nov)
+    BRASS_DARK = _bd
     c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
     for col, w in ((INK, 9), (BRASS, 5)):
         c.set_source_rgb(*col); c.set_line_width(w); c.set_line_cap(1)
@@ -265,6 +309,21 @@ HANDS["play"] = ("grab", "grab")
 POSES["blow"] = POSES["play"]
 HANDS["blow"] = ("grab", "grab")
 HANDS["play"] = ("grab", "point_t")
+UNDER_BELL = (_along(98)[0], _along(98)[1] + 14 * TR_S)      # v3: the palm up under the bell
+POSES["play3"] = ik(-1, *_along(32)) + ik(1, *UNDER_BELL)
+HANDS["play3"] = ("grab", "palm")
+POSES["blow3"] = POSES["play3"]; HANDS["blow3"] = HANDS["play3"]
+UNDER_BELL4 = (_along(102)[0], _along(102)[1] + 30 * TR_S)     # board beat 04 v2: the palm lower, under the bell, off the tube
+POSES["play4"] = ik(-1, *_along(32)) + ik(1, *UNDER_BELL4)
+HANDS["play4"] = ("grab", "palm")
+POSES["blow4"] = POSES["play4"]; HANDS["blow4"] = HANDS["play4"]
+SH_TORCH = (-30, -214)                                         # v3: the fist at his chest, the torch over his shoulder
+POSES["torch_sh"] = ik(-1, *SH_TORCH) + (8, 0)
+HANDS["torch_sh"] = ("grab", "relax")
+POSES["pinch"] = POSES["glove"]; HANDS["pinch"] = ("relax", "pinch")
+
+
+CHEEKS_V3 = [True]
 
 
 def _faces(orig):
@@ -281,9 +340,22 @@ def _faces(orig):
             for sx in (-17, 17):                                          # eyes squeezed: > <
                 c.new_path(); c.move_to(sx - 9 * (1 if sx < 0 else -1), y - 6); c.line_to(sx + 7 * (1 if sx < 0 else -1), y); c.line_to(sx - 9 * (1 if sx < 0 else -1), y + 6); c.stroke()
                 c.new_path(); c.move_to(sx - 12, y - 14 + (6 if sx < 0 else 0)); c.line_to(sx + 12, y - 14 + (0 if sx < 0 else 6)); c.stroke()
-            for sx in (-1, 1):                                            # cheeks blown out, wide of the mouth
-                c.new_path(); c.arc(sx * 32, y + 30, 12, 0, 2 * math.pi); c.set_source_rgb(*skin); c.fill_preserve()
-                c.set_source_rgb(*INK); c.set_line_width(2.6); c.stroke()
+            if CHEEKS_V3[0]:                                              # v3: the head's own outline swells
+                for sx in (-1, 1):
+                    c.save(); c.translate(sx * 40, y + 24); c.scale(17, 19); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+                    c.set_source_rgb(*skin); c.fill()
+                    c.save(); c.new_path(); c.rectangle(-200, y - 200, 400, 400); c.arc_negative(0, y, 50, 2 * math.pi, 0)
+                    c.set_fill_rule(1); c.clip(); c.set_fill_rule(0)            # the stroke only outside the old outline
+                    c.save(); c.translate(sx * 40, y + 24); c.scale(17, 19); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+                    c.set_source_rgb(*INK); c.set_line_width(3.0); c.stroke(); c.restore()
+                    c.set_source_rgb(*skin); c.new_path(); c.arc(sx * 40, y + 24, 12, 0, 2 * math.pi); c.fill()   # hide the old line inside
+                c.set_source_rgb(*INK); c.set_line_width(1.6)
+                for sx in (-1, 1):
+                    c.new_path(); c.arc(sx * 38, y + 22, 7, -1.9 if sx > 0 else math.pi + 0.6, -1.0 if sx > 0 else math.pi + 1.5); c.stroke()
+            else:
+                for sx in (-1, 1):                                        # cheeks blown out, wide of the mouth
+                    c.new_path(); c.arc(sx * 32, y + 30, 12, 0, 2 * math.pi); c.set_source_rgb(*skin); c.fill_preserve()
+                    c.set_source_rgb(*INK); c.set_line_width(2.6); c.stroke()
             c.new_path(); c.arc(4, y + 28, 5, 0, 2 * math.pi); c.set_source_rgb(0.35, 0.08, 0.08); c.fill()
             c.set_line_cap(0)
             return
@@ -335,7 +407,7 @@ def _tired(orig):
 
 
 def santa(k, x, feet, s=0.60, pose="stand", face="tired", look=(0, 0), beard="chin", hat_down=False, trumpet_=None,
-          stretch=0.0, lean=0.0, hat_flop=False):
+          stretch=0.0, lean=0.0, hat_flop=False, hat=True):
     p = POSES.get(pose, pose)
     hands = HANDS.get(pose, ("relax", "relax"))
     with _swap((dv, "_costume", _santa_costume(dv._costume)), (sb, "don_signs", lambda *a, **kw: None),
@@ -346,7 +418,12 @@ def santa(k, x, feet, s=0.60, pose="stand", face="tired", look=(0, 0), beard="ch
     c.save(); c.translate(x, feet); c.rotate(lean); c.translate(-x, -feet)          # the hat and beard lean with him
     if hat_flop:                                            # the bow: the hat tips forward over the brow line (not the eyes)
         c.save(); c.translate(hx, hy - 30 * s); c.rotate(0.35); c.translate(-hx, -(hy - 30 * s))
-    _hat(k, hx, hy, s, hat_down)
+    if hat:
+        _hat(k, hx, hy, s, hat_down)
+    else:                                                   # v3 doff: the hat is in his hand; his one hair stands free
+        c.set_source_rgb(*INK); c.set_line_width(3.2 * s); c.set_line_cap(1)
+        c.new_path(); c.move_to(hx + 4 * s, hy - 48 * s); c.curve_to(hx + 10 * s, hy - 70 * s, hx + 24 * s, hy - 66 * s, hx + 18 * s, hy - 56 * s); c.stroke()
+        c.set_line_cap(0)
     if hat_flop:
         c.restore()
     if beard:
@@ -356,7 +433,7 @@ def santa(k, x, feet, s=0.60, pose="stand", face="tired", look=(0, 0), beard="ch
     if trumpet_ == "play":                                  # level, the mouthpiece at his lips; the hands over it
         trumpet(k, x + MOUTH[0] * s, feet + MOUTH[1] * s, s * TR_S, TR_ANG)
         hp.redraw_at(k, rx, ry); hp.redraw_at(k, lx, ly)
-        if pose == "blow" or face == "blow":                # 4.2: shoulders up (two strain lines), the pompom shaking
+        if pose in ("blow", "blow3", "blow4") or face == "blow":                # 4.2: shoulders up (two strain lines), the pompom shaking
             c.set_source_rgb(*INK); c.set_line_width(2.4 * s); c.set_line_cap(1)
             for sx in (-1, 1):
                 bx, by = x + sx * 46 * s, feet - 262 * s
@@ -368,6 +445,58 @@ def santa(k, x, feet, s=0.60, pose="stand", face="tired", look=(0, 0), beard="ch
     elif trumpet_ == "hold":
         trumpet(k, rx - 8 * s, ry - 4 * s, s * 0.9, 1.25)
         hp.redraw_at(k, rx, ry)
+    return o
+
+
+def bow3(k, x, feet, s=0.60, turn=0.55, face="tired", side=-1):
+    """4.3, v3: a bow by HIP ROTATION. Under the waist he stands as he stood (feet planted); above it the whole upper body
+    turns about the hip by `turn` toward `side`, the head keeping its size; the arms are set so they hang plumb; the beard
+    leaves his chin and hangs plumb on its stretched elastic (it lags behind the turn)."""
+    c = k.c
+    wy = feet + WAIST_Y * s
+    th = side * turn
+    d = math.degrees(th)
+    POSES["_bow3"] = (d - 4, 0, d + 4, 0)
+    HANDS["_bow3"] = ("relax", "relax")
+    c.save(); c.rectangle(x - 600, wy - 6 * s, 1200, 2000); c.clip()          # under the waist: as he stands
+    santa(k, x, feet, s, "stand", face, beard=None)
+    c.restore()
+    c.save(); c.translate(x, wy); c.rotate(th); c.translate(-x, -wy)
+    c.rectangle(x - 600, wy - 2000, 1200, 2000 + 2 * s); c.clip()
+    o = santa(k, x, feet, s, "_bow3", face, look=(0, 1), beard=None, hat_flop=True)
+    c.restore()
+    hx0, hy0 = o["head"]
+    ca, sa = math.cos(th), math.sin(th)
+    rx, ry = hx0 - x, hy0 - wy
+    hx, hy = x + rx * ca - ry * sa, wy + rx * sa + ry * ca                    # the head where the turn put it
+    ex, ey = hx + (-52 * ca - 4 * sa) * 0.86 * s, hy + (-52 * sa + 4 * ca) * 0.86 * s   # the elastic's ends at his ears
+    fx, fy = hx + (52 * ca - 4 * sa) * 0.86 * s, hy + (52 * sa + 4 * ca) * 0.86 * s
+    bx, by = hx + side * 6 * s, hy + 96 * s                                   # the beard: plumb under his chin, swung out
+    c.set_source_rgb(*INK); c.set_line_width(1.6 * s)
+    for (qx, qy), sx in (((ex, ey), -1), ((fx, fy), 1)):
+        c.new_path(); c.move_to(qx, qy); c.curve_to(qx, qy + 30 * s, bx + sx * 30 * s, by - 20 * s, bx + sx * 30 * s, by + 4 * s); c.stroke()
+    c.save(); c.translate(bx, by); c.scale(s * 0.86, s * 0.86); _beard_shape(c, 0); c.restore()
+    o["head"] = (hx, hy)
+    return o
+
+
+DOFF = {"high": ((70, -330), -0.2), "sweep": ((128, -226), 0.9), "chest": ((-4, -200), 0.0)}
+for _n, ((_tx, _ty), _a) in DOFF.items():
+    POSES["doff_" + _n] = (-8, 0) + ik(1, _tx, _ty)
+    HANDS["doff_" + _n] = ("relax", "grab")
+
+
+def doff(k, x, feet, s=0.60, variant="sweep", face="tired", look=(0, 1)):
+    """4.3, v3b (Tomas 29 Nov: the bow failed three times, the gesture changes): he takes the Santa hat off in his
+    screen-right hand and nods; the legs planted, the beard on his chin."""
+    o = santa(k, x, feet, s, "doff_" + variant, face, look=look, beard="chin", hat=False)
+    rx, ry = o["hands"][1]
+    a = DOFF[variant][1]
+    c = k.c
+    c.save(); c.translate(rx, ry); c.rotate(a); c.translate(-rx, -ry)
+    _hat(k, rx, ry + 34 * s, s)                              # the brim's middle in his fist
+    c.restore()
+    hp.redraw_at(k, rx, ry)
     return o
 
 
@@ -405,11 +534,41 @@ def cop(k, x, feet, s=0.60, pose="stand", face="neutral", look=(0, 0), beard=Non
     hx, hy = o["head"]
     (lx, ly), (rx, ry) = o["hands"]
     c = k.c
-    if torch_:                                              # v2: bigger, held with the canon handle_grip in his white glove
+    if torch_ == "shoulder":                                # v3: the torch on his shoulder, his fist at his chest
+        a = -2.05
+        torch(k, lx, ly, s * 1.7, a, False)
+        oc.handle_grip(k, lx, ly, 26 * s, a, c4.GLOVE_WHITE)
+    elif torch_:                                            # v2: bigger, held with the canon handle_grip in his white glove
         a = math.pi + 0.15 if pose == "torch" else 0.05
         torch(k, lx, ly, s * 1.7, a, beam)
         oc.handle_grip(k, lx, ly, 26 * s, a, c4.GLOVE_WHITE)
-    if beard == "cap":                                      # the same beard, its top stuck to the cap's side, hanging
+    if beard == "cap3":                                     # v3: its elastic hooked over the cap's badge, the beard hanging beside
+        bx, by = hx + 70 * s, hy - 30 * s
+        c.set_source_rgb(*INK); c.set_line_width(2.0 * s)
+        for dy in (-10, -2):
+            c.new_path(); c.move_to(bx - 26 * s, by + 4 * s); c.curve_to(hx + 30 * s, hy - 80 * s, hx + 10 * s, hy - 74 * s + dy * s, hx - 12 * s, hy - 58 * s + dy * s); c.stroke()
+        c.new_path(); c.arc(hx, hy - 60 * s, 13 * s, math.pi * 0.95, math.pi * 1.7); c.stroke()   # round behind the badge
+        beard_loose(k, bx, by, s, 0.18, loops=False)
+    elif beard == "pinch3":                                 # v3: he holds it by the elastic, pinched, the beard swinging below
+        bx, by = rx + 4 * s, ry + 56 * s
+        c.set_source_rgb(*INK); c.set_line_width(2.0 * s)
+        for sx in (-1, 1):
+            c.new_path(); c.move_to(rx, ry + 4 * s); c.line_to(bx + sx * 26 * s, by + 4 * s); c.stroke()
+        beard_loose(k, bx, by, s, 0.0, loops=False)
+        hp.redraw_at(k, rx, ry)
+    elif beard == "torch3" and torch_:                      # v3: the elastic wound twice round the barrel, the beard under it
+        a = math.pi + 0.15 if pose == "torch" else 0.05
+        tx, ty = lx + math.cos(a) * 14 * s * 1.7, ly + math.sin(a) * 14 * s * 1.7
+        bx, by = tx, ty + 46 * s
+        c.set_source_rgb(*INK); c.set_line_width(2.0 * s)
+        for sx in (-1, 1):
+            c.new_path(); c.move_to(tx + sx * 8 * s, ty + 6 * s); c.line_to(bx + sx * 26 * s, by + 4 * s); c.stroke()
+        beard_loose(k, bx, by, s, 0.05, loops=False)
+        for du in (-6, 6):                                  # the two turns over the barrel, in front of the beard's top
+            ux, uy = tx + math.cos(a) * du * s, ty + math.sin(a) * du * s
+            c.save(); c.translate(ux, uy); c.rotate(a); c.scale(3 * s, 14 * s); c.new_path(); c.arc(0, 0, 1, -math.pi / 2, math.pi / 2); c.restore()
+            c.set_source_rgb(*INK); c.set_line_width(2.2 * s); c.stroke()
+    elif beard == "cap":                                    # the same beard, its top stuck to the cap's side, hanging
         beard_loose(k, hx + 86 * s, hy - 46 * s, s, 0.10)
     elif beard == "glove":                                  # stuck to the back of his glove, hanging below his hand
         beard_loose(k, rx + 6 * s, ry + 8 * s, s, 0.0)
@@ -449,7 +608,7 @@ def sheet(out):
     W, H = 1700, 2400
     S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(S)
     c.set_source_rgb(*PAPER); c.paint()
-    label(c, "DON in OFFICE NOIR 5: THE RED THREAD  (v2, 29 Nov)", W / 2, 46, 28)
+    label(c, "DON in OFFICE NOIR 5: THE RED THREAD  (v3, 29 Nov)", W / 2, 46, 28)
     label(c, "Santa in mid-January (the vest and the stain under the open coat, a gold trumpet), then the cop. ONE beard, the same "
           "everywhere: it follows him like his past.", W / 2, 78, 15, False)
     fl = 560
@@ -458,26 +617,26 @@ def sheet(out):
         S_ = 0.9
         don_ps.don(k, 120, fl, S_, "stand", "neutral")
         santa(k, 400, fl, S_, "stand")
-        santa(k, 700, fl, S_, "play", trumpet_="play")
-        santa(k, 1010, fl, S_, "blow", face="blow", trumpet_="play", hat_down=True)
-        bow(k, 1380, fl, S_, 0.30, stretch=1.0)
+        santa(k, 700, fl, S_, "play3", trumpet_="play")
+        santa(k, 1010, fl, S_, "blow3", face="blow", trumpet_="play", hat_down=True)
+        doff(k, 1380, fl, S_, "high")
     p = panel(1640, 600, row1); c.set_source_surface(p, 30, 100); c.paint()
-    for x, t in ((120, "office Don"), (400, "Santa, tired"), (700, "4.1 the trumpet, level, gold"),
-                 (1010, "4.2 louder: cheeks, eyes shut, shoulders up"), (1400, "4.3 the bow: bent at the waist, the beard lags")):
+    for x, t in ((120, "office Don"), (400, "Santa, tired"), (700, "4.1 valves + palm under the bell"),
+                 (1010, "4.2 the cheeks swell the head"), (1400, "4.3 the hat off, raised (doff)")):
         label(c, t, 30 + x, 728, 14)
 
     def row2(k, c):
         S_ = 0.9
-        cop(k, 140, fl, S_, "stand", beard="cap", look=(0.6, -0.6))
-        cop(k, 470, fl, S_, "glove", face="annoyed", beard="glove", shake=True, look=(1, -0.3))
-        cop(k, 820, fl, S_, "torch", face="lost", beard="torch", torch_=True, beam=False)
-        so_ = n2.sofia(k, 1180, fl, 0.47 / 0.60 * S_, "n_walk", umbrella_=False, look=(-0.8, 0.4))
+        cop(k, 130, fl, S_, "stand", beard="cap3", look=(0.6, -0.6))
+        cop(k, 420, fl, S_, "pinch", face="annoyed", beard="pinch3", shake=True, look=(1, 0.3))
+        cop(k, 760, fl, S_, "torch", face="lost", beard="torch3", torch_=True, beam=False)
+        so_ = n2.sofia(k, 1060, fl, 0.47 / 0.60 * S_, "n_walk", umbrella_=False, look=(-0.8, 0.4))
         sh, sy_ = so_["head"]
-        beard_loose(k, sh + 84 * S_ * 0.78, sy_ + 62 * S_ * 0.78, S_ * 0.78, 0.35)   # on her shoulder, clear of her face
-        cop(k, 1460, fl, S_, "stand", face="confused", look=(-1, 0))
+        beard_earring(k, (sh, sy_), 0.47 / 0.60 * S_, S_ * 0.78, 1)
+        cop(k, 1420, fl, S_, "torch_sh", face="neutral", torch_="shoulder", look=(-0.6, 0))
     p = panel(1640, 600, row2); c.set_source_surface(p, 30, 760); c.paint()
-    for x, t in ((140, "6.1 on the cap"), (470, "6.1 the shake fails (annoyed)"), (820, "6.2 on the torch (lost)"),
-                 (1180, "6.5 on Sofia's shoulder"), (1460, "6.6 confused")):
+    for x, t in ((130, "6.1 elastic over the badge"), (420, "6.1 pinched, the shake fails"), (760, "6.2 wound on the torch"),
+                 (1060, "6.5 hooked on her earring"), (1420, "torch on the shoulder, fist")):
         label(c, t, 30 + x, 1388, 14)
 
     def faces(k, c):
@@ -494,29 +653,29 @@ def sheet(out):
     def scale(k, c):
         fl2 = 420
         n2.sofia(k, 90, fl2, 0.47 * 0.8, "n_walk", umbrella_=False)
-        santa(k, 250, fl2, 0.60 * 0.8, "play", trumpet_="play")
+        santa(k, 250, fl2, 0.60 * 0.8, "play3", trumpet_="play")
         m.rim_light(k, lambda: m.granny(k, 430, fl2, 0.50 * 0.8, "g_knit"))
-        cop(k, 570, fl2, 0.60 * 0.8, "stand", beard="cap")
+        cop(k, 570, fl2, 0.60 * 0.8, "stand", beard="cap3")
     p = panel(640, 460, scale); c.set_source_surface(p, 30, 1900); c.paint()
     label(c, "series scale: Sofia 0.47, Don 0.60, Mom 0.50", 30 + 320, 2384 - 6, 14)
 
     def phone(k, c):
-        santa(k, 330, 1000, 1.25, "play", trumpet_="play", look=(-1, 0.3))
+        santa(k, 330, 1000, 1.25, "play3", trumpet_="play", look=(-1, 0.3))
         n2.sofia(k, 110, 1060, 1.0, "n_walk", umbrella_=False, look=(1, 0))
     p = panel(540, 960, phone)
     c.save(); c.translate(700, 1900); c.scale(0.5, 0.5); c.set_source_surface(p, 0, 0); c.paint(); c.restore()
     label(c, "4.1 at 270 px", 700 + 135, 2396, 13)
-    rules = ["Rules this sheet keeps (v2)",
-             "- ONE beard (_beard_shape): same outline,",
-             "  size and elastic on chin, cap, glove,",
-             "  torch and Sofia's shoulder",
-             "- gold (second accent): the trumpet; also",
-             "  Sofia's hoops and Father's keys",
-             "- the stain: bigger, splashes, grey in the",
-             "  dream; nothing over his face",
-             "- Santa's own sleeves with fur cuffs; the",
-             "  trumpet level (silhouette test v1, 2/2)",
-             "- the torch: handle_grip, white glove"]
+    rules = ["Rules this sheet keeps (v3)",
+             "- ONE beard, and it TOUCHES what holds it:",
+             "  elastic over the badge, pinched, wound",
+             "  on the torch, hooked on Sofia's earring",
+             "- 4.3: the hat raised off his head (the bow",
+             "  failed 3x; silhouette test doff 2/2)",
+             "- the cheeks swell the head's outline",
+             "- trumpet: valves (grab) + palm under the bell",
+             "- torch on the shoulder in a fist (v5b)",
+             "- coat in parts: lighter sleeves, armhole",
+             "  seams, lining; gold = the second accent"]
     for i, r in enumerate(rules):
         c.select_font_face("Inter", 0, 1 if i == 0 else 0); c.set_font_size(16); c.set_source_rgb(*INK)
         c.move_to(1010, 1930 + i * 28); c.show_text(r)
@@ -525,5 +684,5 @@ def sheet(out):
 
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else "../characters"
-    sheet(d + "/uptimez-don-on5-v2-sheet.png")
+    sheet(d + "/uptimez-don-on5-v3-sheet.png")
     print("ok")

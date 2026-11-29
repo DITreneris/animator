@@ -41,3 +41,38 @@ Still open (next /grill-me): whose dream, who runs, who chases, what is under th
 | Traffic light | — | the pole, the cyan lamp, the crossing sign (no real sign artwork beyond the generic pictogram) |
 | Dome | — | the wrapped dome, scaffold ring, the long wall, trolley wires |
 | Blur transitions | the series' speed lines | a streak pass over the outgoing frame |
+
+## Tomas's picks, second photo walk (29 Nov, 17:50-17:55, 12 photos, not committed)
+
+| Photo | Pick | Where |
+|---|---|---|
+| 1-2, the cathedral square's market and tree | **the square** (beat 04): mid-January, the market over (shutters down, half the bulbs dark, the tree being taken down: a ladder, the bottom third dark); only Santa Don still plays | `src/square_on5.py` v1 |
+| 9-10, the park pavilion, string lights, long shadows | **the club from outside**, across the same square: the one place open; one hard light, long shadows | `square_on5.club` |
+| 5-6, the tree out of focus | the transition dream → office (7.1) | later |
+| 12, the park path with a dark strip | the dark strip of setts across the square (a path for the red thread) | `square_on5.paving` |
+| 3-4 carousel, 7-8 terrace, 11 | not taken (a new gag and set; the terrace's red bows break the one red) | — |
+
+Rules kept: the bulbs are WARM, never mom_on5.GOLD; no real building, sign or logo (the photo's hotel sign and the market's logo are not drawn); one key light (the floodlight, top left) and the club's door.
+
+## The cabaret's hall, set v1 (29 Nov, Tomas "pagrindinė salė, master scena, max effort")
+
+Module `src/cabaret_on5.py` (the set), `src/on5_board_b05.py` (the blocking, the sheets). Not Noir 4's club. One-point
+perspective, 540x960; the zones, each with one job:
+
+| Zone | Where | Job | Shots |
+|---|---|---|---|
+| A the stage | back, centre: proscenium, drapes, footlights, the spot from the flies (the key light) | the act: Pam (Pierrot) at the board, the robot (the fakir) | 5.1, 5.3, 6.1 |
+| B the booth | front left: a curved velvet banquette, its seat front over the seated legs, a dark glass table, two glasses, Father's keys, the low lamp | Father, the Client, the guards; the glasses, the keys, the lamp | 5.2, 5.4-5.8, 6.4-6.7 |
+| C the entrance | left wall, mid-depth: a door ajar, a blade of light | Sofía comes in; the red thread under the door | 5.1 |
+| D the cloakroom | right wall, mid-depth: a swing door, two lit portholes | Don's three swings | 5.10, 6.1 |
+| E Mom's table | right, mid-front: a small table, a lamp, an empty chair | the granny arrives | 5.4, 5.7 |
+| F the patrons | the middle: three tables, black silhouettes, heads to the stage | depth, life | 5.1, 6.4 |
+| G the chair | in front of the booth (off in 5.1) | the interrogation | 6.4-6.7 |
+
+Camera setups H1-H7 and the shot table: `on5_cabaret_plan_v1.png`. Home marks: `cabaret_on5.HOME`.
+Cold test (2 viewers, the 5.1 wide and the H5 frame): the place, the act, the booth and the woman at the door read 2/2.
+Fixed after it: the booth's eyes to the stage (they read "at the camera" 2/2); the keys redrawn as keys (read "a fan" 2/2);
+the red thread hidden behind the booth (read "a red stick" over its back 2/2); the lamp's cord dark (read "a glitch" 2/2);
+the left guard behind the banquette's end, the right one in front.
+Open: the forks read as knives in the wide (2/2): the close of the act (H3) shows them; H6 (the cloakroom door) is a
+sliver in a one-point room: 5.10/6.1 need their own drawing of the door, a reverse angle; the guards' eyes still to us.
