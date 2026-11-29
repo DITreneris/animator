@@ -237,35 +237,40 @@ def path4(keys, t):
     return keys[-1][1]
 
 
+OPEN_WAY = [False]   # M4 v7, Tomas 29 Nov: back to v6 (the fist on the way); True: v7's open hand
+
+
 def m4(t):
-    """6.5-6.7 in one camera, on the canon (v3, 28 Nov, Tomas "rankos vis dar nesilaiko kanono"; v1-v2 went to cold viewers
-    without the hand gate, so their reads do not count). Rows: at rest `quiet`; "Fingertip, raised to a thing above the
-    head" (RAISED: aimed at the screen's middle, the tip short of it by about a finger, the hand quiet while the arm
-    rises, pointing only on arrival); "Standing: fists on the hips, elbows out" (HIPS2, fists ON the hips).
-    0-0.20 he reads the screen; 0.20-0.27 the dip; 0.27-0.60 the arm rises, hand quiet; 0.60 the finger points; 0.60-1.00
-    the hover (a tremble); 1.00 his eyes up, shock, frozen to 1.47; 1.47-1.55 the finger curls back (quiet); 1.55-1.85 the
-    arm comes down to the hip, the left follows from 1.62; 1.85 both fists close on the hips; held to 2.8."""
+    """6.5-6.7 in one camera, on the canon. v3 (28 Nov): the canon rows (quiet, the raised point, fists on the hips).
+    v5 (29 Nov, Tomas /grill-me): a 35 deg elbow (RAISED) and Don a step nearer (DX_6); the robot's arm folded out of his
+    reach (ROBOT_ARMS_6); slower: the rise 0.45 s, the drop 0.40 s, and the upper arm never level with the forearm level
+    (v4b: "snaps" 2/2, "a tube from the chest" at the level frames 1/2): the forearm comes up by the chest first, then
+    the upper arm lifts with the forearm held up toward the screen, and down the same way.
+    0-0.20 he reads the screen; 0.20-0.27 the dip; 0.27-0.72 the rise, hand quiet; 0.72 the finger points; 0.72-1.12 the
+    hover; 1.12 his eyes up, shock, frozen to 1.59; 1.59 the finger curls back (quiet); 1.59-1.99 down the same way to
+    hanging; 1.99-2.20 both hands to the hips, the fists close there; held to 3.05."""
     import rv_layouts as LL
-    R = [(0.20, (8, 0)), (0.27, (2, 0)),                         # the dip, hanging
-         (0.38, (30, 110)),                                     # the forearm up in front of his chest, the hand quiet
-         (0.60, LL.RAISED[2:]),                                 # out along the same line to the screen: the finger points
-         (1.55, LL.RAISED[2:]),
-         (1.66, (30, 110)), (1.74, (10, 10)),                   # back the way it came, down to hanging (never level at
-         (1.95, LL.HIPS2[2:])]                                  # v3t: 3 drawings to the hips ("snaps" 2/2)                                  # the robot: v1's "reaching for the knob" 2/2)
+    up = lambda u: (u, max(36, 150 - u))                       # the forearm held up toward the screen while the upper lifts
+    R = [(0.20, (8, 0)), (0.27, (2, 0)),
+         (0.42, up(30)), (0.57, up(55)), (0.72, LL.RAISED[2:]),
+         (1.59, LL.RAISED[2:]), (1.73, up(55)), (1.87, up(30)), (1.99, (10, 10)),
+         (2.20, LL.HIPS2[2:])]
     r = path4([(k, (0, 0) + tuple(v)) for k, v in R], t)[2:]
-    l = path4([(1.68, (-8, 0)), (1.95, LL.HIPS2[:2])], t)
-    if 0.60 <= t < 1.47:
+    l = path4([(1.99, (-8, 0)), (2.20, LL.HIPS2[:2])], t)
+    if 0.72 <= t < 1.59:
         r = (r[0] + 1.0 * math.sin(t * 60), r[1])
     arm = tuple(l) + tuple(r)
-    if 0.60 <= t < 1.47:
+    if 0.72 <= t < 1.59:
         hands = ("relax", "point")
-    elif t >= 1.95:
+    elif OPEN_WAY[0] and (0.33 <= t < 0.72 or 1.59 <= t < 1.99):  # v7 (off): open on the way; read "a wave, high five" 2/2
+        hands = ("relax", "palm")
+    elif t >= 2.20:
         hands = ("fist", "fist")
     else:
         hands = ("relax", "relax")
-    if t < 1.00:
+    if t < 1.12:
         look, face = (1, -0.5), "neutral"
-    elif t < 1.95:
+    elif t < 2.20:
         look, face = (0.6, -1.0), "shock"
     else:
         look, face = (1, -0.2), "neutral"
@@ -275,8 +280,9 @@ def m4(t):
 
 TESTS = {"M1": dict(fn=m1, sid="1.1", dur=1.6, v=4, label=lambda t: "1.1b"),
          "M2": dict(fn=m2, sid="3.7", dur=1.8, v=3, label=lambda t: "3.6" if t < 0.53 else "3.7b"),
-         "M4": dict(fn=m4, sid="6.5", dur=2.8, v="4b",
-                   label=lambda t: "6.5r" if t < 0.6 else "6.5" if t < 1.0 else "6.6" if t < 1.47 else "6.7r" if t < 1.95
+         "M4": dict(fn=m4, sid="6.5", dur=3.05, v=6,
+                   label=lambda t: "6.5r" if t < 0.33 else ("6.5o" if OPEN_WAY[0] else "6.5r") if t < 0.72 else "6.5" if t < 1.12
+                   else "6.6" if t < 1.59 else ("6.7o" if OPEN_WAY[0] else "6.7r") if t < 1.99 else "6.7r" if t < 2.20
                    else "6.7")}
 
 

@@ -1367,18 +1367,19 @@ CAM511 = [(LINE_X + 10, F - 110, 2.35)]   # by hand: the plaque out above, the f
 
 
 # ---- Act VI: human approval required -----------------------------------------------------------------------------------
-def robot_in_throne(k, kind, look=(1, 0)):
+def robot_in_throne(k, kind, look=(1, 0), arms=None):
     """the robot set on the throne's cushion (K2's staging, rv_keys.k2), badge-free; its screen shows `kind`."""
     import rv_keys as rk
     with no_badge():
-        r = rp.robot(k, TX, SEAT_Y + 4, SC["robot"], look=look)
+        r = rp.robot(k, TX, SEAT_Y + 4, SC["robot"], look=look, arms=arms)
     sx, sy = r["screen"][:2]
     face = rk._don_head if kind == "APPROVER: CEO" else None
     drawn(lambda: pr.screen(k, sx, sy, 50 * SC["robot"] * 1.16, kind, face_fn=face))
     return head(r, "robot", "screen")
 
 
-RAISED = (-8, 0, 130, 24)   # 28 Nov, Tomas "rankos vis dar nesilaiko kanono": the canon's new row, "Fingertip, raised to a
+RAISED = (-8, 0, 120, 36)   # (29 Nov, Tomas /grill-me: a 35 deg elbow that shows; 22 deg read "long, stiff" 2/2)
+                            # 28 Nov, Tomas "rankos vis dar nesilaiko kanono": the canon's new row, "Fingertip, raised to a
                             # thing above the head": the arm straight up at the screen's middle (silhouette test 2/2)
 HIPS2 = (-62, 105, 62, -105)  # 28 Nov: the fists ON his hips, knuckles in (the gate's GESTURE HIPS: HIPS hung them beside
                               # the hips, 1.47 of the half width, "little flippers" in M4's cold test)
@@ -1387,7 +1388,10 @@ POINT_T = [True]              # 28 Nov, the gate's GESTURE on the board: 4.2's f
                               # panel's corner beside his face (no row; "raises a hand / waves" 2/2 twice): now a level
                               # `point` (the row "Fingertip, level") on the button, Don beside the machine. False: board v2
 CANON_6 = [True]              # 6.5-6.7 on the rows above; False: the board v2 drawings (RAISED 118/20 and HIPS)
-DX_6 = 10                     # with them, Don 10 nearer the throne: the tip short of the screen's edge by about a finger
+DX_6 = 18                     # with them, Don 18 nearer the throne: the tip short of the screen's edge by about a finger
+ROBOT_ARMS_6 = ((30, 20), (40, -30))  # 29 Nov, Tomas /grill-me "both on the far armrest": the screen-left arm across its
+                                      # lap to the far side, the gripper low, out of Don's reach (hanging, it stood behind
+                                      # his hand: "gripping a pole" 1/2; folded at the belly, under his fist: 2/2)
 HIPS = (-62, 80, 62, -80)   # fists on the hips, elbows out (rules: no crossed forearms; don_ps "vest" read as
                             # "crossed arms / hugging himself", cold 6.7 v1; three trials on a sheet, this one at the waist)
 
@@ -1439,7 +1443,7 @@ def don_close(arm=None, hands=("relax", "relax"), look=(1, -0.2), face="neutral"
     def draw(k):
         nc._room(k, pam_behind=False)
         drawn(lambda: pss.throne(k))
-        h = {"robot": robot_in_throne(k, "APPROVER: CEO")}
+        h = {"robot": robot_in_throne(k, "APPROVER: CEO", arms=ROBOT_ARMS_6 if CANON_6[0] else None)}
         nc._shadow(k, TX - 100 + dx, F + 70, 34)
         o = dp.don(k, TX - 100 + dx, F + 68, SC["don"], arm or "stand", face, look=look, hands=hands)
         h["don"] = head(o, "don")

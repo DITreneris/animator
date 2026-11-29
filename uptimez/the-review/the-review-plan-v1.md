@@ -398,3 +398,35 @@ Every stop sends the file, one line on what changed, the gates passed with evide
     - the robot's grey arm behind his hand, read as "gripping a pole" in 5 and 18 (1/2): tangency, move the hand or the reach;
     - snaps 4 -> 5 and 18 -> 19 (2/2): more drawings on the rise and the drop;
     - frames 6 and 17, the upper arm level, read "from the chest" (1/2).
+
+#### M4 v5 (29 Nov, Tomas /grill-me: a 35° elbow and Don a step nearer, the robot's arm out of reach, slower)
+- Gate: 0 faults. 6.5–6.7 stills pass.
+- **Cold, 2 fresh viewers:** the story reads 2/2. The faults did not fall:
+  - the raised arm is "one straight tube, no elbow" 2/2. Third time (v4, v4b, v5): rule 7 says change the gesture, not its angle;
+  - the robot's folded forearm sits where Don's fist passes in 7 and 18: "gripping the rod" 2/2 (was 1/2 with the hanging arm);
+  - snaps 4 -> 5 and 22 -> 23 2/2: a 0.15 s key segment is two drawings;
+  - the arm's root moves between collar and mid-chest (1/2): the shoulder pivot eases in from 45 to 90 deg.
+- Two rounds on the same faults: stopped and back to Tomas (G6). Not committed, not pushed.
+- **Tomas /grill-me (29 Nov):** an elbow mark on the rig; the robot's arms to the far side; the snaps go to the animation stage.
+- **v6:**
+  - `rv_hands.ELBOW`: a crease at the inside corner of a bent arm;
+  - `ROBOT_ARMS_6` (30, 20) / (40, -30): the robot's screen-left arm across its lap, the gripper low;
+  - the rise's middle key lowered (`up(55)`).
+- **Cold, 2 fresh viewers:**
+  - the elbow is "visible, with small crease lines" (1/2); the other still sees "a tube with no elbow" in the point (1/2). Better than 2/2.
+  - "His fist on the robot's grey arm, gripping it" in 7 and 18, 2/2. Don's reach crosses the robot's left shoulder, where any arm of the robot starts.
+  - In the V frames 5-6 and 19-20 the arm's root sits low (1/2).
+  - Nothing floats; no second arm 2/2.
+- **Tomas /grill-me: the hand opens earlier. v7:** `palm` ("Open hand") on the way up and down (rows `6.5o`, `6.7o`); gate 0 faults.
+- **Cold, 2 fresh viewers:** worse.
+  - The open hand reads as "a wave, hello" in 5-6 and 19-20, and as "a high five / stop / hailing" in 7 and 17. 2/2, a new misread.
+  - Gripping the robot's arm: 1/2 (was 2/2).
+  - The pointing arm "a straight tube" 2/2; the crease is "a small mark that hints at a joint".
+  - The fingertip "at the bow tie": it reads as already poking (1/2).
+- Third round on M4's hands with the faults not falling: stopped, back to Tomas.
+- **Tomas: back to v6** (`rv_motion.OPEN_WAY = False`). The rest of M4 goes to the animation stage:
+  - the fist passing the robot's shoulder;
+  - the elbow on the straight reach;
+  - the snaps.
+  Gate: M1 0, M4 0; the board has 0 frames with hand faults.
+  **M2 has 27 JOB faults** (3.6/3.7b's rows don't list what the in-betweens draw: the dive, Pam). It was postponed to the animation stage with the rest of M2; its rows get written then.

@@ -542,7 +542,9 @@ HANDS = {k_: _h(v_) for k_, v_ in {
     "6.3": "don: quiet, quiet; father: quiet, quiet; sofia: quiet, quiet; pam: quiet, quiet",
     "6.4": "don: quiet, quiet", "6.5": "don: quiet, point", "6.6": "don: quiet, point",
     "6.7": "don: fist, fist",
-    "6.5r": "don: quiet, quiet", "6.7r": "don: quiet, quiet",   # M4's in-betweens: the hand is quiet while the arm moves
+    "6.5r": "don: quiet, quiet", "6.7r": "don: quiet, quiet",
+    "6.5o": "don: quiet, palm", "6.7o": "don: quiet, palm",     # 29 Nov (M4 v6: a fist passing the robot's shoulder "grips
+                                                                # its arm" 2/2): the hand travels open (the row "Open hand")   # M4's in-betweens: the hand is quiet while the arm moves
                                                                 # (canon: raised point "points only on arrival")
     "6.8": "sofia: quiet, quiet",
     "6.9": "don: fist, fist; father: quiet, quiet",

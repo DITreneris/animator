@@ -386,8 +386,25 @@ def arm_tapered(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
         for q in pts[1:]:
             c.line_to(*q)
         c.close_path(); c.set_source_rgb(*kit.ARM_RIM[0]); c.set_line_width(2.2); c.stroke()
+    if ELBOW[0] and abs(a2) > 15 and inner:                     # 4c: the elbow's mark, a sleeve crease from the inside corner
+        c = k.c
+        ix, iy = inner[0]
+        vx, vy = ex - ix, ey - iy
+        m = math.hypot(vx, vy) or 1.0
+        vx, vy = vx / m, vy / m
+        ln_ = he * (1.3 if abs(a2) > 30 else 0.8)
+        c.new_path(); c.set_line_cap(1); c.set_source_rgb(0.12, 0.10, 0.10); c.set_line_width(2.0)
+        c.move_to(ix + vx * 1.5, iy + vy * 1.5); c.line_to(ix + vx * ln_, iy + vy * ln_)
+        px, py = -vy, vx                                        # a second, shorter fold beside it, toward the forearm
+        o = 3.2 * (1 if (px * d2[0] + py * d2[1]) > 0 else -1)
+        c.move_to(ix + vx * 2 + px * o, iy + vy * 2 + py * o); c.line_to(ix + vx * ln_ * 0.6 + px * o, iy + vy * ln_ * 0.6 + py * o)
+        c.stroke()
     if kit.HAND[0]:
         kit.HAND[0](k, hx, hy, w * 1.15, skin, seed, d2, 1 if a2 >= 0 else -1)
     else:
         ellipse(k, hx, hy, w * 0.6, w * 0.6, skin, seed, shadow=False, lw=2)
     return hx, hy
+
+
+ELBOW = [True]      # 4c (29 Nov, Tomas /grill-me after "a tube, no elbow" three times, v4 / v4b / v5): the drawing, not
+                    # the angle: a bent arm (over 15 deg) gets a crease at the elbow's inside corner, two short ink folds
