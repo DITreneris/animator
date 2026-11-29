@@ -1,4 +1,5 @@
-"""MOM'S UMBRELLA, "Office Noir 5: The Red Thread", the prop on its own. v2 (29 Nov, after the outside review "concept OK
+"""v3 sheet (29 Nov): the hand on the handle is the canon's handle_grip v5b (HANDLE_V5B), the sleeve into its wrist anchor.
+MOM'S UMBRELLA, "Office Noir 5: The Red Thread", the prop on its own. v2 (29 Nov, after the outside review "concept OK
 9/10, animation-ready FAIL 5/10" and Tomas's "tobulinam"); v1 is umbrella_on5_v1.py, its sheet kept.
 What v2 changes:
 - ONE construction (CONSTR): one length, EIGHT ribs everywhere (four panels show from the side), the ferrule fixed to the
@@ -39,6 +40,8 @@ RED, RED_DARK = m.RED, m.RED_DARK
 GLOVE = (0.24, 0.24, 0.27)                                  # v2: a tone lighter than the cloth
 SLEEVE = (0.13, 0.13, 0.15)
 SLEEVE_RIM = (0.55, 0.55, 0.60)
+HANDLE_V5B = [True]                                         # the canon's handle_grip v5b (29 Nov) for the hand on the handle
+_ARM = [1]
 CONSTR = dict(L=250, ribs=8, hub=168, r=118, runner_shut=70, runner_open=128, button=34, strap=112)
 
 
@@ -116,27 +119,39 @@ def _rim(c):
 
 def grip_back(k, ang_arm, s_arm=1.0, ln=80):
     """Her sleeve and wrist coming in along ang_arm (radians, prop coordinates, outward from the grip), and the back of her
-    hand behind the handle. Drawn BEFORE the umbrella."""
+    hand behind the handle. Drawn BEFORE the umbrella. With HANDLE_V5B the sleeve runs into the canon hand's wrist anchor."""
     c = k.c
-    ax, ay = math.cos(ang_arm) * ln * s_arm, math.sin(ang_arm) * ln * s_arm
+    ox, oy = 0.0, 0.0
+    if HANDLE_V5B[0]:
+        import hands_v4 as h4
+        _ARM[0] = 1 if math.sin(ang_arm) < 0 else -1
+        ox, oy = h4.wrist_anchor_v5b(0, 0, 26, 0.0, _ARM[0])
+        ang_arm = math.atan2(oy, ox) if abs(math.sin(ang_arm)) > 0.2 else ang_arm
+    ax, ay = ox + math.cos(ang_arm) * ln * s_arm, oy + math.sin(ang_arm) * ln * s_arm
     nx, ny = -math.sin(ang_arm), math.cos(ang_arm)
-    w0, w1 = 13, 17
-    pts = [(ax + nx * w1, ay + ny * w1), (nx * w0 + ax * 0.25, ny * w0 + ay * 0.25), (-nx * w0 + ax * 0.25, -ny * w0 + ay * 0.25),
-           (ax - nx * w1, ay - ny * w1)]
+    w0, w1 = 12, 17
+    pts = [(ax + nx * w1, ay + ny * w1), (ox + nx * w0, oy + ny * w0), (ox - nx * w0, oy - ny * w0), (ax - nx * w1, ay - ny * w1)]
     c.new_path(); c.move_to(*pts[0])
     for p in pts[1:]:
         c.line_to(*p)
     c.close_path(); c.set_source_rgb(*SLEEVE); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.2); c.stroke()
     c.new_path(); c.move_to(*pts[0]); c.line_to(*pts[1]); c.set_source_rgb(*SLEEVE_RIM); c.set_line_width(1.4); c.stroke()
-    cx, cy = ax * 0.25, ay * 0.25
-    c.new_path(); c.move_to(cx + nx * 15, cy + ny * 15); c.line_to(cx - nx * 15, cy - ny * 15)
+    cx, cy = ox + (ax - ox) * 0.12, oy + (ay - oy) * 0.12
+    c.new_path(); c.move_to(cx + nx * 14, cy + ny * 14); c.line_to(cx - nx * 14, cy - ny * 14)
     c.set_source_rgb(*SLEEVE_RIM); c.set_line_width(4); c.stroke()
+    if HANDLE_V5B[0]:
+        h4.handle_grip_v5b(c, 0, 0, 26, 0.0, GLOVE, _ARM[0], part="back", ink=EDGE)
+        return
     _line(c, [(ax * 0.22, ay * 0.22), (0, 0)], 16, GLOVE, 2.0)
     c.new_path(); c.save(); c.scale(13, 11); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
     c.set_source_rgb(*GLOVE); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.0); c.stroke()
 
 
 def grip_front(k):
+    if HANDLE_V5B[0]:
+        import hands_v4 as h4
+        h4.handle_grip_v5b(k.c, -2, 0, 26, 0.0, GLOVE, _ARM[0], part="front", ink=EDGE)
+        return
     oc.handle_grip(k, -4, 0, 24, 0.0, GLOVE)
 
 
@@ -441,5 +456,5 @@ def sheet(out):
 
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else "../office-noir-5"
-    sheet(d + "/uptimez-umbrella-on5-v2-sheet.png")
+    sheet(d + "/uptimez-umbrella-on5-v3-sheet.png")
     print("ok")
