@@ -152,9 +152,172 @@ def frame(name):
             import ss_anim5 as M5
             saved.append((M5, "_stamp0", M5._stamp0))
             M5._stamp0 = stamp
+    ex = extra(name)
+    for mod, attr, _, new in ex:
+        setattr(mod, attr, new)
     try:
         yield
     finally:
+        for mod, attr, old, _ in reversed(ex):
+            setattr(mod, attr, old)
         for mod, attr, old in reversed(saved):
             setattr(mod, attr, old)
         _M98[0] = None
+
+
+# ---------------------------------------------------------------- v6.2c (Tomas 30 Nov: "kur dengia robot veidą bubble,
+# 0:28 kodėl? skiriasi kokybė pačių bubbles?" and the outside audit of v6.2b)
+BUBBLE_SIZE = 26                 # every speech box one size (they were 24, 26, 28 and 30)
+BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 screen)}
+    "s6b": {"Sofía.": (270, 680), "Or a full": (270, 680)},      # off his badges ("a third name card")
+    "s10b": {"Personal data": (200, 400)},                       # above the robot: at (270, 830) the safe area pushed
+                                                                 # the box up onto its face
+    "s15b": {"Will Don": (190, 335)},                            # under the garland, the tail to Pam
+}
+YW_DELAY = 0.22                  # "You're welcome." pops when the robot says it, after the APPROVED stamp has lifted
+RUB_END, FLASH = 1.25, (1.25, 1.65)   # s6b: one rub while Sofia asks, then the arm still; one flash on the bare crown
+HEART_T = (1.0, 1.18)            # s8b: the heart after DON, its own beat (the pen lifted), popping in
+
+
+def _speech_wrap(name):
+    import xmas_bubbles as xb
+    o = xb.speech
+
+    def speech(k, s, anchors, t, t0, *a, **kw):
+        c = k.c
+        if "size" in kw:
+            kw["size"] = BUBBLE_SIZE
+        for key, at in BUBBLE_AT.get(name, {}).items():
+            if s.startswith(key):
+                kw["at"] = at
+                inv = cairo_inverse(c)
+                kw["at"] = inv(*at)
+        if s.startswith("You're welcome") and name == "s15b":
+            t0 = t0 + YW_DELAY
+            if t < t0:
+                return None
+        conv = lambda p: c.user_to_device(*p)
+        if isinstance(anchors, tuple):
+            anchors = conv(anchors)
+        elif anchors:
+            anchors = [conv(p) for p in anchors]
+        if kw.get("at"):
+            kw["at"] = conv(kw["at"])
+        c.save(); c.identity_matrix()                  # every box drawn at the frame's own scale (no push, no zoom)
+        try:
+            return o(k, s, anchors, t, t0, *a, **kw)
+        finally:
+            c.restore()
+    return xb, "speech", o, speech
+
+
+def cairo_inverse(c):
+    def inv(x, y):
+        return c.device_to_user(x, y)
+    return inv
+
+
+def _s12b_on_kiss():
+    """12's stamp came down on the top row while the bar appeared on the kiss: the stamp moved onto the kiss bar."""
+    import robot_ss as rs
+    import ss6_props as p6
+    kx, ky = p6.bar_point(47, 96, 1.25, "kiss", 0.06)
+    ky = 96 + (ky - 96) * 0.84
+    dx, dy = kx - 48, (ky - 5.5) - 80
+    o_stamp, o_il = rs.stamp_prop, rs.impact_lines
+
+    def stamp(k, x, y, *a, **kw):
+        c = k.c
+        if _M98[0] is not None:
+            px, py = c.user_to_device(0, 0)
+            m = c.get_matrix()
+            c.save(); c.set_matrix(_M98[0]); ux, uy = c.device_to_user(px, py); c.restore()
+            c.save(); c.set_matrix(_M98[0]); c.translate(ux + dx, uy + dy)
+            c.transform(cairo_scale_only(m, _M98[0]))
+            try:
+                return o_stamp(k, x, y, *a, **kw)
+            finally:
+                c.restore()
+        return o_stamp(k, x, y, *a, **kw)
+
+    def il(c, x, y, *a):
+        return o_il(c, x + dx, y + dy, *a)
+    return [(rs, "stamp_prop", o_stamp, stamp), (rs, "impact_lines", o_il, il)]
+
+
+def cairo_scale_only(m, base):
+    """The linear part of m relative to base (no translation)."""
+    import cairo
+    b = cairo.Matrix(*base); b.invert()
+    r = cairo.Matrix(*m).multiply(b)
+    return cairo.Matrix(r.xx, r.yx, r.xy, r.yy, 0, 0)
+
+
+def _s15_card():
+    """The APPROVED insert: his white card taller, APPROVED inside it under FROM: DON, not across the blue box."""
+    import ss_anim4 as M4
+    import robot_ss as rs
+    o_card = M4.card
+
+    def card(k, x, y, s, lift):
+        if s != 1.0:
+            return o_card(k, x, y, s, lift)
+        o_card(k, x, y, s, None)
+        c = k.c
+        c.save(); c.translate(x, y); c.rotate(-0.04); c.scale(s, s)
+        kit.rect(k, -40, 18, 80, 23, (0.99, 0.99, 0.97), 982, shadow=False, lw=1.8)
+        c.set_source_rgb(0.99, 0.99, 0.97); c.rectangle(-39.0, 16.0, 78.0, 7.5); c.fill()   # one card: no seam
+        c.restore()
+        if lift is not None and lift < 1:
+            c.save(); c.translate(x + 14 * s, y + 30 * s); c.rotate(-0.10); c.scale(0.85 * s, 0.85 * s)
+            c.set_source_rgb(*rs.GREEN); c.set_line_width(2.2); c.rectangle(-30, -8, 60, 15); c.stroke()
+            c.select_font_face("Inter", 0, 1); c.set_font_size(10.5); e = c.text_extents("APPROVED")
+            c.move_to(-e.x_advance / 2, 4); c.show_text("APPROVED")
+            c.restore()
+    return [(M4, "card", o_card, card)]
+
+
+def _heart_beat():
+    """s8b: the heart is not revealed with the pen; it pops in after DON, the pen lifted (its own beat)."""
+    import pam_sheet_ss as pss
+    import ss_sb as sb
+    o_h = pss.heart
+
+    def heart(c, x, y, s, col):
+        tl = sb.RAW_T - 17.6                                    # s8b's storyboard start
+        if col == pss.RED and abs(x - 13) < 1e-6:
+            if tl < HEART_T[0]:
+                return None
+            u = min(1.0, (tl - HEART_T[0]) / (HEART_T[1] - HEART_T[0]))
+            k_ = 1.35 - 0.35 * u if u < 1 else 1.0
+            k_ *= min(1.0, 0.3 + u * 1.4)
+            c.save(); c.translate(x, y); c.scale(k_, k_)
+            try:
+                return o_h(c, 0, 0, s, col)
+            finally:
+                c.restore()
+        return o_h(c, x, y, s, col)
+    return [(pss, "heart", o_h, heart)]
+
+
+def extra(name):
+    """The v6.2c patches for one shot: [(module, attr, old, new)]."""
+    out = [_speech_wrap(name)]
+    if name == "s12b":
+        out += _s12b_on_kiss()
+    if name == "s6b":
+        import props_ss as props
+        import ss_sb as sb
+        o_sp = props.sparkle
+
+        def sparkle(c, x, y, r, a=1.0):
+            tl = sb.RAW_T - 13.0
+            if r > 9 and not (FLASH[0] <= tl < FLASH[1]):          # the crown's flash (not the bg's small sparkle)
+                return None
+            return o_sp(c, x, y, r, a)
+        out.append((props, "sparkle", o_sp, sparkle))
+    if name == "s8b":
+        out += _heart_beat()
+    if name == "s15b":
+        out += _s15_card()
+    return out

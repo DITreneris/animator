@@ -94,7 +94,7 @@ def _no_ball(mod, skin):
         if col == skin and (rx, ry) == PALM_ON_DOME:
             if DOME_CLOTH[0]:                               # v6.2: a polishing cloth over his hand (the bare palm
                 import ss6_props as p6                      # read "a knob", "a fist", "a fist": change the gesture)
-                p6.cloth(k.c, x + 5, y + 0, 1.55, (sb_raw() * DOME_CLOTH[0]) % 1.0)
+                p6.cloth(k.c, x + 5, y + 0, 1.55, rub_phase())
                 return None
             if regrab(k, x, y, "palm", 90 ** 2, d=DOME_D):   # v6.1: the palm flat across the crown, bent at the wrist,
                 return None                                 # the fingers forward (quiet read "a knob" 2/2, wrap "a fist")
@@ -175,13 +175,15 @@ def _shot_hands(name):
         def don(k, *a, **kw):
             a = list(a)
             if len(a) > 3 and a[3] == "stand" and DOME_CLOTH[0]:     # v6.2: polishing from the shot's first frame
-                ph = 2 * math.pi * ((sb_raw() * DOME_CLOTH[0]) % 1.0)  # v6.2b: his whole forearm goes round, the rag
+                ph = 2 * math.pi * rub_phase()  # v6.2b: his whole forearm goes round, the rag
                 cx, cy, rx, ry = RUB_PATH                             # on his hand ("a little cloud spins": the rag
                 pose = tuple(sm[:2]) + dm.ik(1, cx + rx * math.cos(ph), cy + ry * math.sin(ph))   # went round alone)
                 ds.POSE_SMOOTH = pose                                 # don_ss draws the palm (and so the rag) only
                 try:                                                  # for pose == POSE_SMOOTH
                     a[3] = pose
-                    kw["glint"] = int(sb_raw() * 6) % 2 == 0
+                    import ss_mid62 as mid
+                    tl = sb_raw() - S6B_T0
+                    kw["glint"] = mid.FLASH[0] <= tl < mid.FLASH[1]     # v6.2c: one flash, when the rag stops
                     return orig_don(k, *a, **kw)
                 finally:
                     ds.POSE_SMOOTH = sm
@@ -385,6 +387,13 @@ def _gift_down():
             y = S.FEET - 64
         return o_card(k, x, y, s, lift)
     return [(S, "present", o_present, present), (M4, "card", o_card, card)]
+
+
+def rub_phase():
+    """v6.2c (audit: "the flash repeats, the rag flickers"): Don rubs while Sofia asks, then his arm stops."""
+    import ss_mid62 as mid
+    tl = min(sb_raw() - S6B_T0, mid.RUB_END)
+    return (tl * DOME_CLOTH[0]) % 1.0
 
 
 def sb_raw():
