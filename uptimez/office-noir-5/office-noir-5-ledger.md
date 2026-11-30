@@ -336,3 +336,101 @@ One row per version of anything (production process v2, rule 5). A version over 
   catch: 1 wide watch a, 2 cork watch close a, 4 pop throw close b, 6 pour catch pour2 c; 3 and 5 are Pam's 5.3 shots,
   no Sofía) -> on5_seq52_v11 (1, 2, 4, 6 with SOFIA_GREY; 3, 5 the v10 files). 5.5 v9, 5.6a/b v10, 5.7a/b v8, 5.9b v8
   re-rendered; sheet on5_seq55_59_v2. Old frames still md5-identical (the seq v10 matches prove the old path).
+- 30 Nov, Tomas "įdėk trumpą akių kadrą": 5.7ax v1 (shot57 "ax": CAM57X 5.2 on Father's face, the board's photos in the
+  frame's left, his pupils hard left). Cold (2, on5_seq57_v4: 5.7a, 5.7ax, 5.7b): his eyes on the board 2/2
+  ("sideways to the umbrella and its cards"; "sceptical, he has worked something out"). New: in 5.7b his look along the
+  thread to Sofía 0/2 ("straight ahead / at the big man"); nobody reacts to the thread.
+- 30 Nov, Tomas "taip": 5.7bx v1/v2 (shot57 "bx": CAM57XB 3.9, his face left, the thread along the table; v1 pupils
+  right, v2 down-right). The thread's red on the table had been greyed by the contact shadow drawn over it (fixed:
+  shadow first). Cold: v1 "he looks at the big man on his shoulder" 2/2; v2 "at the big man, or maybe the string" 2/2,
+  "no realisation on his face". In the same round 5.7ax read "away from the board, at the big man" 0/2 (the first
+  round: 2/2). Father's heavy-lidded pupils do not carry a direction, and to his right the Client's head is the
+  nearest thing: any look that way lands on him. Sheets on5_seq57_v5/v6.
+- 30 Nov, Tomas "darom" (eyeline cuts): 5.7ay v1 (shot57ay: the board filling the frame, his POV) after 5.7ax; 5.7by
+  v1 (CAM57YB: her face, the thread's loop on her gloved forearm) after 5.7bx. Sequence a, ax, ay, b, bx, by (sheet
+  on5_seq57_v7). Cold (2): he looks at the board, frame 3 his POV 2/2 (1: "or his mind's view"); "he follows the
+  thread to her" 1/2, "it's her: the board points to her" 2/2; by as his POV 1/2 (1: "an objective reveal"). Left:
+  the centre card's face (hair bun) does not read as Don; the thread "real or imagined?"; the umbrella's holder.
+- 30 Nov, Tomas "tvarkom": the board's hub photo as Santa Don (mom_on5.DON_ICON_V4: cap with bobble, fur brim, big
+  beard, moustache; on with SOFIA_GREY). 5.7 a v9, ax v2, ay v2, b v11, bx v4, by v2 (sheet on5_seq57_v8). Cold (2):
+  "the centre card is Santa; every string runs from him: he is behind everything" 2/2. Left: the long thread seems to
+  start at a corner card, not at Santa; "who holds the umbrella"; the keys "never do anything" (they do in 5.8-5.9).
+- 30 Nov, Tomas "darom": the physical thread across the table in 5.7b (my staging, not the script's: "his eyes go
+  along a thread to Sofía" meant the board's thread) is off (THREAD57 False); the board's thread from Sofía's photo to
+  Santa Don drawn thick in 5.7ay (mom_on5.BOARD_HI). The one physical thread stays 5.9's (Mom's, on the keys). 5.7 ay
+  v3, b v12, bx v5, by v3 (sheet on5_seq57_v9). Cold (2): the thick thread's card "looks like her", "the important
+  link" 2/2; "she is the key link to Santa" 2/2; his eyes in 5.7ax/bx still mixed (1/2).
+- 30 Nov, Tomas "paskutinis poliravimas": 5.7ax v3 / bx v6: in the inserts dh_cast.LOOK_GAIN 6.5 (the pupils to the eye corner) and face "brow" (his one face move: the brow up, the noticing). Not cold-tested (the last polish). Sheet on5_seq57_v10.
+- 30 Nov, /grill-me 5.10 (Tomas): four stills, the half-change as written, the set's cloakroom door. shot510: a =
+  shot57 "cx" (his eyes insert, no board); b-d the cloakroom door square on (its side-wall view in H6 was a sliver Don
+  hid: DOOR510, two swing leaves with portholes, the cloakroom lit behind, coats), Don at one place and size: b Santa
+  peering round the leaf (lean), c the cop's cap, one white glove, the Santa trousers at his knees, d the cop. Sheet
+  on5_seq510_v1. Cold (2): "the same man, a panicked quick-change caught in the act; frame 4 the funniest" 2/2; Santa
+  -> guard reads 2/2. Misses: frame 3 "a grey void, not the club": Father's look not linked to the door 2/2; the
+  trousers band read "holding something furry" 2/2 (moved down to the knees after the test); the porthole changed.
+- 5.10 v2 (CLUB510, opt-in, on by default for 5.10 only): the door set in the club's studded wall between two lit
+  sconces, a skirting board, patrons' heads and shoulders from behind at the bottom edges. Sheet on5_seq510_v2. Cold (2):
+  the club / cabaret seen from the tables 2/2 (fixed). Father's eyes: "maybe the older man's" 1/2, "the patrons'" 1/2
+  (partial). Santa -> Don reveal 2/2. Misses 2/2: the Santa hat -> peaked cap between b and c read as a continuity
+  glitch; the trousers band at the knees read as "a sack or a belly"; the chest prop read as a bouquet / blob.
+  Round 2 on 5.10 done; per the two-round rule, reported to Tomas before any further fix.
+- 5.10 v3 (FIX510, opt-in; v2 redraws byte-identical with it off, md5 checked b/c/d): c the Santa hat knocked half
+  off, hanging down his side by the cap (the pompom at his chin), motion ticks; the knees' "dome" redrawn as two
+  bunched trouser legs with folds, no fur; Don's stain left out of b and c. Sheet on5_seq510_v3. Cold (2, fresh):
+  "the costume is coming off / he is being unwrapped" 2/2 (the hat swap no longer reads as a glitch); the knees
+  "Santa trousers pulled down" 2/2 as first or second guess ("or torn wrapping"); no chest blob. New miss 2/2: the
+  hat's fur brim, hanging vertical, read as "a dark arm from off-screen pulling the hat off". Round 3: reported.
+- 5.10 v4 (HATHAND510, opt-in; v3 and v2 redraw byte-identical with it off, md5 checked): c the Santa hat in his own
+  fist at his right side (a doff_low pose by IK, the canon 4.3 doff gesture), hanging, brim in the grip. Sheet
+  on5_seq510_v4. Cold (2, fresh): the half-change "a fast change from Santa to the guard" 2/2; the knees "the Santa
+  trousers pulled down" 2/2. Miss 2/2 again: the hat's long fur brim, running past the right door edge, read as
+  "someone's fur-trimmed sleeve taking the hat / a third arm". Fourth reading of the same shape: reported, no fix.
+- 5.10 v5 (Tomas: A; HATFLOOR510, opt-in; HATHAND510 now off by default, v4/v3/v2 redraw byte-identical, md5
+  checked): c the Santa hat dropped on the floor in front of his feet, sitting crumpled on its brim, the pompom on
+  the boards; no hand near it. Cold (2, fresh): "the hat on the floor at his feet" 2/2, "no one else's hands" 2/2
+  (the off-screen-arm misread is gone), the half-change "caught mid-change" 2/2. Small miss 2/2: the hat vanished from
+  the floor in d (a jump) -> v5b: HATFLOOR510_D keeps it there in d (d v3 byte-identical with it off). Still slow for
+  one viewer: the zigzag trousers at the knees ("took a while"), read in the end 2/2. Sheet on5_seq510_v5.
+- 5.10 v6 (OTS510, opt-in; v3/v5 redraw byte-identical with it off, md5 checked): b-d over Father's shoulder: his
+  head and shoulders from behind at the bottom left (the canon back_father, s 1.95, turned to the door), the left
+  patrons dropped, the right ones kept. Sheet on5_seq510_v6. Cold (2, fresh): "the grey-haired man from frame 2,
+  seen from behind, the same striped grey hair" 2/2 watching the door; the club 2/2; Santa -> Don exposed in front
+  of him 2/2. Left over (not 5.10's): whose gloved hand holds the keys in 5.9b 2/2; the knee trousers still slow.
+- 5.10 v7/v8 (Tomas: "Father from behind a plain circle again?"): OTS510_RIG swaps the old back_father for the rig back
+  locked in 5.2 v10 (backs_on5.father_back2, sd 1: ear, slicked clumps, velvet); OTS510_CL adds the Client's rig back
+  (client_back2, sd -1) in the bottom right in place of the black-circle patrons (cold v7: "plain black circles" 2/2).
+  v6/v7 redraw byte-identical with the flags off. Cold v8 (2): Father "the old man from frame 2" 2/2; the Client
+  "maybe the man cut off in frame 1" 2/2, unsure. Hand count (spy on hands_ps.draw): Don 2 in b and d, 3 in c (the
+  white glove drawn over his bare left hand, one wrist); 5.9b Sofía's key wrist carries 3 layers (rig pinch + rim
+  glove + fist). Reported to Tomas before changing.
+- Hands v9 (Tomas: "how many hands has Don? the others? switch off, delete?"): new src/on5_hand_count.py spies on
+  hands_ps.draw for every scene-5 board, maps each hand to frame pixels, groups one wrist, prints hands per person
+  and STACKED wrists (exit 1). Fixes, opt-in, old boards byte-identical with the flags off (md5): NOGLOVE510 (5.10c:
+  the white glove over Don's bare hand dropped, Don 2) and ONEHAND59 (5.9b: the rig's raised hand not drawn under the
+  keys fist; the hand gate now 3 canon hands [2, 1], exact). Count after: Don 2/2/2 in 5.10b-d; the stacks left are
+  same-hand redraws (5.4c and 5.5 redraw_at over a prop), the rim layers (5.4bx, 5.9b: rim glove + fist), and 5.8a/b
+  (Father's masked-arm pass draws his hand twice, the palm on top). Cold v9 (2): no extra or stacked hands 2/2; the
+  keys hand "probably hers" 2/2 (before "whose?"), her arm dark on dark; 5.10a's fist at the right edge "belongs to
+  nobody" 2/2 (new). Sheet on5_seq59_510_v9.
+- Hands v9b (Tomas: "Taip"): ONEHAND58 (5.8a/b: Father's rig hand on the keys recorded, not drawn; the canon palm on
+  the front layer is that hand; gate 5 [2, 1, 2] exact; v7 byte-identical with it off) and NOCL510A (5.10a: the
+  Client left out of Father's insert; the "fist at the right edge" was his cut shoulder, no hand at all; 5.10a v1 and
+  5.7ax byte-identical). on5_hand_count: no visible stacked wrist left (5.8's pair at (329, 592) is F2's hidden copy,
+  outside the mask). Cold 5.8-5.10 (2): the 5.10a fist gone 2/2; no extra hands 1/2. Left: 5.9b keys fist "probably
+  hers, the arm hard to follow" 2/2 (dark on dark); 5.8a palm "a stack of fingers, one hand or two?" 1/2; 5.10c the
+  hanging belt ends under his hands "a second pair of wrists" 1/2. Sheet on5_seq58_510_v9.
+- Hands v10 (Tomas: "Tvarkom"): RIM59 (5.9b: the fist's light rim carried along her whole raised glove, RIM59W 12)
+  and NOBELT510 (5.10c: don_on5.BELT_ENDS, opt-out, leaves the undone belt's hanging ends off). v9 byte-identical
+  with both off (md5). Cold 5.8-5.10 (2): no extra hand, stacked hand or second wrists 2/2 (the 5.10c "wrists" gone);
+  5.9b arm "followed, only just, the glove sinks into the dark wall" 1/2, "probably hers, the arm hidden behind her
+  hair and earring" 1/2: third round on the keys arm, the gesture should change. New 1/2: 5.8a "the sleeve see-
+  through, the glass shows through his arm" and "a white cuff, a gap, then the hand". Sheet on5_seq58_510_v10.
+- 5.9b v11 (Tomas /grill-me: "mirror 5.8"; MIRROR59, opt-in, v10 byte-identical with it off): her screen-left rig arm
+  to the table by IK, `palm` in the glove over the flat keys in a lamp pool, the forearm and palm repainted over the
+  table through a mask (5.8's pass), the thread off the table's edge; CAM59M (370, 506, 4.2). Canon row added in the
+  animator repo's rules page (the uptimez repo's copy: on branch noir5-mom-glove-canon, not checked out; to add at
+  commit), hand-jobs 5.9 updated. Hand count 5.9b: Sofia 2, no stack. Cold 5.8-5.10 (2, fresh): the keys Father ->
+  nobody -> her 2/2; "the hand is hers, the glove unbroken to her shoulder" 2/2; frames 1 and 3 "the giving hand,
+  then the taking hand" 2/2; no extra hands 2/2. Left: the Client's shoulder at 5.9b's left edge "a grey blob" 2/2;
+  the knee trousers in 5.10c 2/2; the keys bigger than in 5.8 1/2. Sheet on5_seq58_510_v11.
+- 5.9b v12: CAM59M x 370 -> 380 (the Client's shoulder at the left edge smaller). Sheet on5_seq58_510_v12. Not cold-tested (a crop only).

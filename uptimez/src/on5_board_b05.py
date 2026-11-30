@@ -42,6 +42,7 @@ def _flags(on):
     sf.GLOVE5 = GLOVE_GREY if g_ else GLOVE_BLACK             # hands read on the dark club (5.9: "a black blob, a clip")
     sf.GLOVE_SHADE[0] = (0.40, 0.40, 0.44) if g_ else (0.30, 0.30, 0.34)
     sf.ARM_TAPER[0] = g_
+    m5.DON_ICON_V4[0] = g_                                    # (and the board's hub photo as Santa Don, 30 Nov)
     sf.ARM_W[0] = 1.3 if g_ else 1.0                          # (test v2: wider, the bare upper arm kept: the glove's edge)                                     # with it, her gloved arm as one tapered shape (30 Nov)
 
 
@@ -2506,6 +2507,10 @@ def anim53b(d, scale=2, frames=None, v=6):
 # b: the Client's head on Father's shoulder; the board lowered; Father's head still, his eyes along a red thread from
 # Sofía's photo to Sofía.
 CAM57 = [(266, 482, 1.86)]                                          # review 30 Nov: ~12% tighter
+THREAD57 = [False]                                                   # the physical thread across the table (5.7b): off
+CAM57YB = [(384, 500, 4.4)]                                         # 5.7by: her face, her forearm, the thread's loop
+CAM57XB = [(252, 486, 3.9)]                                         # 5.7bx: his face left, the thread along the table
+CAM57X = [(204, 440, 5.2)]                                           # the insert: his face right, the board's photos left
 BOARD57 = dict(a=(156, 420, 62, 0.0), b=(160, 428, 62, 0.10))   # b r3: barely lowered, her glove stays in frame       # hub x, y, radius, tilt down (radians)
 LEAN57 = [-0.05]                                                      # r3: Father toward the board in a
 TILT57 = dict(a=-0.12, b=-0.28)                                       # the Client, about his seat (negative: to Father)
@@ -2528,10 +2533,60 @@ def _inside57(k, cx, cy, r, grip, s):
     c.save(); c.translate(gx, gy); c.rotate(a); c.scale(s, s); um.duck(k); um.grip_front(k); c.restore()
 
 
+def shot57ay(out, scale=2):
+    """5.7ay (Tomas 30 Nov, the eyeline cut after 5.7ax): Father's POV, the board filling the frame, stage 2, its inside
+    lit, Mom's glove on the shaft at the lower left edge."""
+    import mom_on5 as m5_
+    WS, HS = W * scale, H * scale
+    rv = REV30[0]; REV30[0] = True
+    _flags(True)
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg); c.scale(scale, scale)
+        g_ = cairo.RadialGradient(270, 470, 40, 270, 470, 520)
+        g_.add_color_stop_rgb(0, 0.20, 0.19, 0.20); g_.add_color_stop_rgb(1, 0.06, 0.06, 0.07)
+        c.rectangle(0, 0, W, H); c.set_source(g_); c.fill()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0); c.scale(scale, scale)
+        c.save(); c.translate(270, 440); c.rotate(-0.08); c.translate(-270, -440)
+        m5_.BOARD_HI[0] = "sofia"                                        # the thread from Santa to Sofía's photo, thick:
+        try:                                                             # the one his eyes follow
+            _inside57_big(k, 270, 440, 236)
+        finally:
+            m5_.BOARD_HI[0] = None
+        c.restore()
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        REV30[0] = rv
+        _flags(False)
+
+
+def _inside57_big(k, cx, cy, r):
+    import mom_on5 as m5_
+    m5_.brolly_board(k, cx, cy, r, 2)
+    _inside57(k, cx, cy, 1, (cx - 120, cy + 420), 1.6) if False else None
+    import umbrella_on5 as um
+    c = k.c
+    gx, gy = cx - 150, cy + 470                                            # the shaft to her glove off the lower left edge
+    um._line(c, [(gx, gy), (cx, cy)], 9, um.RIB, 2.2)
+
+
 def shot57(beat, out, scale=2):
     import umbrella_on5 as um
     import mom_on5 as m5_
-    cam = CAM57[0]
+    if beat == "ay":                                                     # his POV of the board (eyeline cut, 30 Nov)
+        return shot57ay(out, scale)
+    noboard = beat == "cx"                                                # 5.10a: his eyes leave her for the door (no board)
+    if noboard:
+        beat = "ax"
+    pov = beat == "by"                                                    # his POV: the thread's end on her wrist, her face
+    if pov:
+        beat = "b"
+    ins = beat in ("ax", "bx")                                           # 5.7ax (Tomas 30 Nov): a short insert of Father's
+    if ins:                                                              # eyes on the board (3 cold rounds: his look in the
+        beat = beat[0]                                                   # medium read "at us" 0/2); the board's edge in frame
+                                                                         # 5.7bx: his eyes along the thread, right, to her
+    cam = (CAM57X[0] if beat == "a" else CAM57XB[0]) if ins else (CAM57YB[0] if pov else CAM57[0])
     WS, HS = W * scale, H * scale
     rv = REV30[0]; REV30[0] = True
     _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
@@ -2556,7 +2611,14 @@ def shot57(beat, out, scale=2):
             lean = LEAN57[0] if beat == "a" else 0.0                    # r3 (cold 0/2 "at us"): he leans to the board
             c.save(); c.translate(fx, 600); c.rotate(lean); c.translate(-fx, -600)
             try:
-                fo = dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "hard", (-0.95, -0.15) if beat == "a" else (0.95, 0.15))
+                lg = dc.LOOK_GAIN[0]
+                if ins:                                                  # last polish (30 Nov): in the inserts the pupils go to
+                    dc.LOOK_GAIN[0] = 6.5                                # the eye's corner, and his one face move: the brow up
+                try:
+                    fo = dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "brow" if ins else "hard",
+                                   ((-1.0, -0.25) if ins else (-0.95, -0.15)) if beat == "a" else ((1.0, 0.2) if ins else (0.95, 0.15)))
+                finally:
+                    dc.LOOK_GAIN[0] = lg
             finally:
                 dc.RING_ON[0] = ring
                 c.restore()
@@ -2565,11 +2627,15 @@ def shot57(beat, out, scale=2):
             c.save(); c.translate(cx_, 600); c.rotate(tilt); c.translate(-cx_, -600)
             wl = co.FACES["warm"]; co.FACES["warm"] = dict(wl, lid=0.86)
             try:
-                co.client(k, cx_, 615, cs_, "open", "warm", look=(0.0, 0.6), roll=False, badge=False)
-            finally:
+                if not (noboard and NOCL510A[0]):                         # v9 (cold: "a fist at the right edge that belongs
+                    co.client(k, cx_, 615, cs_, "open", "warm", look=(0.0, 0.6), roll=False, badge=False)   # to nobody"
+            finally:                                                      # 2/2: the Client's cut shoulder): 5.10a without him
                 co.FACES["warm"] = wl
             c.restore()
-          on5_hands.check("5.7" + beat, 6, [2, 2, 2])
+          if noboard and NOCL510A[0]:
+              on5_hands.check("5.10a", 4, [2, 2], exact=True)
+          else:
+              on5_hands.check("5.7" + beat, 6, [2, 2, 2])
         finally:
             hands_v4.disable()
         ob.grey_layer(fg, ob.CHAR_G)
@@ -2584,19 +2650,21 @@ def shot57(beat, out, scale=2):
             keys54(k, fo)
         finally:
             KEYS54S[0] = ks
-        bx, by, br, bt = BOARD57[beat]
-        c.save(); c.translate(bx, by); c.rotate(bt); c.scale(0.80, 1.0); c.translate(-bx, -by)   # 3/4 to us
-        _inside57(k, bx, by, br, (bx - 30, by + 92), 0.62)
-        c.restore()
-        if beat == "b":                                                  # the thread his eyes run along: Sofía's photo to her
+        if not noboard:
+            bx, by, br, bt = BOARD57[beat]
+            c.save(); c.translate(bx, by); c.rotate(bt); c.scale(0.80, 1.0); c.translate(-bx, -by)   # 3/4 to us
+            _inside57(k, bx, by, br, (bx - 30, by + 92), 0.62)
+            c.restore()
+        if beat == "b" and THREAD57[0]:                                  # the thread his eyes run along (my staging, not the
+                                                                         # script's: off since Tomas 30 Nov, the board's thread): Sofía's photo to her
             u, v = m5_.SLOTS["sofia"]
             ca, sa = math.cos(bt), math.sin(bt)
             px_, py_ = u * br * 0.80, v * br
             px, py = bx + px_ * ca - py_ * sa, by + px_ * sa + py_ * ca
-            hx_, hy_ = sx + 18 - 13, 514                                # r3: it ends on her, a loop round her gloved forearm
+            hx_, hy_ = sx + 18 - 20, 503                                # r3: it ends on her, a loop round her gloved forearm
+            contact(k, 270, 549, 70, 0.18)                                # (under the thread: over it, it greyed the red)
             m5_.yarn(k, [(px, py), (bx + 18, by + 52), (192, 528), (214, 540), (262, 548), (318, 546),   # review 30 Nov:
                          (352, 538), (hx_ - 2, hy_ - 2)], 2.0)                                       # lying ON the table
-            contact(k, 270, 549, 70, 0.18)
             c.new_path(); c.save(); c.translate(hx_ + 1, hy_ - 5); c.scale(5.5, 2.4); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
             c.set_source_rgb(*m5_.RED); c.set_line_width(2.0); c.stroke()
         ob.grey_layer(fr, ob.CHAR_G)
@@ -2663,11 +2731,18 @@ def shot58(beat, out, scale=2):
                 pose58 = (-20, 30, th + dl, -2 * dl)                     # (screen right; the elbow out and down)
             c.save(); c.translate(0, ln_)                                # (v3: he and the Client lean in together)
             try:
-                fo = dc.father(k, fx, 615, fs, pose58, "hard", (0.35, -0.35))
-                if ARM58V[0] >= 2:                                       # the same Father again, alone, for the arm's pass
-                    F2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c2 = cairo.Context(F2); k2 = Ctx(c2, 0)
-                    c2.scale(scale, scale); view(c2, *cam); c2.translate(0, ln_)
-                    dc.father(k2, fx, 615, fs, pose58, "hard", (0.35, -0.35))
+                import hands_ps as hq
+                dr58 = hq.draw
+                if ONEHAND58[0] and ARM58V[0] == 3:                      # v9 (count: his rig hand under the canon palm,
+                    hq.draw = lambda k_, g_, x_, y_, w_, sk_, d_, arm_: (None if arm_ == -1 else dr58(k_, g_, x_, y_, w_, sk_, d_, arm_))
+                try:                                                     # one wrist two hands): the hand on the keys is
+                    fo = dc.father(k, fx, 615, fs, pose58, "hard", (0.35, -0.35))   # recorded, not drawn; the palm is it
+                    if ARM58V[0] >= 2:                                   # the same Father again, alone, for the arm's pass
+                        F2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c2 = cairo.Context(F2); k2 = Ctx(c2, 0)
+                        c2.scale(scale, scale); view(c2, *cam); c2.translate(0, ln_)
+                        dc.father(k2, fx, 615, fs, pose58, "hard", (0.35, -0.35))
+                finally:
+                    hq.draw = dr58
             finally:
                 dc.RING_ON[0] = ring
             cx_, cs_ = cb.R_HOME["client"]
@@ -2679,7 +2754,10 @@ def shot58(beat, out, scale=2):
                 co.FACES["warm"] = wl
             c.restore()
             c.restore()
-          on5_hands.check("5.8" + beat, 6, [2, 2, 2])
+          if ONEHAND58[0] and ARM58V[0] == 3:                            # v9: his keys hand is the palm on the front layer
+              on5_hands.check("5.8" + beat, 5, [2, 1, 2], exact=True)
+          else:
+              on5_hands.check("5.8" + beat, 6, [2, 2, 2])
         finally:
             hands_v4.disable()
         ob.grey_layer(fg, ob.CHAR_G)
@@ -2775,6 +2853,15 @@ def shot58(beat, out, scale=2):
 CAM59X = [(412, 474, 5.4)]                            # 5.9bx: close on her face's side, her light hair behind the hand
 GLOVE59X = [(436, 452)]
 FORE59 = [0.68]                                       # r4: the pump seen a little from the front (toe shorter)
+NOCL510A = [True]                          # v9: 5.10a, Father's insert without the Client's cut shoulder
+ONEHAND58 = [True]                         # v9: 5.8 one hand per wrist (the rig hand under the palm off)
+MIRROR59 = [True]                          # v11: 5.9b mirrors 5.8a (her palm over the keys on the table)
+MIRROR59_L = [(-78, 96)]
+MIRROR59_K = [(-5, 4, -0.3, 0.8)]
+CAM59M = [(380, 506, 4.2)]
+RIM59W = [12]
+RIM59 = [True]                             # v10: 5.9b, the light rim along her whole raised glove
+ONEHAND59 = [True]                         # v9: one hand per wrist in 5.9b (the rig's raised hand off)
 HEEL59 = dict(x=430, y=790, s=1.45, toe=0.22)        # r3: shoe, ankle and the calf's start only        # r2 ("a plank" 2/2): closer, the calf and the hem only
 CAM59 = [(384, 476, 2.5)]
 SHAPE59 = ["grab"]                                    # her raised hand on the ring (30 Nov test: "grab")
@@ -2830,6 +2917,8 @@ def shot59(beat, out, scale=2):
             bg.write_to_png(out)
             return
         cam = CAM59X[0] if beat == "bx" else CAM59[0]
+        if MIRROR59[0] and beat == "b":
+            cam = CAM59M[0]
         bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
         c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
         ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
@@ -2848,19 +2937,51 @@ def shot59(beat, out, scale=2):
             c.restore()
             sx, sfeet, ss = cb.R_HOME["sofia_booth"]
             sx -= 6
+            mir = MIRROR59[0] and beat == "b"                           # v11 (Tomas: mirror 5.8): her gloved palm over
             pose = _sofia_pose("_59", (-30, 74), HAND59[0] if beat != "bx" else (30, 74))
+            if mir:                                                       # the keys on the lit table, as Father's in 5.8a
+                pose = _sofia_pose("_59m", MIRROR59_L[0], (30, 74))
+            ARM59M = []
             import sofia_on5 as sfo
             orig = sfo._gloved_arm
 
             def arm(k_, sx_, sy_, a1, a2, seed, ln=48, w=17):
                 sfo.GLOVE_SHAPE[0] = "pinch" if a1 > 90 or a1 < -90 else "quiet"
+                if mir:
+                    sfo.GLOVE_SHAPE[0] = "palm" if sx_ < 0 else "quiet"
+                    if sx_ < 0:
+                        d_ = lambda q: (math.sin(math.radians(q)), math.cos(math.radians(q)))
+                        e_ = (sx_ + d_(a1)[0] * ln, sy_ + d_(a1)[1] * ln)
+                        h_ = (e_[0] + d_(a1 + a2)[0] * ln, e_[1] + d_(a1 + a2)[1] * ln)
+                        ARM59M[:] = [k_.c.user_to_device(*e_), k_.c.user_to_device(*h_), k_.c.user_to_device_distance(w, 0)[0]]
+                    return orig(k_, sx_, sy_, a1, a2, seed, ln, w)
+                if RIM59[0] and (a1 > 90 or a1 < -90) and beat == "b":   # v10 (cold: "probably hers, the arm hard to follow"
+                    d_ = lambda q: (math.sin(math.radians(q)), math.cos(math.radians(q)))   # 2/2): the fist's light rim
+                    ex_, ey_ = sx_ + d_(a1)[0] * ln, sy_ + d_(a1)[1] * ln                    # carried along the whole
+                    hx_, hy_ = ex_ + d_(a1 + a2)[0] * ln, ey_ + d_(a1 + a2)[1] * ln          # glove, shoulder side to
+                    gx_, gy_ = sx_ + (ex_ - sx_) * 0.62, sy_ + (ey_ - sy_) * 0.62           # the fist, under it
+                    k_.c.set_source_rgb(0.82, 0.82, 0.86); k_.c.set_line_width(w * sfo.ARM_W[0] + RIM59W[0]); k_.c.set_line_cap(1); k_.c.set_line_join(1)
+                    k_.c.new_path(); k_.c.move_to(gx_, gy_); k_.c.line_to(ex_, ey_); k_.c.line_to(hx_, hy_); k_.c.stroke()
+                    k_.c.set_line_cap(0); k_.c.set_line_join(0)
+                if ONEHAND59[0] and (a1 > 90 or a1 < -90) and beat == "b":   # v9 (count: 3 hands on this wrist, cold "whose
+                    import hands_ps as hq                                 # hand?" 6/8): the rig's raised hand is not drawn,
+                    dr = hq.draw; hq.draw = lambda *a_, **kw_: None       # the fist over the keys is her only hand there
+                    try:
+                        return orig(k_, sx_, sy_, a1, a2, seed, ln, w)
+                    finally:
+                        hq.draw = dr
                 return orig(k_, sx_, sy_, a1, a2, seed, ln, w)
             sfo._gloved_arm = arm
             try:
                 so = sf.sofia(k, sx + 18, sfeet, ss, pose, "smile", (0.6, -0.5), gown=True)
             finally:
                 sfo._gloved_arm = orig; sfo.GLOVE_SHAPE[0] = "quiet"
-          on5_hands.check("5.9b", 4, [2, 2])
+          if mir:
+              on5_hands.check("5.9b", 4, [2, 2])
+          elif ONEHAND59[0] and beat == "b":                              # v9: her keys hand is the fist on the front layer
+              on5_hands.check("5.9b", 3, [2, 1], exact=True)
+          else:
+              on5_hands.check("5.9b", 4, [2, 2])
         finally:
             hands_v4.disable()
         ob.grey_layer(fg, ob.CHAR_G)
@@ -2895,6 +3016,24 @@ def shot59(beat, out, scale=2):
             c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
             bg.write_to_png(out)
             return
+        if mir:
+            (edx, edy), (hdx, hdy), wd = ARM59M
+            hx, hy = c.device_to_user(hdx, hdy)
+            c.save(); c.translate(hx, hy + 4); c.scale(1, 0.38)             # the lamp's pool on the table under her hand
+            cb._glow(c, 0, 0, 46, cb.WARM, 0.85); c.restore()
+            c.save(); c.translate(hx + MIRROR59_K[0][0], hy + MIRROR59_K[0][1]); c.rotate(MIRROR59_K[0][2])
+            keys_flat(k, 0, 0, MIRROR59_K[0][3]); c.restore()             # the keys first, flat on the table
+            kx_, ky_ = hx + MIRROR59_K[0][0], hy + MIRROR59_K[0][1]
+            m5_.yarn(k, [(kx_ + 8, ky_ + 4), (kx_ + 30, ky_ + 14), (kx_ + 46, ky_ + 40), (kx_ + 40, 600)], 1.8)   # the thread off the edge
+            ob.grey_layer(fr, ob.CHAR_G)
+            c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+            mk = cairo.ImageSurface(cairo.FORMAT_A8, WS, HS); cm = cairo.Context(mk)   # her forearm and palm again, over
+            cm.set_line_cap(1); cm.set_line_width(wd * 1.9)                             # the table and the keys (5.8's pass)
+            cm.move_to(edx + (hdx - edx) * 0.15, edy + (hdy - edy) * 0.15); cm.line_to(hdx, hdy); cm.stroke()
+            cm.arc(hdx, hdy, wd * 1.5, 0, 2 * math.pi); cm.fill()
+            c.set_source_surface(fg, 0, 0); c.mask_surface(mk, 0, 0)
+            bg.write_to_png(out)
+            return
         hx, hy = min(so["hands"], key=lambda p_: p_[1])               # the raised one (her gloved pinch, drawn by her
         po.keys(k, hx + 1, hy - 4, 0.62, 0.0, 0.12, v4=True)          # the ring first, her fist over it (test v2: "through
         import hands_ps as hp                                          # r3 (cold: "no hand" 2/2): her pinch again on top,
@@ -2915,3 +3054,183 @@ def shot59(beat, out, scale=2):
         REV30[0] = rv
         _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
         cb.REV_GLASSES[0] = True
+
+
+# ---- 5.10 (script v10; Tomas 30 Nov /grill-me: four stills, the half-change as written, the set's cloakroom door D).
+# a: Father's eyes insert, to the door (the eyeline cut taught by 5.7); b: the door, Santa Don peering round its leaf,
+# gulping; c: the leaf swings: half-changed (the cop's cap, one white glove, the Santa trousers at his knees, the beard
+# on); d: the cop. b-d share one framing (H6), so the change is the joke.
+CAM510 = [(468, 540, 1.75)]
+DON510 = [(270, 808, 1.42)]                # in the doorway, square on
+HAT510 = []
+NOBELT510 = [True]                         # v10: 5.10c, the undone belt's hanging ends left off
+NOGLOVE510 = [True]                        # v9: the white glove dropped (one hand per wrist)
+HATFLOOR510 = [True]                       # v5 (Tomas: A): the Santa hat dropped on the floor at his feet
+OTS510 = [True]                            # v6: b-d over Father's shoulder (his back, bottom left), the door his POV
+OTS510_RIG = [True]
+OTS510_CL = [True]
+OTS510_CL_AT = [(468, 846, 1.5)]
+OTS510_RIG_AT = [(122, 836, 1.6)]
+OTS510_AT = [(96, 880, 1.95, 0.30)]
+HATFLOOR510_D = [True]                     # v5b (cold v5: "the hat vanished from the floor in d" 2/2): it stays
+HATFLOOR510_AT = [(-6, 52, 0.10)]         # (dx from DON510 x in screen units, dy below the feet, rotation)
+HATHAND510 = [False]                       # v4: the Santa hat in his own fist, low at his side
+HATLOW510 = [(40, -150), -2.8]
+FIX510 = [True]                            # v3: hat half off in c, trousers as two bunched legs, no stain in b/c
+CLUB510 = [True]                           # v2: the club round the door (wall studs, sconces, patrons' backs)
+DOOR510 = [(150, 390, 230, 812)]           # the door's opening: x0, x1, y0, y1 (screen units)
+
+
+def shot510(beat, out, scale=2):
+    """b-d: the cloakroom door seen square on (its side-wall view was a sliver Don hid): two swing leaves with lit
+    portholes, the cloakroom lit warm behind; Don in its doorway at one size and place for all three."""
+    import don_on5 as dn
+    import on4_cast as c4
+    import on4_street as st_
+    if beat == "a":
+        return shot57("cx", out, scale)
+    WS, HS = W * scale, H * scale
+    rv = REV30[0]; REV30[0] = True
+    _flags(True)
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg); c.scale(scale, scale); k = Ctx(c, 0)
+        g_ = cairo.LinearGradient(0, 0, 0, H); g_.add_color_stop_rgb(0, 0.12, 0.11, 0.11); g_.add_color_stop_rgb(1, 0.08, 0.08, 0.08)
+        c.rectangle(0, 0, W, H); c.set_source(g_); c.fill()                       # the hall's wall
+        c.set_source_rgb(0.16, 0.15, 0.15); c.rectangle(0, 812, W, H - 812); c.fill()   # the floor
+        if CLUB510[0]:                                                    # v2 (cold: "a grey void, not the club" 2/2): the
+            c.set_source_rgb(0.20, 0.19, 0.19)                            # club's studded wall panel, two sconces, the
+            for yy in range(60, 800, 46):                                 # patrons' backs at the frame's edges
+                for xx in range(18, W, 46):
+                    if not (130 < xx < 410 and yy > 200):
+                        c.new_path(); c.arc(xx + (23 if (yy // 46) % 2 else 0), yy, 3.2, 0, 2 * math.pi); c.fill()
+            for sx_ in (92, 448):
+                c.set_source_rgb(0.12, 0.11, 0.11); c.rectangle(sx_ - 9, 300, 18, 34); c.fill()
+                cb._glow(c, sx_, 300, 70, cb.WARM, 0.55)
+                c.set_source_rgb(*cb.WARM_HI); c.new_path(); c.arc(sx_, 298, 7, 0, 2 * math.pi); c.fill()
+            c.set_source_rgb(0.25, 0.23, 0.21); c.rectangle(0, 806, W, 10); c.fill()   # a skirting board
+            for px_, ph, hat in (() if (OTS510[0] and OTS510_RIG[0] and OTS510_CL[0]) else ((470, 0.92, False), (530, 1.0, True)) if OTS510[0] else ((40, 0.95, True), (110, 0.80, False), (470, 0.92, False), (530, 1.0, True))):
+                hy_ = 960 - 150 * ph                                      # heads and shoulders, from behind, rim-lit
+                c.set_source_rgb(0.06, 0.06, 0.07)
+                c.new_path(); c.move_to(px_ - 70 * ph, 970); c.curve_to(px_ - 66 * ph, hy_ + 60 * ph, px_ + 66 * ph, hy_ + 60 * ph, px_ + 70 * ph, 970); c.fill()
+                c.new_path(); c.arc(px_, hy_ + 10 * ph, 34 * ph, 0, 2 * math.pi); c.fill()
+                if hat:
+                    c.rectangle(px_ - 44 * ph, hy_ - 12 * ph, 88 * ph, 8 * ph); c.fill()
+                    c.rectangle(px_ - 28 * ph, hy_ - 44 * ph, 56 * ph, 34 * ph); c.fill()
+                c.set_source_rgba(*cb.WARM, 0.55); c.set_line_width(2.4)
+                c.new_path(); c.arc(px_, hy_ + 10 * ph, 34 * ph, math.pi * 1.15, math.pi * 1.75); c.stroke()
+        X0, X1, Y0, Y1 = DOOR510[0]
+        g2 = cairo.RadialGradient((X0 + X1) / 2, Y0 + 260, 20, (X0 + X1) / 2, Y0 + 260, 360)   # the cloakroom, lit
+        g2.add_color_stop_rgb(0, 0.92, 0.84, 0.66); g2.add_color_stop_rgb(1, 0.46, 0.40, 0.32)
+        c.rectangle(X0, Y0, X1 - X0, Y1 - Y0); c.set_source(g2); c.fill()
+        for i_ in range(6):                                                   # coats on hooks behind him
+            hx_ = X0 + 22 + i_ * (X1 - X0 - 44) / 5
+            c.set_source_rgb(0.30, 0.27, 0.24); c.new_path(); c.move_to(hx_ - 16, Y0 + 70); c.line_to(hx_ + 16, Y0 + 70)
+            c.line_to(hx_ + 22, Y0 + 230); c.line_to(hx_ - 22, Y0 + 230); c.close_path(); c.fill()
+        c.set_source_rgb(*cb.INK); c.set_line_width(6); c.rectangle(X0, Y0, X1 - X0, Y1 - Y0); c.stroke()   # the frame
+        x, feet, s_ = DON510[0]
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+        st0 = dn._stain
+        if FIX510[0] and beat in "bc":
+            dn._stain = lambda *a, **kw: None                            # v3: the stain read "a bouquet / a blob" 2/2
+        try:
+            if beat == "b":
+                dn.santa(k, x, feet, s_, "stand", "lost", (-1.0, 0.0), lean=-0.22)
+            elif beat == "c":
+                if HATHAND510[0]:                                         # v4 (cold v3: the hanging hat read "an arm
+                    dn.DOFF["low"] = (HATLOW510[0], HATLOW510[1])          # from off-screen" 2/2; third miss, the gesture
+                    dn.POSES["doff_low"] = (-8, 0) + dn.ik(1, *HATLOW510[0])   # changes): the Santa hat in his own fist,
+                    dn.HANDS["doff_low"] = ("relax", "grab")               # lowered at his side (canon: 4.3 doff)
+                    o = dn.doff(k, x, feet, s_, "low", "lost", look=(-1.0, 0.0))
+                else:
+                    dn.BELT_ENDS[0] = not NOBELT510[0]                     # v10 (cold: "a second pair of wrists" 1/2)
+                    try:
+                        o = dn.santa(k, x, feet, s_, "stand", "lost", (-1.0, 0.0), hat=False)
+                    finally:
+                        dn.BELT_ENDS[0] = True
+                if FIX510[0]:                                             # v3 (cold v2: hat -> cap "a continuity glitch"
+                    hx_, hy_ = o["head"]                                  # 2/2): the Santa hat still half on, knocked
+                    if not (HATHAND510[0] or HATFLOOR510[0]): HAT510.append((hx_, hy_))                             # off over his ear by the cap (drawn after it)
+                    c.set_source_rgb(*cb.INK); c.set_line_width(2.6); c.set_line_cap(1)   # two motion ticks: it is falling
+                    for i_ in ((0, 1) if not (HATHAND510[0] or HATFLOOR510[0]) else ()):
+                        c.new_path(); c.move_to(hx_ - (92 + 12 * i_) * s_, hy_ - (30 - 16 * i_) * s_); c.line_to(hx_ - (106 + 12 * i_) * s_, hy_ - (18 - 16 * i_) * s_); c.stroke()
+                    c.set_line_cap(0)
+                c4.traffic_cap(k, o["head"][0], o["head"][1], s_)
+                if FIX510[0] and HAT510 and not (HATHAND510[0] or HATFLOOR510[0]):
+                    hx_, hy_ = HAT510.pop()
+                    c.save(); c.translate(hx_ - 60 * s_, hy_ - 12 * s_); c.rotate(1.45); c.scale(1, -1)   # brim up his
+                    dn._hat(k, 0, 40 * s_, s_); c.restore()                                                # side, tip hanging
+                if not NOGLOVE510[0]:                                     # v9 (count: 3 hands, the glove over his bare hand)
+                    import hands_ps as hp                                     # one white glove on (the cop's), the other bare
+                    (lx_, ly_), _ = o["hands"]
+                    og = hp.GLOVE[0]; hp.GLOVE[0] = {"shade": (0.80, 0.80, 0.82), "shine": True}
+                    try:
+                        hp.draw(k, "quiet", lx_, ly_, 17 * s_, (0.96, 0.96, 0.96), (0.0, 1.0), -1)
+                    finally:
+                        hp.GLOVE[0] = og
+                ky = feet - 62 * s_
+                if FIX510[0]:                                             # v3 (cold v2: "a sack or a belly" 2/2): two
+                    for sx in (-1, 1):                                    # bunched trouser legs round his knees, folds,
+                        l0, l1 = x + sx * 2 * s_, x + sx * 50 * s_        # no fur: pulled down over his own trousers
+                        a_, b_ = min(l0, l1), max(l0, l1)
+                        c.new_path(); c.move_to(a_ - 3 * s_, ky - 16 * s_)
+                        for i_ in range(5):                               # a wavy top edge (the gathered cloth)
+                            c.line_to(a_ + (b_ - a_) * (i_ + 0.5) / 5, ky - (20 if i_ % 2 else 13) * s_)
+                        c.line_to(b_ + 3 * s_, ky - 16 * s_); c.line_to(b_ + 5 * s_, ky + 18 * s_)
+                        for i_ in range(5):
+                            c.line_to(b_ - (b_ - a_) * (i_ + 0.5) / 5, ky + (22 if i_ % 2 else 15) * s_)
+                        c.line_to(a_ - 5 * s_, ky + 18 * s_); c.close_path()
+                        c.set_source_rgb(0.42, 0.40, 0.40); c.fill_preserve()
+                        c.set_source_rgb(*cb.INK); c.set_line_width(3.4); c.stroke()
+                        c.set_line_width(2.0)                             # the folds
+                        for f_ in (-6, 4):
+                            c.new_path(); c.move_to(a_ + 4 * s_, ky + f_ * s_)
+                            c.curve_to(a_ + (b_ - a_) * 0.35, ky + (f_ + 5) * s_, a_ + (b_ - a_) * 0.65, ky + (f_ - 5) * s_, b_ - 4 * s_, ky + f_ * s_); c.stroke()
+                else:
+                    for col, w_ in ((cb.INK, 0), ((0.42, 0.40, 0.40), 3)):    # trim round them
+                        c.set_source_rgb(*col); c.new_path()
+                        c.move_to(x - 48 * s_ - w_ * 0 , ky - 18 * s_); c.curve_to(x - 20 * s_, ky - 30 * s_, x + 20 * s_, ky - 30 * s_, x + 48 * s_, ky - 18 * s_)
+                        c.line_to(x + 52 * s_, ky + 22 * s_); c.curve_to(x + 20 * s_, ky + 32 * s_, x - 20 * s_, ky + 32 * s_, x - 52 * s_, ky + 22 * s_)
+                        c.close_path()
+                        if w_ == 0:
+                            c.set_line_width(4); c.stroke_preserve(); c.set_source_rgb(0.42, 0.40, 0.40); c.fill()
+                    c.set_source_rgb(0.96, 0.96, 0.94); c.set_line_width(12 * s_); c.set_line_cap(1)   # the fur cuff
+                    c.new_path(); c.move_to(x - 50 * s_, ky + 24 * s_); c.curve_to(x - 20 * s_, ky + 34 * s_, x + 20 * s_, ky + 34 * s_, x + 50 * s_, ky + 24 * s_); c.stroke()
+                    c.set_line_cap(0)
+            else:
+                dn.cop(k, x, feet, s_, "stand", "neutral", (-1.0, 0.0), beard="chin")
+        finally:
+            hands_v4.disable(); dn._stain = st0
+        W2 = (X1 - X0) / 2
+        def leaf(xa, xb, ya, yb, yc, yd, port):                               # a leaf as a quad (open ones foreshortened)
+            st_.poly(k, [(xa, ya), (xb, yb), (xb, yc), (xa, yd)], (0.32, 0.30, 0.29), 3.0)
+            px_, py_ = (xa + xb) / 2, (ya + yd) / 2 - 60
+            rr = max(6, abs(xb - xa) * 0.28)
+            c.save(); c.translate(px_, py_); c.scale(max(0.35, abs(xb - xa) / W2) * 0.55, 1)
+            c.set_source_rgb(*cb.WARM_HI); c.arc(0, 0, W2 * 0.28, 0, 2 * math.pi); c.fill()
+            c.set_source_rgb(*cb.INK); c.set_line_width(3); c.arc(0, 0, W2 * 0.28, 0, 2 * math.pi); c.stroke(); c.restore()
+        if beat == "b":                                                       # the right leaf shut, the left swung in a crack:
+            leaf(X0 + W2, X1, Y0, Y0, Y1, Y1, True)                           # he peers round the shut one's edge
+            leaf(X0, X0 + W2 * 0.35, Y0 - 18, Y0 + 6, Y1 - 6, Y1 + 18, True)
+        else:                                                                 # both leaves swung open toward us, foreshortened
+            leaf(X0 - W2 * 0.42, X0, Y0 - 30, Y0, Y1, Y1 + 30, True)
+            leaf(X1, X1 + W2 * 0.42, Y0, Y0 - 30, Y1 + 30, Y1, True)
+        if OTS510[0]:                                                     # v6 (cold: "the patrons' eyes" / "maybe the old
+            fx_, fy_, fs_, ft_ = OTS510_AT[0]                             # man's"): over Father's shoulder, his head from
+            if OTS510_RIG[0]:                                             # v7 (Tomas: "a plain circle again?"): the rig back
+                import backs_on5 as bo                                    # locked in 5.2 v10 (BACKS_RIG 2): his head turned
+                rx_, ry_, rs_ = OTS510_RIG_AT[0]                          # to the door, ear, jaw, slicked clumps, velvet
+                bo.father_back2(k, rx_, ry_, rs_, sd=1)
+                if OTS510_CL[0]:                                          # v7 (cold: the right patrons "plain black circles"
+                    qx_, qy_, qs_ = OTS510_CL_AT[0]                       # 2/2): the Client beside him, from behind (5.2's
+                    bo.client_back2(k, qx_, qy_, qs_, sd=-1)              # rig back), turned to the door too
+            else:
+                back_father(k, fx_, fy_, fs_, turn=ft_)                   # behind (canon back_father), turned to the door
+        if (beat == "c" or (beat == "d" and HATFLOOR510_D[0])) and FIX510[0] and HATFLOOR510[0] and not HATHAND510[0]:   # v5: the hat on the floor in front of
+            dx_, dy_, r_ = HATFLOOR510_AT[0]                                        # him, on its side, no hand near it
+            c.save(); c.translate(x + dx_ * s_, feet + dy_); c.rotate(r_); c.scale(1.0, 0.8)   # sitting crumpled on its brim
+            dn._hat(k, 0, 0, s_ * 0.72); c.restore()
+        ob.grey_layer(bg, ob.CHAR_G)
+        bg.write_to_png(out)
+    finally:
+        REV30[0] = rv
+        _flags(False)

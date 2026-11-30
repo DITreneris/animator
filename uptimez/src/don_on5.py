@@ -125,6 +125,9 @@ def _stain(k, x, y, seed=0):
     c.restore()
 
 
+BELT_ENDS = [True]                                       # Noir 5.10c v10: False leaves the undone belt's ends off
+
+
 def _santa_costume(orig):
     """don_v4's costume (vest, stain, trousers), then the open Santa coat over its sides, under his arms."""
     def make(stain, badge, name="DON", legs="block"):
@@ -147,7 +150,8 @@ def _santa_costume(orig):
                 c.new_path(); c.move_to(sx * 56, bt + 40); c.curve_to(sx * 60, bt + 110, sx * 66, bt + 170, sx * 68, hem - 8); c.stroke()
                 _fur(k, [(sx * 36, bt - 2), (sx * 40, bt + 150), (sx * 38, hem)], 12)        # the open front's trim
                 _fur(k, [(sx * 37, hem), (sx * 76, hem)], 13)                                   # the hem's trim
-                cut(k, [(sx * 46, bt + 150), (sx * 60, bt + 150), (sx * 58, bt + 166), (sx * 44, bt + 166)], INK, shadow=False, lw=1.4)  # the belt, undone, hanging
+                if BELT_ENDS[0]:                                                                # Noir 5.10c v10: opt-out
+                    cut(k, [(sx * 46, bt + 150), (sx * 60, bt + 150), (sx * 58, bt + 166), (sx * 44, bt + 166)], INK, shadow=False, lw=1.4)  # the belt, undone, hanging
             _fur(k, [(-34, bt - 4), (-18, bt - 10), (18, bt - 10), (34, bt - 4)], 12)          # the collar
         return hook
     return make

@@ -1,0 +1,72 @@
+"""Office Noir 5: count the hands each board draws (Tomas 30 Nov: "how many hands has Don?").
+
+Spies on hands_ps.draw, maps every hand to frame pixels, groups hands drawn on the same spot (one wrist), and
+reports per shot: draws, hands in frame, and any wrist with more than one hand that is not a known rim layer.
+Run: python3 on5_hand_count.py  (exit 1 on a stacked wrist)."""
+import sys
+import traceback
+
+import hands_ps as hp
+import on5_board_b05 as b
+
+W, H = 540, 960
+LOG = []
+_orig = hp.draw
+
+
+def _spy(k, shape, x, y, w, *a, **kw):
+    dx, dy = k.c.user_to_device(x, y)
+    st = [f.name for f in traceback.extract_stack()[:-1] if "/src/" in f.filename and not f.filename.endswith("hands_ps.py")]
+    owner = next((n for n in reversed(st) if n in ("santa", "cop", "don", "sofia", "father", "client", "mom", "pam",
+                                                  "_gloved_arm", "heel", "doff")), st[-1] if st else "?")
+    LOG.append(dict(shape=shape, x=dx, y=dy, w=w, owner=owner, rim=kw.get("rim", False), caller=st[-1] if st else "?"))
+    return _orig(k, shape, x, y, w, *a, **kw)
+
+
+SHOTS = [("5.4a", lambda o: b.shot54("a", o, 1)), ("5.4bx", lambda o: b.shot54("bx", o, 1)), ("5.4c", lambda o: b.shot54("c", o, 1)),
+         ("5.5", lambda o: b.shot55(o, 1)), ("5.6b", lambda o: b.shot56(o, 1, "b")),
+         ("5.7a", lambda o: b.shot57("a", o, 1)), ("5.7ax", lambda o: b.shot57("ax", o, 1)), ("5.7ay", lambda o: b.shot57("ay", o, 1)),
+         ("5.7b", lambda o: b.shot57("b", o, 1)), ("5.7bx", lambda o: b.shot57("bx", o, 1)), ("5.7by", lambda o: b.shot57("by", o, 1)),
+         ("5.8a", lambda o: b.shot58("a", o, 1)), ("5.8b", lambda o: b.shot58("b", o, 1)),
+         ("5.9a", lambda o: b.shot59("a", o, 1)), ("5.9b", lambda o: b.shot59("b", o, 1)),
+         ("5.10a", lambda o: b.shot510("a", o, 1)), ("5.10b", lambda o: b.shot510("b", o, 1)),
+         ("5.10c", lambda o: b.shot510("c", o, 1)), ("5.10d", lambda o: b.shot510("d", o, 1))]
+
+
+def main(only=None):
+    hp.draw = _spy
+    b.SOFIA_GREY[0] = True
+    bad = 0
+    for name, fn in SHOTS:
+        if only and name not in only:
+            continue
+        LOG.clear()
+        try:
+            fn("/tmp/_count.png")
+        except Exception as e:                                    # a shot that will not draw alone is reported, not hidden
+            print("%-6s ERROR %s" % (name, str(e).splitlines()[0][:90]))
+            continue
+        groups = []
+        for r in LOG:                                             # pixels at scale 1; one wrist = within 8 px
+            for g in groups:
+                if abs(g[0]["x"] - r["x"]) < 8 and abs(g[0]["y"] - r["y"]) < 8:
+                    g.append(r)
+                    break
+            else:
+                groups.append([r])
+        inside = [g for g in groups if -20 < g[0]["x"] < W + 20 and -20 < g[0]["y"] < H + 20]
+        stacked = [g for g in inside if len(g) > 1]
+        per = {}
+        for g in inside:
+            per[g[0]["owner"]] = per.get(g[0]["owner"], 0) + 1
+        print("%-6s draws %d, hands in frame %d  %s" % (name, len(LOG), len(inside),
+                                                           ", ".join("%s %d" % kv for kv in sorted(per.items()))))
+        for g in stacked:
+            print("       STACKED at (%d, %d): %s" % (g[0]["x"], g[0]["y"], " + ".join("%s %s w%.1f" % (r["owner"], r["shape"], r["w"]) for r in g)))
+            bad += 1
+    hp.draw = _orig
+    return bad
+
+
+if __name__ == "__main__":
+    sys.exit(1 if main(sys.argv[1:] or None) else 0)

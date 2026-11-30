@@ -34,7 +34,7 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 | 5.6 | Sofía | R | props him upright with one finger | `point` |
 | 5.7 | Mom, agent | R | the open umbrella held out at 3/4, the board to us; her sleeve off the frame's left edge | `handle_grip` (v5b, umbrella_on5); the whisper row dropped (Tomas 30 Nov) |
 | 5.8 | Father | R | slides the keys across the table, the ringed hand flat | `palm`, his sleeve and chin in frame |
-| 5.9 | Sofía | R | the key ring caught in the air after her shoe flips it; held up | `grab`, then `pinch` (the ring) |
+| 5.9 | Sofía | L (screen) | v11: her gloved palm over the keys on the lit table, as Father's palm in 5.8a (the raised ring failed three cold rounds) | `palm` in a glove (canon row "A gloved palm over keys lying on a table") |
 | 5.10 | Santa Don | R | on the door's edge, peering | `clutch` |
 | 5.10 | Don, half-changed | R | one white glove on | `quiet` (glove) |
 | 6.1 | Don the cop | R | feels the beard on his cap, pulls it off | `grab` |
