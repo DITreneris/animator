@@ -530,14 +530,67 @@ def _shredder(k):
     _contact(k, x + 6, floor, 56)
 
 
+# Off, the locked room. On, only while a new Blueprint frame is painted.
+SHEET = [False]
+# The sheet's Mom is one sleeve. The room's is two segments. use() sets this after it measures them.
+MOM_ARMS = [False]
+
+
+def don_legs():
+    """Cuffs only while SHEET is on. Every other call keeps the block."""
+    return "cuffs" if SHEET[0] else "block"
+
+
+class look:
+    """Sofia's nose and heel, Pam's nose, the Client's elbow. Off, this changes nothing."""
+
+    def __enter__(self):
+        self.on = bool(SHEET[0])
+        if not self.on:
+            return self
+        import client_ob as co
+        import pam_mf as pm
+        self.saved = (sfs.NOSE[0], sfs.HEEL[0], pm.NOSE[0], co.ELBOW[0])
+        sfs.NOSE[0] = True
+        sfs.HEEL[0] = True
+        pm.NOSE[0] = True
+        co.ELBOW[0] = True
+        return self
+
+    def __exit__(self, *exc):
+        if not self.on:
+            return False
+        import client_ob as co
+        import pam_mf as pm
+        sfs.NOSE[0], sfs.HEEL[0], pm.NOSE[0], co.ELBOW[0] = self.saved
+        return False
+
+
+def mom(k, x, feet, s):
+    """The room Mom. SHEET and MOM_ARMS use the sheet's one sleeve through the elbow."""
+    if SHEET[0] and MOM_ARMS[0]:
+        import acts_ob as ac
+        with ac.arms():
+            mfs.mom(k, x, feet, s, "fists", "unimpressed", look=(-0.9, 0.3), chin=True)
+    else:
+        mfs.mom(k, x, feet, s, "fists", "unimpressed", look=(-0.9, 0.3), chin=True)
+
+
 def _people(k):
     import fs_storyboard_v17 as sb
+    job = HAND_JOB[0] or {}
     _chair(k, PAM[0] - 36, BACK)
     _chair(k, MOM[0] + 30, BACK)
     _contact(k, PAM[0], PAM[1], 28)
-    sb.pam_taping(k, *PAM)
+    before_pam = job.get("before_pam")
+    if before_pam:
+        before_pam(k.c)
+    sb.pam_taping(k, *PAM, hands=job.get("pam_hands"), strip=job.get("pam_strip", True))
+    after_pam = job.get("after_pam")
+    if after_pam:
+        after_pam(k)
     _contact(k, MOM[0], MOM[1], 28)
-    mfs.mom(k, *MOM, "fists", "unimpressed", look=(-0.9, 0.3), chin=True)
+    mom(k, *MOM)
     _counter(k)
     _desk_things(k, _people.hide_plan)
     _cabinet(k, 540, CAB)
@@ -547,12 +600,19 @@ def _people(k):
     _contact(k, ROBOT[0], ROBOT[1], 24)
     fs.robot_finger(k, *ROBOT)
     _contact(k, SOFIA[0], SOFIA[1], 26)
-    sfs.sofia(k, *SOFIA, "hold", "charm", look=(0.6, -0.2))
+    if "sofia_pose" in job:
+        sfs.sofia(k, *SOFIA, job["sofia_pose"], "charm", look=(0.6, -0.2),
+                  tablet_kind=job.get("tablet", "auto"))
+    else:
+        sfs.sofia(k, *SOFIA, "hold", "charm", look=(0.6, -0.2))
     _shredder(k)
     _contact(k, DON[0], DON[1], 34)
+    before_don = job.get("before_don")
+    if before_don:
+        before_don(k.c)
     sb.DON_STATE[0] = ("up", "up")
     try:
-        sb.don(k, *DON, "stand", "neutral", (-1, 0))
+        sb.don(k, *DON, job.get("don", "stand"), "neutral", (-1, 0), legs=don_legs())
     finally:
         sb.DON_STATE[0] = None
 
@@ -560,6 +620,10 @@ def _people(k):
 _people.hide_plan = False
 # Walk frames set this. Off, the home Client is drawn and the locked stills do not change.
 SKIP_CLIENT = [False]
+# None on the locked room. A dict only while a hand still paints, then cleared.
+HAND_JOB = [None]
+# Picture v3 sets this for shot 01 only. Off, the wall portrait stays and the locked stills do not change.
+SKIP_PORTRAIT = [False]
 
 
 def draw(k, hide_plan=False):
@@ -582,7 +646,8 @@ def draw(k, hide_plan=False):
         fs.screen(k, "query", 148, 48, 136, 72)
         _logo(k)
         _poster(k, 300, 78)
-        fs.portrait(k, 508, 128, 0.72)
+        if not SKIP_PORTRAIT[0]:
+            fs.portrait(k, 508, 128, 0.72)
         _clock(k, 612, 118)
         _board(k, 668, 88)
         _cctv(k, 756, 100)

@@ -63,7 +63,7 @@ The older Hoodyz episodes (`hoodyz/says-here-boss/`, `hoodyz/thank-you/`, `hoody
 ## Fonts and licensing
 
 - `fonts/LilitaOne-Regular.ttf` is the Lilita One typeface, © Google Inc. / the Lilita One authors, under the SIL Open Font License 1.1 (`fonts/LilitaOne-OFL.txt`). Used by the cairo-drawn episodes.
-- The episodes with spoken lines use voices made with Kokoro (`kokoro-onnx`); the model's license hasn't been confirmed for commercial use.
+- The episodes with spoken lines use voices made with Kokoro-82M v1.0 (`kokoro-onnx`). The weights are Apache-2.0 ([`docs/licenses/kokoro.md`](docs/licenses/kokoro.md), decided 28 Nov 2026). The model files stay out of git. The films stay all rights reserved.
 
 - `fonts/PermanentMarker-Regular.ttf` is the Permanent Marker typeface, © 2010 Font Diner, Inc., under the Apache License 2.0 (`fonts/PermanentMarker-LICENSE.txt`). Used by *The List*.
 - `fonts/Anton-Regular.ttf` is the Anton typeface, © The Anton Project Authors, under the SIL Open Font License 1.1 (`fonts/Anton-OFL.txt`).

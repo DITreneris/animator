@@ -6,13 +6,16 @@ A map of every document in `uptimez/`, so a person, worker or agent can find the
 
 | # | Document | What it's for | Authority |
 |---|---|---|---|
-| 0 | [`CANON.md`](CANON.md) | **Where the current canon is:** scenes (the set pages and locked stills), character looks, and the hand class sheet with how a row changes | Map. The page it links wins |
+| 0 | [`CANON.md`](CANON.md) | **Where the current canon is:** scenes (the set pages and locked stills), character looks, the hand class sheet with how a row changes, and speech bubbles | Map. The page it links wins |
 | 1 | [`STORYLINE.md`](STORYLINE.md) | **The series bible (v3.5).** Premise, world rules (why Find returns 0), the four leads (want, private lie, contradiction, silent reaction, moral line), the supporting cast, relationships, Season 1 in four acts (including physical *Civil War*), episode rules, canon locks | **Canon.** Overrides anything older |
 | — | [`series/production-process.md`](series/production-process.md) | v1, current (22 Nov): how an episode goes from script to final film; stages, checks, Tomas's five stops, version budgets | Process |
 | — | [`gates-v2-plan.md`](gates-v2-plan.md) | v1 (23 Nov): the four measured gates (`src/gates_os.py`) — **GV** shot variety, **GP** proportions, **GD** depth and volume, **GH** hands | Gates |
 | 2 | [`CLAUDE.md`](CLAUDE.md) | **How to work here:** gates, production rules, QA, rules for bubbles and tails, how Tomas wants decisions asked | Process |
 | 3 | [`README.md`](README.md) | Cast table, brand, every episode (synopsis + files + how it's built) | Episode facts |
 | 4 | [`../docs/rules-hands-and-phones.md`](../docs/rules-hands-and-phones.md) | The hand for every film: one job table (`quiet`, `point`, `grab`, `clutch`, `pinch`, `phone_grip`, …), then the drawing rules. History stays at the bottom. A new job is a new row on this page | Craft rules |
+| 4b | [`../docs/rules-bubbles.md`](../docs/rules-bubbles.md) | The speech bubble for a new episode: one place table (`side`, `reframe`, `overhead`, `above`, `card`), then the drawing. `speech.draw` and `speech_gate`. A new place is a new row on this page | Craft rules |
+| 4c | [`../docs/bubbles-where-to-check.md`](../docs/bubbles-where-to-check.md) | Where an agent checks a bubble: the rules page, `speech.draw`, `speech_gate`, then the 27 Nov outside sources. The rules page wins | Map |
+| 4d | [`../docs/rules-legs.md`](../docs/rules-legs.md) | The legs for a UptimeZ walk: one job table (`stand`, `front`, `side`, `onto a mark`, `under`, `off the frame`), then the picture in [`the-blueprint/rough_work/pic_legs/`](the-blueprint/rough_work/pic_legs/). A new job is a new row on this page. The pass is the PNG and a stance foot at 0 px of slide | Craft rules |
 | 5 | [`../docs/lessons.md`](../docs/lessons.md) | What went wrong before and the rule it produced, by episode | Craft rules |
 | 6 | [`../docs/sessions.md`](../docs/sessions.md) | Work log for the whole repo: what each session made and what's in the repo | History |
 

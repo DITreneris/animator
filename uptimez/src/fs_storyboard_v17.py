@@ -123,14 +123,14 @@ def robot(k, x, feet, s, state="eager", arm="remote", paddle=None, face_over=Non
     return o
 
 
-def don(k, x, feet, s, pose="stand", face="neutral", look=(-1, 0)):
+def don(k, x, feet, s, pose="stand", face="neutral", look=(-1, 0), legs="block"):
     poses = {"stand": (-8, 0, 8, 0), "panic": (-150, -110, 150, 110), "hang": (-150, -20, 150, 20),
              "thumb": (-10, 0, 150, 40), "tablet": (-40, 95, 8, 0), "reach": (-70, 30, 8, 0), "swing": (60, 40, 8, 0),
              "vest": (-60, 150, 60, -150)}                 # v11: thumbs hooked in the vest, elbows wide: pride
-    kit.ARM_POSES["_fs"] = poses.get(pose, pose)
+    kit.ARM_POSES["_fs"] = pose if isinstance(pose, tuple) else poses.get(pose, pose)
     try:
         with ac.arms():
-            o = dv.don(k, x, feet, s, "_fs", face, look=look, seed=500)
+            o = dv.don(k, x, feet, s, "_fs", face, look=look, seed=500, legs=legs)
     finally:
         del kit.ARM_POSES["_fs"]
     if DON_STATE[0]:
@@ -190,9 +190,13 @@ def pocket_strip(k, o, s, x=None, feet=None):
     c.restore()
 
 
-def pam_taping(k, x, feet, s, act=None):
-    """v15: Pam behind the counter, taping a blue strip back onto the plan."""
-    o = ac.pam(k, x, feet, s, "empty")
+def pam_taping(k, x, feet, s, act=None, hands=None, strip=True):
+    """v15: Pam behind the counter, taping a blue strip back onto the plan.
+    hands is opt-in, in her own units. None keeps the empty pose.
+    strip stays on for the locked room. A hand still that draws its own clutch passes strip=False."""
+    o = ac.pam(k, x, feet, s, "empty", hands=hands)
+    if not strip:
+        return o
     (lx, ly), (rx, ry) = o["hands"][0], o["hands"][1]
     c = k.c
     c.save(); c.translate((lx + rx) / 2, (ly + ry) / 2 - 8 * s); c.rotate(0.2); c.scale(s, s)

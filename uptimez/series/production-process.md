@@ -123,6 +123,10 @@ Before a still is called locked, and on the layout sheet at stage 4, run `/quali
 
 A hand is not cleared by an arm count. `bp_draw_audit.py --hands` measures the boxes the drawing just built, so a sleeve and a second hand exit 0. `uz_check` limbs fails only a third declared arm. On a 16:9 hand or phone, `--grips` is the hand command and `--grips --plant` must exit 1. The pass is the PNG against the job table in `docs/rules-hands-and-phones.md`. A cold viewer who names the action has not passed the hand.
 
+A bubble is not cleared by `speech_gate`. The gate measures a circle and does not read the painted size, so a tip on an earring, a named card on hair outside that circle, and a size under 26 can all print clear. The pass is the PNG against `docs/rules-bubbles.md`. Those three misses have no plant yet. The picture of the places is `the-blueprint/rough_work/canon/bp_canon_sheet_v1.png`. Its side tip is on cheek skin and the earring hangs below the tail. `bp_canon_check.py` refuses a tail or a box on the earring, a person line that does not fit at size 26, and a card that is not wall.
+
+A walk is not cleared by `uz_check`. Its limb line counts arms. The pass is the PNG against the job table in `docs/rules-legs.md`, and the stance foot measured at 0 px of slide. On the Blueprint step back, `bp_picture.py walk` reads `bp_walk_back_pass.png` and exits 1 when that file's gap is not the surface it just drew. `bp_walk_back_mid.png` stays the old fail. `walk --plant` exits 1. A green walk does not pass the mid file.
+
 | Picture | Checker |
 |---|---|
 | UptimeZ 9:16 | `uz_check.py` |

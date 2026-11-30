@@ -1152,6 +1152,7 @@ The drawing was wrong and every check that was asked said it was fine. Three dif
 - **The cold watch asks the plot.** Viewers on the Blueprint picture were asked what Don does with the page. Both said he shreds it. The sheet moved, and a hand-shaped mark sat on it. They were not asked whether the mark was his hand. A story pass is not a hand pass. The hand passes when the still shows the job's shape, from `docs/rules-hands-and-phones.md`, on the hand the pose returns.
 
 The page's section 0 already said a check that measures its own boxes does not count. The audit skill's limb row was still "more than two arms", so an agent following the skill could mark the hand ok. The skill, the command, and this lesson now say the same thing.
+
 ## 250. *Approved.* hands: the gate counted names, not functions (28 Nov)
 
 The audit took the episode's hand gate from 178 faults to 0, and a cold review and an outside review still found the held hands "pasted", "a sticker", "no fingers round it". The cause was not the drawing. It was which code drew it.
@@ -1161,6 +1162,7 @@ The audit took the episode's hand gate from 178 faults to 0, and a cold review a
 - **A sheet hanging below one hand's top-edge clutch reads as glued in this style.** That came up in four rounds, with the library hand and with `of_cast.clutch` alike. The same hand on a chair's top bar, with its forearm visible from above, read 2/2, and so did a pinched tag corner. What the viewer needs is the forearm going into the hand. When the forearm is behind the sheet and no wrist shows, the hand reads as a stamp. `board_two` with a wide report hid both forearms: "stickers, no wrists" 2/2. This is rule 7: change the gesture, not the grip.
 - **The camera search knows signs, not props.** It kept a plaque whole and cut the held card and report in half. A shot about a held prop is framed by hand (`search=False`) with the prop listed.
 - **What I should have done at the first "pasted":** checked which function drew the hand before moving it. Instead it took two rounds of elbows, corners and sleeves (G6, rule 7).
+
 ## 251. *Approved.* props: the previous episode as built, not as imported (28 Nov)
 
 Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems dalykams?" The $49,999 tag in every frame was episode 14's white arrow card. The night office had been built on episode 14's set (`ps_set.room`), and that set draws its own tag. Episode 15 ends on `dh_props`' swing ticket v2, and on 28 Nov it changed its REVIEW card to the same kind of ticket. Episode 16 had both old drawings.
@@ -1236,3 +1238,13 @@ A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 A
 268. **A corridor, not a floor: an arm can be wrong on both sides.** The 60 % rule (no elbow under ~74°) made "poles": hands pushed out to a dead-straight arm. The fix was the other bound (hand pulled in to 1.85 of a bone, STRAIGHT gate over 145° unless the arm hangs), and three cold viewers still called arms at 135–145° poles where the upper arm lay on the same-coloured body: the elbow's side matters as much as its angle. `ELBOW_OUT` (the elbow away from the body, the upper arm against the room) fixed Pam's mugs and Mom's akimbo, but in scenes 1 and 7 it moved hands off what they held (AIR): a solver rule goes on scene by scene, with a sweep.
 269. **When the place the person picked doesn't exist in the frame, say so; don't substitute.** "Her left hand on the desk" at 1:05: the desk beside the plan is under the Client's arm. Four tries put the hand nowhere or floating; the frame went back to v14 and the choice went back to Tomas.
 270. **A hand-off insert reads both ways unless the object leaves the frame to its new owner.** Ep15 7.3: her fist on the mug, his hand opening, the mug sliding 150 px: three rounds of cold viewers asked "taking or serving?". Carried out of frame on her side, his open hand reaching after it, it read 3/3 as hers. The face before it (her eyes cut to it) turned the take into her decision for 2 of 3; the end image with the mug in her hands gave ownership 3/3. A wide shot where the object sits before the old owner outweighs any insert, so the wide shots after it must show the new owner holding it.
+
+## 271. A green walk passed the wrong still (29 Nov)
+
+`bp_picture.py walk` drew the lifted sole and measured that surface. `_keep_png` then left `rough_work/pic_v6/bp_walk_back_mid.png` on disk. That file is the v6 fail, md5 `4f4dca3a`: both boots on the beige, detector gap 19. The surface and `bp_walk_back_pass.png` are gap 47. A green walk was the file nobody had opened.
+
+- **The lift is the pass still.** `walk` exits 1 when `bp_walk_back_pass.png` does not match the surface it just drew. The mid file stays the old fail.
+- **The plant is the old gap.** `walk --plant` exits 1 because 19 and 47 disagree. A check that exits 0 on the mid file has missed.
+- **A green walk does not pass the mid file.** The pass is the PNG against `docs/rules-legs.md`, and the stance foot at 0 px of slide.
+
+The skill, the command, `uptimez/CLAUDE.md` and the production process say the same thing.

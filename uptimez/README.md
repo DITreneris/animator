@@ -388,6 +388,7 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 
 | File | Notes |
 |---|---|
+| `bp_pic_v6.mp4` | One picture past the budget, 400 s, rendered and not watched. The Client's two walks. No-night cut `bp_pic_v6_nonight.mp4` is 360 s. Note `rough/bp_pic_v6_note.md`. The watched cut stays v5 |
 | `bp_pic_v5.mp4` | **Current picture**, 400 s, watched 27 Nov 2026. Sheet look plus clutch on shred, card and tape. No-night cut `bp_pic_v5_nonight.mp4` is 360 s. Note `rough/bp_pic_v5_note.md`. Watched v4 stays at tag `uptimez-blueprint-pic-v4` |
 | `bp_sound_v4.mp4` | **Current mix**, 400 s, −15.2 LUFS, on `bp_pic_v5`. No-night cut `bp_sound_v4_nonight.mp4` is 360 s. Local only: the six night lines are Kokoro. Note `rough/bp_sound_v4_note.md` |
 | `bp_pic_v3.mp4` | Picture v3. The portrait falls, the cannon fires, and Pam matches the strips. Cold watch 5 of 5 and 4 of 5. v1 is the attribution picture. v2 is the hands |
@@ -395,7 +396,7 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 | `set-16x9.md`, `stills/bp_still_s0.png` | Locked room, 25 Nov. Close views `bp_still_shred.png`, `bp_still_counter.png`. Night still approved the same day |
 | `rough/bp_stop4.md`, `changelog.md` | Stop 4, and the progress log |
 
-Built from `src/bp_set.py`, `bp_frame.py`, `bp_scenes.py`, `bp_picture.py`, `bp_sound.py`, `bp_voices.py`. **Still open:** no public master until the Kokoro licence is decided. Picture budget spent; sound budget one left (`bp_sound_v5`).
+Built from `src/bp_set.py`, `bp_frame.py`, `bp_scenes.py`, `bp_picture.py`, `bp_sound.py`, `bp_voices.py`. **Kokoro-82M v1.0 is Apache-2.0** ([`../docs/licenses/kokoro.md`](../docs/licenses/kokoro.md), 28 Nov 2026), so the night lines may ship in a public master. The master itself is still unmade. Picture budget v1 to v5 is spent. One more picture is [`the-blueprint/bp_pic_v6.mp4`](the-blueprint/bp_pic_v6.mp4), rendered and not watched. The reason is [`the-blueprint/rough/bp_one_picture.md`](the-blueprint/rough/bp_one_picture.md). Sound budget one left (`bp_sound_v5`), and it is not mixed onto that picture.
 
 ### Happy Compliance (Christmas special) — [`happy-compliance/`](happy-compliance/)
 
@@ -471,4 +472,4 @@ Stills for checking: `cd uptimez/src && python3 engine.py pt43 0 60 240` writes 
 
 How it works: `engine.py` draws each frame with pycairo (paper-cutout kit in `kit.py`, 12 fps boil, slow push-in per panel) and pipes raw frames to ffmpeg; each `sound*.py` voices the lines with Kokoro, synthesizes music and effects in NumPy and writes `<key>_mix.wav`. Newer episodes wrap older modules at runtime (`pt42` wraps `pt4`, `pt43` wraps `pt42` and the kit) instead of editing them, so every earlier cut still rebuilds unchanged. Rebuilding `pt43` and `ptb` from this folder gave frames and loudness identical to the committed files.
 
-Kokoro's model licence hasn't been confirmed for commercial use.
+Kokoro-82M v1.0 weights are Apache-2.0 ([`../docs/licenses/kokoro.md`](../docs/licenses/kokoro.md), decided 28 Nov 2026). The model files stay out of git. The films stay all rights reserved.

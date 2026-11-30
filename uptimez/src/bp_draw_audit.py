@@ -13,6 +13,19 @@ It must fail with the same eight rows:
 
 frame_fall stays inside S0. A change that fails shot 01 is a bad check.
 This file does not draw, and it does not edit the set.
+
+--hands checks the picture pass: on the middle shred frame the sheet meets Don's hand and that hand meets an arm
+that reaches him; on the last pocket frame the card meets Pam's hand the same way. --hands --plant drops the hand,
+then drops the arm. Both of those must fail, and the command exits 1. A hand with no arm is still a fail.
+
+--grips calls bp_picture.grips. Live exits 0 on the hand stills. --grips --plant exits 1 when today's picture
+logs a sleeve stroke, a second point, and a phone rectangle.
+
+
+--lines checks the rough with sound (bp_scenes.timeline). For every insert or hold a line overlaps, the speaker's head
+is inside that camera; no line touches a silent insert (a crop, the shred, the pocket, the stamp); each line keeps
+0.5 s from the shot's edges and 0.25 s from the line before. Shot 10's two off-screen speakers are listed as OPEN by
+name until Tomas decides. --lines --plant moves "Can you make the zero green?" into shot 07's ZERO crop: it must fail.
 """
 import os
 import sys
@@ -91,10 +104,93 @@ def head(name, place):
     return x, feet - HEAD_DROP[name]
 
 
+WHO = {"CLIENT": "client", "ROBOT": "robot", "SOFIA": "sofia", "DON": "don", "PAM": "pam", "MOM": "mom"}
+# COUNTER shows world x 426..1034. The Client (x 132) and the robot (x 248) talk from outside it. Tomas decides at
+# Stop 2: S0 or PUSH for shot 10, off-screen voices, or a quoted card.
+OFFSCREEN = {"cs_1.2": "the Client, outside COUNTER", "cs_1.4r": "the robot, outside COUNTER"}
+
+
+def lines(plant, picture=False):
+    import bp_scenes
+    rows = bp_scenes.timeline()
+    if plant:
+        for r in rows:
+            if r["key"] == "fs_4.1":
+                r["t1"], r["t0"] = round(1.0 + r["t1"] - r["t0"], 3), 1.0
+    by = {s["id"]: s for s in bp_scenes.SHOTS}
+    fails, opens = [], []
+    prev = {}
+    for r in rows:
+        shot = by[r["shot"]]
+        tag = "%s %-8s %-6s %6.2f-%6.2f" % (r["shot"], r["key"], r["who"], r["t0"], r["t1"])
+        if r["t0"] < bp_scenes.EDGE - 1e-6 or r["t1"] > shot["dur"] - bp_scenes.EDGE + 1e-6:
+            fails.append("%s within %.1f s of the shot edge" % (tag, bp_scenes.EDGE))
+        p = prev.get(r["shot"])
+        if p and r["t0"] - p["t1"] < bp_scenes.MIN_GAP - 1e-6:
+            fails.append("%s starts %.2f s after %s" % (tag, r["t0"] - p["t1"], p["key"]))
+        prev[r["shot"]] = r
+        for t0, t1, kind, cam in bp_scenes.segments(shot):
+            if t1 <= r["t0"] or t0 >= r["t1"]:
+                continue
+            if kind in bp_scenes.SILENT:
+                fails.append("%s over the silent insert %s (%.2f-%.2f)" % (tag, kind, t0, t1))
+            if picture and shot["id"] == "10" and cam == shot["cam"]:
+                cam = "PUSH"
+            rect = span(bp_scenes.CAM[cam])
+            name = WHO[r["who"]]
+            for t in (max(t0, r["t0"]), min(t1, r["t1"]) - 1e-3):
+                x, y = head(name, homes()[name])
+                if name == "client":
+                    x = bp_scenes.client_x(shot, t)
+                if not inside(rect, x, y):
+                    row = "%s %s head (%.0f, %.0f) at %.2f s outside %s x %.0f..%.0f y %.0f..%.0f" % (
+                        tag, name, x, y, t, cam, rect[0], rect[2], rect[1], rect[3])
+                    off = r["key"] in OFFSCREEN and not plant and not picture
+                    (opens if off else fails).append(row)
+                    break
+    print("mode     lines%s%s, %d lines" % (" picture (shot 10 on PUSH)" if picture else "",
+                                           " plant (fs_4.1 moved into the ZERO crop)" if plant else "", len(rows)))
+    print("fails %d" % len(fails))
+    for row in fails:
+        print("FAIL " + row)
+    for row in opens:
+        print("OPEN " + row)
+    return 1 if fails else 0
+
+
+def hands(plant=False):
+    """The sheet and the card have to meet a hand, and the hand has to meet an arm. Exit 1 when a plant is on."""
+    import bp_picture as pic
+
+    live = pic.hand_faults()
+    if not plant:
+        print("mode     hands")
+        print("fails %d" % len(live))
+        for row in live:
+            print("FAIL " + row)
+        return 1 if live else 0
+    bare = pic.hand_faults(hand=False)
+    stray = pic.hand_faults(hand=True, arm=False)
+    no_hand = any("sheet" in row for row in bare)
+    no_arm = any("no arm" in row for row in stray)
+    print("mode     hands plant")
+    print("live     %s" % ("clean" if not live else "FAIL " + "; ".join(live)))
+    print("plant: sheet with no hand  %s" % ("caught" if no_hand else "MISSED"))
+    print("plant: a hand with no arm  %s" % ("caught" if no_arm else "MISSED"))
+    return 1 if (not live and no_hand and no_arm) else 0
+
+
 def main(argv):
     import bp_scenes
 
     plant = "--plant" in argv
+    if "--grips" in argv:
+        import bp_picture as pic
+        return pic.grips(plant)
+    if "--hands" in argv:
+        return hands(plant)
+    if "--lines" in argv:
+        return lines(plant, picture="--picture" in argv)
     marks = OLD_MARKS if plant else live_marks(bp_scenes)
     require = {k: v for k, v in REQUIRE.items() if not (plant and k == "13")}
 
