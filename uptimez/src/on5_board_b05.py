@@ -1673,7 +1673,17 @@ def shot54(beat, out, scale=2):
                 c.set_source_rgb(*col); c.set_line_width(ww); c.set_line_cap(1)
                 c.new_path(); c.move_to(sx_, sy_); c.line_to(wx_, wy_); c.stroke()
             c.set_line_cap(0)
-            m5_.yarn(k, [(sx_ - 4, sy_ + 6), (wx_ - 10, wy_ - 12), (wx_ - 2, wy_ - 4)], 2.6)   # her red thread along the cuff
+            if REDCUFF54[0]:                                             # v10 (whole-scene cold: "the hostess's glove" 2/2;
+                c.set_source_rgb(*m5_.RED); c.set_line_width(wg * 1.0); c.set_line_cap(1)   # Mom's and Sofia's black
+                c.new_path(); c.move_to(sx_, sy_); c.line_to(wx_, wy_); c.stroke(); c.set_line_cap(0)   # gloves alike): her
+                nx_, ny_ = -u_[1], u_[0]                                 # sleeve a red knitted cuff (her hat's knit), ribs
+                L_ = math.hypot(wx_ - sx_, wy_ - sy_)
+                c.set_source_rgb(*m5_.RED_DARK); c.set_line_width(1.6)
+                for i_ in range(1, int(L_ / 7)):
+                    qx, qy = sx_ + u_[0] * i_ * 7, sy_ + u_[1] * i_ * 7
+                    c.new_path(); c.move_to(qx - nx_ * wg * 0.42, qy - ny_ * wg * 0.42); c.line_to(qx + nx_ * wg * 0.42, qy + ny_ * wg * 0.42); c.stroke()
+            else:
+                m5_.yarn(k, [(sx_ - 4, sy_ + 6), (wx_ - 10, wy_ - 12), (wx_ - 2, wy_ - 4)], 2.6)   # her red thread along the cuff
             og = hp.GLOVE[0]
             try:
                 hp.GLOVE[0] = {"shade": (0.62, 0.60, 0.56), "shine": False}
@@ -2855,6 +2865,7 @@ GLOVE59X = [(436, 452)]
 FORE59 = [0.68]                                       # r4: the pump seen a little from the front (toe shorter)
 NOCL510A = [True]                          # v9: 5.10a, Father's insert without the Client's cut shoulder
 ONEHAND58 = [True]                         # v9: 5.8 one hand per wrist (the rig hand under the palm off)
+REDCUFF54 = [True]                         # v10: 5.4bx, Mom's sleeve a red knitted cuff (not Sofia's glove)
 MIRROR59 = [True]                          # v11: 5.9b mirrors 5.8a (her palm over the keys on the table)
 MIRROR59_L = [(-78, 96)]
 MIRROR59_K = [(-5, 4, -0.3, 0.8)]
@@ -3068,6 +3079,8 @@ NOGLOVE510 = [True]                        # v9: the white glove dropped (one ha
 HATFLOOR510 = [True]                       # v5 (Tomas: A): the Santa hat dropped on the floor at his feet
 OTS510 = [True]                            # v6: b-d over Father's shoulder (his back, bottom left), the door his POV
 OTS510_RIG = [True]
+OTS510_SLEEP = [True]
+OTS510_SLEEP_AT = [(226, 912, 1.3, -0.42)]
 OTS510_CL = [True]
 OTS510_CL_AT = [(468, 846, 1.5)]
 OTS510_RIG_AT = [(122, 836, 1.6)]
@@ -3222,7 +3235,12 @@ def shot510(beat, out, scale=2):
                 bo.father_back2(k, rx_, ry_, rs_, sd=1)
                 if OTS510_CL[0]:                                          # v7 (cold: the right patrons "plain black circles"
                     qx_, qy_, qs_ = OTS510_CL_AT[0]                       # 2/2): the Client beside him, from behind (5.2's
-                    bo.client_back2(k, qx_, qy_, qs_, sd=-1)              # rig back), turned to the door too
+                    if OTS510_SLEEP[0]:                                   # v10 (whole-scene cold: "he should be out cold"):
+                        zx_, zy_, zs_, zr_ = OTS510_SLEEP_AT[0]           # slumped on Father's shoulder, as 5.6-5.8 left him
+                        c.save(); c.translate(zx_, zy_ + 150 * zs_); c.rotate(zr_); c.translate(-zx_, -(zy_ + 150 * zs_))
+                        bo.client_back2(k, zx_, zy_, zs_, sd=-1); c.restore()
+                    else:
+                        bo.client_back2(k, qx_, qy_, qs_, sd=-1)          # rig back), turned to the door too
             else:
                 back_father(k, fx_, fy_, fs_, turn=ft_)                   # behind (canon back_father), turned to the door
         if (beat == "c" or (beat == "d" and HATFLOOR510_D[0])) and FIX510[0] and HATFLOOR510[0] and not HATHAND510[0]:   # v5: the hat on the floor in front of

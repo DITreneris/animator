@@ -434,3 +434,17 @@ One row per version of anything (production process v2, rule 5). A version over 
   then the taking hand" 2/2; no extra hands 2/2. Left: the Client's shoulder at 5.9b's left edge "a grey blob" 2/2;
   the knee trousers in 5.10c 2/2; the keys bigger than in 5.8 1/2. Sheet on5_seq58_510_v11.
 - 5.9b v12: CAM59M x 370 -> 380 (the Client's shoulder at the left edge smaller). Sheet on5_seq58_510_v12. Not cold-tested (a crop only).
+- Scene 5 whole, cold test v1 (26 boards, the highest-numbered file of each shot; sheet on5_scene5_whole_v1; 2 fresh
+  viewers): 3 of 5 beats, FAIL. Read 2/2: the Client drinks and passes out; the umbrella's evidence board and
+  Father pushing the keys to Sofia; Santa unmasked as Don. Missed 2/2: the swap (5.4: "the hostess's glove spiked
+  a glass", Mom's black glove = Sofia's black glove; nobody saw two glasses change places); the bottle in 5.2
+  ("a tray, something pops"). Shared misreads: 5.9a -> 5.9b the keys jump from the floor by her heel to the table
+  (a step missing since v11's mirror); the stage act never connects to the booth; 5.10's watcher "should be
+  unconscious" 1/2 (the Client's back); Father "holds a glass" in 5.8a 2/2. Reported; no fix yet.
+- Scene 5 whole, cold test v2 (Tomas: "darom" to all four; sheet on5_scene5_whole_v2, 26 frames: 5.1, the locked
+  5.2-5.3 six from seq52 v11 (v1's sheet had older 5.2 boards: its "no bottle" miss was the wrong files), 5.4-5.10
+  without 5.9a): 5 of 5 beats, PASS. Changes, opt-in, old boards byte-identical with the flags off: REDCUFF54 (5.4bx:
+  Mom's sleeve a red knitted cuff; "the granny's hand moves the glass" 2/2, both still "first thought the blonde's
+  glove"); 5.9a cut (script 5.9 rewritten; no missing key step 2/2); OTS510_SLEEP (5.10b-d: the Client's back
+  slumped on Father's shoulder). Left: whose keys and what they open 2/2; the face in the board's centre unknown
+  2/2 ("the big man?"); 5.10 "feels like a different scene" 1/2; bubbles, keys and cards tiny at phone size 1/2.
