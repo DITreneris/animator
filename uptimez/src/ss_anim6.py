@@ -18,6 +18,7 @@ their cold tests: uptimez/src/ss6_board.py (v4 read 2/2 without captions; the ba
 Out: Sofia soft in the background, the small head from the side, the lipstick tube as the first thing to recognise.
 Sound: ss_sound_v6.py. Module protocol for engine_v / engine_hd: PANELS, DURATION, RAW_T, shake.
 """
+import contextlib
 import math
 
 import kit
@@ -30,10 +31,12 @@ from kit import W, H
 DURATION = M5.DURATION
 RAW_T = 0.0
 OPEN = 1.30                                   # v5 from here on (its pull-out from Pam with the lipstick)
-T_LIFT, T_KISS, T_DOWN, T_SHOW = 0.10, 0.25, 0.42, 0.50
+T_LIFT, T_KISS, T_DOWN, T_SHOW = 0.0, 0.25, 0.42, 0.50
 T_HIT1, T_HIT2, T_LOOK = 0.70, 0.90, 1.05
 CAM_S, CAM_FEET = 1.18, 55
 HELD = (50, 149, 1.22, 0.03)
+TAG_BEHIND = True       # v6.2: her hand behind the tag, held from below (a thumb window over the edge cut its outline)
+PINCH = (-31, 28, (0.5, -0.87))        # the pinch on the tag (tag units) and her forearm's direction into it
 PINK = (1.0, 0.94, 0.95)
 SHOULDER, ELBOW = (99, 70), (97, 118)         # the robot's arm: one place, down the frame's right edge, under her face
 U = sb.U
@@ -65,12 +68,16 @@ def _held(k, state, bars=(), dy=0.0, grow=1.0):
     y += dy
     sc *= grow
     c = k.c
-    px, py = x - 36 * sc, y + 21 * sc                                        # the pinch, on the near lower corner, clear
-    d = (0.55, -0.84)                                                        # of TO: and FROM:
-    sx0, sy0 = px - d[0] * 70, py - d[1] * 70                                 # the sleeve, out of the bottom edge
+    lx, ly, d = PINCH
+    px, py = x + lx * sc, y + ly * sc
+    sx0, sy0 = px - d[0] * 70, py - d[1] * 70                                 # the sleeve, out of the frame's edge
     for col, lw in ((kit.INK, 21.5), (pm.PURPLE, 18.0)):
         c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(0)
         c.new_path(); c.move_to(sx0, sy0); c.line_to(px - d[0] * 22, py - d[1] * 22); c.stroke()
+    if TAG_BEHIND:                                                           # v6.2: her fingers behind the tag (audit: they
+        hp.draw(k, "pinch", px, py, 21, ps.SKIN, d, -1)                      # "wrap the edge" unnaturally)
+        p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
+        return
     p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
     hp.draw(k, "pinch", px, py, 21, ps.SKIN, d, -1)
 
@@ -170,13 +177,37 @@ PANELS[-1] = (PANELS[-1][0], PANELS[-1][1], _last(*PANELS[-1]))
 HANDS = [True]          # 30 Nov (Tomas: "perdaryk"): every hand in the film by the canon (ss_hands6.py)
 
 
+TAIL_MAX = 95           # v6.2 (audit: "per ilgos rodyklės"): a bubble's tail at most this long (540 px); it points at
+                        # the speaker and stops short
+
+
+@contextlib.contextmanager
+def _short_tails():
+    import xmas_bubbles as xb
+    old = xb._tail
+
+    def tail(c, bx, by, bw, bh, ax, ay, width=13):
+        p = old(c, bx, by, bw, bh, ax, ay, width)
+        mx, my = (p[0][0] + p[2][0]) / 2, (p[0][1] + p[2][1]) / 2
+        L = math.hypot(ax - mx, ay - my)
+        if L > TAIL_MAX:
+            p[1] = (mx + (ax - mx) * TAIL_MAX / L, my + (ay - my) * TAIL_MAX / L)
+        return p
+    xb._tail = tail
+    try:
+        yield
+    finally:
+        xb._tail = old
+
+
 def _canon(fn):
     def g(k, t, tl):
         if not HANDS[0]:
-            return fn(k, t, tl)
+            with _short_tails():
+                return fn(k, t, tl)
         import ss_hands6 as sh
         sh.setup()
-        with sh.frame(), sh.shot(fn.__name__):
+        with sh.frame(), sh.shot(fn.__name__), _short_tails():
             return fn(k, t, tl)
     g.__name__ = fn.__name__
     return g

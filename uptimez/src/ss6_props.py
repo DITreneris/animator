@@ -27,8 +27,9 @@ from kit import Ctx, INK
 
 NAVY = (0.20, 0.20, 0.45)
 ARM = (0.60, 0.62, 0.66)
-KISS_AT, KISS_K = (26.0, 10.0), 0.66                     # the print: centre on the tag, scale of props.kiss
-BARS = {"to": (-15, -15, 33, 12), "from": (-13, 2.5, 27, 12), "kiss": (16.5, 1.5, 19.0, 17.0)}
+KISS_AT, KISS_K = (24.0, 8.0), 0.52                     # the print: centre on the tag, scale of props.kiss
+BARS = {"to": (-15, -15, 33, 12), "from": (-13, 2.5, 27, 12), "kiss": (14.5, 2.0, 18.0, 11.5)}
+HOLE = (28.0, -9.0)        # v6.2: the string hole up in the tip (the kiss bar cut its lower half: "a black corner")
 BAR_C = {k: (r[0] + r[2] / 2, r[1] + r[3] / 2) for k, r in BARS.items()}
 
 
@@ -42,8 +43,8 @@ def tag6(k, x, y, s, rot=-0.04, bars=(), state="signed", back=False):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     _outline(c)
     c.set_source_rgb(*pss.CREAM); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.6); c.stroke()
-    hx = -28 if back else 28
-    c.new_path(); c.arc(hx, 0, 3, 0, 2 * math.pi); c.set_source_rgb(*INK); c.stroke()
+    hx = -HOLE[0] if back else HOLE[0]
+    c.new_path(); c.arc(hx, HOLE[1], 3, 0, 2 * math.pi); c.set_source_rgb(*INK); c.stroke()
     if back:
         c.restore(); return
     corp(c, "TO:", -29, -6, 6.5, col=pss.GREY, bold=True)
@@ -82,16 +83,28 @@ def bar_point(x, y, s, key, rot=-0.04):
 
 
 def lips6(c, x, y, s, press=0.0):
-    """Her lips in a kiss at (x, y): props.kiss's outline, fuller; the parting line straight. press 0..1: pushed
-    forward (a little narrower and taller)."""
-    c.save(); c.translate(x, y); c.scale(s * (0.42 - 0.05 * press), s * (0.66 + 0.10 * press))
+    """Her lips in a kiss at (x, y): props.kiss's outline. press 0..1: from her pout (tall, the parting line straight)
+    to the print itself (v6.2, the props audit: "the pressed lips are tall and level, the print low and tilted: the eye
+    has to find the shape again across the cut"): at press 1 the outline, its tilt and its curved parting line are
+    print6's, scaled PRESS_S."""
+    p = max(0.0, min(1.0, press))
+    sx = s * (0.42 + (PRESS_S - 0.42) * p)
+    sy = s * (0.66 + (PRESS_S - 0.66) * p)
+    ang = -0.16 * p
+    c.save(); c.translate(x, y); c.rotate(ang)
+    c.save(); c.scale(sx, sy)
     c.new_path(); c.move_to(-16, 0); c.curve_to(-12, -9, -5, -9, 0, -3); c.curve_to(5, -9, 12, -9, 16, 0)
     c.curve_to(10, 11, -10, 11, -16, 0); c.close_path()
     c.restore()
     c.set_source_rgb(*ps.ROSE); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.6 * s); c.set_line_join(1); c.stroke()
     c.set_source_rgb(*ps.ROSE_LINE); c.set_line_width(1.4 * s); c.set_line_cap(1)
-    c.move_to(x - 4.4 * s, y + 0.5 * s); c.line_to(x + 4.4 * s, y + 0.5 * s); c.stroke()
+    bow = 1.7 * p                                                        # the parting line: straight -> the print's curve
+    c.move_to(-13 * sx, 0.5 * sy); c.curve_to(-6 * sx, (0.5 + bow) * sy, 6 * sx, (0.5 + bow) * sy, 13 * sx, 0.5 * sy); c.stroke()
     c.set_line_cap(0)
+    c.restore()
+
+
+PRESS_S = 0.50                                     # v6.2: the pressed lips' scale (the print's outline, uniform)
 
 
 def robot_edge(k, at=(-4, 14)):
@@ -194,3 +207,55 @@ def sheet(out):
 
 if __name__ == "__main__":
     print(sheet(sys.argv[1] if len(sys.argv) > 1 else "/tmp/ss6_props_sheet_v1.png"))
+
+
+CLOTH = (0.97, 0.95, 0.90)                        # v6.2 (Tomas 30 Nov, "Šluostė"): Don's polishing rag, white with red checks
+CHECK = (0.84, 0.18, 0.20)
+RUB = (6.0, 3.2)                                  # v6.2: the rub's circle (x, y radii, rag units)
+
+
+def _rag_fill(c, path, ox):
+    """The rag's colour with red check stripes (a kitchen rag: it reads as cloth, not a lump of ice cream)."""
+    path(); c.set_source_rgb(*CLOTH); c.fill()
+    c.save(); path(); c.clip()
+    c.set_source_rgba(*CHECK, 0.85); c.set_line_width(2.6)
+    for i in range(-6, 7):
+        c.move_to(i * 6 + ox, -40); c.line_to(i * 6 + ox + 10, 40); c.stroke()
+    c.set_source_rgba(*CHECK, 0.55)
+    for i in range(-6, 7):
+        c.move_to(-40, i * 6); c.line_to(40, i * 6 - 4); c.stroke()
+    c.restore()
+    path(); c.set_source_rgb(*kit.INK); c.set_line_width(1.8); c.stroke()
+
+
+def cloth(c, x, y, s=1.0, ph=0.0):
+    """Don's polishing rag bunched over his hand on the dome (his hand is under it: the open palm on the crown read
+    as a fist three times; lesson 178, change the gesture). (x, y): the hand's centre; ph: the rub's phase, 0..1 a
+    turn. A corner hangs from the bunch down the far side of his head and swings with the rub."""
+    INK = kit.INK
+    a = 2 * math.pi * ph
+    ox, oy = RUB[0] * math.cos(a), RUB[1] * math.sin(a)                # v6.2 (props audit): the press travels round
+    c.save(); c.translate(x + ox * s, y + oy * s); c.rotate(0.10 * math.sin(a)); c.scale(s, s)
+    sw = 5 * math.sin(a - 1.2)                                         # the corner lags the hand
+
+    def tail():
+        c.new_path(); c.move_to(4, 4); c.curve_to(10, 8, 13 + sw * 0.4, 12, 12 + sw, 17)
+        c.line_to(5 + sw, 16); c.curve_to(4, 12, 2, 9, -3, 6); c.close_path()
+
+    def bunch():
+        c.new_path(); c.move_to(-17, 3)
+        c.curve_to(-20, -6, -12, -13, -5, -11)
+        c.curve_to(-1, -16, 8, -15, 10, -9)
+        c.curve_to(17, -9, 19, 0, 14, 5)
+        c.curve_to(10, 10, -2, 9, -8, 8)
+        c.curve_to(-13, 9, -17, 7, -17, 3)
+        c.close_path()
+    _rag_fill(c, tail, ox)
+    _rag_fill(c, bunch, ox)
+    c.set_source_rgb(*INK); c.set_line_width(1.1); c.set_line_cap(1)
+    for p in (((-10, -4), (-4, -1), (2, -2)), ((0, -9), (3, -5), (8, -4))):
+        c.new_path(); c.move_to(*p[0])
+        for q in p[1:]:
+            c.line_to(*q)
+        c.stroke()
+    c.restore()

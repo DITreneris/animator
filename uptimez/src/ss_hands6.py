@@ -51,7 +51,7 @@ def _sofia_arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     return hx, hy
 
 
-def regrab(k, x, y, g="grab", r2=60 ** 2):
+def regrab(k, x, y, g="grab", r2=60 ** 2, d=None):
     """The recorded canon hand nearest (x, y), drawn again ON TOP as `g` (a prop under its fingers: the rules' "one
     hand, two passes"). hands_ps.redraw_at draws the same job again; a held prop needs the holding job."""
     import hands_ps as hp
@@ -65,12 +65,16 @@ def regrab(k, x, y, g="grab", r2=60 ** 2):
             best = (dd, m, args)
     if best and best[0] < r2:
         a = list(best[2]); a[0] = g
+        if d is not None:
+            a[5] = d
         c.save(); c.set_matrix(best[1]); hp.draw(k, *a); c.restore()
         return True
     return False
 
 
 BALLS = (9.0, 9.5, 10.0)                       # the rigs' held-prop hand: a round skin ball of these radii (x the rig's s)
+DOME_CLOTH = [2.5]                              # v6.2: Don polishes the dome with a cloth, rubs a second (0: v6.1's palm)
+DOME_D = (-0.97, 0.25)                         # v6.1: the palm's direction on the dome (forward, across the crown)
 PALM_ON_DOME = (15.0, 8.5)                     # Don's palm on his dome (don_ss, POSE_SMOOTH)
 
 
@@ -86,8 +90,12 @@ def _no_ball(mod, skin):
                 if regrab(k, x, y, "grab"):
                     return None
         if col == skin and (rx, ry) == PALM_ON_DOME:
-            if regrab(k, x, y, "quiet", 90 ** 2):          # flat on the dome: `palm` (fingers spread) read as a fist from above
+            if DOME_CLOTH[0]:                               # v6.2: a polishing cloth over his hand (the bare palm
+                import ss6_props as p6                      # read "a knob", "a fist", "a fist": change the gesture)
+                p6.cloth(k.c, x + 14, y + 5, 1.3, (sb_raw() * DOME_CLOTH[0]) % 1.0)
                 return None
+            if regrab(k, x, y, "palm", 90 ** 2, d=DOME_D):   # v6.1: the palm flat across the crown, bent at the wrist,
+                return None                                 # the fingers forward (quiet read "a knob" 2/2, wrap "a fist")
         return orig(k, x, y, rx, ry, col, *a, **kw)
     return orig, ellipse
 
@@ -122,18 +130,76 @@ def teardown():
     _SET[0] = False
 
 
+GLASSES = (16.0, 84.0, 0.80)                    # v6.2: the insert's glasses drawn at 0.80 about (16, 84), so the right
+#   hinge sits at x 80 and her hand has room inside the frame to hold the temple (Tomas: "Laiko už kojelės").
+GLASSES_PINCH = (95.0, 72.5, (-1.0, 0.10), 22)  # v6.2: the pinch on the right temple by the hinge, from the right edge
+LENS2 = (0.09, (-1, 0.1))                       # v6.2: the right lens's reflection tilted and looking elsewhere
+#   (the two were the same picture: "a copy")
+GLASSES_PINCH_V61 = (84.0, 95.0, (-0.6, -0.8), 22)   # v6.1: her pinch on the right lens's lower rim (98-unit insert): x,
+#   y, her forearm's direction into it, width. The insert's hand was three finger ovals and a thumb under the temple,
+#   with a sleeve beside them: "the hand is detached from the sleeve" 2/2. Now one canon pinch ON the frame, its sleeve
+#   out of the nearest (bottom-right) edge, one piece; the left lens keeps his whole reflection.
+RISE = (0.45, 0.75)                             # v6.1: Don's arm, in-betweens up to the dome (s6b's own clock). The pose
+#   switched from "stand" in one frame ("the arm pops" 2/2); his right hand now rides a curve out past the side of his
+#   head (don_mf units: from the stand pose's hand, round, to POSE_SMOOTH's target on the crown). From the end of the
+#   rise his palm stays on the dome to the cut: a way back down crossed his face or stuck out as a pole.
+RISE_PATH = ((53.0, -149.0), (92.0, -312.0), (26.0, -332.0))
+FG_SHIFT = -24.0                                # v6.2: s6b's soft Pam in front moved left (audit: "covers Don's face"):
+#   about a third less of her in the frame
+S6B_T0 = 13.0                                   # s6b's storyboard start (ss_sb RAW_T - this = the shot's own tl)
+
+
+def _sleeve(k, px, py, d, w, col, reach=90):
+    c = k.c
+    sx0, sy0 = px - d[0] * reach, py - d[1] * reach
+    for cc, lw in ((kit.INK, w + 3.5), (col, w)):
+        c.set_source_rgb(*cc); c.set_line_width(lw); c.set_line_cap(0)
+        c.new_path(); c.move_to(sx0, sy0); c.line_to(px - d[0] * w, py - d[1] * w); c.stroke()
+
+
 def _shot_hands(name):
-    """kit.ellipse, for the length of one shot: the hands that shot's own code draws as skin ovals become canon
-    hands. Each entry: (rx, ry) of the oval -> the job, its forearm direction, its width (98-unit screen space)."""
+    """kit.ellipse / kit.cut / don_ss.don, for the length of one shot. Returns [(module, attr, original, new)]."""
     import pam_mf as pm
     import pam_ss as ps
+    import don_ss as ds
+    out = []
+    if name == "s6b":
+        orig_don = ds.don
+        import don_mf as dm
+        st = kit.ARM_POSES["stand"]
+        sm = ds.POSE_SMOOTH
+        p0, p1, p2 = RISE_PATH
+
+        def don(k, *a, **kw):
+            a = list(a)
+            if len(a) > 3 and a[3] == "stand" and DOME_CLOTH[0]:     # v6.2: polishing from the shot's first frame
+                a[3] = sm
+                kw["glint"] = int(sb_raw() * 6) % 2 == 0
+            elif len(a) > 3 and a[3] == "stand":
+                tl = sb_raw() - S6B_T0
+                r0, r1 = RISE
+                u = (tl - r0) / (r1 - r0) if r0 <= tl < r1 else None
+                if tl >= r1:
+                    a[3] = sm
+                elif u is not None:
+                    u = u * u * (3 - 2 * u)
+                    tx, ty = [(1 - u) ** 2 * q0 + 2 * u * (1 - u) * q1 + u * u * q2 for q0, q1, q2 in zip(p0, p1, p2)]
+                    a[3] = tuple(s + (e - s) * u for s, e in zip(st[:2], sm[:2])) + dm.ik(1, tx, ty)
+            return orig_don(k, *a, **kw)
+        out.append((ds, "don", orig_don, don))
+        import ss_sb as sb                                            # v6.2: Pam's soft foreground off Don's face
+        o_pam = sb.ps.pam
+
+        def pam(k, x, *a, **kw):
+            return o_pam(k, x + FG_SHIFT if x == -26 else x, *a, **kw)
+        out.append((sb.ps, "pam", o_pam, pam))
     table = {
         "s7b": {(8, 7): ("quiet", (0.55, 0.85), 19)},                 # 7B: her hand on the box (resting on its top)
-        "s12b": {(11, 9): ("fist", (0.0, -1.0), 24)},                 # 12: her two fists at the bottom, tense
-        "s4b": {(5.5, 4.2): (None, None, None), (4.6, 6.0): ("pinch", (-0.42, -0.91), 22)},   # the glasses insert
+        "s12b": {(11, 9): (None, None, None)},                        # v6.1: her two fists at the bottom held nothing,
+        "s4b": {(5.5, 4.2): (None, None, None), (4.6, 6.0): ("glasses", None, None)},   # "pasted" 2/2: gone
     }.get(name)
     if not table:
-        return None
+        return out
     orig = kit.ellipse
     skins = (ps.SKIN, pm.SKIN)
 
@@ -142,27 +208,102 @@ def _shot_hands(name):
         if job is None:
             return orig(k, x, y, rx, ry, col, *a, **kw)
         g, d, w = job
-        if g is None:                                                 # the insert's three finger ovals: one pinch draws them
+        if g is None:
             return None
         import hands_ps as hp
-        arm = 1 if x > 49 else -1
-        if g == "pinch":                                              # thumb and index on the frame's temple
-            x, y = x + 4, y + 10
-        hp.draw(k, g, x, y, w, col, d, arm)
+        if g == "glasses":                                            # the thumb oval: her hand, drawn after the glasses
+            _LATE.append(col)
+            return None
+        hp.draw(k, g, x, y, w, col, d, 1 if x > 49 else -1)
         return None
-    return orig, ellipse
+    out.append((kit, "ellipse", orig, ellipse))
+    if name == "s4b":
+        out += _glasses()
+    if name in ("s4b", "s12b"):                                       # their old purple sleeves (the cuff stubs)
+        orig_cut = kit.cut
+
+        def cut(k, pts, col, *a, **kw):
+            if col == pm.PURPLE and len(pts) == 4 and pts[0][1] == 180 and pts[1][1] == 180:
+                return None
+            return orig_cut(k, pts, col, *a, **kw)
+        out.append((kit, "cut", orig_cut, cut))
+    return out
+
+
+_LATE = []
+
+
+def _glasses():
+    """s4b: the glasses smaller and to the left inside the insert, the right lens's reflection different, the bubble's
+    tail on the moved lens, and her hand on the temple, unscaled, after the glasses."""
+    import ss_sb as sb
+    import xmas_bubbles as xb
+    import pam_mf as pm
+    import hands_ps as hp
+    gx0, gy0, gs = GLASSES
+    o_screen, o_speech, o_don = sb.screen, xb.speech, sb.ds.don
+    n = [0]
+
+    def screen(k, tl, name, draw):
+        if name != "s4b":
+            return o_screen(k, tl, name, draw)
+
+        def d():
+            c = k.c
+            c.set_source_rgb(*kit.WALL); c.rectangle(-5, -5, 108, 184); c.fill()
+            c.save(); c.translate(gx0, gy0); c.scale(gs, gs); c.translate(-gx0, -gy0)
+            n[0] = 0; del _LATE[:]
+            try:
+                out = draw()
+            finally:
+                c.restore()
+            for col in _LATE:
+                px, py, pd, pw = GLASSES_PINCH
+                hx, hy = gx0 + (96 - gx0) * gs, gy0 + (68 - gy0) * gs      # the hinge; the temple runs on to her hand
+                c.set_source_rgb(*kit.INK); c.set_line_width(2.4 * gs); c.set_line_cap(1)
+                c.move_to(hx, hy); c.line_to(px + 4, py + 0.6); c.stroke()
+                _sleeve(k, px, py, pd, pw * 0.95, pm.PURPLE)
+                hp.draw(k, "pinch", px, py, pw, col, pd, 1)
+            return out
+        return o_screen(k, tl, name, d)
+
+    def don(k, *a, **kw):
+        n[0] += 1
+        if n[0] == 2:                                                 # the right lens (the scratch call is outside d)
+            ang, look = LENS2
+            c = k.c
+            c.save(); c.rotate(ang)
+            try:
+                kw["look"] = look
+                return o_don(k, *a, **kw)
+            finally:
+                c.restore()
+        return o_don(k, *a, **kw)
+
+    def speech(k, s, anchors, *a, **kw):
+        if s.startswith("Agent Santa"):
+            u = sb.U
+            ax, ay = anchors
+            anchors = ((gx0 + (ax / u - gx0) * gs) * u, (gy0 + (ay / u - gy0) * gs) * u)
+        return o_speech(k, s, anchors, *a, **kw)
+    return [(sb, "screen", o_screen, screen), (xb, "speech", o_speech, speech), (sb.ds, "don", o_don, don)]
+
+
+def sb_raw():
+    import ss_sb as sb
+    return sb.RAW_T
 
 
 @contextlib.contextmanager
 def shot(name):
     sw = _shot_hands(name)
-    if sw:
-        kit.ellipse = sw[1]
+    for mod, attr, _, new in sw:
+        setattr(mod, attr, new)
     try:
         yield
     finally:
-        if sw:
-            kit.ellipse = sw[0]
+        for mod, attr, old, _ in reversed(sw):
+            setattr(mod, attr, old)
 
 
 @contextlib.contextmanager
