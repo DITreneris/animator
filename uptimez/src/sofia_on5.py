@@ -107,8 +107,71 @@ def _gown5(k, bt, seed):
 
 GLOVE_HAND = [False]         # opt-in (the hands audit, 29 Nov): the glove ends in hands_ps's hand (glove mode), not a ball
 GLOVE_SHAPE = ["quiet"]
+GLOVE_SHADE = [(0.30, 0.30, 0.34)]     # the hand's shade inside the glove (Noir 5 grey gloves, 30 Nov: lighter)
 GLOVE_RIM = [False]          # opt-in (the hall v2 cold test: the black gloves on the black gown read as "something held"):
                              # a satin rim along each glove's edges, so the arm reads against the dress
+
+
+ARM_W = [1.0]                # opt-in width factor for the tapered arm (30 Nov test: "thin tubes")
+GLOVE_FULL = [False]         # opt-in (Noir 5, 30 Nov): the glove from the shoulder, no bare upper arm
+ARM_TAPER = [False]          # opt-in (Noir 5, 30 Nov): the gloved arm as one tapered shape with an elbow (rules: TAPER, ELBOW)
+
+
+def _taper_arm(k, sx, sy, gx, gy, ex, ey, hx, hy, w, skin):
+    """The bare upper arm into the long glove: each part one outline that narrows (shoulder w, elbow 0.84 w, wrist
+    0.6 w), the bend rounded, a crease on its inside, the glove's top a soft gathered edge."""
+    c = k.c
+    def side(pts, ws):
+        L, R = [], []
+        for i, (x, y) in enumerate(pts):
+            if i == 0:
+                dx, dy = pts[1][0] - x, pts[1][1] - y
+            elif i == len(pts) - 1:
+                dx, dy = x - pts[i - 1][0], y - pts[i - 1][1]
+            else:
+                dx, dy = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+            n = math.hypot(dx, dy) or 1.0
+            nx, ny = -dy / n * ws[i] / 2, dx / n * ws[i] / 2
+            L.append((x + nx, y + ny)); R.append((x - nx, y - ny))
+        return L, R
+    def fill(pts, ws, col):
+        L, R = side(pts, ws)
+        c.new_path(); c.move_to(*L[0])
+        for p in L[1:]:
+            c.line_to(*p)
+        c.arc(pts[-1][0], pts[-1][1], ws[-1] / 2, math.atan2(L[-1][1] - pts[-1][1], L[-1][0] - pts[-1][0]),
+              math.atan2(R[-1][1] - pts[-1][1], R[-1][0] - pts[-1][0]))
+        for p in R[::-1]:
+            c.line_to(*p)
+        c.close_path(); c.set_line_join(1)
+        c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2); c.stroke()
+    fill([(sx, sy), (gx, gy)], [w, w * 0.9], skin)
+    mx, my = (ex + hx) / 2, (ey + hy) / 2
+    p0 = ((gx + ex) / 2, (gy + ey) / 2)                                   # the bend as a curve (30 Nov: "stiff at the elbow"):
+    pts, ws = [(gx, gy)], [w * 0.95]                                       # a quadratic through the elbow, mid-upper to mid-fore
+    for i in range(9):
+        t = i / 8.0
+        bx_ = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * ex + t * t * mx
+        by_ = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * ey + t * t * my
+        pts.append((bx_, by_)); ws.append(w * (0.9 - 0.18 * t))
+    pts.append((hx, hy)); ws.append(w * 0.6)
+    fill(pts, ws, GLOVE5)
+    a_g = math.atan2(ey - gy, ex - gx)                                    # the glove's top: a gathered edge, not a band
+    nx, ny = -math.sin(a_g) * w * 0.48, math.cos(a_g) * w * 0.48
+    c.new_path(); c.move_to(gx + nx, gy + ny)
+    c.curve_to(gx + nx * 0.4 + math.cos(a_g) * 3, gy + ny * 0.4 + math.sin(a_g) * 3, gx - nx * 0.4 - math.cos(a_g) * 2,
+               gy - ny * 0.4 - math.sin(a_g) * 2, gx - nx, gy - ny)
+    c.set_source_rgb(*SATIN); c.set_line_width(1.6); c.stroke()
+    v1 = (ex - gx, ey - gy); v2 = (hx - ex, hy - ey)                      # the crease on the inside of the bend
+    cr = v1[0] * v2[1] - v1[1] * v2[0]
+    if abs(cr) > 1e-3:
+        n1 = math.hypot(*v1) or 1; sgn = 1 if cr > 0 else -1
+        px, py = -v1[1] / n1 * sgn, v1[0] / n1 * sgn
+        c.new_path(); c.move_to(ex + px * w * 0.08, ey + py * w * 0.08); c.line_to(ex + px * w * 0.38, ey + py * w * 0.38)
+        c.set_source_rgb(*INK); c.set_line_width(1.3); c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.22); c.set_line_width(2.0); c.set_line_cap(1)   # one satin sheen down the forearm
+    c.new_path(); c.move_to(ex + (hx - ex) * 0.15, ey + (hy - ey) * 0.15 - 2); c.line_to(ex + (hx - ex) * 0.75, ey + (hy - ey) * 0.75 - 2); c.stroke()
+    c.set_line_cap(0)
 
 
 def _gloved_arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
@@ -118,22 +181,27 @@ def _gloved_arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     ex, ey = sx + d(a1)[0] * ln, sy + d(a1)[1] * ln
     hx, hy = ex + d(a1 + a2)[0] * ln, ey + d(a1 + a2)[1] * ln
     gx, gy = sx + (ex - sx) * 0.62, sy + (ey - sy) * 0.62                 # the glove starts above the elbow
-    for (ax, ay, bx, by), col, ww in (((sx, sy, gx, gy), sv.SKIN, w), ((gx, gy, ex, ey), GLOVE5, w * 0.92),
-                                       ((ex, ey, hx, hy), GLOVE5, w * 0.80)):
-        ang = math.atan2(by - ay, bx - ax)
-        nx, ny = -math.sin(ang) * ww / 2, math.cos(ang) * ww / 2
-        cut(k, [(ax + nx, ay + ny), (bx + nx, by + ny), (bx - nx, by - ny), (ax - nx, ay - ny)], col, shadow=False, lw=2)
-        if GLOVE_RIM[0] and col == GLOVE5:
-            k.c.set_source_rgba(0.80, 0.80, 0.86, 0.85); k.c.set_line_width(1.8); k.c.set_line_cap(1)
-            for sg in (0.72, -0.72):
-                k.c.move_to(ax + nx * sg, ay + ny * sg); k.c.line_to(bx + nx * sg, by + ny * sg); k.c.stroke()
-            k.c.set_line_cap(0)
-    ang = math.atan2(gy - sy, gx - sx)
-    k.c.set_source_rgb(*SATIN); k.c.set_line_width(1.6)                  # the glove's top edge catches the light
-    k.c.move_to(gx - math.sin(ang) * w * 0.46, gy + math.cos(ang) * w * 0.46); k.c.line_to(gx + math.sin(ang) * w * 0.46, gy - math.cos(ang) * w * 0.46); k.c.stroke()
+    if GLOVE_FULL[0]:                                                     # opt-in (30 Nov test B): opera glove to the shoulder
+        gx, gy = sx + (ex - sx) * 0.06, sy + (ey - sy) * 0.06
+    if ARM_TAPER[0]:                                                      # Noir 5, 30 Nov (cold: "segmented, a robot arm"):
+        _taper_arm(k, sx, sy, gx, gy, ex, ey, hx, hy, w * ARM_W[0], sv.SKIN)         # one tapered shape, a real elbow, no rim lines
+    else:
+        for (ax, ay, bx, by), col, ww in (((sx, sy, gx, gy), sv.SKIN, w), ((gx, gy, ex, ey), GLOVE5, w * 0.92),
+                                           ((ex, ey, hx, hy), GLOVE5, w * 0.80)):
+            ang = math.atan2(by - ay, bx - ax)
+            nx, ny = -math.sin(ang) * ww / 2, math.cos(ang) * ww / 2
+            cut(k, [(ax + nx, ay + ny), (bx + nx, by + ny), (bx - nx, by - ny), (ax - nx, ay - ny)], col, shadow=False, lw=2)
+            if GLOVE_RIM[0] and col == GLOVE5:
+                k.c.set_source_rgba(0.80, 0.80, 0.86, 0.85); k.c.set_line_width(1.8); k.c.set_line_cap(1)
+                for sg in (0.72, -0.72):
+                    k.c.move_to(ax + nx * sg, ay + ny * sg); k.c.line_to(bx + nx * sg, by + ny * sg); k.c.stroke()
+                k.c.set_line_cap(0)
+        ang = math.atan2(gy - sy, gx - sx)
+        k.c.set_source_rgb(*SATIN); k.c.set_line_width(1.6)                  # the glove's top edge catches the light
+        k.c.move_to(gx - math.sin(ang) * w * 0.46, gy + math.cos(ang) * w * 0.46); k.c.line_to(gx + math.sin(ang) * w * 0.46, gy - math.cos(ang) * w * 0.46); k.c.stroke()
     if GLOVE_HAND[0]:                                                     # the canon's hand in the glove (on5_hands, 29 Nov)
         import hands_ps as hp_
-        og = hp_.GLOVE[0]; hp_.GLOVE[0] = {"shade": (0.30, 0.30, 0.34), "shine": True}
+        og = hp_.GLOVE[0]; hp_.GLOVE[0] = {"shade": GLOVE_SHADE[0], "shine": True}
         try:
             hp_.draw(k, GLOVE_SHAPE[0], hx, hy, w * 1.1, GLOVE5, d(a1 + a2), -1 if sx < 0 else 1)
         finally:

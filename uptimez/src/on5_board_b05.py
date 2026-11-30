@@ -26,11 +26,23 @@ from street_on3 import view
 W, H = 540, 960
 
 
+GLOVE_BLACK = (0.08, 0.08, 0.09)
+GLOVE_GREY = (0.20, 0.20, 0.23)                           # arm test v2 winner (D, 2/2): dark satin, not grey (grey
+                                                          # matched her skin: "a body of segments")
+SOFIA_GREY = [False]
+
+
 def _flags(on):
     sf.PEARLS[0] = False; sf.LIPS_DARK[0] = on; sf.GOWN5[0] = on; sf.HOOP_K[0] = 0.79 if on else 0.88
     pm5.V2[0] = on; pm5.V3[0] = on
     m5.GOLD_NOW[0] = (m5.GOLD5, m5.GOLD5_DARK, m5.GOLD5_HI) if on else (m5.GOLD, m5.GOLD_DARK, m5.GOLD_HI)
     m5.ACCENTS_NOW[0] = m5.ACCENTS5 if on else m5.ACCENTS
+    cb.LAMP_V2[0] = bool(on and REV30[0])                     # (REV30 frames only: earlier versions draw as before)
+    g_ = bool(on and SOFIA_GREY[0])                           # Tomas 30 Nov (canon): Sofía's long gloves mid-grey, so her
+    sf.GLOVE5 = GLOVE_GREY if g_ else GLOVE_BLACK             # hands read on the dark club (5.9: "a black blob, a clip")
+    sf.GLOVE_SHADE[0] = (0.40, 0.40, 0.44) if g_ else (0.30, 0.30, 0.34)
+    sf.ARM_TAPER[0] = g_
+    sf.ARM_W[0] = 1.3 if g_ else 1.0                          # (test v2: wider, the bare upper arm kept: the glove's edge)                                     # with it, her gloved arm as one tapered shape (30 Nov)
 
 
 def thread_in(k):
@@ -140,6 +152,144 @@ def back_father(k, x, y, s=1.0, turn=0.25):
     c.restore()
 
 
+BACKS_RIG = [False]                      # v10: the men from behind built from their rigs (backs_on5)
+LOST3Q = [False]                         # v3 (Tomas 30 Nov): the men's heads in lost profile (3/4 from behind)
+
+
+CLUMPS_SLICK = [(36, -74, 28, -10, 1.6), (18, -78, 6, -4, 1.6), (-2, -78, -14, 2, 1.8), (-20, -72, -30, -4, 1.6), (6, -60, -2, -30, 1.2)]
+CLUMPS_SWEPT = [(34, -72, 24, -14, 2.6), (14, -78, 2, -6, 3.0), (-6, -78, -18, -2, 3.0), (-24, -70, -34, -8, 2.6), (-36, -40, -30, 4, 2.2),
+                (22, -40, 18, 2, 2.0)]
+
+
+def _lost_head(k, sd, skin, hair, hair_l, rim=None, brow=(0.35, 0.33, 0.33), ear_x=30, up=0.0, temple=None, hair_d=None,
+               clumps=CLUMPS_SLICK):
+    """A head from behind, turned to side sd (-1 left, +1 right), to the stage (the lost profile): the hair over the back
+    of the head; its hairline runs behind the near ear; in front of the ear a band of cheek, and past the head's round
+    the face's edge: the jaw, the cheekbone, the nose's tip, the brow, a lash. The far ear hidden. up: the chin lifted
+    (the face's edge drawn higher, the jaw's underside showing). Centre (0, -30), r 44x46: as back_father's head."""
+    c = k.c
+    hair_d = hair_d or tuple(v * 0.72 for v in hair)
+    c.save(); c.translate(0, -10); c.rotate(-sd * up * LOST_ROT[0]); c.translate(0, 10)
+    u = up * 10
+    face = lambda: (c.new_path(), c.move_to(0, 14), c.line_to(sd * 18, 12),
+                    c.curve_to(sd * 30, 12 - u * 0.4, sd * 40, 4 - u, sd * 46, -10 - u),                  # the jaw (its underside as the chin lifts)
+                    c.curve_to(sd * 50, -16 - u, sd * 50, -20 - u, sd * 52, -24 - u),                     # the cheekbone
+                    c.line_to(sd * 58, -30 - u), c.curve_to(sd * 59, -33 - u, sd * 56, -36 - u, sd * 52, -37 - u),   # the nose's tip
+                    c.curve_to(sd * 53, -42 - u, sd * 54, -46 - u, sd * 51, -50 - u),                     # the brow
+                    c.curve_to(sd * 46, -64 - u * 0.5, sd * 24, -76, 0, -76), c.close_path())
+    face(); c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(2.2); c.stroke()
+    c.save(); c.translate(0, -u)
+    c.set_source_rgb(*brow); c.set_line_width(3.4); c.set_line_cap(1)
+    c.new_path(); c.move_to(sd * 40, -48); c.curve_to(sd * 45, -51, sd * 49, -51, sd * 52, -48); c.stroke()
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.8)
+    c.new_path(); c.move_to(sd * 47, -40); c.line_to(sd * 53, -42); c.stroke()                                 # the eye's corner, a lash
+    c.set_source_rgba(0.55, 0.38, 0.32, 0.45); c.set_line_width(2.0)
+    c.new_path(); c.move_to(sd * 42, -28); c.curve_to(sd * 46, -24, sd * 47, -18, sd * 44, -12); c.stroke()    # the cheek's shade
+    c.set_line_cap(0); c.restore()
+    hairp = lambda: (c.new_path(), c.move_to(sd * 16, 8), c.curve_to(sd * 20, -4, sd * 20, -12, sd * 22, -18),   # the nape, behind the ear
+                     c.curve_to(sd * 22, -32, sd * 28, -40, sd * 36, -44),                                     # over the ear to the sideburn
+                     c.curve_to(sd * 40, -50 - u * 0.6, sd * 44, -56 - u, sd * 48, -60 - u),                   # the temple, to the front
+                     c.curve_to(sd * 44, -72 - u * 0.5, sd * 26, -80, 0, -80),                                 # the hairline over the brow
+                     c.curve_to(-sd * 30, -80, -sd * 46, -56, -sd * 44, -28), c.curve_to(-sd * 42, -6, -sd * 30, 8, -sd * 14, 10),
+                     c.curve_to(-sd * 4, 12, sd * 8, 12, sd * 16, 8), c.close_path())
+    hairp(); c.set_source_rgb(*hair_d); c.fill()                                                                # three tones: the shadow,
+    c.save(); hairp(); c.clip()
+    c.save(); c.translate(sd * 5, -5); hairp(); c.set_source_rgb(*hair); c.fill(); c.restore()                  # the base (to the light),
+    c.set_source_rgb(*hair_l); c.set_line_width(1.0)                                                             # the light: a sheen patch
+    c.new_path(); c.move_to(-sd * 22, -70); c.curve_to(-sd * 4, -78, sd * 16, -74, sd * 26, -62)
+    c.curve_to(sd * 10, -66, -sd * 6, -66, -sd * 22, -58); c.close_path(); c.fill()
+    c.set_line_cap(1)
+    for (x0, y0, x1, y1, w_) in clumps:                                                                          # the clumps, swept back
+        c.set_source_rgb(*hair_d); c.set_line_width(w_)
+        c.new_path(); c.move_to(sd * x0, y0); c.curve_to(sd * (x0 + x1) * 0.5 + sd * 6, (y0 + y1) * 0.5, sd * x1, y1 - 8, sd * x1, y1); c.stroke()
+    c.set_line_cap(0); c.restore()
+    hairp(); c.set_source_rgb(*cb.INK); c.set_line_width(2.4); c.stroke()
+    if temple:                                                                                                  # grey at the temple
+        c.set_source_rgb(*temple); c.set_line_width(4.0); c.set_line_cap(1)
+        c.new_path(); c.move_to(sd * 24, -30); c.curve_to(sd * 28, -40, sd * 34, -44, sd * 40, -50); c.stroke(); c.set_line_cap(0)
+    c.save(); c.translate(sd * ear_x, -22); c.scale(8, 13); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()          # the near ear
+    c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.7); c.stroke()
+    c.set_source_rgba(0.45, 0.30, 0.25, 0.7); c.set_line_width(1.4)
+    c.new_path(); c.save(); c.translate(sd * ear_x, -22); c.scale(sd, 1); c.arc(0, 0, 5, -1.2, 1.9); c.restore(); c.stroke()
+    if rim:                                                                                                     # the stage's rim on the hair
+        c.save(); hairp(); c.clip()
+        c.set_source_rgba(*rim, 0.65); c.set_line_width(4); c.new_path()
+        c.arc(0, -30, 46, math.pi * 1.2, math.pi * 1.8); c.stroke(); c.restore()
+    c.restore()
+
+
+LOST_UP = [0.8]
+LOST_ROT = [0.6]                         # the head's tilt per unit of up (0.35: v9 sheet; more: the face points up)                         # how far up their faces turn (the stage is above them in the frame)
+
+
+def _torso3(k, jacket, jacket_d, collar, shirt, skin, w=88, sd=1):
+    """A seated man's back, v9b (cold test: "a head on a rectangle collar, no shoulders"): a broad back sloping from
+    the neck (the trapezius), the shoulders' round with the sleeves' seams, the jacket's collar standing round the neck
+    and the shirt's collar a curved band above it; the neck with the skull's shadow; the arms' bulk at the sides."""
+    c = k.c
+    st_ = cb.st
+    body = lambda: (c.new_path(), c.move_to(-w, 150), c.line_to(-w + 2, 70), c.curve_to(-w + 4, 46, -w + 20, 36, -46, 32),
+                    c.curve_to(-30, 26, -24, 16, -20, 8), c.line_to(20, 8), c.curve_to(24, 16, 30, 26, 46, 32),
+                    c.curve_to(w - 20, 36, w - 4, 46, w - 2, 70), c.line_to(w, 150), c.close_path())
+    c.save(); body(); c.set_source_rgb(*jacket_d); c.fill_preserve(); c.clip()
+    c.save(); c.translate(sd * -5, -4); body(); c.set_source_rgb(*jacket); c.fill(); c.restore()
+    c.set_source_rgb(*jacket_d); c.set_line_width(1.6)                                                          # the sleeves' seams
+    for sx in (-1, 1):
+        c.new_path(); c.move_to(sx * (w - 22), 40); c.curve_to(sx * (w - 30), 70, sx * (w - 30), 110, sx * (w - 24), 150); c.stroke()
+    c.set_source_rgba(*jacket_d, 0.9); c.set_line_width(1.4)                                                    # the centre seam, a fold
+    c.new_path(); c.move_to(0, 46); c.line_to(0, 150); c.stroke()
+    c.new_path(); c.move_to(-sd * 30, 70); c.curve_to(-sd * 22, 90, -sd * 26, 110, -sd * 20, 130); c.stroke()
+    c.restore()
+    body(); c.set_source_rgb(*cb.INK); c.set_line_width(2.4); c.stroke()
+    neck = lambda: (c.new_path(), c.move_to(-20, 8), c.curve_to(-22, -6, -20, -14, -18, -20), c.line_to(18, -20),
+                    c.curve_to(20, -14, 22, -6, 20, 8), c.close_path())
+    neck(); c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+    c.set_source_rgba(0.35, 0.22, 0.18, 0.35); c.new_path(); c.rectangle(-19, -20, 38, 10); c.fill()            # the skull's shadow on it
+    band = lambda: (c.new_path(), c.move_to(-24, 18), c.curve_to(-22, 4, 22, 4, 24, 18), c.line_to(22, 24),
+                    c.curve_to(14, 14, -14, 14, -22, 24), c.close_path())
+    band(); c.set_source_rgb(*shirt); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.6); c.stroke()
+    jc = lambda: (c.new_path(), c.move_to(-34, 32), c.curve_to(-30, 16, -26, 14, -22, 20), c.curve_to(-12, 14, 12, 14, 22, 20),
+                  c.curve_to(26, 14, 30, 16, 34, 32), c.curve_to(14, 26, -14, 26, -34, 32), c.close_path())
+    jc(); c.set_source_rgb(*collar); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+
+
+MEN_UP = [36]                            # v9b: the men sit higher over the banquette's crest (their shoulders show)
+
+
+def back_father3(k, x, y, s=1.0, sd=-1):
+    """Father from behind, his head turned to the stage (lost profile): velvet shoulders, black collar, the thick neck,
+    the grey hair slicked back; past it his cheek, brow and nose."""
+    import dh_cast as dh
+    c = k.c
+    c.save(); c.translate(x, y - MEN_UP[0] * s); c.scale(s, s)
+    _torso3(k, dh.VELVET, dh.VELVET_D, dh.VELVET_D, dh.BLACK, dh.SKIN_F, w=84, sd=sd)
+    c.save(); c.scale(0.92, 0.92)
+    _lost_head(k, sd, dh.SKIN_F, dh.GREY_HAIR, dh.GREY_HAIR_L, rim=(0.92, 0.88, 0.80), brow=(0.48, 0.48, 0.50), up=LOST_UP[0],
+               hair_d=(0.46, 0.46, 0.48), clumps=CLUMPS_SLICK)
+    c.restore()
+    c.restore()
+
+
+def back_client3(k, x, y, s=1.0, sd=1):
+    """The Client from behind, turned to the stage (lost profile): the olive jacket, the white collar, the neck, dark
+    hair swept back with grey at the temple; past it his stubbled jaw, cheek, brow and nose."""
+    import client_ob as cl
+    v = cl.LOOKS["B"]
+    c = k.c
+    c.save(); c.translate(x, y - MEN_UP[0] * s); c.scale(s, s)
+    _torso3(k, v["jacket"], v["dark"], v["collar"], cl.SHIRT, cl.SKIN, w=94, sd=sd)
+    c.save(); c.scale(0.98, 0.96)
+    _lost_head(k, sd, cl.SKIN, cl.HAIR, (0.42, 0.34, 0.27), rim=(0.92, 0.88, 0.80), brow=(0.20, 0.15, 0.12), up=LOST_UP[0],
+               temple=cl.GREY, hair_d=(0.14, 0.10, 0.08), clumps=CLUMPS_SWEPT)
+    u = LOST_UP[0] * 10
+    c.save(); c.translate(0, -10); c.rotate(-sd * LOST_UP[0] * LOST_ROT[0]); c.translate(0, 10)
+    c.set_source_rgba(0.30, 0.24, 0.20, 0.6)                                                                    # stubble on the jaw
+    for (px, py) in ((40, -2), (34, 4), (28, 8), (44, -8), (24, 10), (38, -10), (31, 0)):
+        c.new_path(); c.arc(sd * px, py - u * (px - 20) / 26.0, 1.0, 0, 2 * math.pi); c.fill()
+    c.restore(); c.restore()
+    c.restore()
+
+
 def back_client(k, x, y, s=1.0, turn=0.15):
     """The Client from behind (his canon look B, grey temples): dark hair swept back, grey at the sides, his ears,
     the thick neck, the white shirt's collar, the olive field jacket."""
@@ -168,12 +318,23 @@ def back_client(k, x, y, s=1.0, turn=0.15):
     c.restore()
 
 
-def forks2(k, o, s):
+def forks2(k, o, s, clear=False, v3=False, v8=False, v10=False):
     """v2 (the review: "fewer, bigger, by her face and hands"): four forks, bigger, two framing her face, one by each
     hand, each clear of her outline."""
     hx, hy = o["head"]
     (lx, ly), (rx, ry) = o["hands"]
-    for (fx, fy) in ((hx - 215 * s, hy - 30 * s), (hx + 84 * s, hy - 70 * s), (lx - 180 * s, ly + 10 * s), (rx + 44 * s, ry - 30 * s)):
+    near = (rx + 96 * s, ry + 150 * s) if clear else (rx + 44 * s, ry - 30 * s)
+    if v8:                                     # v8: her right arm is out to the side now; that fork stays on the board
+        near = (hx + NEAR8[0][0] * s, hy + NEAR8[0][1] * s)   # clear (5.3 audit): not into the catching hand
+    pts = [(hx - 215 * s, hy - (120 if clear else 30) * s), (hx + 84 * s, hy - 70 * s), (lx - 180 * s, ly + 10 * s), near]
+    if v3:                                     # v3 (review 30 Nov): the fork by her face read as a robot hand in the close-up
+        del pts[1]
+    if v10:                                    # v10 (review 30 Nov, "grėsmė: dalinis FAIL"): every fork aimed at her, the
+        for ref, dx_, dy_, ang in FORKS10:     # tines a measured hair from her outline (on5_gate53 GAP), the handle out
+            bx, by = (hx, hy) if ref == "head" else (lx, ly)
+            pm5.fork_stuck3(k, bx + dx_ * s, by + dy_ * s, s * 1.9, ang)
+        return
+    for (fx, fy) in pts:
         pm5.fork_stuck3(k, fx, fy, s * 1.9)
 
 
@@ -246,9 +407,9 @@ def shot2(name, out, scale=2, cam="H1", sofia="door"):
                 sf.sofia(k, sx, sfeet, ss, "low", "knowing", (1, 0.5), gown=True, lean=0.04)
             for gk, fl in (("guard_l", False), ("guard_r", True)):                # nearer than her: drawn after
                 gx, gf, gs = HOME2[gk]
-                dc.guard(k, gx, gf, gs, flip=fl)
+                guard_clasp(k, gx, gf, gs, flip=fl)
             thread_in2(k)
-          on5_hands.check("H1 " + name, 4 if sofia == "door" else 2)          # Pam palm x2 (+ Sofia's gloves, quiet x2)
+          on5_hands.check("H1 " + name, 8 if sofia == "door" else 6)          # Pam palm x2 (+ Sofia's gloves, quiet x2)
         finally:
             hands_v4.disable()
         ob.grey_layer(fg, ob.CHAR_G)
@@ -330,6 +491,20 @@ def back_sofia(k, hx, hy, s=1.0, body=True):
 
 def HOOP_K_NOW():
     return sf.HOOP_K[0]
+
+
+def guard_clasp(k, x, feet, s, flip=False):
+    """The guard, hands clasped at the belt (the episode's row `clasp`, 29 Nov: silhouette rounds 1-2 split; the drawn
+    pose at 270 px, 2/2 "a bodyguard, hands clasped low at the belt, not crossed arms"): one `fist`, the other `palm`
+    over it, the canon's hands (dh_cast's hooks), the elbows out."""
+    import client_ob as co_
+    ik = dc.ik
+    pose = ik(-co_.SH[0], co_.BT + 26, -12, co_.HIP - 26, co_.LN1, co_.LN2, -1) + ik(co_.SH[0], co_.BT + 26, 10, co_.HIP - 30, co_.LN1, co_.LN2, 1)
+    dc.ARM_FRONT[0] = 1; dc.FRONT_HAND[0] = "palm"; dc.BACK_HAND[0] = "fist"; dc.FRONT_HAND_S[0] = 1.15
+    try:
+        return dc.guard(k, x, feet, s, pose=pose, flip=flip)
+    finally:
+        dc.ARM_FRONT[0] = None; dc.FRONT_HAND[0] = None; dc.BACK_HAND[0] = None; dc.FRONT_HAND_S[0] = 1.0
 
 
 def back_sofia_stand(k, x, feet, s=1.0):
@@ -680,6 +855,1263 @@ def set_sheet2(out):
     S.write_to_png(out)
 
 
+# ---- 5.2 (script v9): the booth from behind, Sofia at the table's far side, the pill bottle -------------------------
+def _sik(sx, sy, tx, ty, ln=48.0, out=1):
+    """Two-bone angles (sofia_v4._arm's convention: d(a) = (sin a, cos a), a=0 straight down) for a hand at (tx, ty)
+    from the shoulder (sx, sy); out: the elbow's side (-1 screen-left)."""
+    dx, dy = tx - sx, ty - sy
+    D = min(math.hypot(dx, dy), 2 * ln - 0.5)
+    phi = math.degrees(math.atan2(dx, dy))
+    beta = math.degrees(math.acos(D / (2 * ln)))
+    a1 = phi + out * beta * (1 if dy >= 0 else -1)
+    return a1, -2 * out * beta * (1 if dy >= 0 else -1)
+
+
+def _sofia_pose(name, lt, rt):
+    """Registers a Sofia pose: her hands at lt, rt (her own units: the shoulders at (-+39, body_top + 14))."""
+    import sofia_ob as so
+    bt = -300 * 1.02 + 78
+    a = _sik(-39, bt + 14, lt[0], bt + 14 + lt[1], out=-1) + _sik(39, bt + 14, rt[0], bt + 14 + rt[1], out=1)
+    so.POSES[name] = a
+    return name
+
+
+def pill_bottle(k, x, y, s, ang=0.0, cap=True, pills=4):
+    """v2 (the 5.2 cold test: "a small glass", "a cup"): a pill bottle that reads as one: a squat clear amber body with
+    the pills showing inside, a paper label band, a tall ridged child-proof cap; its base at (x, y), along ang."""
+    c = k.c
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    c.new_path(); c.move_to(-11, 0); c.line_to(11, 0); c.line_to(11, -30); c.curve_to(11, -34, 8, -35, 6, -35)
+    c.line_to(-6, -35); c.curve_to(-8, -35, -11, -34, -11, -30); c.close_path()
+    c.set_source_rgba(0.72, 0.46, 0.16, 0.85); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+    for (px, py) in ((-5, -6), (3, -5), (-2, -12), (5, -13))[:pills]:                         # the pills, through the plastic
+        c.save(); c.translate(px, py); c.scale(3.6, 2.2); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        c.set_source_rgb(0.97, 0.97, 0.97); c.fill()
+    cb.st.poly(k, [(-11, -18), (11, -18), (11, -28), (-11, -28)], (0.95, 0.95, 0.92), 1.0)          # the label band
+    c.set_source_rgb(0.5, 0.5, 0.5); c.set_line_width(1)
+    c.move_to(-7, -23); c.line_to(7, -23); c.stroke()
+    if cap:
+        cap_(k, 0, -41, 1.0)
+    c.restore()
+
+
+def poison(k, x, y, s, ang=0.0, cork=True, level=0.7, bow=False):
+    """5.2 v3 (Tomas 30 Nov: "ne piliules, o skyscio buteliuka su kaukole ir kaulais"): a small round-shouldered bottle
+    of dark glass, a white label with a black skull and crossed bones, a long neck, a cork. Base at (x, y), along ang
+    (0: upright). The liquid shows as a lighter band at the shoulder."""
+    c = k.c
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    c.new_path(); c.move_to(-13, 0); c.line_to(13, 0); c.line_to(13, -22); c.curve_to(13, -30, 5, -32, 4, -34)
+    c.line_to(4, -46); c.line_to(-4, -46); c.line_to(-4, -34); c.curve_to(-5, -32, -13, -30, -13, -22); c.close_path()
+    c.set_source_rgb(0.20, 0.22, 0.24); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(2.0); c.move_to(-9, -6); c.line_to(-9, -24); c.stroke()   # a glint
+    cb.st.poly(k, [(-11, -4), (11, -4), (11, -21), (-11, -21)], (0.96, 0.96, 0.93), 1.2)                      # the label
+    c.set_source_rgb(*cb.INK); c.set_line_width(2.0); c.set_line_cap(1)                                       # the bones
+    c.move_to(-7, -6); c.line_to(7, -12); c.move_to(7, -6); c.line_to(-7, -12); c.stroke()
+    for (bx, by) in ((-7, -6), (7, -12), (7, -6), (-7, -12)):
+        c.new_path(); c.arc(bx, by, 1.4, 0, 2 * math.pi); c.fill()
+    c.set_line_cap(0)
+    c.new_path(); c.arc(0, -15.5, 5.0, 0, 2 * math.pi); c.fill()                                                # the skull
+    c.new_path(); c.rectangle(-2.8, -12.2, 5.6, 3.0); c.fill()
+    c.set_source_rgb(0.96, 0.96, 0.93)
+    for ex in (-1.6, 1.6):
+        c.new_path(); c.arc(ex * 1.2, -16.0, 1.4, 0, 2 * math.pi); c.fill()
+    if bow:                                                                    # Santa's gift (4.3): a ribbon round the neck, a bow
+        c.set_source_rgb(0.86, 0.86, 0.88); c.set_line_width(2.2)              # (silver-white: no red, no gold)
+        c.move_to(-4.5, -38); c.line_to(4.5, -38); c.stroke()
+        for sx in (-1, 1):
+            c.new_path(); c.move_to(0, -38); c.curve_to(sx * 9, -46, sx * 12, -36, 0, -38); c.close_path()
+            c.set_source_rgb(0.90, 0.90, 0.92); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.2); c.stroke()
+            c.move_to(0, -38); c.line_to(sx * 5, -30); c.set_line_width(2.0); c.set_source_rgb(0.86, 0.86, 0.88); c.stroke()
+    if cork:
+        cork_(k, 0, -50, 1.0)
+    c.restore()
+
+
+def glass_(k, x, y, s=1.0, drink=True):
+    """The drink glass (5.2-5.5; one function for the one prop: was drawn inline in shot52): a cone bowl on a stem, a
+    dark drink, a rim glint. (x, y): the foot."""
+    c = k.c
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.new_path(); c.move_to(-8, -26); c.line_to(8, -26); c.line_to(2, -9); c.line_to(-2, -9); c.close_path()
+    c.set_source_rgba(0.55, 0.58, 0.62, 0.55 if drink else 0.15); c.fill_preserve()
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.4); c.stroke()
+    c.set_source_rgb(0.80, 0.82, 0.86); c.set_line_width(1.4); c.move_to(-6, -25); c.line_to(-3, -12); c.stroke()
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.move_to(0, -9); c.line_to(0, -2); c.stroke()
+    c.save(); c.translate(0, -1.5); c.scale(5, 1.6); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+    c.restore()
+
+
+def cork_(k, x, y, s, ang=0.0):
+    """The cork: a short tapered block, lighter grey, two pores."""
+    c = k.c
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    cb.st.poly(k, [(-5, -5), (5, -5), (4, 5), (-4, 5)], (0.70, 0.62, 0.50), 1.6)
+    c.set_source_rgb(0.45, 0.40, 0.32)
+    for (px, py) in ((-1.5, -1), (2, 2)):
+        c.new_path(); c.arc(px, py, 0.9, 0, 2 * math.pi); c.fill()
+    c.restore()
+
+
+def cap_(k, x, y, s, ang=0.0):
+    """The child-proof cap: tall, white, ridged (vertical grooves round it)."""
+    c = k.c
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    cb.st.poly(k, [(-12, -7), (12, -7), (12, 7), (-12, 7)], (0.97, 0.97, 0.97), 1.8)
+    c.set_source_rgb(0.62, 0.62, 0.62); c.set_line_width(1.2)
+    for xx in range(-9, 10, 3):
+        c.move_to(xx, -6); c.line_to(xx, 6); c.stroke()
+    c.restore()
+
+
+def cap3(k, x, y, s, ang=0.0):
+    """5.3 v3 (review 30 Nov: the flat cap read as a card at 6x): the same child-proof cap, round: a short white
+    cylinder seen from a little above, its top an ellipse, ridges round its side."""
+    c = k.c
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    c.new_path(); c.move_to(-12, -2); c.line_to(-12, 5); c.curve_to(-12, 10, 12, 10, 12, 5); c.line_to(12, -2); c.close_path()
+    c.set_source_rgb(0.90, 0.90, 0.90); c.fill_preserve(); c.set_source_rgb(*kit_INK); c.set_line_width(1.8); c.stroke()
+    c.set_source_rgb(0.55, 0.55, 0.55); c.set_line_width(1.2)
+    for xx in (-9, -6, -3, 0, 3, 6, 9):
+        c.move_to(xx, 2); c.line_to(xx, 8 - abs(xx) * 0.2); c.stroke()
+    c.save(); c.translate(0, -2); c.scale(12, 4); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(0.98, 0.98, 0.98); c.fill_preserve(); c.set_source_rgb(*kit_INK); c.set_line_width(1.8); c.stroke()
+    c.restore()
+
+
+def cap4(k, x, y, s, ang=0.0):
+    """5.3 v5 / 5.2 v2 (cold test 30 Nov: the round cap read as a cup, the flat one as a card): the child-proof cap side
+    on, nearly square: a closed, slightly domed top (no rim to look into), deep ridges all round, a band at the bottom."""
+    c = k.c
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    def body():
+        c.new_path(); c.move_to(-10, -6); c.curve_to(-6, -10, 6, -10, 10, -6); c.line_to(10, 9); c.line_to(-10, 9); c.close_path()
+    body(); c.set_source_rgb(0.95, 0.95, 0.95); c.fill()
+    c.set_source_rgb(0.50, 0.50, 0.50)
+    for xx in (-8, -4.5, -1, 2.5, 6):                              # the ridges: dark grooves down the side
+        c.rectangle(xx, -5, 1.8, 11.5); c.fill()
+    c.set_source_rgb(0.78, 0.78, 0.78); c.rectangle(-10, 6.5, 20, 2.5); c.fill()      # the band at the bottom
+    body(); c.set_source_rgb(*kit_INK); c.set_line_width(2.0); c.set_line_join(1); c.stroke()
+    c.restore()
+
+
+C3_HAND = [(60, 10)]                      # 5.2c v3: her right hand (her units): above and left of the glass
+C3_AIM = [-6]
+
+
+V5_HAND = {"a": (27, 36), "b": (52, 86), "c": (36, 6)}   # 5.2 v5: her right hand (her units) per beat
+V5_UP = {"b": (-0.42, -1.0), "c": (0.82, 0.57)}                   # the bottle's axis: b at her mouth still, c tipped at the glass
+PROPS52 = [False]                         # 5.2 v4: the props v2/v3 (bottle with its bow, cork v3, glass v3)
+
+
+def _poison52(k, beat, so_, pose, SS, hx_, hy_, lx, ly, rx, ry, drops):
+    """5.2 v3: the bottle first, held round its body, then her glove(s) again on top (_regrip). a: both hands hold it up,
+    its neck at her mouth, the cork in her teeth; b: pop: the cork away out of the frame, the bottle in her left; c: the
+    bottle tipped in her right over Father's glass, three drops falling into it."""
+    c = k.c
+    import props_on5 as po
+    v4 = PROPS52[0]
+    def held(px, py, up, sc, cork, gy_=4):
+        ang = math.atan2(up[0], -up[1])                                      # the bottle's local up (0, -1) along `up`
+        n = math.hypot(*up) or 1.0                                           # held where its shape shows: low on the body (gy_
+        bx, by = px - up[0] / n * gy_ * sc, py - up[1] / n * gy_ * sc        # 4) or by the neck (40); the label stays clear
+        if v4:                                                               # v4: the props v2 bottle, its bow (Santa's gift)
+            po.poison(k, bx, by, sc, ang, cork_in=cork, bow=True)
+        else:
+            poison(k, bx, by, sc, ang, cork=cork)
+        return bx, by, ang
+    cork_draw = (lambda k_, x_, y_, s_, a_=0.0: po.cork3(k_, x_, y_, s_ * 1.15, a_)) if v4 else cork_
+    if v4 and v4 >= 5:
+        if HAND52[0] == 0:
+            return _poison52_v5(k, beat, so_, pose, SS, hx_, hy_, lx, ly, drops)
+        return _poison52_v5(k, beat, so_, pose, SS, hx_, hy_, rx, ry, drops)
+    if beat == "a":
+        mx, my = hx_ + 1 * SS, hy_ + 30 * SS                                 # her mouth
+        hxm, hym = (lx + rx) / 2, (ly + ry) / 2
+        sc = max(0.6, (hym - my) / 46.0)                                     # the neck reaches her teeth
+        held(hxm, hym, (mx - hxm, my - hym), sc, False)
+        cork_draw(k, mx, my + 2 * SS, sc * 1.1)                              # the cork between her teeth
+        _regrip(k, so_, pose, SS, ("grab", "grab"))
+    elif beat == "b":
+        held(lx, ly, (0.25, -1.0), SS * 1.5, False, 40)                     # by the neck: the skull shows
+        _regrip(k, so_, pose, SS, ("grab", None))
+        cx0, cy0 = hx_ + 4 * SS, hy_ + 26 * SS
+        ex, ey = hx_ + 150 * SS, hy_ - 150 * SS
+        c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(2.2); c.set_dash([5, 6])
+        c.new_path(); c.move_to(cx0 + 24 * SS, cy0); c.curve_to(cx0 + 110 * SS, cy0 - 10 * SS, ex + 10 * SS, ey + 90 * SS, ex, ey + 12 * SS); c.stroke(); c.set_dash([])
+        cork_draw(k, ex, ey, SS * 1.6, 0.9)
+        c.set_source_rgb(1, 1, 1); c.set_line_width(2.4); c.set_line_cap(1)
+        for a_ in (-0.7, -0.2, 0.3):
+            c.move_to(cx0 + math.cos(a_) * 10 * SS, cy0 + math.sin(a_) * 10 * SS)
+            c.line_to(cx0 + math.cos(a_) * 22 * SS, cy0 + math.sin(a_) * 22 * SS); c.stroke()
+        c.set_line_cap(0)
+    else:
+        gx, gy = 294, 710 - 26                                               # Father's glass's rim
+        sc = SS * 1.5
+        bx, by, ang = held(rx, ry, (gx - rx + C3_AIM[0], gy - ry), sc, False, 28)   # by the shoulder: the skull shows
+        tip = (bx + math.sin(ang) * 46 * sc, by - math.cos(ang) * 46 * sc)
+        drops[:] = [(tip[0] + (gx - tip[0]) * t, tip[1] + (gy - tip[1]) * t, 0) for t in (0.45, 0.85)]
+        _regrip(k, so_, pose, SS, (None, "grab"))
+
+
+def _poison52_v5(k, beat, so_, pose, SS, hx_, hy_, rx, ry, drops):
+    """5.2 v5 (two outside reviews, 30 Nov): what correlated: her hands hid the parts that must read (neck, mouth of the
+    bottle, a shoulder) and the dark bottle sat on the dark dress. One hand, by the base, in all three beats; the bottle
+    v4 (lit edge, big pale bow). a: the bottle leans off her face's axis, over her pale hair, the cork bitten at the
+    corner of her mouth (in her teeth: Tomas's choice). b: the bottle pulled down along its own axis: a clear gap, the
+    open neck up at the cork's place; the cork's path starts AT her lips and leaves the frame. c: the bottle tipped, its
+    neck out past the fist at the glass, clear of her hoop; two drops: one hanging on the lip, one over the rim."""
+    import props_on5 as po
+    c = k.c
+    sc = SS * 1.5
+    GY = GY52[0]                                                             # the fist round the base: the skull stays clear
+    mx, my = hx_ + MOUTH52[0] * SS, hy_ + 31 * SS                            # the corner of her mouth
+    def bottle(up):
+        n = math.hypot(*up); ux, uy = up[0] / n, up[1] / n
+        bx, by = rx - ux * GY * sc, ry - uy * GY * sc
+        ang = math.atan2(ux, -uy)
+        po.poison4(k, bx, by, sc, ang, cork_in=False, bow=True)
+        px_, py_ = -uy, ux                                                   # the bottle's own x axis
+        for (name, lx_, ly_, r_) in (("skull", 0, 15.8, 5.6), ("neck", 0, 40, 4.2), ("shoulder", -9, 28, 4.0), ("lip", 0, 47, 4.0)):
+            KEY52.append((beat, name, bx + px_ * lx_ * sc + ux * ly_ * sc, by + py_ * lx_ * sc + uy * ly_ * sc, r_ * sc))
+        return (bx + ux * 48 * sc, by + uy * 48 * sc), (ux, uy), ang
+    if beat == "a":
+        lip, u, ang = bottle((mx - rx, my - ry))
+        po.cork4(k, lip[0] + u[0] * 2.5 * sc, lip[1] + u[1] * 2.5 * sc, sc * 1.15, ang)   # in the neck and in her teeth
+        LOG52.append(("a", "cork_to_mouth", math.hypot(lip[0] + u[0] * 5 * sc - mx, lip[1] + u[1] * 5 * sc - my)))
+    elif beat == "b":
+        lip, u, ang = bottle((mx - rx, my - ry))                             # still aimed at her mouth: the gap is the pull
+        LOG52.append(("b", "gap", math.hypot(lip[0] - mx, lip[1] - my)))
+        c.set_source_rgb(1, 1, 1); c.set_line_width(2.0); c.set_line_cap(1)  # the POP: at the open neck
+        for a_ in (-0.55, 0.0, 0.55):
+            d0, d1 = 4 * SS, 13 * SS
+            ca, sa = math.cos(ang - math.pi / 2 + a_), math.sin(ang - math.pi / 2 + a_)
+            c.new_path(); c.move_to(lip[0] + ca * d0, lip[1] + sa * d0); c.line_to(lip[0] + ca * d1, lip[1] + sa * d1); c.stroke()
+        c.set_line_cap(0)
+        ex, ey = hx_ + (104 if HAND52[0] else 60) * SS, hy_ - 150 * SS       # the cork: away up, leaving by the frame's top
+        c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(2.2); c.set_dash([5, 6])
+        c.new_path(); c.move_to(mx + 5 * SS, my - 3 * SS)                    # its path begins at her lips
+        c.curve_to(mx + 40 * SS, my - 40 * SS, ex - 30 * SS, ey + 110 * SS, ex - 4 * SS, ey + 16 * SS); c.stroke(); c.set_dash([])
+        po.cork4(k, ex, ey, sc * 1.5, 0.5)
+    else:
+        lip, u, ang = bottle(V5_UP["c"] if HAND52[0] else A52["up_c"])
+        gx, gy = GLASS52[0]
+        LOG52.append(("c", "lip_over_rim", (lip[0] - gx, gy - lip[1])))
+        drops[:] = [(lip[0] + (1.2 if HAND52[0] else -1.2), lip[1] + 4.6, 0), (gx, gy - 5.0, 0)]
+    if not NO_REGRIP[0]:
+        _regrip(k, so_, pose, SS, (None, "grab") if HAND52[0] else ("grab", None))
+
+
+LOG52 = []
+GLASS52 = [(294, 710 - 26)]                # Father's glass's rim (the shot sets it)
+GY52 = [0.0]
+HAND52 = [1]                              # which of her hands holds the bottle (1: screen right; 0: screen left, v7)
+MOUTH52 = [5]
+NO_REGRIP = [False]                       # the visibility gate redraws a shot without her hand on top
+KEY52 = []                                # (beat, part, world x, y, r): the parts of the bottle that must read
+
+
+def _regrip(k, o, pose, s, shapes):
+    """The object first, then the fingers over it (the rules): her gloved hands drawn again on top of the bottle."""
+    import sofia_ob as so
+    import hands_ps as hp
+    a = so.POSES[pose]
+    d = lambda ang: (math.sin(math.radians(ang)), math.cos(math.radians(ang)))
+    og = hp.GLOVE[0]; hp.GLOVE[0] = {"shade": (0.30, 0.30, 0.34), "shine": True}
+    try:
+        for i, ((hx, hy), g) in enumerate(zip(o["hands"], shapes)):
+            if g:
+                c = k.c
+                c.save(); c.translate(hx, hy); c.scale(s, s)
+                hp.draw(k, g, 0, 0, 17 * 1.1, sf.GLOVE5, d(a[2 * i] + a[2 * i + 1]), -1 if i == 0 else 1)
+                c.restore()
+    finally:
+        hp.GLOVE[0] = og
+
+
+A52 = dict(cam=(314, 575, 1.65), sofia=(412, 752, 0.52), glass=(354, 710), glass2=(236, 712), men=(-10, 0), up_c=(-0.88, 0.47),
+           hand={"a": (-30, 34), "b": (-52, 80), "c": (-46, 21)})   # the camera: her face and the glass inside the safe area
+
+
+def _act52_v7(k, beat):
+    """5.2 v7 as it was drawn (kept for the v7 board): the fork drawn in the air by the robot's screen."""
+    x, feet, s = cb.HOME["pam"]
+    pm5.board3(k, x, feet + 6, s, top=470)
+    o = pm5.pierrot(k, x, feet, s, "board", "neutral")
+    forks2(k, o, s)
+    rx, rf, rs = cb.HOME["robot"]
+    pm5.fakir(k, rx, rf, rs, (0.0, 0, 0, (-20, 0), (60, 40)), "approved" if beat == "c" else "approve", side=-1)
+    if beat == "b":
+        c = k.c
+        fx, fy = x + 62, feet - 150 * s - 34
+        c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(1.6); c.set_line_cap(1)
+        for dy in (-5, 0, 5):
+            c.new_path(); c.move_to(fx + 30, fy + dy); c.line_to(fx + 62 - abs(dy), fy + dy - 3); c.stroke()
+        c.set_line_cap(0)
+        pm5.FORK_V2[0] = 3
+        try:
+            pm5.fork(k, fx + 26, fy, math.pi, s * 1.9, stuck=False)
+        finally:
+            pm5.FORK_V2[0] = False
+    return o
+
+
+def _act52(k, beat):
+    """5.2 v7 (route A, Tomas 30 Nov): the ACT in the frame, over the men's heads: what they watch. a: the robot asks
+    (APPROVE?), the fork in its hand; b: the fork in the air, out of its hand (her cork pops under it); c: APPROVED, its
+    hand empty (the catch itself is 5.3)."""
+    x, feet, s = cb.HOME["pam"]
+    pm5.board3(k, x, feet + 6, s, top=470)
+    o = pm5.pierrot(k, x, feet, s, "board", "neutral")
+    forks2(k, o, s)
+    rx, rf, rs = cb.HOME["robot"]
+    ro = pm5.fakir(k, rx, rf, rs, (0.0, 0, 0, (-20, 0), (60, 40)), "approved" if beat == "c" else "approve", side=-1,
+                   holding=(beat == "a"))
+    if beat == "b":
+        c = k.c
+        h0 = min(ro["hands"], key=lambda h: h[0])                            # the hand that threw (nearest her)
+        h1 = o["hands"][1]
+        t = 0.55
+        fx, fy = h0[0] + (h1[0] - h0[0]) * t, h0[1] + (h1[1] - h0[1]) * t - 6
+        ang = math.atan2(h1[1] - h0[1], h1[0] - h0[0])
+        c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(1.6); c.set_line_cap(1)
+        for d in (-4, 0, 4):
+            nx, ny = -math.sin(ang) * d, math.cos(ang) * d
+            c.new_path(); c.move_to(h0[0] + nx - math.cos(ang) * 4, h0[1] + ny - math.sin(ang) * 4)
+            c.line_to(fx + nx - math.cos(ang) * 30, fy + ny - math.sin(ang) * 30); c.stroke()
+        c.set_line_cap(0)
+        pm5.FORK_V2[0] = 3
+        try:
+            pm5.fork(k, fx - math.cos(ang) * 26, fy - math.sin(ang) * 26, ang, s * 1.9, stuck=False)
+        finally:
+            pm5.FORK_V2[0] = False
+    return o
+
+
+SHOTS52 = {"wide": {},
+           "close": {"cam": (398, 646, 3.0), "hand": {"a": (-30, 52), "b": (-52, 80), "c": (-46, 21)}},                                # her face, the bottle, the glass below
+           "pour": {"cam": (372, 690, 3.3), "bg_cam": (420, 522, 1.3)},
+           "pour2": {"cam": (330, 672, 4.0), "bg_cam": (420, 522, 1.3), "drop": 2.2, "bow": 0.6}}   # v10: Father's head big, the poison behind his ear    # the glass big; the stage brought near and soft (a long lens)
+
+
+def _blur(surf, r):
+    from PIL import Image, ImageFilter
+    w, h = surf.get_width(), surf.get_height()
+    im = Image.frombuffer("RGBA", (w, h), bytes(surf.get_data()), "raw", "BGRA", surf.get_stride(), 1).filter(ImageFilter.GaussianBlur(r))
+    out = cairo.ImageSurface.create_for_data(bytearray(im.tobytes("raw", "BGRA")), cairo.FORMAT_RGB24, w, h, w * 4)
+    c = cairo.Context(surf); c.set_source_surface(out, 0, 0); c.paint()
+
+
+def _teeth52(k, mx, my, SS):
+    """5.2a close: her teeth on the cork (cold tests: the cork at her mouth read as a microphone, a snout): the mouth
+    open and dark round it, a row of teeth across its top, biting."""
+    c = k.c
+    c.save(); c.translate(mx, my); c.scale(SS, SS)
+    c.new_path(); c.save(); c.scale(11, 7.5); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(0.10, 0.09, 0.10); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.6); c.stroke()
+    c.restore()
+
+
+def _teeth52_top(k, mx, my, SS):
+    c = k.c
+    c.save(); c.translate(mx, my); c.scale(SS, SS)
+    for i in range(4):                                                       # the upper row, down over the cork's end
+        c.new_path(); c.rectangle(-8.2 + i * 4.1, -7.0, 3.8, 5.4); c.set_source_rgb(0.97, 0.97, 0.95); c.fill_preserve()
+        c.set_source_rgb(*cb.INK); c.set_line_width(0.8); c.stroke()
+    c.restore()
+
+
+def shot52(beat, out, scale=2, v=1, shot=None):
+    """5.2 a: the cap at her teeth, both hands on the bottle; b: pop, the cap flies toward the stage behind her;
+    c: two pills into Father's glass. The camera H2: behind the booth, close; Father's and the Client's backs."""
+    cfg = dict(A52, **SHOTS52.get(shot, {}))
+    cam = (246, 668, 2.25) if v < 7 else cfg["cam"]
+    bg_cam = cfg.get("bg_cam") if v >= 7 else None
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    PROPS52[0] = (v if v < 7 else 5) if v >= 4 else False
+    HAND52[0] = 0 if v >= 7 else 1; MOUTH52[0] = -5 if v >= 7 else 5
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        if bg_cam:                                                            # past the hall's side wall: wall, not black
+            c.set_source_rgb(0.20, 0.19, 0.19); c.paint()
+        c.scale(scale, scale); c.save(); view(c, *(bg_cam or cam)); cb.draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        far = None
+        if bg_cam:                                                            # the act on the far plane, its own camera
+            far = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); cf = cairo.Context(far)
+            cf.scale(scale, scale); view(cf, *bg_cam)
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        pills_at = []
+        if v >= 7:
+            GLASS52[0] = (A52["glass"][0], A52["glass"][1] - 27)
+        SX, SF, SS = (250, 752, 0.52) if v < 7 else A52["sofia"]
+        _unused = 0.52                                            # Sofia at the table's far side, left of Father's place
+        bt = -300 * 1.02 + 78; hy = bt - 44
+        if beat == "a":                                                        # the bottle's cap between her teeth, both hands
+            pose = _sofia_pose("_52a", (-16, 30), (16, 30)); face = "unimpressed"; gl = ("grab", "grab")
+        elif beat == "b":                                                      # pop: the bottle down in her left, the right flung
+            pose = _sofia_pose("_52b", (-30, 60), (84, -30)); face = "surprised"; gl = ("grab", "palm")
+        else:                                                                  # over Father's glass: two pills from her fingers
+            pose = _sofia_pose("_52c", (-34, 70), (82, 66)); face = "knowing"; gl = ("grab", "pinch")
+            if v >= 3:                                                         # v3: the poison bottle tipped in her right hand,
+                gl = ("quiet", "grab")                                         # held higher: the neck stops over the glass's rim
+                pose = _sofia_pose("_52c3", (-34, 70), C3_HAND[0])
+        if v >= 5:                                                             # v5 (two reviews 30 Nov): ONE hand (her right) holds
+            gl = ("quiet", "grab")                                             # the bottle by its base in all three; the left rests
+            pose = _sofia_pose("_52%s5" % beat, (-34, 70), V5_HAND[beat])
+        if v >= 7:                                                             # v7 (route A): her LEFT-of-screen hand, Father's side
+            gl = ("grab", "quiet")
+            pose = _sofia_pose("_52%s7%s" % (beat, shot or ""), cfg["hand"][beat], (34, 70))
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        sf.GLOVE_SHAPE[0] = "quiet"
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            o = act2(k, c) if v < 7 else (_act52 if v >= 8 else _act52_v7)(Ctx(cf, 0) if bg_cam else k, beat)
+            if bg_cam:
+                ob.grey_layer(far, ob.CHAR_G)
+                cc_ = cairo.Context(bg); cc_.set_source_surface(far, 0, 0); cc_.paint()
+                _blur(bg, 2.2 * scale)
+                cc_ = cairo.Context(bg); cc_.set_source_rgba(0, 0, 0, 0.22); cc_.paint()
+            import sofia_on5 as sfo
+            shapes = list(gl)
+            orig = sfo._gloved_arm
+
+            def arm(k_, sx, sy, a1, a2, seed, ln=48, w=17):
+                sfo.GLOVE_SHAPE[0] = shapes[0 if sx < 0 else 1]
+                return orig(k_, sx, sy, a1, a2, seed, ln, w)
+            sfo._gloved_arm = arm
+            try:
+                so_ = sf.sofia(k, SX, SF, SS, pose, face, ((0.6, 0.6) if beat == "c" else (0, 0.4)) if v < 7 else (-0.7, 0.5), gown=True,
+                               lean=(-0.06 if beat == "c" else 0.0) if v < 7 else 0.0)
+            finally:
+                sfo._gloved_arm = orig; sfo.GLOVE_SHAPE[0] = "quiet"
+            (lx, ly), (rx, ry) = so_["hands"]
+            hx_, hy_ = so_["head"]
+            if v >= 7 and beat == "a" and shot == "close":
+                _teeth52(k, hx_ + MOUTH52[0] * SS, hy_ + 31 * SS, SS)
+            if v >= 3:                                                         # v3 (Tomas 30 Nov): a poison bottle with a skull
+                import props_on5 as po_                                         # and crossbones, a cork, drops
+                bw_ = po_.BOW4[0]; po_.BOW4[0] = cfg.get("bow", 1.0) if v >= 8 else 1.0
+                try:
+                    _poison52(k, beat, so_, pose, SS, hx_, hy_, lx, ly, rx, ry, pills_at)
+                finally:
+                    po_.BOW4[0] = bw_
+            elif beat == "a":                                                    # the cap in her teeth, the bottle pulled down
+                mx, my = hx_ + 1 * SS, hy_ + 30 * SS                            # her mouth
+                (cap4 if v >= 2 else cap_)(k, mx, my + 2 * SS, SS * (1.15 if v >= 2 else 1.25))
+                pill_bottle(k, (lx + rx) / 2, (ly + ry) / 2 + 22 * SS, SS * 1.8, 0.0, cap=False)
+                _regrip(k, so_, pose, SS, ("grab", "grab"))
+            elif beat == "b":                                                  # pop: the cap away toward the stage, spinning
+                pill_bottle(k, lx, ly + 20 * SS, SS * 1.8, 0.2, cap=False)
+                _regrip(k, so_, pose, SS, ("grab", None))
+                cx0, cy0 = hx_ + 4 * SS, hy_ + 26 * SS
+                ex, ey = hx_ + 150 * SS, hy_ - 150 * SS
+                c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(2.2); c.set_dash([5, 6])        # its path: a dotted arc
+                c.new_path(); c.move_to(cx0 + 24 * SS, cy0); c.curve_to(cx0 + 110 * SS, cy0 - 10 * SS, ex + 10 * SS, ey + 90 * SS, ex, ey + 12 * SS); c.stroke(); c.set_dash([])
+                (cap4 if v >= 2 else cap_)(k, ex, ey, SS * 1.4, 0.7)
+                c.set_source_rgb(1, 1, 1); c.set_line_width(2.4); c.set_line_cap(1)                # a POP: short burst marks at her mouth
+                for a_ in (-0.7, -0.2, 0.3):
+                    c.move_to(cx0 + math.cos(a_) * 10 * SS, cy0 + math.sin(a_) * 10 * SS)
+                    c.line_to(cx0 + math.cos(a_) * 22 * SS, cy0 + math.sin(a_) * 22 * SS); c.stroke()
+                c.set_line_cap(0)
+            else:                                                              # two pills drop into his glass
+                pill_bottle(k, lx, ly + 20 * SS, SS * 1.8, 0.1, cap=False, pills=2)
+                _regrip(k, so_, pose, SS, ("grab", None))
+                pills_at[:] = [(rx + 1, ry + dy * SS, 0.4 * i) for i, dy in enumerate((14, 30) if v >= 2 else (18, 46))]   # drawn over the glass (front)
+            if v >= 7 and beat == "a" and shot == "close":
+                _teeth52_top(k, hx_ + MOUTH52[0] * SS, hy_ + 31 * SS, SS)
+          on5_hands.check("5.2" + beat, 2)
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.h1_table(k, lamp_x=330 if v < 7 else None)                                            # the table, in front of her (its lamp behind Father here)
+        gx, gy = (294, 710) if v < 7 else A52["glass"]                         # Father's glass, in the gap, under her hand
+        if v >= 4:                                                            # v4: the props v3 glass (full; the drops in)
+            import props_on5 as po
+            (po.glass4 if v >= 5 else po.glass3)(k, gx, gy, 0.64, "full")
+            if v >= 8:                                                        # v8: the Client's glass too (cold test: "the only
+                po.glass4(k, cfg["glass2"][0], cfg["glass2"][1], 0.64, "full")   # glass": whose? and 5.4 swaps two)
+        elif v >= 2:                                                          # v2 (cold test 30 Nov: the white cone and its
+            c.new_path(); c.move_to(gx - 8, gy - 26); c.line_to(gx + 8, gy - 26); c.line_to(gx + 2, gy - 9); c.line_to(gx - 2, gy - 9)   # splash
+            c.close_path(); c.set_source_rgba(0.55, 0.58, 0.62, 0.55); c.fill_preserve()                  # read as a white hand): a
+            c.set_source_rgb(*cb.INK); c.set_line_width(1.4); c.stroke()                                   # glass: a dark liquid, an
+            c.set_source_rgb(0.80, 0.82, 0.86); c.set_line_width(1.4); c.move_to(gx - 6, gy - 25); c.line_to(gx - 3, gy - 12); c.stroke()  # inked
+            c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.move_to(gx, gy - 9); c.line_to(gx, gy - 2); c.stroke()      # rim, stem
+            c.save(); c.translate(gx, gy - 1.5); c.scale(5, 1.6); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()   # and foot
+        else:
+            cb.st.poly(k, [(gx - 7, gy - 24), (gx + 7, gy - 24), (gx + 2, gy - 8), (gx - 2, gy - 8)], (0.85, 0.88, 0.92), 1.0)
+            c.set_source_rgb(0.85, 0.88, 0.92); c.set_line_width(1.6); c.move_to(gx, gy - 8); c.line_to(gx, gy - 2); c.stroke()
+        if v >= 3:                                                            # v3: the drops (front, over the glass's rim)
+            ds = cfg.get("drop", 1.35) if v >= 8 else 1.35
+            if v >= 8 and cfg.get("drop"):                                    # v10b: the bubbles start here (the swap test:
+                bubbles(k, gx, gy, 0.64, n=2)                                 # "shot 1 shows no bubbles")
+            if v >= 8 and cfg.get("drop"):                                    # v10: a ring on the drink where the drop went in
+                c.set_source_rgba(0.9, 0.92, 0.95, 0.9); c.set_line_width(1.0)
+                c.new_path(); c.save(); c.translate(gx, gy - 17.3); c.scale(4.6, 0.9); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.stroke()
+            for (px, py, rot) in pills_at:
+                if v >= 5:                                                    # v5: two drops, bigger (they read at 270)
+                    c.save(); c.translate(px, py); c.scale(ds, ds); c.translate(-px, -py)
+                c.new_path(); c.move_to(px, py - 3); c.curve_to(px + 2, py - 0.3, px + 2, py + 2, px, py + 2.1)
+                c.curve_to(px - 2, py + 2, px - 2, py - 0.3, px, py - 3); c.close_path()
+                c.set_source_rgb(*((0.80, 0.83, 0.87) if v >= 5 else (0.30, 0.32, 0.34))); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.2); c.stroke()
+                if v >= 5:
+                    c.restore()
+            pills_at = []
+        for (px, py, rot) in pills_at:                                        # the pills: big, white, inked (read at 270 px)
+            pr = (5.2, 3.2) if v >= 2 else (7.5, 4.6)                            # v2 (cold test 30 Nov: pill + marks read as a
+            c.save(); c.translate(px, py); c.rotate(rot); c.scale(*pr); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()   # white hand):
+            c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.6); c.stroke()   # smaller,
+            c.set_source_rgba(1, 1, 1, 0.9); c.set_line_width(1.8 if v < 2 else 1.2)                                       # clear of
+            for dx_ in ((-5, 5) if v < 2 else (0,)):                                                                       # her glove,
+                c.move_to(px + dx_, py - 8); c.line_to(px + dx_, py - (17 if v < 2 else 13)); c.stroke()                   # one mark
+        if beat == "c" and v >= 5:                                            # v5: no pale dots beside the drops (review)
+            pass
+        elif beat == "c" and v >= 2:                                          # v2: the splash as three drops over the rim
+            for (dx_, dy_) in ((-6, -31), (0, -34), (6, -31)):
+                c.new_path(); c.arc(gx + dx_, gy + dy_, 1.4, 0, 2 * math.pi); c.set_source_rgb(0.85, 0.87, 0.90); c.fill()
+        elif beat == "c":                                                     # the first pill in: a splash
+            c.set_source_rgb(1, 1, 1); c.set_line_width(1.4)
+            for dx_ in (-6, -2, 2, 6):
+                c.move_to(gx + dx_, gy - 25); c.line_to(gx + dx_ * 1.6, gy - 31); c.stroke()
+        fx, fy, fs = HOME2["father"]; cx_, cy_, cs_ = HOME2["client"]
+        if v >= 7:                                                            # v7: both heads turned to the act, on their marks
+            if BACKS_RIG[0]:                                                   # v10 (Tomas 30 Nov): the backs from the rigs' parts,
+                import backs_on5 as bo                                         # both to the robot (screen right), chins up
+                fx_, cxx = fx + A52["men"][0], cx_ + A52["men"][1]
+                if BACKS_RIG[0] >= 2:                                          # v2 (review of sheet v1): bodies from the rigs too
+                    bo.client_back2(k, cxx + 18, cy_ - 36 * cs_ - 24 * cs_, cs_ * 0.80, sd=1)
+                    bo.father_back2(k, fx_, fy - 36 * fs - 28 * fs, fs * 0.80, sd=1)
+                else:
+                    bo.client_back(k, cxx, cy_ - 36 * cs_ - 30 * cs_, cs_ * 0.80, sd=1)
+                    bo.father_back(k, fx_, fy - 36 * fs - 28 * fs, fs * 0.80, sd=1)
+            elif LOST3Q[0]:                                                    # v8: lost profiles, turned to the stage
+                back_father3(k, fx + A52["men"][0], fy, fs, sd=-1); back_client3(k, cx_ + A52["men"][1], cy_, cs_, sd=1)
+            else:
+                back_father(k, fx + A52["men"][0], fy, fs, turn=-0.45); back_client(k, cx_ + A52["men"][1], cy_, cs_, turn=0.35)   # (10 off)
+        else:
+            back_father(k, fx + 34, fy, fs)                                    # H2's cheat: the two sit a little apart,
+            back_client(k, cx_ - 24, cy_, cs_)                                 # so she shows between their heads
+        cb.NO_VIG[0] = True
+        try:
+            cb.draw(c, layer="front")
+        finally:
+            cb.NO_VIG[0] = False
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        c.scale(scale, scale); view(c, *cam); cb.vignette(c)
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        HAND52[0] = 1; MOUTH52[0] = 5; GLASS52[0] = (294, 710 - 26)
+
+
+# ---- 5.4 (script v10, Tomas 30 Nov: the camera frontal R2, the umbrella's dome to us; the dosed glass bubbles) ------
+GLASS54 = dict(father=(214, 537), client=(334, 537), s=0.74)
+CAM54 = [(270, 505, 2.8)]
+BIG54 = [1.5]                             # 5.4 v3 (Tomas 30 Nov): the bubbles x1.5 (270 px: too small to follow)
+SWAP54_LOW = [True]                       # 5.4 v3: the swap down in the lamp's pool on the table
+RIM54 = [True]                            # 5.4 v2: the light on Mom's sleeves
+REV30 = [False]                           # outside review 30 Nov (5.4 v4, 5.5 v3, 5.6 v4): holders, elbows, soft pool,
+                                          # contact shadows, the granny bigger, his fingers, the shrug without marks
+GRAB54 = [1.10]                           # the glove's wrist this many hand-widths back from the stem it grabs                 # R2 brought in to the table: the glasses and the gloves read
+
+
+def bubbles(k, gx, gy, s, n=3, t=0.0, big=1.0):
+    """The dosed glass's mark (Tomas 30 Nov): a ring on the drink and small bubbles rising in it, from the pour on.
+    (gx, gy): the glass's foot (glass4's own), s its scale."""
+    c = k.c
+    top = gy - (16 + 16) * s                                            # glass4: the bowl from -16 up; the drink at -16 + 0.55*-16
+    for i, (dx, dy, r) in enumerate(((-2.6, 2.4, 1.5), (2.0, 5.2, 1.25), (-0.4, 8.2, 1.05))[:n]):   # under the drink's surface (-32)
+        c.new_path(); c.arc(gx + dx * s, top + (dy + 4 * t) * s, r * s * 2.1 * big, 0, 2 * math.pi)
+        c.set_source_rgb(0.93, 0.95, 0.97); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(0.8); c.stroke()
+
+
+def dome_out(k, cx, cy, r, u=1.0, squash=0.86, under=False, handle=True):
+    """Mom's umbrella from outside, its dome to us (5.4: a curtain in front of the table): eight scalloped panels, the
+    ribs from the tip (the ferrule, to us), a sheen; u < 1 opening (smaller, the panels slack), u > 1 the pop."""
+    import umbrella_on5 as u_
+    c = k.c
+    rr = r * (0.45 + 0.55 * min(1.0, u))
+    n = 8
+    c.save(); c.translate(cx, cy); c.scale(1.0, squash)
+    pts = []
+    for i in range(n):
+        a0 = 2 * math.pi * i / n - math.pi / 2
+        pts.append((math.cos(a0) * rr, math.sin(a0) * rr))
+    c.new_path()
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        sag = 0.95 if u >= 1.0 else 0.86
+        if i == 0:
+            c.move_to(*a)
+        c.curve_to(a[0] * 0.98 + (mx - a[0]) * 0.4, a[1] * 0.98 + (my - a[1]) * 0.4, mx * sag + (b[0] - mx) * 0.2, my * sag + (b[1] - my) * 0.2, *b)
+    c.close_path()
+    c.set_source_rgb(*u_.CANOPY); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(2.6 / squash); c.stroke()
+    if under:                                                           # v2 (swap test: "a ceiling, a web"): the camera is
+        c.save()                                                        # low, so under the near rim the canopy's inside
+        lo = [p_ for p_ in pts if p_[1] > rr * 0.2]                     # shows: a lighter band, the ribs, the shaft down to
+        c.new_path(); c.move_to(-rr * 0.98, rr * 0.18)                  # Mom's duck-head handle
+        c.curve_to(-rr * 0.7, rr * 1.02, rr * 0.7, rr * 1.02, rr * 0.98, rr * 0.18)
+        c.curve_to(rr * 0.6, rr * 0.80, -rr * 0.6, rr * 0.80, -rr * 0.98, rr * 0.18); c.close_path()
+        c.set_source_rgb(0.30, 0.30, 0.34); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(2.0 / squash); c.stroke()
+        c.set_source_rgb(0.18, 0.18, 0.21); c.set_line_width(1.6)
+        for xx in (-0.55, -0.2, 0.2, 0.55):
+            c.new_path(); c.move_to(xx * rr * 0.9, rr * (0.80 + 0.12 * (1 - abs(xx)))); c.line_to(0, rr * 0.62); c.stroke()
+        c.restore()
+    for i, (px, py) in enumerate(pts):                                  # the panels: a tone each side of the rib
+        c.new_path(); c.move_to(0, 0); c.line_to(px, py)
+        c.set_source_rgb(0.24, 0.24, 0.27); c.set_line_width(1.8); c.stroke()
+    c.save(); c.new_path(); c.arc(0, 0, rr * 0.72, -2.5, -1.3); c.set_source_rgba(0.78, 0.80, 0.86, 0.45); c.set_line_width(7); c.stroke(); c.restore()
+    for (px, py) in pts:                                                # the rib tips
+        c.new_path(); c.arc(px, py, 3.2, 0, 2 * math.pi); c.set_source_rgb(0.72, 0.72, 0.76); c.fill()
+    c.new_path(); c.arc(0, 0, 7, 0, 2 * math.pi); c.set_source_rgb(0.72, 0.72, 0.76); c.fill_preserve()   # the ferrule, to us
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+    c.restore()
+    if under and handle:                                                # the shaft and the handle below the rim
+        c.set_source_rgb(*cb.INK); c.set_line_width(5); c.new_path(); c.move_to(cx, cy + rr * 0.62 * squash); c.line_to(cx + 2, cy + rr * 1.02 * squash); c.stroke()
+        c.set_source_rgb(0.55, 0.56, 0.60); c.set_line_width(3); c.new_path(); c.move_to(cx, cy + rr * 0.62 * squash); c.line_to(cx + 2, cy + rr * 1.02 * squash); c.stroke()
+        hx_, hy_ = cx + 2, cy + rr * 1.02 * squash
+        c.set_line_cap(1)
+        for col, w_ in ((cb.INK, 9), ((0.55, 0.40, 0.24), 6)):            # the crook (the duck's neck)
+            c.set_source_rgb(*col); c.set_line_width(w_); c.new_path(); c.move_to(hx_, hy_ - 4)
+            c.curve_to(hx_ + 2, hy_ + 10, hx_ + 14, hy_ + 14, hx_ + 16, hy_ + 4); c.stroke()
+        c.set_line_cap(0)
+    if u > 1.0:                                                         # the pop: marks off the rim
+        c.set_source_rgb(1, 1, 1); c.set_line_width(2.4); c.set_line_cap(1)
+        for a0 in (-2.6, -2.2, -0.9, -0.5):
+            x0, y0 = cx + math.cos(a0) * (rr + 8), cy + math.sin(a0) * (rr + 8) * squash
+            c.new_path(); c.move_to(x0, y0); c.line_to(x0 + math.cos(a0) * 14, y0 + math.sin(a0) * 14 * squash); c.stroke()
+        c.set_line_cap(0)
+
+
+def contact(k, x, y, rx, a=0.38):
+    """A contact shadow on the table under a glass's foot or a hand (review 30 Nov: "nothing stands on anything")."""
+    c = k.c
+    c.save(); c.translate(x, y); c.scale(rx, rx * 0.28)
+    g_ = cairo.RadialGradient(0, 0, 0.05, 0, 0, 1.0)
+    g_.add_color_stop_rgba(0, 0, 0, 0, a); g_.add_color_stop_rgba(1, 0, 0, 0, 0)
+    c.arc(0, 0, 1, 0, 2 * math.pi); c.set_source(g_); c.fill(); c.restore()
+
+
+def glass_c(k, x, y, s, st="full"):
+    """glass4 with its contact shadow (REV30)."""
+    import props_on5 as po
+    if REV30[0]:
+        contact(k, x, y + 1, 12 * s)
+    po.glass4(k, x, y, s, st)
+
+
+CAM54B = [(276, 516, 4.0)]                # REV30 round 3: b1/b2 close on the table (270 px: the swap was lost 2/2)
+CAM54X = [(322, 512, 6.0)]                # round 4 (Tomas: "vienas stambus kadras, taurė per pusę kadro"): the insert
+GLASS54X = [(320, 548, 2.0)]              # the dosed glass in the insert: its foot, its scale (~half the frame's height)
+CAM54A = [(270, 556, 2.8)]                # round 5 (Tomas: "mažiau kupolo, daugiau krašto"; 2/2 "a wheel, a web"): lower,
+                                          # the dome the top third: its scalloped rim and handle read, not the spokes
+KEYS54S = [0.55]                          # round 5 (Tomas: "mažesni, šalia Tėvo"): the keys' scale (None: round 3-4's 0.9)
+POOL54B = [0.78]                          # round 3 (Tomas: "pirštinės liejasi su tamsiu stalu"): the pool's centre
+
+
+def keys_flat(k, x, y, s=1.0):
+    """Father's keys lying ON the table (Tomas 30 Nov: "raktai nekokybiški, kaip iškarpyti, kvadratinė blogai"): the
+    approved props v4 bunch (props_on5.keys v4), laid flat (the table's foreshortening), a contact shadow under it."""
+    import props_on5 as po
+    c = k.c
+    contact(k, x, y + 14 * s, 22 * s, 0.42)
+    c.save(); c.translate(x, y); c.scale(1.0, 0.62); c.rotate(-1.25)
+    po.keys(k, 0, -10 * s, s * 0.9, 0.0, 0.0, v4=True)
+    c.restore()
+
+
+def keys54(k, fo, y=552):
+    """The keys in 5.4-5.6: cabaret's hanging bunch, or (REV30) the props v4 bunch flat on the table."""
+    if REV30[0] and KEYS54S[0] is not None:                             # small, by his hand, at the light's edge
+        keys_flat(k, fo["hands"][1][0] - 14, 560, KEYS54S[0])
+    elif REV30[0]:
+        keys_flat(k, fo["hands"][1][0] - 2, 566, 0.9)
+    else:
+        cb.keys(k, fo["hands"][1][0] - 6, y, 1.0)
+
+
+def pool54(k, cx, cy, rx, ry, peak=0.42):
+    """The lamp's pool on the table, soft (review 30 Nov: "a white oval, a software effect"): no white, a wide falloff."""
+    c = k.c
+    c.save(); c.translate(cx, cy); c.scale(rx, ry)
+    g_ = cairo.RadialGradient(0, 0, 0.05, 0, 0, 1.0)
+    g_.add_color_stop_rgba(0, 0.80, 0.77, 0.69, peak); g_.add_color_stop_rgba(0.45, 0.74, 0.71, 0.63, peak * 0.62)
+    g_.add_color_stop_rgba(1, 0.70, 0.67, 0.60, 0.0)
+    c.arc(0, 0, 1, 0, 2 * math.pi); c.set_source(g_); c.fill(); c.restore()
+
+
+def _knit54(k):
+    """Mom's sign on the curtain (the swap test: "whose arms?"; script: "the knitting, an arm long now, over its handle"):
+    her red knitting, long now, hung over the dome's rim, its needles through the top, the yarn running off to the floor."""
+    import props_on5 as po
+    import mom_on5 as m5_
+    po.knitting(k, 188, 470, 1.0, 0.10, rows=9)                       # left of the dosed glass (214): it stays clear
+    if REV30[0]:                                                        # round 6 (Tomas: "suminkštinti siūlą"; 2/2 "a stiff red
+        m5_.yarn(k, [(200, 530), (212, 552), (210, 578), (194, 598), (182, 622),   # pole"): slack, a loose S down to
+                     (186, 650), (204, 676), (222, 700), (236, 740)], 2.4)        # the floor, thinner
+    else:
+        m5_.yarn(k, [(200, 530), (192, 560), (184, 600), (180, 640), (178, 690)], 3.0)
+
+
+def _glove_arm(k, sx, sy, hx, hy, w=11.0, grab=True, arm=1):
+    """Mom's arm from under the dome's rim: her coat's sleeve to the wrist, her black glove (hands_ps, a lady's glove)."""
+    import hands_ps as hp
+    import mom_on5 as m5_
+    c = k.c
+    dx, dy = hx - sx, hy - sy; n = math.hypot(dx, dy) or 1.0
+    hx, hy = hx - dx / n * w * GRAB54[0], hy - dy / n * w * GRAB54[0]    # (hx, hy) given is what she grabs: the wrist backs off
+    wx, wy = hx - dx / n * w * 0.55, hy - dy / n * w * 0.55
+    if REV30[0]:                                                        # review 30 Nov ("poles"): two bones, the elbow out
+        L = math.hypot(wx - sx, wy - sy); bone = L * 0.56                 # (away from the middle), upper arm wider
+        h_ = math.sqrt(max(0.0, bone * bone - (L / 2) ** 2))
+        ux_, uy_ = (wx - sx) / L, (wy - sy) / L
+        px_, py_ = -uy_, ux_
+        if py_ < 0:                                                       # the elbow sags below the reach (onto a table)
+            px_, py_ = -px_, -py_
+        ex, ey = (sx + wx) / 2 + px_ * h_, (sy + wy) / 2 + py_ * h_
+        for col, k_ in ((cb.INK, 3), (m5_.SLEEVE, 0)):
+            c.set_source_rgb(*col); c.set_line_cap(1); c.set_line_join(1)
+            c.set_line_width(w * 1.15 + k_); c.new_path(); c.move_to(sx, sy); c.line_to(ex, ey); c.stroke()
+            c.set_line_width(w * 0.88 + k_); c.new_path(); c.move_to(ex, ey); c.line_to(wx, wy); c.stroke()
+        c.set_source_rgb(0.12, 0.12, 0.14); c.set_line_width(1.4)        # the elbow's crease
+        c.new_path(); c.move_to(ex - px_ * w * 0.1 - ux_ * 3, ey - py_ * w * 0.1 - uy_ * 3); c.line_to(ex - px_ * w * 0.45, ey - py_ * w * 0.45); c.stroke()
+        sx, sy = ex, ey                                                   # (the rim light along the forearm only)
+    else:
+        for col, ww in ((cb.INK, w * 0.95 + 3), (m5_.SLEEVE, w * 0.95)):
+            c.set_source_rgb(*col); c.set_line_width(ww); c.set_line_cap(1)
+            c.new_path(); c.move_to(sx, sy); c.line_to(wx, wy); c.stroke()
+    if RIM54[0]:                                                        # v2 (swap test: "a dark X" at 270): the table lamp's
+        nx_, ny_ = -dy / n, dx / n                                      # light along the sleeve's lower edge
+        if ny_ < 0:
+            nx_, ny_ = -nx_, -ny_
+        c.set_source_rgba(0.82, 0.80, 0.74, 0.9); c.set_line_width(2.2)
+        c.new_path(); c.move_to(sx + nx_ * w * 0.42, sy + ny_ * w * 0.42); c.line_to(wx + nx_ * w * 0.42, wy + ny_ * w * 0.42); c.stroke()
+    c.set_line_cap(0)
+    og = hp.GLOVE[0]; hp.GLOVE[0] = {"shade": (0.06, 0.06, 0.07), "shine": True}
+    try:
+        hp.draw(k, "grab" if grab else "quiet", hx, hy, w, (0.06, 0.06, 0.07), (dx / n, dy / n), arm)
+    finally:
+        hp.GLOVE[0] = og
+    return (wx, wy)
+
+
+def shot54(beat, out, scale=2):
+    """5.4 (script v10): the booth frontal (R2), Father and the Client to the stage (behind us). a: the umbrella pops open
+    in front of the table, a curtain over the men; b: under its rim two black gloves (Mom's, her coat's sleeves, the red
+    thread off the rim) swap the glasses: the dosed one (bubbles) crosses to the Client's place; c: shut and gone, the
+    glasses swapped, the granny shuffles past, knitting."""
+    import props_on5 as po
+    import mom_on5 as m5_
+    cam = CAM54B[0] if (REV30[0] and beat in ("b1", "b2")) else (CAM54X[0] if beat == "bx" else CAM54[0])
+    if REV30[0] and beat == "a" and KEYS54S[0] is not None:
+        cam = CAM54A[0]
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    G = GLASS54
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            fx, fs = cb.R_HOME["father"]
+            ring = dc.RING_ON[0]; dc.RING_ON[0] = False
+            try:
+                gl_ = REV30[0] and beat == "c"                          # review 30 Nov: their eyes drop to the granny passing
+                fo = dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "hard", (0.55, 0.75) if gl_ else (0.35, -0.35))
+            finally:
+                dc.RING_ON[0] = ring
+            cx_, cs_ = cb.R_HOME["client"]
+            co.client(k, cx_, 615, cs_, "open", "suspicious" if beat != "c" else "plain", look=(-0.3, 0.8) if gl_ else (-0.4, -0.35), roll=False, badge=False)
+          on5_hands.check("5.4" + beat, 4, [2, 2])
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.rev_draw(c, layer="front")
+        if beat != "bx":                                                 # (the insert: out of its frame, not cut)
+            keys54(k, fo)
+        (fx0, fy0), (cx0, cy0), gs = G["father"], G["client"], G["s"]
+        if beat == "a":
+            glass_c(k, fx0, fy0, gs, "full"); bubbles(k, fx0, fy0, gs, big=BIG54[0])
+            glass_c(k, cx0, cy0, gs, "full")
+            dome_out(k, 270, 420, 128, u=1.15, under=True)              # the pop: over the men, the table clear under it
+            _knit54(k)                                                  # (REV30: no glove here, 2/2 "floating"; whose
+                                                                        # umbrella is 5.4c's reveal, both viewers' screenshot)
+        elif beat == "bx":                                               # round 4: between b1 and b2, close: the dosed glass
+            import hands_ps as hp                                        # carried in her glove, the bubbles big, the glove and
+            pool54(k, 322, 556, 70, 16, POOL54B[0])                      # a short cuff from the frame's top-left edge (the
+            dome_out(k, 270, 410, 128, u=1.0, under=True, handle=False)   # canon's edge rule), the dome's rim over it
+            gx, gy, gsx = GLASS54X[0]
+            contact(k, gx, gy + 10, 12 * gsx, 0.30)                      # (lifted: its shadow below it, apart)
+            po.glass4(k, gx, gy, gsx, "full"); bubbles(k, gx, gy, gsx, t=0.4, big=1.0)
+            wg = 11.0 * gsx / gs                                         # the glove at the glass's scale
+            tx, ty = gx - 3 * gsx, gy - 6 * gsx
+            u_ = (0.62, 0.78)
+            hx_, hy_ = tx - u_[0] * wg * GRAB54[0], ty - u_[1] * wg * GRAB54[0]
+            sx_, sy_ = 272, 438                                          # off the frame's top-left edge
+            wx_, wy_ = hx_ - u_[0] * wg * 0.55, hy_ - u_[1] * wg * 0.55
+            for col, ww in ((cb.INK, wg * 1.0 + 3), (m5_.SLEEVE, wg * 1.0)):
+                c.set_source_rgb(*col); c.set_line_width(ww); c.set_line_cap(1)
+                c.new_path(); c.move_to(sx_, sy_); c.line_to(wx_, wy_); c.stroke()
+            c.set_line_cap(0)
+            m5_.yarn(k, [(sx_ - 4, sy_ + 6), (wx_ - 10, wy_ - 12), (wx_ - 2, wy_ - 4)], 2.6)   # her red thread along the cuff
+            og = hp.GLOVE[0]
+            try:
+                hp.GLOVE[0] = {"shade": (0.62, 0.60, 0.56), "shine": False}
+                hp.draw(k, "grab", hx_, hy_, wg * 1.14, (0.62, 0.60, 0.56), u_, -1)
+                hp.GLOVE[0] = {"shade": (0.06, 0.06, 0.07), "shine": True}
+                hp.draw(k, "grab", hx_, hy_, wg, (0.06, 0.06, 0.07), u_, -1)
+            finally:
+                hp.GLOVE[0] = og
+        elif beat in ("b1", "b2"):                                       # REV30 (5.4b's arms "pipes" a third time: change the
+            import hands_ps as hp                                        # gesture): only her cuffs and gloves from under the
+            pool54(k, 274, 540, 96, 20, POOL54B[0])                      # rim (the rim is the frame's edge), no crossing, two
+            keys54(k, fo)                                                # (over the pool: their gold stays gold)
+            if beat == "b1":                                             # beats: b1 the dosed glass lifted from Father's place;
+                held = [((190, 488), (0, 0), (228, 526), True)]      # b2 set at the Client's, the clean one at Father's
+                glass_c(k, cx0 - 2, cy0, gs, "full")
+            else:
+                held = [((360, 488), (0, 0), (326, cy0), True), ((190, 488), (0, 0), (224, fy0), False)]
+            def _wrist(sx_, sy_, glx, gly):                              # the glove's centre: back from the stem along the
+                tx, ty = glx + (3 if sx_ > glx else -3) * gs, gly - 6 * gs                               # forearm by GRAB54 hand widths; the wrist behind it
+                d_ = (tx - sx_, ty - sy_); n_ = math.hypot(*d_); u_ = (d_[0] / n_, d_[1] / n_)
+                hx_, hy_ = tx - u_[0] * 11.0 * GRAB54[0], ty - u_[1] * 11.0 * GRAB54[0]
+                return u_, (hx_, hy_), (hx_ - u_[0] * 11 * 0.55, hy_ - u_[1] * 11 * 0.55)
+            for (sx_, sy_), _, (glx, gly), _ in held:                    # the sleeves first: the dome comes over their tops
+                u_, _, (wx_, wy_) = _wrist(sx_, sy_, glx, gly)
+                for col, ww in ((cb.INK, 13.5), (m5_.SLEEVE, 10.5)):
+                    c.set_source_rgb(*col); c.set_line_width(ww); c.set_line_cap(1)
+                    c.new_path(); c.move_to(sx_, sy_); c.line_to(wx_, wy_); c.stroke()
+                c.set_line_cap(0)
+            dome_out(k, 270, 410, 128, u=1.0, under=True, handle=False)
+            _knit54(k)
+            og = hp.GLOVE[0]; hp.GLOVE[0] = {"shade": (0.06, 0.06, 0.07), "shine": True}
+            try:
+                for (sx_, sy_), (gx_, gy_), (glx, gly), dosed in held:
+                    if dosed:
+                        if beat == "b1":                                 # lifted: no shadow under it, the shadow left on the table
+                            contact(k, fx0, fy0 + 1, 12 * gs, 0.22)
+                            po.glass4(k, glx, gly, gs, "full")
+                        else:
+                            glass_c(k, glx, gly, gs, "full")
+                        bubbles(k, glx, gly, gs, t=0.3 if beat == "b2" else 0.0, big=BIG54[0])
+                    else:
+                        glass_c(k, glx, gly, gs, "full")
+                    u_, (hx_, hy_), _ = _wrist(sx_, sy_, glx, gly)
+                    og2 = hp.GLOVE[0]; hp.GLOVE[0] = {"shade": (0.62, 0.60, 0.56), "shine": False}   # the lamp's rim: a light
+                    try:                                                                     # glove a size up, under the black one
+                        hp.draw(k, "grab", hx_, hy_, 12.6, (0.62, 0.60, 0.56), u_, 1 if sx_ > 270 else -1)
+                    finally:
+                        hp.GLOVE[0] = og2
+                    hp.draw(k, "grab", hx_, hy_, 11.0, (0.06, 0.06, 0.07), u_, 1 if sx_ > 270 else -1)
+            finally:
+                hp.GLOVE[0] = og
+            m5_.yarn(k, [(200, 512), (204, 506), (208, 500)], 2.6)       # her thread up under the rim, to her
+        elif beat == "b":
+            dome_out(k, 270, 410, 128, u=1.0, under=True, handle=False)   # (its handle would cross the swap)
+            _knit54(k)
+            if SWAP54_LOW[0] and REV30[0]:
+                pool54(k, 270, 554, 104, 19)
+                pf, pc = (296, 562), (244, 564)
+            elif SWAP54_LOW[0]:                                            # v3 (Tomas 30 Nov): down on the table, in the lamp's
+                c.save(); c.translate(270, 552); c.scale(96, 15)                # pool: black gloves on a light ground (270 px: "a dark X")
+                g_ = cairo.RadialGradient(0, 0, 0.1, 0, 0, 1.0)
+                g_.add_color_stop_rgba(0, 0.96, 0.93, 0.84, 0.78); g_.add_color_stop_rgba(0.7, 0.90, 0.86, 0.76, 0.45); g_.add_color_stop_rgba(1, 0.9, 0.86, 0.76, 0.0)
+                c.arc(0, 0, 1, 0, 2 * math.pi); c.set_source(g_); c.fill(); c.restore()
+                pf, pc = (296, 562), (244, 564)
+            else:
+                pf, pc = (292, 520), (250, 522)                          # mid-swap, the arms crossed: the dosed glass (bubbles)
+            glass_c(k, pc[0], pc[1], gs, "full")                       # already right of the middle, the clean one left
+            _glove_arm(k, 330 if REV30[0] else 306, 500 if SWAP54_LOW[0] else 488, pc[0], pc[1] - 8 * gs, arm=1)   # (the right arm under, the left over it)
+            glass_c(k, pf[0], pf[1], gs, "full"); bubbles(k, pf[0], pf[1], gs, big=BIG54[0])
+            wl = _glove_arm(k, 210 if REV30[0] else 234, 500 if SWAP54_LOW[0] else 488, pf[0], pf[1] - 8 * gs, arm=-1)
+            m5_.yarn(k, [(200, 512), (214, 506), (232, 500), (wl[0] - 4, wl[1] - 2)], 2.6)   # v2: the thread from her knitting to her wrist
+            on5_hands.check("5.4b with Mom's gloves", 6, [2, 2, 2])     # (Tomas 30 Nov: her gloves are a canon row; in the gate)
+        else:
+            glass_c(k, fx0, fy0, gs, "full")                           # swapped: the bubbles now at the Client's place
+            glass_c(k, cx0, cy0, gs, "full"); bubbles(k, cx0, cy0, gs, t=0.5, big=BIG54[0])
+            if REV30[0]:                                                 # review 30 Nov: bigger, up off the frame's edge
+                m5_.granny(k, 304, 676, 0.42, "g_cane", "sweet", (-0.6, 0.0), brolly="cane", knit=True)
+            else:
+                m5_.granny(k, 300, 706, 0.34, "g_cane", "sweet", (-0.6, 0.0), brolly="cane", knit=True)
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True
+
+
+POSE55 = [(-10, 5, 60, -150)]            # 5.5: his right arm: the elbow out and down, the glass up at his chin, toward her
+CAM55 = [(318, 470, 2.25)] 
+CAM55B = [(306, 472, 2.05)]               # REV30: a little wider and left, Father whole in the frame
+               # 5.5: the Client and Sofía (R2 brought in)
+
+
+def shot55(out, scale=2):
+    """5.5 (script v10): the Client lifts the glass to her, "To the lady." The glass in his hand is the dosed one (the
+    bubbles); Sofía at his side, her eyes on it, wide. Father beside him, eyes to the stage."""
+    import props_on5 as po
+    cam = CAM55B[0] if REV30[0] else CAM55[0]
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    G = GLASS54
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            fx, fs = cb.R_HOME["father"]
+            ring = dc.RING_ON[0]; dc.RING_ON[0] = False
+            try:
+                fo = dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "hard", (0.35, -0.35))
+            finally:
+                dc.RING_ON[0] = ring
+            sx, sfeet, ss = cb.R_HOME["sofia_booth"]
+            sf.sofia(k, sx + 18, sfeet, ss, "low", "surprised", (-1.0, 0.2), gown=True)   # behind: his toast comes in front
+            cx_, cs_ = cb.R_HOME["client"]
+            o = co.client(k, cx_, 615, cs_, POSE55[0], "warm", look=(0.8, -0.1), roll=False, badge=False)
+            gh = o["hands"][1]
+
+            def glass_in(c_, w, a):                                      # upright in his fist, the foot under it
+                c_.save(); c_.rotate(-a)
+                gsc = 2.3 * w / 42.0
+                po.glass4(k, 0, 0.9 * w + 2, gsc, "full"); bubbles(k, 0, 0.9 * w + 2, gsc, t=0.3, big=1.5)
+                c_.restore()
+            _held_in_hand(k, gh[0], gh[1], glass_in, shape="grab" if REV30[0] else None)
+          on5_hands.check("5.5", 4, [2, 2, 2])
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.rev_draw(c, layer="front")
+        keys54(k, fo)
+        glass_c(k, G["father"][0], G["father"][1], G["s"], "full")    # the clean one, by Father
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True
+
+
+CAM56 = [(384, 470, 3.6)]                 # v2 (Tomas 30 Nov): close on the two of them, her finger the action
+LOOK56 = [(0.0, 0.0)]                     # v2: her eyes to us (the hall is behind the camera)
+TEMPLE56 = [(0.78, -0.30)]                # v2: the temple's front (beyond his eye, under his hairline)
+CAM56C = [(344, 472, 2.8)]                # REV30 b: his overshoot away from her in frame
+CAM56B = [(360, 472, 3.0)]                # 5.6b: a little wider and left: his bounce in frame
+SHRUG56 = [0.10]                          # 5.6 v3: her shrug (radians, about her far hip)
+TILT56 = [0.38]                           # 5.6: how far the Client has slid toward her (radians, about his seat)
+
+
+def shot56(out, scale=2, beat=None):
+    """5.6 (script v10): he nods off smiling and slides onto her shoulder; she checks who noticed (her eyes to the room)
+    and props him upright with one finger at his temple. The empty glass on the table in front of him."""
+    import props_on5 as po
+    cam = CAM56[0] if beat != "b" else (CAM56C[0] if REV30[0] else CAM56B[0])
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    G = GLASS54
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        sf.GLOVE_SHAPE[0] = "quiet"
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            fx, fs = cb.R_HOME["father"]
+            ring = dc.RING_ON[0]; dc.RING_ON[0] = False
+            try:
+                fo = dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "hard", (0.35, -0.35))
+            finally:
+                dc.RING_ON[0] = ring
+            cx_, cs_ = cb.R_HOME["client"]
+            tilt = TILT56[0] if beat != "b" else (-0.16 if REV30[0] else -0.06)                  # b: bounced upright off her shoulder
+            c.save(); c.translate(cx_, 600); c.rotate(tilt); c.translate(-cx_, -600)   # slid toward her, from the seat
+            wl = co.FACES["warm"]; co.FACES["warm"] = dict(wl, lid=0.86)   # asleep, smiling: his warm smile, the lids down
+            try:
+                o = co.client(k, cx_, 615, cs_, "open", "warm", look=(0.0, 0.6), roll=False, badge=False)
+            finally:
+                co.FACES["warm"] = wl
+            c.restore()
+            hx0, hy0 = o["head"]                                        # his head, in the frame (the rotation applied)
+            ux, uy = hx0 - cx_, hy0 - 600
+            ca, sa = math.cos(tilt), math.sin(tilt)
+            hx, hy = cx_ + ux * ca - uy * sa, 600 + ux * sa + uy * ca
+            sx, sfeet, ss = cb.R_HOME["sofia_booth"]
+            sx += 40                                                    # (5.5: +18) her shoulder under his head
+            bt = -300 * 1.02 + 78
+            if beat is None:                                            # v1/v2: the finger at his temple (misread twice)
+                hr_ = 48.5 * co.HEAD * cs_
+                tx, ty = hx + TEMPLE56[0][0] * hr_, hy + TEMPLE56[0][1] * hr_
+                lt = ((tx - sx) / ss, (ty - sfeet) / ss - (bt + 14))
+                pose = _sofia_pose("_56", lt, (34, 70))
+                import sofia_on5 as sfo
+                shapes = ("point", "quiet")
+                orig = sfo._gloved_arm
+
+                def arm(k_, sx_, sy_, a1, a2, seed, ln=48, w=17):
+                    sfo.GLOVE_SHAPE[0] = shapes[0 if sx_ < 0 else 1]
+                    return orig(k_, sx_, sy_, a1, a2, seed, ln, w)
+                sfo._gloved_arm = arm
+                try:
+                    sf.sofia(k, sx, sfeet, ss, pose, "unimpressed", LOOK56[0], gown=True)
+                finally:
+                    sfo._gloved_arm = orig; sfo.GLOVE_SHAPE[0] = "quiet"
+                import hands_ps as hp_
+                og = hp_.GLOVE[0]; hp_.GLOVE[0] = {"shade": (0.30, 0.30, 0.34), "shine": True}
+
+                def forearm(c_, w, a):
+                    c_.set_line_cap(1)
+                    for col_, ww in ((cb.INK, w * 0.95 + 3), (sf.GLOVE5, w * 0.95)):
+                        c_.set_source_rgb(*col_); c_.set_line_width(ww); c_.new_path(); c_.move_to(-w * 0.2, 0); c_.line_to(-w * 3.2, 0); c_.stroke()
+                    c_.set_line_cap(0)
+                try:
+                    _held_in_hand(k, tx, ty, forearm)
+                finally:
+                    hp_.GLOVE[0] = og
+            else:                                                       # v3 (Tomas 30 Nov): she shrugs him off, no hands
+                pose = _sofia_pose("_56s", (-30, 74), (34, 70))         # both hands quiet, low
+                c.save()
+                if beat == "b":                                         # the near shoulder up: her body tipped about the far hip
+                    px_, py_ = sx + 30 * ss, sfeet - 120 * ss
+                    c.translate(px_, py_); c.rotate(-SHRUG56[0] * (2.0 if REV30[0] else 1.0)); c.translate(-px_, -py_)
+                    if REV30[0]:
+                        c.translate(0, -6 * ss)                         # the shoulder up, not only tipped
+                fb_ = ("sideeye", (-1.0, 0.1)) if REV30[0] else ("unimpressed", LOOK56[0])   # REV30: b's face turns to him
+                sf.sofia(k, sx, sfeet, ss, pose, fb_[0] if beat == "b" else "knowing", fb_[1] if beat == "b" else LOOK56[0], gown=True)
+                c.restore()
+                if beat == "b" and not REV30[0]:                                         # the shrug and the bounce, in marks
+                    shx, shy = sx - 40 * ss, sfeet + (bt + 4) * ss
+                    c.set_source_rgb(1, 1, 1); c.set_line_width(2.2); c.set_line_cap(1)
+                    for i_ in range(3):
+                        c.new_path(); c.move_to(shx - 6 - i_ * 5, shy - 8 - i_ * 3); c.line_to(shx - 12 - i_ * 5, shy - 15 - i_ * 3); c.stroke()
+                    for i_, (dx_, dy_) in enumerate(((30, -8), (33, 4), (30, 16))):     # his bounce: arcs on her side of his
+                        c.new_path(); c.arc(hx + dx_ * cs_ * 1.6, hy + dy_ * cs_ * 1.6, 6, -0.9, 0.9); c.stroke()   # head, where he came from
+                    c.set_line_cap(0)
+          on5_hands.check("5.6", 4, [2, 2, 2])
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.rev_draw(c, layer="front")
+        if not (REV30[0] and beat == "b"):                                # (5.6b: they would be cut at the edge)
+            keys54(k, fo)
+        glass_c(k, G["father"][0], G["father"][1], G["s"], "full")
+        glass_c(k, G["client"][0], G["client"][1], G["s"], "empty")   # his: drunk down
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True
+
+
+# ---- 5.3 (script v9): the stage. a: medium, she catches the cap without looking; b: close, the wink and the hush ------
+from kit import INK as kit_INK
+R52 = dict(cam=(228, 486, 2.5), sofia=(158, 578, 0.50), lean=0.07,
+           look=(0.95, -0.3),                 # both men: one target, the stage, away from her side (cold test 1: "at the viewer")
+           client={"a": "suspicious", "b": "shock", "c": "relief"},   # the throw (her pop under it), the catch
+           hand={"a": (30, 34), "b": (52, 80), "c": (44, -2)})
+
+
+def shot52r(beat, out, scale=2, v=6):
+    """5.2 v6 (Tomas 30 Nov: "kaip Dad ir the Client nematys, kad Sofia pila nuodus, kai ziuri tiesiai i ja?"): the
+    booth FRONTAL (the reverse, R): Father and the Client face us with their eyes on the stage, past our shoulders, the
+    same in all three beats; Sofia at the booth's end by Father's elbow, out of their eyeline, her eyes on them. The
+    script's cover (every head to the stage; nobody in the booth turns) is now in the picture. The bottle, the one
+    hand, the cork and the drops are 5.2 v5's (_poison52_v5); Father's glass is the left one (cx - 56)."""
+    import props_on5 as po
+    cam = R52["cam"]
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    PROPS52[0] = 5; cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    tcx, tcy = cb.R_BOOTH["table"][0], 540
+    glass_f, glass_c = (tcx - 56, tcy - 3), (tcx + 64, tcy - 3)
+    GS = 0.78
+    GLASS52[0] = (glass_f[0], glass_f[1] - 42 * GS)
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        drops = []
+        SX, SF, SS = R52["sofia"]
+        pose = _sofia_pose("_52r" + beat, (-34, 70), R52["hand"][beat])
+        face = {"a": "unimpressed", "b": "surprised", "c": "knowing"}[beat]
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        sf.GLOVE_SHAPE[0] = "quiet"
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            fx, fs = cb.R_HOME["father"]
+            ring = dc.RING_ON[0]; dc.RING_ON[0] = False
+            try:
+                fo = dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "hard", R52["look"])
+            finally:
+                dc.RING_ON[0] = ring
+            cx_, cs_ = cb.R_HOME["client"]
+            co.client(k, cx_, 615, cs_, "open", R52["client"][beat], look=R52["look"], roll=False, badge=False)   # he reacts to the ACT
+            import sofia_on5 as sfo
+            shapes = ("quiet", "grab")
+            orig = sfo._gloved_arm
+
+            def arm(k_, sx, sy, a1, a2, seed, ln=48, w=17):
+                sfo.GLOVE_SHAPE[0] = shapes[0 if sx < 0 else 1]
+                return orig(k_, sx, sy, a1, a2, seed, ln, w)
+            sfo._gloved_arm = arm
+            try:
+                so_ = sf.sofia(k, SX, SF, SS, pose, face, (0.9, 0.25), gown=True, lean=R52["lean"])
+            finally:
+                sfo._gloved_arm = orig; sfo.GLOVE_SHAPE[0] = "quiet"
+            (lx, ly), (rx, ry) = so_["hands"]
+            hx_, hy_ = so_["head"]
+            _poison52_v5(k, beat, so_, pose, SS, hx_, hy_, rx, ry, drops)
+          on5_hands.check("5.2%s v6" % beat, 4, [2, 2, 2])
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.rev_draw(c, layer="front")
+        po.lamp_pool(k, tcx, tcy - 2, 1.0, True, 70)
+        cb.keys(k, fo["hands"][1][0] - 6, 552, 1.0)
+        po.glass4(k, glass_f[0], glass_f[1], GS, "full"); po.glass4(k, glass_c[0], glass_c[1], GS, "full")
+        for (px, py, rot) in drops:
+            c.save(); c.translate(px, py); c.scale(1.35, 1.35); c.translate(-px, -py)
+            c.new_path(); c.move_to(px, py - 3); c.curve_to(px + 2, py - 0.3, px + 2, py + 2, px, py + 2.1)
+            c.curve_to(px - 2, py + 2, px - 2, py - 0.3, px, py - 3); c.close_path()
+            c.set_source_rgb(0.80, 0.83, 0.87); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.2); c.stroke()
+            c.restore()
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True; GLASS52[0] = (294, 710 - 26); PROPS52[0] = False
+
+
+CAP3 = [22, 1.6]
+FORKS10 = [("head", -55.3, -34.5, -2.584),   # the cap's top-left corner: tines down-right at it (2-3 px at 270)
+           ("head", 48.6, 137.6, 0.347),    # her right side at the lower button: tines in from the right (3-5 px)
+           ("hand", -17.5, 0.9, 3.092)]     # the hanging hand's outer edge: level, tines at it (2-3 px)
+NEAR8 = [(70, 190)]
+V4CAM = [(6, 76, 6.4)]                # v4 5.3b: (dx from Pam, height over her feet, zoom): the face and both open hands                       # v3: the cap's distance along the hand and its size
+HUSH2_OUT = [-1]
+HUSH3 = [(-4, 19)]                     # v3: the hush hand (screen-aligned) placed so the fingertip lands on the closed lips
+HUSH2 = [(-6, 20)]                     # v2 hush target: (x, y below Pam's body top)
+
+
+def shot53(beat, out, scale=2, v=1):
+    """a (H3): Pam at the board, forks round her, her right hand up (bare, Pierrot v3): the cap caught (grab), her eyes on the house, not
+    on it; the robot's next fork waits, APPROVE?. b (close, Tomas: "du kadrai: vidutinis + stambus"): the wink (the
+    lid behind the lens, pam_on5.wink) and her finger on her lips (`hush`: point, the forearm from below, the finger
+    across the lips and clear of the eyes; the episode's pending row, drawn variant 3 of 29 Nov)."""
+    import pam_mf as pmf
+    import hands_ps as hp
+    BT = pmf.BT
+    x, feet, s_ = cb.HOME["pam"]
+    up = pmf.ik(1, 70, BT - 120)                                               # her right hand up, over her shoulder
+    if v >= 2:                                                                 # v2 (hands audit 30 Nov): in reach, the elbow bent
+        up = pmf.ik(1, 66, BT - 66)
+    if beat == "a":
+        cam = (300, 360, 1.85)
+        pm5.POSES["_53a"] = (pmf.ik(-1, -92, BT + 2) + up, ("palm", "grab"))
+        pose, look = "_53a", (-0.8, 0.2)
+    elif v >= 4:                                   # v4 (Tomas 30 Nov: the hush does not work, script changed): the trick. The
+        cam = (x + V4CAM[0][0], feet - V4CAM[0][1], V4CAM[0][2])   # wink, and both hands open to us: the caught hand empty,
+        pm5.POSES["_53b"] = (pmf.ik(-1, -92, BT + 2) + up, ("spread", "spread"))   # the cap gone (ta-da)
+        pose, look = "_53b", (0.0, 0.0)
+    else:
+        cam = (x + 8, feet - 96, 6.0)
+        hush = (-8, BT + 8) if v < 2 else (HUSH2[0][0], BT + HUSH2[0][1]) if v < 3 else (HUSH3[0][0], BT + HUSH3[0][1])                             # v2: the fingertip below the glasses
+        pm5.POSES["_53b"] = (_sik(-40, BT + 14, hush[0], hush[1], ln=48, out=1 if v < 2 else HUSH2_OUT[0]) + up, ("point" if v < 3 else "hush", "grab"))
+        pose, look = "_53b", (0.0, 0.0)
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; pm5.V4[0] = True; cb.PANEL[0] = True; pm5.HANDS5[0] = v if v >= 2 else 0
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            pm5.board3(k, x, feet + 6, s_, top=470)
+            o = pm5.pierrot(k, x, feet, s_, pose, "neutral", look, mouth="M" if v >= 3 and beat == "b" else None)
+            forks2(k, o, s_, clear=v >= 2, v3=v >= 3)
+            rx, rf, rs = cb.HOME["robot"]
+            pm5.fakir(k, rx, rf, rs, (0.0, 0, 0, (-20, 0), (60, 40)), "approve", side=-1)
+            hx, hy = o["head"]
+            gx, gy = o["hands"][1]                                             # the cap in her right hand, the fingers over it
+            if v >= 4 and beat == "b":
+                pass                                                           # v4: the cap vanished, the hand open and empty
+            elif v >= 3:
+                (ddx, ddy), _a = hp.DIRS[1]; nn = math.hypot(ddx, ddy) or 1.0   # in the C, along the hand, its top
+                cap3(k, gx + ddx / nn * CAP3[0] * s_, gy + ddy / nn * CAP3[0] * s_, s_ * CAP3[1], 0.25)   # showing past the fingers
+            else:
+                cap_(k, gx + 4 * s_, gy - 16 * s_, s_ * 2.0, 0.3)
+            hp.redraw_at(k, gx, gy)
+            if beat == "b":
+                pm5.wink(k, hx, hy, s_, 1)
+                if v >= 4:
+                    pass
+                elif v >= 2:                                                     # v2: the forearm up over the ruff, cuff, hand
+                    pm5.front_arm(k, 0, s_)
+                else:
+                    hp.redraw_at(k, *o["hands"][0])                           # the finger over her lips, over the ruff
+          on5_hands.check("5.3" + beat, 2, exact=v >= 2)
+        finally:
+            hands_v4.disable(); pm5.HANDS5[0] = 0
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        c.scale(scale, scale); view(c, *cam); cb.vignette(c)
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; pm5.V4[0] = False; cb.PANEL[0] = False
+
+
 def main2(d):
     shot2("5.1", "%s/on5_board_5.1_v2.png" % d)
     shot2("5.5", "%s/on5_cabaret_cam_H1_5.5_v2.png" % d, sofia="booth")
@@ -719,3 +2151,767 @@ def main2(d):
 
 if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "2":
     main2(sys.argv[1]); print("ok v2")
+
+
+# ---- 5.3 in motion (Tomas 30 Nov: "animate 5.3, test motion"): the catch, the hand shut, a puff, both hands open empty
+A53_N = 48                                  # 1.6 s at 30 fps; the cut to the close framing at A53_CUT
+A53_CUT = 18
+
+
+def _lerp_pose(p0, p1, u):
+    u = max(0.0, min(1.0, u)); u = u * u * (3 - 2 * u)
+    return tuple(a + (b - a) * u for a, b in zip(p0, p1))
+
+
+def _puff(k, x, y, s, u):
+    """A small stage puff at the fist: soft rings opening and fading, four sparkles out (u 0..1)."""
+    c = k.c
+    for i, (dx, dy, r) in enumerate(((0, 0, 10), (-9, -6, 7), (9, -5, 7), (0, -12, 6), (-6, 6, 6), (7, 6, 6))):
+        rr = r * s * (0.6 + 1.1 * u)
+        c.new_path(); c.arc(x + dx * s * (0.6 + u), y + dy * s * (0.6 + u), rr, 0, 2 * math.pi)
+        c.set_source_rgba(0.92, 0.92, 0.94, 0.85 * (1 - u)); c.fill_preserve()
+        c.set_source_rgba(0.25, 0.25, 0.28, 0.7 * (1 - u)); c.set_line_width(1.2 * s); c.stroke()
+    c.set_source_rgba(1, 1, 1, 1 - u * 0.8); c.set_line_width(1.6 * s); c.set_line_cap(1)
+    for a in (-2.4, -1.6, -0.8, 0.2):
+        r0, r1 = (14 + 16 * u) * s, (20 + 22 * u) * s
+        c.move_to(x + math.cos(a) * r0, y + math.sin(a) * r0); c.line_to(x + math.cos(a) * r1, y + math.sin(a) * r1); c.stroke()
+    c.set_line_cap(0)
+
+
+def frame53(f, out, scale=2):
+    """One frame of 5.3 v5 (moving): f 0..A53_N-1."""
+    import pam_mf as pmf
+    import hands_ps as hp
+    BT = pmf.BT
+    x, feet, s_ = cb.HOME["pam"]
+    L = pmf.ik(-1, -92, BT + 2)
+    R0, R1 = pmf.ik(1, 92, BT + 2), pmf.ik(1, 66, BT - 66)
+    if f < A53_CUT:                                                          # medium: her right hand rises, quiet, catches
+        cam = (300, 360, 1.85)
+        r = _lerp_pose(R0, R1, (f - 2) / 7.0)
+        gr = "quiet" if f < 9 else "grab"
+        g = ("palm", gr); look = (-0.8, 0.2); mouth = None
+    else:                                                                    # close: shut, puff, open both, the wink
+        cam = (x + V4CAM[0][0], feet - V4CAM[0][1], V4CAM[0][2])
+        r = R1
+        g = ("palm", "grab") if f < 26 else ("palm", "fist") if f < 33 else ("spread", "spread")
+        look = (0.0, 0.0); mouth = "M" if f >= 33 else None
+    pm5.POSES["_a53"] = (L + r, g)
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; pm5.V4[0] = True; cb.PANEL[0] = True; pm5.HANDS5[0] = 5
+    pm5.TAIL5[0] = True; hp.SPREAD2[0] = True
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        hands_lr.frame(cut=(f == A53_CUT))
+        with on5_hands.people():
+            pm5.board3(k, x, feet + 6, s_, top=470)
+            o = pm5.pierrot(k, x, feet, s_, "_a53", "neutral", look, mouth=mouth)
+            forks2(k, o, s_, clear=True, v3=True)
+            rx, rf, rs = cb.HOME["robot"]
+            pm5.fakir(k, rx, rf, rs, (0.0, 0, 0, (-20, 0), (60, 40)), "approve", side=-1)
+            hx, hy = o["head"]
+            gx, gy = o["hands"][1]
+            (ddx, ddy), _a = hp.DIRS[1]; nn = math.hypot(ddx, ddy) or 1.0
+            cx_, cy_ = gx + ddx / nn * 27 * s_, gy + ddy / nn * 27 * s_     # the cap's place in the C
+            if f < 11:                                                       # in flight, from the hall (below left), spinning
+                u = f / 11.0
+                sx0, sy0 = cx_ - 20 * s_, cy_ + 430 * s_                    # up from the hall, right of her head
+                px = sx0 + (cx_ - sx0) * u + 28 * s_ * 4 * u * (1 - u)
+                py = sy0 + (cy_ - sy0) * (1 - (1 - u) ** 2)                 # slowing as it rises into her hand
+                c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(1.6); c.set_dash([4, 5])
+                for j in range(1, 4):                                        # three speed dashes behind it
+                    uu = max(0.0, u - 0.07 * j)
+                    qx = sx0 + (cx_ - sx0) * uu + 28 * s_ * 4 * uu * (1 - uu); qy = sy0 + (cy_ - sy0) * (1 - (1 - uu) ** 2)
+                    c.new_path(); c.move_to(qx, qy + 4); c.line_to(qx, qy + 12); c.stroke()
+                c.set_dash([])
+                cap4(k, px, py, s_ * 1.35, f * 0.7)
+            elif f < 26:                                                     # held: the cap first, the fingers over it
+                cap4(k, cx_, cy_, s_ * 1.35, 0.15)
+                hp.redraw_at(k, gx, gy)
+            if A53_CUT <= f and 29 <= f < 36:
+                _puff(k, gx, gy - 8 * s_, s_, (f - 29) / 7.0)
+            if f >= 33:
+                pm5.wink(k, hx, hy, s_, 1)
+    finally:
+        pass
+    try:
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        c.scale(scale, scale); view(c, *cam); cb.vignette(c)
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; pm5.V4[0] = False; cb.PANEL[0] = False; pm5.HANDS5[0] = 0
+        pm5.TAIL5[0] = False; hp.SPREAD2[0] = False
+
+
+def anim53(d, scale=2):
+    """All of 5.3 v5 to d/f%03d.png, the canon's hands for the whole shot, then the gate."""
+    import os
+    os.makedirs(d, exist_ok=True)
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+    try:
+        with hands_lr.shot():
+            for f in range(A53_N):
+                frame53(f, "%s/f%03d.png" % (d, f), scale)
+        on5_hands.check("5.3 moving", 2)
+    finally:
+        hands_v4.disable()
+
+
+# ---- 5.3 v6 (Tomas 30 Nov: "ar neturi Pam pagauti sakutes? kokia ten magic?"): two catches, no magic. The robot throws
+# a fork; from the hall the cap flies. Without looking, Pam catches the fork in her right hand (nearest the robot) and the
+# cap in her left; the robot's screen: APPROVED with a tick. Cut at A53_CUT to waist up: her face and both hands; the wink.
+B53_CAM = [(4, 84, 6.0)]                  # the close: (dx from Pam, height over her feet, zoom)
+B53_CATCH = 11
+
+
+def _held_in_hand(k, wx, wy, prop, shape=None):
+    _K[0] = k
+    """The canon's 'a prop in a rig's hand': the hand recorded at its call (hands_ps.DRAWN: matrix and args), the prop
+    drawn in that hand's own frame (+x along the forearm, w the hand's width), the same hand drawn again on top."""
+    import hands_ps as hp
+    c = k.c
+    dx, dy = c.user_to_device(wx, wy)
+    best = None
+    for m, args in hp.DRAWN:
+        c.save(); c.set_matrix(m); hx_, hy_ = c.user_to_device(args[1], args[2]); c.restore()
+        dd = (hx_ - dx) ** 2 + (hy_ - dy) ** 2
+        if best is None or dd < best[0]:
+            best = (dd, m, args)
+    if best is None:                                                       # no canon hand drawn (the gate's plant)
+        return
+    _, m, args = best
+    g, hx, hy, w, skin, d, arm = args
+    a = math.atan2(d[1], d[0])
+    c.save(); c.set_matrix(m); c.translate(hx, hy); c.rotate(a)
+    prop(c, w, a)
+    c.restore()
+    if shape is not None:                                                  # REV30: the top pass in another canon shape (grab)
+        args = (shape,) + tuple(args[1:])
+    c.save(); c.set_matrix(m); hp.draw(k, *args); c.restore()
+
+
+def _fork_grip(k, wx, wy, d, s_):
+    """Pam's fork: hands_v4.handle_grip_v5b (the canon's handle row, v5b) round the fork's handle, its wrist anchor on her
+    wrist, the handle across the forearm, the tines out away from her head. Back of the hand, the fork, the fingers."""
+    import hands_v4 as h4
+    import pam_mf as pmf
+    c = k.c
+    n = math.hypot(*d) or 1.0
+    dx, dy = d[0] / n, d[1] / n
+    ax, ay = (-dy, dx) if dx < 0 else (dy, -dx)                            # the handle's axis: across the forearm, the tines up
+    ang = math.atan2(ay, ax)
+    W0 = 26.0                                                              # drawn at the canon's own size (w 26, line 2.0),
+    sc = 17 * 1.15 * 1.25 * s_ * 0.86 / W0                                 # scaled down to her hand: the lines scale with it
+    arm = FORK_ARM[0]
+    ox, oy = h4.wrist_anchor_v5b(0, 0, W0, ang, arm)
+    c.save(); c.translate(wx, wy); c.scale(sc, sc); c.translate(-ox, -oy)  # the grip anchor at 0,0: its wrist on her wrist
+    h4.handle_grip_v5b(c, 0, 0, W0, ang, pmf.SKIN, arm, part="back")
+    pm5.fork(k, -ax * FORK_OUT[0], -ay * FORK_OUT[0], ang, 1.1 / 0.86 * 0.9, stuck=False)   # the handle's end past the fist
+    h4.handle_grip_v5b(c, 0, 0, W0, ang, pmf.SKIN, arm, part="front")
+    c.restore()
+
+
+def _fork_in_grab(c, w, a):
+    """In the grab hand's frame (+x along the forearm): the handle across the C at 0.55 w, its end out past the fist on
+    one side, the tines out the other, away from her head (outward on screen)."""
+    import pam_on5 as pm5_
+    s_ = w / (17 * 1.25)                                                   # the fork's size in the rig's units
+    sy = 1 if -math.sin(a) > 0 else -1                                     # local +y is screen (-sin a, cos a): the tines out
+    ang = math.pi / 2 * sy
+    pm5_.fork(_K[0], 0.55 * w, -sy * 0.75 * w, ang, s_ * 1.05, stuck=False)
+
+
+def _fork_at_eye(c, w, a):
+    """v9: across the C as v8, but the tines turned toward her face (screen-left, up): dangerous, short of the eye.
+    v11: the fork as big as the stuck ones (FORK_LOCAL: the same world size in her hand's frame), its tips where v10
+    measured them (2.5 px at 270 short of her cap); the handle runs out past the fist on the far side."""
+    import pam_on5 as pm5_
+    s_ = w / (17 * 1.25)
+    sy = 1 if -math.sin(a) < 0 else -1                                     # local +y on screen is (-sin a, cos a): toward her
+    old = s_ * 1.05
+    if FORK_LOCAL[0]:
+        tip = -sy * FORK9[0] * w + sy * 60 * old + sy * GRIP12[0] * w      # v10's tip, along local y (v12: the fork slid toward
+                                                                           # her: the fist on the handle, the head out past it)
+        new = FORK_LOCAL[0]
+        pm5_.fork(_K[0], 0.55 * w, tip - sy * 60 * new, math.pi / 2 * sy, new, stuck=False)
+        return
+    pm5_.fork(_K[0], 0.55 * w, -sy * FORK9[0] * w, math.pi / 2 * sy, old, stuck=False)
+
+
+G12 = [1.05]                             # v12's slide (set into GRIP12 per drawing)
+GRIP12 = [0.0]                           # v12 (review 30 Nov): the fork slid along its axis toward her, x the hand's width
+R12 = [(107, -34)]                       # v12: the right hand's target, moved away from her by the same amount (tips stay)
+FORK_LOCAL = [None]                      # v11: the held fork's scale in her hand's frame (set per drawing from FORK_WORLD)
+FORK_WORLD = 1.9                         # v11: every fork at the stuck forks' size: Pam's rig scale x 1.9
+
+
+R9 = [(78, -34)]                         # v9: the right hand's target (her units): the forearm about 45 deg, the elbow bent
+R10 = [(94, -34)]
+FORK9 = [1.5]                            # v9: how far the handle's end sticks out behind the fist (x the hand's width)
+PAM_HAND = [15.0 / 17.0]                 # v9: the canon's female hand (class sheet: male 17, female 15)
+_K = [None]
+FORK_ARM = [1]
+FORK_OUT = [14]
+R_FORK = [(84, -24)]                     # v7: the fork's hand out to the side at the shoulder, the forearm level: the fork upright
+
+
+ROBOT_COCK = [True]
+
+
+def _robot_pose(f):
+    if f < 4 and ROBOT_COCK[0]:
+        return pm5.THROW2, True                                            # cocked, the fork in its hand
+    if f < 4:                                                              # v11: the fork as big as the others would cross its
+        return (0.0, 0, 0, (-20, 0), (60, 40)), True                       # screen cocked: it flicks it from the arm held out
+    return (0.0, 0, 0, (-20, 0), (60, 40)), False                          # thrown: the arm out toward her
+
+
+def frame53b(f, out, scale=2, v=6):
+    import pam_mf as pmf
+    import hands_ps as hp
+    BT = pmf.BT
+    x, feet, s_ = cb.HOME["pam"]
+    L0, L1 = pmf.ik(-1, -92, BT + 2), pmf.ik(-1, -66, BT - 66)
+    R0, R1 = pmf.ik(1, 92, BT + 2), pmf.ik(1, 66, BT - 66)
+    if v >= 7:
+        R1 = pmf.ik(1, R_FORK[0][0], BT + R_FORK[0][1])
+    u = (f - 3) / 6.0                                                      # both arms rise, quiet, the grab on arrival
+    if f < A53_CUT:
+        cam = (300, 360, 1.85)
+        pose = _lerp_pose(L0, L1, u) + _lerp_pose(R0, R1, u)
+        g = ("grab", "grab") if f >= 9 else ("quiet", "quiet")
+        look = (-0.8, 0.2)
+    else:
+        cam = (x + B53_CAM[0][0], feet - B53_CAM[0][1], B53_CAM[0][2])
+        pose = L1 + R1; g = ("grab", "grab"); look = (0.0, 0.0)
+    if v >= 9:                                                             # v9 (Tomas 30 Nov: "keliagubos rankos", the canon again;
+        L0 = L1 = (-4.0, 0.0)                                              # the fork's tines toward her eye): the left arm hangs
+        r9 = (R12[0] if v >= 12 else R10[0]) if v >= 10 else R9[0]        # (v10: a little right: a grey band between tines and cap)
+        GRIP12[0] = G12[0] if v >= 12 else 0.0
+        R1 = pmf.ik(1, r9[0], BT + r9[1])                                  # quiet (the canon's rest); the right forearm at ~45 deg,
+        pose = (L0 + (_lerp_pose(R0, R1, u) if f < A53_CUT else R1))       # the grab side on as on the class sheet
+        g = ("quiet", "grab" if f >= B53_CATCH else "quiet")
+    elif v >= 8:                                                           # v8 (Tomas 30 Nov /grill-me: no cap; one hand catches
+        L1 = L0                                                            # the fork; hands_ps only): the left hand stays on the
+        pose = (L0 + (_lerp_pose(R0, R1, u) if f < A53_CUT else R1))       # board, quiet; the right rises quiet and grabs the fork
+        g = ("quiet", "grab" if f >= B53_CATCH else "quiet")
+    elif v >= 7 and f >= B53_CATCH:                                        # v7 (canon): the fork's hand is the handle_grip row,
+        g = ("pinch" if f >= A53_CUT else "grab", "tuck")                  # drawn round the fork below; the cap caught (grab),
+                                                                           # then shown between thumb and index (pinch; 5.9's ring)
+    mouth = "M" if f >= 26 else None
+    pm5.POSES["_b53"] = (pose, g)
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; pm5.V4[0] = True; cb.PANEL[0] = True; pm5.HANDS5[0] = 9 if v >= 9 else 6
+    if v >= 11:                                                            # v11: one fork size: stuck, thrown, held, the robot's
+        pm5.FORK_S[0] = s_ * FORK_WORLD; ROBOT_COCK[0] = False
+        FORK_LOCAL[0] = FORK_WORLD                                         # her hand's frame is her rig's (scale s_): 1.9 there
+    pm5.TAIL5[0] = True
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        hands_lr.frame(cut=(f == A53_CUT))
+        with on5_hands.people():
+            pm5.board3(k, x, feet + 6, s_, top=470)
+            o = pm5.pierrot(k, x, feet, s_, "_b53", "neutral", look, mouth=mouth)
+            forks2(k, o, s_, clear=True, v3=True, v8=v >= 8, v10=v >= 10)
+            rx, rf, rs = cb.HOME["robot"]
+            rp, holding = _robot_pose(f)
+            ro = pm5.fakir(k, rx, rf, rs, rp, "approved" if f >= B53_CATCH + 2 else "approve", side=-1, holding=holding)
+            hx, hy = o["head"]
+            (lx, ly), (rhx, rhy) = o["hands"]
+            dl = hp.DIRS[0][0] if len(hp.DIRS) > 0 else (0.0, -1.0)            # (no canon hand: the gate's plant)
+            dr = hp.DIRS[1][0] if len(hp.DIRS) > 1 else (0.0, -1.0)
+            nl, nr = math.hypot(*dl) or 1.0, math.hypot(*dr) or 1.0
+            # the cap: up from the hall into her left hand
+            clx, cly = lx + dl[0] / nl * 24 * s_, ly + dl[1] / nl * 24 * s_
+            if v >= 8:
+                pass                                                         # v8: no cap in 5.3
+            elif 2 <= f < B53_CATCH:
+                v_ = (f - 2) / float(B53_CATCH - 2)
+                sx0, sy0 = clx + 60 * s_, cly + 430 * s_
+                cs_ = s_ * (0.52 if v >= 7 else 1.35)                       # v7: the same size it is in the hand
+                if v >= 7:                                                    # v7 (cold test: it floated up straight): a real
+                    sx0 = clx - 120 * s_                                     # lob from the hall, rising and falling into the hand
+                    px_ = sx0 + (clx - sx0) * v_; py_ = sy0 + (cly - sy0) * v_ - 140 * s_ * 4 * v_ * (1 - v_)
+                    cap4(k, px_, py_, cs_, f * 0.9)
+                else:
+                    cap4(k, sx0 + (clx - sx0) * v_ - 30 * s_ * 4 * v_ * (1 - v_), sy0 + (cly - sy0) * (1 - (1 - v_) ** 2), cs_, f * 0.7)
+            elif f >= B53_CATCH and v >= 7:                                  # v7: in the hand's own frame, narrower than the fist,
+                _held_in_hand(k, lx, ly, lambda c_, w_, a_: cap4(k, 1.22 * w_, 0.0, w_ * 0.026, -a_))   # in the close: pinch, shown
+            elif f >= B53_CATCH:
+                cap4(k, clx, cly, s_ * 1.35, -0.15)
+                hp.redraw_at(k, lx, ly)
+            # the fork: from the robot's hand, tines first, into her right hand; held by the handle, tines up
+            if 4 <= f < B53_CATCH:
+                v_ = (f - 4) / float(B53_CATCH - 4)
+                fx0, fy0 = ro["hands"][1]
+                px = fx0 + (rhx - fx0) * v_; py = fy0 + (rhy - fy0) * v_ - 40 * s_ * 4 * v_ * (1 - v_)
+                c.set_source_rgba(1, 1, 1, 0.5); c.set_line_width(1.4)
+                c.new_path(); c.move_to(px + 30 * s_, py); c.line_to(px + 60 * s_, py); c.stroke()
+                fsz = s_ * FORK_WORLD if v >= 11 else s_ * 1.1
+                pm5.fork(k, px + 22 * s_ * fsz / (s_ * 1.1), py, math.pi, fsz, stuck=False)
+            elif f >= B53_CATCH and v >= 9:                                  # v9: the tines toward her eye, short of it
+                _held_in_hand(k, rhx, rhy, _fork_at_eye)
+            elif f >= B53_CATCH and v >= 8:                                  # v8: the series' grab (hands_ps) round the handle, the
+                _held_in_hand(k, rhx, rhy, _fork_in_grab)                       # fork in the hand's own frame, the hand again on top
+            elif f >= B53_CATCH and v >= 7:                                  # v7: the canon's handle_grip v5b round the fork, as
+                _fork_grip(k, rhx, rhy, dr, s_)                                 # the robot holds it (one prop, one grip)
+            elif f >= B53_CATCH:
+                a_ = -math.pi / 2 + 0.25                                        # up, leaning out from her head
+                ca, sa = math.cos(a_), math.sin(a_)
+                pm5.fork(k, rhx - ca * 22 * s_, rhy - sa * 22 * s_, a_, s_ * 1.1, stuck=False)   # the handle out past the fist
+                hp.redraw_at(k, rhx, rhy)
+            if f >= 28:
+                pm5.wink(k, hx, hy, s_, 1)
+    finally:
+        pass
+    try:
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        c.scale(scale, scale); view(c, *cam); cb.vignette(c)
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; pm5.V4[0] = False; cb.PANEL[0] = False; pm5.HANDS5[0] = 0
+        pm5.TAIL5[0] = False; pm5.FORK_S[0] = None; FORK_LOCAL[0] = None; ROBOT_COCK[0] = True
+
+
+def anim53b(d, scale=2, frames=None, v=6):
+    import os
+    os.makedirs(d, exist_ok=True)
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+    try:
+        with hands_lr.shot():
+            for f in (frames or range(A53_N)):
+                frame53b(f, "%s/f%03d.png" % (d, f), scale, v)
+        on5_hands.check("5.3 v6", 2)
+    finally:
+        hands_v4.disable()
+
+
+# ---- 5.7 (script v10; Tomas 30 Nov /grill-me: the agent mostly hidden, the board beside the booth at 3/4, two stills,
+# no whisper). a: her umbrella held out at the booth's left end, its inside (board, stage 2) to us at 3/4, her sleeve
+# and glove from the frame's left edge on the duck handle; Father's eyes on it; the Client starting to tip toward him.
+# b: the Client's head on Father's shoulder; the board lowered; Father's head still, his eyes along a red thread from
+# Sofía's photo to Sofía.
+CAM57 = [(266, 482, 1.86)]                                          # review 30 Nov: ~12% tighter
+BOARD57 = dict(a=(156, 420, 62, 0.0), b=(160, 428, 62, 0.10))   # b r3: barely lowered, her glove stays in frame       # hub x, y, radius, tilt down (radians)
+LEAN57 = [-0.05]                                                      # r3: Father toward the board in a
+TILT57 = dict(a=-0.12, b=-0.28)                                       # the Client, about his seat (negative: to Father)
+
+
+ARM57 = [math.pi - 0.5, 150]                # round 2 (cold: "a plank to the table" 2/2): her sleeve the other side of the
+                                          # handle (the canon grip mirrored), long enough to leave the frame's left edge
+
+
+def _inside57(k, cx, cy, r, grip, s):
+    """umbrella_on5.open_inside with the sleeve's side and length set (ARM57)."""
+    import umbrella_on5 as um
+    import mom_on5 as m5_
+    c = k.c
+    m5_.brolly_board(k, cx, cy, r, 2)
+    gx, gy = grip
+    a = math.atan2(cy - gy, cx - gx)
+    c.save(); c.translate(gx, gy); c.rotate(a); c.scale(s, s); um.grip_back(k, ARM57[0], 1.0, ARM57[1]); c.restore()
+    um._line(c, [(gx, gy), (cx, cy)], 5 * s, um.RIB, 1.6)
+    c.save(); c.translate(gx, gy); c.rotate(a); c.scale(s, s); um.duck(k); um.grip_front(k); c.restore()
+
+
+def shot57(beat, out, scale=2):
+    import umbrella_on5 as um
+    import mom_on5 as m5_
+    cam = CAM57[0]
+    WS, HS = W * scale, H * scale
+    rv = REV30[0]; REV30[0] = True
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    G = GLASS54
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            sx, sfeet, ss = cb.R_HOME["sofia_booth"]
+            sx -= 6                                                     # (in from the frame's right edge: whole, not cut)
+            so57 = sf.sofia(k, sx + 18, sfeet, ss, "low", "unimpressed", (-0.6, 0.1) if beat == "a" else (0.2, -0.3), gown=True)
+            fx, fs = cb.R_HOME["father"]
+            ring = dc.RING_ON[0]; dc.RING_ON[0] = False
+            lean = LEAN57[0] if beat == "a" else 0.0                    # r3 (cold 0/2 "at us"): he leans to the board
+            c.save(); c.translate(fx, 600); c.rotate(lean); c.translate(-fx, -600)
+            try:
+                fo = dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "hard", (-0.95, -0.15) if beat == "a" else (0.95, 0.15))
+            finally:
+                dc.RING_ON[0] = ring
+                c.restore()
+            cx_, cs_ = cb.R_HOME["client"]
+            tilt = TILT57[beat]
+            c.save(); c.translate(cx_, 600); c.rotate(tilt); c.translate(-cx_, -600)
+            wl = co.FACES["warm"]; co.FACES["warm"] = dict(wl, lid=0.86)
+            try:
+                co.client(k, cx_, 615, cs_, "open", "warm", look=(0.0, 0.6), roll=False, badge=False)
+            finally:
+                co.FACES["warm"] = wl
+            c.restore()
+          on5_hands.check("5.7" + beat, 6, [2, 2, 2])
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.rev_draw(c, layer="front")
+        glass_c(k, G["father"][0], G["father"][1], G["s"], "full")
+        glass_c(k, G["client"][0], G["client"][1], G["s"], "empty")
+        ks = KEYS54S[0]; KEYS54S[0] = 0.72                              # (wider shot: 0.55 read as "scissors" 2/2)
+        try:
+            keys54(k, fo)
+        finally:
+            KEYS54S[0] = ks
+        bx, by, br, bt = BOARD57[beat]
+        c.save(); c.translate(bx, by); c.rotate(bt); c.scale(0.80, 1.0); c.translate(-bx, -by)   # 3/4 to us
+        _inside57(k, bx, by, br, (bx - 30, by + 92), 0.62)
+        c.restore()
+        if beat == "b":                                                  # the thread his eyes run along: Sofía's photo to her
+            u, v = m5_.SLOTS["sofia"]
+            ca, sa = math.cos(bt), math.sin(bt)
+            px_, py_ = u * br * 0.80, v * br
+            px, py = bx + px_ * ca - py_ * sa, by + px_ * sa + py_ * ca
+            hx_, hy_ = sx + 18 - 13, 514                                # r3: it ends on her, a loop round her gloved forearm
+            m5_.yarn(k, [(px, py), (bx + 18, by + 52), (192, 528), (214, 540), (262, 548), (318, 546),   # review 30 Nov:
+                         (352, 538), (hx_ - 2, hy_ - 2)], 2.0)                                       # lying ON the table
+            contact(k, 270, 549, 70, 0.18)
+            c.new_path(); c.save(); c.translate(hx_ + 1, hy_ - 5); c.scale(5.5, 2.4); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+            c.set_source_rgb(*m5_.RED); c.set_line_width(2.0); c.stroke()
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        REV30[0] = rv
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True
+
+
+# ---- 5.8 (script v10): medium, Father's hand, his sleeve and chin in frame, the Client's head on his shoulder. His face
+# to the stage; his ringed hand slides the keys to the table's edge, toward her (a), and over it (b). Hand job: `palm`
+# (hands_ps), flat on the keys, his sleeve from his shoulder over the table's top.
+CAM58 = [(254, 522, 3.8)]
+KEYS58 = dict(a=(254, 548, 0.0), b=(302, 566, 0.45))                 # the keys' place and their tip over the edge (rad)
+PALM58 = dict(a=(254, 542), b=(280, 558))
+ARM58 = [50.0, 58.0] 
+ARM58V = [3]                              # review 30 Nov ("ranka nepatinka", Tomas; A): 2 = Father's own rig arm reaching
+REACH58 = dict(a=(258, 522), b=(272, 524))
+REACH58_3 = dict(a=(222, 530), b=(232, 539))   # v3 (Tomas A): his free right arm, framed on his side, he leans in
+LEAN58 = [22.0]                                # how far he (and the Client on him) comes forward/down, world units
+CAM58_3 = [(232, 520, 3.5)]
+KEYS58B_3 = (244, 560)   # r2 (cold: "crosses the wrong man"): his LEFT arm, under the Client's head   # (kit.arm, two bones of 26.9), redrawn over the table through a mask
+KEYS58B = (306, 562)                         # b: slid on past his fingers, hanging over the front edge by the ring
+SHOULDER58 = (244.4, 478.36)                 # his right shoulder (measured: pose 0 vs 90), bones 26.88 each
+                                               # r2 (cold: "the forearm stretches" 2/2): fixed bones                           # his palm's centre
+
+
+def shot58(beat, out, scale=2):
+    import hands_ps as hp
+    cam = CAM58_3[0] if ARM58V[0] == 3 else CAM58[0]
+    WS, HS = W * scale, H * scale
+    rv = REV30[0]; REV30[0] = True
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    G = GLASS54
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            sx, sfeet, ss = cb.R_HOME["sofia_booth"]
+            sf.sofia(k, sx + 12, sfeet, ss, "low", "unimpressed", (0.2, -0.3), gown=True)
+            fx, fs = cb.R_HOME["father"]
+            ring = dc.RING_ON[0]; dc.RING_ON[0] = False
+            pose58 = (-20, 30, 20, -30)
+            ln_ = LEAN58[0] if ARM58V[0] == 3 else 0.0
+            if ARM58V[0] == 3:                                           # his RIGHT arm (screen left, free), leaning in
+                S_, T_ = (199.6, 478.36 + ln_), REACH58_3[beat]
+                dxs, dys = T_[0] - S_[0], T_[1] - S_[1]; D_ = min(math.hypot(dxs, dys), 53.0)
+                th = math.degrees(math.atan2(dxs, dys)); dl = math.degrees(math.acos(D_ / (2 * 26.88)))
+                pose58 = (th - dl, 2 * dl, 20, -30)
+            elif ARM58V[0] == 2:                                         # his own arm: kit angles (0 down, +90 right) by IK
+                S_, T_ = SHOULDER58, REACH58[beat]
+                dxs, dys = T_[0] - S_[0], T_[1] - S_[1]; D_ = min(math.hypot(dxs, dys), 53.0)
+                th = math.degrees(math.atan2(dxs, dys)); dl = math.degrees(math.acos(D_ / (2 * 26.88)))
+                pose58 = (-20, 30, th + dl, -2 * dl)                     # (screen right; the elbow out and down)
+            c.save(); c.translate(0, ln_)                                # (v3: he and the Client lean in together)
+            try:
+                fo = dc.father(k, fx, 615, fs, pose58, "hard", (0.35, -0.35))
+                if ARM58V[0] >= 2:                                       # the same Father again, alone, for the arm's pass
+                    F2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c2 = cairo.Context(F2); k2 = Ctx(c2, 0)
+                    c2.scale(scale, scale); view(c2, *cam); c2.translate(0, ln_)
+                    dc.father(k2, fx, 615, fs, pose58, "hard", (0.35, -0.35))
+            finally:
+                dc.RING_ON[0] = ring
+            cx_, cs_ = cb.R_HOME["client"]
+            c.save(); c.translate(cx_, 600); c.rotate(TILT57["b"]); c.translate(-cx_, -600)
+            wl = co.FACES["warm"]; co.FACES["warm"] = dict(wl, lid=0.86)
+            try:
+                co.client(k, cx_, 615, cs_, "open", "warm", look=(0.0, 0.6), roll=False, badge=False)
+            finally:
+                co.FACES["warm"] = wl
+            c.restore()
+            c.restore()
+          on5_hands.check("5.8" + beat, 6, [2, 2, 2])
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.LAMP_POOL[0] = ARM58V[0] == 3
+        try:
+            cb.rev_draw(c, layer="front")
+        finally:
+            cb.LAMP_POOL[0] = False
+        glass_c(k, G["father"][0], G["father"][1], G["s"], "full")
+        glass_c(k, G["client"][0], G["client"][1], G["s"], "empty")
+        if ARM58V[0] >= 2:
+            if ARM58V[0] == 2:                                           # (v3: fr is greyed once below; twice washed the
+                ob.grey_layer(F2, ob.CHAR_G)                             # sleeve's ink out: "see-through")
+            if ARM58V[0] == 3:
+                hx_, hy_ = fo["hands"][0][0], fo["hands"][0][1] + ln_
+                S_ = (199.6, 478.36 + ln_)
+                a1 = math.radians(pose58[0])
+            else:
+                hx_, hy_ = fo["hands"][1]
+                S_ = SHOULDER58
+                a1 = math.radians(pose58[2])
+            ex_, ey_ = S_[0] + 26.88 * math.sin(a1), S_[1] + 26.88 * math.cos(a1)
+            if beat == "a":                                              # the keys under his palm
+                keys_flat(k, hx_ + 3, hy_ + 5, 0.72)
+            else:                                                        # pushed on past his fingers, over the front edge,
+                po_ = __import__("props_on5")                            # hanging from the ring (no table shadow under them)
+                if ARM58V[0] == 3:                                       # cold v6 ("float, triple size" 2/2): still the flat
+                    c.save(); c.translate(250, 557); c.rotate(0.35); c.translate(-250, -557)   # bunch, sliding off the
+                    keys_flat(k, 250, 557, 0.72); c.restore()             # edge just past his fingertips, half over it
+                else:
+                    po_.keys(k, KEYS58B[0], KEYS58B[1] - 4, 0.72 * 0.9, 0.0, 0.0, v4=True)
+                contact(k, hx_ + 6, hy_ + 6, 10, 0.30)
+            mk = cairo.ImageSurface(cairo.FORMAT_A8, WS, HS); cm = cairo.Context(mk)
+            cm.scale(scale, scale); view(cm, *cam); cm.set_line_cap(1); cm.set_line_width(24)
+            if ARM58V[0] == 3:                                           # v3: the elbow and the forearm (the upper arm is his,
+                cm.move_to(S_[0] + (ex_ - S_[0]) * 0.55, S_[1] + (ey_ - S_[1]) * 0.55); cm.line_to(ex_, ey_)   # in the open)
+            else:
+                cm.move_to(ex_ + (hx_ - ex_) * 0.25, ey_ + (hy_ - ey_) * 0.25)
+            cm.line_to(hx_, hy_); cm.stroke()
+            cm.arc(hx_, hy_, 14 if ARM58V[0] == 2 else 5, 0, 2 * math.pi); cm.fill()
+            c.save(); c.identity_matrix(); c.set_source_surface(F2, 0, 0); c.mask_surface(mk, 0, 0); c.restore()
+            _held_in_hand(k, hx_, hy_, lambda c_, w, a: None, shape="palm")   # the canon palm on top (F2's matrix: lean in)
+            ob.grey_layer(fr, ob.CHAR_G)
+            c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+            bg.write_to_png(out)
+            return
+        px, py = PALM58[beat]                                            # two bones (cold r1 of 5.7: a straight arm is a pole):
+        shx, shy = fo["head"][0] - 24 + (8 if beat == "b" else 0), fo["head"][1] + 40 + (6 if beat == "b" else 0)   # b: he leans in                 # r2 (cold: "whose? a capped tube"): from inside his
+        L1, L2 = ARM58                                                   # coat (a butt end, no outline across it), two bones
+        tx, ty = px - 11 * 0.55 * 0.9, py - 11 * 0.55 * 0.4               # of fixed length (IK), the elbow down on the table
+        dx_, dy_ = tx - shx, ty - shy; dd = min(math.hypot(dx_, dy_), L1 + L2 - 0.5)
+        a0 = math.atan2(dy_, dx_); cosb = (L1 * L1 + dd * dd - L2 * L2) / (2 * L1 * dd)
+        b0 = math.acos(max(-1.0, min(1.0, cosb)))
+        ex, ey = shx + L1 * math.cos(a0 + b0), shy + L1 * math.sin(a0 + b0)   # (+: the elbow below the line)
+        wr = (ex + L2 * math.cos(math.atan2(ty - ey, tx - ex)), ey + L2 * math.sin(math.atan2(ty - ey, tx - ex)))
+        u_ = ((wr[0] - ex) / L2, (wr[1] - ey) / L2)
+        for col, k_ in ((cb.INK, 3), (dc.VELVET, 0)):
+            c.set_source_rgb(*col); c.set_line_join(1)
+            c.set_line_cap(1); c.set_line_width(17 + k_); c.new_path(); c.move_to(shx, shy); c.line_to(ex, ey); c.stroke()
+            c.set_line_cap(1); c.set_line_width(12 + k_); c.new_path(); c.move_to(ex, ey); c.line_to(*wr); c.stroke()
+        c.set_line_cap(0)
+        c.set_source_rgb(*cb.INK); c.set_line_width(1.4); c.new_path()  # the elbow's crease
+        c.move_to(ex + u_[1] * 2, ey - u_[0] * 2); c.line_to(ex + u_[1] * 6 - u_[0] * 4, ey - u_[0] * 6 - u_[1] * 4); c.stroke()
+        px, py = wr[0] + u_[0] * 11 * 0.55, wr[1] + u_[1] * 11 * 0.55
+        ka = KEYS58[beat][2]                                             # r2 (cold: "a gap: held or dropped?"): the keys
+        kx, ky = px + 2, py + 6                                          # under his palm, wherever the bones put it
+        c.save(); c.translate(kx, ky); c.rotate(ka); c.translate(-kx, -ky); keys_flat(k, kx, ky, 0.72); c.restore()
+        c.set_source_rgb(0.45, 0.42, 0.40); c.set_line_width(4); c.new_path()   # the shirt cuff at his wrist
+        c.move_to(wr[0] - u_[1] * 6 - u_[0] * 3, wr[1] + u_[0] * 6 - u_[1] * 3); c.line_to(wr[0] + u_[1] * 6 - u_[0] * 3, wr[1] - u_[0] * 6 - u_[1] * 3); c.stroke()
+        contact(k, px + 2, py + 6, 12, 0.35)
+        c.save(); c.translate(px, py); c.scale(0.55, 0.55)               # (drawn at w 20 and halved: the canon's lines at
+        hp.draw(k, "palm", 0, 0, 20.0, dc.SKIN_F, u_, 1)                 # this zoom were half the hand: "a mitten")
+        c.restore()
+        c.new_path(); c.arc(px + u_[0] * 4 - u_[1] * 2, py + u_[1] * 4 + u_[0] * 2, 2.2, 0, 2 * math.pi)   # his ring, silver
+        c.set_source_rgb(0.80, 0.80, 0.84); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(0.8); c.stroke()
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        REV30[0] = rv
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True
+
+
+# ---- 5.9 (script v10): "Without looking down she catches the ring on the toe of her shoe, flips it up into her hand and
+# holds it up, pleased: a dozen keys. A red thread runs from the ring down under the table; she does not see it."
+# a: low insert, her leg out past the booth's end, the shoe's toe up, the ring hooked on it (sofia_ps.heel, the approved
+# insert, its stiletto black here: Noir 5's gold is the hoops, the keys and the trumpet only). b: medium, the keys held
+# up in her pinch, pleased; the red thread from the ring down under the table.
+CAM59X = [(412, 474, 5.4)]                            # 5.9bx: close on her face's side, her light hair behind the hand
+GLOVE59X = [(436, 452)]
+FORE59 = [0.68]                                       # r4: the pump seen a little from the front (toe shorter)
+HEEL59 = dict(x=430, y=790, s=1.45, toe=0.22)        # r3: shoe, ankle and the calf's start only        # r2 ("a plank" 2/2): closer, the calf and the hem only
+CAM59 = [(384, 476, 2.5)]
+SHAPE59 = ["grab"]                                    # her raised hand on the ring (30 Nov test: "grab")
+HAND59 = [(112, -52)]                                     # r2 (cold: "no hand, the keys float" 2/2): in front of her,
+                                                      # the black glove on her skin, the gold on her dark dress                                   # her right hand up beside her head (her units, from the shoulder)
+
+
+def shot59(beat, out, scale=2):
+    import props_on5 as po
+    import mom_on5 as m5_
+    import sofia_ps as sps
+    WS, HS = W * scale, H * scale
+    rv = REV30[0]; REV30[0] = True
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    try:
+        if beat == "a":
+            bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg); c.scale(scale, scale)
+            g_ = cairo.LinearGradient(0, 0, 0, H)                         # the floor under the booth, low: boards to us
+            g_.add_color_stop_rgb(0, 0.10, 0.10, 0.11); g_.add_color_stop_rgb(1, 0.20, 0.19, 0.19)
+            c.rectangle(0, 0, W, H); c.set_source(g_); c.fill()
+            c.set_source_rgb(0.07, 0.07, 0.08); c.set_line_width(2)
+            for i in range(-6, 14):
+                c.move_to(270 + i * 18, 300); c.line_to(270 + i * 70, 960); c.stroke()
+            c.set_source_rgb(0.05, 0.05, 0.06); c.rectangle(0, 0, 250, 520); c.fill()    # the table's apron, top left
+            c.set_source_rgb(*cb.INK); c.set_line_width(3); c.move_to(250, 0); c.line_to(250, 520); c.line_to(0, 520); c.stroke()
+            fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0); c.scale(scale, scale)
+            h = HEEL59
+            og, ol = sps.HEEL_GOLD, sps.GOLD_LIGHT
+            sps.HEEL_GOLD, sps.GOLD_LIGHT = sps.PATENT, (0.40, 0.40, 0.44)
+            try:
+                c.save(); c.translate(h["x"] - 120, h["y"] + 6); c.scale(130, 34)      # r4 ("a ski" 2/2): the lamp's light
+                g2 = cairo.RadialGradient(0, 0, 0.05, 0, 0, 1.0)                           # on the boards under the shoe, so
+                g2.add_color_stop_rgba(0, 0.85, 0.80, 0.68, 0.55); g2.add_color_stop_rgba(1, 0.85, 0.80, 0.68, 0)   # its
+                c.arc(0, 0, 1, 0, 2 * math.pi); c.set_source(g2); c.fill(); c.restore()   # silhouette has a ground
+                c.save(); c.translate(h["x"], h["y"]); c.rotate(h["toe"]); c.scale(FORE59[0], 1.0); c.translate(-h["x"], -h["y"])
+                sps.heel(k, h["x"], h["y"], h["s"], tape=False)                            # foreshortened: the toe a bit
+                tx, ty = c.user_to_device(h["x"] - 178 * h["s"], h["y"] - 14 * h["s"])   # to us, shorter
+                c.restore()
+            finally:
+                sps.HEEL_GOLD, sps.GOLD_LIGHT = og, ol
+            tx, ty = tx / scale, ty / scale
+            c.save(); c.translate(h["x"], h["y"]); c.rotate(h["toe"])       # her gown's hem over the calf: whose leg (r2)
+            c.new_path(); c.move_to(-190, -330); c.curve_to(-120, -270, -30, -250, 90, -290); c.line_to(200, -900); c.line_to(-260, -900)
+            c.close_path(); c.set_source_rgb(0.04, 0.04, 0.05); c.fill_preserve(); c.set_source_rgb(0.45, 0.45, 0.5); c.set_line_width(3); c.stroke()
+            c.restore()
+            m5_.yarn(k, [(tx - 4, ty + 2), (tx - 40, ty + 40), (180, ty + 70), (90, 600), (20, 560)], 2.6)   # to under the table
+            po.keys(k, tx + 2, ty - 16, 1.7, 0.0, 0.18, v4=True)        # the ring hooked over the toe, the keys swinging
+            ob.grey_layer(fr, ob.CHAR_G)
+            c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+            bg.write_to_png(out)
+            return
+        cam = CAM59X[0] if beat == "bx" else CAM59[0]
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            cx_, cs_ = cb.R_HOME["client"]
+            c.save(); c.translate(cx_, 600); c.rotate(TILT57["b"]); c.translate(-cx_, -600)
+            wl = co.FACES["warm"]; co.FACES["warm"] = dict(wl, lid=0.86)
+            try:
+                co.client(k, cx_, 615, cs_, "open", "warm", look=(0.0, 0.6), roll=False, badge=False)
+            finally:
+                co.FACES["warm"] = wl
+            c.restore()
+            sx, sfeet, ss = cb.R_HOME["sofia_booth"]
+            sx -= 6
+            pose = _sofia_pose("_59", (-30, 74), HAND59[0] if beat != "bx" else (30, 74))
+            import sofia_on5 as sfo
+            orig = sfo._gloved_arm
+
+            def arm(k_, sx_, sy_, a1, a2, seed, ln=48, w=17):
+                sfo.GLOVE_SHAPE[0] = "pinch" if a1 > 90 or a1 < -90 else "quiet"
+                return orig(k_, sx_, sy_, a1, a2, seed, ln, w)
+            sfo._gloved_arm = arm
+            try:
+                so = sf.sofia(k, sx + 18, sfeet, ss, pose, "smile", (0.6, -0.5), gown=True)
+            finally:
+                sfo._gloved_arm = orig; sfo.GLOVE_SHAPE[0] = "quiet"
+          on5_hands.check("5.9b", 4, [2, 2])
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.rev_draw(c, layer="front")
+        glass_c(k, GLASS54["client"][0], GLASS54["client"][1], GLASS54["s"], "empty")
+        if beat == "bx":                                              # the insert (Tomas 30 Nov, as 5.4bx): her black glove
+            import hands_ps as hp                                     # catching the ring against her light hair; her long
+            gx_, gy_ = GLOVE59X[0]                                    # glove's forearm in from the frame's lower right edge
+            u_ = (-0.50, -0.87)
+            ex_, ey_ = gx_ - u_[0] * 60, gy_ - u_[1] * 60
+            for col, ww in ((cb.INK, 17), (sf.GLOVE5, 14)):
+                c.set_source_rgb(*col); c.set_line_width(ww); c.set_line_cap(1)
+                c.new_path(); c.move_to(ex_, ey_); c.line_to(gx_ - u_[0] * 6, gy_ - u_[1] * 6); c.stroke()
+            c.set_line_cap(0)
+            c.set_source_rgba(0.85, 0.85, 0.9, 0.9); c.set_line_width(1.6)   # the glove's satin sheen along it
+            c.new_path(); c.move_to(ex_ - 4, ey_ - 1); c.line_to(gx_ - u_[0] * 10 - 4, gy_ - u_[1] * 10 - 1); c.stroke()
+            po.keys(k, gx_ - 4, gy_ - 4, 0.85, 0.0, 0.10, v4=True)    # the ring, then her fingers over it (the canon's order)
+            og = hp.GLOVE[0]
+            try:
+                hp.GLOVE[0] = {"shade": (0.78, 0.78, 0.82), "shine": False}   # a light glove a size up under the black one:
+                hp.draw(k, "pinch", gx_, gy_, 15.6, (0.78, 0.78, 0.82), u_, 1)   # its outline on the dark wall
+                hp.GLOVE[0] = {"shade": sf.GLOVE_SHADE[0], "shine": True}
+                hp.draw(k, "pinch", gx_, gy_, 13.0, sf.GLOVE5, u_, 1)
+            finally:
+                hp.GLOVE[0] = og
+            rx, ry = gx_ - 4, gy_ - 4 + 19 * 0.85
+            m5_.yarn(k, [(rx, ry), (rx + 3, ry + 26), (rx - 2, ry + 60), (rx - 8, ry + 120)], 2.0)
+            ob.grey_layer(fr, ob.CHAR_G)
+            c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+            bg.write_to_png(out)
+            return
+        hx, hy = min(so["hands"], key=lambda p_: p_[1])               # the raised one (her gloved pinch, drawn by her
+        po.keys(k, hx + 1, hy - 4, 0.62, 0.0, 0.12, v4=True)          # the ring first, her fist over it (test v2: "through
+        import hands_ps as hp                                          # r3 (cold: "no hand" 2/2): her pinch again on top,
+        og = hp.GLOVE[0]                                               # black, a light glove a size up under it (the rim)
+        try:
+            hp.GLOVE[0] = {"shade": (0.70, 0.70, 0.74), "shine": False}
+            hp.draw(k, SHAPE59[0], hx, hy, 13.4, (0.82, 0.82, 0.86), (0.35, -0.94), 1)   # r4 ("a dark blob" 2/2): bigger,
+            hp.GLOVE[0] = {"shade": sf.GLOVE_SHADE[0], "shine": True}                 # a wider light rim
+            hp.draw(k, SHAPE59[0], hx, hy, 11.0, sf.GLOVE5, (0.35, -0.94), 1)
+        finally:
+            hp.GLOVE[0] = og
+        rx, ry = hx + 1, hy - 4 + 9 * 0.62 + 10 * 0.62                 # her fingers", not hanging under the fist)                 # the ring's bottom: the thread from it down under
+        m5_.yarn(k, [(rx, ry), (rx + 4, ry + 30), (rx - 4, 540), (rx - 14, 560), (rx - 22, 600)], 1.8)   # the table
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        bg.write_to_png(out)
+    finally:
+        REV30[0] = rv
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True

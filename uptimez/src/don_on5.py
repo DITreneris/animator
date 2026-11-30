@@ -486,6 +486,24 @@ for _n, ((_tx, _ty), _a) in DOFF.items():
     HANDS["doff_" + _n] = ("relax", "grab")
 
 
+GIFT = [(96, -236)]                                     # 4.3 v5 (Tomas 30 Nov): the gift held out toward her (his units)
+POSES["gift"] = (-14, 0) + ik(1, *GIFT[0])
+HANDS["gift"] = ("relax", "grab")
+
+
+def gift(k, x, feet, s=0.60, face="tired", look=(1, 0.2), target=None, bottle=None):
+    """4.3 v5: out of the case, Santa's gift held out to her in his screen-right hand: the poison bottle with its bow,
+    drawn first, the fist again on top (the canon). bottle: a function(k, hx, hy) drawing it at the hand."""
+    if target:
+        POSES["gift"] = (-14, 0) + ik(1, *target)
+    o = santa(k, x, feet, s, "gift", face, look=look, beard="chin")
+    rx, ry = o["hands"][1]
+    if bottle:
+        bottle(k, rx, ry)
+        hp.redraw_at(k, rx, ry)
+    return o
+
+
 def doff(k, x, feet, s=0.60, variant="sweep", face="tired", look=(0, 1)):
     """4.3, v3b (Tomas 29 Nov: the bow failed three times, the gesture changes): he takes the Santa hat off in his
     screen-right hand and nods; the legs planted, the beard on his chin."""
