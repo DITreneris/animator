@@ -1928,6 +1928,13 @@ def _flagged(draw, k):
     wrap(hp, "draw", 5)
     for nm in ("clutch", "handle_grip", "phone_grip"):
         wrap(oc, nm, {"clutch": 4, "handle_grip": 5, "phone_grip": 6}[nm])
+    try:                                                        # the canon's 30 Nov rows drawn by name (hands_v6:
+        import hands_v6 as h6_                                  # wrap_palm; clutch goes through of_cast.clutch, palm and
+        wrap(h6_, "wrap_palm", 5)                               # fist through hands_ps.draw) and v5b's two-part handle
+        import hands_v4 as h4_
+        wrap(h4_, "handle_grip_v5b", 5)
+    except ImportError:
+        pass
     try:                                                        # the library hand, for the canon's pending rows only (the
         import hand_lib_v4 as hl_                               # FUNC gate fails it on any other job)
         wrap(hl_, "draw_lr", 6)
