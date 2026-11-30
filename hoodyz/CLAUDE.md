@@ -45,6 +45,12 @@ These rules apply to the episodes in this folder only, not to the rest of the re
 - **Small cast members reach less:** scale copies down (0.75) and check every reach and carry; redesign the staging (a list on the wall, a hop onto a chair), never stretch an arm. Same size as the series for HARV in every episode.
 - **Ear-fix a bad take before asking for a new one:** crop, tempo and compress, then ASR-test each candidate; a clear "-neck" mattered more than the exact tempo.
 
+## Scene integrity (Comfort Zone, lesson 272)
+- **One master scene per structure.** A version that changes the structure or the props is a new, whole file. It does not import the previous animatic and rewrite its source at import. Every prop has an anchor, a parent (a medal belongs to a chest, a cup to an armrest, a phone to a whole hand), a scale, a z-order, a contact point and a contact shadow. The camera moves through the scene; props never move per shot.
+- **Gates before animation, stills to Tomas after each:** G1 static set without people; G2 contact sheet (seated, held, worn, on the knees); G3 object tests (each transfer: who takes it, from where, to where); G4 camera test with props still; G5 loop test (positions, scale, prop states, bar label). No full render until all pass. A cold mute test reads the story, not the physics: it does not replace these.
+- **A prop used at the end is in the shot from the first wide;** one that only appears when needed reads as conjured. Each prop needs a reason inside this episode (no continuity props that the viewer must explain).
+- **Freeze the structure during a repair.** Changing the opener while fixing staging doubles both.
+
 ## Continuity gate (Perfect Date v2.4)
 - "QA passes" was claimed while the finale jumped: no gate measured camera scale, character position or arm pose between neighbouring frames, and the cold-viewer test at 4 fps cannot see a 1-frame snap.
 - Run `perfect-date/v2/continuity.py video.mp4 --cuts <shot starts>`: per-frame change vs the median. Every spike must be a declared cut or impact; anything else (zoom snap, x snap, arm pose snap, overlay drawn over a character) fails.
