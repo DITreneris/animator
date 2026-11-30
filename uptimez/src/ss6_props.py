@@ -27,8 +27,8 @@ from kit import Ctx, INK
 
 NAVY = (0.20, 0.20, 0.45)
 ARM = (0.60, 0.62, 0.66)
-KISS_AT, KISS_K = (26.5, 10.5), 0.56                     # the print: centre on the tag, scale of props.kiss
-BARS = {"to": (-15, -15, 33, 12), "from": (-13, 2.5, 27, 12), "kiss": (18.5, 3.0, 16.0, 15.0)}
+KISS_AT, KISS_K = (26.0, 10.0), 0.66                     # the print: centre on the tag, scale of props.kiss
+BARS = {"to": (-15, -15, 33, 12), "from": (-13, 2.5, 27, 12), "kiss": (16.5, 1.5, 19.0, 17.0)}
 BAR_C = {k: (r[0] + r[2] / 2, r[1] + r[3] / 2) for k, r in BARS.items()}
 
 
@@ -69,8 +69,8 @@ def print6(c, x, y, s, ang=-0.12):
     c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
     c.new_path(); c.move_to(-16, 0); c.curve_to(-12, -9, -5, -9, 0, -3); c.curve_to(5, -9, 12, -9, 16, 0)
     c.curve_to(10, 11, -10, 11, -16, 0); c.close_path()
-    c.set_source_rgba(*props.DUSTY_ROSE, 0.95); c.fill()
-    c.set_source_rgba(*props.DUSTY_ROSE_DARK, 0.9); c.set_line_width(1.3); c.set_line_cap(1)
+    c.set_source_rgb(*ps.ROSE); c.fill()                                 # her lips' own colour (v4: "a pale smudge")
+    c.set_source_rgb(*ps.ROSE_LINE); c.set_line_width(1.3); c.set_line_cap(1)
     c.move_to(-13, 0.5); c.curve_to(-6, 2.2, 6, 2.2, 13, 0.5); c.stroke()
     c.set_line_cap(0)
     c.restore()
@@ -100,18 +100,19 @@ def robot_edge(k, at=(-4, 14)):
     kit.ellipse(k, at[0], at[1], 40, 36, w.BODY, 3, shadow=False, lw=2.4)
 
 
-def stamp_arm(k, bx, by, lift, s=0.7, shoulder=(104, 30), weight=0):
-    """The robot's stamp over (bx, by), lifted by `lift`, on its arm from the frame's edge. weight: impact lines."""
+def stamp_arm(k, bx, by, lift, s=0.7, shoulder=(104, 30), weight=0, elbow=None):
+    """The robot's stamp over (bx, by), lifted by `lift`, on its arm from the frame's edge. weight: impact lines.
+    elbow: fixed (v6 film: the arm keeps to the frame's right edge and comes from one place both times)."""
     c = k.c
     down = lift < 1
     top = (bx, by - lift - 3 - 46 * s)                       # the knob
-    ex, ey = (shoulder[0] + top[0]) / 2 + 6, min(shoulder[1], top[1]) - 16      # the elbow, above the line
+    ex, ey = elbow or ((shoulder[0] + top[0]) / 2 + 6, min(shoulder[1], top[1]) - 16)      # the elbow, above the line
     for col, lw in ((INK, 9.0), (ARM, 5.8)):
         c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(1); c.set_line_join(1)
         c.new_path(); c.move_to(*shoulder); c.line_to(ex, ey); c.line_to(top[0] + 2, top[1] + 2); c.stroke()
     kit.ellipse(k, ex, ey, 4.6, 4.6, (0.86, 0.87, 0.90), 44, shadow=False, lw=1.6)          # the joint
     rs.stamp_prop(k, bx, by - lift - 3, s, "down" if down else "up", 0.0, 7)
-    kit.ellipse(k, top[0] + 1, top[1] + 3, 5.0, 4.2, ARM, 41, shadow=False, lw=1.6)         # its grip on the knob
+    kit.ellipse(k, top[0] + 3.5, top[1] + 4.5, 3.4, 3.0, ARM, 41, shadow=False, lw=1.5)     # its grip, beside the red knob (the knob stays whole)
     if weight and down:
         rs.impact_lines(c, bx, by, weight, s)
     c.set_line_cap(0); c.set_line_join(0)

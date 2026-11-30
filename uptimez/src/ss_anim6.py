@@ -1,0 +1,167 @@
+"""ANIMATION v6 of "Secret Santa" (30 Nov): a new first second and a new last second. Wraps animation v5 (ss_anim5.py,
+kept and unchanged; it wraps v4, v3, v2).
+
+Why: two cold viewers on v5: the cold open "noise", nobody reads the lipstick, the loop "a mistake?". Tomas: open on
+the payoff with a kiss to the camera; the first joke by 0:01; no glasses on her face; two quick stamps. Four boards and
+their cold tests: uptimez/src/ss6_board.py (v4 read 2/2 without captions; the back of the tag read as "another card"
+2/2, so here it is never turned).
+
+  0.00  the signed tag to us in her hand (TO: DON (heart) / FROM: PAM), her lips ready
+  0.10  she lifts it to her lips; it covers her mouth
+  0.25  the kiss to the camera (the camera is the tag)
+  0.42  the tag comes down with her print on it; she is pleased
+  0.70  THUNK: the robot's arm bars DON (heart), in her hand
+  0.90  THUNK: and the kiss
+  1.05  she looks at what is left; 1.30: the film as v5 ("Sofia... do you think I could pull off nude?")
+  the last second: a new signed tag comes up into her hand; the last frame is frame 0
+
+Out: Sofia soft in the background, the small head from the side, the lipstick tube as the first thing to recognise.
+Sound: ss_sound_v6.py. Module protocol for engine_v / engine_hd: PANELS, DURATION, RAW_T, shake.
+"""
+import math
+
+import kit
+import pam_ss as ps
+import ss_anim5 as M5
+import ss_sb as sb
+import ss6_props as p6
+from kit import W, H
+
+DURATION = M5.DURATION
+RAW_T = 0.0
+OPEN = 1.30                                   # v5 from here on (its pull-out from Pam with the lipstick)
+T_LIFT, T_KISS, T_DOWN, T_SHOW = 0.10, 0.25, 0.42, 0.50
+T_HIT1, T_HIT2, T_LOOK = 0.70, 0.90, 1.05
+CAM_S, CAM_FEET = 1.18, 55
+HELD = (50, 149, 1.22, 0.03)
+PINK = (1.0, 0.94, 0.95)
+SHOULDER, ELBOW = (99, 70), (97, 118)         # the robot's arm: one place, down the frame's right edge, under her face
+U = sb.U
+
+
+def ease(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def _face(k, s, feet, face, look, kiss=None):
+    out = ps.pam(k, 49, feet - ps.HY * s, s, "stand", face, look=look, glasses="chain")
+    if kiss is not None:
+        c = k.c
+        hx, hy = out["head"]
+        mx, my = hx, hy + 28.5 * s
+        c.set_source_rgb(*ps.SKIN); c.rectangle(mx - 15 * s, my - 8 * s, 30 * s, 21 * s); c.fill()
+        p6.lips6(c, mx, my, s, press=kiss)
+    return out
+
+
+def _held(k, state, bars=(), dy=0.0, grow=1.0):
+    """The tag in her hand: her fist behind its near corner, her thumb over its edge."""
+    x, y, sc, rot = HELD
+    y += dy
+    sc *= grow
+    c = k.c
+    fx, fy = x - 33 * sc, y + 17 * sc
+    kit.ellipse(k, fx, fy + 4, 9.5, 9.0, ps.SKIN, 73, shadow=False, lw=2)               # the fist, behind the tag
+    p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
+    for col, lw in ((kit.INK, 10.5), (ps.SKIN, 7.6)):                                    # the thumb, on its face
+        c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(1)
+        c.new_path(); c.move_to(fx - 1, fy + 3); c.line_to(fx + 8, fy - 9); c.stroke()
+    c.set_line_cap(0)
+
+
+def _hit(k, key, lift, weight, slide=0.0):
+    """slide: the stamp still to the right of its bar (it comes in from the side, low: never across her eyes)."""
+    x, y, sc, rot = HELD
+    bx, by = p6.bar_point(x, y, sc, key, rot)
+    p6.robot_edge(k, (120, 62))
+    p6.stamp_arm(k, bx + slide, by, lift, 0.50, shoulder=SHOULDER, weight=weight, elbow=ELBOW)
+
+
+def opening(k, t):
+    """The first OPEN seconds, in 98 x 174 units."""
+    c = k.c
+    c.set_source_rgb(*PINK); c.rectangle(-2, -2, 102, 180); c.fill()
+    if T_KISS <= t < T_DOWN:                                   # the kiss to the lens
+        u = (t - T_KISS) / (T_DOWN - T_KISS)
+        _face(k, 2.3 + 0.25 * math.sin(math.pi * min(1, u * 1.4)), 40, "rest", (0, 0), kiss=1.0)
+        return
+    if t < T_KISS:                                             # the tag to us, then up to her lips
+        u = ease((t - T_LIFT) / (T_KISS - T_LIFT))
+        _face(k, CAM_S, CAM_FEET, "rest" if u < 0.3 else "proud", (0, 0), kiss=0.6 * u)
+        _held(k, "signed", dy=-52 * u, grow=1 + 0.10 * u)
+        return
+    if t < T_SHOW:                                             # down again, her print on it
+        u = ease((t - T_DOWN) / (T_SHOW - T_DOWN))
+        _face(k, CAM_S, CAM_FEET, "proud", (0, 0))
+        _held(k, "kissed", dy=-52 * (1 - u), grow=1.10 - 0.10 * u)
+        return
+    bars = (("to",) if t >= T_HIT1 else ()) + (("kiss",) if t >= T_HIT2 else ())
+    for th, amp in ((T_HIT1, 1.6), (T_HIT2, 2.2)):             # each THUNK jolts the frame
+        if th <= t < th + 0.12:
+            c.translate(0, amp * (1 - (t - th) / 0.12))
+    face = "proud" if t < T_HIT1 else ("hurt" if t < T_LOOK else "incredulous")
+    _face(k, CAM_S, CAM_FEET, face, (0, 0) if t < T_HIT1 else (0.1, 1.0))
+    _held(k, "kissed", bars)
+    if T_SHOW + 0.06 <= t < T_HIT2 + 0.22:                     # the arm: in, THUNK, across, THUNK, out
+        if t < T_HIT1:
+            u = ease((t - T_SHOW - 0.06) / (T_HIT1 - T_SHOW - 0.06))
+            _hit(k, "to", 9 * (1 - u) + 5 * math.sin(math.pi * u), 0, slide=46 * (1 - u))
+        elif t < T_HIT1 + 0.08:
+            _hit(k, "to", 0, 2)
+        elif t < T_HIT2:
+            u = (t - T_HIT1 - 0.08) / (T_HIT2 - T_HIT1 - 0.08)
+            _hit(k, "kiss" if u > 0.5 else "to", 9 * math.sin(math.pi * u) + 3, 0)
+        elif t < T_HIT2 + 0.10:
+            _hit(k, "kiss", 0, 3)
+        else:
+            _hit(k, "kiss", 6, 0, slide=60 * ease((t - T_HIT2 - 0.10) / 0.12))
+
+
+def ending(k, tl):
+    """The last second: a new signed tag comes up into the frame; from 0.5 s the drawing is frame 0."""
+    c = k.c
+    c.set_source_rgb(*PINK); c.rectangle(-2, -2, 102, 180); c.fill()
+    u = ease(tl / 0.45)
+    if u < 1:
+        _face(k, CAM_S, CAM_FEET, "decide", (0.1, 0.6 * (1 - u)))
+        _held(k, "signed", dy=70 * (1 - u))
+    else:
+        opening(kit.Ctx(c, 0), 0.0)                 # frame 0's own drawing (its boil too): the loop joins on one picture
+
+
+def _screen(k, tl, dur, draw):
+    """Screen space: the engine's 3 % push taken out, so the last frame can be frame 0 to the pixel."""
+    c = k.c
+    push = 1 + 0.03 * (tl / dur)
+    c.save(); c.translate(W / 2, H / 2); c.scale(1 / push, 1 / push); c.translate(-W / 2, -H / 2)
+    c.scale(U, U)
+    try:
+        draw()
+    finally:
+        c.restore()
+
+
+def _first(a0, a1, old):
+    def g(k, t, tl):
+        if t < OPEN:
+            return _screen(k, tl, a1 - a0, lambda: opening(k, t))
+        return old(k, t, tl)
+    g.__name__ = old.__name__
+    return g
+
+
+def _last(a0, a1, old):
+    def g(k, t, tl):
+        return _screen(k, tl, a1 - a0, lambda: ending(k, tl))
+    g.__name__ = old.__name__
+    return g
+
+
+PANELS = list(M5.PANELS)
+PANELS[0] = (PANELS[0][0], PANELS[0][1], _first(*PANELS[0]))
+PANELS[-1] = (PANELS[-1][0], PANELS[-1][1], _last(*PANELS[-1]))
+
+
+def shake(t):
+    return 0 if t < OPEN else M5.shake(t)
