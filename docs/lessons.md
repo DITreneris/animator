@@ -1153,7 +1153,47 @@ The drawing was wrong and every check that was asked said it was fine. Three dif
 
 The page's section 0 already said a check that measures its own boxes does not count. The audit skill's limb row was still "more than two arms", so an agent following the skill could mark the hand ok. The skill, the command, and this lesson now say the same thing.
 
-## 250. A green walk passed the wrong still (29 Nov)
+## 250. *Approved.* hands: the gate counted names, not functions (28 Nov)
+
+The audit took the episode's hand gate from 178 faults to 0, and a cold review and an outside review still found the held hands "pasted", "a sticker", "no fingers round it". The cause was not the drawing. It was which code drew it.
+
+- **A canon row is a function, not a job name.** The table says `clutch` → `of_cast.clutch`, `board_two` → `hands_v4.board_two`, and `point`/`grab`/`pinch`/`palm`/`quiet` → `hands_ps`. The episode drew its held hands with episode 15's `hand_lib_v4`, and `da_hand_gate` logs a library pose under its job's name. The gate said 0 while 13 shots used another hand. `rv_hands` now has rule FUNC: a library hand fails unless its job is a pending row. It was planted first (`python3 rv_hands.py`). The first run found 14 more: Pam's resting hands, which `rig_hands` draws with the library's RELAXED.
+- **A test run with the wrong hand is void.** The "corner grip" passed a silhouette test 2/2, but that test drew the library hand. So did the sleeve stub drawn over the sheet. Both were patches on a hand that was not the canon's, and both were removed.
+- **A sheet hanging below one hand's top-edge clutch reads as glued in this style.** That came up in four rounds, with the library hand and with `of_cast.clutch` alike. The same hand on a chair's top bar, with its forearm visible from above, read 2/2, and so did a pinched tag corner. What the viewer needs is the forearm going into the hand. When the forearm is behind the sheet and no wrist shows, the hand reads as a stamp. `board_two` with a wide report hid both forearms: "stickers, no wrists" 2/2. This is rule 7: change the gesture, not the grip.
+- **The camera search knows signs, not props.** It kept a plaque whole and cut the held card and report in half. A shot about a held prop is framed by hand (`search=False`) with the prop listed.
+- **What I should have done at the first "pasted":** checked which function drew the hand before moving it. Instead it took two rounds of elbows, corners and sleeves (G6, rule 7).
+
+## 251. *Approved.* props: the previous episode as built, not as imported (28 Nov)
+
+Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems dalykams?" The $49,999 tag in every frame was episode 14's white arrow card. The night office had been built on episode 14's set (`ps_set.room`), and that set draws its own tag. Episode 15 ends on `dh_props`' swing ticket v2, and on 28 Nov it changed its REVIEW card to the same kind of ticket. Episode 16 had both old drawings.
+
+- **The step existed and stayed open.** The plan's 0.4, "read episode 15 as built (its latest frames, not its script): the throne, the REVIEW card, the tape…", was still "To do" after seven acts of layouts. A module you import is not the episode's look. The look is in its latest stills (S8 v13, S8r, the rough cut).
+- **The worktree was 15 commits behind** the episode it reuses (rough cut v1–v4). Fetch the branch, not only main, before an audit. The rebuild was md5-identical, so nothing shared had changed, but that had to be checked.
+- **A chosen position failed on the floor plan.** The ticket under the armrest (style B) kept the crown free for the REVIEW card, but Don's mark and the robot stood in front of it in 9 shots. G3 only knew the frame's edge. Rule COVER now fails a sign a person covers: the sign is drawn alone under its own matrix, then the finished frame is checked at its red letters. A planted 60 % cover must fail. On the crown (style A, as episode 15) the 270 px read names the price in 6 of 8 stills, and it is "large and clear" in 5.9.
+- **The canon had no props page.** It does now (CANON.md "Props"): each recurring prop, its function and flags, its latest frames, and what is retired. A gate (PROP) fails a retired function.
+
+## 252. *Every Night at Midnight*: a loop from generated frames (28–29 Nov)
+
+A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 AI-generated frames (`every-night-at-midnight/`). About a hundred frames were generated during the work; several rounds were spent on fixes that undid the point of the film.
+
+- **Know what the film is before fixing it.** The essence was "she spins in a spiral and the devil swallows her mid-spin". The v04 fix for a size drift replaced the return 0035–0051 with a new set that ended in profile, and the spin through the front was gone. Three versions later Tomas: "I had better three hours ago." Before replacing a stretch, list what it does for the story, not only what is wrong with it.
+- **Whole-frame difference hides what the eye follows.** A seam of 3.7 passed while the dancer grew and shrank. Measure the subject (height, tutu width, toe point) and look at her at the seam, as Tomas asked from the start.
+- **Normalise a drawn figure by two measures.** Height to the hands alone left the return frames bigger, because they are drawn with a wider tutu. The geometric mean of the height and tutu-width ratios, smoothed over neighbours and anchored at the pointe, held her size through the turn.
+- **Ramps hide a scale change, jumps show it.** The devil's cloak shrinks to the dancer's size over six frames, and the spin grows 11 % over 1.2 s to meet the swallow frames. Changed at a cut, the same amounts read as "she jumps".
+- **A hold is a pause.** Eight copies of the grin read as a freeze at 0:03. Hold with frames that move (the devil in-betweens shown slower), or don't hold.
+- **In-betweens between two identical poses add standing, not motion.** The 17 smoke in-betweens all had the same profile pose. Used as frames they stretched a 0.5 s stand to 2 s; used as a smoke layer behind a turning dancer they became the spiral.
+- **A full turn can be made from half of one.** Back → profile → front, mirrored and reversed, gives front → other profile → back in the same direction.
+- **Generate on the frame you want to match.** Asked to "match 0001", the generator redrew the stage and kept its own style when it started from its own frame. Edits on 0001 itself (inpaint, mask on one part) came back in our style. Say which image is the base, not only which is the reference.
+- **Optical-flow morphs work for the same pose, not for a move.** A morph between two drawings of the same pose in two styles was clean; across a leg move or a cloak drop it doubled the limbs. Reject a morph that shows two of anything.
+- **Check repo history before asking for frames.** The return already was a pirouette; a new one was generated before that was noticed.
+- **A loop's sound must loop too.** Render the music over three cycles and keep the middle one, so reverb tails cross the seam. Put the accents on the bars and move the picture to them.
+- **New frames need new time.** v21 added five frames to the devil forming without lengthening it; each was on screen for 0.07 s and Tomas saw "everything gets eaten". v22 gave that stretch 2.5 s by making the loop five bars.
+- **Inpaint on the frame you are filling, not the one you match.** A, the devil forming, failed twice as a fresh generation (thin brown wisps, steps of 16–20). Asked for "the same solid dark red mass, a dome, no mouth yet" with a mask on 0004, it came back in our style on the first try.
+- **One layer, one look.** Two kinds of smoke (patchy, then solid) read as a jump even when the dancer didn't move. Cutting the dome out once and growing it behind every spin frame made one shape that darkens.
+- **Accents in light, not only in sound.** A swell on each downbeat and a 0.2 s red flash at the bite tie the picture to the bell and boom; build them on the frame clock (`c % 45`) so they loop with the picture.
+- **Audit the file, not only the picture.** v24 was 86 MB for 7.5 s (91 Mbit/s: heavy temporal noise at CRF 15), had no colour tags and an RGB→YUV conversion left at the BT.601 default, and peaked at −0.9 dBFS. None of it showed in a frame check. Run ffprobe and a loudness pass before calling a render final.
+
+## 253. A green walk passed the wrong still (29 Nov)
 
 `bp_picture.py walk` drew the lifted sole and measured that surface. `_keep_png` then left `rough_work/pic_v6/bp_walk_back_mid.png` on disk. That file is the v6 fail, md5 `4f4dca3a`: both boots on the beige, detector gap 19. The surface and `bp_walk_back_pass.png` are gap 47. A green walk was the file nobody had opened.
 

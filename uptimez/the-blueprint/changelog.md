@@ -26,7 +26,7 @@ The picture is locked. The film is not. The set source of truth is [`set-16x9.md
 
 ### 2026-11-29 — walk names the pass still
 
-`python bp_picture.py walk` reads the step-back lift from `bp_walk_back_pass.png`. The surface gap is 47 and the file gap is 47. `bp_walk_back_mid.png` stays the old fail, md5 `4f4dca3a`, gap 19. `walk --plant` exits 1 because 19 and 47 disagree. A bare `walk` exits 0. No picture. `bp_sound_v5` is not mixed on. Version 8 is refused. Lesson 250. The skill, the command, `CLAUDE.md` and the production process say the same thing.
+`python bp_picture.py walk` reads the step-back lift from `bp_walk_back_pass.png`. The surface gap is 47 and the file gap is 47. `bp_walk_back_mid.png` stays the old fail, md5 `4f4dca3a`, gap 19. `walk --plant` exits 1 because 19 and 47 disagree. A bare `walk` exits 0. No picture. `bp_sound_v5` is not mixed on. Version 8 is refused. Lesson 253. The skill, the command, `CLAUDE.md` and the production process say the same thing.
 
 ### 2026-11-29 — picture v7 watched, pass
 

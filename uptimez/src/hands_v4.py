@@ -227,10 +227,74 @@ PHONE_V4B = [False]          # Tomas 26 Nov: films keep the old phone grip (v3).
                              # edge words (One Star v27, 1:04: "1/5" and "Pam"); the rule is "the thumb off the words"
 
 
-def enable(phone=None):
+# ---- handle_grip v5b (canon, DITreneris/uptimez, accepted 29 Nov; copied from src/bp_hand_sheet_v4.py) -----------------
+def handle_grip_v5b(c, x, y, w, ang, skin, arm=1, handle=None, part="all", ink=None):
+    """v5b (29 Nov, the last attempt; after the review of v5a, 8/10 "prototype"): (x, y) is the GRIP ANCHOR (the handle's
+    centre inside the fist), ang the handle's axis. The WRIST ANCHOR is 0.62 w out along the forearm's line, across the
+    handle, on the hand's own side: wrist_anchor_v5b() returns it, so a rig's arm runs into it with no seam (the wrist is
+    left open, like the series' hand). part: "back" (the wrist and the back of the hand, drawn BEFORE the handle), "front"
+    (the fingers and the thumb, drawn AFTER it), "all". Compared with v5a: no joint lines; the fingers step down in length
+    AND thickness; their tips curl round the handle's far edge and tuck under the next finger; the palm 10 % smaller."""
+    INK_ = ink or kit.INK
+    sx = -1 if arm >= 0 else 1
+    def frame():
+        c.translate(x, y); c.rotate(ang + math.pi / 2); c.scale(sx, 1)
+    if part in ("all", "back"):
+        c.save(); frame()
+        c.new_path()                                                      # the wrist, open toward the forearm (no round end)
+        c.move_to(-0.98 * w, -0.20 * w); c.line_to(-0.40 * w, -0.24 * w); c.line_to(-0.40 * w, 0.26 * w); c.line_to(-0.98 * w, 0.22 * w)
+        c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*INK_); c.set_line_width(2.0); c.stroke()
+        c.new_path(); c.save(); c.translate(-0.40 * w, 0.0); c.scale(0.27 * w, 0.42 * w); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*INK_); c.set_line_width(2.0); c.stroke()
+        c.set_source_rgb(*skin); c.rectangle(-0.80 * w, -0.18 * w, 0.32 * w, 0.38 * w); c.fill()     # wrist and hand: one shape
+        c.restore()
+    if part == "back":
+        return
+    if handle and part == "all":
+        handle(c)
+    c.save(); frame()
+    fingers = [(-0.27, 0.205, 1.00), (-0.075, 0.200, 0.98), (0.12, 0.180, 0.88), (0.29, 0.150, 0.72)]   # index .. little
+    for i, (fy, t, ln) in enumerate(fingers[::-1]):
+        r = t * w / 2
+        x0, x1 = -0.44 * w, (0.06 + 0.20 * ln) * w                        # knuckle .. where it turns round the handle
+        yy = fy * w
+        c.new_path()
+        c.move_to(x0, yy - r); c.line_to(x1, yy - r)
+        c.curve_to(x1 + r * 1.1, yy - r * 0.9, x1 + r * 1.1, yy + r * 0.5, x1 + r * 0.2, yy + r * 0.9)   # the tip turns down,
+        c.line_to(x1 - r * 0.6, yy + r * 1.15)                                                             # tucking under the next
+        c.line_to(x0, yy + r)
+        c.curve_to(x0 - r * 0.9, yy + r, x0 - r * 0.9, yy - r, x0, yy - r); c.close_path()
+        c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*INK_); c.set_line_width(2.0); c.stroke()
+    c.new_path()                                                          # the thumb: over the top from the back onto the index
+    c.move_to(-0.48 * w, -0.28 * w); c.curve_to(-0.38 * w, -0.50 * w, 0.04 * w, -0.48 * w, 0.13 * w, -0.35 * w)
+    c.curve_to(0.18 * w, -0.27 * w, 0.11 * w, -0.19 * w, 0.03 * w, -0.22 * w)
+    c.curve_to(-0.10 * w, -0.29 * w, -0.28 * w, -0.23 * w, -0.42 * w, -0.15 * w); c.close_path()
+    c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*INK_); c.set_line_width(2.0); c.stroke()
+    c.restore()
+
+
+def wrist_anchor_v5b(x, y, w, ang, arm=1):
+    """Where the forearm meets the hand (user space), for a rig's arm to run into."""
+    sx = -1 if arm >= 0 else 1
+    a = ang + math.pi / 2
+    lx, ly = -0.98 * w * sx, 0.0
+    return x + lx * math.cos(a) - ly * math.sin(a), y + lx * math.sin(a) + ly * math.cos(a)
+
+
+
+def _handle_grip_v5b_canon(k, x, y, w, ang, skin=oc.SKIN_LIGHT):
+    """of_cast.handle_grip's signature, drawn by v5b in one go (the back of the hand may cross the handle's near edge).
+    Where the object is drawn by the caller, prefer handle_grip_v5b(..., part="back") before it and part="front" after."""
+    handle_grip_v5b(k.c, x, y, w, ang, skin)
+
+
+def enable(phone=None, handle=None):
+    """handle="v5b": of_cast.handle_grip draws the canon's v5b (29 Nov). Default: as before."""
     if _ORIG:
         return
-    _ORIG["draw"], _ORIG["phone_grip"] = hp.draw, oc.phone_grip
+    _ORIG["draw"], _ORIG["phone_grip"], _ORIG["handle_grip"] = hp.draw, oc.phone_grip, oc.handle_grip
+    if handle == "v5b":
+        oc.handle_grip = _handle_grip_v5b_canon
     hp.draw = draw
     if PHONE_V4B[0] if phone is None else bool(phone):
         if isinstance(phone, str):
@@ -242,6 +306,7 @@ def disable():
     if not _ORIG:
         return
     hp.draw, oc.phone_grip = _ORIG.pop("draw"), _ORIG.pop("phone_grip")
+    oc.handle_grip = _ORIG.pop("handle_grip")
 
 
 def sheet(path="/tmp/hands_v4_check.png"):
