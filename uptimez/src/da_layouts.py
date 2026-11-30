@@ -1472,7 +1472,7 @@ def s54(k):
 
 
 # ---- Act III (27 Nov) -------------------------------------------------------------------------------------------------
-# Built after Act II's six cold-test rounds (lessons 254-255): everyone on the floor or behind the counter, props in a hand
+# Built after Act II's six cold-test rounds (lessons 258-259): everyone on the floor or behind the counter, props in a hand
 # or on a surface, no contact a viewer can take for a shove, a prop before a gesture, fewer people where it is hard.
 def _page(k_, P, w, s=0.42, ang=0.0):
     dpr.minutes(k_, P[0], P[1] + 60 * s - 6, s, ang)          # held by its top edge at the hand's tip
@@ -1627,7 +1627,7 @@ def s71(k):
 
 
 def bow(k, x, f, s_, ang, draw, hip=150):
-    """a bow at the waist, not a pitched body (lesson 255: a body pitched at the feet reads as a fall): the legs drawn
+    """a bow at the waist, not a pitched body (lesson 259: a body pitched at the feet reads as a fall): the legs drawn
     upright below the hip line, the rest rotated about the hip above it. Returns (the rig's record, the head as seen)."""
     c = k.c
     hy = f - hip * s_
@@ -1697,7 +1697,7 @@ def s74(k):
     """7.4 S1 M: the tug. The throne rolled toward the gap in his line; Don, on his side, both arms straight out on the
     near armrest, pulls it back: he wants the chair. Past it, the robot (it crosses lines) reaches its pincer down for
     the last clip, dragged along under the caster: it wants the clip. ("NOT THE CHAIR!") Upright bodies, no pitch
-    (lesson 255); through the glass, still: Pam with MY GARAGES, Father."""
+    (lesson 259); through the glass, still: Pam with MY GARAGES, Father."""
     DX = 40
     def cast(k_):
         h = {}
@@ -1810,7 +1810,7 @@ def s32b(k):
 
 def s34b(k):
     """3.4b S7 M: Mom the goalkeeper: Don steps to his left, she steps to her right with him, never looking at him;
-    the two moves drawn as matching arcs (no contact, upright: lesson 255)."""
+    the two moves drawn as matching arcs (no contact, upright: lesson 259)."""
     def cast(k_):
         h = {}
         mx, mf = MARKS["mom_wall"][0] - 26, MARKS["mom_wall"][1]

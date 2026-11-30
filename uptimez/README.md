@@ -347,11 +347,11 @@ Built from `src/` (`dh_scenes.py`, `dh_anim1.py` … `dh_anim8.py`, `dh_say.py`,
 
 ### The Offer — [`the-offer/`](the-offer/)
 
-Episode 13, *Civil War* 1 of 5, **cut v57 (26 Nov), 1080 (not in git); v54 rejected.** Father comes to the Client's garage to make him take down the post. Everything he brings to frighten him, the Client turns into garage work, until Father asks how he would run Don's company. "Without him." The Client's terms are Pam. Back at the office, the robot reads the new meeting out loud: AGENDA: WITHOUT HIM. Father declines Don's call, pockets the phone and slams his palm on the Client's bonnet; the film's first frame, the guard's fist on the same car, is the next blow (the loop is an echo, v55).
+Episode 13, *Civil War* 1 of 5, **cut v58 (26 Nov), 1080 (not in git); v54 rejected.** Father comes to the Client's garage to make him take down the post. Everything he brings to frighten him, the Client turns into garage work, until Father asks how he would run Don's company. "Without him." The Client's terms are Pam. Back at the office, the robot reads the new meeting out loud: AGENDA: WITHOUT HIM. Father declines Don's call, pockets the phone and slams his palm on the Client's bonnet; the film's first frame, the guard's fist on the same car, is the next blow (the loop is an echo, v55).
 
 | File | Notes |
 |---|---|
-| `of_roughcut_v57_540.mp4`, the 1080 file | **v57**: 64.9 s, 15 lines, timing v28, sound v29; G5 and the hand gate pass. Rendered by `of_film.py 1`…`5`, `of_sound.py`, `of_cut.py`; not in git (`of_roughcut_v30_540.mp4` is the last committed cut) |
+| `of_roughcut_v58_540.mp4`, the 1080 file | **v58**: 64.7 s, 15 lines, timing v29, sound v30; G5 and the hand gate pass. Rendered by `of_film.py 1`…`5`, `of_sound.py`, `of_cut.py`; not in git (`of_roughcut_v30_540.mp4` is the last committed cut) |
 | `of_cold_test_v52.md` | Cold test v52 (3 viewers) and the two tests of the new ending (v53, v54) |
 | `of_release.md` | Title, caption, pinned comment, cover |
 | `the-offer-script-v6.md` | **Current script**, generated from `src/of_scenes.py` (do not edit by hand); v1–v5 kept |
@@ -381,6 +381,21 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 | `on4_rough_v1.mp4` | **Rough v1**: the animatic with the four voice takes, 68.9 s |
 | `office-noir-4-script-v16.md` | **Current script**, generated from `src/on4_scenes.py`; board v1–v9 changes listed in it |
 | `office-noir-4-concept-v2.md`, `on4_coldtest_*.md`, `on4_motiontest_v*.md` | The concept and the cold and motion tests of the board |
+
+### The Blueprint — [`the-blueprint/`](the-blueprint/)
+
+16:9 pilot of Act B. The Client loses a garage blueprint. Don promises it can never be lost, then feeds the page into the shredder. The search stays at 0. The woman at the desk finds the card in the Client's pocket, and the robot stamps CUSTOMER SUCCESS. The room is a new drawing, not a crop of the 9:16 set. The picture on disk is `bp_pic_v5` (clutch hands, watched). The mix is sound v4 on that picture.
+
+| File | Notes |
+|---|---|
+| `bp_pic_v5.mp4` | **Current picture**, 400 s, watched 27 Nov 2026. Sheet look plus clutch on shred, card and tape. No-night cut `bp_pic_v5_nonight.mp4` is 360 s. Note `rough/bp_pic_v5_note.md`. Watched v4 stays at tag `uptimez-blueprint-pic-v4` |
+| `bp_sound_v4.mp4` | **Current mix**, 400 s, −15.2 LUFS, on `bp_pic_v5`. No-night cut `bp_sound_v4_nonight.mp4` is 360 s. Local only: the six night lines are Kokoro. Note `rough/bp_sound_v4_note.md` |
+| `bp_pic_v3.mp4` | Picture v3. The portrait falls, the cannon fires, and Pam matches the strips. Cold watch 5 of 5 and 4 of 5. v1 is the attribution picture. v2 is the hands |
+| `bp_sound_v1.mp4`, `bp_rough_v5.mp4` | Sound v1 and the last silent rough, both the v5 picture. v1 of the silent rough is the old room |
+| `set-16x9.md`, `stills/bp_still_s0.png` | Locked room, 25 Nov. Close views `bp_still_shred.png`, `bp_still_counter.png`. Night still approved the same day |
+| `rough/bp_stop4.md`, `changelog.md` | Stop 4, and the progress log |
+
+Built from `src/bp_set.py`, `bp_frame.py`, `bp_scenes.py`, `bp_picture.py`, `bp_sound.py`, `bp_voices.py`. **Still open:** no public master until the Kokoro licence is decided. Picture budget spent; sound budget one left (`bp_sound_v5`).
 
 ### Happy Compliance (Christmas special) — [`happy-compliance/`](happy-compliance/)
 
