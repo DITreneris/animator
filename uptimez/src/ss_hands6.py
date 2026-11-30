@@ -174,6 +174,8 @@ def _shot_hands(name):
 
         def don(k, *a, **kw):
             a = list(a)
+            if len(a) > 3 and (a[3] == "stand" or a[3] == sm) and TWO_HANDS[0]:      # v6.2d: both hands, the rag over the crown
+                return _two_hands(k, orig_don, a, kw)
             if len(a) > 3 and a[3] == "stand" and DOME_CLOTH[0]:     # v6.2: polishing from the shot's first frame
                 ph = 2 * math.pi * rub_phase()  # v6.2b: his whole forearm goes round, the rag
                 cx, cy, rx, ry = RUB_PATH                             # on his hand ("a little cloud spins": the rag
@@ -387,6 +389,55 @@ def _gift_down():
             y = S.FEET - 64
         return o_card(k, x, y, s, lift)
     return [(S, "present", o_present, present), (M4, "card", o_card, card)]
+
+
+TWO_HANDS = [False]          # v6.2d (Tomas 30 Nov, "Darom Don"): he holds the rag by both ends and saws it over his
+#   crown like a shoe-shine (one hand with the rag read "a pole", "an oven mitt", "a little cloud" three times)
+TWO = (60.0, -300.0, 7.0)   # his hands beside the upper head (don_mf units): x either side, y, the saw's travel
+BAND_DY = 4.0               # the band's top over the crown (+ lower): it lies on the dome, not above it
+RAG_W = 15.0                # the rag band's width (don_mf units)
+
+
+DROP = 26.0                 # v6.2d: Don lower in the close-up so his crown and the rag on it are in the frame
+
+
+def _two_hands(k, orig_don, a, kw):
+    import don_mf as dm
+    import don_ss as ds
+    import ss_mid62 as mid
+    import ss6_props as p6
+    tl = sb_raw() - S6B_T0
+    ph = 2 * math.pi * rub_phase()
+    sw = math.sin(ph)                                   # the saw: one hand up as the other goes down
+    hx, hy, tr = TWO
+    a[1] = a[1] + DROP
+    a[3] = dm.ik(-1, -hx, hy + tr * sw) + dm.ik(1, hx, hy - tr * sw)
+    kw["glint"] = mid.FLASH[0] <= tl < mid.FLASH[1]
+    out = orig_don(k, *a, **kw)
+    s = a[2] if len(a) > 2 else 1.0
+    (lx, ly), (rx, ry) = out["hands"]
+    cx, cy = out["head"]
+    c = k.c
+    top = cy + (ds.HY - 48 - ds.HY) * s if False else cy - 50 * s
+    off = 10 * s * sw                                   # the rag slides with the saw
+    def band():
+        c.new_path()
+        c.move_to(lx, ly)
+        c.curve_to(lx + 2 * s, top + 4 * s, cx - 34 * s + off, top + BAND_DY * s, cx + off, top + BAND_DY * s)
+        c.curve_to(cx + 34 * s + off, top + BAND_DY * s, rx - 2 * s, top + 4 * s, rx, ry)
+    c.save()
+    for col, w in ((kit.INK, RAG_W * s + 3.6), (p6.CLOTH, RAG_W * s)):
+        band(); c.set_source_rgb(*col); c.set_line_width(w); c.set_line_cap(0); c.stroke()
+    c.set_source_rgba(*p6.CHECK, 0.85)                  # checks: stripes across the band (dashes) ...
+    band(); c.set_line_width(RAG_W * s); c.set_dash([3.2 * s, 3.8 * s], off); c.stroke()
+    c.set_dash([])
+    for f in (-0.3, 0.3):                               # ... and two along it
+        c.set_source_rgba(*p6.CHECK, 0.55)
+        c.save(); c.translate(0, f * RAG_W * s); band(); c.set_line_width(2.4 * s); c.stroke(); c.restore()
+    c.restore()
+    for (x, y), side in (((lx, ly), -1), ((rx, ry), 1)):   # his fists over the rag's ends
+        regrab(k, x, y, "fist", 40 ** 2)
+    return out
 
 
 def rub_phase():

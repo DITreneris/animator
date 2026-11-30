@@ -84,9 +84,10 @@ def _pencil_hand(k, tl):
     x0 = tx - 16 * sc
     lines = ((0.25, 1.0, ty - 16 * sc, ty - 2 * sc), (1.15, 1.8, ty + 1 * sc, ty + 15 * sc))
     pts = []
-    for t0, t1, y0, y1 in lines:
+    for (t0, t1, y0, y1), line in zip(lines, WRITE):
         u = max(0.0, min(1.0, (tl - t0) / (t1 - t0)))
-        pts.append((t0, t1, x0 + 34 * sc * u, (y0 + y1) / 2))
+        x_, y_, _ = _tip(line, u, sc) if HANDWRITE[0] else (x0 + 34 * sc * u, (y0 + y1) / 2, 0)
+        pts.append((t0, t1, x_, y_))
     if tl < lines[0][1]:
         px, py = pts[0][2], pts[0][3]
     elif tl < lines[1][0]:                                     # across to the FROM line
@@ -109,6 +110,55 @@ def _pencil_hand(k, tl):
         c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(0)
         c.new_path(); c.move_to(sx0, sy0); c.line_to(gx - d[0] * 20, gy - d[1] * 20); c.stroke()
     hp.draw(k, "pinch", gx, gy, 21, ps.SKIN, d, 1)
+
+
+HANDWRITE = [True]      # v6.2d (Tomas 30 Nov, "Darom Pam raidžių rašymą"): the names come out under the pen's tip,
+#   stroke by stroke (v5 wiped them on with a growing rectangle: "typed on a keyboard")
+WRITE = ((0.25, 1.0, -16, -2, 7), (1.15, 1.8, 1, 15, 7))   # s8b's clock: t0, t1, the line's top and bottom (tag units),
+#   the tip's up-and-down strokes over the line
+
+
+def _tip(line, u, sc, tx=49, ty=90):
+    t0, t1, a, b, n = line
+    y0, y1 = ty + a * sc, ty + b * sc
+    x = tx - 16 * sc + 34 * sc * u
+    y = (y0 + y1) / 2 + 0.34 * (y1 - y0) * math.sin(2 * math.pi * n * u)
+    return x, y, (y1 - y0)
+
+
+def _s8_written(k, tl):
+    import ss_set as S
+    import ss_sb as sb
+    c = k.c
+    sc, tx, ty = 1.22, 49, 90
+    c.set_source_rgb(0.97, 0.97, 0.95); c.rectangle(0, 0, 98, 174); c.fill()
+    c.set_source_rgb(*S.RED); c.rectangle(-10, 118, 120, 70); c.fill()
+    c.set_source_rgb(*S.GOLD); c.rectangle(40, 118, 14, 70); c.fill()
+    _tag2(k, tx, ty, sc, blank=True)
+    for line in WRITE:
+        u = max(0.0, min(1.0, (tl - line[0]) / (line[1] - line[0])))
+        if u <= 0:
+            continue
+        c.save()
+        x0, y0 = tx - 16 * sc, ty + line[2] * sc
+        c.rectangle(x0 - 2, y0, 40 * sc, (line[3] - line[2]) * sc); c.clip()   # this line only
+        c.new_path()
+        n = max(2, int(u * 160))
+        for i in range(n + 1):                                  # every place the tip has been, a little round brush
+            x, y, h = _tip(line, u * i / n, sc)
+            c.new_sub_path(); c.arc(x, y, 0.36 * h, 0, 2 * math.pi)
+        if u >= 1:
+            c.rectangle(x0 - 2, y0, 40 * sc, (line[3] - line[2]) * sc)
+        c.clip()
+        _tag2(k, tx, ty, sc, kiss=False)
+        c.restore()
+    if tl > 1.95:                                               # the kiss, pressed on: its own beat
+        import ss6_props as p6
+        a = min(1.0, (tl - 1.95) / 0.15)
+        c.save(); c.translate(tx + p6.KISS_AT[0] * sc, ty + p6.KISS_AT[1] * sc); c.scale(0.7 + 0.3 * a, 0.7 + 0.3 * a)
+        p6.print6(c, 0, 0, p6.KISS_K * sc, ang=-0.16)
+        c.restore()
+    _pencil_hand(k, tl)
 
 
 @contextlib.contextmanager
@@ -135,9 +185,7 @@ def frame(name):
         def screen8(k, tl, nm, draw):
             def d():
                 _M98[0] = k.c.get_matrix()
-                out = draw()
-                _pencil_hand(k, tl)
-                return out
+                return _s8_written(k, tl) if HANDWRITE[0] else (draw(), _pencil_hand(k, tl))[0]
             return o_screen(k, tl, nm, d)
         sb.screen = screen8
     if name in ARM_SHOTS:
