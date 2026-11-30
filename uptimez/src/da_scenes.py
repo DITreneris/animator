@@ -10,7 +10,7 @@ and its timing (da_timing_v3.json, from the recorded takes). Generated from it:
 
 The checks (data, before any layout is drawn):
   two_spaces   every floor <-> office cut has the other space on one side of it, as a still state or by sound
-               (lessons 253-257; script v4 "The two spaces at every cut"); a background is a state, not an action (22)
+               (lessons 255-259; script v4 "The two spaces at every cut"); a background is a state, not an action (22)
   lines        no two lines overlap; a run-on line fits its next shot (42); every line's speaker is named (169)
   robot        its pile never grows after 1.4; it is frozen on every line shot and every named peak it is in
   pairs        every inside line has a partner outside (253)
@@ -525,7 +525,7 @@ def check_pairs():
             bad.append("pair %s / %s: a side has no line" % (o, i))
     inside = [i for i in ORDER if STAGE[i]["space"] in ("office", "move") and TEXT[i]["line"] not in ("—", "")]
     paired = {b for _, b in PAIRS} | {a for a, _ in PAIRS}
-    bad += ["%s: an inside line with no partner outside (lesson 257)" % i for i in inside if i not in paired]
+    bad += ["%s: an inside line with no partner outside (lesson 259)" % i for i in inside if i not in paired]
     return bad
 
 

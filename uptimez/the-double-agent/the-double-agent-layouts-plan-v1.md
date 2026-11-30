@@ -31,7 +31,7 @@ UptimeZ Inc. · episode 15 · 27 Nov. Done before this plan: 4.1 the lessons (`t
 | Insert | 6.3 | `da_props.minutes` | frame units |
 | Moves | 8.1 pull, 9.1 push | `da_push91.py` | key frames at start, the glass passing, the end (lesson 217) |
 
-- **The other space in the glass, per shot (the two spaces, lessons 253–257):** `da_set.office_inside` gets an opt-in `STATE` (default = establish v3, md5 unchanged): who is in the office and where, the mug on the table or not, the blueprint rolled / handed / held, Pam inside or not. Each floor shot that shows the glass sets it from `STAGE[...]["other"]`. All are still states.
+- **The other space in the glass, per shot (the two spaces, lessons 255–259):** `da_set.office_inside` gets an opt-in `STATE` (default = establish v3, md5 unchanged): who is in the office and where, the mug on the table or not, the blueprint rolled / handed / held, Pam inside or not. Each floor shot that shows the glass sets it from `STAGE[...]["other"]`. All are still states.
 - **The robot's pile** drawn from `STAGE[...]["robot"]` (count, working/frozen): the box, the clips on the floor (`sofia_da.paperclip`, CLIPS_V2), the pincer up when frozen.
 - **Hands:** `hands_lr.setup()` and `hands_v4` for every floor and office frame; the library v4 poses for the new jobs (the cup and saucer, the minutes, the blueprint in two hands, the mic, the strip); `da_hand_gate` on every frame. Key poses only: motion is stage 6.
 

@@ -24,8 +24,8 @@ Prequel shorts (*Prompt Telephone*, *Saved to Cloud*, *Downloads Expedition*) us
 
 ## Working with Tomas
 
-- **"/grill-me"** means ask the decisions as multiple choice before building (AskUserQuestion, recommended option first), then build exactly what was picked. **An unanswered question is not a licence:** ask again, or stop at a draft page; never write, record and cut wording he hasn't picked (lesson 263).
-- **Lines go where both speakers are in the frame** (lesson 264): map who is on screen before placing a line.
+- **"/grill-me"** means ask the decisions as multiple choice before building (AskUserQuestion, recommended option first), then build exactly what was picked. **An unanswered question is not a licence:** ask again, or stop at a draft page; never write, record and cut wording he hasn't picked (lesson 265).
+- **Lines go where both speakers are in the frame** (lesson 266): map who is on screen before placing a line.
 - **An outside review** (pasted text or an attachment) gets an OK / partial / fail / disagree table with evidence from frames, levels or files, then "what correlates": the two or three causes behind several points. Say which points undo a choice Tomas made. Build only after "improve" or "proceed".
 - **Reply in Lithuanian when he writes Lithuanian**, otherwise English.
 - **Commit and push only when asked**, on a branch, never straight to `main`.
