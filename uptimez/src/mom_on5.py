@@ -43,7 +43,13 @@ ARM_RIM = (0.46, 0.46, 0.50)
 GOLD = (0.88, 0.68, 0.22)                                  # the second accent (Tomas, 29 Nov): Sofia's hoops, Father's keys, the trumpet
 GOLD_DARK = (0.60, 0.44, 0.12)
 GOLD_HI = (1.0, 0.90, 0.58)
-ACCENTS = [(RED, 1.0), (RED_DARK, 1.0), (GOLD, 1.0), (GOLD_DARK, 1.0), (GOLD_HI, 1.0)]   # engine_on.accent_pass: the yarn's red, the gold
+ACCENTS = [(RED, 1.0), (RED_DARK, 1.0), (GOLD, 1.0), (GOLD_DARK, 1.0), (GOLD_HI, 1.0)]
+GOLD5 = (0.71, 0.58, 0.27)                                 # Tomas 29 Nov: the gold darkened to antique gold (#B59446)
+GOLD5_DARK = (0.50, 0.39, 0.14)
+GOLD5_HI = (0.88, 0.78, 0.52)
+GOLD_NOW = [(GOLD, GOLD_DARK, GOLD_HI)]                   # what the gold props draw with; old sheets keep the first gold
+ACCENTS5 = [(RED, 1.0), (RED_DARK, 1.0), (GOLD5, 1.0), (GOLD5_DARK, 1.0), (GOLD5_HI, 1.0)]   # the keys with the antique gold
+ACCENTS_NOW = [ACCENTS]                                   # on5_board.grey_layer's keys; ACCENTS itself never changes (old renders)   # engine_on.accent_pass: the yarn's red, the gold
 YARN_END = (-30, HY - 70)                                  # the hat's loose end, in her units
 
 
