@@ -27,8 +27,8 @@ from kit import Ctx, INK
 
 NAVY = (0.20, 0.20, 0.45)
 ARM = (0.60, 0.62, 0.66)
-KISS_AT, KISS_K = (25.5, 10.0), 0.58                     # the print: centre on the tag, scale of props.kiss
-BARS = {"to": (-15, -15, 33, 12), "from": (-13, 2.5, 27, 12), "kiss": (17.5, 3.0, 17.5, 15.5)}
+KISS_AT, KISS_K = (26.5, 10.5), 0.56                     # the print: centre on the tag, scale of props.kiss
+BARS = {"to": (-15, -15, 33, 12), "from": (-13, 2.5, 27, 12), "kiss": (18.5, 3.0, 16.0, 15.0)}
 BAR_C = {k: (r[0] + r[2] / 2, r[1] + r[3] / 2) for k, r in BARS.items()}
 
 
@@ -53,13 +53,26 @@ def tag6(k, x, y, s, rot=-0.04, bars=(), state="signed", back=False):
         pss.heart(c, 13, -9.5, 4.0, pss.RED)
         corp(c, "PAM", -12, 12, 10.5, col=NAVY, bold=True)
     if state == "kissed" and "kiss" not in bars:
-        props.kiss(k, KISS_AT[0], KISS_AT[1], KISS_K, ang=-0.16)
+        print6(c, KISS_AT[0], KISS_AT[1], KISS_K, ang=-0.16)
     c.save(); _outline(c); c.clip()                        # a bar never leaves the tag
     for key in ("to", "from", "kiss"):
         if key in bars:
             c.rectangle(*BARS[key]); c.set_source_rgb(0.08, 0.08, 0.10); c.fill_preserve()
             c.set_source_rgb(*pss.CREAM); c.set_line_width(1.4); c.stroke()
     c.restore()
+    c.restore()
+
+
+def print6(c, x, y, s, ang=-0.12):
+    """The print of her kiss: props_ss.kiss without its crease ticks (at feed size they read as "lashes, a comb, a
+    moustache" 2 of 2), the parting line kept."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    c.new_path(); c.move_to(-16, 0); c.curve_to(-12, -9, -5, -9, 0, -3); c.curve_to(5, -9, 12, -9, 16, 0)
+    c.curve_to(10, 11, -10, 11, -16, 0); c.close_path()
+    c.set_source_rgba(*props.DUSTY_ROSE, 0.95); c.fill()
+    c.set_source_rgba(*props.DUSTY_ROSE_DARK, 0.9); c.set_line_width(1.3); c.set_line_cap(1)
+    c.move_to(-13, 0.5); c.curve_to(-6, 2.2, 6, 2.2, 13, 0.5); c.stroke()
+    c.set_line_cap(0)
     c.restore()
 
 
@@ -79,6 +92,12 @@ def lips6(c, x, y, s, press=0.0):
     c.set_source_rgb(*ps.ROSE_LINE); c.set_line_width(1.4 * s); c.set_line_cap(1)
     c.move_to(x - 4.4 * s, y + 0.5 * s); c.line_to(x + 4.4 * s, y + 0.5 * s); c.stroke()
     c.set_line_cap(0)
+
+
+def robot_edge(k, at=(-4, 14)):
+    """The robot's body at the frame's corner (the film's shot 13 foreground), so the arm has an owner."""
+    import waiter_kit as w
+    kit.ellipse(k, at[0], at[1], 40, 36, w.BODY, 3, shadow=False, lw=2.4)
 
 
 def stamp_arm(k, bx, by, lift, s=0.7, shoulder=(104, 30), weight=0):
@@ -136,7 +155,7 @@ def sheet(out):
     cell(30, y2, 408, 300, "her lips (kiss variant 3)  ·  pressed  ·  the print", "the match cut: lips at the lens, then the print in the same place")
     lips6(c, 110, y2 + 150, 5.2)
     lips6(c, 238, y2 + 150, 5.2, press=1.0)
-    props.kiss(k, 366, y2 + 150, 2.6, ang=-0.16)
+    print6(c, 366, y2 + 150, 2.6, ang=-0.16)
     corp(c, "THE STAMP: one bar a hit, on the robot's arm", 462, y2 - 10, 13, bold=True)
     cell(462, y2, 560, 300, "up  ·  down, THUNK  ·  lifted off a finished bar", "the rubber face is one bar wide; the black appears only after contact")
     for i, (lift, bars, wt) in enumerate(((30, (), 0), (0, ("to",), 2), (22, ("to",), 0))):

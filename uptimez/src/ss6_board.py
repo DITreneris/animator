@@ -32,8 +32,8 @@ U = sb.U
 PINK = (1.0, 0.94, 0.95)
 import ss6_props as p6
 
-CAM_S, CAM_FEET = 1.32, 76                    # frames A, F and the last frame: one camera
-LENS = (49, 112)                              # where her lips are at the kiss, and where the print is after the cut
+CAM_S, CAM_FEET = 1.18, 58                    # one camera for the whole first second (but the kiss) and the last frame
+HELD = (50, 146, 1.22, 0.03)                  # the tag in her hand: x, y, scale, rot. It never leaves this place
 
 
 def _face(k, s, feet, face, look, kiss=0.0):
@@ -48,73 +48,77 @@ def _face(k, s, feet, face, look, kiss=0.0):
     return out
 
 
-def _held(k, back, bars=()):
-    """The tag in her hand at the bottom of the frame, her thumb over its edge. back=True: its blank other side."""
-    p6.tag6(k, 54, 158, 1.2, rot=0.03, bars=bars, state="kissed", back=back)
+def _thumb(k, x, y):
     c = k.c
-    for col, lw in ((kit.INK, 11.5), (ps.SKIN, 8.5)):                                   # her thumb over its near edge
+    for col, lw in ((kit.INK, 11.5), (ps.SKIN, 8.5)):
         c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(1)
-        c.new_path(); c.move_to(4, 176); c.line_to(15, 160); c.stroke()
+        c.new_path(); c.move_to(x - 9, y + 20); c.line_to(x, y); c.stroke()
     c.set_line_cap(0)
 
 
-def fa(k):                                             # A: about to kiss the tag she holds (we see its back)
-    c = k.c
+def _held(k, state="signed", bars=(), dy=0.0, back=False):
+    x, y, sc, rot = HELD
+    p6.tag6(k, x, y + dy, sc, rot=rot, bars=bars, state=state, back=back)
+    _thumb(k, x - 36 * sc, y + dy + 10 * sc)
+
+
+def _bg(c):
     c.set_source_rgb(*PINK); c.rectangle(0, 0, 98, 174.3); c.fill()
+
+
+def fa(k):                                             # A: the signed tag to us, her lips ready
+    _bg(k.c)
     _face(k, CAM_S, CAM_FEET, "rest", (0, 0), kiss=0.0)
-    _held(k, True)
+    _held(k, "signed")
 
 
-def fb(k):                                             # B: the kiss to the camera: the camera is the tag
-    c = k.c
-    c.set_source_rgb(*PINK); c.rectangle(0, 0, 98, 174.3); c.fill()
-    s = 2.5
-    _face(k, s, 40, "rest", (0, 0), kiss=1.0)
+def fb1(k):                                            # B1: she turns it to herself and lifts it to her lips
+    _bg(k.c)
+    _face(k, 1.5, 44, "proud", (0, 0), kiss=0.6)                    # a step closer: the move toward the lens begins
+    x, y, sc, rot = HELD
+    p6.tag6(k, x, 128, sc * 1.12, rot=-0.02, back=True)
+    _thumb(k, x - 36 * sc * 1.12, 128 + 10 * sc)
 
 
-def fc1(k):                                            # C1: the match cut: the print where her lips were
-    c = k.c
-    p6.gift(c, 150)
-    sc = 2.5 * 0.42 / p6.KISS_K
-    p6.tag6(k, LENS[0] - p6.KISS_AT[0] * sc, LENS[1] - p6.KISS_AT[1] * sc, sc, rot=0.0, state="kissed")
+def fb2(k):                                            # B2: the kiss to the camera: the camera is the tag
+    _bg(k.c)
+    _face(k, 2.5, 40, "rest", (0, 0), kiss=1.0)
 
 
-TAG = (46, 88, 1.22)
+def fc(k):                                             # C: lowered, turned back to us: her print is on it
+    _bg(k.c)
+    _face(k, CAM_S, CAM_FEET, "proud", (0, 0), kiss=None)
+    _held(k, "kissed")
 
 
-def _tag(k, bars, stamp=None, lift=0, weight=0):
-    c = k.c
-    p6.gift(c)
-    c.set_source_rgba(0, 0, 0, 0.16); c.rectangle(4, 110, 82, 4); c.fill()
-    p6.tag6(k, *TAG, state="kissed", bars=bars)
-    if stamp:
-        bx, by = p6.bar_point(*TAG, stamp)
-        p6.stamp_arm(k, bx, by, lift, 0.66, weight=weight)
-
-
-def fc2(k):
-    _tag(k, (), "to", lift=34)
+def _stamped(k, bars, key, face):
+    _bg(k.c)
+    _face(k, CAM_S, CAM_FEET, face, (0.1, 1.0), kiss=None)
+    _held(k, "kissed", bars)
+    x, y, sc, rot = HELD
+    bx, by = p6.bar_point(x, y, sc, key, rot)
+    p6.robot_edge(k, (126, 132))
+    p6.stamp_arm(k, bx, by, 0, 0.52, shoulder=(92, 122), weight=2 if key == "to" else 3)
 
 
 def fd(k):
-    _tag(k, ("to",), "to", 0, 2)
+    _stamped(k, ("to",), "to", "hurt")
 
 
 def fe(k):
-    _tag(k, ("to", "kiss"), "kiss", 0, 3)
+    _stamped(k, ("to", "kiss"), "kiss", "hurt")
 
 
-def ff(k):                                             # F: her face, the camera of A; the tag turned to us, barred
-    c = k.c
-    c.set_source_rgb(*PINK); c.rectangle(0, 0, 98, 174.3); c.fill()
+def ff(k):                                             # F: the same camera; she looks at what is left
+    _bg(k.c)
     _face(k, CAM_S, CAM_FEET, "incredulous", (0.1, 1.0), kiss=None)
-    _held(k, False, ("to", "kiss"))
+    _held(k, "kissed", ("to", "kiss"))
 
 
-FRAMES = [("0,00 A kortelė rankoje (nugarėlė)", fa), ("0,16 B bučinys į kamerą", fb),
-          ("0,30 C1 atspaudas, kur buvo lūpos", fc1), ("0,44 C2 visa kortelė", fc2),
-          ("0,70 D THUNK ant DON (roboto ranka)", fd), ("0,88 E THUNK ant bučinio", fe),
-          ("1,00 F jos veidas, ta pati kamera", ff), ("pabaiga = A (nauja kortelė)", fa)]
+FRAMES = [("0,00 A pasirašyta kortelė į mus", fa), ("0,12 B1 pasuka į save, kelia prie lūpų", fb1),
+          ("0,22 B2 bučinys į kamerą", fb2), ("0,36 C nuleidžia: atspaudas", fc),
+          ("0,70 D THUNK ant DON", fd), ("0,88 E THUNK ant bučinio", fe),
+          ("1,00 F žiūri, kas liko", ff), ("pabaiga = A (nauja kortelė)", fa)]
 
 
 def still(fn, w=540):
