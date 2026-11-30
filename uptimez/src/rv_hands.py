@@ -109,7 +109,8 @@ def func_faults():
             for h in g.HANDS if h.get("lib") and h["g"] not in g.PENDING]
 
 
-CANON_FUNC = {"clutch": "of_cast.clutch", "board_two": "hands_v4.board_two", "grab": "hands_ps", "pinch": "hands_ps",
+CANON_FUNC = {"clutch": "canon_hands.clutch (of_cast.clutch with a side, 30 Nov)", "wrap_palm": "canon_hands.wrap_palm",
+              "board_two": "hands_v4.board_two", "grab": "hands_ps", "pinch": "hands_ps",
               "palm": "hands_ps", "fist": "hands_ps", "quiet": "hands_ps", "point": "hands_ps"}
 
 

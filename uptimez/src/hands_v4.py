@@ -1,6 +1,7 @@
 """The hand class sheet v4 as an opt-in film module (Tomas 26 Nov, series hands/phones audit v1, /grill-me: "yes, an
 opt-in module"). The canon is DITreneris/uptimez: docs/rules-hands-and-phones.md and the sheet
-the-blueprint/rough_work/pic_hands/bp_hand_classes_v4.png, whose ACCEPTED table says grab v2, pinch v2, phone_grip v4b.
+the-blueprint/rough_work/pic_hands/bp_hand_classes_v4.png, whose ACCEPTED table says grab v2, pinch v2, phone_grip v4c,
+handle_grip v5b (30 Nov: this file is in the canon's src/ as well; new scripts reach it through canon_hands.setup()).
 The drawings below are copied (phone_grip v4b only behind PHONE_V4B, off by default: films keep the old grip) from that repo's src/bp_hand_sheet_v2.py (_grab, _pinch, _fist) and
 src/bp_hand_sheet_v4.py (_phone_b), changed only to sit at a film's hand point and forearm direction.
 
