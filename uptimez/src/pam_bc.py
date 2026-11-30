@@ -50,7 +50,7 @@ def brooch_flower(c, x, y, rr, rot=0.0):
     c.new_path(); c.arc(x, y, rr * 0.38, 0, 2 * math.pi); c.set_source_rgb(*pm.GOLD); c.fill()
 
 
-OWN = ("dip", "probe", "frozen")
+OWN = ("dip", "probe", "frozen", "probe_r")
 
 
 def _eyes(k, x, y, dx, dy, r=12.0, seed=0):
@@ -82,8 +82,8 @@ def _own_faces(real_mf, lips, own_mouth):
                 c.move_to(x - 8, y + 28); c.line_to(x + 4, y + 28); c.line_to(x + 8, y + 30); c.stroke()
                 c.set_source_rgb(*lipc); c.set_line_width(4.0)
                 c.move_to(x - 8, y + 28); c.line_to(x + 4, y + 28); c.line_to(x + 8, y + 30); c.stroke()
-            elif face == "probe":                              # she knows exactly what she is asking
-                _eyes(k, x, y, -6.0, 0.0, 11.5, seed)
+            elif face in ("probe", "probe_r"):                 # she knows exactly what she is asking
+                _eyes(k, x, y, 6.0 if face == "probe_r" else -6.0, 0.0, 11.5, seed)   # (probe_r, ep15 7.3: to screen right)
                 ps._lids(c, x, y, low=-7, brows=False, curve=-1.0)
                 pm._brows(c, x, y, ((-27, -14), (-8, -13)), ((8, -20), (27, -27)), w=4.2)
                 if not mouth:
