@@ -1170,7 +1170,28 @@ Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems
 - **A chosen position failed on the floor plan.** The ticket under the armrest (style B) kept the crown free for the REVIEW card, but Don's mark and the robot stood in front of it in 9 shots. G3 only knew the frame's edge. Rule COVER now fails a sign a person covers: the sign is drawn alone under its own matrix, then the finished frame is checked at its red letters. A planted 60 % cover must fail. On the crown (style A, as episode 15) the 270 px read names the price in 6 of 8 stills, and it is "large and clear" in 5.9.
 - **The canon had no props page.** It does now (CANON.md "Props"): each recurring prop, its function and flags, its latest frames, and what is retired. A gate (PROP) fails a retired function.
 
-## 252. *Approved.* motion: the hand gate never ran, and it never read the gesture (28 Nov)
+## 252. *Every Night at Midnight*: a loop from generated frames (28–29 Nov)
+
+A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 AI-generated frames (`every-night-at-midnight/`). About a hundred frames were generated during the work; several rounds were spent on fixes that undid the point of the film.
+
+- **Know what the film is before fixing it.** The essence was "she spins in a spiral and the devil swallows her mid-spin". The v04 fix for a size drift replaced the return 0035–0051 with a new set that ended in profile, and the spin through the front was gone. Three versions later Tomas: "I had better three hours ago." Before replacing a stretch, list what it does for the story, not only what is wrong with it.
+- **Whole-frame difference hides what the eye follows.** A seam of 3.7 passed while the dancer grew and shrank. Measure the subject (height, tutu width, toe point) and look at her at the seam, as Tomas asked from the start.
+- **Normalise a drawn figure by two measures.** Height to the hands alone left the return frames bigger, because they are drawn with a wider tutu. The geometric mean of the height and tutu-width ratios, smoothed over neighbours and anchored at the pointe, held her size through the turn.
+- **Ramps hide a scale change, jumps show it.** The devil's cloak shrinks to the dancer's size over six frames, and the spin grows 11 % over 1.2 s to meet the swallow frames. Changed at a cut, the same amounts read as "she jumps".
+- **A hold is a pause.** Eight copies of the grin read as a freeze at 0:03. Hold with frames that move (the devil in-betweens shown slower), or don't hold.
+- **In-betweens between two identical poses add standing, not motion.** The 17 smoke in-betweens all had the same profile pose. Used as frames they stretched a 0.5 s stand to 2 s; used as a smoke layer behind a turning dancer they became the spiral.
+- **A full turn can be made from half of one.** Back → profile → front, mirrored and reversed, gives front → other profile → back in the same direction.
+- **Generate on the frame you want to match.** Asked to "match 0001", the generator redrew the stage and kept its own style when it started from its own frame. Edits on 0001 itself (inpaint, mask on one part) came back in our style. Say which image is the base, not only which is the reference.
+- **Optical-flow morphs work for the same pose, not for a move.** A morph between two drawings of the same pose in two styles was clean; across a leg move or a cloak drop it doubled the limbs. Reject a morph that shows two of anything.
+- **Check repo history before asking for frames.** The return already was a pirouette; a new one was generated before that was noticed.
+- **A loop's sound must loop too.** Render the music over three cycles and keep the middle one, so reverb tails cross the seam. Put the accents on the bars and move the picture to them.
+- **New frames need new time.** v21 added five frames to the devil forming without lengthening it; each was on screen for 0.07 s and Tomas saw "everything gets eaten". v22 gave that stretch 2.5 s by making the loop five bars.
+- **Inpaint on the frame you are filling, not the one you match.** A, the devil forming, failed twice as a fresh generation (thin brown wisps, steps of 16–20). Asked for "the same solid dark red mass, a dome, no mouth yet" with a mask on 0004, it came back in our style on the first try.
+- **One layer, one look.** Two kinds of smoke (patchy, then solid) read as a jump even when the dancer didn't move. Cutting the dome out once and growing it behind every spin frame made one shape that darkens.
+- **Accents in light, not only in sound.** A swell on each downbeat and a 0.2 s red flash at the bite tie the picture to the bell and boom; build them on the frame clock (`c % 45`) so they loop with the picture.
+- **Audit the file, not only the picture.** v24 was 86 MB for 7.5 s (91 Mbit/s: heavy temporal noise at CRF 15), had no colour tags and an RGB→YUV conversion left at the BT.601 default, and peaked at −0.9 dBFS. None of it showed in a frame check. Run ffprobe and a loudness pass before calling a render final.
+
+## 253. *Approved.* motion: the hand gate never ran, and it never read the gesture (28 Nov)
 
 - **The motion harness skipped the gate.**
   - `rv_motion.build` rendered through `rv_layouts.render` without a LABEL, so `hand_pass` never ran.
@@ -1187,7 +1208,7 @@ Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems
   - The episode-side opt-in (`rv_hands.TAPER`, `SHOULDER`) tapers the arm (episode 15's widths) and pivots a raised arm at the torso's top corner. After it: "from the shoulder" 2/2.
   - Still "long, stiff" 2/2: a 22° elbow does not show on a straight reach.
 
-## 253. *Approved.* hands: the name gate cannot see a hand that logs nothing (29 Nov)
+## 254. *Approved.* hands: the name gate cannot see a hand that logs nothing (29 Nov)
 
 - **What happened.** Tomas asked whether we were following the hands canon. The audit found the Client's hands were episode 13's cartoon hand (`client_ps.hand`) in 8 board shots and in M2. Every gate passed, because a rig's own hand hook writes nothing to the gate's log.
 - **The rule existed:** rules-hands 5, "the check reads the picture". The tool it named (`bp_draw_audit.py --hands`) no longer exists.
