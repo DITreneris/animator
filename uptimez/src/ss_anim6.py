@@ -56,18 +56,23 @@ def _face(k, s, feet, face, look, kiss=None):
 
 
 def _held(k, state, bars=(), dy=0.0, grow=1.0):
-    """The tag in her hand: her fist behind its near corner, her thumb over its edge."""
+    """The tag in her hand, by the canon (30 Nov): her forearm up from the frame's bottom edge, a `pinch` on the tag's
+    near corner, drawn after the tag (the rules: a pinch on a tag's corner read 2/2; a clutch on a hanging sheet,
+    "glued"). The hand is hands_ps's, after canon_hands.setup()."""
+    import hands_ps as hp
+    import pam_mf as pm
     x, y, sc, rot = HELD
     y += dy
     sc *= grow
     c = k.c
-    fx, fy = x - 33 * sc, y + 17 * sc
-    kit.ellipse(k, fx, fy + 4, 9.5, 9.0, ps.SKIN, 73, shadow=False, lw=2)               # the fist, behind the tag
+    px, py = x - 36 * sc, y + 21 * sc                                        # the pinch, on the near lower corner, clear
+    d = (0.55, -0.84)                                                        # of TO: and FROM:
+    sx0, sy0 = px - d[0] * 70, py - d[1] * 70                                 # the sleeve, out of the bottom edge
+    for col, lw in ((kit.INK, 21.5), (pm.PURPLE, 18.0)):
+        c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(0)
+        c.new_path(); c.move_to(sx0, sy0); c.line_to(px - d[0] * 22, py - d[1] * 22); c.stroke()
     p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
-    for col, lw in ((kit.INK, 10.5), (ps.SKIN, 7.6)):                                    # the thumb, on its face
-        c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(1)
-        c.new_path(); c.move_to(fx - 1, fy + 3); c.line_to(fx + 8, fy - 9); c.stroke()
-    c.set_line_cap(0)
+    hp.draw(k, "pinch", px, py, 21, ps.SKIN, d, -1)
 
 
 def _hit(k, key, lift, weight, slide=0.0):
@@ -161,6 +166,23 @@ def _last(a0, a1, old):
 PANELS = list(M5.PANELS)
 PANELS[0] = (PANELS[0][0], PANELS[0][1], _first(*PANELS[0]))
 PANELS[-1] = (PANELS[-1][0], PANELS[-1][1], _last(*PANELS[-1]))
+
+HANDS = [True]          # 30 Nov (Tomas: "perdaryk"): every hand in the film by the canon (ss_hands6.py)
+
+
+def _canon(fn):
+    def g(k, t, tl):
+        if not HANDS[0]:
+            return fn(k, t, tl)
+        import ss_hands6 as sh
+        sh.setup()
+        with sh.frame(), sh.shot(fn.__name__):
+            return fn(k, t, tl)
+    g.__name__ = fn.__name__
+    return g
+
+
+PANELS = [(a0, a1, _canon(fn)) for a0, a1, fn in PANELS]
 
 
 def shake(t):
