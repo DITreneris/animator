@@ -23,7 +23,7 @@ import ss_timing as T
 
 SR = si.SR
 P = ss_sb.PANELS
-DUR = round(T.duration(P) + 0.8 + 0.3, 3)
+DUR = round(T.duration(P) + 0.8 + 0.3 + 16 / 30.0, 3)
 L = int(SR * DUR)
 rng = np.random.default_rng(61)
 add, lp, tt = si.add, si.lp, si.tt
@@ -34,10 +34,14 @@ START = {fn.__name__: t0 for t0, t1, fn in P}
 EXTRA, HOLD_AT = 0.8, 38.951                       # v4.1: the film is 0.8 s longer after the tags insert (ss_anim4)
 
 
+WONT_AT, WONT_HOLD = 1139 / 30.0, 16 / 30.0       # v6.2b: the hold after "He won't." (ss_anim6)
+
+
 def R(t):
     a = T.remap(t, P)
     a = a + EXTRA if a > HOLD_AT else a
-    return a * 1.3 if a <= 1.0 else a + 0.3                     # v5
+    a = a * 1.3 if a <= 1.0 else a + 0.3                        # v5
+    return a + WONT_HOLD if a >= WONT_AT - 2 / 30.0 else a
 
 
 # ---------------------------------------------------------------- effects

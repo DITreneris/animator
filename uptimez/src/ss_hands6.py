@@ -73,6 +73,8 @@ def regrab(k, x, y, g="grab", r2=60 ** 2, d=None):
 
 
 BALLS = (9.0, 9.5, 10.0)                       # the rigs' held-prop hand: a round skin ball of these radii (x the rig's s)
+RUB_PATH = (42.0, -328.0, 9.0, 4.0)             # v6.2b: the rag's circle on the side of his dome (don_mf units): nearer
+#   the shoulder than v6.1's crown target, so the elbow bends (at the crown the arm was straight: "a pole")
 DOME_CLOTH = [2.5]                              # v6.2: Don polishes the dome with a cloth, rubs a second (0: v6.1's palm)
 DOME_D = (-0.97, 0.25)                         # v6.1: the palm's direction on the dome (forward, across the crown)
 PALM_ON_DOME = (15.0, 8.5)                     # Don's palm on his dome (don_ss, POSE_SMOOTH)
@@ -92,7 +94,7 @@ def _no_ball(mod, skin):
         if col == skin and (rx, ry) == PALM_ON_DOME:
             if DOME_CLOTH[0]:                               # v6.2: a polishing cloth over his hand (the bare palm
                 import ss6_props as p6                      # read "a knob", "a fist", "a fist": change the gesture)
-                p6.cloth(k.c, x + 14, y + 5, 1.3, (sb_raw() * DOME_CLOTH[0]) % 1.0)
+                p6.cloth(k.c, x + 5, y + 0, 1.55, (sb_raw() * DOME_CLOTH[0]) % 1.0)
                 return None
             if regrab(k, x, y, "palm", 90 ** 2, d=DOME_D):   # v6.1: the palm flat across the crown, bent at the wrist,
                 return None                                 # the fingers forward (quiet read "a knob" 2/2, wrap "a fist")
@@ -173,8 +175,16 @@ def _shot_hands(name):
         def don(k, *a, **kw):
             a = list(a)
             if len(a) > 3 and a[3] == "stand" and DOME_CLOTH[0]:     # v6.2: polishing from the shot's first frame
-                a[3] = sm
-                kw["glint"] = int(sb_raw() * 6) % 2 == 0
+                ph = 2 * math.pi * ((sb_raw() * DOME_CLOTH[0]) % 1.0)  # v6.2b: his whole forearm goes round, the rag
+                cx, cy, rx, ry = RUB_PATH                             # on his hand ("a little cloud spins": the rag
+                pose = tuple(sm[:2]) + dm.ik(1, cx + rx * math.cos(ph), cy + ry * math.sin(ph))   # went round alone)
+                ds.POSE_SMOOTH = pose                                 # don_ss draws the palm (and so the rag) only
+                try:                                                  # for pose == POSE_SMOOTH
+                    a[3] = pose
+                    kw["glint"] = int(sb_raw() * 6) % 2 == 0
+                    return orig_don(k, *a, **kw)
+                finally:
+                    ds.POSE_SMOOTH = sm
             elif len(a) > 3 and a[3] == "stand":
                 tl = sb_raw() - S6B_T0
                 r0, r1 = RISE
@@ -193,8 +203,13 @@ def _shot_hands(name):
         def pam(k, x, *a, **kw):
             return o_pam(k, x + FG_SHIFT if x == -26 else x, *a, **kw)
         out.append((sb.ps, "pam", o_pam, pam))
+    if name in ("s2b", "s3b"):
+        out += _bent(name)
+    if name == "s15b":
+        out += _gift_down()
     table = {
-        "s7b": {(8, 7): ("quiet", (0.55, 0.85), 19)},                 # 7B: her hand on the box (resting on its top)
+        "s7b": {(8, 7): (None, None, None)},                          # v6.2b: the hand on the box poked at her chin
+                                                                      # ("a hand in her face"): the box alone
         "s12b": {(11, 9): (None, None, None)},                        # v6.1: her two fists at the bottom held nothing,
         "s4b": {(5.5, 4.2): (None, None, None), (4.6, 6.0): ("glasses", None, None)},   # "pasted" 2/2: gone
     }.get(name)
@@ -219,6 +234,7 @@ def _shot_hands(name):
     out.append((kit, "ellipse", orig, ellipse))
     if name == "s4b":
         out += _glasses()
+        out += _glasses_out()
     if name in ("s4b", "s12b"):                                       # their old purple sleeves (the cuff stubs)
         orig_cut = kit.cut
 
@@ -287,6 +303,88 @@ def _glasses():
             anchors = ((gx0 + (ax / u - gx0) * gs) * u, (gy0 + (ay / u - gy0) * gs) * u)
         return o_speech(k, s, anchors, *a, **kw)
     return [(sb, "screen", o_screen, screen), (xb, "speech", o_speech, speech), (sb.ds, "don", o_don, don)]
+
+
+GLASSES_OUT_AT = (96.0, -206.0)                # v6.2b: Pam's hand holding her glasses out, in pam_mf body units:
+#   v5's target (62, HY + 58) sat beside the shoulder, the arm folded up with the elbow over her shoulder and the hand
+#   hanging under it ("Pam's elbow, WTF" 0:12-0:15). Out at chest height toward Don, the elbow below.
+LENS_OUT = (28.0, 13.0)                         # v6.2b: the held glasses' lenses, rounder (25 x 10 edge-on read "a spoon")
+
+
+def _ik_down(side, tx, ty, ln=48):
+    import pam_mf as pm
+    sx, sy = side * 40, pm.BT + 14
+    vx, vy = tx - sx, ty - sy
+    D = min(math.hypot(vx, vy), 2 * ln - 0.5)
+    angD = math.degrees(math.atan2(vx, vy))
+    al = math.degrees(math.acos(D / (2 * ln)))
+    best = None
+    for sg in (1, -1):
+        a1 = angD + sg * al
+        ey = sy + math.cos(math.radians(a1)) * ln
+        if best is None or ey > best[0]:
+            best = (ey, a1, -2 * sg * al)
+    return best[1], best[2]
+
+
+def _glasses_out():
+    import ss_sb as sb
+    ps = sb.ps                                       # ss_sb's own copy of pam_ss (pam_ss_anim)
+    pm = ps.pm
+    pose = (-8, 0) + _ik_down(1, *GLASSES_OUT_AT)
+    o_hm = pm.half_moon
+
+    def half_moon(c, cx, top, w, h):
+        if (w, h) == (25, 10):
+            w, h = LENS_OUT
+            cx = cx * 1.12
+        return o_hm(c, cx, top, w, h)
+    return [(ps, "POSE_GLASSES_OUT", ps.POSE_GLASSES_OUT, pose), (pm, "half_moon", o_hm, half_moon)]
+
+
+SOFIA_COMPACT = (-30.0, 150.0)                   # v6.2b: s2b, Sofia's compact arm: elbow out, forearm up, the compact at her
+#   own shoulder (v5's (-62, -48) laid the arm across the desk and behind Pam: "a pole", the compact hidden)
+DON_DOOR = (-104.0, -52.0)                      # v6.2b: s3b, Don's arm up at the door, bent (v5's (-112, -18): straight)
+
+
+def _bent(name):
+    import ss_sb as sb
+    if name == "s2b":
+        P = sb.sss.so.POSES                          # sofia_seated draws with ss_set_sheet's own sofia module
+        old = P["compact"]
+        new = SOFIA_COMPACT + tuple(old[2:])
+        return [(_DictItem(P, "compact"), "v", old, new)]
+    old = sb.ds.POSE_WIDE_CARD
+    return [(sb.ds, "POSE_WIDE_CARD", old, DON_DOOR + tuple(old[2:]))]
+
+
+class _DictItem:
+    """setattr(_DictItem(d, key), "v", x) sets d[key] (so a dict entry rides shot()'s attribute list)."""
+    def __init__(self, d, key):
+        object.__setattr__(self, "_d", d); object.__setattr__(self, "_k", key)
+
+    def __setattr__(self, attr, value):
+        self._d[self._k] = value
+
+
+def _gift_down():
+    """s15b: Don's blue gift stands on the floor from the shot's first frame (v5 dropped it from his hip height in
+    0.5 s with no hand on it: "falls out of his hand")."""
+    import ss_set as S
+    import ss_anim4 as M4
+    o_present, o_card = S.present, M4.card
+    blue = (0.20, 0.42, 0.70)
+
+    def present(k, x, y, w, h, col, *a, **kw):
+        if col == blue and w == 124:
+            y = S.FEET
+        return o_present(k, x, y, w, h, col, *a, **kw)
+
+    def card(k, x, y, s, lift):
+        if s == 1.3:
+            y = S.FEET - 64
+        return o_card(k, x, y, s, lift)
+    return [(S, "present", o_present, present), (M4, "card", o_card, card)]
 
 
 def sb_raw():

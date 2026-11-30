@@ -35,6 +35,8 @@ T_LIFT, T_KISS, T_DOWN, T_SHOW = 0.0, 0.25, 0.42, 0.50
 T_HIT1, T_HIT2, T_LOOK = 0.70, 0.90, 1.05
 CAM_S, CAM_FEET = 1.18, 55
 HELD = (50, 149, 1.22, 0.03)
+OPEN_GLASSES = "off"    # v6.2b: no folded glasses on the chain at her chest in the first and last second (lifting the
+                        # tag uncovered them: "a hand with a white bowl, a spoon" 2/2)
 TAG_BEHIND = True       # v6.2: her hand behind the tag, held from below (a thumb window over the edge cut its outline)
 PINCH = (-31, 28, (0.5, -0.87))        # the pinch on the tag (tag units) and her forearm's direction into it
 PINK = (1.0, 0.94, 0.95)
@@ -48,7 +50,7 @@ def ease(u):
 
 
 def _face(k, s, feet, face, look, kiss=None):
-    out = ps.pam(k, 49, feet - ps.HY * s, s, "stand", face, look=look, glasses="chain")
+    out = ps.pam(k, 49, feet - ps.HY * s, s, "stand", face, look=look, glasses=OPEN_GLASSES)
     if kiss is not None:
         c = k.c
         hx, hy = out["head"]
@@ -207,7 +209,8 @@ def _canon(fn):
                 return fn(k, t, tl)
         import ss_hands6 as sh
         sh.setup()
-        with sh.frame(), sh.shot(fn.__name__), _short_tails():
+        import ss_mid62 as mid
+        with sh.frame(), sh.shot(fn.__name__), _short_tails(), mid.frame(fn.__name__):
             return fn(k, t, tl)
     g.__name__ = fn.__name__
     return g
@@ -215,6 +218,39 @@ def _canon(fn):
 
 PANELS = [(a0, a1, _canon(fn)) for a0, a1, fn in PANELS]
 
+# v6.2b (Tomas 30 Nov, the frame-by-frame audit; promised in v6's scope): "He won't." held. It was on screen 0.67 s
+# (37.30-37.97) before the tags insert cut it off. The film holds the last frame before the insert WONT_HOLD s longer
+# (the robot's beat of silence after the line), and everything after it moves that much later. ss_sound_v6.R moves
+# the same way.
+WONT_AT, WONT_HOLD = 1139 / 30.0, 16 / 30.0
+
+
+def _later(a0, a1, fn):
+    """One panel per shot (the engine's 3 % push runs over the whole shot): the shot that holds is WONT_HOLD longer."""
+    if a1 <= WONT_AT:
+        return [(a0, a1, fn)]
+    if a0 >= WONT_AT:
+        def g(k, t, tl):
+            return fn(k, t - WONT_HOLD, tl)
+        g.__name__ = fn.__name__
+        return [(a0 + WONT_HOLD, a1 + WONT_HOLD, g)]
+    stop = WONT_AT - 2 / 30.0                       # the last drawing before the insert (the engine's t is on 12 fps)
+
+    def held(k, t, tl):
+        if t < stop:
+            return fn(k, t, tl)
+        if t < stop + WONT_HOLD:
+            return fn(k, stop, stop - a0)
+        return fn(k, t - WONT_HOLD, t - WONT_HOLD - a0)
+    held.__name__ = fn.__name__
+    return [(a0, a1 + WONT_HOLD, held)]
+
+
+PANELS = [p for row in PANELS for p in _later(*row)]
+DURATION = round(DURATION + WONT_HOLD, 4)
+
 
 def shake(t):
+    if t >= WONT_AT - 2 / 30.0:                            # v6.2b: the hold after "He won't."
+        t = WONT_AT - 2 / 30.0 if t < WONT_AT - 2 / 30.0 + WONT_HOLD else t - WONT_HOLD
     return 0 if t < OPEN else M5.shake(t)

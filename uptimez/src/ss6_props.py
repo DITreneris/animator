@@ -211,7 +211,7 @@ if __name__ == "__main__":
 
 CLOTH = (0.97, 0.95, 0.90)                        # v6.2 (Tomas 30 Nov, "Šluostė"): Don's polishing rag, white with red checks
 CHECK = (0.84, 0.18, 0.20)
-RUB = (6.0, 3.2)                                  # v6.2: the rub's circle (x, y radii, rag units)
+RUB = (1.5, 1.0)                                  # v6.2: the rub's circle (x, y radii, rag units)
 
 
 def _rag_fill(c, path, ox):
