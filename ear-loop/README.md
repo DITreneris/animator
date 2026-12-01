@@ -36,3 +36,27 @@ swings the bell → it strikes. One cause per effect, shown travelling.
 One edit of `ear_01`: the bell, its yoke-lever and the rope removed, the niche's back wall continued
 behind them (prompt in the reply of 1 Dec). The bell, lever and rope are then cut once from `ear_01`
 and moved, and the rope is drawn in code.
+
+## 1 Dec: the stills from Tomas, checked (`src/check_edits.py`)
+
+Four pictures, all 1449×2576 except empty B. Structure correlation with the master after alignment
+(affine ECC with the moving parts masked out; heart-loop threshold about 0.95):
+
+| | shift | cabinet top | left pillar | ear | brain | verdict |
+|---|---|---|---|---|---|---|
+| **master** (new, larger; not ear_01: mean diff 6.6 at 1080) | | | | | | **the master** |
+| empty A | 0.1, −0.3 px | 0.984 | 0.952 | 0.991 | 0.857 | **used, in the bell and rope zones only**: its brain was redrawn and its post cut short |
+| empty B | −5.1 px, ×1.007 | 0.981 | 0.939 | 0.991 | 0.843 | rejected: shifted, rescaled, and it invented a carved pedestal to the floor |
+| pressed | 0.2, 0.1 px | 0.984 | 0.951 | 0.951 (eardrum, meant) | 0.962 | **used, inside the linkage zone**: the linkage straight, the stirrup sunk deeper |
+
+## Stage A (`src/stage_a.py`, `src/rig.py`)
+
+- **Plate**: the master, with empty A taken only where the bell, lever and rope were; the edit was
+  darker there, so the master's low-frequency tone is carried into the hole. The pan's post and the
+  bell's iron yoke stay from the master as a fixed layer; the pulley's wheel stays from the master.
+- **Bell**: the convex hull of the bell plus its rim, cut once from the master; it turns about its
+  axle (690, 1842). The clapper is its own sprite and lags. The lever turns about its hub with the bell.
+- **Rope**: drawn in code from the pan's knot over the pulley to the lever's knot.
+- **Linkage**: two held drawings, rest (master) and pressed.
+
+`board/puppet_v1_four_poses.jpg`: bell −12°, 0°, +12°, and the pressed linkage.
