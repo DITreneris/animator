@@ -1,5 +1,6 @@
-# LULLABY: frame(c) for the 225 frames of the loop. Stepped pushes, one devil face that morphs, the empty window,
-# the hand on the glass and its drying print, brain pulse, breathing light, dust, maker's plate. Run from data/.
+# LULLABY: frame(c) for any moment c of the loop (30 fps picture clock, 0..225, fractional allowed). Stepped pushes, one devil
+# face that morphs, the dark window, the hand on the glass and its drying print, brain pulse, breathing light, dust,
+# maker's plate. Run from data/:  python3 ../src/lullaby.py OUT FPS START k k k ...
 import numpy as np, cv2, sys, os
 from PIL import Image
 import build as b
@@ -71,12 +72,13 @@ def palm(o,c):
     t=c-HIT; sw=smoke_w(c)
     if sw<=0 and not (0<bell(c,HIT+8,HIT+20,6,19)): return o
     d=SMOKE
-    if t==-2: h=_sc(BROWN,0.70,0.45); d=SMOKE*(1-0.8*upper)+h*0.8*upper
-    elif t==-1: h=_sc(BROWN,0.90,0.75); d=SMOKE*(1-upper)+h*upper
-    elif 0<=t<=11:
-        bloom=float(ss(t/5.0)); pr=float(1-ss((t-1)/4.0))                                # pr: how hard it is pressed
-        h=PALE*(1-pr*padm)+PADC*pr*padm                                                  # fingertips go white on contact
-        h=_sc(h,(1.05,1.03,1.0)[min(t,2)]); h=h*((0.50+0.50*bloom)*(1-palmb)+palmb)
+    if -2<=t<0:                                                                         # coming up through the smoke: small and dark, then at the glass
+        u=t+2; sc=np.interp(u,[0,1,2],[0.70,0.90,1.05]); k=np.interp(u,[0,1,2],[0.45,0.75,1.0]); al=min(1.0,0.8+0.2*u)
+        h=_sc(BROWN,sc,k); d=SMOKE*(1-al*upper)+h*al*upper
+    elif 0<=t<12:
+        bloom=float(ss(t/5.0)); pr=float(1-ss((t-1)/4.0))
+        h=PALE*(1-pr*padm)+PADC*pr*padm
+        h=_sc(h,float(np.interp(t,[0,1,2],[1.05,1.03,1.0]))); h=h*((0.50+0.50*bloom)*(1-palmb)+palmb)
         rel=float(ss((t-4)/5.0)); h=h*(1-rel)+BROWN*rel
         d=SMOKE*(1-upper)+h*upper
     elif 12<=t<=24:
@@ -149,7 +151,7 @@ def cradle_shadow(o,c):
 BASE=262
 def pulse(c):
     if c<135:
-        u=(c%45)/45.0; return (0.015,0.025,0.035)[c//45]*np.sin(np.pi*min(u/0.8,1.0))**2
+        u=(c%45)/45.0; return (0.015,0.025,0.035)[int(c//45)]*np.sin(np.pi*min(u/0.8,1.0))**2
     if c<152: return 0.02*np.sin(np.pi*(c-135)/17.0)**2
     if c<HIT: return 0.014*np.sin(np.pi*(c-152)/7.0)**2                                   # fast and small while the window is dark
     return -0.06*bell(c,HIT+3,HIT+6,2,9)
@@ -184,10 +186,11 @@ def frame(c,fx=True):
         o=o*(1-dim(c)*lightg); o=dust(o,c)
     o=finish(o,c); t=c-HIT
     if 0<=t<4:                                                                          # the whole board jumps with the blow
-        dx,dy=((3,-4),(-3,3),(2,-2),(-1,1))[t]
+        dx,dy=((3,-4),(-3,3),(2,-2),(-1,1))[int(t)]
         o=cv2.warpAffine(o,np.float32([[1,0,dx],[0,1,dy]]),(W,H),borderMode=cv2.BORDER_REFLECT)
     return o
 if __name__=='__main__':
-    out=sys.argv[1]; os.makedirs(out,exist_ok=True)
-    for c in [int(x) for x in sys.argv[2:]]:
-        Image.fromarray(frame(c).astype(np.uint8)).save(f'{out}/f{c:03d}.png')
+    # python3 lullaby.py OUT FPS START k k k ...   frame k of a FPS render that starts at picture frame START (30 fps clock)
+    out=sys.argv[1]; fps=float(sys.argv[2]); st=float(sys.argv[3]); os.makedirs(out,exist_ok=True)
+    for k in [int(x) for x in sys.argv[4:]]:
+        Image.fromarray(frame((st+k*30.0/fps)%N).astype(np.uint8)).save(f'{out}/f{k:03d}.png')

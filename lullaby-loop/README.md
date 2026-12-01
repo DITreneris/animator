@@ -24,6 +24,14 @@ one of them.
 The brain swells with each push, beats fast in the dark, flinches three frames after the blow. The light on the
 wall dims with each push. The frame shakes 4 px for four frames at the blow and at no other time.
 
+## Frame rates
+
+`lullaby.py` computes a frame for any moment, so `FPS=60 ./build.sh` renders 450 true frames (54 was also
+rendered once: 405 frames). The time-continuous code reproduces the 30 fps frames to within rounding.
+At 60 fps the gate's subject check (L2) is unstable on this picture: the measured width of the figure flips
+between 31 and 45 px with the grain seed, for the same frames. On the rendered frames the join inside the
+window is 0.17, the same as the step from frame 0 to frame 1.
+
 ## How it is built
 
 - Only frames 01-08 are used (09-16 mirror them). `build.py:key_morph` morphs between neighbours by measured tip.
