@@ -218,6 +218,28 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **Rotate a cut-out with an empty border.** A reflected border mirrored the crank back into the
   frame and threw a second handle across the wall for a few frames.
 
+- **Ask the generator for an in-between, not a fix.** Give it the two neighbour frames and ask for
+  "the single frame exactly halfway"; a masked inpaint came back wrong three times. It enlarges a
+  pinched pupil: add "the pupil stays a tiny pinpoint", or paste the iris from a neighbour, relit by
+  the low-frequency ratio `x * (blur(t)+4)/(blur(x)+4)` (*blackout*).
+- **A part the keys draw in two shapes doubles at the lock.** The tube from brain to eye was an
+  S-curve in twelve keys and straight in four; with only the brain locked, two tubes showed for two
+  seconds and the straight one snapped back at 2.3 s. Map where the keys differ from the master
+  (`max |blur(key) - blur(master)|` over all keys) and lock every connected part, relit per frame.
+- **A hinged part is a rig, not a morph.** The shutter morphed showed two paddles; held per key it
+  moved at five positions a second. Traced once, turned about its hinge axis (x' = h - (h - x)k,
+  the outline sampled through the same map), it snaps shut on the bar. Under it, the area the
+  generated paddles covered comes from a clean key, only near the rig's own edge so the seam moves
+  with it and sits in its shadow; the shadow is the paddle's own shape, shifted and blurred, never
+  a band.
+- **Check a linkage can move before drawing it move.** The generated crank pin sat 167 px from the
+  hub with a 171 px rod: turned with the wheel, it tears. A pin on a 24 px eccentric circle, a rigid
+  rod, a strap that slides with its top hidden behind the bracket: the wheel visibly drives the shutter.
+- **Rebuild what the turning part uncovers.** Spokes cut out of the master leave the wall and the
+  pedestal behind them unknown; a median or darkest-frame plate leaves brown smears that turn with
+  nothing. Tile the clean wall beside it, keep the pedestal from the master where the spokes never
+  were, and draw a spoke the master hid (behind the disc) from its neighbour, rotated.
+
 ## 8. One clock, and what bends it
 
 - **Picture and sound read one function: frame → position.** `heart-loop/src/timeline.py` maps the
@@ -249,6 +271,16 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **Design the effect where the frame shows the place.** A lump travelling down the throat was built
   and was invisible: beard and collar cover the neck. The whole head dipping 8 px reads at any size.
 
+- **Drive the effect from its cause.** The brain breathing on its own sine read as out of step with
+  the tube's wave. Its beat is now a quick swell when the crest arrives (phase of the wave at the
+  brain) and a slow relax; the light is part of the same beat.
+- **Steam is two jets torn into wisps, not a blob.** Gaussian puffs at 0.3 opacity read as a pasted
+  cloud. Many small particles, a fast jet that slows, then buoyancy, an alpha broken by drifting
+  noise, warmer where the lamp reaches. Both puffs end before the seam.
+- **Review at 540, never wait on a render.** 225 frames at 1080 with full-resolution flow took
+  15 minutes on two cores while the person waited. Half-resolution flow is 4× cheaper and
+  indistinguishable after the flow's own blur; re-render only the frames a change touches.
+
 ## 9. The maker's plate
 
 `PROMPTANATOMY.APP` in the machine loops is not a watermark. **Prompt Anatomy is the fictional
@@ -262,6 +294,8 @@ manufacturer of every machine in the series**, so the name is part of the appara
 - Engraved Roman capitals, dark and recessed; two rivets; on a part of the machine, away from what
   moves. Paint it into the plate once, in code, never by generation: the lettering is then identical
   in every frame.
+- On iron, not wood (*blackout*): the plate sits on the crossbar between the base's two uprights,
+  darker than the brass of the machine, rim grimed; at 185 px of crossbar the letters are about 11 px.
 - Say its limits: on a 45 px beam the letters are about 15 px, readable full-screen and not at
   thumbnail size; at 81 % of the height a long caption covers it.
 
@@ -302,5 +336,5 @@ manufacturer of every machine in the series**, so the name is part of the appara
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
 (Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
-Itself*), §276 (*SELF-MADE MAN*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
 and `tools/stage5_pack.py`.

@@ -1355,3 +1355,29 @@ v03). Rules in [`rules-loops.md`](rules-loops.md) §0, §7, §8, §10.
   pushed after it and need their own pull request.
 - Open: the big gear's doubled spokes; nobody has heard the waltz, including its maker.
 
+## 277. *blackout*: rigging what sixteen frames could not hold (1 Dec)
+
+A brain and an eye on an iron-and-brass machine: the flywheel's arm trips a shutter paddle between
+the lamp and the eye; the eye goes dark; the light comes back (`blackout-loop/`). Rules in
+[`rules-loops.md`](rules-loops.md) §7, §8, §9.
+
+- **Sixteen frames plus seven made in Gemini from neighbour pairs** gave 22 keys, registered to frame 1
+  (camera drift up to 1.8 % zoom, 10 px). The morph between them was fine for the pupil and the
+  light and wrong for everything rigid: the shutter ghosted, then stepped.
+- **Tomas found the tube jumping at 0:02 frame by frame.** The keys drew it two ways; only the brain
+  was locked. Lesson in §7: map where the keys differ before locking.
+- **The essence was the chain, and it came last.** Tomas asked why the arm did not move with the
+  wheel. In the grill he chose: the arm drives the shutter, the disc turns in place, the snap stays,
+  the motion goes up to the shutter and no further. The disc only sways (24 px circle): the rod
+  was too short for it to spin. Said so with the stills.
+- **The wave was reversed on request (eye → brain), then the brain was put on the wave's beat.**
+- **I repeated a solved sound mistake.** §8 already said a hard saturator goes square and AAC
+  overshoots; I drove one to 4–5 and got +1.7 dBFS after AAC from a −1.5 dBFS WAV. The look-ahead
+  limiter over three cycles fixed it (−1.3 dBFS, −14.0 LUFS). Read §8 before writing a mix.
+- **I waited on a 15-minute render with `sleep` and Tomas asked why.** Review at 540, re-render only
+  what changed, reply while it runs.
+- **Gate:** PASS on the posted cut, `--validate` 5 of 5 planted faults caught (the open L1/L5 holes of
+  276 did not bite here: no camera move, sound continuous across the seam).
+- Open: nobody has heard the cello (synthesised); faint streaks remain behind the spokes; the plate
+  reads only full screen.
+
