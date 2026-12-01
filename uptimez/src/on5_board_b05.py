@@ -3132,9 +3132,10 @@ DOOR510 = [(150, 390, 230, 812)]           # the door's opening: x0, x1, y0, y1 
 
 
 COPBACK63 = [True]
+BEARD_LOOPS = [True]                       # v2 (cold: the beard off his face "a tuft, a fist" 2/2): its elastic loops drawn
 
 
-def cop_back(k, x, y, s=1.0):
+def cop_back(k, x, y, s=1.0, torch=True, legs=False, keys=None, loops=False):
     """Don the cop from behind (6.3b v3): (x, y) his head's centre, dh_back.don_back's proportions. The vest's back over
     the white shirt, the bald head, the cap from behind (no badge, no visor); both arms bent behind his back, both white
     gloves on the bearded torch (canon handle_grip twice, the wrists into the cuffs)."""
@@ -3159,12 +3160,26 @@ def cop_back(k, x, y, s=1.0):
         c.move_to(-22, yy); c.curve_to(-8, yy + 4, 8, yy + 4, 22, yy); c.stroke()
     cut(k, [(-74, -40), (-92, -96), (-60, -118), (60, -118), (92, -96), (74, -40)], (0.96, 0.96, 0.95), shadow=False, lw=3)   # the cap's crown
     cut(k, [(-72, -44), (72, -44), (70, -18), (-70, -18)], (0.10, 0.10, 0.12), shadow=False, lw=2.6)                          # its band
+    if legs:                                                                              # 6.7: whole, standing: trousers, shoes
+        cut(k, [(-126, 556), (126, 556), (120, 1010), (8, 1010), (0, 640), (-8, 1010), (-120, 1010)], (0.72, 0.72, 0.74), shadow=False, lw=3)
+        for sx in (-1, 1):
+            cut(k, [(sx * 6, 1004), (sx * 128, 1004), (sx * 132, 1036), (sx * 6, 1036)], (0.10, 0.10, 0.12), shadow=False, lw=2.4)
     c.restore()
+    if not torch:                                                                         # the arms down at his sides
+        import hands_ps as hp
+        import props_on5 as po
+        for sx in (-1, 1):
+            sh = (x + sx * 134 * s, y + 126 * s); el = (x + sx * 158 * s, y + 300 * s); wr = (x + sx * 160 * s, y + 452 * s)
+            db_._sleeve(c, [sh, el, wr], 40 * s)
+            if keys and sx == keys:
+                po.keys(k, wr[0], wr[1] + 34 * s, 4.4 * s, 0.0, 0.06, v4=True)
+            hp.draw(k, "grab" if (keys and sx == keys) else "relax", wr[0], wr[1] + 30 * s, 62 * s, c4.GLOVE_WHITE, (0, 1), sx)
+        return
     tx, ty = x, y + 300 * s                                                              # the torch, level, across his back
     for sx in (-1, 1):                                                                   # both sleeves: shoulder, elbow out, wrist in
         sh = (x + sx * 128 * s, y + 126 * s); el = (x + sx * 176 * s, y + 262 * s); wr = (tx + sx * 36 * s, ty - 30 * s)   # v3b: the wrists down into the grips' cuffs
         db_._sleeve(c, [sh, el, wr], 40 * s)
-    dn.beard_loose(k, tx - 96 * s, ty + 34 * s, s * 1.5, 0.05, loops=False)              # the beard under the lens end
+    dn.beard_loose(k, tx - 96 * s, ty + 34 * s, s * 1.5, 0.05, loops=loops)              # the beard under the lens end
     dn.torch(k, tx - 6 * s, ty, s * 3.4, math.pi, False)
     for sx in (-1, 1):
         oc_.handle_grip(k, tx + sx * 34 * s, ty, 44 * s, math.pi, c4.GLOVE_WHITE)
@@ -3322,8 +3337,10 @@ def shot510(beat, out, scale=2):
                     sx6, sf6, ss6 = SOFIA63B[0]
                     sf.sofia(k, sx6, sf6, ss6, "low", "knowing", (0.8, -0.2), gown=True)
                     bx6, by6, bs6 = BACK63[0]
-                    if COPBACK63[0]:                                      # v3 (cold v2: the office Don's headset and one-armed
-                        cop_back(k, bx6, by6, bs6)                        # back 2/2): the cop's own back, both hands behind
+                    if COPBACK2[0]:                                       # v5 (Tomas: "2/10, we have the lesson"): the rig's own back
+                        cop_back2(k, bx6, by6 + 302 * bs6 * 1.8, bs6 * 1.8, rt=(2, -150), hands=("quiet", "grab"), torch="one", beard=True)
+                    elif COPBACK63[0]:                                    # v3 (cold v2: the office Don's headset and one-armed
+                        cop_back(k, bx6, by6, bs6, loops=BEARD_LOOPS[0])  # back 2/2): the cop's own back, both hands behind
                     else:
                         db_.don_back(k, bx6, by6, bs6)
                         c4.traffic_cap(k, bx6, by6 - 6 * bs6, bs6 * 1.12)
@@ -3387,3 +3404,361 @@ def shot510(beat, out, scale=2):
     finally:
         REV30[0] = rv
         _flags(False)
+
+# ---- scene 6, 6.4-6.7: the interrogation under the lamp (Tomas 1 Dec: the stock and noir references) -----------------
+CAM64 = {"4": (286, 716, 1.7), "5": (334, 752, 2.2), "6": (352, 716, 3.0), "7": (316, 716, 1.62)}
+CHAIR64 = [(262, 842)]                    # the chair's feet on the floor in front of the booth (world units)
+SOF64 = [0.74]                            # her scale on the chair
+DON64 = {"4": (384, 880, 0.43), "5": (338, 850, 0.43), "6": (318, 880, 0.43), "7": (430, 876, 0.43)}
+LAMP64 = [(262, 584)]
+CHAIR_V2 = [True]
+BEARD65 = [False]                          # v3 (the beard off his face read as a hand three times): not in 6.5
+DONLIT67 = [False]                         # v6: the spill's ellipse read "ghosted, a floating hat" 2/2; the room less dark instead
+BACKSOF66 = [True, 132, 742, 1.55]
+TILT64 = [-0.20, 8, 26]                   # v2 (cold: Father hidden 2/2): the Client lower on his shoulder
+BACK66 = [(120, 800, 118)]                     # the lamp pulled down over her: the shade's rim (world units)
+
+
+def _seated64(k, x, floor, s, pose, face, look, lean=0.0, st=None):
+    """Sofia on the chair, from the front: the chair's back, her rig above the hips (clipped), a seated skirt down to
+    the floor. Returns her rig's dict; her rig's feet sit below the floor by the seat's drop."""
+    import on4_street as st
+    c = k.c
+    h = 306 * s
+    hip = floor - 0.50 * h                                        # where the seat is
+    WOOD = (0.46, 0.34, 0.22)
+    if CHAIR_V2[0]:                                               # v2 (cold: "a box she stands behind" 2/2): a chair that
+        for sx in (-1, 1):                                        # shows: two back posts beside her arms, the top rail
+            st.poly(k, [(x + sx * 0.25 * h - 4, hip - 0.52 * h), (x + sx * 0.25 * h + 4, hip - 0.52 * h), (x + sx * 0.25 * h + 4, hip + 0.02 * h), (x + sx * 0.25 * h - 4, hip + 0.02 * h)], WOOD, 1.6)
+        st.poly(k, [(x - 0.27 * h, hip - 0.50 * h), (x + 0.27 * h, hip - 0.50 * h), (x + 0.27 * h, hip - 0.43 * h), (x - 0.27 * h, hip - 0.43 * h)], WOOD, 1.6)
+    else:
+        st.poly(k, [(x - 0.20 * h, hip - 0.40 * h), (x + 0.20 * h, hip - 0.40 * h), (x + 0.19 * h, hip), (x - 0.19 * h, hip)], (0.30, 0.22, 0.15), 1.8)
+    c.save(); c.rectangle(x - 400, hip - 900, 800, 900 + 0.04 * h); c.clip()
+    o = sf.sofia(k, x, hip + 0.46 * h, s, pose, face, look, gown=True, lean=lean)
+    c.restore()
+    if CHAIR_V2[0]:                                               # the seat's edge out past her hips, the legs clear of
+        st.poly(k, [(x - 0.29 * h, hip + 0.02 * h), (x + 0.29 * h, hip + 0.02 * h), (x + 0.30 * h, hip + 0.08 * h), (x - 0.30 * h, hip + 0.08 * h)], WOOD, 1.6)
+        for sx in (-1, 1):                                        # the gown, which falls narrower between them
+            st.poly(k, [(x + sx * 0.27 * h - 4, hip + 0.08 * h), (x + sx * 0.27 * h + 4, hip + 0.08 * h), (x + sx * 0.28 * h + 4, floor + 4), (x + sx * 0.28 * h - 4, floor + 4)], WOOD, 1.4)
+        st.poly(k, [(x - 0.17 * h, hip + 0.01 * h), (x + 0.17 * h, hip + 0.01 * h), (x + 0.21 * h, hip + 0.14 * h), (x + 0.15 * h, floor),
+                    (x - 0.15 * h, floor), (x - 0.21 * h, hip + 0.14 * h)], (0.07, 0.07, 0.08), 1.8)
+        for sx in (-1, 1):                                        # her shoes' toes under the hem
+            st.poly(k, [(x + sx * 0.03 * h, floor - 2), (x + sx * 0.13 * h, floor - 2), (x + sx * 0.14 * h, floor + 5), (x + sx * 0.03 * h, floor + 5)], (0.03, 0.03, 0.04), 1.2)
+    else:
+        st.poly(k, [(x - 0.17 * h, hip + 0.02 * h), (x + 0.17 * h, hip + 0.02 * h), (x + 0.24 * h, hip + 0.16 * h), (x + 0.20 * h, floor),
+                    (x - 0.20 * h, floor), (x - 0.24 * h, hip + 0.16 * h)], (0.07, 0.07, 0.08), 1.8)   # the gown over her knees
+    c.set_source_rgba(1, 1, 1, 0.14); c.set_line_width(1.6)
+    for sx in (-1, 1):
+        c.new_path(); c.move_to(x + sx * 0.08 * h, hip + 0.14 * h); c.line_to(x + sx * 0.10 * h, floor - 4); c.stroke()
+    for sx in (() if CHAIR_V2[0] else (-1, 1)):                    # the chair's front legs (v1)
+        st.poly(k, [(x + sx * 0.22 * h - 3, hip + 0.18 * h), (x + sx * 0.22 * h + 3, hip + 0.18 * h), (x + sx * 0.23 * h + 3, floor + 4), (x + sx * 0.23 * h - 3, floor + 4)], (0.30, 0.22, 0.15), 1.4)
+    return o
+
+
+def _lamp64(c, x, y, pool_y, r=92):
+    """The booth's lamp pulled down: cord, shade, its lit underside; the cone and its pool on the floor."""
+    c.set_source_rgb(0.05, 0.05, 0.06); c.set_line_width(2.4); c.new_path(); c.move_to(x, y - 400); c.line_to(x, y - 30); c.stroke()
+    c.new_path(); c.move_to(x - 16, y - 34); c.line_to(x + 16, y - 34); c.line_to(x + 54, y); c.line_to(x - 54, y); c.close_path()
+    c.set_source_rgb(0.12, 0.12, 0.13); c.fill_preserve(); c.set_source_rgb(0.03, 0.03, 0.04); c.set_line_width(2.0); c.stroke()
+    c.save(); c.translate(x, y); c.scale(54, 9); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(1.0, 1.0, 0.96); c.fill()
+
+
+def _cone64(c, x, y, pool_y, r=92, new=True):
+    if new:
+        c.new_path()
+    c.new_sub_path(); c.move_to(x - 54, y); c.line_to(x + 54, y); c.line_to(x + r, pool_y)
+    c.save(); c.translate(x, pool_y); c.scale(r, r * 0.22); c.arc(0, 0, 1, 0, math.pi); c.restore(); c.close_path()
+
+
+def shot64(beat, out, scale=2):
+    """6.4-6.7 on the booth's reverse set. "4": wide, her on the chair under the lamp, he walks the circle, the thread
+    round the chair and his ankles; behind, Father watching, the Client asleep on him, Mom knitting, the guards.
+    "5": close, he is behind her, his white glove up with the keys, the beard left on her shoulder.
+    "7": she points at him; he has turned to Father and the guards; the yarn holds his ankles to her chair."""
+    import props_on5 as po
+    import don_on5 as dn
+    import on4_cast as c4
+    cam = CAM64[beat]
+    WS, HS = W * scale, H * scale
+    _flags(True); cb.V2[0] = True; sf.GLOVE_RIM[0] = True; pm5.V4[0] = True; sf.GLOVE_HAND[0] = True; cb.PANEL[0] = True
+    cb.REV_GLASSES[0] = False
+    import waiter_kit as wk_
+    import mom_on5 as m5_
+    m5.ACCENTS_NOW[0] = m5.ACCENTS5 + [(wk_.GLOW, 1.0), (wk_.SCREEN, 1.0)]
+    try:
+        bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
+        c.scale(scale, scale); c.save(); view(c, *cam); cb.rev_draw(c, layer="back"); c.restore()
+        ob.grey_layer(bg, ob.SET_G, ob.SET_FLOOR, [])
+        fg = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fg); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b"); on5_hands.begin()
+        try:
+          with hands_lr.shot(), on5_hands.people():
+            fx, fs = cb.R_HOME["father"]
+            ring = dc.RING_ON[0]; dc.RING_ON[0] = False
+            try:
+                dc.father(k, fx, 615, fs, (-20, 30, 20, -30), "hard", (0.5, 0.7) if beat != "7" else (0.9, 0.5))
+            finally:
+                dc.RING_ON[0] = ring
+            cx_, cs_ = cb.R_HOME["client"]
+            wl = co.FACES["warm"]; co.FACES["warm"] = dict(wl, lid=0.86)
+            c.save(); c.translate(cx_, 615); c.rotate(TILT64[0]); c.translate(-cx_ + TILT64[1], -615 + TILT64[2])   # asleep on Father's shoulder
+            try:
+                co.client(k, cx_, 615, cs_, "open", "warm", look=(0.0, 0.6), roll=False, badge=False)
+            finally:
+                co.FACES["warm"] = wl
+            c.restore()
+            for gx_, flip in ((150, False), (410, True)):         # a guard at each end of the booth, hands clasped
+                guard_clasp(k, gx_, 640, 0.40, flip=flip)
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fg, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fg, 0, 0); c.paint()
+        fr = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c = cairo.Context(fr); k = Ctx(c, 0)
+        c.scale(scale, scale); view(c, *cam)
+        cb.rev_draw(c, layer="front")
+        c.save(); c.translate(LAMP64[0][0], CHAIR64[0][1]); c.scale(112, 26); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        c.set_source_rgba(1, 1, 0.94, 0.30); c.fill()                # the lamp's pool on the boards, under her chair
+        on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+        try:
+            m5_.granny(k, 132, 934, 0.40, "g_knit", "sweet", (0.6, -0.4))             # Mom at her table, knitting
+            chx, chy = CHAIR64[0]; ss = SOF64[0]
+            dx, dfeet, ds = DON64[beat]
+            lx, ly = LAMP64[0]
+            if beat == "4":
+                so = _seated64(k, chx, chy, ss, "low", "unimpressed", (0.9, 0.0))
+                dn.cop(k, dx, dfeet, ds / 0.36 * 0.62, "stand", "neutral", (-1.0, 0.2))
+                m5_.yarn(k, [(176, 660), (168, 760), (chx - 70, chy + 6), (chx + 10, chy + 14), (chx + 60, chy + 2), (dx - 20, dfeet - 4),
+                             (dx + 26, dfeet + 8), (dx + 46, dfeet - 6), (dx + 10, dfeet - 14), (chx + 56, chy - 12)], 2.2)
+            elif beat == "5":
+                do = dn.cop(k, dx, dfeet, ds / 0.36 * 0.62, "pinch", "neutral", (-0.8, 0.4))   # behind her chair, his glove up
+                kx5, ky5 = do["hands"][1]
+                po.keys(k, kx5, ky5 + 6, 1.5, 0.0, 0.12, v4=True)                          # the ring in his pinch, the keys
+                import hands_ps as hp_                                                     # hanging; his fingers over it
+                hp_.redraw_at(k, kx5, ky5)
+                m5_.yarn(k, [(kx5 + 2, ky5 + 30), (kx5 + 14, ky5 + 90), (chx + 70, chy - 30), (chx + 40, chy + 10), (chx - 60, chy + 8)], 2.0)
+                so = _seated64(k, chx, chy, ss, "low", "surprised", (0.9, -0.5))
+                h5 = 306 * ss
+                if BEARD65[0]:
+                    dn.beard_loose(k, chx - 0.19 * h5, chy - 0.70 * h5, ss * 0.56, -0.12, loops=True)   # the beard, left on her shoulder
+            elif beat == "6":                                             # over her shoulder: the lamp, the keys, his face
+                do = dn.cop(k, dx, dfeet, ds / 0.36 * 0.62, "pinch", "annoyed", (-0.6, 0.5))
+                kx5, ky5 = do["hands"][1]
+                po.keys(k, kx5, ky5 + 6, 1.5, 0.0, 0.10, v4=True)
+                import hands_ps as hp_
+                hp_.redraw_at(k, kx5, ky5)
+                m5_.yarn(k, [(kx5 + 2, ky5 + 30), (kx5 + 10, ky5 + 80), (kx5 - 6, ky5 + 160), (kx5 + 4, ky5 + 300)], 2.0)
+            else:
+                import sofia_on5 as sfo
+                orig_arm = sfo._gloved_arm
+
+                def arm7(k_, sx_, sy_, a1, a2, seed, ln=48, w=17):          # her right arm: the point, a light rim under the
+                    if sx_ > 0:                                            # whole glove (5.9's lesson: black on a dark room)
+                        d_ = lambda q: (math.sin(math.radians(q)), math.cos(math.radians(q)))
+                        ex_, ey_ = sx_ + d_(a1)[0] * ln, sy_ + d_(a1)[1] * ln
+                        hx_, hy_ = ex_ + d_(a1 + a2)[0] * (ln + 16), ey_ + d_(a1 + a2)[1] * (ln + 16)
+                        k_.c.set_source_rgb(0.86, 0.86, 0.90); k_.c.set_line_width(w * sfo.ARM_W[0] + 12); k_.c.set_line_cap(1); k_.c.set_line_join(1)
+                        k_.c.new_path(); k_.c.move_to(sx_, sy_); k_.c.line_to(ex_, ey_); k_.c.line_to(hx_, hy_); k_.c.stroke()
+                        k_.c.set_line_cap(0); k_.c.set_line_join(0)
+                        sfo.GLOVE_SHAPE[0] = "point"
+                    else:
+                        sfo.GLOVE_SHAPE[0] = "quiet"
+                    return orig_arm(k_, sx_, sy_, a1, a2, seed, ln, w)
+                sfo._gloved_arm = arm7
+                try:
+                    so = _seated64(k, chx, chy, ss, _sofia_pose("_67", (-30, 74), (112, -8)), "knowing", (1.0, -0.2))
+                finally:
+                    sfo._gloved_arm = orig_arm; sfo.GLOVE_SHAPE[0] = "quiet"
+                bs7 = (ds / 0.36 * 0.62) * 0.36                               # he has turned to the booth: his back to us,
+                if COPBACK2[0]:
+                    cop_back2(k, dx, dfeet, ds / 0.36 * 0.62, keys=-1, hands=("grab", "relax"))
+                else:
+                    cop_back(k, dx, dfeet - 1036 * bs7, bs7, torch=False, legs=True, keys=-1)   # the keys still in his glove
+                m5_.yarn(k, [(176, 660), (168, 760), (chx - 70, chy + 6), (chx + 10, chy + 14), (chx + 60, chy + 2), (dx - 22, dfeet - 6),
+                             (dx + 24, dfeet + 4), (dx + 24, dfeet - 12), (dx - 22, dfeet - 14), (chx + 56, chy - 10)], 2.2)
+            _lamp64(c, lx if beat != "6" else DON64["6"][0] + 26, ly, chy)
+        finally:
+            hands_v4.disable()
+        ob.grey_layer(fr, ob.CHAR_G)
+        c = cairo.Context(bg); c.set_source_surface(fr, 0, 0); c.paint()
+        c.scale(scale, scale); view(c, *cam)                       # the light: the cone, and the dark outside it
+        if beat == "6":
+            lx = DON64["6"][0] + 26                                       # 6.6: the lamp between them, over him and the keys
+        c.new_path(); c.rectangle(-400, -400, 1400, 1800); _cone64(c, lx, ly, chy, 104, new=False)
+        if beat == "7":                                                   # 6.7: Father's eyes, in a slit of light
+            fx7 = cb.R_HOME["father"][0]
+            c.new_sub_path(); c.save(); c.translate(fx7, 470); c.scale(52, 60); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+            if DONLIT67[0]:                                               # v5 (cold: his back "grey, the cap melts into the
+                d7 = DON64["7"]                                           # dark" 2/2): the lamp's spill on him too
+                c.new_sub_path(); c.save(); c.translate(d7[0], d7[1] - 118); c.scale(58, 150); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgba(0, 0, 0, {"6": 0.55, "7": 0.16}.get(beat, 0.30)); c.fill()
+        if beat == "6":                                                   # her head and bare shoulder from behind, in the
+            c.identity_matrix(); c.scale(scale, scale)                    # foreground (screen units): the white bob, a hoop
+            c.set_fill_rule(cairo.FILL_RULE_WINDING)
+            if BACKSOF66[0]:                                              # v2 (lesson 87): her rig's own back view
+                L6 = cairo.ImageSurface(cairo.FORMAT_ARGB32, WS, HS); c6 = cairo.Context(L6); c6.scale(scale, scale)
+                back_sofia(Ctx(c6, 0), BACKSOF66[1], BACKSOF66[2], BACKSOF66[3])
+                ob.grey_layer(L6, ob.CHAR_G)                              # greyed as every person is, the hoops kept gold
+                c.identity_matrix(); c.set_source_surface(L6, 0, 0); c.paint()
+            else:
+                hx6, hy6, r6 = BACK66[0]
+                c.new_path(); c.move_to(hx6 - r6 * 1.9, 980); c.curve_to(hx6 - r6 * 1.7, hy6 + r6 * 1.25, hx6 + r6 * 1.7, hy6 + r6 * 1.25, hx6 + r6 * 1.9, 980)
+                c.close_path(); c.set_source_rgb(0.42, 0.40, 0.40); c.fill_preserve(); c.set_source_rgb(0.05, 0.05, 0.06); c.set_line_width(3); c.stroke()
+                c.new_path(); c.move_to(hx6 - r6 * 1.02, hy6 + r6 * 1.05); c.line_to(hx6 - r6 * 1.06, hy6 - r6 * 0.2)
+                c.curve_to(hx6 - r6 * 1.0, hy6 - r6 * 1.3, hx6 + r6 * 1.0, hy6 - r6 * 1.3, hx6 + r6 * 1.06, hy6 - r6 * 0.2); c.line_to(hx6 + r6 * 1.02, hy6 + r6 * 1.05); c.close_path()
+                c.set_source_rgb(0.84, 0.84, 0.86); c.fill_preserve(); c.set_source_rgb(0.05, 0.05, 0.06); c.stroke()
+                c.set_source_rgba(0.05, 0.05, 0.06, 0.5); c.set_line_width(2)
+                for i_ in range(-3, 4):
+                    c.new_path(); c.move_to(hx6 + i_ * r6 * 0.26, hy6 - r6 * 0.9); c.curve_to(hx6 + i_ * r6 * 0.30, hy6, hx6 + i_ * r6 * 0.30, hy6 + r6 * 0.5, hx6 + i_ * r6 * 0.28, hy6 + r6 * 1.0); c.stroke()
+                c.set_source_rgb(0.05, 0.05, 0.06); c.set_line_width(r6 * 0.17)
+                c.new_path(); c.arc(hx6 + r6 * 1.16, hy6 + r6 * 0.72, r6 * 0.26, 0, 2 * math.pi); c.stroke()
+                c.set_source_rgb(*m5_.GOLD); c.set_line_width(r6 * 0.11)
+                c.new_path(); c.arc(hx6 + r6 * 1.16, hy6 + r6 * 0.72, r6 * 0.26, 0, 2 * math.pi); c.stroke()
+        bg.write_to_png(out)
+    finally:
+        _flags(False); cb.V2[0] = False; sf.GLOVE_RIM[0] = False; pm5.V4[0] = False; sf.GLOVE_HAND[0] = False; cb.PANEL[0] = False
+        cb.REV_GLASSES[0] = True
+
+
+# ---- Don the cop from behind, from his rig's own parts (lesson 87; Tomas 1 Dec: cop_back "2/10, we have the lesson") -
+COPBACK2 = [True]
+BACK_MASTER = [True]                       # v2: the audited back (False: v1, as 6.3b v5 / 6.7 v4 were drawn)
+VESTB = [(-47, -258, 51, -100)]           # the vest's back in person units: half width at the shoulders, top, at the hem, hem
+
+
+def _cap_back(k, hx, hy, s):
+    """c4.traffic_cap from behind: its own top and band (same points and colours), no visor, no badge."""
+    import on4_cast as c4
+    from kit import cut
+    c = k.c
+    c.save(); c.translate(hx, hy - 44 * s); c.scale(s, s)
+    cut(k, [(-50, 0), (-60, -30), (-44, -44), (44, -44), (60, -30), (50, 0)], c4.CAP_WHITE, shadow=False, lw=2.4)
+    cut(k, [(-50, 0), (50, 0), (50, 16), (-50, 16)], c4.CAP_BAND, shadow=False, lw=2.2)
+    if BACK_MASTER[0]:                                            # the crown's seam, round the back
+        c.set_source_rgba(0.16, 0.11, 0.09, 0.45); c.set_line_width(1.4)
+        c.new_path(); c.move_to(-57, -22); c.curve_to(-30, -17, 30, -17, 57, -22); c.stroke()
+    c.restore()
+
+
+def cop_back2(k, x, feet, s, lt=None, rt=None, hands=None, torch=False, keys=0, beard=False):
+    """Don the cop from behind, built from the cop rig itself (dn.cop: the same body, sleeves, gloves, trousers, shoes
+    and measures), not drawn from nothing: the rig with no face, the cap's own top and band without visor or badge, the
+    vest's back laid over his chest (the shirt front, the tag, the shield and the cord are the front's), the neck's
+    folds; then his arms again on top (they are on our side of him), by the rig's own second pass through the bones'
+    outlines. lt, rt: hand targets in person units (None: the arm hangs). torch: across his back in both gloves
+    (canon handle_grip, as dn.cop's own torch); keys: -1 / 1, the ring in that hand (screen side)."""
+    import don_on5 as dn
+    import on4_cast as c4
+    import of_cast as oc_
+    import props_on5 as po
+    import hands_ps as hp_
+    import don_ps
+    from kit import cut
+    dv_ = don_ps.dv
+    c = k.c
+    pose = (dn.ik(-1, *lt) if lt else (-6, 0)) + (dn.ik(1, *rt) if rt else (6, 0))
+    hands = hands or (("quiet", "quiet") if BACK_MASTER[0] else ("relax", "relax"))   # from behind the thumb is in front of the palm
+    dn.POSES["_back"] = pose; dn.HANDS["_back"] = hands
+    f0, sh0, wh0, cap0, st0 = dn._faces, c4.shield, c4.whistle, c4.traffic_cap, dn._stain
+    import kit as kit_
+    bh0, tx0 = kit_.BADGE_HOOK, kit_.text
+    kit_.BADGE_HOOK = (lambda *a, **kw: None)                     # the name tag and the vest's logo are the front's
+    kit_.text = lambda *a, **kw: None
+    dn._faces = lambda orig: (lambda *a, **kw: None)
+    c4.shield = lambda *a, **kw: None; c4.whistle = lambda *a, **kw: None; c4.traffic_cap = _cap_back
+    dn._stain = lambda *a, **kw: None
+    try:
+        c.push_group()
+        o = dn.cop(k, x, feet, s, "_back", "neutral", (0, 0))
+        rig = c.pop_group()
+    finally:
+        dn._faces, c4.shield, c4.whistle, c4.traffic_cap, dn._stain = f0, sh0, wh0, cap0, st0
+        kit_.BADGE_HOOK, kit_.text = bh0, tx0
+    c.set_source(rig); c.paint()
+    hx, hy = o["head"]
+    S = (feet - hy) / 302.0                                       # person units to frame units (HEAD = -302)
+    P = lambda px, py: (x + px * S, feet + py * S)
+    w0, y0, w1, y1 = VESTB[0]
+    if BACK_MASTER[0]:                                            # v2 (the back audit 6/10, Tomas 1 Dec: no hair band; the rest)
+        skin = kit_.PEOPLE["DON"]["skin"]
+        c.save(); c.translate(x, feet); c.scale(S, S)
+        c.save(); c.new_path(); c.rectangle(-60, -327.6, 120, 40); c.clip()            # (below the cap's band only)
+        c.save(); c.translate(-14, -332); c.rotate(-0.5); c.scale(1, 0.5); c.new_path(); c.arc(0, 0, 17, 0, 2 * math.pi); c.restore()
+        c.set_source_rgb(*skin); c.fill(); c.restore()            # the forehead's shine is the front's
+        for sx in (-1, 1):                                        # the ears' backs, over the temples' grey (narrower from here)
+            c.save(); c.translate(sx * 51.5, -292); c.scale(4.6, 9.5); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+            c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*dv_.INK); c.set_line_width(1.4); c.stroke()
+        c.set_source_rgba(0.80, 0.55, 0.45, 0.7); c.set_line_width(1.5); c.set_line_cap(1)   # the nape: two folds (dh_back's)
+        for yy in (-268, -263):
+            c.new_path(); c.move_to(-10, yy + 3); c.curve_to(-4, yy, 4, yy, 10, yy + 3); c.stroke()   # bowed up: a fold, not a smile
+        c.set_line_cap(0)
+        cut(k, [(-21, y0 - 2), (21, y0 - 2), (40, y0 + 5), (48, y0 + 16), (w1, y1), (-w1, y1), (-48, y0 + 16), (-40, y0 + 5)],
+            dv_.VEST, shadow=False, lw=2.4)                       # the vest's back, the rig's own navy, sloped shoulders
+        c.set_source_rgb(*dv_.VEST_SHADE)
+        for sx in (-1, 1):                                        # the armholes' shade
+            c.new_path(); c.move_to(sx * 47, y0 + 18); c.curve_to(sx * 38, y0 + 34, sx * 40, y0 + 58, sx * 49, y0 + 70); c.line_to(sx * 49, y0 + 18); c.close_path(); c.fill()
+        c.set_line_width(1.8)
+        c.new_path(); c.move_to(-45, y0 + 24); c.curve_to(-20, y0 + 31, 20, y0 + 31, 45, y0 + 24); c.stroke()   # the yoke's seam
+        for sx in (-1, 1):                                        # the two side seams
+            c.new_path(); c.move_to(sx * 30, y0 + 29); c.curve_to(sx * 33, y0 + 80, sx * 35, y1 - 40, sx * 36, y1 - 7); c.stroke()
+        cut(k, [(-w1, y1 - 7), (w1, y1 - 7), (w1, y1), (-w1, y1)], dv_.VEST_SHADE, shadow=False, lw=1.6)        # the fleece hem
+        c.new_path(); c.move_to(-21, y0 - 2); c.curve_to(-10, y0 + 3, 10, y0 + 3, 21, y0 - 2)                   # the shirt's collar: a
+        c.line_to(22, y0 - 9); c.curve_to(10, y0 - 5, -10, y0 - 5, -22, y0 - 9); c.close_path()                 # narrow curved band
+        c.set_source_rgb(*dv_.SHIRT); c.fill_preserve(); c.set_source_rgb(*dv_.INK); c.set_line_width(1.6); c.stroke()
+        c.new_path(); c.rectangle(-14, y1 + 0.5, 28, 24); c.set_source_rgb(*dv_.KHAKI); c.fill()                # no fly at the back
+        cut(k, [(-49, y1), (49, y1), (49, y1 + 6), (-49, y1 + 6)], dv_.BELT, shadow=False, lw=1.4)              # the belt
+        c.set_source_rgb(*dv_.KHAKI_GAP); c.set_line_width(1.6)
+        c.new_path(); c.move_to(0, y1 + 6); c.line_to(0, y1 + 34); c.stroke()                                   # the seat's seam
+        for sx in (-1, 1):                                        # two welt pockets
+            c.new_path(); c.move_to(sx * 12, y1 + 20); c.line_to(sx * 37, y1 + 18); c.stroke()
+            c.new_path(); c.arc(sx * 24.5, y1 + 24, 1.6, 0, 2 * math.pi); c.fill()
+        c.restore()
+    else:
+        c.save(); c.translate(x, feet); c.scale(S, S)
+        cut(k, [(w0, y0), (-w0, y0), (w1, y1), (-w1, y1)], (0.13, 0.13, 0.17), shadow=False, lw=2.4)            # the vest's back
+        c.set_source_rgba(1, 1, 1, 0.16); c.set_line_width(1.6); c.new_path(); c.move_to(0, y0 + 8); c.line_to(0, y1); c.stroke()
+        cut(k, [(-17, y0 - 3), (17, y0 - 3), (15, y0 + 5), (0, y0 + 9), (-15, y0 + 5)], (0.98, 0.98, 0.96), shadow=False, lw=1.6)   # the collar
+        cut(k, [(-48, y1), (48, y1), (48, y1 + 20), (-48, y1 + 20)], dv_.KHAKI, shadow=False, lw=1.6)             # the trousers' seat
+        cut(k, [(-49, y1 - 1), (49, y1 - 1), (49, y1 + 5), (-49, y1 + 5)], (0.24, 0.18, 0.13), shadow=False, lw=1.4)   # the belt
+        c.set_source_rgb(0.12, 0.10, 0.09); c.set_line_width(1.6); c.new_path(); c.move_to(0, y1 + 5); c.line_to(0, y1 + 22); c.stroke()
+        c.set_source_rgba(0.80, 0.55, 0.45, 0.6); c.set_line_width(1.4)                                         # the neck's folds
+        for yy in (-272, -267):
+            c.new_path(); c.move_to(-9, yy); c.curve_to(-3, yy + 2, 3, yy + 2, 9, yy); c.stroke()
+        c.restore()
+    d_ = lambda q: (math.sin(math.radians(q)), math.cos(math.radians(q)))
+
+    def _again(path):                                             # his arms again, over the vest's back, piece by piece
+        c.save(); c.new_path(); path(); c.clip(); c.set_source(rig); c.paint(); c.restore()
+    for sd_, (a1, a2), hand in ((-1, pose[:2], o["hands"][0]), (1, pose[2:], o["hands"][1])):
+        sh = P(sd_ * 40, -244); el = (sh[0] + d_(a1)[0] * 48 * S, sh[1] + d_(a1)[1] * 48 * S)
+        for a_, b_ in ((sh, el), (el, hand)):
+            L = math.hypot(b_[0] - a_[0], b_[1] - a_[1]) or 1.0
+            ux, uy = (b_[0] - a_[0]) / L, (b_[1] - a_[1]) / L
+            nx, ny = -uy * 9.8 * S, ux * 9.8 * S
+
+            def quad(a_=a_, b_=b_, ux=ux, uy=uy, nx=nx, ny=ny):
+                c.move_to(a_[0] + nx, a_[1] + ny); c.line_to(b_[0] + ux * 4 * S + nx, b_[1] + uy * 4 * S + ny)
+                c.line_to(b_[0] + ux * 4 * S - nx, b_[1] + uy * 4 * S - ny); c.line_to(a_[0] - nx, a_[1] - ny); c.close_path()
+            _again(quad)
+        _again(lambda: c.arc(el[0], el[1], 9.8 * S, 0, 2 * math.pi))
+        _again(lambda: c.arc(hand[0], hand[1], 17 * S, 0, 2 * math.pi))
+    (lx, ly), (rx, ry) = o["hands"]
+    if torch == "one":                                            # v3 (cold: both hands behind him "cuffed, empty gloves"
+        tx, ty = rx, ry                                           # 2/2): the torch in one glove behind his back, the other
+        if beard:                                                 # arm hanging free
+            dn.beard_loose(k, tx - 34 * S, ty + 12 * S, S, 0.05, loops=True)
+        dn.torch(k, tx - 4 * S, ty, S * 1.7, math.pi, False)
+        oc_.handle_grip(k, tx, ty, 26 * S, math.pi, c4.GLOVE_WHITE)
+    elif torch:                                                   # the torch across his back, a glove at each end of the grip
+        tx, ty = (lx + rx) / 2, (ly + ry) / 2
+        if beard:
+            dn.beard_loose(k, tx - 30 * S, ty + 12 * S, S, 0.05, loops=True)
+        dn.torch(k, tx + 8 * S, ty, S * 1.7, math.pi, False)
+        for hx_, hy_ in ((lx, ly), (rx, ry)):
+            oc_.handle_grip(k, hx_, ty, 26 * S, math.pi, c4.GLOVE_WHITE)
+    if keys:
+        kx, ky = (lx, ly) if keys < 0 else (rx, ry)
+        po.keys(k, kx, ky + 6 * S, 1.1 * S, 0.0, 0.06, v4=True)
+        hp_.redraw_at(k, kx, ky)
+    return o

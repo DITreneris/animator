@@ -475,3 +475,61 @@ One row per version of anything (production process v2, rule 5). A version over 
   sleeves ended at the torch's ends, the hands mid-torch "an extra pair" -> v3b: the wrists run down into the grips
   (looked at, not cold-tested). Left: 6.3a her elbow under the beard "a dark ball" 2/2; 5.9b/6.2b the Client's elbow
   at the left edge 2/2; on5_hand_count does not see handle_grip hands (not hp.draw). Sheet on5_seq61_63_v4.
+- Scene 6, 6.4-6.7 v1 (Tomas 1 Dec, from his stock and noir reference screens: the overhead lamp and its pool, the
+  rest in the dark; behind her chair; over her shoulder; the profile two-shot). New shot64(beat) on the booth's
+  reverse set: _seated64 (her rig above the hips on a chair, a seated skirt), _lamp64 / _cone64 (the lamp pulled
+  down, the pool on the boards, the frame outside the cone darkened 0.30, 0.55 in 6.6), Father, the Client asleep,
+  two guard_clasp guards, Mom (granny, g_knit) at her table, the thread from under the table round the chair and
+  Don's ankles. 6.5 he behind her with the keys in his pinch, the beard on her shoulder; 6.6 over her head from
+  behind (screen-space bob and one hoop), the keys in the light; 6.7 her arm out at him, his ankles in the yarn.
+  Cold (2): the lamp "an interrogation spot" 2/2; the guards, the sleeper, the granny knitting 2/2; the keys on the
+  thread held up 2/2; 6.6 her head in front 2/2; 6.7 "the thread lassoes his feet, he is the one snared" 2/2. Missed
+  2/2: Father (hidden behind the Client: "a half-cropped figure"); 6.5 the beard on her shoulder ("a white fist at
+  her mouth, an extra hand"); 6.7 the point ("palm up, dismissive") and his turn to Father; the keys gone from his
+  hand in 6.7. 6.3b again: the beard under the torch from behind "an ownerless striped tuft" 2/2. Round 1; reported.
+  Sheet on5_seq64_67_v1. Hand count flags only Mom's knitting hands (the same pair drawn twice over the needles).
+- Scene 6, 6.4-6.7 v2 (Tomas: "Process"): TILT64 (the Client lower: Father's face clear), Father in a slit of light
+  in 6.7; 6.7 Don from behind (cop_back torch=False, legs, the keys in his glove), her pointing arm with a light
+  rim; BEARD_LOOPS (the elastic drawn when the beard is off his face: 6.3b, 6.5). 6.6 v1 byte-identical. Cold (2,
+  fresh), round 2: Father "the stern grey-haired man, lit by a spotlight, Don faces him" 2/2 (fixed); Don's back,
+  the keys low at his side 2/2; the thread looped at his shoes 2/2. Still missed 2/2: the beard off his face, third
+  time ("a white gloved hand on her shoulder" in 6.5; "a limp glove or tuft" under the torch in 6.3b); 6.7 her point
+  ("she reaches out to touch his elbow"); the keys changed hands across the cut (v3: keys=-1, his own left hand,
+  screen left from behind; looked at, not cold-tested). Also 2/2: the chair "a box she stands behind"; 6.6 her head
+  "a white dome, known only by the earring". Two rounds done: reported. Sheet on5_seq64_67_v3.
+- Don the cop from behind, redone (Tomas 1 Dec: "2/10, we have the from-behind lesson in the repo"): cop_back (drawn
+  from nothing, from dh_back's office Don) broke lesson 87 and CLAUDE.md "reuse what was approved". cop_back2: the
+  cop rig itself (dn.cop: body, sleeves, gloves, trousers, shoes, measures, IK poses), its face, shield, cord, tag
+  text and stain off, c4.traffic_cap's own top and band without visor or badge, the vest's back and collar over the
+  chest, the neck's folds, the belt and seat; his arms again on top by the rig's second pass through the bones'
+  outlines. Model sheet on5_cop_back2_sheet_v1 (front, back, keys, torch behind). Used in 6.3b v5 and 6.7 v4
+  (COPBACK2; the old ones stay behind the flag). 6.6 v2: my from-nothing head replaced by the file's own back_sofia
+  (her rig's hair and hoops), greyed on its own layer. Cold (2, fresh, frames 6.3a-6.7): "it is Don: the same cap,
+  ears, vest, white sleeves" 2/2; the back 7/10 in 6.3b, 5/10 in 6.7 ("grey, the cap's band melts into the dark":
+  he stands outside the lamp's cone); her head in 6.6 5/10 ("a striped dome, known by the hoop"); no extra or
+  detached hands 2/2. Left: a thin sliver of the tag's colour band at his right sleeve at sheet size.
+- BACK_MASTER v2 (the back audit 6/10; Tomas: "no hair band at the back of the head, do the rest"): cop_back2's
+  overlay rebuilt from the rig's constants (don_v4 VEST, VEST_SHADE, SHIRT, BELT, KHAKI, KHAKI_GAP; v1 used the wrong
+  near-black): sloped shoulders, a yoke seam, two side seams, armhole shade, the fleece hem; the collar a narrow
+  curved band; the forehead's shine off, the ears' backs over the temples' grey, two nape folds (dh_back's bald
+  head, no hair band); the belt, the seat's seam, two welt pockets, no fly; the cap's crown seam; hands `quiet`
+  (canon row added: a hand hanging, seen from behind). v1 stays behind BACK_MASTER False. Sheet
+  on5_cop_back_master_v2 (front beside back). Variants (keys, torch) wait for his OK on the master.
+- BACK_MASTER approved (Tomas 1 Dec: "Tvirtinam"). Variants from it, sheet on5_cop_back2_sheet_v2: the keys in his
+  own left glove (`grab`, the ring first, the fingers redrawn over it), the torch across his back in two canon
+  handle_grips, the beard under it. Boards: 6.3b v6, 6.7 v5 (DONLIT67: the lamp's spill on his back; cold v4: "grey,
+  the cap melts into the dark" 2/2), 6.6 v3 (back_sofia pulled back: both hoops and her shoulders in frame).
+  Sheet on5_seq63_67_v5. Looked at, not cold-tested yet.
+- Scene 6 v3 (Tomas: "Tvarkom"): the beard cut from 6.5 (BEARD65; script 6.5); 6.7 Don a step further, her finger
+  level at him with dark between them; CHAIR_V2 (back posts, top rail, the seat's edge past her hips, legs clear of
+  the gown, her shoes). Whole scene 6 cold test (11 frames 5.10d-6.7, 2 fresh viewers): about 4 of 5 beats: the
+  whistle and the beard off 2/2; "she is secretly hiding the keys" 2/2; the keys on the thread found, her gasp 2/2;
+  6.7 "she points, his back, he faces the lit boss, the thread round his feet: he cannot leave" 2/2; 6.3 "he hides
+  the torch and beard behind his back" 1/2, "an arrest, cuffed" 1/2. Shared faults: 6.3b the hands behind his back
+  "cuffed, empty gloves" 2/2; 6.7 Don "ghosted, a floating hat" 2/2 (my lit ellipse) -> DONLIT67 off, the room
+  less dark in 6.7 (0.16); the nape fold "a smile on the back of his head" 1/2 -> bowed the other way, lower (a
+  small change to the approved BACK_MASTER, reported). Script rows 6.2, 6.3, 6.5, 6.7 updated. Sheet
+  on5_scene6_whole_v2. The last two changes looked at, not cold-tested.
+- 6.3b v8 (Tomas: "fix the hands, then commit"): cop_back2 torch="one": the torch in one glove behind his back
+  (canon handle_grip), the other arm hanging (`quiet`); both hands behind him had read "cuffed, empty gloves" 2/2.
+  Sheets on5_cop_back2_sheet_v3, on5_scene6_whole_v3. Looked at, not cold-tested.
