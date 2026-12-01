@@ -37,6 +37,15 @@ V4 = [False]                                               # v4 (the hall cold t
                                                            # helmet: a tall white plume, thick wraps, cloth tails; the stone blue like
                                                            # the screen; the screen's face in blue (kept through the grey pass)
 V3 = [False]                                               # v3 (second review 7.2, Tomas "tvarkom"): see sheet3()
+HANDS5 = [0]                                               # 5.3 hands audit (Tomas 30 Nov "revise Pam and hands canon"): Pierrot
+                                                           # records her arms (front_arm redraws one over the ruff, its cuff and
+                                                           # hand with it); the fakir keeps its own hands (kit's, not hands_ps)
+FEMALE_HAND = 15.0 / 17.0                                   # the class sheet: male 17, female 15
+FORK_V2 = [False]                                          # props v2 (30 Nov review): the fork's head curved, a glint (props_on5)
+FORK_S = [None]                                            # 5.3 v11 (Tomas: "suderink sakuciu proporcijas"): one fork size
+TAIL5 = [False]                                            # the turban's tails short and tucked (see turban3)
+ARMS = []                                                  # under HANDS5: (matrix, kit.arm args) per arm, screen-left first
+_OWN_HAND = [None]                                         # the robot's hand hook (on5_hands.people() keeps kit's own here)
 POSES = {
     "stand": ((-4, 0, 4, 0), ("relax_s", "relax_s")),
     "board": (pm.ik(-1, -92, BT + 2) + pm.ik(1, 92, BT + 2), ("palm", "palm")),     # at the board: arms out, still
@@ -169,16 +178,61 @@ def cuffs(k, o, s):
             (dx, dy), _arm = dirs[i]                               # forearm, behind the hand (over it, it read as a held card)
             n = math.hypot(dx, dy) or 1.0
             dx, dy = dx / n, dy / n
-            c.save(); c.translate(hx_ - dx * 20 * s, hy_ - dy * 20 * s); c.rotate(math.atan2(dy, dx) + math.pi / 2); c.scale(s, s)
+            bk = 9 if HANDS5[0] >= 3 else 20                            # HANDS5 (review 30 Nov): on the wrist, not a long wrist above it
+            c.save(); c.translate(hx_ - dx * bk * s, hy_ - dy * bk * s); c.rotate(math.atan2(dy, dx) + math.pi / 2); c.scale(s, s)
         else:
             c.save(); c.translate(hx_, hy_ - 10 * s); c.scale(s, s)
         c.new_path()
-        for i in range(9):
+        r_out, r_in = (11, 8) if HANDS5[0] >= 9 else (15, 10)     # v9: the frill hugs the wrist (a sleeve no wider than
+        for i in range(9):                                         # the arm, the canon; the frill only just past it)
             a = 2 * math.pi * i / 8
-            r = 15 if i % 2 == 0 else 10
+            r = r_out if i % 2 == 0 else r_in
             c.line_to(math.cos(a) * r, math.sin(a) * r * 0.6)
         c.close_path(); c.set_source_rgb(*WHITE); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.6); c.stroke()
         c.restore()
+
+
+def front_arm(k, i, s):
+    """HANDS5: arm i's forearm drawn again on top (the hush: the forearm comes up over the ruff, so the hand does not
+    grow out of the collar), then its frilled cuff on the wrist, then the hand. Needs the arms recorded (HANDS5)."""
+    m, a, kw = ARMS[i]
+    sx, sy, a1, a2, col, skin = a[:6]
+    ln, w = kw.get("ln", 48), kw.get("w", 17)
+    d = lambda t: (math.sin(math.radians(t)), math.cos(math.radians(t)))
+    ex, ey = sx + d(a1)[0] * ln, sy + d(a1)[1] * ln
+    hx, hy = ex + d(a1 + a2)[0] * ln, ey + d(a1 + a2)[1] * ln
+    c = k.c
+    c.save(); c.set_matrix(m)
+    ang = math.atan2(hy - ey, hx - ex)
+    nx, ny = -math.sin(ang) * w / 2, math.cos(ang) * w / 2
+    cut(k, [(ex + nx, ey + ny), (hx + nx, hy + ny), (hx - nx, hy - ny), (ex - nx, ey - ny)], col, shadow=False, lw=2)
+    c.new_path(); c.arc(ex, ey, w / 2 - 1.0, 0, 2 * math.pi); c.set_source_rgb(*col); c.fill()
+    fx, fy = d(a1 + a2)                                           # the cuff across the wrist, behind the hand
+    c.save(); c.translate(hx - fx * (9 if HANDS5[0] >= 3 else 20), hy - fy * (9 if HANDS5[0] >= 3 else 20)); c.rotate(math.atan2(fy, fx) + math.pi / 2)
+    c.new_path()
+    for j in range(9):
+        t = 2 * math.pi * j / 8
+        r = 15 if j % 2 == 0 else 10
+        c.line_to(math.cos(t) * r, math.sin(t) * r * 0.6)
+    c.close_path(); c.set_source_rgb(*WHITE); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.6); c.stroke()
+    c.restore()
+    px_, py_ = c.user_to_device(hx, hy)
+    c.restore()
+    hp.redraw_at(k, *c.device_to_user(px_, py_))
+
+
+def wink(k, hx, hy, s, side=1):
+    """v4 (5.3): one eye shut behind her glasses (side 1: screen-right), a happy closed arc and a cheek lift."""
+    c = k.c
+    c.save(); c.translate(hx, hy); c.scale(s, s)
+    sx = 17 * side
+    c.save(); c.new_path(); c.arc(sx, 4, 13.5, 0, 2 * math.pi); c.clip()
+    c.set_source_rgb(*PALE); c.paint()
+    c.restore()
+    c.set_source_rgb(*INK); c.set_line_width(3); c.set_line_cap(1)
+    c.new_path(); c.arc(sx, 9, 8, math.pi * 1.1, math.pi * 1.9); c.stroke()
+    c.set_line_cap(0)
+    c.restore()
 
 
 def lids(k, hx, hy, s, amt=0.45):
@@ -194,7 +248,7 @@ def lids(k, hx, hy, s, amt=0.45):
     c.restore()
 
 
-def pierrot(k, x, feet, s=0.54, pose="stand", face="neutral", look=(0, 0), seed=40, tear_=True, lean=0.0, calm=True):
+def pierrot(k, x, feet, s=0.54, pose="stand", face="neutral", look=(0, 0), seed=40, tear_=True, lean=0.0, calm=True, mouth=None):
     """Pam as Pierrot: white, loose, a ruff, three black pompoms, white face paint, a black skullcap, one black tear;
     her own glasses and bob (her features stay)."""
     p, gest = POSES.get(pose, (pose, ("relax_s", "relax_s")))
@@ -204,8 +258,27 @@ def pierrot(k, x, feet, s=0.54, pose="stand", face="neutral", look=(0, 0), seed=
                (pm, "PURPLE_DARK", WHITE_SHADE), (px, "TROUSERS", WHITE), (px, "TROUSERS_DARK", WHITE_SHADE),
                (px, "TRAINER", SLIPPER), (pm, "_costume", _pierrot_front), *extra):
         hp.reset(*gest)
-        o = pb.pam(k, x, feet, s, p, face, look, seed, glasses="low", brooch=False, badge=False, lean=lean)
+        if HANDS5[0] >= 9:                                         # v9: the canon's female hand size (male 17, female 15)
+            hk = kit.HAND[0]
+            if hk is not None:
+                kit.HAND[0] = lambda k_, hx_, hy_, w_, *a_: hk(k_, hx_, hy_, w_ * FEMALE_HAND, *a_)
+        if HANDS5[0]:
+            del ARMS[:]
+            arm0 = kit.arm
+
+            def rec(k_, *a, **kw):
+                ARMS.append((k_.c.get_matrix(), a, kw))
+                return arm0(k_, *a, **kw)
+            kit.arm = rec
+            try:
+                o = pb.pam(k, x, feet, s, p, face, look, seed, glasses="low", brooch=False, badge=False, lean=lean, mouth=mouth)
+            finally:
+                kit.arm = arm0
+        else:
+            o = pb.pam(k, x, feet, s, p, face, look, seed, glasses="low", brooch=False, badge=False, lean=lean)
         hp.redraw_late(k)
+        if HANDS5[0] >= 9 and hk is not None:
+            kit.HAND[0] = hk
     hx, hy = o["head"]
     if V2[0] and calm:
         lids(k, hx, hy, s)
@@ -234,6 +307,18 @@ def _screen(orig):
 def _screen4(orig):
     """v4: APPROVE? with a face: two happy eyes over the word, all in the screen's blue."""
     def screen_face(k, face, look=(0, 0), talk=0.0, side=1):
+        if face == "approved":                                  # 5.3 v6 (Tomas 30 Nov): after her catch, wide eyes, the word
+            c = k.c                                             # turned APPROVED with a tick (approving what it did not see)
+            c.set_source_rgb(*wk.GLOW)
+            for ex in (-14, 14):
+                c.new_path(); c.arc(ex, -9, 6.5, 0, 2 * math.pi); c.set_line_width(3.2); c.stroke()
+                c.new_path(); c.arc(ex, -9, 2.4, 0, 2 * math.pi); c.fill()
+            c.select_font_face("Inter", 0, 1); c.set_font_size(11.0)
+            e = c.text_extents("APPROVED"); c.move_to(-e.x_advance / 2 - 5, 17); c.show_text("APPROVED")
+            x0 = e.x_advance / 2 - 2
+            c.set_line_width(2.6); c.set_line_cap(1); c.new_path(); c.move_to(x0, 12); c.line_to(x0 + 3.5, 16); c.line_to(x0 + 10, 7); c.stroke()
+            c.set_line_cap(0)
+            return
         if face != "approve":
             return orig(k, face, look, talk, side)
         c = k.c
@@ -259,8 +344,12 @@ def turban3(k, hx, hy, s):
         c.move_to(*a); c.curve_to(a[0] + 30, a[1] - 16, b[0] - 30, b[1] + 16, *b); c.stroke()
     c.set_line_cap(0)
     cut(k, [(44, -6), (66, -18), (74, 8), (56, 16)], TURBAN, shadow=False, lw=2.2)          # the knot
-    cut(k, [(58, 10), (80, 46), (74, 92), (62, 90), (66, 50), (50, 16)], TURBAN_D, shadow=False, lw=1.8)   # tail 1, to the shoulder
-    cut(k, [(64, 12), (92, 40), (90, 76), (80, 74), (80, 44), (58, 18)], TURBAN, shadow=False, lw=1.8)     # tail 2
+    if TAIL5[0]:                                                   # TAIL5 (5.3 cold test 30 Nov: the long tails read as a third
+        cut(k, [(56, 10), (72, 28), (66, 44), (56, 40), (58, 26), (50, 16)], TURBAN_D, shadow=False, lw=1.8)   # arm): two short
+        cut(k, [(62, 12), (80, 26), (78, 40), (70, 38), (68, 26), (58, 18)], TURBAN, shadow=False, lw=1.8)     # tucked flaps
+    else:
+        cut(k, [(58, 10), (80, 46), (74, 92), (62, 90), (66, 50), (50, 16)], TURBAN_D, shadow=False, lw=1.8)   # tail 1, to the shoulder
+        cut(k, [(64, 12), (92, 40), (90, 76), (80, 74), (80, 44), (58, 18)], TURBAN, shadow=False, lw=1.8)     # tail 2
     c.set_source_rgb(*INK); c.set_line_width(2.4)                                          # the plume's quill
     c.move_to(-2, -38); c.curve_to(-6, -80, 18, -110, 6, -150); c.stroke()
     c.new_path(); c.move_to(-2, -40); c.curve_to(-30, -80, -14, -120, 6, -152); c.curve_to(30, -118, 26, -80, -2, -40)
@@ -353,7 +442,14 @@ def fakir(k, x, feet, s=0.7, pose="stand", face="eager", look=(0, 0), side=-1, h
     if V2[0] and not V4[0]:                                        # v4 (Tomas): no cape, the turban carries the fakir
         cape(k, x, feet, s, side)
     with _swap((wk, "TIE", (0.12, 0.12, 0.14)), (wk, "screen_face", (_screen4 if V4[0] else _screen)(wk.screen_face))):
-        o = wk.robot(k, x, feet, s, pose, face, look, side=side, badge=False)
+        if HANDS5[0]:                                              # the robot keeps its own hands (the canon: claws are its rig's)
+            hk = kit.HAND[0]; kit.HAND[0] = _OWN_HAND[0]
+            try:
+                o = wk.robot(k, x, feet, s, pose, face, look, side=side, badge=False)
+            finally:
+                kit.HAND[0] = hk
+        else:
+            o = wk.robot(k, x, feet, s, pose, face, look, side=side, badge=False)
     hx, hy = o["head"]
     (turban3 if V4[0] else turban2 if V2[0] else turban)(k, hx, hy, s)
     if holding:
@@ -362,7 +458,8 @@ def fakir(k, x, feet, s=0.7, pose="stand", face="eager", look=(0, 0), side=-1, h
             import of_cast as oc
             a = math.pi + 0.35 if side < 0 else -0.35              # the tines toward Pam
             ca, sa = math.cos(a), math.sin(a)
-            fork(k, fx - ca * 22 * s, fy - sa * 22 * s, a, s * 1.1, stuck=False)
+            fs_ = FORK_S[0] or s * 1.1                             # FORK_S (5.3 v11): one fork size for every fork
+            fork(k, fx - ca * 22 * s * fs_ / (s * 1.1), fy - sa * 22 * s * fs_ / (s * 1.1), a, fs_, stuck=False)
             oc.handle_grip(k, fx, fy, 22 * s, a, STEEL)
         else:
             fork(k, fx, fy, -2.0 if side < 0 else -1.1, s * 1.1, stuck=False)
@@ -378,6 +475,11 @@ def fork(k, x, y, ang, s=1.0, stuck=True):
     for col, w in ((INK, 6.5), (STEEL, 4)):
         c.set_source_rgb(*col); c.set_line_width(w); c.set_line_cap(1)
         c.move_to(0, 0); c.line_to(40, 0); c.stroke()
+    if FORK_V2[0] and not stuck:
+        import props_on5 as po
+        (po.fork_head3 if FORK_V2[0] >= 3 else po.fork_head)(k)
+        c.restore()
+        return
     c.new_path(); c.move_to(40, -5); c.line_to(46, -7); c.line_to(46, 7); c.line_to(40, 5); c.close_path()
     c.set_source_rgb(*STEEL); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.4); c.stroke()
     if not stuck:
@@ -411,14 +513,21 @@ def fork_stuck3(k, x, y, s, ang=0.42):
     for dy in (-6, -2, 2, 6):
         c.new_path(); c.arc(x - sa * dy * s, y + ca * dy * s, 1.6 * s, 0, 2 * math.pi); c.set_source_rgb(0.10, 0.07, 0.05); c.fill()
     c.save(); c.translate(x, y); c.rotate(ang + math.pi); c.scale(s, s)       # the whole fork, tips at the origin
-    c.translate(-60, 0)
+    c.translate(-76 if FORK_V2[0] >= 3 else -60, 0)                  # (props v3: the longer tines)
     for col, w in ((INK, 6.5), (STEEL, 4)):
         c.set_source_rgb(*col); c.set_line_width(w); c.set_line_cap(1); c.move_to(0, 0); c.line_to(40, 0); c.stroke()
+    if FORK_V2[0]:                                                 # props v2: the curved head; the tines into the holes
+        import props_on5 as po
+        (po.fork_head3 if FORK_V2[0] >= 3 else po.fork_head)(k)
+        c.set_line_cap(0)
+        c.restore()
+        return
     c.new_path(); c.move_to(40, -5); c.line_to(46, -7); c.line_to(46, 7); c.line_to(40, 5); c.close_path()
     c.set_source_rgb(*STEEL); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.4); c.stroke()
+    tip = 60 if HANDS5[0] >= 3 else 56                                 # HANDS5 (review 30 Nov): the tines run into their holes
     for dy in (-6, -2, 2, 6):
-        c.set_source_rgb(*INK); c.set_line_width(2.6); c.move_to(46, dy); c.line_to(56, dy); c.stroke()
-        c.set_source_rgb(*STEEL); c.set_line_width(1.2); c.move_to(46, dy); c.line_to(56, dy); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(2.6); c.move_to(46, dy); c.line_to(tip, dy); c.stroke()
+        c.set_source_rgb(*STEEL); c.set_line_width(1.2); c.move_to(46, dy); c.line_to(tip, dy); c.stroke()
     c.set_line_cap(0)
     c.restore()
 

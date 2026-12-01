@@ -22,19 +22,19 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 | 4.1 | Santa Don | both | the trumpet | **pending: `trumpet`** (one hand on the valves, one under) |
 | 4.2 | Santa Don | L | pulls his hat down by the brim | `clutch` |
 | 4.3 | Sofía | R | the coin, dropped from shoulder height | `pinch`, then `palm` open |
-| 5.2 | Sofía | both | the pill bottle; the cap will not turn | `grab` (bottle) + `grab` (cap) |
-| 5.2 | Sofía | L | the bottle at her teeth | `grab`; the mouth is a face job, not a hand |
+| 5.2 | Sofía | both | the poison bottle held up to her teeth (the cork) | `grab` × 2, low on its body: the skull shows (30 Nov) |
+| 5.2 | Sofía | L / R | b: the bottle by its neck after the pop; c: tipped over the glass, held by its shoulder, drops falling; the other hand `quiet` | `grab`; the cork in her teeth is a face job, not a hand |
 | 5.2 | Sofía | R | two pills into the glass | `pinch`, her sleeve in frame |
-| 5.3 | Pam-Cat | R | catches the cap without looking | `grab` |
-| 5.3 | Pam-Cat | L | a finger laid on her lips | **pending: `hush`** (a raised point beside the face failed the gesture gate in episode 16) |
-| 5.4 | Mom, agent | both | two glasses swapped under the umbrella's edge, black gloves | `grab` × 2 |
+| 5.3 | Pam-Cat | R | catches the robot's fork without looking; holds it, the tines toward her eye (short of it) | `quiet` while the arm rises, `grab` on the catch (hands_ps; the fork in the hand's own frame, the hand again on top). People: hands_ps only; Pam at the class sheet's female size (15 of 17) |
+| 5.3 | Pam-Cat | L | hangs at her side | `quiet` (the canon's rest) |
+| 5.4 | Mom, agent | both | two glasses swapped on the lit table under the umbrella's dome, black gloves at the stems | `grab` in a glove × 2: **canon row from 30 Nov** (Tomas changed the canon for this job) |
 | 5.4 | Mom, granny | both | knitting again | **pending: `knit`** |
 | 5.5 | the Client | R | lifts the glass to her, drinks | `grab` |
 | 5.6 | the Client | R | his cheek on his fist | `fist` |
 | 5.6 | Sofía | R | props him upright with one finger | `point` |
-| 5.7 | Mom | L | her hand cupped at Father's ear | `palm` |
+| 5.7 | Mom, agent | R | the open umbrella held out at 3/4, the board to us; her sleeve off the frame's left edge | `handle_grip` (v5b, umbrella_on5); the whisper row dropped (Tomas 30 Nov) |
 | 5.8 | Father | R | slides the keys across the table, the ringed hand flat | `palm`, his sleeve and chin in frame |
-| 5.9 | Sofía | R | the key ring caught in the air after her shoe flips it; held up | `grab`, then `pinch` (the ring) |
+| 5.9 | Sofía | L (screen) | v11: her gloved palm over the keys on the lit table, as Father's palm in 5.8a (the raised ring failed three cold rounds) | `palm` in a glove (canon row "A gloved palm over keys lying on a table") |
 | 5.10 | Santa Don | R | on the door's edge, peering | `clutch` |
 | 5.10 | Don, half-changed | R | one white glove on | `quiet` (glove) |
 | 6.1 | Don the cop | R | feels the beard on his cap, pulls it off | `grab` |
@@ -42,7 +42,8 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 | 6.2 | Sofía | R | the keys up, then behind her back | `pinch` |
 | 6.3 | Don the cop | L | the torch behind his back | `handle_grip` |
 | 6.4 | Don the cop | R | pulls the booth's lamp down | `handle_grip` |
-| 6.4 | the guards | both | arms folded | `quiet` (tucked: check `tuck` is not used; it is a retired shape) |
+| 6.4 | the guards | both | hands clasped at the belt | **`clasp`** (episode row, 29 Nov, below) |
+| 5.1, 6.x | the guards | both | hands clasped at the belt | **`clasp`** |
 | 6.5 | Don the cop | R | round behind her, comes up with the keys | `pinch`, the owner in frame |
 | 6.6 | Don the cop | R | the keys held up between them | `pinch` |
 | 6.7 | Sofía | R | points at him, level | `point` |
@@ -51,13 +52,19 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 | 7.3 | Don | both | pulls his vest straight | `clutch` × 2 (the vest's hem) |
 | 7.4 | Pam | R | sets a cup down | `grab` |
 
+## Episode rows (tested)
+
+| Job | Shape | Test |
+|---|---|---|
+| `clasp`: a guard's hands clasped at the belt | one `fist`, the other `palm` over it (`hands_ps` through dh_cast's FRONT_HAND/BACK_HAND hooks, the front hand x1.15), elbows out; `on5_board_b05.guard_clasp` | silhouettes round 1 (hanging / hips / the old pose) and 2 (hips / hanging / clasped): split, the clasp is invisible in a silhouette; round 3 (Tomas: "rankos matomos"), the drawn pose at 270 px: 2/2 "a bodyguard, hands clasped low at the belt, not crossed arms" (29 Nov) |
+
 ## Pending rows (4)
 
 | Job | Where | Why it has no row | Test |
 |---|---|---|---|
 | `knit` | 1.2, 3.3, 5.4, 7.2 | two thin tools, one per hand, tips crossing; `pinch` twice may read as two pens | three silhouettes: needles crossed low at the lap; needles high with the knitting hanging; one hand only moving |
 | `trumpet` | 4.1 | an instrument at the mouth, two hands; near `handle_grip` but the prop is at the face (no prop over the face: the bell points down and away) | three silhouettes: side on, bell down; three-quarters; one-handed |
-| `hush` | 5.3 | a fingertip on the lips is a hand at the face; the raised `point` row is for a thing above the head | three silhouettes: the finger across closed lips, side on; three-quarters with the wink; the finger an inch off the lips |
+| ~~`hush`~~ | 5.3 | **cut from the script (Tomas 30 Nov).** Drawn without the silhouette test first (a fault: rules §0 step 2): v1–v3 failed an outside review and a cold test (a hand at the mouth, a target by the shoulder folding the arm: the canon's own Gestures and Arm notes). An open-hands vanish (`spread`) failed too and was cut. No row; the canon page is not changed | not run |
 | umbrella as a hook (2.1) | 2.1 | `handle_grip` exists, but here the arm hangs her whole weight straight up | not a new row if the still passes: the elbow bent 20° or more, or it is a pole |
 
 ## Not hands, but checked with them
@@ -69,7 +76,7 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 ## Next
 
 1. Tomas's notes on this table.
-2. Silhouette tests for `knit`, `trumpet`, `hush`; a still for the hook in 2.1.
+2. Silhouette tests for `knit`, `trumpet`; a still for the hook in 2.1.
 3. The film's hand gate reads this table by shot; a hand not on its shot's list fails.
 
 ## Added 29 Nov (the umbrella prop v2, `src/umbrella_on5.py`)

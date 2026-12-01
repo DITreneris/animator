@@ -301,6 +301,9 @@ def club2(c):
     c.restore()
 
 
+NO_RIBBON = [False]
+
+
 def leftovers(c):
     """v2: the party is over: a crate of taken-down baubles by the ladder (in the back), confetti, a ribbon, a crushed
     cup on the stones (in front)."""
@@ -316,11 +319,15 @@ def leftovers(c):
         c.save(); c.translate(x, y); c.rotate(r.uniform(0, 3)); c.scale(1.0, 0.45)
         c.rectangle(-2.5, -2.5, 5, 5); c.set_source_rgba(*r.choice(((0.85, 0.85, 0.82), (0.55, 0.62, 0.78), (0.70, 0.66, 0.58))), 0.8); c.fill()
         c.restore()
-    c.set_source_rgb(0.74, 0.74, 0.78); c.set_line_width(4); c.set_line_cap(1)         # a ribbon (pale, not red)
-    c.move_to(330, 850); c.curve_to(350, 836, 372, 862, 392, 846); c.curve_to(404, 838, 410, 850, 420, 846); c.stroke()
-    c.set_line_cap(0)
-    _poly(c, [(470, 812), (490, 806), (496, 820), (486, 828), (472, 824)], (0.86, 0.84, 0.80))   # a crushed cup
-    _poly(c, [(474, 812), (490, 806), (488, 810), (476, 816)], (0.60, 0.58, 0.55))
+    if NO_RIBBON[0]:                                       # 4.3 v6 (cold test: "a rope, a cable, a rat's tail?"): no job, out
+        c.set_line_cap(0)
+    else:
+      c.set_source_rgb(0.74, 0.74, 0.78); c.set_line_width(4); c.set_line_cap(1)         # a ribbon (pale, not red)
+      c.move_to(330, 850); c.curve_to(350, 836, 372, 862, 392, 846); c.curve_to(404, 838, 410, 850, 420, 846); c.stroke()
+      c.set_line_cap(0)
+    if not NO_RIBBON[0]:                                   # 4.3 v6: the crushed cup out too ("litter? a note?": no job)
+        _poly(c, [(470, 812), (490, 806), (496, 820), (486, 828), (472, 824)], (0.86, 0.84, 0.80))   # a crushed cup
+        _poly(c, [(474, 812), (490, 806), (488, 810), (476, 816)], (0.60, 0.58, 0.55))
 
 
 def paving2(c):
