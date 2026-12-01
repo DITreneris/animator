@@ -84,3 +84,21 @@ Confession as relief. The kidneys refill the bladder through the tubes, so the l
 - Title rule: the tap's right arm ended under the "D" at rest and left it as the tap turned; DISCLOSURE tightened,
   overlap with every moving part on every frame now 0.
 - Boards: `v1_frame0_1080.png`, `v1_bar1_10fps.jpg`, `v1_falsestart_bar4.jpg`, `v1_join.jpg`, `v1_overview_phone.jpg`.
+
+## Render v01 (1 Dec)
+
+- Sound (`src/music.py`), at Tomas's word ("turi būti kaip upelis čiurlena", it must babble like a brook): no waltz.
+  A brook: ~95 bubbles a second (rising sine chirps, 380-2400 Hz) over band noise around 900 Hz, one cycle of
+  events placed in all three cycles and the noise tiled, so it closes. Over it a harp rippling six notes a beat,
+  Dm | Dm | Gm | A | A7, a low string on each downbeat, a high celesta line. On the clock: the slam and the pour on 0,
+  a sigh, the clack on 45, a plink on every drip, ratchet + scrape + snap on the false starts, the build in bar 5.
+- Events were placed at `int((t+k*L)*SR)`: cycles 2 and 3 differed by one-sample offsets. Now `round(t*SR)+k*n`;
+  cycles identical (max diff 0.0).
+- After AAC: -14.0 LUFS, peak -3.0 dBFS. 225 / 675 frames counted in the files.
+- Gate: first run failed L1: the join (1.78) was bigger than any step inside (1.13): the last 99 px of the lattice,
+  the stream starting and the bowl lighting in one frame. The slam now spreads over 221-224 (the lattice gives to
+  194 px, the first spurt comes as the tap turns): join 0.83 by our measure, L1 passes (1.26 vs 1.29).
+  L2 fails at the join (height x0.98, width x1.06). Join moved to 135 / 90 / 45: x0.88 / x0.91 / x0.85 and
+  width x0.66 at 45, so L2 measures the hits, not a seam. `--validate`: 5 of 5 planted faults caught.
+- Frames rebuilt after the last change: 208-224 and 0-2 (the change touches 214-224 only).
+- Not checked: nobody has heard it; the brook is synthesised.

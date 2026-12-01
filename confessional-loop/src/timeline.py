@@ -53,7 +53,7 @@ def lat(c):
     if c<45: return 240.0*(1-ss((c-28)/17.0)**1.6)                  # slides shut, accelerating into the clack
     v=kick(c,45,3.0,2.5,2.2)                                          # the clack on 45
     v+=jerk(c,90,45.0)+jerk(c,135,80.0)                               # false starts: it jerks open and the latch snaps it back
-    if c>=214: v+=240.0*ss((c-214)/11.0)**2.2*0.62                   # bar 5: it starts to give (149 px at 224)
+    if c>=214: v+=240.0*ss((c-214)/11.0)**1.7*0.84                   # bar 5: it gives (about 195 px at 224), the slam finishes on 0
     return max(v,0.0)
 def brain(c):
     c=c%N
@@ -95,6 +95,7 @@ def flow(c):
     c=c%N
     if c<24: return 1.0
     if c<34: return 1-ss((c-24)/10.0)
+    if c>=221: return 0.75*ss((c-221)/3.5)                          # the first spurt comes as the tap turns, before 0
     return 0.0
 def light(c):
     """the whole niche on the release: a flash that rises into the bar line over the last 4 frames, never a jump"""
