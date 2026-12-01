@@ -104,7 +104,8 @@ def draw_rope(img,pts,w=19):
     lay=cv2.GaussianBlur(lay,(0,0),0.9); col=cv2.GaussianBlur(col,(0,0),0.7)
     sh=cv2.GaussianBlur(np.roll(np.roll(lay,7,0),6,1),(0,0),4); img=img*(1-0.38*sh[...,None])
     return over(img,col,lay)
-def pose(alpha=0.0, clap=0.0, press=None, free=0.0):
+BRW=None; BRC=np.array((696.,1440.),np.float32)
+def pose(alpha=0.0, clap=0.0, press=None, free=0.0, swell=0.0, shiver=0.0):
     """alpha: pan angle in degrees (negative = the stirrup's side down); clap: clapper angle relative to the bell"""
     if press is None: press=float(np.clip(alpha/3.5,0,1))
     th_t=bell_angle(alpha); th=th_t+free; MP=R(P,alpha); MC=R(C,th)
@@ -122,7 +123,12 @@ def pose(alpha=0.0, clap=0.0, press=None, free=0.0):
     img=over(img,warp(BM,MC),warp(BELL,MC,cv2.INTER_LINEAR))
     # pan + brain + stirrup + knot on the pan pin
     pan_a=np.maximum.reduce([SPR['PAN'],SPR['STI'],SPR['KNOT']])
-    img=over(img,warp(PL*(1-SPR['KNOT'][...,None])+M*SPR['KNOT'][...,None],MP),warp(pan_a,MP,cv2.INTER_LINEAR))
+    pan_c=PL*(1-SPR['KNOT'][...,None])+M*SPR['KNOT'][...,None]
+    if swell>0 and BRW is not None:                       # the brain swells from its seat on the pan; nothing is uncovered
+        yy,xx=np.mgrid[0:H,0:W].astype(np.float32); k=swell*BRW
+        mx=(xx-k*(xx-BRC[0])).astype(np.float32); my=(yy-k*1.5*(yy-BRC[1])).astype(np.float32)
+        pan_c=cv2.remap(pan_c,mx,my,cv2.INTER_LINEAR); pan_a=cv2.remap(pan_a,mx,my,cv2.INTER_LINEAR)
+    img=over(img,warp(pan_c,MP),warp(pan_a,MP,cv2.INTER_LINEAR))
     img=over(img,M,SPR['STATIC'])
     # bones: J2 rides on the pan; J1 from two circles (malleus about the eardrum pin, incus to J2)
     j2=tp(MP,J2); e0=E0+0.5*(j2-J2)                  # the eardrum gives half the stirrup's travel (it is pressed in, then springs back)
@@ -138,9 +144,22 @@ def pose(alpha=0.0, clap=0.0, press=None, free=0.0):
     arc=[PUL+PR_*np.array([np.cos(t),np.sin(t)]) for t in np.linspace(a1,a2,14)]
     L,_=rope_len(kp,kl); slack=max(L0-L,0.0)
     seg=[tr+(kl-tr)*t for t in np.linspace(0,1,16)]
-    if slack>0.5:
-        v=kl-tr; n=-np.array([v[1],-v[0]])/np.hypot(*v); sag=min(0.45*np.sqrt(3*slack*np.hypot(*v)/8),34.0)   # the spare length bows the strand toward the wall
-        seg=[p+n*sag*np.sin(np.pi*t)*1.0 for p,t in zip(seg,np.linspace(0,1,16))]
-    img=draw_rope(img,[kp]+arc+seg[1:])
+    if slack>0.5:                                         # spare rope hangs: straight down from the pulley, a loop below the knot
+        target=np.hypot(*(kl-tr))+slack; ts=np.linspace(0,1,28)[:,None]
+        def bez(d):
+            p1=np.array([tr[0],kl[1]+d]); p2=np.array([kl[0]+0.35*d,kl[1]+d])
+            return (1-ts)**3*tr+3*(1-ts)**2*ts*p1+3*(1-ts)*ts**2*p2+ts**3*kl
+        ln=lambda q: float(np.hypot(*np.diff(q,axis=0).T).sum())
+        a_,b_=0.0,400.0
+        for _ in range(30):
+            m_=(a_+b_)/2
+            if ln(bez(m_))<target: a_=m_
+            else: b_=m_
+        seg=list(bez(a_))
+    left=[kp+(tl-kp)*t for t in np.linspace(0,1,12)]
+    if shiver:                                            # the sound passing shakes the long strand
+        v=tl-kp; n=np.array([-v[1],v[0]])/np.hypot(*v)
+        left=[p+n*shiver*np.sin(np.pi*t)*np.sin(3*np.pi*t) for p,t in zip(left,np.linspace(0,1,12))]
+    img=draw_rope(img,left[:-1]+arc+seg[1:])
     hub=soft(disc(PUL,21),1.0); img=over(img,warp(M,R(PUL,pang)),hub)
     return img, dict(j1move=float(np.hypot(*(j1-J1))),e0move=float(np.hypot(*(e0-E0))),gap=gap,slack=slack,theta=th,j1=j1,j2=j2,pulley=pang)

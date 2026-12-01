@@ -98,3 +98,19 @@ Boards: `board/v2_*.jpg`.
   (readable full-screen only); bar-4 stall with the ear flushing.
 - Boards: `board/v3_overview.jpg` (every 9th frame), `v3_strike_bar1.jpg` (every frame 38-49),
   `v3_stall_bar4.jpg` (every frame 168-185), `v3_linkage.jpg`, `v3_phone.png` (270 px wide).
+
+## Motion v4 (after the grill of 1 Dec; strips only, no video yet)
+
+Picks: the bell swings free; the echo builds bar by bar; the brain jolts and swells; thick rings plus a hit;
+the loudest strike is frame 0, released by a stall now in the last bar.
+
+- The rope only kicks the bell. It swings out to 12 deg x level on a slack rope (the spare rope hangs as a loop
+  below the knot), lands back on the taut rope on beats 1.5 and 2.5 (a tug on the pan), bouncing lower.
+  It cannot swing the other way past about -1.7 deg: the rope and the bone linkage stop it. One-sided, honest.
+- Levels of the five strikes: frame 0 = 1.0, then 0.45, 0.60, 0.75, 0.88. Stall in bar 5, release on frame 0.
+- Clapper is now kinematic (thrown back by the kick, on the wall exactly on the downbeat, rings down).
+- Brain: swell up to 3% from its seat (remap, weight zero at the stirrup and the knot), tug rock from the rope.
+- Rings 8-16 px with glow, scaled by level; rim flash 2 frames; cabinet shake up to 7 px, title does not shake.
+- Measured: median step 1.43 (was 0.81), near-still frames 41 (was 98), bell 14 deg of travel (was 6.6).
+  The join step is 7.34: that is the hit itself (strike steps on the other bars: 3.9, 5.0, 6.0, 6.7).
+- Boards: `v4_five_strikes_phone.png`, `v4_frame0_strike.jpg`, `v4_bar1_10fps.jpg`, `v4_stall_bar5.jpg`.

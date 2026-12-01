@@ -17,47 +17,86 @@ PBOX=(150,1965,448,2017)
 for name in ("UNDER","PL","M"):
     setattr(rig2,name,PT.maker_plate(getattr(rig2,name),box=PBOX,text="PROMPTANATOMY.APP"))
 rig2.BM=PT.maker_plate(rig2.BM,box=PBOX,text="PROMPTANATOMY.APP")
-# ---- bar 4: the pan stalls on the press, then lets go hard; timing only, so the loop stays exact
-PAN4=[(0,-0.7),(8,0.4),(14,0.0),(26,0.0),(30,2.4),(35,2.65),(38.5,2.8),(41.1,-2.3),(42.5,-1.5)]
-FREE4=[(0,4.6),(5,2.2),(10,0.0),(39.5,0.0),(41.1,0.3),(42.8,3.4)]
-def pan(c): return T.cyc(PAN4,c%BAR) if (c%N)//BAR==3 else T.pan(c)
-def free(c): return max(0.0,T.cyc(FREE4,c%BAR)) if (c%N)//BAR==3 else T.free(c)
-TH=np.array([rig2.bell_angle(pan(c))+free(c) for c in range(N)]); GAIN=np.full(N,4.5); GAIN[170:177]=1.5   # the bar-4 yank: the hand on the rope damps the clapper; one strike on 180
-CL=T.clapper(TH,GAIN)
+# ---- v4 clock (grill, 1 Dec): the echo builds. LVL[b] is the loudness of the strike that opens bar b; the loudest is
+# frame 0, released by the stall in the last bar. The rope only kicks the bell: it swings out on a slack rope, falls
+# back, lands on the taut rope (a tug on the pan: beats 1.5 and 2.5), and bounces lower. One strike per bar.
+LVL=[1.0,0.45,0.60,0.75,0.88]; AMP=12.0; STALL=4
+PANK=[(0,-0.7),(7,0.0),(14,0.0),(26,0.0),(30,2.4),(35,2.6),(39,-2.0),(42,-1.4)]
+PANS=[(0,-0.7),(7,0.0),(14,0.0),(26,0.0),(30,2.4),(35,2.7),(40,2.8),(42.6,-2.3),(44.2,-1.5)]
+def bu(c): c=c%N; return c//BAR, c%BAR
+def free(c):
+    b,u=bu(c); L=LVL[b]; nx=LVL[(b+1)%5]
+    if u<7.5: return AMP*L*np.cos(np.pi*u/15)
+    if u<22.5: return AMP*L*0.45*np.cos(np.pi*(u-15)/15)
+    if u<37.5: return AMP*L*0.20*np.cos(np.pi*(u-30)/15)
+    if b==STALL: return 0.0 if u<40.5 else AMP*nx*np.sin(np.pi/2*(u-40.5)/4.5)
+    return AMP*nx*np.cos(np.pi*(u-45)/15)
+def tug(t,k): return k*np.exp(-t/4.0)*np.sin(np.pi*t/5.0) if t>=0 else 0.0
+def pan(c):
+    b,u=bu(c); base=T.cyc(PANS if b==STALL else PANK,u)
+    return base+0.9*LVL[b]*(tug(u-7.5,1.0)+tug(u-22.5,0.5))
+def clap(c):
+    """the clapper against the bell: thrown back by the kick, reaches the wall (+10) on the downbeat, then rings down"""
+    b,u=bu(c); k0=40.5 if b==STALL else 37.5
+    ring=10*0.8*LVL[b]**0.5*np.cos(2*np.pi*u/16)*np.exp(-u/13.0) if u>0 else 10.0
+    if u<k0-1.5: return float(ring)
+    s=np.clip((u-k0)/(45-k0),0,1); thrown=-6*np.sin(np.pi*s)*(1-s)+10*s**3
+    w=np.clip((u-(k0-1.5))/1.5,0,1); return float(ring*(1-w)+thrown*w)
+def swell(c):
+    b,u=bu(c); L=LVL[b]
+    return 0.030*L*((u/2.0) if u<2 else np.exp(-(u-2)/7.0))+0.008*L*np.exp(-((u-11)/3.0)**2)
+def flush(c):
+    """the ear reddens as each ring arrives, more every bar; it holds red through the stall and lets go after frame 0"""
+    b,u=bu(c); f=0.0
+    if u>=21: f+=0.55*LVL[b]*min((u-21)/3.0,1)*np.exp(-max(u-24,0)/14.0)
+    else: f+=0.55*LVL[(b-1)%5]*np.exp(-(u+21)/14.0)*(0 if b==0 else 1)
+    if b==STALL: f=max(f,float(np.clip((u-26)/8.0,0,1)))
+    if b==0: f=max(f,float(np.exp(-u/3.5)))
+    return f
+TH=np.array([rig2.bell_angle(pan(c))+free(c) for c in range(N)]); CL=np.array([clap(c) for c in range(N)])
 # ---- ear and eardrum
 M=rig2.M; yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 EAR=((M[...,0]>140)&(M[...,1]<0.80*M[...,0])&(yy<820)&(xx>280)&(xx<960)).astype(np.float32); EAR=cv2.GaussianBlur(EAR,(0,0),6)
 DRUM=cv2.GaussianBlur(rig2.disc((735,535),92).astype(np.float32),(0,0),8)
+PINK=((M[...,0]>110)&(M[...,0]-M[...,1]>22)&(yy>1100)&(yy<1452)&(xx>330)&(xx<1060)).astype(np.float32)*rig2.SPR['PAN']
+BRW=cv2.GaussianBlur(cv2.dilate(PINK,np.ones((25,25),np.uint8)),(0,0),14)
+for q,sg in (((500,1130),80),(tuple(rig2.KP),70)): BRW=BRW*(1-np.exp(-((xx-q[0])**2+(yy-q[1])**2)/(2*sg*sg)))
+rig2.BRW=BRW
+RIM=np.exp(-(((xx-684)/260)**2+((yy-2110)/150)**2))
 def env(u,a,b,c,d): return float(np.clip((u-a)/(b-a),0,1)*np.clip((d-u)/(d-c),0,1))
 # ---- rings of sound: three per strike, rising from the bell's mouth to the ear, growing and fading
 SRC=np.array((684.,2120.)); DST=np.array((735.,560.))
 def rings(img,c):
     lay=np.zeros((H,W),np.float32)
     for back in (0,1):                                    # the last bar's rings still travelling at the join
-        u=c%BAR+back*BAR
+        b,u0=bu(c-back*BAR); u=u0+back*BAR; L=LVL[b]
         for k,t0 in enumerate((0.0,3.0,6.0)):
             age=u-t0
             if not 0<=age<=26: continue
             p=age/26.0; e=p*p*(3-2*p); cen=SRC+(DST-SRC)*e
-            rx=110+250*np.sin(np.pi*min(p,1)*0.5)*(1-0.55*p); ry=rx*0.42
-            a=0.85*min(age/2.0,1)*(1-p)**1.2*(1.0-0.22*k)
-            cv2.ellipse(lay,(int(cen[0]),int(cen[1])),(int(rx),int(ry)),0,180,360,float(a),4,cv2.LINE_AA)
-    glow=cv2.GaussianBlur(lay,(0,0),7)*1.6+cv2.GaussianBlur(lay,(0,0),1.2)
+            rx=(120+270*np.sin(np.pi*p*0.5)*(1-0.55*p))*(0.8+0.3*L); ry=rx*0.42
+            a=min(age/2.0,1)*(1-p)**1.1*(1.0-0.22*k)*(0.45+0.6*L)
+            cv2.ellipse(lay,(int(cen[0]),int(cen[1])),(int(rx),int(ry)),0,180,360,float(a),int(8+8*L),cv2.LINE_AA)
+    glow=cv2.GaussianBlur(lay,(0,0),14)*1.3+cv2.GaussianBlur(lay,(0,0),3)
     gold=np.array([255,214,150],np.float32)
-    return img+(gold-img*0.5)*np.clip(glow,0,0.95)[...,None]*0.85
+    return img+(gold-img*0.5)*np.clip(glow,0,0.95)[...,None]*0.9
 def master_frame(c):
-    u=c%BAR; bar=(c%N)//BAR
-    img,info=rig2.pose(pan(c),CL[c%N],free=free(c))
-    # the eardrum shivers as the rings arrive (u 21-29); the ear flushes while the pan stalls in bar 4
-    sh=env(u,20,23,26,30)*(0.5+0.5*np.sin(u*2.4))
+    b,u=bu(c); L=LVL[b]
+    shv=9.0*L*np.exp(-((u-13)/5.0)**2)*np.sin(u*2.1)
+    img,info=rig2.pose(pan(c),CL[c%N],free=free(c),swell=swell(c),shiver=shv)
+    sh=env(u,20,23,26,30)*(0.5+0.5*np.sin(u*2.4))*(0.5+0.8*L)
     if sh>0: img=img*(1+0.10*sh*DRUM[...,None])
-    if bar==3:
-        fl=env(u,31,36,40,44)
-        if fl>0: img=img*(1-fl*EAR[...,None]*np.array([-0.10,0.07,0.07],np.float32))
+    fl=flush(c)
+    if fl>0: img=img*(1-fl*EAR[...,None]*np.array([-0.12,0.09,0.09],np.float32))
     img=rings(img,c)
-    # light on the downbeat: the bell's strike lights the niche a little, rising over the bar's last 4 frames
-    k=max(np.exp(-u/7.0),(u-40)/5.0 if u>40 else 0.0)
-    return np.clip(img*(1+0.045*k),0,255)
+    hit=L*(1.0 if u==0 else 0.5 if u==1 else 0.2 if u==2 else 0.0)             # the contact: the rim flashes
+    if hit: img=img*(1+0.55*hit*RIM[...,None])
+    k=max(np.exp(-u/7.0)*L,((u-40)/5.0)*LVL[(b+1)%5] if u>40 else 0.0)
+    img=np.clip(img*(1+0.06*k),0,255)
+    d=7.0*L*np.exp(-u/2.5)                                                      # and the cabinet shakes
+    if d>0.3:
+        Mx=np.float32([[1,0,d*0.4*np.sin(u*2.6)],[0,1,d*np.cos(u*2.2)]]); img=cv2.warpAffine(img,Mx,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    return img
 # ---- layout to 1080x1920
 S=0.70; OX=int(round((1080-W*S)/2)); OY=-30
 def layout(img):
