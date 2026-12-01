@@ -140,6 +140,7 @@ GLASSES_PINCH = (95.0, 72.5, (-1.0, 0.10), 22)  # v6.2: the pinch on the right t
 LENS_REFL = ((-2.0, -5.0, 1.12, 1.05, -0.05, (-1, 0.4)),    # v7: left lens: nearer, bigger, he looks into it
              (4.0, -1.0, 0.80, 0.74, 0.18, (-0.6, -0.4)))    # right lens: further, smaller, turned, his eyes down
 _HEAD = []
+IN_INSERT = [False]
 LENS_FADE = 0.30
 LENS2 = (0.09, (-1, 0.1))                       # v6.2: the right lens's reflection tilted and looking elsewhere
 #   (the two were the same picture: "a copy")
@@ -220,6 +221,8 @@ def _shot_hands(name):
         out.append((sb.ps, "pam", o_pam, pam))
     if name in ("s2b", "s3b"):
         out += _bent(name)
+    if name in ("s1", "s2b"):
+        out += lipstick_patches()
     if name == "s15b":
         out += _gift_down()
     table = {
@@ -288,9 +291,11 @@ def _glasses():
             c.set_source_rgb(*kit.WALL); c.rectangle(-5, -5, 108, 184); c.fill()
             c.save(); c.translate(gx0, gy0); c.scale(gs, gs); c.translate(-gx0, -gy0)
             n[0] = 0; del _LATE[:]
+            IN_INSERT[0] = True
             try:
                 out = draw()
             finally:
+                IN_INSERT[0] = False
                 c.restore()
             if not GLASSES_HAND:                               # v6.2e: no hand; the temples run out of both edges
                 c.set_source_rgb(*kit.INK); c.set_line_width(2.4); c.set_line_cap(1)
@@ -308,6 +313,8 @@ def _glasses():
         return o_screen(k, tl, name, d)
 
     def don(k, *a, **kw):
+        if not IN_INSERT[0]:                                          # v7: the wide shot's Don is left alone
+            return o_don(k, *a, **kw)
         n[0] += 1
         if n[0] in (1, 2):                                            # v7 (audit: "two identical faces, copied"): each
             dx, dy, sx, sy, ang, look = LENS_REFL[n[0] - 1]           # lens sees him from its own angle, a little
@@ -526,3 +533,86 @@ def frame(cut=False):
         yield
     finally:
         kit.HAND[0] = old
+
+
+# ---------------------------------------------------------------- v7: Pam's lipstick in pinch v9.1 (shots 1, 2)
+# Her lipstick hand was a skin ball (pam_ss_anim's own ellipse, never routed to the canon) and the cold viewers read it
+# "a ball fist" 1/2. Now the hand at that wrist is pinch v9.1 and the tube sits in the pinch: its axis through the
+# contact point, LIP_GRIP units above its base, at the angle the scene gave it (pointing to her mouth).
+LIP_GRIP = 9.0
+LIP_TILT = 0.45     # v7: the tube leans this much further from her face (its tip crossed her glasses: "no prop over an eye")
+_LIP = []
+
+
+def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, **kw):
+    import hands_ps as hp
+    import hands_v9_pinch as h9
+    import props_ss as props
+    c = k.c
+    dx_, dy_ = c.user_to_device(x, y)
+    best = None
+    for m, args in hp.DRAWN:
+        c.save(); c.set_matrix(m); hx, hy = c.user_to_device(args[1], args[2]); c.restore()
+        dd = (hx - dx_) ** 2 + (hy - dy_) ** 2
+        if best is None or dd < best[0]:
+            best = (dd, m, args)
+    if not best or best[0] > 90 ** 2:
+        _ORIG_LIP[0](k, x, y, s, ang, uncap, seed, cap_col=cap_col, **kw)
+        return False
+    _, m, (g, hx, hy, w, skin, d, arm) = best
+    m0 = c.get_matrix()
+    c.save(); c.set_matrix(m)
+    cx_, cy_ = hx + d[0] * h9.RIM_X * w, hy + d[1] * h9.RIM_X * w
+    dvx, dvy = c.user_to_device(cx_, cy_)
+    c.restore()
+    c.save(); c.set_matrix(m0)
+    cx, cy = c.device_to_user(dvx, dvy)
+    ang = ang - LIP_TILT if ang < 0 else ang + LIP_TILT
+    ux, uy = math.sin(ang), -math.cos(ang)                       # the tube's up
+    _ORIG_LIP[0](k, cx - ux * LIP_GRIP * s, cy - uy * LIP_GRIP * s, s, ang, uncap, seed, cap_col=cap_col, **kw)
+    c.restore()
+    c.save(); c.set_matrix(m); h9.draw(c, hx, hy, w, skin, d, arm, "grip"); c.restore()
+    return True
+
+
+_ORIG_LIP = [None]
+
+
+def lipstick_patches():
+    """For shots 1 and 2: props_ss.lipstick deferred to the ball that follows it, the ball drawn as the pinch."""
+    import props_ss as props
+    import ss_sb as sb
+    import kit as _kit
+    ps2 = sb.ps
+    _ORIG_LIP[0] = props.lipstick
+    o_lip, o_ell, o_kell, o_lih = props.lipstick, ps2.ellipse, _kit.ellipse, sb.lipstick_in_hand
+
+    def lipstick(k, x, y, s=1.0, ang=0.0, uncap=0.0, seed=0, cap_col=None, **kw):
+        _LIP.append((x, y, s, ang, uncap, seed, cap_col, kw))
+
+    def flush(k, bx, by):
+        x, y, s, ang, uncap, seed, cap_col, kw = _LIP.pop()
+        return _lip_pinch(k, bx, by, s, ang, uncap, seed, cap_col, **kw)
+
+    def ell(k, x, y, rx, ry, col, *a, **kw):
+        if _LIP and abs(rx - ry) < 1e-6:
+            if flush(k, x, y):
+                return None
+        return o_ell(k, x, y, rx, ry, col, *a, **kw)
+
+    def lih(k, o, s=1.0, uncap=0.0):
+        hx, hy = o["hands"][1]
+        _LIP.append((hx - 2 * s, hy + 2 * s, 0.85 * s, -0.25, uncap, 31, props.CAP_BLACK, {}))
+        if not flush(k, hx, hy):
+            o_kell(k, hx, hy, 10 * s, 10 * s, ps2.SKIN, 32, shadow=False, lw=2 * s)
+    import pam_ss as ps1
+    o_ell1 = ps1.ellipse
+
+    def ell1(k, x, y, rx, ry, col, *a, **kw):
+        if _LIP and abs(rx - ry) < 1e-6:
+            if flush(k, x, y):
+                return None
+        return o_ell1(k, x, y, rx, ry, col, *a, **kw)
+    del _LIP[:]
+    return [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
+            (sb, "lipstick_in_hand", o_lih, lih)]

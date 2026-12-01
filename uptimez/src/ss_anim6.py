@@ -266,3 +266,42 @@ def shake(t):
     if t >= WONT_AT - 2 / 30.0:                            # v6.2b: the hold after "He won't."
         t = WONT_AT - 2 / 30.0 if t < WONT_AT - 2 / 30.0 + WONT_HOLD else t - WONT_HOLD
     return 0 if t < OPEN else M5.shake(t)
+
+
+# v7 (Tomas 1 Dec, "tobulinam"; the outside audit: the glasses off "needs about 1 s", it had 0.6): the film runs slower
+# over Pam's glasses-off (s4b) by STRETCH s; everything after moves that much later. ss_sound_v6.R moves the same way.
+G0, G1, STRETCH = 11.40, 12.20, 0.45
+
+
+def warp(t):
+    """Film time (v7) -> film time before the stretch."""
+    if t < G0:
+        return t
+    if t < G1 + STRETCH:
+        return G0 + (t - G0) * (G1 - G0) / (G1 - G0 + STRETCH)
+    return t - STRETCH
+
+
+def unwarp(t):
+    if t < G0:
+        return t
+    if t < G1:
+        return G0 + (t - G0) * (G1 - G0 + STRETCH) / (G1 - G0)
+    return t + STRETCH
+
+
+def _stretched(a0, a1, fn):
+    def g(k, t, tl):
+        to = warp(t)
+        return fn(k, to, to - a0)
+    g.__name__ = fn.__name__
+    return (unwarp(a0), unwarp(a1), g)
+
+
+PANELS = [_stretched(*p) for p in PANELS]
+DURATION = round(DURATION + STRETCH, 4)
+_shake6 = shake
+
+
+def shake(t):
+    return _shake6(warp(t))

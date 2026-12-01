@@ -23,7 +23,7 @@ import ss_timing as T
 
 SR = si.SR
 P = ss_sb.PANELS
-DUR = round(T.duration(P) + 0.8 + 0.3 + 16 / 30.0, 3)
+DUR = round(T.duration(P) + 0.8 + 0.3 + 16 / 30.0 + 0.45, 3)
 L = int(SR * DUR)
 rng = np.random.default_rng(61)
 add, lp, tt = si.add, si.lp, si.tt
@@ -41,7 +41,9 @@ def R(t):
     a = T.remap(t, P)
     a = a + EXTRA if a > HOLD_AT else a
     a = a * 1.3 if a <= 1.0 else a + 0.3                        # v5
-    return a + WONT_HOLD if a >= WONT_AT - 2 / 30.0 else a
+    a = a + WONT_HOLD if a >= WONT_AT - 2 / 30.0 else a
+    import ss_anim6 as A6                                       # v7: the slow glasses-off (ss_anim6.STRETCH)
+    return A6.unwarp(a)
 
 
 # ---------------------------------------------------------------- effects
