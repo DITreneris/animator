@@ -239,7 +239,9 @@ sp_=Image.new("L",(W,H),0); ImageDraw.Draw(sp_).ellipse((250,120,870,1120),fill=
 SPOT=(np.asarray(sp_.filter(ImageFilter.GaussianBlur(90)),np.float32)/255)[...,None]
 def beat_light(b,c):
     """a swell of light on every downbeat (c % 45), stronger and warmer on the boom"""
-    k=np.exp(-(c%BAR)/7.0); amp=0.10 if 135<=c<180 else 0.05
+    d_=c%BAR; k=max(np.exp(-d_/7.0),(d_-40)/4.0 if d_>40 else 0.0)      # it swells in over the last 4 frames of the bar: no jump of light on the bar line, so none at the join
+    amp=0.10 if 135<=c<180 else 0.05
+    if 131<=c<135: amp=0.05+0.05*(c-130)/4.0
     tint=np.array([1.0,0.97,0.90],np.float32) if 135<=c<180 else np.array([1.0,1.0,1.0],np.float32)
     return np.clip(b*(1+amp*k*SPOT*tint),0,255)
 
