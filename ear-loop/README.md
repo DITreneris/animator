@@ -136,3 +136,13 @@ the loudest strike is frame 0, released by a stall now in the last bar.
 - Loop gate: PASS on all six, `--validate` 5 of 5. Join step 7.82 (largest step in the film 7.96, frame 0 to 1).
   A first try with a 13% dim held to the last frame gave a join of 11.3; the dim now lifts over the last 4 frames.
 - Sound unchanged from v01: -14.1 LUFS, peak -3.0 dBFS. Still measured, not heard.
+
+## Render v03 (1 Dec): one bone inside the ear
+
+Tomas saw it on a monitor, not on a phone: inside the ear the animation was "not full". Two faults, both mine:
+- The pressed-eardrum drawing was cross-faded into the membrane, and that drawing has its own bone in another
+  place: two bone tips for frames 22-36 of every bar. Now one membrane, warped: its rays follow the rig's bone
+  tip and gather toward it when pressed, shaded deeper. The pressed drawing is no longer used.
+- Red hairs beside the moving bone: the bone's edge and shadow left in the underlay (dilate 9), plus wood grain
+  added onto skin. Inside the ear the fill is now 23 px wide and has no wood grain.
+- Loop gate: PASS, `--validate` 5 of 5. Board: `board/v6_ear_inside_from_file.jpg` (frames pulled from the file).

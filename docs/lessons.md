@@ -1409,6 +1409,10 @@ reaches the ear, the ear tips the pan, the rope rings the bell (`ear-loop/`). Ru
   passes all six, `--validate` 5 of 5.
 - **I rendered v02 after saying I would show stills first.** Tomas had said "proceed"; the board went
   out with the film. Keep the order or say that it changed, which I did only afterwards.
+- **Tomas found two bones inside the ear on a monitor; I had only looked at phone size.** A cross-fade
+  to the "pressed" edit brought that edit's own bone with it, and the underlay kept the bone's shadow
+  as red hairs. One membrane warped to follow the rig's bone replaced the cross-fade. Look at every
+  moving joint at 100 % as well as at 270 px; a cross-fade to an edit brings everything in the edit.
 - Open: nobody has heard the bell (synthesised); the plate reads only full screen; the bones barely
   move by design; 41 frames are still nearly static.
 

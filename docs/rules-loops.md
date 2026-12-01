@@ -254,6 +254,10 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **Cut rigid parts by shape, not colour, and inpaint only what moves.** Bone masks from colour tore;
   GrabCut seeded with a band between the joints held. An underlay inpainted under the whole machine left
   ghosts at rest; inpainted only under the moving shapes, the rest pose differs from the master by 0.33.
+- **A cross-fade to an edit brings everything in the edit.** The pressed-eardrum edit had its bone in
+  another place: faded into the membrane, two bone tips showed for 14 frames a bar. Take from an edit
+  only what the rig does not draw, or warp the master instead (the membrane's rays follow the bone's
+  tip). Check every moving joint at 100 %, not only at phone size.
 - **An edit that reframes is a new picture.** One of two "empty" edits came back shifted, rescaled and
   with an invented pedestal: rejected whole. The other passed in the cabinet (0.984) and failed in the
   brain (0.857), so it was used only in the zones it was asked to change.

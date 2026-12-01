@@ -55,11 +55,13 @@ BELL=(Z['bell_a'].astype(np.float32)/255)*(1-soft(cv2.dilate(CLM,np.ones((5,5),n
 PULLEY=disc(PUL,PR_-3)
 # underlay: the plate with everything that moves inpainted, so a rotation never shows a hole
 hole=cv2.dilate(np.maximum.reduce([PAN,B1,B2,STI,KNOT]),np.ones((9,9),np.uint8))
+_eb=cv2.dilate(B1,np.ones((23,23),np.uint8)); _eb[800:]=0; hole=np.maximum(hole,_eb)      # inside the ear the bone's edge and shadow go too: left in, they showed as red hairs beside the moving bone
 sm=cv2.resize(PL.astype(np.uint8),(W//2,H//2),interpolation=cv2.INTER_AREA); hs=cv2.resize(hole,(W//2,H//2),interpolation=cv2.INTER_NEAREST)
 inp=cv2.resize(cv2.inpaint(sm,hs,15,cv2.INPAINT_TELEA),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
 grain=(PL-cv2.GaussianBlur(PL,(0,0),3))[260:900,140:330]                         # wood grain from the left wall
 reps=np.tile(grain,(H//grain.shape[0]+1,W//grain.shape[1]+1,1))[:H,:W]
-UNDER=PL*(1-hole[...,None])+(inp+reps*0.9)*hole[...,None]
+_gw=np.clip((np.mgrid[0:H,0:W][0]-780)/60.0,0,1).astype(np.float32)[...,None]                     # wood grain only on the wood, not on skin
+UNDER=PL*(1-hole[...,None])+(inp+reps*0.9*_gw)*hole[...,None]
 SPR={k:soft(v,1.1) for k,v in dict(B1=B1,B2=B2,STI=STI,PAN=PAN,KNOT=KNOT,STATIC=STATIC,PULLEY=PULLEY).items()}
 def R(c,deg): return cv2.getRotationMatrix2D((float(c[0]),float(c[1])),deg,1.0)
 def tp(Mx,p): return np.array([Mx[0,0]*p[0]+Mx[0,1]*p[1]+Mx[0,2],Mx[1,0]*p[0]+Mx[1,1]*p[1]+Mx[1,2]])
@@ -110,9 +112,15 @@ def pose(alpha=0.0, clap=0.0, press=None, free=0.0, swell=0.0, shiver=0.0):
     if press is None: press=float(np.clip(alpha/3.5,0,1))
     th_t=bell_angle(alpha); th=th_t+free; MP=R(P,alpha); MC=R(C,th)
     img=UNDER.copy()
-    # eardrum: the pressed drawing, inside the membrane only
-    if press>0:
-        dm=soft(disc((735,535),92)*(1-cv2.dilate(B1.astype(np.uint8),np.ones((15,15),np.uint8))),6); img=over(img,PR,dm*press)
+    # eardrum: one membrane, pulled by the one bone. Its rays follow the bone's tip (e0) and gather toward it when
+    # pressed; shaded deeper. (The pressed drawing has its own bone in another place: cross-fading it showed two.)
+    e0_=E0+0.5*(tp(MP,J2)-J2); dv=e0_-E0
+    if press>0 or np.hypot(*dv)>0.2:
+        x0,y0,x1,y1=735-110,535-110,735+110,535+110
+        gy,gx=np.mgrid[y0:y1,x0:x1].astype(np.float32)
+        w=np.clip(1-((gx-735)**2+(gy-535)**2)/(92.0**2),0,1)**1.5; k=0.10*press
+        mx=(gx-w*dv[0]+w*k*(gx-E0[0])).astype(np.float32); my=(gy-w*dv[1]+w*k*(gy-E0[1])).astype(np.float32)
+        img[y0:y1,x0:x1]=cv2.remap(img,mx,my,cv2.INTER_LINEAR)*(1-0.16*press*w[...,None])
     # pulley turns by the left strand's travel
     _,left=rope_len(tp(MP,KP),tp(MC,KL)); pang=np.degrees((left-LEFT0)/PR_)
     img=over(img,warp(M,R(PUL,pang)),warp(SPR['PULLEY'],R(PUL,pang),cv2.INTER_LINEAR))
