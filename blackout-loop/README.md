@@ -52,5 +52,7 @@ the light, tied across the seam. Look-ahead limiter, about −14 LUFS, true peak
   15 min; half-resolution flow and only the changed frames took 1–5.
 - **Saturation for loudness clips after AAC** (+1.7 dBFS true peak from a −1.5 dBFS WAV). A
   look-ahead limiter held −1.3 dBFS.
+- **Gate:** `tools/loop_gate.py --bpm 120 --beats 3 --bars 5 --subject 250,520,900,1100` PASS on the
+  cello cut; `--validate` caught 5 of 5 planted faults.
 - **Limits:** the small disc sways rather than spins about its centre; faint streaks remain behind
   the spokes; the plate's letters (about 11 px) read full screen, not at thumbnail size.
