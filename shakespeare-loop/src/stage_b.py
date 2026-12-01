@@ -204,7 +204,7 @@ def cam(a,k,interp=cv2.INTER_LANCZOS4):
 def camera(c):
     """1.5x drifting 70 px down and back; in bars 2-3 it pushes to 1.9x on the glass and follows him down"""
     y0=35*(1-np.cos(2*np.pi*c/N)); p=ss((c-34)/46.0)*(1-ss((c-96)/38.0))
-    ty=600+90*min(max((c-45)/75.0,0),1)
+    ty=598+10*min(max((c-45)/75.0,0),1)          # not further down: at 1.9x the empty bowl would slide up behind the title
     return (1.5+0.4*p, 450+(525-450)*p, (y0+640)*(1-p)+ty*p)
 def look(comp,sharp_a,k):
     im=Image.fromarray(np.clip(cam(comp,k),0,255).astype(np.uint8))

@@ -194,3 +194,9 @@ Strips: `board/motion_v02_*.jpg`.
   readable at phone size anyway; the address goes in the caption. Dark aged brass, oxidation at the
   edges, scratches, worn bevel, slotted screws, letters cut into the metal. One asset drawn into the
   plate and into the wake image; only its light changes with the boiler's glow.
+- **Title against the motion, measured on all 225 frames (`src/title_overlap.py`):** the title is the
+  top layer, so nothing can cover it; the question is what passes under the letters. With the camera
+  following the passenger down at 1.9×, the empty bowl slid up behind MAN in frames 74–130 (about
+  5,000 letter pixels over it). The camera now holds its height during the push: **0 pixels of any
+  moving thing under the letters in any frame.** Closest: the upright passenger's hair, about 10 px
+  below MAN at 6.3–6.5 s. `board/title_vs_motion_v03.png`.
