@@ -1,6 +1,6 @@
 # Concept v1 (1 Dec): SELF-MADE MAN
 
-Status: a proposal. The picks marked **OPEN** are Tomas's; nothing here is built.
+Status: picked by Tomas 1 Dec: title SELF-MADE MAN, the 1.5× reframe with drift, and the eyes-open image for bar 4 (to be generated). Nothing is built.
 
 ## The idea in one line
 
@@ -22,7 +22,7 @@ repeat is the meaning, not a restart.
 4. **4.5 s** the machine uses him: the boiler lights up.
 5. **6.0 s** another one is already in the bowl, coming to the mouth. Again.
 
-## Title: OPEN
+## Title: SELF-MADE MAN (picked)
 
 | | Title | Reads as |
 |---|---|---|
@@ -35,7 +35,7 @@ border), `PROMPTANATOMY.APP` small under it. No other text, no captions.
 
 ## Three weak points of the 16 frames, and what to do
 
-**1. The passenger in the tube is too small. OPEN: reframe.**
+**1. The passenger in the tube is too small. Picked: A, reframe.**
 In the bowl he is about 110 px tall at 1080 wide; in the tube about 40 px, which is 10 px on a
 phone in the feed. The descent, two bars of five, will not read (lesson 111: what carries the loop
 must read at 270 px). The bottom half of the picture is robe and shoes, and the platforms cover it.
@@ -48,7 +48,7 @@ must read at 270 px). The bottom half of the picture is robe and shoes, and the 
 
 A needs the frames at more than 1080×1920 or it softens. **Are there larger originals?**
 
-**2. The machine eats him and nothing comes of it. OPEN: one new image.**
+**2. The machine eats him and nothing comes of it. Picked: A, one new image.**
 Bar 4 has four frames that are all "empty". The boiler glow is a light effect, not a payoff.
 
 - **A (recommended):** for one bar the big man **wakes**: his eyes open while the boiler burns, and
@@ -96,7 +96,5 @@ Clip 5 must not ease out, or the join stalls.
 
 ## Decisions waiting (for /grill-me)
 
-1. Title: A / B / C
-2. Reframe: A (1.5× with drift) / B (full figure), and whether larger originals exist
-3. The eyes-open image for bar 4: A (make it) / B (glow only)
-4. Build route A (composite, recommended) before any image-to-video
+1. Whether larger originals of the 16 frames exist (the 1.5× reframe softens at 1080×1920)
+2. Build route A (composite, recommended) before any image-to-video
