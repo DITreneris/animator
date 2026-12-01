@@ -44,3 +44,28 @@ Confession as relief. The kidneys refill the bladder through the tubes, so the l
   brain as the grille slides). Everything else comes from the frames and code.
 - Open decisions: frame 0 (rest or release), the build across the bars, title wording and place,
   layout (the bowl and stream sit at y 1500–1780, inside the apps' caption zone), maker's plate place.
+
+## Grill (1 Dec): picks
+
+| decision | pick |
+|---|---|
+| material | the 16 frames + edit E3 (third of four), E3 only inside the window: the edits are full redraws (static parts correlate 0.80-0.95), E3 keeps the slot, its brain sits whole in the window |
+| driver | pressure chain: kidneys fill the bladder → it pushes the brass rod → the pointer tips → the lattice slides open → the brain confesses → the fist wrings → the tap opens → relief → refill |
+| frame 0 | the release |
+| bars 2-5 | refill, two false starts (bars 3, 4: rattle, the lattice holds), bar 5 gives |
+| layout | 0.80, lifted: the bowl ends at y 1524; the painting's edge sinks into the dark |
+| title | FULL / DISCLOSURE, one gold layer on the dark wall right of the tap |
+
+## Stage A (stills)
+
+- `src/stage_a.py`: plate = frame 05. E3 registered (affine ECC, 0.7 px), tone-matched in the cell (brain and darkness
+  separately), sharpened to the master. Masks: lattice (geometry), brain (E3, L>32), pointer (L>44 in a polygon),
+  rod, crank+fist (GrabCut), tap arms. Underlay: the wall behind the fist and its shadow rebuilt from the same
+  columns 190 px higher (the grain runs vertically), toned by the wall around it; the base plate under the arm from
+  brass; the recess behind the hand one smooth back; the tap's knob kept.
+- `src/rig.py`: `pose(lat, brain, hand, rod, crank, tap, blad, glow, flow)`. The lattice slides right behind the
+  iron ring (the ring stays, as frames 09-11 show). The bladder is a smooth warp (brackets, collar, neck fixed),
+  -0.12..+0.09 tested without tearing (`board/bladder_range.jpg`). Rest pose = plate except the cell.
+- `src/look.py`: layout, title, the maker's plate on the ledge under the brain box, candle flicker (whole cycles
+  per loop), finish.
+- Boards: `still_f0_release_1080.png`, `still_phone_270.png` (release | rest), `parts_strip.jpg`.
