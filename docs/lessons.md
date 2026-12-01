@@ -1400,7 +1400,7 @@ reaches the ear, the ear tips the pan, the rope rings the bell (`ear-loop/`). Ru
   builds, the brain jolts and swells, thick rings and a hit, the loudest strike on frame 0.
 - **I promised ±11° both ways and the rope allows one.** Said so with the strips. Check a promise
   against the rig before putting it in an option.
-- **I tuned a simulated clapper for an hour of searches** (key shifts, a gain window) and replaced it
+- **I tuned a simulated clapper over six search runs** (key shifts, a gain window) and replaced it
   with six lines of kinematics when the bell changed. Place what must land on the beat.
 - **A variable named L** (the strike's level) overwrote the loop length in the music script: two of
   three cycles silent, the loudness 2.5 dB off, and the gate's L5 caught the dead tail. The gate earned
