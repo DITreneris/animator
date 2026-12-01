@@ -38,6 +38,50 @@ def polish(a):
 plate=polish(plate0)
 wake=np.asarray(Image.open(WAKE).convert("RGB").resize((W,H),Image.LANCZOS),np.float32); wake=polish(wake)
 
+# ---------- the maker's plate: oxidised brass, engraved Roman capitals, two rivets, riveted to the boiler
+def maker_plate(img,box=(435,908,605,952),text="PROMPT ANATOMY",glow=0.0):
+    """One asset for every frame. glow=1 draws the same plate lit by the boiler: only the light differs."""
+    S=4; x0,y0,x1,y1=box; w,h=(x1-x0)*S,(y1-y0)*S; r=np.random.default_rng(31)
+    yy_,xx_=np.mgrid[0:h,0:w].astype(np.float32)
+    base=np.array([106,80,40],np.float32)*(0.80+0.34*(1-yy_/h))[...,None]             # dark aged brass, lit from above
+    tex=cv2.GaussianBlur(r.uniform(0,1,(h,w)).astype(np.float32),(0,0),S*1.4); tex=(tex-tex.min())/(tex.max()-tex.min())
+    base*=(0.80+0.40*tex)[...,None]
+    pat=cv2.GaussianBlur(r.uniform(0,1,(h,w)).astype(np.float32),(0,0),S*5); pat=np.clip((pat-pat.mean())*11,0,1)
+    edge_d=np.minimum.reduce([xx_,yy_,w-1-xx_,h-1-yy_])/float(S); pat=np.clip(pat+np.clip(1-edge_d/7,0,1)*0.55,0,1)[...,None]   # oxidation gathers at the edges
+    base=base*(1-0.42*pat)+np.array([58,70,54],np.float32)*0.42*pat
+    P=Image.fromarray(base.clip(0,255).astype(np.uint8)); d=ImageDraw.Draw(P)
+    for _ in range(26):                                                                # fine scratches
+        sx,sy=r.uniform(0,w),r.uniform(0,h); ang=r.normal(0.15,0.5); L=r.uniform(8,46)*S; c=int(r.choice([178,60]))
+        d.line([(sx,sy),(sx+L*np.cos(ang),sy+L*np.sin(ang))],fill=(c,int(c*0.8),int(c*0.45)),width=1)
+    # worn bevel: light on the upper and left edge, dark on the lower and right
+    d.rounded_rectangle((0,0,w-1,h-1),radius=3*S,outline=(34,24,10),width=S)
+    d.line([(3*S,S*1.4),(w-3*S,S*1.4)],fill=(188,156,94),width=max(1,S//2)); d.line([(S*1.4,3*S),(S*1.4,h-3*S)],fill=(160,130,76),width=max(1,S//2))
+    d.rounded_rectangle((3.2*S,3.2*S,w-3.2*S-1,h-3.2*S-1),radius=2*S,outline=(52,37,16),width=max(1,S//2))
+    for cx in (8*S,w-8*S):                                                             # two screws, slotted
+        cy=h//2; d.ellipse((cx-3*S,cy-3*S,cx+3*S,cy+3*S),fill=(84,64,32),outline=(30,20,8)); d.ellipse((cx-2.2*S,cy-2.5*S,cx+1.0*S,cy+0.4*S),fill=(168,140,86))
+        d.line([(cx-2.2*S,cy+1.2*S),(cx+2.2*S,cy-1.2*S)],fill=(30,20,8),width=max(1,S//2))
+    f=ImageFont.truetype("Cinzel.ttf",int(10.8*S))
+    try: f.set_variation_by_name("Bold")
+    except Exception: pass
+    TR=1.17; adv=lambda ch: d.textlength('N',font=f)*0.95 if ch==' ' else d.textlength(ch,font=f)*TR
+    tw=sum(adv(ch) for ch in text); x=(w-tw)/2+S; ty=h/2-7.4*S
+    def word(dx,dy,col):
+        xx2=x
+        for ch in text: d.text((xx2+dx,ty+dy),ch,font=f,fill=col); xx2+=adv(ch)
+    lip=(232,150,60) if glow>0 else (190,160,100)                                      # the lower lip of each cut catches the light
+    word(S*0.8,S*0.8,lip); word(-S*0.5,-S*0.5,(20,13,5)); word(0,0,(38,26,11))          # recessed: shadow under the upper edge, light on the lower
+    p=np.asarray(P.resize((x1-x0,y1-y0),Image.LANCZOS),np.float32)
+    if glow>0:                                                                         # the boiler's light: amber, strongest toward the seam above
+        gy=np.linspace(1.0,0.55,y1-y0,dtype=np.float32)[:,None,None]
+        p=np.clip(p*(1+glow*np.array([0.62,0.26,-0.08],np.float32)*gy)+glow*np.array([26,9,0],np.float32)*gy,0,255)
+    m=Image.new("L",(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),radius=3*S,fill=255)
+    m=(np.asarray(m.resize((x1-x0,y1-y0),Image.LANCZOS),np.float32)/255)[...,None]
+    out=img.copy()
+    sh=np.zeros(img.shape[:2],np.float32); sh[y0+3:y1+4,x0+2:x1+3]=1; sh=cv2.GaussianBlur(sh,(0,0),3)[...,None]*0.42
+    out*=(1-sh); out[y0:y1,x0:x1]=out[y0:y1,x0:x1]*(1-m)+p*m
+    return out
+plate=maker_plate(plate); wake=maker_plate(wake,glow=1.0)
+
 # ---------- arm layer: alpha of arm, bowl, passenger in the bowl, lips
 ZA=np.maximum(poly([(20,200),(335,200),(335,700),(20,700)]),poly([(200,200),(548,200),(548,372),(430,430),(200,430)]))
 def alpha(f):
@@ -126,27 +170,34 @@ def tracked(d,xy,text,f,fill,track):
     for ch in text:
         d.text((x,y),ch,font=f,fill=fill); x+=d.textlength(ch,font=f)*(1+track) if ch!=" " else d.textlength("n",font=f)*0.7
     return x
-def title_layer():
-    GOLD=(210,186,137)                                   # aged gold #D2BA89
+def title_layer(variant):
+    """gold: aged gold, full paint, engraved edge, the wall darkened behind. sepia: dark atlas ink."""
     X=70; ink=Image.new("L",(1080,1920),0); d=ImageDraw.Draw(ink)
-    tracked(d,(X+2,150),"FIG. I",font(24,"Regular"),255,0.30)
-    tracked(d,(X,184),"SELF-MADE",font(40),255,0.25)
-    d.text((X-4,216),"MAN",font=font(114),fill=255)
-    y=352; w=300; d.line([(X,y),(X+w//2-12,y)],fill=255,width=2); d.line([(X+w//2+12,y),(X+w,y)],fill=255,width=2)
-    cx=X+w//2; d.polygon([(cx-7,y),(cx,y-6),(cx+7,y),(cx,y+6)],outline=255); d.ellipse((cx-2,y-2,cx+2,y+2),fill=255)
-    for ex in (X,X+w): d.line([(ex,y-4),(ex,y+4)],fill=255,width=2)
-    tracked(d,(X+1,366),"PROMPTANATOMY.APP",font(17,"Medium"),225,0.22)
-    a=np.asarray(ink.filter(ImageFilter.GaussianBlur(0.45)),np.float32)/255
-    # aged pigment: the paint is thinner where the canvas weave is, with a few worn specks
+    tracked(d,(X+2,126),"FIG. I",font(28,"SemiBold"),255,0.30)
+    tracked(d,(X,160),"SELF-MADE",font(46,"Bold"),255,0.25)
+    d.text((X-5,186),"MAN",font=font(130,"Black"),fill=255)
+    y=340; w=262; d.line([(X,y),(X+w//2-13,y)],fill=255,width=3); d.line([(X+w//2+13,y),(X+w,y)],fill=255,width=3)
+    cx=X+w//2; d.polygon([(cx-8,y),(cx,y-7),(cx+8,y),(cx,y+7)],outline=255,width=2); d.ellipse((cx-2,y-2,cx+2,y+2),fill=255)
+    for ex in (X,X+w): d.line([(ex,y-5),(ex,y+5)],fill=255,width=3)
+    I=np.asarray(ink,np.float32)/255
     r=np.random.default_rng(21); low=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),9); low=(low-low.min())/(low.max()-low.min())
-    fine=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),1.1); fine=(fine-fine.min())/(fine.max()-fine.min())
-    wear=np.clip(0.70+0.30*low,0,1)*np.clip(0.55+1.0*fine,0,1); a=a*np.clip(wear,0,1)*0.94
-    sh=cv2.GaussianBlur(np.asarray(ink,np.float32)/255,(0,0),3.2)*0.55                 # a soft dark ground so it reads on the wall
-    tone=(np.array(GOLD,np.float32)[None,None,:]*(0.90+0.14*low[...,None]))
-    return a[...,None],tone,sh[...,None]
-TA,TC,TS=title_layer()
+    fine=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),1.3); fine=(fine-fine.min())/(fine.max()-fine.min())
+    edge=cv2.GaussianBlur(I,(0,0),1.6)                                    # full paint inside, worn only at the edges and in a few specks
+    a=np.clip(cv2.GaussianBlur(I,(0,0),0.5)*1.05-0.55*np.clip(fine-0.62,0,1)*(1.25-edge),0,1)
+    sh=lambda dx,dy,s_: cv2.GaussianBlur(np.roll(np.roll(I,dy,0),dx,1),(0,0),s_)
+    if variant=="sepia":
+        col=np.array([44,28,16],np.float32)[None,None,:]*(0.9+0.2*low[...,None]); under=[(sh(0,0,5)*0.22,np.array([222,196,150],np.float32))]
+        dark=None
+    else:
+        col=np.array([210,186,137],np.float32)[None,None,:]*(0.94+0.12*low[...,None])
+        under=[(sh(3,3,1.3)*0.85,np.array([28,18,9],np.float32)),(sh(-1,-1,0.6)*0.55,np.array([240,224,184],np.float32))]   # the cut: dark below right, light above left
+        blk=np.zeros((1920,1080),np.float32); blk[96:372,34:500]=1; dark=cv2.GaussianBlur(blk,(0,0),55)[...,None]*0.40       # the wall darker behind, no visible edge
+    return a[...,None],col,[(m[...,None],c) for m,c in under],dark
+import os
+TA,TC,TU,TD=title_layer(os.environ.get("TITLE","gold"))
 def put_title(o):
-    o=o*(1-TS)+np.array([22,15,9],np.float32)*TS
+    if TD is not None: o=o*(1-TD)
+    for m,c in TU: o=o*(1-m)+c*m
     return o*(1-TA)+TC*TA
 def cam(a,k,interp=cv2.INTER_LANCZOS4):
     z,cx,cy=k; M=np.float32([[z,0,540-z*cx],[0,z,960-z*cy]]); return cv2.warpAffine(a,M,(1080,1920),flags=interp,borderMode=cv2.BORDER_REFLECT)

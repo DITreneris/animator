@@ -180,3 +180,17 @@ in the glass, a visible payoff on the boom. And the title treatment (anatomical 
   join as at every bar line.
 
 Strips: `board/motion_v02_*.jpg`.
+
+## 1 Dec: title v3 and the maker's plate (frames v03, not encoded)
+
+- **Title, picked: gold.** The v2 title was too faint: gold on the brightest patch of the wall, the
+  wear taking half the paint, thin weights. Now: the wall darkened behind it with no visible edge,
+  full paint worn only at the edges, an engraved edge (dark below right, light above left), MAN in
+  Cinzel Black at 130 px, SELF-MADE bold, FIG. I semibold. Sepia atlas ink was the alternative
+  (`board/title_v3_gold_vs_sepia.png`). The block sits 24 px higher so the rule clears the upright passenger.
+- **No credit line in the title.** As on the heart loop, the brand is the machine's maker: a brass
+  plate **PROMPT ANATOMY** riveted to the boiler under its band (`board/maker_plate_v2.png`). One
+  line, no web address: `.APP` on a period plate is what reads as applied, and the plate is not
+  readable at phone size anyway; the address goes in the caption. Dark aged brass, oxidation at the
+  edges, scratches, worn bevel, slotted screws, letters cut into the metal. One asset drawn into the
+  plate and into the wake image; only its light changes with the boiler's glow.
