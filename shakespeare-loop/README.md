@@ -1,10 +1,12 @@
-# Shakespeare loop (working title: SELF-MADE MAN)
+# SELF-MADE MAN
+
+![cover](self_made_man_cover.png)
 
 A seated anatomical Shakespeare is fed a tiny Shakespeare by a brass arm, swallows him, and the
 passenger goes down the glass gullet into the boiler in his chest. A new one is already in the bowl.
 7.5 s seamless loop, 9:16, 1080×1920, 30 fps, for TikTok, Reels and Shorts.
 
-**Stage: starting plan + concept v1 (1 Dec). Nothing is built or rendered yet.**
+**Stage: v01 rendered 1 Dec (see Status at the end). Not yet shown to anyone with sound on.**
 The concept, its open decisions and the one image to make next are in [`CONCEPT.md`](CONCEPT.md).
 
 As with *Every Night at Midnight* and the tiger-dragon loop, the pictures are **AI-generated frames**
@@ -92,3 +94,24 @@ python3 src/probe.py  sources/frame_*.png   # bowl / mouth / tube / chest per fr
 python3 src/jitter.py sources/frame_*.png   # the boil in still areas, brightness
 python3 src/sheet.py  board sources/frame_*.png   # contact sheet, plate v0, action zone
 ```
+
+## Status: v01, 1 Dec
+
+`bash build.sh` builds it; renders live in `build/` (git-ignored). The posted cut is
+`self_made_man_1080.mp4` (7.5 s, 225 frames), `_x3` is for players that do not loop.
+
+Loop gate **PASS**: the join 1.24 against a median step of 2.19 (worst 2.89); the subject at the join
+height ×1.00, width ×1.00, 0.1 px; 225 frames decoded and declared; BT.709; −14.5 LUFS, true peak
+−2.3 dBFS; 7.5 s = five whole bars; audio wrap step 0.015. Seven frames pulled from the encoded
+file: `board/v01_frames_from_the_file.png`.
+
+Known:
+
+- `--validate`: four of the five planted faults are caught; **"frozen card appended" walks through
+  L4**. This film's last frame is almost frame 0 (that is the loop), and the gate lets a frozen tail
+  pass when it equals frame 0. A hole in `tools/loop_gate.py`, not in the film: its last second moves
+  (1.48 against the film's 2.01).
+- The loudness took three tries. A tanh saturator made near-square lows and AAC overshot them (up to
+  +7 dBFS decoded). Now: a look-ahead limiter at −4.2 dBFS over all three cycles, the middle kept.
+- The big gear's spokes are doubled (the sources disagree about them); the crank rocks, it does not turn.
+- The 16 sources are 1080×1920 and the film is framed at 1.5×: sharpness is from the build.
