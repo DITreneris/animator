@@ -132,8 +132,10 @@ def teardown():
     _SET[0] = False
 
 
-GLASSES = (16.0, 84.0, 0.80)                    # v6.2: the insert's glasses drawn at 0.80 about (16, 84), so the right
+GLASSES = (16.0, 84.0, 1.00)                    # v6.2: the insert's glasses drawn at 0.80 about (16, 84), so the right
 #   hinge sits at x 80 and her hand has room inside the frame to hold the temple (Tomas: "Laiko už kojelės").
+GLASSES_HAND = False   # v6.2e (cold test 2/2: "a hand with no body", "sausage fingers", the third time): the insert is
+#   the glasses alone, filling the frame; the wide shots either side show them in her hand
 GLASSES_PINCH = (95.0, 72.5, (-1.0, 0.10), 22)  # v6.2: the pinch on the right temple by the hinge, from the right edge
 LENS2 = (0.09, (-1, 0.1))                       # v6.2: the right lens's reflection tilted and looking elsewhere
 #   (the two were the same picture: "a copy")
@@ -174,6 +176,11 @@ def _shot_hands(name):
 
         def don(k, *a, **kw):
             a = list(a)
+            if len(a) > 3 and (a[3] == "stand" or a[3] == sm) and NO_RAG[0]:   # v6.2e: arms down, the flash and
+                import ss_mid62 as mid                                            # the smile carry it
+                a[3] = "stand"
+                kw["glint"] = mid.FLASH[0] <= sb_raw() - S6B_T0 < mid.FLASH[1]
+                return orig_don(k, *a, **kw)
             if len(a) > 3 and (a[3] == "stand" or a[3] == sm) and TWO_HANDS[0]:      # v6.2d: both hands, the rag over the crown
                 return _two_hands(k, orig_don, a, kw)
             if len(a) > 3 and a[3] == "stand" and DOME_CLOTH[0]:     # v6.2: polishing from the shot's first frame
@@ -239,6 +246,7 @@ def _shot_hands(name):
     if name == "s4b":
         out += _glasses()
         out += _glasses_out()
+        out += _walk_in()
     if name in ("s4b", "s12b"):                                       # their old purple sleeves (the cuff stubs)
         orig_cut = kit.cut
 
@@ -277,6 +285,11 @@ def _glasses():
                 out = draw()
             finally:
                 c.restore()
+            if not GLASSES_HAND:                               # v6.2e: no hand; the temples run out of both edges
+                c.set_source_rgb(*kit.INK); c.set_line_width(2.4); c.set_line_cap(1)
+                c.move_to(2, 68); c.line_to(-6, 67); c.stroke()
+                c.move_to(96, 68); c.line_to(104, 67); c.stroke()
+                del _LATE[:]
             for col in _LATE:
                 px, py, pd, pw = GLASSES_PINCH
                 hx, hy = gx0 + (96 - gx0) * gs, gy0 + (68 - gy0) * gs      # the hinge; the temple runs on to her hand
@@ -391,6 +404,7 @@ def _gift_down():
     return [(S, "present", o_present, present), (M4, "card", o_card, card)]
 
 
+NO_RAG = [True]            # v6.2e (cold test 2/2: "a white tube arm", "an oven mitt or a hat?"): no rag, no hand on his head
 TWO_HANDS = [False]          # v6.2d (Tomas 30 Nov, "Darom Don"): he holds the rag by both ends and saws it over his
 #   crown like a shoe-shine (one hand with the rag read "a pole", "an oven mitt", "a little cloud" three times)
 TWO = (60.0, -300.0, 7.0)   # his hands beside the upper head (don_mf units): x either side, y, the saw's travel
@@ -445,6 +459,24 @@ def rub_phase():
     import ss_mid62 as mid
     tl = min(sb_raw() - S6B_T0, mid.RUB_END)
     return (tl * DOME_CLOTH[0]) % 1.0
+
+
+WALK = (0.70, 1.05, 150.0)     # v6.2e: s4b's clock; Don walks in from the right over these, from this far out
+#   (he appeared in one frame at 0.7: "pops in" 2/2)
+
+
+def _walk_in():
+    import ss_sb as sb
+    o = sb.ds.don
+
+    def don(k, x, *a, **kw):
+        tl = sb_raw() - 8.0
+        if WALK[0] <= tl < WALK[1]:
+            u = (tl - WALK[0]) / (WALK[1] - WALK[0]); u = 1 - (1 - u) ** 2
+            x = x + WALK[2] * (1 - u)
+            kw["look"] = (-1, 0)
+        return o(k, x, *a, **kw)
+    return [(sb.ds, "don", o, don)]
 
 
 def sb_raw():
