@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Mux build/f/ and the sound into the posted cut, the x3 and the cover. No -shortest: it drops
-the last frames, and the last frame is the join."""
-import shutil, subprocess
+the last frames, and the last frame is the join.
+
+    python3 src/encode.py        # soundtrack B, the music-box waltz (the one chosen)
+    python3 src/encode.py A      # the machine alone
+"""
+import shutil, subprocess, sys
+S = sys.argv[1] if len(sys.argv) > 1 else "B"
 V = ("-c:v libx264 -pix_fmt yuv420p -crf 16 -maxrate 14M -bufsize 28M -preset slow -colorspace bt709 "
      "-color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 192k -movflags +faststart")
 G = "noise=alls=2:allf=t+u,scale=out_color_matrix=bt709:out_range=tv"
 run = lambda c: subprocess.run(c, shell=True, check=True)
-run("ffmpeg -y -loglevel error -framerate 30 -i build/f/f%%03d.png -i build/heart_loop.wav -vf %s %s "
-    "build/heart_operates_itself_1080.mp4" % (G, V))
-run("ffmpeg -y -loglevel error -stream_loop 2 -framerate 30 -i build/f/f%%03d.png -i build/heart_loop_x3.wav "
-    "-vf %s %s build/heart_operates_itself_1080_x3.mp4" % (G, V))
-shutil.copy("build/f/f010.png", "build/heart_cover.png")
-print("build/heart_operates_itself_1080.mp4")
+name = "build/heart_operates_itself_1080" + ("" if S == "B" else "_" + S)
+run("ffmpeg -y -loglevel error -framerate 30 -i build/f/f%%03d.png -i build/heart_loop_%s.wav -vf %s %s %s.mp4" % (S, G, V, name))
+run("ffmpeg -y -loglevel error -stream_loop 2 -framerate 30 -i build/f/f%%03d.png -i build/heart_loop_%s_x3.wav "
+    "-vf %s %s %s_x3.mp4" % (S, G, V, name))
+shutil.copy("build/f/f017.png", "build/heart_cover.png")      # the squeeze, surge in the arches
+print(name + ".mp4")
