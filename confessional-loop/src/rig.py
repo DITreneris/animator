@@ -46,7 +46,7 @@ def stream(img,flow,t=0.0):
     hl=soft(np.roll(lay,-1,1)*(np.sin(yy*0.9+t*5)>0.6),0.6); img=img+hl[...,None]*np.array([90,70,40],np.float32)
     bowl=np.exp(-(((xx-412)/95)**2+((yy-1550)/16)**2))*flow                           # the bowl lights where it lands
     rim=np.exp(-(((xx-412)/170)**2+((yy-1575)/55)**2))*flow                            # and the light spills on the stone
-    img=img*(1+0.55*bowl[...,None]+0.18*rim[...,None])+bowl[...,None]*np.array([60,30,0],np.float32)
+    img=img*(1+1.0*bowl[...,None]+0.45*rim[...,None])+bowl[...,None]*np.array([90,42,0],np.float32)+rim[...,None]*np.array([30,14,0],np.float32)
     # a few drops thrown above the rim where the stream lands (positions fixed per t so the loop can repeat them)
     rr=np.random.default_rng(int(t*1000)%997)
     for k in range(int(6*flow)):

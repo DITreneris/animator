@@ -69,3 +69,18 @@ Confession as relief. The kidneys refill the bladder through the tubes, so the l
 - `src/look.py`: layout, title, the maker's plate on the ledge under the brain box, candle flicker (whole cycles
   per loop), finish.
 - Boards: `still_f0_release_1080.png`, `still_phone_270.png` (release | rest), `parts_strip.jpg`.
+
+## Motion v1 (strips only, no video yet)
+
+- `src/timeline.py`: 225 frames, five bars. Bar 1 the release (lattice open, brain lunged, tap running, fist wrung;
+  the bladder collapses +0.10 → -0.14, the bowl lights like a lantern, the brain sinks in relief, the lattice slides
+  shut and clacks on 45). Bar 2 the refill: a drip down each tube on every beat (kidneys squeeze 3 %), the bladder
+  steps up to +0.12, its glow throbs on the beat when full. Bars 3, 4: false starts on 90 and 135 (lattice jerks
+  45 / 80 px open and the latch snaps it back, finger +10 / +16°, fist -18 / -26°, brain presses 6 / 9 %).
+  Bar 5 builds into the slam on frame 0.
+- First pass was too quiet (ECHO CHAMBER lesson): 208 of 225 frames near-still at phone width, a 7 px rattle =
+  1.4 px on a phone. Motion is now sized in phone pixels: lattice 48, fist 25, finger 12, bladder 12, brain 7.
+- Join: 1.42 = the largest step in the film (the slam), the steps before it rise into it (0.31 → 0.88).
+- Title rule: the tap's right arm ended under the "D" at rest and left it as the tap turned; DISCLOSURE tightened,
+  overlap with every moving part on every frame now 0.
+- Boards: `v1_frame0_1080.png`, `v1_bar1_10fps.jpg`, `v1_falsestart_bar4.jpg`, `v1_join.jpg`, `v1_overview_phone.jpg`.
