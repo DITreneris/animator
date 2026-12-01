@@ -1416,3 +1416,29 @@ reaches the ear, the ear tips the pan, the rope rings the bell (`ear-loop/`). Ru
 - Open: nobody has heard the bell (synthesised); the plate reads only full screen; the bones barely
   move by design; 41 frames are still nearly static.
 
+## 279. *FULL DISCLOSURE* (confessional): sixteen edits of one picture (1 Dec)
+
+A wall cabinet: kidneys fill a glass bladder, it pushes a brass rod, a brass finger points at a brain behind a
+sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank, the tap runs into a bowl
+(`confessional-loop/`). Rules in [`rules-loops.md`](rules-loops.md) §7, §8.
+
+- **A third kind of set.** Everything outside four zones was pixel-identical in all 16 frames (0.0), and two
+  frames were the same picture: one master with local edits. Plate = one frame, every zone a rig.
+- **Four edits asked, one used, and only inside the window.** All four were full redraws (static parts 0.80-0.95
+  against the master); the brain was a new drawing in each, so the old brain could not show between the bars:
+  one brain from the edit for the whole film, the lattice cut from the master over it.
+- **The wall's grain runs one way: copy it, don't inpaint it.** The fist's area and its cast shadow, inpainted,
+  left a dark ghost; the same columns 190 px higher, toned by the wall around (blur of the wall without the
+  fist), are clean. The base plate under the arm is brass, rebuilt from brass.
+- **I repeated the quiet first pass** (ECHO CHAMBER v3): 208 of 225 frames near-still, a 7 px rattle is 1.4 px on
+  a phone. Sized in phone pixels the second time.
+- **A part at rest can sit under the title.** The tap's arm ended under the "D" and left it as the tap turned; the
+  per-frame overlap check found it, the word was tightened.
+- **Tomas changed the music mid-render:** "turi būti kaip upelis čiurlena". A brook: bubbles as rising chirps over
+  band noise, events placed per cycle, noise tiled. Placing events at `int((t+k*L)*SR)` jittered by one sample
+  between cycles; `round(t*SR)+k*n` makes them identical.
+- **The gate caught the slam:** join 1.78 against 1.13 inside. Spread over the last four frames, L1 passes. L2
+  fails at the join (x0.98 / x1.06) and harder at the three other hits; reported, not called a pass.
+- Open: nobody has heard it; the stream itself is tiny (the tap pours straight into the bowl): the release reads
+  from the bowl's light and the bladder.
+

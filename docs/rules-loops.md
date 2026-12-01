@@ -258,6 +258,12 @@ Generated "animation frames" are separate pictures of the same subject until mea
   another place: faded into the membrane, two bone tips showed for 14 frames a bar. Take from an edit
   only what the rig does not draw, or warp the master instead (the membrane's rays follow the bone's
   tip). Check every moving joint at 100 %, not only at phone size.
+- **A set can be one picture with local edits.** Map every pixel any frame changes against frame 1
+  (`max |frame - frame01|`); when everything outside a few zones is identical, take one frame as the plate and
+  rig each zone (*FULL DISCLOSURE*: four zones, the rest 0.0 in all 16).
+- **Rebuild a wall whose grain runs one way by copying it along the grain**, toned by the wall around the hole
+  (blur of the wall with the hole masked out, over blur of the source), never by inpainting a large area: an
+  inpaint pulls the old cast shadow in as a ghost. Rebuild metal under a moving arm from the metal around it.
 - **An edit that reframes is a new picture.** One of two "empty" edits came back shifted, rescaled and
   with an invented pedestal: rejected whole. The other passed in the cabinet (0.984) and failed in the
   brain (0.857), so it was used only in the zones it was asked to change.
@@ -319,6 +325,11 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **An impact on frame 0 makes the join the biggest step; keep it the size of the other hits.** A 13 %
   dim held to the last frame and released on the flash gave 11.3 against 7 for the other strikes; lifted
   over the last four frames, 7.8 (§8, the light on the bar line).
+- **A hit on frame 0 still has to be spread.** The slam (lattice, stream, light) in one frame made the join 1.6×
+  the largest step inside; over the last four frames (the lattice gives first, the first spurt comes as the tap
+  turns) L1 passes (*FULL DISCLOSURE*).
+- **Place sound events by sample, per cycle:** `round(t*SR) + k*n`, not `int((t + k*L)*SR)`, which jitters by
+  one sample between cycles. Check cycles 2 and 3 are identical before keeping the middle.
 - **Show the sound arrive.** Hairline rings vanished at phone size and faded before they reached the
   ear. 8-16 px with a glow, scaled by the strike; on arrival the canal lights and the eardrum is pushed in.
 
@@ -380,5 +391,5 @@ manufacturer of every machine in the series**, so the name is part of the appara
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
 (Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
-Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), §279 (*FULL DISCLOSURE*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
 and `tools/stage5_pack.py`.
