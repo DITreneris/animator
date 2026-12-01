@@ -157,8 +157,8 @@ def mix():
     S = START
     add(fx, sx.whoosh(0.14), 0.10, 0.20)                                     # v6: the tag goes up to her lips
     add(fx, mwah(), 0.27, 0.75)                                              # v6: the kiss to the lens
-    add(fx, stamp(1), 0.75, 0.95)                                            # v6: THUNK on DON
-    add(fx, stamp(2), 0.917, 1.0)                                            # v6: THUNK on the kiss
+    add(fx, ding(1976, 0.35), 0.48, 0.18)                                    # v7: no stamps in the open (no spoiler):
+    #                                                                          a small ting as the print lands
     add(fx, sx.whoosh(0.25), 1.30, 0.25)                                     # the pull-out (v5's, at its film time)
     addf(click(3400, 0.5), S["s2b"] + 0.05, 0.5)                             # 2: the compact
     addf(thud(65, 0.5), S["s3b"], 1.0); addf(sx.thunk(0.2, 140), S["s3b"] + 0.02, 0.6)   # 3: the door bangs

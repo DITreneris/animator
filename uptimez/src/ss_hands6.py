@@ -137,6 +137,10 @@ GLASSES = (16.0, 84.0, 1.00)                    # v6.2: the insert's glasses dra
 GLASSES_HAND = False   # v6.2e (cold test 2/2: "a hand with no body", "sausage fingers", the third time): the insert is
 #   the glasses alone, filling the frame; the wide shots either side show them in her hand
 GLASSES_PINCH = (95.0, 72.5, (-1.0, 0.10), 22)  # v6.2: the pinch on the right temple by the hinge, from the right edge
+LENS_REFL = ((-2.0, -5.0, 1.12, 1.05, -0.05, (-1, 0.4)),    # v7: left lens: nearer, bigger, he looks into it
+             (4.0, -1.0, 0.80, 0.74, 0.18, (-0.6, -0.4)))    # right lens: further, smaller, turned, his eyes down
+_HEAD = []
+LENS_FADE = 0.30
 LENS2 = (0.09, (-1, 0.1))                       # v6.2: the right lens's reflection tilted and looking elsewhere
 #   (the two were the same picture: "a copy")
 GLASSES_PINCH_V61 = (84.0, 95.0, (-0.6, -0.8), 22)   # v6.1: her pinch on the right lens's lower rim (98-unit insert): x,
@@ -246,7 +250,8 @@ def _shot_hands(name):
     if name == "s4b":
         out += _glasses()
         out += _glasses_out()
-        out += _walk_in()
+        gl_don = [n_ for m_, a_, o_, n_ in out if a_ == "don"]
+        out += _walk_in(gl_don[-1] if gl_don else None)   # v7: on top of the lens patch (it replaced it since v6.2e)
         import ss_glasses63 as g63                    # v6.3: the glasses off with a canon pinch (after _glasses_out)
         out += g63.patch()
     if name in ("s4b", "s12b"):                                       # their old purple sleeves (the cuff stubs)
@@ -304,15 +309,25 @@ def _glasses():
 
     def don(k, *a, **kw):
         n[0] += 1
-        if n[0] == 2:                                                 # the right lens (the scratch call is outside d)
-            ang, look = LENS2
-            c = k.c
-            c.save(); c.rotate(ang)
+        if n[0] in (1, 2):                                            # v7 (audit: "two identical faces, copied"): each
+            dx, dy, sx, sy, ang, look = LENS_REFL[n[0] - 1]           # lens sees him from its own angle, a little
+            c = k.c                                                   # bent (a convex lens), and weaker
+            if not _HEAD:
+                import cairo as _ca
+                scr = kit.Ctx(_ca.Context(_ca.ImageSurface(_ca.FORMAT_ARGB32, 4, 4)), 0)
+                _HEAD.append(o_don(scr, 0, 0, 1.0, "stand", "smug", look=(-1, 0.4), shades="down")["head"])
+            hx_, hy_ = _HEAD[0]                                       # about his head (dx, dy: lens units)
+            c.save(); c.translate(hx_ - dx / 0.30, hy_ + dy / 0.30); c.rotate(ang); c.scale(sx, sy)
+            c.translate(-hx_, -hy_)
             try:
                 kw["look"] = look
-                return o_don(k, *a, **kw)
+                out = o_don(k, *a, **kw)
             finally:
                 c.restore()
+            c.save(); c.identity_matrix()
+            c.set_source_rgba(0.93, 0.96, 1.0, LENS_FADE); c.paint()  # the clip is the lens: the glass over his face
+            c.restore()
+            return out
         return o_don(k, *a, **kw)
 
     def speech(k, s, anchors, *a, **kw):
@@ -467,9 +482,9 @@ WALK = (0.70, 1.05, 150.0)     # v6.2e: s4b's clock; Don walks in from the right
 #   (he appeared in one frame at 0.7: "pops in" 2/2)
 
 
-def _walk_in():
+def _walk_in(inner=None):
     import ss_sb as sb
-    o = sb.ds.don
+    o = inner or sb.ds.don
 
     def don(k, x, *a, **kw):
         tl = sb_raw() - 8.0

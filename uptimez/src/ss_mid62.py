@@ -20,9 +20,10 @@ import kit
 from kit import INK
 
 HIT_ORDER = {"from": "to", "to": "kiss", "kiss": "from"}   # v5's bar name -> the bar drawn (11: DON, 12: kiss, 13: PAM)
-ARM_SHOULDER = {"s11b": (106.0, 26.0), "s12b": (106.0, 26.0), "s15b": (106.0, 104.0)}   # where the robot's arm enters at the
+ARM_SHOULDER = {"s11b": (12.0, 34.0), "s12b": (12.0, 34.0), "s15b": (106.0, 104.0)}   # v7: 11, 12 from 13's shoulder   # where the robot's arm enters at the
 #   frame's right edge (98-unit space); in the APPROVED insert it comes in level, beside the cards, not down across them
 ARM = (0.62, 0.64, 0.68)
+ARM_BONE = 40.0                                            # v7: the robot arm's bone length (98-unit space)
 ARM_SHOTS = ("s11b", "s12b", "s15b")                       # 13 draws its own arm (the robot's body in the corner)
 _M98 = [None]
 
@@ -58,7 +59,14 @@ def _arm_to(k, x, y, s, shoulder):
     c.save(); c.set_matrix(_M98[0])
     tx, ty = c.device_to_user(dx, dy)
     sx, sy = shoulder
-    ex, ey = (sx + tx) / 2 + 6, min(sy, ty) - 14
+    D = math.hypot(tx - sx, ty - sy)                       # v7: two bones of fixed length, the elbow out to the right
+    L = max(ARM_BONE, D / 2 + 2)                           # (a straight arm down to the kiss read "a pole")
+    mx, my = (sx + tx) / 2, (sy + ty) / 2
+    h_ = math.sqrt(max(0.0, L * L - (D / 2) ** 2))
+    nx, ny = (ty - sy) / max(D, 1e-6), -(tx - sx) / max(D, 1e-6)
+    if -ny < 0:                                            # the elbow up, every frame (no flip)
+        nx, ny = -nx, -ny
+    ex, ey = mx + nx * h_, my + ny * h_
     for col, lw in ((INK, 9.0), (ARM, 5.8)):
         c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(1); c.set_line_join(1)
         c.new_path(); c.move_to(sx, sy); c.line_to(ex, ey); c.line_to(tx, ty); c.stroke()
@@ -348,11 +356,58 @@ def _heart_beat():
     return [(pss, "heart", o_h, heart)]
 
 
+S9_DY = 18.0        # v7: in 9 her face is bigger: the tag sits this much lower than in the opening, under her chin
+S12_SAME = True     # v7 (cold viewers 2/2: "at 30.5 s the tag and the background jump"): 12 keeps 11's frame (the
+#   table, the tag's place and size, the same stamp on the same arm); only the bar it hits is new
+
+
+def _s12b_same_frame():
+    import ss_sb as sb
+    o_screen = sb.screen
+
+    def screen(k, tl, nm, draw):
+        def d():
+            c = k.c
+            _M98[0] = c.get_matrix()
+            th = 0.40
+            dx, dy = sb.mo.shake(tl, th, 2.4, 0.3, seed=12)
+            c.translate(dx, dy)
+            sb.sss.table_top(c, 40)
+            hit = tl >= th
+            sb.tag2(k, 49, 110, 1.25, ("from", "to") if hit else ("from",))
+            bx, by = sb.hit2(k, 49, 110, 1.25, "to", 2, sb.mo.stamp_track(tl, th, 70, up_after=0.35))
+        return o_screen(k, tl, nm, d)                     # no impact lines: one crossed PAM; the shake carries it
+    return [(sb, "screen", sb.screen, screen)]
+
+
 def extra(name):
     """The v6.2c patches for one shot: [(module, attr, old, new)]."""
     out = [_speech_wrap(name)]
+    if name == "s9b":                                          # v7: 9 is the opening's picture: the tag in her
+        import ss_sb as sb                                     # canon pinch (it "floated, no hand" 1/2)
+        import ss_anim6 as A6
+        o_t = sb.tag2
+
+        def tag2(k, x, y, s, *a, **kw):
+            if (x, y) == (52, 160):
+                return A6._held(k, "kissed", dy=S9_DY)
+            return o_t(k, x, y, s, *a, **kw)
+        out.append((sb, "tag2", o_t, tag2))
+    if name == "s13b":                                         # v7: 13 in 11-12's frame too (its tag sat 6 lower
+        import ss_sb as sb                                     # and 3 left, the table 20 lower: a jump at 32.0)
+        o_scr, o_tt = sb.screen, sb.sss.table_top
+
+        def screen13(k, tl, nm, draw):
+            def d():
+                k.c.translate(3, -6)
+                return draw()
+            return o_scr(k, tl, nm, d)
+
+        def table_top(c, h, *a, **kw):
+            return o_tt(c, h - 14 if h == 60 else h, *a, **kw)
+        out += [(sb, "screen", o_scr, screen13), (sb.sss, "table_top", o_tt, table_top)]
     if name == "s12b":
-        out += _s12b_on_kiss()
+        out += _s12b_same_frame() if S12_SAME else _s12b_on_kiss()
     if name == "s6b":
         import props_ss as props
         import ss_sb as sb
