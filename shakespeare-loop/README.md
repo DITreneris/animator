@@ -1,0 +1,117 @@
+# SELF-MADE MAN
+
+![cover](self_made_man_cover.png)
+
+A seated anatomical Shakespeare is fed a tiny Shakespeare by a brass arm, swallows him, and the
+passenger goes down the glass gullet into the boiler in his chest. A new one is already in the bowl.
+7.5 s seamless loop, 9:16, 1080×1920, 30 fps, for TikTok, Reels and Shorts.
+
+**Stage: v01 rendered 1 Dec (see Status at the end). Not yet shown to anyone with sound on.**
+The concept, its open decisions and the one image to make next are in [`CONCEPT.md`](CONCEPT.md).
+
+As with *Every Night at Midnight* and the tiger-dragon loop, the pictures are **AI-generated frames**
+made by Tomas (16 PNGs, 1080×1920). They stay local in `sources/` (git-ignored) as
+`frame_01.png` … `frame_16.png`. `board/` holds small review pictures only.
+
+![the 16 frames](board/contact_sheet_16.jpg)
+
+## What the 16 frames are (measured, `src/audit.py`, `src/probe.py`, `src/jitter.py`)
+
+They are **one cycle on one set, already in order**, not 16 separate assets.
+
+| | |
+|---|---|
+| Step between neighbours (266×266 mean abs diff, the `bridge.py` metric) | median 2.41, p80 3.05, worst 6.67 (04→05, the swallow) |
+| The join 16→01 | **2.33**: smaller than the median step. The loop is already closed |
+| Still areas between neighbours (robe / face / chair) | 2.5 / 3.5 / 3.3. **The whole painting boils**: each frame is its own generation |
+| Brightness | frame 05 is 8 % brighter than the rest (67.6 against about 62.4): a flash on the swallow |
+
+So this is loop kind 1 in `docs/rules-loops.md` §0 (seamless, one continuous action), and the
+work is **not** the seam. It is the boil, the flash on frame 05, and making the small passenger
+read at phone size.
+
+| Frames | State | Use |
+|---|---|---|
+| 01–04 | A FEED: bowl at the lips, the passenger slides toward the mouth | cut-outs: arm, bowl, passenger |
+| 05–06 | B SWALLOW: bowl empty; the passenger's head at the top of the glass tube | cut-outs; 05 regraded |
+| 07–08 | C DESCENT: in the chest tube, then at the boiler's mouth | cut-out moved down the tube on the clock |
+| 09–12 | D MACHINE: everything empty, the arm back | **the clean plate** (median of the four) |
+| 13–16 | E RETURN: a new passenger in the bowl, the arm coming forward | cut-outs; 16 hands to 01 |
+
+Found while looking: the big mouth is open in all 16 frames. It never closes; the plan does not
+animate the jaw.
+
+`board/plate_v0_540.png` is the first clean plate (median of 09–12), `board/action_zone_01_05_06_08.png`
+the action zone in four key frames.
+
+## The clock
+
+225 frames at 30 fps = 7.5 s = **five bars of 3/4 at 120 BPM**: 45 frames a bar, 15 frames a beat,
+so every accent is on a whole frame. The same scheme as *Every Night at Midnight*
+(`every-night-at-midnight/src/music.py` can be reused).
+
+| Time | Frames | Bar | Frames used | Picture | Sound (supports, never carries the joke) |
+|---|---|---|---|---|---|
+| 0.00–0.50 | 0–14 | 1, beat 1 | 01→03 | the bowl is at the lips at frame 0, arm still moving in; the bowl tips | boiler thump, the waltz starts |
+| 0.50–0.70 | 15–20 | 1, beat 2 | 04→05 | **the swallow**: the passenger slides in over 4 frames; 2 px jolt | a gulp and a brass clang |
+| 0.70–1.50 | 21–44 | 1, beat 3 | 05→06 | a lump goes down the glass; the head shows at the collar | hiss, gear click |
+| 1.50–3.00 | 45–89 | 2 | 06→07 | descent, upper tube; the arm retracts with the empty bowl | pizzicato going down |
+| 3.00–4.50 | 90–134 | 3 | 07→08 | descent, lower tube; behind two ribs; into the boiler at frame 120 | three thumps, a rattle |
+| 4.50–6.00 | 135–179 | 4 | 08→12 | **the machine**: boiler glow up over 6 frames and down; the big gear turns 1/5; the crank kicks once | boom, steam, the waltz returns |
+| 6.00–7.50 | 180–224 | 5 | 13→16 | **the next one**: a head over the rim, the arm swings forward, still moving at frame 224 | the waltz builds; the last beat is an upbeat |
+
+The join: every moving value (arm angle, bowl tilt, camera, glow) is one function of `c / 225`
+with the same value and the same speed at both ends. No easing per segment.
+
+## Build (not started)
+
+Route A, the repo's own: plate (`plate2.py`) → alpha from the difference to the plate (`comp.py`) →
+placed cut-outs on the frame clock (`place2.py`) → one static grain layer → music over three cycles,
+the middle kept → H.264 High, CRF 16 capped at 14 Mbit/s, BT.709, about −14.5 LUFS, peak under −1 dBFS.
+
+Order of work, each step shown before the next:
+
+1. the clean plate at full size and the seam close-up (16 against 01), as PNGs
+2. cut-outs of the arm, bowl and both passengers on the plate: 16 stills, a 10 fps strip
+3. one full-size 9:16 still with the title, judged at phone size
+4. only then the 225 frames, the sound, and
+
+```bash
+python3 ../tools/loop_gate.py build/shakespeare_loop_1080.mp4 --bpm 120 --beats 3 --bars 5 \
+        --subject 200,230,660,820 --validate
+```
+
+5. two or three cold viewers on mute before it is called done (`docs/rules-loops.md` checklist).
+
+Image-to-video prompts (five segments, first and last frame locked) are kept as route B in
+`CONCEPT.md`; it redraws the face on every frame, so it is the fallback.
+
+## Measure again
+
+```bash
+python3 src/audit.py  sources/frame_*.png   # steps, the join, what changes
+python3 src/probe.py  sources/frame_*.png   # bowl / mouth / tube / chest per frame
+python3 src/jitter.py sources/frame_*.png   # the boil in still areas, brightness
+python3 src/sheet.py  board sources/frame_*.png   # contact sheet, plate v0, action zone
+```
+
+## Status: v01, 1 Dec
+
+`bash build.sh` builds it; renders live in `build/` (git-ignored). The posted cut is
+`self_made_man_1080.mp4` (7.5 s, 225 frames), `_x3` is for players that do not loop.
+
+Loop gate **PASS**: the join 1.24 against a median step of 2.19 (worst 2.89); the subject at the join
+height ×1.00, width ×1.00, 0.1 px; 225 frames decoded and declared; BT.709; −14.5 LUFS, true peak
+−2.3 dBFS; 7.5 s = five whole bars; audio wrap step 0.015. Seven frames pulled from the encoded
+file: `board/v01_frames_from_the_file.png`.
+
+Known:
+
+- `--validate`: four of the five planted faults are caught; **"frozen card appended" walks through
+  L4**. This film's last frame is almost frame 0 (that is the loop), and the gate lets a frozen tail
+  pass when it equals frame 0. A hole in `tools/loop_gate.py`, not in the film: its last second moves
+  (1.48 against the film's 2.01).
+- The loudness took three tries. A tanh saturator made near-square lows and AAC overshot them (up to
+  +7 dBFS decoded). Now: a look-ahead limiter at −4.2 dBFS over all three cycles, the middle kept.
+- The big gear's spokes are doubled (the sources disagree about them); the crank rocks, it does not turn.
+- The 16 sources are 1080×1920 and the film is framed at 1.5×: sharpness is from the build.
