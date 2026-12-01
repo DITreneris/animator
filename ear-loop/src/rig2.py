@@ -139,7 +139,7 @@ def pose(alpha=0.0, clap=0.0, press=None, free=0.0):
     L,_=rope_len(kp,kl); slack=max(L0-L,0.0)
     seg=[tr+(kl-tr)*t for t in np.linspace(0,1,16)]
     if slack>0.5:
-        v=kl-tr; n=np.array([v[1],-v[0]])/np.hypot(*v); sag=np.sqrt(3*slack*np.hypot(*v)/8)   # a shallow catenary of the spare length
+        v=kl-tr; n=-np.array([v[1],-v[0]])/np.hypot(*v); sag=min(0.45*np.sqrt(3*slack*np.hypot(*v)/8),34.0)   # the spare length bows the strand toward the wall
         seg=[p+n*sag*np.sin(np.pi*t)*1.0 for p,t in zip(seg,np.linspace(0,1,16))]
     img=draw_rope(img,[kp]+arc+seg[1:])
     hub=soft(disc(PUL,21),1.0); img=over(img,warp(M,R(PUL,pang)),hub)

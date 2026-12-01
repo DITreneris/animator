@@ -15,19 +15,19 @@ def cyc(keys,u):
             return 0.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3)
     return vs[0]
 PAN=[(0,-0.7),(8,0.4),(14,0.0),(26,0.0),(30,2.4),(35,2.6),(39,-2.0),(42,-1.4)]
-FREE=[(0,6.4),(5,3.0),(10,0.0),(36,0.0),(39,0.2),(42,3.6)]
+FREE=[(0,4.6),(5,2.2),(10,0.0),(36,0.0),(39,0.15),(42,2.6)]
 def pan(c): return cyc(PAN,c%BAR)
 def free(c): return max(0.0,cyc(FREE,c%BAR))
-def clapper(theta):
+def clapper(theta,gain=5.0):
     """relative clapper angle: a damped pendulum driven by the bell's angular acceleration, hitting the wall at +-LIM.
     Integrated over six loops; the last loop is periodic. Gain 5 at 10 deg: exactly one hit per bar, on the downbeat."""
-    LIM=10.0; GAIN=5.0; w=2*np.pi/16.0; z=0.12; sub=8; th=np.array(theta); n=len(th)
+    LIM=10.0; G=np.broadcast_to(np.asarray(gain,float),(len(theta),)); w=2*np.pi/16.0; z=0.12; sub=8; th=np.array(theta); n=len(th)
     acc=np.array([th[(i+1)%n]-2*th[i]+th[i-1] for i in range(n)])
     x=v=0.0; out=np.zeros(n)
     for loop in range(6):
         for i in range(n):
             for _ in range(sub):
-                a=-w*w*x-2*z*w*v-GAIN*acc[i]; v+=a/sub; x+=v/sub
+                a=-w*w*x-2*z*w*v-G[i]*acc[i]; v+=a/sub; x+=v/sub
                 if x>LIM: x=LIM; v=-0.45*v
                 if x<-LIM: x=-LIM; v=-0.45*v
             out[i]=x

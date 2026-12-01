@@ -84,3 +84,17 @@ Four pictures, all 1449×2576 except empty B. Structure correlation with the mas
   swing and the clapper), eardrum up to 13 px, incus joint up to 39 px.
 
 Boards: `board/v2_*.jpg`.
+
+## Stage B (motion v3, strips only, no video yet)
+
+- 225 frames built from the rig: `python3 src/stage_b.py OUT --from A --to B` (three workers, ~1.5 s a frame).
+- Clapper strikes: exactly one per bar, on 0, 45, 90, 135, 180 (checked in the simulation, sub-frame contact).
+  Bar 4 is the stall: the pan holds, the ear flushes, then the rope is yanked. The yank threw the clapper
+  into the back wall (extra hits 177/181/186); fixed by moving the yank 1.5 frames earlier and lowering the
+  clapper's gain to 1.5 over frames 170-176 (the hand on the rope damps it). Gain elsewhere 4.5.
+- Built frames: median step 0.81, join 0.92 (one ordinary step), largest step 3.11 at 176 (the yank).
+- Defaults taken on "proceed": title ECHO / CHAMBER right of the ear (Cinzel, #D2BA89); layout 0.70,
+  up 30 px, sides and base mirrored; plate PROMPTANATOMY.APP on the back wall left of the bell
+  (readable full-screen only); bar-4 stall with the ear flushing.
+- Boards: `board/v3_overview.jpg` (every 9th frame), `v3_strike_bar1.jpg` (every frame 38-49),
+  `v3_stall_bar4.jpg` (every frame 168-185), `v3_linkage.jpg`, `v3_phone.png` (270 px wide).
