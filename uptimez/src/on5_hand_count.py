@@ -30,7 +30,10 @@ SHOTS = [("5.4a", lambda o: b.shot54("a", o, 1)), ("5.4bx", lambda o: b.shot54("
          ("5.8a", lambda o: b.shot58("a", o, 1)), ("5.8b", lambda o: b.shot58("b", o, 1)),
          ("5.9a", lambda o: b.shot59("a", o, 1)), ("5.9b", lambda o: b.shot59("b", o, 1)),
          ("5.10a", lambda o: b.shot510("a", o, 1)), ("5.10b", lambda o: b.shot510("b", o, 1)),
-         ("5.10c", lambda o: b.shot510("c", o, 1)), ("5.10d", lambda o: b.shot510("d", o, 1))]
+         ("5.10c", lambda o: b.shot510("c", o, 1)), ("5.10d", lambda o: b.shot510("d", o, 1)),
+         ("6.2b", lambda o: b.shot62b(o, 1)),              # (before the door shots: it shares 5.9b's hand gate)
+         ("6.1a", lambda o: b.shot510("61a", o, 1)), ("6.1b", lambda o: b.shot510("61b", o, 1)),
+         ("6.2a", lambda o: b.shot510("62a", o, 1)), ("6.3", lambda o: b.shot510("63", o, 1))]
 
 
 def main(only=None):

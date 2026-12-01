@@ -448,3 +448,30 @@ One row per version of anything (production process v2, rule 5). A version over 
   glove"); 5.9a cut (script 5.9 rewritten; no missing key step 2/2); OTS510_SLEEP (5.10b-d: the Client's back
   slumped on Father's shoulder). Left: whose keys and what they open 2/2; the face in the board's centre unknown
   2/2 ("the big man?"); 5.10 "feels like a different scene" 1/2; bubbles, keys and cards tiny at phone size 1/2.
+- Scene 6, boards 6.1-6.3 v1 (Tomas /grill-me 30 Nov: 6.2 she sweeps the keys off the table; the beard on the cap
+  already in 5.10d; 6.1-6.3 first). 5.10d v12 (CAPBEARD510: beard "cap3"); in shot510 the beats 61a (whistle), 61b
+  (pose pinch, beard pinch3, shake), 62a (pose torch, beard torch3), 63 (two-shot), Don stepped out in front of the
+  leaves (DON6); shot62b = 5.9b's mirror shot with her hand drawn in, the keys over the edge, the beam from the door.
+  The cop's three beard states are don_on5's sheet states (canon rows pinch, handle_grip). 5.10b/c v11 and 5.9b v12
+  byte-identical. Hand count: Don 2 everywhere, no stack. Cold (2): the whistle 2/2 ("a second whistle on his chest"
+  2/2); the beard cap -> pinched -> under the torch 2/2; 6.2b the beam is his torch, she is caught with her hand on
+  the keys 2/2 (hiding them: "sliding or covering", not clearly into her lap); 6.3 not read 0/2 (the torch behind his
+  back, her lean at the beard: "she smug, he nervous, the grip unclear"). Sheet on5_seq61_63_v1.
+- Scene 6, 6.1-6.3 v2 (Tomas: "Taip, darom"): 6.1a the solved Noir 4 whistle_in (no second whistle 2/2); 6.2b the
+  keys below the edge, falling (SWEEP62_K); 6.3 split: 6.3a (CAM6 insert: the bearded torch in his fist beside her
+  face, her eyes up at it) and 6.3b (from behind him: dh_back.don_back + the cap, the torch behind his back in the
+  canon handle_grip, the beard hanging; she beyond). 5.10c/d, 6.1b, 6.2a byte-identical. Cold (2, fresh), round 2:
+  the beard's path 2/2; 6.2b "her hand swipes the keys off the table" 2/2 ("to the floor"; the red thread read as
+  "a red arrow" 2/2); 6.3a "she side-eyes the beard: I know what that is" 1/2, "he shines the torch at her head" 1/2;
+  6.3b "he hides the torch and beard behind his back, she is not fooled" 2/2. Drawing faults in 6.3b 2/2: the office
+  Don's headset band and ear cups on the cop's back, the cap's badge on a back view, the far sleeve "a strip with no
+  hand", the gripping hand loose from the forearm. Two rounds done: reported. Sheet on5_seq61_63_v2.
+- Scene 6, 6.1-6.3 v3 (Tomas: "Taip, darom"): cop_back (new drawing in on5_board_b05: the cop from behind, no
+  headset, the cap without badge or visor, both sleeves bent behind his back, two canon handle_grips on the torch,
+  the beard under it; COPBACK63); 6.3a the torch lowered to her shoulder, her eyes down at the beard; 6.2b the
+  thread straight down from the ring. 5.9b v12 byte-identical. Cold (2, fresh): every beat 2/2: the beard's path;
+  6.2b "swept off by her hand, a red thread tied to the ring" 2/2; 6.3a "a sidelong look at the torch and beard:
+  really? I see you" 2/2; 6.3b "both hands grip the torch behind him, she is not fooled" 2/2. Fault 2/2: 6.3b the
+  sleeves ended at the torch's ends, the hands mid-torch "an extra pair" -> v3b: the wrists run down into the grips
+  (looked at, not cold-tested). Left: 6.3a her elbow under the beard "a dark ball" 2/2; 5.9b/6.2b the Client's elbow
+  at the left edge 2/2; on5_hand_count does not see handle_grip hands (not hp.draw). Sheet on5_seq61_63_v4.
