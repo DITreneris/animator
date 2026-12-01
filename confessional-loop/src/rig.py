@@ -14,6 +14,14 @@ def disc(c,r): return (((xx-c[0])**2+(yy-c[1])**2)<=r*r).astype(np.float32)
 def over(b,c,a): return b*(1-a[...,None])+c*a[...,None]
 def R(c,deg,s=1.0): return cv2.getRotationMatrix2D((float(c[0]),float(c[1])),deg,s)
 def warp(im,M,inter=cv2.INTER_CUBIC): return cv2.warpAffine(im,M,(W,H),flags=inter,borderMode=cv2.BORDER_CONSTANT)
+# the spout is cut short (grill 3): its mouth ends at y 1518, the bowl's back and the wall behind are rebuilt from 44 px to the left
+def _short_spout(im):
+    im=im.copy(); m=soft(rect(384,1519,448,1574),1.5)[...,None]
+    src=np.roll(im,66,1)
+    im=im*(1-m)+src*m
+    mouth=np.exp(-(((xx-412)/11.0)**2+((yy-1518)/3.2)**2))[...,None]
+    return im*(1-0.75*np.clip(mouth*1.6,0,1))+np.array([150,112,50],np.float32)*np.clip(np.exp(-(((xx-412)/13.0)**2+((yy-1515)/1.6)**2))[...,None],0,1)*0.5
+PL=_short_spout(PL); UNDER=_short_spout(UNDER)
 INN=rect(430,170,660,350); BRACK=np.maximum.reduce([rect(452,500,522,532),rect(452,640,522,672),rect(452,812,522,846)])
 A=lambda m: soft(m,0.9)
 SLAT,SBR,SHAND,SROD,SCRANK,STAP,SRING=A(LAT),A(BR),A(HAND),A(ROD),A(CRANK),A(TAP),A(RING)
@@ -47,26 +55,7 @@ def bladder(img,b,glow):
     return img*(1+glow*g[...,None]*np.array([0.55,0.30,0.02],np.float32))+glow*g[...,None]*np.array([30,12,0],np.float32)
 def shadow(img,a,dx,dy,s,k):
     sh=soft(np.roll(np.roll(a,dy,0),dx,1),s); return img*(1-k*sh[...,None])
-def stream(img,flow,t=0.0):
-    if flow<=0.01: return img
-    lay=np.zeros((H,W),np.float32); x0=412; w=5.0+7.0*flow
-    for y in range(1532,1570):
-        wob=1.2*np.sin(y*0.55+t*2.3); cv2.line(lay,(int(x0+wob-w/2),y),(int(x0+wob+w/2),y),1.0,1)
-    lay=soft(lay,0.8)*flow
-    col=np.array([235,160,40],np.float32); img=over(img,img*0.35+col*0.75,lay*0.85)
-    hl=soft(np.roll(lay,-1,1)*(np.sin(yy*0.9+t*5)>0.6),0.6); img=img+hl[...,None]*np.array([90,70,40],np.float32)
-    bowl=np.exp(-(((xx-412)/95)**2+((yy-1550)/16)**2))*flow                           # the bowl lights where it lands
-    rim=np.exp(-(((xx-412)/170)**2+((yy-1575)/55)**2))*flow                            # and the light spills on the stone
-    img=img*(1+0.45*bowl[...,None]+0.30*rim[...,None])+bowl[...,None]*np.array([40,18,0],np.float32)+rim[...,None]*np.array([20,9,0],np.float32)
-    # a few drops thrown above the rim where the stream lands (positions fixed per t so the loop can repeat them)
-    rr=np.random.default_rng(int(t*1000)%997)
-    for k in range(int(16*flow)):
-        a_=rr.uniform(-2.7,-0.4); v=rr.uniform(14,46); ph=rr.uniform(0,1)
-        px=412+np.cos(a_)*v*ph*2.2; py=1546-np.sin(-a_)*v*ph*1.2+ph*ph*14
-        cv2.circle(img,(int(px),int(py)),int(rr.integers(2,4)),(250,196,96),-1,cv2.LINE_AA)
-    return img
 BWL=(((xx-425)/205)**2+((yy-1553)/22)**2<1).astype(np.float32)*(yy<1571-22*((xx-425)/215)**2).astype(np.float32)
-BWL*=1-rect(397,1500,429,1566)                                                          # the spout stays in front
 BWL=soft(BWL,1.2)
 def bowl(img,lvl,t,flow):
     if lvl<=0.005: return img
@@ -87,7 +76,31 @@ def door(img,k):
     inside=((xx>DHX-140*k)&(xx<=DHX)).astype(np.float32)*DY
     mx=(xx*(1-inside)+(DHX-(DHX-xx)/k)*inside).astype(np.float32)
     return cv2.remap(img,mx,yy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
-def pose(lat=0.0,brain=1.0,bdx=0.0,bdy=0.0,hand=0.0,rod=0.0,crank=0.0,tap=0.0,blad=0.0,glow=0.0,flow=0.0,t=0.0,fill=None,slosh=0.0,rip=0.0,bowl_l=0.0,flush=0.0,door_k=1.0):
+def stream(img,flow,t=0.0,lvl=0.0,drops=()):
+    ysurf=int(1566-9*lvl)
+    for (yd,rd) in drops:                                                             # single last drops falling from the mouth
+        if yd<ysurf: cv2.circle(img,(412,int(yd)),int(rd),(238,170,60),-1,cv2.LINE_AA); cv2.circle(img,(411,int(yd)-1),1,(255,235,190),-1,cv2.LINE_AA)
+    if flow<=0.01: return img
+    lay=np.zeros((H,W),np.float32); x0=412; w=6.0+9.0*flow
+    for y in range(1520,ysurf):
+        k_=(y-1520)/45.0; wob=(0.6+1.6*k_)*np.sin(y*0.5+t*2.3*N_); ww=w*(1-0.25*k_)
+        cv2.line(lay,(int(round(x0+wob-ww/2)),y),(int(round(x0+wob+ww/2)),y),1.0,1)
+    lay=soft(lay,0.9)*min(flow*1.6,1)
+    col=np.array([238,166,48],np.float32); img=over(img,img*0.25+col*0.85,lay*0.92)
+    hl=soft(np.roll(lay,-2,1)*(np.sin(yy*0.8+t*N_*1.3)>0.3),0.7); img=img+hl[...,None]*np.array([70,60,40],np.float32)
+    bowl_=np.exp(-(((xx-412)/95)**2+((yy-1550)/16)**2))*flow; rim=np.exp(-(((xx-412)/170)**2+((yy-1575)/55)**2))*flow
+    img=img*(1+0.45*bowl_[...,None]+0.30*rim[...,None])+bowl_[...,None]*np.array([40,18,0],np.float32)+rim[...,None]*np.array([20,9,0],np.float32)
+    # the splash crown: drops thrown up and out from where it lands; ballistic, seeded per frame
+    f=int(round(t*N_)); 
+    for age in range(0,7):
+        rr=np.random.default_rng(1000+(f-age)%N_)
+        for k_ in range(int(7*flow)):
+            a_=rr.uniform(-2.5,-0.64); v=rr.uniform(5,11)*(0.6+0.6*flow); s_=rr.integers(2,4)
+            px=412+np.cos(a_)*v*age*1.5; py=ysurf+np.sin(a_)*v*age+0.9*age*age
+            if py<ysurf+2 and age>0: cv2.circle(img,(int(px),int(py)),int(s_),(246,186,84),-1,cv2.LINE_AA)
+    return img
+N_=225
+def pose(drops=(),lat=0.0,brain=1.0,bdx=0.0,bdy=0.0,hand=0.0,rod=0.0,crank=0.0,tap=0.0,blad=0.0,glow=0.0,flow=0.0,t=0.0,fill=None,slosh=0.0,rip=0.0,bowl_l=0.0,flush=0.0,door_k=1.0):
     img=UNDER.copy()
     # ---- the cell: brain from E3 on its seat, then the lattice, then the iron ring and the wood
     Mb=R(BP,0,brain); Mb[:,2]+=(bdx,bdy)
@@ -112,7 +125,7 @@ def pose(lat=0.0,brain=1.0,bdx=0.0,bdy=0.0,hand=0.0,rod=0.0,crank=0.0,tap=0.0,bl
     Mt=R(TAPC,tap); at=warp(STAP,Mt,cv2.INTER_LINEAR); img=shadow(img,at,-2,6,2.5,0.35); img=over(img,warp(PL,Mt),at)
     HUB=soft(disc(TAPC,23),1.0); img=over(img,PL,HUB)                   # the knob in front of its arms
     img=bowl(img,bowl_l,t,flow)
-    img=stream(img,flow,t)
+    img=stream(img,flow,t,bowl_l,drops)
     # ---- crank and fist
     Mc=R(PIV,crank); ac=warp(SCRANK,Mc,cv2.INTER_LINEAR); img=shadow(img,ac,-12,16,7,0.42); img=over(img,warp(PL,Mc),ac)
     return np.clip(img,0,255)

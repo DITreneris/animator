@@ -119,3 +119,17 @@ level with slosh; the brain flushes then pales; the release runs two bars; the s
 - Limits: the bowl is seen almost edge-on, so its level is a thin glowing sliver; the stream is still short
   (the spout ends inside the bowl).
 - Sound not yet moved to the new timing.
+
+## Motion v3 (third grill, 1 Dec; strips only)
+
+Picks: shorten the spout; the last drops; halve the jolt.
+- Spout cut at y 1518 (was ending inside the bowl); the bowl's back and the wall behind rebuilt from 66 px to the
+  left, a dark mouth drawn. Stream from the mouth to the liquid's surface (45 px in master space when the bowl is
+  empty, shorter as it fills), 6-15 px wide, with a ballistic splash crown.
+- Bar 2: the main pour tapers by frame 48, then three spurts on 52 / 64 / 76 (0.75, 0.52, 0.32), each with a last
+  wring of the fist (-17, -13, -9 deg) and a step down of the level; single drops fall on 86, 97, 112. Tap shuts 82-90.
+- Jolt 3 px (was 6).
+- Measured: median step 0.26, near-still 63 of 225 (v01: 146), bars 0.53 / 0.29 / 0.24 / 0.39 / 0.26, join 0.54,
+  largest step inside 4.08 (the jolt). Title clear of the stream (stream x 438, letters from x 517).
+- Limit, said plainly: the stream is still the smallest actor (about 9 px tall on a phone); the bowl's level and
+  glow carry the pour.

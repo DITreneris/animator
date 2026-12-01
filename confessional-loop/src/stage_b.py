@@ -48,7 +48,7 @@ def breath(img,c):
     lay=np.clip(lay*0.16*b,0,0.4)
     return img*(1-lay[...,None]*0.3)+lay[...,None]*np.array([225,205,175],np.float32)
 def master(c):
-    img=rig.pose(lat=T.lat(c),brain=T.brain(c),bdx=T.bdx(c),bdy=T.bdy(c),hand=T.hand(c),rod=T.rod(c),crank=T.crank(c),
+    img=rig.pose(drops=T.drops(c),lat=T.lat(c),brain=T.brain(c),bdx=T.bdx(c),bdy=T.bdy(c),hand=T.hand(c),rod=T.rod(c),crank=T.crank(c),
                  tap=T.tap(c),blad=T.blad(c),glow=T.glow(c),flow=T.flow(c),t=c/T.N,fill=T.fill(c),slosh=T.slosh(c),rip=T.rip(c),
                  bowl_l=T.bowl(c),flush=T.flush(c),door_k=T.door(c))
     img=kidneys(img,T.kidney(c))

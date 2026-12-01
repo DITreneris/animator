@@ -36,11 +36,11 @@ DRIPS=[90+7.5*k for k in range(16)]                     # leave 90 .. 202.5
 ARR=9
 def fill(c):
     c=c%N
-    if c<60: return 1.0-0.94*ss(c/58.0)**0.9
+    if c<90: return 1.0-0.80*ss(c/46.0)**0.9-0.14*sum(w*ss((c-s0)/5.0) for s0,w in ((52,0.5),(64,0.3),(76,0.2)))
     return 0.06+0.94*sum(ss((c-(d+ARR))/5.0) for d in DRIPS)/len(DRIPS)
 def blad(c):
     c=c%N; b=-0.12+0.22*fill(c)
-    if c<62: b-=0.025*np.sin(np.pi*c/62.0)*(1+0.5*np.sin(2*np.pi*c/22.5))    # the fist's wringing
+    if c<90: b-=0.02*np.sin(np.pi*min(c,46)/46.0)+sum(bump(c,s0,a_,2,5) for s0,a_ in ((52,0.03),(64,0.022),(76,0.015)))   # the fist's wringing, three last squeezes
     return b
 def glow(c):
     c=c%N; f=fill(c)
@@ -51,9 +51,8 @@ def rip(c):
 def slosh(c): return kick(c,135,16.0,9,0.55)+kick(c,1,12.0,8,0.6)+kick(c,90,5.0,7,0.6)
 def bowl(c):
     c=c%N
-    if c<60: return (1-fill(c))/0.94
-    if c<80: return 1.0
-    return 1.0-ss((c-80)/125.0)**0.8 if c<205 else 0.0
+    if c<90: return (1-fill(c))/0.94
+    return 1.0-ss((c-90)/115.0)**0.8 if c<205 else 0.0
 def jerk(c,t0,amp):
     a=(c-t0)%N
     if a>30: return 0.0
@@ -76,7 +75,7 @@ def brain(c):
     if c>=200: s+=0.10*ss((c-200)/25.0)**1.5
     return s
 def bdy(c):
-    c=c%N; return 6.0*ss(c/45.0)*(1-ss((c-78)/14.0)) if c<95 else 0.0
+    c=c%N; return (5.0*ss(c/45.0)+bump(c,54,1.5,2,30)+bump(c,66,1.5,2,30)+bump(c,78,1.5,2,30))*(1-ss((c-84)/12.0)) if c<98 else 0.0
 def bdx(c):
     c=c%N; return -4.0*(1-ss(c/40.0)) if c<45 else (-4.0*ss((c-205)/20.0) if c>=205 else 0.0)
 def flush(c):
@@ -98,23 +97,32 @@ def hand(c):
     return base
 def crank(c):
     c=c%N; v=0.0
-    if c<75: v=(-20.0+4.0*np.sin(2*np.pi*c/22.5))*(1-ss((c-55)/18.0))+kick(c,73,3.0,4,1.2)   # wrings it out, then lets go
+    if c<90: v=(-20.0+4.0*np.sin(2*np.pi*c/22.5))*(1-ss((c-36)/12.0))-bump(c,51,17.0,2,5)-bump(c,63,13.0,2,5)-bump(c,75,9.0,2,5)   # wrings it out, then three last wrings
     if c>=90: v+=-3.0*np.sin(np.pi*((c-90)%BEAT)/BEAT)**2
     v+=-bump(c,132,26.0,3,8)
     if c>=196: v+=-20.0*ss((c-196)/29.0)**1.3
     return v
 def tap(c):
     c=c%N
-    if c<60: return 25.0
-    if c<74: return 25.0*(1-ss((c-60)/14.0))
+    if c<82: return 25.0
+    if c<90: return 25.0*(1-ss((c-82)/8.0))
     if c>=221: return 25.0*ss((c-221)/4.0)
     return 0.0
 def flow(c):
     c=c%N
-    if c<54: return 1.0
-    if c<68: return 1-ss((c-54)/14.0)
+    if c<90: return max(1-ss((c-34)/14.0), spurt(c,52,0.75), spurt(c,64,0.52), spurt(c,76,0.32))
     if c>=221: return 0.75*ss((c-221)/3.5)
     return 0.0
+def spurt(c,s0,a_):
+    x=c-s0; return a_*ss(x/2.0)*(1-ss((x-4)/4.0)) if 0<=x<9 else 0.0
+def drops(c):
+    """single last drops from the mouth: (y, radius) in master px"""
+    c=c%N; out=[]
+    for s0 in (86,97,112):
+        a=c-s0
+        if -4<=a<0: out.append((1521+a*0+1.2*(a+4),2+0.4*(a+4)))          # it swells at the lip
+        elif 0<=a<8: out.append((1524+1.1*a*a,3.5))
+    return out
 def light(c):
     c=c%N
     return 0.05*np.exp(-c/8.0) if c<60 else (0.05*ss((c-221)/4.0) if c>=221 else 0.0)
@@ -133,7 +141,7 @@ def door(c):
     return 1.0+k+bump(c,136,0.012,2,8)
 def jolt(c):
     """the cabinet's jump, in master px. It starts on frame 1, so the join is not the film's biggest step."""
-    c=c%N; J={1:(2,6),2:(-1,-4),3:(1,2),4:(0,-1),91:(1,2),92:(0,-1),137:(1,3),138:(-1,-2),139:(0,1)}
+    c=c%N; J={1:(1,3),2:(-1,-2),3:(0,1),91:(0,1),137:(1,2),138:(0,-1)}
     return J.get(c,(0,0))
 def flare(c):
     c=c%N; return (-0.5*np.exp(-((c-2)/1.5)**2)+0.9*np.exp(-((c-8)/5.0)**2)) if c<40 else 0.0     # the flame ducks, then flares
