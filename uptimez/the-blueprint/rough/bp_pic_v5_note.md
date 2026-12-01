@@ -4,7 +4,7 @@
 `bp_pic_v5_nonight.mp4` is 360 s, 10800 frames. md5 `3fcec6b6bda3f4526913424c40ca0daf`.
 v1–v4 stay. `bp_pic_v4.mp4` is still `fd263e1eee822917db682d15fe5ac2a8`. The silent roughs, `bp_sound_v1` to `bp_sound_v3`, and the four locked stills were not rewritten.
 
-The bed is pink noise. There is no `bp_sound_v4`. The mix waits until this picture has been watched. Mix with `picture=bp_pic_v5` so timing follows `bp_pic_v5_timing.json`.
+The bed on this picture is pink noise. The mix is `bp_sound_v4` on this picture, after the 27 Nov watch. Mix with `picture=bp_pic_v5` so timing follows `bp_pic_v5_timing.json`.
 
 ## What changed from v4
 
@@ -23,4 +23,4 @@ Shred, the card and the tape draw clutch on version 5 only. v1–v4 keep `point`
 
 ## Watch
 
-Open `bp_pic_v5.mp4` and `_nonight`. Check: Don shreds with a clutch on the sheet; Pam's clutch meets the card after the joke; Pam's clutch matches the tape on "I'm matching them."; sheet look vs `rough_work/pic_use/` still reads. No `bp_sound_v4` until that watch.
+Watched 27 Nov 2026. Don shreds with a clutch on the sheet. Pam's clutch meets the card after the joke. Pam's clutch matches the tape on "I'm matching them." Sheet look vs `rough_work/pic_use/` holds. The mix is `bp_sound_v4` on this picture.

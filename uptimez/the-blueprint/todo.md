@@ -126,10 +126,11 @@ The drawings that were already on the sheets, and not in the room. `bp_set.SHEET
 - [x] `bp_pic_v5` rendered 27 Nov 2026. Clutch on shred, card and tape (`of_cast.clutch`, job Holding an edge). `bp_pic_v5.mp4` `91889e7a1ed4d8a62e42239fc14cc19a`, no-night `3fcec6b6bda3f4526913424c40ca0daf`. `bp_pic_v5_timing.json`. `--grips` exits 0; `--grips --plant` exits 1. `bp_picture.py look` and `v5` exit 0. Locked stills and `bp_pic_v4` md5s unchanged. Note `rough/bp_pic_v5_note.md`.
 - [x] Watch `bp_pic_v5.mp4` and `_nonight`, 27 Nov 2026. Shred, pocket and tape clutch signed off; sheet look holds.
 - [x] `bp_sound_v4` on `bp_pic_v5`, 27 Nov 2026. `bp_sound_v4.mp4` `3a0cd7cd3e6adcbc92c0512ece86238c` −15.2 LUFS / −4.4 dBTP; no-night `b36d06e48f8d19884c02389922174cb4` −15.2 / −1.2. Whisper 43 of 43 and 37 of 37. Mute plant loses exactly `fs_4.1` and `cs_6.5`. `bp_sound_v1`–`v3` and `bp_pic_v5` md5s held. Note `rough/bp_sound_v4_note.md`.
+- [x] Five reads filed on `bp_sound_v4`, 27 Nov 2026. Garages blueprint, Don shreds it, the search stays at 0, the desk woman finds it, the robot stamps CUSTOMER SUCCESS. The cut stays 400 s. `bp_sound_v5` is unspent. Note `rough/bp_sound_v4_note.md`.
 
 ## Not this cut
 
-- [ ] A public master. The Kokoro licence is still open. A silent rough does not need it.
+- [ ] A public master. The Kokoro licence is decided (28 Nov 2026, [`../../docs/licenses/kokoro.md`](../../docs/licenses/kokoro.md)): Apache-2.0 weights, English voices, films stay all rights reserved. A silent rough does not need a master. The master itself is still unmade.
 - [ ] More furniture, a second plant, or a window painted on the back wall.
 - [ ] A low angle. This camera only zooms.
 - [ ] First person as the last shot. Shot 13 is the stamp, and the loop stays cut.

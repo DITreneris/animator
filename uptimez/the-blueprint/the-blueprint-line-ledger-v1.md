@@ -1,6 +1,15 @@
 # The Blueprint — line ledger v1
 
-Three buckets. Inherit means the words match a kept take and the mouth will be refit because the hold is longer than the take. The mix of episodes 9–11 is not reused. No wav files are stored next to these JSON takes (`ob_voices/film/` is the timing file only), so the rough cut carries room tone, not the dry takes.
+Three buckets. Inherit means the words match a kept take and the mouth will be refit because the hold is longer than the take. The mix of episodes 9–11 is not reused.
+
+## WAVs (26 Nov 2026)
+
+An earlier version of this page said no WAVs were kept beside the JSON takes. That was wrong: the shipped takes are in git. `src/bp_voices.py` copies all 37 inherited lines byte for byte into `src/bp_voices/` from `ob_voices/film_v10`, `fs_voices/film_v13` and `cs_voices/film_v10`, and its gate checks each copy's md5 against the source. The takes are copied, not regenerated, because this machine's Kokoro does not reproduce them (Don's "Approved." comes out 0.783 s against the shipped 0.718 s, and First Search 4.1 rebuilt is heard "make the zero grain").
+
+- The Onboarding: `film_v10` holds every line, including the scoop (9.1). "Oh..." is `film_v10` 3.7, the cleaned take the film shipped (0.492 s). The 0.658 s in the table below is the uncleaned take in `ob_voices/film/`.
+- One Star: `film_v10`. Every length equals `film_v9`; 6.5 is the v9 take raised by 3 dB.
+- Pam is one voice throughout: the scoop measures f0 184, "Check your pocket." 185, "Some post. Others find." 178.
+- Whisper hears every line in at least 2 of 3 windows with its key word (`bp_voices.py table` prints the 43 rows).
 
 ## Inherit
 
@@ -50,16 +59,16 @@ Friday-or-I-sue and the First Search "Approved." share files with other lines. T
 
 ## New — night scene only
 
-No takes. Record after a Kokoro licence decision if this cut is a public master. A local rough cut may use them later. This pass does not record them.
+Recorded 26 Nov 2026 with Kokoro for the local rough with sound only (`local_only` in `src/bp_voices/takes.json`). Decided 28 Nov 2026: Kokoro-82M v1.0 is Apache-2.0 (`docs/licenses/kokoro.md`), so these takes may go into a public master. The master is still unmade. Sofía is `sound_bc.sofia`, Pam is voice A (`sound_xmas.PAMS["A"]`, bf_emma). Two lines are given to Kokoro differently from how they are written, because Whisper misheard the written form in 3 of 3 windows.
 
-| Line | Who |
-|---|---|
-| Put recovered on it. | SOFIA |
-| Recovered from what? | PAM |
-| He needs a page by Friday. | SOFIA |
-| He needs the bays. | PAM |
-| I won't draw one. | SOFIA |
-| I'm matching them. | PAM |
+| Line | Who | Take | Given as |
+|---|---|---:|---|
+| Put recovered on it. | SOFIA | 1.039 s | written |
+| Recovered from what? | PAM | 1.238 s | phonemes without the "?" (with it, the rise is heard "from water") |
+| He needs a page by Friday. | SOFIA | 1.454 s | written |
+| He needs the bays. | PAM | 1.289 s | "He needs the bays!" (with a full stop, heard "the baeza") |
+| I won't draw one. | SOFIA | 0.912 s | written |
+| I'm matching them. | PAM | 1.248 s | written |
 
 ## Silent
 

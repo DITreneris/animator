@@ -10,6 +10,8 @@ The room is locked (25 Nov 2026). The film is not. Live `bp_draw_audit.py` exits
 
 **Current picture:** `bp_pic_v5.mp4` (clutch on shred, card and tape; watched 27 Nov 2026). **Current mix:** `bp_sound_v4.mp4` on `bp_pic_v5`. Pin tag `uptimez-blueprint-pic-v4` freezes the watched v4 commit. Sound budget one left.
 
+The 400 s length stays.
+
 The locked cameras are S0, SHRED, COUNTER, PUSH and NIGHT. ZERO, STAMP and PLAN are rough crops in `bp_frame.py`, not in the set file. SCREEN, BIN, VOID and the new axes stay unasked.
 
 ## The order
@@ -45,7 +47,7 @@ Pass: both heads inside, no new furniture. Then the triple may be written into `
 
 Cost: one render on this room. The rough budget is 5. `bp_rough_v1.mp4` is the old room and has already spent a version that cannot be used to judge this set.
 
-Watch the 6:40 with the sound off. The Kokoro licence blocks a public master. It does not block this viewing.
+Watch the 6:40 with the sound off. Kokoro-82M v1.0 is Apache-2.0 (`docs/licenses/kokoro.md`, 28 Nov 2026). That decision does not make this viewing a public master.
 
 Pass: a note of which beats read, and which beat the front wall cannot tell. That note is the only brief for phases 5 and 6.
 
@@ -83,7 +85,7 @@ First person entering and the Client cannot share a frame. First person leaving 
 
 Cost: no drawing. v5's picture, stream-copied, under the dry takes. A budget of its own, `bp_sound_v1` to `v5`, because v1 to v5 were silent picture roughs: they could not judge the holds that were timed for talk, and the v5 cold watch said the meaning is in the talk.
 
-The voices are the shipped takes, copied (`bp_voices.py`). The night lines are local only until the Kokoro licence is decided. The times come from the source films (`bp_scenes.timeline`), and `bp_draw_audit.py --lines` keeps each speaker inside the camera of the moment. Loudness is measured on the AAC.
+The voices are the shipped takes, copied (`bp_voices.py`). The night lines may ship in a public master (Kokoro-82M v1.0, Apache-2.0, decided 28 Nov 2026, `docs/licenses/kokoro.md`). The master is still unmade. The times come from the source films (`bp_scenes.timeline`), and `bp_draw_audit.py --lines` keeps each speaker inside the camera of the moment. Loudness is measured on the AAC.
 
 Pass: `uz_check` without faults, every line heard inside the mix, the drawing audits at their exit codes, the locked stills unchanged, and two cold viewers on frames plus the transcript.
 
@@ -109,7 +111,7 @@ Stop 4 is answered 1. The stamp miss does not get a version: the words stay CUST
 
 `bp_sound_v3.mp4` is those packets with the v2 times. −15.2 LUFS. Whisper 43 of 43 and 37 of 37. A bare mix still rebuilds `bp_sound_v1_nonight` at md5 `ce8403457c981d5f1d05cd8c01e5cd5e`.
 
-`bp_pic_v4.mp4`, 27 Nov 2026. The note is `rough/bp_pic_v4_note.md`. Sheet look on (`SHEET`, `MOM_ARMS`). Watched the same day against `rough_work/pic_use/`. Shred, card and tape stayed `point`. `bp_pic_v5` is the clutch pass on those three holds. No `bp_sound_v4` until that picture is watched.
+`bp_pic_v4.mp4`, 27 Nov 2026. The note is `rough/bp_pic_v4_note.md`. Sheet look on (`SHEET`, `MOM_ARMS`). Watched the same day against `rough_work/pic_use/`. Shred, card and tape stayed `point`. `bp_pic_v5` is the clutch pass on those three holds, watched 27 Nov 2026. The mix is `bp_sound_v4` on `bp_pic_v5`.
 
 ## What stays put
 

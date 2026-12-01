@@ -46,8 +46,11 @@ def out_path(cut, version=VERSION):
 
 def placed(cut, path=None):
     """(row, start in seconds) for the lines in this cut.
-    No path rebuilds bp_sound_v1_timing.json. A picture pass passes its own file and leaves that one alone."""
-    path = path or bs.write_timing()
+    No path reads bp_sound_v1_timing.json. It is created once if it is missing.
+    A picture pass passes its own file and leaves that one alone."""
+    path = path or os.path.join(EP, "bp_sound_v1_timing.json")
+    if not os.path.isfile(path):
+        path = bs.write_timing(path)
     rows = json.load(open(path, encoding="utf-8"))["lines"]
     return [(r, r[cut]) for r in rows if r[cut] is not None]
 

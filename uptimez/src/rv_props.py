@@ -293,15 +293,32 @@ def _wrench(c, x, y, s, col=INK):
 
 
 def name_card(k, x, y, s=1.0):
-    """a tent card: a wrench pictogram and CLIENT (the mute read is the wrench)."""
+    """a tent card. v2 (board G4, 28 Nov: whom Father wants read "the robot" 3/3, the wrench card tied to nobody):
+    the Client's PHOTOGRAPH on it, the one in the OUR FIRST CLIENT portrait (fs_set.portrait's own drawing: episode
+    9's photo), and CLIENT. FACE[0] False draws v1 (the wrench)."""
     c = k.c
     c.save(); c.translate(x, y); c.scale(s, s)
-    kit.cut(k, [(-50, 0), (50, 0), (44, -46), (-44, -46)], PAPER, lw=2.2)
-    kit.cut(k, [(-44, -46), (44, -46), (40, -50), (-40, -50)], (0.88, 0.85, 0.76), lw=1.6, shadow=False)
-    _wrench(c, -26, -24, 0.95)
-    c.select_font_face(kit.FONT); c.set_font_size(13); c.set_source_rgb(*INK)
-    c.move_to(-12, -18); c.show_text("CLIENT")
+    kit.cut(k, [(-50, 0), (50, 0), (44, -58), (-44, -58)], PAPER, lw=2.2)
+    kit.cut(k, [(-44, -58), (44, -58), (40, -62), (-40, -62)], (0.88, 0.85, 0.76), lw=1.6, shadow=False)
+    if FACE[0]:
+        import client_ob as co
+        c.save(); c.translate(-22, -30); c.scale(0.58, 0.58)
+        c.save(); c.rectangle(-31.4, -41.4, 62.8, 82.8); c.clip()
+        c.set_source_rgb(0.74, 0.84, 0.94); c.paint()
+        co.client(k, -1, 168, 0.44, "stand", "puzzled", (0.0, 0.0), badge=False)
+        c.restore()
+        c.set_source_rgb(*INK); c.set_line_width(2.0); c.rectangle(-32, -42, 64, 84); c.stroke()
+        c.restore()
+        c.select_font_face(kit.FONT); c.set_font_size(11); c.set_source_rgb(*INK)
+        c.move_to(0, -24); c.show_text("CLIENT")
+    else:
+        _wrench(c, -26, -24, 0.95)
+        c.select_font_face(kit.FONT); c.set_font_size(13); c.set_source_rgb(*INK)
+        c.move_to(-12, -18); c.show_text("CLIENT")
     c.restore()
+
+
+FACE = [True]
 
 
 def report(k, x, y, s=1.0, unfurl=0.0, seed=0):

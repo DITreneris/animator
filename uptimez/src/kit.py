@@ -341,6 +341,9 @@ def person(k, name, x, feet, s=1.0, pose="stand", face="neutral", seed=1, look=(
     return {"head": head, "hands": [(x + hx * s, feet + hy_ * s) for hx, hy_ in hands]}
 
 
+MOUTH = [None]   # lip sync: 0..1 open (opt-in); None draws every face's own mouth, as before
+
+
 def face_draw(k, x, y, face, look, glasses=False, seed=0):
     c = k.c
     lx, ly = look
@@ -360,6 +363,13 @@ def face_draw(k, x, y, face, look, glasses=False, seed=0):
             c.move_to(sx - 13, y - 3)
             c.line_to(sx + 13, y - 3)
             c.stroke()
+    elif face == "hard":  # (28 Nov, ep15 4.2b: Father's face) lids half down over a level stare
+        for sx in (-17, 17):
+            ellipse(k, sx, y, 10, 10, (1, 1, 1), seed + sx, shadow=False, lw=2)
+            ellipse(k, sx + lx * 4, y + 2 + ly * 3, 4.5, 4.5, INK, seed + sx + 1, shadow=False, outline=False)
+            c.save(); c.new_path(); c.arc(sx, y, 11, 0, 2 * math.pi); c.clip()
+            c.set_source_rgb(0.96, 0.78, 0.66); c.rectangle(sx - 12, y - 12, 24, 11); c.fill(); c.restore()
+            c.set_source_rgb(*INK); c.set_line_width(3.4); c.move_to(sx - 11, y - 1); c.line_to(sx + 11, y - 1); c.stroke()
     elif face == "squint":
         for sx in (-17, 17):
             c.set_source_rgb(*INK)
@@ -380,6 +390,11 @@ def face_draw(k, x, y, face, look, glasses=False, seed=0):
     elif face == "smug" or face == "pleased":
         c.move_to(-26, y - 16); c.line_to(-9, y - 18); c.stroke()
         c.move_to(9, y - 18); c.line_to(26, y - 16); c.stroke()
+    elif face == "hard":                                         # down hard toward the nose, level, heavy
+        c.set_line_width(5)
+        c.move_to(-27, y - 20); c.line_to(-8, y - 13); c.stroke()
+        c.move_to(8, y - 13); c.line_to(27, y - 20); c.stroke()
+        c.set_line_width(4)
     if glasses:
         c.set_line_width(3)
         for sx in (-17, 17):
@@ -387,6 +402,10 @@ def face_draw(k, x, y, face, look, glasses=False, seed=0):
             c.stroke()
     # mouth
     my = y + 28
+    if MOUTH[0]:                                                 # opt-in (28 Nov, lip sync): an open, talking mouth
+        o = MOUTH[0]                                             # over this face's eyes and brows; None = the face's own
+        ellipse(k, 0, my + 1, 8 + 4 * o, 3 + 8 * o, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
+        return
     if face == "panic":
         ellipse(k, 0, my, 14, 9, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
     elif face == "shock":

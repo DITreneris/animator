@@ -1,0 +1,371 @@
+"""Secret Santa v6.2b: the middle of the film brought in line with its new first second (Tomas 30 Nov, the frame-by-frame
+audit: "kadras po kadro").
+
+What the audit found in the middle (v5's shots, untouched by v6):
+- the tag in 8-15 was pam_sheet_ss.gift_tag with v5's kiss print (crease ticks: "lashes") and v5's bars, not the
+  opening's tag6, print6 and fitted bars;
+- the hits ran FROM, TO, kiss, while the opening runs TO (DON), kiss: two cold viewers, "they contradict" 2/2;
+- in 11, 12 and the APPROVED insert the stamp hung in the air with no arm ("it floats, nobody holds it" 2/2).
+
+Here, for the length of one frame (no import side effects):
+- `sb.tag2` draws `ss6_props.tag6`; its bars are renamed by HIT_ORDER so the middle hits DON, then the kiss, then
+  PAM: the opening's two hits, exactly, and a third that anonymises the sender (what "He won't." needs);
+- `sb.BC2`, where 11 and 13 aim the stamp, follows tag6's bar centres under the same renaming;
+- the kiss pressed on in 8 is `print6` (the opening's print), not props_ss.kiss;
+- every stamp is on the robot's arm from the frame's right edge (`ARM_SHOULDER`), the opening's arm."""
+import contextlib
+import math
+
+import kit
+from kit import INK
+
+HIT_ORDER = {"from": "to", "to": "kiss", "kiss": "from"}   # v5's bar name -> the bar drawn (11: DON, 12: kiss, 13: PAM)
+ARM_SHOULDER = {"s11b": (106.0, 26.0), "s12b": (106.0, 26.0), "s15b": (106.0, 104.0)}   # where the robot's arm enters at the
+#   frame's right edge (98-unit space); in the APPROVED insert it comes in level, beside the cards, not down across them
+ARM = (0.62, 0.64, 0.68)
+ARM_SHOTS = ("s11b", "s12b", "s15b")                       # 13 draws its own arm (the robot's body in the corner)
+_M98 = [None]
+
+
+def _tag2(k, x, y, s, bars=(), rot=0.0, blank=False, kiss=True):
+    import ss6_props as p6
+    state = "blank" if blank else ("signed" if not kiss else "kissed")
+    p6.tag6(k, x, y, s, rot=rot, bars=tuple(HIT_ORDER[b] for b in bars), state=state)
+
+
+def _bc2():
+    import ss6_props as p6
+    return {v5: p6.BAR_C[now] for v5, now in HIT_ORDER.items()}
+
+
+def _kiss_s8(k, x, y, s=1.0, ang=-0.12):
+    """s8b presses the kiss on at the tag's old kiss place with props_ss.kiss at 0.26 x KISS x tag scale; draw the
+    opening's print there instead, at its place and size on tag6 (the pop-in scale around it is kept)."""
+    import ss6_props as p6
+    import ss_sb as sb
+    sc = s / (0.26 * sb.KISS)
+    ox, oy = p6.KISS_AT[0] - 26.5, p6.KISS_AT[1] - 10.5            # s8b translates to (26.5, 10.5) x sc (TAG_FIX)
+    p6.print6(k.c, x + ox * sc, y + oy * sc, p6.KISS_K * sc, ang=-0.16)
+
+
+def _arm_to(k, x, y, s, shoulder):
+    """The robot's arm from ARM_SHOULDER to the stamp's knob at (x, y - 46 s) (user space), drawn in the shot's
+    98-unit space so a squash or a shake on the stamp does not bend the arm."""
+    c = k.c
+    if _M98[0] is None:
+        return
+    dx, dy = c.user_to_device(x + 3.5 * s, y - 44 * s)
+    c.save(); c.set_matrix(_M98[0])
+    tx, ty = c.device_to_user(dx, dy)
+    sx, sy = shoulder
+    ex, ey = (sx + tx) / 2 + 6, min(sy, ty) - 14
+    for col, lw in ((INK, 9.0), (ARM, 5.8)):
+        c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(1); c.set_line_join(1)
+        c.new_path(); c.move_to(sx, sy); c.line_to(ex, ey); c.line_to(tx, ty); c.stroke()
+    kit.ellipse(k, ex, ey, 4.6, 4.6, (0.86, 0.87, 0.90), 44, shadow=False, lw=1.6)
+    c.set_line_cap(0); c.set_line_join(0)
+    c.restore()
+
+
+PENCIL = (0.10, 2.05)          # v6.2b: s8b's own clock, the pencil and her hand in the shot ("the pencil writes by itself")
+PENCIL_GRIP = 0.62              # where along the pencil (0 tip .. 1 top) her pinch holds it
+PENCIL_LEN = 1.7                # the pencil, longer than v5's stroke, so its point shows below her fingers
+
+
+def _pencil_hand(k, tl):
+    """Her pencil, in her hand, from the frame's top-right edge (the write-on's two lines: TO then FROM; between them
+    and around them the pencil rests near the line it will write)."""
+    import hands_ps as hp
+    import pam_mf as pm
+    import pam_ss as ps
+    if not (PENCIL[0] <= tl < PENCIL[1]):
+        return
+    tx, ty, sc = 49, 90, 1.22
+    x0 = tx - 16 * sc
+    lines = ((0.25, 1.0, ty - 16 * sc, ty - 2 * sc), (1.15, 1.8, ty + 1 * sc, ty + 15 * sc))
+    pts = []
+    for (t0, t1, y0, y1), line in zip(lines, WRITE):
+        u = max(0.0, min(1.0, (tl - t0) / (t1 - t0)))
+        x_, y_, _ = _tip(line, u, sc) if HANDWRITE[0] else (x0 + 34 * sc * u, (y0 + y1) / 2, 0)
+        pts.append((t0, t1, x_, y_))
+    if tl < lines[0][1]:
+        px, py = pts[0][2], pts[0][3]
+    elif tl < lines[1][0]:                                     # across to the FROM line
+        w = (tl - lines[0][1]) / (lines[1][0] - lines[0][1]); w = w * w * (3 - 2 * w)
+        px, py = pts[0][2] + (x0 - pts[0][2]) * w, pts[0][3] + (pts[1][3] - pts[0][3]) * w
+    else:
+        px, py = pts[1][2], pts[1][3]
+    if tl < lines[0][0]:                                      # coming in
+        w = tl / lines[0][0]
+        px, py = px + 30 * (1 - w), py - 30 * (1 - w)
+    c = k.c
+    c.set_source_rgb(0.15, 0.15, 0.30); c.set_line_width(3.2); c.set_line_cap(1)
+    vx, vy = 18 * PENCIL_LEN, -32 * PENCIL_LEN
+    c.new_path(); c.move_to(px, py); c.line_to(px + vx, py + vy); c.stroke(); c.set_line_cap(0)
+    L = math.hypot(vx, vy)
+    d = (-vx / L, -vy / L)                                    # her forearm runs down the pencil into the hand
+    gx, gy = px + vx * PENCIL_GRIP, py + vy * PENCIL_GRIP
+    sx0, sy0 = gx - d[0] * 120, gy - d[1] * 120
+    for col, lw in ((INK, 21.5), (pm.PURPLE, 18.0)):
+        c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(0)
+        c.new_path(); c.move_to(sx0, sy0); c.line_to(gx - d[0] * 20, gy - d[1] * 20); c.stroke()
+    hp.draw(k, "pinch", gx, gy, 21, ps.SKIN, d, 1)
+
+
+HANDWRITE = [True]      # v6.2d (Tomas 30 Nov, "Darom Pam raidžių rašymą"): the names come out under the pen's tip,
+#   stroke by stroke (v5 wiped them on with a growing rectangle: "typed on a keyboard")
+WRITE = ((0.25, 1.0, -16, -2, 7), (1.15, 1.8, 1, 15, 7))   # s8b's clock: t0, t1, the line's top and bottom (tag units),
+#   the tip's up-and-down strokes over the line
+
+
+def _tip(line, u, sc, tx=49, ty=90):
+    t0, t1, a, b, n = line
+    y0, y1 = ty + a * sc, ty + b * sc
+    x = tx - 16 * sc + 34 * sc * u
+    y = (y0 + y1) / 2 + 0.34 * (y1 - y0) * math.sin(2 * math.pi * n * u)
+    return x, y, (y1 - y0)
+
+
+def _s8_written(k, tl):
+    import ss_set as S
+    import ss_sb as sb
+    c = k.c
+    sc, tx, ty = 1.22, 49, 90
+    c.set_source_rgb(0.97, 0.97, 0.95); c.rectangle(0, 0, 98, 174); c.fill()
+    c.set_source_rgb(*S.RED); c.rectangle(-10, 118, 120, 70); c.fill()
+    c.set_source_rgb(*S.GOLD); c.rectangle(40, 118, 14, 70); c.fill()
+    _tag2(k, tx, ty, sc, blank=True)
+    for line in WRITE:
+        u = max(0.0, min(1.0, (tl - line[0]) / (line[1] - line[0])))
+        if u <= 0:
+            continue
+        c.save()
+        x0, y0 = tx - 16 * sc, ty + line[2] * sc
+        c.rectangle(x0 - 2, y0, 40 * sc, (line[3] - line[2]) * sc); c.clip()   # this line only
+        c.new_path()
+        n = max(2, int(u * 160))
+        for i in range(n + 1):                                  # every place the tip has been, a little round brush
+            x, y, h = _tip(line, u * i / n, sc)
+            c.new_sub_path(); c.arc(x, y, 0.36 * h, 0, 2 * math.pi)
+        if u >= 1:
+            c.rectangle(x0 - 2, y0, 40 * sc, (line[3] - line[2]) * sc)
+        c.clip()
+        _tag2(k, tx, ty, sc, kiss=False)
+        c.restore()
+    if tl > 1.95:                                               # the kiss, pressed on: its own beat
+        import ss6_props as p6
+        a = min(1.0, (tl - 1.95) / 0.15)
+        c.save(); c.translate(tx + p6.KISS_AT[0] * sc, ty + p6.KISS_AT[1] * sc); c.scale(0.7 + 0.3 * a, 0.7 + 0.3 * a)
+        p6.print6(c, 0, 0, p6.KISS_K * sc, ang=-0.16)
+        c.restore()
+    _pencil_hand(k, tl)
+
+
+@contextlib.contextmanager
+def frame(name):
+    import ss_sb as sb
+    import robot_ss as rs
+    import props_ss as props
+    import ss6_props as p6
+    saved = [(sb, "tag2", sb.tag2), (sb, "BC2", sb.BC2), (sb, "screen", sb.screen)]
+    sb.tag2 = _tag2
+    sb.BC2 = _bc2()
+    o_screen = sb.screen
+
+    def screen(k, tl, nm, draw):
+        def d():
+            _M98[0] = k.c.get_matrix()
+            return draw()
+        return o_screen(k, tl, nm, d)
+    sb.screen = screen
+    if name == "s8b":
+        saved.append((props, "kiss", props.kiss))
+        props.kiss = _kiss_s8
+
+        def screen8(k, tl, nm, draw):
+            def d():
+                _M98[0] = k.c.get_matrix()
+                return _s8_written(k, tl) if HANDWRITE[0] else (draw(), _pencil_hand(k, tl))[0]
+            return o_screen(k, tl, nm, d)
+        sb.screen = screen8
+    if name in ARM_SHOTS:
+        o_stamp = rs.stamp_prop
+
+        def stamp(k, x, y, s=1.0, state="up", rot=0.0, seed=0):
+            o_stamp(k, x, y, s, state, rot, seed)
+            _arm_to(k, x, y, s, ARM_SHOULDER[name])
+        saved.append((rs, "stamp_prop", o_stamp))
+        rs.stamp_prop = stamp
+        if name == "s15b":                                     # ss_anim5's insert wrapper calls its own saved copy
+            import ss_anim5 as M5
+            saved.append((M5, "_stamp0", M5._stamp0))
+            M5._stamp0 = stamp
+    ex = extra(name)
+    for mod, attr, _, new in ex:
+        setattr(mod, attr, new)
+    try:
+        yield
+    finally:
+        for mod, attr, old, _ in reversed(ex):
+            setattr(mod, attr, old)
+        for mod, attr, old in reversed(saved):
+            setattr(mod, attr, old)
+        _M98[0] = None
+
+
+# ---------------------------------------------------------------- v6.2c (Tomas 30 Nov: "kur dengia robot veidą bubble,
+# 0:28 kodėl? skiriasi kokybė pačių bubbles?" and the outside audit of v6.2b)
+BUBBLE_SIZE = 26                 # every speech box one size (they were 24, 26, 28 and 30)
+BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 screen)}
+    "s6b": {"Sofía.": (270, 680), "Or a full": (270, 680)},      # off his badges ("a third name card")
+    "s10b": {"Personal data": (200, 400)},                       # above the robot: at (270, 830) the safe area pushed
+                                                                 # the box up onto its face
+    "s15b": {"Will Don": (190, 335)},                            # under the garland, the tail to Pam
+}
+YW_DELAY = 0.22                  # "You're welcome." pops when the robot says it, after the APPROVED stamp has lifted
+RUB_END, FLASH = 1.25, (1.25, 1.65)   # s6b: one rub while Sofia asks, then the arm still; one flash on the bare crown
+HEART_T = (1.0, 1.18)            # s8b: the heart after DON, its own beat (the pen lifted), popping in
+
+
+def _speech_wrap(name):
+    import xmas_bubbles as xb
+    o = xb.speech
+
+    def speech(k, s, anchors, t, t0, *a, **kw):
+        c = k.c
+        if "size" in kw:
+            kw["size"] = BUBBLE_SIZE
+        for key, at in BUBBLE_AT.get(name, {}).items():
+            if s.startswith(key):
+                kw["at"] = at
+                inv = cairo_inverse(c)
+                kw["at"] = inv(*at)
+        if s.startswith("You're welcome") and name == "s15b":
+            t0 = t0 + YW_DELAY
+            if t < t0:
+                return None
+        conv = lambda p: c.user_to_device(*p)
+        if isinstance(anchors, tuple):
+            anchors = conv(anchors)
+        elif anchors:
+            anchors = [conv(p) for p in anchors]
+        if kw.get("at"):
+            kw["at"] = conv(kw["at"])
+        c.save(); c.identity_matrix()                  # every box drawn at the frame's own scale (no push, no zoom)
+        try:
+            return o(k, s, anchors, t, t0, *a, **kw)
+        finally:
+            c.restore()
+    return xb, "speech", o, speech
+
+
+def cairo_inverse(c):
+    def inv(x, y):
+        return c.device_to_user(x, y)
+    return inv
+
+
+def _s12b_on_kiss():
+    """12's stamp came down on the top row while the bar appeared on the kiss: the stamp moved onto the kiss bar."""
+    import robot_ss as rs
+    import ss6_props as p6
+    kx, ky = p6.bar_point(47, 96, 1.25, "kiss", 0.06)
+    ky = 96 + (ky - 96) * 0.84
+    dx, dy = kx - 48, (ky - 5.5) - 80
+    o_stamp, o_il = rs.stamp_prop, rs.impact_lines
+
+    def stamp(k, x, y, *a, **kw):
+        c = k.c
+        if _M98[0] is not None:
+            px, py = c.user_to_device(0, 0)
+            m = c.get_matrix()
+            c.save(); c.set_matrix(_M98[0]); ux, uy = c.device_to_user(px, py); c.restore()
+            c.save(); c.set_matrix(_M98[0]); c.translate(ux + dx, uy + dy)
+            c.transform(cairo_scale_only(m, _M98[0]))
+            try:
+                return o_stamp(k, x, y, *a, **kw)
+            finally:
+                c.restore()
+        return o_stamp(k, x, y, *a, **kw)
+
+    def il(c, x, y, *a):
+        return o_il(c, x + dx, y + dy, *a)
+    return [(rs, "stamp_prop", o_stamp, stamp), (rs, "impact_lines", o_il, il)]
+
+
+def cairo_scale_only(m, base):
+    """The linear part of m relative to base (no translation)."""
+    import cairo
+    b = cairo.Matrix(*base); b.invert()
+    r = cairo.Matrix(*m).multiply(b)
+    return cairo.Matrix(r.xx, r.yx, r.xy, r.yy, 0, 0)
+
+
+def _s15_card():
+    """The APPROVED insert: his white card taller, APPROVED inside it under FROM: DON, not across the blue box."""
+    import ss_anim4 as M4
+    import robot_ss as rs
+    o_card = M4.card
+
+    def card(k, x, y, s, lift):
+        if s != 1.0:
+            return o_card(k, x, y, s, lift)
+        o_card(k, x, y, s, None)
+        c = k.c
+        c.save(); c.translate(x, y); c.rotate(-0.04); c.scale(s, s)
+        kit.rect(k, -40, 18, 80, 23, (0.99, 0.99, 0.97), 982, shadow=False, lw=1.8)
+        c.set_source_rgb(0.99, 0.99, 0.97); c.rectangle(-39.0, 16.0, 78.0, 7.5); c.fill()   # one card: no seam
+        c.restore()
+        if lift is not None and lift < 1:
+            c.save(); c.translate(x + 14 * s, y + 30 * s); c.rotate(-0.10); c.scale(0.85 * s, 0.85 * s)
+            c.set_source_rgb(*rs.GREEN); c.set_line_width(2.2); c.rectangle(-30, -8, 60, 15); c.stroke()
+            c.select_font_face("Inter", 0, 1); c.set_font_size(10.5); e = c.text_extents("APPROVED")
+            c.move_to(-e.x_advance / 2, 4); c.show_text("APPROVED")
+            c.restore()
+    return [(M4, "card", o_card, card)]
+
+
+def _heart_beat():
+    """s8b: the heart is not revealed with the pen; it pops in after DON, the pen lifted (its own beat)."""
+    import pam_sheet_ss as pss
+    import ss_sb as sb
+    o_h = pss.heart
+
+    def heart(c, x, y, s, col):
+        tl = sb.RAW_T - 17.6                                    # s8b's storyboard start
+        if col == pss.RED and abs(x - 13) < 1e-6:
+            if tl < HEART_T[0]:
+                return None
+            u = min(1.0, (tl - HEART_T[0]) / (HEART_T[1] - HEART_T[0]))
+            k_ = 1.35 - 0.35 * u if u < 1 else 1.0
+            k_ *= min(1.0, 0.3 + u * 1.4)
+            c.save(); c.translate(x, y); c.scale(k_, k_)
+            try:
+                return o_h(c, 0, 0, s, col)
+            finally:
+                c.restore()
+        return o_h(c, x, y, s, col)
+    return [(pss, "heart", o_h, heart)]
+
+
+def extra(name):
+    """The v6.2c patches for one shot: [(module, attr, old, new)]."""
+    out = [_speech_wrap(name)]
+    if name == "s12b":
+        out += _s12b_on_kiss()
+    if name == "s6b":
+        import props_ss as props
+        import ss_sb as sb
+        o_sp = props.sparkle
+
+        def sparkle(c, x, y, r, a=1.0):
+            tl = sb.RAW_T - 13.0
+            if r > 9 and not (FLASH[0] <= tl < FLASH[1]):          # the crown's flash (not the bg's small sparkle)
+                return None
+            return o_sp(c, x, y, r, a)
+        out.append((props, "sparkle", o_sp, sparkle))
+    if name == "s8b":
+        out += _heart_beat()
+    if name == "s15b":
+        out += _s15_card()
+    return out
