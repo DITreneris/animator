@@ -60,3 +60,27 @@ Four pictures, all 1449×2576 except empty B. Structure correlation with the mas
 - **Linkage**: two held drawings, rest (master) and pressed.
 
 `board/puppet_v1_four_poses.jpg`: bell −12°, 0°, +12°, and the pressed linkage.
+
+## 1 Dec: rig v2, after the mechanical audit (Tomas picked option A for the bell)
+
+`src/rig2.py`, `src/timeline.py`. What changed against the audit's points:
+
+- **One axle (A):** bell and lever are one rigid body turning about C (680, 1837). The yoke, the post and
+  the pan's bracket are a fixed layer from the master.
+- **Force goes the right way:** the eardrum presses the stirrup, the pan tips stirrup-side down, its
+  rope end rises, the rope lets the lever down and the bell swings back (wind-up). The stirrup
+  releases, the pan rebounds, its rope end comes down and yanks the lever; the bell flies out past what
+  the rope holds (the rope goes visibly slack) and strikes. My first plan had it backwards.
+- **Constant rope length:** for every pan angle the bell's angle is solved so the rope neither
+  stretches nor slacks; slack only when the bell swings past it, drawn as a sag of the spare length.
+  The pulley turns by the left strand's travel.
+- **Rigid bones:** malleus, incus and stirrup cut by GrabCut, split at the joints; the stirrup rides
+  the pan, the eardrum gives half the stirrup's travel, the incus and malleus are solved exactly
+  (no stretch, no gap). At rest the frame equals the master (0.33 in the linkage area).
+- **Clapper:** its own piece hung from the crown, a damped pendulum driven by the bell; gain 5 against
+  a 10° wall gives exactly one hit per bar, on the downbeat, and a rebound.
+- **Angles, measured on the rig:** pan +2.6° / −2.0°, bell −1.4° to +6.4° (the rope's ratio in the
+  painting is 0.57, so the audit's ±15–20° lever is not reachable; the strike reads by the slack
+  swing and the clapper), eardrum up to 13 px, incus joint up to 39 px.
+
+Boards: `board/v2_*.jpg`.
