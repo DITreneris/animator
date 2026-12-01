@@ -1381,3 +1381,34 @@ the lamp and the eye; the eye goes dark; the light comes back (`blackout-loop/`)
 - Open: nobody has heard the cello (synthesised); faint streaks remain behind the spokes; the plate
   reads only full screen.
 
+## 278. *ECHO CHAMBER*: a loop that closed and did not read (1 Dec)
+
+An ear, two bones, a brain on a balance pan, a rope over a pulley, a bell: the bell rings, the sound
+reaches the ear, the ear tips the pan, the rope rings the bell (`ear-loop/`). Rules in
+[`rules-loops.md`](rules-loops.md) §6, §7, §8.
+
+- **Sixteen renders, not sixteen frames:** join 14.04 against a median step of 8.42, the cabinet moving
+  up to 35 px, no cause and effect between frames. A puppet from one master and two edits (a third
+  rejected for reframing).
+- **A mechanical audit Tomas pasted was right twice and unreachable once.** My force direction was
+  wrong (the strike comes on the rebound) and my rope changed length. Its ±15-20° lever is not in
+  the painting: the rope's ratio is 0.57. Check an audit against the rig's numbers, then say which.
+- **v3 was correct and dull.** One strike per bar, constant rope, a clean join, and a bell that moved
+  6 px on a phone. Tomas asked for a deep audit; the numbers that mattered had not been printed until
+  then. Audit in phone pixels before showing motion (§8).
+- **The grill closed five decisions in five answers,** all the recommended ones: free bell, the echo
+  builds, the brain jolts and swells, thick rings and a hit, the loudest strike on frame 0.
+- **I promised ±11° both ways and the rope allows one.** Said so with the strips. Check a promise
+  against the rig before putting it in an option.
+- **I tuned a simulated clapper for an hour of searches** (key shifts, a gain window) and replaced it
+  with six lines of kinematics when the bell changed. Place what must land on the beat.
+- **A variable named L** (the strike's level) overwrote the loop length in the music script: two of
+  three cycles silent, the loudness 2.5 dB off, and the gate's L5 caught the dead tail. The gate earned
+  its keep on my own bug.
+- **Gate:** v01 failed L2 at the join because the join is the hit; v02 (dim lifted over four frames)
+  passes all six, `--validate` 5 of 5.
+- **I rendered v02 after saying I would show stills first.** Tomas had said "proceed"; the board went
+  out with the film. Keep the order or say that it changed, which I did only afterwards.
+- Open: nobody has heard the bell (synthesised); the plate reads only full screen; the bones barely
+  move by design; 41 frames are still nearly static.
+

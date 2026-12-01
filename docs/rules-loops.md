@@ -158,6 +158,11 @@ A rule is a gate, and a gate that cannot fail is not a check.
 - The judgement the gate cannot make: show the seam close-up and one full-size still, then two or three
   cold viewers on mute, before any full render.
 
+- **L2 on a film whose join is a hit.** The gate compares the moving figure on the last frame and on
+  frame 0; when frame 0 is a strike (flash, shake) it reads a size change. Move the join to another
+  strike of the same film and run it again: if that fails as hard or harder, L2 is measuring the strike.
+  Report both numbers; do not call it a pass (*ECHO CHAMBER* v01: ×1.17 at the join, ×0.58 at 180).
+
 ## 7. A loop from generated stills
 
 Generated "animation frames" are separate pictures of the same subject until measured otherwise.
@@ -239,6 +244,19 @@ Generated "animation frames" are separate pictures of the same subject until mea
   pedestal behind them unknown; a median or darkest-frame plate leaves brown smears that turn with
   nothing. Tile the clean wall beside it, keep the pedestal from the master where the spokes never
   were, and draw a spoke the master hid (behind the disc) from its neighbour, rotated.
+- **Find where a linkage jams, then stay inside it.** The ear's two bones are a two-circle solve; past
+  about ±3° of the pan the circles stop meeting and the joint swung 72 px in a frame. Sweep the driver,
+  print the joint's travel, cut the range, and let a soft part take up the rest (the eardrum gives half
+  the stirrup's travel) (*ECHO CHAMBER*, `ear-loop/src/rig2.py`).
+- **A rope has one length.** Solve the driven angle from it (tangents to the pulley plus the arc, the
+  bell's angle by bisection); a rope drawn between two animated ends stretches. Spare rope hangs: straight
+  down from the pulley and a loop under the knot. A sideways bow sized from the spare length was 150 px.
+- **Cut rigid parts by shape, not colour, and inpaint only what moves.** Bone masks from colour tore;
+  GrabCut seeded with a band between the joints held. An underlay inpainted under the whole machine left
+  ghosts at rest; inpainted only under the moving shapes, the rest pose differs from the master by 0.33.
+- **An edit that reframes is a new picture.** One of two "empty" edits came back shifted, rescaled and
+  with an invented pedestal: rejected whole. The other passed in the cabinet (0.984) and failed in the
+  brain (0.857), so it was used only in the zones it was asked to change.
 
 ## 8. One clock, and what bends it
 
@@ -280,6 +298,25 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **Review at 540, never wait on a render.** 225 frames at 1080 with full-resolution flow took
   15 minutes on two cores while the person waited. Half-resolution flow is 4× cheaper and
   indistinguishable after the flow's own blur; re-render only the frames a change touches.
+- **Audit motion in phone pixels.** *ECHO CHAMBER* v3 closed perfectly and did not read: at 270 px
+  wide the bell's rim moved 6 px, the pan 5, and 98 of 225 frames changed less than an ordinary step.
+  Before showing motion, print each part's travel at feed size and the share of near-still frames.
+- **When the mechanism caps the motion, free the driven part.** The rope gave the bell 0.57 of the pan's
+  travel and the bones jam at ±3°. The rope now only kicks: the bell swings out 12° on a slack rope,
+  lands back on it on beats 1.5 and 2.5 (a tug that rocks the pan and the brain), and bounces lower.
+  Say what it still cannot do: it swings to one side only.
+- **A build needs its reset hidden.** Five strikes at 0.45, 0.60, 0.75, 0.88 and 1.0, the loudest on
+  frame 0 (the thumbnail and the first second); the stall sits in the last bar, so the drop back to
+  0.45 happens while the bell rings out. Everything that builds takes its level from one table.
+- **What must land on the beat is placed, not simulated.** A clapper simulated as a driven pendulum
+  struck on the downbeat until anything changed; then it struck three times around 180 and once at 217.
+  Written as a function of the bar (thrown back by the kick, on the wall at u = 0, ringing down) it
+  strikes once at every loudness.
+- **An impact on frame 0 makes the join the biggest step; keep it the size of the other hits.** A 13 %
+  dim held to the last frame and released on the flash gave 11.3 against 7 for the other strikes; lifted
+  over the last four frames, 7.8 (§8, the light on the bar line).
+- **Show the sound arrive.** Hairline rings vanished at phone size and faded before they reached the
+  ear. 8-16 px with a glow, scaled by the strike; on arrival the canal lights and the eardrum is pushed in.
 
 ## 9. The maker's plate
 
@@ -329,12 +366,15 @@ manufacturer of every machine in the series**, so the name is part of the appara
 11. The title: readable at 270 px wide, clear of the top bar, and nothing moving under its letters in
     any frame.
 12. After frames computed in parallel: the count, and that none is older than the last change (a
-    killed worker left four stale frames and the gate's verdict flipped).
+    killed worker left four stale frames and the gate's verdict flipped). Three workers at 1449 × 2576;
+    eight were killed for memory and left 20 of 41 frames.
+13. Motion audited at feed size: each part's travel in pixels at 270 wide, and the share of
+    near-still frames.
 
 ## Where this was learned
 
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
 (Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
-Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
 and `tools/stage5_pack.py`.
