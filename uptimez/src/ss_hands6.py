@@ -247,6 +247,8 @@ def _shot_hands(name):
         out += _glasses()
         out += _glasses_out()
         out += _walk_in()
+        import ss_glasses63 as g63                    # v6.3: the glasses off with a canon pinch (after _glasses_out)
+        out += g63.patch()
     if name in ("s4b", "s12b"):                                       # their old purple sleeves (the cuff stubs)
         orig_cut = kit.cut
 
