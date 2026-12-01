@@ -97,14 +97,16 @@ def bell(m,d=1.2):
     t_=np.arange(int(SR*d))/SR; f=hz(m)
     return ((np.sin(2*np.pi*f*t_)+0.35*np.sin(2*np.pi*2.76*f*t_)*np.exp(-t_/0.2))*np.exp(-t_/0.5)*np.minimum(t_/0.002,1)).astype(np.float32)
 for tt_,m,d in TUNE: add(bell(m+12,d+0.8),tt_,0.15,0.09)                           # a celesta line, high and light
-# ---- what the picture does (frames from timeline.py)
+# ---- what the picture does (frames from timeline.py, v3 clock)
 add(boom(),0.0,0,0.40); add(clack(),0.0,0.25,0.45); add(noise(0.25,60,500,0.06),0.0,0,0.3)      # the slam on 0
-add(pour(1.1),0.02,-0.1,0.42)                                                                     # the pour, louder: it is the brook's payoff
-add(sigh(),8*F,0.0,0.20)
-add(clack(),45*F,0.25,0.35)
-for d in range(12): add(plink(1150+40*(d%3)),(45+15*d+9)*F,(-0.35 if d%2 else 0.35),0.22)
-for t0,g in ((87,0.22),(132,0.30)):
-    add(ratchet(5),t0*F,0.45,g); add(scrape(0.09),(t0+3)*F,0.25,g*0.9); add(clack(),(t0+9)*F,0.25,g*1.1)
+add(pour(1.75),0.02,-0.1,0.42)                                                                    # the main pour, to frame ~48
+add(sigh(),12*F,0.0,0.22)
+for f0,g in ((52,0.34),(64,0.25),(76,0.17)):                                                      # three last spurts, each with a wring
+    add(pour(0.36),f0*F,-0.1,g); add(ratchet(3),(f0-1)*F,0.45,g*0.6)
+for f0 in (92,103,118): add(plink(620),f0*F,-0.05,0.26)                                           # single drops into the full bowl
+add(clack(),90*F,0.25,0.35)                                                                       # the lattice shuts
+for d in range(16): add(plink(1150+40*(d%3)),(90+7.5*d+9)*F,(-0.35 if d%2 else 0.35),0.20)        # the refill, twice a beat
+add(ratchet(5),132*F,0.45,0.30); add(scrape(0.09),135*F,0.25,0.27); add(clack(),144*F,0.25,0.33)  # the false start
 add(ratchet(14,0.05),196*F,0.45,0.28)
 add(scrape(0.3),214*F,0.25,0.2)
 # a small room, on the whole 3-cycle buffer so the tails wrap

@@ -133,3 +133,13 @@ Picks: shorten the spout; the last drops; halve the jolt.
   largest step inside 4.08 (the jolt). Title clear of the stream (stream x 438, letters from x 517).
 - Limit, said plainly: the stream is still the smallest actor (about 9 px tall on a phone); the bowl's level and
   glow carry the pour.
+
+## Render v02 (1 Dec)
+
+- Motion v3 with the sound cues moved to its clock: the pour to frame 48, three spurts (52, 64, 76) each with a
+  ratchet, single drops (92, 103, 118), lattice clack on 90, sixteen refill plinks, the false start on 132-144.
+- After AAC: -13.7 LUFS, peak -3.1 dBFS; 225 / 675 frames; cycles of the sound identical.
+- Gate: PASS on all six (L1 join 1.01 vs largest step 3.36; L2 x0.98 / x0.99, 0.2 px).
+  `--validate`: 4 of 5; the planted fade into the seam walked through L5 (the known hole, lesson 276). Measured
+  directly: wrap step 0.029, last 0.3 s is -0.9 dB against the film: no fade.
+- Not checked: nobody has heard it.
