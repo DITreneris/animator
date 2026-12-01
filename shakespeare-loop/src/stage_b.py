@@ -257,7 +257,7 @@ sp_=Image.new("L",(W,H),0); ImageDraw.Draw(sp_).ellipse((250,120,870,1120),fill=
 SPOT=(np.asarray(sp_.filter(ImageFilter.GaussianBlur(90)),np.float32)/255)[...,None]
 def beat_light(b,c):
     """a swell of light on every downbeat (c % 45), stronger and warmer on the boom"""
-    d_=c%BAR; k=max(np.exp(-d_/7.0),(d_-40)/4.0 if d_>40 else 0.0)      # it swells in over the last 4 frames of the bar: no jump of light on the bar line, so none at the join
+    d_=c%BAR; k=min(max(np.exp(-d_/7.0),(d_-40)/4.0 if d_>40 else 0.0),1.0)   # capped: at 60 fps the half frame before the bar line would overshoot      # it swells in over the last 4 frames of the bar: no jump of light on the bar line, so none at the join
     amp=0.10 if 135<=c<180 else 0.05
     if 131<=c<135: amp=0.05+0.05*(c-130)/4.0
     tint=np.array([1.0,0.97,0.90],np.float32) if 135<=c<180 else np.array([1.0,1.0,1.0],np.float32)
@@ -295,7 +295,7 @@ def frame(c):
     # he leans to the mouth before he lies down (c 8-10): frame 03's upper body sheared forward about
     # the hips and pressed a little; hips, legs, hands and the bowl do not move, so nothing detaches
     if 8<=c<11:
-        k=(0.12,0.25,0.38)[c-8]; sy=(0.97,0.93,0.88)[c-8]
+        k=float(np.interp(c,[8,9,10],[0.12,0.25,0.38])); sy=float(np.interp(c,[8,9,10],[0.97,0.93,0.88]))   # blends, so half frames work at 60 fps
         M=np.float32([[1,-k,k*322.0],[0,sy,322.0*(1-sy)]])
         wa=lambda im,bm=cv2.BORDER_CONSTANT: cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=bm)
         hole=soft(cv2.dilate((p03>0.3).astype(np.uint8),np.ones((7,7),np.uint8)),1.6)*np.clip((322-yy_full)/3,0,1)
@@ -305,7 +305,7 @@ def frame(c):
     # crouch's height (c 197-199) so the change of drawing at 200 has no jump in his size
     if 180<=c<200:
         u=min((c-180)/13.0,1.0); dy=78*(1-u)**2.4
-        sq=(1.0,1.0,0.965,0.93,0.90)[max(c-195,0)] if c<200 else 1.0
+        sq=float(np.interp(c,[195,196,197,198,199],[1.0,1.0,0.965,0.93,0.90])) if c<200 else 1.0
         spr=shift(p13,0,dy)*np.clip((349-yy_full)/2.5,0,1); col=shift(F[12],0,dy)
         if sq<1: spr=np.clip(scale_about(spr,360,347,1+(1-sq)*0.5,sq),0,1); col=scale_about(col,360,347,1+(1-sq)*0.5,sq,cv2.BORDER_REPLICATE)
         b=over(b,col,spr); sa=np.maximum(sa,spr)
@@ -313,6 +313,8 @@ def frame(c):
     return look(b,sa,camera(c))
 if __name__=="__main__":
     import os; os.makedirs(OUT,exist_ok=True)
-    for c in range(lo,hi):
-        frame(c).save(OUT+"/f_%03d.png"%c,compress_level=1)
-        if c%15==0: print("frame",c,flush=True)
+    HALF="--half" in sys.argv                       # 60 fps: frame k is clock time k/2 on the same 225-frame clock
+    for k in range(lo,hi):
+        c=k/2.0 if HALF else k
+        frame(c).save(OUT+"/f_%03d.png"%k,compress_level=1)
+        if k%15==0: print("frame",k,flush=True)

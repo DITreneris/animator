@@ -143,3 +143,18 @@ over the last four frames of each bar, so frame 224 and frame 0 are lit the same
 Known: the big gear's spokes are doubled; the crank rocks; the 16 sources are 1080×1920 and the film
 is framed at 1.5×–1.9×; the plate's lettering is not readable at phone size (the address goes in the
 caption). Not yet shown to anyone with sound on; the waltz is measured, not listened to.
+
+## 60 fps version (1 Dec)
+
+- `src/stage_b.py --half`: frame k is clock time k/2 on the same 225-frame clock; 450 frames, same 7.5 s, same
+  sound. Every even frame equals the 30 fps frame at that time (difference 0.000). `src/encode60.sh` encodes.
+- Two things stepped through poses by whole frame number (the lean at 8-10, the squash at 195-199): they now
+  blend between their values. The downbeat light's ramp overshot to 1.125 at the half frame before each bar line
+  (12 % brighter, then back): capped at 1.0. The 30 fps frames are unchanged by both fixes.
+- Measured: median step 1.27 (30 fps: 2.4), join 0.24 (0.40). The held pose changes still switch at the same
+  moments, so the small man keeps his stop-motion steps while the camera and the machine get twice the frames.
+- File: 60/1, 450 frames counted, 24 MB (30 fps: 14 MB); -14.5 LUFS, -2.3 dBFS.
+- Gate: PASS. `--validate` 3 of 5: the planted fade walks through L5 (the known hole), and the planted frozen card
+  walks through L4: its exemption ("the tail is frame 0's own hold") fires because the seam (1.3) is under twice
+  the p80 step (5.3, the camera push). Measured directly: the real tail moves 0.89 per frame, the sound's last
+  0.3 s is -4.1 dB against the film, wrap step 0.015.
