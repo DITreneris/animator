@@ -33,6 +33,11 @@ Four kinds work in this repo. They are checked differently, so name the kind in 
 as an action. Daddy's Home v12 restored the plan, the lamp and the ash between cuts and 2 of 2 cold
 viewers read the join as a jump; v13 showed each reset happening and the join came down to 31 px.
 
+**Better than undoing: bring a new one.** The rule above resets a state on screen. Where the story
+allows it, the stronger join changes nothing back: the last frame is frame 0 with a NEW object.
+*Secret Santa* v6: a new signed tag, "so nothing has to un-bar itself". *SELF-MADE MAN*: the next
+small man is already in the bowl; the one swallowed never returns.
+
 **Know what the film is before fixing it.** *Every Night at Midnight* lost its spin through the front
 for three versions while a size drift was being fixed: "I had better three hours ago." Before replacing
 a stretch, write down what it does for the story, not only what is wrong with it.
@@ -192,6 +197,26 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **Choose between generated variants by a number at feed size.** Thirty emblems: mean redness of the
   upper half against the lower gave 26.3 for the pick and a median of 7; the failures had turned both
   beasts into one hybrid.
+- **When the set IS one cycle, keep the frames and kill the boil.** *SELF-MADE MAN*: the join 2.33
+  against a median step of 2.41, but the still robe changed 2.5 a step and one frame was 8 % brighter.
+  A median of the frames where nothing happens is the plate; each frame gives only its moving parts,
+  as an alpha from its difference to the plate, brightness-matched first
+  (`shakespeare-loop/src/stage_a.py`). The still areas then change by 0.000.
+- **Cut only inside zones, and a zone only in the frames that use it.** Left open, the difference
+  to the plate also picks up redrawn ribs, collars and liquid. The glass tube is a zone in the four
+  frames with a passenger in it and in no other.
+- **What the generator redraws every time goes on the clock.** The crank's angle went back and forth
+  and the gear changed its spokes from frame to frame. One cut-out of each, turned by the frame
+  count. Then look at what the turn sweeps: a full turn of the crank crossed the boiler and hid the
+  passenger going in; it rocks 22° instead.
+- **Flow between like poses, a cut between poses.** Crouching to lying and upright to crouching were
+  mush as morphs and read as drawn animation as one-frame changes. Lips of two shapes smear too:
+  change them inside another movement (the head's dip).
+- **A bigger file is not more detail.** The 1438-px edit held 16 % more fine detail than the 1080-px
+  plate scaled up. Sharpen in the build, by one static zone map (small figure most, wall least), and
+  judge three strengths side by side at 100 % and at phone size.
+- **Rotate a cut-out with an empty border.** A reflected border mirrored the crank back into the
+  frame and threw a second handle across the wall for a few frames.
 
 ## 8. One clock, and what bends it
 
@@ -208,11 +233,21 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **Show the effect travel.** A level rising in a tube is a number changing; a surge running out of
   the heart along the glass and down into the column is a cause.
 - **A level change at the bar line pops.** Switching which half glows exactly where the pulse peaks
-  jumped at three bar lines and the seam (L1: 6.0 against 1.0). Cross-fade on a cosine.
+  jumped at three bar lines and the seam (L1: 6.0 against 1.0). Cross-fade on a cosine. The same
+  with a light that comes on with the downbeat: in one frame it is a jump at the join (the gate read
+  it as the figure growing ×1.67); rising over the last four frames of the bar, frame 224 and
+  frame 0 are lit alike.
 - **Loudness from the sustained bed, by a memoryless saturator.** Driving the hits harder made AAC
   overshoot by 3.5 dB instead of 1.7. A compressor or `loudnorm` rides the gain and makes the loop's
   first and last second differ. AAC also pads its last packet: measure the audio join where the film
-  ends.
+  ends. A saturator pushed hard has its own limit: at a drive of 3–4 the lows went nearly square and
+  AAC decoded them up to +7 dBFS. A look-ahead limiter is safe when it runs over all three cycles and
+  the middle one is kept: its gain then repeats with the loop (`shakespeare-loop/src/music.py`,
+  wrap step 0.015). Measure loudness and peak after AAC, not on the WAV.
+- **A camera that follows moves everything else.** Pushing to 1.9× and following the passenger down
+  slid the empty bowl up under the title for two seconds. Push, then hold the height.
+- **Design the effect where the frame shows the place.** A lump travelling down the throat was built
+  and was invisible: beard and collar cover the neck. The whole head dipping 8 px reads at any size.
 
 ## 9. The maker's plate
 
@@ -230,6 +265,20 @@ manufacturer of every machine in the series**, so the name is part of the appara
 - Say its limits: on a 45 px beam the letters are about 15 px, readable full-screen and not at
   thumbnail size; at 81 % of the height a long caption covers it.
 
+## 10. The title
+
+- **One transparent layer, the same pixels on every frame,** laid over the finished picture with the
+  grain on top of it. Never part of the generated frames.
+- **Gold on a lit wall disappears.** The atlas title (FIG. I / SELF-MADE / MAN) was first worn gold on
+  the brightest patch of the painting, in thin weights, with the wear taking half the paint: "very
+  faint". What fixed it without changing the idea: the wall darkened behind it with no visible edge,
+  full paint worn only at the edges, a cut edge (dark below right, light above left), the heaviest
+  weight for the main word. Dark atlas ink was the alternative.
+- **Keep it out from under the apps' top bar,** and measure what passes under it: for every frame,
+  the letters' pixels against the alpha of everything that moves
+  (`shakespeare-loop/src/title_overlap.py`). The title is the top layer, so nothing covers it; the
+  fault is a bowl or a head sliding beneath the letters.
+
 ## Checklist before calling a loop done
 
 1. The kind of loop is written down, and the thing it promises is what gets checked.
@@ -243,11 +292,15 @@ manufacturer of every machine in the series**, so the name is part of the appara
 9. Two or three cold viewers on mute read the join as a continuation, not a jump.
 10. From generated stills: the static parts measured against the master, and every claim about the
     motion checked on stills at the quarter points.
+11. The title: readable at 270 px wide, clear of the top bar, and nothing moving under its letters in
+    any frame.
+12. After frames computed in parallel: the count, and that none is older than the last change (a
+    killed worker left four stale frames and the gate's verdict flipped).
 
 ## Where this was learned
 
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
 (Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
-Itself*), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+Itself*), §276 (*SELF-MADE MAN*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
 and `tools/stage5_pack.py`.

@@ -1315,3 +1315,43 @@ An oak cabinet, a mechanical hand pressing a heart, a rope to a crank on a paddl
   pull request.
 - Open: the heart's springback (possibly rubbery); nobody but Tomas has heard it.
 
+## 276. *SELF-MADE MAN*: sixteen frames that were one cycle (1 Dec)
+
+A seated anatomical Shakespeare fed a small Shakespeare by a brass arm; he goes down a glass tube into
+the boiler, the big man wakes while it burns, and the next one is in the bowl (`shakespeare-loop/`,
+v03). Rules in [`rules-loops.md`](rules-loops.md) §0, §7, §8, §10.
+
+- **The brief called them 16 assets; measured, they were one closed cycle.** Join 2.33 against a
+  median step of 2.41. The plan asked for clusters, morphs or a collage; none was needed. The same
+  three numbers that sent the heart loop to a puppet sent this one to cut-outs on a plate.
+- **The work was the boil, not the seam.** Robe, face and chair changed 2.5–3.5 a step, frame 05 was
+  8 % brighter. A median plate of the four empty frames and difference-alphas in zones brought the
+  still areas to 0.000.
+- **The gears and crank could not come from the frames** (redrawn each time). On the clock; and the
+  crank's full turn swept over the boiler, so it rocks.
+- **Two morphs were mush and became cuts; one effect was invisible and became another.** Pose
+  changes in one frame. The throat lump did not show under the beard; the head dips instead.
+- **One new image carried the fourth bar.** The machine ate him and nothing came of it; "he wakes"
+  (eyes open, boiler glowing), asked for as an edit of frame 10, registered on the plate with no shift.
+  Only the head and chest are taken from it.
+- **Sharpness was not in a bigger file.** 16 % more detail in the 1438-px image. Tomas's pick: B as
+  master, by zone (small man 75, mechanism 65, glass 60, face 40, clothes 35, wall 10).
+- **Tomas's fear about the title was right, about a different object.** Not the small man: the empty
+  bowl slid under MAN during the camera push, 5,000 letter pixels. Found only by measuring all 225
+  frames; the camera now holds its height. The first atlas title was "very faint": gold on the
+  lightest wall.
+- **A light on the downbeat failed the gate at the join** (L2 ×1.67) until it rose over four frames.
+- **The saturator the heart loop used broke here**: pushed to reach −14.5 LUFS it made square lows,
+  +7 dBFS after AAC. A limiter over three cycles, the middle kept: −14.5 LUFS, −2.3 dBFS, wrap 0.015.
+- **A killed worker left four old frames in the folder,** and the gate's L2 went from pass to ×1.67
+  and back. Five parallel builds ran out of memory; three are safe here.
+- **`--validate` on this film: 3 of 5.** The freeze is caught since the fix. "A jump at the seam"
+  walks through L1 (the camera push makes the film's own largest step 12.9, and L1 fails only a
+  join above it); "a fade into the seam" walks through L5. The join was measured on the frames
+  instead: 224→0 0.69, 0→1 1.41, brightness 68.54 and 68.56. Both holes are open in `tools/loop_gate.py`.
+- **I said the plate's wording matched the series without opening the series.** The heart loop's
+  plate and §9 say `PROMPTANATOMY.APP`; this film's says PROMPT ANATOMY, my pick. Open for Tomas.
+- **PR #167 merged the branch at the v02 strips.** The title v3, the plate and the v03 render were
+  pushed after it and need their own pull request.
+- Open: the big gear's doubled spokes; nobody has heard the waltz, including its maker.
+
