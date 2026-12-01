@@ -134,3 +134,28 @@ Found, to solve in stage B:
    down the tube on the clock, with a highlight on the glass travelling with him.
 3. The arm sits in two positions (frames 02–07 against the rest); its swing is fitted to one
    periodic curve so the join keeps its speed.
+
+## 1 Dec: the motion (stage B, v1), frames computed, nothing encoded
+
+`src/stage_b.py` computes the 225 frames; `src/strips.py` makes the review strips. No MP4 and no
+sound yet: that waits for Tomas's word on the strips.
+
+- `board/motion_v1_strip_10fps.jpg` every third frame, one bar a row
+- `board/motion_v1_zoom_swallow_every_frame.jpg` frames 6–25, the swallow
+- `board/motion_v1_zoom_glass.jpg`, `..._zoom_wake.jpg`, `..._zoom_next_one.jpg`
+
+How each thing moves:
+
+- **Arm, bowl, lips:** the 16 cut-outs, optical flow only between like poses. Where he changes pose
+  (crouching → lying at frame 11; upright → crouching at frame 200) the drawing changes in one frame:
+  a morph between two poses was mush ("reject a morph that shows two of anything").
+- **The swallow, frames 15–23:** frame 04's lying figure slides along the rim into the mouth, cut at the lips.
+- **In the glass, frames 30–127:** frame 07's figure comes down from the collar, frame 08's goes
+  through the bend into the boiler; the glass's own highlights are laid over him.
+- **He wakes, frames 134–177:** eyes from the wake image, the glow up in six frames and down slowly.
+- **The next one, frames 180–190:** frame 13's figure rises from behind the rim.
+- **Gears:** the big gear turns three times back per loop. **The crank rocks 22° each way once a
+  bar**, not full turns: a full turn swept across the boiler and covered the passenger going in.
+- **Camera:** 1.5×, 70 px down and back on one cosine.
+
+Measured on the 225 frames (266×266): median step 2.00, largest 2.72, **the join 0.43**.
