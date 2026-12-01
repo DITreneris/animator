@@ -17,14 +17,15 @@ frame 225 is frame 0 in position and in speed.
 import numpy as np
 
 FPS, N, TURNS = 30, 225, 3
-SLOW_AT, SLOW_W, SLOW_D = 159.0, 22.0, 0.86        # the third stroke: centre frame, half width, depth of the slow-down
-HIT3 = 172.0                                       # frame at which the third stroke is at its deepest
+# (superseded by _phase_knots)  SLOW_AT, SLOW_W, SLOW_D = 161.0, 24.0, 0.93
+HIT3 = 173.0                                       # frame at which the third stroke is at its deepest
 
-WIN = 28.0                                         # rope taut within this many degrees of the far point
+WIN = 60.0                                         # rope taut within this many degrees of the far point
 K_REST, K_FULL = 8.5, -5.16                        # knife angle, degrees: raised, and at the bottom of the stroke
 K_TOUCH = -2.6                                     # knife angle at which the edge meets the resting finger
 F_PER_K = 722.0 / 178.0                            # finger degrees per knife degree once they touch (lever arms)
-F_DODGE, F_FLICK = 14.5, 0.0                       # finger: the duck and the twitch, degrees
+DUCK = False                                       # v02: the finger no longer ducks on the third stroke (no cold viewer saw it)
+F_DODGE, F_FLICK = (14.5 if DUCK else 0.0), 0.0                       # finger: the duck and the twitch, degrees
 S_PER_F = 1.55                                     # striker cock (degrees back) per finger degree
 S_HIT = 8.0                                        # striker angle at which the ball meets the bell
 
@@ -34,15 +35,28 @@ def sstep(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def _speed(c):
-    x = ((np.asarray(c, float) - SLOW_AT + N / 2) % N - N / 2) / SLOW_W
-    return 1 - SLOW_D * np.where(np.abs(x) < 1, np.cos(np.pi * x / 2) ** 2, 0.0)
+def _phase_knots():
+    """The third stroke, set by hand: (frame, degrees of wheel short of the far point). The rope goes
+    taut at -WIN; the wheel then turns at about a fifth of its speed (slow, but plainly still
+    turning: three cold viewers took a near-stop for a hung video), so the blade hangs for most of a second, lands,
+    and is let go at the usual speed. Everywhere else the wheel runs evenly."""
+    return [(T_TAUT3, -WIN), (T_TAUT3 + 6.0, -47.0), (T_TAUT3 + 13.3, -37.1), (T_TAUT3 + 20.7, -27.2), (T_TAUT3 + 28.0, -17.3),
+            (HIT3, 0.0), (HIT3 + 11.0, WIN)]
 
 
+T_TAUT3 = 142.0
+from scipy.interpolate import PchipInterpolator as _Pchip
+_kn = _phase_knots()
+_c0, _c1 = _kn[0][0], _kn[-1][0]
+_u0k, _u1k = TURNS + _kn[0][1] / 360.0, TURNS + _kn[-1][1] / 360.0
+_v = (_u0k + TURNS - _u1k) / (_c0 + N - _c1)                                  # even speed for the rest of the loop
+_xs = [_c0 - 10, _c0 - 5] + [k[0] for k in _kn] + [_c1 + 5, _c1 + 10]
+_ys = [_u0k - 10 * _v, _u0k - 5 * _v] + [TURNS + k[1] / 360.0 for k in _kn] + [_u1k + 5 * _v, _u1k + 10 * _v]
+_p = _Pchip(_xs, _ys)
 _fine = np.arange(0, N + 1e-9, 0.02)
-_cum = np.concatenate([[0], np.cumsum((_speed(_fine[:-1]) + _speed(_fine[1:])) / 2)])
-_cum = _cum / _cum[-1] * TURNS
-U0 = TURNS - float(np.interp(HIT3, _fine, _cum))   # so the third far point falls on HIT3
+_u = np.where(_fine < _c0 - 10, _u1k + (_fine + N - _c1) * _v - TURNS, np.where(_fine > _c1 + 10, _u1k + (_fine - _c1) * _v, _p(_fine)))
+U0 = float(_u[0])
+_cum = _u - U0
 
 
 def turns(c):
@@ -67,15 +81,46 @@ def pull(c):
     return float((np.cos(np.radians(ph)) - np.cos(w)) / (1 - np.cos(w)))
 
 
+def _lets_go():
+    """Frames at which the rope goes slack again after each stroke."""
+    out = []
+    for x in crossings():
+        t = x
+        while pull(t) > 0:
+            t += 0.05
+        out.append(t)
+    return out
+
+
+def since_slack(c):
+    """Frames since the rope last went slack (large while it is taut)."""
+    c = float(c) % N
+    if pull(c) > 0:
+        return 1e9
+    return min((c - t) % N for t in LETS_GO)
+
+
+QUIVER = 1.1                                       # degrees: the blade shivers when the rope lets it go
+
+
 def knife(c):
     p = pull(c)
-    p = p * p * (3 - 2 * p)
-    return K_REST + (K_FULL - K_REST) * p
+    k = K_REST + (K_FULL - K_REST) * p ** 2.2      # it hangs back, then drops: weight
+    t = since_slack(c)
+    if t < 22:
+        k += QUIVER * np.exp(-t / 4.5) * np.sin(2 * np.pi * t / 5.5) * (1 - sstep(12, 22, t))
+    return float(k)
+
+
+LETS_GO = []        # filled just below, once pull() exists
 
 
 def _push(c):
     """Finger angle the knife forces at frame c (0 when they are apart)."""
     return max(0.0, (K_TOUCH - knife(c)) * F_PER_K)
+
+
+LETS_GO[:] = _lets_go()
 
 
 def _simulate():
@@ -87,7 +132,7 @@ def _simulate():
     t_b = X[2]
     while pull(t_b) > 0.25:
         t_b += 0.25
-    T_FLICK = t_a + 5.0
+    T_FLICK = T_TAUT3 + 6.0
 
     def target(c):
         c = c % N
@@ -119,7 +164,11 @@ def _simulate():
 
 _F, _SUB, RELEASES, MARKS = _simulate()
 PHANTOM = MARKS["flick"]                               # third stroke: the brain flinches on its own
-DINGS = sorted([(r + 1.6) % N for r in RELEASES] + [PHANTOM])   # the ball reaches the bell, or nothing does
+STRUCK = sorted((r + 1.6) % N for r in RELEASES)        # the ball reaches the bell
+# what the brain answers: the first two bells, and on the third stroke its own, ahead of the blade.
+# When the blade then lands and the striker does ring the bell, the brain has already had it.
+DINGS = sorted(STRUCK[:2] + [PHANTOM])
+BELLS = sorted(set(STRUCK) | {PHANTOM})
 
 
 def finger(c):
@@ -143,20 +192,26 @@ def bell(c):
     """Degrees, positive = mouth swung to the right. Rings from each ding and is still again before the next."""
     c = float(c) % N
     b = 0.0
-    for d in DINGS:
+    for d in BELLS:
         t = (c - d) % N
         if t < 58:
             b += 9.0 * np.exp(-t / 17.0) * np.sin(2 * np.pi * t / 15.0) * (1 - sstep(44, 58, t))
     return float(b)
 
 
+HOLD = 24.0                                            # frames the flinch lasts (0.8 s)
+
+
 def brain(c):
-    """0..1: the flinch. Two frames in, ten out, on every ding."""
+    """0..1: the flinch. Two frames in, held, eased out over 0.8 s, on every bell the brain answers.
+    Before the third it builds while the blade is still coming down."""
     c = float(c) % N
-    return float(max(sstep(0, 2.0, (c - d) % N) * (1 - sstep(2.5, 13.0, (c - d) % N)) for d in DINGS))
+    e = max(sstep(0, 2.0, (c - d) % N) * (1 - sstep(9.0, HOLD, (c - d) % N)) for d in DINGS)
+    dread = 0.30 * sstep(MARKS["taut3"], PHANTOM, c) * (1.0 if c < PHANTOM else 0.0)
+    return float(max(e, dread))
 
 
-DROP_LIFE = 52.0                                       # frames from the ding until the last of the wet mark has dried
+DROP_LIFE = 56.0                                       # frames from the ding until the last of the wet mark has dried
 
 
 def drop(c):

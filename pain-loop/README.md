@@ -8,10 +8,13 @@ cabinet of the anatomical-machine series.
 
 | | |
 |---|---|
-| 0.46 s, 2.75 s | the wheel pulls the rope taut, the blade lands on the fingertip |
-| 0.71 s, 3.0 s | the knife lets go, the striker flies into the bell, the brain flinches, one drop falls |
-| 5.3 s | third stroke, in slow motion: the brain flinches and the bell rings **before** the blade arrives |
-| 5.7 s | the finger ducks and the blade comes down on nothing |
+| 0.43 s, 2.7 s | the wheel pulls the rope taut, the blade hangs, then drops on the fingertip |
+| 0.70 s, 3.0 s | the knife lets go, the striker flies into the bell, the brain flinches and reddens for 0.8 s, one drop falls and lands on the blade |
+| 4.7 s | third stroke: the wheel slows to a fifth of its speed and the brain starts to redden |
+| 4.9 s | the brain flinches and the bell rings **while the blade is still in the air** |
+| 5.7 s | the blade lands; the brain has already had it and does not answer again |
+
+Posted cut: `build/pain_1080_organ.mp4` (soundtrack B). Cover: the third stroke, brain flushed, blade in the air.
 
 ## How it is built
 
@@ -34,5 +37,25 @@ organ (open fifth on D, the Dies irae opening after each bell, a sub that ducks 
 
     ./build.sh        # needs the two files in sources/
 
-Known limits: the taut rope crosses the wheel hub and the wrist cuff for the frames it pulls; the
-third bell rings with no striker, on purpose; the drop is about 20 px across in a 1080 frame.
+## v02: what two cold mute tests changed
+
+Three fresh viewers read frame grids with no sound and no explanation, before and after.
+
+| Beat | v01 | v02 |
+|---|---|---|
+| wheel, rope, knife on the finger | 3/3 | 3/3 |
+| the brain reddens after the cut | large size only | 3/3, at phone size too |
+| a drop falls from the brain | missed by all | 3/3 named it, large size only |
+| third time the brain reacts first | fine-step sheets only | 3/3, hinted at phone size |
+| the ending | misread by all (the finger's duck) | 3/3 (no duck: the blade lands, the brain stays quiet) |
+
+Changes: the duck is cut; the flinch is 8 % and 0.8 s (was 4.5 %, 0.4 s) and the dark wood dims with
+it; the third stroke is keyframed so the flush is over before the blade lands; the drop falls
+230 px onto the blade and its mark rides with the knife; the knife hangs, drops, quivers and casts
+a shadow; the slack rope swings. After the second test: the wheel keeps turning through the third
+stroke (all three viewers took a near-stop for a hung video) and only dark wood dims (one viewer
+saw the hand "go grey"). Those last two fixes have not been re-tested.
+
+Known limits: the taut rope crosses the wheel hub and the wrist cuff while it pulls; the third
+bell rings with no striker, on purpose; the drop is about 20 px across and is not visible at phone
+size; no viewer could see the thread or the striker move, they infer that link from the layout.

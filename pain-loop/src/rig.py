@@ -34,8 +34,11 @@ SPIV = (400.0, 489.0)             # striker: foot of its post
 SKNOT = (392.0, 431.0)            # the thread's knot on the striker post
 BPIV = (540.0, 283.0)             # bell: top of its ring
 LOBES = ((290.0, 530.0), (790.0, 530.0))     # each half of the brain swells from where it sits on the tray
-SWELL = 0.045
-BBOX = (180, 120, 900, 566)                  # x0, y0, x1, y1 around the brain
+SWELL = 0.08                                 # v02: was 0.045; no cold viewer saw the flinch at phone size
+DIM = 0.24                                   # the dark wood darkens this much while the brain flinches (0 = off); hand, brass and cut-outs keep their light
+SHADOW = 0.32                                # the knife's shadow on the panel and the hand (0 = off)
+LONG_DROP = True                             # the drop falls past the tray and the plate onto the blade (False = into the tray)
+BBOX = (170, 70, 910, 566)                  # x0, y0, x1, y1 around the brain
 DROP_AT = (453.0, 500.0)                     # the one point on the edge of the left lobe where the drop forms
 DROP_LAND = 583.0                            # top of the tray's brass rail, where it lands
 PULLEY = [(145.0, 560.0), (145.0, 500.0), (156.0, 462.0), (196.0, 444.0), (260.0, 440.0)]   # the thread's way round
@@ -92,6 +95,17 @@ class Sprite:
         f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - a) + im * a
 
 
+def cast(f, sp, deg, k, off=(9, 15), soft=7.0):
+    """The cut-out's shadow on whatever is behind it."""
+    if k <= 0:
+        return
+    x0, y0, x1, y1 = sp.box
+    M = cv2.getRotationMatrix2D((sp.piv[0] - x0, sp.piv[1] - y0), -deg, 1.0)
+    M[0, 2] += off[0]; M[1, 2] += off[1]
+    a = cv2.warpAffine(sp.a, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR)
+    f[y0:y1, x0:x1] *= (1 - k * bl(a, soft))[..., None]
+
+
 BELL = [(531, 283), (549, 283), (560, 296), (556, 312), (548, 318), (575, 326), (590, 336), (603, 380), (618, 430), (642, 452),
         (644, 462), (628, 474), (590, 482), (530, 483), (490, 478), (470, 466), (469, 456), (492, 430), (506, 380), (512, 338),
         (522, 326), (533, 318), (524, 310), (521, 296)]
@@ -127,6 +141,13 @@ def load(credit=True):
     cv2.rectangle(km, (880, 786), (905, 814), 1, -1)
     knife_a = bl(km.astype(np.float32), 1.0)
     knife = Sprite(A, knife_a, (120, 640, 990, 960), RING)
+    edge = []                                                                 # the blade's upper edge as drawn, for the drop to land on
+    for x in range(300, 720, 6):
+        col = np.where(knife_a[:, x] > 0.5)[0]
+        if len(col):
+            edge.append((x, col[0]))
+    edge = np.array(edge, np.float32)
+    keep = np.exp(-(((xx - 540) / 430.0) ** 2 + ((yy - 345) / 300.0) ** 2) ** 2)[..., None]   # the brain keeps its light
 
     bell_a = poly_mask(BELL)
     bell = Sprite(A, bell_a, (420, 250, 690, 520), BPIV)
@@ -211,7 +232,7 @@ def load(credit=True):
     # ---- the brain: found by its colour, so it can flinch
     Bc, Gc, Rc = plate[..., 0], plate[..., 1], plate[..., 2]
     bm = ((Rc > 92) & (Gc < 0.68 * Rc) & (Rc - Bc > 38) & (xx > BBOX[0] + 20) & (xx < BBOX[2] - 20)
-          & (yy > BBOX[1] + 20) & (yy < 548)).astype(np.uint8)
+          & (yy > 140) & (yy < 548)).astype(np.uint8)
     bm[(yy > 500) & (xx > 470) & (xx < 640)] = 0
     bm = cv2.morphologyEx(bm, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     bm = cv2.morphologyEx(bm, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
@@ -225,9 +246,12 @@ def load(credit=True):
 
     if credit:
         plate = credit_plate(plate)
+    lum = bl(plate, 3.0).max(2)
+    wood = 1 - np.clip((lum - 95) / 60.0, 0, 1)                               # only the dark panels dim
+    dimmap = ((1 - keep[..., 0]) * wood)[..., None]
     cv2.imwrite("build/_mask_finger.png", np.clip(A * (0.35 + 0.65 * fing_a[..., None]), 0, 255).astype(np.uint8)[820:1040, 80:460])
     return dict(plate=plate, knife=knife, bell=bell, striker=striker, finger=finger, knob=knob, S=S,
-                grain=grain, light=light, face=face, R=R, brain_m=brain_m)
+                grain=grain, light=light, face=face, R=R, brain_m=brain_m, edge=edge, dimmap=dimmap)
 
 
 def hang(p0, p1, L, n=70):
@@ -302,8 +326,10 @@ def frame(c, K):
     u = TL.turns(c)
     kd, fd, sd, bd = TL.knife(c), TL.finger(c), TL.striker(c), TL.bell(c)
 
-    flinch(f, K, TL.brain(c))
-    blood(f, c)
+    e = TL.brain(c)
+    if DIM and e > 0.004:
+        f *= 1 - DIM * e * K["dimmap"]
+    flinch(f, K, e)
 
     # the wheel face turns under fixed light
     R = K["R"]; x0, y0 = int(CEN[0]) - R, int(CEN[1]) - R
@@ -336,11 +362,18 @@ def frame(c, K):
     path = smooth([a + [0, 4], a + [-2, -60]] + [np.array(p) for p in PULLEY] + [b + [-70, 4], b])
     cord(f, path, 8, (38, 30, 186), (22, 14, 104), (20, 12, 92), 5.0, shadow=0.30, off=(3, 3))
 
+    cast(f, K["knife"], kd, SHADOW)
     K["knife"].draw(f, kd)
+    blood(f, c, K)
 
     # the rope: hangs slack, and is a straight line while it pulls
     att = rot(ATT, RING, kd)
-    cord(f, hang(kp, att, ROPE_L), 10, (150, 196, 226), (96, 136, 172), (88, 122, 156), 7.0)
+    pts = hang(kp, att, ROPE_L)
+    t = TL.since_slack(c)
+    if t < 40:                                                                # let go, the slack rope swings and settles
+        sway = 15.0 * np.exp(-t / 11.0) * np.sin(2 * np.pi * t / 13.0) * (1 - TL.sstep(25, 40, t))
+        pts = pts.copy(); pts[:, 0] += sway * np.sin(np.pi * np.linspace(0, 1, len(pts)))
+    cord(f, pts, 10, (150, 196, 226), (96, 136, 172), (88, 122, 156), 7.0)
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
@@ -371,11 +404,20 @@ def _ss(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-T_FORM, T_NECK, T_SNAP, T_FALL = 2.0, 10.0, 15.0, 5.0     # frames after the ding: it beads, stretches, lets go; and how long it falls
+T_FORM, T_NECK, T_SNAP = 2.0, 10.0, 15.0
+T_FALL = 8.0 if LONG_DROP else 5.0     # frames after the ding: it beads, stretches, lets go; and how long it falls
 DROP_R = 10.0
 
 
-def blood(f, c):
+def blade_at(K, deg, x):
+    """Where the blade's upper edge is, at column x, with the knife at this angle."""
+    t = np.radians(deg); d = K["edge"] - np.array(RING, np.float32)
+    px = RING[0] + d[:, 0] * np.cos(t) - d[:, 1] * np.sin(t); py = RING[1] + d[:, 0] * np.sin(t) + d[:, 1] * np.cos(t)
+    o = np.argsort(px)
+    return float(np.interp(x, px[o], py[o]))
+
+
+def blood(f, c, K):
     """One drop per ding, as liquid: it beads at one point on the edge of the left lobe, grows, sags
     on a thinning neck, lets go, rounds up and falls faster and faster, flattens on the brass rail
     with two specks of spatter, and leaves a wet mark that dries before the next. Drawn four times
@@ -384,7 +426,7 @@ def blood(f, c):
     if t is None or t < T_FORM:
         return
     att = _lobe(DROP_AT, TL.brain(c))
-    x0, y0, x1, y1 = 380, 460, 540, 620
+    x0, y0, x1, y1 = 380, 460, 540, (900 if LONG_DROP else 620)
     S = 4
     Hh, Ww = (y1 - y0) * S, (x1 - x0) * S
     fld = np.zeros((Hh, Ww), np.float32)
@@ -392,7 +434,11 @@ def blood(f, c):
     disc = lambda p, r, v=1.0: cv2.circle(fld, q(p), max(1, int(round(r * S * 8))), v, -1, cv2.LINE_AA, 3)
     body = None; flat = None
     hang = DROP_R + 11.0                                                       # how far the bead sags before the neck gives
-    y_free = att[1] + hang; y_land = DROP_LAND - DROP_R * 0.7
+    dropx = DROP_AT[0] + 0.6
+    c_land = c - t + T_SNAP + T_FALL                                          # the frame it arrives, and where the blade is then
+    k_land = TL.knife(c_land)
+    floor = blade_at(K, k_land, dropx) + 1.5 if LONG_DROP else DROP_LAND
+    y_free = att[1] + hang; y_land = floor - DROP_R * 0.7
     if t < T_SNAP:
         grow = _ss(T_FORM, T_NECK, t)
         sag = _ss(T_NECK - 2, T_SNAP, t) ** 1.6
@@ -413,16 +459,21 @@ def blood(f, c):
             y = y_free + (y_land - y_free) * (tf / T_FALL) ** 2               # constant acceleration: the gaps grow
             wob = 1 + 0.16 * np.exp(-tf / 1.6) * np.cos(2 * np.pi * tf / 2.6) # it rings once as it rounds up
             body = np.array([att[0] + 0.6, y]); rb = DROP_R
+            wob *= 1 + 0.22 * (tf / T_FALL) ** 2 * (1.0 if LONG_DROP else 0.0)     # and draws out a little as it gathers speed
             cv2.ellipse(fld, q(body), (int(DROP_R / wob * S * 8), int(DROP_R * wob * S * 8)), 0, 0, 360, 1.0, -1, cv2.LINE_AA, 3)
         else:
             tl = tf - T_FALL
-            land = np.array([DROP_AT[0] + 0.6, DROP_LAND])
+            land = np.array([dropx, floor])
+            tilt = 0.0
+            if LONG_DROP:                                                     # the mark rides with the knife
+                kd = TL.knife(c)
+                land = rot(rot(land, RING, -k_land), RING, kd); tilt = kd
             sq = _ss(0, 2.0, tl)
             dry = 1 - _ss(8.0, TL.DROP_LIFE - T_SNAP - T_FALL, tl)
             if dry <= 0.01:
                 return
             flat = (land, DROP_R * (1 + 0.9 * sq), DROP_R * (1 - 0.72 * sq), dry)
-            cv2.ellipse(fld, q(land - [0, DROP_R * (1 - 0.72 * sq) * 0.6]), (int(flat[1] * S * 8), max(8, int(flat[2] * S * 8))), 0, 0, 360,
+            cv2.ellipse(fld, q(land - [0, DROP_R * (1 - 0.72 * sq) * 0.6]), (int(flat[1] * S * 8), max(8, int(flat[2] * S * 8))), tilt, 0, 360,
                         1.0, -1, cv2.LINE_AA, 3)
             if tl < 4.0:                                                      # two specks, low and short
                 for sx, vx, vy in ((-1, 4.6, 4.4), (1, 3.8, 3.4)):
