@@ -127,3 +127,12 @@ the loudest strike is frame 0, released by a stall now in the last bar.
 - Not checked: the sound is measured, not heard; nobody has watched it with sound.
 - Bug caught on the way: a loudness variable named L overwrote the loop length in music.py, so two of the three
   cycles were silent and the gate's L5 caught the dead tail.
+
+## Render v02 (polish 1-3, 1 Dec)
+
+- Stall: the ear's red 1.7x, the eardrum and bones tremble, the niche dims 10% and starts to lift during the kick.
+- Light: a warm glow from the bell on the brain's underside and the back wall, scaled with each strike.
+- Arrival: the rings push the eardrum in and light the canal (u 21-31), scaled with the strike.
+- Loop gate: PASS on all six, `--validate` 5 of 5. Join step 7.82 (largest step in the film 7.96, frame 0 to 1).
+  A first try with a 13% dim held to the last frame gave a join of 11.3; the dim now lifts over the last 4 frames.
+- Sound unchanged from v01: -14.1 LUFS, peak -3.0 dBFS. Still measured, not heard.
