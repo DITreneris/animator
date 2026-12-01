@@ -98,3 +98,12 @@ Clip 5 must not ease out, or the join stalls.
 
 1. Whether larger originals of the 16 frames exist (the 1.5× reframe softens at 1080×1920)
 2. Build route A (composite, recommended) before any image-to-video
+
+## 1 Dec, later: the "he wakes" image is in
+
+Tomas generated it (1438×2576, kept local as `sources/wake_01.jpg`). It registers on the plate with
+no shift, so only the head and the chest are taken from it, feathered onto the clean plate
+(`src/wake_still.py`). First stills at the 1.5× reframe with the title:
+`board/still_v1_machine_vs_wake_540.png`, and the same pair at phone size.
+Known: in the new image the sphere is smoother and the crank hangs lower than on the plate; the
+build brings both in over a six-frame ramp, and the lower crank is used as the crank's kick.
