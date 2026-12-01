@@ -1,0 +1,102 @@
+# Concept v1 (1 Dec): SELF-MADE MAN
+
+Status: a proposal. The picks marked **OPEN** are Tomas's; nothing here is built.
+
+## The idea in one line
+
+A man who runs on himself: he is fed a small copy of himself, it goes down into the boiler in his
+chest, and the next copy is already in the bowl.
+
+## Why it loops
+
+The loop does not undo anything. The passenger is not brought back; a **new** one arrives. That is
+the stronger kind of join in this repo (lessons 191 and 271: the last frame is frame 0 with a new
+object, so nothing has to un-happen). The mouth is open in all 16 frames: he is never full. The
+repeat is the meaning, not a restart.
+
+## What the viewer must read, on mute, at phone size
+
+1. **0.0 s** a small man in a bowl at a big open mouth, and they are the same man. Frame 0 is the thumbnail.
+2. **0.5 s** he goes in. The first joke is physical and inside the first second.
+3. **1.5–4.5 s** he travels down the glass tube into the brass boiler.
+4. **4.5 s** the machine uses him: the boiler lights up.
+5. **6.0 s** another one is already in the bowl, coming to the mouth. Again.
+
+## Title: OPEN
+
+| | Title | Reads as |
+|---|---|---|
+| **A (recommended)** | **SELF-MADE MAN** | a known phrase turned literal; three words; no explanation needed |
+| B | THE CONTENT ENGINE | the creator burning himself to keep posting; fits promptanatomy, but it explains the joke |
+| C | FEED THE BARD | names Shakespeare; lighter, less meaning |
+
+Placement as in *Every Night at Midnight*: Cinzel in the top band (y 60–150, inside the painted
+border), `PROMPTANATOMY.APP` small under it. No other text, no captions.
+
+## Three weak points of the 16 frames, and what to do
+
+**1. The passenger in the tube is too small. OPEN: reframe.**
+In the bowl he is about 110 px tall at 1080 wide; in the tube about 40 px, which is 10 px on a
+phone in the feed. The descent, two bars of five, will not read (lesson 111: what carries the loop
+must read at 270 px). The bottom half of the picture is robe and shoes, and the platforms cover it.
+
+- **A (recommended):** frame the film at about 1.5× on head-to-boiler, and let the frame drift down
+  about 120 px with the passenger and back up with the new one (one cosine over the loop, so the
+  join has no jump). A bright lump on the glass travels with him, so the descent reads as motion
+  even where he is small.
+- B: keep the full figure, as generated. The chair and robe stay, the descent is a detail.
+
+A needs the frames at more than 1080×1920 or it softens. **Are there larger originals?**
+
+**2. The machine eats him and nothing comes of it. OPEN: one new image.**
+Bar 4 has four frames that are all "empty". The boiler glow is a light effect, not a payoff.
+
+- **A (recommended):** for one bar the big man **wakes**: his eyes open while the boiler burns, and
+  the lids drop again as it cools. He is only awake while he digests himself. That gives the fourth
+  beat a face, and the reason for the next feeding.
+- B: glow, gear and crank only (no new image).
+
+The image to make for A, one picture, from frame 10 as the reference:
+
+> Keep this picture exactly: same man, chair, robe, brass arm with the empty bowl, glass tube,
+> brass sphere, gears, background and painted border, same framing and light. Change only two
+> things: his eyes are wide open and looking at the empty bowl, and the brass sphere in his chest
+> glows warm orange from inside along its riveted seam, with a soft orange light on the nearest
+> ribs and under his chin. Antique anatomical model, brass automaton, old oil painting.
+
+(Worded as an antique model and an automaton; no blood, no pain.)
+
+**3. The whole painting flickers, and frame 05 flashes.** Not a decision: the build uses one clean
+plate and moves only the arm, bowl and passengers on it; every cut-out is matched to the plate's
+brightness. See `README.md`.
+
+## Sound
+
+A mechanical waltz, 3/4 at 120 BPM, five bars: a boiler thump on each downbeat, a gulp on beat 2 of
+bar 1, a small descending figure through bars 2–3, a boom and steam on bar 4, and the phrase rising
+into the join so the last beat is an upbeat. Rendered over three cycles, the middle kept. Every
+joke is in the picture; the sound only supports.
+
+## Route B: image-to-video (fallback)
+
+Five clips, each locked to an existing frame at both ends, 45 frames each:
+
+| Clip | First frame | Last frame | Motion prompt |
+|---|---|---|---|
+| 1 | 01 | 06 | the small figure slides from the bowl into the open mouth; a shape travels down the glass tube |
+| 2 | 06 | 07 | the small figure descends inside the glass tube; the brass arm draws back with the empty bowl |
+| 3 | 07 | 08 | the figure goes down the tube to the mouth of the brass sphere |
+| 4 | 08 | 12 | the brass sphere glows from inside and settles; the large gear turns a fifth; the crank kicks once |
+| 5 | 12 | 01 | a new small figure rises in the bowl; the arm swings forward and lifts the bowl to the mouth, still moving at the last frame |
+
+On every clip: "locked camera, old oil painting; only the brass arm, the bowl and the small figure
+move; the man's face, hair, collar, robe, chair, ribs and the background do not change." Negative:
+face morphing, flicker, moving background, new characters, text, camera move, cut, zoom.
+Clip 5 must not ease out, or the join stalls.
+
+## Decisions waiting (for /grill-me)
+
+1. Title: A / B / C
+2. Reframe: A (1.5× with drift) / B (full figure), and whether larger originals exist
+3. The eyes-open image for bar 4: A (make it) / B (glow only)
+4. Build route A (composite, recommended) before any image-to-video
