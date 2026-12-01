@@ -200,3 +200,20 @@ Strips: `board/motion_v02_*.jpg`.
   5,000 letter pixels over it). The camera now holds its height during the push: **0 pixels of any
   moving thing under the letters in any frame.** Closest: the upright passenger's hair, about 10 px
   below MAN at 6.3–6.5 s. `board/title_vs_motion_v03.png`.
+
+## 1 Dec: softer changes of drawing (v05 frames for review, not rendered)
+
+Tomas: the small man "grows from small to bigger". Measured in the sources: head top 239 in frame 13,
+262 in 14, 244 in 15 (height 107, 85, 96). Frame 14 drew him a fifth shorter, so he dropped in one
+frame and grew back over the next ten.
+
+1. **Frame 14 normalised** to frame 15's size (×1.13 about the rim) before any alpha is cut.
+2. **Upright → crouching (6.57–6.67 s):** the upright figure presses down to the crouch's height over
+   three frames, so the change of drawing at frame 200 has no jump in size.
+3. **Crouching → lying (0.27–0.37 s):** the upper body leans to the mouth over three frames (a shear
+   about the hips; hips, legs, hands and the bowl do not move). Two tries failed first: a rotation
+   detached the torso, and a wider hole behind him erased his legs and the bowl's rim. The change to
+   the lying drawing at frame 11 is still a change of drawing.
+4. **The rise (6.0–6.43 s):** 13 frames instead of 10, slowing at the top.
+
+`board/v05_soft_*.jpg`, before above, now below.

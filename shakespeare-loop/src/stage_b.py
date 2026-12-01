@@ -82,6 +82,24 @@ def maker_plate(img,box=(435,908,605,952),text="PROMPT ANATOMY",glow=0.0):
     return out
 plate=maker_plate(plate); wake=maker_plate(wake,glow=1.0)
 
+# ---------- the small man's size: frame 14 drew him a fifth shorter than 13 and 15 (85 px against 107 and 96)
+def _blob(d,zone,thr,k,minarea,close,dil=3):
+    m=((cv2.GaussianBlur(d,(0,0),1.2)>thr)&(zone>0)).astype(np.uint8)
+    m=cv2.morphologyEx(cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((k,k),np.uint8)),cv2.MORPH_CLOSE,np.ones((close,close),np.uint8))
+    n,lab,st,_=cv2.connectedComponentsWithStats(m,8); keep=np.zeros_like(m)
+    for q in range(1,n):
+        if st[q,4]>=minarea: keep[lab==q]=1
+    return soft(cv2.dilate(keep,np.ones((dil,dil),np.uint8)),1.3)
+_BOWL=poly([(200,200),(480,200),(480,400),(200,400)],1)
+def scale_about(img,cx,cy,sx,sy,border=cv2.BORDER_CONSTANT):
+    M=np.float32([[sx,0,cx*(1-sx)],[0,sy,cy*(1-sy)]]); return cv2.warpAffine(img,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=border)
+_p14=_blob(np.abs(F[13]-F[11]).max(axis=2),_BOWL,26,5,600,13)
+_ys,_xs=np.where(_p14>0.5); _cx,_bot=float(_xs.mean()),float(_ys.max()); _k=96.0/85.0
+_hole=soft(cv2.dilate((_p14>0.3).astype(np.uint8),np.ones((9,9),np.uint8)),2.0)
+_f=F[13]*(1-_hole[...,None])+F[11]*_hole[...,None]                         # him taken out (frame 12 is the empty bowl)
+_a=np.clip(scale_about(_p14,_cx,_bot,_k,_k),0,1)
+F[13]=_f*(1-_a[...,None])+scale_about(F[13],_cx,_bot,_k,_k,cv2.BORDER_REPLICATE)*_a[...,None]
+
 # ---------- arm layer: alpha of arm, bowl, passenger in the bowl, lips
 ZA=np.maximum(poly([(20,200),(335,200),(335,700),(20,700)]),poly([(200,200),(548,200),(548,372),(430,430),(200,430)]))
 def alpha(f):
@@ -114,8 +132,8 @@ def layer(i,j,t):
     return c,a
 def ss(x): x=min(max(x,0.0),1.0); return x*x*(3-2*x)
 # source timeline: (c0, c1, i, j): between c0 and c1 go from source i to j; i==j is a held pose under other motion
-SEG=[(0,5,0,1),(5,11,1,2),(11,15,3,3),(15,24,4,4),(24,45,5,5),(45,75,5,6),(75,105,6,7),(105,135,7,8),
-     (135,150,8,9),(150,165,9,10),(165,180,10,11),(180,190,11,11),(190,200,12,12),(200,210,13,14),(210,218,14,15),(218,225,15,0)]
+SEG=[(0,5,0,1),(5,8,1,2),(8,11,2,2),(11,15,3,3),(15,24,4,4),(24,45,5,5),(45,75,5,6),(75,105,6,7),(105,135,7,8),
+     (135,150,8,9),(150,165,9,10),(165,180,10,11),(180,200,11,11),(200,210,13,14),(210,218,14,15),(218,225,15,0)]
 def arm(c):
     for c0,c1,i,j in SEG:
         if c0<=c<c1: return layer(i,j,(c-c0)/float(c1-c0) if i!=j else 0)
@@ -137,6 +155,7 @@ XX=np.mgrid[0:H,0:W][1].astype(np.float32); xx_full=XX-240; rim=(350-xx_full*(22
 yy_full=np.mgrid[0:H,0:W][0].astype(np.float32)
 p04*=np.clip((rim-yy_full)/3,0,1)*np.clip((xx_full+240-232)/3,0,1)
 p13=blob(np.abs(F[12]-F[11]).max(axis=2),BOWL,26,5,600,13)
+p03=blob(np.abs(F[2]-F[4]).max(axis=2),BOWL,26,5,600,13)*np.clip((324-yy_full)/4,0,1)   # above the hips
 CR=poly([(660,865),(830,865),(830,1030),(660,1030)],1)
 cr=blob(np.abs(F[0]-med16).max(axis=2),CR,24,5,500,13)
 dsc=np.zeros((H,W),np.float32); cv2.circle(dsc,(683,900),37,1,-1); cr=np.maximum(cr,soft(dsc,1.3))
@@ -273,9 +292,23 @@ def frame(c):
     if 15<=c<24:
         u=((c-15)/8.0)**1.6; dx=265*u; dy=-0.096*dx
         a=shift(p04,dx,dy)*np.clip((486-xx_full-240)/5,0,1); b=over(b,shift(F[3],dx,dy),a); sa=np.maximum(sa,a)
-    # the next one rises from behind the rim
-    if 180<=c<190:
-        dy=78*(1-ss((c-180)/10.0)); a=shift(p13,0,dy)*np.clip((349-yy_full)/2.5,0,1); b=over(b,shift(F[12],0,dy),a); sa=np.maximum(sa,a)
+    # he leans to the mouth before he lies down (c 8-10): frame 03's upper body sheared forward about
+    # the hips and pressed a little; hips, legs, hands and the bowl do not move, so nothing detaches
+    if 8<=c<11:
+        k=(0.12,0.25,0.38)[c-8]; sy=(0.97,0.93,0.88)[c-8]
+        M=np.float32([[1,-k,k*322.0],[0,sy,322.0*(1-sy)]])
+        wa=lambda im,bm=cv2.BORDER_CONSTANT: cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=bm)
+        hole=soft(cv2.dilate((p03>0.3).astype(np.uint8),np.ones((7,7),np.uint8)),1.6)*np.clip((322-yy_full)/3,0,1)
+        b=over(b,plate,hole)                                                # behind his back is the wall
+        a=np.clip(wa(p03),0,1); b=over(b,wa(F[2],cv2.BORDER_REPLICATE),a); sa=np.maximum(sa,a)
+    # the next one rises from behind the rim (c 180-193, slowing), stands, then presses down to the
+    # crouch's height (c 197-199) so the change of drawing at 200 has no jump in his size
+    if 180<=c<200:
+        u=min((c-180)/13.0,1.0); dy=78*(1-u)**2.4
+        sq=(1.0,1.0,0.965,0.93,0.90)[max(c-195,0)] if c<200 else 1.0
+        spr=shift(p13,0,dy)*np.clip((349-yy_full)/2.5,0,1); col=shift(F[12],0,dy)
+        if sq<1: spr=np.clip(scale_about(spr,360,347,1+(1-sq)*0.5,sq),0,1); col=scale_about(col,360,347,1+(1-sq)*0.5,sq,cv2.BORDER_REPLICATE)
+        b=over(b,col,spr); sa=np.maximum(sa,spr)
     b=steam(bulge(b,c),c); b=beat_light(b,c)
     return look(b,sa,camera(c))
 if __name__=="__main__":
