@@ -159,3 +159,61 @@ How each thing moves:
 - **Camera:** 1.5×, 70 px down and back on one cosine.
 
 Measured on the 225 frames (266×266): median step 2.00, largest 2.72, **the join 0.43**.
+
+## 1 Dec: polish round (v02), frames computed, not encoded
+
+Picked by Tomas from the polish list: the dead half second after the swallow, the passenger's size
+in the glass, a visible payoff on the boom. And the title treatment (anatomical atlas).
+
+- **The swallow continues:** a lump on the throat was tried and does not show (the beard and the collar
+  hide the neck). Instead the whole head dips 8 px and returns (frames 20–30), the lips change to
+  frame 06's on the way, and he enters the glass at frame 26 instead of 30.
+- **The glass:** the camera pushes from 1.5× to 1.9× on the tube (in over frames 34–80, out over
+  96–134) and follows him down.
+- **The boom:** steam from the mouth over the empty bowl (frames 136–172), and a swell of light on
+  every downbeat (`c % 45`), warmer and stronger in bar 4.
+- **Title, one transparent layer for all frames:** FIG. I / SELF-MADE (tracked 25 %) / MAN (35 %
+  larger) / an engraved rule with a lozenge / PROMPTANATOMY.APP, Cinzel, aged gold #D2BA89, worn into
+  the canvas, the grain over it. Moved down to y 150–385: the old one sat under the apps' top bar.
+  `board/title_v2_atlas.png`.
+- The join is now 2.01 against a median step of 2.53: the light comes up on the downbeat, at the
+  join as at every bar line.
+
+Strips: `board/motion_v02_*.jpg`.
+
+## 1 Dec: title v3 and the maker's plate (frames v03, not encoded)
+
+- **Title, picked: gold.** The v2 title was too faint: gold on the brightest patch of the wall, the
+  wear taking half the paint, thin weights. Now: the wall darkened behind it with no visible edge,
+  full paint worn only at the edges, an engraved edge (dark below right, light above left), MAN in
+  Cinzel Black at 130 px, SELF-MADE bold, FIG. I semibold. Sepia atlas ink was the alternative
+  (`board/title_v3_gold_vs_sepia.png`). The block sits 24 px higher so the rule clears the upright passenger.
+- **No credit line in the title.** As on the heart loop, the brand is the machine's maker: a brass
+  plate **PROMPT ANATOMY** riveted to the boiler under its band (`board/maker_plate_v2.png`). One
+  line, no web address: `.APP` on a period plate is what reads as applied, and the plate is not
+  readable at phone size anyway; the address goes in the caption. Dark aged brass, oxidation at the
+  edges, scratches, worn bevel, slotted screws, letters cut into the metal. One asset drawn into the
+  plate and into the wake image; only its light changes with the boiler's glow.
+- **Title against the motion, measured on all 225 frames (`src/title_overlap.py`):** the title is the
+  top layer, so nothing can cover it; the question is what passes under the letters. With the camera
+  following the passenger down at 1.9×, the empty bowl slid up behind MAN in frames 74–130 (about
+  5,000 letter pixels over it). The camera now holds its height during the push: **0 pixels of any
+  moving thing under the letters in any frame.** Closest: the upright passenger's hair, about 10 px
+  below MAN at 6.3–6.5 s. `board/title_vs_motion_v03.png`.
+
+## 1 Dec: softer changes of drawing (v05 frames for review, not rendered)
+
+Tomas: the small man "grows from small to bigger". Measured in the sources: head top 239 in frame 13,
+262 in 14, 244 in 15 (height 107, 85, 96). Frame 14 drew him a fifth shorter, so he dropped in one
+frame and grew back over the next ten.
+
+1. **Frame 14 normalised** to frame 15's size (×1.13 about the rim) before any alpha is cut.
+2. **Upright → crouching (6.57–6.67 s):** the upright figure presses down to the crouch's height over
+   three frames, so the change of drawing at frame 200 has no jump in size.
+3. **Crouching → lying (0.27–0.37 s):** the upper body leans to the mouth over three frames (a shear
+   about the hips; hips, legs, hands and the bowl do not move). Two tries failed first: a rotation
+   detached the torso, and a wider hole behind him erased his legs and the bowl's rim. The change to
+   the lying drawing at frame 11 is still a change of drawing.
+4. **The rise (6.0–6.43 s):** 13 frames instead of 10, slowing at the top.
+
+`board/v05_soft_*.jpg`, before above, now below.

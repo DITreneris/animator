@@ -95,23 +95,51 @@ python3 src/jitter.py sources/frame_*.png   # the boil in still areas, brightnes
 python3 src/sheet.py  board sources/frame_*.png   # contact sheet, plate v0, action zone
 ```
 
-## Status: v01, 1 Dec
+## Status: v05 rendered 1 Dec, the final
 
 `bash build.sh` builds it; renders live in `build/` (git-ignored). The posted cut is
-`self_made_man_1080.mp4` (7.5 s, 225 frames), `_x3` is for players that do not loop.
+`self_made_man_1080.mp4` (7.5 s, 225 frames), `_x3` is for players that do not loop. What changed
+since v01 is in `CONCEPT.md`: the head dips on the swallow, the camera pushes to 1.9× on the glass,
+steam and a swell of light on the boom, the gold atlas title, the PROMPT ANATOMY plate on the boiler.
 
-Loop gate **PASS**: the join 1.24 against a median step of 2.19 (worst 2.89); the subject at the join
-height ×1.00, width ×1.00, 0.1 px; 225 frames decoded and declared; BT.709; −14.5 LUFS, true peak
-−2.3 dBFS; 7.5 s = five whole bars; audio wrap step 0.015. Seven frames pulled from the encoded
-file: `board/v01_frames_from_the_file.png`.
+**v05, the final (Tomas: "render final").** v04 with the softer changes of drawing: the small man's
+size normalised, upright → crouching through a press-down, a lean before he lies down, a slower rise
+(`CONCEPT.md`, `board/v05_soft_*.jpg`). All 225 frames recomputed and checked fresh before the encode.
 
-Known:
+Loop gate on v05: **PASS** on all six (join 1.30 against a median step of 2.56; subject ×1.00, 0.1 px;
+225 frames; BT.709; −14.5 LUFS, true peak −2.3 dBFS; five whole bars; audio wrap 0.032). The L2 pass
+carries little weight: its figure height still reads 15, 23, 25, 15 on frames 221–224 and 15, 23, 23,
+15 on frames 0–3, as on v04 where it failed. Measured on the frames, bowl box: 223→224 1.41,
+**224→0 0.90**; whole frame 0.69; brightness 68.74 and 68.76. Nine frames pulled from the encoded
+file: `board/v05_frames_from_the_file.png`.
 
-- `--validate`: four of the five planted faults are caught; **"frozen card appended" walks through
-  L4**. This film's last frame is almost frame 0 (that is the loop), and the gate lets a frozen tail
-  pass when it equals frame 0. A hole in `tools/loop_gate.py`, not in the film: its last second moves
-  (1.48 against the film's 2.01).
-- The loudness took three tries. A tanh saturator made near-square lows and AAC overshot them (up to
-  +7 dBFS decoded). Now: a look-ahead limiter at −4.2 dBFS over all three cycles, the middle kept.
-- The big gear's spokes are doubled (the sources disagree about them); the crank rocks, it does not turn.
-- The 16 sources are 1080×1920 and the film is framed at 1.5×: sharpness is from the build.
+**v04, Tomas: no "FIG. I" in the title: it does not belong to the concept, a relic.** The title is
+SELF-MADE / MAN and the rule (`board/title_v4_no_fig.png`). Nothing else changed.
+
+Loop gate on v04: L1, L3, L4, L5, L6 pass (the join 1.31 against a median step of 2.56; 225 frames;
+BT.709; −14.5 LUFS, true peak −2.3 dBFS; five whole bars; audio wrap 0.032). **L2 fails (height
+×1.67), and passed on v03 with the same moving pixels.** Traced: the gate's "figure" at the join is
+not a stable measure on this film. Its height reads 25, 25, 25 on frames 222–224, then 15, 23, 15, 20
+on frames 0, 1, 2, 4: it changes as much between any two frames after the join as across it (the
+blob is cut against a median of the film, in which the small man is there part of the time). Measured
+on the frames in the bowl's box: 223→224 1.41, **224→0 0.90**; whole frame 0.69; brightness 68.74 and
+68.76. Not passed off as a pass: L2 needs a subject mask for a figure that comes and goes.
+
+**The gate's own test is weak on this film: `--validate` catches 2 of 5 planted faults.**
+
+- "a jump at the seam" walks through L1: with the camera push the film's own largest step is 12.9,
+  and L1 only fails a join bigger than that.
+- "a fade into the seam" walks through L5, "frozen card appended" through L4 (the last frame is almost
+  frame 0, and the gate lets a frozen tail pass when it equals frame 0).
+
+So the join was also measured directly on the frames: 224 against 0 differs by 0.69, 0 against 1 by
+1.41; mean brightness 68.54 and 68.56; the last second moves (1.5); the sound's last 0.3 s is 4 dB
+under the film, not faded. These are holes in `tools/loop_gate.py`, to fix there.
+
+Found on the way: the light's swell on each downbeat first came on in one frame. At the join that was
+a jump of light, and the gate's L2 read it as the figure changing size (×1.67). The swell now rises
+over the last four frames of each bar, so frame 224 and frame 0 are lit the same.
+
+Known: the big gear's spokes are doubled; the crank rocks; the 16 sources are 1080×1920 and the film
+is framed at 1.5×–1.9×; the plate's lettering is not readable at phone size (the address goes in the
+caption). Not yet shown to anyone with sound on; the waltz is measured, not listened to.
