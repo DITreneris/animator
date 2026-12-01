@@ -114,3 +114,16 @@ the loudest strike is frame 0, released by a stall now in the last bar.
 - Measured: median step 1.43 (was 0.81), near-still frames 41 (was 98), bell 14 deg of travel (was 6.6).
   The join step is 7.34: that is the hit itself (strike steps on the other bars: 3.9, 5.0, 6.0, 6.7).
 - Boards: `v4_five_strikes_phone.png`, `v4_frame0_strike.jpg`, `v4_bar1_10fps.jpg`, `v4_stall_bar5.jpg`.
+
+## Render v01 (1 Dec)
+
+- `echo_chamber_1080.mp4` (225 frames, 7.5 s) and `_x3` (three cycles). Sound: `src/music.py`, a waltz with a bell
+  on every downbeat at the picture's levels, thuds where the bell lands on the rope, a held breath in bar 5.
+- After AAC: -14.1 LUFS, peak -3.0 dBFS. Wrap step in the sound 0.003.
+- Loop gate: L1, L3, L4, L5, L6 pass; `--validate` catches 5 of 5 planted faults.
+  L2 (subject across the join) FAILS: height x1.17. The join is the strike itself (flash, shake, bell flung out).
+  With the join moved to the ordinary strike at 180 the same check fails harder (x0.58, 52 px), so L2 is measuring
+  the strike, not a seam. Join step 6.35 against 3.9-6.7 on the other strikes.
+- Not checked: the sound is measured, not heard; nobody has watched it with sound.
+- Bug caught on the way: a loudness variable named L overwrote the loop length in music.py, so two of the three
+  cycles were silent and the gate's L5 caught the dead tail.
