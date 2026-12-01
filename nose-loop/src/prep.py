@@ -39,6 +39,16 @@ def align(A, X, boxes):
 if __name__ == "__main__":
     os.makedirs("build", exist_ok=True)
     A = load("sources/A_master.png")
+    # the fan's mask: the gold above the nose, as one filled shape (rig.py trims the rod off it)
+    Af0 = A.astype(np.float32)
+    yy0, xx0 = np.mgrid[0:H, 0:W]
+    m = ((Af0[..., 2] > 85) & (Af0[..., 2] - Af0[..., 0] > 28) & (yy0 < 640) & (yy0 > 20)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    m = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cv2.drawContours(m, cs, -1, 1, -1)
+    np.save("build/fanmask.npy", m)
     B = load("sources/B_folded.png")
     LUNGS_NOSE = ((1180, 1840, 60, 1020), (560, 1100, 200, 560))
     P, c1 = align(A, load("sources/P_clean.jpg"), LUNGS_NOSE)
