@@ -27,9 +27,33 @@ def bump(c,t0,amp,up=2.5,down=6.0):
     a=(c-t0)%N
     if a>60: return 0.0
     return amp*(ss(a/up) if a<up else np.exp(-(a-up)/down))
-# ---- drips: one per tube on every beat from 45 to 210; each arrives 9 frames after it leaves the kidney
-DRIPS=[45+15*k for k in range(12)]                      # leave at 45..210
+# ---- v2 clock (grill 2, 1 Dec): the release runs two bars.
+# Bars 1-2 (0-89): the pour. Lattice open, finger up, the fist keeps wringing, the level in the glass falls and the
+#   bowl fills; the brain goes from flushed to pale and slumps, breathes out. Tap shuts 60-74, lattice 70-90 (clack 90).
+# Bar 3 (90-134): fast refill, a drip down each tube twice a beat; the bowl seeps away.
+# Bar 4 (135-179): one false start on 135. Bar 5: the build, the slam on 0.
+DRIPS=[90+7.5*k for k in range(16)]                     # leave 90 .. 202.5
 ARR=9
+def fill(c):
+    c=c%N
+    if c<60: return 1.0-0.94*ss(c/58.0)**0.9
+    return 0.06+0.94*sum(ss((c-(d+ARR))/5.0) for d in DRIPS)/len(DRIPS)
+def blad(c):
+    c=c%N; b=-0.12+0.22*fill(c)
+    if c<62: b-=0.025*np.sin(np.pi*c/62.0)*(1+0.5*np.sin(2*np.pi*c/22.5))    # the fist's wringing
+    return b
+def glow(c):
+    c=c%N; f=fill(c)
+    pulse=0.10*f*f*(0.5+0.5*np.cos(2*np.pi*(c%BEAT)/BEAT))
+    return 0.62*f**1.4+pulse
+def rip(c):
+    c=c%N; return sum(bump(c,d+ARR,3.0,1.5,5) for d in DRIPS)+(2.5*(1-ss((c-50)/12.0)) if c<62 else 0.0)
+def slosh(c): return kick(c,135,16.0,9,0.55)+kick(c,1,12.0,8,0.6)+kick(c,90,5.0,7,0.6)
+def bowl(c):
+    c=c%N
+    if c<60: return (1-fill(c))/0.94
+    if c<80: return 1.0
+    return 1.0-ss((c-80)/125.0)**0.8 if c<205 else 0.0
 def jerk(c,t0,amp):
     a=(c-t0)%N
     if a>30: return 0.0
@@ -37,76 +61,81 @@ def jerk(c,t0,amp):
     if a<6: return amp
     if a<9: return amp*(1-ss((a-6)/3.0))
     return kick(c,t0+9,amp*0.08,2.5,2.2)
-def blad(c):
-    c=c%N
-    if c<45:                                            # the release: the fist wrings it empty
-        return float(np.interp(c,[0,5,14,26,36,44],[0.10,0.04,-0.06,-0.12,-0.14,-0.14]))
-    n=sum(ss((c-(d+ARR))/5.0) for d in DRIPS)           # a step on every arrival
-    return -0.14+0.0215*n
-def glow(c):
-    c=c%N; full=np.clip((blad(c)+0.14)/0.26,0,1)
-    pulse=0.10*full*full*(0.5+0.5*np.cos(2*np.pi*(c%BEAT)/BEAT))           # it throbs on the beat when it is full
-    return 0.62*full**1.4+pulse+(0.30*np.exp(-c/5.0) if c<45 else 0.0)
 def lat(c):
     c=c%N
-    if c<28: return 240.0
-    if c<45: return 240.0*(1-ss((c-28)/17.0)**1.6)                  # slides shut, accelerating into the clack
-    v=kick(c,45,3.0,2.5,2.2)                                          # the clack on 45
-    v+=jerk(c,90,45.0)+jerk(c,135,80.0)                               # false starts: it jerks open and the latch snaps it back
-    if c>=214: v+=240.0*ss((c-214)/11.0)**1.7*0.84                   # bar 5: it gives (about 195 px at 224), the slam finishes on 0
+    if c<70: return 240.0
+    if c<90: return 240.0*(1-ss((c-70)/20.0)**1.6)
+    v=kick(c,90,3.0,2.5,2.2)+jerk(c,135,85.0)
+    if c>=214: v+=240.0*ss((c-214)/11.0)**1.7*0.84
     return max(v,0.0)
 def brain(c):
     c=c%N
-    if c<45: return 1.13-0.10*ss(c/30.0)+bump(c,0,0.02,1.5,3)       # lunged, then sags back in relief
-    s=1.03-0.03*ss((c-45)/10.0)
-    s+=bump(c,90,0.06,3,7)+bump(c,135,0.09,3,7)                     # presses at the bars
-    s+=0.012*(0.5-0.5*np.cos(2*np.pi*(c%BAR)/BAR))                  # breathes, once a bar
-    if c>=200: s+=0.11*ss((c-200)/25.0)**1.5                          # leans in as it gives
+    if c<90: return 1.13-0.11*ss(c/50.0)+bump(c,0,0.02,1.5,3)+0.012*np.sin(2*np.pi*c/45.0)*ss(c/30.0)   # slumps, then breathes
+    s=1.02-0.02*ss((c-90)/10.0)+bump(c,135,0.10,3,8)
+    s+=0.012*(0.5-0.5*np.cos(2*np.pi*(c%BAR)/BAR))+0.03*ss((c-150)/50.0)*(0.5+0.5*np.sin(2*np.pi*c/7.5))*0.3
+    if c>=200: s+=0.10*ss((c-200)/25.0)**1.5
     return s
 def bdy(c):
-    c=c%N
-    return 4.0*ss(c/30.0)*(1-ss((c-40)/10.0)) if c<50 else 0.0       # the sigh: sinks a little, comes back
+    c=c%N; return 6.0*ss(c/45.0)*(1-ss((c-78)/14.0)) if c<95 else 0.0
 def bdx(c):
+    c=c%N; return -4.0*(1-ss(c/40.0)) if c<45 else (-4.0*ss((c-205)/20.0) if c>=205 else 0.0)
+def flush(c):
+    """+1 flushed with blood, -1 pale with relief"""
     c=c%N
-    return -4.0*(1-ss(c/30.0)) if c<45 else (-4.0*ss((c-205)/20.0) if c>=205 else 0.0)
-def rod(c): return 90.0*max(blad(c),0.0)+bump(c,90,2.0,2,5)+bump(c,135,3.0,2,5)
+    if c<30: return 1.0-2.0*ss(c/28.0)
+    if c<92: return -1.0
+    if c<120: return -1.0+ss((c-92)/28.0)
+    f=0.85*ss((c-120)/90.0)+bump(c,135,0.5,3,10)
+    f*=0.85+0.15*np.cos(2*np.pi*(c%BEAT)/BEAT)                       # throbs on the beat
+    if c>=205: f=max(f,ss((c-205)/19.0))
+    return float(np.clip(f,-1,1))
+def rod(c): return 90.0*max(blad(c),0.0)+bump(c,135,3.0,2,5)
 def hand(c):
-    c=c%N
-    base=1.6*rod(c)
-    if c<45: base=max(base,14.0*(1-ss(c/18.0)))
-    base+=bump(c,90,10.0,2,7)+bump(c,135,16.0,2,7)
+    c=c%N; base=1.6*rod(c)
+    if c<88: base=max(base,14.0*(1-ss((c-66)/20.0)))                   # points at the brain all through the confession
+    base+=bump(c,135,16.0,2,7)
     if c>=205: base=max(base,14.0*ss((c-205)/20.0))
     return base
 def crank(c):
-    c=c%N
-    v=0.0
-    if c<45: v=-20.0*(1-ss(c/16.0))+kick(c,16,3.0,4,1.2)            # wrung on the release, springs back
-    v+=-(bump(c,87,18.0,3,8))-(bump(c,132,26.0,3,8))                # the fist cranks before each false start
-    if c>=45: v+=-3.0*np.sin(np.pi*((c-45)%BEAT)/BEAT)**2             # nervous: a small wring on every beat
-    if c>=196: v+=-20.0*ss((c-196)/29.0)**1.3                        # and hard into the trip
+    c=c%N; v=0.0
+    if c<75: v=(-20.0+4.0*np.sin(2*np.pi*c/22.5))*(1-ss((c-55)/18.0))+kick(c,73,3.0,4,1.2)   # wrings it out, then lets go
+    if c>=90: v+=-3.0*np.sin(np.pi*((c-90)%BEAT)/BEAT)**2
+    v+=-bump(c,132,26.0,3,8)
+    if c>=196: v+=-20.0*ss((c-196)/29.0)**1.3
     return v
 def tap(c):
     c=c%N
-    if c<26: return 25.0
-    if c<40: return 25.0*(1-ss((c-26)/14.0))
+    if c<60: return 25.0
+    if c<74: return 25.0*(1-ss((c-60)/14.0))
     if c>=221: return 25.0*ss((c-221)/4.0)
     return 0.0
 def flow(c):
     c=c%N
-    if c<24: return 1.0
-    if c<34: return 1-ss((c-24)/10.0)
-    if c>=221: return 0.75*ss((c-221)/3.5)                          # the first spurt comes as the tap turns, before 0
+    if c<54: return 1.0
+    if c<68: return 1-ss((c-54)/14.0)
+    if c>=221: return 0.75*ss((c-221)/3.5)
     return 0.0
 def light(c):
-    """the whole niche on the release: a flash that rises into the bar line over the last 4 frames, never a jump"""
     c=c%N
-    return 0.05*np.exp(-c/6.0) if c<45 else (0.05*ss((c-221)/4.0) if c>=221 else 0.0)
+    return 0.05*np.exp(-c/8.0) if c<60 else (0.05*ss((c-221)/4.0) if c>=221 else 0.0)
 def drip_pos(c):
-    """for each tube, the positions (0..1 along the tube) of drips in flight"""
     c=c%N; out=[]
     for d in DRIPS:
         a=c-d
         if 0<=a<=ARR+2: out.append(min(a/ARR,1.0))
     return out
 def kidney(c):
-    c=c%N; return sum(bump(c,d-2,0.03,2,4) for d in DRIPS)         # a squeeze as each drip leaves
+    c=c%N; return sum(bump(c,d-2,0.05,2,4) for d in DRIPS)
+# ---- the room
+def door(c):
+    c=c%N; a=c-1
+    k=0.055*(ss(a/3.0) if a<3 else np.exp(-(a-3)/16.0)*(0.5+0.5*np.cos((a-3)*0.42))) if 0<=a<80 else 0.0
+    return 1.0+k+bump(c,136,0.012,2,8)
+def jolt(c):
+    """the cabinet's jump, in master px. It starts on frame 1, so the join is not the film's biggest step."""
+    c=c%N; J={1:(2,6),2:(-1,-4),3:(1,2),4:(0,-1),91:(1,2),92:(0,-1),137:(1,3),138:(-1,-2),139:(0,1)}
+    return J.get(c,(0,0))
+def flare(c):
+    c=c%N; return (-0.5*np.exp(-((c-2)/1.5)**2)+0.9*np.exp(-((c-8)/5.0)**2)) if c<40 else 0.0     # the flame ducks, then flares
+def breath(c):
+    c=c%N; return ss((c-10)/8.0)*(1-ss((c-34)/30.0)) if 8<c<70 else 0.0

@@ -102,3 +102,20 @@ Confession as relief. The kidneys refill the bladder through the tubes, so the l
   width x0.66 at 45, so L2 measures the hits, not a seam. `--validate`: 5 of 5 planted faults caught.
 - Frames rebuilt after the last change: 208-224 and 0-2 (the change touches 214-224 only).
 - Not checked: nobody has heard it; the brook is synthesised.
+
+## Motion v2 (after the second grill, 1 Dec; strips only, no video yet)
+
+Audit of v01: the stream 1.3 px on a phone, the bowl changing on 13 frames, 146 of 225 frames near-still, no liquid
+in the glass, the brain only scaling, the release over in under a second. Picks: the bowl fills and drains; a liquid
+level with slosh; the brain flushes then pales; the release runs two bars; the slam shakes the room.
+
+- Clock: bars 1-2 the pour (level in the glass 1.0 → 0.06, bowl fills, brain red → pale, slumps, a breath of mist,
+  the fist keeps wringing; tap shuts 60-74, lattice 70-90). Bar 3 fast refill (16 drips, twice a beat), the bowl
+  seeps away by 205. Bar 4 one false start on 135 (the level sloshes). Bar 5 the build and the slam.
+- Room: the cabinet's jolt starts on frame 1, not 0, so the join stays small (0.55; largest step inside 5.86, the
+  jolt); door swings further open and settles (it only ever covers wall), candle ducks and flares, dust falls,
+  kidneys squeeze 5 % per drip.
+- Measured: median step 0.23 (was 0.15), near-still frames 76 (was 146); bar 2 is still the quietest (0.18).
+- Limits: the bowl is seen almost edge-on, so its level is a thin glowing sliver; the stream is still short
+  (the spout ends inside the bowl).
+- Sound not yet moved to the new timing.
