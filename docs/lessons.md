@@ -1254,3 +1254,64 @@ The skill, the command, `uptimez/CLAUDE.md` and the production process say the s
 272. **Secret Santa v6.1–v6.2 (30 Nov): fix the gesture, not the hand, and check props in pairs across the cut.** The canon hands put into the whole film read 4/10 cold: the glasses hand apart from its sleeve, Don's palm on his dome a knob, two fists holding nothing, a thumb over FROM. v6.1 fixed positions and an outside audit still read the dome hand as a fist (third time) and the arm rise as a pop (its 9 in-betweens were behind his head). v6.2 changed what the shots do: a polishing rag on the dome from the shot's first frame, the glasses smaller so the hand holds the temple inside the frame, the tag held from below, the fists cut, bubble tails capped at 95 px, the soft foreground moved off Don's face. A second audit of the props sheet found two claims the drawings did not keep: "the lips and the print are one outline" (pressed lips were tall and level, the print low and tilted) and a second stamp bar that cut the string hole ("a black corner"). The pressed lips now become the print (`lips6` press 1 = `print6`), the hole moved up, the kiss bar fitted to the print. Check a match cut and a pair of hits side by side at 135 px, no captions, not each frame alone. Code: `ss_hands6.py`, `ss_anim6.py`, `ss6_props.py`; sheet `secret-santa/ss_v6_props_sheet_v3.png`.
 
 273. **Secret Santa v6.2b–e (30 Nov–1 Dec): audit the whole film frame by frame, not the shots you touched.** v6.2 was checked on its four changed shots; Tomas found four "WTF"s elsewhere in minutes (an elbow over Pam's shoulder, a rag spinning round a still arm, a hand poking her chin, a pencil writing alone). A 10 fps contact sheet of the whole encoded film found 16 faults, most of them v5's: objects with no owner (pencil, both stamps), straight arms, a tag mid-film that contradicted the new opening, bubbles at four sizes drawn under the push and zoom (so their lines and type differed), a bubble the safe area pushed onto the robot's face. What could not be fixed by placement three times (the glasses hand, Don's hand on his dome) was cut: the insert is the glasses alone, Don keeps his arms down and the flash carries the joke. Cold test 5/5 beats, 2/2. Code: `ss_mid62.py` (the middle, per frame, no import side effects), `ss_hands6.py`.
+
+## 274. Tiger & Dragon: a loop from one emblem (29 Nov–1 Dec)
+
+A white tiger and a red dragon in a gold-rimmed yin-yang, one full turn in 6 s (`tiger-dragon-loop/`,
+branch of the same name). The first film run through `tools/loop_gate.py`. Rules in
+[`rules-loops.md`](rules-loops.md) §7.
+
+- **Pick the variant by a measurement at feed size.** Thirty generated emblems; two-tone separation
+  (redness of the upper half against the lower) was 26.3 for the pick, 23.9 for the runner-up, 7 at
+  the median. The failures had made both halves the same tiger-dragon hybrid.
+- **The disc was an ellipse.** 882 × 903 px. Squared before turning, or it wobbles once a revolution.
+- **"The two beasts change places" was false, and Tomas caught it.** A turn of 180° puts each where
+  the other was, upside down; at 90° they lie on their sides. The claim was written from the idea,
+  not from the stills. A true swap with both upright cannot be built from one flat emblem: the
+  halves interlock.
+- **The gate found a pop its author put in.** The half that glows switched at the bar line, exactly
+  where the pulse peaks: seam 6.0 against a typical step of 1.0. Cross-faded on a two-bar cosine it
+  measured 1.6.
+- **AAC overshoot decides the mix.** A WAV at −2.4 dBFS encoded at −0.7; a harder saturator came out
+  at +0.2. The loudness had to come from the sustained drone, not the struck sounds.
+- **The gate's subject check cannot judge a rotating picture.** Its automatic box reports a size
+  change a rigid disc does not have. L2 fails only with a box you give it.
+- Open: the motion is not chosen (one turn, three turns, a ±22° rock, or the emblem still and the
+  light turning).
+
+## 275. *The Heart That Operates Itself*: a puppet from four stills (1 Dec)
+
+An oak cabinet, a mechanical hand pressing a heart, a rope to a crank on a paddle wheel
+(`heart-loop/`). v04 with a waltz. Rules in [`rules-loops.md`](rules-loops.md) §7–§9.
+
+- **Sixteen "frames" were sixteen renders.** The join closed (3.94 against a median step of 5.98),
+  which looked like good news. The static cabinet changed by 5.0 a step against 8.3 for the whole
+  frame, every heart had its own veins, and the hand squeezed four times per wheel turn.
+- **The first plan failed its own grilling in five places:** morphing 16 different hearts (swims),
+  flow-morphing a thin rope across 150 px (doubles), cause and effect not shown, a retime table
+  computed from the boil, and the first beat at 2.2 s. The measurements were right and the plan
+  built on them was not: measure what moves, not the frame.
+- **Four stills, three generations.** A master and three edits of it, each checked against the master
+  before the next (0.982, 0.980, 0.985). The request shrank as the stills arrived: with the hand open
+  and closed on the same cabinet, the "empty stage" became "remove only the rope and the crank", and
+  "tubes full" was done in code.
+- **The third generation was chosen by a test, not a list.** A film built from three stills showed
+  ghost fingers in the cross-fade; the last generation went to the half-closed hand.
+- **The generator refused "human heart" and "blood".** A wax anatomical model and crimson liquid drew
+  the same picture.
+- **The edit that came back narrower.** 1438 px against 1449: stretched to size it sat 5 px off at
+  the edges and correlated 0.73. Aligned (affine ECC, hand masked out): 0.985.
+- **What made it a film was not polish.** v02 was a correct mechanism and a diagram. v03: the heart
+  pressed and springing back, the crank slowing under load, a surge along the glass, and one jam on
+  the fourth turn.
+- **The credit became the maker's plate.** Tomas: the brand as a physical object, the signature of
+  the fictional inventor; Prompt Anatomy is the manufacturer of every machine in the series. The
+  first plate looked stuck on (bright yellow brass); the second took its metal from the scene's own
+  brass in shade.
+- **The gate was wrong twice on this film.** It measured the audio join at the end of AAC's padding
+  and reported a click; and its own planted freeze-frame walked through, because on a seamless loop
+  the last frame always matches frame 0. Both fixed; run `--validate` on every film.
+- **PR #169 merged v02.** v03 and v04 were pushed to the branch after the merge and need their own
+  pull request.
+- Open: the heart's springback (possibly rubbery); nobody but Tomas has heard it.
+
