@@ -3,11 +3,12 @@
 
 The machine: a ratchet click twelve times a turn (so it drags when the wheel does), the rope
 creaking as it takes the load, the blade's knock on ivory, the striker's tick, the bell, a low
-thud as the brain flinches, and the drop's small plip on the brass. The third time there is no
-knock and no tick: the bell and the thud come on their own, and the blade lands in silence.
+thud as the brain flinches, and the drop's small plip on the blade. The third time the rope
+creaks for a full second while the blade hangs; the bell and the thud come on their own, ahead of
+it; then the knock, the tick and a quieter bell that the brain no longer answers.
 
 Written over three cycles with the middle kept, so the bell's tail crosses the seam; loudness from a
-memoryless saturator stepped up until the WAV reaches about -15 LUFS under a -2.5 dBFS peak.
+memoryless saturator stepped up until the WAV reaches about -15 LUFS under a -3.6 dBFS peak (AAC overshoots sharp knocks by up to 3 dB).
 
   A  the machine alone
   B  the same machine under a droning organ: an open fifth on D held the whole way round (its
@@ -109,14 +110,16 @@ def events(version):
     s = lambda fr: fr / TL.FPS
     ev = [(s(c), tick((0.10 + 0.03 * (i % 3 == 0)) * g, 2600 + 150 * (i % 4))) for i, c in enumerate(clicks)]
     for i, t in enumerate(taut):
-        ev.append((s(t) - 0.05, creak(0.16 * g, 0.30 if i < 2 else 0.60, 200, 150 if i < 2 else 235)))
+        ev.append((s(t) - 0.05, creak(0.16 * g, 0.30 if i < 2 else 1.00, 200, 150 if i < 2 else 245)))
     for h in hits:
         ev.append((s(h), knock(0.85)))
     for r in TL.RELEASES:
         ev.append((s(r + 1.6), tick(0.5, 3100)))
-    for d in TL.DINGS:
-        ev += [(s(d), bell(0.60, 1568.0 if version == 'A' else 1760.0)), (s(d) + 0.03, thud(0.80)), (s(d + rig.T_SNAP + rig.T_FALL), plip(0.22))]
-    ev.append((s(TL.crossings()[2]) - 0.20, whoosh(0.10)))                 # the blade on nothing
+    bf = 1568.0 if version == 'A' else 1760.0
+    for d in TL.BELLS:                                                     # every time the bell sounds
+        ev.append((s(d), bell(0.60 if d in TL.DINGS else 0.34, bf)))
+    for d in TL.DINGS:                                                     # the times the brain answers: the thud, and the drop on steel
+        ev += [(s(d) + 0.03, thud(0.80)), (s(d + rig.T_SNAP + rig.T_FALL), plip(0.26))]
     if version == "B":
         for d, phrase in zip(TL.DINGS, DIES):
             for k, n in enumerate(phrase):
@@ -163,7 +166,7 @@ def build(version):
     os.makedirs("build", exist_ok=True)
     path = "build/pain_loop_%s.wav" % version
     for drive in (0.8, 1.0, 1.2, 1.5, 1.8, 2.2, 2.6, 3.2):
-        st = np.tanh(drive * st0) / np.tanh(drive); st /= np.abs(st).max() / 0.75
+        st = np.tanh(drive * st0) / np.tanh(drive); st /= np.abs(st).max() / 0.66
         pcm = (st * 32767).astype(np.int16)
         with wave.open(path, "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
