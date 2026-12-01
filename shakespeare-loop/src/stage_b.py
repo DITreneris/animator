@@ -173,7 +173,6 @@ def tracked(d,xy,text,f,fill,track):
 def title_layer(variant):
     """gold: aged gold, full paint, engraved edge, the wall darkened behind. sepia: dark atlas ink."""
     X=70; ink=Image.new("L",(1080,1920),0); d=ImageDraw.Draw(ink)
-    tracked(d,(X+2,126),"FIG. I",font(28,"SemiBold"),255,0.30)
     tracked(d,(X,160),"SELF-MADE",font(46,"Bold"),255,0.25)
     d.text((X-5,186),"MAN",font=font(130,"Black"),fill=255)
     y=340; w=262; d.line([(X,y),(X+w//2-13,y)],fill=255,width=3); d.line([(X+w//2+13,y),(X+w,y)],fill=255,width=3)
@@ -191,7 +190,7 @@ def title_layer(variant):
     else:
         col=np.array([210,186,137],np.float32)[None,None,:]*(0.94+0.12*low[...,None])
         under=[(sh(3,3,1.3)*0.85,np.array([28,18,9],np.float32)),(sh(-1,-1,0.6)*0.55,np.array([240,224,184],np.float32))]   # the cut: dark below right, light above left
-        blk=np.zeros((1920,1080),np.float32); blk[96:372,34:500]=1; dark=cv2.GaussianBlur(blk,(0,0),55)[...,None]*0.40       # the wall darker behind, no visible edge
+        blk=np.zeros((1920,1080),np.float32); blk[128:372,34:500]=1; dark=cv2.GaussianBlur(blk,(0,0),55)[...,None]*0.40       # the wall darker behind, no visible edge
     return a[...,None],col,[(m[...,None],c) for m,c in under],dark
 import os
 TA,TC,TU,TD=title_layer(os.environ.get("TITLE","gold"))

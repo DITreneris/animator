@@ -95,17 +95,24 @@ python3 src/jitter.py sources/frame_*.png   # the boil in still areas, brightnes
 python3 src/sheet.py  board sources/frame_*.png   # contact sheet, plate v0, action zone
 ```
 
-## Status: v03 rendered 1 Dec
+## Status: v04 rendered 1 Dec (v03 without FIG. I)
 
 `bash build.sh` builds it; renders live in `build/` (git-ignored). The posted cut is
 `self_made_man_1080.mp4` (7.5 s, 225 frames), `_x3` is for players that do not loop. What changed
 since v01 is in `CONCEPT.md`: the head dips on the swallow, the camera pushes to 1.9× on the glass,
 steam and a swell of light on the boom, the gold atlas title, the PROMPT ANATOMY plate on the boiler.
 
-Loop gate **PASS**: the join 1.31 against a median step of 2.56; the subject at the join height ×1.00,
-width ×1.00, 0.0 px; 225 frames decoded and declared; BT.709; −14.5 LUFS, true peak −2.3 dBFS;
-7.5 s = five whole bars; audio wrap step 0.015. Eight frames pulled from the encoded file:
-`board/v03_frames_from_the_file.png`.
+**v04, Tomas: no "FIG. I" in the title: it does not belong to the concept, a relic.** The title is
+SELF-MADE / MAN and the rule (`board/title_v4_no_fig.png`). Nothing else changed.
+
+Loop gate on v04: L1, L3, L4, L5, L6 pass (the join 1.31 against a median step of 2.56; 225 frames;
+BT.709; −14.5 LUFS, true peak −2.3 dBFS; five whole bars; audio wrap 0.032). **L2 fails (height
+×1.67), and passed on v03 with the same moving pixels.** Traced: the gate's "figure" at the join is
+not a stable measure on this film. Its height reads 25, 25, 25 on frames 222–224, then 15, 23, 15, 20
+on frames 0, 1, 2, 4: it changes as much between any two frames after the join as across it (the
+blob is cut against a median of the film, in which the small man is there part of the time). Measured
+on the frames in the bowl's box: 223→224 1.41, **224→0 0.90**; whole frame 0.69; brightness 68.74 and
+68.76. Not passed off as a pass: L2 needs a subject mask for a figure that comes and goes.
 
 **The gate's own test is weak on this film: `--validate` catches 2 of 5 planted faults.**
 
