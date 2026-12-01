@@ -533,3 +533,11 @@ One row per version of anything (production process v2, rule 5). A version over 
 - 6.3b v8 (Tomas: "fix the hands, then commit"): cop_back2 torch="one": the torch in one glove behind his back
   (canon handle_grip), the other arm hanging (`quiet`); both hands behind him had read "cuffed, empty gloves" 2/2.
   Sheets on5_cop_back2_sheet_v3, on5_scene6_whole_v3. Looked at, not cold-tested.
+- Scene 6 closed (Tomas 1 Dec: "the last test, write it down, move on"). Final whole-scene cold test (11 frames:
+  5.10d, 6.1a, 6.1b, 6.2a, 6.2b v3, 6.3a v2, 6.3b v8, 6.4 v3, 6.5 v3, 6.6 v4, 6.7 v7; 2 fresh viewers): 5 of 5 beats,
+  PASS. The cop whistles and pulls the beard off 2/2; the beam finds her, the keys hidden under the table 2/2; he
+  hides the torch and beard behind his back 2/2 (one torch hand: no "cuffed" read this time); the keys on the thread
+  found, her gasp 2/2 (the screenshot both pick: 6.5); 6.7 his back to us, facing the booth, the thread round his
+  ankles: he cannot leave 2/2. Left, not fixed: who her finger aims at 2/2 ("Don or the panel": it aims up); her
+  pointing glove's light rim "pasted on, a halo" 1/2; his fingertip over the ring, not gripping (6.5/6.6) 1/2; the
+  beard on his cap at 5.10d-6.1a "a white claw on his head" 1/2. Sheet on5_scene6_whole_v3.
