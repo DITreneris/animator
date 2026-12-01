@@ -159,3 +159,24 @@ How each thing moves:
 - **Camera:** 1.5×, 70 px down and back on one cosine.
 
 Measured on the 225 frames (266×266): median step 2.00, largest 2.72, **the join 0.43**.
+
+## 1 Dec: polish round (v02), frames computed, not encoded
+
+Picked by Tomas from the polish list: the dead half second after the swallow, the passenger's size
+in the glass, a visible payoff on the boom. And the title treatment (anatomical atlas).
+
+- **The swallow continues:** a lump on the throat was tried and does not show (the beard and the collar
+  hide the neck). Instead the whole head dips 8 px and returns (frames 20–30), the lips change to
+  frame 06's on the way, and he enters the glass at frame 26 instead of 30.
+- **The glass:** the camera pushes from 1.5× to 1.9× on the tube (in over frames 34–80, out over
+  96–134) and follows him down.
+- **The boom:** steam from the mouth over the empty bowl (frames 136–172), and a swell of light on
+  every downbeat (`c % 45`), warmer and stronger in bar 4.
+- **Title, one transparent layer for all frames:** FIG. I / SELF-MADE (tracked 25 %) / MAN (35 %
+  larger) / an engraved rule with a lozenge / PROMPTANATOMY.APP, Cinzel, aged gold #D2BA89, worn into
+  the canvas, the grain over it. Moved down to y 150–385: the old one sat under the apps' top bar.
+  `board/title_v2_atlas.png`.
+- The join is now 2.01 against a median step of 2.53: the light comes up on the downbeat, at the
+  join as at every bar line.
+
+Strips: `board/motion_v02_*.jpg`.

@@ -7,7 +7,8 @@ Everything that moves is a function of the frame clock c (0..224):
   in the glass         frame 07's figure moved down the tube, frame 08's through the bend into the boiler
   gears, crank         one big gear (3 turns back per loop); the small gear and crank rock 22 degrees each way, once a bar
   he wakes             head and chest from the wake image, bar 4
-  camera               1.5x, drifting 70 px down and back on one cosine"""
+  camera               1.5x, drifting 70 px down and back; 1.9x on the glass in bars 2-3
+  v02                  the head dips on the swallow (c 20-30), steam from the mouth on the boom, light on the downbeats"""
 import sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 args=sys.argv[1:]; lo,hi=0,225
@@ -69,7 +70,7 @@ def layer(i,j,t):
     return c,a
 def ss(x): x=min(max(x,0.0),1.0); return x*x*(3-2*x)
 # source timeline: (c0, c1, i, j): between c0 and c1 go from source i to j; i==j is a held pose under other motion
-SEG=[(0,5,0,1),(5,11,1,2),(11,15,3,3),(15,20,4,4),(20,45,4,5),(45,75,5,6),(75,105,6,7),(105,135,7,8),
+SEG=[(0,5,0,1),(5,11,1,2),(11,15,3,3),(15,24,4,4),(24,45,5,5),(45,75,5,6),(75,105,6,7),(105,135,7,8),
      (135,150,8,9),(150,165,9,10),(165,180,10,11),(180,190,11,11),(190,200,12,12),(200,210,13,14),(210,218,14,15),(218,225,15,0)]
 def arm(c):
     for c0,c1,i,j in SEG:
@@ -114,21 +115,82 @@ d.polygon([(40,230),(330,230),(330,1010),(240,1010),(40,640)],fill=int(255*0.65)
 d.polygon([(495,395),(625,395),(640,800),(480,800)],fill=int(255*0.60))
 T=np.asarray(t.filter(ImageFilter.GaussianBlur(24)),np.float32)/255
 rng=np.random.default_rng(7); G=cv2.GaussianBlur(rng.normal(0,1,(1920,1080)).astype(np.float32)*18,(0,0),0.7)
-c1=ImageFont.truetype("Cinzel.ttf",40); c2=ImageFont.truetype("Cinzel.ttf",86); c3=ImageFont.truetype("Cinzel.ttf",22)
-for f in (c1,c2,c3):
-    try: f.set_variation_by_name("Bold")
+# ---------- the title: one transparent layer, the same pixels on every frame (anatomical atlas plate)
+def font(size,w="Bold"):
+    f=ImageFont.truetype("Cinzel.ttf",size)
+    try: f.set_variation_by_name(w)
     except Exception: pass
-TI=Image.new("RGBA",(1080,1920),(0,0,0,0)); dd=ImageDraw.Draw(TI)
-for s,f,y,col in (("SELF-MADE",c1,58,(214,178,104)),("MAN",c2,96,(214,178,104)),("PROMPTANATOMY.APP",c3,196,(190,165,120))):
-    dd.text((72,y+2),s,font=f,fill=(20,14,8,255)); dd.text((70,y),s,font=f,fill=col+(255,))
-def cam(a,y0,interp=cv2.INTER_LANCZOS4):
-    M=np.float32([[1.5,0,-90*1.5],[0,1.5,-y0*1.5]]); return cv2.warpAffine(a,M,(1080,1920),flags=interp,borderMode=cv2.BORDER_REFLECT)
-def look(comp,sharp_a,y0):
-    im=Image.fromarray(np.clip(cam(comp,y0),0,255).astype(np.uint8))
+    return f
+def tracked(d,xy,text,f,fill,track):
+    x,y=xy
+    for ch in text:
+        d.text((x,y),ch,font=f,fill=fill); x+=d.textlength(ch,font=f)*(1+track) if ch!=" " else d.textlength("n",font=f)*0.7
+    return x
+def title_layer():
+    GOLD=(210,186,137)                                   # aged gold #D2BA89
+    X=70; ink=Image.new("L",(1080,1920),0); d=ImageDraw.Draw(ink)
+    tracked(d,(X+2,150),"FIG. I",font(24,"Regular"),255,0.30)
+    tracked(d,(X,184),"SELF-MADE",font(40),255,0.25)
+    d.text((X-4,216),"MAN",font=font(114),fill=255)
+    y=352; w=300; d.line([(X,y),(X+w//2-12,y)],fill=255,width=2); d.line([(X+w//2+12,y),(X+w,y)],fill=255,width=2)
+    cx=X+w//2; d.polygon([(cx-7,y),(cx,y-6),(cx+7,y),(cx,y+6)],outline=255); d.ellipse((cx-2,y-2,cx+2,y+2),fill=255)
+    for ex in (X,X+w): d.line([(ex,y-4),(ex,y+4)],fill=255,width=2)
+    tracked(d,(X+1,366),"PROMPTANATOMY.APP",font(17,"Medium"),225,0.22)
+    a=np.asarray(ink.filter(ImageFilter.GaussianBlur(0.45)),np.float32)/255
+    # aged pigment: the paint is thinner where the canvas weave is, with a few worn specks
+    r=np.random.default_rng(21); low=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),9); low=(low-low.min())/(low.max()-low.min())
+    fine=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),1.1); fine=(fine-fine.min())/(fine.max()-fine.min())
+    wear=np.clip(0.70+0.30*low,0,1)*np.clip(0.55+1.0*fine,0,1); a=a*np.clip(wear,0,1)*0.94
+    sh=cv2.GaussianBlur(np.asarray(ink,np.float32)/255,(0,0),3.2)*0.55                 # a soft dark ground so it reads on the wall
+    tone=(np.array(GOLD,np.float32)[None,None,:]*(0.90+0.14*low[...,None]))
+    return a[...,None],tone,sh[...,None]
+TA,TC,TS=title_layer()
+def put_title(o):
+    o=o*(1-TS)+np.array([22,15,9],np.float32)*TS
+    return o*(1-TA)+TC*TA
+def cam(a,k,interp=cv2.INTER_LANCZOS4):
+    z,cx,cy=k; M=np.float32([[z,0,540-z*cx],[0,z,960-z*cy]]); return cv2.warpAffine(a,M,(1080,1920),flags=interp,borderMode=cv2.BORDER_REFLECT)
+def camera(c):
+    """1.5x drifting 70 px down and back; in bars 2-3 it pushes to 1.9x on the glass and follows him down"""
+    y0=35*(1-np.cos(2*np.pi*c/N)); p=ss((c-34)/46.0)*(1-ss((c-96)/38.0))
+    ty=600+90*min(max((c-45)/75.0,0),1)
+    return (1.5+0.4*p, 450+(525-450)*p, (y0+640)*(1-p)+ty*p)
+def look(comp,sharp_a,k):
+    im=Image.fromarray(np.clip(cam(comp,k),0,255).astype(np.uint8))
     lo_=np.asarray(im.filter(ImageFilter.UnsharpMask(1.0,60,2)),np.float32); hi_=np.asarray(im.filter(ImageFilter.UnsharpMask(1.6,170,2)),np.float32)
-    tt=np.maximum(cam(T,y0,cv2.INTER_LINEAR),0.70*cam(sharp_a,y0,cv2.INTER_LINEAR))[...,None]
-    o=Image.fromarray((lo_*(1-tt)+hi_*tt+G[...,None]*(0.30+0.15*tt)).clip(0,255).astype(np.uint8)).convert("RGBA")
-    return Image.alpha_composite(o,TI).convert("RGB")
+    tt=np.maximum(cam(T,k,cv2.INTER_LINEAR),0.70*cam(sharp_a,k,cv2.INTER_LINEAR))[...,None]
+    o=put_title(lo_*(1-tt)+hi_*tt)+G[...,None]*(0.30+0.15*tt)          # the grain lies over the title too: it sits in the canvas
+    return Image.fromarray(o.clip(0,255).astype(np.uint8))
+# ---------- v02: the throat, the steam, the light on the downbeats
+def bulge(b,c):
+    """c 20-30: the swallow. The throat is hidden by the beard and the collar (a lump there did not
+    show), so the whole head dips 8 px and comes back: a gulp that reads at any size."""
+    u=(c-20)/10.0
+    if not 0<u<1: return b
+    dy=8.0*np.sin(np.pi*u)**1.5
+    return b*(1-HEAD[...,None])+shift(b,0,dy)*HEAD[...,None]
+SP=np.random.default_rng(5); PUFF=[(SP.uniform(-1,1),SP.uniform(-1,1),SP.uniform(0.7,1.3),int(SP.integers(0,9))) for _ in range(11)]
+WISP=cv2.GaussianBlur(np.random.default_rng(6).uniform(0,1,(H//4,W//4)).astype(np.float32),(0,0),5); WISP=cv2.resize((WISP-WISP.min())/(WISP.max()-WISP.min()),(W,H))
+def steam(b,c):
+    """c 136-172: he breathes out steam on the boom; it rises over the empty bowl"""
+    if not 136<=c<172: return b
+    m=np.zeros((H,W),np.float32)
+    for ax,ay,sp,delay in PUFF:
+        age=c-136-delay
+        if age<0 or age>26: continue
+        x=486-(5.2*sp+1.2*ax)*age**0.85*2.0; y=300+6*ay-(1.4+0.5*sp)*age-0.035*age*age
+        a=0.55*min(age/3.0,1)*(1-age/26.0)**1.3
+        cv2.circle(m,(int(x),int(y)),int(9+1.5*age),float(a),-1)
+    m=np.clip(cv2.GaussianBlur(m,(0,0),10)*1.5,0,0.62)*(0.55+0.9*WISP)
+    m=np.clip(m,0,0.7)[...,None]
+    return b*(1-m)+np.array([236,228,214],np.float32)*m
+sp_=Image.new("L",(W,H),0); ImageDraw.Draw(sp_).ellipse((250,120,870,1120),fill=255)
+SPOT=(np.asarray(sp_.filter(ImageFilter.GaussianBlur(90)),np.float32)/255)[...,None]
+def beat_light(b,c):
+    """a swell of light on every downbeat (c % 45), stronger and warmer on the boom"""
+    k=np.exp(-(c%BAR)/7.0); amp=0.10 if 135<=c<180 else 0.05
+    tint=np.array([1.0,0.97,0.90],np.float32) if 135<=c<180 else np.array([1.0,1.0,1.0],np.float32)
+    return np.clip(b*(1+amp*k*SPOT*tint),0,255)
 
 def frame(c):
     b=plate.copy(); sa=np.zeros((H,W),np.float32)
@@ -139,14 +201,14 @@ def frame(c):
     if g>0: b=over(b,wake,CHEST*g)
     if e>0: b=over(b,wake,HEAD*e)
     # the passenger in the glass
-    if 30<=c<100:
-        u=ss((c-30)/45.0) if c<75 else 1+0.45*ss((c-75)/25.0)            # 0..1 down to his own place, then on to the bend
+    if 26<=c<100:
+        u=ss((c-26)/49.0) if c<75 else 1+0.45*ss((c-75)/25.0)            # 0..1 down to his own place, then on to the bend
         dx,dy=(-9*(1-u),-236*(1-u)) if u<=1 else (0,(u-1)*110)
         a=shift(t07,dx,dy)*TUBEs*(1-ss((c-93)/7.0)); b=over(b,shift(F[6],dx,dy),a); sa=np.maximum(sa,a)
     if 93<=c<128:
         u=ss((c-100)/26.0); dx,dy=-17*u,95*u
         a=shift(t08,dx,dy)*TUBEs*ss((c-93)/7.0); b=over(b,shift(F[7],dx,dy),a); sa=np.maximum(sa,a)
-    if 30<=c<128:                                                         # the glass in front of him
+    if 26<=c<128:                                                         # the glass in front of him
         hl=np.clip(plate.mean(axis=2)-150,0,255)*0.55*TUBEs; b=np.clip(b+(hl*(sa>0.05))[...,None],0,255)
     # small gear + crank
     ang=22.0*np.sin(2*np.pi*c/BAR)      # rocks 22 degrees each way, once a bar: a full turn swept over the boiler and hid the passenger
@@ -162,8 +224,8 @@ def frame(c):
     # the next one rises from behind the rim
     if 180<=c<190:
         dy=78*(1-ss((c-180)/10.0)); a=shift(p13,0,dy)*np.clip((349-yy_full)/2.5,0,1); b=over(b,shift(F[12],0,dy),a); sa=np.maximum(sa,a)
-    y0=35*(1-np.cos(2*np.pi*c/N))
-    return look(b,sa,y0)
+    b=steam(bulge(b,c),c); b=beat_light(b,c)
+    return look(b,sa,camera(c))
 if __name__=="__main__":
     import os; os.makedirs(OUT,exist_ok=True)
     for c in range(lo,hi):
