@@ -212,7 +212,12 @@ def run(path: str, bpm=None, beats=3, bars=None, box=None, quiet=False) -> dict:
                           tail_is_frame0=round(seam, 2))
     # frozen = the last second barely changes at all, or far less than the film's own motion;
     # a tail that IS frame 0's hold (a small seam) is a loop, not a card.
-    if (tail < 0.3 or tail < 0.15 * mot) and seam > 2.0 * ref:
+    head = float(np.mean(steps[:k]))
+    # A frozen tail is excused only as a hold-loop: the film also OPENS on that hold. A moving
+    # film with a freeze stuck on its end is a card even when the frozen frame matches frame 0
+    # (a seamless loop's last frame always does - that excuse let a planted freeze through).
+    hold_loop = seam <= 2.0 * ref and (head < 0.3 or head < 0.15 * mot)
+    if (tail < 0.3 or tail < 0.15 * mot) and not hold_loop:
         fails.append("L4 tail: the last second is frozen (%.2f against the film's %.2f) and is not "
                      "frame 0's own hold - a closing card costs the retention tail" % (tail, mot))
 
@@ -222,6 +227,9 @@ def run(path: str, bpm=None, beats=3, bars=None, box=None, quiet=False) -> dict:
         res["L5_sound"] = "no audio stream"
     else:
         sr = 48000
+        # AAC pads its last packet (448 samples of silence on a 7.5 s loop). A player stops with
+        # the picture, so measure the wrap where the film ends, not where the padding ends.
+        au = au[:max(2, min(len(au), int(round(n / fps * sr))))]
         wrap = float(np.abs(au[0] - au[-1]).max())
         t = int(0.3 * sr)
         rms_tail = float(np.sqrt((au[-t:] ** 2).mean()) + 1e-12)

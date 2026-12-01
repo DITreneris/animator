@@ -140,6 +140,11 @@ A rule is a gate, and a gate that cannot fail is not a check.
   L2 the subject at the join, L3 frame 0, L4 the tail, L5 the sound wrap and whole bars, L6 the file.
 - `--validate` rebuilds the film with five planted faults (a frozen card, a flash at frame 0, a jump at
   the seam, a fade into the seam, untagged colour) and fails if any walks through.
+- **The gate was wrong twice on its third film, and both were its own excuses.** It measured the
+  audio join at the end of AAC's padding (448 silent samples on a 7.5 s loop) and reported a click
+  that was not there; it now measures where the film ends. And its planted freeze-frame walked
+  through, because on a seamless loop the last frame always matches frame 0; a frozen tail is now
+  excused only when the film also opens on that hold. Run `--validate` on every new film, not once.
 - **A masked element is an unchecked element.** Daddy's Home's loop check masked the plan as "the burn",
   so a burnt plan at the end against a whole one at frame 0 never failed. Mask only what the film
   deliberately changes, and prove each mask with a planted fault inside the checked band.
