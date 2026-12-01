@@ -10,13 +10,15 @@
 One wheel turn = one squeeze = 45 frames; five turns = 225 frames = 7.5 s at 30 fps.
 Everything is a function of the frame clock, so frame 225 is frame 0.
 
-    python3 src/rig.py --size 1080 --credit
+    python3 src/rig.py --size 1080 [--credit none|top|plate]
 """
-import argparse, os, subprocess
+import argparse, os, subprocess, sys
 import cv2
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import timeline as TL
 
-W, H, FPS, TURN, TURNS = 1080, 1920, 30, 45, 5
+W, H, FPS, TURN, TURNS = 1080, 1920, 30, 45, 5   # the clock itself lives in timeline.py
 N = TURN * TURNS
 HUB = (538.0, 1314.0)            # wheel axle
 WRIST = (567.0, 868.0)           # where the rope leaves the brass lever
@@ -24,7 +26,11 @@ ARM = 64.0                       # hub -> crank pin, px
 START = 66.0                     # crank angle at frame 0 (deg clockwise from 12 o'clock):
                                  # the first squeeze starts inside the first half second
 LIQ_Y = 1320                     # liquid surface inside the sphere
-TUBES = ((150, 204, 529, 440), (828, 890, 689, 540))   # x0, x1, liquid level, highest rise
+TUBES = ((160, 210, 550, 445), (869, 919, 718, 548))   # x0, x1, liquid level, highest rise
+HEART = (500.0, 520.0, 185.0, 255.0)                    # centre x, y and half-axes of the heart body
+# glass arches, centre lines from the heart out to each column (the way a squeeze drives the liquid)
+PATHS = (((430, 300), (390, 260), (320, 235), (250, 245), (200, 290), (185, 360), (185, 430), (185, 550)),
+         ((600, 310), (670, 285), (750, 275), (830, 290), (880, 340), (895, 420), (895, 530), (894, 718)))
 
 
 def sstep(a, b, x):
@@ -55,6 +61,9 @@ def load():
     C = cv2.imread("build/C_1080.png").astype(np.float32)
     D = cv2.imread("build/D_1080.png").astype(np.float32)        # half-closed hand, aligned and tone-matched
     bl = lambda x, s=2: cv2.GaussianBlur(x, (0, 0), s)
+    # the edits came back as smaller JPEGs: bring the two hand poses up to the master's crispness
+    B = np.clip(B + 0.7 * (B - bl(B, 1.3)), 0, 255)
+    D = np.clip(D + 0.7 * (D - bl(D, 1.3)), 0, 255)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     r = np.hypot(xx - HUB[0], yy - HUB[1])
 
@@ -131,23 +140,65 @@ def load():
         pa = cv2.warpAffine(one, M, (2 * R, 2 * R), flags=cv2.INTER_LINEAR)
         wheel = wheel * (1 - pa[..., None]) + pc * pa[..., None]
         walpha = np.maximum(walpha, pa)
+    shade = (0.84 + 0.28 * sstep(60, 185, rr))[..., None]                         # darker toward the hub
+    wheel = wheel * shade
     # under the surface a paddle is seen through the liquid
     wet = sstep(LIQ_Y - 4, LIQ_Y + 10, yy)[int(HUB[1]) - R:int(HUB[1]) + R, int(HUB[0]) - R:int(HUB[0]) + R]
-    return dict(A=A, B=B, C=C, D=D, plate=plate, hand=hand, crank=crank, lean=lean, wheel=(wheel, walpha),
+    # --- what the beats drive: all periodic, built from the timeline's own crossings
+    closes, rels = TL.crossings(148), TL.crossings(236)
+    def after(ts, fn):
+        out = np.zeros(N, np.float32)
+        for c in range(N):
+            for t in ts:
+                for tt in (t, t - N):
+                    if c >= tt:
+                        out[c] += fn(c - tt)
+        return out
+    kick = after(closes, lambda d: np.exp(-d / 2.2))                              # the thump
+    recoil = after(rels, lambda d: np.exp(-d / 6.0) * np.sin(2 * np.pi * d / 9.0))  # the spring back
+    flush = after(rels, lambda d: np.exp(-d / 8.0))                               # colour returning
+    surge = after(closes, lambda d: d)                                            # frames since the last squeeze
+    surge = np.array([min([c - t if c >= t else c - t + N for t in closes]) for c in range(N)], np.float32)
+    # the heart body: a soft window the warp lives in, and the red flesh for the flush
+    cxh, cyh, rxh, ryh = HEART
+    e = np.sqrt(((xx - cxh) / rxh) ** 2 + ((yy - cyh) / ryh) ** 2)
+    win = (1 - sstep(0.85, 1.45, e)) * sstep(330, 470, yy)                        # the vessels on top stay put
+    Ab = bl(A, 1.5)
+    flesh = (sstep(40, 70, Ab[..., 2] - Ab[..., 1]) * (1 - sstep(0.95, 1.2, e)))[..., None]
+    lightmap = (0.55 + 0.45 * (1 - sstep(0, 1500, np.hypot(xx - 150, yy - 250))))[..., None]   # candle, upper left
+    glow = np.exp(-(((xx - cxh) / 300.0) ** 2 + ((yy - cyh) / 340.0) ** 2))[..., None]
+    # brass and glass that can catch the candle: the plate's own bright warm highlights
+    lum = Ab.mean(2)
+    spec = (sstep(150, 215, lum) * sstep(10, 45, Ab[..., 2] - Ab[..., 0]))[..., None]
+    shine = (sstep(150, 205, lum) * flesh[..., 0])[..., None]                     # the wet shine on the heart
+    vign = (1 - 0.30 * sstep(0.55, 1.25, np.hypot((xx - W / 2) / (W / 2), (yy - 860) / (H / 2))))[..., None]
+    rs = np.random.default_rng(8)
+    dust = dict(x=rs.uniform(170, 900, 60), y=rs.uniform(230, 1500, 60), ph=rs.uniform(0, 1, 60), ph2=rs.uniform(0, 1, 60),
+                k=rs.integers(1, 3, 60), k2=rs.integers(1, 4, 60), size=rs.uniform(0.8, 2.0, 60), br=rs.uniform(0.25, 1.0, 60))
+    # tube paths, resampled every 4 px
+    paths = []
+    for P in PATHS:
+        P = np.array(P, np.float32); seg = np.hypot(*(P[1:] - P[:-1]).T); L = np.concatenate([[0], np.cumsum(seg)])
+        t = np.arange(0, L[-1], 4.0)
+        paths.append((np.stack([np.interp(t, L, P[:, 0]), np.interp(t, L, P[:, 1])], 1), t))
+    return dict(kick=kick, recoil=recoil, flush=flush, surge=surge, win=win, flesh=flesh, lightmap=lightmap,
+                glow=glow, paths=paths, spec=spec, shine=shine, vign=vign, dust=dust, r=r, xx=xx, yy=yy, A=A, B=B, C=C, D=D, plate=plate, hand=hand, crank=crank, lean=lean, wheel=(wheel, walpha),
                 wet=wet, hubcap=hubcap, R=R, S=S)
 
 
-def rope(img, p0, p1):
-    """A taut twisted cord from the wrist lever to the crank pin."""
+def rope(img, p0, p1, bow=0.0):
+    """A twisted cord from the wrist lever to the crank pin; `bow` px of sideways quiver at its middle."""
     p0 = np.array(p0, np.float32); p1 = np.array(p1, np.float32)
     v = p1 - p0; L = float(np.hypot(*v)); u = v / L; nrm = np.array([-u[1], u[0]], np.float32)
     lay = np.zeros(img.shape[:2], np.float32); col = np.zeros_like(img)
-    cv2.line(lay, tuple(int(q) for q in p0), tuple(int(q) for q in p1), 1.0, 9, cv2.LINE_AA)
-    cv2.line(col, tuple(int(q) for q in p0), tuple(int(q) for q in p1), (150, 196, 226), 9, cv2.LINE_AA)
-    cv2.line(col, tuple(int(q) for q in (p0 + nrm * 2.2)), tuple(int(q) for q in (p1 + nrm * 2.2)),
-             (96, 136, 172), 3, cv2.LINE_AA)                             # the shaded side
+    ts = np.linspace(0, 1, 24)
+    pts = np.array([p0 + v * t + nrm * bow * np.sin(np.pi * t) for t in ts])
+    ip = [pts.astype(np.int32)]
+    cv2.polylines(lay, ip, False, 1.0, 9, cv2.LINE_AA)
+    cv2.polylines(col, ip, False, (150, 196, 226), 9, cv2.LINE_AA)
+    cv2.polylines(col, [(pts + nrm * 2.2).astype(np.int32)], False, (96, 136, 172), 3, cv2.LINE_AA)   # the shaded side
     for t in np.arange(4, L, 7.0):                                       # the twist
-        c = p0 + u * t
+        c = p0 + u * t + nrm * bow * np.sin(np.pi * t / L)
         a = c - nrm * 4 - u * 2.5; b = c + nrm * 4 + u * 2.5
         cv2.line(col, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), (88, 122, 156), 1, cv2.LINE_AA)
     lay = cv2.GaussianBlur(lay, (0, 0), 0.8)[..., None]
@@ -158,14 +209,27 @@ def rope(img, p0, p1):
 
 
 def frame(c, K):
-    deg = START + 360.0 * c / TURN
+    deg = TL.deg(c)
     s = squeeze(deg)
     s_lag = squeeze(deg - 20)                                            # the liquid answers a moment later
+    kick, recoil, flush = float(K["kick"][c]), float(K["recoil"][c]), float(K["flush"][c])
     f = K["plate"].copy()
+
+    # the squeeze drives a surge out of the heart, along both arches and down into the columns
+    d = float(K["surge"][c])
+    if d < 16:
+        lay = np.zeros((H, W), np.float32)
+        for pts, t in K["paths"]:
+            head = t[-1] * min(1.0, d / 9.0); tail = max(0.0, head - 170 - 6 * d)
+            sel = pts[(t >= tail) & (t <= head)]
+            if len(sel) > 1:
+                cv2.polylines(lay, [sel.astype(np.int32)], False, 1.0, 30, cv2.LINE_AA)
+        a = (cv2.GaussianBlur(lay, (0, 0), 5) * 0.62 * (1 - sstep(9, 16, d)))[..., None]
+        f = f * (1 - a) + (f * np.array([0.30, 0.22, 0.92], np.float32) + np.array([8, 0, 70], np.float32)) * a
 
     # the liquid climbs the two tubes on each squeeze
     for (x0, x1, lvl, top) in TUBES:
-        rise = int(round((lvl - top) * 0.62 * s_lag))
+        rise = int(round((lvl - top) * 0.80 * s_lag))
         if rise > 0:
             y0, y1 = lvl - rise - 12, lvl + 170
             strip = K["plate"][y0 + rise:y1 + rise, x0:x1]
@@ -181,24 +245,55 @@ def frame(c, K):
         src = K["D"] if p == 1 else K["B"]
         f = f * (1 - K["hand"]) + src * K["hand"]
 
-    # the paddle wheel turns with the crank
+    # the heart itself: pressed narrower and a little longer, then springing back past its shape
+    k = 0.055 * s - 0.045 * recoil
+    if abs(k) > 1e-4:
+        cxh, cyh = HEART[0], HEART[1]
+        wv = K["win"]
+        mx = (cxh + (K["xx"] - cxh) / (1 - k * wv)).astype(np.float32)
+        my = (cyh + (K["yy"] - cyh) / (1 + 0.45 * k * wv)).astype(np.float32)
+        y0, y1, x0, x1 = 230, 900, 230, 800
+        f[y0:y1, x0:x1] = cv2.remap(f, mx[y0:y1, x0:x1], my[y0:y1, x0:x1], cv2.INTER_CUBIC)
+    f = f * (1 + K["flesh"] * (0.14 * flush - 0.08 * s))               # paler when pressed, flushed after
+
+    # the liquid in the sphere: dragged up on the side the paddles leave by, rocked by each thump
+    speed = (TL.deg(c + 0.5) - TL.deg(c - 0.5)) / 8.0                    # 1.0 = the even pace
+    ph = c / TURN
+    xs_full = K["xx"][0]
+    surf = (LIQ_Y - 9.0 * speed * (HUB[0] - xs_full) / 200.0 * 0.5 + 4.0 * kick * np.sin((xs_full - HUB[0]) / 60.0 + c * 0.9)
+            + 3.0 * np.sin(2 * np.pi * (xs_full / 96.0 - ph)) + 1.8 * np.sin(2 * np.pi * (xs_full / 41.0 + 2 * ph)))
+    y0b, y1b = LIQ_Y - 26, LIQ_Y + 27
+    band = f[y0b:y1b].copy()
+    wetsrc = f[y1b:y1b + (y1b - y0b)][::-1]                              # liquid, mirrored up from below
+    drysrc = f[y0b - (y1b - y0b):y0b][::-1]                              # dry glass, mirrored down from above
+    below = sstep(-1.5, 1.5, K["yy"][y0b:y1b] - surf[None, :])[..., None]
+    inside = (K["r"][y0b:y1b] < 203)[..., None]
+    f[y0b:y1b] = np.where(inside, drysrc * (1 - below) + wetsrc * below, band)
+
+    # the paddle wheel turns with the crank; three samples across the frame's shutter blur it when it runs free
     R = K["R"]; x0, y0 = int(HUB[0]) - R, int(HUB[1]) - R
     wheel, wal = K["wheel"]
-    M = cv2.getRotationMatrix2D((R, R), -deg, 1.0)
-    wc = cv2.warpAffine(wheel, M, (2 * R, 2 * R), flags=cv2.INTER_CUBIC)
-    wa = cv2.warpAffine(wal, M, (2 * R, 2 * R), flags=cv2.INTER_LINEAR)
-    wetc = wc * np.array([0.42, 0.50, 0.70], np.float32) + np.array([4, 2, 20], np.float32)
-    wc = wc * (1 - K["wet"][..., None]) + wetc * K["wet"][..., None]
-    wa = (wa * (1 - 0.32 * K["wet"]))[..., None]
+    wc = np.zeros_like(wheel); wa = np.zeros_like(wal)
+    for off in (-0.25, 0.0, 0.25):
+        M = cv2.getRotationMatrix2D((R, R), -TL.deg(c + off), 1.0)
+        wc += cv2.warpAffine(wheel, M, (2 * R, 2 * R), flags=cv2.INTER_CUBIC) / 3.0
+        wa += cv2.warpAffine(wal, M, (2 * R, 2 * R), flags=cv2.INTER_LINEAR) / 3.0
+    dyy = K["yy"][y0:y0 + 2 * R, x0:x0 + 2 * R]; dxx = K["xx"][y0:y0 + 2 * R, x0:x0 + 2 * R]
+    depth = dyy - surf[None, x0:x0 + 2 * R]                              # px below the moving surface
+    wet = sstep(-4, 10, depth)
+    deep = sstep(0, 150, depth)[..., None]
+    wetc = wc * (np.array([0.46, 0.54, 0.74], np.float32) - deep * np.array([0.16, 0.20, 0.16], np.float32)) + np.array([4, 2, 20], np.float32)
+    # just out of the liquid (the left side, where they rise) a paddle is still wet: darker, with a sheen
+    fresh = (sstep(0, 1, (HUB[0] - dxx) / 40.0) * (1 - sstep(0, 150, -depth)) * (1 - wet))[..., None]
+    wc = wc * (1 - 0.22 * fresh) + 34.0 * fresh * sstep(110, 190, wc.mean(2))[..., None]
+    wc = wc * (1 - wet[..., None]) + wetc * wet[..., None]
+    wa = (wa * (1 - 0.32 * wet))[..., None]
     reg = f[y0:y0 + 2 * R, x0:x0 + 2 * R]
     f[y0:y0 + 2 * R, x0:x0 + 2 * R] = reg * (1 - wa) + wc * wa
-    # the surface the paddles churn: two travelling ripples, both whole numbers of cycles per turn
-    ph = c / TURN
-    xs = np.arange(int(HUB[0]) - 196, int(HUB[0]) + 197, 4)
-    ysf = LIQ_Y + 3.0 * np.sin(2 * np.pi * (xs / 96.0 - ph)) + 1.8 * np.sin(2 * np.pi * (xs / 41.0 + 2 * ph))
-    lay = np.zeros((H, W), np.float32)
-    cv2.polylines(lay, [np.stack([xs, ysf], 1).astype(np.int32)], False, 1.0, 3, cv2.LINE_AA)
-    lay = cv2.GaussianBlur(lay, (0, 0), 1.2)[..., None] * 0.55
+    lay = np.zeros((H, W), np.float32)                                   # the meniscus
+    xsi = np.arange(int(HUB[0]) - 198, int(HUB[0]) + 199, 4)
+    cv2.polylines(lay, [np.stack([xsi, surf[xsi]], 1).astype(np.int32)], False, 1.0, 3, cv2.LINE_AA)
+    lay = cv2.GaussianBlur(lay, (0, 0), 1.2)[..., None] * 0.5
     f = f * (1 - lay) + np.array([70, 62, 190], np.float32) * lay
     f = f * (1 - K["hubcap"]) + K["plate"] * K["hubcap"]
 
@@ -213,35 +308,130 @@ def frame(c, K):
     t = np.radians(deg)
     pin = (HUB[0] + ARM * np.sin(t), HUB[1] - ARM * np.cos(t))
     lever = (WRIST[0], WRIST[1] + 5.0 * s)                               # the lever dips as the hand closes
-    f = rope(f, lever, pin)
+    f = rope(f, lever, pin, bow=5.0 * kick * np.cos(c * 2.4))
+
+    # candlelight: three slow flickers that each fit the loop a whole number of times, and a warm
+    # pulse on the heart with every thump
+    ph = 2 * np.pi * c / N
+    flick = 0.030 * np.sin(7 * ph) + 0.022 * np.sin(11 * ph + 1.3) + 0.014 * np.sin(23 * ph + 0.4)
+    f = f * (1 + flick * K["lightmap"])
+    f = f + K["glow"] * np.array([6, 16, 44], np.float32) * (0.9 * kick + 0.5 * flush)
+    # glints: brass and glass answer the candle harder than wood does; the sphere's rim catches each
+    # paddle as it passes (eight to a turn); the heart's wet shine jumps when it is pressed
+    f = f + K["spec"] * np.array([70, 110, 140], np.float32) * (flick * 6.0 + 0.10 * kick)
+    th = np.radians(-128.0 + 5.0 * np.sin(np.radians(8 * deg)))
+    gx, gy = HUB[0] + 196 * np.cos(th), HUB[1] + 196 * np.sin(th)
+    rim = np.exp(-(((K["xx"] - gx) / 16.0) ** 2 + ((K["yy"] - gy) / 9.0) ** 2))[..., None]
+    f = f + rim * np.array([150, 190, 215], np.float32) * (0.22 + 0.16 * np.cos(np.radians(8 * deg)))
+    f = f + K["shine"] * np.array([120, 130, 150], np.float32) * (0.30 * s + 0.20 * flush)
+    # dust in the candlelight: every mote's path fits the loop a whole number of times
+    D = K["dust"]; lay = np.zeros((H, W), np.float32); p = c / N
+    for i in range(len(D["x"])):
+        fy = (p * D["k"][i] + D["ph"][i]) % 1.0
+        x = D["x"][i] + 22 * np.sin(2 * np.pi * (p * D["k2"][i] + D["ph2"][i]))
+        y = D["y"][i] - 70 * fy
+        cv2.circle(lay, (int(x), int(y)), 1, float(D["br"][i] * np.sin(np.pi * fy)), -1, cv2.LINE_AA)
+    lay = cv2.GaussianBlur(lay, (0, 0), 1.3)[..., None]
+    f = f + lay * np.array([120, 170, 210], np.float32) * K["lightmap"] * 0.55
+    f = f * K["vign"]
+    if kick > 0.05:                                                      # the cabinet takes the knock
+        M = np.float32([[1, 0, 0.8 * kick * np.cos(c * 2.1)], [0, 1, 2.6 * kick * np.cos(c * 1.3 + 0.6)]])
+        f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     if K.get("credit") is not None:
-        f = f + K["credit"]
+        _, ca, ce = K["credit"]
+        f = f * (1 - 0.55 * ce)
+        f = f * (1 - ca) + np.array([104, 176, 226], np.float32) * ca
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
-def credit_layer(text="PROMPTANATOMY.APP"):
-    from PIL import Image, ImageDraw, ImageFont
-    im = Image.new("RGB", (W, H), (0, 0, 0)); d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fonts", "Cinzel.ttf"), 26)
-    ws = [d.textlength(ch, font=f) for ch in text]; tr = 6
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fonts", "Cinzel.ttf")
+
+
+def credit_top(text="PROMPTANATOMY.APP"):
+    """The credit lettered in gold on the beam under the top moulding, with a dark edge so it
+    holds against the wood. Returns (colour, alpha)."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    f = ImageFont.truetype(FONT, 36); tr = 9
+    d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
+    ws = [d0.textlength(ch, font=f) for ch in text]
+    al = Image.new("L", (W, H), 0); d = ImageDraw.Draw(al)
     x = (W - (sum(ws) + tr * (len(text) - 1))) / 2
     for ch, w in zip(text, ws):
-        d.text((x, 52), ch, font=f, fill=(128, 94, 52)); x += w + tr
-    return np.asarray(im)[..., ::-1].astype(np.float32)
+        d.text((x, 96), ch, font=f, fill=255); x += w + tr
+    a = np.asarray(al).astype(np.float32) / 255
+    edge = np.asarray(al.filter(ImageFilter.GaussianBlur(4))).astype(np.float32) / 255
+    return ("top", a[..., None], np.clip(edge * 1.6, 0, 1)[..., None])
+
+
+def credit_plate(img, cx=540, cy=1556, text="PROMPTANATOMY.APP"):
+    """The maker's plate: Prompt Anatomy is the fictional manufacturer of the machines in this
+    series, so the name is part of the apparatus and never an overlay. Oxidised brass on the beam
+    of the wheel's stand, two rivets, engraved Roman capitals. Its metal is the scene's own brass
+    in shade (sampled from the stand bolt and the tube collars), mottled, grimed at the edges and
+    lit like the wood under it. Painted into the plate once, so it is fixed to the cabinet in
+    every frame and nothing about the lettering can drift or flicker."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    rng = np.random.default_rng(11)
+    f = ImageFont.truetype(FONT, 21); tr = 2.2
+    d0 = ImageDraw.Draw(Image.new("L", (8, 8)))
+    ws = [d0.textlength(ch, font=f) for ch in text]
+    tw = sum(ws) + tr * (len(text) - 1)
+    pw, ph = int(tw + 46), 38
+    x0, y0 = int(cx - pw / 2), int(cy - ph / 2)
+    yy, xx = np.mgrid[0:ph, 0:pw].astype(np.float32)
+    # the light the wood under it already has, so the plate sits in the same shade
+    under = cv2.GaussianBlur(img[y0:y0 + ph, x0:x0 + pw].mean(2), (0, 0), 14)
+    light = 0.80 + 0.20 * under / (under.mean() + 1e-6)
+    mott = cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 5)
+    mott = mott / (np.abs(mott).max() + 1e-6)
+    fine = cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 0.8) * 0.05
+    tone = (0.92 + 0.14 * mott + fine) * light * (1.06 - 0.16 * yy / ph)
+    brass = np.stack([52 * tone, 88 * tone, 126 * tone], 2)                               # BGR, oxidised
+    green = np.clip(mott - 0.35, 0, 1)[..., None] * 0.55                                  # a little verdigris
+    brass = brass * (1 - green) + np.array([58, 84, 70], np.float32) * green * light[..., None]
+    m = Image.new("L", (pw, ph), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, pw - 1, ph - 1), 3, fill=255)
+    al = np.asarray(m).astype(np.float32) / 255
+    inner = np.asarray(m.filter(ImageFilter.GaussianBlur(3.0))).astype(np.float32) / 255
+    brass *= (0.50 + 0.50 * np.clip(inner * 1.25, 0, 1))[..., None]                       # grime gathered at the rim
+    brass[1, 3:-3] *= 1.35; brass[2:-2, 1] *= 1.2                                         # worn top and left edges catch light
+    brass[-2, 3:-3] *= 0.6; brass[2:-2, -2] *= 0.7
+    t = Image.new("L", (pw, ph), 0); d = ImageDraw.Draw(t)
+    x = (pw - tw) / 2
+    for ch, w in zip(text, ws):
+        d.text((x, ph / 2 - 15), ch, font=f, fill=255); x += w + tr
+    ta = np.asarray(t).astype(np.float32) / 255
+    lip = np.clip(np.roll(ta, (1, 1), (0, 1)) - ta, 0, 1)[..., None]                      # the lit far wall of each cut
+    shade = np.clip(np.roll(ta, (-1, -1), (0, 1)) - ta, 0, 1)[..., None]
+    brass = brass * (1 + 0.55 * lip) * (1 - 0.30 * shade)
+    brass = brass * (1 - 0.88 * ta[..., None]) + np.array([10, 17, 26], np.float32) * 0.88 * ta[..., None]
+    for sx in (11, pw - 12):                                                              # rivets
+        cv2.circle(brass, (sx, ph // 2), 4, (30, 54, 80), -1, cv2.LINE_AA)
+        cv2.circle(brass, (sx - 1, ph // 2 - 1), 2, (96, 150, 190), -1, cv2.LINE_AA)
+        cv2.circle(brass, (sx, ph // 2), 5, (16, 28, 40), 1, cv2.LINE_AA)
+    sh = np.zeros(img.shape[:2], np.float32); sh[y0 + 2:y0 + ph + 2, x0 + 1:x0 + pw + 1] = al
+    img *= (1 - 0.6 * cv2.GaussianBlur(sh, (0, 0), 2.2))[..., None]                       # a tight contact shadow
+    reg = img[y0:y0 + ph, x0:x0 + pw]
+    img[y0:y0 + ph, x0:x0 + pw] = reg * (1 - al[..., None]) + brass * al[..., None]
+    pad = 6                                                                               # the picture's own softness
+    r = img[y0 - pad:y0 + ph + pad, x0 - pad:x0 + pw + pad]
+    img[y0 - pad:y0 + ph + pad, x0 - pad:x0 + pw + pad] = cv2.GaussianBlur(r, (0, 0), 0.55)
+    return img
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", type=int, default=540)
     ap.add_argument("--out", default="build")
-    ap.add_argument("--credit", action="store_true")
+    ap.add_argument("--credit", choices=["none", "top", "plate"], default="plate")
     ap.add_argument("--stills", action="store_true", help="only write the check stills")
     a = ap.parse_args()
     K = load()
-    K["credit"] = credit_layer() if a.credit else None
+    K["credit"] = credit_top() if a.credit == "top" else None
+    if a.credit == "plate":
+        K["plate"] = credit_plate(K["plate"])
     os.makedirs(a.out, exist_ok=True)
     if a.stills:
-        for c in (0, 8, 12, 16, 22, 30):
+        for c in (0, 13, 17, 31, 150, 196):
             cv2.imwrite("%s/still_%03d.png" % (a.out, c), frame(c, K))
         raise SystemExit
     fd = os.path.join(a.out, "f"); os.makedirs(fd, exist_ok=True)
