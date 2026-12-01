@@ -33,6 +33,11 @@ Four kinds work in this repo. They are checked differently, so name the kind in 
 as an action. Daddy's Home v12 restored the plan, the lamp and the ash between cuts and 2 of 2 cold
 viewers read the join as a jump; v13 showed each reset happening and the join came down to 31 px.
 
+**Better than undoing: bring a new one.** The rule above resets a state on screen. Where the story
+allows it, the stronger join changes nothing back: the last frame is frame 0 with a NEW object.
+*Secret Santa* v6: a new signed tag, "so nothing has to un-bar itself". *SELF-MADE MAN*: the next
+small man is already in the bowl; the one swallowed never returns.
+
 **Know what the film is before fixing it.** *Every Night at Midnight* lost its spin through the front
 for three versions while a size drift was being fixed: "I had better three hours ago." Before replacing
 a stretch, write down what it does for the story, not only what is wrong with it.
@@ -140,6 +145,11 @@ A rule is a gate, and a gate that cannot fail is not a check.
   L2 the subject at the join, L3 frame 0, L4 the tail, L5 the sound wrap and whole bars, L6 the file.
 - `--validate` rebuilds the film with five planted faults (a frozen card, a flash at frame 0, a jump at
   the seam, a fade into the seam, untagged colour) and fails if any walks through.
+- **The gate was wrong twice on its third film, and both were its own excuses.** It measured the
+  audio join at the end of AAC's padding (448 silent samples on a 7.5 s loop) and reported a click
+  that was not there; it now measures where the film ends. And its planted freeze-frame walked
+  through, because on a seamless loop the last frame always matches frame 0; a frozen tail is now
+  excused only when the film also opens on that hold. Run `--validate` on every new film, not once.
 - **A masked element is an unchecked element.** Daddy's Home's loop check masked the plan as "the burn",
   so a burnt plan at the end against a whole one at frame 0 never failed. Mask only what the film
   deliberately changes, and prove each mask with a planted fault inside the checked band.
@@ -147,6 +157,127 @@ A rule is a gate, and a gate that cannot fail is not a check.
   was rebuilt, a fault outside the checked band was "caught by: NOTHING".
 - The judgement the gate cannot make: show the seam close-up and one full-size still, then two or three
   cold viewers on mute, before any full render.
+
+## 7. A loop from generated stills
+
+Generated "animation frames" are separate pictures of the same subject until measured otherwise.
+
+- **Measure the set before planning anything.** Three numbers decide the build: the step between
+  neighbours, the join last→first, and the change in regions that must stand still. *The Heart*:
+  16 frames, join 3.94 against a median step of 5.98 (it closes), but the static cabinet changed by
+  5.0 a step against 8.3 for the whole frame: sixteen renders, not sixteen frames. *SELF-MADE MAN*
+  measured the same way and found one usable cycle; the same test gave opposite builds.
+- **Check the cause and effect in the frames, not in the brief.** The heart set squeezed four times
+  per wheel turn, at crank positions unrelated to the rope. A loop whose hook is causality has to
+  show one cause per effect.
+- **A retime built on whole-frame difference measures the boil.** With 60 % of the difference coming
+  from redrawn wood, a table of "velocity-even" gaps was a table of noise. Measure motion inside the
+  moving parts only.
+- **Build a puppet from one master and edits of it.** Four stills made the heart film: the master,
+  the hand closed, the hand half closed, and the rope and crank removed. Everything else is code:
+  one frozen plate, a crank cut out and turned, a rope drawn, the liquid moved by masks.
+- **Ask for edits, never fresh pictures, and check each one before the next.** Structure correlation
+  with the master in the static parts was 0.98 for all three edits; under about 0.95 the wood was
+  redrawn (`heart-loop/src/prep.py`). Edits come back smaller, warmer and softer, and one came back
+  11 px narrower, 5 px off at the edges: resize, align (affine ECC on everything but the changed
+  part), tone-match on the static parts, sharpen to the master.
+- **When generations are limited, build with what you have before spending the last one.** A test
+  from three stills showed the one fault a fourth would fix (ghost fingers in a cross-fade), so the
+  last generation went to the half-closed hand and not to a guess.
+- **Three held drawings beat a blend of two.** A cross-fade between an open and a closed hand shows
+  the fingers in two places. Open, half, closed, each held, reads as clockwork.
+- **A generator that refuses the prompt wants the object renamed, not the picture changed.** "A wax
+  anatomical model of a heart" and "crimson liquid" drew the same image that "human heart" and
+  "blood" would not; "the fingers close around the model" where "squeeze" might not pass.
+- **Square a disc before turning it.** The tiger-dragon emblem was 882 × 903 px; rotated as it was,
+  it would have wobbled once a turn.
+- **Turning a picture is not exchanging its parts.** A yin-yang turned 180° puts each beast where the
+  other was, upside down. Say "takes the top in turn", and look at the 90°, 180° and 270° stills
+  before describing what a rotation does.
+- **Choose between generated variants by a number at feed size.** Thirty emblems: mean redness of the
+  upper half against the lower gave 26.3 for the pick and a median of 7; the failures had turned both
+  beasts into one hybrid.
+- **When the set IS one cycle, keep the frames and kill the boil.** *SELF-MADE MAN*: the join 2.33
+  against a median step of 2.41, but the still robe changed 2.5 a step and one frame was 8 % brighter.
+  A median of the frames where nothing happens is the plate; each frame gives only its moving parts,
+  as an alpha from its difference to the plate, brightness-matched first
+  (`shakespeare-loop/src/stage_a.py`). The still areas then change by 0.000.
+- **Cut only inside zones, and a zone only in the frames that use it.** Left open, the difference
+  to the plate also picks up redrawn ribs, collars and liquid. The glass tube is a zone in the four
+  frames with a passenger in it and in no other.
+- **What the generator redraws every time goes on the clock.** The crank's angle went back and forth
+  and the gear changed its spokes from frame to frame. One cut-out of each, turned by the frame
+  count. Then look at what the turn sweeps: a full turn of the crank crossed the boiler and hid the
+  passenger going in; it rocks 22° instead.
+- **Flow between like poses, a cut between poses.** Crouching to lying and upright to crouching were
+  mush as morphs and read as drawn animation as one-frame changes. Lips of two shapes smear too:
+  change them inside another movement (the head's dip).
+- **A bigger file is not more detail.** The 1438-px edit held 16 % more fine detail than the 1080-px
+  plate scaled up. Sharpen in the build, by one static zone map (small figure most, wall least), and
+  judge three strengths side by side at 100 % and at phone size.
+- **Rotate a cut-out with an empty border.** A reflected border mirrored the crank back into the
+  frame and threw a second handle across the wall for a few frames.
+
+## 8. One clock, and what bends it
+
+- **Picture and sound read one function: frame → position.** `heart-loop/src/timeline.py` maps the
+  frame to the crank angle; the rig draws from it and the sound takes its event times from its
+  crossings. Notes placed on the crank's position hang when the crank jams and hurry after.
+- **Even motion has no weight.** The crank slows to 0.65× as it drags the rope through the squeeze
+  and runs free after; the speed at the last frame must equal the speed at frame 0.
+- **Break the pattern once, where it needs no reset.** Five identical beats give no reason for a
+  second loop. On the fourth turn the crank sticks for 13 frames with the hand half closed, then
+  breaks free. A stall changes timing only, so the loop stays exact.
+- **The hero has to move.** v02 moved the hand and left the heart still. Pressed narrower, springing
+  back past its shape, paler then flushed: that is the film.
+- **Show the effect travel.** A level rising in a tube is a number changing; a surge running out of
+  the heart along the glass and down into the column is a cause.
+- **A level change at the bar line pops.** Switching which half glows exactly where the pulse peaks
+  jumped at three bar lines and the seam (L1: 6.0 against 1.0). Cross-fade on a cosine. The same
+  with a light that comes on with the downbeat: in one frame it is a jump at the join (the gate read
+  it as the figure growing ×1.67); rising over the last four frames of the bar, frame 224 and
+  frame 0 are lit alike.
+- **Loudness from the sustained bed, by a memoryless saturator.** Driving the hits harder made AAC
+  overshoot by 3.5 dB instead of 1.7. A compressor or `loudnorm` rides the gain and makes the loop's
+  first and last second differ. AAC also pads its last packet: measure the audio join where the film
+  ends. A saturator pushed hard has its own limit: at a drive of 3–4 the lows went nearly square and
+  AAC decoded them up to +7 dBFS. A look-ahead limiter is safe when it runs over all three cycles and
+  the middle one is kept: its gain then repeats with the loop (`shakespeare-loop/src/music.py`,
+  wrap step 0.015). Measure loudness and peak after AAC, not on the WAV.
+- **A camera that follows moves everything else.** Pushing to 1.9× and following the passenger down
+  slid the empty bowl up under the title for two seconds. Push, then hold the height.
+- **Design the effect where the frame shows the place.** A lump travelling down the throat was built
+  and was invisible: beard and collar cover the neck. The whole head dipping 8 px reads at any size.
+
+## 9. The maker's plate
+
+`PROMPTANATOMY.APP` in the machine loops is not a watermark. **Prompt Anatomy is the fictional
+manufacturer of every machine in the series**, so the name is part of the apparatus.
+
+- An overlay credit on a cabinet that fills the frame is either under the platform's top tabs or
+  under its caption; dim gold at 26 px was unreadable as well.
+- A plate reads as stuck on when its metal is brighter and yellower than the scene's. Colour it from
+  the scene's own brass in shade, mottle it, grime the rim, light it like the wood beneath, give it
+  a tight contact shadow and the picture's own softness (`heart-loop/src/rig.py:credit_plate`).
+- Engraved Roman capitals, dark and recessed; two rivets; on a part of the machine, away from what
+  moves. Paint it into the plate once, in code, never by generation: the lettering is then identical
+  in every frame.
+- Say its limits: on a 45 px beam the letters are about 15 px, readable full-screen and not at
+  thumbnail size; at 81 % of the height a long caption covers it.
+
+## 10. The title
+
+- **One transparent layer, the same pixels on every frame,** laid over the finished picture with the
+  grain on top of it. Never part of the generated frames.
+- **Gold on a lit wall disappears.** The atlas title (FIG. I / SELF-MADE / MAN) was first worn gold on
+  the brightest patch of the painting, in thin weights, with the wear taking half the paint: "very
+  faint". What fixed it without changing the idea: the wall darkened behind it with no visible edge,
+  full paint worn only at the edges, a cut edge (dark below right, light above left), the heaviest
+  weight for the main word. Dark atlas ink was the alternative.
+- **Keep it out from under the apps' top bar,** and measure what passes under it: for every frame,
+  the letters' pixels against the alpha of everything that moves
+  (`shakespeare-loop/src/title_overlap.py`). The title is the top layer, so nothing covers it; the
+  fault is a bowl or a head sliding beneath the letters.
 
 ## Checklist before calling a loop done
 
@@ -156,13 +287,20 @@ A rule is a gate, and a gate that cannot fail is not a check.
 4. Everything periodic divides the frame count exactly.
 5. The music is whole bars, rendered ×3 with the middle kept; no fade longer than 0.3 s into the seam.
 6. Frame 0 is the thumbnail, drawn by the film's own code, with no text left over.
-7. `loop_gate.py` passes, and `--validate` catches all five planted faults.
+7. `loop_gate.py` passes, and `--validate` catches all five planted faults, on this film.
 8. ffprobe and loudness on the delivered file; the frame count counted in it.
 9. Two or three cold viewers on mute read the join as a continuation, not a jump.
+10. From generated stills: the static parts measured against the master, and every claim about the
+    motion checked on stills at the quarter points.
+11. The title: readable at 270 px wide, clear of the top bar, and nothing moving under its letters in
+    any frame.
+12. After frames computed in parallel: the count, and that none is older than the last change (a
+    killed worker left four stale frames and the gate's verdict flipped).
 
 ## Where this was learned
 
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
-(Hoodyz and *Daddy's Home*), the "Openings and loops" section at the top, and the gates in
-`uptimez/src/of_cut.py` and `tools/stage5_pack.py`.
+(Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
+Itself*), §276 (*SELF-MADE MAN*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+and `tools/stage5_pack.py`.
