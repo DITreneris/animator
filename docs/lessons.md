@@ -1439,6 +1439,18 @@ sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank
   between cycles; `round(t*SR)+k*n` makes them identical.
 - **The gate caught the slam:** join 1.78 against 1.13 inside. Spread over the last four frames, L1 passes. L2
   fails at the join (x0.98 / x1.06) and harder at the three other hits; reported, not called a pass.
-- Open: nobody has heard it; the stream itself is tiny (the tap pours straight into the bowl): the release reads
-  from the bowl's light and the bladder.
+- **v01 rendered with the payoff invisible.** Tomas asked for a deep audit: the stream 1.3 px wide on a phone, the
+  bowl changing on 13 frames, 146 of 225 near-still, no liquid in the glass, the release under a second. I had
+  written "the stream is tiny" in my own report and rendered anyway. If the report says the payoff does not read,
+  that is the next question, not a footnote.
+- **Three grills, eleven picks, all the recommended ones.** Two-bar release, a liquid level with slosh, the bowl
+  filling and seeping away, the brain flushed then pale, the room reacting; then the spout cut short so the stream
+  falls in the open, three last spurts with a wring each, the jolt halved. Near-still 146 → 76 → 63.
+- **A jolt on frame 1, not frame 0.** The cabinet's shake starts one frame after the slam: the join shrank (0.83 →
+  0.54) and the gate's L2 passed (x0.98 / x0.99) where it had failed on v01.
+- **A promise checked late again.** "A stream four times longer" holds only while the bowl is empty; it shortens
+  as the bowl fills. Said with the strips. The bowl's level turned out to carry the pour.
+- **`--validate` 4 of 5 on v02:** the planted fade walked through L5 (the hole of 276); the sound's join was
+  measured directly (last 0.3 s at -0.9 dB) and reported.
+- Open: nobody has heard it; the stream is still the smallest actor; bar 3 is the quietest.
 

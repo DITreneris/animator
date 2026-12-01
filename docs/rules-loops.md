@@ -330,6 +330,15 @@ Generated "animation frames" are separate pictures of the same subject until mea
   turns) L1 passes (*FULL DISCLOSURE*).
 - **Place sound events by sample, per cycle:** `round(t*SR) + k*n`, not `int((t + k*L)*SR)`, which jitters by
   one sample between cycles. Check cycles 2 and 3 are identical before keeping the middle.
+- **The payoff needs a place to land and time to land in.** A release that pours out of sight for under a second
+  is a number changing. Give it a visible path (cut the spout short if it ends inside the bowl), a vessel that
+  fills, a level that falls in the source, and two bars, not one (*FULL DISCLOSURE* v01 → v02).
+- **Show a quantity as a level, not as a size.** A glass that swells 12 px over three seconds reads as nothing; a
+  surface line that steps up with each drip, ripples and sloshes reads at phone size.
+- **End a pour in spurts.** A taper leaves the bar after the release dead; three shrinking spurts on the beats,
+  each with its cause (a wring of the fist), then single drops, keep the eye where the payoff was.
+- **Start a whole-frame shake one frame after the hit.** On frame 0 it makes the join the film's biggest step; on
+  frame 1 the join is small and the shake is the largest step inside.
 - **Show the sound arrive.** Hairline rings vanished at phone size and faded before they reached the
   ear. 8-16 px with a glow, scaled by the strike; on arrival the canal lights and the eardrum is pushed in.
 
