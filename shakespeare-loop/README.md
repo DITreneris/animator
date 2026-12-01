@@ -95,12 +95,23 @@ python3 src/jitter.py sources/frame_*.png   # the boil in still areas, brightnes
 python3 src/sheet.py  board sources/frame_*.png   # contact sheet, plate v0, action zone
 ```
 
-## Status: v04 rendered 1 Dec (v03 without FIG. I)
+## Status: v05 rendered 1 Dec, the final
 
 `bash build.sh` builds it; renders live in `build/` (git-ignored). The posted cut is
 `self_made_man_1080.mp4` (7.5 s, 225 frames), `_x3` is for players that do not loop. What changed
 since v01 is in `CONCEPT.md`: the head dips on the swallow, the camera pushes to 1.9× on the glass,
 steam and a swell of light on the boom, the gold atlas title, the PROMPT ANATOMY plate on the boiler.
+
+**v05, the final (Tomas: "render final").** v04 with the softer changes of drawing: the small man's
+size normalised, upright → crouching through a press-down, a lean before he lies down, a slower rise
+(`CONCEPT.md`, `board/v05_soft_*.jpg`). All 225 frames recomputed and checked fresh before the encode.
+
+Loop gate on v05: **PASS** on all six (join 1.30 against a median step of 2.56; subject ×1.00, 0.1 px;
+225 frames; BT.709; −14.5 LUFS, true peak −2.3 dBFS; five whole bars; audio wrap 0.032). The L2 pass
+carries little weight: its figure height still reads 15, 23, 25, 15 on frames 221–224 and 15, 23, 23,
+15 on frames 0–3, as on v04 where it failed. Measured on the frames, bowl box: 223→224 1.41,
+**224→0 0.90**; whole frame 0.69; brightness 68.74 and 68.76. Nine frames pulled from the encoded
+file: `board/v05_frames_from_the_file.png`.
 
 **v04, Tomas: no "FIG. I" in the title: it does not belong to the concept, a relic.** The title is
 SELF-MADE / MAN and the rule (`board/title_v4_no_fig.png`). Nothing else changed.
