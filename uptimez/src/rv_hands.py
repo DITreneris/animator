@@ -278,11 +278,6 @@ def _dedupe():
     hands_lr.LOG[:] = keep
 
 
-if __name__ == "__main__":
-    import sys
-    sys.exit(0 if selftest() else 1)
-
-
 # ---- GESTURE (28 Nov, Tomas after M4 v2: "rankos vis dar nesilaiko kanono"): the gate counted jobs by name and never
 # read the gesture. Two canon rules it now reads on the drawn hands (device units, after the camera):
 #   POINT  "Fingertip, level" (rules: pointing level reads; up beside the face reads as a phone call or counting): a
@@ -439,3 +434,8 @@ def client_hand(k, hx, hy, w, skin, seed, d, side):
 
 ARM_SIGN = [1]
 MIRROR_FIX = [False]   # a mirrored Client keeps the rig side: hands_ps reads the forearm in the rig's own (mirrored) units
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(0 if selftest() else 1)
