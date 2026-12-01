@@ -107,3 +107,30 @@ no shift, so only the head and the chest are taken from it, feathered onto the c
 `board/still_v1_machine_vs_wake_540.png`, and the same pair at phone size.
 Known: in the new image the sphere is smoother and the crank hangs lower than on the plate; the
 build brings both in over a six-frame ramp, and the lower crank is used as the crank's kick.
+
+## 1 Dec: the look and the cut-outs (stage A)
+
+**Look, picked by Tomas:** sharpen B (medium) is the master; C fails as an animation master. Applied
+by zone, with A = 0 % and C = 100 %: small man 75, bowl and mechanism 65, glass 60, big face 40,
+clothes 35, wall 10. One static zone map for the whole film, never per frame. Also: the depth of the
+mouth a little darker, the glass a little cooler than the brass. The 16 frames cannot be re-exported
+above 1080×1920; measured, the 1438×2576 image has only about 16 % more fine detail than the scaled
+plate, so the sharpness comes from the build (`board/sharpen_ABC_detail.jpg`).
+
+**Stage A, `src/stage_a.py`** (needs `Cinzel.ttf` beside it for the title): brightness of every frame
+matched to the plate (frame 05 gain 0.89), alpha from the difference to the plate inside the action
+zones only, 16 stills at the 1.5× framing.
+
+- `board/stills_v1_16.jpg` the 16 stills; `board/cutout_masks_v1.jpg` what was cut (red)
+- `board/seam_16_vs_01_v1.png` the join at 100 %; `board/detail_05_07_v1.png` no patch edges
+- Still areas between neighbours after compositing: **0.000** (2.5 before). The boil is gone.
+
+Found, to solve in stage B:
+
+1. **The gears and the crank are redrawn differently in every frame** (the crank's angle goes back
+   and forth, the big gear changes its spokes). Taken from the frames they would jitter. Plan: one
+   gear and one crank cut out once and turned on the frame clock.
+2. **The passenger in the glass exists in three frames only** (06, 07, 08). Plan: his cut-out moved
+   down the tube on the clock, with a highlight on the glass travelling with him.
+3. The arm sits in two positions (frames 02–07 against the rest); its swing is fitted to one
+   periodic curve so the join keeps its speed.
