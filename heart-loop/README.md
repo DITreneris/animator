@@ -50,6 +50,35 @@ aligns D, which came back 11 px narrower, and tone-matches all three.
 Everything periodic is a function of the frame clock or of the crank angle, so frame 225 is frame 0
 (`docs/rules-loops.md` S3, on the `loop-rules` branch). The first squeeze lands at 0.43 s.
 
+## v05: the heart drives the wheel
+
+v04 showed half the circle: wheel -> rope -> hand -> heart. Measured on the encoded file, the liquid
+did not complete it: both columns rose together, the bottom pipes carried no pulse (0.02 against
+about 3 in the tubes) and the surface in the sphere moved only with the paddles.
+
+| | |
+|---|---|
+| Circulation | one surge, one direction: heart -> right arch -> right column -> bottom pipe -> sphere -> bottom pipe -> left column -> left arch -> heart. It travels at one speed (36 frames a lap) after every squeeze; the heart swells and flushes when it is home |
+| The kick | in the clock (`timeline.py`): 16 frames after each squeeze the surge reaches the paddles and the crank is kicked from about 9.5 to 17.7 degrees a frame for four frames, then coasts. Sound reads the same clock |
+| Sphere | one heavy wave (36 px) breaks in on the right, runs across, rides up the far glass and falls back, with damped ripples behind it; a thin dark meniscus, no glow |
+| Fingers | `src/fingers.py`: four jointed chains cut from the master and turned about their own joints (angles to the half-closed pose measured from still D). No pose switch any more: the closed drawing has longer fingers with an extra joint, so it is not used |
+| Grip | all four fingertips land on the heart; each presses its own dent (26 px) with a bulge between, a contact shadow under it, and the heart leans away |
+| Lever | the brass lever on the wrist swings up to 9 degrees to follow the rope and is drawn down as the hand closes; a brass eyelet where the rope is made fast to the crank |
+| Framing | locked: 1.12x, the picture 135 px up, the plate 12 px higher on its beam and its engraving harder. The plate sits on the edge of the apps' caption zone |
+| Sound | waltz B regenerated from the new clock, plus a gurgle down the right column, a splash at the paddles and a gurgle up the left |
+| Cover | frame 17: the squeeze, surge leaving the heart |
+
+Measured on the encoded file: join 1.93 against a median step of 1.42 (largest 6.7, a squeeze);
+-14.9 LUFS, peak -2.6 dBTP after AAC; `tools/loop_gate.py` passes.
+
+60 fps: `python3 src/rig.py --size 1080 --fps 60` draws every half step of the clock (450 pictures
+in `build/f60`, not interpolated; every second one matches the 30 fps picture to 0.05), and
+`python3 src/encode.py B 60` muxes them with the same soundtrack. Raw join 0.73 between 0.76 and
+0.70; the gate passes.
+
+Known: a faint diagonal line remains in the wood behind the fingers at full size. The sound is
+measured, not heard.
+
 ## The maker's plate
 
 `PROMPTANATOMY.APP` is not a watermark. Prompt Anatomy is the fictional manufacturer of the

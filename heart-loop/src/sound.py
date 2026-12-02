@@ -51,6 +51,14 @@ def slosh(amp, dur=0.55):
     t = T(dur); y = lp1(rng.normal(0, 1, len(t)), 520) - lp1(rng.normal(0, 1, len(t)), 120) * 0.3
     return amp * y / (np.abs(y).max() + 1e-9) * np.sin(np.pi * t / dur) ** 2
 
+def gurgle(amp, dur, f0, f1):
+    """The surge in a glass column: a low body that glides in pitch, with bubbles breaking in it."""
+    t = T(dur); f = np.linspace(f0, f1, len(t))
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.7
+    bub = lp1(rng.normal(0, 1, len(t)), 420) * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * t + 3 * np.sin(2 * np.pi * 3.1 * t))) ** 2
+    y = body + 1.6 * bub / (np.abs(bub).max() + 1e-9)
+    return amp * y / (np.abs(y).max() + 1e-9) * np.sin(np.pi * t / dur) ** 1.5
+
 def creak(amp, dur, f0=210.0, f1=150.0):
     """Rope and wood under load: a stick-slip buzz that sags in pitch."""
     t = T(dur); f = np.linspace(f0, f1, len(t)) * (1 + 0.03 * np.sin(2 * np.pi * 9 * t))
@@ -98,6 +106,11 @@ def events(version):
         ev += [(t, tick(0.42 * g, 1900)), (t, thump(92, 0.95)), (t + 0.24, thump(120, 0.5, 0.5)),
                (t - 0.05, squelch(0.55 * g)), (t + 0.02, knock(0.35 * g)), (t + 0.03, ring(0.10 * g)),
                (t + 0.12, slosh(0.34 * g))]
+    kick = TL.KICK_AT / TL.FPS                                # v05: the surge is heard going round
+    for t in closed:
+        ev += [(t + 0.08, gurgle(0.20 * g, kick - 0.10, 96, 62)),          # down the right column
+               (t + kick - 0.02, slosh(0.50 * g, 0.62)), (t + kick, thump(70, 0.22, 0.4)),   # into the sphere, against the paddles
+               (t + kick + 0.20, gurgle(0.16 * g, 0.42, 60, 92))]           # and up the left one
     for t in rel:
         ev.append((t, tick(0.26 * g, 2600)))
     for t in opened:
