@@ -143,3 +143,26 @@ Picks: shorten the spout; the last drops; halve the jolt.
   `--validate`: 4 of 5; the planted fade into the seam walked through L5 (the known hole, lesson 276). Measured
   directly: wrap step 0.029, last 0.3 s is -0.9 dB against the film: no fade.
 - Not checked: nobody has heard it.
+
+## v03 (2 Dec): final polish, 60 fps, grid-safe cover
+
+- Title: DISCLOSURE 46 px (was 38), the block between the tap column and the ajar door; nothing moves under it.
+- `full_disclosure_60fps_v03_1080.mp4` (450 frames, `--half`, same brook sound) and `full_disclosure_v03_1080.mp4`.
+  Encode: `bash src/encode.sh build/out60 60 full_disclosure_60fps_v03`.
+- The jolt is interpolated at half frames. Join 0.29 at 60 fps on the PNGs.
+- Gate: PASS on both. The 60 fps file first failed L4 on a 0.3 floor that assumed 30 fps; fixed in
+  `tools/loop_gate.py` (floor x 30 / fps). `--validate` 4 of 5 (the planted fade, the known L5 hole).
+- Cover: `full_disclosure_cover.png` from `src/cover.py`, inside the TikTok 3:4 and Instagram 4:5 crops.
+- Not checked: nobody has heard it.
+
+## v04 (2 Dec): playful music, final 60 fps
+
+Tomas: the brook's harp was "very dramatic"; grill 4 picks: keep the brook, a new tune on top; pizzicato and a
+staccato bassoon; a spring instead of the boom on the slam; the tune follows the picture.
+- `src/music_v3.py`: D major, oom-pah-pah D | D | G | A | A7. A pizzicato run down while it pours, one note per
+  spurt, one step up per refill drip (A3 to B5: the fuller, the higher), the false start's held bassoon note cut
+  by the clack on 144, the bassoon walking up bar 5; on 0 a spring "boing", a wood block and a D. Boom removed.
+- `full_disclosure_60fps_v04_1080.mp4` and `_x3`: `SND=build/snd3 bash src/encode.sh build/out60 60 full_disclosure_60fps_v04`.
+- After AAC -14.3 LUFS, peak -3.2 dBFS; cycles identical; wrap step 0.004, last 0.3 s +2.6 dB (no fade).
+- Gate PASS; `--validate` 4 of 5 (the planted fade, the known L5 hole).
+- Not checked: the sound is measured, not heard by me; the synthesized bassoon is the risk.

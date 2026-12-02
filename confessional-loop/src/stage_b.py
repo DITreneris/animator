@@ -61,7 +61,9 @@ if __name__=="__main__":
     a=sys.argv[1:]; OUT=a[0]; lo,hi=0,T.N
     if "--from" in a: i=a.index("--from"); lo=int(a[i+1]); hi=int(a[i+3])
     os.makedirs(OUT,exist_ok=True); t0=time.time()
-    for c in range(lo,hi):
+    HALF="--half" in a                                      # 60 fps: frame k is clock time k/2 on the same 225-frame clock
+    for k in range(lo,hi):
+        c=k/2.0 if HALF else k
         f=look.frame(master(c),c/T.N)
-        cv2.imwrite(f"{OUT}/f_{c:03d}.png",cv2.cvtColor(f,cv2.COLOR_RGB2BGR),[cv2.IMWRITE_PNG_COMPRESSION,1])
-        if c%15==0: print("frame",c,round(time.time()-t0,1),flush=True)
+        cv2.imwrite(f"{OUT}/f_{k:03d}.png",cv2.cvtColor(f,cv2.COLOR_RGB2BGR),[cv2.IMWRITE_PNG_COMPRESSION,1])
+        if k%15==0: print("frame",k,round(time.time()-t0,1),flush=True)
