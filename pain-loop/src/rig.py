@@ -93,6 +93,7 @@ class Sprite:
         im = cv2.warpAffine(self.img, M, (x1 - x0, y1 - y0), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         a = cv2.warpAffine(self.a, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR)[..., None]
         f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - a) + im * a
+        return a
 
 
 def cast(f, sp, deg, k, off=(9, 15), soft=7.0):
@@ -290,7 +291,7 @@ def smooth(pts, n=12):
     return np.array(out)
 
 
-def cord(img, pts, width, body, shade, twist, step, shadow=0.35, off=(5, 4)):
+def cord(img, pts, width, body, shade, twist, step, shadow=0.35, off=(5, 4), hl=None):
     """A twisted cord along a polyline, with its shadow on the wall behind."""
     pts = np.asarray(pts, np.float32)
     x0 = int(max(0, pts[:, 0].min() - 24)); x1 = int(min(W, pts[:, 0].max() + 24))
@@ -313,6 +314,9 @@ def cord(img, pts, width, body, shade, twist, step, shadow=0.35, off=(5, 4)):
         c = q[i] + u[i] * (t - cum[i])
         a = c - nrm[i] * hw - u[i] * hw * 0.6; b = c + nrm[i] * hw + u[i] * hw * 0.6
         cv2.line(col, tuple(np.round(a * S).astype(int)), tuple(np.round(b * S).astype(int)), twist, 1, cv2.LINE_AA, 3)
+    if hl is not None:                                                         # a thin catch-light on the lit side
+        top = np.vstack([q[:-1] - nrm * (width * 0.28), q[-1] - nrm[-1] * (width * 0.28)])
+        cv2.polylines(col, [np.round(top * S).astype(np.int32)], False, hl, 1, cv2.LINE_AA, 3)
     lay = bl(lay, 0.8)[..., None]; col = bl(col, 0.7)
     reg = img[y0:y1, x0:x1]
     if shadow:
@@ -354,13 +358,66 @@ def frame(c, K):
 
     # finger (it bends down, so counter-clockwise), bell, striker
     K["finger"].draw(f, -fd)
-    K["bell"].draw(f, -bd)
+    jit, flash = TL.bell_fx(c)
+    ba = K["bell"].draw(f, -bd - jit)
+    if flash > 0:                                                             # the struck rim catches the light
+        mc = rot((556.0, 468.0), BPIV, -bd - jit)
+        ring = np.zeros((H, W), np.float32)
+        cv2.ellipse(ring, (int(mc[0]), int(mc[1]) - 4), (80, 10), -bd - jit, 190, 350, 1.0, 3, cv2.LINE_AA)   # the lit front lip only
+        bx0, by0, bx1, by1 = K["bell"].box
+        inside = cv2.erode(ba[..., 0], np.ones((7, 7), np.uint8))
+        ring[by0:by1, bx0:bx1] *= inside; ring[:by0] = 0; ring[by1:] = 0; ring[:, :bx0] = 0; ring[:, bx1:] = 0
+        f += bl(ring, 1.2)[..., None] * np.array([60, 120, 165], np.float32) * flash
+        f[by0:by1, bx0:bx1] *= (1 + 0.16 * flash * ba)                       # the whole bell brightens for a moment
     K["striker"].draw(f, sd)
+    tg = min(((c - rr_) % N for rr_ in TL.RELEASES))                       # the ball catches the light as it snaps in
+    gl = float(np.exp(-((tg - 1.6) / 1.1) ** 2)) if tg < 5 else 0.0
+    if gl > 0.02:
+        bc = rot((466.0, 388.0), SPIV, sd)
+        gy, gx = np.mgrid[330:470, 380:560].astype(np.float32)
+        g = np.exp(-(((gx - bc[0] + 6) ** 2 + (gy - bc[1] + 6) ** 2) / (2 * 6.0 ** 2)))
+        f[330:470, 380:560] += g[..., None] * np.array([120, 190, 235], np.float32) * 0.8 * gl
 
-    # the red thread: fingertip knot, up and round the pulley, across to the striker post
+    # the pulley turns with the thread: the fingertip's travel round a 42 px wheel (bracket and axle cap stay)
+    PC, PR = (172.0, 508.0), 41
+    pa = -np.degrees(np.radians(max(fd, -3.0)) * 248.0 / PR)
+    y0p, x0p = int(PC[1]) - 48, int(PC[0]) - 48
+    crop = f[y0p:y0p + 96, x0p:x0p + 96].copy()
+    if "pdisc" not in K:                                                      # the disc's own face, without the fixed bracket and cap
+        src = np.clip(K["plate"][y0p:y0p + 96, x0p:x0p + 96], 0, 255).astype(np.uint8)
+        hole = np.zeros((96, 96), np.uint8)
+        cv2.rectangle(hole, (118 - x0p, 498 - y0p), (190 - x0p, 540 - y0p), 255, -1)     # bracket and the shadow it casts
+        cv2.circle(hole, (176 - x0p, 510 - y0p), 22, 255, -1)
+        ring_ = np.zeros((96, 96), np.uint8); cv2.circle(ring_, (int(PC[0]) - x0p, int(PC[1]) - y0p), PR + 2, 255, -1)
+        hole &= ring_
+        opp = cv2.warpAffine(src, cv2.getRotationMatrix2D((PC[0] - x0p, PC[1] - y0p), 180, 1.0), (96, 96), flags=cv2.INTER_CUBIC)   # the clean far side of the same disc
+        hf = bl(hole.astype(np.float32) / 255, 2.0)[..., None]
+        K["pdisc"] = src.astype(np.float32) * (1 - hf) + opp.astype(np.float32) * hf
+    M = cv2.getRotationMatrix2D((PC[0] - x0p, PC[1] - y0p), -pa, 1.0)
+    disc = cv2.warpAffine(K["pdisc"], M, (96, 96), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    for k_ in (0, 1):                                                         # two rivets on its face show the turn
+        ang = np.radians(pa + 25 + 180 * k_)
+        p_ = (int(round((PC[0] - x0p + 29 * np.cos(ang)) * 4)), int(round((PC[1] - y0p + 29 * np.sin(ang)) * 4)))
+        cv2.circle(disc, p_, 14, (26, 52, 82), -1, cv2.LINE_AA, 2); cv2.circle(disc, (p_[0] - 4, p_[1] - 4), 6, (120, 170, 210), -1, cv2.LINE_AA, 2)
+    mk = np.zeros((96, 96), np.float32)
+    cv2.circle(mk, (int(PC[0]) - x0p, int(PC[1]) - y0p), PR, 1.0, -1, cv2.LINE_AA)
+    cv2.rectangle(mk, (122 - x0p, 501 - y0p), (179 - x0p, 527 - y0p), 0.0, -1)
+    cv2.circle(mk, (173 - x0p, 505 - y0p), 15, 0.0, -1, cv2.LINE_AA)
+    mk = bl(mk, 0.8)[..., None]
+    f[y0p:y0p + 96, x0p:x0p + 96] = crop * (1 - mk) + disc * mk
+
+    # the red thread: fingertip knot, up and round the pulley, across to the striker post.
+    # It sags a little at rest, pulls dead straight while the finger is pressed, and whips when let go.
     a = rot(FKNOT, FPIV, -fd); b = rot(SKNOT, SPIV, sd)
-    path = smooth([a + [0, 4], a + [-2, -60]] + [np.array(p) for p in PULLEY] + [b + [-70, 4], b])
-    cord(f, path, 8, (38, 30, 186), (22, 14, 104), (20, 12, 92), 5.0, shadow=0.30, off=(3, 3))
+    bow = TL.thread_bow(c); s_ = np.linspace(0, 1, 12)[:, None]
+    p_top = np.array(PULLEY[0], float)
+    up = (a + [0, 4]) * (1 - s_) + p_top * s_
+    up[:, 0] += bow * np.sin(np.pi * s_[:, 0])
+    p_end = np.array(PULLEY[-1], float)
+    across = p_end * (1 - s_) + b * s_
+    across[:, 1] += 0.6 * bow * np.sin(np.pi * s_[:, 0])
+    path = smooth([p for p in up] + [np.array(p) for p in PULLEY[1:-1]] + [p for p in across])
+    cord(f, path, 8, (38, 30, 186), (22, 14, 104), (20, 12, 92), 5.0, shadow=0.38, off=(4, 4), hl=(110, 110, 235))
 
     cast(f, K["knife"], kd, SHADOW)
     K["knife"].draw(f, kd)
@@ -373,7 +430,7 @@ def frame(c, K):
     if t < 40:                                                                # let go, the slack rope swings and settles
         sway = 15.0 * np.exp(-t / 11.0) * np.sin(2 * np.pi * t / 13.0) * (1 - TL.sstep(25, 40, t))
         pts = pts.copy(); pts[:, 0] += sway * np.sin(np.pi * np.linspace(0, 1, len(pts)))
-    cord(f, pts, 10, (150, 196, 226), (96, 136, 172), (88, 122, 156), 7.0)
+    cord(f, pts, 10, (150, 196, 226), (96, 136, 172), (88, 122, 156), 7.0, shadow=0.5, off=(9, 11))   # v03: a clearer shadow, so it sits in front of the wheel
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
@@ -543,8 +600,8 @@ def credit_plate(img, cx=540, cy=688, text="PROMPTANATOMY.APP"):
     ta = np.asarray(t).astype(np.float32) / 255
     lip = np.clip(np.roll(ta, (1, 1), (0, 1)) - ta, 0, 1)[..., None]
     shade = np.clip(np.roll(ta, (-1, -1), (0, 1)) - ta, 0, 1)[..., None]
-    brass = brass * (1 + 0.55 * lip) * (1 - 0.30 * shade)
-    brass = brass * (1 - 0.88 * ta[..., None]) + np.array([10, 17, 26], np.float32) * 0.88 * ta[..., None]
+    brass = brass * (1 + 0.68 * lip) * (1 - 0.30 * shade)                       # v03: engraving harder, as on the heart
+    brass = brass * (1 - 0.97 * ta[..., None]) + np.array([6, 11, 18], np.float32) * 0.97 * ta[..., None]
     for sx in (11, pw - 12):
         cv2.circle(brass, (sx, ph // 2), 4, (30, 54, 80), -1, cv2.LINE_AA)
         cv2.circle(brass, (sx - 1, ph // 2 - 1), 2, (96, 150, 190), -1, cv2.LINE_AA)
@@ -564,6 +621,8 @@ if __name__ == "__main__":
     ap.add_argument("--size", type=int, default=1080)
     ap.add_argument("--out", default="build")
     ap.add_argument("--credit", default="plate", choices=("none", "plate"))
+    ap.add_argument("--fps", type=int, default=30, choices=[30, 60])
+    ap.add_argument("--part", default="0/1", help="k/n: every n-th picture from k, for parallel runs")
     ap.add_argument("--stills", nargs="*", type=float, help="write only these frames as check stills")
     a = ap.parse_args()
     K = load(a.credit == "plate")
@@ -573,11 +632,13 @@ if __name__ == "__main__":
         for c in (a.stills or [0, 19, 21, 23, 162, 170, 186]):
             cv2.imwrite("%s/still_%05.1f.png" % (a.out, c), frame(c, K))
         raise SystemExit
-    fd = os.path.join(a.out, "f"); os.makedirs(fd, exist_ok=True)
+    sub = a.fps // 30                                                           # 60 fps: the same clock, drawn at every half frame
+    fd = os.path.join(a.out, "f" if sub == 1 else "f60"); os.makedirs(fd, exist_ok=True)
     hh = a.size * 16 // 9
-    for c in range(N):
-        im = frame(c, K)
+    k0, kn = (int(x) for x in a.part.split("/"))
+    for i in range(k0, N * sub, kn):
+        im = frame(i / sub, K)
         if a.size != W:
             im = cv2.resize(im, (a.size, hh), interpolation=cv2.INTER_AREA)
-        cv2.imwrite("%s/f%03d.png" % (fd, c), im)
+        cv2.imwrite("%s/f%03d.png" % (fd, i), im)
     print(fd)

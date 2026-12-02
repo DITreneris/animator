@@ -37,6 +37,33 @@ organ (open fifth on D, the Dies irae opening after each bell, a sub that ducks 
 
     ./build.sh        # needs the two files in sources/
 
+## v03: the strike is seen
+
+Two audits and a measurement found the cause of every ding invisible: the striker ball is about
+6 px on a phone and moved little (mean 1.15), the red thread barely moved (0.79), and at contact the
+ball stopped about 6 px short of the bell, so no frame showed a hit.
+
+| | |
+|---|---|
+| Striker | cocks back 18 degrees (was 9) while the knife presses the finger; hits at 9.2 degrees (was 8.0), which is where the ball meets this bell, and rests on it for one frame before rebounding, so every hit (frames 21, 90, 178) has a contact frame within 0-2 px. A glint on the ball as it snaps in |
+| Bell | shivers in place (zero at contact, so it does not dodge the ball) and the lit front lip of its rim flashes on every strike. Dings grow 0.70 -> 0.85; the phantom third ding rings as hard as the second with the striker at rest; the striker's real hit after it is smaller (0.45) |
+| Red thread | a slight sag at rest, dead straight while the finger is pressed, a whip when it lets go; a thin catch-light and shadow so it holds at phone size |
+| Pulley | turns with the thread by the fingertip's travel (bracket and axle cap stay; two rivets show the turn) |
+| Rope | a clearer shadow, so the taut rope sits in front of the wheel and cuff |
+| Plate | harder engraving, as on the heart |
+
+Timing is unchanged, so the organ track is reused as it was.
+
+60 fps: `python3 src/rig.py --size 1080 --fps 60 --part k/n` draws every half step of the same clock
+(450 pictures in `build/f60`, not interpolated; every second one equals the 30 fps picture) and
+`python3 src/encode.py B 60` muxes them.
+
+Measured on the encoded files: 30 fps join 1.10 against a median step of 1.06; 60 fps raw join 0.37
+between 0.33 and 0.40; -15.0 LUFS, peak -2.3 dBTP after AAC; `tools/loop_gate.py` passes on both.
+
+Known: filling the pulley's hidden part leaves two faint lines on its face that turn with it. Not
+re-tested with viewers; the sound is measured, not heard.
+
 ## v02: what two cold mute tests changed
 
 Three fresh viewers read frame grids with no sound and no explanation, before and after.
