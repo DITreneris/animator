@@ -754,12 +754,13 @@ def _compact_wrapped(k, m, wx, wy, w, skin, d, arm, open_, seed):
 HAND_MIRROR = [True]      # v11 (Tomas 2 Dec, "D"; v10's cold test 0/2: "a gold coin stuck on her knuckles", "a fist like a
 #   mitten"): the prop is a hand mirror with a handle, held by the canon's wrap_palm (its job: a handle; 2/2), the glass
 #   big and toward us, a little turned to her. False = v10 (the compact in wrap_palm)
-MIRROR_POSE = (-30, 165, 8, 0) # sofia_ss POSES["compact"]: the forearm level across her chest, the handle upright
+MIRROR_POSE = (-70, 210, 8, 0) # sofia_ss POSES["compact"]: the forearm level across her chest, the handle upright
 MIRROR_HEAD = (19.0, 23.0)        # the frame's half width and half height
 MIRROR_TURN = 0.86                # its width (turned toward her face)
 MIRROR_HANDLE = 26.0              # from the grip to the frame's lower edge
 MIRROR_DX = 0.0
 MIRROR_LIPS = [True]
+SLEEVE_SHADE = [True]
 MIRROR_TAIL = 24.0               # the handle past the grip (v11: 12, hidden in the fist: "it sits on top of the fist" 2/2)
 MIRROR_GLANCE = (6.20, 6.90, (-1.0, 0.9)) # storyboard time: her eyes down into the glass, then back to Pam
 MIRROR_TILT = 0.0 # the handle leaning out (radians, - = its glass away from her face, toward Pam)
@@ -903,6 +904,17 @@ def compact_patches():
 
         def sofia(k, *a, **kw):
             supp[0] = kw.get("compact_open") is not None
+            if supp[0] and HAND_MIRROR[0] and SLEEVE_SHADE[0]:   # v12 (cold test 0/2 "a loose forearm"): her sleeve a
+                import sofia_v4 as sf4                           # shade darker than the blouse, so the upper arm reads
+                o_bl = sf4.BLOUSE                                # from shoulder to elbow across her chest
+                sf4.BLOUSE = sf4.BLOUSE_SHADE
+                try:
+                    return _sof_inner(k, a, kw)
+                finally:
+                    sf4.BLOUSE = o_bl
+            return _sof_inner(k, a, kw)
+
+        def _sof_inner(k, a, kw):
             if supp[0] and HAND_MIRROR[0] and MIRROR_GLANCE[0] <= sb_raw() < MIRROR_GLANCE[1]:
                 kw["look"] = MIRROR_GLANCE[2]                  # v11: she looks into it, once, before her line
             try:

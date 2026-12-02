@@ -40,6 +40,13 @@ OPEN_GLASSES = "off"    # v6.2b: no folded glasses on the chain at her chest in 
                         # tag uncovered them: "a hand with a white bowl, a spoon" 2/2)
 TAG_BEHIND = False  # v7: the v9.1 pinch in front, visible (the tag "floats, no hand" 1/2)
 PINCH_W = 21.0
+HELD_H9 = True
+END_FACES = ((0.12, "quiet"), (0.27, "hopeful"))   # then "decide" = frame 0's face
+HELD_WRAP = True        # v12: wrap_palm on the tag's left edge (False: v7's pinch v9.1 at its bottom corner)
+HELD_GRIP = (-22.0, 20.0)   # on the tag (tag units): its left edge, a little below the middle
+HELD_W = 14.0
+HELD_ARM = -1
+HELD_WRIST = -1.5708       # the hand turned on the edge (the forearm comes up from lower left, not level)
 _TB = True       # v6.2: her hand behind the tag, held from below (a thumb window over the edge cut its outline)
 PINCH = (-34, 12, (1.0, 0.05))         # the pinch on the tag (tag units) and her forearm's direction into it
 PINK = (1.0, 0.94, 0.95)
@@ -128,6 +135,22 @@ def _held(k, state, bars=(), dy=0.0, grow=1.0):
     y += dy
     sc *= grow
     c = k.c
+    if HELD_WRAP:                                                            # v12 (audit: "a fist under the card"; the pinch
+        import hands_v6 as h6                                                #   at this size reads as a lump): the canon's
+        gx, gy = HELD_GRIP                                                   #   wrap_palm round the tag's left edge, her palm
+        ca, sa = math.cos(rot), math.sin(rot)                                #   behind it, the fingers over its face
+        ex, ey = x + (gx * ca - gy * sa) * sc, y + (gx * sa + gy * ca) * sc
+        ang = math.pi / 2 + rot + HELD_WRIST
+        wx, wy = h6.wrap_wrist_anchor(ex, ey, HELD_W, ang, HELD_ARM)
+        dxa, dya = wx - ex, wy - ey
+        nn = math.hypot(dxa, dya) or 1.0
+        for col, lw in ((kit.INK, 21.5), (pm.PURPLE, 18.0)):                 # the sleeve, out of the frame's edge
+            c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(0)
+            c.new_path(); c.move_to(wx + dxa / nn * 80, wy + dya / nn * 80); c.line_to(wx + dxa / nn * 6, wy + dya / nn * 6); c.stroke()
+        h6.wrap_palm(c, ex, ey, HELD_W, ang, ps.SKIN, HELD_ARM, "back")
+        p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
+        h6.wrap_palm(c, ex, ey, HELD_W, ang, ps.SKIN, HELD_ARM, "front")
+        return
     lx, ly, d = PINCH
     px, py = x + lx * sc, y + ly * sc
     if not TAG_BEHIND:                                                       # v7: pinch v9.1, its CONTACT on the tag's
@@ -142,6 +165,10 @@ def _held(k, state, bars=(), dy=0.0, grow=1.0):
         p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
         return
     p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
+    if HELD_H9:                                                              # v12 (audit: "a fist under the card's corner"):
+        import hands_v9_pinch as h9                                          # pinch v9.1 itself, its "hold" pose, the tag's
+        h9.draw(c, px, py, PINCH_W, ps.SKIN, d, -1, "hold", rim=False)       # edge between the pads (as the glasses)
+        return
     hp.draw(k, "pinch", px, py, PINCH_W, ps.SKIN, d, -1)
 
 
@@ -205,7 +232,12 @@ def ending(k, tl):
     c.set_source_rgb(*PINK); c.rectangle(-2, -2, 102, 180); c.fill()
     u = ease(tl / 0.45)
     if u < 1:
-        _face(k, CAM_S, CAM_FEET, "decide", (0.1, 0.6 * (1 - u)))
+        fc = "decide"
+        for t1, f in END_FACES:                    # v12 (audit: "only the mouth changes"): brows and eyes first
+            if tl < t1:
+                fc = f
+                break
+        _face(k, CAM_S, CAM_FEET, fc, (0.1, 0.6 * (1 - u)))
         _held(k, "signed", dy=70 * (1 - u))
     else:
         opening(kit.Ctx(c, 0), 0.0)                 # frame 0's own drawing (its boil too): the loop joins on one picture
