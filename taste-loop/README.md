@@ -163,3 +163,20 @@ bracket at (720, 1102), so 16 deg and a 1.5 deg settling swing.
   stay (a drawn axle and collar looked pasted on).
 - Measured: median step 0.18, the seam 0.07 (it falls to 0.03 into 0 and rises after: the press runs through
   it), near-still 95 of 225, bars 0.14 / 0.21 / 0.30 / 0.14 / 0.34.
+
+## v01 rendered with sound (2 Dec)
+
+- `src/music.py`: pizzicato and bassoon in D major, oom-pah-pah. Bar 1 crowned (D, a note up on each savour
+  beat, a twinkle), bar 2 the crown goes (G, the line walks down), bar 3 craving (A), bar 4 the near-miss (a
+  nervous tremolo), bar 5 the bassoon walks up into the press; the D chord on 0. Every effect on a timeline event:
+  the spoon's ratchet home (10), the arm's creak lifting the crown (48), a glassy tink as each grain melts, a wood
+  knock and two sugar crunches at the dip (98-116), the twitch's slurp (152) and the crown's clink (156), the
+  spoon's silver tink as it tips (190), a tick as each grain leaves the lip and another as it lands, the lick
+  (199), a rising whistle as the pulse runs up the cord (201-209), air as the crown falls, a muffled clang and a
+  wet squish at contact (219), the cushion's spring (221).
+- After AAC -14.7 LUFS, peak -3.6 dBFS. Sharp-attack ticks pushed the AAC peak to -1.9 with any limiter; giving
+  them a 1-3 ms attack brought it to -4.1 at the same setting. GAIN 12.2, LIM 0.55.
+- `sweet_tooth_60fps_v01_1080.mp4` (450 frames, `--half`, ~7 s a frame with three workers) and
+  `sweet_tooth_v01_1080.mp4` (225), with `_x3`. Gate PASS on both (seam 0.78 / 0.66 on the decoded files,
+  sound wrap 0.03, tail +4.2 dB); `--validate` 5 of 5 on 60 fps (the repo gate catches the planted fade).
+- Not checked: the sound is measured, not heard; the grains are ~7-9 px at phone width (14 for the big two).
