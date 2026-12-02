@@ -158,3 +158,17 @@ caption). Not yet shown to anyone with sound on; the waltz is measured, not list
   walks through L4: its exemption ("the tail is frame 0's own hold") fires because the seam (1.3) is under twice
   the p80 step (5.3, the camera push). Measured directly: the real tail moves 0.89 per frame, the sound's last
   0.3 s is -4.1 dB against the film, wrap step 0.015.
+
+### 60 fps v2: travel before the small man's drawing swaps
+
+- His three changes of drawing (clock 11, 15, 24) stayed one-frame swaps at 60 fps. Now, in the 60 fps build only,
+  the old drawing (arm, bowl, figure) travels toward the new one's place over the frames before the swap (2 frames at
+  clock 11, 3 at 15 and 24): a fraction of the affine found by ECC between the two layers' alpha masks (shape on
+  shape), the lips kept still (their flesh only: the bowl's brass travels), at clock 15 the figure kept still too
+  (it slides on as its own sprite).
+- Tried and dropped: DIS flow morph (two figures, two bowls), the same move on whole frames (locked onto the static
+  wall: no motion), a 50/50 dissolve of the aligned drawings (one affine cannot line up a two-segment arm: ghost bowls).
+- Honest result: the full move only lands the old shape partly on the new one (IoU 0.60 → 0.73 at best); the drawings
+  differ in shape, not just place. The swaps stay almost as big (5.4 → 4.7, 4.2 → 4.0, 5.6 → 5.4); the travel adds
+  motion before each. A real fix would rig the arm and bowl as one cut-out on its joints (not done).
+- Gate PASS; frames 30 and 48 equal the 30 fps frames; the 30 fps build is unchanged (the moves exist only with --half).
