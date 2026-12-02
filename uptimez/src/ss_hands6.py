@@ -427,7 +427,30 @@ def _gift_down():
         if s == 1.3:
             y = S.FEET - 64
         return o_card(k, x, y, s, lift)
-    return [(S, "present", o_present, present), (M4, "card", o_card, card)]
+    out = [(S, "present", o_present, present), (M4, "card", o_card, card)]
+    import ss_sb as sb
+    if CAM15B_V8:
+        out.append((sb, "CAM15B", sb.CAM15B, CAM15B_V8))
+    if GIFT_FROM_0[0]:
+        import ss_sb as sb
+        o_don = sb.ds.don
+
+        def don(k, x, feet, *a, **kw):                  # v8 (audit 03): the box is there from the shot's first frame
+            r = o_don(k, x, feet, *a, **kw)
+            if sb.RAW_T - S15B_T0 <= 0.6:               # ss_sb draws it itself from 0.6 s, right after Don
+                sb.don_gift(k, sb.X["sofia"] - 140, S.FEET, False)
+            return r
+        out.append((sb.ds, "don", o_don, don))
+    return out
+
+
+CAM15B_V8 = None   # v8 (audit 07, "characters too small"): tried (494, 470, 1.21), +5 %: the robot's head and the blue
+#   box are cut at the frame's edges (at 1.15 they already span 8-520 of 540 px, plus the shot's 3 % push). Bigger
+#   needs the four of them closer together (a re-blocking), not a zoom. Off: v7's camera.
+S15B_T0 = 28.8              # s15b's storyboard start (ss_sb RAW_T - this = the shot's own tl)
+GIFT_FROM_0 = [True]        # v8 (outside audit 03: "the blue present appears abruptly", 36.00 s): s15b is the first
+#   shot of Don at the table, so the box stands at his side from its first frame and never appears. A hand setting it
+#   down is out of his reach: his fingertips hang 44 px above the box's top (shoulder BT+14, two bones of 48).
 
 
 NO_RAG = [True]            # v6.2e (cold test 2/2: "a white tube arm", "an oven mitt or a hat?"): no rag, no hand on his head
@@ -626,8 +649,38 @@ def lipstick_patches():
 COMPACT_S = 1.25    # the compact's scale (1.0 read "a ring" at film size, 1/2)
 _CMP = []
 _LATE_CMP = []
-COMPACT_TILT = -0.9   # the compact's tilt toward Pam (her face stays clear: no prop over an eye)
-COMPACT_OFF = (-6.0, -6.0)
+COMPACT_TILT = -0.40   # v8 (audit 01: the mirror turned more toward her face; v7 -0.9 pointed it at Pam). Mouth and eyes stay clear
+COMPACT_OFF = (0.0, 20.0)   # v8: lower, by the base's rim now in her pinch (v7 (-6, -6) at the hinge)
+
+
+COMPACT_V8 = [True]    # v8 (outside audit 01: "mirror and powder merge with her fingers"): a gap and a hinge between
+#   the two rounds, her pinch on the base's far rim (not over the powder), the lid's mirror turned a little toward her,
+#   one highlight (the streak; no sparkle star)
+COMPACT_RIM = 27.0     # from the hinge to her pinch, along the base (compact units; the base's rim is at 30)
+COMPACT_GAP = 3.0      # each round this much further from the hinge than v7's 15
+MIRROR_TURN = 0.78     # the lid's width (a turn toward her face: it narrows across, not down)
+
+
+def compact_v8(k, x, y, s=1.0, ang=0.0, open_=1.0, seed=0):
+    """(x, y) = the hinge. The base below it (powder in a gold round), a hinge bar, the lid above with its mirror."""
+    import props_ss as props
+    c = k.c
+    g = COMPACT_GAP
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    kit.ellipse(k, 0, 15 + g, 17, 15, props.LIP_GOLD, seed + 1, shadow=False, lw=1.8)
+    kit.ellipse(k, 0, 15 + g, 12, 10.5, (0.93, 0.82, 0.74), seed + 2, shadow=False, lw=1.2)
+    if open_ > 0:
+        c.save(); c.scale(MIRROR_TURN, max(0.08, open_))
+        kit.ellipse(k, 0, -15 - g, 17, 15, props.LIP_GOLD, seed + 3, shadow=False, lw=1.8)
+        kit.ellipse(k, 0, -15 - g, 13, 11.5, props.MIRROR, seed + 4, shadow=False, lw=1.4)
+        c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(2.4)
+        c.move_to(-7, -20 - g); c.line_to(-1, -26 - g); c.stroke()
+        c.restore()
+    hw = 7.0
+    c.new_path(); c.rectangle(-hw, -2.6, 2 * hw, 5.2)
+    c.set_source_rgb(0.62, 0.46, 0.12); c.fill_preserve()
+    c.set_source_rgb(*kit.INK); c.set_line_width(1.4); c.stroke()
+    c.restore()
 
 
 def compact_patches():
@@ -683,8 +736,13 @@ def compact_patches():
             for m0, (cx, cy, ang, open_, seed), m, (hx, hy, w, skin, d, arm) in _LATE_CMP:
                 c.save(); c.set_matrix(m0)
                 a_ = ang + COMPACT_TILT                           # the lid turned toward Pam, below her face
-                o_cmp(k, cx + COMPACT_OFF[0], cy + COMPACT_OFF[1], COMPACT_S, a_, open_, seed)
-                if open_ > 0.5:
+                if COMPACT_V8[0]:                                 # v8: her pinch holds the base's far rim
+                    rr = COMPACT_RIM * COMPACT_S
+                    compact_v8(k, cx + COMPACT_OFF[0] + rr * math.sin(a_), cy + COMPACT_OFF[1] - rr * math.cos(a_),
+                               COMPACT_S, a_, open_, seed)
+                else:
+                    o_cmp(k, cx + COMPACT_OFF[0], cy + COMPACT_OFF[1], COMPACT_S, a_, open_, seed)
+                if open_ > 0.5 and not COMPACT_V8[0]:
                     gx_ = cx + COMPACT_OFF[0] + 18 * COMPACT_S * math.sin(a_)
                     gy_ = cy + COMPACT_OFF[1] - 18 * COMPACT_S * math.cos(a_)
                     props.sparkle(c, gx_ - 3, gy_ - 4, 4 * COMPACT_S)

@@ -46,6 +46,18 @@ PINK = (1.0, 0.94, 0.95)
 SHOULDER, ELBOW = (99, 70), (97, 118)         # the robot's arm: one place, down the frame's right edge, under her face
 U = sb.U
 
+DON_LEGS = "cuffs"   # v8 (outside audit 08: "his trousers one rectangular block"): don_v4's own two legs and shoes
+#   (its "cuffs" option, already in the rig), in every shot of Don. "block" = v7.
+import don_v4 as _dv
+_o_costume = _dv._costume
+
+
+def _costume(stain, badge, name="DON", legs=None):
+    return _o_costume(stain, badge, name, legs or DON_LEGS)
+
+
+_dv._costume = _costume
+
 
 def ease(u):
     u = max(0.0, min(1.0, u))

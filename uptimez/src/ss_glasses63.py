@@ -14,11 +14,11 @@ import math
 import kit
 from kit import INK
 
-GRIPS = {"hinge": (29.0, 1.0), "bridge": (0.0, -1.5), "rim": (17.0, 11.0), "c2": (21.0, 9.0)}   # on the glasses (body units, from the
-GRIP = ["c2"]                                                                # bridge's centre at the lenses' top)
+GRIPS = {"temple": (33.0, 1.5), "hinge": (29.0, 1.0), "bridge": (0.0, -1.5), "rim": (17.0, 11.0), "c2": (21.0, 9.0)}   # on the glasses (body units, from the
+GRIP = ["temple"]   # v8 (outside audit 02: "fingers should grip the outer temple"); v7 "c2" = the lens's lower outer edge                                                                # bridge's centre at the lenses' top)
 #                s4b clock: reach, grip, forward, out, held
 PHASES = (0.28, 0.50, 0.55, 0.67, 0.92)   # v7: the out phase longer (it was 2 drawings: "a jump")
-FORWARD = (2.0, 2.0, 1.30)       # off the face: down this far, toward Don this far (body units), and this much bigger
+FORWARD = (3.0, 3.0, 1.10)       # off the face: down this far, toward Don this far (body units), and this much bigger
 OUT_AT = (90.0, -236.0)           # held out at chest height toward Don (body units; the grip point)
 REACH_SHAPE = 0.55                # v7: the hand relaxed for this share of the reach, then pre-shaped
 REACH_VIA = (70.0, -200.0)       # the reach's curve passes here (body units)
@@ -30,6 +30,39 @@ HANG = 0.70                      # v6.3 C polish: once off the face the glasses 
 COM = (0.0, 6.0)                 # the glasses' centre of mass from the bridge (body units)
 LEAN = 2.0                       # her head and shoulders tip this many degrees with the pull (forward phase)             # Don's face in the held lenses from this s4b time on
 
+REACH_OUTSIDE = [True]   # v8: the reach is a curve outside her cheek (body units out past the temple), outer elbow
+REACH_OUT = 44.0
+DEBUG_OFF = False
+REACH_END_OFF = (22.0, 9.0)   # the wrist's end of the reach: the pinch's contact is this far left/up of it (measured
+#   by the grip phase's dry run: -22, -9), so the reach ends where the grip starts and the fingers never cover a lens
+YAW = [True]          # v8 (audit 02: "forward before rotating sideways", "never through the nose or eyes", "rigid"):
+#   after the pull the frame turns about the gripped temple (a yaw: drawn as the frame narrowing toward her hand, the
+#   strokes kept their width), so it slides off her face edge-on instead of swinging down across it; it turns down to
+#   hang only once the hand is out past her face. False = v7 (the in-plane swing from the start of "out").
+YAW_MIN = 0.22        # the narrowest the frame gets (cos of the yaw) mid-way out
+YAW_HELD = 0.80       # how far it turns back toward us once held (the destination, which the audit kept)
+OUT_SPLIT = 0.5       # "out": the first part level and sideways (the yaw), the rest down to the held pose (the hang)
+
+
+def yaw_of(phase, pu):
+    if not YAW[0] or phase not in ("out", "held"):
+        return 1.0
+    if phase == "held":
+        return YAW_HELD
+    if pu < OUT_SPLIT:
+        return 1.0 - (1.0 - YAW_MIN) * _ease(pu / OUT_SPLIT)
+    return YAW_MIN + (YAW_HELD - YAW_MIN) * _ease((pu - OUT_SPLIT) / (1 - OUT_SPLIT))
+
+
+def out_path(fwd, u):
+    """v8: the grip's path out: level and sideways first (toward Don, at eye height), then down to OUT_AT."""
+    if not YAW[0]:
+        return _lerp(fwd, OUT_AT, _ease(u))
+    mid = (OUT_AT[0], fwd[1])
+    if u < OUT_SPLIT:
+        return _lerp(fwd, mid, _ease(u / OUT_SPLIT))
+    return _lerp(mid, OUT_AT, _ease((u - OUT_SPLIT) / (1 - OUT_SPLIT)))
+
 
 def _ease(u):
     u = max(0.0, min(1.0, u))
@@ -40,34 +73,43 @@ def _lerp(a, b, u):
     return tuple(p + (q - p) * u for p, q in zip(a, b))
 
 
-def glasses(c, cx, top, g=1.0, temples="on", reflect=None):
+def glasses(c, cx, top, g=1.0, temples="on", reflect=None, yaw=1.0, pivot=None):
     """Her half-moon reading glasses, front view, bridge centre at (cx, top), scale g. temples "on" (out to the hair)
-    or "folded" (short, swung back behind the lenses). reflect: a callable drawing into a lens (cx, cy)."""
+    or "folded" (short, swung back behind the lenses). reflect: a callable drawing into a lens (cx, cy).
+    v8: yaw < 1 turns the frame about the vertical line x = pivot (canvas x; the gripped temple): its points close in on
+    that line, the strokes keep their width (a rigid frame seen turning, not a squashed one); the far lens comes over."""
     lw, lh = LENS
+    px = 0.0 if pivot is None else (pivot - cx) / g
+
+    def X(x):
+        return px + (x - px) * yaw
     c.save(); c.translate(cx, top); c.scale(g, g)
     c.set_source_rgb(*INK); c.set_line_width(2.4); c.set_line_cap(1)
     for sx in (-1, 1):
         if temples == "on":
-            c.move_to(sx * 29, 1); c.line_to(sx * 42, 2); c.stroke()
+            c.move_to(X(sx * 29), 1); c.line_to(X(sx * 42), 2); c.stroke()
         else:
-            c.move_to(sx * 29, 1); c.line_to(sx * 21, 5); c.stroke()
-    for sx in (-17, 17):
-        _moon(c, sx, 0, lw, lh)
+            c.move_to(X(sx * 29), 1); c.line_to(X(sx * 21), 5); c.stroke()
+    order = (-17, 17) if (yaw >= 1.0 or px <= 0) else (17, -17)      # the lens away from the pivot comes over
+    if yaw < 1.0 and px < 0:
+        order = (-17, 17)[::-1]
+    for sx in order:
+        _moon(c, sx, 0, lw, lh, X)
         c.set_source_rgba(0.90, 0.95, 1.0, 0.85); c.fill()
         if reflect is not None:
-            c.save(); _moon(c, sx, 0, lw, lh); c.clip(); reflect(c, sx, 5); c.restore()
-        c.save(); _moon(c, sx, 0, lw, lh); c.clip()
+            c.save(); _moon(c, sx, 0, lw, lh, X); c.clip(); reflect(c, X(sx), 5); c.restore()
+        c.save(); _moon(c, sx, 0, lw, lh, X); c.clip()
         c.set_source_rgba(1, 1, 1, 0.6); c.set_line_width(2.2)
-        c.move_to(sx - 7, 9); c.line_to(sx - 1, 1); c.stroke()
+        c.move_to(X(sx - 7), 9); c.line_to(X(sx - 1), 1); c.stroke()
         c.restore()
-        _moon(c, sx, 0, lw, lh); c.set_source_rgb(*INK); c.set_line_width(2.6); c.stroke()
-    c.move_to(-5, 1); c.curve_to(-2, -3, 2, -3, 5, 1); c.stroke()
+        _moon(c, sx, 0, lw, lh, X); c.set_source_rgb(*INK); c.set_line_width(2.6); c.stroke()
+    c.move_to(X(-5), 1); c.curve_to(X(-2), -3, X(2), -3, X(5), 1); c.stroke()
     c.restore()
 
 
-def _moon(c, cx, top, w, h):
-    c.new_path(); c.move_to(cx - w / 2, top); c.line_to(cx + w / 2, top)
-    c.curve_to(cx + w / 2, top + h * 1.2, cx - w / 2, top + h * 1.2, cx - w / 2, top); c.close_path()
+def _moon(c, cx, top, w, h, X=lambda x: x):
+    c.new_path(); c.move_to(X(cx - w / 2), top); c.line_to(X(cx + w / 2), top)
+    c.curve_to(X(cx + w / 2), top + h * 1.2, X(cx - w / 2), top + h * 1.2, X(cx - w / 2), top); c.close_path()
 
 
 def _don_face(c, x, y):
@@ -168,8 +210,8 @@ def plan(tl):
         u = _ease((tl - r2) / (r3 - r2))
         return _lerp(face, fwd, u), 1.0 + (FORWARD[2] - 1) * u, "on", "forward", u
     if tl < r4:                                             # out toward Don, the same pinch
-        u = _ease((tl - r3) / (r4 - r3))
-        return _lerp(fwd, OUT_AT, u), FORWARD[2], "on", "out", u
+        u = (tl - r3) / (r4 - r3)
+        return out_path(fwd, u), FORWARD[2], "on", "out", (u if YAW[0] else _ease(u))
     return OUT_AT, FORWARD[2], "on", "held", 1.0 + (tl - r4)
 
 
@@ -212,6 +254,11 @@ def patch():
             ue = us = u                                      # v7c (Tomas, grill 1: "tiesiai prie veido"): elbow and
             #                                                  shoulder together (elbow-first lifted the hand over her head)
             pose = (-8, 0, 8 + a0 * us, a1 * ue)
+            if REACH_OUTSIDE[0]:                             # v8: the hand goes up OUTSIDE her face to the temple
+                p0, p2 = REST_HAND, (gx_ + REACH_END_OFF[0], pm.HY + 9 + gy_ + REACH_END_OFF[1])  # (the joint blend crossed her eye at 11.77 s)
+                p1 = (max(p0[0], p2[0]) + REACH_OUT, p2[1] + 6.0)
+                hxr, hyr = [(1 - u) ** 2 * q0 + 2 * u * (1 - u) * q1 + u * u * q2 for q0, q1, q2 in zip(p0, p1, p2)]
+                pose = (-8, 0) + ik_out(hxr, hyr)
             qx, qy = None, None
         def run(pose_):                                     # the rig with her right hand captured, not drawn
             cap = []
@@ -251,6 +298,7 @@ def patch():
             c.restore()
             hb = c.device_to_user(ax, ay); cb = c.device_to_user(bx, by)
             ox, oy = (cb[0] - hb[0]) / s, (cb[1] - hb[1]) / s
+            if DEBUG_OFF: print("OFF", phase, round(ox, 2), round(oy, 2))
             pose = (-8, 0) + ik_out(tx - ox, ty - oy)
         out, cap = run(pose)
         hx0, hy0 = out["head"]
@@ -269,13 +317,15 @@ def patch():
             vx, vy = COM[0] - gx, COM[1] - gy
             full = math.pi / 2 - math.atan2(vy, vx)
             full = (full + math.pi) % (2 * math.pi) - math.pi
-            if phase == "out":
+            if phase == "out" and YAW[0]:
+                th = HANG * full * _ease((pu - OUT_SPLIT) / (1 - OUT_SPLIT)) if pu > OUT_SPLIT else 0.0
+            elif phase == "out":
                 th = HANG * full * _ease(pu)
             else:
                 tt = pu - 1.0
                 th = HANG * full + 0.10 * math.exp(-tt * 7) * math.sin(tt * 20)
         c.save(); c.translate(cx_, cy_); c.rotate(th); c.translate(-cx_, -cy_)
-        glasses(c, cx, top, g * s, temples, refl)
+        glasses(c, cx, top, g * s, temples, refl, yaw=yaw_of(phase, pu), pivot=cx_)
         c.restore()
         u_r = (tl - PHASES[0]) / (PHASES[1] - PHASES[0])
         hpose = ("quiet" if u_r < REACH_SHAPE else "reach") if phase == "reach" else ("grip" if phase in ("grip", "forward") else "hold")
