@@ -323,3 +323,73 @@ def spring2(img,c):
     shade=0.75+0.35*np.exp(-((yy-AXLE_Y+5)/6)**2)
     img=over(img,np.array([170,128,62],np.float32)*shade[...,None],soft(col,0.7))
     return img
+
+# =====================================================================================================
+# v4 parts (motion v3, grill 3): the crown presses the brain (squash -14 % / +9 %, bulge round the band, a dent at
+# the band, contact shadow), the cushion gives, the brain glows while pressed
+# =====================================================================================================
+# the wall behind the brain, so a shorter brain does not leave its old top behind: rows from 150 px above, toned
+_bm=cv2.dilate(BRAIN.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)*(yy<750)
+_kp=1-cv2.dilate(_bm.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
+_Bw2=cv2.GaussianBlur(UNDER*_kp[...,None],(0,0),25)/(cv2.GaussianBlur(_kp,(0,0),25)[...,None]+1e-3)
+_src2=cv2.remap(UNDER,xx,(yy-150).astype(np.float32),cv2.INTER_LINEAR); _Bs2=cv2.GaussianBlur(_src2,(0,0),25)
+BRAIN_BG=_src2*(_Bw2+4)/(_Bs2+4)
+SQY,SQX=0.14,0.09
+def brain_press(img,p,glow,yb):
+    """picture 1's brain pressed by the crown: p 0..1. yb: the crown band's lower edge (dest), where the dent is."""
+    img=over(img,BRAIN_BG,soft(_bm,1.5))
+    px,py=BRAIN_PIV
+    if p<1e-3: b=PL; a=BRAIN_A
+    else:
+        sy=1-SQY*p
+        dent=np.exp(-((yy-yb)/7.0)**2)
+        mid=np.exp(-((yy-(py-55*sy))/45.0)**2)                          # bulges most at its middle
+        wx=1+SQX*p*(0.55+0.45*mid)-0.05*p*dent                           # narrower right at the band: the dent
+        mx=(px+(xx-px)/wx).astype(np.float32); my=(py+(yy-py)/sy).astype(np.float32)
+        b=cv2.remap(PL,mx,my,cv2.INTER_LINEAR); a=cv2.remap(BRAIN_A,mx,my,cv2.INTER_LINEAR)*(yy<752)
+        sh=np.exp(-((yy-(yb+5))/5.0)**2)*a*0.38*p                        # the band's contact shadow on the tissue
+        b=b*(1-sh[...,None])
+    b=b*(1+a[...,None]*np.array([0.16,0.07,-0.06],np.float32)*glow)
+    img=over(img,b,a)
+    halo=soft(a,24)*glow*0.20*(1-a)
+    return img+halo[...,None]*np.array([255,196,110],np.float32)
+def cushion(img,p):
+    """the velvet gives under the load: everything on it (collar, brain, crown) sinks by up to 5 px"""
+    if p<1e-3: return img
+    D=5.0*p; y0,y1,yc=600.0,812.0,742.0
+    s=np.where(yy<y0,0,np.where(yy<640,(yy-y0)/40.0,np.where(yy<yc,1.0,np.clip((y1-yy)/(y1-yc),0,1))))
+    m=soft(((xx>458)&(xx<698)).astype(np.float32),8)
+    sy_=(yy-D*s*m).astype(np.float32)
+    return cv2.remap(img,xx,sy_,cv2.INTER_LINEAR)
+def arm_and_crown2(img,tilt,drop,press,glow,shiver=0.0):
+    M=R(ARM_PIV,-tilt)
+    m=cv2.dilate(ARM.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
+    img=over(img,_arm_inp,soft(m,1.2))
+    eye=M@np.array([ARM_EYE[0],ARM_EYE[1],1.0]); top=M@np.array([ROD_X,404.0,1.0])
+    cy0=470.0+drop; strip=PL[404:470,ROD_X-5:ROD_X+6]; L_=int(round(cy0-top[1]))
+    if L_>2:
+        rod=cv2.resize(strip,(strip.shape[1],L_),interpolation=cv2.INTER_LINEAR)
+        x0=int(round(top[0]))-5; y0=int(round(top[1])); c=img.copy(); c[y0:y0+L_,x0:x0+11]=rod
+        mm=np.zeros((H,W),np.float32); mm[y0:y0+L_,x0:x0+11]=1; img=over(img,c,soft(mm,0.6))
+    T=np.float32([[1,0,top[0]-ROD_X+shiver],[0,1,drop]])
+    img=over(img,warp(PL,T),warp(soft(CROWN_BACK,0.8),T,cv2.INTER_LINEAR))
+    img=brain_press(img,press,glow,yb=560.0+drop)
+    img=over(img,warp(PL,T),warp(soft(CROWN_FRONT,0.8),T,cv2.INTER_LINEAR))
+    img=cushion(img,press)
+    img=over(img,warp(PL,M),warp(soft(ARM,0.8),M,cv2.INTER_LINEAR))
+    return img,eye
+def dent(img,center,amt):
+    """the tongue gives a little under the sugar: a soft darker ring round a lighter, wetter middle"""
+    if amt<0.02: return img
+    r=np.sqrt(((xx-center[0])/58.0)**2+((yy-center[1])/26.0)**2)
+    ring=np.exp(-((r-1.0)/0.28)**2)*amt; mid=np.exp(-(r/0.7)**2)*amt
+    return img*(1-0.10*ring[...,None])*(1+0.04*mid[...,None])
+def spring_wind(img,c):
+    """the torsion spring on the tongue's axle winds as the tongue turns: the coils bunch toward the bracket and
+    travel along the axle; both ends stay where they are (no gap, nothing drawn in)"""
+    if c<1e-3: return img
+    x0,x1=716.0,834.0; Lsp=x1-x0; u=np.clip((xx-x0)/Lsp,0,1)
+    sh=9.0*c*np.sin(np.pi*u)                                     # zero at both ends
+    sx=(xx+sh).astype(np.float32)
+    s=cv2.remap(img,sx,yy,cv2.INTER_LINEAR); m=soft(SPR2,1.0)
+    return over(img,s,m)

@@ -141,3 +141,25 @@ a rigid spoon on one hinge cannot keep its bowl level and tip it as well.
   when it arrives and falls 213-224. The spring compresses on a collar that slides along a drawn axle.
 - Measured: median step 0.17, join 0.46 (largest 0.91, the lick), near-still 100 of 225, bars 0.13 / 0.18 / 0.30 /
   0.14 / 0.31. Boards: `board/strip_overview_v2.jpg`, `strip_delivery_v2.jpg`, `strip_crown_v2.jpg`.
+
+## Motion v3, after the third review and grill 3 (2 Dec)
+
+Third review (ChatGPT, Lithuanian, on the v2 strips): right that the crown had no weight (the brain swelled
+*taller* under it, no dent, no contact shadow, no cushion), that the crown needed contact and press phases, that
+the grains read as one white patch from ~210, that the brain should come back later than the crown. Already done
+before it: the pulse travels the cord, one spoon hinge. Not taken: a 3-5 deg tongue (invisible at phone size).
+Grill 3 picks: A, greedy pleasure (the pressed brain flushes and glows; the joke stays "the crown lasts as long
+as the sugar"); squash -14 % height / +9 % width (-10 % is ~3 px on a phone); contact at 219, pressed hardest on
+0; 8 grains with two big ones. Measured, not asked: a 25 deg pour puts the spoon's bowl on the tongue's right
+bracket at (720, 1102), so 16 deg and a 1.5 deg settling swing.
+- The press: the brain is warped about its seat (bottom fixed): height x0.86, width up to x1.09 (most at its
+  middle), narrower right under the band (the dent), a contact shadow under the band; the cushion gives 5 px and
+  everything on it sinks. The original brain is taken out of the background (wall from 150 px above, toned).
+- The crown: free fall 209-219, contact 219, pressed 219 -> 0 (104 -> 118 px, easing out), held through bar 1
+  breathing on the beat, lifted 48-84; the tissue comes back 3 frames behind it. Pulse 201-209.
+- Sugar: 8 grains (0.45-0.60, two at 0.85 / 0.75), spread over ~95 x 44 px, wet edges from the moment they land,
+  sliding toward a dent in the tongue under the heap.
+- The spring is a torsion spring on the tongue's axle: its coils bunch and travel as the tongue turns, both ends
+  stay (a drawn axle and collar looked pasted on).
+- Measured: median step 0.18, the seam 0.07 (it falls to 0.03 into 0 and rises after: the press runs through
+  it), near-still 95 of 225, bars 0.14 / 0.21 / 0.30 / 0.14 / 0.34.
