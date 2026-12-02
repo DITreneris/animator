@@ -180,3 +180,10 @@ bracket at (720, 1102), so 16 deg and a 1.5 deg settling swing.
   `sweet_tooth_v01_1080.mp4` (225), with `_x3`. Gate PASS on both (seam 0.78 / 0.66 on the decoded files,
   sound wrap 0.03, tail +4.2 dB); `--validate` 5 of 5 on 60 fps (the repo gate catches the planted fade).
 - Not checked: the sound is measured, not heard; the grains are ~7-9 px at phone width (14 for the big two).
+
+## Cover (2 Dec)
+
+`sweet_tooth_cover.png` from `src/cover.py`: frame 0 (the crown pressed hardest) pushed in x1.10 about (540, 930).
+Frame 0 already fits both grid crops (title, crown, tongue, bowl and plate inside y 285-1635), but the carved base
+panels took a quarter of the 4:5 thumbnail; pushed in, the machine fills it and the title stays at y 478-631.
+Nothing moves under the title in the film (blurred max change in its box 5.1, the brain's glow at its edge).
