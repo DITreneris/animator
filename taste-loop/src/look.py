@@ -46,14 +46,13 @@ def spoon_bowl_at(ang):
 # ---------------- the plate's lever (it lifts when the tongue's weight leaves the plate) and the thread
 LEV=((PL[...,0]>110)&(PL[...,0]-PL[...,2]>40)).astype(np.float32)*rect(214,1168,352,1226)
 LEV=cv2.morphologyEx(LEV.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)).astype(np.float32)
-LEV_PIV=np.array([340.,1208.])
-_lev_inp=cv2.inpaint(np.clip(UNDER,0,255).astype(np.uint8),cv2.dilate(LEV.astype(np.uint8),np.ones((9,9),np.uint8)),7,cv2.INPAINT_TELEA).astype(np.float32)
+LEV_PIV=np.array([395.,1232.])                           # the hinge under the tongue's left edge (plate edit 3)
 def lever(img,ang):
-    """ang > 0 lifts the ring end (degrees about the pivot under the tongue)"""
+    """ang > 0 lifts the ring end, degrees about the hinge. Drawn before the tongue (the tongue lies on it)."""
     if abs(ang)<0.05: return img,LEV_RING.copy()
-    m=cv2.dilate(LEV.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)*(xx<LEV_PIV[0]-6)
-    img=over(img,_lev_inp,soft(m,1.5))
-    M=R(LEV_PIV,-ang); img=over(img,warp(PL,M),warp(soft(LEV,0.8),M,cv2.INTER_LINEAR))
+    full=np.maximum(LEV,LEV3); spr=over(EP3_T,PL,LEV*(xx<345))                  # picture 1 where it shows, edit 3 under the tongue
+    img=over(img,PLATE_CLEAN,soft(cv2.dilate(full.astype(np.uint8),np.ones((11,11),np.uint8)),1.5))
+    M=R(LEV_PIV,-ang); img=over(img,warp(spr,M),warp(soft(full,0.8),M,cv2.INTER_LINEAR))
     return img,M@np.array([LEV_RING[0],LEV_RING[1],1.0])
 def _bez(p0,p1,p2,n=40):
     t=np.linspace(0,1,n)[:,None]; return (1-t)**2*p0+2*(1-t)*t*p1+t*t*p2
@@ -197,22 +196,27 @@ _cs,_=cv2.findContours(TONGUE.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPRO
 T_ROOT=1040.0; T_TIP=1372.0; T_CX=512.0
 # what lies under the tongue's lower half: plate and shelf, rebuilt (inpaint + the plate's own engraving)
 _tz=cv2.dilate(TONGUE.astype(np.uint8),np.ones((9,9),np.uint8))*(yy>1150).astype(np.uint8)
-PCX,PCY,PA,PB=520.0,1243.0,422.0,98.0                     # the silver plate as an ellipse
-_u=(xx-PCX)/PA; _w=(yy-PCY)/PB; _r=np.hypot(_u,_w); _th=np.arctan2(_w,_u)
-_th2=np.where(xx<PCX,_th+np.radians(90),_th-np.radians(90))      # turn the point a quarter round, out from under the tongue
-_rs=np.maximum(_r,0.58)                                           # near the centre a quarter turn is still under it: sample further out
-_px=(PCX+PA*_rs*np.cos(_th2)).astype(np.float32); _py=(PCY+PB*_rs*np.sin(_th2)).astype(np.float32)
-_plate_src=cv2.remap(UNDER,_px,_py,cv2.INTER_LINEAR)
-_shelf_src=cv2.remap(UNDER,(xx+330).astype(np.float32),yy.astype(np.float32),cv2.INTER_LINEAR)   # the shelf: same row, to the right
-_onplate=(_r<0.97).astype(np.float32)
-_fillT=_plate_src*_onplate[...,None]+_shelf_src*(1-_onplate[...,None])
-_tzs=soft(_tz,2)[...,None]; UNDER_T=UNDER*(1-_tzs)+_fillT*_tzs
+# the plate under the tongue: plate edit 3 (picture 1 with the tongue removed), registered, tone-matched
+EP3=cv2.cvtColor(cv2.imread('edits/plate_3_reg.png'),cv2.COLOR_BGR2RGB).astype(np.float32)
+LEV3=((EP3[...,0]>105)&(EP3[...,0]-EP3[...,2]>38)).astype(np.uint8)*rect(214,1166,428,1252).astype(np.uint8)
+LEV3=cv2.morphologyEx(cv2.morphologyEx(LEV3,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),cv2.MORPH_OPEN,np.ones((3,3),np.uint8)).astype(np.float32)
+_ep3c=cv2.inpaint(np.clip(EP3,0,255).astype(np.uint8),cv2.dilate(LEV3.astype(np.uint8),np.ones((11,11),np.uint8)),9,cv2.INPAINT_TELEA).astype(np.float32)
+_pgr=EP3[1260:1330,600:860]-cv2.GaussianBlur(EP3[1260:1330,600:860],(0,0),3)
+_lz=cv2.dilate(LEV3.astype(np.uint8),np.ones((11,11),np.uint8)).astype(np.float32)
+PLATE_CLEAN=_ep3c+np.tile(_pgr,(H//70+1,W//260+1,1))[:H,:W]*0.8*_lz[...,None]          # plate with no tongue and no lever
+_tzall=cv2.dilate(np.maximum(TONGUE,np.roll(TONGUE,14,0)).astype(np.uint8),np.ones((25,25),np.uint8)).astype(np.float32)   # the tongue and its shadow on the shelf
+PLATE_CLEAN=tone(PLATE_CLEAN,UNDER,_tzall>0.5)
+_fillT=PLATE_CLEAN
+EP3_T=tone(EP3,PL,_tzall>0.5)
+_tz=_tzall
+_tzs=soft(_tz,5)[...,None]; UNDER_T=UNDER*(1-_tzs)+_fillT*_tzs
 def tongue(img,k,crys=None):
     """k 0..1 the lick. crys: the crystal's rest position on the flat tongue (it rides the surface).
     Returns the image and where that point has gone."""
+    # the background is UNDER_T (no tongue, no tongue shadow): the tongue is always drawn here, with its own shadow
     if k<1e-3:
+        sh=soft(TONGUE,9); img=img*(1-0.30*np.roll(np.roll(sh,12,0),3,1)[...,None]*(1-TONGUE[...,None]))
         img=over(img,PL,soft(TONGUE,0.8)); return img,(None if crys is None else np.array(crys,float))
-    img=over(img,UNDER_T,soft(cv2.dilate(TONGUE.astype(np.uint8),np.ones((5,5),np.uint8)),1.0))
     Lh=T_TIP-T_ROOT
     # destination -> source.  v: 0 at the root, 1 at the tip (destination)
     v=np.clip((yy-T_ROOT)/Lh,0,1.3)
@@ -231,9 +235,8 @@ def tongue(img,k,crys=None):
     crease=np.exp(-(dv/0.035)**2)*k
     edge=np.clip((sy-(T_TIP-40))/40,0,1)*k
     t=t*(1+0.10*lifted[...,None])*(1-0.30*crease[...,None])+edge[...,None]*np.array([30,18,16],np.float32)
+    sh=soft(a,9); img=img*(1-0.30*np.roll(np.roll(sh,12,0),3,1)[...,None]*(1-a[...,None]))   # its shadow, lower where the tip lifts
     img=over(img,t,a)
-    # the tongue's shadow on the plate under the lifted tip
-    sh=soft(a*(v>fold),8); img=img*(1-0.22*np.roll(sh,10,0)[...,None]*(1-a[...,None]))
     out=None
     if crys is not None:
         cx,cy=crys; vv=(cy-T_ROOT)/Lh

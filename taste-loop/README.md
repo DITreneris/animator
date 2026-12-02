@@ -99,3 +99,16 @@ The review (ChatGPT, on the stills and the parts board) checked against measurem
 - Tongue: Tomas picked A, picture 1's tongue deformed in code (root fixed, tip lifts, sides scoop). Blocked: the
   plate under the tongue does not exist in any picture; rebuilt from the rim it showed streaks, pink and an
   outline. Asked for one edit: picture 1 with the tongue removed.
+
+## Clean plate (Gemini, picture 1 with the tongue removed) and the tongue lick (2 Dec)
+
+Three edits registered at scale 1.00, correlation 0.89-0.90, the plate beside the tongue off by 10-12 in tone.
+- **3: the pick.** Its lever is picture 1's lever continued under the tongue to a hinge at ~(395, 1232): the
+  lever's pivot is under the tongue's left edge (the tongue rests on it). The lever now turns about that hinge:
+  picture 1's pixels where it shows, edit 3's under the tongue.
+- 1: the lever ends in a loose curve, no hinge. 2: rejected, a vertical post under the tongue that picture 1 lacks.
+- Every frame is built on UNDER_T (the plate with no tongue and no tongue shadow, edit 3 tone-matched in a zone
+  that includes the old shadow on the shelf); the tongue, flat or licking, is always drawn on it with its own
+  shadow. Swapping only a band round the tongue left the old tip's outline on the shelf.
+- The lick: root fixed; beyond 55 % of the length the tongue is foreshortened (the tip lifts toward us), a dark
+  crease at the fold, a paler rim at the lifted edge, the sides scoop in, the whole draws back 7 %.
