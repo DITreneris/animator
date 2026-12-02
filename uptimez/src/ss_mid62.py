@@ -200,6 +200,11 @@ def frame(name):
         o_stamp = rs.stamp_prop
 
         def stamp(k, x, y, s=1.0, state="up", rot=0.0, seed=0):
+            if name == "s15b" and STAMP_FIT[0] and abs(x - 63) < 0.01 and abs(s - 0.6) < 1e-6:
+                lift = 144.0 - y                               # v9: the insert's stamp onto its own print
+                s = STAMP_S
+                sq = 0.86 if state == "down" else 1.0
+                x, y, rot = IMP[0], IMP[1] + 3.5 * s * sq - lift, IMP[2]
             o_stamp(k, x, y, s, state, rot, seed)
             _arm_to(k, x, y, s, ARM_SHOULDER[name])
         saved.append((rs, "stamp_prop", o_stamp))
@@ -230,6 +235,12 @@ BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 s
                                                                  # the box up onto its face
     "s15b": {"Will Don": (190, 335)},                            # under the garland, the tail to Pam
 }
+STAMP_FIT = [True]   # v9 (v8 audit: "the stamp overlaps the handwritten message, while the green impression appears
+#   underneath"): the APPROVED insert's rubber face is the print's size and angle, centred on it, so at the hit it covers
+#   the print it leaves (v8: a 24-unit face above a 51-unit print, landing on FROM: DON)
+STAMP_S = 0.95                 # the stamp's scale in the insert (v8 0.6): its face 38 units wide
+IMP_K = 0.62                   # the print's scale (v8 0.85): 37 x 9 units, the face's footprint
+IMP = (63.0, 142.0, -0.10)     # the print's centre and angle in the insert (card at (49, 112): + (14, 30))
 YW_DELAY = 0.22                  # "You're welcome." pops when the robot says it, after the APPROVED stamp has lifted
 RUB_END, FLASH = 1.25, (1.25, 1.65)   # s6b: one rub while Sofia asks, then the arm still; one flash on the bare crown
 HEART_T = (1.0, 1.18)            # s8b: the heart after DON, its own beat (the pen lifted), popping in
@@ -325,7 +336,8 @@ def _s15_card():
         c.set_source_rgb(0.99, 0.99, 0.97); c.rectangle(-39.0, 16.0, 78.0, 7.5); c.fill()   # one card: no seam
         c.restore()
         if lift is not None and lift < 1:
-            c.save(); c.translate(x + 14 * s, y + 30 * s); c.rotate(-0.10); c.scale(0.85 * s, 0.85 * s)
+            ks = IMP_K if STAMP_FIT[0] else 0.85
+            c.save(); c.translate(x + 14 * s, y + 30 * s); c.rotate(-0.10); c.scale(ks * s, ks * s)
             c.set_source_rgb(*rs.GREEN); c.set_line_width(2.2); c.rectangle(-30, -8, 60, 15); c.stroke()
             c.select_font_face("Inter", 0, 1); c.set_font_size(10.5); e = c.text_extents("APPROVED")
             c.move_to(-e.x_advance / 2, 4); c.show_text("APPROVED")

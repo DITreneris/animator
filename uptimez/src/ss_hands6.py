@@ -141,7 +141,7 @@ LENS_REFL = ((-2.0, -5.0, 1.12, 1.05, -0.05, (-1, 0.4)),    # v7: left lens: nea
              (4.0, -1.0, 0.80, 0.74, 0.18, (-0.6, -0.4)))    # right lens: further, smaller, turned, his eyes down
 _HEAD = []
 IN_INSERT = [False]
-LENS_FADE = 0.30
+LENS_FADE = 0.14   # v9 (two audits: "too pale", "ghosting"): the glass over his face lighter (v7 0.30)
 LENS2 = (0.09, (-1, 0.1))                       # v6.2: the right lens's reflection tilted and looking elsewhere
 #   (the two were the same picture: "a copy")
 GLASSES_PINCH_V61 = (84.0, 95.0, (-0.6, -0.8), 22)   # v6.1: her pinch on the right lens's lower rim (98-unit insert): x,
@@ -683,6 +683,33 @@ def compact_v8(k, x, y, s=1.0, ang=0.0, open_=1.0, seed=0):
     c.restore()
 
 
+COMPACT_SAUCER = [True]   # v9 (Tomas 2 Dec, "B. Delnas po pudrine kaip DA lėkštutė, nykštys ant priekinio krašto";
+#   the v8 audit: "the hand merges with the compact's lower rim"): the compact stands on her palm, the hand level and palm
+#   up, the thumb over the base's front rim: The Double Agent's SAUCER_SUPPORT (hand_lib_v4, cold test 2/2 "palm up
+#   under a plate, like a waiter"; a pending row of the canon). False = v8 (the pinch on the base's rim).
+SAUCER_W = 1.5           # the palm's width over the rig hand's (the base, 42 units across, needs a palm under it)
+SAUCER_OFF = (0.0, 0.0)
+SAUCER_TILT = -0.6 # the compact on the palm, a little toward her face
+SAUCER_S = 0.85
+SAUCER_POSE = (-60, 150, 8, 0) # her compact arm (sofia_ss POSES["compact"] = (-62, -48, 8, 0)): lower, so the palm is over the desk
+
+
+def _compact_on_palm(k, m, wx, wy, w, skin, open_, seed):
+    import hand_lib_v4 as hl
+    c = k.c
+    wl = w * SAUCER_W
+    S = SAUCER_S
+    c.save(); c.set_matrix(m)
+    px, py = hl.to_screen("SAUCER_SUPPORT", wx, wy, 0.0, wl, 1, hl.contact("SAUCER_SUPPORT", "saucer"))
+    r = (30.0 + COMPACT_GAP) * S
+    a = SAUCER_TILT
+
+    def obj(k_):
+        compact_v8(k_, px + r * math.sin(a), py - r * math.cos(a), S, a, open_, seed)
+    hl.draw(k, "SAUCER_SUPPORT", wx, wy, 0.0, wl, skin, 1, obj=obj)
+    c.restore()
+
+
 def compact_patches():
     import props_ss as props
     import ss_sb as sb
@@ -736,6 +763,10 @@ def compact_patches():
             for m0, (cx, cy, ang, open_, seed), m, (hx, hy, w, skin, d, arm) in _LATE_CMP:
                 c.save(); c.set_matrix(m0)
                 a_ = ang + COMPACT_TILT                           # the lid turned toward Pam, below her face
+                if COMPACT_SAUCER[0]:                             # v9: B, on her palm (Double Agent's SAUCER_SUPPORT)
+                    c.restore()
+                    _compact_on_palm(k, m, hx + SAUCER_OFF[0], hy + SAUCER_OFF[1], w, skin, open_, seed)
+                    continue
                 if COMPACT_V8[0]:                                 # v8: her pinch holds the base's far rim
                     rr = COMPACT_RIM * COMPACT_S
                     compact_v8(k, cx + COMPACT_OFF[0] + rr * math.sin(a_), cy + COMPACT_OFF[1] - rr * math.cos(a_),
@@ -749,4 +780,23 @@ def compact_patches():
                 c.restore()
                 c.save(); c.set_matrix(m); h9.draw(c, hx, hy, w, skin, d, arm, "grip"); c.restore()
             del _LATE_CMP[:]
-    return [(props, "compact", o_cmp, compact), (so2, "ellipse", o_ell, ell), (S_, "desk", o_desk, desk)]
+    out = [(props, "compact", o_cmp, compact), (so2, "ellipse", o_ell, ell), (S_, "desk", o_desk, desk)]
+    if COMPACT_SAUCER[0]:                                # her rig hand under the compact is not drawn (one hand per
+        o_sof, o_hd = so2.sofia, hp.draw                 # wrist: the palm drawn later is that hand)
+        supp = [False]
+
+        def sofia(k, *a, **kw):
+            supp[0] = kw.get("compact_open") is not None
+            try:
+                return o_sof(k, *a, **kw)
+            finally:
+                supp[0] = False
+
+        def hdraw(k, g, hx, hy, w, skin, d, arm):
+            if supp[0] and arm == -1 and tuple(skin) == tuple(so2.SKIN):
+                return None
+            return o_hd(k, g, hx, hy, w, skin, d, arm)
+        out += [(so2, "sofia", o_sof, sofia), (hp, "draw", o_hd, hdraw)]
+        if SAUCER_POSE:
+            out.append((_DictItem(so2.POSES, "compact"), "v", so2.POSES["compact"], SAUCER_POSE))
+    return out

@@ -30,6 +30,8 @@ HANG = 0.70                      # v6.3 C polish: once off the face the glasses 
 COM = (0.0, 6.0)                 # the glasses' centre of mass from the bridge (body units)
 LEAN = 2.0                       # her head and shoulders tip this many degrees with the pull (forward phase)             # Don's face in the held lenses from this s4b time on
 
+RIM = [False]   # v9 (v8 audit: "a dangling wire" at 12.35): the pinch's own rim line stuck out of her fingers; the glasses'
+#   temple is the thing in the pinch, so no rim line
 REACH_OUTSIDE = [True]   # v8: the reach is a curve outside her cheek (body units out past the temple), outer elbow
 REACH_OUT = 44.0
 DEBUG_OFF = False
@@ -39,7 +41,7 @@ YAW = [True]          # v8 (audit 02: "forward before rotating sideways", "never
 #   after the pull the frame turns about the gripped temple (a yaw: drawn as the frame narrowing toward her hand, the
 #   strokes kept their width), so it slides off her face edge-on instead of swinging down across it; it turns down to
 #   hang only once the hand is out past her face. False = v7 (the in-plane swing from the start of "out").
-YAW_MIN = 0.22        # the narrowest the frame gets (cos of the yaw) mid-way out
+YAW_MIN = 0.40        # the narrowest the frame gets (cos of the yaw) mid-way out (v8 0.22: "a dangling wire", v8 audit)
 YAW_HELD = 0.80       # how far it turns back toward us once held (the destination, which the audit kept)
 OUT_SPLIT = 0.5       # "out": the first part level and sideways (the yaw), the rest down to the held pose (the hang)
 
@@ -73,7 +75,7 @@ def _lerp(a, b, u):
     return tuple(p + (q - p) * u for p, q in zip(a, b))
 
 
-def glasses(c, cx, top, g=1.0, temples="on", reflect=None, yaw=1.0, pivot=None):
+def glasses(c, cx, top, g=1.0, temples="on", reflect=None, yaw=1.0, pivot=None, held=False):
     """Her half-moon reading glasses, front view, bridge centre at (cx, top), scale g. temples "on" (out to the hair)
     or "folded" (short, swung back behind the lenses). reflect: a callable drawing into a lens (cx, cy).
     v8: yaw < 1 turns the frame about the vertical line x = pivot (canvas x; the gripped temple): its points close in on
@@ -87,7 +89,10 @@ def glasses(c, cx, top, g=1.0, temples="on", reflect=None, yaw=1.0, pivot=None):
     c.set_source_rgb(*INK); c.set_line_width(2.4); c.set_line_cap(1)
     for sx in (-1, 1):
         if temples == "on":
-            c.move_to(X(sx * 29), 1); c.line_to(X(sx * 42), 2); c.stroke()
+            end = sx * 42
+            if held and pivot is not None and sx * (end - px) > 0 and sx * px > 0:
+                end = px                                   # v9: the held temple ends in her fingers ("a wire" past them)
+            c.move_to(X(sx * 29), 1); c.line_to(X(end), 2); c.stroke()
         else:
             c.move_to(X(sx * 29), 1); c.line_to(X(sx * 21), 5); c.stroke()
     order = (-17, 17) if (yaw >= 1.0 or px <= 0) else (17, -17)      # the lens away from the pivot comes over
@@ -325,7 +330,7 @@ def patch():
                 tt = pu - 1.0
                 th = HANG * full + 0.10 * math.exp(-tt * 7) * math.sin(tt * 20)
         c.save(); c.translate(cx_, cy_); c.rotate(th); c.translate(-cx_, -cy_)
-        glasses(c, cx, top, g * s, temples, refl, yaw=yaw_of(phase, pu), pivot=cx_)
+        glasses(c, cx, top, g * s, temples, refl, yaw=yaw_of(phase, pu), pivot=cx_, held=phase in ("forward", "out", "held"))
         c.restore()
         u_r = (tl - PHASES[0]) / (PHASES[1] - PHASES[0])
         hpose = ("quiet" if u_r < REACH_SHAPE else "reach") if phase == "reach" else ("grip" if phase in ("grip", "forward") else "hold")
@@ -333,7 +338,7 @@ def patch():
         if hpose == "quiet":                                # relaxed on the way up; the beak opens near the face
             hp.draw(k, "quiet", hx, hy, w, skin, d, arm)
         else:
-            h9.draw(c, hx, hy, w, skin, d, arm, hpose)          # pinch v9.1, its pose for the phase, over the frame
+            h9.draw(c, hx, hy, w, skin, d, arm, hpose, rim=RIM[0])   # pinch v9.1, its pose for the phase, over the frame
         c.restore()
         out = dict(out)
         out["hands"] = [out["hands"][0], (-10000, -10000)]  # s4b's own reflection ovals land off-frame

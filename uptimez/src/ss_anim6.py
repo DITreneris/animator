@@ -52,11 +52,54 @@ import don_v4 as _dv
 _o_costume = _dv._costume
 
 
+DON_BUCKLE = True   # v9 (v8 audit: "the grey polygon around the belt and crotch looks like an exposed rig component"):
+#   the grey 14x16 plate over his 12-high belt, with v8's dark gap between the legs under it, becomes a small brass buckle
+
+
 def _costume(stain, badge, name="DON", legs=None):
-    return _o_costume(stain, badge, name, legs or DON_LEGS)
+    base = _o_costume(stain, badge, name, legs or DON_LEGS)
+    if not DON_BUCKLE:
+        return base
+
+    def hook(k, name_, p, bt, seed):
+        base(k, name_, p, bt, seed)
+        w = bt + 150
+        kit.cut(k, [(-8, w - 10), (8, w - 10), (8, w - 6), (-8, w - 6)], _dv.SHIRT, shadow=False, outline=False)
+        kit.cut(k, [(-9, w - 6), (9, w - 6), (9, w + 6), (-9, w + 6)], _dv.BELT, shadow=False, outline=False)
+        if (legs or DON_LEGS) == "cuffs":
+            kit.cut(k, [(-9, w + 6), (9, w + 6), (9, w + 10), (-9, w + 10)], _dv.KHAKI, shadow=False, outline=False)
+        c = k.c
+        c.set_source_rgb(*kit.INK); c.set_line_width(1.6)
+        c.move_to(-9, w - 6); c.line_to(9, w - 6); c.move_to(-9, w + 6); c.line_to(9, w + 6); c.stroke()
+        kit.rect(k, -6, w - 5, 12, 10, (0.80, 0.62, 0.22), seed + 63, shadow=False, lw=1.4)
+        kit.rect(k, -3, w - 2, 6, 4, _dv.BELT, seed + 64, shadow=False, lw=1.0)
+    return hook
 
 
 _dv._costume = _costume
+
+DESK_FILL = True   # v9 (v8 audit: "a turquoise gap through the wooden panel", 5.50-7.60 s): the desk's top, apron and panel
+#   boil separately, so for a frame a sliver between them showed Sofía's blouse; a plain wood fill under them closes it
+import ss_set as _S
+_o_desk = _S.desk
+
+
+def _desk(k, *a, **kw):
+    if DESK_FILL:
+        x0, x1 = _S.DESK
+        c = k.c
+        c.new_path(); c.rectangle(x0 + 4, _S.TABLE_TOP + 6, x1 - x0 - 8, _S.FEET + 8 - _S.TABLE_TOP)
+        c.set_source_rgb(*_S.ts.WOOD_DARK); c.fill()
+        b = k.boil
+        k.boil = 0                                     # and the desk does not boil: one shape every frame (the audit)
+        try:
+            return _o_desk(k, *a, **kw)
+        finally:
+            k.boil = b
+    return _o_desk(k, *a, **kw)
+
+
+_S.desk = _desk
 
 
 def ease(u):
