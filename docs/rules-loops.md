@@ -339,6 +339,11 @@ Generated "animation frames" are separate pictures of the same subject until mea
   each with its cause (a wring of the fist), then single drops, keep the eye where the payoff was.
 - **Start a whole-frame shake one frame after the hit.** On frame 0 it makes the join the film's biggest step; on
   frame 1 the join is small and the shake is the largest step inside.
+- **60 fps finds what the hits hid at 30.** *ECHO CHAMBER* passed L1 at 30 fps with two faults inside the strike
+  on frame 0: the cabinet shake at full offset on frame 0 (cos, not sin) and the stall dim released only to 40 %
+  by the bar line. At 60 fps every other strike's step halved and the join stood out (7.3 against 5.5). Fixed:
+  the shake is zero on frame 0, the dim is gone by the bar line; join 2.6 against 3.8. Also at 60 fps, every
+  lookup indexed by a whole frame (a table `X[c%N]`, `u==0`) must become a function or an interpolation.
 - **Show the sound arrive.** Hairline rings vanished at phone size and faded before they reached the
   ear. 8-16 px with a glow, scaled by the strike; on arrival the canal lights and the eardrum is pushed in.
 
@@ -373,6 +378,11 @@ manufacturer of every machine in the series**, so the name is part of the appara
   the letters' pixels against the alpha of everything that moves
   (`shakespeare-loop/src/title_overlap.py`). The title is the top layer, so nothing covers it; the
   fault is a bowl or a head sliding beneath the letters.
+- **The cover fits the profile grids.** At 1080×1920 the TikTok grid shows y 240-1680 (3:4) and
+  Instagram's y 285-1635 (4:5). The film's frame 0, framed for the full 9:16, loses the title and the
+  top of the subject there. Make the cover from the film's own code: frame 0 scaled (×0.88 for *ECHO
+  CHAMBER*), the subject and the title inside 285-1635, the rows above filled with a part of the set
+  (the carved base panel, flipped); mirroring the picture hung an upside-down ear over it.
 
 ## Checklist before calling a loop done
 
@@ -394,11 +404,12 @@ manufacturer of every machine in the series**, so the name is part of the appara
     eight were killed for memory and left 20 of 41 frames.
 13. Motion audited at feed size: each part's travel in pixels at 270 wide, and the share of
     near-still frames.
+14. The cover: subject and title inside y 285-1635, checked on a 4:5 crop at 216 px wide.
 
 ## Where this was learned
 
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
 (Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
-Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), §279 (*FULL DISCLOSURE*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), §279 (*FULL DISCLOSURE*), §280 (*ECHO CHAMBER* at 60 fps), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
 and `tools/stage5_pack.py`.
