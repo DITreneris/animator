@@ -7,6 +7,7 @@ Written over three cycles with the middle kept, so the tails cross the seam."""
 import os, re, subprocess, wave, numpy as np
 from scipy.signal import lfilter, butter
 SR=48000; FPS=30; N=225; DUR=N/FPS; L=int(DUR*SR)
+START=48; PUSH=120                                 # v05: the file starts at 1.6 s; the push from behind at 4.0 s
 rng=np.random.default_rng(5)
 T=lambda d: np.arange(int(d*SR))/SR
 env=lambda t,a,tau: np.minimum(1,t/max(a,1e-6))*np.exp(-t/tau)
@@ -67,30 +68,36 @@ def events(version='A'):
         ev.append((s(fr),tick(0.30 if down else 0.16,2200 if down else 2650)))
     for k in range(5):                                # the wave lands in the brain
         ev.append((s(11.25+45*k),thud(0.55,58.)))
-    ev.append((s(72),clank(0.75)))                     # the shutter lands on the bar
+    ev.append((s(72),clank(0.52)))                     # the shutter lands on the bar (the smaller hit now)
+    ev.append((s(PUSH)-0.02,thud(1.25,46.)))            # the eye hits the cap from behind: the big one
+    ev.append((s(PUSH),clank(0.62)))
+    for k,a in ((2,0.30),(4,0.20),(6,0.12),(8,0.07)): ev.append((s(PUSH+k),tick(a,1500+120*k)))   # the cap rattles in its hinge
+    ev.append((s(PUSH+3),thud(0.55,64.)))               # the brain answers late
     ev.append((s(77),tick(0.22,1900)))                 # its bounce
     ev.append((s(70)-0.05,hiss(0.33,1.9)))             # steam as the arm trips it
     ev.append((s(156),hiss(0.18,1.4)))                 # steam as it lets go
     ev.append((s(156),tick(0.20,1700)))                # latch released
     ev.append((s(158),whoomp(0.55)))                   # light floods back
     if version=='B':                                   # the cello: A, a step up, falls to F in the dark, E waits, A again with the light
-        ev+=[(1.5,cello(130.81,0.95,0.30)),(2.40,cello(87.31,2.15,0.26,trem=6.0)),(4.5,cello(82.41,0.80,0.28,trem=6.0)),
+        ev+=[(1.5,cello(130.81,0.95,0.30)),(2.40,cello(87.31,1.50,0.26,trem=6.0)),(4.5,cello(82.41,0.80,0.28,trem=6.0)),
              (5.28,cello(110.0,3.75,0.32))]
     return ev
 def lufs_tp(path):
     r=subprocess.run(["ffmpeg","-v","info","-i",path,"-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr[-2500:]
     return float(re.findall(r"I:\s*(-?\d+\.\d+)\s*LUFS",r)[-1]), float(re.findall(r"Peak:\s*(-?\d+\.\d+)\s*dBFS",r)[-1])
 def build(version='A'):
-    buf=np.zeros(3*L)
+    buf=np.zeros(3*L); EV=events(version); sh=START/FPS             # made once, so every cycle is the same sound
     for cyc in range(3):
-        for t0,snd in events(version):
-            i=int((cyc*DUR+t0)*SR); n=min(len(snd),len(buf)-i); buf[i:i+n]+=snd[:n]
+        for t0,snd in EV:
+            i=int((cyc*DUR+(t0-sh)%DUR)*SR); n=min(len(snd),len(buf)-i); buf[i:i+n]+=snd[:n]
     t=np.arange(L)/SR; fr=t*FPS
     dark=np.array([np.clip((k_of(x)-1)/1.7,0,1) for x in fr])
     dr=0
     for cyc,a in ((414,0.50),(621,0.28),(828,0.16),(1242,0.07)):   # 55.2, 82.8, 110.4, 165.6 Hz: whole cycles per 7.5 s
         f=cyc/DUR; dr=dr+a*np.sin(2*np.pi*f*t+cyc)*(1+0.08*np.sin(2*np.pi*(3/DUR)*t+cyc))
-    dr*=0.30*(1-0.65*dark)
+    cut=np.clip((t-PUSH/FPS)/0.01,0,1)*(1-np.clip((t-PUSH/FPS-0.45)/0.4,0,1))   # the drone stops dead with the push, comes back before the light
+    dr*=0.30*(1-0.65*dark)*(1-cut)
+    dr=np.roll(dr,-int(START/FPS*SR))
     mono=buf+np.tile(dr,3)
     it=T(1.6); ir=rng.normal(0,1,len(it))*np.exp(-it/0.45); ir[0]=0; ir/=np.abs(ir).sum()/5
     n2=len(mono)+len(ir); wet=np.fft.irfft(np.fft.rfft(mono,n2)*np.fft.rfft(ir,n2))[:len(mono)]
