@@ -125,7 +125,7 @@ def load():
     # ---- the plate
     base = A.copy()
     grow = lambda m, r: cv2.dilate(m.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
-    hole = grow(fm, 30).astype(np.float32)                              # the fan and its painted shadow
+    hole = grow(fm, 80).astype(np.float32)                              # v2: the fan and all of its painted shadow (30 px left a dark rim: the ghost)
     hole[yy > 610] = 0
     hole[(yy > 566) & (xx > 430) & (xx < 650)] = 0                     # the nose's top
     rod = np.zeros((H, W), np.uint8)
@@ -133,7 +133,7 @@ def load():
     cv2.line(rod, (hx, hy), (int(PIN0[0]), int(PIN0[1])), 1, 40)
     hole = np.maximum(hole, rod.astype(np.float32))
     hole = np.maximum(hole, disc_mask(TL.HUB, ROTOR_R + 6, 1))
-    hole = bl(hole, 4.0)[..., None]
+    hole = bl(hole, 10.0)[..., None]
     base = base * (1 - hole) + P * hole
     hb = grow(hair, 4)
     base = cv2.inpaint(np.clip(base, 0, 255).astype(np.uint8), hb, 5, cv2.INPAINT_TELEA).astype(np.float32)
@@ -411,33 +411,52 @@ def hair(f, K, deg, tuft=False):
 def mist(f, t):
     """The sneeze leaves the nostril as a dense burst blown left and a little down, with a few fine
     droplets flying further; thinned out in half a second."""
-    if t is None or t > 18:
+    if t is None or t > 24:
         return
     rng = np.random.default_rng(5)
     x0, y0, x1, y1 = 0, 760, 460, 1260
     lay = np.zeros((y1 - y0, x1 - x0), np.float32)
-    n = 260
-    ang = np.radians(rng.normal(194, 12, n)); sp = rng.uniform(30, 95, n); r0 = rng.uniform(3, 8, n)
+    n = 420                                                              # v2: a burst a phone can see
+    ang = np.radians(rng.normal(194, 14, n)); sp = rng.uniform(40, 135, n); r0 = rng.uniform(4, 10, n)
     for i in range(n):
         d = sp[i] * (1 - np.exp(-t / 2.6)) * 2.6
         x = 290 + d * np.cos(ang[i]); y = 982 + d * np.sin(ang[i]) + 0.18 * t * t
-        rad = r0[i] + t * 1.6
+        rad = r0[i] * 0.7 + t * 0.8                                        # v2: fine spray, not a cloud
         if 0 <= x < x1 and y0 <= y < y1:
-            ln = 6 + 14 * np.exp(-t / 4.0)                                  # drawn out along its flight while it is fast
+            ln = 10 + 22 * np.exp(-t / 4.0)                                  # drawn out along its flight while it is fast
             cv2.ellipse(lay, (int(x - x0), int(y - y0)), (int(rad + ln), int(max(1, rad * 0.6))), float(np.degrees(ang[i])), 0, 360,
-                        0.55, -1, cv2.LINE_AA)
-    lay = bl(lay, 5.0) * 0.48 * np.exp(-t / 6.0) * TL.sstep(0, 1.0, t)
+                        0.30, -1, cv2.LINE_AA)
+    lay = bl(lay, 2.5) * 0.80 * np.exp(-t / 7.5) * TL.sstep(0, 1.0, t)
     drops = np.zeros_like(lay)
-    for i in range(40):
+    for i in range(140):
         d = rng.uniform(60, 230) * (1 - np.exp(-t / 2.0)) * 1.6
         a = np.radians(rng.normal(196, 9))
         x = 290 + d * np.cos(a); y = 982 + d * np.sin(a) + 0.5 * t * t
         if 0 <= x < x1 and y0 <= y < y1:
             cv2.circle(drops, (int(x - x0), int(y - y0)), 1, 1.0, -1, cv2.LINE_AA)
-    drops = bl(drops, 0.6) * 0.8 * np.exp(-t / 5.0)
-    lay = np.clip(lay + drops, 0, 0.75)[..., None]
+    drops = bl(drops, 0.6) * 0.9 * np.exp(-t / 6.0)
+    lay = np.clip(lay + drops, 0, 0.70)[..., None]
     reg = f[y0:y1, x0:x1]
     f[y0:y1, x0:x1] = reg * (1 - lay) + np.array([212, 218, 224], np.float32) * lay
+
+
+NOSTRIL = (352.0, 930.0)          # centre of the nostril wing: it flares out from here
+NOSETIP = (222.0, 868.0)
+
+
+def nose(f, K, fl):
+    """The nostril wing flares (fl > 0) or pinches (fl < 0) and the tip lifts: a warp of the drawing."""
+    if abs(fl) < 0.003:
+        return
+    x0, y0, x1, y1 = 120, 720, 520, 1080
+    gy, gx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    dx, dy = gx - NOSTRIL[0], gy - NOSTRIL[1]
+    w = np.exp(-(dx * dx + dy * dy) / (2 * 78.0 ** 2))
+    s = 1 + 0.06 * fl * w                                               # 6 % wider at the wing
+    mx = NOSTRIL[0] + dx / s; my = NOSTRIL[1] + dy / (1 + 0.035 * fl * w)
+    wt = np.exp(-((gx - NOSETIP[0]) ** 2 + (gy - NOSETIP[1]) ** 2) / (2 * 70.0 ** 2))
+    my = my + 5.0 * fl * wt                                             # the tip lifts with the "ah..."
+    f[y0:y1, x0:x1] = cv2.remap(np.ascontiguousarray(f), mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC)
 
 
 def frame(c, K):
@@ -466,6 +485,7 @@ def frame(c, K):
     whip = 0.0
     if bt is not None:
         whip = TL.sstep(0, 1.2, bt) * np.exp(-max(bt - 3, 0) / 4.0) * np.cos(max(bt - 3, 0) * 0.75)
+    nose(f, K, TL.flare(c))
     hairs(f, c, sway, held * (1 - frz), whip)
     mist(f, bt)
     j = TL.jolt(c)
@@ -510,8 +530,8 @@ def credit_plate(img, cx=196, cy=1134, text="PROMPTANATOMY.APP", size=17):
     ta = np.asarray(t).astype(np.float32) / 255
     lip = np.clip(np.roll(ta, (1, 1), (0, 1)) - ta, 0, 1)[..., None]
     shade = np.clip(np.roll(ta, (-1, -1), (0, 1)) - ta, 0, 1)[..., None]
-    brass = brass * (1 + 0.55 * lip) * (1 - 0.30 * shade)
-    brass = brass * (1 - 0.88 * ta[..., None]) + np.array([10, 17, 26], np.float32) * 0.88 * ta[..., None]
+    brass = brass * (1 + 0.68 * lip) * (1 - 0.30 * shade)                       # v2: engraving harder, as on the heart and pain
+    brass = brass * (1 - 0.97 * ta[..., None]) + np.array([6, 11, 18], np.float32) * 0.97 * ta[..., None]
     for sx in (10, pw - 11):
         cv2.circle(brass, (sx, ph // 2), 4, (30, 54, 80), -1, cv2.LINE_AA)
         cv2.circle(brass, (sx - 1, ph // 2 - 1), 2, (96, 150, 190), -1, cv2.LINE_AA)
@@ -533,6 +553,8 @@ if __name__ == "__main__":
     ap.add_argument("--credit", default="plate", choices=("none", "plate"))
     ap.add_argument("--stills", nargs="*", type=float)
     ap.add_argument("--range", nargs=2, type=int, default=(0, N))
+    ap.add_argument("--fps", type=int, default=30, choices=[30, 60])
+    ap.add_argument("--part", default="0/1", help="k/n: every n-th picture from k, for parallel runs")
     a = ap.parse_args()
     K = load()
     finish_plate(K, a.credit == "plate")
@@ -541,11 +563,14 @@ if __name__ == "__main__":
         for c in (a.stills or [0, 21.5, 26, 32, 100, 172]):
             cv2.imwrite("%s/still_%05.1f.png" % (a.out, c), frame(c, K))
         raise SystemExit
-    fd = os.path.join(a.out, "f"); os.makedirs(fd, exist_ok=True)
+    sub = a.fps // 30                                                       # 60 fps: the same clock, drawn at every half frame
+    fd = os.path.join(a.out, "f" if sub == 1 else "f60"); os.makedirs(fd, exist_ok=True)
     hh = a.size * 16 // 9
-    for c in range(*a.range):
+    k0, kn = (int(x) for x in a.part.split("/"))
+    for i in range(a.range[0] * sub + k0, a.range[1] * sub, kn):
+        c = i / sub
         im = frame(c, K)
         if a.size != W:
             im = cv2.resize(im, (a.size, hh), interpolation=cv2.INTER_AREA)
-        cv2.imwrite("%s/f%03d.png" % (fd, c), im)
+        cv2.imwrite("%s/f%03d.png" % (fd, i), im)
     print(fd)

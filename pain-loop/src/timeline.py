@@ -26,8 +26,8 @@ K_TOUCH = -2.6                                     # knife angle at which the ed
 F_PER_K = 722.0 / 178.0                            # finger degrees per knife degree once they touch (lever arms)
 DUCK = False                                       # v02: the finger no longer ducks on the third stroke (no cold viewer saw it)
 F_DODGE, F_FLICK = (14.5 if DUCK else 0.0), 0.0                       # finger: the duck and the twitch, degrees
-S_PER_F = 1.55                                     # striker cock (degrees back) per finger degree
-S_HIT = 8.0                                        # striker angle at which the ball meets the bell
+S_PER_F = 3.0                                      # striker cock (degrees back) per finger degree
+S_HIT = 9.2                                        # striker angle at which the ball meets the bell
 
 
 def sstep(a, b, x):
@@ -183,7 +183,9 @@ def striker(c):
     for r in RELEASES:
         t = (c - r) % N
         if t < 26:
-            fly = S_HIT * (t / 1.6) if t < 1.6 else S_HIT * np.exp(-(t - 1.6) / 2.2) * np.cos(2 * np.pi * (t - 1.6) / 9.0)
+            if t < 1.6: fly = S_HIT * (t / 1.6)
+            elif t < 2.6: fly = S_HIT                                  # v03: it rests on the bell for one frame, whatever the sub-frame timing
+            else: fly = S_HIT * np.exp(-(t - 2.6) / 2.2) * np.cos(2 * np.pi * (t - 2.6) / 9.0)
             s += fly * (1 - sstep(16, 26, t))
     return float(s)
 
@@ -197,6 +199,34 @@ def bell(c):
         if t < 58:
             b += 9.0 * np.exp(-t / 17.0) * np.sin(2 * np.pi * t / 15.0) * (1 - sstep(44, 58, t))
     return float(b)
+
+
+# v03: every strike shows on the bell: it shivers in place and its rim flashes. The dings grow; the
+# phantom (third stroke) rings as hard as the second with nothing touching it; the striker's real hit
+# after it, which the brain no longer answers, is smaller.
+STRIKES = [(STRUCK[0], 0.70), (STRUCK[1], 0.85), (PHANTOM, 0.85), (STRUCK[2], 0.45)]
+
+
+def bell_fx(c):
+    """(extra degrees of shiver, rim flash 0..1)"""
+    c = float(c) % N; j = fl = 0.0
+    for d, a in STRIKES:
+        u = (c - d) % N
+        if u < 6: j += a * 2.6 * (1 - np.exp(-u / 0.7)) * np.exp(-u / 1.8) * np.cos(np.pi * u)   # zero at contact: the bell does not dodge the ball
+        if u < 2: fl = max(fl, a * (1 - u / 2))
+    return j, fl
+
+
+def thread_bow(c):
+    """Sideways px at the middle of the red thread: a slight sag at rest, dead straight while the finger
+    is pressed, a whip when it lets go."""
+    c = float(c) % N
+    k = min(max(finger(c), 0.0) / 1.5, 1.0)
+    b = 6.0 * (1 - k)
+    for r in RELEASES:
+        u = (c - r) % N
+        if u < 22: b += 11.0 * np.exp(-u / 5.0) * np.sin(2 * np.pi * u / 6.0)
+    return b
 
 
 HOLD = 24.0                                            # frames the flinch lasts (0.8 s)

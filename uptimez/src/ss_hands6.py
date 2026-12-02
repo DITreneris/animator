@@ -141,7 +141,7 @@ LENS_REFL = ((-2.0, -5.0, 1.12, 1.05, -0.05, (-1, 0.4)),    # v7: left lens: nea
              (4.0, -1.0, 0.80, 0.74, 0.18, (-0.6, -0.4)))    # right lens: further, smaller, turned, his eyes down
 _HEAD = []
 IN_INSERT = [False]
-LENS_FADE = 0.30
+LENS_FADE = 0.14   # v9 (two audits: "too pale", "ghosting"): the glass over his face lighter (v7 0.30)
 LENS2 = (0.09, (-1, 0.1))                       # v6.2: the right lens's reflection tilted and looking elsewhere
 #   (the two were the same picture: "a copy")
 GLASSES_PINCH_V61 = (84.0, 95.0, (-0.6, -0.8), 22)   # v6.1: her pinch on the right lens's lower rim (98-unit insert): x,
@@ -223,6 +223,8 @@ def _shot_hands(name):
         out += _bent(name)
     if name in ("s1", "s2b"):
         out += lipstick_patches()
+    if name == "s2b":
+        out += compact_patches()
     if name == "s15b":
         out += _gift_down()
     table = {
@@ -425,7 +427,30 @@ def _gift_down():
         if s == 1.3:
             y = S.FEET - 64
         return o_card(k, x, y, s, lift)
-    return [(S, "present", o_present, present), (M4, "card", o_card, card)]
+    out = [(S, "present", o_present, present), (M4, "card", o_card, card)]
+    import ss_sb as sb
+    if CAM15B_V8:
+        out.append((sb, "CAM15B", sb.CAM15B, CAM15B_V8))
+    if GIFT_FROM_0[0]:
+        import ss_sb as sb
+        o_don = sb.ds.don
+
+        def don(k, x, feet, *a, **kw):                  # v8 (audit 03): the box is there from the shot's first frame
+            r = o_don(k, x, feet, *a, **kw)
+            if sb.RAW_T - S15B_T0 <= 0.6:               # ss_sb draws it itself from 0.6 s, right after Don
+                sb.don_gift(k, sb.X["sofia"] - 140, S.FEET, False)
+            return r
+        out.append((sb.ds, "don", o_don, don))
+    return out
+
+
+CAM15B_V8 = None   # v8 (audit 07, "characters too small"): tried (494, 470, 1.21), +5 %: the robot's head and the blue
+#   box are cut at the frame's edges (at 1.15 they already span 8-520 of 540 px, plus the shot's 3 % push). Bigger
+#   needs the four of them closer together (a re-blocking), not a zoom. Off: v7's camera.
+S15B_T0 = 28.8              # s15b's storyboard start (ss_sb RAW_T - this = the shot's own tl)
+GIFT_FROM_0 = [True]        # v8 (outside audit 03: "the blue present appears abruptly", 36.00 s): s15b is the first
+#   shot of Don at the table, so the box stands at his side from its first frame and never appears. A hand setting it
+#   down is out of his reach: his fingertips hang 44 px above the box's top (shoulder BT+14, two bones of 48).
 
 
 NO_RAG = [True]            # v6.2e (cold test 2/2: "a white tube arm", "an oven mitt or a hat?"): no rag, no hand on his head
@@ -544,7 +569,7 @@ LIP_TILT = 0.45     # v7: the tube leans this much further from her face (its ti
 _LIP = []
 
 
-def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, **kw):
+def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
     import hands_ps as hp
     import hands_v9_pinch as h9
     import props_ss as props
@@ -552,6 +577,8 @@ def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, **kw):
     dx_, dy_ = c.user_to_device(x, y)
     best = None
     for m, args in hp.DRAWN:
+        if skin_of is not None and tuple(args[4]) != tuple(skin_of):
+            continue
         c.save(); c.set_matrix(m); hx, hy = c.user_to_device(args[1], args[2]); c.restore()
         dd = (hx - dx_) ** 2 + (hy - dy_) ** 2
         if best is None or dd < best[0]:
@@ -592,7 +619,7 @@ def lipstick_patches():
 
     def flush(k, bx, by):
         x, y, s, ang, uncap, seed, cap_col, kw = _LIP.pop()
-        return _lip_pinch(k, bx, by, s, ang, uncap, seed, cap_col, **kw)
+        return _lip_pinch(k, bx, by, s, ang, uncap, seed, cap_col, skin_of=ps2.SKIN, **kw)
 
     def ell(k, x, y, rx, ry, col, *a, **kw):
         if _LIP and abs(rx - ry) < 1e-6:
@@ -616,3 +643,291 @@ def lipstick_patches():
     del _LIP[:]
     return [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
             (sb, "lipstick_in_hand", o_lih, lih)]
+
+
+# ---------------------------------------------------------------- v7c (grill 4): Sofia's compact, bigger, in pinch v9.1
+COMPACT_S = 1.25    # the compact's scale (1.0 read "a ring" at film size, 1/2)
+_CMP = []
+_LATE_CMP = []
+COMPACT_TILT = -0.40   # v8 (audit 01: the mirror turned more toward her face; v7 -0.9 pointed it at Pam). Mouth and eyes stay clear
+COMPACT_OFF = (0.0, 20.0)   # v8: lower, by the base's rim now in her pinch (v7 (-6, -6) at the hinge)
+
+
+COMPACT_V8 = [True]    # v8 (outside audit 01: "mirror and powder merge with her fingers"): a gap and a hinge between
+#   the two rounds, her pinch on the base's far rim (not over the powder), the lid's mirror turned a little toward her,
+#   one highlight (the streak; no sparkle star)
+COMPACT_RIM = 27.0     # from the hinge to her pinch, along the base (compact units; the base's rim is at 30)
+COMPACT_GAP = 3.0      # each round this much further from the hinge than v7's 15
+MIRROR_TURN = 0.78     # the lid's width (a turn toward her face: it narrows across, not down)
+
+
+def compact_v8(k, x, y, s=1.0, ang=0.0, open_=1.0, seed=0):
+    """(x, y) = the hinge. The base below it (powder in a gold round), a hinge bar, the lid above with its mirror."""
+    import props_ss as props
+    c = k.c
+    g = COMPACT_GAP
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    kit.ellipse(k, 0, 15 + g, 17, 15, props.LIP_GOLD, seed + 1, shadow=False, lw=1.8)
+    kit.ellipse(k, 0, 15 + g, 12, 10.5, (0.93, 0.82, 0.74), seed + 2, shadow=False, lw=1.2)
+    if open_ > 0:
+        c.save(); c.scale(MIRROR_TURN, max(0.08, open_))
+        kit.ellipse(k, 0, -15 - g, 17, 15, props.LIP_GOLD, seed + 3, shadow=False, lw=1.8)
+        kit.ellipse(k, 0, -15 - g, 13, 11.5, props.MIRROR, seed + 4, shadow=False, lw=1.4)
+        c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(2.4)
+        c.move_to(-7, -20 - g); c.line_to(-1, -26 - g); c.stroke()
+        c.restore()
+    hw = 7.0
+    c.new_path(); c.rectangle(-hw, -2.6, 2 * hw, 5.2)
+    c.set_source_rgb(0.62, 0.46, 0.12); c.fill_preserve()
+    c.set_source_rgb(*kit.INK); c.set_line_width(1.4); c.stroke()
+    c.restore()
+
+
+COMPACT_SAUCER = [True]   # v9 (Tomas 2 Dec, "B. Delnas po pudrine kaip DA lėkštutė, nykštys ant priekinio krašto";
+#   the v8 audit: "the hand merges with the compact's lower rim"): the compact stands on her palm, the hand level and palm
+#   up, the thumb over the base's front rim: The Double Agent's SAUCER_SUPPORT (hand_lib_v4, cold test 2/2 "palm up
+#   under a plate, like a waiter"; a pending row of the canon). False = v8 (the pinch on the base's rim).
+SAUCER_W = 1.5           # the palm's width over the rig hand's (the base, 42 units across, needs a palm under it)
+SAUCER_OFF = (0.0, 0.0)
+SAUCER_TILT = -0.6 # the compact on the palm, a little toward her face
+SAUCER_S = 0.85
+SAUCER_POSE = (-60, 150, 8, 0) # her compact arm (sofia_ss POSES["compact"] = (-62, -48, 8, 0)): lower, so the palm is over the desk
+
+
+def _compact_on_palm(k, m, wx, wy, w, skin, open_, seed):
+    import hand_lib_v4 as hl
+    c = k.c
+    wl = w * SAUCER_W
+    S = SAUCER_S
+    c.save(); c.set_matrix(m)
+    px, py = hl.to_screen("SAUCER_SUPPORT", wx, wy, 0.0, wl, 1, hl.contact("SAUCER_SUPPORT", "saucer"))
+    r = (30.0 + COMPACT_GAP) * S
+    a = SAUCER_TILT
+
+    def obj(k_):
+        compact_v8(k_, px + r * math.sin(a), py - r * math.cos(a), S, a, open_, seed)
+    hl.draw(k, "SAUCER_SUPPORT", wx, wy, 0.0, wl, skin, 1, obj=obj)
+    c.restore()
+
+
+COMPACT_WRAP = [False]    # v10 (Tomas 2 Dec, "A"; the v9 audit: "glued to the palm", three grips failed the same way, so
+#   the gesture changes, rule 7): the canon's wrap_palm (2/2, "a hold that must read") round the compact's base, held
+#   like a handle: palm toward us, four fingers round its far edge, the thumb across the front; her elbow on the desk,
+#   the forearm up; the lid upright, its mirror turned to HER (we see its gold back and a sliver of glass)
+WRAP_POSE = (-20, 195, 8, 0) # sofia_ss POSES["compact"]: upper arm down to the desk, forearm up
+WRAP_S = 0.85 # the compact's scale
+WRAP_TURN = 0.80              # the lid's width seen from the back (turned toward her face)
+
+
+def compact_back(k, x, y, s=1.0, open_=1.0, seed=0):
+    """The compact as she looks into it: (x, y) the base's middle (the handle in her hand), a flat gold base, the hinge,
+    the lid upright behind it with its back to us, a sliver of mirror on the side toward her face."""
+    import props_ss as props
+    c = k.c
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if open_ > 0:
+        lw_, lh_ = 15 * WRAP_TURN, 15 * max(0.08, open_)
+        kit.ellipse(k, 2.5, -4 - lh_, lw_ + 1.6, lh_, props.MIRROR, seed + 4, shadow=False, lw=1.4)   # the glass's edge
+        kit.ellipse(k, 0, -4 - lh_, lw_, lh_, props.LIP_GOLD, seed + 3, shadow=False, lw=1.8)         # the lid's back
+        kit.ellipse(k, 0, -4 - lh_, lw_ * 0.62, lh_ * 0.62, (0.93, 0.76, 0.36), seed + 5, shadow=False, lw=1.0)
+        c.set_source_rgba(1, 1, 1, 0.7); c.set_line_width(2.0)
+        c.move_to(-lw_ * 0.5, -4 - lh_ * 1.3); c.line_to(-lw_ * 0.2, -4 - lh_ * 1.6); c.stroke()
+    kit.rect(k, -5, -6, 10, 4, (0.62, 0.46, 0.12), seed + 6, shadow=False, lw=1.2)                       # the hinge
+    kit.ellipse(k, 0, 0, 17, 5.5, props.LIP_GOLD, seed + 1, shadow=False, lw=1.8)                         # the base, flat
+    c.restore()
+
+
+def _compact_wrapped(k, m, wx, wy, w, skin, d, arm, open_, seed):
+    import hands_v6 as h6
+    c = k.c
+    c.save(); c.set_matrix(m)
+    side = 1 if arm > 0 else -1
+    ang = math.atan2(-d[1] * side, -d[0] * side) + math.pi / 2     # the handle across the forearm
+    vx, vy = h6.wrap_wrist_anchor(0.0, 0.0, w, ang, arm)
+    cx, cy = wx - vx, wy - vy
+    h6.wrap_palm(c, cx, cy, w, ang, skin, arm, "back")
+    compact_back(k, cx, cy, WRAP_S, open_, seed)
+    h6.wrap_palm(c, cx, cy, w, ang, skin, arm, "front")
+    c.restore()
+
+
+HAND_MIRROR = [True]      # v11 (Tomas 2 Dec, "D"; v10's cold test 0/2: "a gold coin stuck on her knuckles", "a fist like a
+#   mitten"): the prop is a hand mirror with a handle, held by the canon's wrap_palm (its job: a handle; 2/2), the glass
+#   big and toward us, a little turned to her. False = v10 (the compact in wrap_palm)
+MIRROR_POSE = (-70, 210, 8, 0) # sofia_ss POSES["compact"]: the forearm level across her chest, the handle upright
+MIRROR_HEAD = (19.0, 23.0)        # the frame's half width and half height
+MIRROR_TURN = 0.86                # its width (turned toward her face)
+MIRROR_HANDLE = 26.0              # from the grip to the frame's lower edge
+MIRROR_DX = 0.0
+MIRROR_LIPS = [True]
+SLEEVE_SHADE = [True]
+MIRROR_TAIL = 24.0               # the handle past the grip (v11: 12, hidden in the fist: "it sits on top of the fist" 2/2)
+MIRROR_GLANCE = (6.20, 6.90, (-1.0, 0.9)) # storyboard time: her eyes down into the glass, then back to Pam
+MIRROR_TILT = 0.0 # the handle leaning out (radians, - = its glass away from her face, toward Pam)
+
+
+def hand_mirror(c, x, y, seed=0):
+    """In wrap_palm's frame: (0, 0) the grip, the handle along local y; the glass at -y (up on screen)."""
+    import props_ss as props
+    INK = kit.INK
+    gold, gold_d = props.LIP_GOLD, (0.66, 0.48, 0.14)
+    hw, hh = MIRROR_HEAD[0] * MIRROR_TURN, MIRROR_HEAD[1]
+    top = -MIRROR_HANDLE - hh
+    c.save(); c.translate(x, y)
+    c.new_path(); c.rectangle(-3.2, -MIRROR_HANDLE - 2, 6.4, MIRROR_HANDLE + 2 + MIRROR_TAIL)   # the handle (v11b: its end out below the fist)
+    c.set_source_rgb(*gold); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.6); c.stroke()
+    c.new_path(); c.save(); c.translate(0, top); c.scale(hw, hh); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(*gold); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.0); c.stroke()
+    c.new_path(); c.save(); c.translate(0, top); c.scale(hw - 4, hh - 4); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(*props.MIRROR); c.fill_preserve(); c.set_source_rgb(*gold_d); c.set_line_width(1.2); c.stroke()
+    c.save()
+    c.new_path(); c.save(); c.translate(0, top); c.scale(hw - 4, hh - 4); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.clip()
+    if MIRROR_LIPS[0]:                                     # v11c: her own red lips in the glass (a mirror reads by what is
+        import sofia_v4 as sf4                             # in it: a bare glass read "a magnifying glass" 3/4, a back "a coin")
+        c.save(); c.translate(1.5, top + 4); c.scale(0.95, 0.95)
+        c.new_path(); c.move_to(-9, 0); c.curve_to(-6, -5, -2, -5, 0, -2); c.curve_to(2, -5, 6, -5, 9, 0)
+        c.curve_to(5, 6, -5, 6, -9, 0); c.close_path()
+        c.set_source_rgb(*sf4.RED); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.0); c.stroke()
+        c.move_to(-8, 0.3); c.curve_to(-3, 1.6, 3, 1.6, 8, 0.3); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(1.6); c.set_line_cap(1)               # and an eye's lashes above them
+        for ex in (-6.5, 6.5):
+            c.move_to(ex - 3.5, -11); c.curve_to(ex - 1.5, -13, ex + 1.5, -13, ex + 3.5, -11); c.stroke()
+        c.restore()
+    c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(3.0)                       # one highlight
+    c.move_to(-hw * 0.55, top + hh * 0.15); c.line_to(-hw * 0.05, top - hh * 0.55); c.stroke(); c.restore()
+    c.new_path(); c.arc(0, MIRROR_TAIL, 4.0, 0, 2 * math.pi)                                 # the end knob
+    c.set_source_rgb(*gold); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.4); c.stroke()
+    c.new_path(); c.arc(0, -MIRROR_HANDLE - 1, 3.6, 0, 2 * math.pi)                         # the collar
+    c.set_source_rgb(*gold_d); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.4); c.stroke()
+    c.restore()
+
+
+def _mirror_wrapped(k, m, wx, wy, w, skin, d, arm, seed):
+    import hands_v6 as h6
+    c = k.c
+    c.save(); c.set_matrix(m)
+    side = 1 if arm > 0 else -1
+    ang = math.atan2(-d[1] * side, -d[0] * side) + math.pi / 2 + MIRROR_TILT   # v11c: the tilt turns hand AND mirror
+    vx, vy = h6.wrap_wrist_anchor(0.0, 0.0, w, ang, arm)                         # (v11b turned the mirror alone: the
+    cx, cy = wx - vx, wy - vy                                                    # handle lay across the knuckles 2/2)
+    rot = ang - math.pi / 2
+    flip = math.cos(rot) < 0                              # the glass always up: the handle runs either way in the fist
+    h6.wrap_palm(c, cx, cy, w, ang, skin, arm, "back")
+    c.save(); c.translate(cx, cy); c.rotate(rot + (math.pi if flip else 0.0)); hand_mirror(c, MIRROR_DX, 0.0, seed); c.restore()
+    h6.wrap_palm(c, cx, cy, w, ang, skin, arm, "front")
+    c.restore()
+
+
+def compact_patches():
+    import props_ss as props
+    import ss_sb as sb
+    import hands_ps as hp
+    import hands_v9_pinch as h9
+    import sofia_ss as so2                           # the proxy (sofia_ss_anim) calls the real module's sofia
+    o_cmp, o_ell = props.compact, so2.ellipse
+
+    def compact(k, x, y, s=1.0, ang=0.0, open_=1.0, seed=0):
+        _CMP.append((ang, open_, seed))
+
+    def ell(k, x, y, rx, ry, col, *a, **kw):
+        if _CMP and abs(rx - ry) < 1e-6:
+            ang, open_, seed = _CMP.pop()
+            c = k.c
+            dx_, dy_ = c.user_to_device(x, y)
+            best = None
+            for m, args in hp.DRAWN:
+                if tuple(args[4]) != tuple(col):              # her own hand (Pam's lipstick hand is near)
+                    continue
+                c.save(); c.set_matrix(m); hx, hy = c.user_to_device(args[1], args[2]); c.restore()
+                dd = (hx - dx_) ** 2 + (hy - dy_) ** 2
+                if best is None or dd < best[0]:
+                    best = (dd, m, args)
+            if best and best[0] < 90 ** 2:
+                _, m, (g, hx, hy, w, skin, d, arm) = best
+                m0 = c.get_matrix()
+                c.save(); c.set_matrix(m)
+                pvx, pvy = c.user_to_device(hx + d[0] * h9.RIM_X * w, hy + d[1] * h9.RIM_X * w)
+                c.restore()
+                c.save(); c.set_matrix(m0)
+                cx, cy = c.device_to_user(pvx, pvy)
+                _LATE_CMP.append((m0, (cx, cy, ang, open_, seed), m, (hx, hy, w, skin, d, arm)))
+                c.restore()                                    # drawn after her (her torso covered it)
+                return None
+            o_cmp(k, x - 4, y - 14, 1.0, ang, open_, seed)
+        return o_ell(k, x, y, rx, ry, col, *a, **kw)
+    del _CMP[:]
+    del _LATE_CMP[:]
+    import ss_set as S_
+    o_desk = S_.desk
+
+    def desk(k, *a, **kw):                               # after the desk (s2_new draws her, then the desk, then Pam)
+        out = o_desk(k, *a, **kw)
+        flush_late(k)
+        return out
+
+    def flush_late(k):
+        if True:
+            c = k.c
+            for m0, (cx, cy, ang, open_, seed), m, (hx, hy, w, skin, d, arm) in _LATE_CMP:
+                c.save(); c.set_matrix(m0)
+                a_ = ang + COMPACT_TILT                           # the lid turned toward Pam, below her face
+                if HAND_MIRROR[0]:                                # v11: D, a hand mirror by its handle (wrap_palm)
+                    c.restore()
+                    _mirror_wrapped(k, m, hx, hy, w, skin, d, arm, seed)
+                    continue
+                if COMPACT_WRAP[0]:                               # v10: A, the canon's wrap_palm round its base
+                    c.restore()
+                    _compact_wrapped(k, m, hx, hy, w, skin, d, arm, open_, seed)
+                    continue
+                if COMPACT_SAUCER[0]:                             # v9: B, on her palm (Double Agent's SAUCER_SUPPORT)
+                    c.restore()
+                    _compact_on_palm(k, m, hx + SAUCER_OFF[0], hy + SAUCER_OFF[1], w, skin, open_, seed)
+                    continue
+                if COMPACT_V8[0]:                                 # v8: her pinch holds the base's far rim
+                    rr = COMPACT_RIM * COMPACT_S
+                    compact_v8(k, cx + COMPACT_OFF[0] + rr * math.sin(a_), cy + COMPACT_OFF[1] - rr * math.cos(a_),
+                               COMPACT_S, a_, open_, seed)
+                else:
+                    o_cmp(k, cx + COMPACT_OFF[0], cy + COMPACT_OFF[1], COMPACT_S, a_, open_, seed)
+                if open_ > 0.5 and not COMPACT_V8[0]:
+                    gx_ = cx + COMPACT_OFF[0] + 18 * COMPACT_S * math.sin(a_)
+                    gy_ = cy + COMPACT_OFF[1] - 18 * COMPACT_S * math.cos(a_)
+                    props.sparkle(c, gx_ - 3, gy_ - 4, 4 * COMPACT_S)
+                c.restore()
+                c.save(); c.set_matrix(m); h9.draw(c, hx, hy, w, skin, d, arm, "grip"); c.restore()
+            del _LATE_CMP[:]
+    out = [(props, "compact", o_cmp, compact), (so2, "ellipse", o_ell, ell), (S_, "desk", o_desk, desk)]
+    if COMPACT_SAUCER[0] or COMPACT_WRAP[0] or HAND_MIRROR[0]:   # her rig hand under the compact is not drawn (one hand per
+        o_sof, o_hd = so2.sofia, hp.draw                 # wrist: the palm drawn later is that hand)
+        supp = [False]
+
+        def sofia(k, *a, **kw):
+            supp[0] = kw.get("compact_open") is not None
+            if supp[0] and HAND_MIRROR[0] and SLEEVE_SHADE[0]:   # v12 (cold test 0/2 "a loose forearm"): her sleeve a
+                import sofia_v4 as sf4                           # shade darker than the blouse, so the upper arm reads
+                o_bl = sf4.BLOUSE                                # from shoulder to elbow across her chest
+                sf4.BLOUSE = sf4.BLOUSE_SHADE
+                try:
+                    return _sof_inner(k, a, kw)
+                finally:
+                    sf4.BLOUSE = o_bl
+            return _sof_inner(k, a, kw)
+
+        def _sof_inner(k, a, kw):
+            if supp[0] and HAND_MIRROR[0] and MIRROR_GLANCE[0] <= sb_raw() < MIRROR_GLANCE[1]:
+                kw["look"] = MIRROR_GLANCE[2]                  # v11: she looks into it, once, before her line
+            try:
+                return o_sof(k, *a, **kw)
+            finally:
+                supp[0] = False
+
+        def hdraw(k, g, hx, hy, w, skin, d, arm):
+            if supp[0] and arm == -1 and tuple(skin) == tuple(so2.SKIN):
+                return None
+            return o_hd(k, g, hx, hy, w, skin, d, arm)
+        out += [(so2, "sofia", o_sof, sofia), (hp, "draw", o_hd, hdraw)]
+        pose_ = MIRROR_POSE if HAND_MIRROR[0] else (WRAP_POSE if COMPACT_WRAP[0] else SAUCER_POSE)
+        if pose_:
+            out.append((_DictItem(so2.POSES, "compact"), "v", so2.POSES["compact"], pose_))
+    return out

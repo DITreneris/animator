@@ -16,6 +16,28 @@ anatomical-machine series.
 | 5.8–6.9 s | the caught breath: three hitches in |
 | 6.9–7.5 s | held, into frame 0 |
 
+## v2: the ghost, the nose, the plate
+
+| | |
+|---|---|
+| Ghost | when the fan folded, a light fan-shaped patch with a dark rim stayed on the wall: the repaired plate stopped 30 px from the fan while its painted shadow reached about 70. It now reaches 80 px with a softer edge; behind the closed fan the patch measured 63 and 48 against a wall of about 30, now 35 and 29 |
+| Nose | in the held breath the nostril wing flares about 6 % and the tip lifts (the "ah..."), held through the freeze; on the snap it pinches back past rest and settles (`timeline.flare`, a warp of the drawing) |
+| Spray | the sneeze leaves as a fine spray of streaks and 140 droplets that a phone can see (420 particles, was 260); kept as spray, not a cloud |
+| Plate | harder engraving, as on the heart and pain loops |
+
+Framing kept as it was (the fan's top edge sits under the apps' top bar, by choice). Sneeze timing
+unchanged, so soundtrack A is reused.
+
+60 fps: `python3 src/rig.py --size 1080 --fps 60 --part k/n` draws every half step of the same clock
+(450 pictures in `build/f60`, not interpolated; every second one equals the 30 fps picture) and
+`python3 src/encode.py A 60` muxes them.
+
+Measured on the encoded files: 30 fps join 0.61 against a median step of 1.52; 60 fps raw join 0.06
+between 0.07 and 0.07; -15.4 LUFS, peak -2.9 dBTP after AAC; `tools/loop_gate.py` passes on both.
+
+Known: a faint horizontal wisp of the closed fan's own shadow at its lower left. The sound is
+measured, not heard.
+
 ## The 16 frames
 
 They are not 16 assets: 9 poses played forward and back (frames 10–16 repeat 08–02, difference

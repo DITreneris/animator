@@ -1477,3 +1477,23 @@ sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank
   join measured on the PNGs: 2.06 against 0.8-1.4 on the other strikes (frame 0 is the full-level strike).
 - Not checked: the sound is measured, not heard (-14.1 LUFS, -3.0 dBFS, unchanged).
 
+## 281. *FULL DISCLOSURE*: final polish, 60 fps and a gate that assumed 30 (2 Dec)
+
+- **Audit of v02:** the cover failed the grid crop (brain box and candle flame across the 4:5 top edge at y
+  285); DISCLOSURE at 38 px was about 10 px tall at phone width; the film was the last of the recent loops at
+  30 fps.
+- **Title:** DISCLOSURE 38 → 46 px, tracking 0.10 → 0.05; the block moved right 18 px, between the tap column
+  (it moves up to x 501) and the ajar door. The first try at +30 put FULL's L against the door's edge.
+- **Cover** (`confessional-loop/full_disclosure_cover.png`, `src/cover.py`): frame 0 with the picture at
+  0.92 and its top at y 290. The title scales and moves with the picture, so its gaps to the stream and the
+  door stay the same. Candle, brain, bladder, bowl and title are inside both crops.
+- **60 fps** (`--half`): the clock was already continuous except the cabinet jolt, a table by whole frame
+  that would have been zero on every half frame; now interpolated. Values at half frames were checked
+  against their neighbours: only oscillation peaks fall between frames, which is real motion.
+- **Join at 60 fps:** 0.29 on the PNGs; the largest steps are the jolt on frames 2-5, as designed.
+- **The gate was wrong, not the film:** L4 had an absolute floor of 0.3 per step. At 60 fps every step halves,
+  so a moving tail (0.25 against the film's 0.28) read as frozen. The floor now scales with 30 / fps, and
+  `--validate` still catches the appended frozen card. Both files pass; the planted fade still walks
+  through L5 (the known hole, lesson 276), and the sound is v02's, measured then: no fade at the wrap.
+- Not checked: nobody has heard it.
+

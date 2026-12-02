@@ -200,6 +200,11 @@ def frame(name):
         o_stamp = rs.stamp_prop
 
         def stamp(k, x, y, s=1.0, state="up", rot=0.0, seed=0):
+            if name == "s15b" and STAMP_FIT[0] and abs(x - 63) < 0.01 and abs(s - 0.6) < 1e-6:
+                lift = 144.0 - y                               # v9: the insert's stamp onto its own print
+                s = STAMP_S
+                sq = 0.86 if state == "down" else 1.0
+                x, y, rot = IMP[0], IMP[1] + 6.0 * s * sq - lift, IMP[2]
             o_stamp(k, x, y, s, state, rot, seed)
             _arm_to(k, x, y, s, ARM_SHOULDER[name])
         saved.append((rs, "stamp_prop", o_stamp))
@@ -230,6 +235,18 @@ BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 s
                                                                  # the box up onto its face
     "s15b": {"Will Don": (190, 335)},                            # under the garland, the tail to Pam
 }
+STAMP_FIT = [True]   # v9 (v8 audit: "the stamp overlaps the handwritten message, while the green impression appears
+#   underneath"): the APPROVED insert's rubber face is the print's size and angle, centred on it, so at the hit it covers
+#   the print it leaves (v8: a 24-unit face above a 51-unit print, landing on FROM: DON)
+STAMP_S = 0.95                 # the stamp's scale in the insert (v8 0.6): its face 38 units wide
+IMP_K = 0.55                   # the print's scale (v8 0.85): 37 x 9 units, the face's footprint
+IMP = (63.0, 141.0, -0.10)     # the print's centre and angle in the insert (card at (49, 112): + (14, 30))
+TICK_PULSE = (True, 4.15, 0.35)   # on, the storyboard time in s15b (the insert's end), length
+REACT15 = [True]   # v12 (audit: "the robot's answer gets no reaction", "the same composition held long"): Pam glances
+#   at Don once while she asks, then on "He won't." freezes, eyes to the robot, then sinks
+REACT15_BEATS = ((1.75, 2.10, "incredulous", (1.0, -0.1)),    # a glance at Don (screen right) mid-question
+                 (2.40, 2.75, "pressed", (-1.0, 0.0)),        # "He won't.": she freezes on the robot
+                 (2.75, 3.30, "hurt", (-0.6, 0.6)))           # then it lands: eyes drop
 YW_DELAY = 0.22                  # "You're welcome." pops when the robot says it, after the APPROVED stamp has lifted
 RUB_END, FLASH = 1.25, (1.25, 1.65)   # s6b: one rub while Sofia asks, then the arm still; one flash on the bare crown
 HEART_T = (1.0, 1.18)            # s8b: the heart after DON, its own beat (the pen lifted), popping in
@@ -325,7 +342,8 @@ def _s15_card():
         c.set_source_rgb(0.99, 0.99, 0.97); c.rectangle(-39.0, 16.0, 78.0, 7.5); c.fill()   # one card: no seam
         c.restore()
         if lift is not None and lift < 1:
-            c.save(); c.translate(x + 14 * s, y + 30 * s); c.rotate(-0.10); c.scale(0.85 * s, 0.85 * s)
+            ks = IMP_K if STAMP_FIT[0] else 0.85
+            c.save(); c.translate(x + 14 * s, y + (29 if STAMP_FIT[0] else 30) * s); c.rotate(-0.10); c.scale(ks * s, ks * s)
             c.set_source_rgb(*rs.GREEN); c.set_line_width(2.2); c.rectangle(-30, -8, 60, 15); c.stroke()
             c.select_font_face("Inter", 0, 1); c.set_font_size(10.5); e = c.text_extents("APPROVED")
             c.move_to(-e.x_advance / 2, 4); c.show_text("APPROVED")
@@ -380,9 +398,82 @@ def _s12b_same_frame():
     return [(sb, "screen", sb.screen, screen)]
 
 
+GIFT_UP = (0.85, 0.30, 46.0)   # v7c (grill 2, "Pam pastato dovaną"): s7b's red gift comes up into frame over 0.3 s
+#   from this far below (it appeared in one frame) and settles with a small bounce
+
+
+def _s7b_gift():
+    """s7b drawn here (ss_sb.s7b's own lines), the gift's y moving: cairo contexts cannot be patched."""
+    import ss_sb as sb
+    o_screen = sb.screen
+
+    def screen(k, tl, nm, draw):
+        def d():
+            c = k.c
+            sb.sss.wall_bg(k)
+            sb.sss.soft_sofia(k, 0)
+            if tl < 0.6:
+                face, lk = "hurt", (0, 0)
+            elif tl < 0.85:
+                face, lk = "pressed", (0.3, 0.2)
+            else:
+                face, lk = "hopeful", (0.8, 0.4)
+            sb.ps.pam(k, 40, 112 - sb.ps.HY * 1.05 - (2 if tl > 0.85 else 0), 1.05, "stand", face, look=lk,
+                      glasses="chain")
+            t0, dur, far = GIFT_UP
+            if tl > t0:
+                u = min(1.0, (tl - t0) / dur)
+                dy = far * (1 - u) ** 3 - 3 * math.sin(math.pi * min(1.0, max(0.0, (tl - t0 - dur) / 0.15)))
+                y = 138 + dy
+                c.set_source_rgb(*sb.S.RED); c.rectangle(70, y, 40, 40); c.fill()
+                c.set_source_rgb(*sb.S.GOLD); c.rectangle(86, y, 6, 40); c.fill()
+                c.set_source_rgb(*INK); c.set_line_width(1.6); c.rectangle(70, y, 40, 40); c.stroke()
+        return o_screen(k, tl, nm, d)
+    return [(sb, "screen", sb.screen, screen)]
+
+
 def extra(name):
     """The v6.2c patches for one shot: [(module, attr, old, new)]."""
     out = [_speech_wrap(name)]
+    if name == "s7b":
+        out += _s7b_gift()
+    if name == "s15b":                                         # v7c (grill 3): at the table 0.4-0.8 s she pushed her
+        import ss_sb as sb                                     # glasses up with v5's bridge finger, the arm up like
+        o_pam = sb.ps.pam                                      # a stick: now she keeps both hands on her gift
+
+        def pam15(k, x, feet, s, pose, *a, **kw):
+            if pose is sb.ps.POSE_GLASSES or pose == sb.ps.POSE_GLASSES:
+                pose = sb.ps.POSE_SHY
+                kw.pop("finger", None)
+                kw["glasses"] = "chain"
+            if REACT15[0] and len(a) >= 1 and a[0] == "incredulous":
+                tl = sb.RAW_T - 28.8
+                for t0, t1, face, look in REACT15_BEATS:
+                    if t0 <= tl < t1:
+                        a = (face,) + tuple(a[1:])
+                        if look is not None:
+                            kw["look"] = look
+                        if face != "incredulous":
+                            kw.pop("mouth", None)
+                        break
+            return o_pam(k, x, feet, s, pose, *a, **kw)
+        out.append((sb.ps, "pam", o_pam, pam15))
+        if TICK_PULSE[0]:                                      # v12 (audit: "the green tick is static"): it lands
+            import robot_ss as rs_                             # when the wide shot comes back: 1.25 -> 1, settling
+            o_scr_ = rs_.screen
+
+            def screen_t(k, state, *a, **kw):
+                if state == "tick":
+                    u = (sb.RAW_T - 28.8 - TICK_PULSE[1]) / TICK_PULSE[2]
+                    if 0 <= u < 1:
+                        g = 1 + 0.25 * math.exp(-4 * u) * math.cos(9 * u)
+                        k.c.save(); k.c.scale(g, g)
+                        try:
+                            return o_scr_(k, state, *a, **kw)
+                        finally:
+                            k.c.restore()
+                return o_scr_(k, state, *a, **kw)
+            out.append((rs_, "screen", o_scr_, screen_t))
     if name == "s9b":                                          # v7: 9 is the opening's picture: the tag in her
         import ss_sb as sb                                     # canon pinch (it "floated, no hand" 1/2)
         import ss_anim6 as A6

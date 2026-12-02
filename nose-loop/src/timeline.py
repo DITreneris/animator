@@ -150,6 +150,18 @@ def blast(c):
     return t if t < 45 else None
 
 
+def flare(c):
+    """v2: the nose's own sneeze. 0..1 while the breath is held (the "ah..."), held through the freeze;
+    on the snap it pinches back past rest and settles. Negative = pinched."""
+    t = (float(c) - 200.0) % N                                          # 0 at frame 200, 45 at the snap
+    if t < 45:
+        return float(sstep(10, 40, t))
+    bt = t - 45
+    if bt > 20:
+        return 0.0
+    return float((1 - sstep(0, 2.5, bt)) - 0.35 * sstep(0, 2.0, bt) * np.exp(-bt / 3.0))
+
+
 def jolt(c):
     """The machine's recoil from the sneeze, px (it blows left, so the machine kicks right)."""
     t = blast(c)
