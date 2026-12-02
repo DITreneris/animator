@@ -6,10 +6,10 @@ one of them.
 
 | | |
 |---|---|
-| Files | `lullaby_1080.mp4` (one pass, the one to post), `lullaby_1080_x3.mp4`, `lullaby_cover.png` (frame 0) |
-| Format | 1080x1920, 30 fps, 225 frames, H.264 + AAC, BT.709 |
+| Files | `lullaby_1080.mp4` (one pass, the one to post), `lullaby_1080_x3.mp4`, the same two at 60 fps, `lullaby_cover.png` (file frame 10: the full grin) |
+| Format | 1080x1920, 30 fps / 225 frames or 60 fps / 450 frames, H.264 + AAC, BT.709 |
 | Sound | -15.3 LUFS, true peak -1.5 dBFS after AAC |
-| Gate | `tools/loop_gate.py --subject 380,760,710,1410`: PASS (seam 0.72 against a median step of 0.64) |
+| Gate | `tools/loop_gate.py --subject 380,760,710,1410`: PASS at 30 fps (seam 0.72, median step 0.62) and at 60 fps |
 
 ## The loop (picture clock; the file starts at 3.6 s)
 
@@ -26,17 +26,16 @@ wall dims with each push. The frame shakes 4 px for four frames at the blow and 
 
 ## Frame rates
 
-`lullaby.py` computes a frame for any moment, so `FPS=60 ./build.sh` renders 450 true frames (54 was also
-rendered once: 405 frames). The time-continuous code reproduces the 30 fps frames to within rounding.
-At 60 fps the gate's subject check (L2) is unstable on this picture: the measured width of the figure flips
-between 31 and 45 px with the grain seed, for the same frames. On the rendered frames the join inside the
-window is 0.17, the same as the step from frame 0 to frame 1.
+`lullaby.py` computes a frame for any moment, so `FPS=60 ./build.sh` renders 450 true frames, not interpolated
+ones. The time-continuous code reproduces the 30 fps frames to within rounding.
 
 ## How it is built
 
 - Only frames 01-08 are used (09-16 mirror them). `build.py:key_morph` morphs between neighbours by measured tip.
 - Everything behind the glass is painted in the peak frame's coordinates and carried by per-key affines of the
-  brass ring (`prep.py`), so the window content moves with the womb.
+  brass ring (`prep.py`), so the window content moves with the womb. The inside of the window is one drawing
+  (the peak's) for every pose; the morph only sets its tone. The glass mask (`glass.py`) stops at the inner
+  edge of the ring.
 - Generated edits are registered with `register.py`. The right fringe is a hand on the rod; it rides the rod's
   rigid motion from two tracked pins.
 - `sound.py` writes events on the picture's clock and turns them by the same START as the frames. Events are
@@ -55,3 +54,9 @@ window is 0.17, the same as the step from frame 0 to frame 1.
   subject check, the top of the push passed.
 - A cradle shadow on a wall that is already black measures 0.3 levels: drop effects that cannot be seen.
 - A louder blow costs loudness elsewhere: +2.4 dB of contrast moved the mix from -14.4 to -15.3 LUFS.
+- A mask for "the window" must be the glass, not the frame around it. The first one ran along the outer edge of
+  the brass ring, so every scaled or faded layer redrew the ring: a second pale ring when the hand came closer,
+  a grey rim while the print dried. Found by the author's eye on the blow, not by any measurement.
+- A layer that is at 85 % before an event and 100 % on it changes whatever shows through in one frame (the
+  window floor, 29 -> 25 levels on the blow). Bring it to 100 % before the event.
+- Fine texture behind glass does not survive a flow morph (sharpness 0.64 of the keys). Lock it to one drawing.

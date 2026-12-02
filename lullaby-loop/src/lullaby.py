@@ -6,6 +6,8 @@ from PIL import Image
 import build as b
 from build import *
 ST=np.load('states.npz')
+# the glass only: the old mask ran along the OUTER edge of the brass ring, so everything painted in the window also repainted the ring
+M=np.load('glass08_v3.npy')[...,0]; refl=np.clip(B8-cv2.GaussianBlur(B8,(0,0),25)-22,0,80)*cv2.erode(M,np.ones((9,9),np.uint8))[...,None]
 # ---------------- timing: 5 bars of 45; the 4th push is held for one bar ----------------
 HIT=180
 def rock2(u,A):
@@ -57,6 +59,12 @@ def _smoke():
     o=a*(1-w)+o*w; o[:860]=o[:860]*(1-w[:860])+cv2.GaussianBlur(o,(0,0),30)[:860]*0.6*w[:860]
     return o
 SMOKE=_smoke()
+_Mb=cv2.erode(M,np.ones((25,25),np.uint8)).astype(np.float32)
+def _inside(img):
+    num=cv2.GaussianBlur(img*_Mb[...,None],(0,0),28); den=cv2.GaussianBlur(_Mb,(0,0),28)[...,None]
+    return img*_Mb[...,None]+(num/np.maximum(den,1e-3))*(1-_Mb[...,None])
+BROWN=_inside(BROWN); PALE=_inside(PALE)
+handm=np.exp(-((((xx-545)/118)**2+((yy-1015)/175)**2)**2))[...,None]
 TIPS=[(554,855),(495,870),(597,889),(635,944),(449,971)]; padm=np.zeros((H,W),np.float32)
 for (tx,ty) in TIPS:
     v=np.array([540-tx,1045-ty],np.float32); v/=np.hypot(*v); px,py=tx+34*v[0],ty+34*v[1]
@@ -67,14 +75,14 @@ _l=PALE.mean(2); ghost=np.clip(cv2.GaussianBlur(_l,(0,0),2)-cv2.GaussianBlur(_l,
 def _sc(d,sc,k=1.0):
     if abs(sc-1)>1e-3: d=cv2.warpAffine(d,cv2.getRotationMatrix2D(PC,0,sc),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     return d*k
-smoke_w=lambda c: 0.85*ss((c-157)/14.0)*(1-ss((c-(HIT+18))/18.0)) if c<HIT else (1-ss((c-(HIT+18))/18.0))
+smoke_w=lambda c: float(ss((c-157)/16.0)*(1-ss((c-(HIT+18))/18.0)))
 def palm(o,c):
     t=c-HIT; sw=smoke_w(c)
     if sw<=0 and not (0<bell(c,HIT+8,HIT+20,6,19)): return o
     d=SMOKE
     if -2<=t<0:                                                                         # coming up through the smoke: small and dark, then at the glass
         u=t+2; sc=np.interp(u,[0,1,2],[0.70,0.90,1.05]); k=np.interp(u,[0,1,2],[0.45,0.75,1.0]); al=min(1.0,0.8+0.2*u)
-        h=_sc(BROWN,sc,k); d=SMOKE*(1-al*upper)+h*al*upper
+        h=_sc(BROWN,sc,k); he=_sc(handm[...,0],sc)[...,None]*al; d=SMOKE*(1-he)+h*he                       # only the hand comes up; the smoke around it stays
     elif 0<=t<12:
         bloom=float(ss(t/5.0)); pr=float(1-ss((t-1)/4.0))
         h=PALE*(1-pr*padm)+PADC*pr*padm
@@ -117,7 +125,7 @@ def interior(c,base_peak):
     clear=1-0.6*max(env3(c),env4(c))*mouth
     o=o*(1-fb*clear)+fogB*fb*clear; o=o*(1-fa*clear)+fogA*fa*clear
     o=palm(o,c)
-    return np.clip(o+refl*0.9,0,255)
+    return np.clip(o+refl,0,255)
 # ---------------- light: breathes with each push, dims while the thing is at the glass ----------------
 lightg=np.exp(-(np.hypot(xx-40,yy-40)/620)**2)[...,None]
 dim=lambda c: 0.10*pose(c)+0.20*bell(c,150,196,10,12)+0.28*bell(c,HIT,HIT+1,1,5)
@@ -171,16 +179,17 @@ def finish(o,c):
     l=o.mean(2,keepdims=True); o=l+(o-l)*0.90
     return np.clip(o*np.array([0.97,0.98,1.02])*vig*0.96,0,255)
 _pl=np.load('plate.npz'); PLATE=f32(_pl['rgb']); PLM=_pl['a'][...,None]
+B8n=B8-refl; GL=M>0.5
 def frame(c,fx=True):
     pw=pose(c); o=straighten(key_morph(pw))
     i=int(np.clip(np.searchsorted(KP,pw,side='right')-1,0,6)); t=float(np.clip((pw-KP[i])/(KP[i+1]-KP[i]),0,1))
     A=(1-t)*WA[i]+t*WA[i+1]
-    if shadow_w(c)+fogB_w(c)+horns_w(c)>1e-3 or 157<=c<=HIT+40:
-        peak=cv2.warpAffine(o,A.astype(np.float32),(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
-        inn=interior(c,peak); Ai=cv2.invertAffineTransform(A).astype(np.float32)
-        back=cv2.warpAffine(inn,Ai,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
-        m=cv2.warpAffine(M,Ai,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP)[...,None]
-        o=o*(1-m)+back*m
+    peak=cv2.warpAffine(o,A.astype(np.float32),(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+    gain=np.array([peak[...,i][GL].mean()/B8n[...,i][GL].mean() for i in range(3)])            # the morph only sets the tone
+    inn=interior(c,B8n*gain); Ai=cv2.invertAffineTransform(A).astype(np.float32)
+    back=cv2.warpAffine(inn,Ai,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+    m=cv2.warpAffine(M,Ai,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP)[...,None]
+    o=o*(1-m)+back*m
     o=fists(hand(o,pw),c,pw); o=o*(1-PLM)+PLATE*PLM
     if fx:
         o=o*(1-dim(c)*lightg); o=dust(o,c)
