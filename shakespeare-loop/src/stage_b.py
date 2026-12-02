@@ -134,7 +134,45 @@ def ss(x): x=min(max(x,0.0),1.0); return x*x*(3-2*x)
 # source timeline: (c0, c1, i, j): between c0 and c1 go from source i to j; i==j is a held pose under other motion
 SEG=[(0,5,0,1),(5,8,1,2),(8,11,2,2),(11,15,3,3),(15,24,4,4),(24,45,5,5),(45,75,5,6),(75,105,6,7),(105,135,7,8),
      (135,150,8,9),(150,165,9,10),(165,180,10,11),(180,200,11,11),(200,210,13,14),(210,218,14,15),(218,225,15,0)]
+HALF="--half" in sys.argv
+# 60 fps only: before each change of drawing the old drawing travels toward the new one's place (fraction t of the
+# shape-on-shape affine); the drawing itself changes on one frame.
+#   clock: (i, j, t, dissolve)
+MOVES={9.5:(2,3,0.0,0),10.0:(2,3,0.33,0),10.5:(2,3,0.67,0),
+       13.5:(3,4,0.25,0),14.0:(3,4,0.5,0),14.5:(3,4,0.75,0),
+       22.5:(4,5,0.25,0),23.0:(4,5,0.5,0),23.5:(4,5,0.75,0)} if HALF else {}
+# (a 50/50 dissolve on the swap was tried and dropped: one affine cannot line up a two-segment arm, so it showed two bowls)
+HALFCUT=MOVES                                          # the lean (8-11) rides the same move
+_ly,_lx=np.mgrid[0:BX[3]-BX[1],0:BX[2]-BX[0]].astype(np.float32)
+LIPZ=cv2.GaussianBlur(((((_lx-492)/72)**2+((_ly-122)/80)**2)<1).astype(np.float32),(0,0),10)   # the lips stay where they are
+_ft={}
+def full_T(i,j):
+    """affine (dst -> src) carrying arm layer i onto layer j, by ECC on their alpha masks, lips excluded"""
+    if (i,j) not in _ft:
+        M=np.eye(2,3,dtype=np.float32)
+        a_=cv2.GaussianBlur(Ac[i].astype(np.float32)*(1-LIPZ),(0,0),3); b_=cv2.GaussianBlur(Ac[j].astype(np.float32)*(1-LIPZ),(0,0),3)
+        try: _,M=cv2.findTransformECC(b_,a_,M,cv2.MOTION_AFFINE,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,400,1e-7),None,5)
+        except cv2.error: pass
+        _ft[(i,j)]=M; print("move",i,j,"shift %.1f %.1f"%(M[0,2],M[1,2]),flush=True)
+    return _ft[(i,j)]
+def T_at(i,j,t): I=np.eye(2,3,dtype=np.float32); return I+t*(full_T(i,j)-I)
+def half_T(i,j,t=None):                                 # used by the lean: the move at this clock
+    return T_at(i,j,t if t is not None else 0.5)
+def keepz(i,j):
+    L_=Lc[i]; brass=((L_[...,0]-L_[...,2]>45)&(L_[...,1]-L_[...,2]>28)&(L_[...,1]>0.62*L_[...,0])).astype(np.float32)
+    k=LIPZ*(1-cv2.GaussianBlur(cv2.dilate(brass,np.ones((5,5),np.uint8)),(0,0),2))      # the lips stay; the bowl's brass travels
+    if (i,j)==(3,4):                                    # the figure slides on as its own sprite from 15: it does not move
+        k=np.maximum(k,cv2.GaussianBlur(crop(p04[...,None].repeat(3,2))[...,0],(0,0),4))
+    return k
 def arm(c):
+    if c in MOVES:
+        i,j,t,dz=MOVES[c]; M=T_at(i,j,t); h,w=Lc[i].shape[:2]; kz=keepz(i,j)
+        f=lambda im: cv2.warpAffine(im,M,(w,h),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_CONSTANT)
+        ai=Ac[i].astype(np.float32); col=f(Lc[i])*(1-kz[...,None])+Lc[i]*kz[...,None]; al=np.clip(f(ai)*(1-kz)+ai*kz,0,1)
+        if dz:                                          # the swap: half old (now in place), half new
+            aj=Ac[j].astype(np.float32); al2=0.5*al+0.5*aj
+            col=(0.5*col*al[...,None]+0.5*Lc[j]*aj[...,None])/np.maximum(al2,1e-3)[...,None]; al=al2
+        return col,al
     for c0,c1,i,j in SEG:
         if c0<=c<c1: return layer(i,j,(c-c0)/float(c1-c0) if i!=j else 0)
 # ---------- sprites
@@ -257,7 +295,7 @@ sp_=Image.new("L",(W,H),0); ImageDraw.Draw(sp_).ellipse((250,120,870,1120),fill=
 SPOT=(np.asarray(sp_.filter(ImageFilter.GaussianBlur(90)),np.float32)/255)[...,None]
 def beat_light(b,c):
     """a swell of light on every downbeat (c % 45), stronger and warmer on the boom"""
-    d_=c%BAR; k=max(np.exp(-d_/7.0),(d_-40)/4.0 if d_>40 else 0.0)      # it swells in over the last 4 frames of the bar: no jump of light on the bar line, so none at the join
+    d_=c%BAR; k=min(max(np.exp(-d_/7.0),(d_-40)/4.0 if d_>40 else 0.0),1.0)   # capped: at 60 fps the half frame before the bar line would overshoot      # it swells in over the last 4 frames of the bar: no jump of light on the bar line, so none at the join
     amp=0.10 if 135<=c<180 else 0.05
     if 131<=c<135: amp=0.05+0.05*(c-130)/4.0
     tint=np.array([1.0,0.97,0.90],np.float32) if 135<=c<180 else np.array([1.0,1.0,1.0],np.float32)
@@ -295,17 +333,21 @@ def frame(c):
     # he leans to the mouth before he lies down (c 8-10): frame 03's upper body sheared forward about
     # the hips and pressed a little; hips, legs, hands and the bowl do not move, so nothing detaches
     if 8<=c<11:
-        k=(0.12,0.25,0.38)[c-8]; sy=(0.97,0.93,0.88)[c-8]
+        k=float(np.interp(c,[8,9,10],[0.12,0.25,0.38])); sy=float(np.interp(c,[8,9,10],[0.97,0.93,0.88]))   # blends, so half frames work at 60 fps
         M=np.float32([[1,-k,k*322.0],[0,sy,322.0*(1-sy)]])
         wa=lambda im,bm=cv2.BORDER_CONSTANT: cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=bm)
         hole=soft(cv2.dilate((p03>0.3).astype(np.uint8),np.ones((7,7),np.uint8)),1.6)*np.clip((322-yy_full)/3,0,1)
         b=over(b,plate,hole)                                                # behind his back is the wall
+        if c in HALFCUT:                                                # at 60 fps the lean rides the arm's move
+            Fc=np.vstack([cv2.invertAffineTransform(T_at(*HALFCUT[c][:3])),[0,0,1]])        # forward move, crop space
+            To=np.array([[1,0,BX[0]],[0,1,BX[1]],[0,0,1]],np.float64); Ff=To@Fc@np.linalg.inv(To)   # in full-frame space
+            M=(Ff@np.vstack([M,[0,0,1]]))[:2].astype(np.float32)
         a=np.clip(wa(p03),0,1); b=over(b,wa(F[2],cv2.BORDER_REPLICATE),a); sa=np.maximum(sa,a)
     # the next one rises from behind the rim (c 180-193, slowing), stands, then presses down to the
     # crouch's height (c 197-199) so the change of drawing at 200 has no jump in his size
     if 180<=c<200:
         u=min((c-180)/13.0,1.0); dy=78*(1-u)**2.4
-        sq=(1.0,1.0,0.965,0.93,0.90)[max(c-195,0)] if c<200 else 1.0
+        sq=float(np.interp(c,[195,196,197,198,199],[1.0,1.0,0.965,0.93,0.90])) if c<200 else 1.0
         spr=shift(p13,0,dy)*np.clip((349-yy_full)/2.5,0,1); col=shift(F[12],0,dy)
         if sq<1: spr=np.clip(scale_about(spr,360,347,1+(1-sq)*0.5,sq),0,1); col=scale_about(col,360,347,1+(1-sq)*0.5,sq,cv2.BORDER_REPLICATE)
         b=over(b,col,spr); sa=np.maximum(sa,spr)
@@ -313,6 +355,8 @@ def frame(c):
     return look(b,sa,camera(c))
 if __name__=="__main__":
     import os; os.makedirs(OUT,exist_ok=True)
-    for c in range(lo,hi):
-        frame(c).save(OUT+"/f_%03d.png"%c,compress_level=1)
-        if c%15==0: print("frame",c,flush=True)
+    HALF="--half" in sys.argv                       # 60 fps: frame k is clock time k/2 on the same 225-frame clock
+    for k in range(lo,hi):
+        c=k/2.0 if HALF else k
+        frame(c).save(OUT+"/f_%03d.png"%k,compress_level=1)
+        if k%15==0: print("frame",k,flush=True)

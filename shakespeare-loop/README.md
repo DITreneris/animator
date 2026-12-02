@@ -143,3 +143,42 @@ over the last four frames of each bar, so frame 224 and frame 0 are lit the same
 Known: the big gear's spokes are doubled; the crank rocks; the 16 sources are 1080×1920 and the film
 is framed at 1.5×–1.9×; the plate's lettering is not readable at phone size (the address goes in the
 caption). Not yet shown to anyone with sound on; the waltz is measured, not listened to.
+
+## 60 fps version (1 Dec)
+
+- `src/stage_b.py --half`: frame k is clock time k/2 on the same 225-frame clock; 450 frames, same 7.5 s, same
+  sound. Every even frame equals the 30 fps frame at that time (difference 0.000). `src/encode60.sh` encodes.
+- Two things stepped through poses by whole frame number (the lean at 8-10, the squash at 195-199): they now
+  blend between their values. The downbeat light's ramp overshot to 1.125 at the half frame before each bar line
+  (12 % brighter, then back): capped at 1.0. The 30 fps frames are unchanged by both fixes.
+- Measured: median step 1.27 (30 fps: 2.4), join 0.24 (0.40). The held pose changes still switch at the same
+  moments, so the small man keeps his stop-motion steps while the camera and the machine get twice the frames.
+- File: 60/1, 450 frames counted, 24 MB (30 fps: 14 MB); -14.5 LUFS, -2.3 dBFS.
+- Gate: PASS. `--validate` 3 of 5: the planted fade walks through L5 (the known hole), and the planted frozen card
+  walks through L4: its exemption ("the tail is frame 0's own hold") fires because the seam (1.3) is under twice
+  the p80 step (5.3, the camera push). Measured directly: the real tail moves 0.89 per frame, the sound's last
+  0.3 s is -4.1 dB against the film, wrap step 0.015.
+
+### 60 fps v2: travel before the small man's drawing swaps
+
+- His three changes of drawing (clock 11, 15, 24) stayed one-frame swaps at 60 fps. Now, in the 60 fps build only,
+  the old drawing (arm, bowl, figure) travels toward the new one's place over the frames before the swap (2 frames at
+  clock 11, 3 at 15 and 24): a fraction of the affine found by ECC between the two layers' alpha masks (shape on
+  shape), the lips kept still (their flesh only: the bowl's brass travels), at clock 15 the figure kept still too
+  (it slides on as its own sprite).
+- Tried and dropped: DIS flow morph (two figures, two bowls), the same move on whole frames (locked onto the static
+  wall: no motion), a 50/50 dissolve of the aligned drawings (one affine cannot line up a two-segment arm: ghost bowls).
+- Honest result: the full move only lands the old shape partly on the new one (IoU 0.60 → 0.73 at best); the drawings
+  differ in shape, not just place. The swaps stay almost as big (5.4 → 4.7, 4.2 → 4.0, 5.6 → 5.4); the travel adds
+  motion before each. A real fix would rig the arm and bowl as one cut-out on its joints (not done).
+- Gate PASS; frames 30 and 48 equal the 30 fps frames; the 30 fps build is unchanged (the moves exist only with --half).
+
+## Cover (2 Dec)
+
+- `self_made_man_cover.png` (1080x1920), made by `src/cover.py` from the film's own picture at clock 4: the small man
+  steps toward the mouth. Camera 1.28x (centre 450, 670), the film's title layer moved 150 px down and 22 px left.
+- Why not a film frame: profile grids crop covers to the centre (3:4 on TikTok, 4:5 on Instagram); the film's title
+  sits at y 160-345 and was cut off in both (`board/cover_options_rejected.jpg`, A). Moving only the title put it on
+  the small man and the bowl (B, C). Now title, face, figure and machine sit inside both crops
+  (`board/cover_grid_check.jpg`); the 4:5 grid trims the top of his hair only.
+- The rows above the painting's top edge (outside both crops) are plain wall, blurred so no mirror shows.
