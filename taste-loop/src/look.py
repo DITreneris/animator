@@ -37,7 +37,9 @@ def spoon(img,ang,full=True,front=None):
     """the spoon turned by ang degrees about its hinge (+ = the bowl goes down); front: alpha drawn over it (the bowl's rim)"""
     M=R(HINGE,ang); s=warp(SP_FULL if full else SP_EMPTY,M); a=warp(A_FULL if full else A_EMPTY,M,cv2.INTER_LINEAR)
     sh=soft(warp(SPOON,M,cv2.INTER_LINEAR),5); sh=np.roll(np.roll(sh,10,0),-4,1)*0.35   # its shadow on the wall
-    img=img*(1-sh[...,None])
+    near=float(np.clip((ang-1.5)/4.0,0,1))                    # close to the tongue: a softer, wider contact shadow on it
+    sh2=soft(warp(SPOON,M,cv2.INTER_LINEAR),9); sh2=np.roll(np.roll(sh2,16,0),-6,1)*0.30*near*TONGUE
+    img=img*(1-sh[...,None])*(1-sh2[...,None])
     if front is not None: a=a*(1-front)
     return over(img,s,a)
 def spoon_bowl_at(ang):
@@ -56,8 +58,8 @@ def lever(img,ang):
     return img,M@np.array([LEV_RING[0],LEV_RING[1],1.0])
 def _bez(p0,p1,p2,n=40):
     t=np.linspace(0,1,n)[:,None]; return (1-t)**2*p0+2*(1-t)*t*p1+t*t*p2
-def thread_eye(img,eye,ring,slack=0): return thread(img,ring,slack,eye)
-def thread(img,ring,slack,eye=None):
+def thread_eye(img,eye,ring,slack=0,pulse=None): return thread(img,ring,slack,eye,pulse)
+def thread(img,ring,slack,eye=None,pulse=None):
     """the red cord: arm eye -> over the top pulley -> down past the lower pulley -> the lever's ring.
     slack in px: the last run bows out to the left as the ring rises (the cord has length to spare)"""
     r1=22.0; r2=20.0
@@ -80,7 +82,12 @@ def thread(img,ring,slack,eye=None):
     lay=soft(lay,0.6); hl=soft(hl,0.5)*lay; dk=soft(dk,2.0)*(1-lay)
     img=img*(1-0.35*dk[...,None])
     img=over(img,np.array([128,22,20],np.float32)+0*img,lay)
-    return img+hl[...,None]*np.array([95,40,32],np.float32)
+    img=img+hl[...,None]*np.array([95,40,32],np.float32)
+    if pulse is not None and 0<=pulse<=1:                       # the signal: a warm bead running up the cord, ring -> eye
+        s_=(1-pulse)*L[-1]; i=min(max(np.searchsorted(L,s_),1),len(path)-1); p=path[i]
+        g=np.exp(-((xx-p[0])**2+(yy-p[1])**2)/(2*9.0**2)); g2=np.exp(-((xx-p[0])**2+(yy-p[1])**2)/(2*26.0**2))
+        img=img+(g*1.0*lay+g2*0.35)[...,None]*np.array([255,190,110],np.float32)
+    return img
 
 # ---------------- the sugar bowl (edit 4, only the bowl)
 E4=A['E4']; BOWL_A=A['BOWL_A']; SHB=A['SHB']
@@ -155,7 +162,7 @@ _keep=1-cv2.dilate(_am.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float
 _Bw=cv2.GaussianBlur(UNDER*_keep[...,None],(0,0),25)/(cv2.GaussianBlur(_keep,(0,0),25)[...,None]+1e-3)
 _src=cv2.remap(UNDER,xx,(yy+60).astype(np.float32),cv2.INTER_LINEAR); _Bs=cv2.GaussianBlur(_src,(0,0),25)
 _arm_inp=UNDER*(1-_am[...,None])+(_src*(_Bw+4)/(_Bs+4))*_am[...,None]
-def arm_and_crown(img,tilt,drop,swell,glow):
+def arm_and_crown(img,tilt,drop,swell,glow,shiver=0.0):
     """tilt: degrees, + lowers the rod end (raises the thread's eye). drop: px the crown has come down in all.
     Returns the image and the thread's eye position."""
     m=cv2.dilate(ARM.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
@@ -169,7 +176,7 @@ def arm_and_crown(img,tilt,drop,swell,glow):
         rod=cv2.resize(strip,(strip.shape[1],L),interpolation=cv2.INTER_LINEAR)
         x0=int(round(top[0]))-5; y0=int(round(top[1])); c=img.copy(); c[y0:y0+L,x0:x0+11]=rod
         mm=np.zeros((H,W),np.float32); mm[y0:y0+L,x0:x0+11]=1; img=over(img,c,soft(mm,0.6))
-    T=np.float32([[1,0,top[0]-ROD_X],[0,1,drop]])
+    T=np.float32([[1,0,top[0]-ROD_X+shiver],[0,1,drop]])
     img=over(img,warp(PL,T),warp(soft(CROWN_BACK,0.8),T,cv2.INTER_LINEAR))
     img=brain(img,swell,glow)                                                            # the brain over the band's inside
     img=over(img,warp(PL,T),warp(soft(CROWN_FRONT,0.8),T,cv2.INTER_LINEAR))
@@ -256,3 +263,135 @@ def spring(img,c):
     sx=np.where((xx>=nx0)&(xx<=x1),x1-(x1-xx)*(L/(x1-nx0)),xx).astype(np.float32)
     s=cv2.remap(PL,sx,yy,cv2.INTER_LINEAR); a=soft(SPR*(xx>=nx0),0.8)
     img=over(img,_spr_inp,soft(SPR,0.8)); return over(img,s,a)
+
+# =====================================================================================================
+# v3 parts (motion v2, after the second review): the tongue bends toward the sugar (no crush), sugar as grains
+# with a wet patch, the spring compresses on a collar that slides along the axle
+# =====================================================================================================
+def tongue_bend(img,k,lift=0.12,ang=17.0):
+    """picture 1's tongue, its tip swung toward the sugar (to its right) and lifted a little toward us.
+    The root stays; length, width and the central groove are kept. k 0..1."""
+    sh0=soft(TONGUE,9)
+    if k<1e-3:
+        img=img*(1-0.30*np.roll(np.roll(sh0,12,0),3,1)[...,None]*(1-TONGUE[...,None]))
+        return over(img,PL,soft(TONGUE,0.8))
+    Lh=T_TIP-T_ROOT; dx=xx-T_CX; dy=yy-T_ROOT
+    v=np.clip(dy/Lh,0,1.2); f=ss_(np.clip((v-0.28)/0.72,0,1))**1.6
+    th=np.radians(ang)*k*f                                      # dest -> src; + swings the tip to its right, toward the sugar
+    c,s_=np.cos(-th),np.sin(-th)
+    sx=c*dx-s_*dy; sy=s_*dx+c*dy
+    sy=np.where(dy>0,sy/(1-lift*k*f),sy)                         # the lifted tip is seen shorter
+    above=yy<T_ROOT; sx=np.where(above,dx,sx); sy=np.where(above,dy,sy)
+    mx=(T_CX+sx).astype(np.float32); my=(T_ROOT+sy).astype(np.float32)
+    t=cv2.remap(PL,mx,my,cv2.INTER_LINEAR); a=cv2.remap(soft(TONGUE,0.8),mx,my,cv2.INTER_LINEAR)
+    # light: the side turned toward the light brightens, the inside of the bend darkens a little
+    shade=1+0.08*k*f*np.tanh(dx/80.0)
+    t=t*shade[...,None]
+    sh=soft(a,9); img=img*(1-0.30*np.roll(np.roll(sh,12+int(10*k),0),3,1)[...,None]*(1-a[...,None]))
+    return over(img,t,a)
+def ss_(x): x=np.clip(x,0,1); return x*x*(3-2*x)
+def grain(img,pos,scale,rot=0.0,alpha=1.0,melt=0.0):
+    """one sugar grain: the crystal sprite, small; melting: smaller, glassier"""
+    if scale<0.02 or alpha<0.02: return img
+    M=cv2.getRotationMatrix2D((float(CRYS_C[0]),float(CRYS_C[1])),rot,scale); M[:,2]+=np.array(pos)-CRYS_C
+    c=warp(_CR,M); a=warp(CRYS_A,M,cv2.INTER_LINEAR)*alpha
+    g=lum(c)[...,None]; c=(c*0.7+g*0.3)*1.05
+    under=img; c=c*(1-0.45*melt)+under*0.45*melt+melt*18                 # translucent as it melts
+    sh=np.roll(np.roll(soft(a,2),3,0),2,1)*0.35; img=img*(1-sh[...,None])
+    return over(img,c,a)
+_HP=lum(PL)-cv2.GaussianBlur(lum(PL),(0,0),2.5)
+def wet(img,center,size,amt):
+    """a wet shine spreading on the tongue under the sugar"""
+    if amt<0.02: return img
+    m=np.exp(-(((xx-center[0])/(46*size))**2+((yy-center[1])/(22*size))**2))*amt
+    spec=np.clip(_HP*2.2,0,40)*m
+    return img*(1+0.05*m[...,None])+spec[...,None]*np.array([1.0,0.95,0.92],np.float32)+m[...,None]*np.array([10,8,8],np.float32)
+# the spring: the coil between the bracket (left) and its post (right) sits on the axle; compressed, its left end
+# rides on a collar that slides right along the axle, so both ends stay on something
+SPR2=rect(712,1072,836,1118); AXLE_Y=1095.0
+def spring2(img,c):
+    if c<1e-3: return img
+    x0,x1=716.0,834.0; Lsp=x1-x0; nx0=x0+0.22*Lsp*c
+    img=over(img,_spr_inp,soft(SPR2,0.8))
+    # the axle: a brass rod from the bracket to the post
+    rod=np.exp(-((yy-AXLE_Y)/3.2)**2)*((xx>=708)&(xx<=838)); hl=np.exp(-((yy-AXLE_Y+1.5)/1.2)**2)*((xx>=708)&(xx<=838))
+    img=over(img,np.array([120,88,40],np.float32)+0*img,rod*0.95); img=img+hl[...,None]*np.array([70,60,30],np.float32)
+    sx=np.where((xx>=nx0)&(xx<=x1),x1-(x1-xx)*(Lsp/(x1-nx0)),xx).astype(np.float32)
+    sp=cv2.remap(PL,sx,yy,cv2.INTER_LINEAR); a=soft(SPR2*(xx>=nx0),0.8)*((PL[...,0]-PL[...,2])>30)[...,None].squeeze()
+    a=cv2.remap(a.astype(np.float32),sx,yy,cv2.INTER_LINEAR)
+    img=over(img,sp,a)
+    # the collar: a short brass sleeve at the coil's left end
+    col=((np.abs(xx-(nx0-3))<4)&(np.abs(yy-AXLE_Y)<13)).astype(np.float32)
+    shade=0.75+0.35*np.exp(-((yy-AXLE_Y+5)/6)**2)
+    img=over(img,np.array([170,128,62],np.float32)*shade[...,None],soft(col,0.7))
+    return img
+
+# =====================================================================================================
+# v4 parts (motion v3, grill 3): the crown presses the brain (squash -14 % / +9 %, bulge round the band, a dent at
+# the band, contact shadow), the cushion gives, the brain glows while pressed
+# =====================================================================================================
+# the wall behind the brain, so a shorter brain does not leave its old top behind: rows from 150 px above, toned
+_bm=cv2.dilate(BRAIN.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)*(yy<750)
+_kp=1-cv2.dilate(_bm.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
+_Bw2=cv2.GaussianBlur(UNDER*_kp[...,None],(0,0),25)/(cv2.GaussianBlur(_kp,(0,0),25)[...,None]+1e-3)
+_src2=cv2.remap(UNDER,xx,(yy-150).astype(np.float32),cv2.INTER_LINEAR); _Bs2=cv2.GaussianBlur(_src2,(0,0),25)
+BRAIN_BG=_src2*(_Bw2+4)/(_Bs2+4)
+SQY,SQX=0.14,0.09
+def brain_press(img,p,glow,yb):
+    """picture 1's brain pressed by the crown: p 0..1. yb: the crown band's lower edge (dest), where the dent is."""
+    img=over(img,BRAIN_BG,soft(_bm,1.5))
+    px,py=BRAIN_PIV
+    if p<1e-3: b=PL; a=BRAIN_A
+    else:
+        sy=1-SQY*p
+        dent=np.exp(-((yy-yb)/7.0)**2)
+        mid=np.exp(-((yy-(py-55*sy))/45.0)**2)                          # bulges most at its middle
+        wx=1+SQX*p*(0.55+0.45*mid)-0.05*p*dent                           # narrower right at the band: the dent
+        mx=(px+(xx-px)/wx).astype(np.float32); my=(py+(yy-py)/sy).astype(np.float32)
+        b=cv2.remap(PL,mx,my,cv2.INTER_LINEAR); a=cv2.remap(BRAIN_A,mx,my,cv2.INTER_LINEAR)*(yy<752)
+        sh=np.exp(-((yy-(yb+5))/5.0)**2)*a*0.38*p                        # the band's contact shadow on the tissue
+        b=b*(1-sh[...,None])
+    b=b*(1+a[...,None]*np.array([0.16,0.07,-0.06],np.float32)*glow)
+    img=over(img,b,a)
+    halo=soft(a,24)*glow*0.20*(1-a)
+    return img+halo[...,None]*np.array([255,196,110],np.float32)
+def cushion(img,p):
+    """the velvet gives under the load: everything on it (collar, brain, crown) sinks by up to 5 px"""
+    if p<1e-3: return img
+    D=9.0*p; y0,y1,yc=600.0,812.0,742.0                          # final: 9 px (5 was not seen on a phone)
+    s=np.where(yy<y0,0,np.where(yy<640,(yy-y0)/40.0,np.where(yy<yc,1.0,np.clip((y1-yy)/(y1-yc),0,1))))
+    m=soft(((xx>458)&(xx<698)).astype(np.float32),8)
+    sy_=(yy-D*s*m).astype(np.float32)
+    return cv2.remap(img,xx,sy_,cv2.INTER_LINEAR)
+def arm_and_crown2(img,tilt,drop,press,glow,shiver=0.0):
+    M=R(ARM_PIV,-tilt)
+    m=cv2.dilate(ARM.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
+    img=over(img,_arm_inp,soft(m,1.2))
+    eye=M@np.array([ARM_EYE[0],ARM_EYE[1],1.0]); top=M@np.array([ROD_X,404.0,1.0])
+    cy0=470.0+drop; strip=PL[404:470,ROD_X-5:ROD_X+6]; L_=int(round(cy0-top[1]))
+    if L_>2:
+        rod=cv2.resize(strip,(strip.shape[1],L_),interpolation=cv2.INTER_LINEAR)
+        x0=int(round(top[0]))-5; y0=int(round(top[1])); c=img.copy(); c[y0:y0+L_,x0:x0+11]=rod
+        mm=np.zeros((H,W),np.float32); mm[y0:y0+L_,x0:x0+11]=1; img=over(img,c,soft(mm,0.6))
+    T=np.float32([[1,0,top[0]-ROD_X+shiver],[0,1,drop]])
+    img=over(img,warp(PL,T),warp(soft(CROWN_BACK,0.8),T,cv2.INTER_LINEAR))
+    img=brain_press(img,press,glow,yb=560.0+drop)
+    img=over(img,warp(PL,T),warp(soft(CROWN_FRONT,0.8),T,cv2.INTER_LINEAR))
+    img=cushion(img,press)
+    img=over(img,warp(PL,M),warp(soft(ARM,0.8),M,cv2.INTER_LINEAR))
+    return img,eye
+def dent(img,center,amt):
+    """the tongue gives a little under the sugar: a soft darker ring round a lighter, wetter middle"""
+    if amt<0.02: return img
+    r=np.sqrt(((xx-center[0])/58.0)**2+((yy-center[1])/26.0)**2)
+    ring=np.exp(-((r-1.0)/0.28)**2)*amt; mid=np.exp(-(r/0.7)**2)*amt
+    return img*(1-0.10*ring[...,None])*(1+0.04*mid[...,None])
+def spring_wind(img,c):
+    """the torsion spring on the tongue's axle winds as the tongue turns: the coils bunch toward the bracket and
+    travel along the axle; both ends stay where they are (no gap, nothing drawn in)"""
+    if c<1e-3: return img
+    x0,x1=716.0,834.0; Lsp=x1-x0; u=np.clip((xx-x0)/Lsp,0,1)
+    sh=9.0*c*np.sin(np.pi*u)                                     # zero at both ends
+    sx=(xx+sh).astype(np.float32)
+    s=cv2.remap(img,sx,yy,cv2.INTER_LINEAR); m=soft(SPR2,1.0)
+    return over(img,s,m)

@@ -121,3 +121,86 @@ Boards: `board/strip_overview_v1.jpg` (every 3rd frame, a row per bar), `board/s
 - Measured: median step 0.13, join 0.49 (the landing; largest step 0.71, the spoon leaving the bowl), 118 of 225
   frames near-still (step < 0.15), bars 0.06 / 0.20 / 0.30 / 0.15 / 0.24. Bar 1, the crowning, is the stillest
   bar of the film: the punchline holds, but at feed size it is a still picture for 1.5 s.
+
+## Motion v2, after the second review (2 Dec)
+
+The second review (ChatGPT, on the v1 strips) against our frames: right that the lick squashed the tongue into a
+square cushion (both reviews), that the sugar was a static lump 198-224, that bars 1 and 3-4 sat still (we measured
+118 of 225 frames near-still), that the spring's left end came off its bracket, and that a signal up the red cord
+would show the cause. Wrong on 24 fps (we are 30, 7.5 s) and on "a consistent spoon pivot" (one hinge already);
+a rigid spoon on one hinge cannot keep its bowl level and tip it as well.
+- The lick: picture 1's tongue bent, not crushed. The root stays; below 28 % of the length the tongue turns up
+  to 17 deg toward the sugar, the tip lifted (seen 12 % shorter). Length, width and the groove are kept; the
+  strip it uncovers is plate edit 3. (First render swung it away from the sugar: the sign.)
+- The sugar: 11 grains (the crystal sprite at 0.30-0.48), in the spoon from the dip, sliding off its lip one by
+  one (193-198) as the spoon tips 13 deg and holds, bouncing on landing, slumping, each melting on its own clock
+  (smaller and glassier), three stragglers into bar 2, a wet shine spreading under them.
+- Bar 1: the tongue savours (0.86-1.0 on each beat), the glow pulses with it, grains melt from the first beat,
+  the crown shivers on landing (2.2 px, frames 0-9).
+- The cause: a warm bead runs up the cord from the lever's ring to the arm's eye (204-213); the crown is released
+  when it arrives and falls 213-224. The spring compresses on a collar that slides along a drawn axle.
+- Measured: median step 0.17, join 0.46 (largest 0.91, the lick), near-still 100 of 225, bars 0.13 / 0.18 / 0.30 /
+  0.14 / 0.31. Boards: `board/strip_overview_v2.jpg`, `strip_delivery_v2.jpg`, `strip_crown_v2.jpg`.
+
+## Motion v3, after the third review and grill 3 (2 Dec)
+
+Third review (ChatGPT, Lithuanian, on the v2 strips): right that the crown had no weight (the brain swelled
+*taller* under it, no dent, no contact shadow, no cushion), that the crown needed contact and press phases, that
+the grains read as one white patch from ~210, that the brain should come back later than the crown. Already done
+before it: the pulse travels the cord, one spoon hinge. Not taken: a 3-5 deg tongue (invisible at phone size).
+Grill 3 picks: A, greedy pleasure (the pressed brain flushes and glows; the joke stays "the crown lasts as long
+as the sugar"); squash -14 % height / +9 % width (-10 % is ~3 px on a phone); contact at 219, pressed hardest on
+0; 8 grains with two big ones. Measured, not asked: a 25 deg pour puts the spoon's bowl on the tongue's right
+bracket at (720, 1102), so 16 deg and a 1.5 deg settling swing.
+- The press: the brain is warped about its seat (bottom fixed): height x0.86, width up to x1.09 (most at its
+  middle), narrower right under the band (the dent), a contact shadow under the band; the cushion gives 5 px and
+  everything on it sinks. The original brain is taken out of the background (wall from 150 px above, toned).
+- The crown: free fall 209-219, contact 219, pressed 219 -> 0 (104 -> 118 px, easing out), held through bar 1
+  breathing on the beat, lifted 48-84; the tissue comes back 3 frames behind it. Pulse 201-209.
+- Sugar: 8 grains (0.45-0.60, two at 0.85 / 0.75), spread over ~95 x 44 px, wet edges from the moment they land,
+  sliding toward a dent in the tongue under the heap.
+- The spring is a torsion spring on the tongue's axle: its coils bunch and travel as the tongue turns, both ends
+  stay (a drawn axle and collar looked pasted on).
+- Measured: median step 0.18, the seam 0.07 (it falls to 0.03 into 0 and rises after: the press runs through
+  it), near-still 95 of 225, bars 0.14 / 0.21 / 0.30 / 0.14 / 0.34.
+
+## v01 rendered with sound (2 Dec)
+
+- `src/music.py`: pizzicato and bassoon in D major, oom-pah-pah. Bar 1 crowned (D, a note up on each savour
+  beat, a twinkle), bar 2 the crown goes (G, the line walks down), bar 3 craving (A), bar 4 the near-miss (a
+  nervous tremolo), bar 5 the bassoon walks up into the press; the D chord on 0. Every effect on a timeline event:
+  the spoon's ratchet home (10), the arm's creak lifting the crown (48), a glassy tink as each grain melts, a wood
+  knock and two sugar crunches at the dip (98-116), the twitch's slurp (152) and the crown's clink (156), the
+  spoon's silver tink as it tips (190), a tick as each grain leaves the lip and another as it lands, the lick
+  (199), a rising whistle as the pulse runs up the cord (201-209), air as the crown falls, a muffled clang and a
+  wet squish at contact (219), the cushion's spring (221).
+- After AAC -14.7 LUFS, peak -3.6 dBFS. Sharp-attack ticks pushed the AAC peak to -1.9 with any limiter; giving
+  them a 1-3 ms attack brought it to -4.1 at the same setting. GAIN 12.2, LIM 0.55.
+- `sweet_tooth_60fps_v01_1080.mp4` (450 frames, `--half`, ~7 s a frame with three workers) and
+  `sweet_tooth_v01_1080.mp4` (225), with `_x3`. Gate PASS on both (seam 0.78 / 0.66 on the decoded files,
+  sound wrap 0.03, tail +4.2 dB); `--validate` 5 of 5 on 60 fps (the repo gate catches the planted fade).
+- Not checked: the sound is measured, not heard; the grains are ~7-9 px at phone width (14 for the big two).
+
+## Cover (2 Dec)
+
+`sweet_tooth_cover.png` from `src/cover.py`: frame 0 (the crown pressed hardest) pushed in x1.10 about (540, 930).
+Frame 0 already fits both grid crops (title, crown, tongue, bowl and plate inside y 285-1635), but the carved base
+panels took a quarter of the 4:5 thumbnail; pushed in, the machine fills it and the title stays at y 478-631.
+Nothing moves under the title in the film (blurred max change in its box 5.1, the brain's glow at its edge).
+
+## Final pass, grill 4 (2 Dec)
+
+Tomas: the sound is good; the sugar a bit larger; finalize. Picks: sugar 1.3x, same 8 grains (scales 0.65-1.1);
+the near-miss stronger; the spoon's shadow on the tongue and a deeper cushion (9 px); then render, gate, lessons, PR.
+- Measured for the near-miss: at 5.5 deg the spoon's bowl hovers 4 px above the tongue's top edge; at 7 it
+  touches. So the full spoon comes to 5.5 deg (140-159), the tongue reaches for it (bend up to 0.45, 148-174) and
+  the spoon is snatched back to -3 deg (160-163) before it settles. Sounds: ratchet in (141), slurp (150), ratchet
+  out (162).
+- Strips before the render: `board/strip_final_nearmiss.jpg` (135-179), `board/strip_final_sugar.jpg` (190-27).
+
+## Final (2 Dec)
+
+`sweet_tooth_60fps_final_1080.mp4` (450 frames) and `sweet_tooth_final_1080.mp4` (225), with `_x3`; the cover
+`sweet_tooth_cover.png` redone with the larger sugar. Gate PASS on both (seam 0.79 / 0.67 on the decoded files,
+sound wrap 0.04, tail +4.3 dB), `--validate` 5 of 5. -14.6 LUFS, -3.8 dBFS (GAIN 11.6, LIM 0.55). Frames pulled
+from the file: `board/final_frames_from_file_270.png`. Lesson 282.

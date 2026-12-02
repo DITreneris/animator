@@ -1497,3 +1497,40 @@ sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank
   through L5 (the known hole, lesson 276), and the sound is v02's, measured then: no fade at the wrap.
 - Not checked: nobody has heard it.
 
+## 282. *SWEET TOOTH*: eight pictures played twice, three reviews, a crown with weight (2 Dec)
+
+- **Measure first caught a palindrome.** The 16 "frames" were 8 pictures played forward and back (frame k equals
+  frame 17-k pixel for pixel): the join was 0.0 only because 16 *is* 1, and the film undid itself (the crown rose
+  again, the sugar never left the spoon). A join of exactly zero is a reason to look, not a pass.
+- **Ask for the picture the motion needs, then use only its zone.** Three Gemini edits were needed: the curled tongue
+  (later dropped), the sugar bowl (the spoon's reach measured against it, 345 px from the hinge to 321-333 to the
+  openings) and the plate with the tongue removed. Each came back a full redraw (correlation 0.89-0.95); only the
+  zone was used. The plate edit gave more than asked: the plate's lever continued under the tongue to its hinge,
+  which became the lever's pivot. Rebuilding the hidden plate from the visible rim failed three ways (streaks,
+  pink, an outline).
+- **Generated pictures move parts between frames.** Picture 8's rod hung at x 502, picture 1's at x 566: a zone swap
+  from picture 8 hung the crown from the wrong place. The crown is now two layers round picture 1's own brain (it
+  hangs above eye level, so the ring under the jewelled band is the band's inside, seen from below, and goes
+  behind the brain).
+- **Three outside reviews (ChatGPT), checked against measurements, not taken whole.** Right: the arm must visibly
+  tip; the sugar must be its own sprites; the lick squashed the tongue into a cushion; the crown had no weight (the
+  brain swelled *taller* under it); the crown needed contact and press phases. Wrong: a diagram pulling the arm's
+  left end down while the rod also went down (impossible with the pivot between); 24 fps timings; "the spoon cannot
+  reach the bowl" (it can, measured); a 25-40 deg pour (at 25 deg the bowl hits the tongue's bracket); a 3-5 deg tongue
+  (invisible on a phone).
+- **A crown with weight:** free fall, contact at 219 with a sudden slowing, pressed hardest on 0 (the thumbnail),
+  held, lifted, the tissue back 3 frames later; the brain warped about its seat (height x0.86, width up to x1.09,
+  a dent under the band, a contact shadow), the cushion giving 9 px. With the contact before the seam the press runs
+  through it: steps fall to 0.03 into frame 0 and rise after (join 0.07, was 0.46).
+- **A tongue bends, it does not crush.** Foreshortening the lower half read as a square cushion (both reviews); a
+  bend about the fixed root (up to 17 deg toward the sugar, the tip seen 12 % shorter) keeps length, width and groove.
+- **A spring on an axle is a torsion spring.** Compressing it toward one post pulled its end off the bracket; a drawn
+  axle and collar looked pasted on; winding the coils in place (a shift that is zero at both ends) needs nothing new.
+- **Grains, not a lump, and sized in phone pixels.** 8 grains at 0.45-0.85 of the crystal read as a white patch; at
+  1.3x (9-12 px on a phone, 18 for the big two) they read as crystals. Wet edges from the moment they land.
+- **AAC peaks are not monotonic in the limiter.** Sharp-attack ticks pushed the AAC peak to -1.9 dBFS at any limit;
+  1-3 ms attacks fixed it. A *lower* limit then made it worse (-0.4: the limiter squares the slurp's waveform);
+  a little less gain at the old limit gave -14.5 LUFS at -3.8 dBFS. Measure each setting after AAC.
+- Final: `sweet_tooth_60fps_final_1080.mp4` and `sweet_tooth_final_1080.mp4`, gate PASS, `--validate` 5 of 5,
+  -14.6 LUFS, -3.8 dBFS. The sound was heard by Tomas ("sound is good").
+

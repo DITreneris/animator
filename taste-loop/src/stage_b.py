@@ -1,27 +1,33 @@
-"""SWEET TOOTH frames: python3 src/stage_b.py OUT --from A --to B [--half] [--list a,b,c]"""
+"""SWEET TOOTH frames v2: python3 src/stage_b.py OUT --from A --to B [--half] [--list a,b,c]"""
 import os, sys, time, numpy as np, cv2
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import look as L, timeline as T
-BOWL_OCC=L.BOWL_A*(L.yy>1150)                      # the sugar bowl in front of the spoon when it dips
+BOWL_OCC=L.BOWL_A*(L.yy>1150)
+LIP=np.array([-62.,-6.])                                   # the spoon bowl's lip, relative to its centre (unturned)
 def frame(c):
-    k=T.lick(c)
     img=L.UNDER_T.copy()
-    img=L.spring(img,T.spring(c))
     img,ring=L.lever(img,T.lever(c))
-    sc=T.crys_scale(c); fall=T.crys_fall(c)
-    on_tongue=(sc>0.02 and fall is None) or (fall is not None and fall[0]>=1.0)
-    img,cpos=L.tongue(img,k,T.CRYS_ON_TONGUE if on_tongue else None)
+    img=L.tongue_bend(img,T.lick(c))
+    img=L.spring_wind(img,T.spring(c))
+    a_,sz=T.wet(c); img=L.dent(img,T.HEAP,min(1.0,a_*1.6)); img=L.wet(img,T.HEAP,sz,a_)
+    G=T.grains(c)
+    for st,p,sc,rot,al,m in G:
+        if st=='tongue': img=L.grain(img,p,sc,rot,al,m)
     img=L.bowl(img)
-    img,eye=L.arm_and_crown(img,T.arm_tilt(c),T.crown_drop(c),T.swell(c),T.glow(c))
-    img=L.thread_eye(img,eye,ring)
-    if on_tongue and cpos is not None:
-        b=fall[1] if fall is not None else 0.0
-        img=L.crystal(img,cpos+[0,b],scale=max(sc,0.05),alpha=min(1.0,sc*3),glint=0.25*(1-sc))
-    elif fall is not None:                          # between the spoon's lip and the tongue
-        p0=L.spoon_bowl_at(T.spoon_ang(c))+[-14,-18]; p1=T.CRYS_ON_TONGUE; t=fall[0]
-        p=p0+(p1-p0)*t+np.array([0,-30*t*(1-t)])
-        img=L.crystal(img,p,rot=-40*t)
-    img=L.spoon(img,T.spoon_ang(c),full=T.spoon_full(c),front=BOWL_OCC if T.spoon_in_bowl(c) else None)
+    img,eye=L.arm_and_crown2(img,T.arm_tilt(c),T.crown_drop(c),T.press(c),T.glow(c),T.shiver(c))
+    img=L.thread_eye(img,eye,ring,pulse=T.pulse(c))
+    ang=T.spoon_ang(c); M=L.R(L.HINGE,ang)
+    img=L.spoon(img,ang,full=False,front=BOWL_OCC if T.spoon_in_bowl(c) else None)
+    tp=lambda off: M@np.array([L.BOWLC[0]+off[0],L.BOWLC[1]+off[1],1.0])
+    for i,(st,p,sc,rot,al,m) in enumerate(G):
+        if st=='spoon':
+            q=tp(p)
+            if T.spoon_in_bowl(c) and q[1]>1150: continue        # under the sugar in the bowl
+            img=L.grain(img,q,sc,rot-ang,al,m)
+        elif st=='fall':
+            t=p; q0=tp(LIP+[0,-4]); q1=T.G_LAND[i]
+            q=q0+(q1-q0)*t+np.array([0,-18*t*(1-t)])
+            img=L.grain(img,q,sc,rot,1.0,0.0)
     return L.finish(img)
 if __name__=="__main__":
     a=sys.argv[1:]; OUT=a[0]; os.makedirs(OUT,exist_ok=True); half="--half" in a
