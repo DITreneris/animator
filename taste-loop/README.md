@@ -112,3 +112,12 @@ Three edits registered at scale 1.00, correlation 0.89-0.90, the plate beside th
   shadow. Swapping only a band round the tongue left the old tip's outline on the shelf.
 - The lick: root fixed; beyond 55 % of the length the tongue is foreshortened (the tip lifts toward us), a dark
   crease at the fold, a paler rim at the lifted edge, the sides scoop in, the whole draws back 7 %.
+
+## Motion v1, strips (2 Dec)
+
+`src/timeline.py` (the clock), `src/stage_b.py` (frames; `--half` for 60 fps). 1.2 s a frame at 1080.
+Boards: `board/strip_overview_v1.jpg` (every 3rd frame, a row per bar), `board/strip_delivery_v1.jpg` (every frame
+188-6). The spoon dips to 49 deg (its bowl at 840,1182, under the sugar heap, the bowl drawn in front of it).
+- Measured: median step 0.13, join 0.49 (the landing; largest step 0.71, the spoon leaving the bowl), 118 of 225
+  frames near-still (step < 0.15), bars 0.06 / 0.20 / 0.30 / 0.15 / 0.24. Bar 1, the crowning, is the stillest
+  bar of the film: the punchline holds, but at feed size it is a still picture for 1.5 s.
