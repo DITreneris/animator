@@ -44,7 +44,9 @@ E → A with the light, tied across the seam. Events are made once and reused in
 
 `src/frames.py` runs every stage in memory at any moment of the clock, so the 60 fps cut is 450 rendered frames,
 not interpolated ones. At integer moments it matches the 30 fps stages (mean difference 0.5 levels, a few hundred
-scattered pixels at most). The shakes step on the 30 fps beat: each offset is held for two frames at 60.
+scattered pixels at most). The shakes step on the 30 fps beat: each offset is held for two frames at 60. The 60 fps files are encoded at
+crf 14 with no rate cap: with the 30 fps settings the encoded seam (the last frame against the first, an I-frame)
+was 2x the typical step and the gate failed, although the rendered frames join at 0.29 against a median of 0.30.
 
 ## Outputs (build/, not in the repo)
 
