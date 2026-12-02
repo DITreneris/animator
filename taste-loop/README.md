@@ -68,3 +68,17 @@ All four registered to picture 1 at scale 1.00, correlation 0.93-0.94; all are f
   shelf beside the plate, not on it: the plate is the scale pan whose lever works the thread, so the bowl must not
   weigh on it.
 Board: `board/sugar_bowl_edits_vs_master.jpg` (yellow: the spoon's reach).
+
+## Stills (2 Dec)
+
+`src/stage_a.py` (the plate and the parts), `src/look.py` (spoon, lever, thread, bowl, title, maker's plate as
+functions), `src/stills.py` (frame 0 and the rest pose). Board: `board/stills_parts_board.jpg`,
+`board/still_f0_crowning.jpg`, `board/stills_phone_270.png`.
+- Plate: picture 1 with the spoon, the crystal, the crown, the rod below its sleeve and the thread removed; rebuilt
+  by inpaint plus the wall's own grain. A first grain patch had the spoon handle in it and tiled a ghost handle.
+- Frame 0: the crowned brain from picture 8 with a warm glow, the curled tongue from edit C (its own spoon kept
+  out of the zone), bowl 4, the lever lifted 7 deg, the thread slack, our spoon turned 7 deg and empty.
+- The empty spoon's bowl is edit C's empty bowl (same angle and size, 32 px lower), traced and shifted: inpainting
+  the crystal left a white lump, a mirrored front half pulled in the dark underside, a painted fill read flat.
+- Title SWEET / TOOTH, Cinzel Black 74, box x 665-979, y 520-659: between the hanging crown (to x 637) and the
+  gilt column; at 86 px it ran into both. Maker's plate on the shelf front under the tongue's tip.
