@@ -23,7 +23,7 @@ import ss_timing as T
 
 SR = si.SR
 P = ss_sb.PANELS
-DUR = round(T.duration(P) + 0.8 + 0.3 + 16 / 30.0, 3)
+DUR = round(T.duration(P) + 0.8 + 0.3 + 16 / 30.0 + 0.45, 3)
 L = int(SR * DUR)
 rng = np.random.default_rng(61)
 add, lp, tt = si.add, si.lp, si.tt
@@ -41,7 +41,9 @@ def R(t):
     a = T.remap(t, P)
     a = a + EXTRA if a > HOLD_AT else a
     a = a * 1.3 if a <= 1.0 else a + 0.3                        # v5
-    return a + WONT_HOLD if a >= WONT_AT - 2 / 30.0 else a
+    a = a + WONT_HOLD if a >= WONT_AT - 2 / 30.0 else a
+    import ss_anim6 as A6                                       # v7: the slow glasses-off (ss_anim6.STRETCH)
+    return A6.unwarp(a)
 
 
 # ---------------------------------------------------------------- effects
@@ -157,8 +159,8 @@ def mix():
     S = START
     add(fx, sx.whoosh(0.14), 0.10, 0.20)                                     # v6: the tag goes up to her lips
     add(fx, mwah(), 0.27, 0.75)                                              # v6: the kiss to the lens
-    add(fx, stamp(1), 0.75, 0.95)                                            # v6: THUNK on DON
-    add(fx, stamp(2), 0.917, 1.0)                                            # v6: THUNK on the kiss
+    add(fx, ding(1976, 0.35), 0.48, 0.18)                                    # v7: no stamps in the open (no spoiler):
+    #                                                                          a small ting as the print lands
     add(fx, sx.whoosh(0.25), 1.30, 0.25)                                     # the pull-out (v5's, at its film time)
     addf(click(3400, 0.5), S["s2b"] + 0.05, 0.5)                             # 2: the compact
     addf(thud(65, 0.5), S["s3b"], 1.0); addf(sx.thunk(0.2, 140), S["s3b"] + 0.02, 0.6)   # 3: the door bangs

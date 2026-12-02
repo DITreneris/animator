@@ -137,6 +137,11 @@ GLASSES = (16.0, 84.0, 1.00)                    # v6.2: the insert's glasses dra
 GLASSES_HAND = False   # v6.2e (cold test 2/2: "a hand with no body", "sausage fingers", the third time): the insert is
 #   the glasses alone, filling the frame; the wide shots either side show them in her hand
 GLASSES_PINCH = (95.0, 72.5, (-1.0, 0.10), 22)  # v6.2: the pinch on the right temple by the hinge, from the right edge
+LENS_REFL = ((-2.0, -5.0, 1.12, 1.05, -0.05, (-1, 0.4)),    # v7: left lens: nearer, bigger, he looks into it
+             (4.0, -1.0, 0.80, 0.74, 0.18, (-0.6, -0.4)))    # right lens: further, smaller, turned, his eyes down
+_HEAD = []
+IN_INSERT = [False]
+LENS_FADE = 0.30
 LENS2 = (0.09, (-1, 0.1))                       # v6.2: the right lens's reflection tilted and looking elsewhere
 #   (the two were the same picture: "a copy")
 GLASSES_PINCH_V61 = (84.0, 95.0, (-0.6, -0.8), 22)   # v6.1: her pinch on the right lens's lower rim (98-unit insert): x,
@@ -216,6 +221,8 @@ def _shot_hands(name):
         out.append((sb.ps, "pam", o_pam, pam))
     if name in ("s2b", "s3b"):
         out += _bent(name)
+    if name in ("s1", "s2b"):
+        out += lipstick_patches()
     if name == "s15b":
         out += _gift_down()
     table = {
@@ -246,7 +253,10 @@ def _shot_hands(name):
     if name == "s4b":
         out += _glasses()
         out += _glasses_out()
-        out += _walk_in()
+        gl_don = [n_ for m_, a_, o_, n_ in out if a_ == "don"]
+        out += _walk_in(gl_don[-1] if gl_don else None)   # v7: on top of the lens patch (it replaced it since v6.2e)
+        import ss_glasses63 as g63                    # v6.3: the glasses off with a canon pinch (after _glasses_out)
+        out += g63.patch()
     if name in ("s4b", "s12b"):                                       # their old purple sleeves (the cuff stubs)
         orig_cut = kit.cut
 
@@ -281,9 +291,11 @@ def _glasses():
             c.set_source_rgb(*kit.WALL); c.rectangle(-5, -5, 108, 184); c.fill()
             c.save(); c.translate(gx0, gy0); c.scale(gs, gs); c.translate(-gx0, -gy0)
             n[0] = 0; del _LATE[:]
+            IN_INSERT[0] = True
             try:
                 out = draw()
             finally:
+                IN_INSERT[0] = False
                 c.restore()
             if not GLASSES_HAND:                               # v6.2e: no hand; the temples run out of both edges
                 c.set_source_rgb(*kit.INK); c.set_line_width(2.4); c.set_line_cap(1)
@@ -301,16 +313,28 @@ def _glasses():
         return o_screen(k, tl, name, d)
 
     def don(k, *a, **kw):
+        if not IN_INSERT[0]:                                          # v7: the wide shot's Don is left alone
+            return o_don(k, *a, **kw)
         n[0] += 1
-        if n[0] == 2:                                                 # the right lens (the scratch call is outside d)
-            ang, look = LENS2
-            c = k.c
-            c.save(); c.rotate(ang)
+        if n[0] in (1, 2):                                            # v7 (audit: "two identical faces, copied"): each
+            dx, dy, sx, sy, ang, look = LENS_REFL[n[0] - 1]           # lens sees him from its own angle, a little
+            c = k.c                                                   # bent (a convex lens), and weaker
+            if not _HEAD:
+                import cairo as _ca
+                scr = kit.Ctx(_ca.Context(_ca.ImageSurface(_ca.FORMAT_ARGB32, 4, 4)), 0)
+                _HEAD.append(o_don(scr, 0, 0, 1.0, "stand", "smug", look=(-1, 0.4), shades="down")["head"])
+            hx_, hy_ = _HEAD[0]                                       # about his head (dx, dy: lens units)
+            c.save(); c.translate(hx_ - dx / 0.30, hy_ + dy / 0.30); c.rotate(ang); c.scale(sx, sy)
+            c.translate(-hx_, -hy_)
             try:
                 kw["look"] = look
-                return o_don(k, *a, **kw)
+                out = o_don(k, *a, **kw)
             finally:
                 c.restore()
+            c.save(); c.identity_matrix()
+            c.set_source_rgba(0.93, 0.96, 1.0, LENS_FADE); c.paint()  # the clip is the lens: the glass over his face
+            c.restore()
+            return out
         return o_don(k, *a, **kw)
 
     def speech(k, s, anchors, *a, **kw):
@@ -465,9 +489,9 @@ WALK = (0.70, 1.05, 150.0)     # v6.2e: s4b's clock; Don walks in from the right
 #   (he appeared in one frame at 0.7: "pops in" 2/2)
 
 
-def _walk_in():
+def _walk_in(inner=None):
     import ss_sb as sb
-    o = sb.ds.don
+    o = inner or sb.ds.don
 
     def don(k, x, *a, **kw):
         tl = sb_raw() - 8.0
@@ -509,3 +533,86 @@ def frame(cut=False):
         yield
     finally:
         kit.HAND[0] = old
+
+
+# ---------------------------------------------------------------- v7: Pam's lipstick in pinch v9.1 (shots 1, 2)
+# Her lipstick hand was a skin ball (pam_ss_anim's own ellipse, never routed to the canon) and the cold viewers read it
+# "a ball fist" 1/2. Now the hand at that wrist is pinch v9.1 and the tube sits in the pinch: its axis through the
+# contact point, LIP_GRIP units above its base, at the angle the scene gave it (pointing to her mouth).
+LIP_GRIP = 9.0
+LIP_TILT = 0.45     # v7: the tube leans this much further from her face (its tip crossed her glasses: "no prop over an eye")
+_LIP = []
+
+
+def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, **kw):
+    import hands_ps as hp
+    import hands_v9_pinch as h9
+    import props_ss as props
+    c = k.c
+    dx_, dy_ = c.user_to_device(x, y)
+    best = None
+    for m, args in hp.DRAWN:
+        c.save(); c.set_matrix(m); hx, hy = c.user_to_device(args[1], args[2]); c.restore()
+        dd = (hx - dx_) ** 2 + (hy - dy_) ** 2
+        if best is None or dd < best[0]:
+            best = (dd, m, args)
+    if not best or best[0] > 90 ** 2:
+        _ORIG_LIP[0](k, x, y, s, ang, uncap, seed, cap_col=cap_col, **kw)
+        return False
+    _, m, (g, hx, hy, w, skin, d, arm) = best
+    m0 = c.get_matrix()
+    c.save(); c.set_matrix(m)
+    cx_, cy_ = hx + d[0] * h9.RIM_X * w, hy + d[1] * h9.RIM_X * w
+    dvx, dvy = c.user_to_device(cx_, cy_)
+    c.restore()
+    c.save(); c.set_matrix(m0)
+    cx, cy = c.device_to_user(dvx, dvy)
+    ang = ang - LIP_TILT if ang < 0 else ang + LIP_TILT
+    ux, uy = math.sin(ang), -math.cos(ang)                       # the tube's up
+    _ORIG_LIP[0](k, cx - ux * LIP_GRIP * s, cy - uy * LIP_GRIP * s, s, ang, uncap, seed, cap_col=cap_col, **kw)
+    c.restore()
+    c.save(); c.set_matrix(m); h9.draw(c, hx, hy, w, skin, d, arm, "grip"); c.restore()
+    return True
+
+
+_ORIG_LIP = [None]
+
+
+def lipstick_patches():
+    """For shots 1 and 2: props_ss.lipstick deferred to the ball that follows it, the ball drawn as the pinch."""
+    import props_ss as props
+    import ss_sb as sb
+    import kit as _kit
+    ps2 = sb.ps
+    _ORIG_LIP[0] = props.lipstick
+    o_lip, o_ell, o_kell, o_lih = props.lipstick, ps2.ellipse, _kit.ellipse, sb.lipstick_in_hand
+
+    def lipstick(k, x, y, s=1.0, ang=0.0, uncap=0.0, seed=0, cap_col=None, **kw):
+        _LIP.append((x, y, s, ang, uncap, seed, cap_col, kw))
+
+    def flush(k, bx, by):
+        x, y, s, ang, uncap, seed, cap_col, kw = _LIP.pop()
+        return _lip_pinch(k, bx, by, s, ang, uncap, seed, cap_col, **kw)
+
+    def ell(k, x, y, rx, ry, col, *a, **kw):
+        if _LIP and abs(rx - ry) < 1e-6:
+            if flush(k, x, y):
+                return None
+        return o_ell(k, x, y, rx, ry, col, *a, **kw)
+
+    def lih(k, o, s=1.0, uncap=0.0):
+        hx, hy = o["hands"][1]
+        _LIP.append((hx - 2 * s, hy + 2 * s, 0.85 * s, -0.25, uncap, 31, props.CAP_BLACK, {}))
+        if not flush(k, hx, hy):
+            o_kell(k, hx, hy, 10 * s, 10 * s, ps2.SKIN, 32, shadow=False, lw=2 * s)
+    import pam_ss as ps1
+    o_ell1 = ps1.ellipse
+
+    def ell1(k, x, y, rx, ry, col, *a, **kw):
+        if _LIP and abs(rx - ry) < 1e-6:
+            if flush(k, x, y):
+                return None
+        return o_ell1(k, x, y, rx, ry, col, *a, **kw)
+    del _LIP[:]
+    return [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
+            (sb, "lipstick_in_hand", o_lih, lih)]
