@@ -1,4 +1,4 @@
-# phone loop (working title)
+# COLD CALL (phone loop)
 
 16 generated frames `phone_01..16` (1080x1920): a grumpy porcelain head whose open brain holds a cosy parlour
 (a man in an armchair reading the paper, lamp, fire, a small door in the brain wall), a candlestick telephone on a
@@ -24,9 +24,21 @@ The still-plate case: frame 1 is the plate, and it does not boil, so no median i
 cut once from frame 1 (the gentleman's two poses from 1 and 5, the handset, the capsule and rider, the reader)
 and moved on the clock. The tweened frames are not played: they undo themselves and the capsule rider morphs.
 
-## Open decisions (for the grill)
+## Grill picks (2 Dec)
 
-1. The story the machine tells: who calls, what the capsule carries, does the brain answer.
-2. The reset: the loop should end on frame 0 with something new, not rewind.
-3. The capsule: up the cord into the door, and what the door does.
-4. Title and the maker's plate (series wording from the earlier loops).
+| Decision | Pick |
+|---|---|
+| Joke | Satire: callers intrude on your home. One caller makes a round trip every loop; nothing rewinds. |
+| Traveller | The bowler salesman with the briefcase on his trolley. Top-hat on the steps shouts him in. |
+| Eject | A revolving door in the brain wall; the host never looks up from his paper. |
+| Title | COLD CALL, gilt on the table front |
+| Plate | PROMPTANATOMY.APP on the steps' bottom box |
+| Sound | Parlour calm (fire, music box) vs. racket (bell, whoosh, whirr) only while he is inside |
+
+The glass capsule is a fixed window in a pneumatic tube (the cord runs into its brass caps), not a car on the cord:
+the salesman travels inside the cord as a lump and flashes past the window. Frame 0 = the painting (him in the
+window, rising).
+
+Plan by bar (45 frames each): 1 docks at the door; 2 door spins open, he rolls into the parlour, pitches;
+3 the door spins him back out; 4 he falls down the cord into the phone, clunk, the handset jumps; 5 top-hat leans
+in and shouts, he is fired up again and crosses the window at the seam.
