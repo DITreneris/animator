@@ -57,11 +57,13 @@ def lever(img,ang):
     return img,M@np.array([LEV_RING[0],LEV_RING[1],1.0])
 def _bez(p0,p1,p2,n=40):
     t=np.linspace(0,1,n)[:,None]; return (1-t)**2*p0+2*(1-t)*t*p1+t*t*p2
-def thread(img,ring,slack):
+def thread_eye(img,eye,ring,slack=0): return thread(img,ring,slack,eye)
+def thread(img,ring,slack,eye=None):
     """the red cord: arm eye -> over the top pulley -> down past the lower pulley -> the lever's ring.
     slack in px: the last run bows out to the left as the ring rises (the cord has length to spare)"""
     r1=22.0; r2=20.0
-    pts=[ARM_EYE,PUL1+[ 6,-r1+2]]
+    e=ARM_EYE if eye is None else np.array(eye)
+    pts=[e,PUL1+[ 6,-r1+2]]
     a=np.linspace(-np.pi/2-0.25,-np.pi,8); pts+= [PUL1+[r1*np.cos(t),r1*np.sin(t)] for t in a]     # over the top pulley's left side
     seg=[PUL1+[-r1,0],PUL2+[-r2+1,-4]]
     p0=PUL2+[-r2+3,8]; p2=np.array(ring); mid=(p0+p2)/2+[-1.1*slack,0.15*slack]
@@ -115,3 +117,139 @@ def finish(img):
     for m,cc in TU: o=o*(1-m[...,None])+cc*m[...,None]
     o=o*(1-TA)+TC*TA+GR[...,None]*0.30
     return np.clip(o,0,255).astype(np.uint8)
+
+# =====================================================================================================
+# v2 parts (2 Dec, after the review): crown in front/back layers around picture 1's brain, the arm tips and the
+# rod slides through its sleeve, a separate crystal, the tongue deformed (one tongue, root fixed), the spring
+# =====================================================================================================
+CROWN=A['CROWN']; ROD_X=566
+_wallish=((lum(PL)<52)&((PL.max(2)-PL.min(2))<40)).astype(np.float32)
+CROWN=CROWN*(1-cv2.morphologyEx(_wallish.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))*((yy<522)|(yy>557)))   # not in the jewelled band: its dark gem is not wall
+# ---- brain (picture 1)
+_br=((PL[...,0]>150)&(PL[...,0]-PL[...,2]>35)).astype(np.uint8)*rect(400,600,645,752).astype(np.uint8)
+_br=cv2.morphologyEx(_br,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)); _n,_lb,_st,_=cv2.connectedComponentsWithStats(_br)
+BRAIN=(_lb==1+int(np.argmax(_st[1:,4]))).astype(np.float32)
+_cs,_=cv2.findContours(BRAIN.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); BRAIN=np.zeros((H,W),np.float32); cv2.drawContours(BRAIN,_cs,-1,1,-1)
+BRAIN_A=soft(BRAIN,1.0)
+BRAIN_PIV=np.array([526.,752.])                          # the brain sits in its collar: it swells from there
+def brain(img,swell,glow):
+    """picture 1's brain, swollen about its seat (swell 0..1) and warmed (glow 0..1)"""
+    s=1+0.045*swell; M=np.float32([[s,0,BRAIN_PIV[0]*(1-s)],[0,1+0.07*swell,BRAIN_PIV[1]*(1-(1+0.07*swell))]])
+    b=warp(PL,M); a=warp(BRAIN_A,M,cv2.INTER_LINEAR)*(yy<752)
+    b=b*(1+a[...,None]*np.array([0.16,0.07,-0.06],np.float32)*glow)
+    img=over(img,b,a)
+    halo=soft(a,24)*glow*0.20*(1-a)
+    return img+halo[...,None]*np.array([255,196,110],np.float32)
+# ---- crown layers: the inside of the band (seen through the opening) goes behind the brain, the rest in front
+# the band as an ellipse: its front is the 22 px above the lower arc; inside the ellipse above that is the back
+_ecx,_ecy,_ea,_eb=529.0,572.0,101.0,18.0
+_q=np.clip(1-((xx-_ecx)/_ea)**2,0,1); _ylow=_ecy+_eb*np.sqrt(_q)
+_inside=(((xx-_ecx)/_ea)**2+((yy-_ecy)/_eb)**2)<=1.0
+# the crown hangs above eye level: the ring under the jewelled band is the inside of the band's back, seen from below
+CROWN_BACK=CROWN*(yy>557+7*np.sqrt(_q)).astype(np.float32); CROWN_FRONT=CROWN*(1-CROWN_BACK)
+# ---- the arm tips about its pivot; the sleeve rides on its right end; the inner rod slides down through it
+_arm=((PL[...,0]>100)&(PL[...,0]-PL[...,2]>40)).astype(np.uint8)*rect(283,335,603,392).astype(np.uint8)
+ARM=np.maximum(cv2.morphologyEx(_arm,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)).astype(np.float32),rect(ROD_X-5,376,ROD_X+6,404))
+ARM_PIV=A['ARM_PIV']
+_am=cv2.dilate(ARM.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
+_keep=1-cv2.dilate(_am.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
+_Bw=cv2.GaussianBlur(UNDER*_keep[...,None],(0,0),25)/(cv2.GaussianBlur(_keep,(0,0),25)[...,None]+1e-3)
+_src=cv2.remap(UNDER,xx,(yy+60).astype(np.float32),cv2.INTER_LINEAR); _Bs=cv2.GaussianBlur(_src,(0,0),25)
+_arm_inp=UNDER*(1-_am[...,None])+(_src*(_Bw+4)/(_Bs+4))*_am[...,None]
+def arm_and_crown(img,tilt,drop,swell,glow):
+    """tilt: degrees, + lowers the rod end (raises the thread's eye). drop: px the crown has come down in all.
+    Returns the image and the thread's eye position."""
+    m=cv2.dilate(ARM.astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
+    img=over(img,_arm_inp,soft(m,1.2))
+    M=R(ARM_PIV,-tilt)
+    eye=M@np.array([ARM_EYE[0],ARM_EYE[1],1.0]); top=M@np.array([ROD_X,404.0,1.0])       # the sleeve's lower end
+    # the inner rod: from the sleeve down to the crown
+    cy0=470.0+drop                                                                       # where the rod meets the crown
+    strip=PL[404:470,ROD_X-5:ROD_X+6]; L=int(round(cy0-top[1]))
+    if L>2:
+        rod=cv2.resize(strip,(strip.shape[1],L),interpolation=cv2.INTER_LINEAR)
+        x0=int(round(top[0]))-5; y0=int(round(top[1])); c=img.copy(); c[y0:y0+L,x0:x0+11]=rod
+        mm=np.zeros((H,W),np.float32); mm[y0:y0+L,x0:x0+11]=1; img=over(img,c,soft(mm,0.6))
+    T=np.float32([[1,0,top[0]-ROD_X],[0,1,drop]])
+    img=over(img,warp(PL,T),warp(soft(CROWN_BACK,0.8),T,cv2.INTER_LINEAR))
+    img=brain(img,swell,glow)                                                            # the brain over the band's inside
+    img=over(img,warp(PL,T),warp(soft(CROWN_FRONT,0.8),T,cv2.INTER_LINEAR))
+    img=over(img,warp(PL,M),warp(soft(ARM,0.8),M,cv2.INTER_LINEAR))                       # the arm and its sleeve
+    return img,eye
+# ---- the crystal: its own sprite, from picture 1's spoon
+_CPTS=[(642,934),(655,940),(662,948),(668,958),(672,968),(675,978),(672,985),(650,987),(625,987),(615,983),(612,972),(618,960),(625,950),(632,942)]
+_cz=np.zeros((H,W),np.uint8); cv2.fillPoly(_cz,[np.int32(_CPTS)],1); CRYS_SPR=_cz.astype(np.float32)   # traced: brightness took spoon glints and lost the darker facets
+CRYS_A=soft(CRYS_SPR,0.7); _cy,_cx=np.where(CRYS_SPR>0); CRYS_C=np.array([_cx.mean(),_cy.mean()])
+# the crystal's own pixels: the tongue-red reflections in it are replaced by its median white
+_CR=PL.copy(); _sat=(PL.max(2)-PL.min(2)); _bad=(((PL[...,0]-PL[...,2])>55)&(CRYS_SPR>0)).astype(np.uint8); _bad=cv2.dilate(_bad,np.ones((3,3),np.uint8))
+_CR=over(PL,cv2.inpaint(np.clip(PL,0,255).astype(np.uint8),_bad,3,cv2.INPAINT_TELEA).astype(np.float32),CRYS_SPR)
+def crystal(img,pos,scale=1.0,rot=0.0,alpha=1.0,glint=0.0):
+    M=cv2.getRotationMatrix2D((float(CRYS_C[0]),float(CRYS_C[1])),rot,scale); M[:,2]+=np.array(pos)-CRYS_C
+    c=warp(_CR,M); a=warp(CRYS_A,M,cv2.INTER_LINEAR)*alpha
+    g=lum(c)[...,None]; c=(c*0.7+g*0.3)*1.06+glint*40                                       # nearly white: the spoon's tongue-pink reflection out
+    sh=np.roll(np.roll(soft(a,3),6,0),3,1)*0.35*alpha; img=img*(1-sh[...,None])
+    return over(img,c,a)
+# ---- the tongue: picture 1's tongue deformed; the root stays, the tip lifts and curls back, the sides scoop in
+_pk=((PL[...,0]>120)&(PL[...,0]-PL[...,2]>45)&(PL[...,1]<150)).astype(np.uint8)*rect(320,1000,800,1400).astype(np.uint8)
+_pk=cv2.morphologyEx(cv2.morphologyEx(_pk,cv2.MORPH_OPEN,np.ones((15,15),np.uint8)),cv2.MORPH_CLOSE,np.ones((21,21),np.uint8))
+_n,_lb,_st,_=cv2.connectedComponentsWithStats(_pk); TONGUE=(_lb==1+int(np.argmax(_st[1:,4]))).astype(np.float32)
+_cs,_=cv2.findContours(TONGUE.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); TONGUE=np.zeros((H,W),np.float32); cv2.drawContours(TONGUE,_cs,-1,1,-1)
+T_ROOT=1040.0; T_TIP=1372.0; T_CX=512.0
+# what lies under the tongue's lower half: plate and shelf, rebuilt (inpaint + the plate's own engraving)
+_tz=cv2.dilate(TONGUE.astype(np.uint8),np.ones((9,9),np.uint8))*(yy>1150).astype(np.uint8)
+PCX,PCY,PA,PB=520.0,1243.0,422.0,98.0                     # the silver plate as an ellipse
+_u=(xx-PCX)/PA; _w=(yy-PCY)/PB; _r=np.hypot(_u,_w); _th=np.arctan2(_w,_u)
+_th2=np.where(xx<PCX,_th+np.radians(90),_th-np.radians(90))      # turn the point a quarter round, out from under the tongue
+_rs=np.maximum(_r,0.58)                                           # near the centre a quarter turn is still under it: sample further out
+_px=(PCX+PA*_rs*np.cos(_th2)).astype(np.float32); _py=(PCY+PB*_rs*np.sin(_th2)).astype(np.float32)
+_plate_src=cv2.remap(UNDER,_px,_py,cv2.INTER_LINEAR)
+_shelf_src=cv2.remap(UNDER,(xx+330).astype(np.float32),yy.astype(np.float32),cv2.INTER_LINEAR)   # the shelf: same row, to the right
+_onplate=(_r<0.97).astype(np.float32)
+_fillT=_plate_src*_onplate[...,None]+_shelf_src*(1-_onplate[...,None])
+_tzs=soft(_tz,2)[...,None]; UNDER_T=UNDER*(1-_tzs)+_fillT*_tzs
+def tongue(img,k,crys=None):
+    """k 0..1 the lick. crys: the crystal's rest position on the flat tongue (it rides the surface).
+    Returns the image and where that point has gone."""
+    if k<1e-3:
+        img=over(img,PL,soft(TONGUE,0.8)); return img,(None if crys is None else np.array(crys,float))
+    img=over(img,UNDER_T,soft(cv2.dilate(TONGUE.astype(np.uint8),np.ones((5,5),np.uint8)),1.0))
+    Lh=T_TIP-T_ROOT
+    # destination -> source.  v: 0 at the root, 1 at the tip (destination)
+    v=np.clip((yy-T_ROOT)/Lh,0,1.3)
+    fold=0.55                                                       # where the tip starts to lift
+    sq=1+1.6*k                                                      # foreshortening of the lifted part
+    vs=np.where(v<fold,v,fold+(v-fold)*sq)                          # beyond the fold the tongue is seen shorter
+    retract=0.07*k*np.clip(vs,0,1)                                 # the whole tongue draws back a little toward the root
+    vs=vs+retract
+    w=1+0.30*k*np.clip((vs-0.5)/0.5,0,1)**1.5                       # the sides scoop in toward the tip
+    sx=T_CX+(xx-T_CX)*w; sy=T_ROOT+vs*Lh
+    above=yy<T_ROOT; sx=np.where(above,xx,sx); sy=np.where(above,yy,sy)
+    t=cv2.remap(PL,sx.astype(np.float32),sy.astype(np.float32),cv2.INTER_LINEAR)
+    a=cv2.remap(soft(TONGUE,0.8),sx.astype(np.float32),sy.astype(np.float32),cv2.INTER_LINEAR)*(sy<=T_TIP+4)
+    # light: the lifted part faces up to the light, the fold is a dark crease, the tip's underside a paler rim
+    dv=v-fold; lifted=np.clip(dv/0.12,0,1)*k
+    crease=np.exp(-(dv/0.035)**2)*k
+    edge=np.clip((sy-(T_TIP-40))/40,0,1)*k
+    t=t*(1+0.10*lifted[...,None])*(1-0.30*crease[...,None])+edge[...,None]*np.array([30,18,16],np.float32)
+    img=over(img,t,a)
+    # the tongue's shadow on the plate under the lifted tip
+    sh=soft(a*(v>fold),8); img=img*(1-0.22*np.roll(sh,10,0)[...,None]*(1-a[...,None]))
+    out=None
+    if crys is not None:
+        cx,cy=crys; vv=(cy-T_ROOT)/Lh
+        # forward map of a point: invert vs(v) on the row of the crystal
+        vsrc=vv-0.07*k*vv
+        vd=vsrc if vsrc<fold else fold+(vsrc-fold)/sq
+        wd=1+0.30*k*np.clip((vsrc-0.5)/0.5,0,1)**1.5
+        out=np.array([T_CX+(cx-T_CX)/wd, T_ROOT+vd*Lh])
+    return img,out
+# ---- the spring on the tongue's axle: it compresses as the tongue draws back
+SPR=rect(712,1072,836,1118)
+_spr_inp=cv2.inpaint(np.clip(UNDER,0,255).astype(np.uint8),cv2.dilate(SPR.astype(np.uint8),np.ones((5,5),np.uint8)),9,cv2.INPAINT_TELEA).astype(np.float32)
+def spring(img,c):
+    """c 0..1 compression: the coil shortens toward its post on the right"""
+    if c<1e-3: return img
+    x0,x1=712.0,836.0; L=x1-x0; nx0=x0+0.22*L*c
+    sx=np.where((xx>=nx0)&(xx<=x1),x1-(x1-xx)*(L/(x1-nx0)),xx).astype(np.float32)
+    s=cv2.remap(PL,sx,yy,cv2.INTER_LINEAR); a=soft(SPR*(xx>=nx0),0.8)
+    img=over(img,_spr_inp,soft(SPR,0.8)); return over(img,s,a)

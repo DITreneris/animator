@@ -82,3 +82,20 @@ functions), `src/stills.py` (frame 0 and the rest pose). Board: `board/stills_pa
   the crystal left a white lump, a mirrored front half pulled in the dark underside, a painted fill read flat.
 - Title SWEET / TOOTH, Cinzel Black 74, box x 665-979, y 520-659: between the hanging crown (to x 637) and the
   gilt column; at 86 px it ran into both. Maker's plate on the shelf front under the tongue's tip.
+
+## Parts v2, after the review (2 Dec)
+
+The review (ChatGPT, on the stills and the parts board) checked against measurements:
+- **Right:** picture 8's rod hangs at x 502, picture 1's at x 566 (64 px apart), so the frame-0 swap hung the crown
+  from the wrong place; picture 8 is dropped. The crown is now two layers around picture 1's brain: it hangs
+  above eye level, so the ring under the jewelled band is the inside of the band's back and goes behind the brain.
+  The band (201 px) is narrower than the brain at its widest (213 px): it settles at y ~680, a drop of ~104 px.
+- **Right:** the arm must move. It tips 8 deg about its pivot; its right side is only 69 px, so the rest of the drop
+  is the inner rod sliding through the sleeve. The thread now runs from the moving eye.
+- **Right:** the crystal is its own sprite (traced: a brightness mask took spoon glints and lost the darker facets;
+  the tongue-red reflections in it inpainted).
+- **Wrong:** its diagram has the thread pulling the left end down while the rod also goes down (impossible with the
+  pivot between them); the spoon does reach the bowl (345 px against 321-333).
+- Tongue: Tomas picked A, picture 1's tongue deformed in code (root fixed, tip lifts, sides scoop). Blocked: the
+  plate under the tongue does not exist in any picture; rebuilt from the rim it showed streaks, pink and an
+  outline. Asked for one edit: picture 1 with the tongue removed.
