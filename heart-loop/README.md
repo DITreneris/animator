@@ -71,6 +71,11 @@ about 3 in the tubes) and the surface in the sphere moved only with the paddles.
 Measured on the encoded file: join 1.93 against a median step of 1.42 (largest 6.7, a squeeze);
 -14.9 LUFS, peak -2.6 dBTP after AAC; `tools/loop_gate.py` passes.
 
+60 fps: `python3 src/rig.py --size 1080 --fps 60` draws every half step of the clock (450 pictures
+in `build/f60`, not interpolated; every second one matches the 30 fps picture to 0.05), and
+`python3 src/encode.py B 60` muxes them with the same soundtrack. Raw join 0.73 between 0.76 and
+0.70; the gate passes.
+
 Known: a faint diagonal line remains in the wood behind the fingers at full size. The sound is
 measured, not heard.
 

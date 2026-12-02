@@ -21,6 +21,7 @@ import fingers as FG
 
 W, H, FPS, TURN, TURNS = 1080, 1920, 30, 45, 5   # the clock itself lives in timeline.py
 N = TURN * TURNS
+SUB = 1                          # sub-frames per clock frame: 2 renders the same 7.5 s at 60 fps (450 pictures)
 HUB = (538.0, 1314.0)            # wheel axle
 WRIST = (567.0, 868.0)           # where the rope leaves the brass lever
 ARM = 64.0                       # hub -> crank pin, px
@@ -172,18 +173,19 @@ def load():
     # --- what the beats drive: all periodic, built from the timeline's own crossings
     closes, rels = TL.crossings(148), TL.crossings(236)
     def after(ts, fn):
-        out = np.zeros(N, np.float32)
-        for c in range(N):
+        out = np.zeros(N * SUB, np.float32)
+        for i in range(N * SUB):
+            c = i / SUB
             for t in ts:
                 for tt in (t, t - N):
                     if c >= tt:
-                        out[c] += fn(c - tt)
+                        out[i] += fn(c - tt)
         return out
     kick = after(closes, lambda d: np.exp(-d / 2.2))                              # the thump
     recoil = after(rels, lambda d: np.exp(-d / 6.0) * np.sin(2 * np.pi * d / 9.0))  # the spring back
     flush = after(rels, lambda d: np.exp(-d / 8.0))                               # colour returning
     surge = after(closes, lambda d: d)                                            # frames since the last squeeze
-    surge = np.array([min([c - t if c >= t else c - t + N for t in closes]) for c in range(N)], np.float32)
+    surge = np.array([min([c - t if c >= t else c - t + N for t in closes]) for c in np.arange(N * SUB) / SUB], np.float32)
     # the heart body: a soft window the warp lives in, and the red flesh for the flush
     cxh, cyh, rxh, ryh = HEART
     e = np.sqrt(((xx - cxh) / rxh) ** 2 + ((yy - cyh) / ryh) ** 2)
@@ -245,12 +247,13 @@ def frame(c, K):
     deg = TL.deg(c)
     s = squeeze(deg)
     s_lag = squeeze(deg - 20)                                            # the liquid answers a moment later
-    kick, recoil, flush = float(K["kick"][c]), float(K["recoil"][c]), float(K["flush"][c])
+    ix = int(round(c * SUB)) % (N * SUB)
+    kick, recoil, flush = float(K["kick"][ix]), float(K["recoil"][ix]), float(K["flush"][ix])
     f = K["plate"].copy()
 
     # v05 circulation: the squeeze sends one surge round the circuit; it reaches the paddles, then
     # climbs the left column and refills the heart
-    d = float(K["surge"][c])                                            # frames since the hand last closed: the surge travels at one speed
+    d = float(K["surge"][ix])                                            # frames since the hand last closed: the surge travels at one speed
     env = lambda c0, w: float(np.exp(-((d - c0) / w) ** 2))
     fill = env(LAP + 2.5, 4.0)                                           # diastole: the surge is home
     pts, tc, Ltot, tS0, tS1 = K["circ"]
@@ -334,7 +337,7 @@ def frame(c, K):
     R = K["R"]; x0, y0 = int(HUB[0]) - R, int(HUB[1]) - R
     wheel, wal = K["wheel"]
     wc = np.zeros_like(wheel); wa = np.zeros_like(wal)
-    for off in (-0.25, 0.0, 0.25):
+    for off in (-0.25 / SUB, 0.0, 0.25 / SUB):                             # the same shutter angle at any frame rate
         M = cv2.getRotationMatrix2D((R, R), -TL.deg(c + off), 1.0)
         wc += cv2.warpAffine(wheel, M, (2 * R, 2 * R), flags=cv2.INTER_CUBIC) / 3.0
         wa += cv2.warpAffine(wal, M, (2 * R, 2 * R), flags=cv2.INTER_LINEAR) / 3.0
@@ -502,8 +505,11 @@ if __name__ == "__main__":
     ap.add_argument("--size", type=int, default=540)
     ap.add_argument("--out", default="build")
     ap.add_argument("--credit", choices=["none", "top", "plate"], default="plate")
+    ap.add_argument("--fps", type=int, default=30, choices=[30, 60])
+    ap.add_argument("--part", default="0/1", help="k/n: render every n-th picture starting at k (parallel runs)")
     ap.add_argument("--stills", action="store_true", help="only write the check stills")
     a = ap.parse_args()
+    SUB = a.fps // 30
     K = load()
     K["credit"] = credit_top() if a.credit == "top" else None
     if a.credit == "plate":
@@ -513,15 +519,18 @@ if __name__ == "__main__":
         for c in (0, 8, 13, 20, 30, 40, 150):
             cv2.imwrite("%s/still_%03d.png" % (a.out, c), frame(c, K))
         raise SystemExit
-    fd = os.path.join(a.out, "f"); os.makedirs(fd, exist_ok=True)
+    fd = os.path.join(a.out, "f" if a.fps == 30 else "f60"); os.makedirs(fd, exist_ok=True)
     hh = a.size * 16 // 9
-    for c in range(N):
-        im = frame(c, K)
+    k0, kn = (int(x) for x in a.part.split("/"))
+    for i in range(k0, N * SUB, kn):
+        im = frame(i / SUB, K)
         if a.size != W:
             im = cv2.resize(im, (a.size, hh), interpolation=cv2.INTER_AREA)
-        cv2.imwrite("%s/f%03d.png" % (fd, c), im)
-    mp4 = "%s/heart_%d_silent.mp4" % (a.out, a.size)
-    subprocess.run("ffmpeg -y -loglevel error -framerate 30 -i %s/f%%03d.png -vf scale=out_color_matrix=bt709:out_range=tv "
+        cv2.imwrite("%s/f%03d.png" % (fd, i), im)
+    if kn > 1:
+        raise SystemExit
+    mp4 = "%s/heart_%d_silent%s.mp4" % (a.out, a.size, "" if a.fps == 30 else "_60")
+    subprocess.run("ffmpeg -y -loglevel error -framerate %d -i %s/f%%03d.png -vf scale=out_color_matrix=bt709:out_range=tv "
                    "-c:v libx264 -pix_fmt yuv420p -crf 17 -preset slow -colorspace bt709 -color_primaries bt709 "
-                   "-color_trc bt709 -color_range tv -movflags +faststart %s" % (fd, mp4), shell=True, check=True)
+                   "-color_trc bt709 -color_range tv -movflags +faststart %s" % (a.fps, fd, mp4), shell=True, check=True)
     print(mp4)
