@@ -121,3 +121,23 @@ Boards: `board/strip_overview_v1.jpg` (every 3rd frame, a row per bar), `board/s
 - Measured: median step 0.13, join 0.49 (the landing; largest step 0.71, the spoon leaving the bowl), 118 of 225
   frames near-still (step < 0.15), bars 0.06 / 0.20 / 0.30 / 0.15 / 0.24. Bar 1, the crowning, is the stillest
   bar of the film: the punchline holds, but at feed size it is a still picture for 1.5 s.
+
+## Motion v2, after the second review (2 Dec)
+
+The second review (ChatGPT, on the v1 strips) against our frames: right that the lick squashed the tongue into a
+square cushion (both reviews), that the sugar was a static lump 198-224, that bars 1 and 3-4 sat still (we measured
+118 of 225 frames near-still), that the spring's left end came off its bracket, and that a signal up the red cord
+would show the cause. Wrong on 24 fps (we are 30, 7.5 s) and on "a consistent spoon pivot" (one hinge already);
+a rigid spoon on one hinge cannot keep its bowl level and tip it as well.
+- The lick: picture 1's tongue bent, not crushed. The root stays; below 28 % of the length the tongue turns up
+  to 17 deg toward the sugar, the tip lifted (seen 12 % shorter). Length, width and the groove are kept; the
+  strip it uncovers is plate edit 3. (First render swung it away from the sugar: the sign.)
+- The sugar: 11 grains (the crystal sprite at 0.30-0.48), in the spoon from the dip, sliding off its lip one by
+  one (193-198) as the spoon tips 13 deg and holds, bouncing on landing, slumping, each melting on its own clock
+  (smaller and glassier), three stragglers into bar 2, a wet shine spreading under them.
+- Bar 1: the tongue savours (0.86-1.0 on each beat), the glow pulses with it, grains melt from the first beat,
+  the crown shivers on landing (2.2 px, frames 0-9).
+- The cause: a warm bead runs up the cord from the lever's ring to the arm's eye (204-213); the crown is released
+  when it arrives and falls 213-224. The spring compresses on a collar that slides along a drawn axle.
+- Measured: median step 0.17, join 0.46 (largest 0.91, the lick), near-still 100 of 225, bars 0.13 / 0.18 / 0.30 /
+  0.14 / 0.31. Boards: `board/strip_overview_v2.jpg`, `strip_delivery_v2.jpg`, `strip_crown_v2.jpg`.
