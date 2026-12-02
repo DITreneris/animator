@@ -146,3 +146,15 @@ Tomas saw it on a monitor, not on a phone: inside the ear the animation was "not
 - Red hairs beside the moving bone: the bone's edge and shadow left in the underlay (dilate 9), plus wood grain
   added onto skin. Inside the ear the fill is now 23 px wide and has no wood grain.
 - Loop gate: PASS, `--validate` 5 of 5. Board: `board/v6_ear_inside_from_file.jpg` (frames pulled from the file).
+
+## v04 (2 Dec): bigger title, 60 fps, grid-safe cover
+
+- Title ECHO 92 px / CHAMBER 56 px (was 78/44), box x 690-1013, y 196-328; nothing moves under it.
+- `echo_chamber_60fps_v04_1080.mp4` (450 frames, `--half`, same sound) and `echo_chamber_v04_1080.mp4` (225).
+  Encode: `bash src/encode.sh build/out60 60 echo_chamber_60fps_v04`.
+- Join fixes found by the 60 fps gate: the strike's shake is zero on frame 0; the stall dim is gone by the bar line.
+  Join 2.55 at 60 fps (worst inside 3.77), 3.64 at 30 fps (4.75). L1, L3-L6 pass; L2 fails on every strike
+  alike (it measures the flash). `--validate` 4 of 5 (frozen card: the known hole when the seam is small).
+- Cover: `echo_chamber_cover.png`, from `src/cover.py`: frame 0 at ×0.88, ear, brain, bell and title inside
+  the TikTok 3:4 and Instagram 4:5 grid crops.
+- Not checked: the sound is measured, not heard.

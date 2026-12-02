@@ -23,7 +23,7 @@ rig2.BM=PT.maker_plate(rig2.BM,box=PBOX,text="PROMPTANATOMY.APP")
 LVL=[1.0,0.45,0.60,0.75,0.88]; AMP=12.0; STALL=4
 PANK=[(0,-0.7),(7,0.0),(14,0.0),(26,0.0),(30,2.4),(35,2.6),(39,-2.0),(42,-1.4)]
 PANS=[(0,-0.7),(7,0.0),(14,0.0),(26,0.0),(30,2.4),(35,2.7),(40,2.8),(42.6,-2.3),(44.2,-1.5)]
-def bu(c): c=c%N; return c//BAR, c%BAR
+def bu(c): c=c%N; return int(c//BAR), c%BAR                  # works for half frames (60 fps)
 def free(c):
     b,u=bu(c); L=LVL[b]; nx=LVL[(b+1)%5]
     if u<7.5: return AMP*L*np.cos(np.pi*u/15)
@@ -86,7 +86,7 @@ def master_frame(c):
     b,u=bu(c); L=LVL[b]
     shv=9.0*L*np.exp(-((u-13)/5.0)**2)*np.sin(u*2.1)
     arr=env(u,21,24,26,31)*L                                   # the rings arrive: the eardrum is pushed in, the canal lights
-    a_=pan(c); img,info=rig2.pose(a_,CL[c%N],press=max(float(np.clip(a_/3.5,0,1)),0.85*arr),free=free(c),swell=swell(c),shiver=shv)
+    a_=pan(c); img,info=rig2.pose(a_,clap(c),press=max(float(np.clip(a_/3.5,0,1)),0.85*arr),free=free(c),swell=swell(c),shiver=shv)
     sh=env(u,20,23,26,30)*(0.5+0.5*np.sin(u*2.4))*(0.5+0.8*L)
     if sh>0: img=img*(1+0.10*sh*DRUM[...,None])
     fl=flush(c)
@@ -94,15 +94,15 @@ def master_frame(c):
     img=rings(img,c)
     if arr>0: img=img+(np.array([255,214,150],np.float32)-img*0.5)*(0.32*arr*DRUM)[...,None]
     if b==STALL:
-        hold=float(np.clip((u-28)/8.0,0,1)*(1-0.6*np.clip((u-41)/4.0,0,1))); tr=0.5+0.5*np.sin(u*2.6)
+        hold=float(np.clip((u-28)/8.0,0,1)*(1-np.clip((u-40)/4.5,0,1))); tr=0.5+0.5*np.sin(u*2.6)   # released fully into the bar line (was 40% left: a light jump at the join)
         img=img*(1-0.10*hold*(1-EAR[...,None]))*(1+0.06*hold*tr*DRUM[...,None])       # the niche dims, the eardrum trembles
-    hit=L*(1.0 if u==0 else 0.5 if u==1 else 0.2 if u==2 else 0.0)             # the contact: the rim flashes
+    hit=L*float(np.interp(u,[0,1,2,3],[1.0,0.5,0.2,0.0])) if u<3 else 0.0     # the contact: the rim flashes (same values on whole frames)
     if hit: img=img*(1+0.55*hit*RIM[...,None])
     k=max(np.exp(-u/7.0)*L,((u-40)/5.0)*LVL[(b+1)%5] if u>40 else 0.0)
     img=np.clip(img*(1+0.04*k+0.30*k*GLOW[...,None]*np.array([1.0,0.78,0.48],np.float32)),0,255)
     d=7.0*L*np.exp(-u/2.5)                                                      # and the cabinet shakes
     if d>0.3:
-        Mx=np.float32([[1,0,d*0.4*np.sin(u*2.6)],[0,1,d*np.cos(u*2.2)]]); img=cv2.warpAffine(img,Mx,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+        Mx=np.float32([[1,0,d*0.4*np.sin(u*2.6)],[0,1,d*np.sin(u*2.2+0.35)*(u/(u+0.5))]])   # zero on the strike frame: a shake starts on frame 1 (60 fps L1); img=cv2.warpAffine(img,Mx,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     return img
 # ---- layout to 1080x1920
 S=0.70; OX=int(round((1080-W*S)/2)); OY=-30
@@ -114,11 +114,11 @@ def layout(img):
     can[:,:OX]=can[:,2*OX-1:OX-1:-1]; can[:,OX+w:]=can[:,OX+w-1:2*(OX+w)-1080-1:-1]      # the sides, mirrored
     b=y0+hh; can[b:]=can[2*b-1920-1:b-1][::-1] if 2*b-1920-1>0 else can[b-1]          # the base, mirrored
     return can
-TITLE_X,TITLE_Y=705,178
+TITLE_X,TITLE_Y=688,172
 def title_layer():
     ink=Image.new("L",(1080,1920),0); d=ImageDraw.Draw(ink)
-    PT.tracked(d,(TITLE_X+4,TITLE_Y),"ECHO",PT.font(78,"Black"),255,0.14)
-    PT.tracked(d,(TITLE_X,TITLE_Y+86),"CHAMBER",PT.font(44,"Bold"),255,0.16)
+    PT.tracked(d,(TITLE_X+4,TITLE_Y),"ECHO",PT.font(92,"Black"),255,0.12)
+    PT.tracked(d,(TITLE_X,TITLE_Y+100),"CHAMBER",PT.font(56,"Bold"),255,0.07)
     I=np.asarray(ink,np.float32)/255
     r=np.random.default_rng(21); low=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),9); low=(low-low.min())/(low.max()-low.min())
     fine=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),1.3); fine=(fine-fine.min())/(fine.max()-fine.min())
@@ -126,7 +126,7 @@ def title_layer():
     sh=lambda dx,dy,s_: cv2.GaussianBlur(np.roll(np.roll(I,dy,0),dx,1),(0,0),s_)
     col=np.array([210,186,137],np.float32)[None,None,:]*(0.94+0.12*low[...,None])
     under=[(sh(3,3,1.3)*0.85,np.array([28,18,9],np.float32)),(sh(-1,-1,0.6)*0.55,np.array([240,224,184],np.float32))]
-    blk=np.zeros((1920,1080),np.float32); blk[TITLE_Y-20:TITLE_Y+150,TITLE_X-25:TITLE_X+300]=1; dark=cv2.GaussianBlur(blk,(0,0),40)[...,None]*0.40
+    blk=np.zeros((1920,1080),np.float32); blk[TITLE_Y-20:TITLE_Y+180,TITLE_X-25:TITLE_X+372]=1; dark=cv2.GaussianBlur(blk,(0,0),40)[...,None]*0.40
     return a[...,None],col,under,dark
 TA,TC,TU,TD=title_layer()
 rng=np.random.default_rng(7); GR=cv2.GaussianBlur(rng.normal(0,1,(1920,1080)).astype(np.float32)*18,(0,0),0.7)
@@ -138,6 +138,8 @@ def finish(can):
     return Image.fromarray(np.clip(o,0,255).astype(np.uint8))
 if __name__=="__main__":
     os.makedirs(OUT,exist_ok=True)
-    for c in range(lo,hi):
-        finish(layout(master_frame(c))).save(OUT+"/f_%03d.png"%c,compress_level=1)
-        if c%15==0: print("frame",c,flush=True)
+    HALF="--half" in sys.argv                                       # 60 fps: frame k is clock time k/2, same 225-frame clock
+    for k in range(lo,hi):
+        c=k/2.0 if HALF else k
+        finish(layout(master_frame(c))).save(OUT+"/f_%03d.png"%k,compress_level=1)
+        if k%15==0: print("frame",k,flush=True)

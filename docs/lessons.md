@@ -1454,3 +1454,26 @@ sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank
   measured directly (last 0.3 s at -0.9 dB) and reported.
 - Open: nobody has heard it; the stream is still the smallest actor; bar 3 is the quietest.
 
+## 280. *ECHO CHAMBER* at 60 fps, a bigger title and a cover for the grid (2 Dec)
+
+- **The revision audit found one fail and two borderlines.** FAIL: the title sat at y 198-308, outside both
+  profile-grid crops (TikTok 3:4 y 240-1680, Instagram 4:5 y 285-1635). Borderline: the title at 78/44 px read
+  at 270 wide only just; 30 fps against the 60 fps *SELF-MADE MAN*.
+- **Title:** ECHO 78 → 92 px, CHAMBER 44 → 56 px, box x 690-1013, y 196-328. Nothing moves under it beyond
+  the whole-frame light and grain (blurred max change in the box 47.9, the same as an empty wall corner, 48.5).
+- **Cover** (`ear-loop/echo_chamber_cover.png`, `src/cover.py`): frame 0 scaled ×0.88 and lowered so the ear
+  starts at y 360 and the title at 365; the 237 rows above filled with the carved base panel, flipped. The
+  first try mirrored the picture's top and hung a blurred upside-down ear over the arch.
+- **60 fps** (`--half`: frame k is clock time k/2, same sound). Three whole-frame spots: the bar index (`int`),
+  the clapper table `CL[c%N]` (now `clap(c)`) and the rim flash `u==0/1/2` (now interpolated).
+- **The gate caught what 30 fps hid.** L1 failed at 60 fps: join 7.3 against 5.5 worst inside. At 30 fps every
+  strike was as big as the join, so it passed. Two faults in the frame-0 strike: the shake was at full offset on
+  frame 0 (`cos(u*2.2)`; rule: a shake starts on frame 1) and the stall dim was released only to 40 % by the
+  bar line (brightness 60.3 → 64.2 at the join, ~1 at the other strikes). Both fixed; join 2.55 (60 fps) and
+  3.64 (30 fps), L1 passes on both.
+- **L2 fails on every strike, not the seam:** with the join moved to strike 180 or 360 it fails the same way.
+  It picks the bell's rim flash on frame 0 and the ear on the last frame.
+- `--validate` on 60 fps: 4 of 5; the frozen card walks through (seam 2.55 < 2×p80 3.4, the known hole). The
+  join measured on the PNGs: 2.06 against 0.8-1.4 on the other strikes (frame 0 is the full-level strike).
+- Not checked: the sound is measured, not heard (-14.1 LUFS, -3.0 dBFS, unchanged).
+
