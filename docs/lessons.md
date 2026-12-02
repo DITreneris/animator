@@ -1381,3 +1381,76 @@ the lamp and the eye; the eye goes dark; the light comes back (`blackout-loop/`)
 - Open: nobody has heard the cello (synthesised); faint streaks remain behind the spokes; the plate
   reads only full screen.
 
+## 278. *ECHO CHAMBER*: a loop that closed and did not read (1 Dec)
+
+An ear, two bones, a brain on a balance pan, a rope over a pulley, a bell: the bell rings, the sound
+reaches the ear, the ear tips the pan, the rope rings the bell (`ear-loop/`). Rules in
+[`rules-loops.md`](rules-loops.md) §6, §7, §8.
+
+- **Sixteen renders, not sixteen frames:** join 14.04 against a median step of 8.42, the cabinet moving
+  up to 35 px, no cause and effect between frames. A puppet from one master and two edits (a third
+  rejected for reframing).
+- **A mechanical audit Tomas pasted was right twice and unreachable once.** My force direction was
+  wrong (the strike comes on the rebound) and my rope changed length. Its ±15-20° lever is not in
+  the painting: the rope's ratio is 0.57. Check an audit against the rig's numbers, then say which.
+- **v3 was correct and dull.** One strike per bar, constant rope, a clean join, and a bell that moved
+  6 px on a phone. Tomas asked for a deep audit; the numbers that mattered had not been printed until
+  then. Audit in phone pixels before showing motion (§8).
+- **The grill closed five decisions in five answers,** all the recommended ones: free bell, the echo
+  builds, the brain jolts and swells, thick rings and a hit, the loudest strike on frame 0.
+- **I promised ±11° both ways and the rope allows one.** Said so with the strips. Check a promise
+  against the rig before putting it in an option.
+- **I tuned a simulated clapper over six search runs** (key shifts, a gain window) and replaced it
+  with six lines of kinematics when the bell changed. Place what must land on the beat.
+- **A variable named L** (the strike's level) overwrote the loop length in the music script: two of
+  three cycles silent, the loudness 2.5 dB off, and the gate's L5 caught the dead tail. The gate earned
+  its keep on my own bug.
+- **Gate:** v01 failed L2 at the join because the join is the hit; v02 (dim lifted over four frames)
+  passes all six, `--validate` 5 of 5.
+- **I rendered v02 after saying I would show stills first.** Tomas had said "proceed"; the board went
+  out with the film. Keep the order or say that it changed, which I did only afterwards.
+- **Tomas found two bones inside the ear on a monitor; I had only looked at phone size.** A cross-fade
+  to the "pressed" edit brought that edit's own bone with it, and the underlay kept the bone's shadow
+  as red hairs. One membrane warped to follow the rig's bone replaced the cross-fade. Look at every
+  moving joint at 100 % as well as at 270 px; a cross-fade to an edit brings everything in the edit.
+- Open: nobody has heard the bell (synthesised); the plate reads only full screen; the bones barely
+  move by design; 41 frames are still nearly static.
+
+## 279. *FULL DISCLOSURE* (confessional): sixteen edits of one picture (1 Dec)
+
+A wall cabinet: kidneys fill a glass bladder, it pushes a brass rod, a brass finger points at a brain behind a
+sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank, the tap runs into a bowl
+(`confessional-loop/`). Rules in [`rules-loops.md`](rules-loops.md) §7, §8.
+
+- **A third kind of set.** Everything outside four zones was pixel-identical in all 16 frames (0.0), and two
+  frames were the same picture: one master with local edits. Plate = one frame, every zone a rig.
+- **Four edits asked, one used, and only inside the window.** All four were full redraws (static parts 0.80-0.95
+  against the master); the brain was a new drawing in each, so the old brain could not show between the bars:
+  one brain from the edit for the whole film, the lattice cut from the master over it.
+- **The wall's grain runs one way: copy it, don't inpaint it.** The fist's area and its cast shadow, inpainted,
+  left a dark ghost; the same columns 190 px higher, toned by the wall around (blur of the wall without the
+  fist), are clean. The base plate under the arm is brass, rebuilt from brass.
+- **I repeated the quiet first pass** (ECHO CHAMBER v3): 208 of 225 frames near-still, a 7 px rattle is 1.4 px on
+  a phone. Sized in phone pixels the second time.
+- **A part at rest can sit under the title.** The tap's arm ended under the "D" and left it as the tap turned; the
+  per-frame overlap check found it, the word was tightened.
+- **Tomas changed the music mid-render:** "turi būti kaip upelis čiurlena". A brook: bubbles as rising chirps over
+  band noise, events placed per cycle, noise tiled. Placing events at `int((t+k*L)*SR)` jittered by one sample
+  between cycles; `round(t*SR)+k*n` makes them identical.
+- **The gate caught the slam:** join 1.78 against 1.13 inside. Spread over the last four frames, L1 passes. L2
+  fails at the join (x0.98 / x1.06) and harder at the three other hits; reported, not called a pass.
+- **v01 rendered with the payoff invisible.** Tomas asked for a deep audit: the stream 1.3 px wide on a phone, the
+  bowl changing on 13 frames, 146 of 225 near-still, no liquid in the glass, the release under a second. I had
+  written "the stream is tiny" in my own report and rendered anyway. If the report says the payoff does not read,
+  that is the next question, not a footnote.
+- **Three grills, eleven picks, all the recommended ones.** Two-bar release, a liquid level with slosh, the bowl
+  filling and seeping away, the brain flushed then pale, the room reacting; then the spout cut short so the stream
+  falls in the open, three last spurts with a wring each, the jolt halved. Near-still 146 → 76 → 63.
+- **A jolt on frame 1, not frame 0.** The cabinet's shake starts one frame after the slam: the join shrank (0.83 →
+  0.54) and the gate's L2 passed (x0.98 / x0.99) where it had failed on v01.
+- **A promise checked late again.** "A stream four times longer" holds only while the bowl is empty; it shortens
+  as the bowl fills. Said with the strips. The bowl's level turned out to carry the pour.
+- **`--validate` 4 of 5 on v02:** the planted fade walked through L5 (the hole of 276); the sound's join was
+  measured directly (last 0.3 s at -0.9 dB) and reported.
+- Open: nobody has heard it; the stream is still the smallest actor; bar 3 is the quietest.
+

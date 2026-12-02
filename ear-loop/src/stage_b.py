@@ -34,7 +34,8 @@ def free(c):
 def tug(t,k): return k*np.exp(-t/4.0)*np.sin(np.pi*t/5.0) if t>=0 else 0.0
 def pan(c):
     b,u=bu(c); base=T.cyc(PANS if b==STALL else PANK,u)
-    return base+0.9*LVL[b]*(tug(u-7.5,1.0)+tug(u-22.5,0.5))
+    hold=0.12*np.sin(u*2.6)*float(np.clip((u-30)/3.0,0,1)*np.clip((40-u)/1.5,0,1)) if b==STALL else 0.0   # the held breath trembles
+    return base+0.9*LVL[b]*(tug(u-7.5,1.0)+tug(u-22.5,0.5))+hold
 def clap(c):
     """the clapper against the bell: thrown back by the kick, reaches the wall (+10) on the downbeat, then rings down"""
     b,u=bu(c); k0=40.5 if b==STALL else 37.5
@@ -50,8 +51,8 @@ def flush(c):
     b,u=bu(c); f=0.0
     if u>=21: f+=0.55*LVL[b]*min((u-21)/3.0,1)*np.exp(-max(u-24,0)/14.0)
     else: f+=0.55*LVL[(b-1)%5]*np.exp(-(u+21)/14.0)*(0 if b==0 else 1)
-    if b==STALL: f=max(f,float(np.clip((u-26)/8.0,0,1)))
-    if b==0: f=max(f,float(np.exp(-u/3.5)))
+    if b==STALL: f=max(f,1.7*float(np.clip((u-26)/8.0,0,1)))
+    if b==0: f=max(f,1.7*float(np.exp(-u/3.5)))
     return f
 TH=np.array([rig2.bell_angle(pan(c))+free(c) for c in range(N)]); CL=np.array([clap(c) for c in range(N)])
 # ---- ear and eardrum
@@ -62,6 +63,7 @@ PINK=((M[...,0]>110)&(M[...,0]-M[...,1]>22)&(yy>1100)&(yy<1452)&(xx>330)&(xx<106
 BRW=cv2.GaussianBlur(cv2.dilate(PINK,np.ones((25,25),np.uint8)),(0,0),14)
 for q,sg in (((500,1130),80),(tuple(rig2.KP),70)): BRW=BRW*(1-np.exp(-((xx-q[0])**2+(yy-q[1])**2)/(2*sg*sg)))
 rig2.BRW=BRW
+GLOW=np.exp(-(((xx-690)/520)**2+((yy-1900)/620)**2))*(yy<2330)   # the bell's light on the brain's underside and the back wall
 RIM=np.exp(-(((xx-684)/260)**2+((yy-2110)/150)**2))
 def env(u,a,b,c,d): return float(np.clip((u-a)/(b-a),0,1)*np.clip((d-u)/(d-c),0,1))
 # ---- rings of sound: three per strike, rising from the bell's mouth to the ear, growing and fading
@@ -83,16 +85,21 @@ def rings(img,c):
 def master_frame(c):
     b,u=bu(c); L=LVL[b]
     shv=9.0*L*np.exp(-((u-13)/5.0)**2)*np.sin(u*2.1)
-    img,info=rig2.pose(pan(c),CL[c%N],free=free(c),swell=swell(c),shiver=shv)
+    arr=env(u,21,24,26,31)*L                                   # the rings arrive: the eardrum is pushed in, the canal lights
+    a_=pan(c); img,info=rig2.pose(a_,CL[c%N],press=max(float(np.clip(a_/3.5,0,1)),0.85*arr),free=free(c),swell=swell(c),shiver=shv)
     sh=env(u,20,23,26,30)*(0.5+0.5*np.sin(u*2.4))*(0.5+0.8*L)
     if sh>0: img=img*(1+0.10*sh*DRUM[...,None])
     fl=flush(c)
     if fl>0: img=img*(1-fl*EAR[...,None]*np.array([-0.12,0.09,0.09],np.float32))
     img=rings(img,c)
+    if arr>0: img=img+(np.array([255,214,150],np.float32)-img*0.5)*(0.32*arr*DRUM)[...,None]
+    if b==STALL:
+        hold=float(np.clip((u-28)/8.0,0,1)*(1-0.6*np.clip((u-41)/4.0,0,1))); tr=0.5+0.5*np.sin(u*2.6)
+        img=img*(1-0.10*hold*(1-EAR[...,None]))*(1+0.06*hold*tr*DRUM[...,None])       # the niche dims, the eardrum trembles
     hit=L*(1.0 if u==0 else 0.5 if u==1 else 0.2 if u==2 else 0.0)             # the contact: the rim flashes
     if hit: img=img*(1+0.55*hit*RIM[...,None])
     k=max(np.exp(-u/7.0)*L,((u-40)/5.0)*LVL[(b+1)%5] if u>40 else 0.0)
-    img=np.clip(img*(1+0.06*k),0,255)
+    img=np.clip(img*(1+0.04*k+0.30*k*GLOW[...,None]*np.array([1.0,0.78,0.48],np.float32)),0,255)
     d=7.0*L*np.exp(-u/2.5)                                                      # and the cabinet shakes
     if d>0.3:
         Mx=np.float32([[1,0,d*0.4*np.sin(u*2.6)],[0,1,d*np.cos(u*2.2)]]); img=cv2.warpAffine(img,Mx,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)

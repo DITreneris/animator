@@ -114,3 +114,35 @@ the loudest strike is frame 0, released by a stall now in the last bar.
 - Measured: median step 1.43 (was 0.81), near-still frames 41 (was 98), bell 14 deg of travel (was 6.6).
   The join step is 7.34: that is the hit itself (strike steps on the other bars: 3.9, 5.0, 6.0, 6.7).
 - Boards: `v4_five_strikes_phone.png`, `v4_frame0_strike.jpg`, `v4_bar1_10fps.jpg`, `v4_stall_bar5.jpg`.
+
+## Render v01 (1 Dec)
+
+- `echo_chamber_1080.mp4` (225 frames, 7.5 s) and `_x3` (three cycles). Sound: `src/music.py`, a waltz with a bell
+  on every downbeat at the picture's levels, thuds where the bell lands on the rope, a held breath in bar 5.
+- After AAC: -14.1 LUFS, peak -3.0 dBFS. Wrap step in the sound 0.003.
+- Loop gate: L1, L3, L4, L5, L6 pass; `--validate` catches 5 of 5 planted faults.
+  L2 (subject across the join) FAILS: height x1.17. The join is the strike itself (flash, shake, bell flung out).
+  With the join moved to the ordinary strike at 180 the same check fails harder (x0.58, 52 px), so L2 is measuring
+  the strike, not a seam. Join step 6.35 against 3.9-6.7 on the other strikes.
+- Not checked: the sound is measured, not heard; nobody has watched it with sound.
+- Bug caught on the way: a loudness variable named L overwrote the loop length in music.py, so two of the three
+  cycles were silent and the gate's L5 caught the dead tail.
+
+## Render v02 (polish 1-3, 1 Dec)
+
+- Stall: the ear's red 1.7x, the eardrum and bones tremble, the niche dims 10% and starts to lift during the kick.
+- Light: a warm glow from the bell on the brain's underside and the back wall, scaled with each strike.
+- Arrival: the rings push the eardrum in and light the canal (u 21-31), scaled with the strike.
+- Loop gate: PASS on all six, `--validate` 5 of 5. Join step 7.82 (largest step in the film 7.96, frame 0 to 1).
+  A first try with a 13% dim held to the last frame gave a join of 11.3; the dim now lifts over the last 4 frames.
+- Sound unchanged from v01: -14.1 LUFS, peak -3.0 dBFS. Still measured, not heard.
+
+## Render v03 (1 Dec): one bone inside the ear
+
+Tomas saw it on a monitor, not on a phone: inside the ear the animation was "not full". Two faults, both mine:
+- The pressed-eardrum drawing was cross-faded into the membrane, and that drawing has its own bone in another
+  place: two bone tips for frames 22-36 of every bar. Now one membrane, warped: its rays follow the rig's bone
+  tip and gather toward it when pressed, shaded deeper. The pressed drawing is no longer used.
+- Red hairs beside the moving bone: the bone's edge and shadow left in the underlay (dilate 9), plus wood grain
+  added onto skin. Inside the ear the fill is now 23 px wide and has no wood grain.
+- Loop gate: PASS, `--validate` 5 of 5. Board: `board/v6_ear_inside_from_file.jpg` (frames pulled from the file).
