@@ -223,6 +223,8 @@ def _shot_hands(name):
         out += _bent(name)
     if name in ("s1", "s2b"):
         out += lipstick_patches()
+    if name == "s2b":
+        out += compact_patches()
     if name == "s15b":
         out += _gift_down()
     table = {
@@ -544,7 +546,7 @@ LIP_TILT = 0.45     # v7: the tube leans this much further from her face (its ti
 _LIP = []
 
 
-def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, **kw):
+def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
     import hands_ps as hp
     import hands_v9_pinch as h9
     import props_ss as props
@@ -552,6 +554,8 @@ def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, **kw):
     dx_, dy_ = c.user_to_device(x, y)
     best = None
     for m, args in hp.DRAWN:
+        if skin_of is not None and tuple(args[4]) != tuple(skin_of):
+            continue
         c.save(); c.set_matrix(m); hx, hy = c.user_to_device(args[1], args[2]); c.restore()
         dd = (hx - dx_) ** 2 + (hy - dy_) ** 2
         if best is None or dd < best[0]:
@@ -592,7 +596,7 @@ def lipstick_patches():
 
     def flush(k, bx, by):
         x, y, s, ang, uncap, seed, cap_col, kw = _LIP.pop()
-        return _lip_pinch(k, bx, by, s, ang, uncap, seed, cap_col, **kw)
+        return _lip_pinch(k, bx, by, s, ang, uncap, seed, cap_col, skin_of=ps2.SKIN, **kw)
 
     def ell(k, x, y, rx, ry, col, *a, **kw):
         if _LIP and abs(rx - ry) < 1e-6:
@@ -616,3 +620,75 @@ def lipstick_patches():
     del _LIP[:]
     return [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
             (sb, "lipstick_in_hand", o_lih, lih)]
+
+
+# ---------------------------------------------------------------- v7c (grill 4): Sofia's compact, bigger, in pinch v9.1
+COMPACT_S = 1.25    # the compact's scale (1.0 read "a ring" at film size, 1/2)
+_CMP = []
+_LATE_CMP = []
+COMPACT_TILT = -0.9   # the compact's tilt toward Pam (her face stays clear: no prop over an eye)
+COMPACT_OFF = (-6.0, -6.0)
+
+
+def compact_patches():
+    import props_ss as props
+    import ss_sb as sb
+    import hands_ps as hp
+    import hands_v9_pinch as h9
+    import sofia_ss as so2                           # the proxy (sofia_ss_anim) calls the real module's sofia
+    o_cmp, o_ell = props.compact, so2.ellipse
+
+    def compact(k, x, y, s=1.0, ang=0.0, open_=1.0, seed=0):
+        _CMP.append((ang, open_, seed))
+
+    def ell(k, x, y, rx, ry, col, *a, **kw):
+        if _CMP and abs(rx - ry) < 1e-6:
+            ang, open_, seed = _CMP.pop()
+            c = k.c
+            dx_, dy_ = c.user_to_device(x, y)
+            best = None
+            for m, args in hp.DRAWN:
+                if tuple(args[4]) != tuple(col):              # her own hand (Pam's lipstick hand is near)
+                    continue
+                c.save(); c.set_matrix(m); hx, hy = c.user_to_device(args[1], args[2]); c.restore()
+                dd = (hx - dx_) ** 2 + (hy - dy_) ** 2
+                if best is None or dd < best[0]:
+                    best = (dd, m, args)
+            if best and best[0] < 90 ** 2:
+                _, m, (g, hx, hy, w, skin, d, arm) = best
+                m0 = c.get_matrix()
+                c.save(); c.set_matrix(m)
+                pvx, pvy = c.user_to_device(hx + d[0] * h9.RIM_X * w, hy + d[1] * h9.RIM_X * w)
+                c.restore()
+                c.save(); c.set_matrix(m0)
+                cx, cy = c.device_to_user(pvx, pvy)
+                _LATE_CMP.append((m0, (cx, cy, ang, open_, seed), m, (hx, hy, w, skin, d, arm)))
+                c.restore()                                    # drawn after her (her torso covered it)
+                return None
+            o_cmp(k, x - 4, y - 14, 1.0, ang, open_, seed)
+        return o_ell(k, x, y, rx, ry, col, *a, **kw)
+    del _CMP[:]
+    del _LATE_CMP[:]
+    import ss_set as S_
+    o_desk = S_.desk
+
+    def desk(k, *a, **kw):                               # after the desk (s2_new draws her, then the desk, then Pam)
+        out = o_desk(k, *a, **kw)
+        flush_late(k)
+        return out
+
+    def flush_late(k):
+        if True:
+            c = k.c
+            for m0, (cx, cy, ang, open_, seed), m, (hx, hy, w, skin, d, arm) in _LATE_CMP:
+                c.save(); c.set_matrix(m0)
+                a_ = ang + COMPACT_TILT                           # the lid turned toward Pam, below her face
+                o_cmp(k, cx + COMPACT_OFF[0], cy + COMPACT_OFF[1], COMPACT_S, a_, open_, seed)
+                if open_ > 0.5:
+                    gx_ = cx + COMPACT_OFF[0] + 18 * COMPACT_S * math.sin(a_)
+                    gy_ = cy + COMPACT_OFF[1] - 18 * COMPACT_S * math.cos(a_)
+                    props.sparkle(c, gx_ - 3, gy_ - 4, 4 * COMPACT_S)
+                c.restore()
+                c.save(); c.set_matrix(m); h9.draw(c, hx, hy, w, skin, d, arm, "grip"); c.restore()
+            del _LATE_CMP[:]
+    return [(props, "compact", o_cmp, compact), (so2, "ellipse", o_ell, ell), (S_, "desk", o_desk, desk)]

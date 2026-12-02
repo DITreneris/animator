@@ -380,9 +380,56 @@ def _s12b_same_frame():
     return [(sb, "screen", sb.screen, screen)]
 
 
+GIFT_UP = (0.85, 0.30, 46.0)   # v7c (grill 2, "Pam pastato dovaną"): s7b's red gift comes up into frame over 0.3 s
+#   from this far below (it appeared in one frame) and settles with a small bounce
+
+
+def _s7b_gift():
+    """s7b drawn here (ss_sb.s7b's own lines), the gift's y moving: cairo contexts cannot be patched."""
+    import ss_sb as sb
+    o_screen = sb.screen
+
+    def screen(k, tl, nm, draw):
+        def d():
+            c = k.c
+            sb.sss.wall_bg(k)
+            sb.sss.soft_sofia(k, 0)
+            if tl < 0.6:
+                face, lk = "hurt", (0, 0)
+            elif tl < 0.85:
+                face, lk = "pressed", (0.3, 0.2)
+            else:
+                face, lk = "hopeful", (0.8, 0.4)
+            sb.ps.pam(k, 40, 112 - sb.ps.HY * 1.05 - (2 if tl > 0.85 else 0), 1.05, "stand", face, look=lk,
+                      glasses="chain")
+            t0, dur, far = GIFT_UP
+            if tl > t0:
+                u = min(1.0, (tl - t0) / dur)
+                dy = far * (1 - u) ** 3 - 3 * math.sin(math.pi * min(1.0, max(0.0, (tl - t0 - dur) / 0.15)))
+                y = 138 + dy
+                c.set_source_rgb(*sb.S.RED); c.rectangle(70, y, 40, 40); c.fill()
+                c.set_source_rgb(*sb.S.GOLD); c.rectangle(86, y, 6, 40); c.fill()
+                c.set_source_rgb(*INK); c.set_line_width(1.6); c.rectangle(70, y, 40, 40); c.stroke()
+        return o_screen(k, tl, nm, d)
+    return [(sb, "screen", sb.screen, screen)]
+
+
 def extra(name):
     """The v6.2c patches for one shot: [(module, attr, old, new)]."""
     out = [_speech_wrap(name)]
+    if name == "s7b":
+        out += _s7b_gift()
+    if name == "s15b":                                         # v7c (grill 3): at the table 0.4-0.8 s she pushed her
+        import ss_sb as sb                                     # glasses up with v5's bridge finger, the arm up like
+        o_pam = sb.ps.pam                                      # a stick: now she keeps both hands on her gift
+
+        def pam15(k, x, feet, s, pose, *a, **kw):
+            if pose is sb.ps.POSE_GLASSES or pose == sb.ps.POSE_GLASSES:
+                pose = sb.ps.POSE_SHY
+                kw.pop("finger", None)
+                kw["glasses"] = "chain"
+            return o_pam(k, x, feet, s, pose, *a, **kw)
+        out.append((sb.ps, "pam", o_pam, pam15))
     if name == "s9b":                                          # v7: 9 is the opening's picture: the tag in her
         import ss_sb as sb                                     # canon pinch (it "floated, no hand" 1/2)
         import ss_anim6 as A6

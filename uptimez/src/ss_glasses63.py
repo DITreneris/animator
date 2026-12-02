@@ -209,8 +209,8 @@ def patch():
             tgt = ik_out(gx_, pm.HY + 9 + gy_)                      # through points flipped the elbow over the hand)
             a0 = (tgt[0] - 8 + 180) % 360 - 180
             a1 = (tgt[1] + 180) % 360 - 180
-            ue = _ease(min(1.0, u * 1.7))                    # the elbow folds first, the shoulder follows: the hand
-            us = _ease(max(0.0, (u - 0.15) / 0.85))          # comes up close to her body (in step it swung out: "a wave")
+            ue = us = u                                      # v7c (Tomas, grill 1: "tiesiai prie veido"): elbow and
+            #                                                  shoulder together (elbow-first lifted the hand over her head)
             pose = (-8, 0, 8 + a0 * us, a1 * ue)
             qx, qy = None, None
         def run(pose_):                                     # the rig with her right hand captured, not drawn
