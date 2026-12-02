@@ -17,6 +17,7 @@ import cv2
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline as TL
+import fingers as FG
 
 W, H, FPS, TURN, TURNS = 1080, 1920, 30, 45, 5   # the clock itself lives in timeline.py
 N = TURN * TURNS
@@ -31,6 +32,15 @@ HEART = (500.0, 520.0, 185.0, 255.0)                    # centre x, y and half-a
 # glass arches, centre lines from the heart out to each column (the way a squeeze drives the liquid)
 PATHS = (((430, 300), (390, 260), (320, 235), (250, 245), (200, 290), (185, 360), (185, 430), (185, 550)),
          ((600, 310), (670, 285), (750, 275), (830, 290), (880, 340), (895, 420), (895, 530), (894, 718)))
+
+
+# v05: one circuit, one direction. heart -> right arch -> right column -> bottom pipe -> sphere (paddles)
+#      -> bottom pipe -> left column -> left arch -> heart
+CIRCUIT = ((600, 310), (670, 285), (750, 275), (830, 290), (880, 340), (895, 420), (895, 700), (895, 1180), (880, 1245),
+           (840, 1275), (775, 1285), (538, 1300), (300, 1285), (240, 1275), (200, 1245), (185, 1180), (185, 700), (185, 430),
+           (185, 360), (200, 290), (250, 245), (320, 235), (390, 260), (430, 300))
+LAP = 36.0                       # frames (of a 45-frame turn) the surge takes to come back to the heart
+ZOOM, SHIFT_Y = 1.12, -135.0     # v05 framing: the hero larger, the plate on the edge of the caption zone
 
 
 def sstep(a, b, x):
@@ -81,6 +91,21 @@ def load():
     rc = cv2.dilate(rc, np.ones((13, 13), np.uint8))
     rcf = cv2.GaussianBlur(rc.astype(np.float32), (0, 0), 3)[..., None]
     plate = A * (1 - rcf) + C * rcf                      # the master with rope and crank taken out
+
+    # --- v05 fingers: jointed chains cut from the master; the plate loses them
+    fspr, fcut = FG.build(A)
+    plate = FG.clean(plate, fcut, [D, B])
+    fsock = FG.sockets(A)
+    # --- the brass lever on the wrist: cut out so it can follow the rope
+    lb = np.zeros((H, W), np.uint8); lb[786:908, 532:612] = 1
+    Ab_ = cv2.GaussianBlur(A, (0, 0), 1.0)
+    brassy = ((Ab_[..., 2] - Ab_[..., 0] > 52) & (Ab_[..., 2] > 70) & (Ab_[..., 1] < Ab_[..., 2] - 18)).astype(np.uint8)
+    knob = np.zeros((H, W), np.uint8); knob[868:906, 556:592] = 1      # the bound end of the rope rides on the lever
+    lm = cv2.morphologyEx((brassy | knob) & lb, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats(lm, 8)
+    lm = (lab_ == 1 + int(np.argmax(st_[1:, 4]))).astype(np.uint8)
+    lever_spr = (A.copy(), cv2.GaussianBlur(lm.astype(np.float32), (0, 0), 1.0)[..., None])
+    plate = cv2.inpaint(np.clip(plate, 0, 255).astype(np.uint8), cv2.dilate(lm, np.ones((7, 7), np.uint8)), 6, cv2.INPAINT_TELEA).astype(np.float32)
 
     # --- crank sprite: the arm and its knot, cut from A around the hub
     cm = (d > 16).astype(np.uint8); cm[r > 104] = 0
@@ -181,7 +206,15 @@ def load():
         P = np.array(P, np.float32); seg = np.hypot(*(P[1:] - P[:-1]).T); L = np.concatenate([[0], np.cumsum(seg)])
         t = np.arange(0, L[-1], 4.0)
         paths.append((np.stack([np.interp(t, L, P[:, 0]), np.interp(t, L, P[:, 1])], 1), t))
-    return dict(kick=kick, recoil=recoil, flush=flush, surge=surge, win=win, flesh=flesh, lightmap=lightmap,
+    # the circuit, resampled, and each frame's place in its own turn (0..45 from one squeeze to the next)
+    Pc = np.array(CIRCUIT, np.float32); seg = np.hypot(*(Pc[1:] - Pc[:-1]).T); Lc = np.concatenate([[0], np.cumsum(seg)])
+    tc = np.arange(0, Lc[-1], 4.0)
+    circ = (np.stack([np.interp(tc, Lc, Pc[:, 0]), np.interp(tc, Lc, Pc[:, 1])], 1), tc, float(Lc[-1]), float(Lc[10]), float(Lc[12]))
+    cl = sorted(closes); phase = np.zeros(N, np.float32)
+    for c in range(N):
+        prev = max([t for t in cl if t <= c] or [cl[-1] - N]); nxt = min([t for t in cl if t > c] or [cl[0] + N])
+        phase[c] = (c - prev) / (nxt - prev) * TURN
+    return dict(fsock=fsock, lever_spr=lever_spr, fspr=fspr, circ=circ, phase=phase, kick=kick, recoil=recoil, flush=flush, surge=surge, win=win, flesh=flesh, lightmap=lightmap,
                 glow=glow, paths=paths, spec=spec, shine=shine, vign=vign, dust=dust, r=r, xx=xx, yy=yy, A=A, B=B, C=C, D=D, plate=plate, hand=hand, crank=crank, lean=lean, wheel=(wheel, walpha),
                 wet=wet, hubcap=hubcap, R=R, S=S)
 
@@ -215,21 +248,25 @@ def frame(c, K):
     kick, recoil, flush = float(K["kick"][c]), float(K["recoil"][c]), float(K["flush"][c])
     f = K["plate"].copy()
 
-    # the squeeze drives a surge out of the heart, along both arches and down into the columns
-    d = float(K["surge"][c])
-    if d < 16:
+    # v05 circulation: the squeeze sends one surge round the circuit; it reaches the paddles, then
+    # climbs the left column and refills the heart
+    d = float(K["surge"][c])                                            # frames since the hand last closed: the surge travels at one speed
+    env = lambda c0, w: float(np.exp(-((d - c0) / w) ** 2))
+    fill = env(LAP + 2.5, 4.0)                                           # diastole: the surge is home
+    pts, tc, Ltot, tS0, tS1 = K["circ"]
+    if d < LAP + 4:
+        head = Ltot * min(1.0, d / LAP); tail = head - 330
         lay = np.zeros((H, W), np.float32)
-        for pts, t in K["paths"]:
-            head = t[-1] * min(1.0, d / 9.0); tail = max(0.0, head - 170 - 6 * d)
-            sel = pts[(t >= tail) & (t <= head)]
+        for lo, hi in ((0, tS0), (tS1, Ltot)):                           # not across the sphere: the paddles take it there
+            sel = pts[(tc >= max(tail, lo)) & (tc <= min(head, hi))]
             if len(sel) > 1:
                 cv2.polylines(lay, [sel.astype(np.int32)], False, 1.0, 30, cv2.LINE_AA)
-        a = (cv2.GaussianBlur(lay, (0, 0), 5) * 0.62 * (1 - sstep(9, 16, d)))[..., None]
-        f = f * (1 - a) + (f * np.array([0.30, 0.22, 0.92], np.float32) + np.array([8, 0, 70], np.float32)) * a
-
-    # the liquid climbs the two tubes on each squeeze
-    for (x0, x1, lvl, top) in TUBES:
-        rise = int(round((lvl - top) * 0.80 * s_lag))
+        amp = 0.70 * sstep(0, 2, d) * (1 - sstep(LAP, LAP + 4, d))
+        a = (cv2.GaussianBlur(lay, (0, 0), 5) * amp)[..., None]
+        f = f * (1 - a) + (f * np.array([0.30, 0.22, 0.95], np.float32) + np.array([10, 4, 84], np.float32)) * a
+    # the columns: the right one swells as the surge goes down it, the left one as it comes up
+    for (x0, x1, lvl, top), rise_k in zip(TUBES, (env(25.5, 5.0), env(9.0, 4.5))):
+        rise = int(round((lvl - top) * 0.85 * rise_k))
         if rise > 0:
             y0, y1 = lvl - rise - 12, lvl + 170
             strip = K["plate"][y0 + rise:y1 + rise, x0:x1]
@@ -239,30 +276,53 @@ def frame(c, K):
             a = (wy[:, None] * wx[None, :])[..., None]
             f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - a) + strip * a
 
-    # hand and heart
-    p = pose(deg)
-    if p:
-        src = K["D"] if p == 1 else K["B"]
-        f = f * (1 - K["hand"]) + src * K["hand"]
+    # the heart: dented where the fingers press (12 %), paler; swollen and flushed when the surge returns (6 %)
+    k = 0.05 * s - 0.045 * recoil - 0.06 * fill
+    cxh, cyh = HEART[0], HEART[1]
+    wv = K["win"]
+    def grip(dg):                                                        # the fingers travel for ~7 frames, not 3: no snap
+        dd = dg % 360
+        return float(sstep(96, 156, dd) * (1 - sstep(228, 282, dd)))
+    lag = {fi: 2.0 * grip(deg - 5.0 * (4 - fi)) - 0.22 * recoil for fi in (1, 2, 3, 4)}
+    # each fingertip presses its own dent, and the flesh between them bulges
+    dx_ = np.zeros((H, W), np.float32); dy_ = np.zeros((H, W), np.float32); touch = np.zeros((H, W), np.float32)
+    for fi, tp in FG.tips(lag).items():
+        press = float(np.clip(lag[fi] - 0.9, 0, 1.1) / 1.1)
+        if press <= 0: continue
+        v = np.array([cxh - tp[0], cyh + 60 - tp[1]]); v /= np.hypot(*v)
+        r2 = (K["xx"] - tp[0] - 14 * v[0]) ** 2 + (K["yy"] - tp[1] - 14 * v[1]) ** 2
+        g = np.exp(-r2 / (2 * 36.0 ** 2)) - 0.50 * np.exp(-r2 / (2 * 78.0 ** 2))
+        dx_ += 26.0 * press * g * v[0]; dy_ += 26.0 * press * g * v[1]
+        touch += press * np.exp(-r2 / (2 * 30.0 ** 2))
+    dx_ *= wv; dy_ *= wv
+    dx_ += 6.0 * s * wv                                                   # gripped, the whole heart leans away from the hand
+    mx = (cxh + (K["xx"] - cxh) / (1 - k * wv) - dx_).astype(np.float32)
+    my = (cyh + (K["yy"] - cyh) / (1 + 0.45 * k * wv - 0.55 * 0.06 * fill * wv) - dy_).astype(np.float32)
+    y0, y1, x0, x1 = 230, 900, 230, 800
+    f[y0:y1, x0:x1] = cv2.remap(f, mx[y0:y1, x0:x1], my[y0:y1, x0:x1], cv2.INTER_CUBIC)
+    f = f * (1 + K["flesh"] * (0.10 * flush + 0.16 * fill - 0.12 * s))  # paler when pressed, flushed when it fills
+    f = f * (1 - 0.34 * np.clip(touch, 0, 1) * K["flesh"][..., 0])[..., None]      # contact shadow under each fingertip
 
-    # the heart itself: pressed narrower and a little longer, then springing back past its shape
-    k = 0.055 * s - 0.045 * recoil
-    if abs(k) > 1e-4:
-        cxh, cyh = HEART[0], HEART[1]
-        wv = K["win"]
-        mx = (cxh + (K["xx"] - cxh) / (1 - k * wv)).astype(np.float32)
-        my = (cyh + (K["yy"] - cyh) / (1 + 0.45 * k * wv)).astype(np.float32)
-        y0, y1, x0, x1 = 230, 900, 230, 800
-        f[y0:y1, x0:x1] = cv2.remap(f, mx[y0:y1, x0:x1], my[y0:y1, x0:x1], cv2.INTER_CUBIC)
-    f = f * (1 + K["flesh"] * (0.14 * flush - 0.08 * s))               # paler when pressed, flushed after
+    # the fingers: jointed, each a few degrees behind the next, springing open past rest on release
+    f = FG.draw(f, K["fspr"], 0.0, lag, socket=K["fsock"])
 
     # the liquid in the sphere: dragged up on the side the paddles leave by, rocked by each thump
     speed = (TL.deg(c + 0.5) - TL.deg(c - 0.5)) / 8.0                    # 1.0 = the even pace
     ph = c / TURN
     xs_full = K["xx"][0]
-    surf = (LIQ_Y - 9.0 * speed * (HUB[0] - xs_full) / 200.0 * 0.5 + 4.0 * kick * np.sin((xs_full - HUB[0]) / 60.0 + c * 0.9)
-            + 3.0 * np.sin(2 * np.pi * (xs_full / 96.0 - ph)) + 1.8 * np.sin(2 * np.pi * (xs_full / 41.0 + 2 * ph)))
-    y0b, y1b = LIQ_Y - 26, LIQ_Y + 27
+    # one heavy wave: the surge breaks in on the right, runs across, and leaves damped ripples behind it
+    age = d - TL.KICK_AT
+    front = 760.0 - 52.0 * max(age, 0.0)                                  # x of the wave front, moving left
+    on = sstep(-2, 0, age) * (1 - sstep(9, 13, age))
+    behind = np.clip(xs_full - front, 0, None)
+    wave = -36.0 * on * np.exp(-((xs_full - front) / 58.0) ** 2)
+    wave = wave - 26.0 * sstep(6, 9, age) * (1 - sstep(11, 17, age)) * np.exp(-np.clip(xs_full - 338, 0, None) / 42.0)   # it rides up the far glass, then falls back
+    ripple = 8.0 * sstep(0, 3, age) * float(np.exp(-max(age, 0.0) / 9.0)) * np.sin(behind / 19.0) * np.exp(-behind / 150.0) * (xs_full > front)
+    # where the paddles go in (right) and come out (left) the surface is torn a little, more when the wheel runs fast
+    churn = sum(2.2 * speed * np.exp(-((xs_full - (HUB[0] + sx * 128)) / 40.0) ** 2) * np.sin(np.radians(8 * deg) * 1.0 + xs_full / 7.0 * sx) for sx in (-1, 1))
+    surf = (LIQ_Y - 9.0 * speed * (HUB[0] - xs_full) / 200.0 * 0.5 + 2.0 * kick * np.sin((xs_full - HUB[0]) / 60.0 + c * 0.9)
+            + 0.9 * np.sin(2 * np.pi * (xs_full / 96.0 - ph)) + wave + ripple + churn)
+    y0b, y1b = LIQ_Y - 50, LIQ_Y + 30
     band = f[y0b:y1b].copy()
     wetsrc = f[y1b:y1b + (y1b - y0b)][::-1]                              # liquid, mirrored up from below
     drysrc = f[y0b - (y1b - y0b):y0b][::-1]                              # dry glass, mirrored down from above
@@ -293,8 +353,12 @@ def frame(c, K):
     lay = np.zeros((H, W), np.float32)                                   # the meniscus
     xsi = np.arange(int(HUB[0]) - 198, int(HUB[0]) + 199, 4)
     cv2.polylines(lay, [np.stack([xsi, surf[xsi]], 1).astype(np.int32)], False, 1.0, 3, cv2.LINE_AA)
-    lay = cv2.GaussianBlur(lay, (0, 0), 1.2)[..., None] * 0.5
-    f = f * (1 - lay) + np.array([70, 62, 190], np.float32) * lay
+    lay = cv2.GaussianBlur(lay, (0, 0), 0.9)[..., None] * 0.75                                    # a thin dark meniscus, no glow
+    f = f * (1 - lay) + np.array([14, 6, 58], np.float32) * lay
+    hl = np.zeros((H, W), np.float32)                                                           # broken reflections riding just above it
+    for xa in range(int(HUB[0]) - 170, int(HUB[0]) + 170, 46):
+        xb = np.arange(xa, xa + 18, 3); cv2.polylines(hl, [np.stack([xb, surf[xb] - 3], 1).astype(np.int32)], False, 1.0, 1, cv2.LINE_AA)
+    f = f + cv2.GaussianBlur(hl, (0, 0), 0.8)[..., None] * np.array([60, 70, 110], np.float32) * 0.5
     f = f * (1 - K["hubcap"]) + K["plate"] * K["hubcap"]
 
     # crank, then the rope to its pin
@@ -307,8 +371,21 @@ def frame(c, K):
     f[y0:y0 + 2 * S, x0:x0 + 2 * S] = reg * (1 - ra) + rc_ * ra
     t = np.radians(deg)
     pin = (HUB[0] + ARM * np.sin(t), HUB[1] - ARM * np.cos(t))
-    lever = (WRIST[0], WRIST[1] + 5.0 * s)                               # the lever dips as the hand closes
+    # the brass lever on the wrist follows the rope: it swings toward the pin and is drawn down as the hand closes
+    LP = (568.0, 806.0)                                                  # lever pivot
+    la = float(np.clip(0.85 * np.degrees(np.arctan2(pin[0] - WRIST[0], pin[1] - WRIST[1])), -9, 9))
+    Ml = cv2.getRotationMatrix2D(LP, la, 1.0); Ml[1, 2] += 4.0 * s
+    lc, lal = K["lever_spr"]
+    y0l, y1l, x0l, x1l = 770, 930, 510, 640
+    Mr = Ml.copy(); Mr[:, 2] += Ml[:, :2] @ np.array([x0l, y0l]) - np.array([x0l, y0l])
+    wl = cv2.warpAffine(lc[y0l:y1l, x0l:x1l], Mr, (x1l - x0l, y1l - y0l), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    wal = cv2.warpAffine(lal[y0l:y1l, x0l:x1l], Mr, (x1l - x0l, y1l - y0l), flags=cv2.INTER_LINEAR)[..., None]
+    f[y0l:y1l, x0l:x1l] = f[y0l:y1l, x0l:x1l] * (1 - wal) + wl * wal
+    lever = tuple(Ml @ np.array([WRIST[0], WRIST[1] + 18.0, 1.0]))
     f = rope(f, lever, pin, bow=5.0 * kick * np.cos(c * 2.4))
+    pc_ = (int(round(pin[0] * 4)), int(round(pin[1] * 4)))               # a brass eyelet where the rope is made fast to the crank
+    cv2.circle(f, pc_, 44, (22, 40, 62), -1, cv2.LINE_AA, 2); cv2.circle(f, pc_, 36, (58, 104, 150), -1, cv2.LINE_AA, 2)
+    cv2.circle(f, pc_, 17, (150, 196, 226), -1, cv2.LINE_AA, 2); cv2.circle(f, (pc_[0] - 12, pc_[1] - 14), 9, (150, 205, 235), -1, cv2.LINE_AA, 2)
 
     # candlelight: three slow flickers that each fit the loop a whole number of times, and a warm
     # pulse on the heart with every thump
@@ -341,6 +418,8 @@ def frame(c, K):
         _, ca, ce = K["credit"]
         f = f * (1 - 0.55 * ce)
         f = f * (1 - ca) + np.array([104, 176, 226], np.float32) * ca
+    f = cv2.warpAffine(f, np.float32([[ZOOM, 0, W / 2 * (1 - ZOOM)], [0, ZOOM, SHIFT_Y]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    f = f + 0.35 * (f - cv2.GaussianBlur(f, (0, 0), 1.2))             # the enlargement softens: bring the edge back
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
@@ -363,7 +442,7 @@ def credit_top(text="PROMPTANATOMY.APP"):
     return ("top", a[..., None], np.clip(edge * 1.6, 0, 1)[..., None])
 
 
-def credit_plate(img, cx=540, cy=1556, text="PROMPTANATOMY.APP"):
+def credit_plate(img, cx=540, cy=1544, text="PROMPTANATOMY.APP"):
     """The maker's plate: Prompt Anatomy is the fictional manufacturer of the machines in this
     series, so the name is part of the apparatus and never an overlay. Oxidised brass on the beam
     of the wheel's stand, two rivets, engraved Roman capitals. Its metal is the scene's own brass
@@ -402,8 +481,8 @@ def credit_plate(img, cx=540, cy=1556, text="PROMPTANATOMY.APP"):
     ta = np.asarray(t).astype(np.float32) / 255
     lip = np.clip(np.roll(ta, (1, 1), (0, 1)) - ta, 0, 1)[..., None]                      # the lit far wall of each cut
     shade = np.clip(np.roll(ta, (-1, -1), (0, 1)) - ta, 0, 1)[..., None]
-    brass = brass * (1 + 0.55 * lip) * (1 - 0.30 * shade)
-    brass = brass * (1 - 0.88 * ta[..., None]) + np.array([10, 17, 26], np.float32) * 0.88 * ta[..., None]
+    brass = brass * (1 + 0.68 * lip) * (1 - 0.30 * shade)                                 # v05: engraving 15 % harder
+    brass = brass * (1 - 0.97 * ta[..., None]) + np.array([6, 11, 18], np.float32) * 0.97 * ta[..., None]
     for sx in (11, pw - 12):                                                              # rivets
         cv2.circle(brass, (sx, ph // 2), 4, (30, 54, 80), -1, cv2.LINE_AA)
         cv2.circle(brass, (sx - 1, ph // 2 - 1), 2, (96, 150, 190), -1, cv2.LINE_AA)
@@ -431,7 +510,7 @@ if __name__ == "__main__":
         K["plate"] = credit_plate(K["plate"])
     os.makedirs(a.out, exist_ok=True)
     if a.stills:
-        for c in (0, 13, 17, 31, 150, 196):
+        for c in (0, 8, 13, 20, 30, 40, 150):
             cv2.imwrite("%s/still_%03d.png" % (a.out, c), frame(c, K))
         raise SystemExit
     fd = os.path.join(a.out, "f"); os.makedirs(fd, exist_ok=True)

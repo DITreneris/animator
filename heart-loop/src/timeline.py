@@ -43,7 +43,7 @@ def _effort(u):
     return w(u) - w(0.0)
 
 
-def deg(c):
+def _base(c):
     loops, cc = divmod(c, N)
     u = _turns(cc)
     n = np.floor(u + 1e-9)
@@ -53,17 +53,42 @@ def deg(c):
     return float(d)
 
 
-def crossings(angle):
-    """Frame times (float) in one loop at which the crank passes `angle` (mod 360)."""
+def _cross(fn, angle):
     out = []
     fine = np.arange(0, N, 0.05)
-    d = np.array([deg(float(t)) for t in fine])
+    d = np.array([fn(float(t)) for t in fine])
     for k in range(TURNS + 1):
         target = angle + 360.0 * k
         i = np.where((d[:-1] < target) & (d[1:] >= target))[0]
         if len(i):
             out.append(float(fine[i[0] + 1]))
     return out
+
+
+# v05: the heart drives the wheel. Each squeeze sends a surge round the circuit; when it reaches the
+# paddles (KICK_AT frames after the hand closes) the crank is kicked forward and coasts back.
+KICK_AT, KICK_DEG, KICK_RISE, KICK_FALL = 16.0, 20.0, 4.0, 7.0
+_CLOSES0 = _cross(_base, 148)
+
+
+def _kick(c):
+    k = 0.0
+    for t0 in _CLOSES0:
+        u = (c - t0 - KICK_AT) % N
+        if u < KICK_RISE:
+            x = u / KICK_RISE; k += x * x * (3 - 2 * x)
+        elif u < KICK_RISE + 40:
+            k += np.exp(-(u - KICK_RISE) / KICK_FALL)
+    return KICK_DEG * k
+
+
+def deg(c):
+    return _base(c) + _kick(c) - _kick(0.0)
+
+
+def crossings(angle):
+    """Frame times (float) in one loop at which the crank passes `angle` (mod 360)."""
+    return _cross(deg, angle)
 
 
 if __name__ == "__main__":
