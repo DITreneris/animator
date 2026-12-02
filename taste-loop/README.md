@@ -31,3 +31,19 @@ and 8, used only inside the crown/brain zone. The thread, the arm and the sugar 
 3. The tongue: does it take the sugar (a curl / lick), drawn by warp or from one new edit.
 4. Frame 0 / the thumbnail: the crowning, or the spoon arriving.
 5. Title and music.
+
+## Tongue-curl edits (Gemini, asked as an edit of picture 4)
+
+Registered to picture 4 (ECC affine; all three are 1438-1449 x 2576, scale 1.00). All three are full redraws
+(correlation 0.91-0.95, the arch and base off by 7-8 against the master), so only the tongue zone may be used.
+
+- **A** (corr 0.926): the curl works, the spoon is empty, but the whole tongue is rebuilt bigger and swollen
+  (pedestal zone 11.3). Backup.
+- **B** (corr 0.907): **rejected.** A mouth with lips appeared under the pedestal and the spoon was redrawn with a
+  second, hanging handle (two spoons).
+- **C** (corr 0.954): **the pick.** The tongue's left half keeps the master's shape, the tip curls up at the
+  right front with the crystal on it, the spoon is empty and resting where it was (tongue zone 17.6, pedestal 8.1).
+
+Use: the tongue zone of C only, tone-matched to the master, feathered across the plate. Flat → curled cannot be
+morphed (two tongues); it is a one-frame swap on a beat, the lick being fast. The crystal on the spoon sprite
+vanishes on that frame and C's crystal on the curl carries on. Board: `board/tongue_curl_edits_vs_master.jpg`.
