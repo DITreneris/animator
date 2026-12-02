@@ -20,14 +20,14 @@ def lick(c):
     c=wrap(c)
     if c<38: return _sav(c)
     if c<70: return _sav(38)*(1-ss((c-38)/32.0))
-    if 150<=c<166: return 0.25*np.sin(np.pi*(c-150)/16.0)
+    if 148<=c<174: return 0.45*np.sin(np.pi*(c-148)/26.0)**1.3   # the tongue reaches for the spoon (final)
     if c>=199: return ss((c-199)/10.0)
     return 0.0
 # ---- the grains: in the spoon from the dip, sliding off at the pour, on the tongue till they melt
 rng=np.random.default_rng(5); NG=8                                          # grill 3: 8 grains, two big, spread wide
 G_SPOON=np.c_[rng.uniform(-30,24,NG),rng.uniform(-22,-4,NG)]
 G_LAND=HEAP+np.c_[np.linspace(-50,44,NG)[rng.permutation(NG)]+rng.uniform(-6,6,NG),np.linspace(-22,22,NG)[rng.permutation(NG)]]
-G_SCALE=rng.uniform(0.45,0.60,NG); G_SCALE[[1,5]]=[0.85,0.75]; G_ROT=rng.uniform(-60,60,NG)
+G_SCALE=rng.uniform(0.45,0.60,NG); G_SCALE[[1,5]]=[0.85,0.75]; G_SCALE=G_SCALE*1.3; G_ROT=rng.uniform(-60,60,NG)   # final: 1.3x
 G_LEAVE=193+np.sort(rng.uniform(0,4.5,NG))
 G_MELT0=2+rng.uniform(0,16,NG); G_MELT1=G_MELT0+rng.uniform(24,40,NG)
 G_MELT1[[1,5,6]]=np.array([66,76,82])                                      # the big ones and one more last into bar 2
@@ -95,7 +95,7 @@ def glow(c):
 def spoon_ang(c):
     c=wrap(c)
     keys=[(0,SP_TONGUE),(10,SP_TONGUE),(32,0.0),(98,0.0),(110,SP_DIP),(118,SP_DIP),(132,-2.0),(136,0.0),
-          (146,4.0),(150,3.0),(158,4.5),(172,0.0),(180,0.0),(188,SP_TONGUE),(190,SP_TONGUE),(193,SP_POUR),(199,SP_POUR),(207,SP_TONGUE),(225,SP_TONGUE)]
+          (146,5.5),(150,5.0),(155,5.5),(158,5.5),(163,-3.0),(170,-1.0),(178,0.0),(180,0.0),(188,SP_TONGUE),(190,SP_TONGUE),(193,SP_POUR),(199,SP_POUR),(207,SP_TONGUE),(225,SP_TONGUE)]
     us=[k[0] for k in keys]; vs=[k[1] for k in keys]
     i=max(j for j in range(len(us)) if us[j]<=c); j=min(i+1,len(us)-1)
     if us[j]==us[i]: return vs[i]

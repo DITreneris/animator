@@ -187,3 +187,13 @@ bracket at (720, 1102), so 16 deg and a 1.5 deg settling swing.
 Frame 0 already fits both grid crops (title, crown, tongue, bowl and plate inside y 285-1635), but the carved base
 panels took a quarter of the 4:5 thumbnail; pushed in, the machine fills it and the title stays at y 478-631.
 Nothing moves under the title in the film (blurred max change in its box 5.1, the brain's glow at its edge).
+
+## Final pass, grill 4 (2 Dec)
+
+Tomas: the sound is good; the sugar a bit larger; finalize. Picks: sugar 1.3x, same 8 grains (scales 0.65-1.1);
+the near-miss stronger; the spoon's shadow on the tongue and a deeper cushion (9 px); then render, gate, lessons, PR.
+- Measured for the near-miss: at 5.5 deg the spoon's bowl hovers 4 px above the tongue's top edge; at 7 it
+  touches. So the full spoon comes to 5.5 deg (140-159), the tongue reaches for it (bend up to 0.45, 148-174) and
+  the spoon is snatched back to -3 deg (160-163) before it settles. Sounds: ratchet in (141), slurp (150), ratchet
+  out (162).
+- Strips before the render: `board/strip_final_nearmiss.jpg` (135-179), `board/strip_final_sugar.jpg` (190-27).

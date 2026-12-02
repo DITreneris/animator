@@ -37,7 +37,9 @@ def spoon(img,ang,full=True,front=None):
     """the spoon turned by ang degrees about its hinge (+ = the bowl goes down); front: alpha drawn over it (the bowl's rim)"""
     M=R(HINGE,ang); s=warp(SP_FULL if full else SP_EMPTY,M); a=warp(A_FULL if full else A_EMPTY,M,cv2.INTER_LINEAR)
     sh=soft(warp(SPOON,M,cv2.INTER_LINEAR),5); sh=np.roll(np.roll(sh,10,0),-4,1)*0.35   # its shadow on the wall
-    img=img*(1-sh[...,None])
+    near=float(np.clip((ang-1.5)/4.0,0,1))                    # close to the tongue: a softer, wider contact shadow on it
+    sh2=soft(warp(SPOON,M,cv2.INTER_LINEAR),9); sh2=np.roll(np.roll(sh2,16,0),-6,1)*0.30*near*TONGUE
+    img=img*(1-sh[...,None])*(1-sh2[...,None])
     if front is not None: a=a*(1-front)
     return over(img,s,a)
 def spoon_bowl_at(ang):
@@ -356,7 +358,7 @@ def brain_press(img,p,glow,yb):
 def cushion(img,p):
     """the velvet gives under the load: everything on it (collar, brain, crown) sinks by up to 5 px"""
     if p<1e-3: return img
-    D=5.0*p; y0,y1,yc=600.0,812.0,742.0
+    D=9.0*p; y0,y1,yc=600.0,812.0,742.0                          # final: 9 px (5 was not seen on a phone)
     s=np.where(yy<y0,0,np.where(yy<640,(yy-y0)/40.0,np.where(yy<yc,1.0,np.clip((y1-yy)/(y1-yc),0,1))))
     m=soft(((xx>458)&(xx<698)).astype(np.float32),8)
     sy_=(yy-D*s*m).astype(np.float32)

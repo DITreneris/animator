@@ -147,7 +147,7 @@ add(creak(1.1),48*F,-0.35,0.20)                                       # the arm 
 for i in range(T.NG):                                                 # each grain melts with a tiny glassy tink
     m1=T.G_MELT1[i]%225; add(tink(2800+300*(i%4)),(m1-6)*F,0.25,0.05)
 add(woodblock(),98*F,0.4,0.12); add(crunch(0.28),109*F,0.45,0.30); add(crunch(0.18),116*F,0.45,0.22)   # the dip
-add(ratchet(5,0.05),146*F,0.45,0.12); add(slurp(0.18),152*F,-0.05,0.14)                      # the near-miss and the twitch
+add(ratchet(5,0.05),141*F,0.45,0.12); add(slurp(0.22),150*F,-0.05,0.15); add(ratchet(4,0.035),162*F,0.45,0.13)   # the spoon comes, the tongue reaches, the spoon is snatched back
 add(clang(0.3),156*F,0.0,0.05)                                        # the crown jerks on its rod
 add(tink(4200),190*F,0.45,0.10)                                       # the spoon tips: silver on silver
 for i in range(T.NG):                                                 # the grains slide off and land
