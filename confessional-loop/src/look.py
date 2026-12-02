@@ -40,14 +40,14 @@ def layout(img):
     out=inner*m[...,None]+blur*fade*(1-m[...,None])
     return out
 # ---- title FULL / DISCLOSURE: one layer, same pixels every frame
-TX,TY=662,1135           # centre of the block, on the dark wall right of the tap, below the crank
-def title_layer():
+TX,TY=680,1131           # centre of the block, on the dark wall between the tap (moves to x 501) and the ajar door (2 Dec, for the bigger DISCLOSURE)
+def title_layer(k=1.0):                                     # k: scale for the cover (the title shrinks with the picture)
     ink=Image.new("L",(1080,1920),0); d=ImageDraw.Draw(ink)
-    f1=PT.font(92,"Black"); f2=PT.font(38,"Bold")
+    f1=PT.font(int(round(92*k)),"Black"); f2=PT.font(int(round(46*k)),"Bold")          # DISCLOSURE 38 -> 46 (2 Dec): 10 px tall at phone width was borderline
     def width(t,f,tr): return sum(d.textlength(ch,font=f)*(1+tr) for ch in t)-d.textlength(t[-1],font=f)*tr
-    w1=width("FULL",f1,0.10); w2=width("DISCLOSURE",f2,0.10)
+    w1=width("FULL",f1,0.10); w2=width("DISCLOSURE",f2,0.05)
     PT.tracked(d,(TX-w1/2,TY),"FULL",f1,255,0.10)
-    PT.tracked(d,(TX-w2/2,TY+102),"DISCLOSURE",f2,255,0.10)
+    PT.tracked(d,(TX-w2/2,TY+102*k),"DISCLOSURE",f2,255,0.05)
     I=np.asarray(ink,np.float32)/255
     r=np.random.default_rng(21); low=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),9); low=(low-low.min())/(low.max()-low.min())
     fine=cv2.GaussianBlur(r.uniform(0,1,(1920,1080)).astype(np.float32),(0,0),1.3); fine=(fine-fine.min())/(fine.max()-fine.min())

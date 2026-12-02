@@ -143,3 +143,14 @@ Picks: shorten the spout; the last drops; halve the jolt.
   `--validate`: 4 of 5; the planted fade into the seam walked through L5 (the known hole, lesson 276). Measured
   directly: wrap step 0.029, last 0.3 s is -0.9 dB against the film: no fade.
 - Not checked: nobody has heard it.
+
+## v03 (2 Dec): final polish, 60 fps, grid-safe cover
+
+- Title: DISCLOSURE 46 px (was 38), the block between the tap column and the ajar door; nothing moves under it.
+- `full_disclosure_60fps_v03_1080.mp4` (450 frames, `--half`, same brook sound) and `full_disclosure_v03_1080.mp4`.
+  Encode: `bash src/encode.sh build/out60 60 full_disclosure_60fps_v03`.
+- The jolt is interpolated at half frames. Join 0.29 at 60 fps on the PNGs.
+- Gate: PASS on both. The 60 fps file first failed L4 on a 0.3 floor that assumed 30 fps; fixed in
+  `tools/loop_gate.py` (floor x 30 / fps). `--validate` 4 of 5 (the planted fade, the known L5 hole).
+- Cover: `full_disclosure_cover.png` from `src/cover.py`, inside the TikTok 3:4 and Instagram 4:5 crops.
+- Not checked: nobody has heard it.

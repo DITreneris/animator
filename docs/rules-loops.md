@@ -344,6 +344,10 @@ Generated "animation frames" are separate pictures of the same subject until mea
   by the bar line. At 60 fps every other strike's step halved and the join stood out (7.3 against 5.5). Fixed:
   the shake is zero on frame 0, the dim is gone by the bar line; join 2.6 against 3.8. Also at 60 fps, every
   lookup indexed by a whole frame (a table `X[c%N]`, `u==0`) must become a function or an interpolation.
+- **A gate floor in pixels per frame halves at 60 fps.** `loop_gate.py` L4 called a tail frozen below a step
+  of 0.3; *FULL DISCLOSURE* at 60 fps moved 0.25 in its last second against 0.28 for the film and failed,
+  while the same film at 30 fps passed. The floor is now 0.3 × 30 / fps. Any absolute step threshold must
+  scale with the frame rate; ratios to the film's own steps do not need to.
 - **Show the sound arrive.** Hairline rings vanished at phone size and faded before they reached the
   ear. 8-16 px with a glow, scaled by the strike; on arrival the canal lights and the eardrum is pushed in.
 
@@ -411,5 +415,5 @@ manufacturer of every machine in the series**, so the name is part of the appara
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
 (Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
-Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), §279 (*FULL DISCLOSURE*), §280 (*ECHO CHAMBER* at 60 fps), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), §279 (*FULL DISCLOSURE*), §280 (*ECHO CHAMBER* at 60 fps), §281 (*FULL DISCLOSURE* final polish), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
 and `tools/stage5_pack.py`.

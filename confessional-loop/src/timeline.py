@@ -142,7 +142,8 @@ def door(c):
 def jolt(c):
     """the cabinet's jump, in master px. It starts on frame 1, so the join is not the film's biggest step."""
     c=c%N; J={1:(1,3),2:(-1,-2),3:(0,1),91:(0,1),137:(1,2),138:(0,-1)}
-    return J.get(c,(0,0))
+    i=int(np.floor(c)); f=c-i; p=J.get(i,(0,0)); q=J.get((i+1)%N,(0,0))      # interpolated at half frames (60 fps)
+    return (p[0]+(q[0]-p[0])*f, p[1]+(q[1]-p[1])*f)
 def flare(c):
     c=c%N; return (-0.5*np.exp(-((c-2)/1.5)**2)+0.9*np.exp(-((c-8)/5.0)**2)) if c<40 else 0.0     # the flame ducks, then flares
 def breath(c):

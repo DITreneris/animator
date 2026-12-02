@@ -216,8 +216,11 @@ def run(path: str, bpm=None, beats=3, bars=None, box=None, quiet=False) -> dict:
     # A frozen tail is excused only as a hold-loop: the film also OPENS on that hold. A moving
     # film with a freeze stuck on its end is a card even when the frozen frame matches frame 0
     # (a seamless loop's last frame always does - that excuse let a planted freeze through).
-    hold_loop = seam <= 2.0 * ref and (head < 0.3 or head < 0.15 * mot)
-    if (tail < 0.3 or tail < 0.15 * mot) and not hold_loop:
+    # 0.3 is a step at 30 fps: at 60 fps every step is half as big, so the floor scales with the
+    # frame rate (FULL DISCLOSURE at 60 fps: a moving tail, 0.25 against the film's 0.28, failed).
+    floor = 0.3 * 30.0 / max(fps, 1.0)
+    hold_loop = seam <= 2.0 * ref and (head < floor or head < 0.15 * mot)
+    if (tail < floor or tail < 0.15 * mot) and not hold_loop:
         fails.append("L4 tail: the last second is frozen (%.2f against the film's %.2f) and is not "
                      "frame 0's own hold - a closing card costs the retention tail" % (tail, mot))
 
