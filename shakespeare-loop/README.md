@@ -172,3 +172,13 @@ caption). Not yet shown to anyone with sound on; the waltz is measured, not list
   differ in shape, not just place. The swaps stay almost as big (5.4 → 4.7, 4.2 → 4.0, 5.6 → 5.4); the travel adds
   motion before each. A real fix would rig the arm and bowl as one cut-out on its joints (not done).
 - Gate PASS; frames 30 and 48 equal the 30 fps frames; the 30 fps build is unchanged (the moves exist only with --half).
+
+## Cover (2 Dec)
+
+- `self_made_man_cover.png` (1080x1920), made by `src/cover.py` from the film's own picture at clock 4: the small man
+  steps toward the mouth. Camera 1.28x (centre 450, 670), the film's title layer moved 150 px down and 22 px left.
+- Why not a film frame: profile grids crop covers to the centre (3:4 on TikTok, 4:5 on Instagram); the film's title
+  sits at y 160-345 and was cut off in both (`board/cover_options_rejected.jpg`, A). Moving only the title put it on
+  the small man and the bowl (B, C). Now title, face, figure and machine sit inside both crops
+  (`board/cover_grid_check.jpg`); the 4:5 grid trims the top of his hair only.
+- The rows above the painting's top edge (outside both crops) are plain wall, blurred so no mirror shows.
