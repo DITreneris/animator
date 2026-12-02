@@ -382,6 +382,11 @@ manufacturer of every machine in the series**, so the name is part of the appara
   the letters' pixels against the alpha of everything that moves
   (`shakespeare-loop/src/title_overlap.py`). The title is the top layer, so nothing covers it; the
   fault is a bowl or a head sliding beneath the letters.
+- **A join of exactly 0.0 is a reason to look.** Check frame k against frame N+1-k: a set played forward and back
+  closes by undoing itself (*SWEET TOOTH*, lesson 282).
+- **Weight needs contact before the seam.** A hit that lands *on* frame 0 is the seam's biggest step; land it a few
+  frames before and let the press run through 0 (join 0.46 -> 0.07).
+- **An outside review is a list of claims to measure.** Take what the frames confirm, say what they refute.
 - **The cover fits the profile grids.** At 1080×1920 the TikTok grid shows y 240-1680 (3:4) and
   Instagram's y 285-1635 (4:5). The film's frame 0, framed for the full 9:16, loses the title and the
   top of the subject there. Make the cover from the film's own code: frame 0 scaled (×0.88 for *ECHO
@@ -415,5 +420,5 @@ manufacturer of every machine in the series**, so the name is part of the appara
 [`lessons.md`](lessons.md) §252 (*Every Night at Midnight*), §240 (*Office Noir 2*, the raven),
 §244 and the v54–v58 entries (*The Offer*, the match cut), lessons 74, 113, 143, 183 and 195
 (Hoodyz and *Daddy's Home*), §274 (the tiger-dragon emblem), §275 (*The Heart That Operates
-Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), §279 (*FULL DISCLOSURE*), §280 (*ECHO CHAMBER* at 60 fps), §281 (*FULL DISCLOSURE* final polish), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
+Itself*), §276 (*SELF-MADE MAN*), §277 (*blackout*), §278 (*ECHO CHAMBER*), §279 (*FULL DISCLOSURE*), §280 (*ECHO CHAMBER* at 60 fps), §281 (*FULL DISCLOSURE* final polish), §282 (*SWEET TOOTH*), lesson 271 (*Secret Santa* v6), the "Openings and loops" section at the top, and the gates in `uptimez/src/of_cut.py`
 and `tools/stage5_pack.py`.

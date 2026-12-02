@@ -197,3 +197,10 @@ the near-miss stronger; the spoon's shadow on the tongue and a deeper cushion (9
   the spoon is snatched back to -3 deg (160-163) before it settles. Sounds: ratchet in (141), slurp (150), ratchet
   out (162).
 - Strips before the render: `board/strip_final_nearmiss.jpg` (135-179), `board/strip_final_sugar.jpg` (190-27).
+
+## Final (2 Dec)
+
+`sweet_tooth_60fps_final_1080.mp4` (450 frames) and `sweet_tooth_final_1080.mp4` (225), with `_x3`; the cover
+`sweet_tooth_cover.png` redone with the larger sugar. Gate PASS on both (seam 0.79 / 0.67 on the decoded files,
+sound wrap 0.04, tail +4.3 dB), `--validate` 5 of 5. -14.6 LUFS, -3.8 dBFS (GAIN 11.6, LIM 0.55). Frames pulled
+from the file: `board/final_frames_from_file_270.png`. Lesson 282.

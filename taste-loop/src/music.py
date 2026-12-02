@@ -171,7 +171,7 @@ def save(name,a):
     with wave.open(name,"wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(a,-1,1)*32767).astype(np.int16).tobytes())
 def load(name):
     with wave.open(name,"rb") as w: return np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,2).astype(np.float32)/32768
-GAIN=os.environ.get("GAIN","12.2"); LIM=os.environ.get("LIM","0.55")          # limit 0.62 = -4.2 dBFS in the WAV: AAC overshoots it
+GAIN=os.environ.get("GAIN","11.6"); LIM=os.environ.get("LIM","0.55")          # limit 0.62 = -4.2 dBFS in the WAV: AAC overshoots it
 save(OUT+"/raw3.wav",mix/np.abs(mix).max()*0.5)
 subprocess.run(["ffmpeg","-y","-v","error","-i",OUT+"/raw3.wav","-af","highpass=f=30,lowpass=f=15000,volume=%sdB,alimiter=limit=%s:attack=3:release=60:level=disabled"%(GAIN,LIM),OUT+"/lim3.wav"],check=True)
 mid=load(OUT+"/lim3.wav")[n:2*n].copy()
