@@ -47,3 +47,24 @@ Registered to picture 4 (ECC affine; all three are 1438-1449 x 2576, scale 1.00)
 Use: the tongue zone of C only, tone-matched to the master, feathered across the plate. Flat → curled cannot be
 morphed (two tongues); it is a one-frame swap on a beat, the lick being fast. The crystal on the spoon sprite
 vanishes on that frame and C's crystal on the curl carries on. Board: `board/tongue_curl_edits_vs_master.jpg`.
+
+## Grill 1 picks (2 Dec)
+
+The crown lasts as long as the sugar (the crown lifting as the crystal melts is the story, not a rewind); a sugar
+bowl to reload the spoon (one edit); the thread goes slack (the tongue curls up, its weight leaves the plate, the
+lever rises, the crown falls by its weight; the tongue flattens, the thread goes taut, the crown is lifted - true
+to the arm as painted, pivot between the thread and the rod); swell, glow, glisten; frame 0 = the crowning
+(landing spread over the last frames); title SWEET TOOTH; music playful from the start (pizzicato and bassoon).
+
+## Sugar-bowl edits (Gemini, asked as an edit of picture 1)
+
+All four registered to picture 1 at scale 1.00, correlation 0.93-0.94; all are full redraws (arch 9.3, crown
+9.6-10, the tongue rebuilt wider), so only the bowl zone is used. The spoon (radius 388 px about its hinge at
+985,858) reaches every opening (317-335 px from the hinge): its bowl dips 55-70 px below the rim.
+
+- 1: a tall beaker on the plate. 2: a small cup on the plate, the smallest at phone size.
+- 3: a two-handled sugar bowl on feet, on the plate. Backup.
+- **4: the pick.** The largest and most readable (two handles, a foot, heaped crystals), and it stands on the
+  shelf beside the plate, not on it: the plate is the scale pan whose lever works the thread, so the bowl must not
+  weigh on it.
+Board: `board/sugar_bowl_edits_vs_master.jpg` (yellow: the spoon's reach).
