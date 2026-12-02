@@ -26,7 +26,8 @@ The chain, in order:
 8. Withdrawal: three shallow breaths. The eye drifts down to the ember, the brow tenses,
    and the crank winds itself back until it snaps again.
 
-The title "LAST ONE." sits at the top. The picture is moved down 60 px and the wall is
+The camera breathes with the bellows, scaled about the brain: 100 % squeezed, 105 % full,
+so the head and the gap under the title hold still. The title "LAST ONE." sits at the top. The picture is moved down 60 px and the wall is
 continued above it. The maker's plate PROMPTANATOMY.APP sits on the cabinet's crown rail.
 
 ## Sound

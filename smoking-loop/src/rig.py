@@ -601,11 +601,18 @@ TL = None
 GR = cv2.GaussianBlur(np.random.default_rng(7).normal(0, 1, (1920, 1080)).astype(np.float32) * 18, (0, 0), 0.7)
 
 
-def finish(can):
+CAM_ANCHOR = (471.0, 240.0 + SHIFT)                     # the brain: the head holds still, the title gap holds
+
+
+def finish(can, z=1.0):
     global TL
     if TL is None: TL = title_layer()
     TA, TC, TU, TD, _ = TL
     can = wall_fill(can, SHIFT)
+    if abs(z - 1) > 1e-4:                                                      # every edge moves outward: nothing to paint
+        ax, ay = CAM_ANCHOR
+        M = np.float32([[z, 0, ax * (1 - z)], [0, z, ay * (1 - z)]])
+        can = cv2.warpAffine(can, M, (can.shape[1], can.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     im = Image.fromarray(np.clip(can, 0, 255).astype(np.uint8))
     o = np.asarray(im.filter(ImageFilter.UnsharpMask(1.0, 60, 2)), np.float32)
     o = o * (1 - TD)
@@ -631,7 +638,8 @@ def frame(c, K):
     img = exhale(img, s["ue"])
     for t, sd in s["puffs"]:
         img = brain_puff(img, t, sd)
-    return finish(img)
+    z = 1 + 0.05 * float(np.clip((s["lift"] + 0.35) / 1.35, 0, 1))
+    return finish(img, z)
 
 
 if __name__ == "__main__":
