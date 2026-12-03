@@ -23,3 +23,13 @@ frames are the pose reference (knee lift, stride, heel strike), not frames of th
 225 frames (5 bars of 3/4 at 120 BPM).
 
 Open decisions go to /grill-me before any still is made.
+
+## Status, 3 Dec: v02 polish test (0.00–1.46 s)
+
+Code in `src/` (run from the build folder that holds `src.npy`, the masks and `plate_raw.npy`; sources and MP4s stay out of git):
+`plate.py` (clean plate), `brain.py` (edit 4's brain on walk_01's tray), `rig.py` (leg puppet), `arms.py` (arm swing), `anim.py` (the frame: `python3 anim.py OUT FPS k k k …`).
+
+- **Arms:** the near sleeve bends about the shoulder (warp, no hole); both hands are sprites over the wall copied along its grain, split on the measured edge where the near hand meets the far one. Near heel strike: near hand back, far hand forward; ±2.9° (≈22 px at the hand, ≈5 px at 270 wide); each hand lags its forearm by one frame. No finger animation.
+- **Feet:** toes up 18° at heel strike (was 10°); trailing heel lifts from p 0.40 (was 0.48). Planted heel against a belt mark: 0.0 px slip through stance.
+- **Crank:** axle (466,850) at the end of the ivory link, pin radius 20, one turn per stride, pins opposite at opposite heel strikes; the far pin is half a turn round. A rigid rod can't follow both the pin and the thigh (≈10 % length change), so the rod is two ivory pieces sliding in each other (≤21 px).
+- **Open:** brain takeoff/landing jolt on the first jog step, full 225-frame render, sound, title, maker's plate, finals.
