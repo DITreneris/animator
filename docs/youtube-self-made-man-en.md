@@ -2,7 +2,7 @@
 
 File: upload `incrediblez/shakespeare-loop/build/self_made_man_1080.mp4` (1080×1920, 7.5 s, 225 frames, 30 fps). Same file for Shorts and TikTok. They loop it themselves. `self_made_man_1080_x3.mp4` in the same folder is the same loop three times (22.5 s), for a player that does not loop. The 60 fps render is a separate encode. Leave it off this upload.
 
-The film folder is on `main` at `incrediblez/shakespeare-loop/`. This checkout may not have it yet. The posted cut and the source frames stay local (`build/` and `sources/` are git-ignored).
+The film folder is on `main` at `incrediblez/shakespeare-loop/`. The posted cut and the source frames stay local (`build/` and `sources/` are git-ignored).
 
 Not a SeaShell, Hoodyz, or Uptimez short. No spoken line. No prices. No blog article. The boiler plate reads PROMPT ANATOMY and carries no address, so the link is promptanatomy.app. Not uploaded yet. The waltz is measured and has not been listened to. Watch it once with the sound on before publishing.
 
