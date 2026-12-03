@@ -33,3 +33,7 @@ Code in `src/` (run from the build folder that holds `src.npy`, the masks and `p
 - **Feet:** toes up 18° at heel strike (was 10°); trailing heel lifts from p 0.40 (was 0.48). Planted heel against a belt mark: 0.0 px slip through stance.
 - **Crank:** axle (466,850) at the end of the ivory link, pin radius 20, one turn per stride, pins opposite at opposite heel strikes; the far pin is half a turn round. A rigid rod can't follow both the pin and the thigh (≈10 % length change), so the rod is two ivory pieces sliding in each other (≤21 px).
 - **Open:** brain takeoff/landing jolt on the first jog step, full 225-frame render, sound, title, maker's plate, finals.
+
+## Moved
+
+AUTOPILOT now lives in [DITreneris/incrediblez](https://github.com/DITreneris/incrediblez) `walk-loop/` (branch `walk-v02`). This branch is kept for history; do not build on it.
