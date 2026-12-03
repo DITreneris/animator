@@ -17,6 +17,7 @@ Every frame is drawn from code and every sound is synthesized, so a video can be
 | [`chat-gifs/`](chat-gifs/) | **Emma Blocked**, **Babe / Voice Agent** and **Claude / Backups**: chat GIFs re-timed, reframed to 9:16 and given synthesized sound | 12–15 s | ✅ Source + render |
 | [`the-nine-laws/`](the-nine-laws/) | **The Nine Laws** (SeaShell, the hermit-crab Super AI): *The Nine Laws*, Part 2 *Almost Done*, Part 3 *The Bug Trains You* (a David Lynch *Rabbits*-style score). Synthesized soundtracks on supplied video | 21–45 s | 🔊 Sound source + render (picture and voice clips not in repo) |
 | [`every-night-at-midnight/`](every-night-at-midnight/) | **Every Night at Midnight** (*Prarytas valsas*): a music-box ballerina spins, the devil swallows her mid-spin and turns back into her. Seamless loop from AI-generated frames, synthesized *Danse macabre*-style waltz | 7.5 s | ✅ Source + build (source frames local) |
+| [`incrediblez/`](incrediblez/) | **Incredible Toolz**: Breathe, Echo Chamber, The Heart That Operates Itself, Pain, Blackout, Full Disclosure, Self-Made Man, Lullaby, Snooze, Sweet Tooth, Tiger & Dragon, Walk, Last One. | 6–7.5 s | ✅ Source |
 
 The full history of the work, including concepts not yet built, is in [`docs/sessions.md`](docs/sessions.md). Craft lessons and consolidated production rules live in [`docs/lessons.md`](docs/lessons.md) and [`docs/rules-hands-and-phones.md`](docs/rules-hands-and-phones.md).
 
