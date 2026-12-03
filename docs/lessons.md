@@ -1257,7 +1257,7 @@ The skill, the command, `uptimez/CLAUDE.md` and the production process say the s
 
 ## 274. Tiger & Dragon: a loop from one emblem (29 Nov–1 Dec)
 
-A white tiger and a red dragon in a gold-rimmed yin-yang, one full turn in 6 s (`incrediblez/tiger-dragon-loop/`,
+A white tiger and a red dragon in a gold-rimmed yin-yang, one full turn in 6 s ([tiger-dragon-loop](https://github.com/DITreneris/incrediblez/tree/main/tiger-dragon-loop),
 branch of the same name). The first film run through `tools/loop_gate.py`. Rules in
 [`rules-loops.md`](rules-loops.md) §7.
 
@@ -1282,7 +1282,7 @@ branch of the same name). The first film run through `tools/loop_gate.py`. Rules
 ## 275. *The Heart That Operates Itself*: a puppet from four stills (1 Dec)
 
 An oak cabinet, a mechanical hand pressing a heart, a rope to a crank on a paddle wheel
-(`incrediblez/heart-loop/`). v04 with a waltz. Rules in [`rules-loops.md`](rules-loops.md) §7–§9.
+([heart-loop](https://github.com/DITreneris/incrediblez/tree/main/heart-loop)). v04 with a waltz. Rules in [`rules-loops.md`](rules-loops.md) §7–§9.
 
 - **Sixteen "frames" were sixteen renders.** The join closed (3.94 against a median step of 5.98),
   which looked like good news. The static cabinet changed by 5.0 a step against 8.3 for the whole
@@ -1318,7 +1318,7 @@ An oak cabinet, a mechanical hand pressing a heart, a rope to a crank on a paddl
 ## 276. *SELF-MADE MAN*: sixteen frames that were one cycle (1 Dec)
 
 A seated anatomical Shakespeare fed a small Shakespeare by a brass arm; he goes down a glass tube into
-the boiler, the big man wakes while it burns, and the next one is in the bowl (`incrediblez/shakespeare-loop/`,
+the boiler, the big man wakes while it burns, and the next one is in the bowl ([shakespeare-loop](https://github.com/DITreneris/incrediblez/tree/main/shakespeare-loop),
 v03). Rules in [`rules-loops.md`](rules-loops.md) §0, §7, §8, §10.
 
 - **The brief called them 16 assets; measured, they were one closed cycle.** Join 2.33 against a
@@ -1358,7 +1358,7 @@ v03). Rules in [`rules-loops.md`](rules-loops.md) §0, §7, §8, §10.
 ## 277. *blackout*: rigging what sixteen frames could not hold (1 Dec)
 
 A brain and an eye on an iron-and-brass machine: the flywheel's arm trips a shutter paddle between
-the lamp and the eye; the eye goes dark; the light comes back (`incrediblez/blackout-loop/`). Rules in
+the lamp and the eye; the eye goes dark; the light comes back ([blackout-loop](https://github.com/DITreneris/incrediblez/tree/main/blackout-loop)). Rules in
 [`rules-loops.md`](rules-loops.md) §7, §8, §9.
 
 - **Sixteen frames plus seven made in Gemini from neighbour pairs** gave 22 keys, registered to frame 1
@@ -1384,7 +1384,7 @@ the lamp and the eye; the eye goes dark; the light comes back (`incrediblez/blac
 ## 278. *ECHO CHAMBER*: a loop that closed and did not read (1 Dec)
 
 An ear, two bones, a brain on a balance pan, a rope over a pulley, a bell: the bell rings, the sound
-reaches the ear, the ear tips the pan, the rope rings the bell (`incrediblez/ear-loop/`). Rules in
+reaches the ear, the ear tips the pan, the rope rings the bell ([ear-loop](https://github.com/DITreneris/incrediblez/tree/main/ear-loop)). Rules in
 [`rules-loops.md`](rules-loops.md) §6, §7, §8.
 
 - **Sixteen renders, not sixteen frames:** join 14.04 against a median step of 8.42, the cabinet moving
@@ -1420,7 +1420,7 @@ reaches the ear, the ear tips the pan, the rope rings the bell (`incrediblez/ear
 
 A wall cabinet: kidneys fill a glass bladder, it pushes a brass rod, a brass finger points at a brain behind a
 sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank, the tap runs into a bowl
-(`incrediblez/confessional-loop/`). Rules in [`rules-loops.md`](rules-loops.md) §7, §8.
+([confessional-loop](https://github.com/DITreneris/incrediblez/tree/main/confessional-loop)). Rules in [`rules-loops.md`](rules-loops.md) §7, §8.
 
 - **A third kind of set.** Everything outside four zones was pixel-identical in all 16 frames (0.0), and two
   frames were the same picture: one master with local edits. Plate = one frame, every zone a rig.
@@ -1461,7 +1461,7 @@ sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank
   at 270 wide only just; 30 fps against the 60 fps *SELF-MADE MAN*.
 - **Title:** ECHO 78 → 92 px, CHAMBER 44 → 56 px, box x 690-1013, y 196-328. Nothing moves under it beyond
   the whole-frame light and grain (blurred max change in the box 47.9, the same as an empty wall corner, 48.5).
-- **Cover** (`incrediblez/ear-loop/echo_chamber_cover.png`, `src/cover.py`): frame 0 scaled ×0.88 and lowered so the ear
+- **Cover** ([ear-loop/echo_chamber_cover.png](https://github.com/DITreneris/incrediblez/blob/main/ear-loop/echo_chamber_cover.png), `src/cover.py`): frame 0 scaled ×0.88 and lowered so the ear
   starts at y 360 and the title at 365; the 237 rows above filled with the carved base panel, flipped. The
   first try mirrored the picture's top and hung a blurred upside-down ear over the arch.
 - **60 fps** (`--half`: frame k is clock time k/2, same sound). Three whole-frame spots: the bar index (`int`),
@@ -1484,7 +1484,7 @@ sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank
   30 fps.
 - **Title:** DISCLOSURE 38 → 46 px, tracking 0.10 → 0.05; the block moved right 18 px, between the tap column
   (it moves up to x 501) and the ajar door. The first try at +30 put FULL's L against the door's edge.
-- **Cover** (`incrediblez/confessional-loop/full_disclosure_cover.png`, `src/cover.py`): frame 0 with the picture at
+- **Cover** ([confessional-loop/full_disclosure_cover.png](https://github.com/DITreneris/incrediblez/blob/main/confessional-loop/full_disclosure_cover.png), `src/cover.py`): frame 0 with the picture at
   0.92 and its top at y 290. The title scales and moves with the picture, so its gaps to the stream and the
   door stay the same. Candle, brain, bladder, bowl and title are inside both crops.
 - **60 fps** (`--half`): the clock was already continuous except the cabinet jolt, a table by whole frame

@@ -1,5 +1,7 @@
 # Rules: seamless loops
 
+The Incrediblez films, their upload kits, and a copy of these rules now live in [DITreneris/incrediblez](https://github.com/DITreneris/incrediblez). Citations below point there. `tools/loop_gate.py` stays in this repo.
+
 What this repo has actually solved about loops, gathered from the films that did it: *Every Night at
 Midnight* (a one-set 7.5 s loop from generated frames), *The Offer* (a match-cut loop), *Daddy's Home*
 (a loop of actions), *Office Noir 2* (a loop through the opening's actor), the Hoodyz shorts (loop
@@ -183,7 +185,7 @@ Generated "animation frames" are separate pictures of the same subject until mea
   one frozen plate, a crank cut out and turned, a rope drawn, the liquid moved by masks.
 - **Ask for edits, never fresh pictures, and check each one before the next.** Structure correlation
   with the master in the static parts was 0.98 for all three edits; under about 0.95 the wood was
-  redrawn (`incrediblez/heart-loop/src/prep.py`). Edits come back smaller, warmer and softer, and one came back
+  redrawn ([heart-loop/src/prep.py](https://github.com/DITreneris/incrediblez/blob/main/heart-loop/src/prep.py)). Edits come back smaller, warmer and softer, and one came back
   11 px narrower, 5 px off at the edges: resize, align (affine ECC on everything but the changed
   part), tone-match on the static parts, sharpen to the master.
 - **When generations are limited, build with what you have before spending the last one.** A test
@@ -206,7 +208,7 @@ Generated "animation frames" are separate pictures of the same subject until mea
   against a median step of 2.41, but the still robe changed 2.5 a step and one frame was 8 % brighter.
   A median of the frames where nothing happens is the plate; each frame gives only its moving parts,
   as an alpha from its difference to the plate, brightness-matched first
-  (`incrediblez/shakespeare-loop/src/stage_a.py`). The still areas then change by 0.000.
+  ([shakespeare-loop/src/stage_a.py](https://github.com/DITreneris/incrediblez/blob/main/shakespeare-loop/src/stage_a.py)). The still areas then change by 0.000.
 - **Cut only inside zones, and a zone only in the frames that use it.** Left open, the difference
   to the plate also picks up redrawn ribs, collars and liquid. The glass tube is a zone in the four
   frames with a passenger in it and in no other.
@@ -247,7 +249,7 @@ Generated "animation frames" are separate pictures of the same subject until mea
 - **Find where a linkage jams, then stay inside it.** The ear's two bones are a two-circle solve; past
   about ±3° of the pan the circles stop meeting and the joint swung 72 px in a frame. Sweep the driver,
   print the joint's travel, cut the range, and let a soft part take up the rest (the eardrum gives half
-  the stirrup's travel) (*ECHO CHAMBER*, `incrediblez/ear-loop/src/rig2.py`).
+  the stirrup's travel) (*ECHO CHAMBER*, [ear-loop/src/rig2.py](https://github.com/DITreneris/incrediblez/blob/main/ear-loop/src/rig2.py)).
 - **A rope has one length.** Solve the driven angle from it (tangents to the pulley plus the arc, the
   bell's angle by bisection); a rope drawn between two animated ends stretches. Spare rope hangs: straight
   down from the pulley and a loop under the knot. A sideways bow sized from the spare length was 150 px.
@@ -270,7 +272,7 @@ Generated "animation frames" are separate pictures of the same subject until mea
 
 ## 8. One clock, and what bends it
 
-- **Picture and sound read one function: frame → position.** `incrediblez/heart-loop/src/timeline.py` maps the
+- **Picture and sound read one function: frame → position.** [heart-loop/src/timeline.py](https://github.com/DITreneris/incrediblez/blob/main/heart-loop/src/timeline.py) maps the
   frame to the crank angle; the rig draws from it and the sound takes its event times from its
   crossings. Notes placed on the crank's position hang when the crank jams and hurry after.
 - **Even motion has no weight.** The crank slows to 0.65× as it drags the rope through the squeeze
@@ -292,7 +294,7 @@ Generated "animation frames" are separate pictures of the same subject until mea
   first and last second differ. AAC also pads its last packet: measure the audio join where the film
   ends. A saturator pushed hard has its own limit: at a drive of 3–4 the lows went nearly square and
   AAC decoded them up to +7 dBFS. A look-ahead limiter is safe when it runs over all three cycles and
-  the middle one is kept: its gain then repeats with the loop (`incrediblez/shakespeare-loop/src/music.py`,
+  the middle one is kept: its gain then repeats with the loop ([shakespeare-loop/src/music.py](https://github.com/DITreneris/incrediblez/blob/main/shakespeare-loop/src/music.py),
   wrap step 0.015). Measure loudness and peak after AAC, not on the WAV.
 - **A camera that follows moves everything else.** Pushing to 1.9× and following the passenger down
   slid the empty bowl up under the title for two seconds. Push, then hold the height.
@@ -360,7 +362,7 @@ manufacturer of every machine in the series**, so the name is part of the appara
   under its caption; dim gold at 26 px was unreadable as well.
 - A plate reads as stuck on when its metal is brighter and yellower than the scene's. Colour it from
   the scene's own brass in shade, mottle it, grime the rim, light it like the wood beneath, give it
-  a tight contact shadow and the picture's own softness (`incrediblez/heart-loop/src/rig.py:credit_plate`).
+  a tight contact shadow and the picture's own softness ([heart-loop/src/rig.py](https://github.com/DITreneris/incrediblez/blob/main/heart-loop/src/rig.py) `credit_plate`).
 - Engraved Roman capitals, dark and recessed; two rivets; on a part of the machine, away from what
   moves. Paint it into the plate once, in code, never by generation: the lettering is then identical
   in every frame.
@@ -380,7 +382,7 @@ manufacturer of every machine in the series**, so the name is part of the appara
   weight for the main word. Dark atlas ink was the alternative.
 - **Keep it out from under the apps' top bar,** and measure what passes under it: for every frame,
   the letters' pixels against the alpha of everything that moves
-  (`incrediblez/shakespeare-loop/src/title_overlap.py`). The title is the top layer, so nothing covers it; the
+  ([shakespeare-loop/src/title_overlap.py](https://github.com/DITreneris/incrediblez/blob/main/shakespeare-loop/src/title_overlap.py)). The title is the top layer, so nothing covers it; the
   fault is a bowl or a head sliding beneath the letters.
 - **A join of exactly 0.0 is a reason to look.** Check frame k against frame N+1-k: a set played forward and back
   closes by undoing itself (*SWEET TOOTH*, lesson 282).
