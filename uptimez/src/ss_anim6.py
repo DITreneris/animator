@@ -41,7 +41,7 @@ OPEN_GLASSES = "off"    # v6.2b: no folded glasses on the chain at her chest in 
 TAG_BEHIND = False  # v7: the v9.1 pinch in front, visible (the tag "floats, no hand" 1/2)
 PINCH_W = 21.0
 HELD_H9 = True
-END_RISE = 34.0   # the end's tag comes up this far (units); v13 measures it so her hand is in frame with it
+END_RISE = 10.0   # the end's tag comes up this far (units); v13 measures it so her hand is in frame with it
 END_FACES = ((0.12, "quiet"), (0.27, "hopeful"))   # then "decide" = frame 0's face
 HELD_WRAP = True        # v12: wrap_palm on the tag's left edge (False: v7's pinch v9.1 at its bottom corner)
 HELD_GRIP = (-30.0, 22.5)   # on the tag (tag units): its left edge, a little below the middle

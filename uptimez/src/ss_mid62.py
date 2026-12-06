@@ -281,10 +281,28 @@ def _speech_wrap(name):
             kw["at"] = conv(kw["at"])
         c.save(); c.identity_matrix()                  # every box drawn at the frame's own scale (no push, no zoom)
         try:
+            for key, ap in ANCHOR_AT.get(name, {}).items():
+                if ONE_STYLE[0] and s.startswith(key):
+                    anchors = ap
+                    kw["at"] = ANCHOR_BOX[name][key]
+            if ONE_STYLE[0]:                           # v13b (Tomas 6 Dec, "visi bubbles skirtingi"): one style for
+                c.set_dash([])                         # every line: white, solid, size 26, the box TAIL_GAP from the
+                kw["fill"] = (1, 1, 1)                 # speaker's anchor (the series' 10-20 px tail)
+                kw["size"] = BUBBLE_SIZE
             return o(k, s, anchors, t, t0, *a, **kw)
         finally:
             c.restore()
     return xb, "speech", o, speech
+
+
+ONE_STYLE = [True]
+S6_DOWN = 13.0         # units (x 5.51 px): Don's ECU moved down
+ANCHOR_AT = {                    # v13b: where the tail touches (540 x 960 screen), where the scene's anchor sat on a face
+    "s6b": {"Sofía.": (250, 244), "Or a full": (250, 244)},      # Don's ECU: the tail on his scalp (canon "overhead")
+}
+ANCHOR_BOX = {"s6b": {"Sofía.": (270, 150), "Or a full": (270, 150)}}   # the box in the wall the camera made over him
+
+
 
 
 def cairo_inverse(c):
@@ -438,6 +456,13 @@ def _s7b_gift():
 def extra(name):
     """The v6.2c patches for one shot: [(module, attr, old, new)]."""
     out = [_speech_wrap(name)]
+    if ONE_STYLE[0]:                                           # v13b: the shout in the same box as every other line
+        import xmas_bubbles as xb_
+        o_sh = xb_.shout
+
+        def shout(k, s_, anchor, t, t0, cx=270, cy=170, size=38):
+            return xb_.speech(k, s_, anchor, t, t0, size=BUBBLE_SIZE)
+        out.append((xb_, "shout", o_sh, shout))
     if name == "s7b":
         out += _s7b_gift()
     if name == "s15b":                                         # v7c (grill 3): at the table 0.4-0.8 s she pushed her
@@ -477,6 +502,17 @@ def extra(name):
                             k.c.restore()
                 return o_scr_(k, state, *a, **kw)
             out.append((rs_, "screen", o_scr_, screen_t))
+    if name == "s6b" and ONE_STYLE[0]:                         # v13b: Don's ECU lower in the frame, so his line sits in
+        import ss_sb as sb                                     # the wall over his scalp, not on his face
+        o_d6 = sb.ds.don
+
+        def don6(k, x, feet, *a, **kw):
+            k.c.save(); k.c.translate(0, S6_DOWN)
+            try:
+                return o_d6(k, x, feet, *a, **kw)
+            finally:
+                k.c.restore()
+        out.append((sb.ds, "don", o_d6, don6))
     if name == "s14b" and TAG14_HAND[0]:                       # v13 (Tomas 6 Dec): her blacked-out tag in her hand,
         import ss_sb as sb                                     # as in frame 0 (v12 cold test 2/2: "floats, no hand")
         import ss_anim6 as A6
@@ -521,10 +557,56 @@ def extra(name):
             tl = sb.RAW_T - 13.0
             if r > 9 and not (FLASH[0] <= tl < FLASH[1]):          # the crown's flash (not the bg's small sparkle)
                 return None
+            if ONE_STYLE[0] and x > 40:                              # v13b: on his dome, moved down with him
+                c.save(); c.translate(-14 if r > 9 else 0, S6_DOWN + (8 if r > 9 else 0))   # the flash off the tail
+                try:
+                    return o_sp(c, x, y, r, a)
+                finally:
+                    c.restore()
             return o_sp(c, x, y, r, a)
         out.append((props, "sparkle", o_sp, sparkle))
     if name == "s8b":
         out += _heart_beat()
     if name == "s15b":
         out += _s15_card()
+        if HANDOVER[0]:
+            out += _s15_handover()
     return out
+
+
+HANDOVER = [True]   # v13b (Tomas 6 Dec, frame by frame: at 37.17 the robot's pose snapped and Pam's present slid off
+#   her hands with nothing holding it; at 36.60 Don's lean switched in one drawing). The slide was v5's move to the
+#   UNCLAIMED corner, whose card the wide shot no longer draws: a move with no meaning and no hand. Lesson 261(f),
+#   simplify: her present stays in her hands, the robot stays standing. Lesson 1063: Don's lean over 4 drawings.
+LEAN_RAMP = (1.20, 1.53)     # s15b time: Don's lean 0 -> 6 (it switched in one drawing at 1.2)
+
+
+def _s15_handover():
+    import ss_sb as sb
+    import robot_ss as rs
+    o_rob, o_don, o_pres, o_tag = rs.robot, sb.ds.don, sb.S.present, sb.sss.tag
+    home = (sb.X["don"] + 2, sb.S.FEET - 112)
+
+    def robot(k, x, feet, s=1.0, pose="stand", *a, **kw):
+        if pose is rs.POSE_STAMP_DOWN:
+            pose = "stand"
+        return o_rob(k, x, feet, s, pose, *a, **kw)
+
+    def present(k, x, y, w, h, *a, **kw):
+        if a and a[-1] == 966:
+            x, y, w, h = home[0], home[1], 64, 50
+        return o_pres(k, x, y, w, h, *a, **kw)
+
+    def tag(k, x, y, s, *a, **kw):
+        if kw.get("rot") == 0.18 and abs(s - 1.0) <= 0.2001:
+            x, y, s = home[0] + 28, home[1] - 38, 1.0
+        return o_tag(k, x, y, s, *a, **kw)
+
+    def don(k, x, feet, s=1.0, *a, **kw):
+        if kw.get("lean") == 6:
+            tl = sb.RAW_T - 28.8
+            u = min(1.0, max(0.0, (tl - LEAN_RAMP[0]) / (LEAN_RAMP[1] - LEAN_RAMP[0])))
+            kw["lean"] = 6 * u * u * (3 - 2 * u)
+        return o_don(k, x, feet, s, *a, **kw)
+    return [(rs, "robot", o_rob, robot), (sb.ds, "don", o_don, don), (sb.S, "present", o_pres, present),
+            (sb.sss, "tag", o_tag, tag)]

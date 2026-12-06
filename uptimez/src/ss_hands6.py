@@ -535,12 +535,21 @@ def sb_raw():
 
 @contextlib.contextmanager
 def shot(name):
+    _LIP_WRAP[0] = None
     sw = _shot_hands(name)
     for mod, attr, _, new in sw:
         setattr(mod, attr, new)
+    if _LIP_WRAP[0] is not None:                      # v13b: the lipstick's hand wrapper goes over every other one
+        import hands_ps as _hp
+        o_top = _hp.draw
+        _hp.draw = _LIP_WRAP[0](o_top)
+        sw = list(sw) + [(_hp, "draw", o_top, _hp.draw)]
     try:
         yield
+        if _LIP_HELD[0] is not None and _LIP_K[0] is not None:    # a recorded right hand no lipstick took
+            _lip_unheld(_LIP_K[0])
     finally:
+        _LIP_HELD[0] = None
         for mod, attr, old, _ in reversed(sw):
             setattr(mod, attr, old)
 
@@ -569,6 +578,17 @@ LIP_TILT = 0.45     # v7: the tube leans this much further from her face (its ti
 _LIP = []
 
 
+def _lip_unheld(k):
+    """Draw any recorded right hand no lipstick took (the pinch replaced only the one holding it)."""
+    if _LIP_HELD[0] is None:
+        return
+    held, o_hdraw = _LIP_HELD[0]
+    c = k.c
+    for m, args in held:
+        c.save(); c.set_matrix(m); o_hdraw(k, *args); c.restore()
+    held.clear()
+
+
 def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
     import hands_ps as hp
     import hands_v9_pinch as h9
@@ -585,7 +605,12 @@ def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
             best = (dd, m, args)
     if not best or best[0] > 90 ** 2:
         _ORIG_LIP[0](k, x, y, s, ang, uncap, seed, cap_col=cap_col, **kw)
+        _lip_unheld(k)
         return False
+    if _LIP_HELD[0] is not None:                                  # the rig's hand under the pinch: not drawn
+        held = _LIP_HELD[0][0]
+        held[:] = [h for h in held if h[1][1:3] != best[2][1:3]]
+        _lip_unheld(k)
     _, m, (g, hx, hy, w, skin, d, arm) = best
     m0 = c.get_matrix()
     c.save(); c.set_matrix(m)
@@ -603,6 +628,10 @@ def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
 
 
 _ORIG_LIP = [None]
+LIP_ONE_HAND = [True]
+_LIP_K = [None]
+_LIP_WRAP = [None]
+_LIP_HELD = [None]
 
 
 def lipstick_patches():
@@ -641,8 +670,25 @@ def lipstick_patches():
                 return None
         return o_ell1(k, x, y, rx, ry, col, *a, **kw)
     del _LIP[:]
-    return [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
-            (sb, "lipstick_in_hand", o_lih, lih)]
+    out = [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
+           (sb, "lipstick_in_hand", o_lih, lih)]
+    if LIP_ONE_HAND[0]:                       # v13b (Tomas 6 Dec, "00:03 Pam dvigubos rankos"): her lipstick hand was
+        import hands_ps as hp                 # drawn twice, the rig's canon hand AND the pinch over it; now the rig's
+        held = []
+
+        def hdraw_factory(o_hdraw):
+            _LIP_HELD[0] = (held, o_hdraw)
+
+            def hdraw(k, g, hx, hy, w, skin, d, arm):
+                if tuple(skin) in (tuple(ps2.SKIN), tuple(ps1.SKIN)) and arm == 1:
+                    held.append((k.c.get_matrix(), (g, hx, hy, w, skin, d, arm)))
+                    _LIP_K[0] = k
+                    return None
+                return o_hdraw(k, g, hx, hy, w, skin, d, arm)
+            return hdraw
+        o_hdraw = None
+        _LIP_WRAP[0] = hdraw_factory                 # installed by shot() over the final hp.draw (Sofía's mirror
+    return out                                       # patch also wraps hp.draw and replaced this one: the double hand)
 
 
 # ---------------------------------------------------------------- v7c (grill 4): Sofia's compact, bigger, in pinch v9.1
