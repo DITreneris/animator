@@ -242,6 +242,9 @@ STAMP_S = 0.95                 # the stamp's scale in the insert (v8 0.6): its f
 IMP_K = 0.55                   # the print's scale (v8 0.85): 37 x 9 units, the face's footprint
 IMP = (63.0, 141.0, -0.10)     # the print's centre and angle in the insert (card at (49, 112): + (14, 30))
 TICK_PULSE = (True, 4.15, 0.35)   # on, the storyboard time in s15b (the insert's end), length
+TAG14_HAND = [True]
+TAG14_GRIP = (-34.0, 4.0)   # 14 cuts the tag's bottom edge off: her hand on its left edge, below TO:
+TAG14_WRIST = 0.35
 REACT15 = [True]   # v12 (audit: "the robot's answer gets no reaction", "the same composition held long"): Pam glances
 #   at Don once while she asks, then on "He won't." freezes, eyes to the robot, then sinks
 REACT15_BEATS = ((1.75, 2.10, "incredulous", (1.0, -0.1)),    # a glance at Don (screen right) mid-question
@@ -474,6 +477,16 @@ def extra(name):
                             k.c.restore()
                 return o_scr_(k, state, *a, **kw)
             out.append((rs_, "screen", o_scr_, screen_t))
+    if name == "s14b" and TAG14_HAND[0]:                       # v13 (Tomas 6 Dec): her blacked-out tag in her hand,
+        import ss_sb as sb                                     # as in frame 0 (v12 cold test 2/2: "floats, no hand")
+        import ss_anim6 as A6
+        o_t14 = sb.tag2
+
+        def tag14(k, x, y, s, *a, **kw):
+            if (x, y) == (50, 164):
+                return A6.tag_in_hand(k, x, y, s, kw.get("rot", 0.0), lambda: o_t14(k, x, y, s, *a, **kw), grip=TAG14_GRIP, wrist=TAG14_WRIST)
+            return o_t14(k, x, y, s, *a, **kw)
+        out.append((sb, "tag2", o_t14, tag14))
     if name == "s9b":                                          # v7: 9 is the opening's picture: the tag in her
         import ss_sb as sb                                     # canon pinch (it "floated, no hand" 1/2)
         import ss_anim6 as A6
