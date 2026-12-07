@@ -20,7 +20,7 @@
 #                                       release drawn natively at 1080 from the kept takes, cover
 #        ./build.sh bc                  The Best Candidate, animation v3: timing + mix from the kept takes, the bubble
 #                                       checks on the board and on every drawing, then 540x960 and the 1080 master
-#        ./build.sh ob                  The Onboarding, animation v19: timing + mix (sparse vibes) from the kept takes,
+#        ./build.sh ob                  The Onboarding, animation ob_anim.V (v19): timing + mix (sparse vibes) from the kept takes,
 #                                       the bubble, tail and badge checks, speech recognition on the final mix (needs
 #                                       sherpa-onnx and Whisper base.en, see src/qa_ob_speech.py), 540x960 and the 1080 master
 #        ./build.sh all             every episode
@@ -298,24 +298,27 @@ build_bc() {
 }
 
 build_ob() {
-  # The Onboarding, animation v19. The kept takes are in src/ob_voices/film_v10 (sound_ob.py records them with Kokoro;
-  # not needed to rebuild, though the model files must be present: the sound modules load them on import).
-  # ob_anim.py qa: bubbles, tails beside the mouth and name badges on rendered pixels, with its self-test; a miss stops
-  # the build before anything is rendered. ob_anim.py film: the mix at -14 LUFS and the 1080 master (not committed).
-  # The 540 preview is the same drawings and the same mix. qa_ob_speech.py: every line, heard in the finished file.
+  # The Onboarding. The version is ob_anim.py's V (v19 is the release): every file name below comes from it, so a
+  # picture can never wear another version's name. The kept takes are in src/ob_voices/film_v10 (sound_ob.py records
+  # them with Kokoro; not needed to rebuild, though the model files must be present: the sound modules load them on import).
+  # qa_ob.py: bubbles, tails beside the mouth and name badges on rendered pixels, with its self-test; a miss stops the
+  # build before anything is rendered (run directly: ob_anim.py imported twice moved the VISITOR sticker and passed v19).
+  # ob_anim.py film: the mix at -14 LUFS and the 1080 master (not committed). The 540 preview is the same drawings and
+  # the same mix. qa_ob_speech.py: every line, heard in the finished file.
   local out=${OUT_DIR:-$HERE/the-onboarding}; mkdir -p "$out"
   ( cd src
+    local v; v=$(python3 -c 'import ob_anim; print(ob_anim.V)')
     python3 ob_anim.py timing >/dev/null
-    python3 ob_anim.py qa
-    python3 ob_anim.py film "$out/uptimez_ob_anim_v19_1080.mp4"
+    python3 qa_ob.py
+    python3 ob_anim.py film "$out/uptimez_ob_anim_${v}_1080.mp4"
     python3 ob_anim.py render ob_anim_silent.tmp.mp4 540
     # no -shortest: with AAC it drops the last video frames, and the last frame is the loop's join
-    ffmpeg -y -v error -i ob_anim_silent.tmp.mp4 -i ob_anim_mix_v19.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k \
-      -movflags +faststart "$out/uptimez_ob_anim_v19.tmp.mp4"
-    mv "$out/uptimez_ob_anim_v19.tmp.mp4" "$out/uptimez_ob_anim_v19.mp4"
+    ffmpeg -y -v error -i ob_anim_silent.tmp.mp4 -i "ob_anim_mix_${v}.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k \
+      -movflags +faststart "$out/uptimez_ob_anim_${v}.tmp.mp4"
+    mv "$out/uptimez_ob_anim_${v}.tmp.mp4" "$out/uptimez_ob_anim_${v}.mp4"
     rm -f ob_anim_silent.tmp.mp4
-    python3 qa_ob_speech.py "$out/uptimez_ob_anim_v19.mp4" ob_anim_timing_v19.json )
-  echo "Wrote $out/uptimez_ob_anim_v19.mp4 and _1080.mp4"
+    python3 qa_ob_speech.py "$out/uptimez_ob_anim_${v}.mp4" "ob_anim_timing_${v}.json"
+    echo "Wrote $out/uptimez_ob_anim_${v}.mp4 and _1080.mp4" )
 }
 
 build_xmas2() {

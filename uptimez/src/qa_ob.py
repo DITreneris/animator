@@ -1,4 +1,10 @@
-"""v8 (18 Nov): the self-test plants its faults on 6.5 (from v12 the frame hangs over his badge in 1.3, so the badge
+"""v9 (7 Dec): two holes found in the v20 audit, closed. (1) One picture: `python3 ob_anim.py qa` ran the film module
+twice (as __main__ and again as ob_anim), so _hook_badges() moved the VISITOR sticker a second time (-17, 2) and the
+checker read a picture the render never draws; it called v19 clean. ob_anim.py qa now hands its own module over, and
+this file refuses to run beside a second copy (once(): a film module loaded twice is an error, not a warning).
+(2) KNOWN: the misses that are in the approved film, each by shot and name with its reason. They are printed, not
+counted; any other miss fails. An entry that no longer happens is printed as gone, to be deleted. qa_ob_v8.py is pinned.
+v8 (18 Nov): the self-test plants its faults on 6.5 (from v12 the frame hangs over his badge in 1.3, so the badge
 faults had nothing to be planted on). qa_ob_v7.py is pinned.
 v2 (qa_ob_v1.py = v1, kept, for ob_anim_v5). Automatic checks for "The Onboarding" (the animation, ob_anim.py), by the series' render standard (uptimez/CLAUDE.md,
 G3 and G5) and the bubble rules of docs/lessons.md. Every drawing that has a bubble is checked at three moments of its
@@ -20,7 +26,8 @@ line (after the pop-in, the middle, the end), drawn plain (no light, no grain) a
   title bar   in every third of a second of the film, no face's eye line is above y = 96 (the insert of the strand in
               3.7 shows her mouth and her hand, not her eyes: it is registered as an insert and skipped)
 The self-test plants five faults (a box in the title bar, a tail that ends in the air, a box on a face, a badge half
-out of the frame, a badge half under a patch of skin) and fails the run if any of them gets through.
+out of the frame, a badge half under a patch of skin), and (v9) a covered VISITOR in a shot that is not in KNOWN, and
+fails the run if any of them gets through.
 Not checked here: Whisper on the mix (the model is not installed in this environment), the loudness and the format of
 the delivered file (measured by ffmpeg after the render).
 Usage: python3 qa_ob.py      exit code 1 if anything fails"""
@@ -30,6 +37,28 @@ import cairo
 import numpy as np
 import kit
 import ob_anim as A
+
+
+def once():
+    """A film module that patches shared modules on import (kit.text, client_ob.visitor) must be loaded once. Raises
+    when __main__ is another copy of it: the checker would read a different picture from the one the film draws."""
+    m = sys.modules.get("__main__")
+    if m is not None and m is not A and hasattr(m, "_hook_badges"):
+        raise SystemExit("qa_ob: the film module is loaded twice (%s and %s); its hooks ran twice, so this would check "
+                         "a different picture. Run python3 qa_ob.py, or ob_anim.py qa." % (getattr(m, "__file__", "?"), A.__file__))
+
+
+once()
+
+# What the approved film (v19) has, kept by Tomas's approval: printed, not counted. (shot, start of the miss) -> why.
+KNOWN = {
+    ("1.3", "badge: VISITOR is partly covered"): "OUR FIRST CLIENT hangs on his chest over the sticker (the first joke, since v12)",
+    ("1.5", "badge: VISITOR is partly covered"): "Pam lifts the frame off his chest; it passes over the sticker (since v16)",
+}
+
+
+def known(shot, miss):
+    return next((why for (sh, start), why in KNOWN.items() if sh == shot and miss.startswith(start)), None)
 
 W, H = 540, 960
 SKIN_TOL = 0.17
@@ -202,6 +231,8 @@ def self_test():
         seen3 = seen.copy(); seen3[:, :int(sum(q[0] for q in m["quad"]) / 4)] = False      # a hand over its first half
         if not badge_misses([m], seen3):
             missed.append("badge covered")
+    if known("6.5", "badge: VISITOR is partly covered (40 % of its letters show)"):      # v9: KNOWN is per shot
+        missed.append("a known miss let through in another shot")
     return missed
 
 
@@ -211,11 +242,13 @@ def title_bar():
         for miss in badges_at(t):
             key = (A.shot_at(t)["shot"], miss)
             if key not in seen:
-                seen.add(key); out.append("%6.2f s  %-5s %s" % (t, key[0], miss))
+                seen.add(key); out.append((key[0], miss, "%6.2f s  %-5s %s" % (t, key[0], miss)))
         _, _, faces, _ = render(t, False)
         for who, (cx, cy), r in faces:
             if who != "ROBOT" and not who.startswith("-") and cy - 0.2 * r < A.SAFE[1]:
-                out.append("%6.2f s  %-5s title bar: %s's eyes are at y = %d" % (t, A.shot_at(t)["shot"], who, cy - 0.2 * r))
+                sh = A.shot_at(t)["shot"]
+                miss = "title bar: %s's eyes are at y = %d" % (who, cy - 0.2 * r)
+                out.append((sh, miss, "%6.2f s  %-5s %s" % (t, sh, miss)))
         t += 1 / 3.0
     return out
 
@@ -226,16 +259,24 @@ def main():
     if missed:
         print("SELF-TEST FAILED: these planted faults got through:", ", ".join(missed)); bad += 1
     else:
-        print("self-test: the five planted faults were caught")
-    n = 0
+        print("self-test: the six planted faults were caught")
+    n, seen_known = 0, set()
     for shot, t in line_times():
         n += 1
         for miss in check(t) + badges_at(t):
+            why = known(shot, miss)
+            if why:
+                seen_known.add(why); print("%6.2f s  %-5s known: %s (%s)" % (t, shot, miss, why)); continue
             bad += 1
             print("%6.2f s  %-5s %s" % (t, shot, miss))
-    for miss in title_bar():
+    for shot, miss, line in title_bar():
+        why = known(shot, miss)
+        if why:
+            seen_known.add(why); print("%s  (known: %s)" % (line, why)); continue
         bad += 1
-        print(miss)
+        print(line)
+    for why in sorted(set(KNOWN.values()) - seen_known):
+        print("known, no longer happens (delete it from KNOWN): " + why)
     print("checked %d drawings with bubbles and a frame every 1/3 s of %.1f s (bubbles, tails, faces, badges): %s" % (
         n, A.T["total"], "%d problems" % bad if bad else "clean"))
     return bad
