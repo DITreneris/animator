@@ -1,4 +1,9 @@
-"""v19 (18 Nov): Tomas: "0:14 the Client is smaller than our people" (3.1 drew him at 0.56 against their 0.80; now
+"""v21 (7 Dec), Tomas's picks after the v20 audit (v20, commit c7c673e, was not approved). 1.5: Pam holds the
+frame while she can reach it (the frame rides on her own hands; the hop in front of his face is gone), then the last
+two drawings take it up to the nail. 1.3 and 1.5: the VISITOR sticker is not drawn while the frame hangs on him
+(qa_ob.KNOWN loses both entries). 4.1 and 5.1: Don's fists in the gap under his badge, off the stain (acts_ob "tug").
+5.1: a pressed mouth while the finger is up. 3.1: his hands on the plan (see HOLD31). ob_anim_v19.py is pinned.
+v19 (18 Nov): Tomas: "0:14 the Client is smaller than our people" (3.1 drew him at 0.56 against their 0.80; now
 0.72, the tallest, as everywhere else); "0:30 too much empty wall", and the same where Pam picks up the strips:
 4.1, 6.1 and 8.5 closer, with the UptimeZ sign and OUR FIRST CLIENT (crooked, as Pam hung it) on the wall.
 ob_anim_v18.py is pinned.
@@ -121,7 +126,7 @@ import set_ob as st
 import hands_ob as hd
 from kit import Ctx, INK, ellipse, rect, cut
 
-V = "v19"
+V = "v21"
 W, H, FPS = 540, 960, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 TK = json.load(open(os.path.join(HERE, "ob_voices", "film_v10", "takes.json")))
@@ -383,14 +388,14 @@ def client(k, hx, hy, s, pose="open", face="plain", look=(0.7, 0.0), shut=False,
     return o
 
 
-def don(k, hx, hy, s, act=None, look=None, raw=None, shut=False, mouth=None, strips=False):
-    """Don, placed by the centre of his head."""
+def don(k, hx, hy, s, act=None, look=None, raw=None, shut=False, mouth=None, strips=False, face=None):
+    """Don, placed by the centre of his head. face (v21, opt-in) replaces the act's face."""
     feet = hy + 302 * s
     if raw:
         with ac.arms():
             o = dv.don(k, hx, feet, s, raw[0], raw[1], look=look or (-1, 0))
     else:
-        o = ac.don(k, hx, feet, s, act, look)
+        o = ac.don(k, hx, feet, s, act, look, face=face)
     ox, oy = o["head"]
     skin = kit.PEOPLE["DON"]["skin"]
     c = k.c
@@ -421,11 +426,12 @@ def sofia(k, hx, hy, s, pose, face, look, lean=0, mouth=None, roll=0.0, rise=0.0
     return o
 
 
-def pam(k, hx, hy, s, act, look=None, hands=None):
-    """Pam standing, placed by the centre of her head. hands (v16): two screen points for her hands."""
+def pam(k, hx, hy, s, act, look=None, hands=None, face=None, tablet=True):
+    """Pam standing, placed by the centre of her head. hands (v16): two screen points for her hands.
+    face, tablet (v21, opt-in): the default face is the act's, and the tablet is drawn."""
     feet = hy - pm.HY * s
     loc = None if hands is None else tuple(((x - hx) / s, (y - feet) / s) for x, y in hands)
-    o = ac.pam(k, hx, feet, s, act, look, hands=loc)
+    o = ac.pam(k, hx, feet, s, act, look, hands=loc, face=face, tablet=tablet)
     _reg(k, "PAM", hx, hy, s, 30, 40, 56, 60, 45, kit.PEOPLE["PAM"]["skin"])
     return o
 
@@ -767,6 +773,32 @@ def _s1_1(k, tl):
     k.c.restore(); light(k)
 
 
+BADGE15 = 99                                               # v21: never in 1.5: the frame passes over it, then Pam stands in front of it
+
+
+def _reach_f(path, half, hx=180, s=0.67):
+    """v21: the furthest point (0..1) on the frame's path at which both of Pam's hands, on its sides, are within her
+    arm's length (acts_ob: shoulders at x -40/+40, y -300h+92 in her units; two bones of LN)."""
+    H = kit.PEOPLE["PAM"]["h"]
+    sy = -300 * H + 92
+    reach = 2 * ac.LN - 0.2
+
+    def ok(f):
+        x, y = path(f)
+        for side, px_ in ((-1, x - half + 3), (1, x + half - 3)):
+            lx, ly = (px_ - hx) / s, (y + 4 - F) / s
+            if math.hypot(lx - side * 40, ly - sy) > reach:
+                return False
+        return True
+    lo, hi = 0.0, 1.0
+    if ok(1.0):
+        return 1.0
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if ok(mid) else (lo, mid)
+    return lo
+
+
 def s1_5(k):
     """v16: Pam takes the frame off him in both hands, carries it up and hangs it back on the wall, lower and crooked
     (two cold viewers saw it fly up by itself). Nobody looks at her."""
@@ -778,7 +810,8 @@ def s1_5(k):
         world(k, 52, 352, 2.15)
         ac.shredder(k, st.SHRED_X, F, 1.0, fill=0.0)
         cx = 120
-        _two_client(k, co.POSES["arrive"][:2] + co.POSES["open"][2:], "confident", look=(0.9, 0.0), x=cx, roll=True)
+        _two_client(k, co.POSES["arrive"][:2] + co.POSES["open"][2:], "confident", look=(0.9, 0.0), x=cx, roll=True,
+                    badge=d >= BADGE15)                    # v21: revealed once the frame has passed over it
         hx0, hy0 = cx - 4 * 0.66, F + co.HY * 0.66
         leaf(k, hx0 + 3, hy0 - 56 * 0.66, 1.6, 0.4)                        # she takes the frame; the leaf stays
         neck = (hx0 + 1, hy0 + 52 * 0.66)
@@ -786,16 +819,29 @@ def s1_5(k):
         c0 = (neck[0], neck[1] + drop)                                    # its centre, hanging on him
         c1 = FRAME_AT2                                                    # and on the wall
         if d < 12:
-            f = 0.0 if d < 3 else ease(min(1.0, (d - 3) / 6.0))
-            cxf = c0[0] + (c1[0] - c0[0]) * f
-            cyf = c0[1] + (c1[1] - c0[1]) * f - 36 * math.sin(math.pi * f)
-            rot = 0.07 * f + (0.04 if d == 10 else 0.0)
+            # v21: no hop (it lifted the frame 36 more in front of his face). The frame goes in a straight line, and
+            # it rides on her hands only while both sides are within her arm's length; the last two drawings take it
+            # from there to the nail, her arms at full reach (FRAME_AT2 is above her reach; acts_ob._ik is unchanged).
+            path = lambda f: (c0[0] + (c1[0] - c0[0]) * f, c0[1] + (c1[1] - c0[1]) * f)
+            fr = _reach_f(path, half)
+            if d < 10:
+                f = 0.0 if d < 3 else ease(min(1.0, (d - 3) / 6.0))
+                cxf, cyf = path(fr * f)                                   # at her full reach on drawing 9, no stall
+                held = True
+            else:
+                g = (d - 9) / 2.0                                         # 10: half way from her reach, 11: the nail
+                (ax, ay), (bx, by) = path(fr), c1
+                cxf, cyf = ax + (bx - ax) * g, ay + (by - ay) * g
+                held = False
+            f_rot = min(1.0, max(0.0, (cyf - c0[1]) / (c1[1] - c0[1])))
+            rot = 0.07 * f_rot + (0.04 if d == 10 else 0.0)
             hands = ((cxf - half + 3, cyf + 4), (cxf + half - 3, cyf + 4))
             pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", (-0.6, 0.2) if d < 4 else (0.5, -0.8), hands=hands)
             hung(k, cxf, cyf - drop, fs, rot)
-            sk = kit.PEOPLE["PAM"]["skin"]
-            for hx_, hy_ in hands:                                        # her hands on its sides, over the frame
-                ellipse(k, hx_, hy_, 7.5, 7.5, sk, 981, shadow=False, lw=1.6)
+            if held:                                                      # her hands on its sides, over the frame
+                sk = kit.PEOPLE["PAM"]["skin"]
+                for hx_, hy_ in hands:
+                    ellipse(k, hx_, hy_, 7.5, 7.5, sk, 981, shadow=False, lw=1.6)
         else:
             pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", (1.0, 0.0) if d < 15 else (-0.2, 0.2))
         k.c.restore(); light(k)
@@ -833,7 +879,8 @@ def s1_3(k):
     wall(k); push(k, 0.03, (200, 430))
     nod = 4 * math.sin(math.pi * min(1.0, max(0.0, (CUR["tl"] - lead()) / 0.33))) if after(lead()) else 0
     pose = co.POSES["arrive"][:2] + co.POSES["open"][2:]     # the roll under one arm; the other hand out of his pocket
-    client(k, 140, 380 + nod, 2.0, pose, "confident", (0.8, 0.0), shut=blink(said() + 0.08), mouth=code(), roll=True)
+    client(k, 140, 380 + nod, 2.0, pose, "confident", (0.8, 0.0), shut=blink(said() + 0.08), mouth=code(), roll=True,
+           badge=False)                                    # v21: the frame hangs over it; a sliver of a word is not a badge
     sc = 2.0 / 0.66                                        # v12: still wearing it, and the leaf
     hung(k, 140 + 4 * 2.0 + 1, 380 + nod + 52 * 2.0, 0.7 * sc, 0.02)
     leaf(k, 146, 380 + nod - 56 * 2.0, 1.6 * sc, 0.4)
@@ -913,6 +960,9 @@ def s2_4(k):
 
 
 # ================================================================ BEAT 03 · the blueprint, and the question
+HOLD31 = ["clutch"]                                        # v21: "clutch" (canon board_two), "edge" (v20), "ball" (v19)
+
+
 def s3_1(k):
     """Three-shot: he shows them the plan of his ten garages; it springs shut in his hand. She looks at him, not at it."""
     c = k.c
@@ -932,18 +982,30 @@ def s3_1(k):
     half = 54.0 if rolled else 57.0 * w                    # v8: his arms hold it (they hung at his sides while it floated)
     cs = 0.72                                              # v19: as tall as he is beside them everywhere else (was 0.56)
     ly = (170 + (jolt if shut else 0) - fl) / cs
-    pose = co._ik(-1, -half / cs, ly) + co._ik(1, half / cs, ly)
+    hold = HOLD31[0]
+    top = 0.0 if hold != "clutch" else (8.0 if rolled else 55.0)   # v21 clutch: the hands on the top edge, not the sides
+    hw = 16.0
+    inset = 0.0 if hold != "clutch" else 0.42 * hw
+    pose = co._ik(-1, -(half - inset) / cs, ly - top / cs) + co._ik(1, (half - inset) / cs, ly - top / cs)
     o = client(k, 72, fl + co.HY * cs, cs, pose, "plain", (0.8, 0.0), shut=blink(snap + 1 / 12.0), mouth=code(), roll=False)
     (hlx, hly), (hrx, hry) = o["hands"]
-    mx, my = (hlx + hrx) / 2.0, (hly + hry) / 2.0
+    mx, my = (hlx + hrx) / 2.0, (hly + hry) / 2.0 + top
     if rolled:
         n = int(round((CUR["tl"] - snap) * 12)) if shut else 9
         ac.roll(k, mx, my - 2 + (2 if n == 1 else 0), 0.92, math.pi / 2 - 0.10, ln=118)
     else:
         bob = -1.5 if code() in ("A", "O", "E") else 0.0
         c.save(); c.translate(mx, my - 2 + bob); c.scale(w, 1); ac.plan_open(k, 0, 0, 0.92); c.restore()
-    for hx, hy in ((hlx, hly), (hrx, hry)):                # his fingers, over its edges
-        ellipse(k, hx, hy, 9, 9, co.SKIN, 931, shadow=False, lw=1.6)
+    if hold == "clutch":                                   # v21, canon row board_two: a clutch at each upper corner
+        import canon_hands as ch
+        ch.clutch(k, hlx, hly - 2, hw, co.SKIN, -1)
+        ch.clutch(k, hrx, hry - 2, hw, co.SKIN, 1)
+    elif hold == "edge":                                   # v21, the v20 attempt: hands_ob.edge on the side edges
+        hd.edge(k, hlx, hly, 1.15, math.pi / 2, co.SKIN, seed=931)
+        hd.edge(k, hrx, hry, 1.15, -math.pi / 2, co.SKIN, seed=932)
+    else:
+        for hx, hy in ((hlx, hly), (hrx, hry)):            # his fingers, over its edges
+            ellipse(k, hx, hy, 9, 9, co.SKIN, 931, shadow=False, lw=1.6)
     c.restore(); c.restore()
     light(k)
     speak(k, "A", 24, 230, at=(20, 232), side=-1)                         # v19: above him (he is bigger); the tail to his cheek
@@ -1071,7 +1133,7 @@ def s4_1(k):
     sofia(k, 446, 1010 + so.HY * 1.15, 1.15, "low", "recover" if g < 1 else "interested", (-0.9, -0.1))
     client(k, 92, 1010 + co.HY * 1.15, 1.15, "open", "plain", (0.8, -0.1), roll=True, shut=blink(1.4))
     dx = 640 - 356 * g                                                    # v19: from off the right edge (the shot is closer)
-    don(k, dx, 1010 - 302 * 1.25, 1.25, raw=("pleased_low", "grin"), look=(-1, -0.2), mouth=code(), shut=blink(0.0))
+    don(k, dx, 1010 - 302 * 1.25, 1.25, raw=(DON_HANDS[0], "grin"), look=(-1, -0.2), mouth=code(), shut=blink(0.0))   # v21: hands off the stain
     k.c.restore(); light(k)
     speak(k, "T", 26, 260, dx=40)
 
@@ -1144,11 +1206,16 @@ def s4_6(k):
 
 
 # ================================================================ BEAT 05 · the silence, and the condition
-def _pam_don(k, act, plook):
+DON_HANDS = ["stand"]                                      # v21: 4.1 and 5.1, his arms at his sides (v19: pleased_low,
+#                                                            fists on the stain; acts_ob "tug" covers DON, its v4 fault)
+TABLET51 = [False]                                         # v21: Tomas picked no tablet in 5.1 (6.1 still opens on it)
+
+
+def _pam_don(k, act, plook, face=None):
     wall(k); push(k, 0.025, (300, 420)); floor_line(k, 893)
-    don(k, 64, 500, 1.3, raw=("pleased_low", "smug"), look=(-1, 0))           # glowing, and looking the other way
+    don(k, 64, 500, 1.3, raw=(DON_HANDS[0], "smug"), look=(-1, 0))           # v21: glowing, hands off the stain and the badge
     ac.shredder(k, 166, 893, 1.3, fill=0.85)                                  # v9: what she saw is in her frame
-    pam(k, 318, 400, 2.1, act, plook)
+    pam(k, 318, 400, 2.1, act, plook, face=face, tablet=TABLET51[0])
     k.c.restore(); light(k)
 
 
@@ -1156,14 +1223,15 @@ def s5_1(k):
     """Pam saw, in one shot: her eyes on the bin, a finger goes up; her eyes go to Don, glowing behind her; the finger
     comes down. He does not see her."""
     n = int(round(CUR["tl"] * 12))
+    idle = "typing" if TABLET51[0] else "stand"             # v21: no tablet, so no typing: her hands at her sides, as in 4.6
     if n < 3:
-        _pam_don(k, "typing", (-0.9, 0.6))
+        _pam_don(k, idle, (-0.9, 0.6))
     elif n < 14:
-        _pam_don(k, "finger", (-0.9, 0.6) if n < 9 else (-0.9, -0.2))
+        _pam_don(k, "finger", (-0.9, 0.6) if n < 9 else (-0.9, -0.2), face="pressed")
     elif n < 17:
-        _pam_don(k, "lower", (-0.9, -0.2))
+        _pam_don(k, "lower", (-0.9, -0.2), face="pressed")
     else:
-        _pam_don(k, "typing", (-0.3, 0.9))
+        _pam_don(k, idle, (-0.3, 0.9))
 
 
 def s5_4(k):
