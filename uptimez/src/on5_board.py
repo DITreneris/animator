@@ -211,6 +211,9 @@ def yarn_ball(k, x, y, s, to):
         c.new_path(); c.arc(x, y - 8 * s, 9 * s, a, a + 1.6); c.stroke()
 
 
+SWORD11 = [None]                       # (rotation, scale) of the agent's umbrella in 1.1; None = the approved v4 drawing
+
+
 def shot3(name, out, scale=2):
     import umbrella_on5 as U
     WS, HS = W * scale, H * scale
@@ -242,15 +245,25 @@ def shot3(name, out, scale=2):
             box = []
 
             def ag():
+                if SWORD11[0] == "cane":                          # 7 Dec (Tomas): the umbrella as a cane, tip down, as she
+                    o = m5.agent(k, XM, FLOOR_M, sm, "a_poise2", "keen", (1, 0.1), brolly="shut")   # held it in 0.0b
+                    box.append(o)
+                    return o
                 m5.CHIN[0] = 8.0
                 try:
                     o = m5._call(k, XM, FLOOR_M, sm, "a_sword", "keen", (1, 0.1), 70, 0.0, 0.0, False, "off")
                 finally:
                     m5.CHIN[0] = 0.0
                 rx, ry = o["hands"][1]
-                c.save(); c.translate(rx, ry); c.rotate(0.42); c.scale(1, -1)          # the duck under her fist, a pommel; aimed at her back
-                U.furled(k, 0, 0, 0.0, sm); m5._grip_on(k, 0, 0, 0.0)
-                c.restore()
+                if SWORD11[0]:                                    # 7 Dec (4 cold viewers: "pliers, a grabber"): the shut
+                    rot, us = SWORD11[0]                          # umbrella bigger, the duck up above her fist, its
+                    c.save(); c.translate(rx, ry); c.rotate(rot)                       # canopy's folds toward Sofia
+                    U.furled(k, 0, 0, 0.0, sm * us); m5._grip_on(k, 0, 0, 0.0)
+                    c.restore()
+                else:
+                    c.save(); c.translate(rx, ry); c.rotate(0.42); c.scale(1, -1)      # the duck under her fist, a pommel; aimed at her back
+                    U.furled(k, 0, 0, 0.0, sm); m5._grip_on(k, 0, 0, 0.0)
+                    c.restore()
                 box.append(o)
                 return o
             m5.rim_light(k, ag, **side)
@@ -265,6 +278,10 @@ def shot3(name, out, scale=2):
             box = []
 
             def ag():
+                if SWORD11[0] == "cane":                          # 7 Dec (Tomas): the umbrella as a cane, tip down, as she
+                    o = m5.agent(k, XM, FLOOR_M, sm, "a_poise2", "keen", (1, 0.1), brolly="shut")   # held it in 0.0b
+                    box.append(o)
+                    return o
                 m5.CHIN[0] = 8.0
                 try:
                     o = m5._call(k, XM, FLOOR_M, sm, "a_show", "keen", (1, 0), 70, 0.0, 0.0, False, "off")

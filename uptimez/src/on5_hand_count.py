@@ -33,7 +33,29 @@ SHOTS = [("5.4a", lambda o: b.shot54("a", o, 1)), ("5.4bx", lambda o: b.shot54("
          ("5.10c", lambda o: b.shot510("c", o, 1)), ("5.10d", lambda o: b.shot510("d", o, 1)),
          ("6.2b", lambda o: b.shot62b(o, 1)),              # (before the door shots: it shares 5.9b's hand gate)
          ("6.1a", lambda o: b.shot510("61a", o, 1)), ("6.1b", lambda o: b.shot510("61b", o, 1)),
-         ("6.2a", lambda o: b.shot510("62a", o, 1)), ("6.3", lambda o: b.shot510("63", o, 1))]
+         ("6.2a", lambda o: b.shot510("62a", o, 1)), ("6.3", lambda o: b.shot510("63", o, 1)),
+         ("7.1", lambda o: _s7("1", o)), ("7.2", lambda o: _s7("72", o)), ("7.3a", lambda o: _s7("3a", o)),
+         ("7.3b", lambda o: _s7("3b", o)), ("7.4", lambda o: _s7("4", o)), ("7.5a", lambda o: _s7("5", o)),
+         ("7.5b", lambda o: _s7("75", o)), ("0.0a", lambda o: _s7("0.0a", o)), ("0.0b", lambda o: _s7("0.0b", o))]
+
+
+def _s7(beat, out):
+    """Scene 7 and the loop's frame 0 with their approved flags (7 Dec polish)."""
+    import on5_board_b00 as z
+    b.V7FIX[0] = b.V7KEYS[0] = b.LEASH7[0] = True
+    z.CU0[0] = (2.2, 230, 330); z.G75[0] = 1.06
+    grey = b.SOFIA_GREY[0]; b.SOFIA_GREY[0] = False
+    try:
+        if beat == "72":
+            return b.shot72(out, 1)
+        if beat == "75":
+            return z.shot75(out, 1)
+        if beat.startswith("0."):
+            return z.shot0(beat, out, 1)
+        return b.shot7(beat, out, 1)
+    finally:
+        b.V7FIX[0] = b.V7KEYS[0] = b.LEASH7[0] = False
+        z.CU0[0] = None; b.SOFIA_GREY[0] = grey
 
 
 def main(only=None):

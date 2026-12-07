@@ -95,6 +95,10 @@ def shot0(name, out, scale=2):
 
     def cam(c):
         c.scale(scale, scale)
+        if CU0[0]:                                              # the close-up (polish 7 Dec): her head to (tx, ty), Zc
+            zc, tx_, ty_ = CU0[0]
+            hx_, hy_ = _scr(HEAD0[0])
+            c.translate(tx_, ty_); c.scale(zc, zc); c.translate(-hx_, -hy_)
         c.translate(W / 2, H); c.scale(ob.ZOOM, ob.ZOOM); c.translate(-W / 2, -H)
 
     bg = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(bg)
@@ -112,10 +116,16 @@ def shot0(name, out, scale=2):
         on5_hands.SOFIA_HANDS[0] = ("quiet", None)
         m5.rim_light(k, lambda: granny_bench(k, c, name, box), **side)
         ob.mom_key(c, box[0]["head"], SM, 0.38)
-        o = n2.sofia(k, SOF0[name], ob.FLOOR_S, SS, "n_walk", face="neutral", umbrella_=False, look=(0.5, 1.0))
+        xs_ = SOF0CU[0] if (CU0[0] and name == "0.0a") else SOF0[name]   # the close-up: only her coat's edge and lit phone
+        mir = bool(CU0[0] and name == "0.0a")                  # mirrored, so her phone hand is the near one at the edge
+        if mir:
+            c.save(); c.translate(xs_, 0); c.scale(-1, 1); c.translate(-xs_, 0)
+        o = n2.sofia(k, xs_, ob.FLOOR_S, SS, "n_walk", face="neutral", umbrella_=False, look=(0.5, 1.0))
         (lx_, ly_), (prx, pry) = o["hands"]
         ob.lit_phone(k, prx, pry, SS)
         ob.face_light(c, o["head"], SS)
+        if mir:
+            c.restore()
     finally:
         hands_v4.disable()
         m5.PROP_V2[0] = False
@@ -128,6 +138,8 @@ def shot0(name, out, scale=2):
     return box[0]
 
 
+CU0 = [None]
+SOF0CU = [270]                                  # 0.0a close-up (Tomas 7 Dec, A): Sofia hurrying past at the right edge                                    # 0.0a/b as a close-up: (zoom, head x, head y on screen); None = 1.1's wide
 G75 = [1.0]                                     # 7.5: Mom's size against the granny's (set by the onion check)
 HEAD0 = [(138.6, 509.8)]                        # the granny's head in 0.0a (world), from shot0's return
 
@@ -149,8 +161,9 @@ def shot75(out, scale=2):
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
     tx, tf, ts = r8.THRONE
     seat = tf - 110 * ts
-    g = SM * ob.ZOOM / b5.MOMT7[0] * G75[0]                   # her scale on screen = the granny's
-    sx, sy = _scr(HEAD0[0])                                    # her head lands on the granny's head (0.0a)
+    zc = CU0[0][0] if CU0[0] else 1.0
+    g = SM * ob.ZOOM * zc / b5.MOMT7[0] * G75[0]              # her scale on screen = the granny's
+    sx, sy = (CU0[0][1], CU0[0][2]) if CU0[0] else _scr(HEAD0[0])   # her head lands on the granny's head (0.0a)
     ox, oy = sx - g * mh[0], sy - g * mh[1]
     M = lambda p: (ox + g * p[0], oy + g * p[1])
     try:

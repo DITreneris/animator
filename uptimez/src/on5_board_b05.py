@@ -4455,6 +4455,11 @@ V7KEYS = [False]                          # 7.1-7.3 (Tomas 1 Dec grill): Father'
 BROLLY7 = [(-76, -120, 0.66)]
 MOMHEAD7 = [None]                         # where _s8r_mom last drew Mom's head (S8r units): the loop's match
 BROLLY0 = [False]                         # the loop (Tomas 1 Dec): the umbrella on the throne's right, as on the bench in 0.0a
+VEST7 = [(-30, 75, 30, -75)]                         # 7.3b: his arms; a tuple = don_ps angles (the hem tug, polish 7 Dec)
+PAM74 = [(84, 736, 0.70)]                 # 7.4: Pam at the frame's left edge (frame units, S8's seated clip)
+PUSH75 = [(1.9, 300)]                     # 7.5a: the push's zoom and Mom's head's screen y
+AVOID7 = [False]                          # 7.3b v3: no vest; Sofia looks at him, he looks up and away (concept v3's ending)
+ZOOMX7 = [None]                           # a beat's own framing (z, zx, gy) for shot7 (F1, 7 Dec: 7.3b as a medium of Don)
 LEASH7 = [False]
 LEASHD7 = [(-20, -28, -0.20)]              # Don in 7.3a v2: dx, his feet up (off the seat), lean                          # 7.3a v2 (Tomas 1 Dec grill): the scarf as a leash: her hands stay on the
                                           # needles, one flick of the wrist, eyes down; one straight taut line from the
@@ -4672,6 +4677,13 @@ def shot7(beat, out, scale=2):
     c.set_source_rgb(*ds_.IN_WALL); c.paint()
     z, zx, gy = ZOOM7[0]
     x, y, w, h = d8.G
+    if ZOOMX7[0]:
+        z, zx, gy = ZOOMX7[0]
+    if beat == "5" and MOMHEAD7[0]:                                    # 7.5a: the push begins, toward Mom's head
+        V_ = d8.S8R_IN_GLASS; sg_ = V_[2] / float(W)
+        hfx, hfy = V_[0] + MOMHEAD7[0][0] * sg_, V_[1] + MOMHEAD7[0][1] * sg_
+        z, (zx, sy_) = PUSH75[0][0], (hfx, PUSH75[0][1])
+        gy = sy_ - z * (hfy - y)
     c.save(); c.translate(W / 2, gy); c.scale(z, z); c.translate(-zx, -y)
     on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
     try:
@@ -4729,11 +4741,20 @@ def shot7(beat, out, scale=2):
         elif beat == "3a":                                             # the tug: his head jerked toward her, at the glass
             od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "shock", (-0.6, -0.4), lean=0.10))
         elif beat == "3b":                                             # he pulls his vest straight over the stain, eyes up
-            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "vest", "neutral", (0.2, -1.0)))
+            if AVOID7[0]:                                              # 7 Dec (the vest missed twice): he avoids her eyes,
+                od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "neutral", (-0.8, -1.0)))   # up and away
+            else:
+                od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, VEST7[0], "neutral", (0.2, -1.0), hands=("fist", "fist")))
+        elif beat in ("4", "5"):                                       # 7.4: his eyes to Pam coming in
+            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "neutral", (-1.0, 0.1)))
         else:
             od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "shock" if beat == "1" else "neutral", (0.8, 0.6), lean=-0.06))
+        if beat in ("4", "5"):                                         # 7.4: Pam in from the left, her blue mug (ep 12),
+            px_, pf_, ps_ = PAM74[0]                                    # cut by the frame's edge: she is coming in
+            import pm_ps as pmp_
+            d8.seated(k, lambda: pmp_.pam(k, px_, pf_, ps_, "cup_mid", "neutral", (1.0, -0.4), mug=True))
         hp_.reset("point" if beat == "1" else "quiet", "quiet")
-        awake = beat in ("3a", "3b")                                   # 7.3: she is awake, her eyes on him
+        awake = beat in ("3a", "3b", "4", "5")                         # 7.3: she is awake, her eyes on him
         lean_ = SOF7L[0] if V7FIX[0] else -0.34
         pose_ = _sofia_pose("_71v7", (-128, 40), SOFRT7[0]) if V7FIX[0] else _sofia_pose("_71s", (-128, 40), (-20, 70))
 
@@ -4833,7 +4854,7 @@ def shot7(beat, out, scale=2):
 G72 = [(1.50, 350, 610)]                  # 7.2: S8r's scale in the frame, and where the throne's x / seat land
 
 
-def shot72(out, scale=2):
+def shot72(out, scale=2, leash=False):
     """Scene 7.2 (Tomas 1 Dec grill: over Sofia's shoulder): close to the glass, S8r large in it, Mom on the throne
     knitting, eyes down ("Who authorized this?" without looking up); her umbrella shut on the throne, dripping; the
     scarf from her needles into her lap and down to its heap, then away left. In front, the back of Sofia's head and
@@ -4857,11 +4878,21 @@ def shot72(out, scale=2):
         c.save(); c.translate(ox, oy); c.scale(g / 2.0, g / 2.0); c.set_source_surface(img, 0, 0); c.paint(); c.restore()
         sw = 17 * g
         lap = (tx - 20, seat - 10); edge = (tx - 50, seat + 12); pile = (tx + PILE7[0], tf - 4)
-        _scarf_fabric(k, [M(needles), M((needles[0] - 6, needles[1] + 20)), M(lap)], sw, seed=2)
-        _scarf_fabric(k, [M(lap), M(edge)] + [M(q) for q in _sag(edge, (pile[0] + 6, pile[1] - 26), 10, 8)][1:], sw, seed=3)
-        run = _bez(pile, (pile[0] - 70, pile[1] - 4), (pile[0] - 130, pile[1] - 46), 10)
-        _scarf_fabric(k, [M(q) for q in run] + [(-20, M((0, pile[1] - 52))[1])], sw, seed=5, shadow=(2, 3))
-        c.save(); c.translate(*M(pile)); c.scale(g, g); _pile7(k, 0, 0, 170); c.restore()
+        if leash:                                                      # F2 (7 Dec): 7.3a's insert: the flick, close; the scarf
+            _scarf_fabric(k, [M(needles), M(edge), (-20, M((0, pile[1] - 150))[1])], sw, taut=True, seed=2)   # one taut line
+            c.set_line_cap(1)                                          # the flick: bold, light ticks off her right wrist
+            hx7, hy7 = M((needles[0] + 30, needles[1] - 44))
+            for col, lw in ((cb.INK, 6.0), ((1, 1, 1), 3.0)):
+                c.set_source_rgb(*col); c.set_line_width(lw)
+                for a_ in (-0.8, -0.2, 0.4):
+                    c.new_path(); c.move_to(hx7 + 26 * math.cos(a_), hy7 + 26 * math.sin(a_)); c.line_to(hx7 + 48 * math.cos(a_), hy7 + 48 * math.sin(a_)); c.stroke()
+            c.set_line_cap(0)
+        else:
+            _scarf_fabric(k, [M(needles), M((needles[0] - 6, needles[1] + 20)), M(lap)], sw, seed=2)
+            _scarf_fabric(k, [M(lap), M(edge)] + [M(q) for q in _sag(edge, (pile[0] + 6, pile[1] - 26), 10, 8)][1:], sw, seed=3)
+            run = _bez(pile, (pile[0] - 70, pile[1] - 4), (pile[0] - 130, pile[1] - 46), 10)
+            _scarf_fabric(k, [M(q) for q in run] + [(-20, M((0, pile[1] - 52))[1])], sw, seed=5, shadow=(2, 3))
+            c.save(); c.translate(*M(pile)); c.scale(g, g); _pile7(k, 0, 0, 170); c.restore()
         c.set_source_rgba(0.78, 0.86, 0.92, 0.10); c.rectangle(0, 0, W, GB); c.fill()     # the glass: cool, a sheen
         c.set_source_rgba(1, 1, 1, 0.10)
         for x0, wd in ((380, 70), (470, 26)):
