@@ -1,4 +1,5 @@
-"""v7 (18 Nov): pam(hands=...) for her hands on the frame; TITLE: MY GARAGES over the plan. Both opt-in. acts_ob_v6.py is pinned.
+"""v8 (7 Dec): opt-in. pam(face=, tablet=True) — a caller can give her a flat mouth and leave the tablet out; the default is the neutral face and the tablet, as before. pam_floor(upright=False) — True puts both knees on the floor, the torso nearer upright, and the fist of strips at the chest. The default is the old sprawl, so a re-draw of ob_anim_v19 stays that picture. don(face=) replaces the act's face; the default is the act's.
+v7 (18 Nov): pam(hands=...) for her hands on the frame; TITLE: MY GARAGES over the plan. Both opt-in. acts_ob_v6.py is pinned.
 v6 (18 Nov): GARAGES, opt-in: the plan's bays drawn as garages (a gable roof, a roll-up door), no. 7 ringed in red;
 the strip in his palm is a slice of garage 7 (two cold viewers read the bays as a punch card). acts_ob_v5.py is pinned.
 THE ONBOARDING: acting, v5 (acts_ob_v4.py = v4, kept): Don "tug_low" / "tug_low_down", the same fists on the front
@@ -281,7 +282,7 @@ def roll(k, x, y, s, ang, ln=150, seed=71):
     c.restore()
 
 
-def don(k, x, feet, s=1.0, act="stand", look=None, seed=500):
+def don(k, x, feet, s=1.0, act="stand", look=None, seed=500, face=None):
     H = kit.PEOPLE["DON"]["h"]
     sy = -300 * H + 92
     acts = {
@@ -298,7 +299,8 @@ def don(k, x, feet, s=1.0, act="stand", look=None, seed=500):
         "still": ((-8, 0, 8, 0), "neutral", (-0.3, 1.5)),   # he has seen it: the smile is gone, his eyes are down
         "hand_up": ((-10, 0, 168, 0), "grin", (1, 0.0)),
     }
-    pose, face, lk = acts[act]
+    pose, act_face, lk = acts[act]
+    face = act_face if face is None else face
     kit.ARM_POSES["_ob"] = pose
     c = k.c
     tip = -0.09 if act == "away" else 0.0                  # caught: his head goes with his eyes
@@ -353,45 +355,60 @@ def _band(k, a, b, w0, w1, col, lw=1.9):
             (b[0] - nx * w1 / 2, b[1] - ny * w1 / 2), (a[0] - nx * w0 / 2, a[1] - ny * w0 / 2)], col, shadow=False, lw=lw)
 
 
-def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0):
+def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, upright=False):
     """Pam on her knees, turned to screen left. (x, floor) is the point on the floor under her hips.
     pick (opt-in, the animation): 0 = her hand is on the strip on the floor; 1 = she has lifted it, on its way to the
-    others at her chest. Two cold viewers could not tell whether she had fallen or was picking them up."""
+    others at her chest. Two cold viewers could not tell whether she had fallen or was picking them up.
+    upright (v8, opt-in, default False): both knees on the floor, the shins folded back short, the torso nearer
+    vertical, the fist of strips at the chest. False is the pitched sprawl."""
     import pam_xmas as px
     c = k.c
     H = kit.PEOPLE["PAM"]["h"]
     sy = -300 * H + 92
     lean, ox, oy = -33.0, 8.0, -60.0 - px.HEM              # her hips are over her knees, 60 above the floor
+    if upright:
+        lean = -8.0
     T = px.TROUSERS
     c.save(); c.translate(x, floor); c.scale(s, s)
-    ellipse(k, 56, -15, 8, 14, px.TRAINER, seed + 61, shadow=False, lw=1.8)                    # the far shoe, on its toe
-    _band(k, (-6, -66), (-33, -12), 22, 19, T)                                                # the far thigh, the far knee
-    ellipse(k, -33, -12, 10.5, 10.5, T, seed + 62, shadow=False, lw=1.9)
-    _band(k, (-30, -8), (52, -8), 15, 13, T)                                                  # the far shin
-    _band(k, (-10, -8), (68, -8), 16, 14, T)                                                  # the near shin, along the floor
-    c.save(); c.translate(78, -14); c.rotate(0.22)
-    ellipse(k, 0, 0, 9, 16, px.TRAINER, seed + 63, shadow=False, lw=2)
-    c.set_source_rgb(0.55, 0.58, 0.64); c.set_line_width(1.6); c.move_to(5, -12); c.line_to(5, 12); c.stroke()   # its sole
-    c.restore()
-    _band(k, (10, -66), (-12, -13), 25, 21, T)                                                # the near thigh, upright
-    ellipse(k, -12, -13, 11.5, 11.5, T, seed + 64, shadow=False, lw=1.9)                       # the near knee, on the floor
+    if upright:
+        _band(k, (-6, -76), (-12, -18), 22, 18, T)                                            # the far thigh, down to a knee
+        ellipse(k, -12, -18, 12, 12, T, seed + 62, shadow=False, lw=1.9)                      # the far knee, on the floor
+        ellipse(k, -12, -6, 7, 8, px.TRAINER, seed + 61, shadow=False, lw=1.5)                # the far shoe, under the knee
+        _band(k, (14, -76), (10, -18), 24, 20, T)                                             # the near thigh, nearly upright
+        ellipse(k, 10, -18, 13, 13, T, seed + 64, shadow=False, lw=1.9)                       # the near knee, on the floor
+        ellipse(k, 12, -6, 7, 8, px.TRAINER, seed + 63, shadow=False, lw=1.5)                 # the near shoe, under the knee
+    else:
+        ellipse(k, 56, -15, 8, 14, px.TRAINER, seed + 61, shadow=False, lw=1.8)                # the far shoe, on its toe
+        _band(k, (-6, -66), (-33, -12), 22, 19, T)                                            # the far thigh, the far knee
+        ellipse(k, -33, -12, 10.5, 10.5, T, seed + 62, shadow=False, lw=1.9)
+        _band(k, (-30, -8), (52, -8), 15, 13, T)                                              # the far shin
+        _band(k, (-10, -8), (68, -8), 16, 14, T)                                              # the near shin, along the floor
+        c.save(); c.translate(78, -14); c.rotate(0.22)
+        ellipse(k, 0, 0, 9, 16, px.TRAINER, seed + 63, shadow=False, lw=2)
+        c.set_source_rgb(0.55, 0.58, 0.64); c.set_line_width(1.6); c.move_to(5, -12); c.line_to(5, 12); c.stroke()   # its sole
+        c.restore()
+    if not upright:
+        _band(k, (10, -66), (-12, -13), 25, 21, T)                                            # the near thigh, upright
+        ellipse(k, -12, -13, 11.5, 11.5, T, seed + 64, shadow=False, lw=1.9)                   # the near knee, on the floor
     c.set_source_rgb(*px.TROUSERS_DARK); c.set_line_width(1.6); c.move_to(6, -56); c.line_to(-9, -20); c.stroke()
     c.save(); c.translate(7, -59); c.rotate(-0.30)                                            # her seat: the thighs grow out of it
     ellipse(k, 0, 0, 21, 14.5, T, seed + 66, shadow=False, lw=1.9)
     c.restore()
     c.set_source_rgb(*T)                                                                      # no line where a thigh leaves it
-    for hx_, kx_, w_ in ((10, -12, 21), (-6, -33, 18)):
+    joins = ((14, 10, 22), (-6, -12, 18)) if upright else ((10, -12, 21), (-6, -33, 18))
+    for hx_, kx_, w_ in joins:
         c.save(); c.translate(hx_, -66); c.rotate(math.atan2(-(kx_ - hx_), 53)); c.rectangle(-w_ / 2 + 1.2, -4, w_ - 2.4, 24); c.fill()
         c.restore()
     if pick <= 0:
-        c.save(); c.translate(-160, -4); c.rotate(-0.08)                                      # the strip she has her hand on
+        c.save(); c.translate(-36 if upright else -160, -4); c.rotate(-0.08)                  # the strip she has her hand on
         rect(k, -17, -3, 34, 6, STRIP, seed + 65, shadow=False, lw=1.2)
         c.set_source_rgb(1, 1, 1); c.set_line_width(1.0); c.move_to(-12, 0); c.line_to(6, 0); c.stroke()
         c.restore()
     c.restore()
     th = math.radians(lean)
     loc = lambda wx, wy: ((wx - ox) * math.cos(th) + (wy - oy) * math.sin(th), -(wx - ox) * math.sin(th) + (wy - oy) * math.cos(th))
-    pose = _pose(H, left=loc(-157 + 44 * pick, -11 - 66 * pick), right=(14, sy + 60))
+    reach = (-28 + 8 * pick, -22 - 48 * pick) if upright else (-157 + 44 * pick, -11 - 66 * pick)
+    pose = _pose(H, left=loc(*reach), right=(14, sy + 60))
     old = px._legs
     px._legs = lambda *a, **kw: None                       # her legs are the ones above
     kit.ARM_POSES["_ob"] = pose
@@ -424,7 +441,7 @@ def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0):
     strips(k, rx - 2 * s, ry - 3 * s, s, n=6, seed=seed + 60, fan=0.5)                         # what she has collected
     ellipse(k, rx, ry, 10.5 * s, 10.5 * s, kit.PEOPLE["PAM"]["skin"], seed + 84, shadow=False, lw=2 * s)
     hx, hy = HEAD_OF(x, floor, s, ox, oy, th)
-    return {"head": (hx, hy), "hands": hands}
+    return {"head": (hx, hy), "hands": hands, "lean": lean}
 
 
 def HEAD_OF(x, floor, s, ox, oy, th):
@@ -432,8 +449,9 @@ def HEAD_OF(x, floor, s, ox, oy, th):
     return (x + (ox - pm.HY * math.sin(th)) * s, floor + (oy + pm.HY * math.cos(th)) * s)
 
 
-def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=None):
-    """hands (v7, opt-in): ((lx, ly), (rx, ry)) in her own units from (x, feet), for her hands on a thing she carries."""
+def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=None, face=None, tablet=True):
+    """hands (v7, opt-in): ((lx, ly), (rx, ry)) in her own units from (x, feet), for her hands on a thing she carries.
+    face (v8, opt-in): drawn instead of neutral. tablet (v8, default True): the tablet on typing, finger and lower."""
     if act in ("floor", "floor_up"):
         return pam_floor(k, x, feet, s, act == "floor_up", look, seed)
     H = kit.PEOPLE["PAM"]["h"]
@@ -458,13 +476,13 @@ def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=No
         c.save(); c.rectangle(x - 400 * s, feet - 700 * s, 800 * s, 700 * s); c.clip()
     try:
         with arms():
-            o = pb.pam(k, x, feet + drop, s, pose, "neutral", look=look or lk, seed=seed,
+            o = pb.pam(k, x, feet + drop, s, pose, face or "neutral", look=look or lk, seed=seed,
                        lean=-7.0 if act == "kneel" else -4.0 if act == "crouch" else 0.0)
     except Exception:
         kit.ARM_POSES["_ob"] = pose
         try:
             with arms():
-                o = pb.pam(k, x, feet + drop, s, "_ob", "neutral", look=look or lk, seed=seed,
+                o = pb.pam(k, x, feet + drop, s, "_ob", face or "neutral", look=look or lk, seed=seed,
                            lean=-7.0 if act == "kneel" else 0.0)
         finally:
             del kit.ARM_POSES["_ob"]
@@ -473,7 +491,8 @@ def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=No
     skin = kit.PEOPLE["PAM"]["skin"]
     (lx, ly), (rx, ry) = o["hands"]
     if act in ("typing", "finger", "lower"):               # her tablet, the form on it
-        so.tablet(k, lx + 22 * s, ly - 12 * s, -0.08, "form", seed + 80) if s == 1.0 else _scaled(k, lx + 22 * s, ly - 12 * s, s, seed)
+        if tablet:
+            so.tablet(k, lx + 22 * s, ly - 12 * s, -0.08, "form", seed + 80) if s == 1.0 else _scaled(k, lx + 22 * s, ly - 12 * s, s, seed)
         ellipse(k, lx, ly, 10 * s, 10 * s, skin, seed + 81, shadow=False, lw=2 * s)
         if act == "typing":
             ellipse(k, rx, ry, 10 * s, 10 * s, skin, seed + 82, shadow=False, lw=2 * s)
