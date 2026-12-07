@@ -449,9 +449,62 @@ def HEAD_OF(x, floor, s, ox, oy, th):
     return (x + (ox - pm.HY * math.sin(th)) * s, floor + (oy + pm.HY * math.cos(th)) * s)
 
 
-def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=None, face=None, tablet=True):
+TIPTOE = 16.0                                              # v9: her heels up, in her own units (the body rises by this much)
+
+
+def _tip_legs(t):
+    """v9: pam_xmas._legs on tiptoe (The Best Candidate's cand_bc tiptoe, front view): the body is drawn TIPTOE * t
+    higher, the trousers end where they always do, and each trainer stands on its toe: a taller, narrower oval from
+    the ankle down to the floor (TIPTOE * t below the lifted feet)."""
+    px = pb.pm.px
+    lift = TIPTOE * t
+
+    def legs(k, seed, stance=1.0):
+        c = k.c
+        for sx_ in (-15 * stance, 15 * stance):
+            top = sx_ / stance
+            cut(k, [(top - 11, px.HEM - 6), (top + 11, px.HEM - 6), (sx_ + 10, -12), (sx_ - 10, -12)], px.TROUSERS,
+                shadow=False, lw=1.8)
+            c.set_source_rgb(*px.TROUSERS_DARK); c.set_line_width(1.6)
+            c.move_to(top, px.HEM + 6); c.line_to(sx_, -16); c.stroke()
+            o = 1 if sx_ > 0 else -1
+            y0, y1 = -14.0, lift + 2.0                    # the ankle, and the toe on the floor
+            ellipse(k, sx_ + o * 3 * (1 - t), (y0 + y1) / 2, 15 - 4 * t, (y1 - y0) / 2, px.TRAINER, seed + 70 + sx_, lw=2)
+            c.set_source_rgb(0.55, 0.58, 0.64); c.set_line_width(1.6)
+            w = 9 - 3 * t
+            c.move_to(sx_ - w, y1 - 4); c.line_to(sx_ + w, y1 - 4); c.stroke()   # the sole, seen end on
+    return legs
+
+
+def pam_arms(k, x, feet, s, hands, tiptoe=0.0, seed=40):
+    """v9 (opt-in): Pam's two arms drawn again, over whatever was drawn after her (a frame she carries in front of
+    her), with the pose pam(hands=...) gave them. hands: her own units from (x, feet); tiptoe as pam()."""
+    H = kit.PEOPLE["PAM"]["h"]
+    sy = -300 * H + 92
+    pose = _pose(H, left=hands[0], right=hands[1])
+    c = k.c
+    c.save(); c.translate(x, feet - TIPTOE * tiptoe * s); c.scale(s, s)
+    out = []
+    for side, (u, f) in ((-1, pose[:2]), (1, pose[2:])):
+        out.append(arm(k, side * 40, sy, u, f, pb.pm.PURPLE, kit.PEOPLE["PAM"]["skin"], seed + 10 + side))
+    c.restore()
+    return out
+
+
+def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=None, face=None, tablet=True, tiptoe=0.0):
     """hands (v7, opt-in): ((lx, ly), (rx, ry)) in her own units from (x, feet), for her hands on a thing she carries.
-    face (v8, opt-in): drawn instead of neutral. tablet (v8, default True): the tablet on typing, finger and lower."""
+    face (v8, opt-in): drawn instead of neutral. tablet (v8, default True): the tablet on typing, finger and lower.
+    tiptoe (v9, opt-in, 0..1): her heels up; the body rises TIPTOE * tiptoe and hands stay in units from the floor."""
+    if tiptoe:
+        px = pb.pm.px
+        old = px._legs
+        px._legs = _tip_legs(tiptoe)
+        try:
+            lift = TIPTOE * tiptoe
+            hands2 = None if hands is None else tuple((hx_, hy_ + lift) for hx_, hy_ in hands)
+            return pam(k, x, feet - lift * s, s, act, look, floor, seed, hands2, face, tablet, 0.0)
+        finally:
+            px._legs = old
     if act in ("floor", "floor_up"):
         return pam_floor(k, x, feet, s, act == "floor_up", look, seed)
     H = kit.PEOPLE["PAM"]["h"]

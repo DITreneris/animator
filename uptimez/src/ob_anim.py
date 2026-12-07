@@ -426,12 +426,12 @@ def sofia(k, hx, hy, s, pose, face, look, lean=0, mouth=None, roll=0.0, rise=0.0
     return o
 
 
-def pam(k, hx, hy, s, act, look=None, hands=None, face=None, tablet=True):
+def pam(k, hx, hy, s, act, look=None, hands=None, face=None, tablet=True, tiptoe=0.0):
     """Pam standing, placed by the centre of her head. hands (v16): two screen points for her hands.
     face, tablet (v21, opt-in): the default face is the act's, and the tablet is drawn."""
     feet = hy - pm.HY * s
     loc = None if hands is None else tuple(((x - hx) / s, (y - feet) / s) for x, y in hands)
-    o = ac.pam(k, hx, feet, s, act, look, hands=loc, face=face, tablet=tablet)
+    o = ac.pam(k, hx, feet, s, act, look, hands=loc, face=face, tablet=tablet, tiptoe=tiptoe)
     _reg(k, "PAM", hx, hy, s, 30, 40, 56, 60, 45, kit.PEOPLE["PAM"]["skin"])
     return o
 
@@ -776,17 +776,25 @@ def _s1_1(k, tl):
 BADGE15 = 99                                               # v21: never in 1.5: the frame passes over it, then Pam stands in front of it
 
 
-def _reach_f(path, half, hx=180, s=0.67):
-    """v21: the furthest point (0..1) on the frame's path at which both of Pam's hands, on its sides, are within her
-    arm's length (acts_ob: shoulders at x -40/+40, y -300h+92 in her units; two bones of LN)."""
+def _grip(cx, cy, half):
+    """v21b: where Pam's two hands are on the frame centred at (cx, cy): GRIP15 "side" (its sides) or "bottom": the
+    plate's lower corners (set_ob.first_client: the plate hangs 62-89 x 0.7 below, 132 x 0.7 wide), so the plate and
+    the frame are above her hands and her face stays clear."""
+    if GRIP15[0] == "bottom":
+        return (cx - 0.7 * 66 + 9, cy + 0.7 * 89 - 2), (cx + 0.7 * 66 - 9, cy + 0.7 * 89 - 2)
+    return (cx - half + 3, cy + 4), (cx + half - 3, cy + 4)
+
+
+def _reach_f(path, half, lift=0.0, hx=180, s=0.67):
+    """v21: the furthest point (0..1) on the frame's path at which both of Pam's hands (_grip) are within her arm's
+    length (acts_ob: shoulders at x -40/+40, y -300h+92 in her units; two bones of LN). lift: her tiptoe, her units."""
     H = kit.PEOPLE["PAM"]["h"]
-    sy = -300 * H + 92
+    sy = -300 * H + 92 - lift
     reach = 2 * ac.LN - 0.2
 
     def ok(f):
-        x, y = path(f)
-        for side, px_ in ((-1, x - half + 3), (1, x + half - 3)):
-            lx, ly = (px_ - hx) / s, (y + 4 - F) / s
+        for side, (px_, py_) in zip((-1, 1), _grip(*path(f), half)):
+            lx, ly = (px_ - hx) / s, (py_ - F) / s
             if math.hypot(lx - side * 40, ly - sy) > reach:
                 return False
         return True
@@ -797,6 +805,9 @@ def _reach_f(path, half, hx=180, s=0.67):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if ok(mid) else (lo, mid)
     return lo
+
+
+GRIP15 = ["bottom"]                                        # v21b: her hands under the plate ("side": the v21 sides)
 
 
 def s1_5(k):
@@ -819,14 +830,16 @@ def s1_5(k):
         c0 = (neck[0], neck[1] + drop)                                    # its centre, hanging on him
         c1 = FRAME_AT2                                                    # and on the wall
         if d < 12:
-            # v21: no hop (it lifted the frame 36 more in front of his face). The frame goes in a straight line, and
-            # it rides on her hands only while both sides are within her arm's length; the last two drawings take it
-            # from there to the nail, her arms at full reach (FRAME_AT2 is above her reach; acts_ob._ik is unchanged).
+            # v21: no hop. The frame goes in a straight line and rides on her hands while they reach it; the last two
+            # drawings take it to the nail. v21b (Tomas): her arms are drawn again over the frame (she carries it in
+            # front of her), and she rises on tiptoe for the last reach (drawings 7-9 up, 10-11 held, 12-13 down).
             path = lambda f: (c0[0] + (c1[0] - c0[0]) * f, c0[1] + (c1[1] - c0[1]) * f)
-            fr = _reach_f(path, half)
+            tip = min(1.0, max(0.0, (d - 6) / 3.0))
+            fr_tip = _reach_f(path, half, ac.TIPTOE * tip)
+            fr = _reach_f(path, half, ac.TIPTOE)
             if d < 10:
                 f = 0.0 if d < 3 else ease(min(1.0, (d - 3) / 6.0))
-                cxf, cyf = path(fr * f)                                   # at her full reach on drawing 9, no stall
+                cxf, cyf = path(min(fr * f, fr_tip))
                 held = True
             else:
                 g = (d - 9) / 2.0                                         # 10: half way from her reach, 11: the nail
@@ -835,15 +848,16 @@ def s1_5(k):
                 held = False
             f_rot = min(1.0, max(0.0, (cyf - c0[1]) / (c1[1] - c0[1])))
             rot = 0.07 * f_rot + (0.04 if d == 10 else 0.0)
-            hands = ((cxf - half + 3, cyf + 4), (cxf + half - 3, cyf + 4))
-            pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", (-0.6, 0.2) if d < 4 else (0.5, -0.8), hands=hands)
+            hands = _grip(cxf, cyf, half)
+            look15 = (-0.6, 0.2) if d < 4 else (0.5, -0.8)
+            pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", look15, hands=hands, tiptoe=tip)
             hung(k, cxf, cyf - drop, fs, rot)
-            if held:                                                      # her hands on its sides, over the frame
-                sk = kit.PEOPLE["PAM"]["skin"]
-                for hx_, hy_ in hands:
-                    ellipse(k, hx_, hy_, 7.5, 7.5, sk, 981, shadow=False, lw=1.6)
-        else:
-            pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", (1.0, 0.0) if d < 15 else (-0.2, 0.2))
+            if held:                                                      # v21b: her arms over the frame, hands on it
+                loc = tuple(((x_ - 180) / 0.67, (y_ - F) / 0.67) for x_, y_ in hands)
+                ac.pam_arms(k, 180, F, 0.67, loc, tip)
+        else:                                                             # v21b: down off her toes on 12-13
+            pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", (1.0, 0.0) if d < 15 else (-0.2, 0.2),
+                tiptoe=max(0.0, 1.0 - (d - 11) / 2.0))
         k.c.restore(); light(k)
     finally:
         st.FRAME_AT = old
