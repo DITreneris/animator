@@ -116,6 +116,7 @@ import ob_animatic as an
 import ob_sofia_sheet as sh
 import ob_chain as ch
 import sofia_ob as so
+so.PHONE_GRIP[0] = True                                    # v21 (Tomas): Sofía holds the tablet in the canon's phone_grip v4c
 import sofia_bc as sbc
 import brand
 import client_ob as co
@@ -1583,9 +1584,16 @@ def s10_1(k):
     falling(k, 5, 11); light(k)
 
 
+CUFF102 = [True]                                           # v21: 10.2's palm runs out of the frame's bottom edge
+
+
 def s10_2(k):
     """White lines on blue: a bay, and a 7."""
     wall(k); tile(k, 0.03, (270, 480))
+    if CUFF102[0]:                                         # v21: canon "close-ups, at the frame's edge": the hand and a short
+        jk = co.LOOKS["B"]["jacket"]                       # wrist stub out of the nearest edge (his wrist, the white shirt
+        for y0, y1, hw, col in ((300, 330, 36, jk), (286, 300, 32, co.SHIRT), (268, 288, 27, co.SKIN)):   # cuff, the green
+            cut(k, [(90 - hw, y0), (90 + hw, y0), (90 + hw + 1, y1), (90 - hw - 1, y1)], col, shadow=False, lw=1.9)   # sleeve)
     hd.palm(k, 90, 249, 4.4, 0.0, co.SKIN, 3)
     n = int(round(CUR["tl"] * 12))
     ac.plan_strip(k, 88, 159 + ((-4, 2)[n] if n < 2 else 0), 1.0, n=7, ang=0.35 + ((0.10, -0.04)[n] if n < 2 else 0))

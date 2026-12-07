@@ -72,13 +72,18 @@ def _wrap_arm(f, kind):
 
 def _wrap_hand(f, name):
     def w(k, x, y, *a, **kw):
+        fr = sys._getframe(1)
         GATE["depth"] += 1
         try:
             return f(k, x, y, *a, **kw)
         finally:
             GATE["depth"] -= 1
             if GATE["depth"] == 0:
-                GATE["loose"].append(dict(at=_dev(k, x, y), r=_dev_r(k, 9), fill=None, by=name, wide=True))
+                at, r = _dev(k, x, y), _dev_r(k, 9)
+                stub = any(x0 - 2.5 * r <= at[0] <= x1 + 2.5 * r and y0 - 2.5 * r <= at[1] <= y1 + 2.5 * r
+                           for (x0, y0, x1, y1) in GATE["cuts"].get(id(fr), []))   # its wrist, drawn just before it
+                if not stub:
+                    GATE["loose"].append(dict(at=at, r=r, fill=None, by=name, wide=True))
     return w
 
 
