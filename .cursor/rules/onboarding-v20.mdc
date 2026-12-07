@@ -1,14 +1,13 @@
 ---
-description: The Onboarding v20 is open on shot 1.5 only. Read the audit before touching that film.
-alwaysApply: true
+description: The Onboarding v19 is the release. v20 on main is not closed.
+globs: uptimez/src/ob_anim.py,uptimez/src/acts_ob.py,uptimez/src/hands_ob.py,uptimez/the-onboarding/**
+alwaysApply: false
 ---
 
-# The Onboarding, open item
+# The Onboarding stays at v19
 
-Before any edit under `uptimez/` that touches The Onboarding, read `uptimez/the-onboarding/onboarding-v20-agent.md`. Reply to Tomas in Lithuanian.
+v19 is the release. The audit of main @ 37a4307 (PR #202) did not close v20: the QA gate fails, and the pass added picture regressions. Do not draw the next version until Tomas says so.
 
-Shot 1.5 is the only open question. Pam's hands rise with the frame because `s1_5` draws skin ellipses on the frame after `pam()`, while `acts_ob._ik` clamps her arms at `2 * LN`. `FRAME_AT2` (240, 498) is above her reach (highest hand about set y 592). The `- 36 * sin` term peaks at 6.583 s and lifts the frame another 36 set units in front of his face. This is the v16 picture. It matches pinned v19 on 1.5, 2.1 and 4.2. Not a v20 regression. Do not restage the Client's elbows.
+Before any Onboarding edit, read lesson 272 in `docs/lessons.md`. Name the hands row, the legs row, and the bubble place before drawing. Run `ob_anim.py qa` and look at the frames. `build.sh` still writes the live module into `uptimez_ob_anim_v19*.mp4`.
 
-Tomas has not picked. Recommended, not built: keep the frame on her real hand points (`o["hands"]`) while she can reach it, delete the sine, and let drawings `d = 10` and `d = 11` finish on the nail. Do not move `FRAME_AT2`. Do not change `_ik`. Do not take the ellipses off the frame for the whole shot.
-
-Leave the five v20 frames (3.1 scale and grips, 5.1 pressed with no tablet, upright kneel, 4.5 hand on the roll, 2.2 bubble, fists off the stain). README current stays v19. Do not commit the preview. Do not call `film()`.
+`uptimez/the-onboarding/onboarding-v20-agent.md` is a record of the 1.5 measurement. It is not a build order.

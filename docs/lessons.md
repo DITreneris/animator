@@ -1248,3 +1248,18 @@ A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 A
 - **A green walk does not pass the mid file.** The pass is the PNG against `docs/rules-legs.md`, and the stance foot at 0 px of slide.
 
 The skill, the command, `uptimez/CLAUDE.md` and the production process say the same thing.
+
+## 272. *The Onboarding* v20 went to main with the gate failing (7 Dec)
+
+Audit of main @ 37a4307, PR #202: not closed. v19 stays the release. v20 is on main with a failing QA gate and three new picture regressions. The building session looked at the frames it meant to change and did not run the gate that was clean on v19.
+
+- **Run the gate that fails the build.** `build.sh` calls `ob_anim.py qa` and stops on a miss. That gate was exit 0 before this pass and exit 1 after. `qa_ob.py` on the same code reported more misses than `ob_anim.py qa`. A look at eight stills is not that gate. The badge check seeing nothing is a hole in the gate: a known clipped VISITOR (in the film since v12) is the fault to plant before trusting a clean badge line.
+- **A bubble move is tested on the joke, not on the plate.** 2.2 was moved off OUR FIRST CLIENT and landed on the robot's screen and the STOP sign (box about 194,480–391,600). That sign is the joke.
+- **Name the row before a new hand, leg, or tail.** `hands_ob.edge` is a new hand; the table already has `clutch` and `board_two`. 4.5 is a hand in the middle of the frame with no arm. `pam_floor(upright=True)` has no row in `rules-legs.md`; the shins are not drawn. `speak(..., outside=True)` is a new tail length, about 150 px, and the rule is 10–20 px.
+- **A taller head is not a clear frame.** 3.1 scale 0.72 → 0.84 puts the Client over Sofía's eye and cheek. Measure the person he overlaps, not only his head against Don.
+- **A prop stays in the shot.** 5.1's tablet is on, then off while the finger moves, then on again.
+- **The live module is what the v19 build draws.** `build.sh` renders `ob_anim.py` into `uptimez_ob_anim_v19*.mp4` and muxes `ob_anim_mix_v19.wav`. Setting `V = "v20"` makes a v20 picture wear a v19 name. `film()` writes a `_v20.wav`.
+- **Pin the shared module, and hash its other callers.** `ob_anim_v19.py` imports live `acts_ob`. Opt-in defaults kept 922 drawings and the cover identical. `bp_*` and `cs_props_v14` were not hashed. There is no `uptimez-ob-v19` tag and no `acts_ob_v7.py`.
+- **A note to the next agent is not a close.** An `alwaysApply` rule for the whole repo, a "five frames" count that lists six, and "76.9 s" for a 76.83 s film do not hold the faults. Shot 1.5's four hands are the v16 picture, the same in v19. They were diagnosed and then left in the live file.
+
+Do not build the next pass until Tomas says so.
