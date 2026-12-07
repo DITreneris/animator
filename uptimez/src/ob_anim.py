@@ -813,72 +813,82 @@ GRIP15 = ["bottom"]                                        # v21b: her hands und
 
 def s1_5(k):
     """v16: Pam takes the frame off him in both hands, carries it up and hangs it back on the wall, lower and crooked
-    (two cold viewers saw it fly up by itself). Nobody looks at her."""
-    old = st.FRAME_AT
+    (two cold viewers saw it fly up by itself). Nobody looks at her.
+    v21c (Tomas, 7 Dec, after a silhouette test 2/2): canon row "a frame onto a nail above her head": a low step,
+    both arms straight up, the palms under its bottom edge (the plate), her face below it. Pam cannot reach the nail from
+    the floor, nor the frame on his neck from under the nail, so the shot cuts: 1.5a (drawings 0-5) she lifts it off his
+    neck on the floor; 1.5b (6-17), closer, she stands on a step stool beside the shredder and pushes it up onto the nail."""
     d = CUR["n"] - SHOT["1.5"]["n0"]
-    if d < 12:
-        st.FRAME_AT = (-999, -999)
+    if d >= CUT15:
+        return _s1_5b(k, d)
+    old = st.FRAME_AT
+    st.FRAME_AT = (-999, -999)
     try:
         world(k, 52, 352, 2.15)
         ac.shredder(k, st.SHRED_X, F, 1.0, fill=0.0)
         cx = 120
         _two_client(k, co.POSES["arrive"][:2] + co.POSES["open"][2:], "confident", look=(0.9, 0.0), x=cx, roll=True,
-                    badge=d >= BADGE15)                    # v21: revealed once the frame has passed over it
+                    badge=False)                           # v21: the frame is over it, then Pam is in front of it
         hx0, hy0 = cx - 4 * 0.66, F + co.HY * 0.66
         leaf(k, hx0 + 3, hy0 - 56 * 0.66, 1.6, 0.4)                        # she takes the frame; the leaf stays
         neck = (hx0 + 1, hy0 + 52 * 0.66)
-        fs = 0.7; half = 44 * fs; drop = 66 * fs                         # the frame: half its width, and nail to centre
-        c0 = (neck[0], neck[1] + drop)                                    # its centre, hanging on him
-        c1 = FRAME_AT2                                                    # and on the wall
-        if d < 12:
-            # v21: no hop. The frame goes in a straight line and rides on her hands while they reach it; the last two
-            # drawings take it to the nail. v21b (Tomas): her arms are drawn again over the frame (she carries it in
-            # front of her), and she rises on tiptoe for the last reach (drawings 7-9 up, 10-11 held, 12-13 down).
-            path = lambda f: (c0[0] + (c1[0] - c0[0]) * f, c0[1] + (c1[1] - c0[1]) * f)
-            tip = min(1.0, max(0.0, (d - 6) / 3.0))
-            fr_tip = _reach_f(path, half, ac.TIPTOE * tip)
-            fr = _reach_f(path, half, ac.TIPTOE)
-            if d < 10:
-                f = 0.0 if d < 3 else ease(min(1.0, (d - 3) / 6.0))
-                cxf, cyf = path(min(fr * f, fr_tip))
-                held = True
-            else:
-                g = (d - 9) / 2.0                                         # 10: half way from her reach, 11: the nail
-                (ax, ay), (bx, by) = path(fr), c1
-                cxf, cyf = ax + (bx - ax) * g, ay + (by - ay) * g
-                held = False
-            f_rot = min(1.0, max(0.0, (cyf - c0[1]) / (c1[1] - c0[1])))
-            rot = 0.07 * f_rot + (0.04 if d == 10 else 0.0)
-            hands = _grip(cxf, cyf, half)
-            look15 = (-0.6, 0.2) if d < 4 else (0.5, -0.8)
-            pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", look15, hands=hands, tiptoe=tip)
-            hung(k, cxf, cyf - drop, fs, rot)
-            if held:                                                      # v21b: her arms over the frame, hands on it
-                loc = tuple(((x_ - 180) / 0.67, (y_ - F) / 0.67) for x_, y_ in hands)
-                ac.pam_arms(k, 180, F, 0.67, loc, tip)
-        else:                                                             # v21b: down off her toes on 12-13
-            pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", (1.0, 0.0) if d < 15 else (-0.2, 0.2),
-                tiptoe=max(0.0, 1.0 - (d - 11) / 2.0))
+        fs = 0.7; drop = 66 * fs
+        c0 = (neck[0], neck[1] + drop)
+        GRIP15[0] = "side"                                 # on the floor she has it by its sides, near him
+        half = 44 * fs
+        up = (c0[0] + 10, c0[1] - 60)                      # lifted off his chest, toward his chin: the cut comes here
+        path = lambda f: (c0[0] + (up[0] - c0[0]) * f, c0[1] + (up[1] - c0[1]) * f)
+        fr = _reach_f(path, half)
+        f = 0.0 if d < 2 else ease(min(1.0, (d - 2) / 3.0))
+        cxf, cyf = path(fr * f)
+        hands = _grip(cxf, cyf, half)
+        pam(k, 180, F + pm.HY * 0.67, 0.67, "stand", (-0.6, 0.2), hands=hands)
+        hung(k, cxf, cyf - drop, fs, 0.03 * f)
+        loc = tuple(((x_ - 180) / 0.67, (y_ - F) / 0.67) for x_, y_ in hands)
+        ac.pam_arms(k, 180, F, 0.67, loc, 0.0)
         k.c.restore(); light(k)
     finally:
         st.FRAME_AT = old
+        GRIP15[0] = "bottom"
 
-def s1_1_old(k):
-    """The glass door slides open. He walks in."""
-    op = 0.85 * seg(0.08, 0.70)
-    tl = CUR["tl"]
-    sway = 3.2 * math.sin((tl - 0.25) * 10) * math.exp(-(tl - 0.25) * 2.4) if tl > 0.25 else 0.0
-    wide(k, open_=op, sway=sway)
-    step = seg(0.66, 1.42)
-    x = 78 + 34 * step
-    bob = -3.0 * abs(math.sin(step * math.pi * 3)) if 0 < step < 1 else 0.0
-    hy = F + co.HY * 0.66 + bob
-    if tl < 0.66 - 1e-6:
-        _through_glass(k, lambda: client(k, x - 4 * 0.66, hy, 0.66, "arrive", "confident", (0.8, 0.0)), op)
-    _staff(k, dlook=(-1, 0) if tl > 0.5 else (-0.2, 0.3), sof=("hold", "smile" if tl > 0.9 else "tiny", (-0.9, -0.2)))
-    if tl >= 0.66 - 1e-6:
-        client(k, x - 4 * 0.66, hy, 0.66, "arrive", "confident", (0.8, 0.0))
-    k.c.restore(); light(k)
+
+CUT15 = 6                                                  # v21c: 1.5b starts on this drawing
+B15 = dict(x=212, h=46, grip=25, cam=(122, 398, 2.4), start=8)       # v21c: the stool's place and height, the grip, 1.5b's camera
+
+
+def _s1_5b(k, d):
+    """1.5b: Pam on a step stool (pm_ps.stool, Pick a Side's) beside the shredder, the frame in both hands under its plate,
+    pushed straight up onto the nail (6-11), then her arms come down (12-17). Her arms are drawn again over it."""
+    import pm_ps
+    old = st.FRAME_AT
+    if d < 12:
+        st.FRAME_AT = (-999, -999)
+    try:
+        world(k, *B15["cam"])
+        ac.shredder(k, st.SHRED_X, F, 1.0, fill=0.0)
+        px, h = B15["x"], B15["h"]
+        pm_ps.stool(k, px, F, 0.67, h=h)
+        feet = F - (h + 8) * 0.67
+        fs = 0.7; drop = 66 * fs
+        c1 = FRAME_AT2
+        if d < 12:
+            g = ease(min(1.0, (d - CUT15) / 3.0))                       # 6-9 up onto the nail, 10-11 held there
+            cy = (c1[1] + B15["start"]) - B15["start"] * g            # from just above her head straight up to the nail
+            cx = c1[0]
+            tip = min(1.0, max(0.0, (d - CUT15 + 1) / 3.0))
+            yb = cy + 0.7 * 89 - 2                                    # the plate's bottom edge
+            hands = ((cx - B15["grip"], yb), (cx + B15["grip"], yb))
+            loc = tuple(((x_ - px) / 0.67, (y_ - feet) / 0.67) for x_, y_ in hands)
+            ac.pam(k, px, feet, 0.67, "stand", (0.3, -1.0), hands=loc, tiptoe=tip)
+            hung(k, cx, cy - drop, fs, 0.07 * g)
+            ac.pam_arms(k, px, feet, 0.67, loc, tip)
+        else:
+            tip = max(0.0, 1.0 - (d - 11) / 2.0)
+            ac.pam(k, px, feet, 0.67, "stand", (0.6, -0.6) if d < 15 else (-0.4, 0.1), tiptoe=tip)
+        _reg(k, "PAM", px, feet + pm.HY * 0.67, 0.67, 30, 40, 56, 60, 45, kit.PEOPLE["PAM"]["skin"])
+        k.c.restore(); light(k)
+    finally:
+        st.FRAME_AT = old
 
 
 def s1_2(k):
