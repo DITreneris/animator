@@ -234,7 +234,8 @@ BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 s
     "s10b": {"Personal data": (200, 400)},                       # above the robot: at (270, 830) the safe area pushed
                                                                  # the box up onto its face
     "s15b": {"Will Don": (190, 335)},                            # under the garland, the tail to Pam
-}
+    "s5b": {"Don… what": (138, 292)},                            # v13c (Tomas 7 Dec, "Pam turi skirtingą burbulą"): the
+}                                                                # box down by her head, a short tail like her other lines
 STAMP_FIT = [True]   # v9 (v8 audit: "the stamp overlaps the handwritten message, while the green impression appears
 #   underneath"): the APPROVED insert's rubber face is the print's size and angle, centred on it, so at the hit it covers
 #   the print it leaves (v8: a 24-unit face above a 51-unit print, landing on FROM: DON)
