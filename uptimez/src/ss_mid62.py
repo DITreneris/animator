@@ -261,7 +261,9 @@ def _speech_wrap(name):
 
     def speech(k, s, anchors, t, t0, *a, **kw):
         c = k.c
-        if "size" in kw:
+        m0 = c.get_matrix()
+        v1_size = kw.get("size", 26) * math.hypot(m0.xx, m0.yx)   # v13c: the size v1 drew it at (its own size x the
+        if "size" in kw:                                            # shot's push/zoom, as v1 drew under the camera)
             kw["size"] = BUBBLE_SIZE
         for key, at in BUBBLE_AT.get(name, {}).items():
             if s.startswith(key):
@@ -289,6 +291,8 @@ def _speech_wrap(name):
                 c.set_dash([])                         # every line: white, solid, size 26, the box TAIL_GAP from the
                 kw["fill"] = (1, 1, 1)                 # speaker's anchor (the series' 10-20 px tail)
                 kw["size"] = BUBBLE_SIZE
+            if V1_SIZE[0]:                             # v13c (Tomas 7 Dec, "per mažos raidės ir burbulai", checked
+                kw["size"] = max(BUBBLE_SIZE, round(v1_size))   # against v1): never under v1's size
             return o(k, s, anchors, t, t0, *a, **kw)
         finally:
             c.restore()
@@ -296,6 +300,8 @@ def _speech_wrap(name):
 
 
 ONE_STYLE = [True]
+V1_SIZE = [True]
+SHOUT_V1 = [True]   # v13c: the yellow shout of v1 back (my v13b turned it into a small white box)
 S6_DOWN = 13.0         # units (x 5.51 px): Don's ECU moved down
 ANCHOR_AT = {                    # v13b: where the tail touches (540 x 960 screen), where the scene's anchor sat on a face
     "s6b": {"Sofía.": (250, 244), "Or a full": (250, 244)},      # Don's ECU: the tail on his scalp (canon "overhead")
@@ -456,7 +462,7 @@ def _s7b_gift():
 def extra(name):
     """The v6.2c patches for one shot: [(module, attr, old, new)]."""
     out = [_speech_wrap(name)]
-    if ONE_STYLE[0]:                                           # v13b: the shout in the same box as every other line
+    if ONE_STYLE[0] and not SHOUT_V1[0]:                       # v13b: the shout in the same box as every other line
         import xmas_bubbles as xb_
         o_sh = xb_.shout
 
