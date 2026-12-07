@@ -231,11 +231,13 @@ def frame(name):
 BUBBLE_SIZE = 26                 # every speech box one size (they were 24, 26, 28 and 30)
 BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 screen)}
     "s6b": {"Sofía.": (270, 680), "Or a full": (270, 680)},      # off his badges ("a third name card")
-    "s10b": {"Personal data": (200, 420)},                       # above the robot: at (270, 830) the safe area pushed
+    "s10b": {"Personal data": (200, 400)},                       # above the robot: at (270, 830) the safe area pushed
                                                                  # the box up onto its face
-    "s15b": {"Will Don": (190, 335), "He won't": (112, 366)},   # v13c: the robot's box down by its antenna                            # under the garland, the tail to Pam
-    "s5b": {"Don… what": (138, 292)},                            # v13c (Tomas 7 Dec, "Pam turi skirtingą burbulą"): the
-}                                                                # box down by her head, a short tail like her other lines
+    "s15b": {"Will Don": (198, 370), "He won't": (107, 398)},    # v13c: each box 18 px over the speaker's head, in
+    "s1": {"Sofía…": (199, 327), "On your lips": (388, 451)},     # the wall the lifted camera (CAM_UP) leaves there
+    "s2b": {"Would Don": (155, 331), "Don notices": (388, 492)},
+    "s5b": {"Don… what": (172, 319)},                            # under the garland, the tail to Pam
+}
 STAMP_FIT = [True]   # v9 (v8 audit: "the stamp overlaps the handwritten message, while the green impression appears
 #   underneath"): the APPROVED insert's rubber face is the print's size and angle, centred on it, so at the hit it covers
 #   the print it leaves (v8: a 24-unit face above a 51-unit print, landing on FROM: DON)
@@ -301,6 +303,7 @@ def _speech_wrap(name):
 
 
 ONE_STYLE = [True]
+CAM_UP = [True, {"s1": ("CAM1", 30.0), "s2b": ("CAM2", 30.0), "s5b": ("CAM5", 30.0), "s15b": ("CAM15B", 30.0)}]
 V1_SIZE = [True]
 SHOUT_V1 = [True]   # v13c: the yellow shout of v1 back (my v13b turned it into a small white box)
 S6_DOWN = 13.0         # units (x 5.51 px): Don's ECU moved down
@@ -463,6 +466,11 @@ def _s7b_gift():
 def extra(name):
     """The v6.2c patches for one shot: [(module, attr, old, new)]."""
     out = [_speech_wrap(name)]
+    if CAM_UP[0] and name in CAM_UP[1]:                        # v13c (Tomas 7 Dec: "burbulai dengia veidus"; rules-bubbles:
+        import ss_sb as sb_                                    # no wall beside the mouth, move the camera): these shots
+        attr, dy = CAM_UP[1][name]                             # frame lower, the wall over their heads for the lines
+        cam = getattr(sb_, attr)
+        out.append((sb_, attr, cam, (cam[0], cam[1] - dy) + tuple(cam[2:])))
     if ONE_STYLE[0] and not SHOUT_V1[0]:                       # v13b: the shout in the same box as every other line
         import xmas_bubbles as xb_
         o_sh = xb_.shout

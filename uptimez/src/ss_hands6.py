@@ -806,6 +806,8 @@ MIRROR_TURN = 0.86                # its width (turned toward her face)
 MIRROR_HANDLE = 26.0              # from the grip to the frame's lower edge
 MIRROR_DX = 0.0
 MIRROR_LIPS = [True]
+ARM_OVER_HAIR = [True]   # v13c: the raised arm in front of her hair lock and hoop (rules: what is nearer the camera is drawn later)
+ARM_REPLAY = [None, False]
 SLEEVE_SHADE = [True]
 MIRROR_TAIL = 24.0               # the handle past the grip (v11: 12, hidden in the fist: "it sits on top of the fist" 2/2)
 MIRROR_GLANCE = (6.20, 6.90, (-1.0, 0.9)) # storyboard time: her eyes down into the glass, then back to Pam
@@ -852,6 +854,18 @@ def hand_mirror(c, x, y, seed=0):
 def _mirror_wrapped(k, m, wx, wy, w, skin, d, arm, seed):
     import hands_v6 as h6
     c = k.c
+    if ARM_OVER_HAIR[0] and ARM_REPLAY[0] is not None:          # her whole arm again, over the lock and the hoop
+        import sofia_v4 as sf4
+        am, aa, akw, blouse = ARM_REPLAY[0]
+        ob = sf4.BLOUSE
+        sf4.BLOUSE = blouse
+        ARM_REPLAY[1] = True
+        c.save(); c.set_matrix(am)
+        try:
+            sf4._arm(k, *aa, **akw)
+        finally:
+            c.restore(); sf4.BLOUSE = ob; ARM_REPLAY[1] = False
+        ARM_REPLAY[0] = None
     c.save(); c.set_matrix(m)
     side = 1 if arm > 0 else -1
     ang = math.atan2(-d[1] * side, -d[0] * side) + math.pi / 2 + MIRROR_TILT   # v11c: the tilt turns hand AND mirror
@@ -969,10 +983,17 @@ def compact_patches():
                 supp[0] = False
 
         def hdraw(k, g, hx, hy, w, skin, d, arm):
-            if supp[0] and arm == -1 and tuple(skin) == tuple(so2.SKIN):
+            if (supp[0] or ARM_REPLAY[1]) and arm == -1 and tuple(skin) == tuple(so2.SKIN):
                 return None
             return o_hd(k, g, hx, hy, w, skin, d, arm)
-        out += [(so2, "sofia", o_sof, sofia), (hp, "draw", o_hd, hdraw)]
+        import sofia_v4 as sf4_
+        o_arm = sf4_._arm
+
+        def arm_rec(k, x, y, *a, **kw):                        # v13c: her mirror arm, recorded to be drawn again over
+            if supp[0] and x < 0 and ARM_OVER_HAIR[0]:         # her hair lock and hoop (the rig draws arms before them:
+                ARM_REPLAY[0] = (k.c.get_matrix(), (x, y) + a, dict(kw), sf4_.BLOUSE)   # "kiaurai auskarą ir plaukus")
+            return o_arm(k, x, y, *a, **kw)
+        out += [(so2, "sofia", o_sof, sofia), (hp, "draw", o_hd, hdraw), (sf4_, "_arm", o_arm, arm_rec)]
         pose_ = MIRROR_POSE if HAND_MIRROR[0] else (WRAP_POSE if COMPACT_WRAP[0] else SAUCER_POSE)
         if pose_:
             out.append((_DictItem(so2.POSES, "compact"), "v", so2.POSES["compact"], pose_))
