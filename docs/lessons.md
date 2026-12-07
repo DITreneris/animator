@@ -1534,3 +1534,19 @@ sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank
 - Final: `sweet_tooth_60fps_final_1080.mp4` and `sweet_tooth_final_1080.mp4`, gate PASS, `--validate` 5 of 5,
   -14.6 LUFS, -3.8 dBFS. The sound was heard by Tomas ("sound is good").
 
+
+## UptimeZ: Secret Santa v13c–v13d and the cover (7 Dec)
+
+- **Check every font the film draws, not one.** `fc-match "Lilita One"` passed, and v13c still shipped the SECRET SANTA
+  sign and Don's TO: SOFÍA card in a fallback face: Permanent Marker was missing from the container. Before a render,
+  grep the film's modules for `select_font_face` / `font=` and `fc-match` each family (here Lilita One, Permanent
+  Marker, Inter). Install from `@fontsource/<font>`, woff2 → TTF into `~/.fonts`.
+- **An arm the rig draws before the hair stays behind the hair.** Sofía's raised mirror arm went "through her hair and
+  hoop": her rig draws arms, then locks and hoops. Recording the `_arm` call and drawing it again after them (nearer is
+  drawn later) fixed it without moving the pose.
+- **A bubble over a face: move the camera, not the box.** Lifting the shot ~30 px left a wall over every head; the boxes
+  then sat 18 px over their speakers with short tails.
+- **A cover sells one joke, not the film.** v2 (a film frame with seven labels and a black band) passed the crop and
+  120 px checks and still had no hook. What worked: one emotion (Pam aghast), one conflict (HR robot vs her present),
+  one object (a crossed-out heart on the robot's screen), one headline of 2–3 words (LOVE DENIED.), no wall signs or
+  printed tags, the camera cut at the waist. Words on the robot's screen competed with the headline at 120 px.

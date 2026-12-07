@@ -41,10 +41,11 @@ OPEN_GLASSES = "off"    # v6.2b: no folded glasses on the chain at her chest in 
 TAG_BEHIND = False  # v7: the v9.1 pinch in front, visible (the tag "floats, no hand" 1/2)
 PINCH_W = 21.0
 HELD_H9 = True
+END_RISE = 10.0   # the end's tag comes up this far (units); v13 measures it so her hand is in frame with it
 END_FACES = ((0.12, "quiet"), (0.27, "hopeful"))   # then "decide" = frame 0's face
 HELD_WRAP = True        # v12: wrap_palm on the tag's left edge (False: v7's pinch v9.1 at its bottom corner)
-HELD_GRIP = (-22.0, 20.0)   # on the tag (tag units): its left edge, a little below the middle
-HELD_W = 14.0
+HELD_GRIP = (-30.0, 22.5)   # on the tag (tag units): its left edge, a little below the middle
+HELD_W = 21.0   # v13 (Tomas 6 Dec; v12 cold test 2/2 "a sticker on a small fist"): 1.5x, the fingers read on a phone
 HELD_ARM = -1
 HELD_WRIST = -1.5708       # the hand turned on the edge (the forearm comes up from lower left, not level)
 _TB = True       # v6.2: her hand behind the tag, held from below (a thumb window over the edge cut its outline)
@@ -135,21 +136,8 @@ def _held(k, state, bars=(), dy=0.0, grow=1.0):
     y += dy
     sc *= grow
     c = k.c
-    if HELD_WRAP:                                                            # v12 (audit: "a fist under the card"; the pinch
-        import hands_v6 as h6                                                #   at this size reads as a lump): the canon's
-        gx, gy = HELD_GRIP                                                   #   wrap_palm round the tag's left edge, her palm
-        ca, sa = math.cos(rot), math.sin(rot)                                #   behind it, the fingers over its face
-        ex, ey = x + (gx * ca - gy * sa) * sc, y + (gx * sa + gy * ca) * sc
-        ang = math.pi / 2 + rot + HELD_WRIST
-        wx, wy = h6.wrap_wrist_anchor(ex, ey, HELD_W, ang, HELD_ARM)
-        dxa, dya = wx - ex, wy - ey
-        nn = math.hypot(dxa, dya) or 1.0
-        for col, lw in ((kit.INK, 21.5), (pm.PURPLE, 18.0)):                 # the sleeve, out of the frame's edge
-            c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(0)
-            c.new_path(); c.move_to(wx + dxa / nn * 80, wy + dya / nn * 80); c.line_to(wx + dxa / nn * 6, wy + dya / nn * 6); c.stroke()
-        h6.wrap_palm(c, ex, ey, HELD_W, ang, ps.SKIN, HELD_ARM, "back")
-        p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state)
-        h6.wrap_palm(c, ex, ey, HELD_W, ang, ps.SKIN, HELD_ARM, "front")
+    if HELD_WRAP:
+        tag_in_hand(k, x, y, sc, rot, lambda: p6.tag6(k, x, y, sc, rot=rot, bars=bars, state=state))
         return
     lx, ly, d = PINCH
     px, py = x + lx * sc, y + ly * sc
@@ -226,6 +214,28 @@ def opening(k, t):
             _hit(k, "kiss", 6, 0, slide=60 * ease((t - T_HIT2 - 0.10) / 0.12))
 
 
+def tag_in_hand(k, x, y, sc, rot, draw_tag, grip=None, wrist=None):
+    """v13: her wrap_palm on a tag's bottom edge (HELD_GRIP in tag units), the forearm out of the frame's bottom edge;
+    draw_tag draws the tag between the hand's back and front. Used by the opening, the end and shot 14."""
+    import hands_v6 as h6
+    import pam_mf as pm
+    c = k.c
+    gx, gy = grip or HELD_GRIP
+    ca, sa = math.cos(rot), math.sin(rot)
+    ex, ey = x + (gx * ca - gy * sa) * sc, y + (gx * sa + gy * ca) * sc
+    ang = math.pi / 2 + rot + (HELD_WRIST if wrist is None else wrist)
+    wx, wy = h6.wrap_wrist_anchor(ex, ey, HELD_W * sc / 1.05, ang, HELD_ARM)
+    w = HELD_W * sc / 1.05
+    dxa, dya = wx - ex, wy - ey
+    nn = math.hypot(dxa, dya) or 1.0
+    for col, lw in ((kit.INK, 21.5 * w / HELD_W), (pm.PURPLE, 18.0 * w / HELD_W)):
+        c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(0)
+        c.new_path(); c.move_to(wx + dxa / nn * 80, wy + dya / nn * 80); c.line_to(wx + dxa / nn * 6, wy + dya / nn * 6); c.stroke()
+    h6.wrap_palm(c, ex, ey, w, ang, ps.SKIN, HELD_ARM, "back")
+    draw_tag()
+    h6.wrap_palm(c, ex, ey, w, ang, ps.SKIN, HELD_ARM, "front")
+
+
 def ending(k, tl):
     """The last second: a new signed tag comes up into the frame; from 0.5 s the drawing is frame 0."""
     c = k.c
@@ -238,7 +248,7 @@ def ending(k, tl):
                 fc = f
                 break
         _face(k, CAM_S, CAM_FEET, fc, (0.1, 0.6 * (1 - u)))
-        _held(k, "signed", dy=70 * (1 - u))
+        _held(k, "signed", dy=END_RISE * (1 - u))
     else:
         opening(kit.Ctx(c, 0), 0.0)                 # frame 0's own drawing (its boil too): the loop joins on one picture
 

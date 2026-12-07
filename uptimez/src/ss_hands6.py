@@ -535,12 +535,21 @@ def sb_raw():
 
 @contextlib.contextmanager
 def shot(name):
+    _LIP_WRAP[0] = None
     sw = _shot_hands(name)
     for mod, attr, _, new in sw:
         setattr(mod, attr, new)
+    if _LIP_WRAP[0] is not None:                      # v13b: the lipstick's hand wrapper goes over every other one
+        import hands_ps as _hp
+        o_top = _hp.draw
+        _hp.draw = _LIP_WRAP[0](o_top)
+        sw = list(sw) + [(_hp, "draw", o_top, _hp.draw)]
     try:
         yield
+        if _LIP_HELD[0] is not None and _LIP_K[0] is not None:    # a recorded right hand no lipstick took
+            _lip_unheld(_LIP_K[0])
     finally:
+        _LIP_HELD[0] = None
         for mod, attr, old, _ in reversed(sw):
             setattr(mod, attr, old)
 
@@ -569,6 +578,17 @@ LIP_TILT = 0.45     # v7: the tube leans this much further from her face (its ti
 _LIP = []
 
 
+def _lip_unheld(k):
+    """Draw any recorded right hand no lipstick took (the pinch replaced only the one holding it)."""
+    if _LIP_HELD[0] is None:
+        return
+    held, o_hdraw = _LIP_HELD[0]
+    c = k.c
+    for m, args in held:
+        c.save(); c.set_matrix(m); o_hdraw(k, *args); c.restore()
+    held.clear()
+
+
 def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
     import hands_ps as hp
     import hands_v9_pinch as h9
@@ -585,7 +605,12 @@ def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
             best = (dd, m, args)
     if not best or best[0] > 90 ** 2:
         _ORIG_LIP[0](k, x, y, s, ang, uncap, seed, cap_col=cap_col, **kw)
+        _lip_unheld(k)
         return False
+    if _LIP_HELD[0] is not None:                                  # the rig's hand under the pinch: not drawn
+        held = _LIP_HELD[0][0]
+        held[:] = [h for h in held if h[1][1:3] != best[2][1:3]]
+        _lip_unheld(k)
     _, m, (g, hx, hy, w, skin, d, arm) = best
     m0 = c.get_matrix()
     c.save(); c.set_matrix(m)
@@ -603,6 +628,10 @@ def _lip_pinch(k, x, y, s, ang, uncap, seed, cap_col, skin_of=None, **kw):
 
 
 _ORIG_LIP = [None]
+LIP_ONE_HAND = [True]
+_LIP_K = [None]
+_LIP_WRAP = [None]
+_LIP_HELD = [None]
 
 
 def lipstick_patches():
@@ -641,8 +670,25 @@ def lipstick_patches():
                 return None
         return o_ell1(k, x, y, rx, ry, col, *a, **kw)
     del _LIP[:]
-    return [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
-            (sb, "lipstick_in_hand", o_lih, lih)]
+    out = [(props, "lipstick", o_lip, lipstick), (ps2, "ellipse", o_ell, ell), (ps1, "ellipse", o_ell1, ell1),
+           (sb, "lipstick_in_hand", o_lih, lih)]
+    if LIP_ONE_HAND[0]:                       # v13b (Tomas 6 Dec, "00:03 Pam dvigubos rankos"): her lipstick hand was
+        import hands_ps as hp                 # drawn twice, the rig's canon hand AND the pinch over it; now the rig's
+        held = []
+
+        def hdraw_factory(o_hdraw):
+            _LIP_HELD[0] = (held, o_hdraw)
+
+            def hdraw(k, g, hx, hy, w, skin, d, arm):
+                if tuple(skin) in (tuple(ps2.SKIN), tuple(ps1.SKIN)) and arm == 1:
+                    held.append((k.c.get_matrix(), (g, hx, hy, w, skin, d, arm)))
+                    _LIP_K[0] = k
+                    return None
+                return o_hdraw(k, g, hx, hy, w, skin, d, arm)
+            return hdraw
+        o_hdraw = None
+        _LIP_WRAP[0] = hdraw_factory                 # installed by shot() over the final hp.draw (Sofía's mirror
+    return out                                       # patch also wraps hp.draw and replaced this one: the double hand)
 
 
 # ---------------------------------------------------------------- v7c (grill 4): Sofia's compact, bigger, in pinch v9.1
@@ -760,6 +806,8 @@ MIRROR_TURN = 0.86                # its width (turned toward her face)
 MIRROR_HANDLE = 26.0              # from the grip to the frame's lower edge
 MIRROR_DX = 0.0
 MIRROR_LIPS = [True]
+ARM_OVER_HAIR = [True]   # v13c: the raised arm in front of her hair lock and hoop (rules: what is nearer the camera is drawn later)
+ARM_REPLAY = [None, False]
 SLEEVE_SHADE = [True]
 MIRROR_TAIL = 24.0               # the handle past the grip (v11: 12, hidden in the fist: "it sits on top of the fist" 2/2)
 MIRROR_GLANCE = (6.20, 6.90, (-1.0, 0.9)) # storyboard time: her eyes down into the glass, then back to Pam
@@ -806,6 +854,18 @@ def hand_mirror(c, x, y, seed=0):
 def _mirror_wrapped(k, m, wx, wy, w, skin, d, arm, seed):
     import hands_v6 as h6
     c = k.c
+    if ARM_OVER_HAIR[0] and ARM_REPLAY[0] is not None:          # her whole arm again, over the lock and the hoop
+        import sofia_v4 as sf4
+        am, aa, akw, blouse = ARM_REPLAY[0]
+        ob = sf4.BLOUSE
+        sf4.BLOUSE = blouse
+        ARM_REPLAY[1] = True
+        c.save(); c.set_matrix(am)
+        try:
+            sf4._arm(k, *aa, **akw)
+        finally:
+            c.restore(); sf4.BLOUSE = ob; ARM_REPLAY[1] = False
+        ARM_REPLAY[0] = None
     c.save(); c.set_matrix(m)
     side = 1 if arm > 0 else -1
     ang = math.atan2(-d[1] * side, -d[0] * side) + math.pi / 2 + MIRROR_TILT   # v11c: the tilt turns hand AND mirror
@@ -923,10 +983,17 @@ def compact_patches():
                 supp[0] = False
 
         def hdraw(k, g, hx, hy, w, skin, d, arm):
-            if supp[0] and arm == -1 and tuple(skin) == tuple(so2.SKIN):
+            if (supp[0] or ARM_REPLAY[1]) and arm == -1 and tuple(skin) == tuple(so2.SKIN):
                 return None
             return o_hd(k, g, hx, hy, w, skin, d, arm)
-        out += [(so2, "sofia", o_sof, sofia), (hp, "draw", o_hd, hdraw)]
+        import sofia_v4 as sf4_
+        o_arm = sf4_._arm
+
+        def arm_rec(k, x, y, *a, **kw):                        # v13c: her mirror arm, recorded to be drawn again over
+            if supp[0] and x < 0 and ARM_OVER_HAIR[0]:         # her hair lock and hoop (the rig draws arms before them:
+                ARM_REPLAY[0] = (k.c.get_matrix(), (x, y) + a, dict(kw), sf4_.BLOUSE)   # "kiaurai auskarą ir plaukus")
+            return o_arm(k, x, y, *a, **kw)
+        out += [(so2, "sofia", o_sof, sofia), (hp, "draw", o_hd, hdraw), (sf4_, "_arm", o_arm, arm_rec)]
         pose_ = MIRROR_POSE if HAND_MIRROR[0] else (WRAP_POSE if COMPACT_WRAP[0] else SAUCER_POSE)
         if pose_:
             out.append((_DictItem(so2.POSES, "compact"), "v", so2.POSES["compact"], pose_))

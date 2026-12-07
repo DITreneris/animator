@@ -233,7 +233,10 @@ BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 s
     "s6b": {"Sofía.": (270, 680), "Or a full": (270, 680)},      # off his badges ("a third name card")
     "s10b": {"Personal data": (200, 400)},                       # above the robot: at (270, 830) the safe area pushed
                                                                  # the box up onto its face
-    "s15b": {"Will Don": (190, 335)},                            # under the garland, the tail to Pam
+    "s15b": {"Will Don": (198, 370), "He won't": (107, 398)},    # v13c: each box 18 px over the speaker's head, in
+    "s1": {"Sofía…": (199, 327), "On your lips": (388, 451)},     # the wall the lifted camera (CAM_UP) leaves there
+    "s2b": {"Would Don": (155, 331), "Don notices": (388, 492)},
+    "s5b": {"Don… what": (172, 319)},                            # under the garland, the tail to Pam
 }
 STAMP_FIT = [True]   # v9 (v8 audit: "the stamp overlaps the handwritten message, while the green impression appears
 #   underneath"): the APPROVED insert's rubber face is the print's size and angle, centred on it, so at the hit it covers
@@ -242,6 +245,9 @@ STAMP_S = 0.95                 # the stamp's scale in the insert (v8 0.6): its f
 IMP_K = 0.55                   # the print's scale (v8 0.85): 37 x 9 units, the face's footprint
 IMP = (63.0, 141.0, -0.10)     # the print's centre and angle in the insert (card at (49, 112): + (14, 30))
 TICK_PULSE = (True, 4.15, 0.35)   # on, the storyboard time in s15b (the insert's end), length
+TAG14_HAND = [True]
+TAG14_GRIP = (-34.0, 4.0)   # 14 cuts the tag's bottom edge off: her hand on its left edge, below TO:
+TAG14_WRIST = 0.35
 REACT15 = [True]   # v12 (audit: "the robot's answer gets no reaction", "the same composition held long"): Pam glances
 #   at Don once while she asks, then on "He won't." freezes, eyes to the robot, then sinks
 REACT15_BEATS = ((1.75, 2.10, "incredulous", (1.0, -0.1)),    # a glance at Don (screen right) mid-question
@@ -258,7 +264,9 @@ def _speech_wrap(name):
 
     def speech(k, s, anchors, t, t0, *a, **kw):
         c = k.c
-        if "size" in kw:
+        m0 = c.get_matrix()
+        v1_size = kw.get("size", 26) * math.hypot(m0.xx, m0.yx)   # v13c: the size v1 drew it at (its own size x the
+        if "size" in kw:                                            # shot's push/zoom, as v1 drew under the camera)
             kw["size"] = BUBBLE_SIZE
         for key, at in BUBBLE_AT.get(name, {}).items():
             if s.startswith(key):
@@ -278,10 +286,33 @@ def _speech_wrap(name):
             kw["at"] = conv(kw["at"])
         c.save(); c.identity_matrix()                  # every box drawn at the frame's own scale (no push, no zoom)
         try:
+            for key, ap in ANCHOR_AT.get(name, {}).items():
+                if ONE_STYLE[0] and s.startswith(key):
+                    anchors = ap
+                    kw["at"] = ANCHOR_BOX[name][key]
+            if ONE_STYLE[0]:                           # v13b (Tomas 6 Dec, "visi bubbles skirtingi"): one style for
+                c.set_dash([])                         # every line: white, solid, size 26, the box TAIL_GAP from the
+                kw["fill"] = (1, 1, 1)                 # speaker's anchor (the series' 10-20 px tail)
+                kw["size"] = BUBBLE_SIZE
+            if V1_SIZE[0]:                             # v13c (Tomas 7 Dec, "per mažos raidės ir burbulai", checked
+                kw["size"] = max(BUBBLE_SIZE, round(v1_size))   # against v1): never under v1's size
             return o(k, s, anchors, t, t0, *a, **kw)
         finally:
             c.restore()
     return xb, "speech", o, speech
+
+
+ONE_STYLE = [True]
+CAM_UP = [True, {"s1": ("CAM1", 30.0), "s2b": ("CAM2", 30.0), "s5b": ("CAM5", 30.0), "s15b": ("CAM15B", 30.0)}]
+V1_SIZE = [True]
+SHOUT_V1 = [True]   # v13c: the yellow shout of v1 back (my v13b turned it into a small white box)
+S6_DOWN = 13.0         # units (x 5.51 px): Don's ECU moved down
+ANCHOR_AT = {                    # v13b: where the tail touches (540 x 960 screen), where the scene's anchor sat on a face
+    "s6b": {"Sofía.": (250, 214), "Or a full": (250, 214)},      # Don's ECU: the tail on his scalp (canon "overhead")
+}
+ANCHOR_BOX = {"s6b": {"Sofía.": (270, 168), "Or a full": (270, 168)}}   # the box in the wall the camera made over him
+
+
 
 
 def cairo_inverse(c):
@@ -435,6 +466,18 @@ def _s7b_gift():
 def extra(name):
     """The v6.2c patches for one shot: [(module, attr, old, new)]."""
     out = [_speech_wrap(name)]
+    if CAM_UP[0] and name in CAM_UP[1]:                        # v13c (Tomas 7 Dec: "burbulai dengia veidus"; rules-bubbles:
+        import ss_sb as sb_                                    # no wall beside the mouth, move the camera): these shots
+        attr, dy = CAM_UP[1][name]                             # frame lower, the wall over their heads for the lines
+        cam = getattr(sb_, attr)
+        out.append((sb_, attr, cam, (cam[0], cam[1] - dy) + tuple(cam[2:])))
+    if ONE_STYLE[0] and not SHOUT_V1[0]:                       # v13b: the shout in the same box as every other line
+        import xmas_bubbles as xb_
+        o_sh = xb_.shout
+
+        def shout(k, s_, anchor, t, t0, cx=270, cy=170, size=38):
+            return xb_.speech(k, s_, anchor, t, t0, size=BUBBLE_SIZE)
+        out.append((xb_, "shout", o_sh, shout))
     if name == "s7b":
         out += _s7b_gift()
     if name == "s15b":                                         # v7c (grill 3): at the table 0.4-0.8 s she pushed her
@@ -474,6 +517,27 @@ def extra(name):
                             k.c.restore()
                 return o_scr_(k, state, *a, **kw)
             out.append((rs_, "screen", o_scr_, screen_t))
+    if name == "s6b" and ONE_STYLE[0]:                         # v13b: Don's ECU lower in the frame, so his line sits in
+        import ss_sb as sb                                     # the wall over his scalp, not on his face
+        o_d6 = sb.ds.don
+
+        def don6(k, x, feet, *a, **kw):
+            k.c.save(); k.c.translate(0, S6_DOWN)
+            try:
+                return o_d6(k, x, feet, *a, **kw)
+            finally:
+                k.c.restore()
+        out.append((sb.ds, "don", o_d6, don6))
+    if name == "s14b" and TAG14_HAND[0]:                       # v13 (Tomas 6 Dec): her blacked-out tag in her hand,
+        import ss_sb as sb                                     # as in frame 0 (v12 cold test 2/2: "floats, no hand")
+        import ss_anim6 as A6
+        o_t14 = sb.tag2
+
+        def tag14(k, x, y, s, *a, **kw):
+            if (x, y) == (50, 164):
+                return A6.tag_in_hand(k, x, y, s, kw.get("rot", 0.0), lambda: o_t14(k, x, y, s, *a, **kw), grip=TAG14_GRIP, wrist=TAG14_WRIST)
+            return o_t14(k, x, y, s, *a, **kw)
+        out.append((sb, "tag2", o_t14, tag14))
     if name == "s9b":                                          # v7: 9 is the opening's picture: the tag in her
         import ss_sb as sb                                     # canon pinch (it "floated, no hand" 1/2)
         import ss_anim6 as A6
@@ -508,10 +572,56 @@ def extra(name):
             tl = sb.RAW_T - 13.0
             if r > 9 and not (FLASH[0] <= tl < FLASH[1]):          # the crown's flash (not the bg's small sparkle)
                 return None
+            if ONE_STYLE[0] and x > 40:                              # v13b: on his dome, moved down with him
+                c.save(); c.translate(-14 if r > 9 else 0, S6_DOWN + (8 if r > 9 else 0))   # the flash off the tail
+                try:
+                    return o_sp(c, x, y, r, a)
+                finally:
+                    c.restore()
             return o_sp(c, x, y, r, a)
         out.append((props, "sparkle", o_sp, sparkle))
     if name == "s8b":
         out += _heart_beat()
     if name == "s15b":
         out += _s15_card()
+        if HANDOVER[0]:
+            out += _s15_handover()
     return out
+
+
+HANDOVER = [True]   # v13b (Tomas 6 Dec, frame by frame: at 37.17 the robot's pose snapped and Pam's present slid off
+#   her hands with nothing holding it; at 36.60 Don's lean switched in one drawing). The slide was v5's move to the
+#   UNCLAIMED corner, whose card the wide shot no longer draws: a move with no meaning and no hand. Lesson 261(f),
+#   simplify: her present stays in her hands, the robot stays standing. Lesson 1063: Don's lean over 4 drawings.
+LEAN_RAMP = (1.20, 1.53)     # s15b time: Don's lean 0 -> 6 (it switched in one drawing at 1.2)
+
+
+def _s15_handover():
+    import ss_sb as sb
+    import robot_ss as rs
+    o_rob, o_don, o_pres, o_tag = rs.robot, sb.ds.don, sb.S.present, sb.sss.tag
+    home = (sb.X["don"] + 2, sb.S.FEET - 112)
+
+    def robot(k, x, feet, s=1.0, pose="stand", *a, **kw):
+        if pose is rs.POSE_STAMP_DOWN:
+            pose = "stand"
+        return o_rob(k, x, feet, s, pose, *a, **kw)
+
+    def present(k, x, y, w, h, *a, **kw):
+        if a and a[-1] == 966:
+            x, y, w, h = home[0], home[1], 64, 50
+        return o_pres(k, x, y, w, h, *a, **kw)
+
+    def tag(k, x, y, s, *a, **kw):
+        if kw.get("rot") == 0.18 and abs(s - 1.0) <= 0.2001:
+            x, y, s = home[0] + 28, home[1] - 38, 1.0
+        return o_tag(k, x, y, s, *a, **kw)
+
+    def don(k, x, feet, s=1.0, *a, **kw):
+        if kw.get("lean") == 6:
+            tl = sb.RAW_T - 28.8
+            u = min(1.0, max(0.0, (tl - LEAN_RAMP[0]) / (LEAN_RAMP[1] - LEAN_RAMP[0])))
+            kw["lean"] = 6 * u * u * (3 - 2 * u)
+        return o_don(k, x, feet, s, *a, **kw)
+    return [(rs, "robot", o_rob, robot), (sb.ds, "don", o_don, don), (sb.S, "present", o_pres, present),
+            (sb.sss, "tag", o_tag, tag)]
