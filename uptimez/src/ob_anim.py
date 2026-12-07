@@ -853,42 +853,32 @@ def s1_5(k):
 
 
 CUT15 = 6                                                  # v21c: 1.5b starts on this drawing
-B15 = dict(x=212, h=46, grip=25, cam=(122, 398, 2.4), start=8)       # v21c: the stool's place and height, the grip, 1.5b's camera
+B15 = dict(x=165, h=46, cam=(104, 398, 2.4))           # v21c: the stool's place and height, the grip, 1.5b's camera
 
 
 def _s1_5b(k, d):
-    """1.5b: Pam on a step stool (pm_ps.stool, Pick a Side's) beside the shredder, the frame in both hands under its plate,
-    pushed straight up onto the nail (6-11), then her arms come down (12-17). Her arms are drawn again over it."""
+    """1.5b (v21d, Tomas 7 Dec: "simplify", after the cold test read the carried frame as moving by itself a third time):
+    no carrying. After the cut the frame is already back on the nail, crooked; Pam stands under it on a step stool
+    (pm_ps.stool, Pick a Side's) beside the shredder, her hands coming down from it (6-10) to her sides, and looks up at
+    it (11-17). Her hands never pass her face."""
     import pm_ps
-    old = st.FRAME_AT
-    if d < 12:
-        st.FRAME_AT = (-999, -999)
-    try:
-        world(k, *B15["cam"])
-        ac.shredder(k, st.SHRED_X, F, 1.0, fill=0.0)
-        px, h = B15["x"], B15["h"]
-        pm_ps.stool(k, px, F, 0.67, h=h)
-        feet = F - (h + 8) * 0.67
-        fs = 0.7; drop = 66 * fs
-        c1 = FRAME_AT2
-        if d < 12:
-            g = ease(min(1.0, (d - CUT15) / 3.0))                       # 6-9 up onto the nail, 10-11 held there
-            cy = (c1[1] + B15["start"]) - B15["start"] * g            # from just above her head straight up to the nail
-            cx = c1[0]
-            tip = min(1.0, max(0.0, (d - CUT15 + 1) / 3.0))
-            yb = cy + 0.7 * 89 - 2                                    # the plate's bottom edge
-            hands = ((cx - B15["grip"], yb), (cx + B15["grip"], yb))
-            loc = tuple(((x_ - px) / 0.67, (y_ - feet) / 0.67) for x_, y_ in hands)
-            ac.pam(k, px, feet, 0.67, "stand", (0.3, -1.0), hands=loc, tiptoe=tip)
-            hung(k, cx, cy - drop, fs, 0.07 * g)
-            ac.pam_arms(k, px, feet, 0.67, loc, tip)
-        else:
-            tip = max(0.0, 1.0 - (d - 11) / 2.0)
-            ac.pam(k, px, feet, 0.67, "stand", (0.6, -0.6) if d < 15 else (-0.4, 0.1), tiptoe=tip)
-        _reg(k, "PAM", px, feet + pm.HY * 0.67, 0.67, 30, 40, 56, 60, 45, kit.PEOPLE["PAM"]["skin"])
-        k.c.restore(); light(k)
-    finally:
-        st.FRAME_AT = old
+    world(k, *B15["cam"])
+    ac.shredder(k, st.SHRED_X, F, 1.0, fill=0.0)
+    px, h = B15["x"], B15["h"]
+    pm_ps.stool(k, px, F, 0.67, h=h)
+    feet = F - (h + 8) * 0.67
+    H = kit.PEOPLE["PAM"]["h"]
+    sy = -300 * H + 92
+    g = ease(min(1.0, max(0.0, (d - CUT15) / 4.0)))       # 6-10: from her shoulders' height down to her sides
+    if g < 1.0:
+        hang = (40 + 96 * math.sin(math.radians(8)), sy + 96 * math.cos(math.radians(8)))   # "stand": hanging at her side
+        x_ = 92 + (hang[0] - 92) * g                       # from out at her sides, below the shoulders, down to there:
+        y_ = sy + 40 + (hang[1] - sy - 40) * g             # outward and down only, so the forearms never cross
+        ac.pam(k, px, feet, 0.67, "stand", (0.4, -0.9), hands=((-x_, y_), (x_, y_)))
+    else:
+        ac.pam(k, px, feet, 0.67, "stand", (0.4, -0.9) if d < 15 else (-0.3, 0.1))
+    _reg(k, "PAM", px, feet + pm.HY * 0.67, 0.67, 30, 40, 56, 60, 45, kit.PEOPLE["PAM"]["skin"])
+    k.c.restore(); light(k)
 
 
 def s1_2(k):
