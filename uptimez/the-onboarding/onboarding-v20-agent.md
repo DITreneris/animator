@@ -1,6 +1,8 @@
-# The Onboarding v20 — what the next agent needs
+# The Onboarding v20 — record, not a build order
 
-Written 7 Dec 2026 from the session that built v20 and then looked at shot 1.5. Tomas has not picked a fix for 1.5. Do not edit that shot until he does. Reply to him in Lithuanian.
+Audit of main @ 37a4307, PR #202 (7 Dec 2026): **not closed.** v19 stays the release, and live `ob_anim.py` is v19 again (the v20 drawing is commit `c7c673e`). Do not extend these frames. Do not treat the notes below as permission to build. Reply to Tomas in Lithuanian.
+
+The body under this line is what the building session believed, kept as the record of the 1.5 measurement. Since then: the gate it would have run, `ob_anim.py qa`, was blind (it loaded the film twice and moved the VISITOR sticker); it is fixed, and the fixed gate fails v20 at 2.2. "Five frames" names six changes, and the film is 76.83 s, not 76.9 s. Below, "live file" and `V = "v20"` describe `c7c673e`, not main. Lesson 283 in `docs/lessons.md` is the list of what this pass got wrong.
 
 ## Open question
 

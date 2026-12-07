@@ -4,6 +4,7 @@ What has been made so far, chat by chat, and what is in this repo. Dates are 202
 
 | Dates | Session | Output | In repo |
 |---|---|---|---|
+| 7 Dec | **UptimeZ: The Onboarding v20, not closed; main back to v19** | Pass merged as PR #202. Audit: QA gate fails, three new picture regressions, and the build's gate had been blind since v12 (film module loaded twice). Live `ob_anim.py` back to v19 (md5-identical; rebuilt film frame-identical, 21/21, −14.0 LUFS), gate fixed with known misses listed, build names from `V`. Lesson 283 | Code on main · v19 is the release |
 | 3–4 Nov | **Video skill research → Payday Slot Machine** | Studied `claude-video-effects`; wrote the `video-creator` skill; five concepts for the "Choose your career" meme; *Payday Slot Machine* (19 s, slot reels per career, synthesized SFX); skill revised after review (reveal timing, BT.709 colour, audio headroom, honest checks) | Payday Slot Machine ✅ (added 7 Nov) · skill — not code |
 | 3–6 Nov | **Payday Slam → The List** | *Payday Slam* (17 s, meme table animated, synthesized music and SFX). Reworked as *The List*: one screen, doodle faces, your recorded voice lines, jaw-drop punchline "Wait, you guys are getting paid?" | Payday Slam ✅ · The List ✅ |
 | 3–6 Nov | **"Says Here You Were Our Boss"** | Five concepts, winner combines the interview cold open with a loop ending and a hidden detail; lessons saved to the `viral-loop-animation` skill | ⏳ |

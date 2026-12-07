@@ -1,14 +1,13 @@
 ---
-description: The Onboarding v20 is open on shot 1.5 only. Read the audit before touching that film.
-alwaysApply: true
+description: The Onboarding is the v19 release. The v20 attempt is commit c7c673e and is not to be resumed without Tomas.
+globs: uptimez/src/ob_anim.py,uptimez/src/acts_ob.py,uptimez/src/hands_ob.py,uptimez/src/qa_ob.py,uptimez/build.sh,uptimez/the-onboarding/**
+alwaysApply: false
 ---
 
-# The Onboarding, open item
+# The Onboarding stays at v19
 
-Before any edit under `uptimez/` that touches The Onboarding, read `uptimez/the-onboarding/onboarding-v20-agent.md`. Reply to Tomas in Lithuanian.
+Live `uptimez/src/ob_anim.py` is v19, the release (`V = "v19"`, every drawing md5-identical to it). The v20 attempt is commit `c7c673e`; it failed the gate (2.2 bubble on the robot) and added picture regressions (3.1, 5.1, the kneel, 4.5). Do not draw a next version until Tomas says so and has picked what goes in it.
 
-Shot 1.5 is the only open question. Pam's hands rise with the frame because `s1_5` draws skin ellipses on the frame after `pam()`, while `acts_ob._ik` clamps her arms at `2 * LN`. `FRAME_AT2` (240, 498) is above her reach (highest hand about set y 592). The `- 36 * sin` term peaks at 6.583 s and lifts the frame another 36 set units in front of his face. This is the v16 picture. It matches pinned v19 on 1.5, 2.1 and 4.2. Not a v20 regression. Do not restage the Client's elbows.
+Before any Onboarding edit: read lesson 283 in `docs/lessons.md`. Name the hands row, the legs row and the bubble place before drawing. The gate is `python3 qa_ob.py` (or `ob_anim.py qa`, which hands over its own module). Do not run the checker beside a second copy of the film: `qa_ob.once()` refuses it. `qa_ob.KNOWN` is the approved film's misses; a fix deletes its entry, nothing adds one without Tomas.
 
-Tomas has not picked. Recommended, not built: keep the frame on her real hand points (`o["hands"]`) while she can reach it, delete the sine, and let drawings `d = 10` and `d = 11` finish on the nail. Do not move `FRAME_AT2`. Do not change `_ik`. Do not take the ellipses off the frame for the whole shot.
-
-Leave the five v20 frames (3.1 scale and grips, 5.1 pressed with no tablet, upright kneel, 4.5 hand on the roll, 2.2 bubble, fists off the stain). README current stays v19. Do not commit the preview. Do not call `film()`.
+`uptimez/the-onboarding/onboarding-v20-agent.md` is the record of the 1.5 measurement. It is not a build order.

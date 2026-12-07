@@ -289,7 +289,7 @@ Episode 9. A garage owner with ten garages walks in to sign up, because he keeps
 | `ob_animatic_v1..v2.mp4`, `ob_client_voices_v1.mp4`, `ob_sofia_oh_v1.mp4` | animatics, auditions | The Client's voice is B (`am_fenrir` −4 semitones); "Oh..." take A |
 | `storyline-proposal-act-b.md` | proposal | Act B around the blueprint; STORYLINE v3.2 decides |
 
-Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob`.
+Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob` (file names from `ob_anim.V`; the gate is `qa_ob.py`, whose `KNOWN` lists the release's two covered-VISITOR shots, 1.3 and 1.5). A v20 attempt (7 Dec, commit `c7c673e`) was not approved; see lesson 283.
 
 ### First Search — [`first-search/`](first-search/)
 
