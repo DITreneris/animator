@@ -1,8 +1,8 @@
 """v21 (7 Dec), Tomas's picks after the v20 audit (v20, commit c7c673e, was not approved). 1.5: Pam holds the
 frame while she can reach it (the frame rides on her own hands; the hop in front of his face is gone), then the last
 two drawings take it up to the nail. 1.3 and 1.5: the VISITOR sticker is not drawn while the frame hangs on him
-(qa_ob.KNOWN loses both entries). 4.1 and 5.1: Don's fists in the gap under his badge, off the stain (acts_ob "tug").
-5.1: a pressed mouth while the finger is up. 3.1: his hands on the plan (see HOLD31). ob_anim_v19.py is pinned.
+(qa_ob.KNOWN loses both entries). 4.1 and 5.1: Don's arms at his sides (DON_HANDS), off the stain and off DON (acts_ob "tug" covers DON).
+5.1: a pressed mouth while the finger is up, the tablet in her hand. 3.1: canon clutch at the plan's top corners (HOLD31). 2.2 as v19. ob_anim_v19.py is pinned.
 v19 (18 Nov): Tomas: "0:14 the Client is smaller than our people" (3.1 drew him at 0.56 against their 0.80; now
 0.72, the tallest, as everywhere else); "0:30 too much empty wall", and the same where Pam picks up the strips:
 4.1, 6.1 and 8.5 closer, with the UptimeZ sign and OUR FIRST CLIENT (crooked, as Pam hung it) on the wall.
@@ -1208,7 +1208,7 @@ def s4_6(k):
 # ================================================================ BEAT 05 · the silence, and the condition
 DON_HANDS = ["stand"]                                      # v21: 4.1 and 5.1, his arms at his sides (v19: pleased_low,
 #                                                            fists on the stain; acts_ob "tug" covers DON, its v4 fault)
-TABLET51 = [False]                                         # v21: Tomas picked no tablet in 5.1 (6.1 still opens on it)
+TABLET51 = [True]                                          # v21: Tomas picked B, the tablet all through 5.1 (6.1 opens on it)
 
 
 def _pam_don(k, act, plook, face=None):
