@@ -231,9 +231,9 @@ def frame(name):
 BUBBLE_SIZE = 26                 # every speech box one size (they were 24, 26, 28 and 30)
 BUBBLE_AT = {                    # shot -> {first words: box centre (540 x 960 screen)}
     "s6b": {"Sofía.": (270, 680), "Or a full": (270, 680)},      # off his badges ("a third name card")
-    "s10b": {"Personal data": (200, 400)},                       # above the robot: at (270, 830) the safe area pushed
+    "s10b": {"Personal data": (200, 420)},                       # above the robot: at (270, 830) the safe area pushed
                                                                  # the box up onto its face
-    "s15b": {"Will Don": (190, 335)},                            # under the garland, the tail to Pam
+    "s15b": {"Will Don": (190, 335), "He won't": (112, 366)},   # v13c: the robot's box down by its antenna                            # under the garland, the tail to Pam
     "s5b": {"Don… what": (138, 292)},                            # v13c (Tomas 7 Dec, "Pam turi skirtingą burbulą"): the
 }                                                                # box down by her head, a short tail like her other lines
 STAMP_FIT = [True]   # v9 (v8 audit: "the stamp overlaps the handwritten message, while the green impression appears
@@ -305,9 +305,9 @@ V1_SIZE = [True]
 SHOUT_V1 = [True]   # v13c: the yellow shout of v1 back (my v13b turned it into a small white box)
 S6_DOWN = 13.0         # units (x 5.51 px): Don's ECU moved down
 ANCHOR_AT = {                    # v13b: where the tail touches (540 x 960 screen), where the scene's anchor sat on a face
-    "s6b": {"Sofía.": (250, 244), "Or a full": (250, 244)},      # Don's ECU: the tail on his scalp (canon "overhead")
+    "s6b": {"Sofía.": (250, 214), "Or a full": (250, 214)},      # Don's ECU: the tail on his scalp (canon "overhead")
 }
-ANCHOR_BOX = {"s6b": {"Sofía.": (270, 150), "Or a full": (270, 150)}}   # the box in the wall the camera made over him
+ANCHOR_BOX = {"s6b": {"Sofía.": (270, 168), "Or a full": (270, 168)}}   # the box in the wall the camera made over him
 
 
 
