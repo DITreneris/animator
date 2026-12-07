@@ -3419,7 +3419,7 @@ TILT64 = [-0.20, 8, 26]                   # v2 (cold: Father hidden 2/2): the Cl
 BACK66 = [(120, 800, 118)]                     # the lamp pulled down over her: the shade's rim (world units)
 
 
-def _seated64(k, x, floor, s, pose, face, look, lean=0.0, st=None):
+def _seated64(k, x, floor, s, pose, face, look, lean=0.0, st=None, gown=True):
     """Sofia on the chair, from the front: the chair's back, her rig above the hips (clipped), a seated skirt down to
     the floor. Returns her rig's dict; her rig's feet sit below the floor by the seat's drop."""
     import on4_street as st
@@ -3434,14 +3434,14 @@ def _seated64(k, x, floor, s, pose, face, look, lean=0.0, st=None):
     else:
         st.poly(k, [(x - 0.20 * h, hip - 0.40 * h), (x + 0.20 * h, hip - 0.40 * h), (x + 0.19 * h, hip), (x - 0.19 * h, hip)], (0.30, 0.22, 0.15), 1.8)
     c.save(); c.rectangle(x - 400, hip - 900, 800, 900 + 0.04 * h); c.clip()
-    o = sf.sofia(k, x, hip + 0.46 * h, s, pose, face, look, gown=True, lean=lean)
+    o = sf.sofia(k, x, hip + 0.46 * h, s, pose, face, look, gown=gown, coat=gown, lean=lean)
     c.restore()
     if CHAIR_V2[0]:                                               # the seat's edge out past her hips, the legs clear of
         st.poly(k, [(x - 0.29 * h, hip + 0.02 * h), (x + 0.29 * h, hip + 0.02 * h), (x + 0.30 * h, hip + 0.08 * h), (x - 0.30 * h, hip + 0.08 * h)], WOOD, 1.6)
         for sx in (-1, 1):                                        # the gown, which falls narrower between them
             st.poly(k, [(x + sx * 0.27 * h - 4, hip + 0.08 * h), (x + sx * 0.27 * h + 4, hip + 0.08 * h), (x + sx * 0.28 * h + 4, floor + 4), (x + sx * 0.28 * h - 4, floor + 4)], WOOD, 1.4)
         st.poly(k, [(x - 0.17 * h, hip + 0.01 * h), (x + 0.17 * h, hip + 0.01 * h), (x + 0.21 * h, hip + 0.14 * h), (x + 0.15 * h, floor),
-                    (x - 0.15 * h, floor), (x - 0.21 * h, hip + 0.14 * h)], (0.07, 0.07, 0.08), 1.8)
+                    (x - 0.15 * h, floor), (x - 0.21 * h, hip + 0.14 * h)], (0.07, 0.07, 0.08) if gown else SKIRT7, 1.8)
         for sx in (-1, 1):                                        # her shoes' toes under the hem
             st.poly(k, [(x + sx * 0.03 * h, floor - 2), (x + sx * 0.13 * h, floor - 2), (x + sx * 0.14 * h, floor + 5), (x + sx * 0.03 * h, floor + 5)], (0.03, 0.03, 0.04), 1.2)
     else:
@@ -3762,3 +3762,1120 @@ def cop_back2(k, x, feet, s, lt=None, rt=None, hands=None, torch=False, keys=0, 
         po.keys(k, kx, ky + 6 * S, 1.1 * S, 0.0, 0.06, v4=True)
         hp_.redraw_at(k, kx, ky)
     return o
+
+
+# ---- scene 7, awake (Tomas 1 Dec /grill-me: the counter as the table; Mom's knitting is 6.4's g_knit; 7.1-7.3 first) ---
+CAM7 = {"1": (650, 660, 1.25), "2": (790, 640, 2.1), "3": (720, 640, 1.55)}
+SOF7 = [(588, 800, 0.47)]                 # Sofia on a chair at the counter's left end (world)
+DON7 = {"1": (744, 812, 0.52), "3": (716, 812, 0.52)}
+MOM7 = [(838, 732, 0.50)]                 # behind the counter at its right end, by DON's door
+SKIRT7 = (0.20, 0.22, 0.30)               # her awake skirt (navy), on the chair
+COFFEE = (0.40, 0.25, 0.14)
+
+
+def _mom_knit7(k, x, feet, s, look=(0.0, 0.8), face="neutral"):
+    """Mom awake (mom_fs, her office look) knitting with 6.4's own gesture: mom_on5's g_knit hand targets, her red
+    knitting between the hands, the hands redrawn over it (the canon's order)."""
+    import mom_bc as mb_
+    import mom_fs as mfs_
+    import mom_on5 as m5_
+    o = mfs_.mom(k, x, feet, s, m5_.POSES["g_knit"], face, look, bag=False)   # the pose's own angles (a tuple)
+    (lx, ly), (rx, ry) = o["hands"]
+    if V7FIX[0]:
+        o["piece"] = _knitx7(k, (lx, ly), (rx, ry), s * 1.05)
+    else:
+        m5_.knitting(k, (lx + rx) / 2, (ly + ry) / 2 + 6 * s, s * 1.05, 77, 4)
+    import hands_ps as hp_
+    for pt in ((lx, ly), (rx, ry)):
+        hp_.redraw_at(k, *pt)
+    return o
+
+
+def _knitx7(k, lh, rh, s, rows=4):
+    """v7 (the review: "both needles must cross where the knitting is"): one needle from each hand, their tips crossing
+    over the middle; the red piece hangs from the crossing (mom_on5.knitting's panel, its needles left out)."""
+    import mom_on5 as m5_
+    from kit import cut
+    c = k.c
+    kx, ky = (lh[0] + rh[0]) / 2, (lh[1] + rh[1]) / 2 - 4 * s
+    c.save(); c.translate(kx, ky + 4 * s); c.scale(s, s)
+    h = 8 * rows
+    cut(k, [(-24, -4), (22, -4), (25, h), (-25, h)], m5_.RED, shadow=False, lw=1.6)
+    c.set_source_rgb(*m5_.RED_DARK); c.set_line_width(1.1)
+    for j in range(rows):
+        for i in range(5):
+            x0 = -21 + i * 9
+            c.new_path(); c.move_to(x0, -1 + j * 8); c.line_to(x0 + 4, 4 + j * 8); c.line_to(x0 + 8, -1 + j * 8); c.stroke()
+    c.restore()
+    for (hx, hy), sd in ((lh, 1), (rh, -1)):
+        tx, ty = kx + sd * 22 * s, ky - 16 * s                       # past the middle, up: the tips cross over the piece
+        for col, lw in ((m5_.INK, 5 * s), (m5_.NEEDLE, 3 * s)):
+            c.set_source_rgb(*col); c.set_line_width(lw); c.new_path(); c.move_to(hx, hy); c.line_to(tx, ty); c.stroke()
+        c.new_path(); c.arc(tx, ty, 2.6 * s, 0, 2 * math.pi); c.set_source_rgb(*m5_.INK); c.fill()
+    return (kx, ky + (4 + h) * s)
+
+
+def _mug7(k, x, y, s, tip=0.0):
+    """v7: the canon mug (da_cups' v3 drawing, white glaze), its base at (x, y), tipped by tip; a contact shadow."""
+    import da_cups as dcu
+    c = k.c
+    c.set_source_rgba(0, 0, 0, 0.22); c.save(); c.translate(x - 14 * s, y + 3); c.scale(22 * s, 4.5 * s); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+    c.save(); c.translate(x, y); c.rotate(tip)
+    dcu._mug_v3(k, s, (0.96, 0.96, 0.93))
+    c.restore()
+
+
+def _cup7(k, x, y, s, tip=0.0, spill=True):
+    """A white office mug at (x, y) (its base), tipped by tip radians; coffee spilling when tipped."""
+    c = k.c
+    c.save(); c.translate(x, y); c.rotate(tip); c.scale(s, s)
+    c.new_path(); c.rectangle(-11, -26, 22, 26); c.set_source_rgb(0.97, 0.97, 0.95); c.fill_preserve()
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+    c.new_path(); c.arc(13, -13, 7, -1.4, 1.4); c.stroke()
+    c.restore()
+    if tip and spill:
+        c.set_source_rgb(*COFFEE)
+        mx, my = x + math.sin(tip) * 26 * s, y - math.cos(tip) * 26 * s
+        c.new_path(); c.move_to(mx - 4 * s, my); c.curve_to(mx - 2 * s, my + 14 * s, mx + 6 * s, my + 24 * s, mx + 2 * s, my + 40 * s)
+        c.curve_to(mx + 10 * s, my + 26 * s, mx + 8 * s, my + 10 * s, mx + 4 * s, my - 2 * s); c.close_path(); c.fill()
+        for dx_, dy_, r_ in ((8, 30, 3), (-6, 22, 2.2), (14, 18, 1.8)):
+            c.new_path(); c.arc(mx + dx_ * s, my + dy_ * s, r_ * s, 0, 2 * math.pi); c.fill()
+
+
+def _stain7(k, x, y, s):
+    c = k.c
+    c.set_source_rgb(*COFFEE); c.new_path()
+    pts = [(0, -14), (9, -10), (13, 0), (8, 12), (14, 22), (2, 18), (-6, 26), (-9, 10), (-14, 2), (-8, -9)]
+    c.move_to(x + pts[0][0] * s, y + pts[0][1] * s)
+    for a, b in pts[1:]:
+        c.line_to(x + a * s, y + b * s)
+    c.close_path(); c.fill()
+
+
+def shot7_counter(beat, out, scale=2):
+    """(v1, rejected by Tomas 1 Dec: "not the counter") Scene 7 on the front desk set (ps_set.room: the tape, the throne), in colour. "1": the shape of 6.7: Sofia on a
+    chair at the counter's left end, waking, her finger out; it tips Don's mug onto his vest; Mom knitting behind the
+    counter. "2": over her shoulder, Mom across the counter lamp, knitting, eyes down; the umbrella shut on the counter,
+    dripping. "3": the red knitting runs along the counter to a scarf round Don's neck, Father's keys on its end; he
+    pulls his vest straight over the stain, eyes to the ceiling; Sofia's eyes on him."""
+    import kit
+    import ps_set as ps
+    import fs_set4 as fs4
+    import fs_storyboard_v17 as sb_
+    import don_ps
+    import mom_on5 as m5_
+    import on4_props as pr
+    import props_on5 as po
+    import hands_ps as hp_
+    cam = CAM7[beat]
+    WS, HS = W * scale, H * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
+    c.set_source_rgb(*kit.WALL); c.paint()
+    c.save(); sb_.view(c, *cam)
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+    mx, mf, ms = MOM7[0]
+
+    def mom_back(k_):
+        _mom_knit7(k_, mx, mf, ms, (0.0, 0.9) if beat != "1" else (-0.4, 0.9))
+    orig = fs4.draw_set
+    fs4.draw_set = lambda k_, cast=None, sleeves=False: orig(k_, {"mom_back": mom_back}, sleeves)
+    try:
+        ps.room(k, tape=True, phone=None, dim=False)
+    finally:
+        fs4.draw_set = orig
+    try:
+        sx, sf_, ss = SOF7[0]
+        if beat == "2":
+            pr.counter_lamp(k, mx - 74, fs4.F - 162, 1.0)
+            m5_.brolly_shut(k, mx - 120, fs4.F - 150, math.pi / 2 + 0.05, 0.5, 3, hook=True)   # shut, hooked on the counter's edge
+            c.set_source_rgba(0.55, 0.70, 0.90, 0.9)
+            for i_ in range(3):                                   # dripping
+                c.new_path(); c.arc(mx - 120, fs4.F - 30 + i_ * 14, 2.2, 0, 2 * math.pi); c.fill()
+        elif beat == "1":
+            fs4.shadow(k, sx, sf_ + 2, 30)
+            o_s = _seated64(k, sx, sf_, ss, _sofia_pose("_71", (-26, 70), (104, -10)), "closed", (0.9, 0.2), lean=-0.10, gown=False)
+            dx, df, ds = DON7["1"]
+            fs4.shadow(k, dx, df + 2, 40)
+            o_d = don_ps.don(k, dx, df, ds, "stand", "neutral", (-0.6, 0.6), hands=("relax", "grab"))
+            hx_, hy_ = o_d["head"]
+            _stain7(k, dx - 8 * ds / 0.6, hy_ + 150 * ds / 0.6, ds / 0.6)
+            _cup7(k, o_s["hands"][1][0] + 16, o_s["hands"][1][1] - 2, 1.0, 1.1)   # her fingertip tips it: mid-fall, spilling
+        else:
+            fs4.shadow(k, sx, sf_ + 2, 30)
+            _seated64(k, sx, sf_, ss, "hold", "knowing", (1.0, -0.2), gown=False)
+            dx, df, ds = DON7["3"]
+            fs4.shadow(k, dx, df + 2, 40)
+            o_d = don_ps.don(k, dx, df, ds, "vest", "neutral", (0.2, -1.0))
+            hx_, hy_ = o_d["head"]
+            _stain7(k, dx - 8 * ds / 0.6, hy_ + 150 * ds / 0.6, ds / 0.6)
+            S_ = ds / 0.6
+            nk = hy_ + 74 * S_                                    # the scarf round his neck, from Mom's needles along the counter
+            m5_.yarn(k, [(mx - 30, mf - 70), (mx - 110, fs4.F - 152), (dx + 60 * S_, fs4.F - 154), (dx + 30 * S_, nk + 6)], 6.0)
+            c.set_source_rgb(*m5_.RED); c.set_line_width(14 * S_); c.set_line_cap(1)
+            c.new_path(); c.move_to(dx - 34 * S_, nk); c.curve_to(dx - 10 * S_, nk + 14 * S_, dx + 10 * S_, nk + 14 * S_, dx + 34 * S_, nk); c.stroke()
+            c.new_path(); c.move_to(dx - 24 * S_, nk + 6 * S_); c.line_to(dx - 30 * S_, nk + 70 * S_); c.stroke()
+            c.set_line_cap(0)
+            po.keys(k, dx - 30 * S_, nk + 76 * S_, 1.3, 0.0, 0.16, v4=True)   # Father's keys on its end
+    finally:
+        hands_v4.disable()
+    c.restore()
+    if beat == "2":                                               # over her shoulder: her head from behind, foreground
+        c.identity_matrix(); c.scale(scale, scale)
+        back_sofia(Ctx(c, 0), 120, 760, 1.5)
+    surf.write_to_png(out)
+
+
+# ---- scene 7 v2: Don's office (The Double Agent's S8 frame, da_s8), Mom knitting outside the glass (Tomas 1 Dec) ------
+CAM7B = {"1": (270, 480, 1.0), "2": (300, 400, 1.55), "3": (300, 520, 1.25)}
+MOM7B = [(318, 470, 0.46)]                # outside, behind the counter right past the glass (her legs hidden by it)
+SOF7B = [(150, 772, 0.80)]                # inside, at the desk's left end, her head down on her arm
+DON7B = {"1": (412, 742, 0.80), "3": (392, 742, 0.80)}
+CRACK7 = [(474, 460)]
+SLUMP7 = [0.42]                           # radians: her slump onto the arm                     # the window open a crack at the sill: where the yarn comes in
+
+
+def _outside7(k, beat):
+    """da_s8's far room (the wall, the skirting, the floor, the tape) with Mom outside instead of Don: behind the counter
+    that stands right outside the glass, knitting, eyes down; her red yarn falls from the needles to the sill's crack."""
+    import kit
+    from kit import rect
+    import da_s8 as d8
+    import mom_on5 as m5_
+    c = k.c
+    x, y, w, h = d8.G
+    c.set_source_rgb(*kit.WALL); c.rectangle(x, y, w, d8.HZ - y); c.fill()
+    rect(k, x - 4, d8.HZ - 10, w + 8, 12, d8.SKIRT, 5601, shadow=False, lw=1.6)
+    c.set_source_rgb(*kit.FLOOR); c.rectangle(x, d8.HZ + 2, w, y + h - d8.HZ); c.fill()
+    d8._tape(k)
+    mx, mf, ms = MOM7B[0]
+    o = _mom_knit7(k, mx, mf, ms, (0.0, 1.0))
+    d8.counter_back(k)
+    (lx, ly), (rx, ry) = o["hands"]
+    kx, ky = (lx + rx) / 2, (ly + ry) / 2 + 10 * ms
+    cx_, cy_ = CRACK7[0]
+    m5_.yarn(k, [(kx, ky), (kx + 10, ky + 30), (cx_ - 6, y + h - 34), (cx_, cy_)], 2.4)
+    c.set_source_rgba(0.66, 0.71, 0.75, 0.24); c.rectangle(x, y, w, h); c.fill()          # through glass (da_s8 v4's grade, lighter)
+    c.set_source_rgba(1, 1, 1, 0.06); c.rectangle(x, y, w, h); c.fill()
+    return o
+
+
+def shot7_v1(beat, out, scale=2):
+    """(v1 of the office version) Scene 7 v2 in Don's office (da_s8: the wall, the glass with its blinds, the desk), in colour. Outside the glass,
+    behind the counter, Mom knits and never looks up; her red yarn comes in at a crack under the window.
+    "1": the shape of 6.7: Sofia asleep at the desk's left end, her head on her arm, the other hand out; waking, her
+    finger tips Don's mug onto his vest. "2": over her shoulder, Mom through the glass, knitting (Who authorized this?).
+    "3": the yarn across the desk is a scarf round Don's neck, Father's keys on its end; he pulls his vest straight over
+    the stain, eyes to the ceiling; Sofia's eyes on him."""
+    import kit
+    import da_s8 as d8
+    import don_ps
+    import mom_on5 as m5_
+    import props_on5 as po
+    import hands_ps as hp_
+    cam = CAM7B[beat]
+    WS, HS = W * scale, H * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
+    c.save(); c.translate(W / 2, H / 2); c.scale(cam[2], cam[2]); c.translate(-cam[0], -cam[1])
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+    try:
+        d8.office_wall(k)
+        x, y, w, h = d8.G
+        c.save(); c.rectangle(x, y, w, h); c.clip()
+        _outside7(k, beat)
+        c.restore()
+        d8.glass(k, "tidy8")
+        cx_, cy_ = CRACK7[0]
+        c.set_source_rgb(0.10, 0.09, 0.08); c.rectangle(x + 8, y + h - 3, w - 16, 5); c.fill()   # the window open a crack
+        sx, sf_, ss = SOF7B[0]
+        if beat == "1":                                           # asleep: slumped sideways onto her own arm along the desk
+            def _sleep():
+                hip_ = sf_ - 0.5 * 306 * ss
+                c.save(); c.translate(sx, hip_); c.rotate(SLUMP7[0]); c.translate(-sx, -hip_)
+                o_ = sf.sofia(k, sx, sf_, ss, _sofia_pose("_71b", (-30, 70), (134, -6)), "closed", (0.8, 0.6), coat=False, gown=False)
+                c.restore()
+                m = cairo.Matrix(); m.translate(sx, hip_); m.rotate(SLUMP7[0]); m.translate(-sx, -hip_)
+                o_["hands"] = [m.transform_point(*p_) for p_ in o_["hands"]]
+                return o_
+            so = d8.seated(k, _sleep)
+        elif beat == "2":
+            so = None
+        else:
+            so = d8.seated(k, lambda: sf.sofia(k, sx, sf_, ss, "hold", "knowing", (1.0, -0.1) if beat == "3" else (0.6, -0.8),
+                                               coat=False, gown=False))
+        dx, df, ds = DON7B.get(beat, DON7B["1"])
+        if beat in ("1", "3"):
+            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand" if beat == "1" else "vest", "neutral",
+                                                 (-0.7, 0.5) if beat == "1" else (0.1, -1.0), hands=("relax", "grab") if beat == "1" else None))
+        d8.desk(k)
+        m5_.yarn(k, [(cx_, cy_), (cx_ - 4, cy_ + 30), (cx_ - 14, d8.DESK_TOP_Y - 6)], 2.4)       # down the wall to the desk
+        if beat == "1":
+            S_ = ds / 0.6
+            hx_, hy_ = od["head"]
+            _stain7(k, dx - 6 * S_, hy_ + 104 * S_, S_)
+            fx, fy = so["hands"][1]
+            _cup7(k, fx + 16, fy + 6, 1.4, 1.05)                                                 # her finger tips his mug
+            c.set_source_rgb(*COFFEE); c.set_line_width(5); c.set_line_cap(1)                    # the coffee arcs onto his vest
+            c.new_path(); c.move_to(fx + 46, fy - 10); c.curve_to(fx + 70, fy - 30, dx - 30 * S_, hy_ + 80 * S_, dx - 8 * S_, hy_ + 100 * S_); c.stroke()
+            c.set_line_cap(0)
+            m5_.yarn(k, [(cx_ - 14, d8.DESK_TOP_Y - 6), (cx_ - 60, d8.DESK_TOP_Y + 20), (cx_ - 200, d8.DESK_TOP_Y + 44)], 2.4)
+        elif beat == "3":
+            S_ = ds / 0.6
+            hx_, hy_ = od["head"]
+            _stain7(k, dx - 6 * S_, hy_ + 104 * S_, S_)
+            nk = hy_ + 74 * S_
+            m5_.yarn(k, [(cx_ - 14, d8.DESK_TOP_Y - 6), (dx + 70 * S_, d8.DESK_TOP_Y - 12), (dx + 46 * S_, nk + 20 * S_), (dx + 34 * S_, nk + 4)], 2.4)
+            c.set_source_rgb(*m5_.RED_DARK); c.set_line_width(17 * S_); c.set_line_cap(1)
+            c.new_path(); c.move_to(dx - 36 * S_, nk); c.curve_to(dx - 12 * S_, nk + 16 * S_, dx + 12 * S_, nk + 16 * S_, dx + 36 * S_, nk); c.stroke()
+            c.set_source_rgb(*m5_.RED); c.set_line_width(13 * S_)
+            c.new_path(); c.move_to(dx - 36 * S_, nk); c.curve_to(dx - 12 * S_, nk + 16 * S_, dx + 12 * S_, nk + 16 * S_, dx + 36 * S_, nk); c.stroke()
+            c.new_path(); c.move_to(dx - 26 * S_, nk + 6 * S_); c.line_to(dx - 34 * S_, nk + 64 * S_); c.stroke()
+            c.set_line_cap(0)
+            po.keys(k, dx - 34 * S_, nk + 70 * S_, 1.3, 0.0, 0.16, v4=True)                     # Father's keys on its end
+        d8.light(k)
+    finally:
+        hands_v4.disable()
+    c.restore()
+    if beat == "2":
+        c.identity_matrix(); c.scale(scale, scale)
+        back_sofia(Ctx(c, 0), 84, 800, 1.15)
+    surf.write_to_png(out)
+
+
+# ---- scene 7 v3 (the outside review 6.5/10, Tomas 1 Dec "revise"): one prop chain, needles -> scarf -> neck -> keys ----
+CAM7C = {"1": (275, 520, 1.3), "2": (290, 400, 1.6), "3": (300, 520, 1.3)}
+MOM7C = [(250, 540, 0.80)]                # right behind the glass, big: her needles above the counter's edge
+CRACK7C = [(300, 461)]
+DON7C = [(404, 742, 0.80)]
+SCARF_W = [11.0]                          # ONE width for the knitting from her needles to the keys
+
+
+def _bez(p0, p1, p2, n=14):
+    return [((1 - t) ** 2 * p0[0] + 2 * t * (1 - t) * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * t * (1 - t) * p1[1] + t * t * p2[1])
+            for t in [i / float(n) for i in range(n + 1)]]
+
+
+def _scarf7(k, pts, w=None):
+    """The red knitting as one ribbed strip of one width through pts."""
+    import mom_on5 as m5_
+    c = k.c
+    w = w or SCARF_W[0]
+    c.set_line_cap(1); c.set_line_join(1)
+    for col, ww, dash in ((cb.INK, w + 3.5, None), (m5_.RED, w, None), (m5_.RED_DARK, w * 0.72, [1.6, 5.0])):
+        c.new_path(); c.move_to(*pts[0])
+        for q in pts[1:]:
+            c.line_to(*q)
+        c.set_source_rgb(*col); c.set_line_width(ww); c.set_line_cap(1 if dash is None else 0)
+        c.set_dash(dash or []); c.stroke()
+    c.set_dash([]); c.set_line_cap(0); c.set_line_join(0)
+
+
+def shot7(beat, out, scale=2):
+    """Scene 7 v3. The chain: Mom's needles (outside the glass, big) -> the scarf over the sill -> round Don's neck ->
+    Father's keys on its end. "1": Sofia's waking finger knocks Don's mug over on the desk, the coffee onto his vest;
+    the scarf slack. "2": Mom through the glass, knitting, eyes down. "3": she gives it one tug: the scarf taut, Don
+    pulled by the neck, the keys jump; Sofia's eyes on him."""
+    import kit
+    from kit import rect
+    import da_s8 as d8
+    import don_ps
+    import mom_on5 as m5_
+    import props_on5 as po
+    cam = CAM7C[beat]
+    WS, HS = W * scale, H * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
+    c.save(); c.translate(W / 2, H / 2); c.scale(cam[2], cam[2]); c.translate(-cam[0], -cam[1])
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+    try:
+        d8.office_wall(k)
+        x, y, w, h = d8.G
+        cx_, cy_ = CRACK7C[0]
+        c.save(); c.rectangle(x, y, w, h); c.clip()
+        c.set_source_rgb(*kit.WALL); c.rectangle(x, y, w, d8.HZ - y); c.fill()
+        rect(k, x - 4, d8.HZ - 10, w + 8, 12, d8.SKIRT, 5601, shadow=False, lw=1.6)
+        c.set_source_rgb(*kit.FLOOR); c.rectangle(x, d8.HZ + 2, w, y + h - d8.HZ); c.fill()
+        d8._tape(k)
+        mx, mf, ms = MOM7C[0]
+        mo_ = _mom_knit7(k, mx, mf, ms, (0.0, 1.0) if beat != "3" else (0.7, 0.9))
+        d8.counter_back(k)
+        (lx, ly), (rx, ry) = mo_["hands"]
+        kx, ky = (lx + rx) / 2, (ly + ry) / 2 + 12 * ms
+        _scarf7(k, [(kx, ky), (kx + 14, ky + 16), (cx_ - 4, cy_ - 26), (cx_, cy_ - 2)])            # from the needles to the sill
+        c.set_source_rgba(0.66, 0.71, 0.75, 0.20); c.rectangle(x, y, w, h); c.fill()
+        c.restore()
+        d8.glass(k, "tidy8")
+        c.set_source_rgb(0.10, 0.09, 0.08); c.rectangle(x + 8, y + h - 3, w - 16, 5); c.fill()      # the window open a crack
+        dx, df, ds = DON7C[0]
+        tug = 10 if beat == "3" else 0
+        if beat == "1":
+            sx, sf_, ss = SOF7B[0]
+
+            def _sleep():
+                hip_ = sf_ - 0.5 * 306 * ss
+                c.save(); c.translate(sx, hip_); c.rotate(SLUMP7[0]); c.translate(-sx, -hip_)
+                o_ = sf.sofia(k, sx, sf_, ss, _sofia_pose("_71b", (-30, 70), (134, -6)), "closed", (0.8, 0.6), coat=False, gown=False)
+                c.restore()
+                m = cairo.Matrix(); m.translate(sx, hip_); m.rotate(SLUMP7[0]); m.translate(-sx, -hip_)
+                o_["hands"] = [m.transform_point(*p_) for p_ in o_["hands"]]
+                return o_
+            so = d8.seated(k, _sleep)
+        elif beat == "3":
+            sx, sf_, ss = SOF7B[0]
+            d8.seated(k, lambda: sf.sofia(k, sx, sf_, ss, "hold", "knowing", (1.0, -0.1), coat=False, gown=False))
+        if beat in ("1", "3"):
+            def _don():
+                c.save(); c.translate(dx, df); c.rotate(-0.07 if tug else 0.0); c.translate(-dx, -df)   # pulled by the neck
+                o_ = don_ps.don(k, dx, df, ds, "stand" if beat == "1" else "vest", "neutral",
+                                (-0.8, 0.7) if beat == "1" else (0.1, -1.0), hands=("relax", "relax") if beat == "1" else None)
+                c.restore()
+                return o_
+            od = d8.seated(k, _don)
+            hx_, hy_ = od["head"]
+            hx_ -= tug
+            S_ = (df - hy_) / 302.0
+            nk = hy_ + 56 * S_
+            st_ = (dx - 20 - tug, d8.DESK_TOP_Y - 30)                                               # the stain, where it landed
+            c.save(); c.rectangle(-2000, -2000, 5000, 2000 + d8.DESK_TOP_Y + 2); c.clip()
+            _stain7(k, st_[0], st_[1], 1.1)
+            tail = [(hx_ + 26 * S_, nk + 4 * S_), (hx_ + 30 * S_, nk + 28 * S_), (hx_ + 28 * S_, nk + 50 * S_)]
+            if beat == "3":                                                                         # the keys jump on the tug
+                tail = [(hx_ + 26 * S_, nk + 4 * S_), (hx_ + 44 * S_, nk + 20 * S_), (hx_ + 64 * S_, nk + 26 * S_)]
+            _scarf7(k, tail)
+            po.keys(k, tail[-1][0], tail[-1][1] + 4, 1.25, 0.0 if beat == "1" else -0.5, 0.16, v4=True)
+            _scarf7(k, _bez((hx_ - 36 * S_, nk), (hx_, nk + 20 * S_), (hx_ + 36 * S_, nk)))         # round his neck
+            if beat == "3":                                                                         # taut: a straight line
+                _scarf7(k, [(hx_ - 34 * S_, nk), (cx_ + 2, cy_ + 2)])
+                c.set_source_rgb(*cb.INK); c.set_line_width(2.4); c.set_line_cap(1)
+                for i_ in range(3):                                                                 # the keys' jingle
+                    a_ = 0.5 + i_ * 0.6
+                    kx_, ky_ = tail[-1][0] + 6, tail[-1][1] + 26
+                    c.new_path(); c.move_to(kx_ + 30 * math.cos(a_), ky_ + 30 * math.sin(a_)); c.line_to(kx_ + 42 * math.cos(a_), ky_ + 42 * math.sin(a_)); c.stroke()
+                c.set_line_cap(0)
+            else:                                                                                   # slack: it sags
+                _scarf7(k, _bez((hx_ - 34 * S_, nk), (hx_ - 70 * S_, nk + 60), (cx_ + 2, cy_ + 2)))
+            c.restore()
+        else:
+            _scarf7(k, _bez((cx_ + 2, cy_ + 2), (cx_ + 4, cy_ + 90), (cx_ + 60, d8.DESK_TOP_Y + 40)))   # in over the sill, down, off frame
+        d8.desk(k)
+        if beat == "1":
+            fx, fy = so["hands"][1]
+            cxp, cyp = fx + 20, d8.DESK_TOP_Y + 8
+            c.set_source_rgb(*COFFEE)                                                               # the puddle and the splash
+            c.save(); c.translate(cxp + 48, cyp + 2); c.scale(30, 6); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+            c.new_path(); c.move_to(cxp + 34, cyp - 10); c.curve_to(cxp + 52, cyp - 40, st_[0] - 18, st_[1] - 10, st_[0], st_[1])
+            c.curve_to(st_[0] - 10, st_[1] + 12, cxp + 56, cyp - 8, cxp + 36, cyp + 2); c.close_path(); c.fill()
+            for ddx, ddy, r_ in ((60, -34, 2.6), (74, -20, 2.0), (48, -44, 1.8)):
+                c.new_path(); c.arc(cxp + ddx, cyp + ddy, r_, 0, 2 * math.pi); c.fill()
+            _cup7(k, cxp, cyp, 1.4, 1.45, spill=False)                                              # on its side, mouth to him
+            c.set_source_rgb(*cb.INK); c.set_line_width(2.2); c.set_line_cap(1)                     # the knock
+            for dy_ in (-16, -6):
+                c.new_path(); c.move_to(fx - 2, fy + dy_ - 14); c.line_to(fx + 10, fy + dy_ - 20); c.stroke()
+            c.set_line_cap(0)
+        d8.light(k)
+    finally:
+        hands_v4.disable()
+    c.restore()
+    if beat == "2":
+        c.identity_matrix(); c.scale(scale, scale)
+        back_sofia(Ctx(c, 0), 84, 800, 1.15)
+    surf.write_to_png(out)
+
+
+# ---- scene 7 v4 (Tomas 1 Dec /grill-me): 7.1 = 6.7's frame awake; Mom in the window over Sofia's head, on a chair,
+# knitting, eyes down; the scarf leaves the window sideways and comes in through the open office door to Don's neck ----
+CAM7D = {"1": CAM64["7"], "2": (222, 556, 2.6), "3": (330, 704, 1.45)}
+WIN7 = [(176, 444, 348, 606)]             # the window over her chair (world): where 6.7's lamp hung
+DOOR7 = [(478, 604, 548, 868)]            # the office door, open: its opening (world), at the frame's right
+FLOOR7 = [780]                            # the office floor's far edge (world)
+MOMW7 = [(262, 646, 0.50)]                # Mom outside the window, on a chair (her legs below the sill, not drawn)
+DESK7Y = [968]
+DBG7 = []
+DON73 = [(388, 876, 0.43)]               # 7.3: a step into the room, so the scarf runs from the door to his neck                            # the desk, a low band across the bottom of the frame
+
+
+RIB_A = [1.0]                              # the ribs' strength (v7 of 7.1: 0.4, "a segmented pipe")
+
+
+def _scarf_fabric(k, pts, w=12.0, taut=False, shadow=None, seed=3):
+    """The knitted scarf as fabric, not a cable: a strip whose width breathes along its length (thinner where it is
+    pulled, fuller where it sags), its outline, a darker rib every few units across it, a fold where it bends hard;
+    shadow: (dx, dy) of a soft contact shadow under it where it lies on a surface."""
+    import mom_on5 as m5_
+    import random
+    rnd = random.Random(seed)
+    c = k.c
+    P = []                                                       # resample along the path
+    for a, b in zip(pts[:-1], pts[1:]):
+        L = max(1.0, math.hypot(b[0] - a[0], b[1] - a[1])); n = max(2, int(L / 4))
+        for i in range(n):
+            t = i / float(n); P.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    P.append(pts[-1])
+    sm = [P[0]] + [((P[i - 1][0] + 2 * P[i][0] + P[i + 1][0]) / 4, (P[i - 1][1] + 2 * P[i][1] + P[i + 1][1]) / 4) for i in range(1, len(P) - 1)] + [P[-1]]
+    P = sm
+    N = len(P)
+    L_, R_, NR = [], [], []
+    for i in range(N):
+        a, b = P[max(0, i - 1)], P[min(N - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]; d = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / d, dx / d
+        u = i / float(N - 1)
+        ww = w * (0.78 if taut else 1.0) * (1.0 + (0.0 if taut else 0.16) * math.sin(u * 9.0 + seed) + 0.06 * rnd.uniform(-1, 1))
+        L_.append((P[i][0] + nx * ww / 2, P[i][1] + ny * ww / 2)); R_.append((P[i][0] - nx * ww / 2, P[i][1] - ny * ww / 2)); NR.append((nx, ny, ww))
+    if shadow:
+        c.save(); c.translate(*shadow); c.new_path(); c.move_to(*L_[0])
+        for q in L_[1:] + R_[::-1]:
+            c.line_to(*q)
+        c.close_path(); c.set_source_rgba(0, 0, 0, 0.22); c.fill(); c.restore()
+    c.new_path(); c.move_to(*L_[0])
+    for q in L_[1:] + R_[::-1]:
+        c.line_to(*q)
+    c.close_path(); c.set_source_rgb(*m5_.RED); c.fill_preserve()
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.set_line_join(1); c.stroke()
+    step = 7 if taut else 5                                      # the ribs: stretched apart when taut
+    c.set_source_rgba(*m5_.RED_DARK, RIB_A[0]); c.set_line_width(1.3 if RIB_A[0] >= 1 else 1.0)
+    for i in range(2, N - 2, step):
+        nx, ny, ww = NR[i]
+        c.new_path(); c.move_to(P[i][0] + nx * ww * 0.36, P[i][1] + ny * ww * 0.36); c.line_to(P[i][0] - nx * ww * 0.36, P[i][1] - ny * ww * 0.36); c.stroke()
+    for i in range(3, N - 3):                                    # a fold where it bends hard
+        a, b, q = P[i - 3], P[i], P[i + 3]
+        a1 = math.atan2(b[1] - a[1], b[0] - a[0]); a2 = math.atan2(q[1] - b[1], q[0] - b[0])
+        if abs((a2 - a1 + math.pi) % (2 * math.pi) - math.pi) > 0.55 and i % 4 == 0:
+            nx, ny, ww = NR[i]
+            c.set_source_rgba(0.30, 0.02, 0.05, 0.8); c.set_line_width(1.6)
+            c.new_path(); c.move_to(P[i][0] + nx * ww * 0.5, P[i][1] + ny * ww * 0.5)
+            c.curve_to(P[i][0] + nx * ww * 0.1 + 2, P[i][1] + ny * ww * 0.1, P[i][0] - nx * ww * 0.1 + 2, P[i][1] - ny * ww * 0.1, P[i][0] - nx * ww * 0.5, P[i][1] - ny * ww * 0.5); c.stroke()
+    c.set_line_join(0)
+    return P
+
+
+def _office7(k, beat):
+    """The office around 6.7's frame: the wall, the floor, the window (a recess: jambs, a deep sill) with Mom on her
+    chair behind the glass, knitting, eyes down; the door, open, at the frame's right. Returns Mom's hands."""
+    import da_set as ds_
+    import mom_on5 as m5_
+    from kit import rect
+    c = k.c
+    c.set_source_rgb(*ds_.IN_WALL); c.rectangle(-400, -400, 1400, FLOOR7[0] + 400); c.fill()
+    c.set_source_rgb(*ds_.IN_FLOOR); c.rectangle(-400, FLOOR7[0], 1400, 1000); c.fill()
+    c.set_source_rgb(0.62, 0.55, 0.44); c.rectangle(-400, FLOOR7[0] - 12, 1400, 12); c.fill()                # the skirting
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.6)
+    for yy in (FLOOR7[0] - 12, FLOOR7[0]):
+        c.new_path(); c.move_to(-400, yy); c.line_to(1000, yy); c.stroke()
+    x0, y0, x1, y1 = WIN7[0]
+    g = cairo.RadialGradient((x0 + x1) / 2, y1, 10, (x0 + x1) / 2, y1, 260)                               # the window's light
+    g.add_color_stop_rgba(0, 1, 0.97, 0.88, 0.30); g.add_color_stop_rgba(1, 1, 0.97, 0.88, 0.0)
+    c.set_source(g); c.rectangle(-400, -400, 1400, 1600); c.fill()
+    J = 12                                                                                               # the recess's depth
+    c.save(); c.rectangle(x0 + J, y0 + J, x1 - x0 - 2 * J, y1 - y0 - J); c.clip()                      # outside the glass
+    c.set_source_rgb(0.86, 0.83, 0.76); c.paint()
+    c.set_source_rgb(0.74, 0.68, 0.56); c.rectangle(x0, y1 - 30, x1 - x0, 40); c.fill()                # the far floor
+    mx, mf, ms = MOMW7[0]
+    c.set_source_rgb(0.40, 0.28, 0.18)                                                                  # her chair's back
+    c.new_path(); c.rectangle(mx - 48, mf - 236 * ms - 70, 96, 150); c.fill_preserve()
+    c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+    if beat == "3":                                                                                      # the tug: mom_on5's g_tug
+        import mom_fs as mfs_                                                                            # angles, the knitting in her
+        o = mfs_.mom(k, mx, mf, ms, m5_.POSES["g_tug"], "neutral", (0.0, 1.0), bag=False)               # left hand, eyes still down
+        (lx_, ly_), (rx_, ry_) = o["hands"]
+        m5_.knitting(k, lx_ + 8 * ms, ly_ + 4 * ms, ms * 1.05, 77, 4)
+        import hands_ps as hq_
+        hq_.redraw_at(k, lx_, ly_)
+        o["tug"] = (rx_, ry_)
+    else:
+        o = _mom_knit7(k, mx, mf, ms, (0.0, 1.0))
+    c.set_source_rgba(0.74, 0.80, 0.86, 0.16); c.paint()                                                # the glass
+    c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(5)
+    for dx in (24, 40):
+        c.new_path(); c.move_to(x0 + J + dx, y0 + J); c.line_to(x0 + J + dx - 30, y1); c.stroke()
+    c.restore()
+    for pts, col in (([(x0, y0), (x0 + J, y0 + J), (x0 + J, y1), (x0, y1 + 4)], (0.66, 0.62, 0.55)),       # the jambs
+                     ([(x1, y0), (x1 - J, y0 + J), (x1 - J, y1), (x1, y1 + 4)], (0.58, 0.54, 0.47)),
+                     ([(x0, y0), (x1, y0), (x1 - J, y0 + J), (x0 + J, y0 + J)], (0.52, 0.48, 0.42))):
+        c.new_path(); c.move_to(*pts[0])
+        for q in pts[1:]:
+            c.line_to(*q)
+        c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.6); c.stroke()
+    rect(k, x0 - 10, y1, x1 - x0 + 20, 8, (0.92, 0.88, 0.80), 7701, shadow=False, lw=1.6)              # the sill's top
+    rect(k, x0 - 10, y1 + 8, x1 - x0 + 20, 7, (0.70, 0.64, 0.54), 7702, shadow=False, lw=1.4)          # its front
+    c.set_source_rgba(0, 0, 0, 0.16); c.rectangle(x0 - 6, y1 + 15, x1 - x0 + 12, 8); c.fill()          # its shadow
+    dx0, dy0, dx1, dy1 = DOOR7[0]                                                                        # the door, open
+    c.set_source_rgb(0.80, 0.76, 0.66); c.rectangle(dx0, dy0, dx1 - dx0, dy1 - dy0); c.fill()          # the corridor beyond
+    c.set_source_rgb(0.70, 0.64, 0.52); c.rectangle(dx0, dy1 - 40, dx1 - dx0, 40); c.fill()
+    for xx in (dx0 - 8, dx0):
+        c.set_source_rgb(0.42, 0.30, 0.20); c.rectangle(xx, dy0 - 8, 8, dy1 - dy0 + 8); c.fill()       # the frame
+    c.rectangle(dx0 - 8, dy0 - 10, dx1 - dx0 + 16, 10); c.fill()
+    c.set_source_rgb(0.48, 0.34, 0.22)                                                                   # the leaf, swung in
+    c.new_path(); c.move_to(dx0 + 6, dy0); c.line_to(dx0 + 40, dy0 + 24); c.line_to(dx0 + 40, dy1 + 18); c.line_to(dx0 + 6, dy1); c.close_path()
+    c.fill_preserve(); c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.stroke()
+    c.new_path(); c.arc(dx0 + 32, (dy0 + dy1) / 2 + 20, 3, 0, 2 * math.pi); c.set_source_rgb(0.82, 0.68, 0.32); c.fill()
+    return o
+
+
+def _desk_band7(k):
+    from kit import rect
+    c = k.c
+    y = DESK7Y[0]
+    c.set_source_rgb(0.76, 0.58, 0.40); c.rectangle(-400, y, 1400, 60); c.fill()
+    c.set_source_rgb(*cb.INK); c.set_line_width(2.2); c.new_path(); c.move_to(-400, y); c.line_to(1000, y); c.stroke()
+    c.set_source_rgba(0, 0, 0, 0.10); c.rectangle(-400, y, 1400, 6); c.fill()
+
+
+def shot7(beat, out, scale=2):
+    """Scene 7 v4. "1": 6.7's frame, awake, in colour: Sofia asleep on the chair where she sat, her arm out as it pointed,
+    her head dropped; Don where he stood, now facing us, his mug held out at her finger. She jerks awake: the finger
+    knocks the mug, it turns over, the coffee lands on his vest; he rears back. The window with Mom where the lamp hung.
+    "2": over Sofia's shoulder, big, Mom in the window off-centre, knitting, eyes down. "3": the scarf from Mom's
+    needles leaves the window sideways and comes in at the open door, round Don's neck, the keys on its end; Mom tugs
+    once (eyes still down): the scarf taut, Don's head and shoulder pulled to the door, the keys jump."""
+    import kit
+    import don_on5 as dn
+    import don_ps
+    import mom_on5 as m5_
+    import props_on5 as po
+    import hands_ps as hp_
+    cam = CAM7D[beat]
+    WS, HS = W * scale, H * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
+    c.save(); view(c, *cam)
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+    try:
+        mo = _office7(k, beat)
+        (lx, ly), (rx, ry) = mo["hands"]
+        kx, ky = (lx + rx) / 2, (ly + ry) / 2 + 8
+        x0, y0, x1, y1 = WIN7[0]; dx0, dy0, dx1, dy1 = DOOR7[0]
+        c.save(); c.rectangle(x0 + 12, y0 + 12, x1 - x0 - 24, y1 - y0 - 12); c.clip()                  # from her needles, away right
+        if beat == "3":
+            tx_, ty_ = mo["tug"]
+            _scarf_fabric(k, [(kx - 6, ky), (tx_, ty_ + 4), (x1 + 20, ty_ - 6)], 8.0, taut=True, seed=5)
+            hp_.redraw_at(k, tx_, ty_)
+            c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.set_line_cap(1)                      # the tug's ticks
+            for dd in (0, 8):
+                c.new_path(); c.move_to(tx_ - 14 - dd, ty_ - 12 - dd); c.line_to(tx_ - 6 - dd, ty_ - 20 - dd); c.stroke()
+            c.set_line_cap(0)
+        else:
+            _scarf_fabric(k, [(kx, ky), (kx + 24, ky + 12), (kx + 64, ky + 14), (x1 + 20, ky + 2)], 9.0, seed=5)
+        c.restore()
+        chx, chy = CHAIR64[0]; ss = SOF64[0]
+        dx, dfeet, ds = DON64["7"] if beat != "3" else DON73[0]
+        S_ = ds / 0.36 * 0.62
+        c.set_source_rgba(0, 0, 0, 0.20)                                                                  # contact shadows
+        c.save(); c.translate(chx, chy + 4); c.scale(70, 10); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        c.save(); c.translate(dx, dfeet + 4); c.scale(50, 8); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        if beat in ("1", "3"):
+            hp_.reset("quiet", "point" if beat == "1" else "quiet")
+            if beat == "1":
+                so = _seated64(k, chx, chy, ss, _sofia_pose("_67", (-30, 74), (112, -8)), "closed", (0.4, 0.8), lean=-0.08, gown=False)
+            else:
+                so = _seated64(k, chx, chy, ss, "low", "knowing", (1.0, -0.1), gown=False)
+            lean = 0.10 if beat == "1" else 0.12
+            if beat == "1":                                       # the mug held out where her finger is; he rears back
+                pose = dn.ik(-1, -128, -262) + dn.ik(1, 24, -120)
+                hands = ("grab", "palm")
+                face = "shock"
+            else:                                                 # both hands at the scarf on his neck, uneven
+                pose = dn.ik(-1, -10, -238) + dn.ik(1, 26, -226)
+                hands = ("grab", "grab")
+                face = "panic"
+            od = don_ps.don(k, dx, dfeet, S_, pose, face, (-0.8, 0.2) if beat == "1" else (0.9, -0.2), lean=lean, hands=hands)
+            hx_, hy_ = od["head"]
+            Sp = (dfeet - hy_) / 302.0
+            nk = (hx_ + 0 * Sp, hy_ + 66 * Sp)
+            DBG7[:] = [so['hands'][1], od['hands'][0]]
+            dfx, dfy = od["hands"][0]
+            if beat == "1":                                       # the mug turning over in his fingers, mouth to his chest
+                fx, fy = so["hands"][1]
+                mgx, mgy = dfx + 4, dfy + 2
+                c.save(); c.translate(mgx, mgy); c.rotate(1.95); c.scale(1.3, 1.3)
+                c.new_path(); c.rectangle(-11, -26, 22, 26); c.set_source_rgb(0.97, 0.97, 0.95); c.fill_preserve()
+                c.set_source_rgb(*cb.INK); c.set_line_width(1.6); c.stroke()
+                c.new_path(); c.arc(13, -13, 7, -1.4, 1.4); c.stroke(); c.restore()
+                hp_.redraw_at(k, dfx, dfy)
+                mox, moy = mgx + math.sin(1.95) * 34, mgy - math.cos(1.95) * 34      # the mug's mouth
+                vx, vy = hx_ - 4 * Sp, hy_ + 136 * Sp
+                c.set_source_rgb(*COFFEE)
+                c.new_path(); c.move_to(mox - 4, moy - 6); c.curve_to(mox + 10, moy - 4, vx - 10, vy - 26, vx + 2, vy - 4)
+                c.curve_to(vx - 12, vy + 2, mox + 2, moy + 6, mox - 4, moy + 6); c.close_path(); c.fill()
+                import random
+                rr = random.Random(9)
+                for i_ in range(10):                               # irregular drops, splashing off his vest
+                    a_ = rr.uniform(-2.6, -0.4); d_ = rr.uniform(10, 30); r_ = rr.uniform(1.2, 3.4)
+                    c.save(); c.translate(vx + math.cos(a_) * d_, vy + math.sin(a_) * d_ * 0.8); c.rotate(a_); c.scale(1.4, 0.8)
+                    c.new_path(); c.arc(0, 0, r_, 0, 2 * math.pi); c.restore(); c.fill()
+                _stain7(k, vx + 4, vy + 16, Sp * 1.25)
+                c.set_source_rgb(*cb.INK); c.set_line_width(2.2); c.set_line_cap(1)        # the knock at her fingertip
+                for a_ in (-0.7, 0.0, 0.7):
+                    c.new_path(); c.move_to(fx + 9 * math.cos(a_ - 1.57), fy + 9 * math.sin(a_ - 1.57)); c.line_to(fx + 17 * math.cos(a_ - 1.57), fy + 17 * math.sin(a_ - 1.57)); c.stroke()
+                c.set_line_cap(0)
+            else:
+                _stain7(k, hx_ - 6 * Sp, hy_ + 154 * Sp, Sp * 1.2)
+            # the scarf round his neck; its run goes off to the door (7.1: off the frame's right, slack; 7.3: in at the door, taut)
+            door_in = (dx0 + 4, (dy0 + dy1) / 2 - 30)
+            if beat == "3":
+                _scarf_fabric(k, [door_in, (nk[0] + 30 * Sp, nk[1] - 2)], 10.0, taut=True, seed=7)
+            else:
+                _scarf_fabric(k, [(nk[0] + 30 * Sp, nk[1] + 2), (nk[0] + 52 * Sp, nk[1] + 70 * Sp), (nk[0] + 80 * Sp, nk[1] + 96 * Sp), (nk[0] + 140 * Sp, nk[1] + 60 * Sp)], 10.0, seed=7)
+            _scarf_fabric(k, [(nk[0] - 32 * Sp, nk[1] - 4), (nk[0] - 10 * Sp, nk[1] + 14 * Sp), (nk[0] + 18 * Sp, nk[1] + 12 * Sp), (nk[0] + 32 * Sp, nk[1])], 12.0, seed=8)
+            if beat == "3":
+                tail_end = (nk[0] + 40 * Sp, nk[1] + 44 * Sp)
+                tail = [(nk[0] - 18 * Sp, nk[1] + 8 * Sp), (nk[0] + 4 * Sp, nk[1] + 34 * Sp), tail_end]
+                _scarf_fabric(k, tail, 11.0, seed=9)
+                po.keys(k, tail_end[0], tail_end[1] + 2, 1.15, -0.8, 0.20, v4=True)          # Father's keys, swung out
+                c.set_source_rgb(*cb.INK); c.set_line_width(2.0); c.set_line_cap(1)
+                for i_ in range(3):
+                    a_ = -0.3 + i_ * 0.5
+                    c.new_path(); c.arc(tail_end[0] + 8, tail_end[1] + 20, 26 + i_ * 7, a_, a_ + 0.35); c.stroke()
+                c.set_line_cap(0)
+            else:
+                _scarf_fabric(k, [(nk[0] - 18 * Sp, nk[1] + 8 * Sp), (nk[0] - 24 * Sp, nk[1] + 40 * Sp), (nk[0] - 20 * Sp, nk[1] + 66 * Sp)], 11.0, seed=9)
+        else:
+            hp_.reset("quiet", "quiet")
+        _desk_band7(k)
+    finally:
+        hands_v4.disable()
+    c.restore()
+    if beat == "2":                                                # over her shoulder: her head and shoulder, big, left
+        c.identity_matrix(); c.scale(scale, scale)
+        back_sofia(Ctx(c, 0), 104, 720, 2.2, body=False)
+    surf.write_to_png(out)
+
+
+# ---- scene 7 v5 (Tomas 1 Dec: "we already had the whole scene in The Double Agent"): da_s8's S8 frame as it is ----------
+# the glass shows S8r's floor with Mom ON the throne, knitting, eyes down (Tomas: on the throne); at the desk Don in his
+# chair (Father's place), Sofia on the right (her S8 place), Pam on the left; the scarf leaves the glass at its side and
+# comes in at the frame's side to Don's neck (Tomas: by the frame's side); the dream joins by her finger.
+MOMT7 = [1.10]                            # Mom on the throne (S8r units)
+DON7S = [(246, 734, 0.80)]                # Don in his chair, at Father's place in S8
+SOF7S = [(404, 748, 0.62)]
+V7FIX = [False]                           # 7.1 v7 (the fourth review, Tomas 1 Dec "tvarkom, o ne griaunam"): Sofia's chair
+                                          # and her elbow on the desk, the needles crossed, the canon mug (da_cups v3), the
+                                          # scarf's heap by the throne, a smooth scarf, the ketchup off in scene 7
+SOF7L = [-0.20]                           # v7: her lean (v6 -0.34: "she falls")
+PILE7 = [-4]
+V7KEYS = [False]                          # 7.1-7.3 (Tomas 1 Dec grill): Father's keys on the scarf's end from 7.1 on, and
+                                          # Mom's umbrella, shut, hung on the throne's arm, dripping (the script's 7.2)
+BROLLY7 = [(-76, -120, 0.66)]
+MOMHEAD7 = [None]                         # where _s8r_mom last drew Mom's head (S8r units): the loop's match
+BROLLY0 = [False]                         # the loop (Tomas 1 Dec): the umbrella on the throne's right, as on the bench in 0.0a
+LEASH7 = [False]
+LEASHD7 = [(-20, -28, -0.20)]              # Don in 7.3a v2: dx, his feet up (off the seat), lean                          # 7.3a v2 (Tomas 1 Dec grill): the scarf as a leash: her hands stay on the
+                                          # needles, one flick of the wrist, eyes down; one straight taut line from the
+                                          # knitting out of the glass and to his neck; Don half up off his chair, leaning to it               # the umbrella's crook on the throne's arm: dx, dy from (throne x, seat), scale
+SOFRT7 = [(-20, 70)]                      # v7: her right hand as in v6 (at her jaw: hidden by her hair, and a hand
+                                          # at the cheek reads as a phone call, rules line 83)
+SOFEL7 = [None]                           # v7: an elbow's contact shadow, if she ever leans on one                             # v7: the heap's x from the throne (S8r units; v6 -130, under Don's hair)
+PAM7S = [(200, 736, 0.70)]
+SCARF_IN = [(548, 372)]
+WALL7 = [True]
+PORT7 = [(84, 236, 1.0)]
+LOGO7 = [(396, 170, 92)]
+GLASS7 = [(200, 112, 298 * 9 / 16.0 * 1.5, 298 * 1.5)]   # S8r in the glass, 1.5x (Mom ~ a third of the frame)
+ZOOM7 = [(1.30, 270, 18)]
+GSOFT7 = [0.85]                          # the glass a little cooler again: Mom further, not only smaller                # the camera nearer the glass: scale, centre x, where the glass's top lands                   # where the scarf comes in at the frame's right edge (frame units)
+
+
+def _s8r_mom(beat):
+    """S8r's floor (da_s8r.room: the far wall, the skirting, the floor, the tape) and its throne with the $49,999 tag, and
+    Mom seated on it, knitting (mom_fs in her office look, mom_on5's g_knit / g_tug angles), eyes down. 2x, as S8r's
+    frame 0 is. Returns (surface, needles point, tug hand or None) in S8r units."""
+    import da_s8r as r8
+    import dh_props as dhp
+    import fs_set4 as s4_
+    import mom_fs as mfs_
+    import mom_on5 as m5_
+    import on4_street as st
+    import hands_ps as hp_
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W * 2, H * 2); c = cairo.Context(surf); c.scale(2, 2); k = Ctx(c, 0)
+    r8.room(k)
+    tx, tf, ts = r8.THRONE
+    if WALL7[0]:                                                     # v6 (Tomas: the canon's decor beside Mom): OUR FIRST
+        import fs_set as fs_                                         # CLIENT, cracked and plastered, on her left; the
+        import brand                                                 # UptimeZ mark on her right
+        fs_.PSTATE[0] = None
+        fs_.portrait(k, *PORT7[0])
+        brand.mark(c, *LOGO7[0], zzz=False)
+    s4_.shadow(k, tx, tf + 2, 120)
+    old = dhp.TAG[0], dhp.TAG_FONT[0]; dhp.TAG[0] = True; dhp.TAG_FONT[0] = r8.TAG_FONT
+    try:
+        dhp.ceo_chair(k, tx, tf, ts, lean=0.0)
+    finally:
+        dhp.TAG[0], dhp.TAG_FONT[0] = old
+    if V7KEYS[0]:                                                    # her umbrella, shut, by its crook on the throne's arm
+        import umbrella_on5 as U_
+        bdx, bdy, bs = BROLLY7[0]
+        if BROLLY0[0]:
+            bdx = -bdx + 22                                        # the throne is wider on its right
+        ux, uy = tx + bdx * ts, tf - 110 * ts + bdy
+        U_.hooked(k, ux, uy, bs, 0.0)
+        c.set_source_rgba(0.62, 0.70, 0.86, 0.9)                     # dripping: drops under its tip and a small puddle
+        tipx, tipy = ux - 16 * bs, uy + (36 + U_.CONSTR["L"]) * bs
+        for j, dy in enumerate((10, 26, 44)):
+            c.new_path(); c.save(); c.translate(tipx + (j - 1) * 1.5, tipy + dy); c.scale(2.4, 3.8); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        c.set_source_rgba(0.62, 0.70, 0.86, 0.45); c.new_path(); c.save(); c.translate(tipx, tf - 2); c.scale(18, 3.5); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+    ms = MOMT7[0]
+    seat = tf - 110 * ts
+    mf = seat + 110 * ms
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+    try:
+        for sx in (-1, 1):                                           # her shins and shoes, down from the seat's front
+            st.poly(k, [(tx + sx * 10 * ms, seat + 14), (tx + sx * 36 * ms, seat + 14), (tx + sx * 34 * ms, tf - 14), (tx + sx * 14 * ms, tf - 14)], mfs_.LEGS, 1.8)
+            st.poly(k, [(tx + sx * 8 * ms, tf - 16), (tx + sx * 42 * ms, tf - 16), (tx + sx * 44 * ms, tf - 2), (tx + sx * 6 * ms, tf - 2)], (0.30, 0.20, 0.30), 1.6)
+        st.poly(k, [(tx - 56 * ms, seat - 8), (tx + 56 * ms, seat - 8), (tx + 62 * ms, seat + 22), (tx - 62 * ms, seat + 22)], mfs_.SKIRT, 2.0)   # her lap
+        c.save(); c.rectangle(-1000, -1000, 3000, 1000 + seat - 6); c.clip()
+        if beat == "3" or (beat == "3a" and not LEASH7[0]):
+            o = mfs_.mom(k, tx, mf, ms, m5_.POSES["g_tug"], "unimpressed", (0.0, 1.0), bag=False)
+            (lx, ly), (rx, ry) = o["hands"]
+            m5_.knitting(k, lx + 8 * ms, ly + 4 * ms, ms * 1.05, 77, 4)
+            hp_.redraw_at(k, lx, ly)
+            needles, tug = (lx + 8 * ms, ly + 10 * ms), (rx, ry)
+        else:
+            o = _mom_knit7(k, tx, mf, ms, (0.0, 1.0), face="unimpressed")
+            (lx, ly), (rx, ry) = o["hands"]
+            MOMHEAD7[0] = o.get("head")
+            needles, tug = (o["piece"] if V7FIX[0] else ((lx + rx) / 2, (ly + ry) / 2 + 10 * ms)), None
+        c.restore()
+    finally:
+        hands_v4.disable()
+    return surf, needles, tug
+
+
+def shot7_v5(beat, out, scale=2):
+    """Scene 7 v5 on The Double Agent's S8 frame (da_s8, the v14 settings). "1": Sofia asleep at the desk's right, her
+    arm out on the desk as it pointed in the dream; she jerks and her finger knocks the mug Don holds out, the coffee
+    onto his vest. "2"/"3": see the plan (7.1 first, for Tomas)."""
+    import kit
+    import da_s8 as d8
+    import da_set as ds_
+    import don_on5 as dn
+    import don_ps
+    import pm_ps as pm
+    import hands_ps as hp_
+    keep = (d8.V5[0], d8.V9[0], d8.GLASS_SOFT[0], d8.CHAIR_VARIANT[0], d8._S8R_IMG[0], ds_.NAME_BADGES[0])
+    d8.V9[0] = True; d8.GLASS_SOFT[0] = 0.62; d8.CHAIR_VARIANT[0] = "L"; ds_.NAME_BADGES[0] = False
+    img, needles, tug = _s8r_mom(beat)
+    d8._S8R_IMG[0] = img
+    WS, HS = W * scale, H * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+    try:
+        d8.office_wall(k)
+        x, y, w, h = d8.G
+        c.save(); c.rectangle(x, y, w, h); c.clip()
+        d8.far_room(k)
+        V = d8.S8R_IN_GLASS; sg = V[2] / float(W)
+        nx_, ny_ = V[0] + needles[0] * sg, V[1] + needles[1] * sg                    # the scarf, from her needles away right
+        if tug:
+            tx_, ty_ = V[0] + tug[0] * sg, V[1] + tug[1] * sg
+            _scarf_fabric(k, [(nx_, ny_), (tx_, ty_), (x + w + 20, ty_ + 10)], 5.0, taut=True, seed=5)
+        else:
+            _scarf_fabric(k, [(nx_, ny_), (nx_ + 14, ny_ + 10), (nx_ + 60, ny_ + 20), (x + w + 20, ny_ + 6)], 5.0, seed=5)
+        c.restore()
+        d8.glass(k, "tidy8")
+        d8.chair(k, 336, 378, 1.0)
+        dx, df, ds = DON7S[0]
+        sx, sf_, ss = SOF7S[0]
+        if beat == "1":
+            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "shock", (0.8, 0.6), lean=-0.06))   # rears back
+        else:
+            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "neutral", (0.7, 0.5)))
+        d8.seated(k, lambda: pm.pam(k, PAM7S[0][0], PAM7S[0][1], PAM7S[0][2], "stand", "neutral", (0.8, -0.2), mug=False))
+        hp_.reset("point" if beat == "1" else "quiet", "quiet")
+
+        def _sof():
+            hip_ = sf_ - 0.5 * 306 * ss
+            c.save(); c.translate(sx, hip_); c.rotate(-0.34); c.translate(-sx, -hip_)
+            o_ = sf.sofia(k, sx, sf_, ss, _sofia_pose("_71s", (-128, 40), (-20, 70)), "closed", (-0.6, 0.8), coat=False, gown=False)
+            c.restore()
+            m = cairo.Matrix(); m.translate(sx, hip_); m.rotate(-0.34); m.translate(-sx, -hip_)
+            o_["hands"] = [m.transform_point(*p_) for p_ in o_["hands"]]
+            return o_
+        so = d8.seated(k, _sof)
+        hx_, hy_ = od["head"]; Sp = (df - hy_) / 302.0
+        nk = (hx_, hy_ + 64 * Sp)
+        sx_in, sy_in = SCARF_IN[0]                                            # in at the frame's side, round his neck
+        _scarf_fabric(k, _bez((sx_in, sy_in), (sx_in - 30, nk[1] + 70 * Sp), (nk[0] + 30 * Sp, nk[1])), 11.0, seed=7, shadow=(3, 4))
+        _scarf_fabric(k, [(nk[0] - 32 * Sp, nk[1] - 4), (nk[0] - 10 * Sp, nk[1] + 14 * Sp), (nk[0] + 18 * Sp, nk[1] + 12 * Sp), (nk[0] + 32 * Sp, nk[1])], 12.0, seed=8)
+        _scarf_fabric(k, [(nk[0] - 18 * Sp, nk[1] + 8 * Sp), (nk[0] - 24 * Sp, nk[1] + 40 * Sp), (nk[0] - 20 * Sp, nk[1] + 70 * Sp)], 11.0, seed=9)
+        d8.desk(k)
+        if beat == "1":                                                       # his mug on the desk, knocked over toward him
+            fx, fy = so["hands"][0]
+            mgx, mgy = fx - 18, d8.DESK_TOP_Y + 22
+            hx_, hy_ = od["head"]; Sp = (df - hy_) / 302.0
+            vx, vy = hx_ + 14 * Sp, hy_ + 128 * Sp
+            c.set_source_rgb(*COFFEE)
+            c.save(); c.translate(mgx - 30, mgy + 4); c.scale(34, 6); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()   # the puddle
+            c.new_path(); c.move_to(mgx - 26, mgy - 4); c.curve_to(mgx - 40, mgy - 40, vx + 16, vy + 10, vx, vy)         # the splash up onto him
+            c.curve_to(vx + 8, vy + 20, mgx - 30, mgy - 18, mgx - 14, mgy - 2); c.close_path(); c.fill()
+            import random
+            rr = random.Random(9)
+            for i_ in range(11):
+                a_ = rr.uniform(-2.9, -0.3); d_ = rr.uniform(8, 30); r_ = rr.uniform(1.2, 3.2)
+                c.save(); c.translate(vx + math.cos(a_) * d_, vy + math.sin(a_) * d_ * 0.8); c.rotate(a_); c.scale(1.4, 0.8)
+                c.new_path(); c.arc(0, 0, r_, 0, 2 * math.pi); c.restore(); c.fill()
+            _cup7(k, mgx, mgy, 1.3, -1.5, spill=False)                                                # on its side, mouth to him
+            fx, fy = so["hands"][0]
+            c.set_source_rgb(*cb.INK); c.set_line_width(2.2); c.set_line_cap(1)
+            for a_ in (-0.7, 0.0, 0.7):
+                c.new_path(); c.move_to(fx + 9 * math.cos(a_ - 1.57), fy + 9 * math.sin(a_ - 1.57)); c.line_to(fx + 17 * math.cos(a_ - 1.57), fy + 17 * math.sin(a_ - 1.57)); c.stroke()
+            c.set_line_cap(0)
+            DBG7[:] = [so["hands"][0], od["hands"][1]]
+        d8.light(k)
+    finally:
+        hands_v4.disable()
+        d8.V5[0], d8.V9[0], d8.GLASS_SOFT[0], d8.CHAIR_VARIANT[0], d8._S8R_IMG[0], ds_.NAME_BADGES[0] = keep
+    surf.write_to_png(out)
+
+
+def _sag(p0, p1, sag, n=16):
+    """A hanging span from p0 to p1 that drops `sag` units below the straight line at its middle (gravity)."""
+    return [(p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t + sag * 4 * t * (1 - t)) for t in [i / float(n) for i in range(n + 1)]]
+
+
+def _pile7(k, x, y, w, seed=4):
+    """The scarf heaped on the floor: overlapping red loops, each its own fold, a shadow under them."""
+    import random
+    rr = random.Random(seed)
+    c = k.c
+    c.set_source_rgba(0, 0, 0, 0.25); c.save(); c.translate(x, y + 3); c.scale(w * 0.62, w * 0.16); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+    for i in range(6):
+        cx_ = x + rr.uniform(-0.38, 0.38) * w; cy_ = y - rr.uniform(0.0, 0.16) * w
+        a0 = rr.uniform(0, 3.0)
+        pts = [(cx_ + math.cos(a0 + t) * w * 0.26, cy_ + math.sin(a0 + t) * w * 0.08) for t in [j * 0.5 for j in range(8)]]
+        _scarf_fabric(k, pts, w * 0.11, seed=seed + i)
+
+
+def shot7(beat, out, scale=2):
+    """Scene 7 v6 (Tomas 1 Dec /grill-me after the v5 sketch): The Double Agent's S8 frame, the camera nearer the glass
+    (ZOOM7) and S8r in it larger (GLASS7), so Mom on the throne is about a third of the frame; on the far wall OUR FIRST
+    CLIENT (cracked, plastered) on her left and the UptimeZ mark on her right. The scarf has weight: from her needles into
+    her lap, over the seat's edge, down to a heap on the floor, then one length along the floor out of the glass on the
+    left; in the office it comes in at the left, lies along the desk (folds, a shadow) and hangs up to Don's neck. No
+    Pam in 7.1 (she comes in at 7.4, from the left). "1": Sofia's finger knocks Don's mug over on the desk, the coffee
+    onto his vest."""
+    import kit
+    import da_s8 as d8
+    import da_set as ds_
+    import don_ps
+    import hands_ps as hp_
+    import don_v4 as dv_
+    if V7FIX[0]:
+        import da_cups                                                 # noqa: F401 (imported before any hands_v4.enable)
+    keep = (d8.V5[0], d8.V9[0], d8.GLASS_SOFT[0], d8.CHAIR_VARIANT[0], d8._S8R_IMG[0], ds_.NAME_BADGES[0], d8.S8R_IN_GLASS)
+    keep_k = (dv_.KETCHUP, dv_.KETCHUP_DARK)
+    if V7FIX[0]:                                                       # the one red is Mom's yarn: in scene 7 his stain
+        dv_.KETCHUP, dv_.KETCHUP_DARK = (0.52, 0.34, 0.20), COFFEE    # is an old coffee mark
+    d8.V9[0] = True; d8.GLASS_SOFT[0] = GSOFT7[0]; d8.CHAIR_VARIANT[0] = "L"; ds_.NAME_BADGES[0] = False
+    d8.S8R_IN_GLASS = GLASS7[0]
+    img, needles, tug = _s8r_mom(beat)
+    RIB_A[0] = 0.40
+    d8._S8R_IMG[0] = img
+    WS, HS = W * scale, H * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
+    c.set_source_rgb(*ds_.IN_WALL); c.paint()
+    z, zx, gy = ZOOM7[0]
+    x, y, w, h = d8.G
+    c.save(); c.translate(W / 2, gy); c.scale(z, z); c.translate(-zx, -y)
+    on5_hands.setup(); hands_v4.enable(phone="v4c", handle="v5b")
+    try:
+        d8.office_wall(k)
+        V = d8.S8R_IN_GLASS; sg = V[2] / float(W)
+        M = lambda p: (V[0] + p[0] * sg, V[1] + p[1] * sg)               # S8r units -> frame units
+        import da_s8r as r8
+        tx, tf, ts = r8.THRONE
+        seat = tf - 110 * ts
+        c.save(); c.rectangle(x, y, w, h); c.clip()
+        d8.far_room(k)
+        sw = 17 * sg                                                       # the scarf's width in the glass
+        lap = (tx - 20, seat - 10); edge = (tx - 50, seat + 12); pile = (tx + (PILE7[0] if V7FIX[0] else -130), tf - 4)
+        leash = LEASH7[0] and beat == "3a"
+        if leash:                                                      # 7.3a v2: from the knitting, one taut line out of the
+            ex_y = M((0, pile[1] - 150))[1]                             # glass at the left, off the floor (the heap pulled up)
+            _scarf_fabric(k, [M(needles), M(edge), (x - 10, ex_y)], sw, taut=True, seed=2)
+            c.set_source_rgb(*cb.INK); c.set_line_width(1.6); c.set_line_cap(1)        # the flick: ticks by her hands
+            hx7, hy7 = M((needles[0] + 34, needles[1] - 40))
+            for a_ in (-0.6, 0.0, 0.6):
+                c.new_path(); c.move_to(hx7 + 5 * math.cos(a_), hy7 + 5 * math.sin(a_)); c.line_to(hx7 + 11 * math.cos(a_), hy7 + 11 * math.sin(a_)); c.stroke()
+            c.set_line_cap(0)
+        elif tug:                                                      # 7.3a: her one tug; the scarf taut, no sag
+            _scarf_fabric(k, [M(needles), M(tug), M(lap)], sw, taut=True, seed=2)
+        else:
+            _scarf_fabric(k, [M(needles), M((needles[0] - 6, needles[1] + 20)), M(lap)], sw, seed=2)
+        if leash:
+            pass
+        elif tug:
+            _scarf_fabric(k, [M(lap), M(edge), M((pile[0] + 6, pile[1] - 26))], sw, taut=True, seed=3)
+        elif V7FIX[0]:                                                   # over the seat's edge, straight down into the heap
+            _scarf_fabric(k, [M(lap), M(edge)] + [M(q) for q in _sag(edge, (pile[0] + 6, pile[1] - 26), 10, 8)][1:], sw, seed=3)
+        else:
+            _scarf_fabric(k, [M(lap), M(edge)] + [M(q) for q in _sag(edge, (pile[0] + 20, pile[1] - 30), 22, 8)][1:], sw, seed=3)
+        if V7FIX[0]:                                                   # back from the heap toward the wall, then along the
+            run = _bez(pile, (pile[0] - 70, pile[1] - 4), (pile[0] - 130, pile[1] - 46), 10)   # skirting: clear of Don's hair
+            if tug:
+                run = [pile, (pile[0] - 130, pile[1] - 46)]
+            if not leash:
+                _scarf_fabric(k, [M(q) for q in run] + [(x - 10, M((0, pile[1] - 52))[1])], sw, taut=bool(tug), seed=5, shadow=(1.5, 2))
+        else:
+            _scarf_fabric(k, [M(pile), M((pile[0] - 120, pile[1] + 8)), (x - 10, M((0, pile[1] + 14))[1])], sw, seed=5, shadow=(1.5, 2))
+        if not leash:
+            c.save(); c.translate(*M(pile)); c.scale(sg, sg); _pile7(k, 0, 0, 170); c.restore()
+        c.restore()
+        d8.glass(k, "tidy8")
+        c.set_source_rgba(*ds_.IN_WALL, 0.38); c.rectangle(x - 20, y - 6, w + 40, 52); c.fill()          # the blinds 35 % quieter
+        d8.chair(k, DON7S[0][0], 378, 1.0)
+        dx, df, ds = DON7S[0]
+        sx, sf_, ss = SOF7S[0]
+        if V7FIX[0]:                                                   # her chair: S8's own, 15 % smaller, its top lower
+            d8.chair(k, sx + 6, 378 + 52, 0.85)
+        if beat == "3a" and LEASH7[0]:                                 # pulled half up off his chair, leaning to the leash
+            od = d8.seated(k, lambda: don_ps.don(k, dx + LEASHD7[0][0], df + LEASHD7[0][1], ds, "stand", "shock", (-0.9, -0.2), lean=LEASHD7[0][2]))
+        elif beat == "3a":                                             # the tug: his head jerked toward her, at the glass
+            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "shock", (-0.6, -0.4), lean=0.10))
+        elif beat == "3b":                                             # he pulls his vest straight over the stain, eyes up
+            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "vest", "neutral", (0.2, -1.0)))
+        else:
+            od = d8.seated(k, lambda: don_ps.don(k, dx, df, ds, "stand", "shock" if beat == "1" else "neutral", (0.8, 0.6), lean=-0.06))
+        hp_.reset("point" if beat == "1" else "quiet", "quiet")
+        awake = beat in ("3a", "3b")                                   # 7.3: she is awake, her eyes on him
+        lean_ = SOF7L[0] if V7FIX[0] else -0.34
+        pose_ = _sofia_pose("_71v7", (-128, 40), SOFRT7[0]) if V7FIX[0] else _sofia_pose("_71s", (-128, 40), (-20, 70))
+
+        def _sof():
+            hip_ = sf_ - 0.5 * 306 * ss
+            c.save(); c.translate(sx, hip_); c.rotate(lean_); c.translate(-sx, -hip_)
+            o_ = sf.sofia(k, sx, sf_, ss, pose_, "neutral" if awake else "closed", (-1.0, 0.0) if awake else (-0.6, 0.8), coat=False, gown=False)
+            c.restore()
+            m = cairo.Matrix(); m.translate(sx, hip_); m.rotate(lean_); m.translate(-sx, -hip_)
+            o_["hands"] = [m.transform_point(*p_) for p_ in o_["hands"]]
+            return o_
+        so = d8.seated(k, _sof)
+        d8.desk(k)
+        c.set_source_rgb(*ds_.IN_FLOOR); c.rectangle(-60, d8.DESK_FRONT_Y + 128, 700, 400); c.fill()     # its front 15 % shorter
+        c.set_source_rgba(0, 0, 0, 0.20); c.rectangle(-60, d8.DESK_FRONT_Y + 128, 700, 12); c.fill()
+        c.set_source_rgb(*cb.INK); c.set_line_width(2.4); c.new_path(); c.move_to(-60, d8.DESK_FRONT_Y + 128); c.line_to(640, d8.DESK_FRONT_Y + 128); c.stroke()
+        hx_, hy_ = od["head"]; Sp = (df - hy_) / 302.0
+        nk = (hx_, hy_ + 64 * Sp)
+        dy_top = d8.DESK_TOP_Y
+        lie = [(-60, dy_top + 34), (20, dy_top + 26), (80, dy_top + 36), (128, dy_top + 28)]   # along the desk, in from the left
+        if V7FIX[0]:                                                   # flatter, one smooth line (the review: less angular)
+            lie = _bez((-60, dy_top + 33), (40, dy_top + 27), (118, dy_top + 31), 12)
+        if beat == "3a":                                               # the tug lifts it off the desk: one taut line
+            lie = _bez((-60, dy_top - 10), (40, dy_top - 12), (118, dy_top - 6), 12)
+        if beat == "3a" and LEASH7[0]:                                 # the leash: straight from the frame's left to his neck
+            lie = [(-60, nk[1] + 40), ((nk[0] - 26 * Sp - 60) / 2.0, nk[1] + 18)]
+        _scarf_fabric(k, lie, 12.0, taut=(beat == "3a"), seed=7, shadow=(3, 5) if beat != "3a" else None)
+        lx_, ly_ = nk[0] - 34 * Sp, nk[1] + 2                                   # up to his neck from his own side, an S
+        up = _bez(lie[-1], (lie[-1][0] + 16, lie[-1][1] - 70), (lx_ - 40, ly_ + 30), 10) if False else None
+        p0, p3 = lie[-1], (lx_, ly_)
+        c1, c2 = (p0[0] + 50, p0[1] - 10), (p3[0] - 70, p3[1] + 50)
+        if V7FIX[0]:                                                   # off the desk's end, rising close by his side to the
+            p3 = (nk[0] - 26 * Sp, nk[1] - 4)                            # neck, clear of his shoulder: one S
+            c1, c2 = (p0[0] + 34, p0[1] + 4), (p3[0] - 40 * Sp, p3[1] + 90 * Sp)
+        if beat == "3a" and LEASH7[0]:                                 # straight: no S while it is pulled
+            c1 = (p0[0] + (p3[0] - p0[0]) / 3.0, p0[1] + (p3[1] - p0[1]) / 3.0)
+            c2 = (p0[0] + 2 * (p3[0] - p0[0]) / 3.0, p0[1] + 2 * (p3[1] - p0[1]) / 3.0)
+        up = [((1 - t_) ** 3 * p0[0] + 3 * (1 - t_) ** 2 * t_ * c1[0] + 3 * (1 - t_) * t_ * t_ * c2[0] + t_ ** 3 * p3[0],
+               (1 - t_) ** 3 * p0[1] + 3 * (1 - t_) ** 2 * t_ * c1[1] + 3 * (1 - t_) * t_ * t_ * c2[1] + t_ ** 3 * p3[1]) for t_ in [j / 16.0 for j in range(17)]]
+        _scarf_fabric(k, up, 11.0, taut=(beat == "3a"), seed=11)
+        if V7FIX[0]:                                                   # the wrap and its end as smooth curves
+            _scarf_fabric(k, _bez((nk[0] - 30 * Sp, nk[1] - 4), (nk[0], nk[1] + 26 * Sp), (nk[0] + 32 * Sp, nk[1]), 12), 12.0, seed=8)
+            sw_ = {"3a": -16, "3b": 6}.get(beat, 0) * Sp                 # the end swings with the tug
+            end_ = (nk[0] + 28 * Sp + sw_, nk[1] + 58 * Sp)
+            _scarf_fabric(k, _bez((nk[0] + 22 * Sp, nk[1] + 6 * Sp), (nk[0] + 34 * Sp, nk[1] + 30 * Sp), end_, 10), 11.0, seed=9)
+            if V7KEYS[0]:                                              # Father's keys on its end (gold on the red)
+                import props_on5 as po_
+                po_.keys(k, end_[0], end_[1] - 2 * Sp, 0.55 * Sp / 0.62, 0.0, {"3a": 0.55, "3b": -0.25}.get(beat, 0.0), v4=True)
+                if beat == "3a":                                       # they jump: motion ticks
+                    c.set_source_rgb(*cb.INK); c.set_line_width(1.8); c.set_line_cap(1)
+                    for a_ in (-0.5, 0.0, 0.5):
+                        ax_, ay_ = end_[0] + 26 * Sp, end_[1] + 20 * Sp
+                        c.new_path(); c.move_to(ax_ + 6 * math.cos(a_), ay_ + 6 * math.sin(a_)); c.line_to(ax_ + 14 * math.cos(a_), ay_ + 14 * math.sin(a_)); c.stroke()
+                    c.set_line_cap(0)
+        else:
+            _scarf_fabric(k, [(nk[0] - 34 * Sp, nk[1] - 2), (nk[0] - 10 * Sp, nk[1] + 14 * Sp), (nk[0] + 18 * Sp, nk[1] + 12 * Sp), (nk[0] + 32 * Sp, nk[1])], 12.0, seed=8)
+            _scarf_fabric(k, [(nk[0] - 26 * Sp, nk[1] + 6 * Sp), (nk[0] - 38 * Sp, nk[1] + 30 * Sp), (nk[0] - 40 * Sp, nk[1] + 52 * Sp)], 11.0, seed=9)   # its end, on his far side
+        if beat == "1":
+            fx, fy = so["hands"][0]
+            mgx, mgy = fx - 16, dy_top + 22                                    # in the gap between them
+            vx, vy = hx_ + 6 * Sp, hy_ + 116 * Sp                              # on his white shirt, between the vest's sides
+            c.set_source_rgb(*COFFEE)
+            c.save(); c.translate(mgx - 30, mgy + 4); c.scale(34, 6); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+            c.new_path(); c.move_to(mgx - 26, mgy - 4); c.curve_to(mgx - 40, mgy - 40, vx + 16, vy + 10, vx, vy)
+            c.curve_to(vx + 8, vy + 20, mgx - 30, mgy - 18, mgx - 14, mgy - 2); c.close_path(); c.fill()
+            import random
+            rr = random.Random(9)
+            for i_ in range(11):
+                a_ = rr.uniform(-2.9, -0.3); d_ = rr.uniform(8, 30); r_ = rr.uniform(1.2, 3.2)
+                c.save(); c.translate(vx + math.cos(a_) * d_, vy + math.sin(a_) * d_ * 0.8); c.rotate(a_); c.scale(1.4, 0.8)
+                c.new_path(); c.arc(0, 0, r_, 0, 2 * math.pi); c.restore(); c.fill()
+            if V7FIX[0]:
+                _mug7(k, mgx, mgy, 1.25, -1.5)
+                if SOFEL7[0]:
+                    ex_, ey_ = SOFEL7[0]                                # under her elbow on the desk
+                    c.set_source_rgba(0, 0, 0, 0.20); c.save(); c.translate(ex_, ey_); c.scale(16, 4); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+            else:
+                _cup7(k, mgx, mgy, 1.3, -1.5, spill=False)
+            c.set_source_rgb(*cb.INK); c.set_line_width(2.2); c.set_line_cap(1)
+            for a_ in (-0.7, 0.0, 0.7):
+                c.new_path(); c.move_to(fx + 9 * math.cos(a_ - 1.57), fy + 9 * math.sin(a_ - 1.57)); c.line_to(fx + 17 * math.cos(a_ - 1.57), fy + 17 * math.sin(a_ - 1.57)); c.stroke()
+            c.set_line_cap(0)
+        if awake:                                                      # 7.1's aftermath: the puddle, the mug on its side, the
+            mgx, mgy = so["hands"][0][0] - 16, dy_top + 22               # coffee dried onto his shirt
+            c.set_source_rgb(*COFFEE)
+            c.save(); c.translate(mgx - 30, mgy + 4); c.scale(34, 6); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+            _mug7(k, mgx, mgy, 1.25, -1.5)
+        d8.light(k)
+    finally:
+        hands_v4.disable(); RIB_A[0] = 1.0
+        dv_.KETCHUP, dv_.KETCHUP_DARK = keep_k
+        d8.V5[0], d8.V9[0], d8.GLASS_SOFT[0], d8.CHAIR_VARIANT[0], d8._S8R_IMG[0], ds_.NAME_BADGES[0], d8.S8R_IN_GLASS = keep
+    c.restore()
+    surf.write_to_png(out)
+
+
+G72 = [(1.50, 350, 610)]                  # 7.2: S8r's scale in the frame, and where the throne's x / seat land
+
+
+def shot72(out, scale=2):
+    """Scene 7.2 (Tomas 1 Dec grill: over Sofia's shoulder): close to the glass, S8r large in it, Mom on the throne
+    knitting, eyes down ("Who authorized this?" without looking up); her umbrella shut on the throne, dripping; the
+    scarf from her needles into her lap and down to its heap, then away left. In front, the back of Sofia's head and
+    shoulder (back_sofia, her blazer), the desk's top. Needs V7FIX and V7KEYS on (the 7.1 v7 look)."""
+    import da_s8 as d8
+    import da_s8r as r8
+    import da_set as ds_
+    import sofia_bc as sbc
+    img, needles, tug = _s8r_mom("2")
+    RIB_A[0] = 0.40
+    WS, HS = W * scale, H * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, WS, HS); c = cairo.Context(surf); c.scale(scale, scale); k = Ctx(c, 0)
+    g, gx, gy = G72[0]
+    tx, tf, ts = r8.THRONE
+    seat = tf - 110 * ts
+    ox, oy = gx - g * tx, gy - g * seat
+    M = lambda p: (ox + g * p[0], oy + g * p[1])
+    GB = 800                                                           # the glass's bottom edge in this frame
+    try:
+        c.save(); c.rectangle(0, 0, W, GB); c.clip()
+        c.save(); c.translate(ox, oy); c.scale(g / 2.0, g / 2.0); c.set_source_surface(img, 0, 0); c.paint(); c.restore()
+        sw = 17 * g
+        lap = (tx - 20, seat - 10); edge = (tx - 50, seat + 12); pile = (tx + PILE7[0], tf - 4)
+        _scarf_fabric(k, [M(needles), M((needles[0] - 6, needles[1] + 20)), M(lap)], sw, seed=2)
+        _scarf_fabric(k, [M(lap), M(edge)] + [M(q) for q in _sag(edge, (pile[0] + 6, pile[1] - 26), 10, 8)][1:], sw, seed=3)
+        run = _bez(pile, (pile[0] - 70, pile[1] - 4), (pile[0] - 130, pile[1] - 46), 10)
+        _scarf_fabric(k, [M(q) for q in run] + [(-20, M((0, pile[1] - 52))[1])], sw, seed=5, shadow=(2, 3))
+        c.save(); c.translate(*M(pile)); c.scale(g, g); _pile7(k, 0, 0, 170); c.restore()
+        c.set_source_rgba(0.78, 0.86, 0.92, 0.10); c.rectangle(0, 0, W, GB); c.fill()     # the glass: cool, a sheen
+        c.set_source_rgba(1, 1, 1, 0.10)
+        for x0, wd in ((380, 70), (470, 26)):
+            c.new_path(); c.move_to(x0, 0); c.line_to(x0 + wd, 0); c.line_to(x0 + wd - 260, GB); c.line_to(x0 - 260, GB); c.close_path(); c.fill()
+        c.restore()
+        c.set_source_rgb(0.30, 0.30, 0.33); c.rectangle(-10, GB, W + 20, 12); c.fill()   # its bottom rail, the office wall
+        c.set_source_rgb(*cb.INK); c.set_line_width(2.2); c.rectangle(-10, GB, W + 20, 12); c.stroke()
+        c.set_source_rgb(*ds_.IN_WALL); c.rectangle(-10, GB + 12, W + 20, 60); c.fill()
+        kit_cut = __import__("kit").cut
+        kit_cut(k, [(-20, 862), (560, 862), (580, 980), (-40, 980)], d8.DESK_TOP, shadow=False, lw=2.4)   # the desk's top
+        c.set_source_rgba(0, 0, 0, 0.18); c.save(); c.translate(150, 880); c.scale(190, 16); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        hx, hy, hs = 46, 724, 2.0                                       # Sofia: the back of her head, her blazer's shoulder
+        cb.st.poly(k, [(hx + 60, hy + 150), (hx + 190, hy + 196), (hx + 236, hy + 300), (hx + 40, hy + 300)], sbc.BLAZER, 2.2)
+        back_sofia(k, hx, hy, hs, body=False)
+    finally:
+        RIB_A[0] = 1.0
+    surf.write_to_png(out)

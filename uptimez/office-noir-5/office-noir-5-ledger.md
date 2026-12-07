@@ -541,3 +541,94 @@ One row per version of anything (production process v2, rule 5). A version over 
   ankles: he cannot leave 2/2. Left, not fixed: who her finger aims at 2/2 ("Don or the panel": it aims up); her
   pointing glove's light rim "pasted on, a halo" 1/2; his fingertip over the ring, not gripping (6.5/6.6) 1/2; the
   beard on his cap at 5.10d-6.1a "a white claw on his head" 1/2. Sheet on5_scene6_whole_v3.
+- Scene 7 v1 (Tomas 1 Dec /grill-me: the counter as the table, 6.4's knitting, 7.1-7.3 first; then "stop, not the
+  counter: Don's office (The Double Agent), something outside the window, a gag": Mom knitting outside the glass,
+  her yarn coming in; and merge main for da_s8). origin/main merged into the branch (e286293; Tomas's uncommitted
+  CLAUDE.md line kept, stashed and restored; 10 Noir 5 boards rebuilt byte-identical after the merge). The counter
+  version stays as shot7_counter (rejected). shot7 v2: da_s8's office wall, glass and blinds, desk; outside, da_s8's
+  far room with Mom (mom_fs, office look) knitting with mom_on5's g_knit angles, eyes down; her red yarn falls to a
+  crack under the window, down the wall, across the desk. 7.1 Sofia asleep slumped onto her arm along the desk, her
+  fingertip tips Don's mug, the coffee arcs onto his vest; 7.2 over her shoulder (back_sofia), Mom through the glass;
+  7.3 the yarn a scarf round Don's neck, Father's keys on its end, he pulls his vest straight (pose vest), eyes up,
+  Sofia's eyes on him. Stills only, sheet on5_seq67_73_v1 (6.7 beside for the match). Not cold-tested.
+- Scene 7 v2 boards (outside review of 6.7 + 7.1-7.3 v1: "concept OK, execution fail, 6.5/10"; Tomas: "revise").
+  shot7 v3 (v1 kept as shot7_v1): ONE prop chain of one width (_scarf7: a ribbed strip, SCARF_W 11) from Mom's needles
+  over the sill, round Don's neck, Father's keys on its end; Mom big right behind the glass (0.80); 7.1 the mug on
+  its side on the desk, mouth to him, a puddle and one splash onto his vest, knock ticks at her fingertip, the scarf
+  slack; 7.2 Mom through the glass, eyes down; 7.3 the scarf taut in a straight line, Don tilted by the neck, the
+  keys swung out with jingle ticks. The review's "control device" was the knitting and its "yellow diagonal" the
+  floor tape (kept: the series' tape, in the script). Cold (2, fresh; 6.7 + 7.1-7.3): the dream -> waking 2/2; she
+  knocks the cup in her sleep, coffee on him 2/2; "an older boss or mother, knitting a red scarf with two needles"
+  2/2; needles -> sill -> round his neck "like a leash" 2/2; the knitting lady is in charge 2/2. Not read 2/2: the
+  tape through the glass ("a chair back, an umbrella handle"); the keys in 7.3 (hanging from the scarf or dropped?);
+  the tug "subtle". Sheet on5_seq67_73_v2. Round 1 of scene 7; not committed.
+- Scene 7 v3 boards (Tomas 1 Dec /grill-me: 7.1 = 6.7's frame awake; desk a low band; the window with Mom where the
+  lamp hung; Mom eyes down, one tug; the loop through the umbrella opening, 3 frames; Pam's 7.4 kept short; the
+  scarf leaves the window sideways and comes in at the open door). shot7 v4 (earlier: shot7_v1, shot7_counter):
+  _office7 (the office wall and floor round 6.7's world, the window as a recess with jambs and a deep sill, Mom on a
+  chair behind the glass knitting, the door open at the right), _scarf_fabric (the scarf as fabric: breathing width,
+  ribs spread when taut, folds at bends, contact shadow), Sofia via _seated64 awake at 6.7's chair, Don at 6.7's
+  place facing us, the mug at her fingertip turning over into his vest, the drops; 7.3 Mom's g_tug, the scarf taut
+  from the door to his neck, Don leaned to the door, the keys swung. Sheet on5_seq67_73_v3. Cold (2, fresh): the same
+  staging as the dream 2/2; she tips the cup, coffee on him, he gasps 2/2; "a grandma knitting red wool" 2/2;
+  "grandma pulls the strings" 2/2. Misses 2/2: the scarf does not connect window -> door -> him ("both ends just
+  leave the frame on the right"); Mom looks out at us, not down at her knitting; Don "a tilted rigid box" (the whole
+  rig rotated about his feet). 1/2: the coffee "a stiff wedge"; who holds the cup; Sofia's skirt a rigid trapezoid.
+- Scene 7 v4 sketch (Tomas 1 Dec: "why did you shrink the window and render, crap"; "we already had the whole scene
+  in The Double Agent"; /grill-me: Mom ON the throne, knitting; at the desk Don centre in his chair, Sofia right, Pam
+  left; the scarf by the frame's side; the dream joins by her finger). My fault on record: I moved the window to 6.7's
+  lamp (a match Tomas never asked for), shrinking Mom, and built and tested before showing the layout. shot7 v5: da_s8's
+  S8 frame with the v14 settings (V9: S8r in the glass, GLASS_SOFT 0.62, chair L, no badges); _s8r_mom draws S8r's
+  floor and throne (da_s8r.room, dh_props.ceo_chair with the tag) with Mom seated on it (mom_fs, g_knit, face
+  unimpressed, eyes down, her lap and shins below the seat); the scarf from her needles leaves the glass on the right,
+  comes in at the frame's right edge and round Don's neck; Sofia asleep slumped onto the desk, her arm out, the mug on
+  its side, the coffee splashed up onto his vest. One still for Tomas: on5_board_7.1_v4. Not cold-tested.
+- 7.1 v5 sketch (Tomas: "bad composition, Mom too small, the scarf taut like a wire, over Sofia's head, decor beside
+  Mom from the canon"; /grill-me: camera nearer the glass; the scarf from the left across the desk, Pam out of 7.1 and
+  in at 7.4 from the left; OUR FIRST CLIENT cracked and plastered on her left, the UptimeZ mark on her right; the
+  scarf heaped on the floor by the throne). shot7 v6: ZOOM7 1.30 on the S8 frame, GLASS7 (S8r in the glass 1.5x, Mom
+  about a third of the frame), WALL7 (fs_set.portrait, brand.mark on S8r's far wall); the scarf with weight
+  (_sag spans, _pile7 heap): needles -> lap -> over the seat's edge -> a heap -> along the floor out at the left; in
+  the office in at the left, lying along the desk with a shadow, hanging up to Don's neck. One still:
+  on5_board_7.1_v5. Not cold-tested.
+
+## 7.1 v6 — third review triage ("Tvarkom"), layout only
+- Asymmetric triangle: Don x 336→246 (his chair moves with him), Sofía (404,748,0.62), smaller and with margin on the right; the glass x 150→200, so Mom sits right of centre; GSOFT7 0.85 (glass cooler).
+- Negative space between Don and Sofía: the mug sits in the gap, and the coffee goes onto his white shirt (COFFEE brown).
+- Scarf: soft ribs (RIB_A 0.40, put back to 1.0 in finally); it lies on the desk from the left, then rises in an S-curve to his left side and wraps the neck. It never crosses Sofía.
+- Blinds −35% (IN_WALL veil 0.38); desk front cut to 128 (−15%); ZOOM7 y 40→18 (more of the decor above Mom).
+- Set: sets/on5_board_7.1_v6.png (+ _with270). No cold test yet: the layout waits for Tomas's OK.
+- Open: Don's canon ketchup stain is a second red on the shirt, next to the yarn.
+
+## 7.1 v7: fourth review (7.5/10), Tomas "Tvarkom, o ne griaunam"
+- Everything is behind V7FIX (opt-in). Without it the v6 board redraws md5-identical (b236ceb…).
+- Sofía: S8's own chair behind her (d8.chair at 0.85, its top 52 lower). Lean −0.34 → −0.20, so she is supported, not falling.
+- Not done: the palm at the temple. The hair hides that hand, and a hand at the cheek reads as a phone call (rules, line 83). Her arm stays as in v6.
+- Mom: _knitx7 puts one needle in each hand; the tips cross over the piece, and the piece hangs from the crossing. The scarf leaves from its bottom. mom_on5.knitting is untouched.
+- The heap sits by the throne's front (PILE7 −4). The floor run goes back toward the skirting, so Don's hair has clear space under it.
+- The mug is the canon one (da_cups._mug_v3, white glaze), on its side, with a contact shadow.
+- Office scarf: it lies flat on the desk as a smooth curve, rises close by his side to the neck, and leaves the shoulder clear. The wrap and its end are smooth curves.
+- Ketchup in scene 7 is recoloured as an old coffee mark (don_v4 colours swapped inside shot7 and restored in finally). The one red is the yarn.
+- Set: sets/on5_board_7.1_v7.png (+ _with270).
+
+## 7.1 v7 approved ("Tvirtinu"). 7.2 and 7.3a/b first sketch (grill: over Sofía's shoulder; keys in from 7.1; tug, then vest)
+- V7KEYS (opt-in) adds Father's keys (props_on5.keys v4) on the scarf's end, and Mom's umbrella shut on the throne's left side (umbrella_on5.hooked, BROLLY7), dripping, with a small puddle. In 7.1 these are the only change.
+- 7.2 is a new function, shot72. S8r is drawn at 1.5× in the glass, with Mom about half the frame, knitting with her eyes down; the portrait is on the left and the umbrella beside her. The scarf goes to the heap and runs off left. In front: the back of Sofía's head (back_sofia at 2.0), her blazer's shoulder, the desk top, the glass's bottom rail and a sheen.
+- 7.3a is shot7 beat "3a": Mom's g_tug; the scarf goes taut in the glass and off the desk; Don's head is jerked (lean 0.10, look to the glass); the keys swing with ticks; Sofía is awake, eyes on him. The mug and puddle stay from 7.1.
+- 7.3b: Mom knits again; Don uses don_ps's "vest" pose (Pick a Side's) with his eyes up; the keys swing back.
+- Default draws are unchanged: shot7('1') without flags is md5 b236ceb….
+- Sets: on5_seq71_73_v1.png (four frames plus 270 px); on5_board_7.1_v1keys, 7.2_v1, 7.3a_v1, 7.3b_v1. No tests yet.
+
+## 7.3a v2: the leash (Tomas 1 Dec grill: the scarf as a leash; Don half up, leaning to it; one flick of the wrist, eyes down)
+- LEASH7 is opt-in. Mom keeps knitting (her hands stay on the needles) with her eyes down, and ticks by her hands show the flick.
+- The scarf runs from the knitting in one taut straight line out of the glass at the left, high enough to clear Don's hair; the heap is pulled up. In the office it runs straight from the left edge to his neck.
+- Don: LEASHD7 (−20, −28, lean −0.20) lifts him half off the chair, leaning left toward the leash, in shock; the keys swing.
+- Sets: on5_board_7.3a_v2_leash.png, on5_seq71_73_v2.png. Default draws are still md5 b236ceb….
+
+## The loop's join, first sketch (Tomas 1 Dec grill: a new frame 0 on a bench; 7.5 push and match cut; the umbrella hung on the bench)
+- New module src/on5_board_b00.py (on5_board.py and the approved 01 boards are untouched).
+- shot0("0.0a"): the alley, 1.1's camera and light. The granny SITS on a park bench (props_on5.bench ×3), knitting with her eyes down. She is seated the way _s8r_mom seats Mom on the throne: shins, lap, the body clipped at the seat. Her umbrella hangs by its crook on the back rail to her right, tip on the ground, dripping. The red ball is at her feet. Sofía hurries past, eyes on her lit phone.
+- shot0("0.0b"): nobody looks; the umbrella is in her hand, her glasses are up, and her face goes keen (the agent's). Then 1.1 as approved.
+- shot75 (b05 V7FIX/V7KEYS + BROLLY0): Mom's head lands on the granny's head (MOMHEAD7 → HEAD0); size G75 1.06; the umbrella is on the throne's right as on the bench; rain starts on the glass; the room's right edge is a mullion.
+- b05's default draws are still md5 b236ceb….
+- Sets: on5_loop_join_v1.png (7.5, 0.0a, 0.0b, 1.1, plus the 7.5/0.0a onion and 270 px). No tests.
