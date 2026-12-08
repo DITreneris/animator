@@ -1,9 +1,4 @@
-"""v20 (7 Dec): five frames. 3.1 the Client's head is at least as high as Don's, both hands grip the plan's edges,
-the tail ends on his cheek, and VISITOR is whole. 5.1 her mouth is flat and the tablet is gone while the finger
-goes up and comes down (pressed, a thin flat mouth; avert would force her eyes off the bin). Pam on the floor kneels upright in
-8.5, 9.1 and the wide end. 4.5 his hand is on the roll, then leaves. 2.2 the bubble is off OUR FIRST CLIENT. Where
-the line is not about the stain, his fists leave it (2.3, 3.1, 4.1, 5.1); the stain stays. ob_anim_v19.py is pinned.
-v19 (18 Nov): Tomas: "0:14 the Client is smaller than our people" (3.1 drew him at 0.56 against their 0.80; now
+"""v19 (18 Nov): Tomas: "0:14 the Client is smaller than our people" (3.1 drew him at 0.56 against their 0.80; now
 0.72, the tallest, as everywhere else); "0:30 too much empty wall", and the same where Pam picks up the strips:
 4.1, 6.1 and 8.5 closer, with the UptimeZ sign and OUR FIRST CLIENT (crooked, as Pam hung it) on the wall.
 ob_anim_v18.py is pinned.
@@ -126,7 +121,7 @@ import set_ob as st
 import hands_ob as hd
 from kit import Ctx, INK, ellipse, rect, cut
 
-V = "v20"
+V = "v19"
 W, H, FPS = 540, 960, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 TK = json.load(open(os.path.join(HERE, "ob_voices", "film_v10", "takes.json")))
@@ -388,14 +383,14 @@ def client(k, hx, hy, s, pose="open", face="plain", look=(0.7, 0.0), shut=False,
     return o
 
 
-def don(k, hx, hy, s, act=None, look=None, raw=None, shut=False, mouth=None, strips=False, face=None):
-    """Don, placed by the centre of his head. face (v20, opt-in) replaces the act's face; the default is the act's."""
+def don(k, hx, hy, s, act=None, look=None, raw=None, shut=False, mouth=None, strips=False):
+    """Don, placed by the centre of his head."""
     feet = hy + 302 * s
     if raw:
         with ac.arms():
             o = dv.don(k, hx, feet, s, raw[0], raw[1], look=look or (-1, 0))
     else:
-        o = ac.don(k, hx, feet, s, act, look, face=face)
+        o = ac.don(k, hx, feet, s, act, look)
     ox, oy = o["head"]
     skin = kit.PEOPLE["DON"]["skin"]
     c = k.c
@@ -426,29 +421,28 @@ def sofia(k, hx, hy, s, pose, face, look, lean=0, mouth=None, roll=0.0, rise=0.0
     return o
 
 
-def pam(k, hx, hy, s, act, look=None, hands=None, face=None, tablet=True):
-    """Pam standing, placed by the centre of her head. hands (v16): two screen points for her hands.
-    face and tablet (v20, opt-in): the default face is the act's, and the tablet is drawn."""
+def pam(k, hx, hy, s, act, look=None, hands=None):
+    """Pam standing, placed by the centre of her head. hands (v16): two screen points for her hands."""
     feet = hy - pm.HY * s
     loc = None if hands is None else tuple(((x - hx) / s, (y - feet) / s) for x, y in hands)
-    o = ac.pam(k, hx, feet, s, act, look, hands=loc, face=face, tablet=tablet)
+    o = ac.pam(k, hx, feet, s, act, look, hands=loc)
     _reg(k, "PAM", hx, hy, s, 30, 40, 56, 60, 45, kit.PEOPLE["PAM"]["skin"])
     return o
 
 
-def pam_floor(k, x, floor, s, up, pick=0.0, mouth=None, upright=True):
-    """Pam on her knees. mouth: a mouth shape while she speaks (v7). v20 draws her upright (both knees, the torso
-    nearer vertical); upright=False is the old sprawl, which ob_anim_v19 still calls."""
+def pam_floor(k, x, floor, s, up, pick=0.0, mouth=None):
+    """Pam on her knees. mouth: a mouth shape while she speaks (v7); her head is tipped 33 degrees, so the point a
+    tail aims at is where her mouth is drawn, not straight under the middle of her head."""
     real = ac.pb.pam
     if mouth:
         ac.pb.pam = lambda *a, **kw: real(*a, **kw) if (len(a) > 10 or "mouth" in kw) else real(*a, **dict(kw, mouth=mouth))
     try:
-        o = ac.pam_floor(k, x, floor, s, up, pick=pick, upright=upright)
+        o = ac.pam_floor(k, x, floor, s, up, pick=pick)
     finally:
         ac.pb.pam = real
     ox, oy = o["head"]
     a = _reg(k, "PAM", ox, oy, s, 30, 40, 56, 60, 45, kit.PEOPLE["PAM"]["skin"], mw=17)
-    th = math.radians(o.get("lean", -33.0))
+    th = math.radians(-33)
     at = lambda lx, ly: D(k, ox + (lx * math.cos(th) - ly * math.sin(th)) * s, oy + (lx * math.sin(th) + ly * math.cos(th)) * s)
     a["m"] = at(0, 30)
     a["tip"] = at(-17, 30)                                 # her cheek beside her mouth: below her glasses, not on them
@@ -601,7 +595,7 @@ def _rows(c, text, width):
 BUB = [30 / 26.0]                                          # v15: bubble text scale (1.0: v14)
 
 
-def speak(k, form, size=26, maxw=300, at=None, side=1, gap=14, dx=0, dy=0, who=None, rows=None, outside=False):
+def speak(k, form, size=26, maxw=300, at=None, side=1, gap=14, dx=0, dy=0, who=None, rows=None):
     """This shot's line, in screen space (call after the last c.restore()). See the module's notes for the forms."""
     ln = line()
     n = int(round((CUR["tl"] - lead()) * 12))
@@ -649,8 +643,7 @@ def speak(k, form, size=26, maxw=300, at=None, side=1, gap=14, dx=0, dy=0, who=N
         tip = (a["m"][0] + sd * a["g"], a["m"][1])
         bxm = max(bx + 26, min(bx + bw - 26, a["m"][0] + sd * (a["hw"] + 20)))
         b0, b1 = (bxm - 11, by + bh - 3), (bxm + 11, by + bh - 3)
-        reach, drop = (a["hw"] + 78, 0.05) if outside else (a["hw"] + 30, 0.35)
-        ctl = (a["m"][0] + sd * reach, a["m"][1] - drop * (a["m"][1] - by - bh))
+        ctl = (a["m"][0] + sd * (a["hw"] + 30), a["m"][1] - 0.35 * (a["m"][1] - by - bh))
         q = lambda p0, p1, p2, t: ((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
                                    (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1])
         tail = [q(b0, (ctl[0] - 7 * sd, ctl[1]), tip, i / 8.0) for i in range(9)] + \
@@ -900,7 +893,7 @@ def s2_2(k):
              0.4 + 1.4 * math.sin(g * 8) * (1 - g) + 1.2 * g)
     k.c.restore(); light(k)
     flash(k, 1 / 12.0, (0.86, 0.16, 0.16), 0.22)
-    speak(k, "T", 24, 170, dx=-28, dy=36, rows=["CONTACT", "NOT", "VERIFIED."])
+    speak(k, "T", 24, 170, dx=-6, dy=-150, rows=["CONTACT", "NOT", "VERIFIED."])
 
 
 def s2_3(k):
@@ -937,10 +930,10 @@ def s3_1(k):
     rolled = shut or opening <= 0
     w = 0.35 + 0.65 * opening * (1.06 if within(0.25, 0.34) else 1.0)
     half = 54.0 if rolled else 57.0 * w                    # v8: his arms hold it (they hung at his sides while it floated)
-    cs = 0.84                                              # v20: taller than the staff at 0.80; his head point is above Don's
+    cs = 0.72                                              # v19: as tall as he is beside them everywhere else (was 0.56)
     ly = (170 + (jolt if shut else 0) - fl) / cs
     pose = co._ik(-1, -half / cs, ly) + co._ik(1, half / cs, ly)
-    o = client(k, 118, fl + co.HY * cs, cs, pose, "plain", (0.8, 0.0), shut=blink(snap + 1 / 12.0), mouth=code(), roll=False)
+    o = client(k, 72, fl + co.HY * cs, cs, pose, "plain", (0.8, 0.0), shut=blink(snap + 1 / 12.0), mouth=code(), roll=False)
     (hlx, hly), (hrx, hry) = o["hands"]
     mx, my = (hlx + hrx) / 2.0, (hly + hry) / 2.0
     if rolled:
@@ -949,11 +942,11 @@ def s3_1(k):
     else:
         bob = -1.5 if code() in ("A", "O", "E") else 0.0
         c.save(); c.translate(mx, my - 2 + bob); c.scale(w, 1); ac.plan_open(k, 0, 0, 0.92); c.restore()
-    hd.edge(k, hlx, hly, 1.15, math.pi / 2, co.SKIN, seed=931)             # left edge: fingers onto the sheet
-    hd.edge(k, hrx, hry, 1.15, -math.pi / 2, co.SKIN, seed=932)            # right edge
+    for hx, hy in ((hlx, hly), (hrx, hry)):                # his fingers, over its edges
+        ellipse(k, hx, hy, 9, 9, co.SKIN, 931, shadow=False, lw=1.6)
     c.restore(); c.restore()
     light(k)
-    speak(k, "A", 24, 230, at=(16, 168), side=-1, outside=True)             # the tail stays left of the head and comes in at the cheek
+    speak(k, "A", 24, 230, at=(20, 232), side=-1)                         # v19: above him (he is bigger); the tail to his cheek
 
 
 def s3_2(k):
@@ -1078,7 +1071,7 @@ def s4_1(k):
     sofia(k, 446, 1010 + so.HY * 1.15, 1.15, "low", "recover" if g < 1 else "interested", (-0.9, -0.1))
     client(k, 92, 1010 + co.HY * 1.15, 1.15, "open", "plain", (0.8, -0.1), roll=True, shut=blink(1.4))
     dx = 640 - 356 * g                                                    # v19: from off the right edge (the shot is closer)
-    don(k, dx, 1010 - 302 * 1.25, 1.25, "tug", look=(-1, -0.2), mouth=code(), shut=blink(0.0), face="grin")
+    don(k, dx, 1010 - 302 * 1.25, 1.25, raw=("pleased_low", "grin"), look=(-1, -0.2), mouth=code(), shut=blink(0.0))
     k.c.restore(); light(k)
     speak(k, "T", 26, 260, dx=40)
 
@@ -1135,13 +1128,7 @@ def s4_5(k):
     c.save(); c.translate(jx, 0)
     top = 900 - 112 * 4.2 + 8
     c.save(); c.rectangle(0, 0, W, top + 14); c.clip()
-    ry = 250 + 330 * g
-    ac.roll(k, 270, ry, 3.6, 0.0, ln=110)
-    if g < 0.40:                                           # his hand on the roll; it leaves as the roll goes in
-        hy_ = ry - 120
-        skin = kit.PEOPLE["DON"]["skin"]
-        cut(k, [(236, hy_ - 28), (286, hy_ - 6), (278, hy_ + 14), (228, hy_ - 6)], (0.93, 0.91, 0.86), shadow=False, lw=2.2)
-        hd.edge(k, 292, hy_, 1.45, math.pi / 2, skin, seed=45)
+    ac.roll(k, 270, 250 + 330 * g, 3.6, 0.0, ln=110)
     c.restore()
     ac.shredder(k, 270, 900, 4.2, fill=0.85 * g)
     c.restore(); light(k)
@@ -1157,11 +1144,11 @@ def s4_6(k):
 
 
 # ================================================================ BEAT 05 · the silence, and the condition
-def _pam_don(k, act, plook, face=None, tablet=True):
+def _pam_don(k, act, plook):
     wall(k); push(k, 0.025, (300, 420)); floor_line(k, 893)
-    don(k, 64, 500, 1.3, "tug", look=(-1, 0), face="smug")                    # tug_low's fists sat on the stain; tug is the gap under the badge
+    don(k, 64, 500, 1.3, raw=("pleased_low", "smug"), look=(-1, 0))           # glowing, and looking the other way
     ac.shredder(k, 166, 893, 1.3, fill=0.85)                                  # v9: what she saw is in her frame
-    pam(k, 318, 400, 2.1, act, plook, face=face, tablet=tablet)
+    pam(k, 318, 400, 2.1, act, plook)
     k.c.restore(); light(k)
 
 
@@ -1172,10 +1159,9 @@ def s5_1(k):
     if n < 3:
         _pam_don(k, "typing", (-0.9, 0.6))
     elif n < 14:
-        # pressed is a thin flat mouth and keeps the look she was given. avert locks the eyes to (1, 0.5).
-        _pam_don(k, "finger", (-0.9, 0.6) if n < 9 else (-0.9, -0.2), face="pressed", tablet=False)
+        _pam_don(k, "finger", (-0.9, 0.6) if n < 9 else (-0.9, -0.2))
     elif n < 17:
-        _pam_don(k, "lower", (-0.9, -0.2), face="pressed", tablet=False)
+        _pam_don(k, "lower", (-0.9, -0.2))
     else:
         _pam_don(k, "typing", (-0.3, 0.9))
 
@@ -1731,6 +1717,7 @@ if __name__ == "__main__":
         t0, t1 = beat_span(sys.argv[3]) if len(sys.argv) > 3 else (0.0, T["total"])
         sheet(sys.argv[2], t0, t1)
     elif cmd == "qa":
+        sys.modules["ob_anim"] = sys.modules[__name__]     # one module: a second import would run _hook_badges twice
         import qa_ob
         sys.exit(1 if qa_ob.main() else 0)
     elif cmd == "film":
