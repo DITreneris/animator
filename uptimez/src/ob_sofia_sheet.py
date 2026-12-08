@@ -69,6 +69,11 @@ def hand_insert(c, k, x, y, ang, seed=40):
     kit.cut(k, [(-13, 60), (13, 60), (15, 8), (-15, 8)], so.SKIN, shadow=False, lw=2)
     for i, t in enumerate((-12, -6, 0, 6, 12)):
         so.pearl(k, t, 26, 5.2, seed + i, lw=1.5)
+    if so.CANON[0]:                                         # canon: a sheet by its corner is `pinch` (a top-edge clutch reads
+        import canon_hands                                  # as glued); the forearm and her bracelet run out of the edge
+        canon_hands.pinch(k, 0, -2, 30, so.SKIN, (0.0, -1.0), 1, pose="grip")
+        c.restore()
+        return
     ellipse(k, 0, -2, 21, 19, so.SKIN, seed + 6, shadow=False, lw=2)
     for fx, ln in ((-15, 26), (-5, 31), (5, 30), (15, 24)):
         kit.cut(k, [(fx - 5, -8), (fx + 5, -8), (fx + 5, -8 - ln), (fx - 5, -8 - ln)], so.SKIN, shadow=False, lw=1.8)
@@ -109,6 +114,8 @@ def device_insert(c, k, x, y, s, done=False):
     """The insert of beat 06: Pam's tablet, the screen to camera. Before the tap: one button. After: a tick and his
     thumbprint. The same screen, two states; never the tick before the tap."""
     c.save(); c.translate(x, y); c.scale(s, s)
+    if so.CANON[0]:
+        _grip_back(k)
     c.save(); c.rotate(0.04)
     rect(k, -58, -80, 116, 160, so.TABLET, 51, lw=2)
     rect(k, -49, -70, 98, 140, so.SCREEN, 52, shadow=False, lw=1.6)
@@ -117,8 +124,40 @@ def device_insert(c, k, x, y, s, done=False):
         c.move_to(-36, yy); c.line_to(x1, yy); c.stroke()
     so.button(k, 0, 20, 29, done=done, seed=53)
     c.restore()
-    hand_insert(c, k, 62, 92, -0.50, seed=60)
+    if so.CANON[0]:                                         # canon: she holds the tablet in phone_grip v4c, from below
+        _grip_front(k)
+    else:
+        hand_insert(c, k, 62, 92, -0.50, seed=60)
     c.restore()
+
+
+GRIP_BODY = [-300.0]                                       # her side: +300 (v22) brings her arm in from the lower right
+GRIP_AT = (2.0, 1.80)                                       # the grip under the insert's tablet: (scale, its centre below by x 22)
+
+
+def _grip_back(k):
+    import hands_v4 as hv
+    s_ = GRIP_AT[1]
+    if so.CANON[0]:                                         # hands plan v2: her grip sets the insert's scale
+        import ob_hands as oh
+        oh.note(k, "sofia", s_ * 17.0 / 0.62)
+    fo, av = hv.FOREARM[0], hv.ALL_V4C[0]
+    hv.FOREARM[0] = True; hv.ALL_V4C[0] = True              # an insert has no rig arm: the grip's own forearm, to the edge
+    try:
+        hv.phone_grip(k, 0, 22 * s_, s_, None, ang=0.04, skin=so.SKIN, body_x=GRIP_BODY[0], part="back")
+    finally:
+        hv.FOREARM[0], hv.ALL_V4C[0] = fo, av
+
+
+def _grip_front(k):
+    import hands_v4 as hv
+    s_ = GRIP_AT[1]
+    fo, av = hv.FOREARM[0], hv.ALL_V4C[0]
+    hv.FOREARM[0] = True; hv.ALL_V4C[0] = True
+    try:
+        hv.phone_grip(k, 0, 22 * s_, s_, None, ang=0.04, skin=so.SKIN, body_x=GRIP_BODY[0], part="front")
+    finally:
+        hv.FOREARM[0], hv.ALL_V4C[0] = fo, av
 
 
 def main(out):

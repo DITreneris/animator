@@ -27,6 +27,7 @@ A still, a layout, a camera constant, or a motion mark in `uptimez/` or `hoodyz/
 - Treat a clean `uz_check` LIMBS line, a side-cycle `faults()` pass, a clean floor scan, or a green `bp_picture.py walk` as a leg pass of `bp_walk_back_mid.png`. The lift is `bp_walk_back_pass.png`. `walk --plant` must exit 1. The leg is the PNG against `docs/rules-legs.md`. A planted shoe that moves, a side view with two hips, a sheared quad on a new shot, a leg-coloured chord across the front gap below the seam, and an old shoe left outside the new footprints fail there. Paper below the seam is the two legs
 - Move furniture, doors, or people so a shot fits
 - Call a camera good because its name exists. Compute the visible world
+- Add a loop to Blueprint. `loop_max=None` is the pass on that film, not a skipped bug. Do not change `check_film` so a 9:16 last frame must differ from frame 0. Do not treat `of_cut.slap_ok` as a waiver inside `check_film`: *The Offer* uses that gate and does not call `check_film`. Do not take a research portfolio as a shot list
 
 ## Docs
 

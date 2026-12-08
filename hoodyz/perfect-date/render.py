@@ -184,7 +184,9 @@ def hoody(c, x, gy, s, expr='calm', pose='stand', arms=('rest', 'rest'), gaze=0,
                  'out':     [(sx, sy), (sx + q * 110 * s, sy + 40 * s), (sx + q * 220 * s, sy + 30 * s)],
                  'take':    [(sx, sy), (sx + q * 90 * s, sy + 80 * s), (sx + q * 190 * s, sy + 40 * s)],
                  'flail':   [(sx, sy), (sx + q * 100 * s, sy - 70 * s), (sx + q * 170 * s, sy - 150 * s)],
-                 'chin':    [(sx, sy), (sx + q * 40 * s, sy + 120 * s), (x + q * 46 * s, hy + 104 * s)]}[a]
+                 'chin':    [(sx, sy), (sx + q * 40 * s, sy + 120 * s), (x + q * 46 * s, hy + 104 * s)],
+                 'push':    ([(sx, sy), (x + 30 * s, sy + 90 * s), (x + 175 * s, sy + 40 * s)] if q < 0 else   # both palms to his right (Perfect Trip v4: he pushes the tower)
+                             [(sx, sy), (sx + 100 * s, sy + 50 * s), (sx + 175 * s, sy - 10 * s)])}[a]
             K.arm(c, P, s); hands.append(P[-1])
             if q == 1 and prop: prop(c, *P[-1])
     if blink is None: blink = K.blinking(f, 3) and K.FACES.get(expr, ('open',))[0] != 'shut'

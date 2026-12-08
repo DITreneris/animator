@@ -279,17 +279,19 @@ Episode 9. A garage owner with ten garages walks in to sign up, because he keeps
 
 | File | Version | Notes |
 |---|---|---|
-| `uptimez_ob_anim_v19.mp4` (+ `_1080`, not committed) | **animation v19 (current, 18 Nov)** | 540 and native 1080, 76.8 s, −14.0 LUFS, −1.4 dBTP, 21/21 lines heard. The first joke at 1.7 s: the door slams, OUR FIRST CLIENT drops onto the Client and a ficus leaf onto his head; he signs up wearing it; Pam hangs it back, crooked. The plan is MY GARAGES (no. 7 ringed); the film loops (he has lost the strip again and comes back to the door). v12–v18 previews kept |
+| `uptimez_ob_anim_v21.mp4` (+ `_1080`; not committed, `./build.sh ob`) | **animation v21 (current, 7 Dec)** | 540 and native 1080, 76.8 s, −14.0 LUFS, −1.4 dBTP, 21/21 lines heard, hand gate 0 faults. v19's picture with Tomas's fixes: Pam's four hands gone and 1.5 cut in two (she ends on a step stool under the re-hung frame), the canon phone grip for Sofía's tablet, canon clutches on the plan, Don's arms off the stain, 10.2's wrist to the edge. Shot by shot: [`the-onboarding-film-v21.md`](the-onboarding/the-onboarding-film-v21.md) |
+| `uptimez_ob_anim_v19.mp4` (+ `_1080`, not committed) | animation v19 (18 Nov, the release until v21) | 540 and native 1080, 76.8 s, −14.0 LUFS, −1.4 dBTP, 21/21 lines heard. The first joke at 1.7 s: the door slams, OUR FIRST CLIENT drops onto the Client and a ficus leaf onto his head; he signs up wearing it; Pam hangs it back, crooked. The plan is MY GARAGES (no. 7 ringed); the film loops (he has lost the strip again and comes back to the door). v12–v18 previews kept |
 | `ob_cover_v1.png` | cover | THE FIRST CLIENT: him with the frame round his neck and the leaf, "Hi. I'd like to sign up." (`src/thumb_ob.py`) |
 | `ob_v19_fixed_shots.png` | check | The Client's size and the dressed walls, v19 |
-| `the-onboarding-script-v11.md` | script (current) | Line by line with the shot list, as of animation v11; v12–v19 changes are in the `ob_anim.py` notes; v1–v10 kept |
+| `the-onboarding-film-v21.md` | the film as built (current) | Shot by shot against v19, the gates and the viewer tests |
+| `the-onboarding-script-v11.md` | script | Line by line with the shot list, as of animation v11; v1–v10 kept |
 | `the-onboarding-concept-v1.md` … `v9.md` | concepts | The development |
 | `ob_storyboard_v1..v3.png` (+ `_mute`), `ob_chain_v1..v2.png` | storyboard | The reaction chain and the mute versions |
 | `ob_cast_v1..v6.png`, `ob_client_looks_v1..v3.png`, `ob_sofia_v1..v3.png`, `ob_set_v1..v5.png` (+ phone checks) | sheets | The Client's looks, Sofía's pearls, the set |
 | `ob_animatic_v1..v2.mp4`, `ob_client_voices_v1.mp4`, `ob_sofia_oh_v1.mp4` | animatics, auditions | The Client's voice is B (`am_fenrir` −4 semitones); "Oh..." take A |
 | `storyline-proposal-act-b.md` | proposal | Act B around the blueprint; STORYLINE v3.2 decides |
 
-Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob`.
+Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob` (file names from `ob_anim.V`). The gates are `qa_ob.py` (bubbles, tails, faces, badges) and `qa_ob_hands.py` (one hand per wrist, a hand shows its forearm; its plant is v19's 1.5). v20 (commit `c7c673e`) was not approved; see lessons 283–284.
 
 ### First Search — [`first-search/`](first-search/)
 
@@ -381,6 +383,9 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 
 | File | Notes |
 |---|---|
+| `on4_v25_1080_part1.mp4`, `on4_v25_1080_part2.mp4` | **The release in two loops (8 Dec), not committed.** 1080×1920, 30 fps, BT.709. Part 1, the teaser (45.6 s, −15.0 LUFS): 0–45.6 s, ends on the white of the club's tunnel into frame 0. Part 2 (44.9 s, −15.6 LUFS): the dark with the cat's eyes dissolving into 2.1–2.3 (the fire escape, the envelope handed over), then 4.1 to the dark: last and first drawing are neighbours in the film. `src/on4_parts.py` cuts them from the master |
+| `on4_film_v25_1080.mp4` | v25 drawn at 1080 (`src/on4_native.py`: every surface 2×, the film's own scale multiplied; the words by `on4_text`), the mask's ears on its top edge (`on4_cast.EARS_ON_MASK`), 80.1 s, not committed |
+| `on4_cover_part1_v1.png`, `on4_cover_part2_v1.png` | Covers v1 (`src/thumb_on4.py`): "Seven Lives" (her hero pose in the lane), "Only for You" (the envelope with the red heart on stage) |
 | `on4_rough_v1.mp4` | **Rough v1**: the animatic with the four voice takes, 68.9 s |
 | `office-noir-4-script-v16.md` | **Current script**, generated from `src/on4_scenes.py`; board v1–v9 changes listed in it |
 | `office-noir-4-concept-v2.md`, `on4_coldtest_*.md`, `on4_motiontest_v*.md` | The concept and the cold and motion tests of the board |

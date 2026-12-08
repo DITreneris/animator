@@ -4,7 +4,8 @@ a box. These are small cut-out hands with a wrist, a palm and fingers, drawn ove
 Each is drawn with its fingers toward -y at the origin given, then rotated by ang and scaled by s.
   pinch(k, x, y, ...)  thumb and index meet at (x, y); the other fingers fold into the palm. For one pearl.
   point(k, x, y, ...)  a closed hand at (x, y), the index finger up. For an interruption.
-  palm(k, x, y, ...)   an open hand, palm up, the heel at (x, y) and the fingers toward -y. For asking to be given."""
+  palm(k, x, y, ...)   an open hand, palm up, the heel at (x, y) and the fingers toward -y. For asking to be given.
+  edge(k, x, y, ...)   fingers curled over a sheet edge. (x, y) is the edge under the fingers. For holding a plan."""
 import math
 from kit import INK, cut, ellipse
 
@@ -99,4 +100,16 @@ def hold_pearl(k, x, y, s, ang, skin, nail=RED, seed=0):
     _finger(c, index, 4.4, skin)
     _nail(c, thumb[-1], thumb[-2], nail, w=3.2, ln=5.0)
     _nail(c, index[-1], index[-2], nail, w=2.9, ln=5.2)
+    c.restore()
+
+
+def edge(k, x, y, s, ang, skin, seed=0):
+    """Fingers curled over the edge of a sheet. (x, y) is that edge, under the fingers.
+    Drawn with the fingers toward -y and the wrist toward +y, then rotated by ang.
+    A left edge (fingers onto the paper, toward +x) is ang = pi/2. A right edge is ang = -pi/2."""
+    c = _begin(k, x, y, s, ang)
+    cut(k, [(-6, 10), (6, 10), (6.6, 24), (-6.6, 24)], skin, shadow=False, lw=1.7)          # the wrist
+    cut(k, [(-8.5, 12), (8.5, 12), (9, -1), (-9, -1)], skin, shadow=False, lw=1.7)          # the palm, on the near side
+    for i, fx in enumerate((-5.2, 0.2, 5.4)):                                               # three fingers hooked over the edge
+        _finger(c, [(fx, 4), (fx + 0.3, -7), (fx + 1.4, -1.5)], 4.0, skin)
     c.restore()

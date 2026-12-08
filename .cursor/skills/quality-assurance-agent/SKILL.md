@@ -99,6 +99,7 @@ On every frame, in this order:
 | Text | 9:16 bubbles inside `speech_gate.SAFE` `(18, 96, 522, 820)`. 16:9 bubbles inside `SAFE_16X9` `(24, 24, 936, 516)`. A bubble covers a face. A named card covers another head, including hair outside the face circle. Painted size under 26, or more than 3 rows |
 | Old room | A 16:9 overlay still uses the 9:16 floor (world y around 800). This room's floor is y 400 |
 | Lock | A new poster, plant, or moved door, desk, or person, done so the shot would frame |
+| Loop | Blueprint 16:9 is not a loop. The pass is `check_film(..., format="16x9", loop_max=None)`. A last frame that is not frame 0 is correct there. Where `check_film` runs on a 9:16 file, it fails `LOOP` when the mean pixel difference between frame 0 and the last frame is above 3/255, and only when both frames decode. It compares pixels only. *The Offer* does not call it. `of_cut.slap_ok` requires the last frame to be Father's palm on the bonnet, and frame 0's fist is the next blow. A two-frame hold has no plant yet. Do not close it from a research document, a score, or a BUILD mark |
 
 Hoodyz adds the gates in `hoodyz/.claude/skills/animation-episode-gates/SKILL.md`: full size at 432 px or wider, prop timeline, dead zones x 60–960 and y 210–1600 at 1080×1920. Those numbers are not the UptimeZ numbers.
 

@@ -22,6 +22,8 @@ What setup() does, in the order the rules page asks for it (docs/rules-hands-and
                      wrist, a `board_two` with a left and a right hand; and, called by name:
                      canon_hands.clutch(k, x, y, w, skin, arm) and canon_hands.wrap_palm(...) (a hold from the palm
                      side: use it where the hold must read; a side-on `grab` did not, in three versions)
+  6 pinch v9.1 (1 Dec, hands_v9_pinch.py): hands_ps.draw(k, "pinch", ...) draws its grip; canon_hands.pinch(...,
+                     pose="reach"|"grip"|"hold") draws the three poses of the job
 
 Not covered, said and not hidden: a rig that draws its own hand without kit.arm (the Client's client_ps.hand, Mom's
 and Noir 2's own `_hand`) is still a second hand system; an episode routes it to hands_ps from the episode (rules page,
@@ -63,6 +65,8 @@ def setup(phone=PHONE, handle=HANDLE):
     import hands_v6 as h6
     rows = (dict(hv.DRAW), hp._wrist, hv.board_two)
     hv.DRAW["palm"], hv.DRAW["fist"] = h6.palm, h6.fist
+    import hands_v9_pinch as h9                         # 1 Dec (Tomas): pinch v9.1, blind test 2/2 over v8
+    hv.DRAW["pinch"] = h9.pinch
     hp._wrist = h6.wrist
     hv.board_two = h6.board_two
     _SET[0] = (hp, keep, hv, all_v4c, rows)
@@ -86,6 +90,27 @@ def clutch(k, x, y, w, skin, arm):
     """Row clutch, with a side (arm: -1 the screen-left hand)."""
     import hands_v6
     return hands_v6.clutch(k, x, y, w, skin, arm)
+
+
+def tap_insert(k, x, y, edge, w, skin, cuff=(0.20, 0.22, 0.30), arm=1):
+    """Row tap_insert for an INSERT, v10 (Tomas, 8 Dec): the pad at (x, y), the hand's back, a cuffed stub out of the
+    frame's edge. At film size the row is still hands_v4.tap_insert (point_t)."""
+    import hands_v10_insert
+    return hands_v10_insert.tap_insert_v10(k, x, y, edge, w, skin, cuff, arm)
+
+
+def phone_insert(k, x, y, s, screen, skin, thumb=-1, cuff=(0.20, 0.22, 0.30), stub=True):
+    """Row phone_grip for an INSERT, v5 (Tomas, 8 Dec): the palm at (x, y) as v4c, upright. At film size: v4c."""
+    import hands_v10_insert
+    return hands_v10_insert.phone_v5(k, x, y, s, screen, skin, thumb, cuff, stub)
+
+
+def pinch(k, x, y, w, skin, d, arm, pose="grip", rim=False):
+    """Row pinch v9.1 with its poses (1 Dec): "reach" (open, on the way), "grip" (on the thing), "hold" (the same
+    contact, the wrist turned). rim=True draws a thin rim from the contact point outward (a sheet, a test); in a film
+    the thing held is drawn by the film, its edge at the contact point (hands_v9_pinch.RIM_X along d from the hand)."""
+    import hands_v9_pinch
+    return hands_v9_pinch.draw(k.c, x, y, w, skin, d, arm, pose, rim)
 
 
 def wrap_palm(c, x, y, w, ang, skin, arm=1, part="all", handle=None):
