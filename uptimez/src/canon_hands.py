@@ -92,6 +92,19 @@ def clutch(k, x, y, w, skin, arm):
     return hands_v6.clutch(k, x, y, w, skin, arm)
 
 
+def tap_insert(k, x, y, edge, w, skin, cuff=(0.20, 0.22, 0.30), arm=1):
+    """Row tap_insert for an INSERT, v10 (Tomas, 8 Dec): the pad at (x, y), the hand's back, a cuffed stub out of the
+    frame's edge. At film size the row is still hands_v4.tap_insert (point_t)."""
+    import hands_v10_insert
+    return hands_v10_insert.tap_insert_v10(k, x, y, edge, w, skin, cuff, arm)
+
+
+def phone_insert(k, x, y, s, screen, skin, thumb=-1, cuff=(0.20, 0.22, 0.30), stub=True):
+    """Row phone_grip for an INSERT, v5 (Tomas, 8 Dec): the palm at (x, y) as v4c, upright. At film size: v4c."""
+    import hands_v10_insert
+    return hands_v10_insert.phone_v5(k, x, y, s, screen, skin, thumb, cuff, stub)
+
+
 def pinch(k, x, y, w, skin, d, arm, pose="grip", rim=False):
     """Row pinch v9.1 with its poses (1 Dec): "reach" (open, on the way), "grip" (on the thing), "hold" (the same
     contact, the wrist turned). rim=True draws a thin rim from the contact point outward (a sheet, a test); in a film

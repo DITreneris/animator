@@ -57,6 +57,12 @@ import sofia_ob as so
 import hands_ob as hd
 from kit import INK, cut, rect, ellipse
 
+KNEEL_X = 28.0      # the close kneel (8.5): placed from x 330, she stood at 300: her hips over where she stood
+KNEEL = [None]      # opt-in (The Onboarding, 7 Dec; rules-legs: a new job, its row first): Pam's legs on the floor with an
+#   upright torso. "back": both knees down, the shins back along the floor, seen; "one": the near knee down, the far
+#   foot flat, its knee up; "heap": no legs, a heap of strips over her to the hem. None: as before (v19 sprawl / upright).
+CANON = [False]     # opt-in (The Onboarding v21, Tomas 7 Dec): hands by the canon through ob_hands (rows, clutch, wrap_palm)
+
 BLUE = (0.16, 0.38, 0.80)
 STRIP = (0.20, 0.42, 0.84)
 LN = 48
@@ -287,7 +293,9 @@ def don(k, x, feet, s=1.0, act="stand", look=None, seed=500, face=None):
     sy = -300 * H + 92
     acts = {
         "stand": ((-8, 0, 8, 0), "neutral", (-1, 0)),
+        "stand_in": ((-8, 0, 4, 0), "neutral", (-1, 0)),   # v21 canon: the screen-right hand nearer him, a gap to Sofía's
         "hand_out": (_pose(H, left=(-112, sy + 40)), "grin", (-1, -0.2)),
+        "push": (_pose(H, left=(-76, sy + 96)), "grin", (-1, -0.2)),   # v22 (7.1): his palm on the terminal's side, pushing it in
         "holds": (_pose(H, left=(-76, sy + 62)), "smug", (-1, -0.2)),
         "set_down": (_pose(H, left=(-66, sy + 86)), "neutral", (1.7, -0.2)),
         "away": (dv.POSE_CHEST, "neutral", (-1.7, -0.9)),
@@ -306,6 +314,26 @@ def don(k, x, feet, s=1.0, act="stand", look=None, seed=500, face=None):
     tip = -0.09 if act == "away" else 0.0                  # caught: his head goes with his eyes
     if tip:
         c.save(); c.translate(x, feet); c.rotate(tip); c.translate(-x, -feet)
+    if CANON[0]:
+        import ob_hands as oh
+        if act == "hand_up":                               # the canon: a raised arm bent 20 deg or more (a straight one is a
+            pose = (pose[0], pose[1], pose[2], 24)         # pole), also when the shot set its own rows (7.4's fist was
+            kit.ARM_POSES["_ob"] = pose                    # straight: independent hand check, 7 Dec)
+        if oh.PLAN:
+            pass                                           # the shot set its rows first (7.4: the fist)
+        elif act in ("hand_out", "push"):
+            oh.plan("palm", "quiet")
+        elif act == "hand_up":
+            oh.plan("quiet", "palm")                       # a hand up for someone to take: open
+            pose = (pose[0], pose[1], pose[2], 24)         # the canon: a raised arm bent 20 deg or more (a straight one is a pole); in, not out of frame
+            kit.ARM_POSES["_ob"] = pose
+        elif act in ("pro", "tug", "tug_down", "tug_low", "tug_low_down"):
+            pose = acts["stand"][0]                        # C1 (7 Dec): no vest tug, the arms at his sides, `quiet`
+            kit.ARM_POSES["_ob"] = pose
+        elif act == "holds":
+            oh.plan(("wrap", -0.25 + math.pi / 2), "quiet")
+        elif act == "set_down":
+            oh.plan(("wrap", math.pi / 2), "quiet")
     try:
         with arms():
             o = dv.don(k, x, feet, s, "_ob", face, look=look or lk, seed=seed, chin=1 if act == "away" else 0)
@@ -315,7 +343,7 @@ def don(k, x, feet, s=1.0, act="stand", look=None, seed=500, face=None):
             c.restore()
     skin = kit.PEOPLE["DON"]["skin"]
     hx, hy = o["hands"][0]
-    if act == "hand_out":                                  # an open palm, toward the Client
+    if act == "hand_out" and not CANON[0]:                 # an open palm, toward the Client
         hd.palm(k, hx + 4 * s, hy + 1 * s, 1.25 * s, -math.pi / 2 - 0.10, skin, seed + 70)
     elif act in ("pro", "tug", "tug_down", "tug_low", "tug_low_down"):                # 10 % more professional: brows up, a tight wide smile
         ex, ey = o["head"]
@@ -326,7 +354,9 @@ def don(k, x, feet, s=1.0, act="stand", look=None, seed=500, face=None):
         c.set_line_width(3.6 * s)
         for sx in (-1, 1):
             c.move_to(ex + sx * 12 * s, ey - 33 * s); c.line_to(ex + sx * 36 * s, ey - 35 * s); c.stroke()
-    if act in ("tug", "tug_down", "tug_low", "tug_low_down"):   # a fist on each front edge of the vest, thumbs outside
+    if act in ("tug", "tug_down", "tug_low", "tug_low_down") and CANON[0]:
+        pass
+    elif act in ("tug", "tug_down", "tug_low", "tug_low_down"):   # a fist on each front edge of the vest, thumbs outside
         for sd, (fx_, fy_) in zip((-1, 1), o["hands"]):
             c.save(); c.translate(fx_, fy_); c.scale(s, s)
             ellipse(k, -sd * 9.5, -3.5, 5.2, 8.0, skin, seed + 74 + sd, shadow=False, lw=1.8)      # the thumb, over the edge
@@ -344,7 +374,11 @@ def don(k, x, feet, s=1.0, act="stand", look=None, seed=500, face=None):
             roll(k, hx, hy + 6 * s, s, 0.0, ln=96)
         else:
             roll(k, hx, hy - 6 * s, s, -0.25, ln=140)
-        ellipse(k, hx, hy, 10.2 * s, 10.2 * s, kit.PEOPLE["DON"]["skin"], seed + 70, shadow=False, lw=2 * s)
+        if CANON[0]:
+            import ob_hands as oh
+            oh.wrap_front(k, hx, hy, 17 * 1.15 * s, (-0.25 if act == "holds" else 0.0) + math.pi / 2, kit.PEOPLE["DON"]["skin"], (0, 1))
+        else:
+            ellipse(k, hx, hy, 10.2 * s, 10.2 * s, kit.PEOPLE["DON"]["skin"], seed + 70, shadow=False, lw=2 * s)
     return o
 
 
@@ -353,6 +387,29 @@ def _band(k, a, b, w0, w1, col, lw=1.9):
     nx, ny = -math.sin(ang), math.cos(ang)
     cut(k, [(a[0] + nx * w0 / 2, a[1] + ny * w0 / 2), (b[0] + nx * w1 / 2, b[1] + ny * w1 / 2),
             (b[0] - nx * w1 / 2, b[1] - ny * w1 / 2), (a[0] - nx * w0 / 2, a[1] - ny * w0 / 2)], col, shadow=False, lw=lw)
+
+
+def _heap(k, x, floor, s, seed):
+    """KNEEL "heap": a mound of shredded strips in front of her, from the floor to above her hem."""
+    import random
+    c = k.c
+    c.save(); c.translate(x, floor); c.scale(s, s)
+    pts = [(-92, 0)] + [(-92 + 184 * i / 12.0, -12 - 66 * math.sin(math.pi * i / 12.0) ** 0.8) for i in range(1, 12)] + [(92, 0)]
+    cut(k, pts, (0.30, 0.46, 0.86), shadow=False, lw=2)
+    r = random.Random(seed)
+    c.save(); c.new_path(); c.move_to(*pts[0])
+    for q in pts[1:]:
+        c.line_to(*q)
+    c.close_path(); c.clip()
+    for _ in range(46):
+        u = r.uniform(-0.95, 0.95)
+        top = -12 - 66 * math.cos(u * math.pi / 2) ** 0.8
+        y_ = r.uniform(top + 8, -6)
+        c.save(); c.translate(u * 88, y_); c.rotate(r.uniform(-1.2, 1.2))
+        rect(k, -11, -2.2, 22, 4.4, STRIP, seed + 7, shadow=False, lw=1.0)
+        c.restore()
+    c.restore()
+    c.restore()
 
 
 def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, upright=False):
@@ -366,18 +423,50 @@ def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, uprigh
     H = kit.PEOPLE["PAM"]["h"]
     sy = -300 * H + 92
     lean, ox, oy = -33.0, 8.0, -60.0 - px.HEM              # her hips are over her knees, 60 above the floor
-    if upright:
+    if upright or KNEEL[0]:
         lean = -8.0
+    if KNEEL[0] and not upright:                           # the kneel turns her upright about her feet, which moved her
+        import pam_mf as pm_k                              # head right and out of 8.5 and 9.1: the whole figure goes left
+        if s < 1.0:                                        # wide (9.1, 10.4, 10.5): her head where v19 had it
+            x -= pm_k.HY * (math.sin(math.radians(8.0)) - math.sin(math.radians(33.0))) * s
+        else:                                              # close (8.5): her hips over where she stood before kneeling
+            x -= KNEEL_X * s
     T = px.TROUSERS
     c.save(); c.translate(x, floor); c.scale(s, s)
-    if upright:
+    kn = KNEEL[0]
+    if kn:
+        upright = True
+    if kn in ("back", "one"):
+        def shoe(x_, y_, ang, flat=False):
+            c.save(); c.translate(x_, y_); c.rotate(ang)
+            ellipse(k, 0, 0, 16 if flat else 9, 8 if flat else 15, px.TRAINER, seed + 63, shadow=False, lw=1.8)
+            c.restore()
+        if kn == "back":                                   # both knees down; the shins back along the floor, the toes down
+            for hip, knee, foot, w0 in (((-6, -66), (-24, -12), (44, -8), 21), ((12, -66), (-6, -12), (60, -8), 24)):
+                _band(k, knee, foot, 15, 12, T)
+                shoe(foot[0] + 8, foot[1] - 4, 1.2)
+                _band(k, hip, knee, w0, w0 - 4, T)
+                ellipse(k, knee[0], knee[1], w0 / 2 + 1, w0 / 2 + 1, T, seed + 62, shadow=False, lw=1.9)
+        else:                                              # the far knee up, its foot flat; the near knee down
+            _band(k, (-68, -56), (-66, -12), 21, 18, T)                                       # the far shin, upright
+            shoe(-76, -7, 0.0, flat=True)
+            _band(k, (-6, -66), (-68, -56), 27, 23, T)                                        # the far thigh, forward
+            ellipse(k, -68, -56, 12.5, 12.5, T, seed + 62, shadow=False, lw=1.9)
+            _band(k, (-6, -12), (58, -10), 20, 16, T)                                         # the near shin, back
+            c.save(); c.translate(70, -16); c.rotate(-0.55)                                   # its shoe on its toe, the
+            ellipse(k, 0, 0, 15, 8, px.TRAINER, seed + 63, shadow=False, lw=1.8)              # heel up behind her
+            c.restore()
+            _band(k, (12, -66), (-6, -12), 29, 24, T)                                         # the near thigh, down
+            ellipse(k, -6, -12, 14, 14, T, seed + 64, shadow=False, lw=1.9)
+        upright = "drawn"
+    if upright is True and kn != "heap":
         _band(k, (-6, -76), (-12, -18), 22, 18, T)                                            # the far thigh, down to a knee
         ellipse(k, -12, -18, 12, 12, T, seed + 62, shadow=False, lw=1.9)                      # the far knee, on the floor
         ellipse(k, -12, -6, 7, 8, px.TRAINER, seed + 61, shadow=False, lw=1.5)                # the far shoe, under the knee
         _band(k, (14, -76), (10, -18), 24, 20, T)                                             # the near thigh, nearly upright
         ellipse(k, 10, -18, 13, 13, T, seed + 64, shadow=False, lw=1.9)                       # the near knee, on the floor
         ellipse(k, 12, -6, 7, 8, px.TRAINER, seed + 63, shadow=False, lw=1.5)                 # the near shoe, under the knee
-    else:
+    elif upright is False:                                 # v19 sprawl (KNEEL None, not upright)
         ellipse(k, 56, -15, 8, 14, px.TRAINER, seed + 61, shadow=False, lw=1.8)                # the far shoe, on its toe
         _band(k, (-6, -66), (-33, -12), 22, 19, T)                                            # the far thigh, the far knee
         ellipse(k, -33, -12, 10.5, 10.5, T, seed + 62, shadow=False, lw=1.9)
@@ -387,7 +476,7 @@ def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, uprigh
         ellipse(k, 0, 0, 9, 16, px.TRAINER, seed + 63, shadow=False, lw=2)
         c.set_source_rgb(0.55, 0.58, 0.64); c.set_line_width(1.6); c.move_to(5, -12); c.line_to(5, 12); c.stroke()   # its sole
         c.restore()
-    if not upright:
+    if upright is False:
         _band(k, (10, -66), (-12, -13), 25, 21, T)                                            # the near thigh, upright
         ellipse(k, -12, -13, 11.5, 11.5, T, seed + 64, shadow=False, lw=1.9)                   # the near knee, on the floor
     c.set_source_rgb(*px.TROUSERS_DARK); c.set_line_width(1.6); c.move_to(6, -56); c.line_to(-9, -20); c.stroke()
@@ -396,6 +485,10 @@ def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, uprigh
     c.restore()
     c.set_source_rgb(*T)                                                                      # no line where a thigh leaves it
     joins = ((14, 10, 22), (-6, -12, 18)) if upright else ((10, -12, 21), (-6, -33, 18))
+    if kn == "back":
+        joins = ((12, -6, 22), (-6, -24, 18))
+    elif kn == "one":
+        joins = ((12, -6, 22),)
     for hx_, kx_, w_ in joins:
         c.save(); c.translate(hx_, -66); c.rotate(math.atan2(-(kx_ - hx_), 53)); c.rectangle(-w_ / 2 + 1.2, -4, w_ - 2.4, 24); c.fill()
         c.restore()
@@ -409,6 +502,9 @@ def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, uprigh
     loc = lambda wx, wy: ((wx - ox) * math.cos(th) + (wy - oy) * math.sin(th), -(wx - ox) * math.sin(th) + (wy - oy) * math.cos(th))
     reach = (-28 + 8 * pick, -22 - 48 * pick) if upright else (-157 + 44 * pick, -11 - 66 * pick)
     pose = _pose(H, left=loc(*reach), right=(14, sy + 60))
+    if CANON[0]:
+        import ob_hands as oh
+        oh.plan("none" if pick > 0 else "palm", ("wrap", math.pi / 2 - 0.5))
     old = px._legs
     px._legs = lambda *a, **kw: None                       # her legs are the ones above
     kit.ARM_POSES["_ob"] = pose
@@ -431,6 +527,23 @@ def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, uprigh
     for (sx_, u, f) in ((-40, pose[0], pose[1]), (40, pose[2], pose[3])):
         lx, ly = sx_ + (d(u)[0] + d(u + f)[0]) * LN, sy + (d(u)[1] + d(u + f)[1]) * LN
         hands.append((x + (ox + lx * math.cos(th) - ly * math.sin(th)) * s, floor + (oy + lx * math.sin(th) + ly * math.cos(th)) * s))
+    if CANON[0]:                                           # the canon: a strip by its end in a pinch, the rest in a wrap
+        import ob_hands as oh
+        skin = kit.PEOPLE["PAM"]["skin"]
+        if pick > 0:
+            lx_, ly_ = hands[0]
+            cx_, cy_, a_ = oh.pinch_contact(k, lx_, ly_, skin)   # the strip's end between her pads, running on away
+            c.save(); c.translate(cx_, cy_); c.rotate(a_); c.scale(s, s)     # from them (hands plan v2)
+            rect(k, -3, -3, 34, 6, STRIP, seed + 65, shadow=False, lw=1.2)
+            c.restore()
+            oh.pinch(k, lx_, ly_, 17 * 1.15 * s, skin, pose="hold")
+        rx, ry = hands[1]
+        strips(k, rx - 2 * s, ry - 3 * s, s, n=6, seed=seed + 60, fan=0.5)
+        oh.wrap_front(k, rx, ry, 17 * 1.15 * s, math.pi / 2 - 0.5, skin)
+        hx, hy = HEAD_OF(x, floor, s, ox, oy, th)
+        if kn == "heap":
+            _heap(k, x, floor, s, seed)
+        return {"head": (hx, hy), "hands": hands, "lean": lean}
     if pick > 0:                                                                              # the one she has just lifted
         lx_, ly_ = hands[0]
         c.save(); c.translate(lx_, ly_); c.rotate(-0.9); c.scale(s, s)
@@ -441,6 +554,8 @@ def pam_floor(k, x, floor, s=1.0, up=False, look=None, seed=40, pick=0.0, uprigh
     strips(k, rx - 2 * s, ry - 3 * s, s, n=6, seed=seed + 60, fan=0.5)                         # what she has collected
     ellipse(k, rx, ry, 10.5 * s, 10.5 * s, kit.PEOPLE["PAM"]["skin"], seed + 84, shadow=False, lw=2 * s)
     hx, hy = HEAD_OF(x, floor, s, ox, oy, th)
+    if kn == "heap":
+        _heap(k, x, floor, s, seed)
     return {"head": (hx, hy), "hands": hands, "lean": lean}
 
 
@@ -509,14 +624,18 @@ def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=No
         return pam_floor(k, x, feet, s, act == "floor_up", look, seed)
     H = kit.PEOPLE["PAM"]["h"]
     sy = -300 * H + 92
-    hold = (-20, sy + 62)
+    hold = (-30, sy + 64) if CANON[0] else (-20, sy + 62)   # canon: the grip's fingers on the far bezel clear of her badge
     acts = {
         "stand": ((-8, 0, 8, 0), (-0.6, 0.0)),
         "typing": (_pose(H, left=hold, right=(14, sy + 50)), (-0.2, 0.9)),
-        "finger": (_pose(H, left=hold, right=(90, sy - 26)), (-0.9, 0.6)),
-        "lower": (_pose(H, left=hold)[:2] + (15, 120), (-0.8, -0.1)),     # the arm at her side, the forearm folded up
+        "finger": ((_flip_r if FINGER_CHEST[0] == "flip" else (lambda p_: p_))(_pose(H, left=hold, right=FINGER_AT[0](sy))) if FINGER_CHEST[0] else
+                   _pose(H, left=hold, right=(74, sy - 12) if CANON[0] else (90, sy - 26)), (-0.9, 0.6)),   # canon: a
+        #                                                    warning finger in front of her, clear of the frame's edge
+        "lower": (_pose(H, left=hold)[:2] + ((15, 60) if CANON[0] else (15, 120)), (-0.8, -0.1)),   # the arm at her side, the
+        #                                                    forearm folded up (canon: less, the hand clear of her badge)
         "empty": (_pose(H, left=(-22, sy + 60), right=(22, sy + 60)), (-0.2, 0.9)),
-        "empty_low": (_pose(H, left=(-22, sy + 84), right=(22, sy + 84)), (-0.2, 0.9)),   # v5: her hands below her badge
+        "empty_low": (_pose(H, left=(-22 - (8 if CANON[0] else 0), sy + 84), right=(22 + (8 if CANON[0] else 0), sy + 84)),
+                      (-0.2, 0.9)),   # v5: her hands below her badge; canon: apart (two hands near read as holding hands)
         "kneel": (_pose(H, left=(-74, sy + 70), right=(26, sy + 40)), (-0.7, 0.9)),
         "crouch": (_pose(H, left=(-70, sy + 84), right=(30, sy + 70)), (-0.7, 1.0)),   # on her way down to the strips
     }
@@ -527,6 +646,13 @@ def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=No
     drop = 106 * s if act == "kneel" else 46 * s if act == "crouch" else 0
     if act in ("kneel", "crouch"):
         c.save(); c.rectangle(x - 400 * s, feet - 700 * s, 800 * s, 700 * s); c.clip()
+    if CANON[0]:
+        import ob_hands as oh
+        right = {"typing": "point_t", "finger": FINGER_ROW[0] if FINGER_CHEST[0] else "point", "kneel": ("wrap", math.pi / 2 - 0.5),
+                 "empty": "palm", "empty_low": "palm"}.get(act, "quiet")
+        left = "none" if (act in ("typing", "finger", "lower") and tablet) else "palm" if act in ("empty", "empty_low") else "quiet"
+        if not oh.PLAN:                                    # a plan the shot set first wins (1.5a: her hands are pam_arms')
+            oh.plan(left, right)
     try:
         with arms():
             o = pb.pam(k, x, feet + drop, s, pose, face or "neutral", look=look or lk, seed=seed,
@@ -543,6 +669,16 @@ def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=No
         c.restore()
     skin = kit.PEOPLE["PAM"]["skin"]
     (lx, ly), (rx, ry) = o["hands"]
+    if CANON[0]:                                           # the canon: a tablet in one hand is the phone grip
+        if act in ("typing", "finger", "lower") and tablet:
+            c.save(); c.translate(lx, ly); c.scale(s, s)
+            so._grip_tablet(k, 0, 0, -0.08, "form", seed, skin=skin, body_x=(x - lx) / s)   # her thumb toward her middle
+            c.restore()
+        if act == "kneel":
+            import ob_hands as oh
+            strips(k, rx, ry - 4 * s, s, n=7, seed=seed + 60, fan=0.55)
+            oh.wrap_front(k, rx, ry, 17 * 1.15 * s, math.pi / 2 - 0.5, skin)
+        return o
     if act in ("typing", "finger", "lower"):               # her tablet, the form on it
         if tablet:
             so.tablet(k, lx + 22 * s, ly - 12 * s, -0.08, "form", seed + 80) if s == 1.0 else _scaled(k, lx + 22 * s, ly - 12 * s, s, seed)
@@ -555,6 +691,19 @@ def pam(k, x, feet, s=1.0, act="stand", look=None, floor=None, seed=40, hands=No
         strips(k, rx, ry - 4 * s, s, n=7, seed=seed + 60, fan=0.55)
         ellipse(k, rx, ry, 10.5 * s, 10.5 * s, skin, seed + 84, shadow=False, lw=2 * s)
     return o
+
+
+def _flip_r(p):
+    """The same hand point for the screen-right arm, the elbow on the other side of the shoulder-hand line (out and
+    down, not across her chest and her badge)."""
+    return p[:2] + (p[2] + p[3], -p[3])
+
+
+FINGER_AT = [lambda sy: (50, sy + 34)]                  # in front of her chest, beside her badge, inside the frame
+FINGER_ROW = [("dir", "point", (0.45, -0.89))]          # the finger up and a little out: the wrist bends from the forearm
+FINGER_CHEST = [False]            # opt-in (v22, hands plan v3 step 6): Pam's "wait" finger in front of her chest, straight up
+#   (canon: "a counting or warning finger goes in front of the chest"; at (74, sy - 12) it stood by her ear and read as
+#   a phone call: hand check, 8 Dec, twice)
 
 
 def _scaled(k, x, y, s, seed):

@@ -27,7 +27,7 @@ import hands_ob as hd
 import sofia_v4 as sf
 
 # Skin discs that are not hands, by where they are drawn, each with its reason (a portrait's head is not a hand).
-NOT_HANDS = {"ob_sofia_sheet.py:91": "the head in the CV's photo (6.7, 6.8)"}
+NOT_HANDS = {"ob_sofia_sheet.py:96": "the head in the CV's photo (6.7, 6.8)"}
 
 GATE = {"arms": [], "loose": [], "depth": 0, "cuts": {}}
 ARM_NAMES = ("arm", "_arm", "limb", "_bare")
