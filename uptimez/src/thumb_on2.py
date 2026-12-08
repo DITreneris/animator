@@ -6,7 +6,10 @@ with the film's own kit in the v25 look. Rebuilt after an outside review (concep
 knows"): her face close and large, looking at us with her smirk; the Shadow's fedora and shoulders big and sharp on
 a lit wall right behind her shoulder, his shadow falling across one side of her face; one headline card, "The Shadow
 of Fate", and OFFICE NOIR 2 as a small label; the blinds fainter; no clock.
-Usage: python3 thumb_on2.py out.png"""
+v4 (opt-in, V4 / --v4; Tomas 8 Dec "redraw hand"): his arm and hand as the film's v44 draws the Shadow (on2_board
+._arm_in44 through the one arm drawer): from his own shoulder, the elbow down, the white cuff, the watch on the wrist,
+the canon's palm on her shoulder. Without it v3 draws byte for byte.
+Usage: python3 thumb_on2.py out.png [--v4]"""
 import sys
 import math
 import cairo
@@ -17,6 +20,7 @@ import client_ob as co
 from kit import Ctx
 
 b, n, eng = m.b, m.n, m.eng
+V4 = [False]                                                             # v4 (opt-in): the film's v44 arm and hand
 SX, SFEET, SS = 318, 1450, 3.1                                           # her: centre, feet, scale (her head is large)
 
 
@@ -36,7 +40,17 @@ def picture():
     c.set_source_rgb(0.78, 0.78, 0.80); c.set_line_width(2.6); c.set_line_cap(1)   # the lamp on his brim and his collar
     c.move_to(18, 362); c.curve_to(90, 352, 200, 352, 300, 344); c.stroke()
     c.move_to(30, 420); c.curve_to(70, 440, 110, 470, 140, 520); c.stroke()     # his collar, clear of her hair
-    b.arm_in(k, -70, 900, hx - 150, hy + 245)                            # his lit hand, the watch, coming for her shoulder
+    if V4[0]:                                                            # v4: from his own shoulder, the one arm drawer
+        import canon_hands as ch
+        ch.setup()
+        b.ARM44[0] = True
+        try:
+            b.arm_in(k, -70, 900, hx - 150, hy + 245, shoulder=(40, 720), shape="palm")   # his near shoulder, in his coat on the left
+        finally:
+            b.ARM44[0] = False
+            ch.teardown()
+    else:
+        b.arm_in(k, -70, 900, hx - 150, hy + 245)                        # his lit hand, the watch, coming for her shoulder
     c.save()                                                             # his shadow across the near side of her face
     c.translate(hx - 150, hy - 120); c.rotate(0.18)
     c.set_source_rgba(0, 0, 0, 0.42)
@@ -69,4 +83,6 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "../office-noir-2/on2_cover_v3.png")
+    V4[0] = "--v4" in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--v4"]
+    main(args[0] if args else ("../office-noir-2/on2_cover_v4.png" if V4[0] else "../office-noir-2/on2_cover_v3.png"))

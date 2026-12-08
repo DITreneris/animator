@@ -785,6 +785,9 @@ def handle_grip(k, x, y, w, ang, skin=SKIN_LIGHT):
     c.restore()
 
 
+KNUCKLE = [None]   # opt-in (Noir 2 v44): the knuckles' highlight colour (a glove's shine, not white skin); None: as before
+
+
 def clutch(k, x, y, w, skin=SKIN_LIGHT):
     """v3 (iteration 2): a fist CLUTCHING an edge, (x, y) on the edge's top: the back of the hand on top of it, four
     fingers curling DOWN over its front (long, side by side, the knuckles white), the thumb under it."""
@@ -796,7 +799,7 @@ def clutch(k, x, y, w, skin=SKIN_LIGHT):
     c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.2); c.stroke()
     for kx in (-0.40, -0.13, 0.14, 0.41):                                                   # four fingers, down over the front
         _capsule(c, kx * w, -0.05 * w, kx * w, 0.42 * w, 0.22 * w, skin)
-        c.set_source_rgb(0.99, 0.93, 0.88); c.arc(kx * w, -0.02 * w, 0.07 * w, 0, 2 * math.pi); c.fill()   # white knuckles
+        c.set_source_rgb(*(KNUCKLE[0] or (0.99, 0.93, 0.88))); c.arc(kx * w, -0.02 * w, 0.07 * w, 0, 2 * math.pi); c.fill()   # white knuckles
     c.restore()
 
 

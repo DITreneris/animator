@@ -62,6 +62,8 @@ HY = BT - 52                                             # a thick neck: the hea
 SH = (86, BT + 26)
 LN1, LN2 = 63, 60
 HAND = 24
+CANON_HANDS = [None]   # opt-in (Noir 2 v44): (left row, right row) of hands_ps for his two hands ("quiet", "palm"...; None: no
+                       # hand, the caller draws it); the rig's own hand, its oil creases and its inline open hand are not drawn
 HEAD = 1.10
 TOP = HY - 70
 TILT = -0.035                                            # the upper body, tipped toward the leg that carries him
@@ -77,6 +79,8 @@ LOOKS = {
 
 
 NO_FOB = [False]                                           # fs v32: the 0:48 shot leaves the car fob off
+LIMB44 = [None]                                            # opt-in (Noir 2 v44): f(k, sx, sy, u, f, ln1, ln2, w1, w2, col, skin, seed, side) draws the arm
+                                                           # alone (upper arm, then forearm over it) and returns the wrist; the hand is drawn last
 ELBOW = [False]                                            # sheet only: a jacket disc in the sleeve gap. Off, the two segments stay.
 QUIET = [False]                                            # sheet only: cheek, wrinkles and hair shine at about half. The broken nose stays.
 
@@ -351,11 +355,32 @@ def client(k, x, feet, s=1.0, pose="arrive", face="confident", look=(0, 0), seed
         sx_ = side * SH[0]
         ex, ey = sx_ + _d(u)[0] * LN1, sy_ + _d(u)[1] * LN1
         hr = 17 if (side == 1 and pocket) else HAND                           # in the pocket only the heel of it shows
-        hx, hy_ = limb(k, sx_, sy_, u, f_, LN1, LN2, 47, 39, J, J, SKIN, hr, seed + 10 + side)
+        if LIMB44[0]:                                                        # opt-in (Noir 2 v44, 8 Dec): the one arm drawer
+            hx, hy_ = LIMB44[0](k, sx_, sy_, u, f_, LN1, LN2, 47, 39, J, SKIN, seed + 10 + side, side)
+        elif CANON_HANDS[0]:                                                 # opt-in (Noir 2 v44): the canon's hand at the arm's end
+            import kit as _kit, hands_ps as _hp
+            row = CANON_HANDS[0][0 if side < 0 else 1]
+            _old = _kit.HAND[0]
+
+            def _hook(k_, hx_, hy__, w_, skin_, seed_, d_, sd_, row=row, side=side):
+                keep = _hp.GLOVE[0]; _hp.GLOVE[0] = None
+                try:
+                    if row:
+                        _hp.draw(k_, row, hx_, hy__, w_ * 1.25, skin_, d_, side)
+                finally:
+                    _hp.GLOVE[0] = keep
+            _kit.HAND[0] = _hook
+            try:
+                hx, hy_ = limb(k, sx_, sy_, u, f_, LN1, LN2, 47, 39, J, J, SKIN, hr, seed + 10 + side)
+            finally:
+                _kit.HAND[0] = _old
+        else:
+            hx, hy_ = limb(k, sx_, sy_, u, f_, LN1, LN2, 47, 39, J, J, SKIN, hr, seed + 10 + side)
         if ELBOW[0]:                                                     # fills the gap where the two sleeves meet
             ellipse(k, ex, ey, 18, 18, J, seed + 15 + side, shadow=False, outline=False)
-        ellipse(k, side * (SH[0] - 1), sy_ - 1, 23, 20, J, seed + 14 + side, shadow=False, lw=2)   # the shoulder
-        c.set_source_rgb(*J); c.rectangle(min(side * 60, side * 86), sy_ - 12, 26, 32); c.fill()
+        if not LIMB44[0]:                                                # (the one arm drawer grows the arm out of the body)
+            ellipse(k, side * (SH[0] - 1), sy_ - 1, 23, 20, J, seed + 14 + side, shadow=False, lw=2)   # the shoulder
+            c.set_source_rgb(*J); c.rectangle(min(side * 60, side * 86), sy_ - 12, 26, 32); c.fill()
         ux, uy = (hx - ex) / LN2, (hy_ - ey) / LN2
         px, py = -uy, ux
         wx, wy = hx - ux * (hr + 1), hy_ - uy * (hr + 1)                   # a white shirt cuff under the sleeve
@@ -368,7 +393,18 @@ def client(k, x, feet, s=1.0, pose="arrive", face="confident", look=(0, 0), seed
                 STEEL, shadow=False, lw=1.4)
             ellipse(k, bx, by_, 10, 10, GOLD, seed + 18, shadow=False, lw=1.6)
             ellipse(k, bx, by_, 6.4, 6.4, (0.10, 0.16, 0.14), seed + 19, shadow=False, lw=1.0)
-        if side == 1 and pocket:                                             # the hand is in his trouser pocket
+        if LIMB44[0]:                                                        # the hand last, over the cuff and the watch
+            import hands_ps as _hp
+            row = (CANON_HANDS[0] or ("quiet", "quiet"))[0 if side < 0 else 1]
+            if row:
+                keep = _hp.GLOVE[0]; _hp.GLOVE[0] = None
+                try:
+                    _hp.draw(k, row, hx, hy_, hr / 0.6 * 0.8 * 1.25, SKIN, (ux, uy), side)
+                finally:
+                    _hp.GLOVE[0] = keep
+        elif CANON_HANDS[0]:                                                 # (no creases, no inline hand: the canon's is drawn)
+            pass
+        elif side == 1 and pocket:                                             # the hand is in his trouser pocket
             c.set_source_rgb(*TROUSERS)
             c.move_to(hx - 24, hy_ + 4); c.line_to(hx + 18, hy_ - 6); c.line_to(hx + 20, hy_ + 30)
             c.line_to(hx - 24, hy_ + 30); c.close_path(); c.fill()

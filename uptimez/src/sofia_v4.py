@@ -51,6 +51,9 @@ POSES = {   # (left upper, left fore, right upper, right fore): kit.arm angles, 
 }
 
 
+NO_BALL = [False]                                     # opt-in: _arm leaves the wrist bare for a canon hand drawn by the caller
+
+
 def _arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     """Rolled sleeves: ivory upper arm, bare forearm, red nail tip."""
     d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
@@ -64,6 +67,8 @@ def _arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     nx, ny = -math.sin(ang) * (w / 2 + 2), math.cos(ang) * (w / 2 + 2)
     cx, cy = ex - (ex - sx) * 0.12, ey - (ey - sy) * 0.12
     cut(k, [(cx + nx, cy + ny), (ex + nx, ey + ny), (ex - nx, ey - ny), (cx - nx, cy - ny)], BLOUSE, shadow=False, lw=2)
+    if NO_BALL[0]:                                    # opt-in (Noir 2 v44): the caller draws the canon hand here; no ball, no nail
+        return hx, hy
     ellipse(k, hx, hy, w * 0.6, w * 0.6, SKIN, seed, shadow=False, lw=2)
     fa = math.atan2(hy - ey, hx - ex)
     ellipse(k, hx + math.cos(fa) * 7, hy + math.sin(fa) * 7, 3.2, 3.2, RED, seed + 1, shadow=False, outline=False)
