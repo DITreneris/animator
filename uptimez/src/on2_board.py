@@ -191,8 +191,62 @@ def vignette(cc, a=0.24):
     g.add_color_stop_rgba(0, 0, 0, 0, 0.0); g.add_color_stop_rgba(1, 0, 0, 0, a); cc.set_source(g); cc.paint()
 
 
-def arm_in(k, x0, y0, x1, y1, w=58):
-    """The Shadow's arm from off screen to his lit hand at (x1, y1): a black sleeve, a white cuff, the watch, fingers."""
+def _arm_in44(k, x0, y0, x1, y1, w, shoulder=None, shape="palm"):
+    """v44 (Tomas 7 Dec, the barman's rule for every arm): the Shadow's arm as two bones of a fixed length (3.3 w each),
+    always bent the same (the elbow down, about 116 deg inside), so it never reads as a pole or a strip. The shoulder
+    is set back along the caller's line from the hand. The sleeve tapers from the shoulder to a round elbow and on to
+    the cuff; a grey rim on its edge so it reads on the dark; the white cuff, the watch on the wrist, row palm."""
+    c = k.c
+    L = 3.3 * w
+    if shoulder:                                           # his own shoulder in the shot: the arm from it (the elbow down)
+        sx, sy = shoulder
+        dx, dy = x1 - sx, y1 - sy
+        dl = math.hypot(dx, dy) or 1.0
+        ux, uy = dx / dl, dy / dl
+        D = min(dl, 2 * L * 0.97)
+    else:                                                  # from off screen: the shoulder back along the caller's line
+        dx, dy = x1 - x0, y1 - y0
+        dl = math.hypot(dx, dy) or 1.0
+        ux, uy = dx / dl, dy / dl
+        D = 2 * L * 0.85
+        sx, sy = x1 - ux * D, y1 - uy * D
+    h = math.sqrt(max(0.0, L * L - (D / 2) ** 2))
+    nx, ny = -uy, ux
+    mx_, my_ = sx + ux * D / 2, sy + uy * D / 2
+    out_ = lambda px_, py_: max(-px_, px_ - 540, -py_, py_ - 960)
+    if shoulder:
+        if ny < 0:                                         # the elbow sags down
+            nx, ny = -nx, -ny
+    elif out_(mx_ + nx * h, my_ + ny * h) < out_(mx_ - nx * h, my_ - ny * h):   # the elbow the further out of the frame
+        nx, ny = -nx, -ny
+    ex, ey = mx_ + nx * h, my_ + ny * h
+    g = math.atan2(y1 - ey, x1 - ex)
+    cg, sg = math.cos(g), math.sin(g)
+    rim = (0.42, 0.42, 0.46)
+    wE = w * 0.46
+    cuff_at = (x1 - cg * 40, y1 - sg * 40)
+    n._limb44(k, (sx, sy), (ex, ey), cuff_at, ((0.0, w * 0.56), (0.5, w * 0.54), (1.0, wE)),
+              ((0.0, wE), (0.3, wE * 1.04), (1.0, w * 0.36)), n.BLACK, ink=rim, from_body=bool(shoulder), crease=False,
+              who="Shadow", side=1)                        # (8 Dec) the one arm drawer: upper arm, then the forearm over it
+    n.LIMBS44[-1]["H"] = c.user_to_device(x1 - cg * 12, y1 - sg * 12)   # his forearm ends in the white cuff, then the hand
+    n._seg(k, cuff_at[0], cuff_at[1], x1 - cg * 22, y1 - sg * 22, w * 0.70, w * 0.62, (0.97, 0.97, 0.95), 2.6)
+    n._bare_hand(k, shape, x1 - cg * 12, y1 - sg * 12, w * 1.10, (cg, sg), 1, co.SKIN)
+    px, py = -sg, cg
+    wx, wy = x1 - cg * 30, y1 - sg * 30
+    ellipse(k, wx - px * 20, wy - py * 20, 14, 14, (0.20, 0.20, 0.22), 404, shadow=False, lw=2.6)
+    ellipse(k, wx - px * 20, wy - py * 20, 7.5, 7.5, (0.92, 0.92, 0.88), 405, shadow=False, lw=1.4)
+    return (sx, sy), (ex, ey)
+
+
+ARM44 = [False]                                            # v44 opt-in (on2_motion sets it under V44)
+
+
+def arm_in(k, x0, y0, x1, y1, w=58, shoulder=None, shape="palm"):
+    """The Shadow's arm from off screen to his lit hand at (x1, y1): a black sleeve, a white cuff, the watch, fingers.
+    shoulder (v44 only): his own shoulder, when he is in the shot."""
+    if ARM44[0]:
+        _arm_in44(k, x0, y0, x1, y1, w, shoulder, shape)
+        return
     n._seg(k, x0, y0, x1, y1, w, w * 0.78, n.BLACK)
     g = math.atan2(y1 - y0, x1 - x0)
     if n.ARMS2[0] and n.SLEEVE[0]:                         # v35 (Noir 2; off from v36, "a wire with a glove" 3/3): his sleeve's edge in the light, so the hand has an arm; the hand is hands_ps's
@@ -214,6 +268,12 @@ def arm_in(k, x0, y0, x1, y1, w=58):
     wx, wy = x1 - math.cos(g) * 30, y1 - math.sin(g) * 30
     cx, cy = x1 - math.cos(g) * 44, y1 - math.sin(g) * 44
     n._seg(k, cx, cy, x1 - math.cos(g) * 20, y1 - math.sin(g) * 20, w * 0.84, w * 0.80, (0.97, 0.97, 0.95), 2.6)
+    if n.V44[0]:                                           # v44: row palm (his hand reaching, or flat on the napkin), the watch
+        n._bare_hand(k, "palm", x1 - math.cos(g) * 14, y1 - math.sin(g) * 14, 64, (math.cos(g), math.sin(g)), 1, co.SKIN)
+        px, py = -math.sin(g), math.cos(g)
+        ellipse(k, wx - px * 22, wy - py * 22, 15, 15, (0.20, 0.20, 0.22), 404, shadow=False, lw=2.6)
+        ellipse(k, wx - px * 22, wy - py * 22, 8, 8, (0.92, 0.92, 0.88), 405, shadow=False, lw=1.4)
+        return
     ellipse(k, x1, y1, 33, 29, co.SKIN, 403, shadow=False, lw=3.2)
     for i in range(3):
         fx, fy = x1 + math.cos(g) * 26 - math.sin(g) * (i - 1) * 15, y1 + math.sin(g) * 26 + math.cos(g) * (i - 1) * 15

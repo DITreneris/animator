@@ -15,6 +15,7 @@ Nothing here changes an earlier module: every look is put on while the figure is
                arm, a champagne bottle in it. The two are drawn from one pose so the cut can match.
   Props: umbrella(), napkin(), coupe(), bottle(), blower(). The blueprint roll is acts_ob.roll (The Onboarding's)."""
 import math
+import sys
 import cairo
 import kit
 import sofia_ob as so
@@ -199,7 +200,13 @@ def shadow(k, x, feet, s=1.0, pose="open", hat_tilt=-0.10, lit_hand=1, look_down
     hand catches the light (the one that reaches), 0 = the other, None = neither. Returns {"head", "hands"}."""
     c = k.c
     c.push_group()
-    o = co.client(k, x, feet, s, pose, "plain", look=(0, 0), roll=False, badge=False)
+    keep_ch = co.CANON_HANDS[0]
+    if V44[0] and lit_hand is not None:                    # v44: the lit hand is drawn below, in the light (row palm)
+        co.CANON_HANDS[0] = tuple(None if i == lit_hand else "quiet" for i in (0, 1))
+    try:
+        o = co.client(k, x, feet, s, pose, "plain", look=(0, 0), roll=False, badge=False)
+    finally:
+        co.CANON_HANDS[0] = keep_ch
     body = c.pop_group()
     c.set_source_rgb(*BLACK); c.mask(body)
     hx, hy = o["head"]
@@ -229,7 +236,19 @@ def shadow(k, x, feet, s=1.0, pose="open", hat_tilt=-0.10, lit_hand=1, look_down
         a_ = math.atan2(wy - my_, wx - mx_)
         c.save(); c.translate(wx - math.cos(a_) * 8 * s, wy - math.sin(a_) * 8 * s); c.rotate(a_)
         rect(k, -5 * s, -12 * s, 10 * s, 24 * s, (0.95, 0.95, 0.93), seed + 6, shadow=False, lw=1.6 * s); c.restore()   # the cuff
-    if lit_hand is not None:
+    if lit_hand is not None and V44[0]:                    # v44: his lit hand, row palm (reaching), the watch on its wrist
+        wx, wy = o["hands"][lit_hand]
+        sd = 1 if lit_hand else -1
+        sx_, sy_ = x + sd * 52 * s, feet + (bt + 20) * s
+        lim_ = [L_ for L_ in LIMBS44 if L_["who"] == "Client" and L_["side"] == sd]
+        if lim_:                                           # (8 Dec) at his forearm's end, the wrist along the forearm
+            wx, wy = c.device_to_user(*lim_[-1]["H"]); sx_, sy_ = c.device_to_user(*lim_[-1]["E"])
+        fdx, fdy = wx - sx_, wy - sy_; fdl = math.hypot(fdx, fdy) or 1.0
+        _bare_hand(k, "palm", wx, wy, co.HAND * 2 * 0.8 * 1.25 * s, (fdx, fdy), sd, co.SKIN)
+        bx_, by_ = wx - fdx / fdl * 18 * s, wy - fdy / fdl * 18 * s           # the watch on the wrist, along the forearm
+        ellipse(k, bx_, by_, 8.5 * s, 8.5 * s, (0.20, 0.20, 0.22), seed + 4, shadow=False, lw=1.8 * s)
+        ellipse(k, bx_, by_, 4.6 * s, 4.6 * s, (0.92, 0.92, 0.88), seed + 5, shadow=False, lw=1.0 * s)
+    elif lit_hand is not None:
         wx, wy = o["hands"][lit_hand]
         ellipse(k, wx, wy, co.HAND * s, co.HAND * s, co.SKIN, seed + 3, shadow=False, lw=2 * s)
         sd = 1 if lit_hand else -1
@@ -267,6 +286,8 @@ def bartender(k, x, feet, s=1.0, brow=False, look=(-0.6, 0.0), seed=700, act=Non
     """One glass, held up in front of him, and the cloth in his other hand. brow=True: one eyebrow, and nothing else.
     v12, act: ("polish", angle) the cloth hand is on the glass and goes round it; ("pour",) the glass is put down and
     his hand holds a bottle, tipped toward screen left; the returned "mouth" is where it pours from."""
+    if V44[0]:
+        return _bartender44(k, x, feet, s, brow, look, seed, act, clean)
     pose = "pinch_near"
     if act and act[0] == "polish":
         pose = "_polish"
@@ -318,6 +339,534 @@ def bartender(k, x, feet, s=1.0, brow=False, look=(-0.6, 0.0), seed=700, act=Non
     return o
 
 
+
+def _tapered(p0, p1, prof, cap0=False, cap1=False, n_=14):
+    """v44: an outline from p0 to p1, half-widths by prof [(t, w)], smooth (sampled), round ends where asked"""
+    ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    ux, uy = math.cos(ang), math.sin(ang)
+    px, py = -uy, ux
+    L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+
+    def wf(t):
+        for (t0, f0), (t1, f1) in zip(prof, prof[1:]):
+            if t0 <= t <= t1:
+                q = (t - t0) / (t1 - t0 or 1)
+                q = q * q * (3 - 2 * q)                    # smooth between the profile points
+                return f0 + (f1 - f0) * q
+        return prof[-1][1]
+    ts = [i / float(n_) for i in range(n_ + 1)]
+    one = [(p0[0] + ux * L * t + px * wf(t), p0[1] + uy * L * t + py * wf(t)) for t in ts]
+    two = [(p0[0] + ux * L * t - px * wf(t), p0[1] + uy * L * t - py * wf(t)) for t in reversed(ts)]
+    pts = list(one)
+    if cap1:
+        r = wf(1.0)
+        pts += [(p1[0] + r * math.cos(ang + math.pi / 2 - a), p1[1] + r * math.sin(ang + math.pi / 2 - a))
+                for a in [math.pi * i / 10.0 for i in range(1, 10)]]
+    pts += two
+    if cap0:
+        r = wf(0.0)
+        pts += [(p0[0] + r * math.cos(ang - math.pi / 2 - a), p0[1] + r * math.sin(ang - math.pi / 2 - a))
+                for a in [math.pi * i / 10.0 for i in range(1, 10)]]
+    return pts
+
+
+def _arm44(k, sx, sy, a1, a2, ln1, ln2, w1, w2, col1, col2, skin, hand_r, seed, bulge=0.0, sleeve=None, **kw):
+    """v44 (Tomas 7 Dec, the bartender's arms "cardboard"): his arm through the one arm drawer _limb44 (8 Dec), the
+    same bones (ln1, ln2) and widths in every pose: the upper arm narrowing to a round elbow, the forearm swelling below
+    it and tapering to a wrist about 0.6 of the elbow, his white sleeve over the upper arm's top. The hand at the wrist
+    through kit.HAND (the caller draws the canon's row)."""
+    import kit as _kit
+    d_ = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+    ex, ey = sx + d_(a1)[0] * ln1, sy + d_(a1)[1] * ln1
+    hx, hy = ex + d_(a1 + a2)[0] * ln2, ey + d_(a1 + a2)[1] * ln2
+    we = w2 * 0.50
+    _limb44(k, (sx, sy), (ex, ey), (hx, hy), ((0.0, w1 * 0.46), (0.45, w1 * 0.52), (1.0, we)),
+            ((0.0, we), (0.28, we * 1.06), (1.0, we * 0.62)), skin, skin, who="bartender", side=1 if sx > 0 else -1,
+            sleeve=(sleeve or 0.42, col1))
+    if _kit.HAND[0]:
+        _kit.HAND[0](k, hx, hy, hand_r / 0.6 * 0.8, skin, seed, d_(a1 + a2), 1 if a2 >= 0 else -1)
+    return hx, hy
+
+
+def pour_stream(k, mouth, axis, land_y, s=1.0, v0=120.0, g=2000.0):
+    """v44 (Tomas 7 Dec: "the stream is a rope, no gravity"): the stream leaves the bottle's mouth along its axis and
+    falls under gravity (a parabola, px and px/s at the film's scale), thinning as it speeds up. Returns where it
+    lands (x at land_y), so the glass is put under it."""
+    c = k.c
+    vx, vy = axis[0] * v0 * s, axis[1] * v0 * s
+    G = g * s
+    a_, b_, cc_ = 0.5 * G, vy, mouth[1] - land_y
+    t1 = (-b_ + math.sqrt(max(0.0, b_ * b_ - 4 * a_ * cc_))) / (2 * a_)
+    pts = [(mouth[0] + vx * t1 * i / 24.0, mouth[1] + vy * t1 * i / 24.0 + 0.5 * G * (t1 * i / 24.0) ** 2) for i in range(25)]
+    for i in range(24):                                     # thinner as it falls
+        w = (6.5 - 3.0 * i / 23.0) * s
+        c.set_source_rgba(0.96, 0.93, 0.78, 0.92); c.set_line_width(w); c.set_line_cap(1)
+        c.move_to(*pts[i]); c.line_to(*pts[i + 1]); c.stroke()
+    return pts[-1][0]
+
+
+LIMBS44 = []                                               # v44: every arm _limb44 drew in this drawing (device): for checks
+
+
+def _limb44(k, S, E, H, prof_up, prof_fore, col_up, col_fore=None, ink=None, from_body=True, crease=True, who="?",
+            side=0, sleeve=None):
+    """v44 (Tomas 8 Dec: one arm for everyone, after the same fault survived in a copy): the one arm drawer of
+    Office Noir 2 v44. Always in this order: the upper arm, then the forearm OVER it, so a forearm in front of the
+    body is never hidden and the hand (drawn by the caller, after) always sits on the visible forearm's end.
+    S, E, H: shoulder, elbow, wrist (user space). prof_up / prof_fore: [(t, half-width)] along each bone.
+    from_body: the upper arm grows out of the body (no line across the chest at the shoulder); False: a whole outline
+    (an arm in from off screen). sleeve: (fraction, colour) of a sleeve over the upper arm's top. ink: the line colour
+    (a grey rim for a black sleeve). Registers (S, E, H, forearm visible) in LIMBS44."""
+    c = k.c
+    ink = ink or INK
+    col_fore = col_fore or col_up
+    if from_body:
+        _upper_from_body(k, S[0], S[1], E[0], E[1], prof_up, col_up, ink=ink)
+    else:
+        _outline(k, _tapered(S, E, prof_up, cap0=True, cap1=True), col_up, ink)
+    if sleeve:
+        st, scol = sleeve
+        Ps = (S[0] + (E[0] - S[0]) * st, S[1] + (E[1] - S[1]) * st)
+        w0, w1_ = prof_up[0][1] * 1.04, prof_up[0][1] * 1.0
+        if from_body:
+            _upper_from_body(k, S[0], S[1], Ps[0], Ps[1], ((0.0, w0), (1.0, w1_)), scol, ink=ink, cap=False)
+        else:
+            _outline(k, _tapered(S, Ps, ((0.0, w0), (1.0, w1_)), cap0=True), scol, ink)
+    _outline(k, _tapered(E, H, prof_fore, cap0=True), col_fore, ink)
+    a_up = math.atan2(E[1] - S[1], E[0] - S[0])
+    a_fo = math.atan2(H[1] - E[1], H[0] - E[0])
+    turn = (a_fo - a_up + math.pi) % (2 * math.pi) - math.pi
+    if crease and abs(math.degrees(turn)) > 15:             # the crease inside a bent elbow
+        sg = 1 if turn > 0 else -1
+        mid = a_up + turn / 2.0
+        nx_, ny_ = -math.sin(mid) * sg, math.cos(mid) * sg
+        we = prof_fore[0][1]
+        cx_, cy_ = E[0] + nx_ * we * 0.55, E[1] + ny_ * we * 0.55
+        c.set_source_rgb(*ink); c.set_line_width(1.6); c.set_line_cap(1)
+        c.move_to(cx_ - ny_ * we * 0.3, cy_ + nx_ * we * 0.3); c.line_to(cx_ + ny_ * we * 0.3, cy_ - nx_ * we * 0.3); c.stroke()
+    LIMBS44.append({"who": who, "side": side, "S": c.user_to_device(*S), "E": c.user_to_device(*E),
+                    "H": c.user_to_device(*H), "wrist_w": c.user_to_device_distance(prof_fore[-1][1] * 2, 0)[0]})
+
+
+def _outline(k, pts, col, ink):
+    c = k.c
+    c.new_path(); c.move_to(*pts[0])
+    for q in pts[1:]:
+        c.line_to(*q)
+    c.close_path(); c.set_source_rgb(*col); c.fill_preserve()
+    c.set_source_rgb(*ink); c.set_line_width(2.0); c.set_line_join(1); c.stroke()
+
+
+def _upper_from_body(k, sx, sy, ex, ey, prof, col, n_=14, ink=None, cap=True):
+    """v44 (Tomas 8 Dec: "the arms are stuck on"): the upper arm grows out of the body. Filled whole; its outer edge
+    drawn from the shoulder, its inner edge (the one lying on the chest) only from 0.45 of the way down, so no line
+    cuts across the coat or the blouse at the shoulder; the shoulder itself a soft round on the outer side only; a
+    round elbow."""
+    c = k.c
+    pts = _tapered((sx, sy), (ex, ey), prof, cap1=True, n_=n_)
+    c.new_path(); c.move_to(*pts[0])
+    for q in pts[1:]:
+        c.line_to(*q)
+    c.close_path(); c.set_source_rgb(*col); c.fill()
+    one = pts[:n_ + 1]                                    # the +normal edge, shoulder to elbow
+    rest = pts[n_ + 1:]                                   # the elbow cap, then the -normal edge back up
+    two = rest[9:]
+    out_is_one = abs(one[0][0]) > abs(two[-1][0])         # the edge further from his middle (x 0) is the outer one
+    outer, inner = (one, two[::-1]) if out_is_one else (two[::-1], one)
+    c.set_source_rgb(*(ink or INK)); c.set_line_width(2.0); c.set_line_join(1); c.set_line_cap(1)
+    r0 = prof[0][1]
+    ox, oy = outer[0]
+    c.move_to(sx + (ox - sx) * 0.15, sy - r0 * 0.55)      # the shoulder's round, over the top to the outer edge
+    c.curve_to(ox, sy - r0 * 0.55, ox, oy, *outer[1])
+    for q in outer[2:]:
+        c.line_to(*q)
+    for q in (rest[:9] if out_is_one else rest[:9]):
+        pass
+    c.stroke()
+    capp = rest[:9]
+    c.move_to(*(outer[-1]))
+    if cap:
+        for q in capp:
+            c.line_to(*q)
+        c.line_to(*inner[-1])
+    else:
+        c.line_to(*inner[-1])                              # a sleeve's hem: straight across
+    c.stroke()
+    k0 = int(len(inner) * 0.45)
+    c.move_to(*inner[-1])
+    for q in reversed(inner[k0:-1]):
+        c.line_to(*q)
+    c.stroke()
+
+
+def _ik_down_d(side, tx, ty, ln=48):
+    """_ik_down on the detective's rig (its BT)"""
+    return _ik_down(side, tx, ty, ln, bt=d.BT)
+
+
+def _ik_down(side, tx, ty, ln=48, sh=(40, None), bt=None):
+    """v44: kit-convention arm angles to (tx, ty) for a 40-wide shoulder at BT + 14 of Pam's rig, the elbow DOWN (the
+    rig's own ik keeps it outward, which folds a near hand into a wing)."""
+    sx, sy = side * 40, (pn.BT if bt is None else bt) + 14
+    vx, vy = tx - sx, ty - sy
+    D = min(math.hypot(vx, vy), 2 * ln - 0.5)
+    angD = math.degrees(math.atan2(vx, vy))
+    al = math.degrees(math.acos(D / (2 * ln)))
+    best = None
+    for sg in (1, -1):
+        a1 = angD + sg * al
+        ey = sy + math.cos(math.radians(a1)) * ln
+        ex = sx + math.sin(math.radians(a1)) * ln
+        a2 = math.degrees(math.atan2(tx - ex, ty - ey)) - a1
+        if best is None or ey > best[0]:
+            best = (ey, a1, a2)
+    return best[1], best[2]
+
+
+def _sweep_hands44(ux, uy, vx, vy, with_score=False):
+    """v44: Pam's two hands on a handle through (ux, uy) along (vx, vy): searched along the line for the pair whose
+    forearms (elbows down, never above the shoulder, elbow at least 45 deg open) are nearest square to the handle."""
+    best = None
+    for t in range(-30, 31, 3):
+        for gap in range(30, 64, 4):
+            h1 = (ux + vx * t, uy + vy * t)
+            h2 = (ux + vx * (t + gap), uy + vy * (t + gap))
+            for order in (((-1, h1), (1, h2)), ((1, h1), (-1, h2))):
+                sol = []
+                for side, (tx, ty) in order:
+                    sx, sy = side * 40, pn.BT + 14
+                    L = math.hypot(tx - sx, ty - sy)
+                    if not (20 < L < 95.5):
+                        break
+                    a1, a2 = _ik_down(side, tx, ty)
+                    ex = sx + math.sin(math.radians(a1)) * 48
+                    ey = sy + math.cos(math.radians(a1)) * 48
+                    if ey < sy - 5 or math.degrees(2 * math.asin(min(1.0, L / 96.0))) < 45 or \
+                          (ty > sy and (math.degrees(math.atan2(ey - sy, abs(ex - sx) or 1e-6)) < 45
+                                        or (ex - sx) * side > 24)):            # (8 Dec) the elbow never out like a wing
+                        break
+                    fx, fy = tx - ex, ty - ey
+                    off = abs(90 - math.degrees(math.acos(max(-1.0, min(1.0, (fx * vx + fy * vy) / (math.hypot(fx, fy) or 1.0))))))
+                    sol.append((a1, a2, off))
+                if len(sol) == 2:
+                    score = max(sol[0][2], sol[1][2]) + abs(t) * 0.05
+                    if best is None or score < best[0]:
+                        by_side = dict(zip([o[0] for o in order], sol))
+                        best = (score, (by_side[-1], by_side[1]))
+    if best is None:
+        a_ = pn.pm.ik(-1, ux, uy) + pn.pm.ik(1, ux + 46 * vx, uy + 46 * vy)
+        return (a_, 999) if with_score else a_
+    a_ = (best[1][0][0], best[1][0][1], best[1][1][0], best[1][1][1])
+    return (a_, best[0]) if with_score else a_
+
+
+def _kit_arm44(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
+    """v44 (Tomas 7 Dec: the barman's arm for Pam and the detective): kit.arm's bones (ln, ln) and width through the one
+    arm drawer _limb44 (8 Dec); the hand through kit.HAND as kit.arm does."""
+    d_ = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+    ex, ey = sx + d_(a1)[0] * ln, sy + d_(a1)[1] * ln
+    hx, hy = ex + d_(a1 + a2)[0] * ln, ey + d_(a1 + a2)[1] * ln
+    if KIT_WHO[0] == "Don":                                # v44 (Tomas 8 Dec, "the elbows are dislocated"): his arm from his
+        sx = (1 if sx > 0 else -1) * DON_SHOULDER          # coat's shoulder, not from inside the chest; the same hand, the
+        ex, ey, hx, hy = _elbow_down(sx, sy, hx, hy, ln)   # elbow hanging DOWN (the rig's ik always put it out to the side)
+        a1 = math.degrees(math.atan2(ex - sx, ey - sy)); a2 = math.degrees(math.atan2(hx - ex, hy - ey)) - a1
+    we = w * 0.50
+    who = "Pam" if col == getattr(pn, "PURPLE", None) or KIT_WHO[0] == "Pam" else KIT_WHO[0]
+    _limb44(k, (sx, sy), (ex, ey), (hx, hy), ((0.0, w * 0.56), (0.5, w * 0.55), (1.0, we)),
+            ((0.0, we), (0.3, we * 1.05), (1.0, w * 0.38)), col, who=who, side=1 if sx > 0 else -1)
+    if kit.HAND[0]:
+        kit.HAND[0](k, hx, hy, w * 1.15, skin, seed, d_(a1 + a2), 1 if a2 >= 0 else -1)
+    else:
+        ellipse(k, hx, hy, w * 0.6, w * 0.6, skin, seed, shadow=False, lw=2)
+    return hx, hy
+
+
+GLOVE_KEEP = [False]                                       # v44: True keeps her rig's own elbow (a named exception)
+DON_SHOULDER = 50                                          # v44: Don's shoulder joint at his coat's shoulder (the rig: 40)
+
+
+def _elbow_down(sx, sy, hx, hy, ln, outer_if_level=False):
+    """two bones of ln from (sx, sy) to the hand (hx, hy), the elbow on the lower side; a hand out of reach is pulled
+    in along the line to 0.98 of full reach. Returns the elbow and the hand."""
+    dx, dy = hx - sx, hy - sy
+    L = math.hypot(dx, dy) or 1.0
+    if L > 2 * ln * 0.98:
+        f = 2 * ln * 0.98 / L; hx, hy = sx + dx * f, sy + dy * f; dx, dy, L = dx * f, dy * f, 2 * ln * 0.98
+    h = math.sqrt(max(0.0, ln * ln - (L / 2) ** 2))
+    mx, my = sx + dx / 2, sy + dy / 2
+    nx, ny = -dy / L, dx / L
+    e1, e2 = (mx + nx * h, my + ny * h), (mx - nx * h, my - ny * h)
+    sg = 1 if sx >= 0 else -1                              # (8 Dec) of the two, the lower; when they are about level (a hand
+    if outer_if_level and abs(e1[1] - e2[1]) < 0.1 * ln:   # under the shoulder), the outer: never across
+        ex, ey = max((e1, e2), key=lambda e: (e[0] - sx) * sg)
+    else:
+        ex, ey = max((e1, e2), key=lambda e: e[1])
+    return ex, ey, hx, hy                                   # the chest
+
+
+def _client_limb44(k, sx, sy, u, f, ln1, ln2, w1, w2, col, skin, seed, side):
+    """v44 (Tomas 8 Dec): the Client's arm through the one arm drawer: his jacket sleeve from the shoulder to a round
+    elbow, the forearm over it tapering to the cuff; returns the wrist (client_ob draws the cuff, the watch, then the
+    canon's hand)."""
+    d_ = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+    ex, ey = sx + d_(u)[0] * ln1, sy + d_(u)[1] * ln1
+    hx, hy = ex + d_(u + f)[0] * ln2, ey + d_(u + f)[1] * ln2
+    we = w2 * 0.50
+    _limb44(k, (sx, sy), (ex, ey), (hx, hy), ((0.0, w1 * 0.50), (0.5, w1 * 0.50), (1.0, we)),
+            ((0.0, we), (0.3, we * 1.04), (1.0, we * 0.82)), col, who="Client", side=side)
+    return hx, hy
+
+
+KIT_WHO = ["?"]                                            # v44: whose kit.arm _kit_arm44 is drawing (for the checks)
+
+
+def _macho44_ref():
+    """v44 (Tomas 7 Dec, the bartender's square shoulder patches): cand_bc.macho run from a copy of its source, so
+    cand_bc itself (and every film that patches its source) draws as before. The join between shoulder and chest goes
+    behind the arm; the shoulder cap goes over the arm's root with no inner line."""
+    import inspect
+    src = inspect.getsource(cb.macho)
+    old = OLD_SHOULDER44
+    new = """        ellipse(k, side * (M_SH[0] + 1), bt + 22, 27, 24, M_SHIRT, seed + 14 + side, shadow=False, lw=2)
+        c.set_source_rgb(*M_SHIRT); c.rectangle(min(side * 58, side * 86), bt + 12, 28, 34); c.fill()
+        hands.append(_ON2_ARM[0](k, side * M_SH[0], bt + 26, u, f, M_LN1, M_LN2, 46, 31, M_SHIRT, M_SKIN, M_SKIN, M_HAND,
+                          seed + 10 + side, bulge=1.34, sleeve=0.42))
+        c.save(); c.translate(side * (M_SH[0] + 1), bt + 22); c.scale(27, 24); c.arc(0, 0, 1, 0, 2 * math.pi)
+        c.restore(); c.set_source_rgb(*M_SHIRT); c.fill()
+        c.save(); c.rectangle(side * (M_SH[0] + 1) - (40 if side < 0 else 0), bt - 10, 40, 70); c.clip()
+        ellipse(k, side * (M_SH[0] + 1), bt + 22, 27, 24, M_SHIRT, seed + 14 + side, shadow=False, lw=2)
+        c.restore()
+"""
+    assert src.count(old) == 1
+    src = src.replace(old, new)
+    ns = vars(cb)                                          # run in cand_bc's own names, so _swap on cb still applies
+    if ARM44[0] is None:
+        ARM44[0] = _arm44
+    cb._ON2_ARM = ARM44                                    # a new name only (cand_bc's own functions never read it)
+    loc = {}
+    exec(compile(src.replace("def macho(", "def _macho44(", 1), "<macho44>", "exec"), ns, loc)
+    return loc["_macho44"]
+
+
+ARM44 = [None]                                             # v44: the bartender's arm (Tomas approved the five poses, 7 Dec)
+OLD_SHOULDER44 = '        hands.append(limb(k, side * M_SH[0], bt + 26, u, f, M_LN1, M_LN2, 46, 31, M_SHIRT, M_SKIN, M_SKIN, M_HAND,\n                          seed + 10 + side, bulge=1.34, sleeve=0.42))\n        ellipse(k, side * (M_SH[0] + 1), bt + 22, 27, 24, M_SHIRT, seed + 14 + side, shadow=False, lw=2)   # the shoulder\n        c.set_source_rgb(*M_SHIRT); c.rectangle(min(side * 58, side * 86), bt + 12, 28, 34); c.fill()        # joined to the chest\n'
+_MACHO44 = []
+
+BT_HAND, BT_CLUTCH, BT_WRAP = 24, 24, 30                                # v44: the bartender's hands, one size (was fist 22, clutch 28)
+BT_GLASS = (10, 86)                                        # v44: the glass hand, in front of his chest (reach 98 of 108)
+
+
+def _bt_glass(k, hx, hy, s, w, d_):
+    """the tumbler upright, held at its side edge by a clutch at the hand (hx, hy); the forearm d_ comes from that side"""
+    c = k.c
+    gx, gy = hx + d_[0] * 13 * s, hy - 9 * s               # the glass's centre, past the edge the hand holds (its lower third)
+    c.save(); c.translate(gx, gy); c.scale(s, s)
+    c.set_source_rgba(0.90, 0.95, 1.0, 0.55); c.rectangle(-13, -21, 26, 42); c.fill()
+    c.set_source_rgb(*INK); c.set_line_width(1.8); c.rectangle(-13, -21, 26, 42); c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(2.2); c.move_to(-8, -15); c.line_to(-8, 11); c.stroke()
+    c.restore()
+    sx = 1 if d_[0] < 0 else -1                            # the edge on the hand's side; (8 Dec) the clutch turned to the
+    clutch_to(k, hx, hy, w, d_, 1, cb.M_SKIN)              # real forearm, at the forearm's end
+    return gx, gy
+
+
+def _bt_cloth(k, x, y, s, hang=True):
+    """the cloth: hanging from the fist at (x, y), or (hang=False) over the glass's rim under it. v44 (Tomas 7 Dec):
+    a striped bar towel in a mid grey, so it reads on his white jacket"""
+    if hang:
+        pts = [(-14, -2), (14, -2), (17, 46), (-17, 46)]  # a towel: square-cut, not a point (a point read as a tie)
+        bands = ((-17, 30, 17, 30), (-17, 37, 17, 37))
+    else:
+        pts = [(-22, -8), (17, -12), (24, 20), (3, 30), (-24, 16)]
+        bands = ((-24, 6, 24, 4), (-24, 13, 24, 11))
+    path = [(x + a * s, y + b * s) for a, b in pts]
+    cut(k, path, (0.56, 0.57, 0.60), shadow=False, lw=1.8 * s)
+    c = k.c
+    c.save(); c.new_path(); c.move_to(*path[0])
+    for q in path[1:]:
+        c.line_to(*q)
+    c.close_path(); c.clip()
+    c.set_source_rgb(0.28, 0.29, 0.31); c.set_line_width(3.2 * s)
+    for (a0, b0, a1, b1) in bands:
+        c.move_to(x + a0 * s, y + b0 * s); c.line_to(x + a1 * s, y + b1 * s); c.stroke()
+    c.restore()
+
+
+BT_OFF, BT_UP, BT_POUR = (140, -172), (45, -186), (30, cb.M_BT + 116)   # v44: off the right edge (the shelf); the bottle
+BT_HANG = (-105.2, -153.5)                                              # coming up; the pour; the cloth hand hanging
+
+
+BT_POUR_EH = ((44.5, -226.2), (58.0, -176.0))              # v44 (Tomas 7 Dec): the pour arm, elbow in and the forearm
+BT_POUR_HAND = (38, -182)                                  # v44: the pour's hand, elbow bent about 60 deg (a 15 deg
+                                                           # bend read as a pole)
+BT_POUR_NECK = 165.0                                       # down at 75 deg, so the bottle (neck at 165) lies square in it
+
+
+def _bt_angles(S, E, H):
+    """the rig's two angles (degrees, 0 = down) for a shoulder S, elbow E and hand H"""
+    a1 = math.degrees(math.atan2(E[0] - S[0], E[1] - S[1]))
+    af = math.degrees(math.atan2(H[0] - E[0], H[1] - E[1]))
+    return a1, af - a1
+
+
+def _bt_bottle(k, hx, hy, s, w, neck_deg, d_):
+    """v44: the bottle in row wrap_palm: the palm and wrist behind it, the bottle, then the fingers round its body and
+    the thumb over it; the wrist square to the bottle, turned to the forearm d_"""
+    th = math.radians(neck_deg)
+    el = (hx - d_[0] * 60 * s, hy - d_[1] * 60 * s)
+    _wrap_on(k, hx, hy, w, th, el, cb.M_SKIN, lambda: bottle(k, hx, hy, s, th + math.pi / 2, popped=False, seed=751))
+    return (hx + math.cos(th) * 62 * s, hy + math.sin(th) * 62 * s)
+
+
+def _bt_bottle_along(k, wx, wy, s, w, neck_deg, skin=None):
+    """v44 (Tomas 7 Dec: "the elbow in is broken"): the pour with his elbow out, the bottle along the forearm. The hand
+    grips it from above as a real pour does: the back of the hand on the bottle's top side continuing the forearm, the
+    four fingers wrapping across its body (square to its axis), the thumb along its top. (wx, wy): the wrist."""
+    c = k.c
+    skin = skin or cb.M_SKIN
+    th = math.radians(neck_deg)
+    R = 13 * s                                             # the bottle's half-width
+    ux, uy = math.cos(th), math.sin(th)
+    vx, vy = math.sin(th), -math.cos(th)                   # square to it, on its upper side on screen
+    if vy > 0:
+        vx, vy = -vx, -vy
+    bx, by = wx + ux * 0.55 * w - vx * R * 0.85, wy + uy * 0.55 * w - vy * R * 0.85   # the bottle's middle, under the hand
+    bottle(k, bx, by, s, th + math.pi / 2, popped=False, seed=751)
+    import hands_ps as hp_
+
+    def cap(p0, p1, t):
+        hp_._cap(c, [p0, p1], t, skin)
+    P = lambda a, b: (bx + ux * a + vx * b, by + uy * a + vy * b)     # a: along the bottle, b: up from its middle
+    for i, a in enumerate((-0.30, -0.10, 0.10, 0.30)):     # four fingers over the top and down its near side
+        ln_ = (0.92, 1.0, 0.98, 0.86)[i]
+        cap(P(a * w, R + 0.05 * w), P(a * w + 0.04 * w, -R * ln_ + 0.10 * w), 0.21 * w)
+    c.save(); c.translate(*P(-0.06 * w, R + 0.10 * w)); c.rotate(th)
+    c.new_path(); c.save(); c.scale(0.50 * w, 0.24 * w); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.0); c.stroke()
+    c.restore()                                            # the back of the hand on its top
+    cap(P(-0.20 * w, R + 0.22 * w), P(0.42 * w, R + 0.16 * w), 0.20 * w)   # the thumb along its top, toward the neck
+    return P(62 * s, 0)
+
+
+def _bartender44(k, x, feet, s, brow, look, seed, act, clean):
+    """v44 (hand-jobs table, Tomas 7 Dec): one canon hand at each arm's end, no rig ball.
+    pour: the bottle in a fist (along his forearm); the cloth hanging from his other fist.
+    polish: the glass on a clutch in front of his chest, the other fist with the cloth on it, going round.
+    otherwise: the glass on the clutch, the cloth hanging from the other fist."""
+    gx, gy = BT_GLASS
+    lerp_ = lambda p, q, t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+    held, bang, lhang = "glass", 0.0, True
+    if act and act[0] in ("swap", "back"):                 # v44 (Tomas 7 Dec): the hands move between the jobs, no jumps
+        u = act[1]
+        G = (gx, cb.M_BT + gy)
+        if act[0] == "swap":                               # the glass out to the shelf, the bottle back up; the cloth hand down
+            t = min(1.0, u * 1.5)
+            rim = (gx - 13 + 6 * math.cos(9.0), cb.M_BT + gy - 32 + 3 * math.sin(9.0))
+            L = cb._m_ik(-1, *lerp_(rim, BT_HANG, t)) if t < 1 else (-11, 4)
+            lhang = t > 0.34
+            if u <= 0.5:
+                R = lerp_(G, BT_OFF, u / 0.5)
+            else:
+                R = lerp_(BT_OFF, BT_UP, (u - 0.5) / 0.5); held = "bottle"; bang = -1.2 * (u - 0.5) / 0.5
+        else:                                              # the bottle back out to the shelf
+            L = (-11, 4)
+            R = lerp_(BT_POUR_HAND, BT_OFF, u); held = "bottle"; bang = -2.0 * (1 - u)
+        pose = "_move44"
+        S_ = (cb.M_SH[0], cb.M_BT + 26)                    # (8 Dec) carrying out and back: the elbow down at his side
+        e_ = _elbow_down(S_[0], S_[1], R[0], R[1], cb.M_LN1)
+        cb.POSES_MACHO[pose] = L + _bt_angles(S_, e_[:2], e_[2:])
+    elif act and act[0] == "tilt":                         # v44: between the bottle held up and the pour (one drawing)
+        pose = "_tilt44"
+        cb.POSES_MACHO[pose] = (-11, 4) + cb._m_ik(1, *lerp_(BT_UP, BT_POUR_HAND, act[1]))
+    elif act and act[0] == "pour":
+        pose = "_pour44"
+        cb.POSES_MACHO[pose] = (-11, 4) + cb._m_ik(1, *BT_POUR_HAND)                  # his elbow out and bent, as a pour is
+    elif act and act[0] == "polish":
+        pose = "_polish44"
+        a = act[1]
+        cb.POSES_MACHO[pose] = cb._m_ik(-1, gx - 13 + 6 * math.cos(a), cb.M_BT + gy - 32 + 3 * math.sin(a)) + cb._m_ik(1, gx, cb.M_BT + gy)
+    else:
+        pose = "_glass44"
+        cb.POSES_MACHO[pose] = (-11, 4) + cb._m_ik(1, gx, cb.M_BT + gy)
+    extra = ((cb, "_macho_face", _clean_face(cb._macho_face)),) if clean else ()
+    with _swap((cb, "M_SHIRT", WHITE_JACKET), (cb, "M_SHIRT_DARK", WHITE_SHADE), (cb, "M_JEANS", (0.10, 0.10, 0.12)),
+               (cb, "M_JEANS_DARK", (0.05, 0.05, 0.06)), (cb, "M_BELT", (0.08, 0.08, 0.09)), *extra):
+        if not _MACHO44:
+            _MACHO44.append(_macho44_ref())
+        with no_hands() as ends:
+            o = _MACHO44[0](k, x, feet, s, pose, "plain", look=look, badge=False, seed=seed)
+    c = k.c
+    c.save(); c.translate(x, feet); c.scale(s, s)
+    by = cb.M_BT + 6                                                                           # the bow tie
+    for sx in (-1, 1):
+        cut(k, [(0, by), (sx * 15, by - 8), (sx * 15, by + 8)], (0.07, 0.07, 0.08), shadow=False, lw=1.6)
+    ellipse(k, 0, by, 3.6, 4.4, (0.07, 0.07, 0.08), seed + 40, shadow=False, lw=1.2)
+    c.restore()
+    hx, hy = o["head"]
+    if brow:
+        c.save(); c.translate(hx, hy); c.scale(s, s)
+        ellipse(k, 20, BROW_Y, 15, 6.5, cb.M_SKIN, seed + 41, shadow=False, outline=False)
+        c.set_source_rgb(*cb.M_HAIR); c.set_line_width(5.6); c.set_line_cap(1)
+        c.move_to(9, BROW_Y - 7); c.curve_to(16, BROW_Y - 15, 26, BROW_Y - 14, 32, BROW_Y - 8); c.stroke()
+        c.restore()
+    assert len(ends) >= 2
+    fore = []
+    for (ax, ay, ex, ey) in ends[-2:]:
+        ax, ay = c.device_to_user(ax, ay); ex, ey = c.device_to_user(ex, ey)
+        dl = math.hypot(ax - ex, ay - ey) or 1.0
+        fore.append(((ax, ay), ((ax - ex) / dl, (ay - ey) / dl)))
+    (lp, ld), (rp, rd) = fore
+    w = BT_CLUTCH * s                                     # v44: one hand size in every pose (clutch and fist look alike)
+    fa = math.degrees(math.atan2(rd[1], rd[0]))            # his right forearm's direction on screen
+    wb = BT_WRAP * s
+    if act and act[0] == "pour":
+        neck = fa - 12                                     # the bottle along the forearm, the wrist tipped down a little
+        o["mouth"] = _bt_bottle_along(k, rp[0], rp[1], s, wb, neck)
+        o["pour_axis"] = (math.cos(math.radians(neck)), math.sin(math.radians(neck)))
+        _bt_cloth(k, lp[0], lp[1], s)
+        _bare_hand(k, "fist", lp[0], lp[1], BT_HAND * s, ld, -1, cb.M_SKIN)
+        return o
+    if act and act[0] == "tilt":                           # the neck turning from up to the pour's, still in wrap_palm
+        _bt_bottle_along(k, rp[0], rp[1], s, wb, 180.0)    # (8 Dec) the grip from above, the bottle level, neck to the left:
+                                                           # half way between up and the pour (wrap_palm here put the wrist 51 off)
+        _bt_cloth(k, lp[0], lp[1], s)
+        _bare_hand(k, "fist", lp[0], lp[1], BT_HAND * s, ld, -1, cb.M_SKIN)
+        return o
+    if act and act[0] in ("swap", "back"):
+        if held == "bottle":                               # upright in the hand (the neck square to the forearm, up),
+            up_neck = fa - 90 if math.sin(math.radians(fa - 90)) < 0 else fa + 90      # turning to the pour's angle
+            neck = up_neck                                 # (8 Dec) upright, square to the forearm, going out as coming in
+            _bt_bottle(k, rp[0], rp[1], s, wb, neck, rd)
+        else:
+            _bt_glass(k, rp[0], rp[1], s, w, rd)
+        _bt_cloth(k, lp[0], lp[1], s, hang=lhang)
+        _bare_hand(k, "fist", lp[0], lp[1], BT_HAND * s, ld, -1, cb.M_SKIN)
+        return o
+    _bt_glass(k, rp[0], rp[1], s, w, rd)
+    if act and act[0] == "polish":                         # v44 (Tomas 7 Dec): the towel under a flat hand on the rim, the
+        _bt_cloth(k, lp[0], lp[1], s, hang=False)          # wrist straight along the forearm (row palm)
+        _bare_hand(k, "palm", lp[0], lp[1], BT_HAND * s * 1.15, ld, -1, cb.M_SKIN)
+        return o
+    _bt_cloth(k, lp[0], lp[1], s)
+    _bare_hand(k, "fist", lp[0], lp[1], BT_HAND * s, ld, -1, cb.M_SKIN)
+    return o
+
+
+_BT_LAND = {}
+
+
+def bt_pour_land(x, feet, s, rim_y):
+    """v44: where his pour lands at the coupe's rim height (the same every drawing of the pour), so the coupe is set
+    there before the pour starts. Drawn once on a scratch surface."""
+    key = (x, feet, s, rim_y)
+    if key not in _BT_LAND:
+        sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)
+        k_ = kit.Ctx(cairo.Context(sf), 0)
+        o = bartender(k_, x, feet, s, act=("pour",), clean=True)
+        _BT_LAND[key] = pour_stream(k_, o["mouth"], o["pour_axis"], rim_y, 1.0)
+    return _BT_LAND[key]
+
+
 BROW_Y = -17                                               # his brows, above the middle of his head (set by eye on the sheet)
 
 
@@ -357,6 +906,8 @@ def mom_up(k, x, feet, s=1.0, as_shadow=True, seed=70, mouth=None):
     its mouth toward him, the cork gone."""
     c = k.c
     tilt = AIM + math.pi / 2                               # the bottle's neck continues the arm
+    if V44[0]:
+        return _mom_up44(k, x, feet, s, as_shadow, seed, mouth, tilt)
     if as_shadow:
         c.push_group()
         o = mo.mom(k, x, feet, s, pose="_up", face="shout", look=(-0.8, 0.0), seed=seed)
@@ -378,6 +929,49 @@ def mom_up(k, x, feet, s=1.0, as_shadow=True, seed=70, mouth=None):
     handbag(k, rx, ry + 4 * s, s)
     bottle(k, lx, ly, s, tilt, popped=True)
     ellipse(k, lx, ly, 9 * s, 9 * s, mo.SKIN, seed + 20, shadow=False, lw=1.8 * s)
+    return o
+
+
+def _mom_up44(k, x, feet, s, as_shadow, seed, mouth, tilt):
+    """v44 (hand-jobs table): no ball and no second hand at her wrists. The bottle: the object first, a fist over
+    its body (it continues her arm, so wrap_palm's square wrist cannot meet it: the canon fist, as the glass inserts).
+    The handbag: hanging from row handle_grip (v5b) round its handle's top."""
+    import hands_v4 as hv
+    c = k.c
+    nop = lambda *a, **kw: None
+    if as_shadow:
+        c.push_group()
+    with _swap((mo, "_hand", nop), (mb, "_hand", nop), (kit, "ARM_FN", [_kit_arm44]),
+               (mo, "POSES", dict(mo.POSES, _up=mo.POSES["_up"][:2] + mo.ik(1, 56, mo.BT + 110))),   # (8 Dec) the bag's arm
+               (mb, "POSES", dict(mb.POSES, _up=mb.POSES["_up"][:2] + mo.ik(1, 56, mo.BT + 110))),   # hangs near straight
+               (sys.modules[__name__], "KIT_WHO", ["Mom"])):          # v44 (8 Dec): her arms, the one arm drawer
+        with no_hands() as ends:
+            if as_shadow:
+                o = mo.mom(k, x, feet, s, pose="_up", face="shout", look=(-0.8, 0.0), seed=seed)
+            else:
+                o = mb.mom(k, x, feet, s, pose="_up", face="sweet", look=(-0.8, 0.0), seed=seed, bag=None, mouth=mouth)
+    (lx, ly), (rx, ry) = o["hands"]
+    el = [c.device_to_user(e[2], e[3]) for e in ends[-2:]]
+    W = 22 * 1.15 * 1.25 * s
+    skin = mo.SKIN
+    hv.handle_grip_v5b(c, rx, ry, W * 0.62, 0.0, skin, 1, part="back")          # the bag's handle in her hand
+    handbag(k, rx, ry + 13 * s, s)
+    hv.handle_grip_v5b(c, rx, ry, W * 0.62, 0.0, skin, 1, part="front")
+    if as_shadow:
+        c.save(); c.translate(lx, ly); c.rotate(tilt); c.scale(s, s)
+        cut(k, [(-12, 22), (-12, -20), (-6, -34), (-5, -60), (5, -60), (6, -34), (12, -20), (12, 22)], BLACK, shadow=False, lw=2)
+        c.restore()
+    else:
+        bottle(k, lx, ly, s, tilt, popped=True)
+    _bare_hand(k, "fist", lx, ly, W, (lx - el[0][0], ly - el[0][1]), -1, skin)
+    if as_shadow:
+        c.save(); c.translate(x, feet); c.scale(s, s)      # the outline that is hers: three big curlers on the crown
+        top = mo.HY - 58
+        for bx, by, r in ((-44, top + 6, 17), (0, top - 12, 19), (44, top + 6, 17)):
+            c.new_path(); c.arc(bx, by, r, 0, 2 * math.pi); c.set_source_rgb(0, 0, 0); c.fill()
+        c.restore()
+        fig = c.pop_group()
+        c.set_source_rgb(*BLACK); c.mask(fig)
     return o
 
 
@@ -488,7 +1082,10 @@ so.POSES.update({                                          # new names only
     "g_count": so.LOW + so._ik(1, 62, BT + 74),
     "g_beckon": so.LOW + so._ik(1, 27, BT + 36),
     "g_hide": so._ik(-1, -6, BT + 50) + so._ik(1, 40, BT + 10),
+    "g_hide44": so._ik(-1, -6, BT + 50) + so._ik(1, 8, -224),        # v44: the rig's arm behind her hair, to the wrist of _hide_hand44
     "g_blower": so._ik(-1, -12, BT + 44) + so._ik(1, 12, BT + 44),
+    "g_blower44": so.LOW + so._ik(1, 2, BT + 40),                    # v44 (row: a stick to the chest in one hand): the
+                                                                     # screen-right forearm at -153 deg, the blower square to it
     "g_run3": so._ik(-1, -50, BT + 52) + so._ik(1, 58, BT + 84),     # v3: arms pumping, the gown left alone
     "g_beckon3": so.LOW + so._ik(1, 44, HY + 66),                    # v3: the finger up beside her chin
     "g_offer": so._ik(-1, -74, BT + 58) + so.REST,                   # v3: her hand held out to him, and left in the air
@@ -510,6 +1107,14 @@ def _glove_arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     dd = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
     ex, ey = sx + dd(a1)[0] * ln, sy + dd(a1)[1] * ln
     hx, hy = ex + dd(a1 + a2)[0] * ln, ey + dd(a1 + a2)[1] * ln
+    if V44[0] and not GLOVE_KEEP[0]:                       # v44 (Tomas 8 Dec, the elbow rule): the same hand, the elbow hanging
+        ex, ey, hx, hy = _elbow_down(sx, sy, hx, hy, ln, True)   # down (her rig's ik put it out to the side, a wing)
+        a1 = math.degrees(math.atan2(ex - sx, ey - sy)); a2 = math.degrees(math.atan2(hx - ex, hy - ey)) - a1
+    if V44[0] and not GLOVE_KEEP[0]:
+        c_ = k.c
+        LIMBS44.append({"who": "Sofia dream", "side": 1 if sx > 0 else -1, "S": c_.user_to_device(sx, sy),
+                        "E": c_.user_to_device(ex, ey), "H": c_.user_to_device(hx, hy),
+                        "wrist_w": c_.user_to_device_distance(w, 0)[0]})
     _seg(k, sx, sy, ex, ey, w, w, so.SKIN)
     gx, gy = sx + (ex - sx) * 0.46, sy + (ey - sy) * 0.46
     _seg(k, gx, gy, ex, ey, w + 3, w + 1, KEY)                                                  # the glove's top
@@ -525,8 +1130,24 @@ def _glove_arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     return hx, hy
 
 
+def _party_arm44(k, sx, sy, a1, a2, seed, ln=48, w=17):
+    """v44 (cold viewers, 8 Dec: awake Sofia's arm "a plank from the bottom edge"): her party dress's red sleeve to the
+    elbow, her bare forearm, through the one arm drawer _limb44; the elbow hanging down (the rule); no ball: party()
+    draws the canon's hand at the forearm's end."""
+    dd = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+    ex, ey = sx + dd(a1)[0] * ln, sy + dd(a1)[1] * ln
+    hx, hy = ex + dd(a1 + a2)[0] * ln, ey + dd(a1 + a2)[1] * ln
+    ex, ey, hx, hy = _elbow_down(sx, sy, hx, hy, ln, True)
+    we = w * 0.50
+    _limb44(k, (sx, sy), (ex, ey), (hx, hy), ((0.0, w * 0.58), (0.5, w * 0.56), (1.0, we * 1.06)),
+            ((0.0, we), (0.3, we * 1.04), (1.0, w * 0.36)), KEY, so.SKIN, who="Sofia awake", side=1 if sx > 0 else -1)
+    return hx, hy
+
+
 HAND3 = [False]                                            # (25 Nov, Noir 2 v33; Tomas: "we have big problems with fingers and hands in this film") hands_ps.draw instead of a ball at each wrist; a shape per pose
 GEST3 = [("quiet", "quiet"), 0]
+POSES44 = {}                                               # v44 (Tomas 8 Dec): the run and the offer back to v43 (kept: rig poses)
+
 POSE_HANDS = {"g_mirror": ("quiet", "tuck"), "g_fan": ("quiet", "tuck"), "g_hide": ("tuck", "tuck"), "g_offer": ("palm", "quiet"),
               "g_count": ("quiet", "tuck"), "g_beckon": ("quiet", "tuck"), "g_beckon3": ("quiet", "tuck"), "g_run3": ("fist", "fist"), "_g_run_s": ("fist", "fist")}
 
@@ -745,6 +1366,12 @@ def _gown_run_cycle(k, bt, seed, phase):
     v10: a phase given as a float (0..1) is the smooth loop of _run_at; a whole number is one of the four, as before."""
     c = k.c
     (kx, ky), (ax, ay), back, dy = _run_at(phase) if isinstance(phase, float) else RUN[phase % 4]
+    if V44[0] and back is None and isinstance(phase, float):      # v44 (0:12, "the other leg is gone"): when it is not kicked
+        uf = (phase + 0.5) % 1.0                                   # up behind, her far foot is on the stones: drawn before the
+        q = min(1.0, ((uf - 0.80) % 1.0) / 0.62)                   # gown, so the hem covers it and its shoe peeks out under it,
+        fx, fy = 22 - 44 * q, 14                                   # moving back under her through the step
+        cut(k, [(fx - 11, fy - 16), (fx + 3, fy - 16), (fx + 20, fy - 2), (fx + 20, fy), (fx + 2, fy), (fx - 2, fy - 6), (fx - 6, fy),
+                (fx - 11, fy)], KEY, shadow=False, lw=1.8)
     body = [(-41, bt + 30), (-22, bt + 23), (0, bt + 35), (22, bt + 23), (41, bt + 30), (42, bt + 46), (30, bt + 100),
             (45, bt + 134), (38, -62), (36, 0), (-34, -1), (-78, -8 + dy * 0.5), (-116, -30 + dy), (-92, -40 + dy), (-64, -58),
             (-45, bt + 134), (-30, bt + 100), (-42, bt + 46)]
@@ -968,6 +1595,15 @@ def _elbows(pose, x, feet, s):
     return [(x + (so.SH[i][0] + dd(a[2 * i])[0] * so.LN) * s, feet + (so.SH[i][1] + dd(a[2 * i])[1] * so.LN) * s) for i in (0, 1)]
 
 
+def _sof_arm(k, side):
+    """v44: her last drawn dream arm on that screen side (from LIMBS44): (elbow, wrist) in user space"""
+    c = k.c
+    for L_ in reversed(LIMBS44):
+        if L_["who"] == "Sofia dream" and L_["side"] == side:
+            return c.device_to_user(*L_["E"]), c.device_to_user(*L_["H"])
+    return None
+
+
 def _glove_finger(k, x, y, s, ang=0.0, seed=310):
     c = k.c
     c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
@@ -998,6 +1634,7 @@ def money(k, x, y, s=1.0, ang=0.0, n=5, seed=690):
 
 
 FUR = [False]                                              # (25 Nov, Noir 2 v35, cold test v34: the wrap read as "black tubes", "a second pair of arms", "an umbrella") a fur stole: a tufted edge, worn on the shoulders
+V44 = [False]                                              # (7 Dec, Noir 2 v44, Tomas watching v43: 0:12, 0:40, 0:54, 1:09) her far foot under the hem in the run; the blower held by the series' hand (skin, fists), not two balls; the beckon lower and out from her face
 V42 = [False]                                              # (25 Nov, Noir 2 v42, Tomas's last polish) the wrap lies on the stones as a heap; the sugar on her cheek is a glaze smear with sprinkles; her beckon bigger
 ARM3_HIGH = [False]                                        # v40 (the arm's second review): the elbow up, near his body; the hand kept inside his reach
 ARM3 = [False]                                             # (25 Nov, Noir 2 v39, the arm's review) the detective's lens arm: two bones of fixed length, tapering, a round elbow with one fold, his hand (hands_ps fist) on the handle, the glass drawn in his hand's frame
@@ -1008,6 +1645,46 @@ BACK3 = [False]                                            # (25 Nov, v32) from 
 NO_BAG = [False]                                           # (25 Nov, Noir 2 v31) no silver tube in her hand: 2/3 cold viewers took it for the blueprint she only finds later
 HIDE2 = [False]                                            # (25 Nov) g_hide's hand over her mouth as a glove with fingers ("a stack of red bars", 2/3)
 BACK2 = [False]                                            # (25 Nov) star_back: hair to the shoulder blades, shoulders and arms seen ("a helmet", "gloves float", 3/3)
+
+
+def _hide_hand44(k, x, feet, s, seed):
+    """v44: the screen-right arm in front of her hair and dress to her mouth: two bones of so.LN from her shoulder, the
+    elbow low and out, the glove from above the elbow; row palm at the wrist, the fingers up and across her mouth
+    (silhouette and style test 2/2, 7 Dec). The rig's own arm of pose g_hide goes to the same wrist behind her hair."""
+    import hands_ps as hp
+    c = k.c
+    LN = so.LN
+    sx, sy = so.SH[1]
+    tx, ty = HIDE44
+    d = min(math.hypot(tx - sx, ty - sy), 2 * LN - 0.5)
+    mx, my = (sx + tx) / 2, (sy + ty) / 2
+    h = math.sqrt(max(0.0, LN * LN - (d / 2) ** 2))
+    ux, uy = (tx - sx) / d, (ty - sy) / d
+    ex, ey = max(((mx - uy * h, my + ux * h), (mx + uy * h, my - ux * h)), key=lambda e: e[1] + 0.3 * e[0])
+    a1 = math.degrees(math.atan2(ex - sx, ey - sy))
+    a2 = math.degrees(math.atan2(tx - ex, ty - ey)) - a1
+    keep = GEST3[:]
+    GEST3[0] = ("tuck", "tuck"); GEST3[1] = 1
+    c.save(); c.translate(x, feet); c.scale(s, s)
+    try:
+        GLOVE_KEEP[0] = True                               # its own two bones (the elbow low and out, test 1A)
+        try:
+            _glove_arm(k, sx, sy, a1, a2, seed + 380)
+        finally:
+            GLOVE_KEEP[0] = False
+        if V44[0]:                                         # (8 Dec) registered for the checks; the palm along the forearm
+            LIMBS44.append({"who": "Sofia dream", "side": 1, "S": c.user_to_device(sx, sy), "E": c.user_to_device(ex, ey),
+                            "H": c.user_to_device(tx, ty), "wrist_w": c.user_to_device_distance(17, 0)[0]})
+            fl_ = math.hypot(tx - ex, ty - ey) or 1.0
+            hp.draw(k, "palm", tx, ty, 17 * 1.42, KEY, ((tx - ex) / fl_, (ty - ey) / fl_), 1)
+        else:
+            hp.draw(k, "palm", tx, ty, 17 * 1.42, KEY, (-0.48, -0.88), 1)
+    finally:
+        c.restore()
+        GEST3[:] = keep
+
+
+HIDE44 = (8.0, -224.0)                                     # v44: her wrist under her chin (so's body units; test 1A)
 
 
 def star(k, x, feet, s=1.0, pose="g_stand", face="interested", look=(-0.8, 0.0), mouth=None, lean=0.0, lag=(0, 0),
@@ -1022,6 +1699,7 @@ def star(k, x, feet, s=1.0, pose="g_stand", face="interested", look=(-0.8, 0.0),
     if running and isinstance(phase, float):               # v10: her arms swing through the cycle instead of swapping
         w = 0.5 - 0.5 * math.cos(2 * math.pi * phase)
         so.POSES["_g_run_s"] = (so._ik(-1, -50 - 8 * w, BT + 52 + 32 * w) + so._ik(1, 58 - 8 * w, BT + 84 - 32 * w))
+
         pose = "_g_run_s"
 
     def builder(badge):
@@ -1032,15 +1710,30 @@ def star(k, x, feet, s=1.0, pose="g_stand", face="interested", look=(-0.8, 0.0),
     if lift:
         orig = ss.sofia
         items.append((ss, "sofia", lambda *a, **kw: orig(*(a[:11] + (0.23,) + a[12:]), **kw)))   # a stride
+    if pose == "g_hide" and V44[0]:                        # v44: her arm to her mouth in front, drawn by _hide_hand44
+        so.POSES["g_hide"], keep_hide = so.POSES["g_hide44"], so.POSES["g_hide"]
+    else:
+        keep_hide = None
     gl, gr = POSE_HANDS.get(pose, ("quiet", "quiet"))
     if roll:
         gl = "tuck"
     if mirror or fan or lipstick:
         gr = "tuck"
     GEST3[0] = (gl, gr); GEST3[1] = 0
-    with _swap(*items):
-        o = so.sofia(k, x, feet, s, pose, face, look=look, lag=lag, badge=False, tablet_kind=None, lean=lean, mouth=mouth,
-                     sparkle=sparkle, seed=seed)
+    keep44 = {p_: so.POSES[p_] for p_ in POSES44 if p_ in so.POSES} if V44[0] else {}
+    if V44[0]:
+        so.POSES.update({p_: v_ for p_, v_ in POSES44.items() if p_ in so.POSES})
+        GLOVE_KEEP[0] = pose in ("g_beckon", "g_beckon3", "g_offer", "g_run3", "g_run3b", "_g_run_s")   # kept as v43
+                                                           # (Tomas: the beckon D2; 8 Dec: the run and the offer)
+    try:
+        with _swap(*items):
+            o = so.sofia(k, x, feet, s, pose, face, look=look, lag=lag, badge=False, tablet_kind=None, lean=lean, mouth=mouth,
+                         sparkle=sparkle, seed=seed)
+    finally:
+        if keep_hide is not None:
+            so.POSES["g_hide"] = keep_hide
+        so.POSES.update(keep44)
+        GLOVE_KEEP[0] = False
     (lx, ly), (rx, ry) = o["hands"]
     c = k.c
     if wrap and FUR[0] and not running:
@@ -1059,11 +1752,17 @@ def star(k, x, feet, s=1.0, pose="g_stand", face="interested", look=(-0.8, 0.0),
         ellipse(k, lx, ly, 10.2 * s, 10.2 * s, KEY, seed + 361, shadow=False, lw=2 * s)
     if mirror or pose == "g_mirror":
         compact2(k, rx + 2 * s, ry - 22 * s, s * 0.9, 0.12, hat=mirror == "hat", seed=seed + 362)
-        if not held(k, rx, ry + 2 * s, s):
+        if V44[0]:                                         # v44: the compact by its edge (row clutch), turned to her forearm
+            (ex_, ey_), (hx_, hy_) = _sof_arm(k, 1) or (_elbows(pose, x, feet, s)[1], (rx, ry))   # (8 Dec) at its end
+            clutch_to(k, hx_, hy_, 24 * s, (hx_ - ex_, hy_ - ey_), 1)
+        elif not held(k, rx, ry + 2 * s, s):
             ellipse(k, rx, ry, 10.2 * s, 10.2 * s, KEY, seed + 363, shadow=False, lw=2 * s)
     if fan or pose == "g_fan":
         money(k, rx, ry - 2 * s, s * 1.15, 0.0, 5, seed + 364)
-        if not held(k, rx, ry + 2 * s, s):
+        if V44[0]:                                         # v44: the notes by their edge (row clutch)
+            (ex_, ey_), (hx_, hy_) = _sof_arm(k, 1) or (_elbows(pose, x, feet, s)[1], (rx, ry))   # (8 Dec) at its end
+            clutch_to(k, hx_, hy_, 24 * s, (hx_ - ex_, hy_ - ey_), 1)
+        elif not held(k, rx, ry + 2 * s, s):
             ellipse(k, rx, ry, 10.2 * s, 10.2 * s, KEY, seed + 365, shadow=False, lw=2 * s)
     if lipstick:
         c.save(); c.translate(rx - 4 * s, ry - 6 * s); c.rotate(-0.5); c.scale(s, s)
@@ -1080,10 +1779,21 @@ def star(k, x, feet, s=1.0, pose="g_stand", face="interested", look=(-0.8, 0.0),
     elif pose == "g_beckon3":                              # the finger, large, curling toward her
         _glove_finger(k, rx - 2 * s, ry - 6 * s, s * 1.45, -0.42, seed + 332)
         ellipse(k, rx, ry, 11.5 * s, 11.5 * s, KEY, seed + 335, shadow=False, lw=2 * s)
-    if roll or pose == "g_hide":
+    if (roll or pose == "g_hide") and V44[0]:            # v44, row (7 Dec): the roll held to her chest in one wrap_palm
+        (ex_, ey_), (hx_, hy_) = _sof_arm(k, -1) or (_elbows(pose, x, feet, s)[0], (lx, ly))
+        fa_ = math.atan2(hy_ - ey_, hx_ - ex_)             # (8 Dec) the hand at her forearm's end; the roll through it, square
+        rang = fa_ + math.pi / 2                           # to the forearm (row wrap_palm), so the wrist continues the forearm
+        if math.cos(rang) < 0:
+            rang += math.pi
+        _wrap_on(k, hx_, hy_, 15 * s, rang, (ex_, ey_), KEY,
+                 lambda: ac.roll(k, hx_, hy_, s * 0.62, rang - math.pi / 2, ln=150))
+    elif roll or pose == "g_hide":
         ac.roll(k, lx + 10 * s, ly - 2 * s, s * 0.62, 0.55, ln=150)
         if not held(k, lx, ly, s, d=(0.5, -0.85), arm=-1):
             ellipse(k, lx, ly, 10.2 * s, 10.2 * s, KEY, seed + 333, shadow=False, lw=2 * s)
+    if pose == "g_hide" and V44[0]:                        # v44, row (7 Dec, test 1A): the glove over her mouth is a palm on
+        _hide_hand44(k, x, feet, s, seed)                  # an arm drawn in front of her hair, two bones, the bend <= 140 deg
+        return o
     if pose == "g_hide":                                   # her gloved hand over her mouth
         hx, hy = o["head"]
         c.save(); c.translate(hx + 2 * s, hy + 33 * s); c.rotate(-0.16); c.scale(s, s)
@@ -1127,8 +1837,25 @@ def star(k, x, feet, s=1.0, pose="g_stand", face="interested", look=(-0.8, 0.0),
     return o
 
 
-def star_back(k, x, feet, s=1.0, step=None, wrap=True, lag=(0, 0), seed=7):
-    """Sofia walking away from us. step: 0..1 through a stride, None = standing."""
+def _ik_deg(sx, sy, tx, ty, ln=48):
+    """v44: _glove_arm's two angles (degrees, 0 = down) reaching (tx, ty) from the shoulder, the elbow out from her body"""
+    dx, dy = tx - sx, ty - sy
+    dist = min(math.hypot(dx, dy), 2 * ln * 0.999)
+    a_t = math.degrees(math.atan2(dx, dy))
+    al = math.degrees(math.acos(dist / (2 * ln)))
+    best = None
+    for a1 in (a_t + al, a_t - al):
+        ex, ey = sx + math.sin(math.radians(a1)) * ln, sy + math.cos(math.radians(a1)) * ln
+        if best is None or abs(ex) > abs(best[1]):
+            best = (a1, ex, ey)
+    a1, ex, ey = best
+    a_f = math.degrees(math.atan2(tx - ex, ty - ey))
+    return a1, a_f - a1
+
+
+def star_back(k, x, feet, s=1.0, step=None, wrap=True, lag=(0, 0), seed=7, push=None):
+    """Sofia walking away from us. step: 0..1 through a stride, None = standing.
+    v44 push: two hand targets (her own units); both arms raised to them by two bones, the gloves row palm on them."""
     c = k.c
     ph = step if step is not None else 0.0
     bob = -4 * abs(math.sin(math.pi * 2 * ph)) if step is not None else 0.0
@@ -1162,6 +1889,9 @@ def star_back(k, x, feet, s=1.0, step=None, wrap=True, lag=(0, 0), seed=7):
         arms = [(-46, -16 + sw2, 10), (46, 16 + sw2, -10)] if not ARMS2[0] else [(-46, -22 + sw2, 6), (46, 22 + sw2, -6)]
     elbows = []
     GEST3[0] = ("quiet", "quiet"); GEST3[1] = 0
+    if push:                                               # a None target: that arm hangs as before, row quiet
+        GEST3[0] = tuple("quiet" if t is None else "palm" for t in push)
+        arms = [a if t is None else (a[0],) + _ik_deg(a[0], bt + 14, t[0], t[1]) for a, t in zip(arms, push)]
     for sx, a1, a2 in arms:
         _glove_arm(k, sx, bt + 14, a1, a2, seed + 9 + sx, w=15)
         elbows.append((sx + math.sin(math.radians(a1)) * 48, bt + 14 + math.cos(math.radians(a1)) * 48))
@@ -1245,8 +1975,16 @@ def party(k, x, feet, s=1.0, pose="g_blower", face="caught", look=(0.7, 0.0), mo
             c.move_to(-30, bt + 100); c.curve_to(-10, bt + 105, 10, bt + 105, 30, bt + 100); c.stroke()
             c.move_to(-12, bt + 106); c.line_to(-20, -80); c.move_to(14, bt + 106); c.line_to(22, -80); c.stroke()
         return hook
-    with _swap((sv, "RED", KEY), (so, "RED", KEY), (sbc, "_hook", builder), (sbc, "BLAZER", KEY)):
-        o = so.sofia(k, x, feet, s, pose, face, look=look, badge=False, tablet_kind=None, mouth=mouth, seed=seed)
+    v44b = V44[0] and (blow is not None or pose == "g_blower")
+    if v44b:
+        pose = "g_blower44"
+    sv.NO_BALL[0] = v44b                                   # v44: the canon's hands drawn below, no ball or nail under them
+    try:
+        arm_ = ((sv, "_arm", _party_arm44),) if v44b else ()    # v44 (8 Dec): her arms, the one arm drawer
+        with _swap((sv, "RED", KEY), (so, "RED", KEY), (sbc, "_hook", builder), (sbc, "BLAZER", KEY), *arm_):
+            o = so.sofia(k, x, feet, s, pose, face, look=look, badge=False, tablet_kind=None, mouth=mouth, seed=seed)
+    finally:
+        sv.NO_BALL[0] = False
     (lx, ly), (rx, ry) = o["hands"]
     hx, hy = o["head"]
     c = k.c
@@ -1263,7 +2001,36 @@ def party(k, x, feet, s=1.0, pose="g_blower", face="caught", look=(0.7, 0.0), mo
             ellipse(k, hx + dx * s, hy + dy * s, r * s, r * 0.82 * s, (1, 1, 1), seed + 370 + i, shadow=False, lw=1.0 * s)
     if hat:
         paper_hat(k, hx - 24 * s, hy - 54 * s, 0.92 * s, -0.42)
-    if blow is not None or pose == "g_blower":
+    if v44b:                                               # v44, rows wrap_palm (one hand, the stick to her chest) and quiet
+        import canon_hands as ch, hands_ps as hp
+        dd = lambda g: (math.sin(math.radians(g)), math.cos(math.radians(g)))
+        a = so.POSES["g_blower44"]
+        elb = []
+        for i, side in enumerate((-1, 1)):                 # the elbows, from the pose (two bones of so.LN)
+            sx_, sy_ = so.SH[i]
+            elb.append((x + (sx_ + dd(a[2 * i])[0] * so.LN) * s, feet + (sy_ + dd(a[2 * i])[1] * so.LN) * s))
+        for i, side in enumerate((-1, 1)):                 # (8 Dec) her real elbows and wrists, as _limb44 drew them
+            got = [L_ for L_ in LIMBS44 if L_["who"] == "Sofia awake" and L_["side"] == side]
+            if got:
+                elb[i] = c.device_to_user(*got[-1]["E"])
+                if side > 0:
+                    rx, ry = c.device_to_user(*got[-1]["H"])
+                else:
+                    lx, ly = c.device_to_user(*got[-1]["H"])
+        fa = math.atan2(ry - elb[1][1], rx - elb[1][0])    # the screen-right forearm
+        ang = fa + math.pi / 2                             # the blower square to it: the mouthpiece up toward her chin,
+        if math.sin(ang) < 0:                              # the paper unrolling down and away from her face (8.3, 8.6)
+            ang += math.pi
+        sc = s * 0.85
+        ch.wrap_palm(c, rx, ry, 15 * s, ang, so.SKIN, 1, "back")       # arm 1: the wrist on the forearm's side for this ang
+        blower(k, rx + math.cos(ang) * 8 * sc, ry + math.sin(ang) * 8 * sc, sc, out=blow or 0.0, ang=ang)
+        ch.wrap_palm(c, rx, ry, 15 * s, ang, so.SKIN, 1, "front")
+        keep = hp.GLOVE[0]; hp.GLOVE[0] = None             # awake: her own bare hand
+        try:
+            hp.draw(k, "quiet", lx, ly, 17 * s * 1.15, so.SKIN, (lx - elb[0][0], ly - elb[0][1]), -1)
+        finally:
+            hp.GLOVE[0] = keep
+    elif blow is not None or pose == "g_blower":
         blower(k, (lx + rx) / 2 + 6 * s, (ly + ry) / 2 - 2 * s, s * 0.85, out=blow or 0.0, ang=-0.12)
         for hx_, hy_ in ((lx, ly), (rx, ry)):
             ellipse(k, hx_, hy_ + 3 * s, 8.5 * s, 8.5 * s, so.SKIN, seed + 334 + int(hx_), shadow=False, lw=1.8 * s)
@@ -1483,10 +2250,145 @@ def powder_puff(k, x, y, s=1.0, seed=730):
     c.restore()
 
 
+def clutch_to(k, x, y, w, d_, arm, skin=None):
+    """v44: row clutch (canon_hands.clutch, drawn for a forearm coming from above) turned so its forearm is d_"""
+    import canon_hands as ch
+    c = k.c
+    import of_cast as oc
+    c.save(); c.translate(x, y); c.rotate(math.atan2(d_[1], d_[0]) - math.pi / 2)
+    keep = oc.KNUCKLE[0]
+    if (skin or KEY) == KEY:                               # her glove: the knuckles in its own lighter red, not white skin
+        oc.KNUCKLE[0] = GOWN_SHADE                      # (a colour the noir grade keeps)
+    try:
+        ch.clutch(k, 0, 0, w, skin or KEY, arm)
+    finally:
+        oc.KNUCKLE[0] = keep
+        c.restore()
+
+
+def _bare_hand(k, shape, x, y, w, d_, side, skin=None):
+    """a hands_ps row, bare (the dream's glove mode off), skin = the detective's unless given"""
+    import hands_ps as hp
+    dl = math.hypot(d_[0], d_[1]) or 1.0                  # hands_ps wants a unit forearm (thumb and two_s step along it)
+    d_ = (d_[0] / dl, d_[1] / dl)
+    keep = hp.GLOVE[0]; hp.GLOVE[0] = None
+    try:
+        hp.draw(k, shape, x, y, w, skin or d.SKIN, d_, side)
+    finally:
+        hp.GLOVE[0] = keep
+
+
+def _wrap_on(k, x, y, w, axis, elbow, skin, draw_thing):
+    """row wrap_palm centred at (x, y) on a handle along axis (radians); the wrist turned toward elbow"""
+    import canon_hands as ch
+    c = k.c
+    nx, ny = math.sin(axis), -math.cos(axis)
+    side = 1 if (elbow[0] - x) * nx + (elbow[1] - y) * ny >= 0 else -1
+    ch.wrap_palm(c, x, y, w, axis, skin, side, "back")
+    draw_thing()
+    ch.wrap_palm(c, x, y, w, axis, skin, side, "front")
+
+
+def _detective44(k, x, feet, s, pose, face, look, lean, glass, wrap, napkin_in_band, seed, cloth_ang, coupe_=False):
+    """v44 (hand-jobs table, Tomas 7 Dec): the detective with the canon's rows, one hand at each arm's end.
+    glass: wrap_palm on its handle. wrap: pinch at its corner. stamp: the page's top edge in two clutches. proud: the
+    page held up by its bottom edge in a pinch, a fist on his hip (or, coupe_, wrap_palm on the coupe's stem)."""
+    a = {"look": (-10, 4) + d.dm.ik(1, 52, d.BT + 94), "up": (-10, 4) + d.dm.ik(1, 30, d.HY + 16),
+         "stamp": _ik_down_d(-1, -26, d.BT + 100) + _ik_down_d(1, 26, d.BT + 96)}.get(pose, pose)   # v44: the hands at the page's
+                                                           # corners, low (8 Dec): the arms near straight, the elbows at his sides
+    brim = 1.0
+    if pose == "look" and wrap:                            # v44 (Tomas 8 Dec): the wrap held out at his side, the elbow
+        a = _ik_down_d(-1, -70, d.BT + 64) + a[2:]         # down (at BT + 30 the hand was 25 from the shoulder: a folded wing)
+    elif pose == "proud":
+        a = d.dm.ik(-1, -44, d.BT + 104) + d.dm.ik(1, 58, d.HY + 6)
+        if coupe_:                                         # v44 (8 Dec): the coupe's hand in front of him, the forearm level, so
+            a = _ik_down_d(-1, -14, d.BT + 60) + a[2:]     # the wrist (square to the stem) continues it
+        brim = 0.25
+    bare = LOOK[0] >= 7
+    with no_hands() as ends:
+        with _swap((d, "FEDORA_RIM", True)):
+            o = d.don_noir(k, x, feet, s, a, face, look, brim=0.0 if bare else brim, outline=False, heart_on=False, lean=lean,
+                           seed=seed, hat=not bare)
+    c = k.c
+    (lx, ly), (rx, ry) = o["hands"]
+    assert len(ends) >= 2, ends                            # don_noir draws the base rig's arms, then the coat's over them
+    el = [c.device_to_user(e[2], e[3]) for e in ends[-2:]] # (the same pose, the same places): the coat's are the last two
+    W = 24.4 * s                                          # kit's hand width as kit.HAND would get it (17 x 1.15 x 1.25)
+    fd = lambda h, e: (h[0] - e[0], h[1] - e[1])
+    if bare and napkin_in_band:                            # as v43: the napkin into his breast pocket
+        c.save(); c.translate(x + 27 * s, feet + (d.BT + 40) * s); c.rotate(0.12); c.scale(s, s)
+        rect(k, -9, -17, 18, 22, (0.97, 0.96, 0.93), seed + 70, shadow=False, lw=1.4)
+        c.set_source_rgb(*KEY); c.set_line_width(2.4); c.set_line_cap(1); c.move_to(-4, -9); c.line_to(4, -11); c.stroke()
+        c.set_source_rgb(*d.TRENCH_SHADE); c.rectangle(-12, 0, 24, 8); c.fill()
+        c.set_source_rgb(*INK); c.set_line_width(1.6); c.move_to(-12, 0); c.line_to(12, 0); c.stroke()
+        c.restore()
+        napkin_in_band = False
+    if pose == "proud":
+        hx, hy = o["head"]
+        ellipse(k, hx + 1 * s, hy + 29 * s, 24 * s, 12 * s, d.SKIN, seed + 75, shadow=False, outline=False)   # the grin
+        c.set_source_rgb(*INK); c.set_line_width(3.2 * s); c.set_line_cap(1)
+        c.new_path(); c.move_to(hx - 17 * s, hy + 23 * s); c.curve_to(hx - 8 * s, hy + 39 * s, hx + 12 * s, hy + 39 * s, hx + 20 * s, hy + 21 * s); c.stroke()
+        c.set_line_width(2.0 * s); c.move_to(hx + 20 * s, hy + 17 * s); c.line_to(hx + 23 * s, hy + 23 * s); c.stroke()
+        stamp_page(k, rx + 2 * s, ry - 40 * s, s * 0.78, 0.10, seed + 71)          # above the hand: the words clear of it
+        _bare_hand(k, "pinch", rx, ry, W, fd((rx, ry), el[1]), 1)          # the page's bottom edge in finger and thumb
+        if coupe_:                                         # her coupe, by its stem
+            _wrap_on(k, lx, ly, W * 0.62, math.pi / 2, el[0], d.SKIN, lambda: coupe(k, lx, ly + 15 * 1.9 * s / 2.1, 1.9 * s / 2.1))
+        else:
+            _bare_hand(k, "fist", lx, ly, W, fd((lx, ly), el[0]), -1)      # a fist on his hip
+        if napkin_in_band:
+            c.save(); c.translate(hx + 30 * s, hy - 40 * s); c.rotate(0.35); c.scale(s, s)
+            rect(k, -9, -16, 18, 22, (0.97, 0.96, 0.93), seed + 70, shadow=False, lw=1.4)
+            c.set_source_rgb(*KEY); c.set_line_width(2.2); c.set_line_cap(1); c.move_to(-4, -8); c.line_to(4, -10); c.stroke()
+            c.restore()
+        return o
+    if wrap and LOOK[0] >= 4:                              # her wrap, pinched at its corner (row pinch), swinging as he walks
+        c.save(); c.translate(lx, ly + 4 * s)
+        if cloth_ang:
+            c.rotate(cloth_ang)
+        c.scale(s, s)
+        _cloth(c, [("M", -5, 0), ("C", -2, -3, 2, -3, 5, 0), ("C", 20, 14, 26, 50, 20, 88), ("C", 18, 104, 12, 114, 8, 122),
+                   ("C", 4, 110, 0, 100, -4, 104), ("C", -8, 110, -12, 116, -16, 124), ("C", -22, 104, -26, 50, -5, 0)])
+        _curve(c, (4, 6, 16, 22, 20, 56, 14, 96), WRAP_PALE, 1.6)
+        _curve(c, (-4, 8, -16, 30, -18, 70, -14, 104), WRAP_PALE, 1.4)
+        c.set_source_rgb(*WRAP_PALE); c.set_line_width(1.3); c.set_line_cap(1)
+        for fx, fy in ((6, 120), (10, 122), (-14, 122), (-18, 124)):
+            c.move_to(fx, fy); c.line_to(fx + 1, fy + 10); c.stroke()
+        c.restore()
+        _bare_hand(k, "pinch", lx, ly, W, fd((lx, ly), el[0]), -1)
+    elif pose != "stamp":
+        _bare_hand(k, "quiet", lx, ly, W, fd((lx, ly), el[0]), -1)
+    if napkin_in_band:
+        hx, hy = o["head"]
+        c.save(); c.translate(hx + 30 * s, hy - 40 * s); c.rotate(0.35); c.scale(s, s)
+        rect(k, -9, -16, 18, 22, (0.97, 0.96, 0.93), seed + 70, shadow=False, lw=1.4)
+        c.set_source_rgb(*KEY); c.set_line_width(2.2); c.set_line_cap(1); c.move_to(-4, -8); c.line_to(4, -10); c.stroke()
+        c.restore()
+    if pose == "stamp":                                    # the page's top edge in both hands (row clutch, a side each)
+        import canon_hands as ch
+        ang = math.atan2(ry - ly, rx - lx)
+        mx, my = (lx + rx) / 2, (ly + ry) / 2
+        ph = 68 * s * 0.66
+        stamp_page(k, mx + math.sin(ang) * ph / 2, my - math.cos(ang) * ph / 2, s * 0.66, ang, seed + 71)
+        clutch_to(k, lx, ly, W, fd((lx, ly), el[0]), -1, d.SKIN)   # (8 Dec) the page above his hands, held by its bottom
+        clutch_to(k, rx, ry, W, fd((rx, ry), el[1]), 1, d.SKIN)    # edge; each clutch turned to its own forearm (from below)
+    elif glass:
+        fa = math.atan2(ry - el[1][1], rx - el[1][0])      # the handle square to his forearm (row wrap_palm), the lens up
+        mang = fa                                          # magnifier's ang is from straight up; its handle runs at ang + 90
+        if math.cos(mang) <= 0:
+            mang += math.pi
+        _wrap_on(k, rx, ry, W * 0.62, mang + math.pi / 2, el[1], d.SKIN, lambda: magnifier(k, rx, ry, s, mang, seed + 73))
+    else:
+        _bare_hand(k, "quiet", rx, ry, W, fd((rx, ry), el[1]), 1)
+    return o
+
+
 def detective(k, x, feet, s=1.0, pose="look", face="squint", look=(0.8, 0.5), lean=0.0, glass=True, wrap=False,
-              napkin_in_band=False, seed=500, cloth_ang=0.0):
+              napkin_in_band=False, seed=500, cloth_ang=0.0, coupe_=False):
     """Don as the detective: his Office Noir hat and coat. pose: "look" (the glass held out low), "up" (the glass
     raised to his eye), "stamp" (the notebook), or four angles."""
+    if V44[0] and LOOK[0] >= 4:                           # v44: the canon's hands (on2-hand-jobs-v44.md), the tapered arm
+        with _swap((kit, "ARM_FN", [_kit_arm44]), (sys.modules[__name__], "KIT_WHO", ["Don"])):
+            return _detective44(k, x, feet, s, pose, face, look, lean, glass, wrap, napkin_in_band, seed, cloth_ang, coupe_)
     a = {"look": (-10, 4) + d.dm.ik(1, 52, d.BT + 84), "up": (-10, 4) + d.dm.ik(1, 30, d.HY + 16),
          "stamp": d.dm.ik(-1, -20, d.BT + 70) + d.dm.ik(1, 24, d.BT + 50)}.get(pose, pose)
     v3 = LOOK[0] >= 3
@@ -1583,13 +2485,20 @@ TROUSERS_D = (0.60, 0.60, 0.63)
 SHOE_D = (0.11, 0.11, 0.13)
 
 
+BACK44 = []                                                # v44: detective_back's hands: (side, hand, shoulder (device), arm out)
+
+
 def detective_back(k, x, feet, s=1.0, steps=None, arm=None, wrap=False, seed=560, wrap_big=False, wrap_side=-1, wrap_swing=0.0):
     """v16, new: Detective Don from behind, as star_back is Sofia from behind. Bald, the headset over the top, the trench
     coat with its collar up, the half-belt and the vent at the back, grey trousers, black shoes.
     steps: ((x, lift), (x, lift)) for his two feet, in his own units; None = standing.
     arm: None (both down), or (tx, ty) on the screen: his right arm goes out to that point (his glass, his stamp).
     wrap: her black wrap hangs from his left hand. Returns {"head", "hands", "shoulder"} on the screen."""
+    if V44[0] and kit.ARM_FN[0] is None:                   # v44: the tapered arm (Tomas 7 Dec)
+        with _swap((kit, "ARM_FN", [_kit_arm44]), (sys.modules[__name__], "KIT_WHO", ["Don"])):
+            return detective_back(k, x, feet, s, steps, arm, wrap, seed, wrap_big, wrap_side, wrap_swing)
     c = k.c
+    BACK44.clear()
     arm_dev = c.user_to_device(*arm) if arm is not None else None
     T, TS = d.TRENCH, d.TRENCH_SHADE
     hy, bt, hem = d.HY, d.BT, d.HEM
@@ -1664,13 +2573,24 @@ def detective_back(k, x, feet, s=1.0, steps=None, arm=None, wrap=False, seed=560
             ex_, ey_ = mx_ + (seg_to[1] - sy_) / max(L, 1) * h_, my_ - (seg_to[0] - sx_) / max(L, 1) * h_
             if ey_ < my_:
                 ex_, ey_ = mx_ - (seg_to[1] - sy_) / max(L, 1) * h_, my_ + (seg_to[0] - sx_) / max(L, 1) * h_
-            _seg(k, sx_, sy_, ex_, ey_, 32, 28, T, 2.2); ellipse(k, ex_, ey_, 14, 14, T, seed + 31, shadow=False, outline=False)
-            _seg(k, ex_, ey_, seg_to[0], seg_to[1], 28, 22, T, 2.2)
+            if V44[0]:                                     # v44 (Tomas 8 Dec, "flat, folded"): one tapered sleeve, a round elbow
+                e1 = (mx_ + (seg_to[1] - sy_) / max(L, 1) * h_, my_ - (seg_to[0] - sx_) / max(L, 1) * h_)
+                e2 = (mx_ - (seg_to[1] - sy_) / max(L, 1) * h_, my_ + (seg_to[0] - sx_) / max(L, 1) * h_)
+                ex_, ey_ = max((e1, e2), key=lambda e_: e_[0] * side + 0.3 * e_[1])   # the elbow out at his side (8 Dec: the
+                # other solution crosses his back; the bar is at his chest, 134 px under his shoulder, so a stamping arm folds out)
+                _limb44(k, (sx_, sy_), (ex_, ey_), seg_to, ((0.0, 16.5), (0.5, 16.0), (1.0, 14.0)),
+                        ((0.0, 14.0), (0.3, 14.6), (1.0, 11.0)), T, who="Don", side=side)
+            else:
+                _seg(k, sx_, sy_, ex_, ey_, 32, 28, T, 2.2); ellipse(k, ex_, ey_, 14, 14, T, seed + 31, shadow=False, outline=False)
+                _seg(k, ex_, ey_, seg_to[0], seg_to[1], 28, 22, T, 2.2)
             ARMS2.append(c.user_to_device(*seg_to))       # where the hand is now (the glass goes there)
         else:
             _seg(k, sx_, sy_, seg_to[0], seg_to[1], 30, 26, T, 2.2)
         hands.append(c.user_to_device(*seg_to))
         hx_, hy_ = seg_to if (side == 1 and arm is not None) else (side * 64, bt + 140)
+        if V44[0]:                                         # v44: no ball; the canon's hand below (after what it holds)
+            BACK44.append((side, c.user_to_device(hx_, hy_), c.user_to_device(sx_, sy_), side == 1 and arm is not None))
+            continue
         ellipse(k, hx_, hy_, 11, 12, d.SKIN, seed + 10 + side, shadow=False, lw=1.8)
     if wrap:                                                                                                 # her wrap, from his left hand
         c.save(); c.translate(64 * wrap_side, bt + 146)    # v18, opt-in: wrap_side=1 is his right hand
@@ -1683,6 +2603,13 @@ def detective_back(k, x, feet, s=1.0, steps=None, arm=None, wrap=False, seed=560
         else:
             cut(k, [(-8, 0), (8, 0), (12, 60), (2, 110), (-10, 96), (-12, 50)], (0.05, 0.05, 0.06), shadow=False, lw=1.6)
         c.restore()
+    if V44[0]:                                             # v44: his hanging hands from behind (row quiet, thumbless), and the
+        for side_, hdev, sdev, out_ in BACK44:             # wrap's hand a fist round its top, the wrap out of its bottom (row of 7 Dec)
+            if out_:
+                continue                                   # the arm out (the stamp): the caller draws the hand after the stamp
+            hx_, hy_ = c.device_to_user(*hdev)
+            shape = "fist" if (wrap and side_ == wrap_side) else "quiet"
+            _bare_hand(k, shape, hx_, hy_ - (8 if shape == "fist" else 0), 26, (0.0, 1.0), side_)
     cut(k, [(-30, bt - 6), (30, bt - 6), (40, bt + 14), (-40, bt + 14)], TS, shadow=False, lw=2)                 # the collar, up
     rect(k, -13, bt - 22, 26, 20, d.SKIN, seed + 20, shadow=False, lw=1.8)                                         # the neck
     for side in (-1, 1):
@@ -1736,16 +2663,79 @@ def flat_cap(k, x, y, s=1.0, seed=760):
     c.restore()
 
 
+# ---------------------------------------------------------------- v44: a stick held in the canon's wrap_palm
+@__import__("contextlib").contextmanager
+def no_hands():
+    """v44: inside, every kit.arm / acts_ob.arm ends in no hand (no ball); yields the list of the arms' ends, in device
+    space: (hand x, hand y, elbow x, elbow y). The caller draws the canon's hand there."""
+    got = []
+
+    def rec(k_, hx, hy, w, skin, seed, d, side):
+        c_ = k_.c
+        got.append(c_.user_to_device(hx, hy) + c_.user_to_device(hx - d[0] * 48, hy - d[1] * 48))
+    old = kit.HAND[0]
+    kit.HAND[0] = rec
+    try:
+        yield got
+    finally:
+        kit.HAND[0] = old
+
+
+def stick_hands(k, ends, w, skin, p0, p1, draw_stick):
+    """Row wrap_palm round a stick from p0 to p1 (a broom's handle): each hand centred where its arm ends (ends: device
+    space, from no_hands), its wrist turned to its own forearm; the palms first, the stick, then the fingers.
+    Returns each wrist's angle off square to the stick, in degrees (the rule: the wrist square to the handle)."""
+    c = k.c
+    ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    nx, ny = math.sin(ang), -math.cos(ang)                 # wrap_palm's wrist, arm +1
+    hands, off = [], []
+    for (hx, hy, ex, ey) in ends:
+        hx, hy = c.device_to_user(hx, hy); ex, ey = c.device_to_user(ex, ey)
+        fx, fy = ex - hx, ey - hy
+        fl = math.hypot(fx, fy) or 1.0
+        dot = (fx * nx + fy * ny) / fl
+        hands.append((hx, hy, 1 if dot >= 0 else -1))
+        off.append(round(math.degrees(math.acos(min(1.0, abs(dot))))))
+    for hx, hy, side in hands:
+        wrap_palm_ = __import__("canon_hands").wrap_palm
+        wrap_palm_(c, hx, hy, w, ang, skin, side, "back")
+    draw_stick()
+    for hx, hy, side in hands:
+        __import__("canon_hands").wrap_palm(c, hx, hy, w, ang, skin, side, "front")
+    return off
+
+
+SWEEP_OFF = []                                             # v44: the last sweeper's wrists, degrees off square to the handle
+
+
 def sweeper(k, x, feet, s=1.0, pose="lean", face="neutral", look=(0, 0), seed=40, head=None):
     """Pam with a broom. pose: "lean" (both hands on the handle, at rest), "sweep" (the broom across her, working).
     v10, head=(x, y) on the screen: the broom's head is put there, to her right, and her hands hold the handle."""
     ik = pn.pm.ik
     a = {"lean": ik(-1, 16, pn.BT + 66) + ik(1, 28, pn.BT + 30), "sweep": ik(-1, -8, pn.BT + 92) + ik(1, 34, pn.BT + 56)}[pose]
+    if V44[0] and pose == "lean":                          # v44 (Tomas 8 Dec): her upper hand was 20 from the shoulder (the
+        a = _ik_down(-1, 0, pn.BT + 74) + _ik_down(1, 7, pn.BT + 48)   # arm folded 156 deg out to the side); (8 Dec, "the
+                                                           # wrists are not on the arms") both elbows down at her sides and both
+                                                           # forearms square to the handle (searched: 0-1 deg off), so each wrist
+                                                           # continues its forearm into the grip
     if head is not None:
         ux, uy = -4.0, pn.BT + 52.0                          # her upper hand; the lower one is further down the handle
         vx, vy = (head[0] - x) / s - ux, (head[1] - feet) / s - uy
         vl = math.hypot(vx, vy) or 1.0
         a = ik(-1, ux, uy) + ik(1, ux + 46 * vx / vl, uy + 46 * vy / vl)
+        if V44[0]:                                         # v44 (8 Dec): the two hands slid along a handle line to the head
+            cand = []                                      # where both forearms (elbows down) lie square to it; the line's
+            for dh in range(0, 91, 10):                    # upper end may move across her, and (8 Dec) the broom's head in
+                hx_l, hy_l = (head[0] - dh - x) / s, (head[1] - feet) / s   # toward her by up to 90 px (a shorter stroke)
+                for du in range(-24, 25, 4):
+                    for dv in range(-16, 17, 8):
+                        ax_, ay_ = ux + du, uy + dv
+                        wx_, wy_ = hx_l - ax_, hy_l - ay_
+                        wl_ = math.hypot(wx_, wy_) or 1.0
+                        a_, sc_ = _sweep_hands44(ax_, ay_, wx_ / wl_, wy_ / wl_, with_score=True)
+                        cand.append((a_, sc_ + dh * 0.02, dh))
+            a, _, dh_ = min(cand, key=lambda q: q[1])
+            head = (head[0] - dh_, head[1])
     items = []
     if LOOK[0] >= 3:                                       # v3: a pale sweeper's apron, under her arms
         APRON, APRON_D = (0.93, 0.92, 0.88), (0.70, 0.69, 0.66)
@@ -1767,11 +2757,31 @@ def sweeper(k, x, feet, s=1.0, pose="lean", face="neutral", look=(0, 0), seed=40
                 c.rectangle(-17, pn.HEM + 6, 34, 24); c.stroke()                                  # one pocket
             return hook
         items = [(pn, "_costume", costume)]
+    ends = None
+    if V44[0]:
+        items = items + [(kit, "ARM_FN", [_kit_arm44]), (sys.modules[__name__], "KIT_WHO", ["Pam"])]    # v44: the tapered arm
     with _swap(*items):
-        o = pn.pam_noir(k, x, feet, s, a, face, look, roll=False, seed=seed)
+        if V44[0]:                                         # v44: no ball at her wrists; the canon's hands round the handle below
+            with no_hands() as ends:
+                o = pn.pam_noir(k, x, feet, s, a, face, look, roll=False, seed=seed)
+        else:
+            o = pn.pam_noir(k, x, feet, s, a, face, look, roll=False, seed=seed)
     hx, hy = o["head"]
     flat_cap(k, hx, hy - 30 * s, s * 1.02, seed + 60)
     (lx, ly), (rx, ry) = o["hands"]
+    if ends is not None:
+        if head is not None:
+            dx, dy = head[0] - lx, head[1] - ly
+            dl = math.hypot(dx, dy) or 1.0
+            p0, p1 = (lx - dx / dl * 26 * s, ly - dy / dl * 26 * s), head
+        elif pose == "lean":
+            dx, dy = lx - rx, ly - ry
+            p0, p1 = (rx - dx * 0.5, ry - dy * 0.5), (rx + dx * 4.4, feet - 16 * s)
+        else:
+            dx, dy = lx - rx, ly - ry
+            p0, p1 = (rx - dx * 0.4, ry - dy * 0.4), (lx + dx * 1.5, feet - 14 * s)
+        SWEEP_OFF[:] = stick_hands(k, ends, 13 * s, pn.ps.SKIN, p0, p1, lambda: broom(k, p0[0], p0[1], p1[0], p1[1], s, seed + 61))
+        return o
     if head is not None:
         dx, dy = head[0] - lx, head[1] - ly
         dl = math.hypot(dx, dy) or 1.0
@@ -1922,6 +2932,9 @@ def rich_hand(k, x, y, s=1.0, ang=0.0, what="money", flip=1, seed=800):
     cut(k, [(-150, -17), (-34, -15), (-34, 15), (-150, 19)], BLACK, shadow=False, lw=2)
     rect(k, -36, -14, 18, 28, (0.97, 0.97, 0.95), seed, shadow=False, lw=1.8)
     ellipse(k, -27, 6, 2.8, 2.8, SILVER, seed + 1, shadow=False, lw=1.2)
+    if V44[0]:                                             # v44: the canon's hand (below), not a ball and three fingers
+        c.restore()
+        return _rich_hand44(k, x, y, s, ang, what, flip, seed)
     ellipse(k, -4, 0, 16, 13, d.SKIN, seed + 2, shadow=False, lw=2)
     c.restore()
     hx, hy = x + math.cos(ang) * 4 * s * flip, y + math.sin(ang) * 4 * s * flip
@@ -1933,6 +2946,23 @@ def rich_hand(k, x, y, s=1.0, ang=0.0, what="money", flip=1, seed=800):
     for i, fy in enumerate((-7, -1, 5)):                                                         # fingers, closed over it
         ellipse(k, 6, fy, 9, 3.6, d.SKIN, seed + 4 + i, shadow=False, lw=1.5)
     c.restore()
+
+
+def _rich_hand44(k, x, y, s, ang, what, flip, seed):
+    """v44: the hand out of the dark with the canon's rows: the fan of notes by its edge (row clutch, turned to the
+    forearm), the coupe by its stem (row wrap_palm, the forearm square to the stem)."""
+    import canon_hands as ch
+    c = k.c
+    fx, fy = math.cos(ang) * flip, math.sin(ang)           # the forearm's direction, into the hand
+    W = 32 * s
+    if what == "money":
+        hx, hy = x + fx * 4 * s, y + fy * 4 * s
+        money(k, hx, hy - 4 * s, s * 0.95, 0.0, 4, seed + 3)
+        c.save(); c.translate(x, y); c.rotate(math.atan2(fy, fx) - math.pi / 2)
+        ch.clutch(k, 0, 0, W, d.SKIN, 1 if flip > 0 else -1)
+        c.restore()
+    else:
+        _wrap_on(k, x, y, W * 0.62, math.pi / 2, (x - fx * 60, y - fy * 60), d.SKIN, lambda: coupe(k, x, y + 15 * s * 0.9, s * 0.9, seed + 3))
 
 
 def taxi(k, x, y, s=1.0, door=0.0, seed=820):

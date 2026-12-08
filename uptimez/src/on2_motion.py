@@ -60,7 +60,7 @@ n.SPARKLE2[0] = True                                     # v11
 import client_ob as co
 from kit import Ctx, INK, ellipse, rect, cut
 
-V = "v43"
+V = "v44"
 W, H, FPS = 540, 960, 30
 SAFE = (18, 96, 522, 820)
 LEAD, TAIL = 0.25, 0.42
@@ -95,7 +95,9 @@ V39 = [True]                                              # v39 (25 Nov, the det
 V40 = [True]                                              # v40 (25 Nov, the arm's second review; Tomas: "tvarkom"; the last round on this arm): his elbow up and near his body, the glass on a short level arc while she winks, and he freezes for it. False draws v39
 V41 = [True]                                              # v41 (25 Nov, Tomas: "back to the bar and finalize"): the detective's arm out of the frame (his fist and cuff at the bottom edge, a long-handled glass), the wink 0.33 s sooner (0.83 s), the glass eased over four drawings. False draws v40
 V42 = [True]                                              # v42 (25 Nov, Tomas's last polish): the wing's feathers lit, less black; the wrap a heap on the stones; the lipstick a silver case; the glaze on her cheek; her beckon bigger. False draws v41
+V44 = [True]                                              # v44 (7 Dec, Tomas watching v43; hand-jobs table on2-hand-jobs-v44.md): the canon's hands (canon_hands.setup()), the far foot in the run (0:12), and the table's FIX rows. False draws v43
 # v43: the raven's scene 0.5 s longer (RAVEN_N, on2_raven.KEYS5), its sounds moved with it, the loop on the perched raven
+_LAST = [None]                                            # v44: the shot drawn last (a new shot is a cut for hands_lr)
 END = {}                                                  # v29: set while 8.7 draws the street in its window
 TEXT = dict(snd.NARR)
 
@@ -408,7 +410,7 @@ def stride(u, a=28.0, up=14.0):
 
 
 def don(k, x, feet, s, look, steps, lean=0.0, cloth_ang=0.0, shut=False, pose="look", wrap=True, face="squint", pocket=False,
-        glass=True):
+        glass=True, coupe_=False):
     """v4: the detective with legs. The block he stands on in the kit is taken out below his coat.
     v5: any of noir2_cast.detective's poses and faces; pocket: the napkin in his breast pocket."""
     cc = k.c
@@ -416,7 +418,8 @@ def don(k, x, feet, s, look, steps, lean=0.0, cloth_ang=0.0, shut=False, pose="l
     don_legs(k, x, feet, s, steps)
     cc.push_group()
     with lids(n.d.SKIN, shut):
-        o = n.detective(k, x, feet, s, pose, face, look, wrap=wrap, cloth_ang=cloth_ang, napkin_in_band=pocket, glass=glass)
+        o = n.detective(k, x, feet, s, pose, face, look, wrap=wrap, cloth_ang=cloth_ang, napkin_in_band=pocket, glass=glass,
+                        **({"coupe_": True} if coupe_ else {}))
     cc.save(); cc.set_operator(cairo.OPERATOR_CLEAR)
     cc.rectangle(x - 62 * s, feet + (n.d.HEM + 1.5) * s, 124 * s, (-n.d.HEM + 12) * s); cc.fill(); cc.restore()
     cc.pop_group_to_source(); cc.paint()
@@ -591,7 +594,12 @@ def m2_2(k, tl):
     ang = 0.16 if tl < 1 / 12.0 else 0.10 if tl < 2 / 12.0 else 0.06
     if V34[0]:                                                          # v34: her forearm from the edge, the compact, her fingers round its base
         import on2_hands as oh
-        oh.insert(k, (370, 1030), (300, 830), "grab", 150, arm=1, under=lambda: n.compact2(k, 270, 470, 9.0, ang, hat=tl >= 4 / 12.0))
+        if V44[0]:                                                      # v44 (Tomas 7 Dec): row clutch from the side, the
+            oh.insert(k, (640, 700), (452, 676), "clutch", 150, arm=1,      # thumb showing (as 2.3a), on the base's right edge
+                      under=lambda: n.compact2(k, 270, 470, 9.0, ang, hat=tl >= 4 / 12.0))
+            return
+        oh.insert(k, (370, 1030), (300, 830), "grab", 150, arm=1,
+                  under=lambda: n.compact2(k, 270, 470, 9.0, ang, hat=tl >= 4 / 12.0))
         return
     n._seg(k, 330, 1000, 290, 760, 110, 96, n.KEY, 3.4)
     n.compact2(k, 270, 470, 9.0, ang, hat=tl >= 4 / 12.0)
@@ -629,7 +637,11 @@ def m2_4(k, tl):
     o = n.star(k, 340, 1060, 2.6, "g_stand", face, look, wrap=False)
     lx, ly = o["hands"][0]
     ex, ey = lerp(-200, lx - 22, reach), lerp(380, ly - 52, reach)
-    if tl >= 0.25:
+    if V44[0]:                                                           # v44 (Tomas 7 Dec): his own right arm, from his
+        sh_ = (20 + slide + 52 * 2.5, 1180 + (co.BT + 20) * 2.5)          # shoulder: the hand comes up from his hip to hers
+        hx_, hy_ = lerp(sh_[0] + 40, lx - 22, reach), lerp(sh_[1] + 330, ly - 52, reach)
+        b.arm_in(k, 0, 0, hx_, hy_, shoulder=sh_, shape="quiet" if reach < 0.5 else "palm")   # hanging: quiet
+    elif tl >= 0.25:
         b.arm_in(k, ex - 320, ey - 110, ex, ey)
 
 
@@ -1008,7 +1020,7 @@ def m4_1a(k, tl):
         import on2_hands as oh
         ox, oy = -230 * g, -150 * g
         opened = d12 >= 6
-        oh.insert(k, (-80 + ox, 250 + oy), (96 + ox, 388 + oy), "palm" if opened else "grab", 96,
+        oh.insert(k, (-80 + ox, 250 + oy), (96 + ox, 388 + oy), "palm" if opened else ("pinch" if V44[0] else "grab"), 96,
                   under=None if opened else (lambda: b.coin(k, 190 + ox, 470 + oy, 34)))
     elif g is not None:
         ox, oy = -230 * g, -150 * g
@@ -1072,6 +1084,9 @@ def m4_2(k, tl):
     if d12 < 6:
         gx, gy = (240, -150) if d12 < 5 else (110, -70)                      # her glove comes in from the door's side
         show = d12 >= 5
+        if V44[0] and d12 in (4, 5):                                         # v44 (Tomas 8 Dec): in over two drawings, not one
+            gx, gy = (165, -104) if d12 == 4 else (70, -44)
+            show = True
     elif d12 < 10:
         gx, gy, show = 0, 0, True                                            # a finger and thumb on the coin
     else:
@@ -1085,7 +1100,7 @@ def m4_2(k, tl):
         tag(k, 256 + ox - sw * 40, 462 + oy, 3.2, 0.05 + sw)
     if show and V34[0]:                                                  # v34: a forearm from the edge, her fingers closing on the coin
         import on2_hands as oh
-        oh.insert(k, (660 + gx, 120 + gy), (452 + gx, 236 + gy), "grab", 120, arm=1)
+        oh.insert(k, (660 + gx, 120 + gy), (452 + gx, 236 + gy), "pinch" if V44[0] else "grab", 120, arm=1)   # v44: row pinch
     elif show:
         n._seg(k, 600 + gx, 150 + gy, 420 + gx, 250 + gy, 100, 88, n.KEY, 3.4)
         ellipse(k, 410 + gx, 256 + gy, 50, 46, n.KEY, 336, shadow=False, lw=3.2)
@@ -1206,6 +1221,18 @@ def frame(row, tl, t):
     n.HIDE3[0] = n.BACK3[0] = rv.RIM2[0] = V31[0] and V32[0]
     n.HAND3[0] = V31[0] and V32[0] and V33[0]
     n.V42[0] = V42[0]
+    n.V44[0] = V44[0]
+    import canon_hands as _ch                              # v44 (Tomas, D1): the canon's wiring for the whole film; v43 without it
+    co.CANON_HANDS[0] = ("quiet", "quiet") if V44[0] else None     # v44: the Client's rig hands through hands_ps
+    n.LIMBS44.clear()
+    co.LIMB44[0] = n._client_limb44 if V44[0] else None                  # v44: the Client's arm, the one arm drawer (8 Dec)
+    b.ARM44[0] = V44[0]                                                  # v44: the Shadow's arm, two bones (Tomas 7 Dec)
+    if V44[0]:
+        _ch.setup()
+        _ch.frame(cut=row["shot"] != _LAST[0])
+        _LAST[0] = row["shot"]
+    else:
+        _ch.teardown()
     rv.RIM3[0] = V42[0]
     import hands_ps as _hp
     import on2_hands as _oh

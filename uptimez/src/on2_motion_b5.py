@@ -343,13 +343,25 @@ def m5_3(k, tl, dur):
     v12 = m.LOOK3[0]                                                      # v12: the pour earlier and longer, the coupe clear of her hair
     pour = (15 <= d < 28) if v12 else (21 <= d < 27)                      # v8: he polishes the glass; one eyebrow; he pours
     act = ("polish", d * 0.9) if d < (11 if v12 else 16) else ("pour",) if pour else None
+    if getattr(m, "V44", [False])[0] and v12:                             # v44 (Tomas 7 Dec): no hand jumps between the jobs
+        if 11 <= d < 15:
+            act = ("swap", (d - 10) / 4.0)
+        elif d in (15, 28):                                               # the bottle turning, one drawing each way
+            act = ("tilt", 0.5)
+        elif d >= 29:
+            act = ("back", 0.5)
     ob = n.bartender(k, 390, 700, 1.55, brow=d >= (11 if v12 else 16), look=(-0.8, 0.2) if not pour else (-0.5, 0.8), act=act, clean=True)
     cc.set_source_rgb(0.24, 0.21, 0.18); cc.rectangle(-20, 640, 600, 340); cc.fill()
     cc.set_source_rgb(0.60, 0.56, 0.50); cc.rectangle(-20, 640, 600, 9); cc.fill()
     cx_ = 420 if v12 else 306
+    v44_ = getattr(m, "V44", [False])[0] and v12
+    if v44_:                                                              # v44 (Tomas 7 Dec): the coupe where his pour lands
+        cx_ = n.bt_pour_land(390, 700, 1.55, 640 - 104)
     if d >= (14 if v12 else 20):                                          # a coupe, set down and filled
+        if v44_ and pour and d >= 16:                                     # the pour falls under gravity onto its rim
+            n.pour_stream(k, ob["mouth"], ob["pour_axis"], 640 - 104, 1.0)
         n.coupe(k, cx_, 640 - (8 if d == (14 if v12 else 20) else 0), 2.0)
-    if pour and d >= (16 if v12 else 22):                                 # from the bottle in his hand, a long way down
+    if pour and d >= (16 if v12 else 22) and not v44_:                    # from the bottle in his hand, a long way down
         mx, my = ob["mouth"]
         cc.set_source_rgba(0.96, 0.93, 0.78, 0.9); cc.set_line_width(5 if not v12 else 7); cc.set_line_cap(1)
         cc.move_to(mx, my); cc.curve_to(mx - 16, my + 20, cx_ + 8, 540, cx_ + 4, 592); cc.stroke()
@@ -397,7 +409,7 @@ def m5_5(k, tl, dur):
     if getattr(m, "V33", [False])[0]:                                     # v33: a forearm from the edge, the index on the plan
         import on2_hands as oh
         if getattr(m, "V35", [False])[0]:
-            oh.over_shoulder(k, (420 + ox, 860 + oy), "point", 96)
+            oh.over_shoulder(k, (420 + ox, 860 + oy), "point_t" if m.V44[0] else "point", 96)   # v44: in an insert, point_t
         else:
             oh.insert(k, (640, 1010), (452 + ox, 868 + oy), "point", 104)
         return
@@ -468,7 +480,7 @@ def m5_6(k, tl, dur):
                 cut(k, [(-2.6, -2), (-2.6, -9), (2.6, -12), (2.6, -2)], n.KEY, shadow=False, lw=0.9)
                 cc.restore()
         if getattr(m, "V35", [False])[0]:
-            oh.over_shoulder(k, (470 + ox, 742 + oy), "fist", 96, under=stick)
+            oh.over_shoulder(k, (470 + ox, 742 + oy), "pinch" if m.V44[0] else "fist", 96, under=stick)   # v44: a pen: pinch
         else:
             oh.insert(k, (650, 960), (470 + ox, 742 + oy), "fist", 100, under=stick)
         return
@@ -510,8 +522,20 @@ def m5_7(k, tl, dur):
     else:
         g = (d - 9) / 6.0
         px, py = 496 + 190 * g, 846 + 170 * g                             # she gets up
-    n._seg(k, px + 124, py + 114, px + 4, py + 4, 96, 84, n.KEY, 3.2)
-    ellipse(k, px, py, 50, 46, n.KEY, 336, shadow=False, lw=3.2)
+    if getattr(m, "V44", [False])[0]:                                     # v44 (0:40, "a different hand than 0:36"): 5.5's
+        import on2_hands as oh                                            # glove over her shoulder, row palm flat on the card's
+        if d < 6:                                                         # blank upper-right corner (off the number), pushing it;
+            wx, wy = nx + 214, ny + 186                                   # (Tomas 7 Dec) flat on its near right corner, pushing it away
+        elif d < 10:
+            g = 1.0                                                       # lifted off at once, never over the number
+            wx, wy = m.lerp(nx + 214, 330, g), m.lerp(ny + 186, 840, g) - (6 if d in (8, 9) else 0)   # left of her hair
+        else:
+            g = (d - 9) / 6.0
+            wx, wy = 330 + 290 * g, 840 + 150 * g
+        oh.over_shoulder(k, (wx, wy), "palm", 96, low=150, hand_behind=True)   # her hair below the number, and over her hand
+    else:
+        n._seg(k, px + 124, py + 114, px + 4, py + 4, 96, 84, n.KEY, 3.2)
+        ellipse(k, px, py, 50, 46, n.KEY, 336, shadow=False, lw=3.2)
     n.coupe(k, 90, 900, 2.4)
 
 
@@ -586,12 +610,22 @@ def m5_10(k, tl, dur):
     door(k, d - 6)                                                        # v8: the door behind him is still swinging
     if d < 9:                                                             # v9: his back at the bar; the stamp goes up, and down
         arm = ((360, 560) if d < 7 else (370, 470) if d < 8 else (360, 640))    # v10: it comes down beside him, on the bar
+        if m.V44[0]:                                                      # v44 (8 Dec): raised less, so the elbow folds no more
+            arm = ((392, 600) if d < 7 else (425, 580) if d < 8 else (360, 640))   # than 140 deg
         n.detective_back(k, 210, 1010 + (7 if d == 8 else 0), 2.1, arm=arm)
         cut(k, [(330, 646), (420, 646), (426, 664), (324, 664)], (0.96, 0.95, 0.90), shadow=False, lw=1.6)    # his notebook
+        lim_ = None
+        if m.V44[0]:                                                      # v44: the stamp in his fist at the arm's end (8 Dec: the
+            lim_ = [L_ for L_ in n.LIMBS44 if L_["who"] == "Don" and L_["side"] == 1][-1]   # fist at the forearm's end, turned to it)
+            arm = cc.device_to_user(*lim_["H"])
+            arm = (arm[0], arm[1] + 26 - (22 if d == 8 else 0) + 14)
         cc.save(); cc.translate(arm[0], arm[1] - 26 + (22 if d == 8 else 0)); cc.scale(2.1, 2.1)
         rect(k, -16, 6, 32, 11, (0.16, 0.16, 0.18), 572, shadow=False, lw=1.6)
         rect(k, -5, -16, 10, 22, (0.55, 0.40, 0.26), 573, shadow=False, lw=1.6)
         cc.restore()
+        if lim_ is not None:                                              # v44: his fist round the stamp's knob, from behind
+            hx_, hy_ = cc.device_to_user(*lim_["H"]); ex_, ey_ = cc.device_to_user(*lim_["E"])
+            n._bare_hand(k, "fist", hx_, hy_, 26 * 2.1, (hx_ - ex_, hy_ - ey_), 1)
         if d == 8:
             cc.set_source_rgb(1, 1, 1); cc.set_line_width(5); cc.set_line_cap(1)
             for a in (-2.6, -2.2, -1.57, -0.95, -0.55):
@@ -618,6 +652,10 @@ def m5_10(k, tl, dur):
         return
     if d < 12:                                                            # CASE CLOSED: he looks at it
         o = m.don(k, 210, 1010, 2.1, (0.2, 0.8), m.STAND, pose="stamp", wrap=False)
+        return
+    if m.V44[0]:                                                          # v44: the coupe by its stem in his canon hand
+        m.don(k, 210, 1010, 2.1, (0.3, -0.2), m.STAND, pose="proud", wrap=False, face="almost", pocket=True, shut=d == 22,
+              coupe_=d >= 18)
         return
     o = m.don(k, 210, 1010, 2.1, (0.3, -0.2), m.STAND, pose="proud", wrap=False, face="almost", pocket=True, shut=d == 22)
     if d >= 18:                                                           # her coupe, too
