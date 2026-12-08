@@ -252,6 +252,10 @@ def pam_cat(k, x, feet, s=0.54, pose="hero", face="proud", look=(0, 0), seed=40,
     return o
 
 
+EARS_ON_MASK = [False]             # (8 Dec, Tomas at 0:40 of part 2: "triangles on Pam") the mask's two ears on its top edge, at any scale
+                                   # (they were placed 40 px below the mask's centre, unscaled: on her brows and eyes)
+
+
 def sleep_mask(k, hx, hy, s, up=False):
     """The real twin: a pink sleep mask with two small cat ears, over the eyes (asleep) or pushed up (awake)."""
     c = k.c
@@ -268,7 +272,10 @@ def sleep_mask(k, hx, hy, s, up=False):
         for sx in (-1, 1):
             c.new_path(); c.arc(sx * 20, -2, 9, 0.2, math.pi - 0.2); c.stroke()
     c.restore()
-    ears(k, hx, hy + dy + 40, s, SLEEP, SLEEP_DARK, 0.55)
+    if EARS_ON_MASK[0]:                                   # their base (45 x 0.55 above the anchor) on the mask's top edge (-14)
+        ears(k, hx, hy + dy + (45 * 0.55 - 14) * s, s, SLEEP, SLEEP_DARK, 0.55)
+    else:
+        ears(k, hx, hy + dy + 40, s, SLEEP, SLEEP_DARK, 0.55)
 
 
 def pam_awake(k, x, feet, s=0.54, mask="down", face="neutral", look=(0, 0), pose="stand", mug=False):
@@ -455,7 +462,7 @@ WALL_GREY = (0.78, 0.76, 0.70)
 
 
 def _panel(draw, w=300, h=520, grade=True, bg=WALL_GREY, scale=2):
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w * scale, h * scale); s.set_device_scale(scale, scale)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w * scale, h * scale); s.set_device_scale(scale * s.get_device_scale()[0], scale * s.get_device_scale()[1])   # (8 Dec) times any scale the surface already has: the 1080 master
     c = cairo.Context(s); c.set_source_rgb(*bg); c.paint()
     c.set_source_rgb(bg[0] * 0.75, bg[1] * 0.75, bg[2] * 0.75); c.rectangle(0, h - 60, w, 60); c.fill()
     draw(Ctx(c, 0), w, h)
