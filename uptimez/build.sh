@@ -312,6 +312,14 @@ build_ob() {
     python3 qa_ob.py
     python3 qa_ob_hands.py --plant >/dev/null   # the hand gate must still fail v19's four hands in 1.5
     python3 qa_ob_hands.py                      # one hand per wrist; a hand that shows shows its forearm
+    ! python3 qa_ob_picture.py --plant >/dev/null   # the picture pass must still fail v19's hands
+    python3 qa_ob_picture.py                    # every skin shape of a hand's size is a canon hand
+    ! python3 qa_ob_frame.py --plant >/dev/null     # the frame gate must still fail Pam pushed out of 9.1
+    python3 qa_ob_frame.py                      # nobody further out of the frame than in v19
+    python3 qa_ob_hand_size.py plant >/dev/null # the size gate must still fail the 7 Dec 17:40 state (hands plan v2)
+    python3 qa_ob_hand_size.py plant_card >/dev/null   # the held-thing check must still fail a card off the pads
+    python3 qa_ob_hand_size.py plant_blind >/dev/null   # the held-thing check must still fail a card off the pads
+    python3 qa_ob_hand_size.py check            # one hand size per person; pinch and phone sides; a held card at its pads
     python3 ob_anim.py film "$out/uptimez_ob_anim_${v}_1080.mp4"
     python3 ob_anim.py render ob_anim_silent.tmp.mp4 540
     # no -shortest: with AAC it drops the last video frames, and the last frame is the loop's join
