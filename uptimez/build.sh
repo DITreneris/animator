@@ -310,6 +310,8 @@ build_ob() {
     local v; v=$(python3 -c 'import ob_anim; print(ob_anim.V)')
     python3 ob_anim.py timing >/dev/null
     python3 qa_ob.py
+    python3 qa_ob_hands.py --plant >/dev/null   # the hand gate must still fail v19's four hands in 1.5
+    python3 qa_ob_hands.py                      # one hand per wrist; a hand that shows shows its forearm
     python3 ob_anim.py film "$out/uptimez_ob_anim_${v}_1080.mp4"
     python3 ob_anim.py render ob_anim_silent.tmp.mp4 540
     # no -shortest: with AAC it drops the last video frames, and the last frame is the loop's join

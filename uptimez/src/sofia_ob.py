@@ -215,6 +215,28 @@ def _fingers(k, hx, hy, tips, seed, flat=False, roots=None):
         c.arc(hx + 3.0, hy + 3.0, 3.2, 0.2, 2.4); c.stroke()
 
 
+PHONE_GRIP = [False]          # opt-in (The Onboarding v21, Tomas 7 Dec: "the phone hold is our canon"): "show" and
+#                               "trophy" hold the tablet in hands_v4.phone_grip v4c (canon DITreneris/uptimez), not a ball
+GRIP_LIFT = [8]               # v-ob21: "show" held this much higher with the grip, the palm clear of his VISITOR
+GRIP_S = [1.05]               # the grip's scale: its phone is 44 x 76 at 1.0, the tablet 46 x 62
+
+
+def _grip_tablet(k, hx, hy, ang, kind, seed):
+    """The tablet held in one hand the canon's way: the palm behind its lower half (part "back"), the tablet standing on
+    the palm, then the thumb up the near edge and three fingertips on the far bezel (part "front"). body_x 0: her middle."""
+    import hands_v4 as hv
+    old = hv.ALL_V4C[0]
+    hv.ALL_V4C[0] = True
+    try:
+        s_ = GRIP_S[0]
+        hv.phone_grip(k, hx, hy, s_, None, ang=ang, skin=SKIN, body_x=0.0, part="back")
+        cx, cy = hx + 22.0 * s_ * math.sin(ang), hy - 22.0 * s_ * math.cos(ang)
+        tablet(k, cx, cy, ang, kind, seed + 80)
+        hv.phone_grip(k, hx, hy, s_, None, ang=ang, skin=SKIN, body_x=0.0, part="front")
+    finally:
+        hv.ALL_V4C[0] = old
+
+
 def tablet(k, x, y, ang, kind, seed=0):
     """kind "back": HER CLIPBOARD, the CV on it; "form": Pam's tablet, the screen to us, one green button with a ring;
     "print": the same tablet after the tap: a tick, and his thumbprint on it."""
@@ -362,6 +384,8 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
     poses = dict(sbc.POSES); poses.update(POSES)
     if rise:
         poses["pearl"] = LOW + _ik(1, 12.75 + 15, BODY_TOP + 9 + 14 * 0.75 - 8.5 + 26 + 40 * rise)
+    if PHONE_GRIP[0] and GRIP_LIFT[0]:                     # the canon grip's palm is bigger than the ball: lift "show"
+        poses["show"] = _ik(-1, -104, BODY_TOP + 52 - GRIP_LIFT[0]) + REST
     sbc.POSES, sbc.fringe, sbc._face, sbc._hook = poses, drop, _face(old[2], special), _hook(old[3])
     try:
         out = sbc.sofia(k, x, feet, s, pose, kind, look, lag, seed, badge, lean, mouth, sparkle)
@@ -385,6 +409,8 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
         tablet(k, hx - 3, hy + 24, 0.06, "back", seed + 80)
     if tk == "hold":                                                    # against her, the sheet toward us
         tablet(k, hx + 20, hy - 12, -0.10, "back", seed + 80)
+    elif tk in ("show", "trophy") and PHONE_GRIP[0]:                    # v-ob21 (opt-in): the canon's phone_grip v4c,
+        _grip_tablet(k, hx, hy, -0.14 if tk == "show" else -0.10, "form" if tk == "show" else "print", seed)   # the
     elif tk == "show":                                                  # turned to him, at arm's length
         tablet(k, hx - 14, hy - 34, -0.14, "form", seed + 80)
     elif tk == "trophy":                                                # held up beside her, the print to us
@@ -396,7 +422,7 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
             sf._arm(k, SH[1][0], SH[1][1], a[2], a[3], seed + 11, w=15)   # that arm again, over it
         finally:
             sf.BLOUSE = old_b
-    if tk in ("hold", "show", "trophy", "low"):                                          # her hand again, over the tablet
+    if tk in ("hold", "show", "trophy", "low") and not (PHONE_GRIP[0] and tk in ("show", "trophy")):   # her hand again
         ellipse(k, hx, hy, 9, 9, SKIN, seed + 81, shadow=False, lw=2)
         ellipse(k, hx + ux * 7, hy + uy * 7, 3.2, 3.2, RED, seed + 82, shadow=False, outline=False)
     px, py = -uy, ux                                                    # the bracelet, across her screen-left wrist

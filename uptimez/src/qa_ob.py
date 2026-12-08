@@ -52,8 +52,7 @@ once()
 
 # What the approved film (v19) has, kept by Tomas's approval: printed, not counted. (shot, start of the miss) -> why.
 KNOWN = {
-    ("1.3", "badge: VISITOR is partly covered"): "OUR FIRST CLIENT hangs on his chest over the sticker (the first joke, since v12)",
-    ("1.5", "badge: VISITOR is partly covered"): "Pam lifts the frame off his chest; it passes over the sticker (since v16)",
+    # v21: empty. 1.3 and 1.5 (VISITOR under OUR FIRST CLIENT, v12-v19) are fixed: the sticker is not drawn under the frame.
 }
 
 
