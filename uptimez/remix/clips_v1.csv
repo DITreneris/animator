@@ -1,0 +1,12 @@
+id,episode,title,source,in,out,who,tag,line,public
+ep01_brew,1,How Sofía Survived Day One,sofia-day-one/uptimez_day1_loop_v3_1080.mp4,1.0,2.0,Sofía,open_physical,,yes
+ep03_slap,3,Raises for Everyone,raises-for-everyone/uptimez_tg_anim_v4.mp4,0.0,1.2,Don,open_physical,,yes
+ep04_hat,4,Mandatory Fun,mandatory-fun/uptimez_mf_anim_v4.mp4,0.6,1.6,robot,open_physical,,yes
+ep05_stamp,5,Secret Santa,secret-santa/uptimez_ss_anim_v5.mp4,0.0,1.3,Pam,open_physical,,yes
+ep06_door,6,Happy Compliance,happy-compliance/uptimez_xmas_anim_v11.mp4,0.0,1.2,Don,open_physical,,yes
+ep07_heart,7,Office Noir,office-noir/uptimez_on_anim_v9.mp4,0.0,1.6,robot,open_physical,,yes
+ep08_calls,8,The Best Candidate,the-best-candidate/uptimez_bc_anim_v4.mp4,0.4,1.25,Don,open_physical,,yes
+ep09_catch,9,The Onboarding,$CACHE/uptimez_ob_anim_v22_1080.mp4,0.4,1.8,the Client,open_physical,,yes
+ep10_bonk,10,First Search,$CACHE/uptimez_ep10_first_search_v38_1080.mp4,0.0,1.4,Don,open_physical,,yes
+ep11_bounce,11,One Star,$CACHE/uptimez_ep11_one_star_v31_1080.mp4,0.0,1.4,Don,open_physical,,yes
+noir3_punch,N3,Office Noir 3,office-noir-3/office_noir_3_release_v6_540.mp4,1.0,1.75,Don,open_physical,,yes
