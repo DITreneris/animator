@@ -9,6 +9,7 @@ Short films cut from the public episodes (1–11 and Office Noir 1–3) without 
 | **0:01** v4 | `remix.py clips_v1.csv … --sign` | 16.8 s | Eleven opening physical jokes back to back (ep1, 3–11, Noir 3), then the sign-off |
 | **Meet the staff** v3 (A) | `staff_v2.py A` | 27.4 s | Canon office opening, six badges; the robot voice reads each name and line over *Minutes Until Monday* with stop-time rests |
 | **Meet the staff, trailer** v1 | `staff_trailer.py` | 27.4 s | *Zero Documentation* narrates; quick shots with a 5.5° dutch angle cut on the beat, title slam, badges with stamp and bling |
+| **APPROVED.** v1 | `approved.py` | 17.8 s | Six "Human approval required." → "Approved." pairs (ep10, 11 ×2, 4, Noir 3 ×2), each shorter; punch-in on the answer, a red stamp that flashes and goes, a small shake, the last one drains to grey; light film grain; no episode captions |
 | Covers | `covers.py` | | One per film, 1080×1920 |
 
 Renders and covers are not committed (series rule since 24 Nov); the scripts rebuild them.
@@ -21,7 +22,8 @@ Renders and covers are not committed (series rule since 24 Nov); the scripts reb
 - `staff_frame.py`: badge, stamp, bling, title plates and the sign-off plate, drawn with `src/brand.py` (navy, green, the lockup and its tagline).
 - `staff_v2.py`: Meet the staff A and B, the shared sign-off (`SIGN`, `sign_part`).
 - `staff_trailer.py`: the trailer cut.
-- `covers.py`: the three covers.
+- `approved.py`: APPROVED. (the pairs, punch-in centres and stamp places are at the top).
+- `covers.py`: the four covers.
 
 ## The sign-off (every remix)
 

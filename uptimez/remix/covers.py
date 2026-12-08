@@ -140,8 +140,44 @@ def zero_one(out, clips=os.path.join(HERE, "clips_v1.csv")):
     im.convert("RGB").save(out); return out
 
 
+def approved(out):
+    """APPROVED. cover: the robot asks, three answers, one giant stamp."""
+    import approved as ap
+    from PIL import ImageDraw
+    surf, c = base()
+    brand.lockup(c, (W - 430) / 2, 200, 84, ink=(1, 1, 1), mark_bg=(0.17, 0.23, 0.38))
+    text(c, "Human approval required.", 52, W / 2, 400, fr.MUTED, True)
+    im = to_pil(surf)
+    picks = [("ep10", 23.9, 0.74, 0.36, 1.6), ("ep4", 26.1, 0.50, 0.50, 1.25), ("ep11a", 8.9, 0.62, 0.40, 1.9)]
+    cw, ch = 300, 560
+    x0 = (W - 3 * cw - 2 * 30) / 2
+    cream = tuple(int(v * 255) for v in fr.CREAM) + (255,)
+    P = {p[0]: p for p in ap.PAIRS}
+    for i, (pid, t, cx, cy, z) in enumerate(picks):
+        cell = Image.new("RGBA", (cw + 16, ch + 16), (0, 0, 0, 0))
+        ImageDraw.Draw(cell).rounded_rectangle([0, 0, cw + 15, ch + 15], 20, fill=cream)
+        cell.paste(crop(frame(P[pid][2], t), cx, cy, z, (cw, ch)), (8, 8))
+        cell = cell.rotate([-3, 2, -2][i], resample=Image.BICUBIC, expand=True)
+        im.alpha_composite(cell, (int(x0 + i * (cw + 30) - 8), 520))
+    ss = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); sc = cairo.Context(ss)
+    sc.translate(540, 1320); sc.scale(2.3, 2.3); sc.translate(-540, -1320)
+    fr.stamp(sc, "APPROVED", 540, 1320, maxw=520, rot=-0.12)
+    ss.write_to_png(f"{T}/st.png")
+    im = Image.alpha_composite(im, Image.open(f"{T}/st.png"))
+    s2, c2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H), None
+    c2 = cairo.Context(s2)
+    fr._font(c2, 46)
+    wa = c2.text_extents("99.9% uptime. ").x_advance; wb = c2.text_extents("0% findability.").x_advance
+    text(c2, "99.9% uptime. ", 46, (W - wa - wb) / 2, 1740, (1, 1, 1))
+    text(c2, "0% findability.", 46, (W - wa - wb) / 2 + wa, 1740, fr.GREEN)
+    s2.write_to_png(f"{T}/tl.png")
+    im = Image.alpha_composite(im, Image.open(f"{T}/tl.png"))
+    im.convert("RGB").save(out); return out
+
+
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else "."
     print(staff(f"{d}/uptimez_remix_meet_the_staff_cover.png"))
     print(trailer(f"{d}/uptimez_remix_meet_the_staff_trailer_cover.png"))
     print(zero_one(f"{d}/uptimez_remix_zero_one_cover.png"))
+    print(approved(f"{d}/uptimez_remix_approved_cover.png"))
