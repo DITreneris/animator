@@ -1192,7 +1192,7 @@ def _render(sh, scale=1):
     car.TAIL_GREY[0] = True; oc.HEART[0] = 1.6; pr.ROTA_INK[0] = True       # (24 Nov) the envelope's heart is the film's one red
     cl.LIMO[0] = (30, 1.15); cl.CLIENT_DY[0] = 0      # the Client stands behind the booth table (his legs reach the floor): left as he was
     st.BLOOM[0] = 0.6; car.CABIN_HAND[0] = "v2"; oc.ENV_BIG[0] = 1.25; oc.MASK_UP_V2[0] = True
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W * scale, H * scale); s.set_device_scale(scale, scale)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W * scale, H * scale); s.set_device_scale(scale * s.get_device_scale()[0], scale * s.get_device_scale()[1])   # (8 Dec) times any scale the surface already has: the 1080 master
     c = cairo.Context(s); k = Ctx(c, 0)
     c.set_source_rgb(*kit.WALL); c.paint()
     heads = {}

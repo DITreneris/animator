@@ -383,6 +383,9 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 
 | File | Notes |
 |---|---|
+| `on4_v25_1080_part1.mp4`, `on4_v25_1080_part2.mp4` | **The release in two loops (8 Dec), not committed.** 1080×1920, 30 fps, BT.709. Part 1, the teaser (45.6 s, −15.0 LUFS): 0–45.6 s, ends on the white of the club's tunnel into frame 0. Part 2 (44.9 s, −15.6 LUFS): the dark with the cat's eyes dissolving into 2.1–2.3 (the fire escape, the envelope handed over), then 4.1 to the dark: last and first drawing are neighbours in the film. `src/on4_parts.py` cuts them from the master |
+| `on4_film_v25_1080.mp4` | v25 drawn at 1080 (`src/on4_native.py`: every surface 2×, the film's own scale multiplied; the words by `on4_text`), the mask's ears on its top edge (`on4_cast.EARS_ON_MASK`), 80.1 s, not committed |
+| `on4_cover_part1_v1.png`, `on4_cover_part2_v1.png` | Covers v1 (`src/thumb_on4.py`): "Seven Lives" (her hero pose in the lane), "Only for You" (the envelope with the red heart on stage) |
 | `on4_rough_v1.mp4` | **Rough v1**: the animatic with the four voice takes, 68.9 s |
 | `office-noir-4-script-v16.md` | **Current script**, generated from `src/on4_scenes.py`; board v1–v9 changes listed in it |
 | `office-noir-4-concept-v2.md`, `on4_coldtest_*.md`, `on4_motiontest_v*.md` | The concept and the cold and motion tests of the board |

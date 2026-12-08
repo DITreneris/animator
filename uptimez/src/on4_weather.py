@@ -136,7 +136,7 @@ def post(s, shot, t, heads=(), figs=()):
     if LIGHT[0] and lk > 0:
         import numpy as np
         hs = [(h[0], h[1], h[2] / 50.0) for h in heads]
-        s.flush(); src = np.frombuffer(bytes(s.get_data()), np.uint8).reshape(960, s.get_stride() // 4, 4)[:, :540].copy()
+        s.flush(); src = np.frombuffer(bytes(s.get_data()), np.uint8).reshape(s.get_height(), s.get_stride() // 4, 4)[:, :s.get_width()].copy()   # (8 Dec) any size: the 1080 master
         key, am = KEYS.get("1" if end else shot[0], ("top", 0.0)) if SIDE[0] else ("top", 0.0)
         g0 = l3._grain
         l3._grain = lambda surf, a=10.0, seed=0: g0(surf, a * GRAIN_K[0], seed)
@@ -149,9 +149,9 @@ def post(s, shot, t, heads=(), figs=()):
             import engine_on as eng
             cl_ = cairo.Context(lit); eng.side_light(cl_, 0, 0, 540, 960, from_left=key == "left", amount=am * lk)
         c0 = cairo.Context(s); c0.set_source_surface(lit, 0, 0); c0.paint(); s.flush()
-        buf = np.frombuffer(s.get_data(), np.uint8).reshape(960, s.get_stride() // 4, 4)
+        buf = np.frombuffer(s.get_data(), np.uint8).reshape(s.get_height(), s.get_stride() // 4, 4)
         red = (src[:, :, 2].astype(np.int16) - src[:, :, 1]) > 60                         # the key red (the heart, the neon, the fire) keeps its own light: the pool does not dim it
-        buf[:, :540][red] = src[red]; s.mark_dirty()
+        buf[:, :s.get_width()][red] = src[red]; s.mark_dirty()
     if not ON[0]:
         return s
     if rk > 0:

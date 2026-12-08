@@ -1215,7 +1215,7 @@ def t5():
                 m.shredder = f_
         if SIGN_OUT[0]:                                      # the wall sign cut by the frame's corner ("...ST CLIENT"): out of this shot, the wall in its place
             import struct
-            s.flush(); b_, g_, r_, _a = struct.unpack_from("4B", bytes(s.get_data()), 44 * s.get_stride() + 4 * 262)
+            s.flush(); b_, g_, r_, _a = struct.unpack_from("4B", bytes(s.get_data()), int(44 * s.get_height() / 960) * s.get_stride() + 4 * int(262 * s.get_width() / 540))   # (8 Dec) any size
             cw = cairo.Context(s); gw = cairo.LinearGradient(218, 0, 258, 0)
             gw.add_color_stop_rgba(0, r_ / 255.0, g_ / 255.0, b_ / 255.0, 1); gw.add_color_stop_rgba(1, r_ / 255.0, g_ / 255.0, b_ / 255.0, 0)
             cw.set_source(gw); cw.rectangle(0, 0, 258, 92); cw.fill()
