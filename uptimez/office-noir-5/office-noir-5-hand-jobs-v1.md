@@ -94,3 +94,19 @@ Setup for the film: `hands_lr.setup()` (mirror hands), `hands_v4.enable(phone="v
 - `doff` (29 Nov, Don v3): the bow (4.3) read 0/2 three times (v1, v2 squash; v3 hip turn), so the gesture changed (Tomas: the hat off). Silhouette test, 3 variants, 2 cold viewers: **raised above the head** read as "hats off, thanks" 2/2; held out to the side read as "passing the hat for tips" 2/2 (a possible coin gag, not the bow); at the chest read as nothing 2/2. Row: **doff (raised)**, `grab` on the brim's middle; episode table only.
 - `torch` on the shoulder (Don v3): `handle_grip` (canon v5b) at the chest, the torch over the shoulder; cold 1/2 ("clutched to the chest", "a baton").
 - The beard's contacts (Don v3): pinched by its elastic (`pinch`) 2/2; wound on the torch 2/2; over the cap badge 1/2; Sofía's shoulder 0/2 ("glued to her chest"), so it now hooks on her earring (Tomas), not yet tested.
+
+## Added 7 Dec (scene 7 on the S8 office, the loop's frame 0; supersedes the 7.x rows above)
+
+| Shot | Who | Hand | Job | Row |
+|---|---|---|---|---|
+| 7.1 | Sofía | L (near the mug) | asleep, the finger out; it knocks the mug | `point` (unchanged) |
+| 7.1–7.5, 7.2 | Mom (office look, behind the glass) | both | knitting: one needle in each hand, the tips crossed over the piece (`_knitx7`) | **pending: `knit`** (the "crossed" variant of its silhouette test) |
+| 7.3a | Mom | both | the leash's tug: one flick of the wrist, her hands stay on the needles | `knit` (no new shape; ticks by the wrist) |
+| 7.3b | Don | both | pulls his vest's lower edges down over the stain | drawn `fist` × 2 (don_ps's "vest" hands) in place of `clutch`: the fists on the hem read at 270 px |
+| 7.4 | Pam | R | her blue mug held (ep 12), coming in | `cup` (pm_ps, the hand redrawn over the mug) (replaces "sets a cup down, `grab`") |
+| 0.0a | the granny | both | knitting on the bench | `knit` (pending, as 1.2) |
+| 0.0a | Sofía (mirrored, the frame's edge) | near | her lit phone | `phone_grip` (v4c), as 1.1 |
+| 0.0b | the granny | R | takes her umbrella, stood as a cane beside her | `handle_grip` (v5b) |
+| 0.0b | the granny | L | the knitting, held | `knit` (one hand) |
+
+**The hand count** (`src/on5_hand_count.py`, 7 Dec): 7.1, 7.3a, 7.5a hold one hand per wrist; 7.2, 7.3b and 7.5b draw no hands through `hands_ps`. In 7.4 (Pam's cup hand, 4 draws) and 0.0a/0.0b (the granny's hands, 2 draws each), the stacks are the same shape, size and place: the hand is drawn again over its prop (the mug, the needles, the crook), so each wrist shows one hand (crops checked). Mom's hands behind the glass and Sofía's are drawn by `hands_v4`/their rigs, which the counter does not see; the crops show one hand per wrist.
