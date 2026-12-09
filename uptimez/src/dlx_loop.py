@@ -116,7 +116,7 @@ def shred(f):
     if f < ON:
         return 1.0, 0.0, False
     pull = 5.0 * ease((f - ON) / 7.0) * (1 - ease((f - (OFF - 6)) / 6.0))     # down under the tension, back when it lets go
-    p = max(0.0, min(1.0, (f - ON - 4) / float(OFF - 8 - ON - 4)))             # a steady feed: an office machine
+    p = max(0.0, min(1.0, (f - ON - 4) / float(OFF - 4 - ON - 4)))             # a steady feed: an office machine
     return 1.0 - p, pull, f < OFF
 
 
@@ -125,7 +125,7 @@ def b8_shred(k, f):
     left, pull, motor = shred(f)
     x, feet, s = RUSH_SHRED
     hy = feet + RX.HY * s
-    gone = (1 - left) * 172 * s                                           # the beard has slid this far down into the slot
+    gone = (1 - left) * 134 * s                                           # the beard has slid this far down into the slot
     shake = (0.5 if f % 2 else -0.5) if motor else 0.0
 
     def rush(k_):
@@ -143,10 +143,9 @@ def b8_shred(k, f):
         c.save(); c.rectangle(0, 0, 960, SLOT_Y + shake * 0.5); c.clip()
         RX._in_lean(k_, x, feet)
         c.translate(0, gone + pull)
+        if gone > 0:                                                      # off his face: the mouth (above the beard's edge) stays his
+            c.rectangle(x - 80 * s, hy + 40.5 * s, 160 * s, 400 * s); c.clip()
         RX.beard2(k_, x, hy, s)
-        if gone > 0:                                                      # off his face: no mouth travels with it
-            c.set_source_rgb(*RX.BEARD2); c.save(); c.translate(x, hy + 31 * s); c.scale(19 * s, 11.5 * s)
-            c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
         c.restore(); c.restore()
     keep, strip, keep_s = ac.shredder, ac.STRIP, bs._shredder
     ac.STRIP = RX.BEARD2
