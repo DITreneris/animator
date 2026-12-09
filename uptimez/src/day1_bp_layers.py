@@ -112,7 +112,7 @@ def pam_layer(w, h, scale, cam, spec):
     kit.ARM_POSES["_d1"] = pose
     face = spec.get("face", "neutral")
     try:
-        with ac.arms(), canon_hands.people():
+        with ac.arms(), canon_hands.people(*spec.get("jobs", ("quiet", "quiet"))):
             hide = spec.get("hide")                         # opt-in: leave one hand undrawn (the film draws the canon grip there)
             if hide:
                 o_hand = kit.HAND[0]

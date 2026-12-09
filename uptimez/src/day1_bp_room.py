@@ -340,6 +340,8 @@ def pam_canon(W, H, cam, x, feet, st):
     import json, subprocess, tempfile
     d = tempfile.mkdtemp(prefix="pam_")
     spec = dict(x=x, feet=feet, s=scale("PAM", feet), pose=pam_pose(st), face=st["pam_face"], look=list(st["pam_look"]))
+    if st.get("pam_jobs"):
+        spec["jobs"] = list(st["pam_jobs"])                 # opt-in: her canon rows (left, right), e.g. a point
     if st.get("pam_mug") and MUG_FN[0]:
         spec["hide"] = "right"                              # her mug hand is the canon CUP_GRIP, drawn by the film
     open(os.path.join(d, "spec.txt"), "w").write(json.dumps(dict(cam=list(cam), spec=spec)))

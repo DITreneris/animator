@@ -41,10 +41,11 @@ def shot_of(raw):
 import day1_sofia_hands as sofh
 import hands_ps as hp_
 SOF_ASK = anim.key((-8, 0, 28, 105))     # 9:05 "Can you help me?": her screen-right palm open toward DON 2.0, now on her right (row palm)
-DON_CALL = anim.key((-8, 0, 108, 8))     # 9:02 "Pam?": his right arm points right and a little up, over DON 2.0's head, at Pam (row point)
+DON_CALL = anim.key((-8, 0, 55, 40))      # 9:02 "Pam?": his right arm points right and a little up, over DON 2.0's head, at Pam (row point)
 ROB_905 = (590, 460)                     # 9:05: DON 2.0 has rolled to Sofía's right, in front of the coffee cabinet:
                                          # its point to Pam's desk crosses nobody (Tomas 9 Dec grill B)
-ROB_PAM = (712, 446)                     # beside Pam's desk, past the ending's frame edge (x 659)
+ROB_PAM = (400, 440)                     # grill 18:44 A: after "Pam?" it rolls back behind Don (never across the machine)
+ROB_PAM_OLD = (712, 446)                     # beside Pam's desk, past the ending's frame edge (x 659)
 ROB_1700 = (535, 452)                    # 17:00: between Don and the cabinet, a little deeper (grill A): overhead line
 PAM_GIVE_R = anim.key((-8, 0, 0, 100))  # Pam hands the mug with her screen-right arm bent, at chest height (not stretched)
 DON_PROUD = anim.key((-8, 0, -10, -125))  # "Trained it myself.": a thumbs-up in front of his chest (row thumb), not the tie tug
@@ -52,6 +53,7 @@ STARTLE = (-8, 0, 38, 45)                 # after the hit: her machine-side arm 
 MUG_L = (-60, 100, 8, 0)                  # her screen-left hand up in front of her left chest, toward Pam: she takes it there
 MUG_LOW = (-14, 40, 10, -62)              # her right forearm across at the waist: the mug held below the sticker
 PAM_NEAR = (596, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
+PAM_POINT = anim.key((-55, -40, 8, 0))    # Pam points left, the elbow bent ~40 deg
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
 TR_CAM = (440, 345, 3.0)                 # the 17:00 press and the train leaving: Don whole (he stands at room x 433), the car big
 
@@ -77,7 +79,11 @@ def _fixed_state(orig):
         if s["sof_pose"] in ("mug", SOF_ASK):
             s["sof_pose"] = "stand"                         # she asks with her words; a raised palm read as DON 2.0's hand (2/3)
         if 18.8 <= t < 20.2:
-            s.update(pam_pose="point_l", pam_face="wink")   # Pam's help: beside her, a wink and a point at Don and his button
+            s.update(pam_pose=PAM_POINT, pam_face="wink", pam_jobs=("point", "quiet"))   # her help: a wink and a point at Don
+        if s.get("pam_pose") == "point_l":
+            s.update(pam_pose=PAM_POINT, pam_jobs=("point", "quiet"))   # her point, elbow bent, the canon point (not a stick)
+        if 9.6 <= t < 9.9:
+            s.update(train=0.3, pressed=False)              # the train is there from the wide's first frame (it popped in at 9.9)
         if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
             u = film.ez(min(1.0, max(0.0, (t - 22.0) / 0.8)))   # Pam's desk (grill A, 9 Dec): out of the ending's frames
             s["rob_room"] = (ROB_1700[0] + (ROB_PAM[0] - ROB_1700[0]) * u, ROB_1700[1] + (ROB_PAM[1] - ROB_1700[1]) * u)
@@ -227,6 +233,7 @@ def apply_fixes():
         return o_don(*a, **kw)
     film.don_v4.don = don_cuffs
     board.TRAVEL = 1.45
+    r.TRAIN_GONE = (11.6, 22.8)                             # hidden from the cut after the morning DING, not mid-shot (11.2)
 
 
 apply_fixes()
