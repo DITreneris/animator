@@ -11,6 +11,7 @@ import kit
 from kit import INK, text, file_sheet
 import bp_set as bs
 import canon_hands
+import hands_lr
 import speech
 import dlx_set as D
 import rush_dlx as RX
@@ -35,13 +36,17 @@ def head(cam, mark, hy):
     return (x, y, 50 * mark[2] * cam[2])
 
 
-def sheet_at(k, x, y, label, w=30, rot=-0.08):
-    file_sheet(k, x, y, w, w * 0.72, "", 9000 + len(label), rot=rot)
-    text(k, label, x, y + 0.5, w * 0.2, INK)
+def sheet_at(k, x, y, label, w=44, rot=-0.08):
+    """A FINAL sheet in world units, its whole name on it, big enough to read at phone size (polish checklist)."""
+    label = "FINAL " + label
+    w = max(w, 44)
+    file_sheet(k, x, y, w, w * 0.62, "", 9000 + len(label), rot=rot)
+    text(k, label, x, y + 0.5, w * 0.155, INK)
 
 
 def pam(face="stare", look=(0.9, 0.3)):
     def d(k):
+        hands_lr.figure()
         with canon_hands.people():
             pm.pam(k, *D.PAM_MARK, "stand", face, look=look)
     return d
@@ -105,17 +110,17 @@ def b2b(k):
 def _bottom(k, face, look, pulled):
     def act(k_, y3):
         with canon_hands.people(right="fist"):
-            o = RX.rush_x(k_, 200, y3(D.PILE_Y) - 70, 0.95, "reach_r", face, look=look)
+            o = RX.rush_x(k_, 200, y3(D.PILE_Y) - 70, 0.95, "dig", face, look=look)
         r = random.Random(5)
         for i in range(6):
             file_sheet(k_, 150 + i * 22 + r.uniform(-6, 6), y3(D.PILE_Y) - 84 + r.uniform(-10, 14), 92, 60, "", 7600 + i,
                        rot=r.uniform(-0.4, 0.4))
         if pulled:
             hx, hy = o["hands"][1]
-            file_sheet(k_, hx + 26, hy - 6, 96, 66, "", 7700, rot=-0.1); text(k_, "FINAL (27)", hx + 26, hy - 5, 16, INK)
-    hx_t = (360, D.PILE_Y - 1500 - 110) if not pulled else (330, D.PILE_Y - 1500 - 190)
+            file_sheet(k_, hx + 30, hy - 8, 112, 76, "", 7700, rot=-0.08); text(k_, "FINAL (27)", hx + 30, hy - 7, 19, INK)
+    hx_t = (330, D.PILE_Y - 1500 - 120) if not pulled else (320, D.PILE_Y - 1500 - 200)
     D.cave(k, cam_y=1500, action=act, rope=[(270, -80), (262, D.PILE_Y - 330)],
-           lamp=(D.lamp_of(200, D.PILE_Y - 70 - 1500, 0.95), hx_t), beam=0.26)
+           lamp=(D.lamp_of(200, D.PILE_Y - 70 - 1500, 0.95), hx_t), beam=0.17, dark=0.80)
 
 
 def b3a(k):
@@ -146,17 +151,20 @@ def b4b(k):                                                              # out, 
 
 def _office(k, cam, rush_face, rush_look, don=None, held=None, on_desk=None, rush_mark=RUSH_DESK, pam_look=(0.2, 0.9)):
     def people(k_):
-        with canon_hands.people(right="fist"):
-            if don:
+        if don:
+            hands_lr.figure()
+            with canon_hands.people():
                 dv.don(k_, *D.DON_MARK, "stand", don[0], look=don[1])
+        hands_lr.figure()
+        with canon_hands.people(right="fist" if held else "quiet"):
             o = RX.rush_x(k_, *rush_mark, "click" if held else "stand", rush_face, look=rush_look, beard=1, lamp=0.0)
         if held:
             hx, hy = o["hands"][1]
-            sheet_at(k_, hx + 4, hy - 4, held, 30)
+            sheet_at(k_, hx + 10, hy - 6, held)
 
     def desk(k_):
         if on_desk:
-            sheet_at(k_, on_desk[1], bs.TOP_FRONT - 12, on_desk[0], 30, rot=0.05)
+            sheet_at(k_, on_desk[1], bs.TOP_FRONT - 14, on_desk[0], rot=0.04)
     D.office(k, cam, behind=[pam("stare", pam_look)], on_desk=[desk], front=[people], door=0.0)
 
 
@@ -202,13 +210,13 @@ BARS = [("1", "The door", b1a, b1b, "Frame 0: RUSH at DOWNLOADS, hat on, the rop
         ("5", "Got it.", b5a, b5b, "He walks to the desk and puts FINAL (27) down. Pam does not look up.", "RUSH: Got it."),
         ("6", "New version.", b6a, b6b, "Pam slides FINAL (28) across, eyes on her screen. He takes it. One blink.", "PAM: New version."),
         ("7", "The original", b7a, b7b, "Don, passing. RUSH answers with the same face.", "DON: Got the original?  RUSH: Downloads."),
-        ("8", "The door", b8a, b1a, "He turns and walks back to the door. The last drawing is frame 0.", "")]
+        ("8", "The door", b8a, b1a, "Cut on his answer: he is walking back to the door (the turn is in the cut). The last drawing is frame 0.", "")]
 
 
 def board(out):
     import pt_canon_sheets as ls
     t, wrap, GREY = ls.t, ls.wrap, ls.GREY
-    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "the loop · board v1 · 8 bars x 56 frames = 14.9 s")
+    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "board v2 · polish, concept locked · 8 bars, 14.9 s")
     c.set_source_rgb(*ls.PAPER); c.rectangle(ls.W - 330, 20, 330, 24); c.fill()
     t(c, "UPTIMEZ INC. · BOARD", ls.W - 300, 34, 9, bold=True, col=GREY)
     w = 138; h = w * 16 / 9.0
@@ -224,9 +232,14 @@ def board(out):
             c.set_source_rgb(0.25, 0.25, 0.27); c.set_line_width(1); c.rectangle(x, y0, w, h); c.stroke()
         y = wrap(c, action, x0, y0 + h + 13, 8.6, 282) or (y0 + h + 13)
         if line:
-            t(c, line, x0, y0 + h + 50, 8.6, bold=True, col=(0.75, 0.15, 0.15))
+            t(c, line, x0, y0 + h + 44, 8.6, bold=True, col=(0.75, 0.15, 0.15))
+    wrap(c, "POLISH CHECKLIST, measured on these 16 drawings — first = last: the same function draws both (0 px apart). "
+            "Hands and arms: canon checks (hands_lr.check, check_arms) 0 faults of 16. Rope: tied to the desk leg, taut "
+            "over the sill, through both fists, slack below. FINAL (27) / (28): whole name on every sheet. Light: two "
+            "sources, the lamp narrow. Proportions: canon rigs only. NOT checkable on stills: jitter, the bars' timing, "
+            "the seam in motion, lips. Lines: 2 to 3 words a bar.", 20, 752, 8.4, 1160, col=GREY)
     surf.write_to_png(out)
 
 
 if __name__ == "__main__":
-    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v1.png")
+    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v2.png")

@@ -141,7 +141,7 @@ def _strata(c, side, cam_y, par, tone, seed, inset=0.0, line=True, ledge=True, l
     while wy < hi:
         h = r.uniform(4.5, 9.5)
         e = _edge(side, wy, ledge) + (inset if side == 0 else -inset) + r.uniform(-11, 11) * (1 if side == 0 else -1)
-        tn = tone * r.uniform(0.82, 1.12)
+        tn = tone * r.uniform(0.91, 1.06)                                   # polish: less line noise in the walls
         y = wy - cam_y * par
         if vis[0] < y < vis[1]:
             c.set_source_rgb(PAPER[0] * tn, PAPER[1] * tn, PAPER[2] * tn)
@@ -151,7 +151,7 @@ def _strata(c, side, cam_y, par, tone, seed, inset=0.0, line=True, ledge=True, l
                 c.rectangle(e, y, 600 - e, h + 0.6)
             c.fill()
             if line:
-                c.set_source_rgba(0.03, 0.03, 0.04, 0.55); c.set_line_width(0.8)
+                c.set_source_rgba(0.03, 0.03, 0.04, 0.26); c.set_line_width(0.7)
                 c.move_to(-40 if side == 0 else e, y + h); c.line_to(e if side == 0 else 600, y + h); c.stroke()
                 c.move_to(e, y); c.line_to(e, y + h); c.stroke()
         wy += h
@@ -174,7 +174,7 @@ def cave(k, cam_y=0.0, planes=(0, 1, 2, 3, 4), shaft=True, lamp=None, dark=0.72,
         wy = -200
         while wy < CAVE_H:
             h = r.uniform(10, 22)
-            c.set_source_rgba(*PAPER, r.uniform(0.045, 0.10)); c.rectangle(-20, yo(wy, 0.50), W + 40, h * 0.5); c.fill()
+            c.set_source_rgba(*PAPER, r.uniform(0.025, 0.055)); c.rectangle(-20, yo(wy, 0.50), W + 40, h * 0.5); c.fill()
             wy += h
     if 2 in planes:                                                         # L2: inner walls, and the few loose sheets
         for side in (0, 1):
@@ -206,9 +206,9 @@ def cave(k, cam_y=0.0, planes=(0, 1, 2, 3, 4), shaft=True, lamp=None, dark=0.72,
         rf = random.Random(75)                                              # the bottom: the same compacted paper, wall to wall
         wy = PILE_Y - 14
         while wy < CAVE_H + 300:
-            h = rf.uniform(5, 10); tn = 0.60 * rf.uniform(0.82, 1.12)
+            h = rf.uniform(5, 10); tn = 0.60 * rf.uniform(0.91, 1.06)
             c.set_source_rgb(PAPER[0] * tn, PAPER[1] * tn, PAPER[2] * tn); c.rectangle(-40, y3(wy), 640, h + 0.6); c.fill()
-            c.set_source_rgba(0.03, 0.03, 0.04, 0.55); c.set_line_width(0.8); c.move_to(-40, y3(wy) + h); c.line_to(600, y3(wy) + h); c.stroke()
+            c.set_source_rgba(0.03, 0.03, 0.04, 0.26); c.set_line_width(0.7); c.move_to(-40, y3(wy) + h); c.line_to(600, y3(wy) + h); c.stroke()
             wy += h
         r3 = random.Random(73)
         for i in range(5):                                                  # the ledge's top: sheets lying flat on the step
@@ -269,7 +269,9 @@ def lamp_of(x, feet, s):
     return (x, feet + (hy - 60) * s)
 
 
-kit.ARM_POSES.setdefault("abseil", (165, 0, -30, -110))       # one fist above his head, one at his chest, both on the rope
+kit.ARM_POSES["abseil"] = (165, -50, -30, -100)               # one fist above his head, one at his chest, both on the rope;
+                                                              # elbows inside the canon range (a straight arm is a pole)
+kit.ARM_POSES["dig"] = (-12, 40, 62, 48)                      # at the bottom: one arm down, one reaching into the paper
 
 
 # ------------------------------------------------------------------------------------------------ the sheet
