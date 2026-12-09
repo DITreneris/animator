@@ -66,7 +66,8 @@ mt = film.mt
 # feet line, not a new scale") stays in bp_set; this is Day One's own. The scale follows the canon floor's own
 # perspective: bp_set._floor's seams narrow to 0.58 at y 403 from 1.0 at y 668, which puts the horizon at y ~37.
 HORIZON = 37.0
-H1 = {"DON": 354, "SOFIA": 339, "PAM": 329, "ROBOT": 371}            # Day One rigs at 1.0, measured
+H1 = {"DON": 354, "SOFIA": 339, "PAM": 328, "ROBOT": 371}            # rigs at 1.0, measured. PAM: the canon Pam
+# (acts_ob / pam_bc in the uptimez checkout, Tomas 9 Dec: "Kanon Pam"), drawn there by day1_bp_layers.py pam
 # Heights from the Day One cast's own canon sheet (characters/uptimez-sofia-v4-sheet.png, HEIGHT LINE-UP):
 # PAM 1.02, SOFIA 1.02 (same as Pam), DON 1.12. Don anchors the room: 221 at the Blueprint front plane (500).
 V4 = {"DON": 1.12, "SOFIA": 1.02, "PAM": 1.02}
@@ -113,6 +114,7 @@ def coffee_corner(k, st):
     c.restore()
 
 
+PAM_OUT = []
 NO_PARTITION = True   # Tomas, 9 Dec: "ismesk" - the partition is out; DON 2.0 stands beside Don from frame 0
 
 
@@ -222,7 +224,8 @@ def zone_b(k, st):
         hx, hy = tip
         end = got_tip
         ang = math.degrees(math.atan2(d[0], d[1]))          # 0 = straight down
-        PRESS_LOG.append(dict(side=side, reach=dist, target=(hx, hy), hand=end, cap=tgt, finger_angle=ang))
+        PRESS_LOG.append(dict(side=side, reach=dist, target=(hx, hy), hand=end, cap=tgt, finger_angle=ang,
+                              elbow_out=(e[0] - sx_) * side > 0))
     if st.get("don_palm_chest") and st["don_press"]:
         arm_to(k, (st["don_x"] + 40, body_top + 14), (st["don_x"] + 14, body_top + 44), "palm", 1, film.don_v4.SHIRT, p["skin"], 510)
     c.restore()
@@ -254,13 +257,31 @@ def people_front(k, st, sof_here):
         if st["sof_mug"]:
             hx, hy = sof["hands"][1]
             c.save(); c.translate(hx, hy); c.scale(scale("SOFIA", sf), scale("SOFIA", sf)); dk.mug(k, 4, 8, 1.0, steam=1.0); c.restore()
+    PAM_OUT.clear()
     px, pf = st["pam"]
     if px != sb.PAM[0]:
-        x, f = about_don(px, pf)
-        pam = film.person(k, "PAM", x, f, scale("PAM", f), pose=st["pam_pose"], face=st["pam_face"], look=st["pam_look"], seed=44)
-        if st.get("pam_mug"):
-            hx, hy = pam["hands"][0]
-            c.save(); c.translate(hx, hy); c.scale(scale("PAM", f), scale("PAM", f)); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()
+        PAM_OUT.append(about_don(px, pf))                   # drawn by frame() as the canon layer, in front
+
+
+def pam_pose(st):
+    """Day One's Pam poses as the canon rig's arms: typing = the canon's "empty" (hands on the desk)."""
+    name = st["pam_pose"]
+    if name == "type":
+        return "empty"
+    if name in kit.ARM_POSES:
+        return list(kit.ARM_POSES[name])
+    return "stand"
+
+
+def pam_canon(W, H, cam, x, feet, st):
+    """The canon Pam for this frame, from the uptimez checkout: (surface, hands in pixels)."""
+    import json, subprocess, tempfile
+    d = tempfile.mkdtemp(prefix="pam_")
+    spec = dict(x=x, feet=feet, s=scale("PAM", feet), pose=pam_pose(st), face=st["pam_face"], look=list(st["pam_look"]))
+    open(os.path.join(d, "spec.txt"), "w").write(json.dumps(dict(cam=list(cam), spec=spec)))
+    subprocess.run(["python3", bps.LAYERS, "pam", d, str(W), str(H), "1", os.path.join(d, "spec.txt")], check=True,
+                   env=dict(os.environ, UPTIMEZ_SRC=bps.UPTIMEZ_SRC), capture_output=True)
+    return cairo.ImageSurface.create_from_png(os.path.join(d, "pam_0.png")), json.load(open(os.path.join(d, "pam_hands.json")))[0]
 
 
 def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None):
@@ -284,11 +305,9 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
     old = (kit.BADGE_HOOK,)
     kit.BADGE_HOOK = sb.person_badge
     try:
-        c.save(); bps.room_cam(c, W, H, cam)
         if st["pam"][0] == sb.PAM[0]:
-            film.person(k, "PAM", PAM_HOME[0], PAM_HOME[1], SC["PAM"], pose="type" if st["pam_pose"] == "type" else st["pam_pose"],
-                        face=st["pam_face"], look=st["pam_look"], seed=44)
-        c.restore()
+            ps_, _ = pam_canon(W, H, cam, PAM_HOME[0], PAM_HOME[1], st)
+            c.set_source_surface(ps_, 0, 0); c.paint()
         c.set_source_surface(desk, 0, 0); c.paint()
         if st["pam"][0] == sb.PAM[0] and not st.get("pam_mug"):
             c.save(); bps.room_cam(c, W, H, cam); c.translate(742, 330); c.scale(SC["PAM"], SC["PAM"])
@@ -302,6 +321,14 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
             zone_b(k, st)
             people_front(k, st, gag_f is None)
         c.restore()
+        if PAM_OUT:
+            x, f = PAM_OUT[0]
+            ps_, hands = pam_canon(W, H, cam, x, f, st)
+            c.set_source_surface(ps_, 0, 0); c.paint()
+            if st.get("pam_mug"):
+                (hx, hy) = hands[0]
+                sc = scale("PAM", f) * cam[2]
+                c.save(); c.translate(hx, hy); c.scale(sc, sc); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()
     finally:
         kit.BADGE_HOOK = old[0]
         film.MACH.clear(); film.MACH.update(old_mach)

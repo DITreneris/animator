@@ -49,7 +49,7 @@ def main(path):
         for e in log:
             off = math.hypot(e["hand"][0] - e["target"][0], e["hand"][1] - e["target"][1])
             for line in ("%s arm: reach %.0f / 96" % ("right" if e["side"] == 1 else "left", e["reach"]),
-                         "fingertip off the cap: %.1f" % off, "finger %.0f deg from straight down" % e["finger_angle"], "cap %s" % ("down (pressed)" if e["target"][1] + r.HAND_ABOVE > r.cap_at(film.sb.TRAIN_5PM, False)[1] + 1 else "up")):
+                         "fingertip off the cap: %.1f" % off, "finger %.0f deg from straight down" % e["finger_angle"], "elbow %s" % ("OUT (ok)" if e["elbow_out"] else "IN: FAIL"), "cap %s" % ("down (pressed)" if e["target"][1] + r.HAND_ABOVE > r.cap_at(film.sb.TRAIN_5PM, False)[1] + 1 else "up")):
                 c.move_to(x, y); c.show_text(line); y += 15
         if not log:
             c.move_to(x, y); c.show_text("no hand on the button")

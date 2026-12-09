@@ -87,7 +87,56 @@ def layer(fn, w, h, scale, cx, cy, z, opaque):
     return s
 
 
+def pam_layer(w, h, scale, cam, spec):
+    """Canon Pam alone on transparency (acts_ob's rig: pam_bc.pam inside acts_ob.arms, the canon hands).
+    spec: {x, feet, s, pose: an acts_ob act name or a kit 4-tuple of arm angles, face, look}. Returns (surface, hands
+    in device pixels)."""
+    import json  # noqa
+    import acts_ob as ac
+    import pam_bc as pb
+    import canon_hands
+    canon_hands.setup()
+    s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(w * scale), int(h * scale))
+    s_.set_device_scale(scale, scale)
+    c = cairo.Context(s_); k = kit.Ctx(c, 0)
+    cx, cy, z = cam
+    c.translate(w / 2.0, h / 2.0); c.scale(z, z); c.translate(-cx, -cy)
+    H = kit.PEOPLE["PAM"]["h"]
+    pose = spec["pose"]
+    if isinstance(pose, str) and pose in ("empty", "empty_low", "stand"):
+        sy = -300 * H + 92
+        pose = {"empty": ac._pose(H, left=(-22, sy + 60), right=(22, sy + 60)),
+                "empty_low": ac._pose(H, left=(-22, sy + 84), right=(22, sy + 84)),
+                "stand": (-8, 0, 8, 0)}[pose]
+    pose = tuple(pose)
+    kit.ARM_POSES["_d1"] = pose
+    face = spec.get("face", "neutral")
+    try:
+        with ac.arms(), canon_hands.people():
+            try:
+                o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", face, look=tuple(spec.get("look", (0, 0))), seed=40)
+            except Exception:
+                o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", "neutral", look=tuple(spec.get("look", (0, 0))), seed=40)
+    finally:
+        del kit.ARM_POSES["_d1"]
+    hands = [c.user_to_device(*xy) for xy in o["hands"]]
+    return s_, hands
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "pam":                   # pam out_dir w h scale specs.json  (one spec per line: cam + spec)
+        import json
+        out, w, h, scale, specs = sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), sys.argv[6]
+        os.makedirs(out, exist_ok=True)
+        res = []
+        for i, line in enumerate(open(specs).read().splitlines()):
+            job = json.loads(line)
+            surf, hands = pam_layer(w, h, scale, job["cam"], job["spec"])
+            surf.write_to_png(os.path.join(out, "pam_%d.png" % i))
+            res.append([list(map(float, hh)) for hh in hands])
+        json.dump(res, open(os.path.join(out, "pam_hands.json"), "w"))
+        print("pam layers", len(res))
+        sys.exit(0)
     out, w, h, scale = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4])
     cams = [tuple(map(float, sys.argv[i:i + 3])) for i in range(5, len(sys.argv), 3)]
     os.makedirs(out, exist_ok=True)
