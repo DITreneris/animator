@@ -1142,7 +1142,7 @@ def b7_don_v10(k, u):
 
     def don(k):
         R.contact(k, 270, ft + 2, 34 * sc_ / 0.6)
-        with canon_hands.people(left="palm" if moved else "quiet")   # canon row "Palm on his own chest" (9 Dec):
+        with canon_hands.people(left="palm" if moved else "quiet"):   # canon row "Palm on his own chest" (9 Dec)
             out["p"] = dv.don(k, 270, ft, sc_, "pt_chest" if moved else "stand",
                               "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
     stage(k, cam, front=[don], pam=False)
