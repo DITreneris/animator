@@ -55,6 +55,8 @@ MUG_LOW = (-14, 40, 10, -62)              # her right forearm across at the wais
 PAM_NEAR = (596, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
 PAM_POINT = anim.key((-55, -40, 8, 0))    # Pam points left, the elbow bent ~40 deg
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
+ROB_DEEP = (490, 430)                    # 9:02: DON 2.0 a step deeper and right of v3's (467, 452): the point passes in front of it
+PAM_CAM = (702, 336, 3.5)                # Pam's singles: her eyes on the upper third (grill A), less blind
 TR_CAM = (440, 345, 3.0)                 # the 17:00 press and the train leaving: Don whole (he stands at room x 433), the car big
 
 
@@ -87,6 +89,8 @@ def _fixed_state(orig):
         if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
             u = film.ez(min(1.0, max(0.0, (t - 22.0) / 0.8)))   # Pam's desk (grill A, 9 Dec): out of the ending's frames
             s["rob_room"] = (ROB_1700[0] + (ROB_PAM[0] - ROB_1700[0]) * u, ROB_1700[1] + (ROB_PAM[1] - ROB_1700[1]) * u)
+        if 5.6 <= t < 9.6 and not s.get("rob_room"):         # back on its v3 mark after the Pam cutaway (the wide keeps it whole)
+            s["rob_room"] = ROB_DEEP                        # grill 19:0x A: a step deeper, its head under Don's "Pam?" line
         if 7.6 <= t < 9.6:
             s["don_look"] = (1, 0.1)                        # he looks where he points: at Pam
         if s["rob_pose"] == "wave" and 12.2 <= t < 20.2:
@@ -276,15 +280,22 @@ def _unused():
 # reframes for the bubbles (rules-bubbles: no wall beside the mouth = move the camera), film only; the board stays
 CAM_FIX = {12.2: (532, 415, 2.3),            # Sofía asks DON 2.0 on her right: both, her wall on the left
            14.4: (560, 400, 2.5),            # DON 2.0 points to Pam: the arm across open wall
-           9.0: lambda t: (718, 318, 3.4) if t < 9.6 else None,   # v3's Pam single is back: she looks up at Don's "Pam?"
+           9.0: lambda t: PAM_CAM if t < 9.6 else None,
+           17.8: PAM_CAM,   # v3's Pam single is back: she looks up at Don's "Pam?"
                                              # and points at DON 2.0 (the reaction in its own shot), then the wide
            22.8: TR_CAM,
            18.8: (484, 365, 3.0),           # the mug from Pam to Sofía: closer, both hands on the mug in frame
                       # "Can you help me?": Sofía centred, wall on her right (left was DON 2.0's face)
            16.8: None,                       # "Perfect." is DON's line (v3): v3's camera about Don, not the board's DON 2.0
-           20.2: lambda t: (500, 400, 1.5) if t < 21.9 else (545, 400, 1.9)}   # v3's switch at 21.9 kept: DON 2.0's
+           20.2: lambda t: cam_1700(t)}   # v3's switch at 21.9 kept: DON 2.0's
                                              # line in the wide; her "Pam?" closer, DON 2.0 still in frame (both speakers)            # 17:00: one wide with DON 2.0 (behind Don) and Sofía at the machine: both
                                              # speakers in frame for both lines (lesson 266, grill A)
+
+
+def cam_1700(t):
+    """17:00 (grill A): the one shot at x2.5, a slow push from Don + DON 2.0 (its line) to Sofia at the machine (her "Pam?")."""
+    u = film.ez(min(1.0, max(0.0, (t - 21.2) / 1.2)))
+    return (round(548 + (592 - 548) * u, 1), 372, 2.5)
 
 
 def gag_cam():
@@ -469,8 +480,8 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
             lft = any(f[0] < head[0] - head[2] and abs(f[1] - head[1]) < 3 * head[2] for f in others)
             rgt = any(f[0] > head[0] + head[2] and abs(f[1] - head[1]) < 3 * head[2] for f in others)
             if who == "rob":                                # the frame edge closes a side as a face does (no wall there)
-                lft = lft or head[0] - head[2] - 15 - 140 < 18 or any(head[0] - 220 < f[0] < head[0] and abs(f[1] - head[1]) < 120 for f in others)
-                rgt = rgt or head[0] + head[2] + 15 + 140 > 470 or any(head[0] < f[0] < head[0] + 220 and abs(f[1] - head[1]) < 120 for f in others)
+                lft = lft or head[0] - head[2] - 15 - 140 < 18 or any(head[0] - 220 < f[0] < head[0] and abs(f[1] - head[1]) < max(120, 4 * head[2]) for f in others)
+                rgt = rgt or head[0] + head[2] + 15 + 140 > 470 or any(head[0] < f[0] < head[0] + 220 and abs(f[1] - head[1]) < max(120, 4 * head[2]) for f in others)
             if lft and rgt:
                 above = (head[0], head[1] - head[2] * (1.0 if who == "don" else 1.25))
         if not draw:
