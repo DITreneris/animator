@@ -137,6 +137,7 @@ def _solve(x, prev=None):
 
 _PATH = {}
 HAND_MAX_Y = [None]                                                   # v9: the desk top in the frame, minus a margin
+STRIKE_X = (110, 430)                                                 # v10: the struck tile's left and right ends (frame x)
 
 
 def _build_path():
@@ -147,13 +148,14 @@ def _build_path():
     best = None
     for L in range(380, 620, 10):
         STICK_L = float(L)
-        e = max(math.hypot(_tip(*_solve(x))[0] - x, _tip(*_solve(x))[1] - TILE_Y) for x in (110, 270, 430))
+        e = max(math.hypot(_tip(*_solve(x))[0] - x, _tip(*_solve(x))[1] - TILE_Y) for x in (STRIKE_X[0], sum(STRIKE_X) / 2, STRIKE_X[1]))
         if best is None or e < best[0]:
             best = (e, L)
     STICK_L = float(best[1])
-    a1, a2 = _solve(110)
-    _PATH[110] = (a1, a2)
-    for x in range(111, 431):
+    x0_, x1_ = int(STRIKE_X[0]), int(STRIKE_X[1])
+    a1, a2 = _solve(x0_)
+    _PATH[x0_] = (a1, a2)
+    for x in range(x0_ + 1, x1_ + 1):
         best = None
         for i in range(-12, 13):
             b1 = min(A1_RANGE[1], max(A1_RANGE[0], a1 + i * 0.25))
@@ -172,7 +174,7 @@ def _build_path():
 def _arm_for(x):
     if not _PATH:
         _build_path()
-    return _PATH[min(430, max(110, round(x)))]
+    return _PATH[min(int(STRIKE_X[1]), max(int(STRIKE_X[0]), round(x)))]
 
 
 def marker(c, cx, cy, ang, w, seed=430):
@@ -891,3 +893,263 @@ def b1_don(k, u):                                                     # the lapt
 
 
 BARS = [b1_don, b2_pam_v9, b3_rush_v9, b4_type_v9, b5_ask_v9, b5_no_v9, b6_post_v9, b7_don_v9, b8_roll_v9]
+
+
+# ================================================================ v10 (Tomas 9 Dec): layers, bubble places, RUSH's panic
+# - The marker writes ON the tile, so it is drawn over the bubble (it went under it).
+# - Bubbles by the canon place table (DITreneris/uptimez docs/rules-bubbles.md): Pam and RUSH have hair, so `side`:
+#   the box in clear wall beside the face, level with the mouth, the tail's tip on the cheek; the camera reframes
+#   them to the left to make that wall. Don is bald: `overhead`, the tail touching his scalp.
+# - RUSH panics first and types before he reads (series README): frantic through the NO, no smug turn.
+# - Frame 0: the laptop out of the slam's frame ("as if Don slams the computer"), SLAM! by his hand.
+BOX_W = 268                                          # a side box's width on the 540 frame (tiles scaled from 410)
+
+
+def side_tiles(k, words, x0, y0, cheek, seed, hide=(), extra=None, w=BOX_W):
+    """A tile bubble in place `side`: box at (x0, y0), w wide; the tail from its left edge, level with the mouth, to
+    the cheek point. extra(k, slots) draws in the box's own (unscaled) units. Returns slots in frame units."""
+    c = k.c
+    sc = w / 410.0
+    n = len(words)
+    bh = 26 + n * (pt4.TILE_H + 12)
+    my = cheek[1]
+    ty0, ty1 = max(y0 + 14, my - 16), min(y0 + bh * sc - 14, my + 16)
+    tail = [(x0 + 4, ty0), (cheek[0], cheek[1]), (x0 + 4, ty1)]
+    kit.cut(k, tail, (1, 1, 1))
+    c.save(); c.translate(x0, y0); c.scale(sc, sc)
+    kit.cut(k, kit.rough_rect_pts(k, 0, 0, 410, bh, seed, j=1.6), (1, 1, 1))
+    c.restore()
+    c.move_to(*tail[0]); c.line_to(*tail[1]); c.line_to(*tail[2]); c.close_path(); c.set_source_rgb(1, 1, 1); c.fill()
+    local, slots = {}, {}
+    c.save(); c.translate(x0, y0); c.scale(sc, sc)
+    for i, wd in enumerate(words):
+        y = 18 + pt4.TILE_H / 2 + i * (pt4.TILE_H + 12)
+        local[wd] = (205, y)
+        slots[wd] = (x0 + 205 * sc, y0 + y * sc)
+        if wd not in hide:
+            pt4.big_tile(k, wd, 205, y, seed + 10 + i)
+    if extra:
+        extra(k, local)
+    c.restore()
+    return slots, sc
+
+
+def overhead_tiles(k, words, cx, top, scalp, seed, scale=0.86, hide=(), extra=None):
+    """Place `overhead` for Don's bare scalp: the box above, the tail's tip ON the scalp (a gap points at the wall)."""
+    c = k.c
+    sc = scale
+    n = len(words)
+    bh = 26 + n * (pt4.TILE_H + 12)
+    x0 = cx - 205 * sc
+    tail = [(cx - 16, top + bh * sc - 4), scalp, (cx + 16, top + bh * sc - 4)]
+    kit.cut(k, tail, (1, 1, 1))
+    c.save(); c.translate(x0, top); c.scale(sc, sc)
+    kit.cut(k, kit.rough_rect_pts(k, 0, 0, 410, bh, seed, j=1.6), (1, 1, 1))
+    c.restore()
+    c.move_to(*tail[0]); c.line_to(*tail[1]); c.line_to(*tail[2]); c.close_path(); c.set_source_rgb(1, 1, 1); c.fill()
+    c.save(); c.translate(x0, top); c.scale(sc, sc)
+    for i, wd in enumerate(words):
+        y = 18 + pt4.TILE_H / 2 + i * (pt4.TILE_H + 12)
+        if wd not in hide:
+            pt4.big_tile(k, wd, 205, y, seed + 10 + i)
+    if extra:
+        extra(k, {wd: (205, 18 + pt4.TILE_H / 2 + i * (pt4.TILE_H + 12)) for i, wd in enumerate(words)})
+    c.restore()
+
+
+# ---------------------------------------------------------------- 1
+CAM_A = (846, 280, 3.0)                               # laptop (765) off the left edge: nothing reads as slammed but the sheet
+
+
+def b1_don(k, u):
+    slam = ease(clamp(u / 0.12))
+    X, F_, S_ = to_screen(CAM_A, *DON_DOOR)
+    land = to_screen(CAM_A, 828, DESK_TOP)
+    bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+    sh = (X - 40 * S_, F_ + (bt + 14) * S_)
+    start = (sh[0] - 0.55 * 96 * S_, sh[1] + 0.35 * 96 * S_)           # the wind-up, out and up (elbow corridor)
+    target = (lerp(start[0], land[0], slam), lerp(start[1], land[1], slam))
+    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], S_, -1, target[0], target[1], X, F_, low=True)
+    kit.ARM_POSES["pt_slam"] = ang + (8, 0)
+
+    def sheet(k):
+        printout(k, land[0] - 6, land[1] + 6, -0.10, 1.0, flat=0.42)
+
+    def don(k):
+        R.contact(k, X, F_ + 2, 34 * S_ / 0.6)
+        with canon_hands.people(left="palm"):
+            dv.don(k, X, F_, S_, "pt_slam", "panic", look=(-0.3, 0.2))
+    stage(k, CAM_A, on_desk=[_scr(sheet)], front=[don], pam=False)
+    scalp = (X - 6, F_ + (bt - 94) * S_ + 6)
+    overhead_tiles(k, WORDS, 270, 108, scalp, 400)
+    if u < 0.30:
+        sfx(k, "SLAM!", max(110, land[0] - 10), land[1] - 70, 56, rot=-0.1, fill=(1, 1, 1))   # on the sheet, under the hand
+
+
+# ---------------------------------------------------------------- 2
+CAM_B = (748, 255, 2.6)                               # Pam at the left: wall for her box on her right
+_LAST_GRIP = [None]
+
+
+def _b2_layout():
+    X, F_, S_ = to_screen(CAM_B, *PAM_W)
+    head = (X, F_ + (pm.BT - 44) * S_)
+    r = 50 * S_
+    cheek = (X + r * 0.92, head[1] + r * 0.35)
+    x0 = cheek[0] + 16
+    y0 = cheek[1] - 120
+    return X, F_, S_, cheek, x0, y0
+
+
+def b2_pam_v9(k, u):
+    global PAM_X, PAM_FEET, PAM_S, TILE_Y, STRIKE_X
+    X, F_, S_, cheek, x0, y0 = _b2_layout()
+    PAM_X, PAM_FEET, PAM_S = X, F_, S_
+    sc = BOX_W / 410.0
+    tile_w = 412 * sc * 0.9
+    TILE_Y = y0 + (18 + pt4.TILE_H / 2 + 1 * (pt4.TILE_H + 12)) * sc
+    STRIKE_X = (x0 + 205 * sc - tile_w / 2 + 8, x0 + 205 * sc + tile_w / 2 - 8)
+    HAND_MAX_Y[0] = to_screen(CAM_B, 0, DESK_TOP)[1] - 30
+    if not getattr(b2_pam_v9, "_built10", False):
+        _PATH.clear(); _build_path(); b2_pam_v9._built10 = True
+    c = k.c
+    _BASE[0] = c.get_matrix()
+    c.save(); R.view(c, *CAM_B)
+
+    def behind(k):
+        c.save(); c.set_matrix(_BASE[0]); hands_lr.figure(); _b2_actors(k, u); c.restore()
+    R.room(k, behind=[behind], chairs=(True, False))
+    c.restore()
+    strike = ease(clamp((u - 0.10) / 0.40))
+    f = clamp((u - 0.62) / 0.33)
+
+    def extra(k, slots):
+        sx, sy = slots["AUTHENTIC!"]
+        if f <= 0:
+            pt4.big_tile(k, "AUTHENTIC!", sx, sy, 412, strike=strike)
+        else:
+            x_, y_ = pt4.fall(f, sx, sy, -120, 900, side=-1)
+            pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
+    side_tiles(k, WORDS, x0, y0, cheek, 410, hide=("AUTHENTIC!",), extra=extra)
+    if _LAST_GRIP[0] is not None:                                     # the marker writes ON the tile: over the bubble
+        cx, cy, ang, w, side = _LAST_GRIP[0]
+        marker(k.c, cx, cy, ang, w)
+        canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
+    if f >= 1:
+        sfx(k, "CLUNK", 300, 660, 44, rot=-0.1, fill=(1, 1, 1))
+
+
+def _b2_actors(k, u):
+    strike = ease(clamp((u - 0.10) / 0.40))
+    f = clamp((u - 0.62) / 0.33)
+    x = lerp(STRIKE_X[0], STRIKE_X[1], strike) if f <= 0 else STRIKE_X[1]
+    a1, a2 = _arm_for(x)
+    if f > 0:
+        e = ease(clamp(f / 0.6))
+        a1, a2 = lerp(a1, 20.0, e), lerp(a2, 70.0, e)
+    R.contact(k, PAM_X, PAM_FEET, 28 * PAM_S / 0.5)
+    with canon_hands.people(right=_HELD):
+        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, a1, a2), "stare", look=(0.9, -0.9))
+        rec = last_hand(1)
+    cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+    _LAST_GRIP[0] = (cx, cy, ang, w, side)
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
+    marker(k.c, cx, cy, ang, w)
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
+
+
+# ---------------------------------------------------------------- 3
+CAM_C = (846, 285, 2.6)                               # RUSH at the left: wall for his box on his right
+
+
+def b3_rush_v9(k, u):
+    mist = clamp((u - 0.10) / 0.30) if u < 0.62 else 0.0
+    f = clamp((u - 0.62) / 0.33)
+    X, F_, S_ = to_screen(CAM_C, *RUSH_W)
+    kit.ARM_POSES["pt_spray"] = SPRAY
+
+    def rush(k):
+        c = k.c
+        c.save(); c.set_matrix(_BASE[0])
+        with canon_hands.people(right=_HELD):
+            rv.rush(k, X, F_, S_, "pt_spray", "ew", look=(0.7, -0.8), seed=639)
+            rec = last_hand(1)
+        skin = kit.PEOPLE["RUSH"]["skin"]
+        cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+        if math.sin(ang) > 0:
+            cx, cy, ang, w, side = grip(k, rec, None, flip=-1)
+        canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "back")
+        k.c.save(); k.c.translate(cx, cy); k.c.rotate(ang + math.pi / 2); bottle(k, 0, 0, w * 0.62, tall=1.9); k.c.restore()
+        canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "front")
+        c.restore()
+
+    def shadow(k):
+        R.contact(k, RUSH_W[0], RUSH_W[1], 26)
+    stage2(k, CAM_C, behind=[shadow, rush])
+    bt = -300 * kit.PEOPLE["RUSH"]["h"] + 78
+    head = (X, F_ + (bt - 44) * S_)
+    r = 50 * S_
+    cheek = (X + r * 0.95, head[1] + r * 0.35)
+
+    def extra(k, slots):
+        sx, sy = slots["VIRAL!"]
+        if f <= 0:
+            pt4.big_tile(k, "VIRAL!", sx, sy, 422, mist=mist)
+        else:
+            x, y = pt4.fall(f, sx, sy, 470, 900)
+            pt4.big_tile(k, "VIRAL!", x, y, 422, rot=f * 1.2)
+    side_tiles(k, ["BOLD!", "VIRAL!"], cheek[0] + 16, cheek[1] - 90, cheek, 420, hide=("VIRAL!",), extra=extra)
+    if 0.10 < u < 0.50:
+        sfx(k, "PSSHT", 330, 700 - 60, 42, rot=-0.08, fill=(1, 1, 1))
+
+
+# ---------------------------------------------------------------- 6: frantic through the NO (he types before he reads)
+def b5_no_v9(k, u):
+    if u < 0.45:
+        rush_face_v9(k, "frantic", (-0.7, 0.8))
+        return
+    up = ease(clamp((u - 0.45) / 0.15)); down = ease(clamp((u - 0.62) / 0.08))
+    tx = lerp(KEYS_RUSH[0], 736, up); ty = lerp(KEYS_RUSH[1], 300, up)
+    tx = lerp(tx, 741, down); ty = lerp(ty, LAP_C[1] - LAP_C[2] * 0.62 + 8, down)
+    stage2(k, CAM_E, behind=[_rush_behind("frantic", (-0.9, 0.6), (tx, ty))])
+    if 0.70 < u < 0.90:
+        sfx(k, "THUD!", 300, 200, 56, rot=0.1)
+
+
+# ---------------------------------------------------------------- 8: the bubble's tail on his scalp
+_b7_prev = b7_don_v9
+
+
+def b7_don_v10(k, u):
+    moved = u > 0.04
+    lean = ease(clamp(u / 0.4))
+    sc_ = lerp(1.9, 2.3, lean)
+    z = sc_ / R.DON_HOME[2]
+    ft = lerp(1060, 1160, lean)
+    cam = (R.DON_HOME[0], R.DON_HOME[1] - (ft - 480) / z, z)
+    if moved:
+        bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+        kit.ARM_POSES["pt_chest"] = kit_ik(kit.PEOPLE["DON"], sc_, -1, 270 + 14 * sc_, ft + (bt + 44) * sc_, 270, ft,
+                                           low=True)[0] + (8, 0)
+    out = {}
+
+    def don(k):
+        R.contact(k, 270, ft + 2, 34 * sc_ / 0.6)
+        with canon_hands.people(left="palm" if moved else "quiet"):
+            out["p"] = dv.don(k, 270, ft, sc_, "pt_chest" if moved else "stand",
+                              "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
+    stage(k, cam, front=[don], pam=False)
+    hx, hy = out["p"]["head"]
+    if moved:
+        d = clamp((u - 0.35) / 0.6)
+        tx_, ty_ = hx + 50, hy - 6 + d * 46
+        if d > 0.05:
+            k.c.set_source_rgba(0.45, 0.8, 1.0, 0.55); k.c.set_line_width(4); k.c.set_line_cap(1)
+            k.c.move_to(hx + 49, hy - 8); k.c.line_to(tx_, ty_ - 10); k.c.stroke()
+        kit.cut(k, [(tx_, ty_ - 15), (tx_ + 7, ty_ - 1), (tx_ + 6, ty_ + 6), (tx_, ty_ + 9), (tx_ - 6, ty_ + 6),
+                    (tx_ - 7, ty_ - 1)], (0.45, 0.8, 1.0), shadow=False, lw=1.6)
+    line = "...Finally." if u < 0.39 else "A post about me."
+    kit.bubble(k, line, hx, hy - 50 * sc_ + 10, y=150, size=44)         # overhead: the tail's tip on his scalp
+
+
+BARS = [b1_don, b2_pam_v9, b3_rush_v9, b4_type_v9, b5_ask_v9, b5_no_v9, b6_post_v9, b7_don_v10, b8_roll_v9]

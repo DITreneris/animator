@@ -1,5 +1,5 @@
 """Sound for the Prompt Telephone loop (board v8, 9 bars at 128 BPM, 16.875 s). Every character voiced (grill 9 Dec):
-the series voices (DON am_fenrir 0.88, PAM bf_emma 1.05, RUSH am_adam 1.15) and the laptop (af_nicole). The bed is
+the series voices (DON am_onyx 1.08 per animator uptimez/CLAUDE.md, PAM bf_emma 1.05, RUSH am_adam 1.15) and the laptop (af_nicole). The bed is
 sound_pt43's corporate marimba at 128 BPM, one chord per two beats, 18 chords = 36 beats: it loops on the beat. Tails
 past the end wrap to the start (loop sound). Synths are sound_pt43's, copied (that script runs on import).
 Usage: python3 sound_pt_loop.py OUT.wav   -> 48 kHz float mix, before loudness."""
@@ -16,7 +16,7 @@ B = P.BAR
 rng = np.random.default_rng(11)
 _KD = os.environ.get("KOKORO_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "models"))
 K = Kokoro(os.path.join(_KD, "kokoro-v1.0.int8.onnx"), os.path.join(_KD, "voices-v1.0.bin"))
-VOICE = {"DON": ("am_fenrir", 0.88), "PAM": ("bf_emma", 1.05), "RUSH": ("am_adam", 1.15), "LAPTOP": ("af_nicole", 1.0)}
+VOICE = {"DON": ("am_onyx", 1.08), "PAM": ("bf_emma", 1.05), "RUSH": ("am_adam", 1.15), "LAPTOP": ("af_nicole", 1.0)}
 
 
 def tt(d):
@@ -156,8 +156,8 @@ LINES = [("DON", "Make it bold! Authentic! Viral!", 0.04, 1.80),
          ("RUSH", "Bald.", 3 * B + 1.15, 0.60),
          ("LAPTOP", "Did you mean: Bold?", 4 * B + 0.72, 1.15),
          ("RUSH", "No!", 5 * B + 1.30, 0.50),
-         ("DON", "...Finally.", 7 * B + 0.38, 0.80),
-         ("DON", "A post about me.", 7 * B + 0.86, 0.98),
+         ("DON", "...Finally.", 7 * B + 0.08, 0.70),
+         ("DON", "A post about me.", 7 * B + 0.74, 1.12),
          ("LAPTOP", "Ugh.", 8 * B + 0.55, 0.60)]
 SFX = [(slam, 0.20, 0.9), (squeak, B + 0.19, 0.35), (clunk, B + 1.55, 0.6), (pssht, 2 * B + 0.19, 0.5),
        (clunk, 2 * B + 1.60, 0.6), (lambda: typing(0.55), 3 * B + 0.60, 0.5), (chime, 4 * B + 0.75, 0.45),
@@ -173,7 +173,10 @@ def main(out):
     bed = music_bed()
     env = np.convolve(np.abs(voice) > 0.02, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
     duck = 1.0 - 0.55 * np.clip(env * 3, 0, 1)                                     # the bed ducks under the voice
-    mix = voice + fx * 0.8 + bed * 0.45 * duck
+    i0 = int((5 * B + 1.31) * SR)                                                  # the bed stops dead on THUD/NO,
+    gate = np.ones(L); gate[i0:] = 0.0                                             # silent through BALD, back with
+    gate[i0 - int(0.03 * SR):i0] = np.linspace(1, 0, int(0.03 * SR))               # the slam at frame 0
+    mix = voice + fx * 0.8 + bed * 0.45 * duck * gate
     mix = mix / (np.abs(mix).max() + 1e-9) * 0.7
     sf.write(out, np.stack([mix, mix], 1).astype(np.float32), SR, subtype="FLOAT")
 
