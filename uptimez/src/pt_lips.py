@@ -49,6 +49,20 @@ def main():
         for i, code in enumerate(seq):
             vis[who][(s0 + i) % steps] = code
         print(f"{who:5s} {text:34s} {ts:6.2f}-{te:6.2f}  {''.join(c for c, _ in ph)} -> {''.join(seq)}")
+    # word cues for Don's first line: its three shouts are the take's three voiced stretches (gaps at the "!")
+    who, text, t0, fit = S.LINES[0]
+    x = S.say(who, text, fit)
+    hop = S.SR // 100
+    e = np.array([np.sqrt(np.mean(x[i:i + 4 * hop] ** 2)) for i in range(0, len(x) - 4 * hop, hop)])   # 40 ms RMS, 10 ms hop
+    n = len(e)
+    order = [i for i in np.argsort(e) if 0.15 * n < i < 0.92 * n]    # the two deepest dips, 0.3 s apart: the "!"s
+    d1 = order[0]
+    d2 = next(i for i in order if abs(i - d1) > 30)
+    d1, d2 = sorted((d1, d2))
+    v0 = int(np.argmax(e > 0.1 * e.max()))
+    cues = {"BOLD!": t0 + (v0 + 0.5 * (d1 - v0)) / 100, "AUTHENTIC!": t0 + (d1 + 3) / 100, "VIRAL!": t0 + (d2 + 3) / 100}
+    print("cues", {k_: round(v, 2) for k_, v in cues.items()})
+    vis["cues"] = cues
     json.dump(vis, open(os.path.join(HERE, "pt_lips.json"), "w"))
 
 

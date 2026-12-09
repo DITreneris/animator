@@ -1521,7 +1521,20 @@ def b1_don_v4(k, u):
     stage(k, CAM_A, on_desk=[_scr(sheet)], front=[don], pam=False)
     hd = (0.0, (bt - 94) * S_ + 6)
     scalp = (X - 6 + hd[0] * math.cos(rot) - hd[1] * math.sin(rot), F_ + hd[0] * math.sin(rot) + hd[1] * math.cos(rot) * br)
-    overhead_tiles(k, WORDS, 270, 108, scalp, 400)
+    cues = _LIPS.get("cues", {})                                       # each word lands as he shouts it (measured
+    tnow = u * BAR                                                     # on his take: pt_lips.py), 2 frames ahead
+
+    def words(k, slots):
+        for i_, wd in enumerate(WORDS):
+            d = (tnow + LIP_LEAD - cues.get(wd, 0.0)) * 30             # frames since its cue
+            if d < 0:
+                continue
+            sc = 0.55 + 0.45 * min(1.0, d / 2.0) + 0.22 * overshoot(max(0.0, d - 2), 1.0, 0.45, 1.1) if d < 14 else 1.0
+            sx, sy = slots[wd]
+            k.c.save(); k.c.translate(sx, sy); k.c.scale(sc, sc)
+            pt4.big_tile(k, wd, 0, 0, 410 + i_, rot=0.10 * overshoot(max(0.0, d - 1), 1.0, 0.5, 1.3))
+            k.c.restore()
+    overhead_tiles(k, WORDS, 270, 108, scalp, 400, hide=WORDS, extra=words)
     if 7 <= f < 26:                                                    # SLAM! pops on the contact frame
         pop = 1.0 + 0.35 * math.exp(-max(0.0, f - 7) / 2.0)
         sfx(k, "SLAM!", max(110, land[0] - 10), land[1] - 70, 56 * pop, rot=-0.1, fill=(1, 1, 1))

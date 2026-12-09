@@ -226,6 +226,12 @@ def main(out):
         add(voice, say(who, text, fit), t0, 0.9)
     for fn, t0, g in SFX:
         add(fx, fn(), t0, g)
+    import json
+    cues = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pt_lips.json"))).get("cues", {})
+    for i, wd in enumerate(("BOLD!", "AUTHENTIC!", "VIRAL!")):          # v4: each tile lands with a small pop, rising
+        if wd in cues:
+            add(fx, pop() * (1.0 + 0.0 * i), cues[wd], 0.28)
+            add(fx, marimba((523.3, 659.3, 784.0)[i], 0.3), cues[wd], 0.16)
     bed = music_bed()
     env = np.convolve(np.abs(voice) > 0.02, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
     duck = 1.0 - 0.55 * np.clip(env * 3, 0, 1)                                     # the bed ducks under the voice
