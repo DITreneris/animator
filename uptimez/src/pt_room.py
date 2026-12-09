@@ -77,21 +77,14 @@ def room(k, behind=(), on_desk=(), front=(), chairs=(True, True)):
 
 
 def desk_things(k):
-    """bp_set._desk_things without Mom's nameplate and mug (Tomas 9 Dec: "nereikia Mom daiktų"): Pam's monitor and her
-    taped plan stay, as the canon draws them."""
+    """bp_set._desk_things without Mom's nameplate and mug (Tomas 9 Dec: "nereikia Mom daiktų") and without the taped
+    blue plan (a later episode's prop: "čia likutis iš vėlesnės serijos"): Pam's monitor only."""
     top = bs.TOP_FRONT
     surface = top - 10
     bs.s3.monitor(k, 676, surface, 0.38)
     c = k.c
     c.save(); c.translate(676, surface); c.scale(0.38, 0.38)
     c.set_source_rgba(0.86, 0.93, 0.96, 0.75); c.set_line_width(6); c.move_to(-20, -41); c.line_to(2, -24); c.stroke()
-    c.restore()
-    c.save(); c.translate(708, surface - 2); c.rotate(-0.02)
-    bs.fs.PLAN_V2[0] = True
-    try:
-        bs.fs.plan_taped(k, 0, 0, 0.15)
-    finally:
-        bs.fs.PLAN_V2[0] = False
     c.restore()
 
 
