@@ -76,16 +76,12 @@ def rush_back(k, x, feet, s=1.0, arms=None, face="neutral", legs=True, lean=True
     c.scale(s, s)
     m = c.get_matrix()
     out_arms = []
-    if legs:
-        waist = bt * 0.45
-        rv._trousers(k, waist)                                            # the same legs; shoes read from the heel too
-        rect(k, -45, waist - 6, 90, 11, rv.BELT, 7061, shadow=False, lw=1.6)
-        for bx in (-30, 0, 30):                                           # belt loops instead of the buckle
-            rect(k, bx - 2, waist - 8, 4, 14, rv.BELT, 7062 + bx, shadow=False, lw=1.0)
-    bottom = 0 if legs else 40
-    body = [(-39, bt), (39, bt), (47, bottom if legs else bottom), (-47, bottom)]
-    if legs:
-        body = [(-39, bt), (39, bt), (46, bt * 0.45 - 4), (-46, bt * 0.45 - 4)]
+    waist = bt * 0.45                                                     # ALWAYS: the shirt ends at the belt, the
+    rv._trousers(k, waist)                                                # trousers below it (legs=False once ran the
+    rect(k, -45, waist - 6, 90, 11, rv.BELT, 7061, shadow=False, lw=1.6)  # shirt to the feet: v1's "white tube to the
+    for bx in (-30, 0, 30):                                               # floor" again, Tomas 9 Dec)
+        rect(k, bx - 2, waist - 8, 4, 14, rv.BELT, 7062 + bx, shadow=False, lw=1.0)
+    body = [(-39, bt), (39, bt), (46, waist - 4), (-46, waist - 4)]
     cut(k, body, rv.SHIRT, shadow=False, lw=2.2)                          # the shirt's back
     c.set_source_rgb(*SHADE); c.set_line_width(1.6)                      # the yoke seam and a centre pleat
     c.new_path(); c.move_to(-36, bt + 20); c.curve_to(-12, bt + 26, 12, bt + 26, 36, bt + 20); c.stroke()
