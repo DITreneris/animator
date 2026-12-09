@@ -44,8 +44,8 @@ from pt_hands import _HELD, last_hand, to_base, held, kit_ik, wrap_side, bottle,
 import hands_lr  # noqa: E402  (canon_hands.setup() runs there)
 
 
-BAR = 60 / 128 * 4                       # 1.875 s
-L = 9 * BAR                              # 16.875 s (grill 9 Dec: +1 bar for the voices)
+BAR = 56 / 30                            # 56 frames exactly (128.57 BPM): bars land on frames (v4, 9 Dec; was 56.25)
+L = 9 * BAR                              # 16.8 s = 504 frames
 WORDS = ["BOLD!", "AUTHENTIC!", "VIRAL!"]
 PAPER = (1, 1, 1)
 kit.ARM_POSES["pt_slam"] = (-8, 0, 30, 30)        # DON's palm down on the printout

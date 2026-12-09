@@ -1,4 +1,4 @@
-"""Sound for the Prompt Telephone loop (board v8, 9 bars at 128 BPM, 16.875 s). Every character voiced (grill 9 Dec):
+"""Sound for the Prompt Telephone loop (board v8, 9 bars of 56 frames, 16.8 s; v4: ring-out on the THUD, room tone, soft theme back). Every character voiced (grill 9 Dec):
 the series voices (DON am_onyx 1.08 per animator uptimez/CLAUDE.md, PAM bf_emma 1.05, RUSH am_adam 1.15) and the laptop (af_nicole). The bed is
 sound_pt43's corporate marimba at 128 BPM, one chord per two beats, 18 chords = 36 beats: it loops on the beat. Tails
 past the end wrap to the start (loop sound). Synths are sound_pt43's, copied (that script runs on import).
@@ -80,7 +80,7 @@ def hat():
 
 def music_bed():
     out = np.zeros(L)
-    beat = 60 / 128
+    beat = B / 4                                   # 56 frames a bar
     chords = [(261.6, 329.6, 392.0), (196.0, 246.9, 293.7), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6)]
     for ch in range(18):
         r, th, fi = chords[ch % 4]
@@ -94,6 +94,61 @@ def music_bed():
         for j in range(8):
             add(out, hat(), t0 + j * beat / 4, 0.09)
     return out
+
+
+def soft_note(f, d=1.6):
+    """the theme 'moved': a slow attack, a long decay, no click"""
+    t = tt(d)
+    return np.sin(2 * np.pi * f * t) * np.minimum(1, t / 0.04) * np.exp(-t * 2.6)
+
+
+def soft_theme(t_from):
+    """v4: the theme back, soft, under Don's last line and the laptop's eye-roll; its last beat is a pickup into bar 1."""
+    out = np.zeros(L)
+    beat = B / 4
+    chords = [(261.6, 329.6, 392.0), (196.0, 246.9, 293.7), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6)]
+    n0 = int(round(t_from / (2 * beat)))
+    for ch in range(n0, 18):
+        r, th, fi = chords[ch % 4]
+        t0 = ch * 2 * beat
+        add(out, soft_note(r / 2, 2.2), t0, 0.30)
+        for i, f in enumerate((r, fi, th * 2, fi)):
+            add(out, soft_note(f), t0 + i * beat / 2, 0.16)
+    t1 = 18 * 2 * beat - beat                                        # the pickup: the last beat of the loop
+    for j, g in enumerate((0.10, 0.14, 0.20, 0.28)):
+        add(out, hat(), t1 + j * beat / 4, g)
+    add(out, kick(), t1 + beat / 2, 0.22)
+    return out
+
+
+def ring_out():
+    """v4: the music STOPS on the THUD with its chord ringing out (a stop that resolves; a 30 ms cut to zero read as
+    a fault, Tomas 9 Dec: 'skamba kaip klaida')."""
+    d = 2.6; t = tt(d)
+    out = np.zeros(len(t))
+    for f, g in ((130.8, 0.5), (261.6, 0.35), (329.6, 0.25), (392.0, 0.25)):
+        out += g * (np.sin(2 * np.pi * f * t) + 0.2 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 25)) * np.exp(-t * 2.2)
+    return out
+
+
+def room_tone():
+    """v4: the office under everything (never digital zero): a low air hum."""
+    n = np.random.default_rng(5).standard_normal(L)
+    low = lowpass(lowpass(n, 90), 60)
+    low = low / (np.sqrt(np.mean(low ** 2)) + 1e-9)
+    t = np.arange(L) / SR
+    k = round(100 * L / SR) / (L / SR)                               # a hum that is periodic over the loop
+    return low * 0.012 + 0.004 * np.sin(2 * np.pi * k * t)
+
+
+def room(x, decay=0.5, wet=0.12, seed=3):
+    """A short shared room, circular over the loop (tails wrap the seam)."""
+    n = int(decay * 2.5 * SR)
+    ir = np.random.default_rng(seed).standard_normal(n) * np.exp(-np.arange(n) / SR * 6.9 / decay)
+    ir[:int(0.008 * SR)] = 0
+    ir = ir / (np.sqrt(np.sum(ir ** 2)) + 1e-9)
+    irp = np.zeros(L); irp[:n] = ir
+    return x + wet * np.fft.irfft(np.fft.rfft(x) * np.fft.rfft(irp), L)
 
 
 def slam():
@@ -150,6 +205,7 @@ def whoosh(d=0.4):
 
 # when each line starts, and the most it may last (inside its shot); measured lengths 9 Dec: 1.91 1.18 0.76 0.50 1.32
 # 0.47 0.80 1.07 0.57 s
+THUD_T = 1.31
 LINES = [("DON", "Make it bold! Authentic! Viral!", 0.04, 1.80),
          ("PAM", "Bold and viral!", B + 0.12, 1.20),
          ("RUSH", "Ew. Bold.", 2 * B + 0.30, 0.90),
@@ -161,7 +217,7 @@ LINES = [("DON", "Make it bold! Authentic! Viral!", 0.04, 1.80),
          ("LAPTOP", "Ugh.", 8 * B + 0.55, 0.60)]
 SFX = [(slam, 0.20, 0.9), (squeak, B + 0.19, 0.35), (clunk, B + 1.55, 0.6), (pssht, 2 * B + 0.19, 0.5),
        (clunk, 2 * B + 1.60, 0.6), (lambda: typing(0.55), 3 * B + 0.60, 0.5), (chime, 4 * B + 0.75, 0.45),
-       (thud, 5 * B + 1.31, 0.9), (pop, 6 * B + 0.02, 0.5), (chime, 6 * B + 0.10, 0.3), (whoosh, 8 * B + 1.30, 0.5)]
+       (thud, 5 * B + THUD_T, 0.9), (pop, 6 * B + 0.02, 0.5), (chime, 6 * B + 0.10, 0.3), (whoosh, 8 * B + 1.30, 0.5)]
 
 
 def main(out):
@@ -173,10 +229,15 @@ def main(out):
     bed = music_bed()
     env = np.convolve(np.abs(voice) > 0.02, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
     duck = 1.0 - 0.55 * np.clip(env * 3, 0, 1)                                     # the bed ducks under the voice
-    i0 = int((5 * B + 1.31) * SR)                                                  # the bed stops dead on THUD/NO,
-    gate = np.ones(L); gate[i0:] = 0.0                                             # silent through BALD, back with
-    gate[i0 - int(0.03 * SR):i0] = np.linspace(1, 0, int(0.03 * SR))               # the slam at frame 0
-    mix = voice + fx * 0.8 + bed * 0.45 * duck * gate
+    t_hit = 5 * B + THUD_T                                                         # v4: the bed stops ON the thud,
+    i0 = int(t_hit * SR)
+    gate = np.ones(L); gate[i0:] = 0.0
+    gate[i0 - int(0.03 * SR):i0] = np.linspace(1, 0, int(0.03 * SR))
+    tail = np.zeros(L); add(tail, ring_out(), t_hit, 0.55)                         # its chord ringing out (2.6 s),
+    soft = soft_theme(7 * B)                                                       # then the theme back, soft (bar 8)
+    music = room(bed * 0.45 * gate + tail + soft * 0.42, decay=1.2, wet=0.22, seed=9)
+    voice = room(voice, decay=0.45, wet=0.10)                                      # one small office for every voice
+    mix = voice + room(fx * 0.8, decay=0.45, wet=0.10, seed=4) + music * duck + room_tone()
     mix = mix / (np.abs(mix).max() + 1e-9) * 0.7
     sf.write(out, np.stack([mix, mix], 1).astype(np.float32), SR, subtype="FLOAT")
 
