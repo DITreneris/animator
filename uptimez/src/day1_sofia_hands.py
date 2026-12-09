@@ -90,7 +90,15 @@ def sofia(orig, k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0)
                     dk.mug(k, hx - 18, hy + 13, 1.0, steam=1.0)    # her fingers round its handle (handle at mug x+16..23, y-13)
                 h6.wrap_palm(c, hx, hy, W_F, math.pi / 2, SKIN, side, "front")
             else:
-                hp.draw(k, job, hx, hy, W_F, SKIN, d, side)
+                if job == "palm" and d[1] > 0.7:
+                    job = "quiet"      # an open hand is for a raised arm; on a hanging arm the open fingers and the thumb
+                                       # read as "thumb down" (Tomas 9 Dec, frames 2 and 6); hanging = quiet (rules row 43, 94)
+                arm = side
+                if job in ("palm", "point") and abs(d[1]) < 0.6:
+                    # a level forearm (the hand on her chest, the reach for the cup): the thumb UP, as Don's palm
+                    # (Tomas 9 Dec: frames 2 and 6, "nykštys į apačią"). hands_lr's hanging rule puts it down here.
+                    arm = -side                  # hands_lr maps arm to the side arm*sign(sin a): the mirror side is the thumb up
+                hp.draw(k, job, hx, hy, W_F, SKIN, d, arm)
     c.restore()
     o["canon_hands"] = (left, right)
     return o
