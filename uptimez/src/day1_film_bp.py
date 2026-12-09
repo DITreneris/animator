@@ -50,6 +50,7 @@ PAM_GIVE_R = anim.key((-8, 0, 0, 100))  # Pam hands the mug with her screen-righ
 DON_PROUD = anim.key((-8, 0, -10, -125))  # "Trained it myself.": a thumbs-up in front of his chest (row thumb), not the tie tug
 STARTLE = (-8, 0, 38, 45)                 # after the hit: her machine-side arm stays down, the other palm opens out (not clasped, not toward the fist)
 MUG_L = (-60, 100, 8, 0)                  # her screen-left hand up in front of her left chest, toward Pam: she takes it there
+MUG_LOW = (-14, 40, 10, -62)              # her right forearm across at the waist: the mug held below the sticker
 PAM_NEAR = (596, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
 TR_CAM = (440, 345, 3.0)                 # the 17:00 press and the train leaving: Don whole (he stands at room x 433), the car big
@@ -154,6 +155,7 @@ def apply_fixes():
     r.DON_JOBS[DON_CALL] = ("quiet", "point")
     r.DON_JOBS[DON_PROUD] = ("quiet", "thumb")
     film.mt.JUMP = STARTLE
+    film.mt.s4.POSES["mug"] = MUG_LOW                     # the mug below her DAY 1 sticker: hand + sticker read as "a white name card"
 
     r.ROB_EVENING = ROB_1700
     import day1_kit as dk

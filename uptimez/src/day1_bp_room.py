@@ -308,7 +308,7 @@ def people_front(k, st, sof_here):
             s_ = scale("SOFIA", sf)
             c.save(); c.translate(hx, hy); c.scale(s_, s_)
             MUG_FN[0](k, 0, 0, (-1.0, 0.0), 15 * 1.15 * 1.25, sofh.SKIN, 1, 1.7); c.restore()
-        elif st["sof_mug"] and st["sof_pose"] != "mug" and not (MUG[0] and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"])):
+        elif st["sof_mug"] and st["sof_pose"] != "mug" and not MUG_FN[0] and not (MUG[0] and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"])):
             hx, hy = sof["hands"][sofh.MUG_HAND[0]]
             ms, mcol = MUG[0] if MUG[0] else (1.0, (1, 1, 1))
             c.save(); c.translate(hx, hy); c.scale(scale("SOFIA", sf), scale("SOFIA", sf)); dk.mug(k, 4 if not MUG[0] else -19.5 * ms + 1.5, 8 if not MUG[0] else 13 * ms, ms, steam=1.0, col=mcol, rim=bool(MUG[0])); c.restore()
