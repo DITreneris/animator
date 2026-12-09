@@ -59,7 +59,7 @@ def main(out):
     c = cairo.Context(s)
     c.set_source_rgb(0.96, 0.94, 0.90); c.paint()
     text(c, "DAY ONE v4 · ground plan in the Blueprint office (top view, depth x3)", 40, 44, 22)
-    text(c, "One system: room x, feet y on the canon's planes. Canon home scales. Nothing drawn yet.", 40, 70, 13, False)
+    text(c, "One system: room x, feet y on the canon's planes. Heights match the canon (Don 221, Sofía 164, Pam 164, DON 2.0 148). Nothing drawn yet.", 40, 70, 13, False)
 
     # zones
     for z, x0, x1, col, job in (("A", 0, 280, (0.20, 0.45, 0.85), "arrivals: the door, the ficus. Sofía comes in here"),
@@ -104,15 +104,15 @@ def main(out):
 
     # people: canon scales
     PINK, BLUE, PURP, GREY = (0.90, 0.75, 0.30), (0.25, 0.35, 0.60), (0.50, 0.35, 0.65), (0.65, 0.68, 0.72)
-    person(c, 384, 452, "Don 0.60", BLUE)
-    person(c, 492, 452, "DON 2.0", GREY)
-    person(c, 694, BACK, "Pam 0.50 seated", PURP)
-    person(c, 630, 424, "", PINK)
-    text(c, "Sofía 0.47 at the machine, 9:00 + 17:00", P(536, 420)[0], P(536, 420)[1] + 40, 10, True, (0.75, 0.55, 0.10))
+    person(c, 384, 452, "Don 0.624", BLUE)
+    person(c, 492, 452, "DON 2.0 0.399", GREY)
+    person(c, 694, BACK, "Pam 0.498", PURP)
+    person(c, 638, 424, "", PINK)
+    text(c, "Sofía 0.484 at the machine, 9:00 + 17:00", P(536, 420)[0], P(536, 420)[1] + 40, 10, True, (0.75, 0.55, 0.10))
     person(c, 300, 505, "Sofía 9:02", PINK, "in front of Don's desk")
     person(c, 470, 505, "Sofía 9:05", PINK, "at DON 2.0")
 
-    arrow(c, [(150, 470), (300, 522), (560, 522), (624, 432)], PINK)
+    arrow(c, [(150, 470), (300, 522), (560, 522), (632, 432)], PINK)
     text(c, "Sofía in: door, in front of everything, to the machine", P(300, 522)[0] - 10, P(300, 522)[1] + 20, 10, True, PINK)
     arrow(c, [(694, 418), (650, 436), (612, 470), (500, 500)], PURP)
     text(c, "Pam with the mug: round the desk's LEFT end, past the machine", P(610, 470)[0] + 10, P(610, 470)[1] + 4, 10, True, PURP)
@@ -121,8 +121,8 @@ def main(out):
     yb = P(0, BOTTOM)[1] + 40
     text(c, "The gag, measured: one geometry with the close-up", 40, yb, 15)
     lines = ["Close-up (Day One units, Sofía 1.0): machine foot 123 above her feet, machine 152 to her left.",
-             "Here at Sofía 0.47: foot 58 above her feet = y 366 for feet 424; machine centre 71 left = x 564 (the cabinet's middle).",
-             "So the cabinet top is y 366 and its plinth stands on y 420: 54 tall, on the floor, not hanging.",
+             "Here at Sofía 0.484: foot 60 above her feet = y 364 for feet 424; machine centre 74 left = x 564 (the cabinet's middle).",
+             "So the cabinet top is y 364 and its plinth stands on y 420: 56 tall, on the floor, not hanging.",
              "Sofía's feet 424 and the cabinet's 420: one plane, so the fist reaches the hoop exactly as in the close-up."]
     for i, l in enumerate(lines):
         text(c, l, 40, yb + 24 + i * 18, 11, False)
