@@ -46,6 +46,37 @@ def drone(d):
     return fade(x / np.abs(x).max(), 0.35, 0.45)
 
 
+def scrape(d=0.28):
+    """The desk's feet dragged over the floor."""
+    t = S.tt(d)
+    x = S.lowpass(rng.standard_normal(len(t)), 8) * (0.7 + 0.3 * np.sin(2 * np.pi * 37 * t)) * np.exp(-t * 9)
+    x = x - S.lowpass(x, 80)
+    return fade(x / (np.abs(x).max() + 1e-9), 0.004, 0.1)
+
+
+def drip():
+    t = S.tt(0.5)
+    f = 1500 + 900 * np.exp(-t * 60)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 28)
+
+
+def beep():
+    t = S.tt(0.14)
+    return fade(np.sin(2 * np.pi * 1760 * t) * 0.8, 0.004, 0.02)
+
+
+def motor2(d, load_from, load_to):
+    """The motor under load: its pitch sags while the beard is in it, and comes back before it stops."""
+    t = S.tt(d)
+    sag = np.clip((t - load_from) / 0.3, 0, 1) * (1 - np.clip((t - load_to) / 0.2, 0, 1))
+    f = (58 + 52 * np.clip(t / 0.18, 0, 1) - 40 * np.clip((t - (d - 0.25)) / 0.25, 0, 1)) * (1 - 0.14 * sag)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    hum = sum(np.sin(ph * h) / h for h in (1, 2, 3, 4, 6))
+    grind = S.lowpass(rng.standard_normal(len(t)), 6) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t)) * (0.55 + 0.75 * sag)
+    x = hum * 0.5 + (grind - S.lowpass(grind, 60)) * 1.4
+    return fade(x / np.abs(x).max(), 0.04, 0.22)
+
+
 def creak(d=0.32):
     t = S.tt(d)
     f = 240 + 70 * np.sin(2 * np.pi * 3.1 * t)
@@ -55,16 +86,18 @@ def creak(d=0.32):
 
 OFFICE = [(0, 1), (3, 9)]                        # bars heard in the office (1 and 4-9), by index ranges
 SFX = [(creak, T[0] + 5 * F, 0.30), (creak, T[0] + 13 * F, 0.26), (S.tick, T[0] + 22 * F, 0.35),      # the rope; the lamp
-       (S.thud, T[0] + 33 * F, 0.55), (lambda: S.squeak(0.22), T[0] + 33 * F, 0.22),                  # the desk jerks
-       (lambda: S.whoosh(0.8), T[1] + 2 * F, 0.16), (creak, T[1] + 10 * F, 0.22), (S.tick, T[1] + 27 * F, 0.22),
-       (lambda: S.rustle(0.35), T[2] + 2 * F, 0.22), (lambda: S.rustle(0.4), T[2] + 12 * F, 0.32),
+       (S.thud, T[0] + 33 * F, 0.50), (scrape, T[0] + 33 * F, 0.55), (lambda: scrape(0.16), T[0] + 39 * F, 0.20),   # the desk jerks and settles
        (creak, T[3] + 4 * F, 0.26), (creak, T[3] + 13 * F, 0.26), (S.pat, T[3] + 23 * F, 0.22), (S.slam, T[3] + 32 * F, 0.55),
        (S.pat, T[4] + 18 * F, 0.22), (lambda: S.rustle(0.2), T[4] + 17 * F, 0.20),
        (lambda: S.rustle(0.32), T[5] + 3 * F, 0.24), (lambda: S.rustle(0.25), T[5] + 37 * F, 0.24),
-       (S.tick, T[7] + 10 * F, 0.30), (lambda: motor(56 * F), T[7] + 10 * F, 0.50), (S.tick, T[7] + 64 * F, 0.22),
-       (lambda: S.rustle(0.3), T[7] + 68 * F, 0.14),
+       (S.pat, T[6] + 34 * F, 0.20), (S.pat, T[6] + 43 * F, 0.18), (S.pat, T[6] + 52 * F, 0.14),          # Don's steps, going
+       (S.tick, T[7] + 4 * F, 0.30), (lambda: motor2(62 * F, 20 * F, 56 * F), T[7] + 4 * F, 0.50),     # one run: the sheet, then the beard under load
+       (lambda: S.rustle(0.3), T[7] + 5 * F, 0.20), (S.tick, T[7] + 66 * F, 0.22), (beep, T[7] + 69 * F, 0.16),
        (lambda: S.squeak(0.3), T[8] + 6 * F, 0.22), (S.pat, T[8] + 12 * F, 0.14), (S.pat, T[8] + 20 * F, 0.14),
        (lambda: S.rustle(0.2), T[8] + 32 * F, 0.16)]                                                  # the door; two steps; the rope taken up
+CAVE = [(lambda: S.whoosh(0.8), T[1] + 2 * F, 0.16), (creak, T[1] + 10 * F, 0.22), (S.tick, T[1] + 27 * F, 0.22),
+        (drip, T[1] + 48 * F, 0.30),                                                                   # the hold: one drop
+        (lambda: S.rustle(0.35), T[2] + 2 * F, 0.22), (lambda: S.rustle(0.4), T[2] + 12 * F, 0.32)]
 
 
 def main(out):
@@ -86,11 +119,16 @@ def main(out):
     for a, b, g in ((0, 1, 0.16), (4, 7, 0.26), (8, 9, 0.22)):          # Pam types whenever we are upstairs (not at the shredder's end of the room)
         t0, t1 = T[a], (T[b] if b < 9 else DUR)
         S.add(fx, fade(S.typing(t1 - t0 - 0.1), 0.05, 0.1), t0 + 0.05, g)
-    S.add(bed, drone(T[3] - T[1] + 0.2), T[1] - 0.1, 0.30)               # the shaft
+    S.add(bed, drone(34 * F + 0.1), T[1] - 0.1, 0.30)                    # the shaft; it stops when the light finds KEVIN
+    S.add(bed, drone(T[3] - T[2] + 0.1), T[2] - 0.05, 0.30)              # and is there again at the bottom
+    cave = np.zeros(S.L)
+    for fn, t0, g in CAVE:
+        S.add(cave, fn(), t0, g)
     tone = S.room_tone() * office
     voice = S.room(voice, decay=0.45, wet=0.10)
     fx = S.room(fx * 0.8, decay=0.45, wet=0.10, seed=4)
     bed = S.room(bed, decay=1.6, wet=0.3, seed=9)
+    fx = fx + S.room(cave * 0.8, decay=1.5, wet=0.38, seed=6)            # down there everything rings longer
     mix = voice + fx + bed + tone
     g = 0.7 / (np.abs(mix).max() + 1e-9)
     sf.write(out, np.stack([mix, mix], 1).astype(np.float32) * g, SR, subtype="FLOAT")

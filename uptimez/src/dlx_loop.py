@@ -50,8 +50,8 @@ def hat_lag(f):
     return (0.0, max(-1.0, min(1.0, -(v - v0) * 0.35)))
 
 
-def desk_jolt(f, t0=30):
-    return 9.0 * math.exp(-(f - t0) / 3.5) * (1 if f >= t0 else 0)
+def desk_jolt(f, t0=30, amp=9.0):
+    return amp * math.exp(-(f - t0) / 3.5) * (1 if f >= t0 else 0)
 
 
 def on_sill(k, cam, drop, lean=4.0, hand=0, beard=0, lamp=0.0, face="dlx_flat", jolt=0.0, lag=(0.0, 0.0), extra=(),
@@ -124,55 +124,71 @@ CAM_SHRED = (560, 368, 2.6)                      # the room's own shredder (ARCH
 RUSH_SHRED = (562.5, 474, 0.66)                  # over the slot
 SLOT_Y = bs.SHRED_AT[1] - 119.5 * bs.SHRED_AT[2]  # the slot's line, world
 B8 = 84                                          # 6 beats, 2.8 s (review 9 Dec: the shredder gets the time)
-ON, OFF = 10, 64                                 # the motor starts by itself, and stops
-
-
+PAPER_ON, ON, OFF = 4, 24, 66                    # the motor takes the sheet (4), then his beard (24); it stops (66)
+RUSH_FEED = 541.0                                # he stands a step left of the slot to feed the sheet, then leans over it
 D_CHIN = 76.0                                    # world units from standing to his chin at the slot
+kit.ARM_POSES["feed_r"] = (-8, 0, 35, -98)       # his right fist over the slot (pose search: 0 canon faults)
 
 
 def shred(f):
-    """v2 (A): the beard stays on his chin and the machine takes him down with it. Returns how far down he is (world
-    units), whether the beard is still there, how full the bin is (0..1), motor on?"""
+    """Grill 9 Dec: FINAL (28) goes in first; he looks after it; the machine takes his beard and him down with it.
+    Returns: his x, how far down he is, beard on?, bin fill 0..1, motor on?, the sheet's fall (None = gone), arm t."""
+    x = RUSH_FEED + (RUSH_SHRED[0] - RUSH_FEED) * ease((f - 17) / 6.0)
+    fall = (f - PAPER_ON) * 5.0 if PAPER_ON <= f < 15 else (0.0 if f < PAPER_ON else None)
+    arm = (f - 8) / 8.0
+    paper = 0.14 * ease((f - PAPER_ON) / 11.0)
     if f < ON:
-        return 0.0, True, 0.0, False
+        return x, 0.0, True, paper, f >= PAPER_ON, fall, arm
     if f < OFF - 4:
         t = 5.0 * ease((f - ON) / 7.0)                                    # the pull takes up first
         u = max(0.0, (f - ON - 4) / float(OFF - 4 - ON - 4))              # then a steady feed: an office machine
-        d = max(t, 5.0 + (D_CHIN - 5.0) * u)
-        return d, True, u, True
+        return x, max(t, 5.0 + (D_CHIN - 5.0) * u), True, paper + (1 - paper) * u, True, None, 1.0
     if f < OFF + 2:
-        return D_CHIN, False, 1.0, f < OFF                                # the last of it; the motor stops; a beat down there
-    return D_CHIN * (1 - ease((f - OFF - 2) / 13.0)), False, 1.0, False   # and he stands up again
+        return x, D_CHIN, False, 1.0, f < OFF, None, 1.0                  # the last of it; the motor stops; a beat down there
+    return x, D_CHIN * (1 - ease((f - OFF - 2) / 13.0)), False, 1.0, False, None, 1.0   # and he stands up again
 
 
 def b8_shred(k, f):
     import acts_ob as ac
-    down, bearded, full, motor = shred(f)
-    x, feet, s = RUSH_SHRED
+    x, down, bearded, full, motor, fall, arm = shred(f)
+    _, feet, s = RUSH_SHRED
     hy = feet + RX.HY * s
+    over = abs(x - RUSH_SHRED[0]) < 2.0                                   # over the slot: the beard's end is in it
     shake = (0.5 if f % 2 else -0.5) if motor else 0.0
+    got = {}
 
     def rush(k_):
         c = k_.c
         c.save(); c.rectangle(0, 0, 960, feet + 3); c.clip()              # he goes down on his knees behind it
         c.translate(0, down)
         hands_lr.figure()
-        with canon_hands.people():
-            RX.rush_x(k_, x, feet, s, mix_pose("stand", "type", (down - 24) / 30.0), "dlx_after", lamp=0.0,
-                      beard=1 if bearded else 0)                          # going down, his hands come to his knees
+        if f < 16:
+            pose, right = mix_pose("feed_r", "stand", arm), "fist" if arm < 0.5 else "quiet"
+        else:
+            pose, right = mix_pose("stand", "type", (down - 24) / 30.0), "quiet"     # going down, his hands come to his knees
+        with canon_hands.people(right=right):
+            o = RX.rush_x(k_, x, feet, s, pose, "dlx_after", lamp=0.0, beard=1 if bearded else 0,
+                          look=(0.3, 0.9) if 12 <= f < ON else (0, 0))
+        got["hand"] = o["hands"][1]
         c.restore()
 
     def whiskers(k_):                                                     # in front of the machine's top, down to the slot
-        if not bearded:
-            return
         c = k_.c
+        if fall is not None:                                              # FINAL (28), on its end, going into the slot
+            hx, hy_ = got["hand"] if f < 8 else (566.0, 388.0)
+            c.save(); c.rectangle(0, 0, 960, SLOT_Y + shake * 0.5); c.clip()
+            c.translate(566.0, 388.0 + 20 + fall); c.rotate(-math.pi / 2)
+            sheet_at(k_, 0, 0, "(28)", rot=0.0)
+            c.restore()
+        if not (bearded and over):
+            return
         c.save(); c.rectangle(0, 0, 960, SLOT_Y + shake * 0.5); c.clip()
         RX._in_lean(k_, x, feet)
         c.translate(0, down)
         RX.beard2(k_, x, hy, s)
         c.restore(); c.restore()
     keep, strip, keep_s = ac.shredder, ac.STRIP, bs._shredder
-    ac.STRIP = RX.BEARD2
+    ac.STRIP = RX.BEARD2 if f >= ON + 6 else (0.93, 0.92, 0.88)           # paper first, then hair
     ac.shredder = lambda k_, x_, f_, s_, fill=0.0, seed=20: keep(k_, x_, f_, s_, fill=0.72 * full, seed=seed)
 
     def between(k_):                                                      # he stands in front of the cabinet, behind the shredder
@@ -307,7 +323,7 @@ def pam_fig(k, reach=0.0, speak=False, clip=None):
 
 
 def office_shot(k, cam, front=(), behind=(), sheets=(("(27)", LYING),), pam_reach=0.0, pam_speak=False, door=0.0,
-                jolt=0.0, pam_sheet=None, rope_to=None, taut=False):
+                jolt=0.0, pam_sheet=None, rope_to=None, taut=False, wobble=0.0):
     """An office bar: Pam typing behind the desk, the lying FINAL, the rope from the desk leg, then the people in front."""
     got = {}
     keep_c, keep_t = bs._counter, R.desk_things
@@ -316,8 +332,14 @@ def office_shot(k, cam, front=(), behind=(), sheets=(("(27)", LYING),), pam_reac
         def d(k_, *a, **kw):
             k_.c.save(); k_.c.translate(jolt, 0); fn(k_, *a, **kw); k_.c.restore()
         return d
-    if jolt:
-        bs._counter, R.desk_things = moved(keep_c), moved(keep_t)
+    def rocked(fn):                                                       # the monitor rocks on its foot
+        def d(k_, *a, **kw):
+            c = k_.c
+            c.save(); c.translate(jolt + 676, bs.TOP_FRONT - 10); c.rotate(wobble); c.translate(-676, -(bs.TOP_FRONT - 10))
+            fn(k_, *a, **kw); c.restore()
+        return d
+    if jolt or wobble:
+        bs._counter, R.desk_things = moved(keep_c), rocked(keep_t)
 
     def pam(k_):
         got["pam"] = pam_fig(k_, pam_reach, pam_speak)
@@ -349,7 +371,9 @@ def bar1(k, f):
         b1_hook(k, f)
         say(k, "Where's the final?", None, name="PAM")
         return
-    office_shot(k, CAM_DESK, jolt=desk_jolt(f, 33), taut=True, door=1.0, pam_speak=True)   # 1.0 s: she types; at 1.1 s the rope jerks the desk
+    g = f - 33                                                            # 1.0 s: she types; at 1.1 s the rope jerks the desk hard
+    wob = 0.07 * math.exp(-g / 7.0) * math.cos(g * 0.85) if g >= 0 else 0.0
+    office_shot(k, CAM_DESK, jolt=desk_jolt(f, 33, 18.0), taut=True, door=1.0, pam_speak=True, wobble=wob)
 
 
 # ------------------------------------------------------------------ below
@@ -359,7 +383,7 @@ def kevin_on_ledge(k, y3, s=0.8, x=404):
     k.c.restore()
 
 
-def rope_behind_head(k, o, x, feet, s):
+def rope_behind_head(k, o, x, feet, s, sway=0.0):
     """The cave's rope through his fists, passing behind his head and hat (it crossed his face: review 9 Dec)."""
     c = k.c
     hx, hy = x, feet + RX.HY * s
@@ -368,8 +392,24 @@ def rope_behind_head(k, o, x, feet, s):
     c.rectangle(-2000, -2000, 5000, 5000); c.arc(hx, hy - 16 * s, 70 * s, 0, 2 * math.pi); c.clip()
     c.set_fill_rule(cairo.FILL_RULE_WINDING)
     hi = min(o["hands"], key=lambda p: p[1])
-    D.rope_through(c, hi[0], o["hands"], s)
+    D.rope_through(c, hi[0] + sway, o["hands"], s)
     c.restore()
+
+
+def dust(k, a, b, f, amount):
+    """Motes drifting in the lamp's beam between a and b (frame units): the only thing that moves in the hold."""
+    c = k.c
+    r = _random.Random(77)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ln = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / ln, dx / ln
+    for i in range(44):
+        t0, w, sp, ph, rad = r.uniform(0.18, 1.0), r.uniform(-1, 1), r.uniform(0.0012, 0.004), r.uniform(0, 6.3), r.uniform(1.3, 3.0)
+        t = (t0 + sp * f) % 1.0
+        off = w * (10 + 46 * t) + 4 * math.sin(f / 17.0 + ph)
+        x, y = a[0] + dx * t + nx * off, a[1] + dy * t + ny * off + 3 * math.sin(f / 23.0 + ph * 2)
+        c.set_source_rgba(1.0, 0.97, 0.82, amount * (0.45 + 0.5 * abs(math.sin(f / 31.0 + ph))))
+        c.arc(x, y, rad, 0, 2 * math.pi); c.fill()
 
 
 def bar2(k, f):
@@ -388,10 +428,12 @@ def bar2(k, f):
         with canon_hands.people(left="fist", right="fist"):
             o = RX.rush_x(k_, 210, y3(feet_w), 0.95, pose, "dlx_stare" if q > 0.5 else "dlx_flat",
                           look=(q, 1 - 1.2 * q), rope=False)
-        rope_behind_head(k_, o, 210, y3(feet_w), 0.95)
+        rope_behind_head(k_, o, 210, y3(feet_w), 0.95, sway=3.0 * math.sin(f / 9.0))
     tx, ty = 200 + (404 - 200) * q, (D.LEDGE_Y - 600 + 420) + (-110 - 420) * q
     D.cave(k, cam_y=600, action=act, rope=[], planes=(0, 1, 2, 3), action_dark=0.90 - 0.28 * q,
            lamp=(D.lamp_of(210, feet_w - 600, 0.95), (tx, ty)), beam=0.20 + 0.16 * q)
+    if q > 0.2:
+        dust(k, D.lamp_of(210, feet_w - 600, 0.95), (tx + 40, ty + 60), f, q)
     k.c.restore()
 
 
@@ -482,27 +524,58 @@ def bar6(k, f):
         say(k, "New version.", head(CAM_DESK, D.PAM_MARK, HY_P), [head(CAM_DESK, RUSH_DESK, RX.HY)])
 
 
-def bar7(k, f):
-    """Don, passing: "Got the original?" RUSH, the same face: "Downloads." """
-    def people(k_):
-        c = k_.c
-        c.save(); breathe(k_, D.DON_MARK[0], D.DON_MARK[1], 0.0)
+WALK_FROM, WALK_TO, WALK_AT = D.DON_MARK[0], D.DON_MARK[0] - 84, 30    # he goes on his last word, out of the left edge
+
+
+def don_walk(k, x, look, code):
+    """Don at path x, on the series' front walk (bp_leg_side.front and bp_scenes' phase: the stance sole planted, the
+    swing ankle travelling, the lift of the step back). His costume is in bp_leg_side.COSTUME."""
+    import bp_leg_side as side
+    import bp_scenes as bsc
+    feet, s = D.DON_MARK[1], D.DON_MARK[2]
+
+    def body(bk, bx, bfeet, bs_):
         hands_lr.figure()
         with canon_hands.people():
-            o = dv.don(k_, *D.DON_MARK, "stand", "neutral", look=(1, 0))
-        code = lip("DON")
+            o = dv.don(bk, bx, bfeet, bs_, "stand", "neutral", look=look)
         if code and o and "head" in o:
-            c.save(); c.translate(*o["head"]); c.scale(D.DON_MARK[2], D.DON_MARK[2]); _im.don_mouth(k_, (0, 0), code); c.restore()
-        c.restore()
+            bk.c.save(); bk.c.translate(*o["head"]); bk.c.scale(bs_, bs_); _im.don_mouth(bk, (0, 0), code); bk.c.restore()
+        return o
+    if x >= WALK_FROM - 0.01:
+        k.c.save(); breathe(k, x, feet, 0.0); body(k, x, feet, s); k.c.restore()
+        return
+    spec = side.COSTUME["don"]
+    step = 0.42 * spec["hip"] * s
+    trav = WALK_FROM - x
+    n = int(trav / step)
+    frac = min(0.999, (trav - n * step) / step)
+    pose = side.POSES[min(3, int(frac * 4))]
+    at = lambda j: max(WALK_TO, min(WALK_FROM, WALK_FROM - (j + 0.5) * step))
+    plant = at(n)
+    swing = at(n - 1) + frac * (at(n + 1) - at(n - 1))
+    origin = plant - side.stance_local("don", pose, -1) * s
+    body_x = x + side._shift(pose, side._gap(spec["hip"])) * s
+    lift = bsc._back_swing_lift(pose, frac) * spec["hip"]
+    side.front(k, origin, feet, s, "don", pose, body, root=body_x, forward=-1, swing=swing, swing_lift=lift)
+
+
+def bar7(k, f):
+    """Don: "Got the original?" On his last word he is already walking on, out of the frame. RUSH, the same face, to
+    the empty room: "Downloads." """
+    u = max(0.0, (f - WALK_AT) / float(56 - WALK_AT))
+    x = WALK_FROM + (WALK_TO - WALK_FROM) * (u * u * (2 - u) if u < 1 else 1.0)       # off slowly, then a steady walk
+
+    def people(k_):
+        don_walk(k_, x, (1, 0) if f < WALK_AT - 4 else (-1, 0), lip("DON"))
         o = rush_fig(k_, D.RUSH_FRONT, "carry_l", "dlx_blink" if 30 <= f < 33 else "dlx_after",
-                     look=(-1, 0) if f < 34 else (0, 0), left="fist", speak=True)
+                     look=(-1, 0) if f < 40 else (0, 0), left="fist", speak=True)
         hx, hy = o["hands"][0]
         sheet_at(k_, hx + 2, hy + 2, "(28)", rot=-0.08)
     office_shot(k, CAM_TWO, front=[people], rope_to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4))
     if 2 <= f < 34:
-        say(k, "Got the original?", head(CAM_TWO, D.DON_MARK, HY_D), [head(CAM_TWO, D.RUSH_FRONT, RX.HY)])
+        say(k, "Got the original?", head(CAM_TWO, (x, D.DON_MARK[1], D.DON_MARK[2]), HY_D), [head(CAM_TWO, D.RUSH_FRONT, RX.HY)])
     elif f >= 35:
-        say(k, "Downloads.", head(CAM_TWO, D.RUSH_FRONT, RX.HY), [head(CAM_TWO, D.DON_MARK, HY_D)])
+        say(k, "Downloads.", head(CAM_TWO, D.RUSH_FRONT, RX.HY), [])
 
 
 def bar9(k, f):

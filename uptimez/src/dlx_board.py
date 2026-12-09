@@ -37,15 +37,15 @@ def at(f):
     return d
 
 
-KEYS = [(0, 40), (4, 62), (4, 34), (10, 45), (6, 30), (8, 44), (12, 44), (0, 66), (14, 41)]                                        # two frames of each bar, drawn by the film itself (dlx_loop.frame)
-TEXT = [('1', "Where's the final?", 'Frame 0: RUSH on the DOWNLOADS sill, on the rope, going down backwards while Pam asks. 0.6 s: only his eyes and hat. 1.0 s: gone; cut to Pam typing; the rope jerks the desk.', "PAM (off): Where's the final?"), ('2', 'KEVIN', 'Down the rope. The lamp drops, then crosses the ledge: he is there. Hold; nobody moves.', ''), ('3', 'The final', 'The bottom. His hand in the paper; one sheet comes out: FINAL (27).', ''), ('4', 'Back', 'Up the same rope, with a beard. He steps out; the door shuts. The office is as it was.', ''), ('5', 'Got it.', 'He lays FINAL (27) on the one already lying there. Pam types.', 'RUSH: Got it.'), ('6', 'New version.', 'Pam, typing with the other hand, slides FINAL (28) onto the pile. He takes it. One blink.', 'PAM: New version.'), ('7', 'The original', 'Don, passing. RUSH answers with the same face.', 'DON: Got the original?  RUSH: Downloads.'), ('8', 'ARCHIVE', 'The office shredder takes the beard, and him down with it to the slot. The bin fills. He stands up. Same face.', ''), ('9', 'The door', 'Wide: he opens the door on black and steps onto the sill. Cut in as he turns: he takes up the rope. The last frame meets frame 0.', '')]
+KEYS = [(0, 34), (4, 62), (4, 34), (10, 45), (6, 30), (8, 44), (12, 46), (4, 62), (14, 41)]   # two frames of each bar, drawn by the film itself (dlx_loop.frame)
+TEXT = [('1', "Where's the final?", 'Frame 0: RUSH on the DOWNLOADS sill, on the rope, going down backwards while Pam asks. 0.6 s: only his eyes and hat. 1.0 s: gone; cut to Pam typing; the rope jerks the desk.', "PAM (off): Where's the final?"), ('2', 'KEVIN', 'Down the rope. The lamp drops, then crosses the ledge: he is there. Hold; nobody moves.', ''), ('3', 'The final', 'The bottom. His hand in the paper; one sheet comes out: FINAL (27).', ''), ('4', 'Back', 'Up the same rope, with a beard. He steps out; the door shuts. The office is as it was.', ''), ('5', 'Got it.', 'He lays FINAL (27) on the one already lying there. Pam types.', 'RUSH: Got it.'), ('6', 'New version.', 'Pam, typing with the other hand, slides FINAL (28) onto the pile. He takes it. One blink.', 'PAM: New version.'), ('7', 'The original', 'Don asks and is already walking on. RUSH answers the empty room, the same face.', 'DON: Got the original?  RUSH: Downloads.'), ('8', 'ARCHIVE', 'FINAL (28) goes into the office shredder. He looks after it; it takes his beard and him down to the slot. He stands up. Same face.', ''), ('9', 'The door', 'Wide: he opens the door on black and steps onto the sill. Cut in as he turns: he takes up the rope. The last frame meets frame 0.', '')]
 BARS = [(n, t, at(L.STARTS[i] + KEYS[i][0]), at(L.STARTS[i] + KEYS[i][1]), a, l) for i, (n, t, a, l) in enumerate(TEXT)]
 
 
 def board(out):
     import pt_canon_sheets as ls
     t, wrap, GREY = ls.t, ls.wrap, ls.GREY
-    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "board v4 · 9 bars on the beat, 16.8 s · frames of the film")
+    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "board v5 · 9 bars on the beat, 16.8 s · frames of the film")
     c.set_source_rgb(*ls.PAPER); c.rectangle(ls.W - 330, 20, 330, 24); c.fill()
     t(c, "UPTIMEZ INC. · BOARD", ls.W - 300, 34, 9, bold=True, col=GREY)
     w = 110; h = w * 16 / 9.0
@@ -65,8 +65,8 @@ def board(out):
     x0 = 20 + 4 * 236
     t(c, "THE LOOP", x0, 84 + 330 + 8, 10, bold=True)
     wrap(c, "Beard: on in bar 4, into the shredder in bar 8. Lamp: dead when he comes up, lights in bar 1's hold. Door: "
-            "shut in bar 4, opened in bar 9. A FINAL (27) always lies on the desk; he lays his on it; (28) leaves with "
-            "him. The last frame is bar 1's own shot: 3.4 against a median step of 2.9.",
+            "shut in bar 4, opened in bar 9. A FINAL (27) always lies on the desk; he lays his on it; (28) is shredded. The "
+            "last frame is bar 1's own shot: 3.4 against a median step of 2.9.",
          x0, 84 + 330 + 26, 8.2, 222, col=GREY)
     wrap(c, "Measured on all 504 frames: canon hand and arm checks 0 faults; no still run over 2 frames; seam step 3.4 "
             "(cuts 47-134). NOT checkable without a render: the timing by eye, the lips with sound, the mix.",
@@ -75,4 +75,4 @@ def board(out):
 
 
 if __name__ == "__main__":
-    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v4.png")
+    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v5.png")
