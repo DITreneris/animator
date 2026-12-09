@@ -48,7 +48,8 @@ KEEP = [(3.0, 5.1), (5.6, 7.3), (7.6, 14.0), (14.4, 14.5), (14.9, 16.3), (16.8, 
 MID_T = [a + i / FPS for a, b in KEEP for i in range(int(round((b - a) * FPS)))]
 MID_N = len(MID_T)
 MID_END = OPEN_N + MID_N
-E1_N, E2_N, TAIL_N = 20, 36, OPEN_F0                      # the tail: her hand starts for the button again
+E2A, INS_N, E2B = 16, 12, 20                                # she reaches | the approval train drives the button away | the note drops
+E1_N, E2_N, TAIL_N = 20, E2A + INS_N + E2B, OPEN_F0                      # the tail: her hand starts for the button again
 E1_END, E2_END = MID_END + E1_N, MID_END + E1_N + E2_N
 N = E2_END + TAIL_N
 DURATION = N / FPS
@@ -102,6 +103,7 @@ def sb_state(t):
         s["sof"] = SOF_B4                                   # closer to Don's partition: the two-shot can be tighter
     if 18.8 <= t < 19.6:
         s["pam_pose"] = PAM_GIVE                           # her arm goes TO Sofía, at chest height: the mug never crosses a face
+    s["don_press_am"] = 10.5 <= t < 11.0                    # the first DING: his hand IS on the button (nobody saw who pressed)
     if 9.6 <= t < 10.3:
         s["pam_pose"] = "point_l"                          # she is still pointing as the partition slides: one shot
     if t >= 20.2:                                           # 17:00: no mug
@@ -155,6 +157,13 @@ def world(k, st):
         dk.railway(k, tx, ty, trx, tryy, front=True)
         if st["train"] is not None:
             btn = dk.train(k, tx, ty, trx, tryy, st["train"], button_y=DESK_TOP - 16, pressed=st["pressed"], plaque=True)
+    if st.get("don_press_am") and btn is not None:          # two bones from his shoulder down onto the button
+        p = kit.PEOPLE["DON"]
+        sx_, sy_ = st["don_x"] - 40, DON[1] - 300 * p["h"] + 78 + 14
+        ddx, ddy = btn[0] - sx_, btn[1] - 6 - sy_
+        dist = min(95.0, math.hypot(ddx, ddy))
+        a0 = math.degrees(math.atan2(ddx, ddy)); b0 = math.degrees(math.acos(dist / 96.0))
+        kit.arm(k, sx_, sy_, a0 - b0, 2 * b0, don_v4.SHIRT, p["skin"], 508)
     if st["don_press"]:
         p = kit.PEOPLE["DON"]
         body_top = DON[1] - 300 * p["h"] + 78
@@ -274,6 +283,17 @@ def end_wide(k, u, boil):
     return part
 
 
+def train_leaves(k, v):
+    """The cause of the lost cup: the approval train drives on and takes the button out from under Don's hand."""
+    st = dict(av2.state(23.5))
+    st.update(train=sb.TRAIN_5PM + 0.95 * ez(v), pressed=False, don_press=False, don_pose=sb.DON_HOVER, don_mouth="", sof_mouth="")
+    cam = (500 - 30 * ez(v), 600, 2.0)
+    c = k.c
+    c.save(); c.translate(270, 480); c.scale(cam[2], cam[2]); c.translate(-cam[0], -cam[1])
+    av2.world(k, st)
+    c.restore()
+
+
 def end_close(k, u):
     """E1: close on the machine. The lamp goes green, the note flips up, it pours."""
     c = k.c
@@ -305,7 +325,13 @@ def frame(f, surf):
         boil = int(f / FPS * 12) % 3
         k = Ctx(c, boil)
         if f >= E1_END:
-            part = end_wide(k, (f - E1_END) / E2_N, boil); grain(k, 0.06); grade(surf, part); return
+            g = f - E1_END
+            w = 1 - ez(g / E2_N)                            # evening back to morning over the whole 1.6 s, not the last half second
+            if E2A <= g < E2A + INS_N:
+                train_leaves(k, (g - E2A) / INS_N)
+            else:
+                end_wide(k, g / E2A * 0.44 if g < E2A else 0.45 + (g - E2A - INS_N) / E2B * 0.55, boil)
+            grain(k, 0.06); grade(surf, w); return
         if f >= MID_END:
             end_close(k, (f - MID_END) / E1_N); grain(k, 0.06); grade(surf, 1.0); return
         raw = MID_T[f - OPEN_N]
