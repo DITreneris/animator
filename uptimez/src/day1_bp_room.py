@@ -78,6 +78,17 @@ NO_PARTITION = True   # Tomas, 9 Dec: "ismesk" - the partition is out; DON 2.0 s
 # The railway, in v3's coordinates inside don_space: moved forward (9 Dec, Tomas: "the train drives through the robot")
 # so it runs on the open floor in front of Don's desk and in front of DON 2.0's feet: centre at room (380, 500).
 TRACK_BP = (468, 926, 170, 36)
+MORNING_SHIFT = 0.25                 # rad: v3's 9:00 stop (1.75) left the cap 114 from his shoulder, out of an arm of 96
+HAND_ABOVE = 7                       # the hand ball's centre above the cap's top: touching it (ball radius ~5 + line)
+PRESS_LOG = []                       # what the last frame's pressing arms did (for the press check sheet)
+
+
+def cap_at(ang, pressed):
+    """Where train_c puts the button cap's centre at angle ang (v3 coordinates): the same numbers train_c uses."""
+    tx, ty, trx, tryy = TRACK_BP
+    bx = tx + math.cos(ang - 0.66) * trx
+    roof = sb.DESK_TOP - 16 + 2
+    return bx, roof - 5 - (3 if pressed else 10)
 
 
 def zone_b(k, st):
@@ -85,6 +96,8 @@ def zone_b(k, st):
     if NO_PARTITION:
         st = dict(st, part=1.0)                    # the railway is there from the start, nothing slides
     tx, ty, trx, tryy = TRACK_BP
+    if st["train"] is not None and st["don_x"] == sb.DON[0]:
+        st = dict(st, train=st["train"] + MORNING_SHIFT)   # 9:00: the car stops within reach of his right hand
     c.save(); don_space(c)
     if st["part"] > 0.5:
         dk.railway(k, tx, ty, trx, tryy, front=False)
@@ -131,15 +144,26 @@ def zone_b(k, st):
             finally:
                 dk.STYLE[0] = None
     p = kit.PEOPLE["DON"]
-    if st.get("don_press_am") and btn is not None:
-        sx_, sy_ = st["don_x"] + 40, sb.DON[1] - 300 * p["h"] + 78 + 14
-        ddx, ddy = btn[0] - 6 - sx_, btn[1] - 12 - sy_
-        dist = min(95.0, math.hypot(ddx, ddy))
-        a0 = math.degrees(math.atan2(ddx, ddy)); b0 = math.degrees(math.acos(dist / 96.0))
-        kit.arm(k, sx_, sy_, a0 + b0, -2 * b0, film.don_v4.SHIRT, p["skin"], 508)
-    if st["don_press"]:
-        body_top = sb.DON[1] - 300 * p["h"] + 78
-        kit.arm(k, st["don_x"] - 40, body_top + 14, sb.DON_PRESS_ARM[0], sb.DON_PRESS_ARM[1], film.don_v4.SHIRT, p["skin"], 509)
+    # His hand on the button, solved, not typed (Tomas 9 Dec: "the press is never checked, though the coordinates and
+    # the force changed"): two bones of 48 from the shoulder to just above the cap; the cap sinks 7 when pressed, so
+    # the hand goes down with it. In the train shot the hand stays where the cap was when he pressed (pressing air).
+    body_top = sb.DON[1] - 300 * p["h"] + 78
+    PRESS_LOG.clear()
+    for on, side in ((st.get("don_press_am") and btn is not None, 1), (st["don_press"], -1)):
+        if not on:
+            continue
+        if side == 1:
+            tgt = cap_at(st["train"], st["pressed"])
+        else:
+            at_mark = st["train"] is not None and abs(st["train"] - sb.TRAIN_5PM) < 1e-6
+            tgt = cap_at(sb.TRAIN_5PM, st["pressed"] if at_mark else True)
+        sx_, sy_ = st["don_x"] + side * 40, body_top + 14
+        hx, hy = tgt[0], tgt[1] - HAND_ABOVE
+        dist = math.hypot(hx - sx_, hy - sy_)
+        a0 = math.degrees(math.atan2(hx - sx_, hy - sy_)); b0 = math.degrees(math.acos(min(1.0, dist / 96.0)))
+        a1, a2 = (a0 + b0, -2 * b0) if side == 1 else (a0 - b0, 2 * b0)
+        end = kit.arm(k, sx_, sy_, a1, a2, film.don_v4.SHIRT, p["skin"], 508 if side == 1 else 509)
+        PRESS_LOG.append(dict(side=side, reach=dist, target=(hx, hy), hand=end, cap=tgt))
     c.restore()
     if st["part"] < 1 and not NO_PARTITION:
         off = PART_TRAVEL * anim.ease(st["part"])
