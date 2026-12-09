@@ -101,3 +101,69 @@ def b1_hook(k, f):
         D.office(k, CAM_HOOK, behind=[rush, rope], door=1.0)
     finally:
         bs._counter, R.desk_things = keep_c, keep_t
+
+
+# ------------------------------------------------------------------ bar 8: the beard goes into the office shredder
+CAM_SHRED = (560, 368, 2.6)                      # the room's own shredder (ARCHIVE), RUSH behind it
+RUSH_SHRED = (562.5, 474, 0.66)                  # over the slot
+SLOT_Y = bs.SHRED_AT[1] - 119.5 * bs.SHRED_AT[2]  # the slot's line, world
+B8 = 84                                          # 6 beats, 2.8 s (review 9 Dec: the shredder gets the time)
+ON, OFF = 10, 64                                 # the motor starts by itself, and stops
+
+
+def shred(f):
+    """How much of the beard is still out (1..0), how far the pull has his head down (world units), motor on?"""
+    if f < ON:
+        return 1.0, 0.0, False
+    pull = 5.0 * ease((f - ON) / 7.0) * (1 - ease((f - (OFF - 6)) / 6.0))     # down under the tension, back when it lets go
+    p = max(0.0, min(1.0, (f - ON - 4) / float(OFF - 8 - ON - 4)))             # a steady feed: an office machine
+    return 1.0 - p, pull, f < OFF
+
+
+def b8_shred(k, f):
+    import acts_ob as ac
+    left, pull, motor = shred(f)
+    x, feet, s = RUSH_SHRED
+    hy = feet + RX.HY * s
+    gone = (1 - left) * 172 * s                                           # the beard has slid this far down into the slot
+    shake = (0.5 if f % 2 else -0.5) if motor else 0.0
+
+    def rush(k_):
+        c = k_.c
+        c.save(); c.translate(x, feet); c.scale(1, 1 - pull / (254 * s)); c.translate(-x, -feet)
+        hands_lr.figure()
+        with canon_hands.people():
+            RX.rush_x(k_, x, feet, s, "stand", "dlx_after", lamp=0.0)
+        c.restore()
+
+    def whiskers(k_):                                                     # in front of the machine's top, down to the slot
+        if left <= 0:
+            return
+        c = k_.c
+        c.save(); c.rectangle(0, 0, 960, SLOT_Y + shake * 0.5); c.clip()
+        RX._in_lean(k_, x, feet)
+        c.translate(0, gone + pull)
+        RX.beard2(k_, x, hy, s)
+        if gone > 0:                                                      # off his face: no mouth travels with it
+            c.set_source_rgb(*RX.BEARD2); c.save(); c.translate(x, hy + 31 * s); c.scale(19 * s, 11.5 * s)
+            c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        c.restore(); c.restore()
+    keep, strip, keep_s = ac.shredder, ac.STRIP, bs._shredder
+    ac.STRIP = RX.BEARD2
+    ac.shredder = lambda k_, x_, f_, s_, fill=0.0, seed=20: keep(k_, x_, f_, s_, fill=0.72 * (1 - left), seed=seed)
+
+    def between(k_):                                                      # he stands in front of the cabinet, behind the shredder
+        rush(k_)
+        c = k_.c
+        c.save(); c.translate(shake, 0)
+        keep_s(k_)
+        sx, fl, ss = bs.SHRED_AT                                          # a wider feed slot for this shot: the beard's width
+        c.translate(sx, fl); c.scale(ss, ss)
+        bs.rect(k_, -17, -124.5, 52, 10, (0.06, 0.06, 0.08), 21, shadow=False, lw=1.4)
+        c.set_source_rgb(*((0.35, 0.95, 0.50) if motor else (0.20, 0.42, 0.28))); c.arc(22 + 14, -84, 3.4, 0, 2 * math.pi); c.fill()
+        c.restore()
+    bs._shredder = between
+    try:
+        D.office(k, CAM_SHRED, front=[whiskers], door=0.0)
+    finally:
+        ac.shredder, ac.STRIP, bs._shredder = keep, strip, keep_s

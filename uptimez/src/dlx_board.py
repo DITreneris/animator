@@ -207,53 +207,12 @@ def b7b(k):
     speech.draw(k, "Downloads.", head(CAM_TWO, D.RUSH_FRONT, HY_R), others=[head(CAM_TWO, D.DON_MARK, HY_D)])
 
 
-CAM_SHRED = (560, 368, 2.6)                      # bar 8: the room's own shredder (ARCHIVE), RUSH behind it
-RUSH_SHRED = (561, 474, 0.66)                    # over the slot
-SLOT_Y = bs.SHRED_AT[1] - 119 * bs.SHRED_AT[2]   # the slot's line, world
-
-
-def _shred(k, beard, fill, look):
-    """The beard goes into the office shredder. He stands; the machine does it. beard 1..0: how much is left."""
-    import acts_ob as ac
-    x, feet, s = RUSH_SHRED
-    hy = feet + RX.HY * s
-
-    def rush(k_):
-        hands_lr.figure()
-        with canon_hands.people():
-            RX.rush_x(k_, x, feet, s, "stand", "dlx_after", look=look, lamp=0.0)
-
-    def whiskers(k_):                                                    # in front of the machine's top, down to the slot
-        if beard <= 0:
-            return
-        c = k_.c
-        c.save(); c.rectangle(0, 0, 960, SLOT_Y); c.clip()
-        RX._in_lean(k_, x, feet)
-        c.translate(0, -(1 - beard) * 150 * s)                           # it is pulled in from the end: the chin end goes last
-        c.rectangle(0, hy + 10 * s + (1 - beard) * 150 * s, 960, 600); c.clip()
-        RX.beard2(k_, x, hy + (1 - beard) * 150 * s, s)
-        c.restore(); c.restore()
-    keep, strip = ac.shredder, ac.STRIP
-    ac.STRIP = RX.BEARD2
-    ac.shredder = lambda k_, x_, f_, s_, fill=0.0, seed=20: keep(k_, x_, f_, s_, fill=fill_, seed=seed)
-    fill_ = fill
-    keep_s = bs._shredder
-
-    def between(k_):                                                     # he stands in front of the cabinet, behind the shredder
-        rush(k_); keep_s(k_)
-    bs._shredder = between
-    try:
-        D.office(k, CAM_SHRED, front=[whiskers], door=0.0)
-    finally:
-        ac.shredder, ac.STRIP, bs._shredder = keep, strip, keep_s
-
-
 def b8a(k):
-    _shred(k, 1.0, 0.0, (0, 0))
+    L.b8_shred(k, 0)
 
 
 def b8b(k):
-    _shred(k, 0.0, 0.7, (0, 0))
+    L.b8_shred(k, L.B8 - 1)
 
 
 def b9a(k):                                                              # wide: back at the door, opening it; Pam types
