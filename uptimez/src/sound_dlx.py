@@ -1,5 +1,5 @@
 """Sound for the Downloads Expedition loop (9 bars on the beat, 504 frames, 16.8 s). The series voices and the
-synthesised effects of sound_pt_loop; no music (review 9 Dec: an ordinary office procedure, no comic effects):
+synthesised effects of sound_pt_loop; an office radio very low under it (Tomas 9 Dec), no comic effects (review 9 Dec):
 the office is its room tone, the wall clock on every beat and Pam's typing; the shaft is a low drone; the shredder
 is its motor. Every effect on its picture's contact frame (rules-sound).
 Usage: python3 sound_dlx.py OUT.wav"""
@@ -46,6 +46,26 @@ def drone(d):
     return fade(x / np.abs(x).max(), 0.35, 0.45)
 
 
+def muzak():
+    """Tomas 9 Dec: "pridedam šiek tiek fono garsų, muzikos": the office radio, very low. A lounge vamp on the film's
+    beat (14 frames), two beats a chord, six chords three times = the loop's 36 beats, so it wraps without a seam."""
+    out = np.zeros(S.L)
+    beat = 14 * F
+    C = (261.6, 329.6, 392.0, 493.9); A = (220.0, 261.6, 329.6, 392.0)
+    Dm = (293.7, 349.2, 440.0, 523.3); G = (196.0, 246.9, 293.7, 349.2)
+    for i, ch in enumerate([C, A, Dm, G, C, A] * 3):
+        t0 = i * 2 * beat
+        S.add(out, S.soft_note(ch[0] / 2, 1.1), t0, 0.30)                              # bass on the chord
+        S.add(out, S.soft_note(ch[0] / 2 * 1.5, 0.5), t0 + 1.5 * beat, 0.16)           # and its fifth, late
+        for t_, g in ((0.0, 0.07), (0.75 * beat, 0.05), (1.5 * beat, 0.06)):           # the comp, off the beat
+            for f in ch[1:]:
+                S.add(out, S.soft_note(f, 0.55), t0 + t_, g)
+        S.add(out, S.soft_note(ch[3] * 2 if i % 2 else ch[2] * 2, 0.7), t0 + beat, 0.05)   # a top note answering
+        for j in range(4):
+            S.add(out, S.hat(), t0 + j * beat / 2, 0.025 if j % 2 else 0.012)
+    return out
+
+
 def scrape(d=0.28):
     """The desk's feet dragged over the floor."""
     t = S.tt(d)
@@ -89,7 +109,7 @@ SFX = [(creak, T[0] + 5 * F, 0.30), (creak, T[0] + 13 * F, 0.26), (S.tick, T[0] 
        (S.thud, T[0] + 33 * F, 0.50), (scrape, T[0] + 33 * F, 0.55), (lambda: scrape(0.16), T[0] + 39 * F, 0.20),   # the desk jerks and settles
        (creak, T[3] + 4 * F, 0.26), (creak, T[3] + 13 * F, 0.26), (S.pat, T[3] + 23 * F, 0.22), (S.slam, T[3] + 32 * F, 0.55),
        (S.pat, T[4] + 18 * F, 0.22), (lambda: S.rustle(0.2), T[4] + 17 * F, 0.20),
-       (lambda: S.rustle(0.32), T[5] + 3 * F, 0.24), (lambda: S.rustle(0.25), T[5] + 41 * F, 0.24),
+       (lambda: S.rustle(0.32), T[5] + 3 * F, 0.24), (lambda: S.rustle(0.25), T[5] + 39 * F, 0.24),
        (S.pat, T[6] + 32 * F, 0.20), (S.pat, T[6] + 39 * F, 0.18), (S.pat, T[6] + 47 * F, 0.14),          # Don's steps, going
        (S.tick, T[7] + 4 * F, 0.30), (lambda: motor2(62 * F, 20 * F, 56 * F), T[7] + 4 * F, 0.50),     # one run: the sheet, then the beard under load
        (lambda: S.rustle(0.3), T[7] + 5 * F, 0.20), (S.tick, T[7] + 66 * F, 0.22), (beep, T[7] + 69 * F, 0.16),
@@ -124,19 +144,26 @@ def main(out):
     cave = np.zeros(S.L)
     for fn, t0, g in CAVE:
         S.add(cave, fn(), t0, g)
+    mz = muzak()
+    env = np.convolve(np.abs(voice) > 0.02, np.ones(int(0.12 * SR)) / int(0.12 * SR), mode="same")
+    duck = 1.0 - 0.5 * np.clip(env * 3, 0, 1)                             # under the lines
+    far = S.lowpass(S.lowpass(mz, 90), 90)                                # from the shaft it is a thump through the floor
+    under = np.ones(S.L); under[int(T[7] * SR):int(T[8] * SR)] = 0.5      # the shredder is louder than the radio
+    under = S.lowpass(under, int(0.08 * SR))
+    music = S.room((mz * office + far * 0.5 * (1 - office)) * 0.55, decay=0.9, wet=0.25, seed=12) * duck * under
     tone = S.room_tone() * office
     voice = S.room(voice, decay=0.45, wet=0.10)
     fx = S.room(fx * 0.8, decay=0.45, wet=0.10, seed=4)
     bed = S.room(bed, decay=1.6, wet=0.3, seed=9)
     fx = fx + S.room(cave * 0.8, decay=1.5, wet=0.38, seed=6)            # down there everything rings longer
-    mix = voice + fx + bed + tone
+    mix = voice + fx + bed + tone + music
     g = 0.7 / (np.abs(mix).max() + 1e-9)
     sf.write(out, np.stack([mix, mix], 1).astype(np.float32) * g, SR, subtype="FLOAT")
     db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) * g + 1e-9)
-    print("bar   voice     fx    bed   room")
+    print("bar   voice     fx    bed   room  music")
     for b in range(9):
         sl = slice(int(T[b] * SR), int((T[b + 1] if b < 8 else DUR) * SR))
-        print("%3d  %6.1f %6.1f %6.1f %6.1f" % (b + 1, db(voice[sl]), db(fx[sl]), db(bed[sl]), db(tone[sl])))
+        print("%3d  %6.1f %6.1f %6.1f %6.1f %6.1f" % (b + 1, db(voice[sl]), db(fx[sl]), db(bed[sl]), db(tone[sl]), db(music[sl])))
 
 
 if __name__ == "__main__":

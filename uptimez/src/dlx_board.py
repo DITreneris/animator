@@ -37,7 +37,7 @@ def at(f):
     return d
 
 
-KEYS = [(0, 34), (4, 62), (4, 34), (10, 45), (6, 30), (8, 46), (12, 46), (4, 62), (14, 41)]   # two frames of each bar, drawn by the film itself (dlx_loop.frame)
+KEYS = [(0, 34), (4, 62), (4, 34), (10, 45), (6, 30), (8, 44), (12, 46), (4, 62), (14, 41)]   # two frames of each bar, drawn by the film itself (dlx_loop.frame)
 TEXT = [('1', "Where's the final?", 'Frame 0: RUSH on the DOWNLOADS sill, on the rope, going down backwards while Pam asks. 0.6 s: only his eyes and hat. 1.0 s: gone; cut to Pam typing; the rope jerks the desk.', "PAM (off): Where's the final?"), ('2', 'KEVIN', 'Down the rope. The lamp drops, then crosses the ledge: he is there. Hold; nobody moves.', ''), ('3', 'The final', 'The bottom. His hand in the paper; one sheet comes out: FINAL (27).', ''), ('4', 'Back', 'Up the same rope, with a beard. He steps out; the door shuts. The office is as it was.', ''), ('5', 'Got it.', 'He lays FINAL (27) on the one already lying there. Pam types.', 'RUSH: Got it.'), ('6', 'New version.', 'Pam, typing with the other hand, slides FINAL (28) onto the pile. He takes it. One blink.', 'PAM: New version.'), ('7', 'The original', 'Don asks and is already walking on. RUSH answers the empty room, the same face.', 'DON: Got the original?  RUSH: Downloads.'), ('8', 'ARCHIVE', 'FINAL (28) goes into the office shredder. He looks after it; it takes his beard and him down to the slot. He stands up. Same face.', ''), ('9', 'The door', 'Wide: he opens the door on black and steps onto the sill. Cut in as he turns: he takes up the rope. The last frame meets frame 0.', '')]
 BARS = [(n, t, at(L.STARTS[i] + KEYS[i][0]), at(L.STARTS[i] + KEYS[i][1]), a, l) for i, (n, t, a, l) in enumerate(TEXT)]
 
