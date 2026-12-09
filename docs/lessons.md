@@ -1562,3 +1562,37 @@ Audit of main @ 37a4307 (PR #202): v20 was not closed. The live `ob_anim.py` wen
 - **Name the row before a new hand, leg or tail.** `hands_ob.edge` is a new hand (the table has `clutch` and `board_two`); 4.5 was a hand in mid-frame with no arm; `speak(..., outside=True)` is a new tail of about 150 px against the 10–20 px rule.
 - **The version names the files.** `build.sh ob` wrote the live module into `uptimez_ob_anim_v19*.mp4` and muxed `ob_anim_mix_v19.wav`; with `V = "v20"` a v20 picture would have worn the v19 name. Every name in `build_ob` now comes from `ob_anim.V`.
 - **A note to the next agent is not a close.** An `alwaysApply` rule for the whole repo and a count of "five frames" that listed six did not hold the faults. Shot 1.5's four hands are the v16 picture, the same in v19; they stay open until Tomas picks a fix.
+
+## 284. Covers: a frame of the film is not a cover; the brand goes last (7–9 Dec)
+
+Secret Santa v2 (a film frame, seven labels, a black band), the Meet the staff trailer cover v1 (two logos, a
+tagline strip, small neutral faces at the bottom) and the banner v1 all passed the crop and 120 px checks and still had
+no hook. What passed: one emotion, one conflict, one object, 2–4 words; faces about a quarter of the width; the cast
+as one group with contrasting reactions; icons instead of words on props and screens; the brand once and small; drawn
+with the rigs, not cropped from the film. A face's name is not its reading ("confused" read as angry at 120 px). The
+rules are now [`rules-covers.md`](rules-covers.md).
+
+## 285. *Prompt Telephone* loop v3: every gate green, the film dead and the sound "a mistake" (9 Dec)
+
+Tomas on the v3 render: "skamba kaip klaida, atrodo klaikiai, animacija bloga". The hands gate, the arms gate, the dead-zone audit, the loop gate and loudness all passed. Measured on the file: mouths never move (the faces are presets; `kit.MOUTH` was not used); 59 % of frames repeat an earlier frame, the longest frozen pose 40 frames; every move is one eased lerp from pose A to pose B; 37 of 335 100 ms windows are digital silence after the punchline (the bed was gated in 30 ms and stayed out for 5.6 s). The rules that came out of it are in [`rules-motion.md`](rules-motion.md), [`rules-lipsync.md`](rules-lipsync.md) and [`rules-sound.md`](rules-sound.md); the gate is `tools/motion_gate.py`.
+
+- **A board of stills cannot approve motion.** Twelve boards were shown and fixed that day; none could show a frozen hold, a missing mouth or a lerp. After the board and before the full render: a motion test of the hardest bar at 540 px, on the word "render".
+- **Static gates green does not mean alive.** Run `tools/motion_gate.py` next to `loop_gate.py` on every render: holds (M1), silence (M2), mouths (M3). It was validated on v3, which fails M1 and M2.
+- **Line boil is not life.** The engine's outline wobble (3 seeds at 12 fps) made a naive frame-difference call a frozen pose "moving every 2 frames". M1 counts a frame as still when it repeats one of the 8 frames before it.
+- **A speaking face with a still mouth is a fault, not a style, and the repo had the cure.** Lip sync was solved in *Day One* and reused four times (lessons 256, 272, 273: `iwry_mouths.py`, `tg_visemes.py`); the loop was built without looking, and the first plan for fixing it proposed a new mouth. Grep the lessons for the thing (mouth, lip, viseme) before designing it.
+- **Music never cuts to zero.** A stop on the punchline is the chord ringing out; room tone runs under the whole film.
+- **A loop is a whole number of frames and of bars.** 9 bars at 128 BPM are 506.25 frames: the picture had 506 and the sound ran 8 ms long every pass. A bar is now 56 frames.
+- **No canon row for a gesture: do not assemble it from other rows.** The spray hold was built from `wrap_palm`, then `point`, `point_t` and `thumb`, then a `tap_insert` from the top edge (an arm "from the sky"); five sheets, all refused. Section 0 of the hands rules already said it: three silhouettes, two cold viewers, the pick, then the shot. Or drop the gag, which is what happened.
+- **The film's arm model must be the rig's.** Pam's marker missed the word for a whole afternoon because the solver put the fist 41 px from where `grip()` draws it; each miss was "fixed" by changing the arm. Measure the model against the rig once (hand point, direction, the held thing's centre) before solving anything with it.
+- **`wrap_palm` holds point-down.** Its thumb is toward the handle's bottom. A thing held to write or aim with (a marker, a bottle) needs the axis turned and the side swapped, so the thumb and index are toward the working end ("jei laiko kaire, nykštys turi būti viršuje").
+- **A cold-tested canon row is not re-tuned inside a film.** The chest palm (`palm`, bt+44, 14 units) was changed to `salute` at bt+54 to quiet a gate, and had to be put back.
+
+## 286. *Prompt Telephone* loop v4–v5: the seam, a block for a man, and a mix nobody heard the music in (9 Dec)
+
+- **A match cut matches the shot, not a point.** For the loop point I matched only the palm and the sheet (place, size, direction) inside the laptop's close-up, and drew Don's vest as a flat block with a new arm to carry it: "kvadratas už žmogų". If frame 0 is a figure from the front, the last frames are the same figure in the same shot (the repo's rig, the same camera), and the loop point sits inside one shot. Numbers that match are not a frame that reads: look at the whole frame before sending it.
+- **Never stand in for a figure.** A vest, a sleeve or a back drawn by hand where the repo has the person breaks the reuse rule the same way a new hand does.
+- **A straight `git revert` first.** After a rejected commit, revert to the state the person saw, then propose; check the log after an amend (a failed revert let the amend rename the bad commit).
+- **Check the music as a map** (lesson 202, again): the bed sat 17 dB under the voices, heard by nobody. Per bar: voice, effects, music, room in dB RMS, printed by the mix script.
+- **Effects on the contact frame, measured from the code:** both CLUNKs were 0.2 s before the tile landed (u 0.95), the POP 1.4 frames early.
+- **`alimiter` raises the level unless told not to:** `level=disabled`, or the master comes out 3 dB hot and over 0 dBFS after AAC.
+- **The hands log is not reset per frame:** a fault on one frame repeats on every later frame of a whole-film run. Call `hands_lr.reset_log()` per frame to see which frames are at fault.
