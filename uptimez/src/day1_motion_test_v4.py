@@ -76,6 +76,8 @@ def fist_at(f):
 
 
 LEAN = [0.0]
+BASE_T = [0.45]
+EXTRA = [{}]
 
 
 class SofProxy:
@@ -110,7 +112,7 @@ def frame(f, surf):
              (1.2 - 0.9 * ez((f - UP0) / (ANT1 - UP0)) if ht < 0 else (0.12 if f < HOLD1 else 0.12 + 2.48 * ez((f - HOLD1) / 12))))
     cup = (abs(math.sin(f * 1.9)) * 2.5 if WIND1 - 4 <= f and ht < 0 else 0) if ht < 0 else (10 * (1 - ht / 0.2) if ht < 0.2 else 0)
     lamp = PRESS_F <= f < RET1
-    st = dict(sb.state(0.45))
+    st = dict(sb.state(BASE_T[0])); st.update(EXTRA[0])        # the board draws the same shot from the 17:00 state
     face, look, lag = "neutral", (-1, 0.4), (0, 0)
     if f >= UP0: look = (-1, 0.4 - 1.1 * ez((f - UP0) / 8))
     pose = tuple(a + (b - a) * ez(f / PRESS_F) for a, b in zip(DOWN, PRESS))
