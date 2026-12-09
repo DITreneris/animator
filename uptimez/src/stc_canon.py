@@ -24,6 +24,10 @@ RED = (0.86, 0.20, 0.18)
 MARKER = "Permanent Marker"
 BLOBS = [(-0.58, 0.12, 0.40), (-0.24, -0.27, 0.47), (0.22, -0.17, 0.53), (0.63, 0.15, 0.36), (0.02, 0.20, 0.56)]   # v2: lopsided, as weather is
 FACES = ("asleep", "awake", "full", "tickle", "sneeze", "sniff")
+POSE = {"rest": (1.00, 1.00), "full": (1.30, 1.00), "in1": (1.18, 1.12), "in2": (1.10, 1.22), "sneeze": (1.55, 0.80)}
+# (width, height) against the empty Cloud. Review 9 Dec: the sneeze was a pancake (1.85 x 0.62); it now keeps its body.
+# The same five puffs in every pose: they stretch, they are never redrawn.
+SHEET = 380 / 230.0                              # PAM / PRIVATE closed: half the open sheet's width, all its height
 
 
 # ------------------------------------------------------------------ the Cloud
@@ -57,18 +61,25 @@ def cloud(k, cx, cy, s, face="asleep", puff=1.0, seed=62, page=False, squash=1.0
         ellipse(k, cx, my + 2 * u, 7 * u, 8 * u, MOUTH, seed + 42, shadow=False, lw=2.4 * u)
     else:                                                               # every other face, the sniff too: a flat mouth
         c.set_line_width(4.0 * u); c.move_to(cx - 13 * u, my); c.line_to(cx + 13 * u, my); c.stroke()
-    if page:                                                            # lift 0..1: the blast peeling it off, top corner first
-        private_file(k, cx + (0.46 + 0.10 * lift) * w, cy + (0.16 - 0.10 * lift) * h, 46 * u, seed + 50, rot=0.32 + 0.9 * lift)
+    if page:                                                            # lift 0..1: one corner comes up; the rest stays stuck
+        private_file(k, cx + 0.46 * w, cy + 0.13 * h, 40 * u, seed + 50, rot=0.32, curl=lift)
 
 
-def private_file(k, x, y, w, seed, rot=0.0):
-    """PAM / PRIVATE closed: the pink sheet (s131.private_file)."""
+def private_file(k, x, y, w, seed, rot=0.0, curl=0.0):
+    """PAM / PRIVATE closed: the open sheet (460 x 380) folded once, so w wide and w * 380 / 230 high.
+    curl 0..1: its top outer corner comes away and shows the white inside; the rest has not moved."""
     c = k.c
     c.save(); c.translate(x, y); c.rotate(rot)
-    h = w * 1.2
-    rect(k, -w / 2, -h / 2, w, h, PRIV2 if V2[0] else PRIV, seed)
-    text(k, "PAM", 0, -h * 0.12, w * 0.24, INK)
-    text(k, "PRIVATE", 0, h * 0.16, w * 0.17, (0.7, 0.08, 0.12))
+    h = w * SHEET
+    pink = PRIV2 if V2[0] else PRIV
+    if curl <= 0.01:
+        rect(k, -w / 2, -h / 2, w, h, pink, seed)
+    else:
+        d = w * (0.25 + 0.55 * curl)                                    # how much of the corner has let go
+        kit.cut(k, [(-w / 2, -h / 2), (w / 2 - d, -h / 2), (w / 2, -h / 2 + d), (w / 2, h / 2), (-w / 2, h / 2)], pink, lw=2.2)
+        kit.cut(k, [(w / 2 - d, -h / 2), (w / 2, -h / 2 + d), (w / 2 - d * 0.92, -h / 2 + d * 0.92)], kit.PAPER, shadow=False, lw=2.0)
+    text(k, "PAM", 0, -h * 0.10, w * 0.24, INK)
+    text(k, "PRIVATE", 0, h * 0.10, w * 0.17, (0.7, 0.08, 0.12))
     c.restore()
 
 
@@ -99,7 +110,7 @@ def circle_pts(cx, cy, rx, ry, n=28):
     return [(cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
-V2 = [False]                                     # review 9 Dec, shown beside v1 for the pick: horns 15 % smaller, a real pen's
+V2 = [True]                                      # v2 picked 9 Dec (v1 kept for the record): horns 15 % smaller, a real pen's
                                                  # uneven pressure, BOSS and MAKE IT BOLD! bigger, the pink duller
 
 
@@ -146,7 +157,15 @@ def page(k, cx, cy, w=460, h=380, rot=0.0, s=1.0):
     rect(k, -w / 2, -h / 2, w, h, kit.PAPER, 480)
     rect(k, -w / 2, -h / 2, w, 62, PRIV2 if V2[0] else PRIV, 481, shadow=False)
     text(k, "PAM / PRIVATE", 0, -h / 2 + 32, 26, (0.7, 0.08, 0.12))
-    doodle(k, 10, 58, 0.95)
+    if V2[0]:
+        c.set_source_rgba(0, 0, 0, 0.13); c.set_line_width(1.6)         # the fold stays in the open sheet
+        c.move_to(0, -h / 2 + 3); c.line_to(0, h / 2 - 3); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.55); c.move_to(1.8, -h / 2 + 3); c.line_to(1.8, h / 2 - 3); c.stroke()
+        c.save(); c.rectangle(-w / 2 + 6, -h / 2, w - 12, h - 6); c.clip()   # ink cannot leave the paper
+        doodle(k, 10, 46, 0.84)                                         # lowest line 172 of 190: 18 units of paper under it
+        c.restore()
+    else:
+        doodle(k, 10, 58, 0.95)
     scribble_text(k, "BOSS", -160, -80, 44 if V2[0] else 34, rot=-0.12)
     wob(k, [(-150, -58), (-118, -30), (-82, -12)], lw=3.5, seed=30)
     wob(k, [(-96, -24), (-82, -12), (-98, -6)], lw=3.5, seed=31)
@@ -196,7 +215,8 @@ def _status(k, sx, sy, sw, sh, line, kind="ok", look=(0, 0), roll=None, bar=None
     c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(36 * s)
     c.set_source_rgb(*INK); c.move_to(bx + 76 * s, by + 62 * s); c.show_text(line)                         # one size, one baseline
     ls._box(c, bx + 76 * s, by + bh - 16 * s, bw - 96 * s, 7 * s, (0.90, 0.90, 0.92), r=3.5 * s, lw=0)      # the progress line every card has
-    ls._box(c, bx + 76 * s, by + bh - 16 * s, (bw - 96 * s) * (1.0 if bar is None else bar), 7 * s, col, r=3.5 * s, lw=0)
+    dim = col if kind == "warn" else tuple(0.90 + (v - 0.90) * 0.38 for v in col)      # only "full" keeps a loud line
+    ls._box(c, bx + 76 * s, by + bh - 16 * s, (bw - 96 * s) * (1.0 if bar is None else bar), 7 * s, dim, r=3.5 * s, lw=0)
 
 
 def ui_button(k, sx, sy, sw, sh, pressed=False, look=(0, 0)):
@@ -220,7 +240,7 @@ SCREENS = (("1 · the button", lambda k, *r: ui_button(k, *r)),
            ("4 · \"Storage: full.\"", lambda k, *r: _status(k, *r, "Storage: full", "warn", look=(0.9, -0.6))),
            ("5 · \"Bless you.\"", lambda k, *r: _status(k, *r, "Bless you.", "plain", look=(0.9, -0.6))),
            ("6 · the stamp: \"Shared.\"", lambda k, *r: _status(k, *r, "Shared: everyone", "ok")),
-           ("7 · the eye-roll (once)", lambda k, *r: _status(k, *r, "Storage: full", "warn", roll=1.0)))
+           ("7 · the eye-roll (once)", lambda k, *r: _status(k, *r, "Storage: full", "warn", look=(0, -1.25))))
 
 
 # ------------------------------------------------------------------ sheets
@@ -230,20 +250,23 @@ def _sky(c, x, y, w, h):
 
 
 def opening(k, cx, cy, s, t):
-    """PAM / PRIVATE between closed (t 0) and open (t 1): one sheet folded once, pink outside, the doodle inside.
-    It opens like a card as the air takes it: the cover swings left, the inside faces us."""
+    """PAM / PRIVATE between closed (t 0) and open (t 1), about its fold at cx: one sheet folded once, pink outside.
+    Closed it lies on the right of the fold, exactly half the open width. The cover swings on the fold: to 90 degrees
+    it shows its pink outside over the right half, past 90 its inside (the drawing's left half) on the left."""
     c = k.c
-    if t <= 0.02:
-        private_file(k, cx, cy, 230 * s, 71); return
     w, h = 460 * s, 380 * s
-    c.save(); c.rectangle(cx, cy - h, w, 2 * h); c.clip()               # the inside's right half is already facing us
+    if t <= 0.02:
+        private_file(k, cx + w / 4, cy, w / 2, 71); return
+    c.save(); c.rectangle(cx, cy - h, w, 2 * h); c.clip()               # the right half of the inside
     page(k, cx, cy, s=s); c.restore()
-    fw = w / 2 * math.cos(t * math.pi / 2 * 0.999 + 0.0) if t < 1 else 0.0
-    if t < 1:                                                           # the cover, foreshortened as it swings
-        pink = PRIV2 if V2[0] else PRIV
-        kit.cut(k, [(cx, cy - h / 2), (cx - fw, cy - h / 2 - 18 * s * (1 - t)), (cx - fw, cy + h / 2 - 18 * s * (1 - t)), (cx, cy + h / 2)], pink, lw=2.2)
-    else:
-        c.save(); c.rectangle(cx - w, cy - h, w, 2 * h); c.clip(); page(k, cx, cy, s=s); c.restore()
+    co = math.cos(min(t, 1.0) * math.pi)
+    rise = 16 * s * math.sin(min(t, 1.0) * math.pi)                     # the free edge comes toward us mid-swing
+    if co > 0.02:                                                       # the cover's outside, still over the right half
+        kit.cut(k, [(cx, cy - h / 2), (cx + co * w / 2, cy - h / 2 - rise), (cx + co * w / 2, cy + h / 2 - rise), (cx, cy + h / 2)],
+                PRIV2 if V2[0] else PRIV, lw=2.2)
+    elif co < -0.02:                                                    # its inside: the page's left half, foreshortened
+        c.save(); c.translate(cx, cy); c.scale(-co, 1.0); c.translate(-cx, -cy)
+        c.rectangle(cx - w, cy - h, w, 2 * h); c.clip(); page(k, cx, cy, s=s); c.restore()
 
 
 def cloud_sheet(out):
@@ -256,18 +279,18 @@ def cloud_sheet(out):
         x = 20 + i * 196
         _sky(c, x, 100, 190, 170)
         ls.clip(c, x, 100, 190, 170)
-        cloud(k, x + 95, 178, 84 if f != "sneeze" else 70, f, puff={"full": 1.3, "tickle": 1.2, "sneeze": 1.75}.get(f, 1.0),
-              page=f in ("full", "tickle"), squash=0.66 if f == "sneeze" else 1.0)
+        cloud(k, x + 95, 178, 84 if f != "sneeze" else 74, f, puff={"full": 1.3, "tickle": 1.18, "sneeze": 1.55}.get(f, 1.0),
+              page=f in ("full", "tickle"), squash={"sneeze": 0.80, "tickle": 1.12}.get(f, 1.0))
         c.restore()
         t(c, notes[f], x + 5, 264, 8.5, col=INK)
     t(c, "THE SNEEZE · four drawings into the seam (the last bar ends on 3; frame 0 is 4)", 20, 300, 10, bold=True)
-    steps = [("1 · full, still", "full", 1.30, 1.0, 0.0), ("2 · ah…  it lifts and narrows", "tickle", 1.16, 1.14, 0.0),
-             ("3 · ah…  higher, held; the page's corner lifts", "tickle", 1.06, 1.28, 0.35), ("4 · ACHOO: wide and flat; the page is gone", "sneeze", 1.85, 0.62, None)]
+    steps = [("1 · full, still", "full", 1.30, 1.0, 0.0), ("2 · ah…  it lifts and narrows", "tickle", 1.18, 1.12, 0.0),
+             ("3 · ah…  higher, held; the page's corner lifts", "tickle", 1.10, 1.22, 0.6), ("4 · ACHOO: wider, lower, still a body", "sneeze", 1.55, 0.80, None)]
     for i, (lbl, f, puff, sq, lift) in enumerate(steps):
         x = 20 + i * 222
         _sky(c, x, 308, 216, 190)
         ls.clip(c, x, 308, 216, 190)
-        cloud(k, x + 108, 400 - (sq - 1) * 62, 76 if f != "sneeze" else 62, f, puff=puff, squash=sq, page=lift is not None, lift=lift or 0.0)
+        cloud(k, x + 108, 400 - (sq - 1) * 62, 76 if f != "sneeze" else 70, f, puff=puff, squash=sq, page=lift is not None, lift=lift or 0.0)
         c.restore()
         t(c, lbl, x + 5, 492, 8.5, col=INK)
     t(c, "SIZES", 912, 300, 10, bold=True)
@@ -275,8 +298,8 @@ def cloud_sheet(out):
     cloud(k, 962, 360, 36, "asleep"); cloud(k, 1082, 400, 92, "awake")
     t(c, "in the window", 918, 492, 8.5, col=INK); t(c, "outside, full frame", 1040, 492, 8.5, col=INK)
     t(c, "HOW THE PAGE LEAVES · the blast tears it off the cheek; it is never in the mouth", 20, 528, 10, bold=True)
-    ph = [("a · stuck, flat on the cheek", 0.0, None), ("b · ah…: its top corner lifts", 0.45, None),
-          ("c · ACHOO: torn off, it opens in the air", None, 0.5), ("d · open, on the lens (frame 0)", None, 1.0)]
+    ph = [("a · stuck, flat on the cheek", 0.0, None), ("b · ah…: one corner lifts", 0.7, None),
+          ("c · ACHOO: torn off, still folded", None, 0.0), ("d · it opens on its fold in the air", None, 0.55)]
     for i, (lbl, lift, op) in enumerate(ph):
         x = 20 + i * 222
         _sky(c, x, 536, 216, 190)
@@ -284,8 +307,8 @@ def cloud_sheet(out):
         if lift is not None:
             cloud(k, x + 30, 628, 150, "full" if lift == 0 else "tickle", puff=1.3 if lift == 0 else 1.1, squash=1.0 if lift == 0 else 1.2, page=True, lift=lift)
         elif op < 1:
-            cloud(k, x - 30, 640, 130, "sneeze", puff=1.8, squash=0.62)
-            opening(k, x + 120, 620, 0.30, op)
+            cloud(k, x - 20, 640, 120, "sneeze", puff=1.55, squash=0.80)
+            opening(k, x + 110, 620, 0.30, op)
         else:
             c.save(); page(k, x + 108, 640, s=0.62, rot=-0.10); c.restore()
         c.restore()
@@ -322,7 +345,7 @@ def laptop_sheet(out):
 
 
 def doodle_sheet(out):
-    surf, c, k = ls.base("PAM / PRIVATE", "Pam's doodle of Don · a canon lock · v1 as it is in S1v3.5, v2 the review's polish: Tomas picks")
+    surf, c, k = ls.base("PAM / PRIVATE", "Pam's doodle of Don · a canon lock · v1 as it was in S1v3.5 · v2 is the film's (picked 9 Dec)")
     t = ls.t
     for j, (lbl, v) in enumerate((("v1 · the locked drawing, unchanged", False), ("v2 · horns 15 % smaller, uneven pen pressure, BOSS and MAKE IT BOLD! bigger, the pink duller", True))):
         x = 20 + j * 392
@@ -335,7 +358,7 @@ def doodle_sheet(out):
         page(k, x + 192, 276, s=0.80)
         for i, s_ in enumerate((0.26, 0.20, 0.14)):
             page(k, x + 70 + i * 122, 500, s=s_)
-    V2[0] = False
+    V2[0] = True
     t(c, "at the film's small sizes (0.26, 0.20, 0.14)", 20, 560, 8.5, col=ls.GREY)
     t(c, "THE SHEET · folded once: pink outside, the doodle inside", 812, 92, 10, bold=True)
     for i, (lbl, tt_) in enumerate((("closed: in the pile, in the air, on the cheek", 0.0), ("opening: the air takes the cover", 0.5), ("open: on the lens, on his desk, in his hand", 1.0))):
@@ -343,10 +366,10 @@ def doodle_sheet(out):
         ls.box(c, 812, y, 368, 146, lbl)
         ls.clip(c, 812, y, 368, 132)
         if tt_ == 0:
-            private_file(k, 900, y + 66, 84, 71, rot=-0.08)
+            private_file(k, 900, y + 66, 69, 71, rot=-0.08)
             c.set_source_rgb(*SKY); c.rectangle(990, y + 6, 180, 120); c.fill(); cloud(k, 1070, y + 66, 66, "full", puff=1.3, page=True)
         else:
-            opening(k, 996, y + 66, 0.30, tt_)
+            opening(k, 996, y + 66, 0.30, tt_ if tt_ == 1.0 else 0.62)
         c.restore()
     t(c, "RULES", 20, 592, 10, bold=True)
     y = 608
