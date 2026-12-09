@@ -55,7 +55,8 @@ MUG_L = (-60, 100, 8, 0)                  # her screen-left hand up in front of 
 MUG_LOW = (-14, 40, 10, -62)              # her right forearm across at the waist: the mug held below the sticker
 PAM_NEAR = (572, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
 PAM_PT = tuple(int(v) for v in os.environ.get('PAM_PT', '-30,-100,8,0').split(','))
-PAM_IN = 0.42                            # seconds of her two steps in
+ROB_PT_MIN = 30                          # point_r is (.., 50, 40): at > 60 its point row never drew (found 9 Dec)
+PAM_IN = 0.75                            # seconds of her two steps in
 PAM_POINT = anim.key(PAM_PT)    # Pam points left, the elbow bent ~40 deg
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
 ROB_DEEP = (490, 430)                    # 9:02: DON 2.0 a step deeper and right of v3's (467, 452): the point passes in front of it
@@ -90,7 +91,7 @@ def _fixed_state(orig):
         if 18.8 <= t < 20.2:
             u_ = min(1.0, (t - 18.8) / PAM_IN)              # she arrives: two steps onto her mark (rules-legs row `front`)
             if u_ < 1.0:
-                s.update(pam=(s["pam"][0] - 34 * (1 - u_), s["pam"][1]), pam_step=2 * math.pi * u_, pam_pose="stand",
+                s.update(pam=(s["pam"][0] - 58 * (1 - u_), s["pam"][1]), pam_step=3 * math.pi * u_, pam_pose="stand",
                          pam_jobs=("quiet", "quiet"))
         if 17.95 <= t < 18.8:
             s.update(pam_face="wink", pam_look=(-1, 0))     # the close-up: a real one-eye wink with her "Don." (3/3 read a tired blink)
@@ -269,7 +270,7 @@ def apply_fixes():
     class _RobJobs(dict):                                   # av2 eases the robot's pose into "_anim": read its angles
         def get(self, name, default=None):
             a = dk.ROBOT_POSES.get(name)
-            return ("quiet", "point_t") if a is not None and a[2] > 60 else default
+            return ("quiet", "point_t") if a is not None and a[2] > ROB_PT_MIN else default
     r.ROB_JOBS = _RobJobs()
     r.MUG_FN[0] = canon_mug                                 # da_cups: Pam's mustard mug held by its handle (CUP_GRIP)
     sofh.MUG_FN[0] = canon_mug
