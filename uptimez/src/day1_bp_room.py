@@ -1,0 +1,177 @@
+"""Day One v4 in the Blueprint office, one system (plan v2, sizes v1, 9 Dec): every piece and person drawn at its own
+floor point on the canon's planes, at its own scale (heights measured against the canon). Stills only.
+- The room: day1_bp_layers.py in the uptimez checkout (canon bp_set), back and desk layers.
+- Pam at home behind the canon desk (694, 418, 0.498), the desk layer over her.
+- The coffee corner: cabinet and machine through the gag's geometry about Sofía's machine mark (638, 424), at
+  Sofía's scale 0.484; with the opening's frame (mt.frame, ROOM hook) when she is there.
+- Zone B about Don (384, 452, 0.624): his desk, the railway and the train as v3 placed them about him.
+  DON 2.0 (492, 452, 0.399) on its own; the partition (452-530, feet 470, 174 high) on its own, sliding right.
+- Sofía away from the machine and Pam out front: v3's floor points mapped about Don, drawn at their own scales.
+python3 day1_bp_room.py out_dir"""
+import os
+import sys
+import math
+import cairo
+import kit
+import anim
+import day1_anim_v4 as film
+import day1_kit as dk
+import day1_sb_v3 as sb
+import day1_bp_sheets as bps
+from charsheets import corp, wrap
+
+mt = film.mt
+SC = {"DON": 354, "SOFIA": 339, "PAM": 329, "ROBOT": 371}
+SC = {"DON": 221 / 354, "SOFIA": 164 / 339, "PAM": 164 / 329, "ROBOT": 148 / 371}
+DON_AT = (359, 452)                         # 25 left of plan v2: the partition clears the coffee cabinet (512-580)
+ROB_AT = (467, 452)
+PAM_HOME = (694, 418)
+SOF_MACH = (620, 424)                       # clear of Pam's desk's left end (658) and of Pam's head (694)
+PART = (427, 505, 470, 174)                 # x0, x1, feet, height
+PART_TRAVEL = 330
+
+
+def about_don(x, y):
+    s = SC["DON"]
+    return DON_AT[0] + s * (x - sb.DON[0]), DON_AT[1] + s * (y - sb.DON[1])
+
+
+def don_space(c):
+    s = SC["DON"]
+    c.translate(*DON_AT); c.scale(s, s); c.translate(-sb.DON[0], -sb.DON[1])
+
+
+def setup_gag():
+    bps.S = SC["SOFIA"]
+    bps.SOF_MACH = SOF_MACH
+    bps.CAB_FEET = 420
+
+
+def coffee_corner(k, st):
+    c = k.c
+    c.save(); bps.apply_G(c)
+    bps.cabinet(k)
+    film.machine(k, film.m.MX, sb.COUNTER, 1.0, st["cm"])
+    c.restore()
+
+
+def zone_b(k, st):
+    c = k.c
+    tx, ty, trx, tryy = sb.TRACK
+    c.save(); don_space(c)
+    if st["part"] > 0.5:
+        dk.railway(k, tx, ty, trx, tryy, front=False)
+    c.restore()
+    s = SC["ROBOT"]
+    dk.robot(k, ROB_AT[0], ROB_AT[1], s, st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
+             talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
+    film.person(k, "DON", DON_AT[0], DON_AT[1], SC["DON"], pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
+    c.save(); don_space(c)
+    kit.desk(k, 320, sb.DESK_TOP, 200, 501)
+    kit.rect(k, 326, sb.DESK_TOP + 24, 188, 116, (0.55, 0.40, 0.28), 502)
+    if st["part"] > 0.5:
+        dk.railway(k, tx, ty, trx, tryy, front=True)
+        if st["train"] is not None:
+            dk.train(k, tx, ty, trx, tryy, st["train"], button_y=sb.DESK_TOP - 16, pressed=st["pressed"], plaque=True)
+    c.restore()
+    if st["part"] < 1:
+        off = PART_TRAVEL * anim.ease(st["part"])
+        x0, x1, feet, h = PART
+        dk.partition(k, x0 + off, x1 + off, feet - h, feet)
+
+
+def people_front(k, st, sof_here):
+    c = k.c
+    if sof_here:
+        sx, sf = about_don(*st["sof"])
+        bps.cabinet  # noqa
+        P = mt.SofProxy
+        P.BADGE_HOOK = lambda k_, bt, seed: sb.day1_sticker(k_, 2, bt + 30)
+        try:
+            folder = "tuck" if st["sof_named"] in ("stand", "tuck", "mug") else ("offer" if st["sof_named"] == "offer" else "none")
+            sof = P.sofia(k, sx, sf, SC["SOFIA"], st["sof_pose"], st["sof_face"], look=st["sof_look"], lag=st["sof_lag"], seed=7, folder=folder)
+        finally:
+            P.BADGE_HOOK = None
+        if st["sof_mug"]:
+            hx, hy = sof["hands"][1]
+            c.save(); c.translate(hx, hy); c.scale(SC["SOFIA"], SC["SOFIA"]); dk.mug(k, 4, 8, 1.0, steam=1.0); c.restore()
+    px, pf = st["pam"]
+    if px != sb.PAM[0]:
+        x, f = about_don(px, pf)
+        pam = film.person(k, "PAM", x, f, SC["PAM"], pose=st["pam_pose"], face=st["pam_face"], look=st["pam_look"], seed=44)
+        if st.get("pam_mug"):
+            hx, hy = pam["hands"][0]
+            c.save(); c.translate(hx, hy); c.scale(SC["PAM"], SC["PAM"]); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()
+
+
+def frame(W, H, cam, lay, t, gag_f=None):
+    """gag_f: the opening's frame number when Sofía is at the machine (drawn by mt.frame), else None."""
+    setup_gag()
+    back, desk = lay
+    with film.Looks():
+        st = dict(film.av2.state(t))
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(s); k = kit.Ctx(c, 0)
+    c.set_source_surface(back, 0, 0); c.paint()
+    old = (kit.BADGE_HOOK,)
+    kit.BADGE_HOOK = sb.person_badge
+    try:
+        c.save(); bps.room_cam(c, W, H, cam)
+        if st["pam"][0] == sb.PAM[0]:
+            film.person(k, "PAM", PAM_HOME[0], PAM_HOME[1], SC["PAM"], pose="type" if st["pam_pose"] == "type" else st["pam_pose"],
+                        face=st["pam_face"], look=st["pam_look"], seed=44)
+        c.restore()
+        c.set_source_surface(desk, 0, 0); c.paint()
+        if gag_f is not None:
+            bps.draw_gag(s, W, H, cam, gag_f)                  # the cabinet, the machine, Sofía, the arm: the opening's own frame
+        else:
+            c.save(); bps.room_cam(c, W, H, cam); coffee_corner(k, st); c.restore()
+        c.save(); bps.room_cam(c, W, H, cam)
+        with film.Looks():
+            zone_b(k, st)
+            people_front(k, st, gag_f is None)
+        c.restore()
+    finally:
+        kit.BADGE_HOOK = old[0]
+    return s
+
+
+def sheets(d):
+    os.makedirs(d, exist_ok=True)
+    out = []
+    W, H = 960, 540
+    cam = (480, 270, 1.0)
+    lay = bps.layers(W, H, [cam])[0]
+    f = frame(W, H, cam, lay, 4.0, gag_f=0)
+    Z = 1.2
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W * Z) + 40, int(H * Z) + 140)
+    c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
+    corp(c, "DAY ONE v4 · the Blueprint office, one system (plan v2, canon heights)", 20, 50, 28, kit.INK, True)
+    wrap(c, "9:00, frame 0 of the loop. Every piece on its floor point: the coffee cabinet on the floor in FILES' place, "
+            "Don behind his desk, DON 2.0 hidden by the partition, Pam behind her canon desk.", 20, 82, 16, int(W * Z))
+    c.save(); c.translate(20, 118); c.scale(Z, Z); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
+    p = os.path.join(d, "day1_bp_room_v2.png"); s.write_to_png(p); out.append(p)
+    W, H = 540, 960
+    setup_gag()
+    gx, gy = bps.G(mt.CAM[0], mt.CAM[1])
+    shots = [("CAM01 · coffee, 9:00", (618, 345, 2.6), 4.0, 0),
+             ("CAM02 · the gag at contact", (gx, gy, mt.CAM[2] / SC["SOFIA"]), 4.0, mt.HIT - 1),
+             ("CAM03 · 9:02 Sofía and Don", (335, 380, 2.6), 4.0, None),
+             ("CAM04 · 9:10 Don, DON 2.0, Pam points", (522, 330, 1.32), 9.8, None)]
+    lays = bps.layers(W, H, [cm for _, cm, _, _ in shots])
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4 * 270 + 5 * 14, 480 + 84)
+    c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
+    corp(c, "Four cameras, 270 px (feed size)", 14, 30, 20, kit.INK, True)
+    for i, ((lbl, cm, t, gf), lay) in enumerate(zip(shots, lays)):
+        f = frame(W, H, cm, lay, t, gag_f=gf)
+        f.write_to_png(os.path.join(d, "day1_bp_cam%d_540.png" % (i + 1)))
+        x = 14 + i * (270 + 14)
+        c.save(); c.translate(x, 70); c.scale(0.5, 0.5); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
+        c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(12); c.move_to(x, 58); c.show_text(lbl)
+    p = os.path.join(d, "day1_bp_cams_v2.png"); s.write_to_png(p); out.append(p)
+    return out
+
+
+if __name__ == "__main__":
+    for p in sheets(sys.argv[1] if len(sys.argv) > 1 else "."):
+        print(p)
