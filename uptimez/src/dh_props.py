@@ -179,6 +179,7 @@ def wet_filter(k, x, y, s=1.0, ang=0.0, seed=2100, drips=False):
     c.restore()
 
 
+CUP_LIFT = [0.0]                              # opt-in: the right-hand cup on top, lifted by this much
 WAND = [True]                                 # opt-in: False leaves the steam wand to the caller (Day One v4)
 NOTE = [("OUT OF", "ORDER", 13.5)]            # opt-in: the taped note's two lines and their size
 
@@ -204,7 +205,8 @@ def coffee_machine(k, x, base, s=1.0, state="broken", t=0.0, seed=2200, cup=True
     rect(k, -62, -140, 124, 13, STEEL_D, seed + 3, shadow=False, lw=2.2)      # the top, with two cups warming on it
     if state != "pop":
         for cx_ in (-30, 4):
-            cut(k, [(cx_ - 11, -140), (cx_ + 11, -140), (cx_ + 13, -160), (cx_ - 13, -160)], (0.97, 0.96, 0.92), shadow=False, lw=1.8)
+            up = CUP_LIFT[0] if cx_ == 4 else 0.0                              # opt-in (Day One v4): the right-hand cup hops
+            cut(k, [(cx_ - 11, -140 - up), (cx_ + 11, -140 - up), (cx_ + 13, -160 - up), (cx_ - 13, -160 - up)], (0.97, 0.96, 0.92), shadow=False, lw=1.8)
     c.restore()
     rect(k, -17, -90, 34, 16, STEEL_D, seed + 4, shadow=False, lw=2)          # the group head
     cut(k, [(-13, -74), (13, -74), (10, -62), (-10, -62)], (0.12, 0.12, 0.13), shadow=False, lw=1.8)   # the portafilter
