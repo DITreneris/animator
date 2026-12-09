@@ -48,8 +48,9 @@ KEEP = [(3.0, 5.1), (5.6, 7.3), (7.6, 14.0), (14.4, 14.5), (14.9, 16.3), (16.8, 
 MID_T = [a + i / FPS for a, b in KEEP for i in range(int(round((b - a) * FPS)))]
 MID_N = len(MID_T)
 MID_END = OPEN_N + MID_N
-E2A, INS_N, E2B = 16, 12, 20                                # she reaches | the approval train drives the button away | the note drops
-E1_N, E2_N, TAIL_N = 20, E2A + INS_N + E2B, OPEN_F0                      # the tail: her hand starts for the button again
+# it pours | the approval train drives off WITH the button (seen whole, on its track) | only then: she reaches, the note drops
+INS_N = 22
+E1_N, E2_N, TAIL_N = 20, INS_N + 36, OPEN_F0                      # the tail: her hand starts for the button again
 E1_END, E2_END = MID_END + E1_N, MID_END + E1_N + E2_N
 N = E2_END + TAIL_N
 DURATION = N / FPS
@@ -288,8 +289,11 @@ def end_wide(k, u, boil):
 def train_leaves(k, v):
     """The cause of the lost cup: the approval train drives on and takes the button out from under Don's hand."""
     st = dict(av2.state(23.5))
-    st.update(train=sb.TRAIN_5PM + 0.95 * ez(v), pressed=False, don_press=False, don_pose=sb.DON_HOVER, don_mouth="", sof_mouth="")
-    cam = (500 - 30 * ez(v), 600, 2.0)
+    go = ez(max(0.0, (v - 0.18) / 0.82)) ** 1.5              # a beat with his hand still on it, then it pulls away
+    # it backs out to the right, across in front of him; his arm stays where the button was, pressing air
+    st.update(train=sb.TRAIN_5PM - 1.45 * go, pressed=v < 0.12, don_press=True, don_pose=sb.DON_PRESS, don_mouth="", sof_mouth="",
+              rob_look=(0.3 + 0.7 * go, 0.8), rob_eyes="wide" if v > 0.3 else "neutral")    # the robot watches it go
+    cam = (552, 728, 2.0)                                   # Don, his hand, the track and the train with the button on its pole
     c = k.c
     c.save(); c.translate(270, 480); c.scale(cam[2], cam[2]); c.translate(-cam[0], -cam[1])
     av2.world(k, st)
@@ -328,11 +332,11 @@ def frame(f, surf):
         k = Ctx(c, boil)
         if f >= E1_END:
             g = f - E1_END
-            w = 1 - ez(g / E2_N)                            # evening back to morning over the whole 1.6 s, not the last half second
-            if E2A <= g < E2A + INS_N:
-                train_leaves(k, (g - E2A) / INS_N)
+            w = 1 - ez(max(0.0, g - INS_N) / (E2_N - INS_N))    # evening back to morning over her whole last shot
+            if g < INS_N:
+                train_leaves(k, g / INS_N)
             else:
-                end_wide(k, g / E2A * 0.44 if g < E2A else 0.45 + (g - E2A - INS_N) / E2B * 0.55, boil)
+                end_wide(k, (g - INS_N) / (E2_N - INS_N), boil)
             grain(k, 0.06); grade(surf, w); return
         if f >= MID_END:
             end_close(k, (f - MID_END) / E1_N); grain(k, 0.06); grade(surf, 1.0); return
@@ -422,7 +426,9 @@ if __name__ == "__main__":
         stills(sys.argv[2]); sys.exit(0)
     out = sys.argv[1]
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", "540x960", "-r", "30", "-i", "-"]
-    if len(sys.argv) > 2:                                   # v3's voices for the middle, cut and moved to their new time
+    if len(sys.argv) > 2 and sys.argv[2].endswith(".wav"):  # the film's own mix (sound_day1_v5.py)
+        cmd += ["-i", sys.argv[2], "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
+    elif len(sys.argv) > 2:                                 # v3's voices for the middle, cut and moved to their new time
         fc = "".join(f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS[s{i}];" for i, (a, b) in enumerate(KEEP))
         fc += "".join(f"[s{i}]" for i in range(len(KEEP))) + f"concat=n={len(KEEP)}:v=0:a=1,adelay={int(OPEN_N / FPS * 1000)}:all=1,apad=whole_dur={DURATION}[a]"
         cmd += ["-i", sys.argv[2], "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k"]
