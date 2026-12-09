@@ -1484,7 +1484,8 @@ def b1_don_v4(k, u):
     fe = f if f < 7 else (7.0 if f < 10 else f - 3)                   # hit-stop: 3 frames held on the contact
     g = fe - 7                                                         # frames since the contact (after the stop)
     X, F_, S_ = to_screen(CAM_A, *DON_DOOR)
-    land = to_screen(CAM_A, 828, DESK_TOP)
+    land = to_screen(CAM_A, 808, DESK_TOP)                             # v4c: 60 px further from him (at 828 the hand landed
+                                                                       # 51 px from his shoulder: the elbow folded into his torso)
     bt = -300 * kit.PEOPLE["DON"]["h"] + 78
     sh = (X - 40 * S_, F_ + (bt + 14) * S_)
     start = (sh[0] - 0.62 * 96 * S_, sh[1] - 0.30 * 96 * S_)           # the sheet held up at head height (frame 0)
@@ -1540,7 +1541,7 @@ def b1_don_v4(k, u):
     grow_bubble(k, WORDS, 222, 350, scalp, 400, since, scale=0.84)   # v4b: left of the gold door plate
     if 7 <= f < 26:                                                    # SLAM! pops on the contact frame
         pop = 1.0 + 0.35 * math.exp(-max(0.0, f - 7) / 2.0)
-        sfx(k, "SLAM!", max(110, land[0] - 10), land[1] - 70, 56 * pop, rot=-0.1, fill=(1, 1, 1))
+        sfx(k, "SLAM!", max(168, land[0] + 6), land[1] - 108, 56 * pop, rot=-0.1, fill=(1, 1, 1))   # above the hand, off the arm
     c.restore()
 
 
