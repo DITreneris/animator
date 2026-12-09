@@ -27,7 +27,11 @@ F = st.FLOOR
 S = 0.60
 DON0 = (430, 840)
 DON1 = (440, F + 26)
-MACH = (770, F - 166, 0.62)
+MACH = (770, F - 166, 0.62)                                # the canon mark on the counter (for the record: too high, below)
+# Grill pick 2 (9 Dec): a low cabinet in front of the counter, the machine on it at her ear, as in the close-up.
+# The cabinet and the machine are drawn through the close-up's own geometry: Day One's counter and machine relative to
+# Sofía at SOF_A, scaled 0.6 about her feet. So the wide and the close-up cannot disagree.
+SOF_MACH = (852, F + 58)                                   # her mark at the machine; the cabinet's middle lands at ~720
 
 
 def T(x, y):
@@ -57,6 +61,14 @@ def shell(k):
     s4.office_door(k)
 
 
+def machine_cabinet(k, state="waiting"):
+    c = k.c
+    c.save(); c.translate(*SOF_MACH); c.scale(S, S); c.translate(-sb.SOF_A[0], -sb.SOF_A[1])
+    film.dk.counter(k, -60, 200, sb.COUNTER)
+    film.machine(k, m.MX, sb.COUNTER, 1.0, state)
+    c.restore()
+
+
 def machine_on_counter(k, state="waiting"):
     c = k.c
     x, y, s = MACH
@@ -65,8 +77,13 @@ def machine_on_counter(k, state="waiting"):
     c.restore()
 
 
+PAM_UP = 50                                                # she stands up behind the counter for her beats (point, mug): shoulders and arm over its top
+
+
 def pam_behind(k, pose="type", face="neutral", look=(0, 0)):
     x, f, s = s4.HOME["pam"]
+    if pose != "type":
+        f -= PAM_UP
     film.person(k, "PAM", x, f, s, pose=pose, face=face, look=look, seed=44)
 
 
@@ -107,7 +124,6 @@ def room(k, t, sof_at=None, sof_pose="stand", sof_face="neutral", sof_look=(1, 0
     if pam is None:
         pam_behind(k, "type" if stt["pam_pose"] == "type" else "point_l", stt["pam_face"], stt["pam_look"])
     counter_front(k)
-    machine_on_counter(k, stt["cm"])
     stt = dict(stt)
     stt["pam"] = sb.PAM if pam is None else Tinv(pam[0], pam[1])
     if pam is not None:
@@ -115,9 +131,16 @@ def room(k, t, sof_at=None, sof_pose="stand", sof_face="neutral", sof_look=(1, 0
     if sof_at is not None:
         stt["sof"] = (-999, 0)                             # drawn by hand below, at her front-desk mark
     c.save(); c.translate(*DON1); c.scale(S, S); c.translate(-DON0[0], -DON0[1])
-    with film.Looks(), DayOneOnly():
-        film.world(k, stt)          # Looks swaps sb.state for sb_state, and av2.state eases it
+    old_hooks = (film.kit.BADGE_HOOK, film.mt.SofProxy.BADGE_HOOK)
+    film.kit.BADGE_HOOK = sb.person_badge                  # as day1_anim_v2's frame does: the staff badges, her DAY 1 sticker
+    film.mt.SofProxy.BADGE_HOOK = lambda k_, bt, seed: sb.day1_sticker(k_, 2, bt + 30)
+    try:
+        with film.Looks(), DayOneOnly():
+            film.world(k, stt)
+    finally:
+        film.kit.BADGE_HOOK, film.mt.SofProxy.BADGE_HOOK = old_hooks          # Looks swaps sb.state for sb_state, and av2.state eases it
     c.restore()
+    machine_cabinet(k, stt["cm"])
     if sof_at is not None:
         x, f = sof_at
         s4.shadow(k, x, f + 2, 30)
@@ -141,8 +164,6 @@ def frame(t, camera, **kw):
     return s
 
 
-SOF_MACH = (712, F + 58)                                   # in front of the counter, the machine at her left ear
-
 
 def sheet_set(d):
     Z = 1.2
@@ -151,8 +172,8 @@ def sheet_set(d):
     c = cairo.Context(s); k = kit.Ctx(c, 0)
     c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
     corp(c, "DAY ONE v4 · on the front desk v4 (no later episodes)", 20, 52, 32, kit.INK, True)
-    wrap(c, "9:00. No portrait, Mom, HR robot, shredder or confetti; the search is empty. The machine on its canon mark "
-            "by Pam. Zone B is Day One's: Don's desk, the partition (DON 2.0 behind it), the railway. Pam behind the "
+    wrap(c, "9:00. No portrait, Mom, HR robot, shredder or confetti; the search is empty. The machine on a low cabinet in "
+            "front of the counter, by Pam, at Sofía's ear (as in the close-up). Zone B is Day One's: Don's desk, the partition (DON 2.0 behind it), the railway. Pam behind the "
             "counter. Sofía at the machine.", 20, 86, 17, W1)
     c.save(); c.translate(20, 150); c.scale(Z, Z); c.rectangle(0, 0, s4.WW, 960); c.clip()
     room(k, 4.0, sof_at=SOF_MACH, sof_pose="stand", sof_look=(1, -0.3))
@@ -163,14 +184,14 @@ def sheet_set(d):
         c.set_source_rgb(*col); c.select_font_face("Inter", 0, 1); c.set_font_size(30); c.move_to(x0 + 10, F + 142); c.show_text(z)
         c.set_font_size(14); c.move_to(x0 + 40, F + 138); c.show_text(name)
     c.restore()
-    p = os.path.join(d, "day1_fd_set_v1.png"); s.write_to_png(p); return p
+    p = os.path.join(d, "day1_fd_set_v2.png"); s.write_to_png(p); return p
 
 
 def camera_row(d):
     """Three real camera frames on the new room, at feed-ready 540x960, side by side."""
-    shots = [("9:00 · Sofía at the machine, Pam behind", 4.0, (700, 700, 2.4), dict(sof_at=SOF_MACH, sof_look=(1, -0.3))),
+    shots = [("9:00 · Sofía at the machine, Pam behind", 4.0, (790, 720, 2.6), dict(sof_at=SOF_MACH, sof_look=(1, -0.3))),
              ("9:02 · Sofía and Don", 4.0, (T(362, 630)[0], T(362, 630)[1], 2.15 / S), {}),
-             ("9:10 · the wide: Don, robot, Pam points", 10.2, (560, 700, 1.25), {})]
+             ("9:10 · Pam stands up and points", 9.8, (560, 690, 1.5), {})]
     W2 = 3 * 270 + 4 * 16
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W2, 480 + 90)
     c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
@@ -180,7 +201,7 @@ def camera_row(d):
         c.save(); c.translate(x, 70); c.scale(0.5, 0.5); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
         c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(13); c.move_to(x, 58); c.show_text(lbl)
     corp(c, "Camera tests on the new room (270 px, feed size)", 16, 32, 20, kit.INK, True)
-    p = os.path.join(d, "day1_fd_cams_v1.png"); s.write_to_png(p); return p
+    p = os.path.join(d, "day1_fd_cams_v3.png"); s.write_to_png(p); return p
 
 
 def handover(d):
@@ -208,15 +229,15 @@ def handover(d):
 def gag_vs_room(d, closeup_png):
     """The gag's close-up as it is (rough cut 8, the contact frame) beside the same moment on the new room."""
     cu = cairo.ImageSurface.create_from_png(closeup_png)
-    wide = frame(4.0, (742, 650, 3.0), sof_at=SOF_MACH, sof_look=(1, -0.3))
+    wide = frame(4.0, (SOF_MACH[0] - 70, SOF_MACH[1] - 160, 3.6), sof_at=SOF_MACH, sof_look=(1, -0.3))
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 2 * 270 + 3 * 16, 480 + 90)
     c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
-    corp(c, "The gag's geometry: close-up as built vs the canon counter", 16, 32, 20, kit.INK, True)
-    for i, (lbl, im) in enumerate((("the close-up now (0.77 s, contact)", cu), ("the canon counter, same camera size", wide))):
+    corp(c, "The gag's geometry: close-up as built vs the new room", 16, 32, 20, kit.INK, True)
+    for i, (lbl, im) in enumerate((("the close-up now (0.77 s, contact)", cu), ("the cabinet in the new room, same moment", wide))):
         x = 16 + i * (270 + 16)
         c.save(); c.translate(x, 70); c.scale(270 / im.get_width(), 270 / im.get_width()); c.set_source_surface(im, 0, 0); c.paint(); c.restore()
         c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(13); c.move_to(x, 58); c.show_text(lbl)
-    p = os.path.join(d, "day1_fd_gag_vs_room_v1.png"); s.write_to_png(p); return p
+    p = os.path.join(d, "day1_fd_gag_vs_room_v2.png"); s.write_to_png(p); return p
 
 
 if __name__ == "__main__":
