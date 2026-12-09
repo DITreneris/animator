@@ -16,7 +16,8 @@ import dlx_set as D
 import rush_dlx as RX
 
 FPB = 56
-CAM_HOOK = (882, 280, 3.4)                       # bar 1: the door, the sill, the desk's leg; his face a sixth of the width
+CAM_HOOK = (882, 255.5, 3.2)                     # bar 1: the door, the sill, the desk's leg. Reframed 9 Dec (bubble rules, `reframe`):
+                                                 # 100 px of empty wall above the blinds for Pam's card; the sill stays at y 930
 ROPE = (0.60, 0.51, 0.40)
 kit.ARM_POSES["rope_a"] = (40, 100, -12, -80)    # both fists on the rope at his chest, one a hand higher;
 kit.ARM_POSES["rope_b"] = (12, 80, -40, -100)    # rope_b is the other hand's turn (hand under hand)
@@ -253,9 +254,31 @@ def head(cam, mark, hy):
     return (x, y, 50 * mark[2] * cam[2])
 
 
-def say(k, words, who_head, others=(), name=None):
-    if BUBBLES[0]:
-        speech.draw(k, words, who_head, others=list(others), name=name)
+_PINS = {}
+
+
+def say(k, words, who_head, others=(), name=None, aim=None, above=None, avoid=()):
+    """The canon drawer (speech.draw; docs/rules-bubbles.md). The box is measured on the line's first drawing and
+    held (pin); avoid: the signs, story props and hands in this shot, and the button rail on 9:16; above: Don's bare
+    scalp (`overhead`); aim: a tip measured on the cheek's skin."""
+    if not BUBBLES[0]:
+        return None
+    import speech_gate
+    top = speech.TOP_FIRST[0]
+    speech.TOP_FIRST[0] = above is not None
+    try:
+        box, tip = speech.draw(k, words, who_head, others=list(others), name=name, aim=aim, above=above,
+                               avoid=list(avoid) + [speech_gate.RAIL], pin=_PINS.get(words))
+    finally:
+        speech.TOP_FIRST[0] = top
+    _PINS.setdefault(words, box)
+    return box, tip
+
+
+def srect(cam, x0, y0, x1, y1):
+    """A world rect as a 540x960 rect, for avoid."""
+    a, b = scr(cam, x0, y0), scr(cam, x1, y1)
+    return (a[0], a[1], b[0], b[1])
 
 
 def mix_pose(a, b, t, name="_m"):
@@ -496,8 +519,11 @@ def bar5(k, f):
         else:
             rush_fig(k_, RUSH_DESK, mix_pose("desk_l", "stand", back), look=(-1, 0.3), speak=True)
     office_shot(k, CAM_DESK, front=[rush], rope_to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4))
-    if 4 <= f < 24:
-        say(k, "Got it.", head(CAM_DESK, RUSH_DESK, RX.HY), [head(CAM_DESK, D.PAM_MARK, HY_P)])
+    if 4 <= f < 22:                                                       # to one drawing after the last word (frame 18)
+        rh = head(CAM_DESK, RUSH_DESK, RX.HY)
+        say(k, "Got it.", rh, [head(CAM_DESK, D.PAM_MARK, HY_P)],
+            aim=(rh[0] - 0.80 * rh[2], rh[1] + 0.07 * rh[2]),             # his cheek's skin, between the hat and the beard
+            avoid=[srect(CAM_DESK, 756, 313, 812, 376)])                  # the sheet in his hand and the one on the desk
 
 
 def bar6(k, f):
@@ -520,11 +546,15 @@ def bar6(k, f):
     lying = [("(27)", LYING)] + ([("(28)", (LYING[0] + 2, LYING[1] - 2))] if left and not took else [])
     office_shot(k, CAM_DESK, front=[rush], sheets=lying, pam_reach=reach, pam_speak=True,
                 pam_sheet=None if left else "(28)", rope_to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4))
-    if 3 <= f < 32:
-        say(k, "New version.", head(CAM_DESK, D.PAM_MARK, HY_P), [head(CAM_DESK, RUSH_DESK, RX.HY)])
+    if 3 <= f < 31:
+        ph = head(CAM_DESK, D.PAM_MARK, HY_P)
+        say(k, "New version.", ph, [head(CAM_DESK, RUSH_DESK, RX.HY)],
+            aim=(ph[0] + 0.62 * ph[2], ph[1] + 0.36 * ph[2]),             # on her cheek, under the glasses and above the earring
+            avoid=[srect(CAM_DESK, 716, 306, 812, 344)])                  # her hand and the sheets on the desk
 
 
-WALK_FROM, WALK_TO, WALK_AT = D.DON_MARK[0], D.DON_MARK[0] - 84, 24    # he goes while still asking, out of the left edge
+WALK_FROM, WALK_TO, WALK_AT = D.DON_MARK[0], D.DON_MARK[0] - 84, 32    # he goes on his last word (frame 31): the box is held still
+                                                                        # while he speaks (bubble rules), so he does not walk under it
 
 
 def don_walk(k, x, look, code):
@@ -574,10 +604,14 @@ def bar7(k, f):
         hx, hy = o["hands"][0]
         sheet_at(k_, hx + 2, hy + 2, "(28)", rot=-0.08)
     office_shot(k, CAM_TWO, front=[people], rope_to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4))
-    if 2 <= f < 34:
-        say(k, "Got the original?", head(CAM_TWO, (x, D.DON_MARK[1], D.DON_MARK[2]), HY_D), [head(CAM_TWO, D.RUSH_FRONT, RX.HY)])
+    sheet = srect(CAM_TWO, D.RUSH_FRONT[0] - 66, D.RUSH_FRONT[1] - 116, D.RUSH_FRONT[0] - 14, D.RUSH_FRONT[1] - 78)
+    plate = srect(CAM_TWO, 880, 168, 940, 200)
+    if 2 <= f < 34:                                                       # `overhead`: his bare scalp; the box clear of RUSH
+        dh = head(CAM_TWO, D.DON_MARK, HY_D)
+        say(k, "Got the original?", dh, [head(CAM_TWO, D.RUSH_FRONT, RX.HY)], above=(dh[0], dh[1] - 0.98 * dh[2]),
+            avoid=[sheet, plate])
     elif f >= 35:
-        say(k, "Downloads.", head(CAM_TWO, D.RUSH_FRONT, RX.HY), [])
+        say(k, "Downloads.", head(CAM_TWO, D.RUSH_FRONT, RX.HY), [], avoid=[sheet, plate])
 
 
 def bar9(k, f):
