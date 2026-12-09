@@ -14,8 +14,12 @@ _orig_draw = hp.draw                                               # wrap_palm d
 
 
 def _draw(k, g, *a, **kw):
-    if g == _HELD:
-        return None
+    if g == _HELD:                                                 # draw it into a group that is thrown away: hands_lr
+        k.c.push_group()                                           # still logs this hand (its index and side in the shot),
+        try:                                                       # so the other hand keeps its own side (9 Dec: a skipped
+            return _orig_draw(k, "quiet", *a, **kw)                # hand shifted the indices: the gate found two right hands)
+        finally:
+            k.c.pop_group()
     return _orig_draw(k, g, *a, **kw)
 
 
@@ -52,16 +56,44 @@ def to_base(k, rec):
     return ux, uy, w * sc, d
 
 
-def kit_ik(p, s, side, tx, ty, x, feet, ln=48):
-    """kit arm angles (a1 upper, a2 relative fore) putting kit.person's hand at screen (tx, ty)."""
+def ik2(hand, shoulder, l1, l2, side):
+    """of_scenes.ik2, line for line (importing of_scenes pulls in client_of's patch of client_ob, which fails
+    outside The Offer): the elbow of a two-bone arm with FIXED lengths; side picks the bend."""
+    dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
+    reach = math.hypot(dx, dy)
+    if reach > 0.0:
+        d = max(1e-6, min(reach, l1 + l2 - 0.5))
+        ux, uy = dx / reach, dy / reach
+    else:
+        d = min(max(abs(l1 - l2) + 0.5, 1e-6), l1 + l2 - 0.5)
+        ux, uy = 0.0, 1.0
+    a = (l1 * l1 - l2 * l2 + d * d) / (2 * d); h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    return (shoulder[0] + ux * a - uy * h * side, shoulder[1] + uy * a + ux * h * side)
+
+
+def kit_ik(p, s, side, tx, ty, x, feet, ln=48, max_reach=88.0):
+    """kit arm angles (a1 upper, a2 fore relative) for kit.person's arm `side` toward screen (tx, ty), through the
+    canon's of_scenes.ik2: two bones of fixed length (ln), the elbow OUT from the body, the reach capped so the
+    elbow keeps a real bend (rules: "an elbow under about 20 deg that does not hang is a pole"). The hand lands
+    short of a target out of reach (shorten the travel); returns (a1, a2), and the hand point it lands on."""
     bt = -300 * p["h"] + 78
-    sx, sy = side * 40, bt + 14
-    vx, vy = (tx - x) / s - sx, (ty - feet) / s - sy
-    D = min(math.hypot(vx, vy), 2 * ln - 0.5)
-    base = math.degrees(math.atan2(vx, vy))
-    al = math.degrees(math.acos(D / (2 * ln)))
-    a1 = base - side * al
-    return a1, 2 * side * al
+    sh = (side * 40, bt + 14)
+    t = ((tx - x) / s, (ty - feet) / s)
+    dx, dy = t[0] - sh[0], t[1] - sh[1]
+    r = math.hypot(dx, dy)
+    if r > max_reach:
+        t = (sh[0] + dx * max_reach / r, sh[1] + dy * max_reach / r)
+    cands = [ik2(t, sh, ln, ln, sd) for sd in (1, -1)]
+    el = max(cands, key=lambda e: e[0] * side)                       # the elbow away from the body
+    a1 = math.degrees(math.atan2(el[0] - sh[0], el[1] - sh[1]))
+    a2 = math.degrees(math.atan2(t[0] - el[0], t[1] - el[1])) - a1
+    return (a1, a2), (x + t[0] * s, feet + t[1] * s)
+
+
+def wrap_side(hand, elbow_dir, ang):
+    """wrap_palm's `arm`: the side of the handle the forearm leaves on, in the handle's own frame."""
+    lx = (math.cos(ang - math.pi / 2), math.sin(ang - math.pi / 2))
+    return 1 if (elbow_dir[0] * lx[0] + elbow_dir[1] * lx[1]) >= 0 else -1
 
 
 

@@ -37,15 +37,16 @@ import canon_hands
 #   7    DON    right   hand on his heart                     palm (NEW JOB: no row yet; silhouettes + 2 cold viewers first)
 #   8    DON    right   slides the new printout in            clutch on the sheet's side edge + cuffed stub (insert_cuff)
 #   all  rest   other   at rest                               quiet (canon_hands.people)
-from pt_hands import _HELD, last_hand, to_base, held, kit_ik, bottle, new_order  # noqa: E402  (canon_hands.setup() runs there)
+from pt_hands import _HELD, last_hand, to_base, held, kit_ik, wrap_side, bottle, new_order
+import hands_lr  # noqa: E402  (canon_hands.setup() runs there)
 
 
 BAR = 60 / 128 * 4                       # 1.875 s
 L = 8 * BAR                              # 15.0 s
 WORDS = ["BOLD!", "AUTHENTIC!", "VIRAL!"]
 PAPER = (1, 1, 1)
-kit.ARM_POSES.setdefault("pt_slam", (-8, 0, 30, 30))        # DON's palm down on the printout
-kit.ARM_POSES.setdefault("pt_chest", dv.POSE_CHEST)          # DON flattered: hand on his heart
+kit.ARM_POSES["pt_slam"] = (-8, 0, 30, 30)        # DON's palm down on the printout
+kit.ARM_POSES["pt_chest"] = dv.POSE_CHEST       # the canon pose (I Will Replace You), not our own IK          # DON flattered: hand on his heart
 
 
 def bar_of(t):
@@ -72,19 +73,18 @@ def printout(k, x, y, rot, s=1.0, seed=710):
 def b1_don(k, u):
     pt4.accent_wall(k, "DON")
     slam = ease(clamp(u / 0.12))                                   # the hand is already coming down at frame 0
-    px, py = lerp(400, 380, slam), lerp(740, 800, slam)
-    tx, ty = px + 6, py - 8                                         # his palm flat on the printout, contact all the way
-    kit.ARM_POSES["pt_slam"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], 1.9, 1, tx, ty, 250, 1150)
+    target = (lerp(400, 385, slam), lerp(735, 790, slam))
+    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], 1.9, 1, target[0], target[1], 250, 1150)
+    kit.ARM_POSES["pt_slam"] = (-8, 0) + ang                        # fixed bones, elbow out (of_scenes.ik2)
     desk(k)
-    printout(k, px, py, 0.10, 1.2)
+    printout(k, hx - 4, hy + 10, 0.10, 1.2)                         # the printout goes where his palm lands
     with canon_hands.people(right="palm"):
         dv.don(k, 250, 1150, 1.9, "pt_slam", "panic", look=(0.3, 0.2))
     pt4.tile_bubble(k, WORDS, 270, 100, (230, 520), 400)
     if u < 0.30:
-        sfx(k, "SLAM!", 430, 690, 60, rot=0.1, fill=(1, 1, 1))
+        sfx(k, "SLAM!", 440, 680, 60, rot=0.1, fill=(1, 1, 1))
 
 
-# ---------------------------------------------------------------- bar 2: PAM strikes AUTHENTIC
 MK = (300, 600)                                                    # her fist, on screen
 MK_R = 359                                                         # a giant marker: her edit power, tip on the tile
 
@@ -96,13 +96,14 @@ def marker_held(k, rec, tip, seed=430):
     a = math.atan2(tip[1] - hy, tip[0] - hx)
     ln = math.hypot(tip[0] - hx, tip[1] - hy)
     skin = kit.PEOPLE["PAM"]["skin"] if "PAM" in kit.PEOPLE else pm.SKIN
-    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, 1, "back")
+    side = -wrap_side((hx, hy), (-d[0], -d[1]), a)                    # the forearm's side of the marker (left/right)
+    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, side, "back")
     c.save(); c.translate(hx, hy); c.rotate(a)
     rect(k, -40, -13, ln + 36, 26, (0.85, 0.10, 0.10), seed, lw=2.2)                    # body, past the fist behind
     rect(k, ln - 40, -9, 34, 18, (0.95, 0.95, 0.95), seed + 1, shadow=False, lw=1.8)     # collar
     kit.cut(k, [(ln - 8, -7), (ln + 8, 0), (ln - 8, 7)], (0.70, 0.05, 0.05), shadow=False, lw=1.6)  # felt tip
     c.restore()
-    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, 1, "front")
+    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, side, "front")
 
 
 def b2_pam(k, u):
@@ -137,13 +138,17 @@ def b3_rush(k, u):
     pt4.accent_wall(k, "RUSH")
     mist = clamp((u - 0.10) / 0.30) if u < 0.62 else 0.0
     f = clamp((u - 0.62) / 0.33)
+    ang, _ = kit_ik(kit.PEOPLE["RUSH"], 1.85, 1, 450, 600, 235, 1150)   # bottle out toward the tile, elbow bent
+    kit.ARM_POSES["pt_spray"] = (-8, 0) + ang
     with canon_hands.people(right=_HELD):
-        rv.rush(k, 235, 1150, 1.85, "spray", "ew", look=(0.7, -0.8), seed=639)
+        rv.rush(k, 235, 1150, 1.85, "pt_spray", "ew", look=(0.7, -0.8), seed=639)
         rec = last_hand(1)
     hx, hy, w, d = to_base(k, rec)
-    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, rv.SHIRT and kit.PEOPLE["RUSH"]["skin"], 1, "back")
+    skin = kit.PEOPLE["RUSH"]["skin"]
+    side = -wrap_side((hx, hy), (-d[0], -d[1]), math.pi / 2)
+    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, skin, side, "back")
     bottle(k, hx, hy, w)
-    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, kit.PEOPLE["RUSH"]["skin"], 1, "front")
+    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, skin, side, "front")
 
     def extra(k, slots):
         sx, sy = slots["VIRAL!"]
@@ -228,10 +233,10 @@ def b7_don(k, u):
     pt4.accent_wall(k, "DON")
     moved = u > 0.20
     lean = ease(clamp(u / 0.4))
-    if moved:                                                         # his palm flat on his heart (screen-right chest)
-        sc_ = lerp(1.9, 2.2, lean); ft = lerp(1150, 1250, lean)
+    if moved:                                       # palm on his chest, the screen-right arm, elbow out and down: dv.POSE_CHEST
+        sc_, ft = lerp(1.9, 2.2, lean), lerp(1150, 1250, lean)       # folded to the collar (read as "hand at his chin")
         bt = -300 * kit.PEOPLE["DON"]["h"] + 78
-        kit.ARM_POSES["pt_chest"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], sc_, 1, 270 + 18 * sc_, ft + (bt + 34) * sc_, 270, ft)
+        kit.ARM_POSES["pt_chest"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], sc_, 1, 270 + 10 * sc_, ft + (bt + 74) * sc_, 270, ft)[0]
     with canon_hands.people(right="palm" if moved else "quiet"):
         p = dv.don(k, 270, lerp(1150, 1250, lean), lerp(1.9, 2.2, lean), "pt_chest" if moved else "stand",
                    "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
@@ -246,6 +251,24 @@ def b7_don(k, u):
 BARS = [b1_don, b2_pam, b3_rush, b4_type, b5_no, b6_post, b7_don, b8_roll]
 
 
+SPLIT = {3: 0.40, 4: 0.45}                                           # bars with two shots (face, then screen)
+_SHOT = [None, None]                                                 # (shot id, hands_lr.shot() context)
+
+
+def shot_id(t):
+    i, u = bar_of(t % L)
+    return (i, u >= SPLIT[i]) if i in SPLIT else (i, False)
+
+
 def frame(k, t):
+    """One frame. Hands: canon_hands rules: hands_lr.shot() per shot (each hand keeps its side through it) and
+    hands_lr.frame() before every frame, cut=True on the shot's first frame."""
+    sid = shot_id(t)
+    cut = sid != _SHOT[0]
+    if cut:
+        if _SHOT[1] is not None:
+            _SHOT[1].__exit__(None, None, None)
+        _SHOT[1] = hands_lr.shot(); _SHOT[1].__enter__(); _SHOT[0] = sid
+    hands_lr.frame(cut=cut)
     i, u = bar_of(t % L)
     BARS[i](k, u)
