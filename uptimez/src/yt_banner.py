@@ -23,11 +23,11 @@ SLOGAN = ("Corporate Life.", "System Failure.")
 RED = (0.95, 0.33, 0.33)
 
 # x on the banner, feet y, scale, and what each one does
-CAST = {                                      # heads ~225 px; every face inside the safe zone, none behind another
-    "don":   dict(x=608, feet=1300, s=2.2, face="smug", look=(1, 0)),
-    "sofia": dict(x=830, feet=1271, s=2.2, face="knowing", look=(1, 0)),
-    "pam":   dict(x=1730, feet=1249, s=2.2, face="stare", look=(-1, 0)),
-    "robot": dict(x=1942, feet=1175, s=2.2, state="eager", look=(-1, 0)),
+CAST = {                                      # v2: 9 % smaller (heads ~205 px); Don's head and the robot's
+    "don":   dict(x=620, feet=1244, s=2.0, face="smug", look=(1, 0)),        # antenna now inside the 1546x423 zone
+    "sofia": dict(x=825, feet=1215, s=2.0, face="knowing", look=(1, 0)),
+    "pam":   dict(x=1733, feet=1195, s=2.0, face="stare", look=(-1, 0)),
+    "robot": dict(x=1945, feet=1132, s=2.0, state="eager", look=(-1, 0)),
 }
 
 
@@ -37,11 +37,19 @@ def backdrop(c):
     g.add_color_stop_rgb(0.75, *brand.NAVY)
     g.add_color_stop_rgb(1, *brand.NAVY)
     c.set_source(g); c.paint()
-    c.set_source_rgba(*brand.GREEN, 0.10); c.set_line_width(10); c.set_line_join(1)   # the uptime pulse, faint, across
+    # v2: the pulse tells the slogan: a steady green beat on the left, a red, broken one on the right
+    lg = cairo.LinearGradient(0, 0, W, 0)
+    lg.add_color_stop_rgba(0.0, *brand.GREEN, 0.16)
+    lg.add_color_stop_rgba(0.42, *brand.GREEN, 0.16)
+    lg.add_color_stop_rgba(0.58, *RED, 0.18)
+    lg.add_color_stop_rgba(1.0, *RED, 0.18)
+    c.set_source(lg); c.set_line_width(10); c.set_line_join(1)
     y = 720
     c.move_to(0, y)
-    for x0 in range(0, W, 320):
-        c.line_to(x0 + 120, y); c.line_to(x0 + 150, y - 70); c.line_to(x0 + 185, y + 60); c.line_to(x0 + 215, y)
+    wild = [(-70, 60), (-150, 40), (-20, 110), (-120, 130), (-40, 20), (-160, 90)]
+    for i, x0 in enumerate(range(0, W, 320)):
+        up, dn = (-70, 60) if x0 + 160 < W * 0.5 else wild[i % len(wild)]
+        c.line_to(x0 + 120, y); c.line_to(x0 + 150, y + up); c.line_to(x0 + 185, y + dn); c.line_to(x0 + 215, y)
         c.line_to(x0 + 320, y)
     c.stroke()
 
@@ -68,17 +76,24 @@ def busts(k, c):
 
 
 def title(c):
-    h = 120                                                # the lockup, white on the navy
-    c.save()
-    w = brand.lockup(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)), 0, 0, h)
-    x = W / 2 - w / 2
-    brand.lockup(c, x, 590, h, ink=(1, 1, 1), mark_bg=(0.06, 0.09, 0.16))
-    c.restore()
-    c.select_font_face("Lilita One"); c.set_font_size(42)
+    """v2: the name ~30 % bigger than the stock lockup and first to read; INC. smaller and dimmer."""
+    h, name_sz, inc_sz = 130, 66, 40
+    c.select_font_face(brand.CORP, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    c.set_font_size(name_sz); wn = c.text_extents("UPTIMEZ").x_advance
+    c.set_font_size(inc_sz); wi = c.text_extents(" INC.").x_advance
+    w = h * 1.22 + wn + wi
+    x, y = W / 2 - w / 2, 585
+    brand.mark(c, x, y, h, bg=(0.06, 0.09, 0.16))
+    tx, base = x + h * 1.22, y + h * 0.70
+    c.set_font_size(name_sz)
+    for txt, col in (("UPTIME", (1, 1, 1)), ("Z", brand.GREEN)):
+        c.move_to(tx, base); c.set_source_rgb(*col); c.show_text(txt); tx += c.text_extents(txt).x_advance
+    c.set_font_size(inc_sz); c.move_to(tx, base); c.set_source_rgba(1, 1, 1, 0.62); c.show_text(" INC.")
+    c.select_font_face("Lilita One"); c.set_font_size(44)        # the show's own type: the comedy half of the banner
     a, b = SLOGAN
-    wa, wb, gap = c.text_extents(a).x_advance, c.text_extents(b).x_advance, 26
-    x = W / 2 - (wa + gap + wb) / 2 + 20             # centred in the gap between Sofía's hoop and Pam's hair
-    y = 790
+    wa, wb, gap = c.text_extents(a).x_advance, c.text_extents(b).x_advance, 24
+    x = W / 2 - (wa + gap + wb) / 2
+    y = 800
     c.move_to(x, y); c.set_source_rgb(1, 1, 1); c.show_text(a)
     c.move_to(x + wa + gap, y); c.set_source_rgb(*RED); c.show_text(b)
 
