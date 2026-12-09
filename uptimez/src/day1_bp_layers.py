@@ -35,9 +35,7 @@ def _wink_faces(real_mf):
         std = real_mf(inner, gstate, mouth_)
 
         def face_draw(k, x, y, face, look, glasses=False, seed=0):
-            if face != "wink":
-                return std(k, x, y, face, look, glasses=glasses, seed=seed)
-            std(k, x, y, "neutral", (-1, look[1] if len(look) > 1 else 0), glasses=glasses, seed=seed)
+            std(k, x, y, face, (-1, look[1] if len(look) > 1 else 0), glasses=glasses, seed=seed)
             c = k.c
             c.new_path(); c.arc(x + 17, y - 1, 14.5, 0, 6.2832); c.set_source_rgb(*pm.SKIN); c.fill()
             c.set_source_rgb(*INK); c.set_line_width(4.4); c.set_line_cap(1)
@@ -143,10 +141,12 @@ def pam_layer(w, h, scale, cam, spec):
                 kit.HAND[0] = lambda k_, hx, hy, *a: None if (hx > cx_) == (hide == "right") else o_hand(k_, hx, hy, *a)
             import pam_mf as pm_
             o_mf = pm_._mf_faces
-            if face == "wink":
+            if face == "wink":                              # the canon neutral face (her lips too), the wink drawn over it
                 pm_._mf_faces = _wink_faces(o_mf)
+                face = "neutral"
             try:
-                o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", face, look=tuple(spec.get("look", (0, 0))), seed=40)
+                o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", face, look=tuple(spec.get("look", (0, 0))), seed=40,
+                           mouth=spec.get("mouth"))
             except Exception:
                 o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", "neutral", look=tuple(spec.get("look", (0, 0))), seed=40)
             finally:

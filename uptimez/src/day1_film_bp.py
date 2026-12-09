@@ -41,7 +41,8 @@ def shot_of(raw):
 import day1_sofia_hands as sofh
 import hands_ps as hp_
 SOF_ASK = anim.key((-8, 0, 28, 105))     # 9:05 "Can you help me?": her screen-right palm open toward DON 2.0, now on her right (row palm)
-DON_CALL = anim.key((-8, 0, 55, 40))      # 9:02 "Pam?": his right arm points right and a little up, over DON 2.0's head, at Pam (row point)
+DON_CALL = anim.key((-8, 0, 118, 35))     # grill 19:53 + style test 2/2 (C of four): he hails Pam, arm high, open palm (row palm)
+DON_CALL_OLD = anim.key((-8, 0, 55, 40))      # 9:02 "Pam?": his right arm points right and a little up, over DON 2.0's head, at Pam (row point)
 ROB_905 = (590, 460)                     # 9:05: DON 2.0 has rolled to Sofía's right, in front of the coffee cabinet:
                                          # its point to Pam's desk crosses nobody (Tomas 9 Dec grill B)
 ROB_PAM = (400, 440)                     # grill 18:44 A: after "Pam?" it rolls back behind Don (never across the machine)
@@ -52,8 +53,10 @@ DON_PROUD = anim.key((-8, 0, -10, -125))  # "Trained it myself.": a thumbs-up in
 STARTLE = (-8, 0, 38, 45)                 # after the hit: her machine-side arm stays down, the other palm opens out (not clasped, not toward the fist)
 MUG_L = (-60, 100, 8, 0)                  # her screen-left hand up in front of her left chest, toward Pam: she takes it there
 MUG_LOW = (-14, 40, 10, -62)              # her right forearm across at the waist: the mug held below the sticker
-PAM_NEAR = (596, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
-PAM_POINT = anim.key((-55, -40, 8, 0))    # Pam points left, the elbow bent ~40 deg
+PAM_NEAR = (572, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
+PAM_PT = tuple(int(v) for v in os.environ.get('PAM_PT', '-30,-100,8,0').split(','))
+PAM_IN = 0.42                            # seconds of her two steps in
+PAM_POINT = anim.key(PAM_PT)    # Pam points left, the elbow bent ~40 deg
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
 ROB_DEEP = (490, 430)                    # 9:02: DON 2.0 a step deeper and right of v3's (467, 452): the point passes in front of it
 PAM_CAM = (702, 336, 3.5)                # Pam's singles: her eyes on the upper third (grill A), less blind
@@ -83,15 +86,26 @@ def _fixed_state(orig):
         if 18.8 <= t < 20.2:
             s.update(pam_pose=PAM_POINT, pam_face="neutral", pam_jobs=("point", "quiet"))   # her help: the point at Don (the wink is her close-up's)
         if s.get("pam_pose") == "point_l":
-            s.update(pam_pose=PAM_POINT, pam_jobs=("point", "quiet"))   # her point, elbow bent, the canon point (not a stick)
+            s.update(pam_pose="type")                       # grill 19:53 A: no raised arm in her singles (3/3: a rubber arm off the frame)
+        if 18.8 <= t < 20.2:
+            u_ = min(1.0, (t - 18.8) / PAM_IN)              # she arrives: two steps onto her mark (rules-legs row `front`)
+            if u_ < 1.0:
+                s.update(pam=(s["pam"][0] - 34 * (1 - u_), s["pam"][1]), pam_step=2 * math.pi * u_, pam_pose="stand",
+                         pam_jobs=("quiet", "quiet"))
         if 17.95 <= t < 18.8:
             s.update(pam_face="wink", pam_look=(-1, 0))     # the close-up: a real one-eye wink with her "Don." (3/3 read a tired blink)
+            d_ = t - PAM_LINE[0]                            # "Don.": D-o-n on her own lips (the take is 0.31 s)
+            vis_ = "O" if 0.02 <= d_ < 0.14 else ("E" if 0.14 <= d_ < 0.22 else ("C" if 0.22 <= d_ < 0.30 else None))
+            if vis_:
+                s.update(pam_mouth=vis_)
         if 9.6 <= t < 9.9:
-            s.update(train=0.3, pressed=False)              # the train is there from the wide's first frame (it popped in at 9.9)
+            s.update(train=0.3, pressed=False)
+        if 9.7 <= t < 10.5:                                 # grill 19:53: it rolls in over 0.8 s, not 0.5 (2/3: 'the train jumps')
+            s.update(train=0.3 + 1.45 * film.ez((t - 9.7) / 0.8))              # the train is there from the wide's first frame (it popped in at 9.9)
         if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
             u = film.ez(min(1.0, max(0.0, (t - 22.0) / 0.8)))   # Pam's desk (grill A, 9 Dec): out of the ending's frames
             s["rob_room"] = (ROB_1700[0] + (ROB_PAM[0] - ROB_1700[0]) * u, ROB_1700[1] + (ROB_PAM[1] - ROB_1700[1]) * u)
-        if 5.6 <= t < 9.6 and not s.get("rob_room"):         # back on its v3 mark after the Pam cutaway (the wide keeps it whole)
+        if False and 5.6 <= t < 9.6 and not s.get("rob_room"):   # off: with the hail (not a point) DON 2.0 keeps its v3 mark         # back on its v3 mark after the Pam cutaway (the wide keeps it whole)
             s["rob_room"] = ROB_DEEP                        # grill 19:0x A: a step deeper, its head under Don's "Pam?" line
         if 7.6 <= t < 9.6:
             s["don_look"] = (1, 0.1)                        # he looks where he points: at Pam
@@ -215,6 +229,15 @@ def apply_fixes():
 
         def state(t):                                       # no blink (v2's squint) through her wink: 3/3 read the
             s = o_state(t)                                  # squint there as a tired blink
+            sb_ = film.sb_state(t)
+            for kx in ("pam_jobs", "pam_step", "pam_mouth"):             # av2.state drops keys it does not know: her rows never arrived
+                if sb_.get(kx) is not None:
+                    s = dict(s, **{kx: sb_[kx]})
+            if sb_.get("pam_step") is not None:
+                s = dict(s, pam=sb_["pam"], pam_pose=sb_["pam_pose"])
+            dj = r.DON_JOBS.get(film.sb_state(t)["don_pose"])   # the eased pose has its own key: the rows were never
+            if dj:                                          # found, and his point and thumb drew as `quiet` (found 9 Dec)
+                s = dict(s, don_jobs=dj)
             if 17.95 <= t < 20.2 and s.get("pam_face") == "squint":
                 s["pam_face"] = "wink" if t < 18.8 else "neutral"
             return s
@@ -230,9 +253,13 @@ def apply_fixes():
     film.m.THICK[0] = True                                  # the fist's links thicker and darker
     r.NO_FOLDER[0] = True
     r.DESK_CANON[0] = True                                  # Don's desk in the Blueprint desks' colours (grill A)
-    r.DON_JOBS[DON_CALL] = ("quiet", "point")
+    r.DON_JOBS[DON_CALL] = ("quiet", "palm")
     r.DON_JOBS[DON_PROUD] = ("quiet", "thumb")
+    r.DON_HX[0] = 0                                        # the hand hook's x is local: with don_x every hand was the left one (`quiet`)
     film.mt.JUMP = STARTLE
+    film.mt.HOOP_TAU[0] = 0.75                             # grill 19:53 A: the hoop answers longer (0/3 named the earring)
+    film.mt.STAR[0] = (0.2, 19)                            # the star on the hoop itself, six frames
+    film.mt.POSE_FN[0] = lambda f: join_pose(JOIN_K + 1 + f)   # the tail's two frames finish the rise into frame 0
     film.mt.HOOP_AMP[0] = 1.5                              # the hoop swings, but stays on her ear (2/3: 'it floats off')
     film.mt.s4.POSES["mug"] = MUG_LOW                     # the mug below her DAY 1 sticker: hand + sticker read as "a white name card"
 
@@ -261,6 +288,18 @@ def apply_fixes():
 apply_fixes()
 
 
+JOIN_K = 10                     # grill 19:53 A: the ending's last frames walk into frame 0 (2/3 saw the arm jump)
+E2_G = [0]                      # the E2 frame being drawn (set by plan)
+
+
+def join_pose(i):
+    """Step i of JOIN_K + 2 from her hanging arm to frame 0's reach (frame 0 itself is step JOIN_K + 3)."""
+    mt = film.mt
+    tgt = tuple(a + (b - a) * mt.ez(film.OPEN_F0 / mt.PRESS_F) for a, b in zip(mt.DOWN, mt.PRESS))
+    w = (i / (JOIN_K + 3.0)) ** 1.8
+    return tuple(a + (b - a) * w for a, b in zip(mt.DOWN, tgt))
+
+
 def special(tag, u):
     so, mach, pose = board.special(tag, u)
     if tag == "TR":
@@ -273,7 +312,10 @@ def special(tag, u):
             v = film.ez(min(1.0, (u - 0.37) / 0.12))
             pose = tuple(a_ + (b_ - a_) * v for a_, b_ in zip(reach, film.mt.DOWN))
         if u >= 0.45:                                       # her face after the drop: shock, the eyebrow, then back to
-            so = dict(so, sof_face="surprised" if u < 0.86 else ("eyebrow" if u < 0.94 else "neutral"))   # frame 0's calm
+            left = (film.E2_N - film.INS_N) - E2_G[0]       # frames to the end of E2
+            so = dict(so, sof_face="surprised" if left > JOIN_K + 4 else ("eyebrow" if left > JOIN_K else "neutral"))   # frame 0's calm
+            if left <= JOIN_K:
+                pose = join_pose(JOIN_K + 1 - left)
     return so, mach, pose
 
 
@@ -346,7 +388,7 @@ def plan(f):
         g2 = g - film.INS_N
         h0 = 30
         u = (g2 if g2 < h0 else (h0 if g2 < h0 + film.E2_HOLD else g2 - film.E2_HOLD)) / film.E2W
-        return dict(kind="end", cam=gag_cam(), t=24.9, tag="E2", u=u, grade=w)
+        return dict(kind="end", cam=gag_cam(), t=24.9, tag="E2", u=u, grade=w, g2=g2)
     if f >= film.MID_END:
         r.setup_gag()
         mx, my = bps.G(film.m.MX, 700)
@@ -477,7 +519,7 @@ def _hook():
 PIN = {}
 
 
-AIM_K = {"sof": 0.62, "pam": 0.40}      # how far out on the cheek the tip lands, in head radii (Pam: inside her hair panel)
+AIM_K = {"sof": 0.62, "pam": 0.86}      # how far out on the cheek the tip lands, in head radii (Pam: inside her hair panel)
 
 
 def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
@@ -514,6 +556,8 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
         if not draw:
             continue
         bodies = [(f[0] - 0.9 * f[2], f[1] + f[2], f[0] + 0.9 * f[2], f[1] + 4 * f[2]) for f in others]   # nobody's line on another's chest
+        if who == "don" and txt1 == "Pam?":                 # his hailing arm rises on his right: the box clear of it
+            bodies.append((head[0] + head[2], head[1] - 2.2 * head[2], head[0] + 4.2 * head[2], head[1] + 1.2 * head[2]))
         before = speech_gate.snapshot(surf)
         old_sf = speech.SIGNS_FIRST[0]; speech.SIGNS_FIRST[0] = True      # a narrower box rather than one in the rail or on a body
         old_mw = speech.MAX_W[0]
@@ -523,6 +567,10 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
         kw = dict(mouth=(head[0], head[1] + MOUTH[who] * head[2]), above=above, mono=mono, others=others,
                   avoid=[speech_gate.RAIL] + bodies + [p[1] for p in placed], pin=PIN.get((b0, txt)))
         aim = None
+        if who == "pam":           # her hair panels hang outside the cheeks: the tip on the cheek's skin just inside one
+            toward = 1 if head[0] < W / 2 else -1
+            aim = (head[0] + toward * AIM_K["pam"] * head[2], head[1] + MOUTH["pam"] * head[2])
+            kw.pop("mouth")
         if who == "sof":           # hair panels cover the face's outline: aim on the cheek skin inside them (Sofía: above the hoop)
             toward = 1 if head[0] < W / 2 else -1
             ak = AIM_K[who]
@@ -602,6 +650,7 @@ def _draw(f, cards=True, surf=None):
         if P["kind"] == "gag":
             s = r.frame(W, H, P["cam"], lay, P["t"], gag_f=P["gag_f"])
         elif P["kind"] == "end":
+            E2_G[0] = P.get("g2", 0)
             so, mach, pose = special(P["tag"], P["u"])
             s = r.frame(W, H, P["cam"], lay, P["t"], st_over=so, mach=mach, sof_pose=pose)
         else:

@@ -45,6 +45,9 @@ HOOP_L = (m.HOOP[0] - m.MX, m.HOOP[1] - sb.COUNTER)
 _dir = (HOOP_L[0] - AX[0], HOOP_L[1] - AX[1]); _n = math.hypot(*_dir); _dir = (_dir[0] / _n, _dir[1] / _n)
 _reach = s4.HOOP_R + m.FIST_R - 3
 STRIKE = (HOOP_L[0] - _dir[0] * _reach, HOOP_L[1] - _dir[1] * _reach)
+HOOP_TAU = [0.3]                                            # opt-in: how long the swing lasts (s)
+STAR = [None]                                               # opt-in: (seconds, radius) of a star ON the hoop; None = as before
+POSE_FN = [None]                                            # opt-in: f -> her arm pose before the press (the loop's join), or None
 HOOP_AMP = [2.6]                                            # opt-in: the hoop's swing (rad); the film lowers it
 CAM_IN = (m.HOOP[0] - 6, m.HOOP[1] - 10, 3.6)               # the hoop, the knuckles, her eye
 CONTACT = (HOOP_L[0] - _dir[0] * (s4.HOOP_R - 1), HOOP_L[1] - _dir[1] * (s4.HOOP_R - 1))
@@ -123,6 +126,8 @@ def frame(f, surf):
     face, look, lag = "neutral", (-1, 0.4), (0, 0)
     if f >= UP0: look = (-1, 0.4 - 1.1 * ez((f - UP0) / 8))
     pose = tuple(a + (b - a) * ez(f / PRESS_F) for a, b in zip(DOWN, PRESS))
+    if POSE_FN[0] is not None and f < PRESS_F and POSE_FN[0](f) is not None:
+        pose = POSE_FN[0](f)
     if f >= RELEASE0:
         pose = tuple(a + (b - a) * ez((f - RELEASE0) / (RELEASE1 - RELEASE0)) for a, b in zip(PRESS, OFF))                    # back to her chest, not down across the sign
     LEAN[0] = 0.0
@@ -149,7 +154,7 @@ def frame(f, surf):
     old = av2.sf, dk.coffee_maker, s4.POSES["press"]
     av2.sf, dk.coffee_maker, s4.POSES["press"] = SofProxy, machine, pose
     if ht >= 0:                                             # the hoop: knocked along the punch, then a damped pendulum
-        th = -HOOP_AMP[0] * math.exp(-ht / 0.3) * math.sin(2 * math.pi * 1.6 * ht)                 # out and up, away from her face, then back
+        th = -HOOP_AMP[0] * math.exp(-ht / HOOP_TAU[0]) * math.sin(2 * math.pi * 1.6 * ht)                 # out and up, away from her face, then back
         s4.HOOP_KICK[0] = (s4.HOOP_R * math.sin(th) * 1.1, -s4.HOOP_R * (1 - math.cos(th)))   # at most 5.4 up: clear of her eye
     sh = 6 * math.exp(-ht / 0.06) * math.cos(ht * 90) if ht >= 0 else 0
     cam = CAM_IN if INS0 <= f < INS1 else CAM
@@ -166,7 +171,10 @@ def frame(f, surf):
     c.save(); c.translate(m.MX + DX, sb.COUNTER)
     m.arm(k, None if fist is None else (fist[0] - DX, fist[1]), sign=SIGN)
     c.restore()
-    if 0 <= ht < 0.1:
+    if STAR[0] is not None:
+        if 0 <= ht < STAR[0][0]:
+            star(k, HOOP_L[0] + m.MX, HOOP_L[1] + sb.COUNTER, STAR[0][1] * (1 - 0.6 * ht / STAR[0][0]))
+    elif 0 <= ht < 0.1:
         star(k, CONTACT[0] + m.MX, CONTACT[1] + sb.COUNTER, 13 - 30 * ht)
     c.restore()
     if ROOM[0] is None:

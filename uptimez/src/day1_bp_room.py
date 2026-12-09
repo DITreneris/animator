@@ -141,6 +141,7 @@ PAM_OUT = []
 # opt-ins for the film after the cold test of 9 Dec (defaults draw as before)
 DESK_CANON = [False]           # opt-in: Don's desk in the Blueprint desks' colours (bp_set TOP / FRONT), the same shape
 NO_FOLDER = [False]            # Tomas 9 Dec grill A: the folder is out; the mug is the one prop
+DON_HX = [None]                # opt-in (any value): his hands' rows by drawing order (the hook's hx is local; a crossed arm has hx < 0). None: as before
 DON_JOBS = {}                  # don_pose -> (screen-left job, screen-right job) for his hands; default quiet
 ROB_JOBS = {}                  # rob_pose -> (left, right) canon rows for DON 2.0's hands
 MUG = [None]                   # (scale, colour): Pam's mug, drawn UNDER her canon layer so her fingers are over it
@@ -225,8 +226,16 @@ def zone_b(k, st):
     if press:
         kit.ARM_FN[0] = one_arm
     old_hand = kit.HAND[0]
-    dj = DON_JOBS.get(st["don_pose"], ("quiet", "quiet"))
-    kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: hp.draw(k_, dj[1 if hx > st["don_x"] else 0], hx, hy, ww * 1.25, sk, d, 1 if hx > st["don_x"] - sb.DON[0] + sb.DON[0] else -1)
+    hx0 = st["don_x"] if DON_HX[0] is None else 1e9
+    n_ = [0]
+
+    def side_(hx):                                          # as before, or (opt-in) by drawing order: left arm, then right
+        if DON_HX[0] is None:
+            return hx > hx0
+        n_[0] += 1
+        return n_[0] >= 2
+    dj = st.get("don_jobs") or DON_JOBS.get(st["don_pose"], ("quiet", "quiet"))   # don_jobs: opt-in, set by the film
+    kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: (lambda rt: hp.draw(k_, dj[1 if rt else 0], hx, hy, ww * 1.25, sk, d, 1 if rt else -1))(side_(hx))
     try:
         film.person(k, "DON", st["don_x"], sb.DON[1], 1.0, pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
     finally:
@@ -340,6 +349,8 @@ def pam_canon(W, H, cam, x, feet, st):
     import json, subprocess, tempfile
     d = tempfile.mkdtemp(prefix="pam_")
     spec = dict(x=x, feet=feet, s=scale("PAM", feet), pose=pam_pose(st), face=st["pam_face"], look=list(st["pam_look"]))
+    if st.get("pam_mouth"):
+        spec["mouth"] = st["pam_mouth"]                     # opt-in: a viseme for her one word
     if st.get("pam_jobs"):
         spec["jobs"] = list(st["pam_jobs"])                 # opt-in: her canon rows (left, right), e.g. a point
     if st.get("pam_mug") and MUG_FN[0]:
@@ -409,7 +420,16 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
                 ms, mcol = MUG[0]
                 c.save(); c.translate(hx, hy); c.scale(-sc, sc)     # mirrored: the handle in her hand, the mug toward Sofía
                 dk.mug(k, -19.5 * ms, 13 * ms, ms, steam=1.0, col=mcol, rim=True); c.restore()
-            if ps_ is not None:
+            if ps_ is not None and st.get("pam_step") is not None:     # opt-in: she arrives on the `front` row (rules-legs)
+                import on4_scenes as o4_
+                z_ = cam[2]
+                sx_, sy_ = W / 2 + (x - cam[0]) * z_, H / 2 + (f - cam[1]) * z_
+                s_ = scale("PAM", f) * z_ * 0.25                        # 0.25: the row's bob a quarter (no pop when she stops)
+
+                def paint_(fy):
+                    c.set_source_surface(ps_, 0, fy - sy_); c.paint()
+                o4_.stepped(paint_, k, sx_, sy_, s_, 0.40 * H1["PAM"] / 0.25, st["pam_step"], lift=9.0 / 0.25)
+            elif ps_ is not None:
                 c.set_source_surface(ps_, 0, 0); c.paint()
             if st.get("pam_mug") and not MUG[0] and not MUG_FN[0]:
                 (hx, hy) = hands[0]
