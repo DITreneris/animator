@@ -15,7 +15,8 @@ OVERRIDE = {5.6: (415, 345, 2.8), 7.6: (415, 345, 2.8),   # Don and DON 2.0: bot
             18.8: (505, 380, 2.4),                          # the mug from Pam to Sofía: both whole
             16.8: (467, 360, 2.9),                         # "Perfect.": DON 2.0
             17.8: (718, 318, 3.4),                         # Pam at her desk with her thermos (v3's x 730 is the coffee corner)
-            20.2: (548, 360, 2.2)}                         # 17:00: Sofía at the machine, DON 2.0 beside her
+            20.2: (548, 360, 2.2),
+            22.8: (425, 360, 2.9)}                         # Don, the button AND the train on its track: the train is the cause                         # 17:00: Sofía at the machine, DON 2.0 beside her
 
 
 def room_cam(cam):
@@ -43,8 +44,9 @@ def shots():
     mx, my = bps.G(film.m.MX, 700)
     ev = dict(film.EVENING)
     out.append(("E1 the machine pours", (mx + 10, my - 10, 3.0 / r.SC["SOFIA"]), 24.9, ("E1", 0.6)))
-    tc = room_cam((552, 728, 2.0))
-    out.append(("train leaves with the button", tc, 23.5, ("TR", 0.6)))
+    tc = OVERRIDE.get(22.8, room_cam((520, 585, 2.0)))       # the same camera as the press: the button does not jump
+    out.append(("train: his hand still on it", tc, 23.5, ("TR", 0.08)))
+    out.append(("train leaves with the button", tc, 23.5, ("TR", 0.85)))
     gx, gy = bps.G(film.mt.CAM[0], film.mt.CAM[1])
     gc = (gx, gy, film.mt.CAM[2] / r.SC["SOFIA"])
     out.append(("E2 she reaches", gc, 24.9, ("E2", 0.35)))

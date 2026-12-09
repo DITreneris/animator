@@ -91,15 +91,46 @@ def zone_b(k, st):
                                                             # stopping short of the cabinet so the machine stays in view
     dk.robot(k, rob_at[0], rob_at[1], scale("ROBOT", rob_at[1]), st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
              talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
-    don_at = (DON_AT[0] + SC["DON"] * (st["don_x"] - sb.DON[0]), DON_AT[1])
-    film.person(k, "DON", don_at[0], don_at[1], SC["DON"], pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
+    # Don is drawn in v3's own coordinates inside don_space (his scale), so his pressing arm can reach the button on
+    # the train the way v3 drew it; the rig's own arm on that side is hidden (9 Dec: three arms). Cold test 9 Dec:
+    # without the pressing arm, his "hand still on the button as the train leaves" read as a "ta-da".
     c.save(); don_space(c)
+    press = st.get("don_press_am") or st["don_press"]
+    old_fn = kit.ARM_FN[0]
+    side = 1 if st.get("don_press_am") else -1
+
+    def one_arm(k_, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
+        if sx * side > 0:
+            d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+            return sx + (d(a1)[0] + d(a1 + a2)[0]) * ln, sy + (d(a1)[1] + d(a1 + a2)[1]) * ln
+        kit.ARM_FN[0] = old_fn
+        try:
+            return kit.arm(k_, sx, sy, a1, a2, col, skin, seed, ln, w)
+        finally:
+            kit.ARM_FN[0] = one_arm
+    if press:
+        kit.ARM_FN[0] = one_arm
+    try:
+        film.person(k, "DON", st["don_x"], sb.DON[1], 1.0, pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
+    finally:
+        kit.ARM_FN[0] = old_fn
     kit.desk(k, 320, sb.DESK_TOP, 200, 501)
     kit.rect(k, 326, sb.DESK_TOP + 24, 188, 116, (0.55, 0.40, 0.28), 502)
+    btn = None
     if st["part"] > 0.5:
         dk.railway(k, tx, ty, trx, tryy, front=True)
         if st["train"] is not None:
-            dk.train(k, tx, ty, trx, tryy, st["train"], button_y=sb.DESK_TOP - 16, pressed=st["pressed"], plaque=True)
+            btn = dk.train(k, tx, ty, trx, tryy, st["train"], button_y=sb.DESK_TOP - 16, pressed=st["pressed"], plaque=True)
+    p = kit.PEOPLE["DON"]
+    if st.get("don_press_am") and btn is not None:
+        sx_, sy_ = st["don_x"] + 40, sb.DON[1] - 300 * p["h"] + 78 + 14
+        ddx, ddy = btn[0] - 6 - sx_, btn[1] - 12 - sy_
+        dist = min(95.0, math.hypot(ddx, ddy))
+        a0 = math.degrees(math.atan2(ddx, ddy)); b0 = math.degrees(math.acos(dist / 96.0))
+        kit.arm(k, sx_, sy_, a0 + b0, -2 * b0, film.don_v4.SHIRT, p["skin"], 508)
+    if st["don_press"]:
+        body_top = sb.DON[1] - 300 * p["h"] + 78
+        kit.arm(k, st["don_x"] - 40, body_top + 14, sb.DON_PRESS_ARM[0], sb.DON_PRESS_ARM[1], film.don_v4.SHIRT, p["skin"], 509)
     c.restore()
     if st["part"] < 1 and not NO_PARTITION:
         off = PART_TRAVEL * anim.ease(st["part"])
