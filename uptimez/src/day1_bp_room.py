@@ -115,6 +115,8 @@ def coffee_corner(k, st):
 
 
 PAM_OUT = []
+TRAIN_ONLY_TO_PRESS = True     # the tall APPROVAL car comes in for the 9:00 DING and the 17:00 press only
+TRAIN_GONE = (11.2, 22.8)      # v3 seconds: after the morning DING's shot, until it rolls in at 17:00
 NO_PARTITION = True   # Tomas, 9 Dec: "ismesk" - the partition is out; DON 2.0 stands beside Don from frame 0
 
 
@@ -291,6 +293,8 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
     back, desk = lay
     with film.Looks():
         st = dict(film.av2.state(t))
+    if TRAIN_ONLY_TO_PRESS and TRAIN_GONE[0] <= t < TRAIN_GONE[1]:
+        st["train"] = None                                  # between the presses the train is off shot (Tomas 9 Dec, A)
     if st_over:
         st.update(st_over)
     old_mach = dict(film.MACH)
