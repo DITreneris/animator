@@ -1972,3 +1972,70 @@ def frame(k, t):
     if not any(a <= fb <= b for a, b in ONES.get(i, ())):
         f -= fb % 2
     _frame1(k, f / 30 + 1e-6)
+
+
+# ---------------------------------------------------------------- v5 (9 Dec, grill: A, A): the seam inside one shot.
+# Bar 9: the laptop's "Ugh." and eye-roll to frame 36, then a cut to bar 1's OWN shot: the same Don (repo figure, from
+# the front, CAM_A), pleased, the new order in the hand by his side; he looks at it, lights up, and lifts it on an arc
+# round his shoulder to frame 0's pose. The last drawing IS frame 0's pose: no cut at the loop point.
+# (v4e drew a flat block for his vest and a new arm in the laptop's shot: rejected, reverted.)
+SEAM_CUT = 36
+
+
+def _seam_don(k, fb):
+    X, F_, S_ = to_screen(CAM_A, *DON_DOOR)
+    bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+    sh = (X - 40 * S_, F_ + (bt + 14) * S_)
+    start = (sh[0] - 0.62 * 96 * S_, sh[1] - 0.30 * 96 * S_)           # frame 0's hand (b1_don_v4)
+    r1, a1 = math.hypot(start[0] - sh[0], start[1] - sh[1]), math.atan2(start[1] - sh[1], start[0] - sh[0]) % (2 * math.pi)
+    r0, a0 = 0.92 * 96 * S_, math.radians(102)                         # hanging by his side
+    e = ease(clamp((fb - 42) / 12.0))                                  # the lift: frames 42-54, held on frame 0's pose
+    rr, aa = lerp(r0, r1, e), lerp(a0, a1, e)
+    target = (sh[0] + rr * math.cos(aa), sh[1] + rr * math.sin(aa))
+    br = breath("DON")
+    ang, _h = kit_ik(kit.PEOPLE["DON"], S_, -1, target[0], F_ + (target[1] - F_) / br, X, F_, low=True)
+    kit.ARM_POSES["pt_slam"] = ang + (8, 0)
+    if fb < 40:
+        face, look = "pleased", (0, 0.4)
+    elif fb < 50:                                                      # his eyes on the sheet, then the frown
+        d = math.hypot(target[0] - X, target[1] - (F_ + (bt - 44) * S_)) + 1e-6
+        face = "neutral" if fb < 45 else "hard"
+        look = ((target[0] - X) / d, (target[1] - (F_ + (bt - 44) * S_)) / d)
+    else:
+        face, look = "panic", (-0.3, 0.2)                              # frame 0's face
+
+    def sheet(k):
+        printout(k, target[0] - 6, target[1] + 6, lerp(-1.2, -0.35, e), 1.0, flat=0.42)
+
+    def don(k):
+        R.contact(k, X, F_ + 2, 34 * S_ / 0.6)
+        k.c.save(); k.c.translate(X, F_); k.c.scale(1, br); k.c.translate(-X, -F_)
+        try:
+            with canon_hands.people(left="palm"):
+                dv.don(k, X, F_, S_, "pt_slam", face, look=look)
+        finally:
+            k.c.restore()
+    stage(k, CAM_A, on_desk=[_scr(sheet)], front=[don], pam=False)
+
+
+def b8_roll_v5(k, u):
+    fb = u * FPB
+    if fb >= SEAM_CUT:
+        _seam_don(k, fb)
+        return
+    _roll_face_only(k, u)
+
+
+def _roll_face_only(k, u):
+    """b8_roll_v4 without the hand and the printout on the screen."""
+    global new_order
+    keep = new_order
+    new_order = lambda *a, **kw: None
+    try:
+        b8_roll_v4(k, u)
+    finally:
+        new_order = keep
+
+
+BARS[8] = b8_roll_v5
+ONES[8] = [(0, SEAM_CUT)]
