@@ -73,8 +73,11 @@ def _fixed_state(orig):
             s["don_pose"] = DON_PROUD                     # she stands on Sofía's LEFT here: the right arm goes to her
         if 12.2 <= t < 20.2:
             s["rob_room"] = ROB_905
-        if t >= 20.2:                                       # 17:00 with Pam's mug in her hand (grill 18:07, B): coffee in her
-            s.update(sof_mug=True, sof_pose="mug")          # hand, and she still wants the machine's
+        s.update(sof_mug=False, pam_mug=False)              # no mug in the film (cold test of rough cut 10: 3/3 confused; Tomas: A)
+        if s["sof_pose"] in ("mug", SOF_ASK):
+            s["sof_pose"] = "stand"                         # she asks with her words; a raised palm read as DON 2.0's hand (2/3)
+        if 18.8 <= t < 20.2:
+            s.update(pam_pose="point_l", pam_face="wink")   # Pam's help: beside her, a wink and a point at Don and his button
         if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
             u = film.ez(min(1.0, max(0.0, (t - 22.0) / 0.8)))   # Pam's desk (grill A, 9 Dec): out of the ending's frames
             s["rob_room"] = (ROB_1700[0] + (ROB_PAM[0] - ROB_1700[0]) * u, ROB_1700[1] + (ROB_PAM[1] - ROB_1700[1]) * u)
@@ -546,7 +549,7 @@ def _draw(f, cards=True, surf=None):
     layers_for([P["cam"]])
     lay = _LAY[P["cam"]]
     HEADS.clear()
-    CAB[0] = P["cam"] if (P["kind"] == "gag" or (P["kind"] == "end" and P["tag"] in ("E1", "E2"))) else None
+    CAB[0] = None                                           # no mug on the cabinet (A)
     undo = _hook()
     talk = _talk(P)
     try:
