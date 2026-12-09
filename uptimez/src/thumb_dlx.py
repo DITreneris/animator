@@ -210,6 +210,7 @@ def main(out, with_sheet=False):
     print("B2 hand/arm faults:", hands_lr.check(), [a[1][:50] for a in hands_lr.check_arms()])
     if with_sheet:
         sheet([("B (v1)", dict(surfs)["B"]), ("B2", b2)], os.path.join(out, "dlx_cover_v2_checks.png"))
+    b2.write_to_png(os.path.join(out, "..", "dlx_loop_cover.png"))                       # Tomas's OK, 9 Dec: B2 is the cover
 
 
 if __name__ == "__main__":
