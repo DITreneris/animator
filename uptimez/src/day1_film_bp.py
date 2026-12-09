@@ -155,6 +155,7 @@ def apply_fixes():
     r.DON_JOBS[DON_CALL] = ("quiet", "point")
     r.DON_JOBS[DON_PROUD] = ("quiet", "thumb")
     film.mt.JUMP = STARTLE
+    film.mt.HOOP_AMP[0] = 1.5                              # the hoop swings, but stays on her ear (2/3: 'it floats off')
     film.mt.s4.POSES["mug"] = MUG_LOW                     # the mug below her DAY 1 sticker: hand + sticker read as "a white name card"
 
     r.ROB_EVENING = ROB_1700
@@ -188,6 +189,10 @@ def special(tag, u):
     if tag == "E2":                                         # the note falls over 6 frames and lands where it did (the slam)
         slam = min(1.0, max(0.0, (u - 0.37) / 0.17))
         mach = dict(state="waiting" if slam >= 1 else "approved", flap=1.0 - slam)
+        if u >= 0.37:                                       # her hand leaves as the note starts to fall (3/3: her hand on the
+            reach = (-78, 8, 8, 0)                          # falling note read as "she pulls the sign herself")
+            v = film.ez(min(1.0, (u - 0.37) / 0.12))
+            pose = tuple(a_ + (b_ - a_) * v for a_, b_ in zip(reach, film.mt.DOWN))
         if u >= 0.45:                                       # her face after the drop: shock, the eyebrow, then back to
             so = dict(so, sof_face="surprised" if u < 0.86 else ("eyebrow" if u < 0.94 else "neutral"))   # frame 0's calm
     return so, mach, pose
@@ -592,6 +597,24 @@ def mute_sheets(d):
     return out
 
 
+def render(out, wav):
+    """The 540 rough cut: film frames 0..N-1 into ffmpeg with the film's own mix (sound_day1_v5)."""
+    import subprocess
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", "540x960", "-r", "30", "-i", "-",
+           "-i", wav, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k",
+           "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+           "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-t", str(film.DURATION), out]
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for f in range(film.N):
+        s = frame(f); s.flush(); ff.stdin.write(bytes(s.get_data()))
+        if f % 50 == 0:
+            print("frame", f, flush=True)
+    ff.stdin.close(); ff.wait()
+    print("faults:", len(LOG))
+    for f, x in LOG:
+        print(" ", stamp(f), x)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "strip":
         for p in strip(sys.argv[2]):
@@ -599,6 +622,8 @@ if __name__ == "__main__":
         print("faults:", len(LOG))
         for f, x in LOG:
             print(" ", stamp(f), x)
+    elif sys.argv[1] == "render":
+        render(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "mute":
         for p in mute_sheets(sys.argv[2]):
             print(p)

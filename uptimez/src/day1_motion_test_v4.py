@@ -45,6 +45,7 @@ HOOP_L = (m.HOOP[0] - m.MX, m.HOOP[1] - sb.COUNTER)
 _dir = (HOOP_L[0] - AX[0], HOOP_L[1] - AX[1]); _n = math.hypot(*_dir); _dir = (_dir[0] / _n, _dir[1] / _n)
 _reach = s4.HOOP_R + m.FIST_R - 3
 STRIKE = (HOOP_L[0] - _dir[0] * _reach, HOOP_L[1] - _dir[1] * _reach)
+HOOP_AMP = [2.6]                                            # opt-in: the hoop's swing (rad); the film lowers it
 CAM_IN = (m.HOOP[0] - 6, m.HOOP[1] - 10, 3.6)               # the hoop, the knuckles, her eye
 CONTACT = (HOOP_L[0] - _dir[0] * (s4.HOOP_R - 1), HOOP_L[1] - _dir[1] * (s4.HOOP_R - 1))
 RISE0, RISE1 = (AX[0], -150), (AX[0], -176.5)
@@ -148,7 +149,7 @@ def frame(f, surf):
     old = av2.sf, dk.coffee_maker, s4.POSES["press"]
     av2.sf, dk.coffee_maker, s4.POSES["press"] = SofProxy, machine, pose
     if ht >= 0:                                             # the hoop: knocked along the punch, then a damped pendulum
-        th = -2.6 * math.exp(-ht / 0.3) * math.sin(2 * math.pi * 1.6 * ht)                 # out and up, away from her face, then back
+        th = -HOOP_AMP[0] * math.exp(-ht / 0.3) * math.sin(2 * math.pi * 1.6 * ht)                 # out and up, away from her face, then back
         s4.HOOP_KICK[0] = (s4.HOOP_R * math.sin(th) * 1.1, -s4.HOOP_R * (1 - math.cos(th)))   # at most 5.4 up: clear of her eye
     sh = 6 * math.exp(-ht / 0.06) * math.cos(ht * 90) if ht >= 0 else 0
     cam = CAM_IN if INS0 <= f < INS1 else CAM
