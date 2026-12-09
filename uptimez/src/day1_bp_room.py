@@ -85,9 +85,14 @@ def zone_b(k, st):
         dk.railway(k, tx, ty, trx, tryy, front=False)
     c.restore()
     s = SC["ROBOT"]
-    dk.robot(k, ROB_AT[0], ROB_AT[1], s, st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
+    rx, ry = st["rob"]                                      # v3 moves the robot toward Sofía at the machine: she was on its LEFT
+    dx, dy = SC["DON"] * (rx - sb.ROB[0]), SC["DON"] * (ry - sb.ROB[1])
+    rob_at = (min(ROB_AT[0] - dx, 497), ROB_AT[1] + dy)    # here she is on its RIGHT: the same move, mirrored in x,
+                                                            # stopping short of the cabinet so the machine stays in view
+    dk.robot(k, rob_at[0], rob_at[1], scale("ROBOT", rob_at[1]), st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
              talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
-    film.person(k, "DON", DON_AT[0], DON_AT[1], SC["DON"], pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
+    don_at = (DON_AT[0] + SC["DON"] * (st["don_x"] - sb.DON[0]), DON_AT[1])
+    film.person(k, "DON", don_at[0], don_at[1], SC["DON"], pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
     c.save(); don_space(c)
     kit.desk(k, 320, sb.DESK_TOP, 200, 501)
     kit.rect(k, 326, sb.DESK_TOP + 24, 188, 116, (0.55, 0.40, 0.28), 502)
@@ -105,7 +110,7 @@ def zone_b(k, st):
 def people_front(k, st, sof_here):
     c = k.c
     if sof_here:
-        sx, sf = about_don(*st["sof"])
+        sx, sf = SOF_MACH if tuple(st["sof"]) == tuple(sb.SOF_A) else about_don(*st["sof"])
         bps.cabinet  # noqa
         P = mt.SofProxy
         P.BADGE_HOOK = lambda k_, bt, seed: sb.day1_sticker(k_, 2, bt + 30)
