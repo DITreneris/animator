@@ -53,14 +53,23 @@ def room_cam(c, W, H, cam):
     c.translate(W / 2.0, H / 2.0); c.scale(z, z); c.translate(-cx, -cy)
 
 
+HI = [1]                        # opt-in: 2 draws native 1080 (layers at scale 2, every surface with device scale 2)
+
+
+def hi(surface):
+    if HI[0] != 1:
+        surface.set_device_scale(HI[0], HI[0])
+    return surface
+
+
 def layers(W, H, cams):
     d = tempfile.mkdtemp(prefix="bpl_")
-    args = ["python3", LAYERS, d, str(W), str(H), "1"]
+    args = ["python3", LAYERS, d, str(W), str(H), str(HI[0])]
     for cx, cy, z in cams:
         args += [str(cx), str(cy), str(z)]
     subprocess.run(args, check=True, env=dict(os.environ, UPTIMEZ_SRC=UPTIMEZ_SRC), capture_output=True)
-    return [(cairo.ImageSurface.create_from_png(os.path.join(d, "back_%d.png" % i)),
-             cairo.ImageSurface.create_from_png(os.path.join(d, "desk_%d.png" % i))) for i in range(len(cams))]
+    return [(hi(cairo.ImageSurface.create_from_png(os.path.join(d, "back_%d.png" % i))),
+             hi(cairo.ImageSurface.create_from_png(os.path.join(d, "desk_%d.png" % i)))) for i in range(len(cams))]
 
 
 def cabinet(k):

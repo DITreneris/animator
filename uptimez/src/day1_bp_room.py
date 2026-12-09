@@ -369,9 +369,9 @@ def pam_canon(W, H, cam, x, feet, st):
     if st.get("pam_mug") and MUG_FN[0]:
         spec["hide"] = "right"                              # her mug hand is the canon CUP_GRIP, drawn by the film
     open(os.path.join(d, "spec.txt"), "w").write(json.dumps(dict(cam=list(cam), spec=spec)))
-    subprocess.run(["python3", bps.LAYERS, "pam", d, str(W), str(H), "1", os.path.join(d, "spec.txt")], check=True,
+    subprocess.run(["python3", bps.LAYERS, "pam", d, str(W), str(H), str(bps.HI[0]), os.path.join(d, "spec.txt")], check=True,
                    env=dict(os.environ, UPTIMEZ_SRC=bps.UPTIMEZ_SRC), capture_output=True)
-    return cairo.ImageSurface.create_from_png(os.path.join(d, "pam_0.png")), json.load(open(os.path.join(d, "pam_hands.json")))[0]
+    return bps.hi(cairo.ImageSurface.create_from_png(os.path.join(d, "pam_0.png"))), json.load(open(os.path.join(d, "pam_hands.json")))[0]
 
 
 def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None):
@@ -392,7 +392,7 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
     if sof_pose:
         film.mt.s4.POSES["press"] = sof_pose
         sofh.JOBS[0] = ("palm", "quiet")                  # E2: the hand that reaches for the cup, then lets go
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    s = bps.hi(cairo.ImageSurface(cairo.FORMAT_ARGB32, W * bps.HI[0], H * bps.HI[0]))
     c = cairo.Context(s); k = kit.Ctx(c, 0)
     c.set_source_surface(back, 0, 0); c.paint()
     old = (kit.BADGE_HOOK,)

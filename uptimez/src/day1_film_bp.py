@@ -577,7 +577,7 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
             ak = AIM_K[who]
             for sd in (toward, -toward):
                 a_ = (head[0] + sd * ak * head[2], head[1] + MOUTH[who] * head[2])
-                trial = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+                trial = bps.hi(cairo.ImageSurface(cairo.FORMAT_ARGB32, W * bps.HI[0], H * bps.HI[0]))
                 tc = cairo.Context(trial); tc.set_source_surface(surf, 0, 0); tc.paint()
                 b_, t_ = speech.draw(kit.Ctx(tc, 0), txt1, head, aim=a_, **{x: v for x, v in kw.items() if x != "mouth"})
                 if not speech_gate.check(trial, b_, t_, [head] + others, aim=a_, before=speech_gate.snapshot(surf),
@@ -758,6 +758,36 @@ def mute_sheets(d):
     return out
 
 
+def hires():
+    """Native 1080 (CLAUDE.md G5: 2x by device scale, not an upscale): the same drawing in the same 540 x 960 logical
+    space, every surface 2x (speech_gate reads a surface's device scale itself)."""
+    bps.HI[0] = 2
+    _LAY.clear(); _CACHE.clear()
+
+
+def render_hi(out, wav):
+    """The 1080 x 1920 film: as render(), at 2x."""
+    import subprocess
+    hires()
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", "1080x1920", "-r", "30", "-i", "-",
+           "-i", wav, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "192k",
+           "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+           "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-t", str(film.DURATION), out]
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    boxes = {}
+    for f in range(film.N):
+        s = frame(f); s.flush(); ff.stdin.write(bytes(s.get_data()))
+        boxes[f] = [[round(v, 1) for v in b_] for b_ in LAYOUT.get(f, ((), ()))[1]]
+        if f % 50 == 0:
+            print("frame", f, flush=True)
+    ff.stdin.close(); ff.wait()
+    import json
+    json.dump(boxes, open(out + ".boxes.json", "w"))
+    print("faults:", len(LOG))
+    for f, x in LOG:
+        print(" ", stamp(f), x)
+
+
 def render(out, wav):
     """The 540 rough cut: film frames 0..N-1 into ffmpeg with the film's own mix (sound_day1_v5)."""
     import subprocess
@@ -788,6 +818,10 @@ if __name__ == "__main__":
     elif sys.argv[1] == "mute":
         for p in mute_sheets(sys.argv[2]):
             print(p)
+    elif sys.argv[1] == "render_hi":
+        render_hi(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "one_hi":
+        hires(); frame(int(sys.argv[2])).write_to_png(sys.argv[3]); print(LOG)
     elif sys.argv[1] == "one":
         frame(int(sys.argv[2])).write_to_png(sys.argv[3])
         print(LOG)
