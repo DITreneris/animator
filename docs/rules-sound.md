@@ -1,6 +1,6 @@
 # Rules: sound (music stops, silence, voices)
 
-From *Prompt Telephone* loop v3 (lesson 284): "skamba kaip klaida". If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins. Loop sound across the seam is in [`rules-loops.md`](rules-loops.md).
+From *Prompt Telephone* loop v3 (lesson 285): "skamba kaip klaida". If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins. Loop sound across the seam is in [`rules-loops.md`](rules-loops.md).
 
 ## Read this
 
@@ -29,10 +29,13 @@ A whole number of frames and of bars: choose the tempo so a bar is whole frames 
 - An effect lands on its picture's contact frame or one frame after, never earlier.
 - Master: −14 to −16 LUFS, true peak −1 dBTP or under, measured on the encoded file. A working convention; the platforms publish no target.
 
+- The bed 10–14 dB under the voices while they speak; print the per-bar map (voice, effects, music, room). At 17 dB under nobody hears it (lesson 286).
+- `alimiter` needs `level=disabled`.
+
 ## 5. What a measurement cannot say
 
 Whether a voice suits the character, whether the stop is funny, whether two lines blur: a person listens. Name those in the hand-over.
 
 ## Where this was learned
 
-Lesson 284. Film Editing Pro on the music stop with a ring-out (https://www.filmeditingpro.com/the-most-powerful-trailer-editing-technique-you-could-ever-learn/); US patent 8,411,876 on silence read as a dropout; ITU-R BT.1359 and EBU R37 on sound against picture (https://tech.ebu.ch/docs/r/r037.pdf).
+Lesson 285. Film Editing Pro on the music stop with a ring-out (https://www.filmeditingpro.com/the-most-powerful-trailer-editing-technique-you-could-ever-learn/); US patent 8,411,876 on silence read as a dropout; ITU-R BT.1359 and EBU R37 on sound against picture (https://tech.ebu.ch/docs/r/r037.pdf).

@@ -1,6 +1,6 @@
 # Rules: motion (poses, holds, impacts)
 
-From *Prompt Telephone* loop v3 (lesson 284) and the practice research of 9 Dec. Frame counts are at 30 fps, converted from 24 fps animation guides and 60 fps game-feel guides: starting values, tuned by eye on a motion test. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins.
+From *Prompt Telephone* loop v3 (lesson 285) and the practice research of 9 Dec. Frame counts are at 30 fps, converted from 24 fps animation guides and 60 fps game-feel guides: starting values, tuned by eye on a motion test. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins.
 
 ## Read this
 
@@ -26,7 +26,7 @@ Every frame is a function of its number, so the spring is the closed-form underd
 - **Eyes:** a change of gaze takes 3–4 frames. Panic: 2–3 darts of 2–3 px with 6–10 frames between.
 - **Drift:** over a hold of 15 frames or more the pose eases 1–3 % further its own way.
 - A still screen in an insert needs its own life: a cursor, a blink of the face on it, a slow push-in.
-- The engine's line boil is not life (lesson 284).
+- The engine's line boil is not life (lesson 285).
 
 ## 3. Not everything at once
 
@@ -53,4 +53,4 @@ Characters stepped on twos (`f - f % 2`), the camera, shakes and strikes on ones
 
 ## Where this was learned
 
-Lesson 284. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
+Lesson 285. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).

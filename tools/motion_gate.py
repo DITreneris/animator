@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Motion and silence gate for a rendered film (lesson 284, Prompt Telephone loop, 9 Dec: every static gate was
+"""Motion and silence gate for a rendered film (lesson 285, Prompt Telephone loop, 9 Dec: every static gate was
 green and the film was dead: no mouths, frozen holds, 5.6 s of digital silence after the punchline).
 
   python3 tools/motion_gate.py FILM.mp4 [--max-still 30] [--silence-db -60] [--voice t0,t1,x,y,w,h ...]

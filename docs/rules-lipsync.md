@@ -1,6 +1,6 @@
 # Rules: lip sync
 
-From *Prompt Telephone* loop v3 (lesson 284): every line was voiced and no mouth moved, although the repo had solved lip sync four films earlier (lessons 256, 272, 273). This page gathers that method so it is found. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins.
+From *Prompt Telephone* loop v3 (lesson 285): every line was voiced and no mouth moved, although the repo had solved lip sync four films earlier (lessons 256, 272, 273). This page gathers that method so it is found. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins.
 
 ## Read this
 
@@ -48,4 +48,4 @@ The 2-frame lead in section 2 is new to this repo (the old films placed mouths o
 
 ## Where this was learned
 
-Lesson 284. Rhubarb Lip Sync (https://github.com/DanielSWolf/rhubarb-lip-sync); Escape Studios Animation Blog, "Lipsync - Two Frames Ahead of the Audio" (https://escapestudiosanimation.blogspot.com/2022/04/lipsync-two-frames-ahead-of-audio.html); Aneja and Li, Adobe Research (https://arxiv.org/pdf/1910.08685).
+Lesson 285. Rhubarb Lip Sync (https://github.com/DanielSWolf/rhubarb-lip-sync); Escape Studios Animation Blog, "Lipsync - Two Frames Ahead of the Audio" (https://escapestudiosanimation.blogspot.com/2022/04/lipsync-two-frames-ahead-of-audio.html); Aneja and Li, Adobe Research (https://arxiv.org/pdf/1910.08685).
