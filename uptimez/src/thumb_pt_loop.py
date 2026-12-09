@@ -59,9 +59,9 @@ def glint(c, x, y, r, rot=0.3):
     c.set_source_rgb(*INK); c.set_line_width(max(1.6, r * 0.07)); c.stroke(); c.restore()
 
 
-def laptop(k, x, y, w, screen):
+def laptop(k, x, y, w, screen, desk=0.67):
     """on the desk: its top runs off the frame's bottom and hides the legs (crop legs, never faces)"""
-    yd = y + w * 0.62 + w * 0.05
+    yd = y + w * desk
     kit.cut(k, [(-20, yd), (560, yd), (560, 1200), (-20, 1200)], P._bs.TOP, shadow=False, lw=2.4)
     sx, sy, sw, sh = ls.laptop_body(k, x, y, w)
     k.c.save(); k.c.rectangle(sx, sy, sw, sh); k.c.clip()
@@ -140,6 +140,69 @@ def cover_c():
     return canvas(d, "DID YOU MEAN BALD?", dim=0.06)
 
 
+# ---------------------------------------------------------------- v2 (9 Dec, an outside review of v1: A wins, polish it)
+RED = (0.90, 0.16, 0.14)
+
+
+def headline2(c, lines, y, size, lw=20, gap=1.02):
+    """Lines of (text, colour) runs, centred; the review's accent: the one word the joke turns on in red."""
+    c.select_font_face("Lilita One")
+    for li, runs in enumerate(lines):
+        sz = size if not isinstance(runs, tuple) else runs[1]
+        runs = runs if not isinstance(runs, tuple) else runs[0]
+        c.set_font_size(sz)
+        w = sum(c.text_extents(t).x_advance for t, _ in runs)
+        while w > 990:
+            sz -= 4; c.set_font_size(sz); w = sum(c.text_extents(t).x_advance for t, _ in runs)
+        x = 540 - w / 2
+        for pas in (0, 1, 2):
+            xx = x
+            for t, col in runs:
+                if pas == 0:
+                    c.move_to(xx + 8, y + 10); c.text_path(t); c.set_source_rgba(0, 0, 0, 0.35); c.fill()
+                elif pas == 1:
+                    c.move_to(xx, y); c.text_path(t); c.set_source_rgb(*INK); c.set_line_width(lw); c.set_line_join(1); c.stroke()
+                else:
+                    c.move_to(xx, y); c.text_path(t); c.set_source_rgb(*col); c.fill()
+                xx += c.text_extents(t).x_advance
+        nxt = lines[li + 1][1] if li + 1 < len(lines) and isinstance(lines[li + 1], tuple) else sz
+        y += nxt * 0.80 * gap
+
+
+def cover_a2(lines, ty, size, up=96, scale=1.12):
+    """A improved: Don 5 % bigger and Pam 10 % smaller (he is the centre); his eyes on the laptop, theirs on him; the
+    post's head bigger with a stronger shine; no badges cut by the laptop; the wall's edges 12 % darker; the laptop's
+    base inside the grid crop; BALD. in red."""
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1080, 1920)
+    c = cairo.Context(surf)
+    c.save(); c.scale(2, 2)
+    k = kit.Ctx(c, 0)
+    wall(c, dim=0.12)
+    c.save(); c.translate(270, 250); c.scale(scale, scale); c.translate(-270, -250 - up)
+    rv.rush(k, 104, feet_for("RUSH", 462, 1.5), 1.5, "panic", "frantic", look=(1.0, -0.1), seed=639, badge=False)
+    pm.pam(k, 424, feet_for("PAM", 478, 1.35), 1.35, "stand", "peer", look=(-1, 0), badge=False)
+    dv.don(k, 268, feet_for("DON", 426, 2.0), 2.0, "stand", "panic", look=(0, 1.0), badge=False, stain=False)
+
+    def scr(sx, sy, sw, sh):
+        c.set_source_rgb(0.72, 0.85, 0.95); c.rectangle(sx, sy, sw, sh); c.fill()
+        c.save(); c.translate(sx + sw / 2, sy + sh * 0.62); c.scale(1.10, 1.10); c.translate(-(sx + sw / 2), -(sy + sh * 0.62))
+        ls.don_photo(k, sx, sy, sw, sh)
+        c.restore()
+        glint(c, sx + sw * 0.64, sy + sh * 0.14, sw * 0.16)
+        glint(c, sx + sw * 0.27, sy + sh * 0.14, sw * 0.08, rot=0.1)
+        glint(c, sx + sw * 0.80, sy + sh * 0.42, sw * 0.05, rot=0.5)
+    laptop(k, 122, 618, 296, scr, desk=0.26)                           # the desk's far edge higher: no trouser legs beside the laptop
+    c.restore(); c.restore()
+    headline2(c, lines, ty, size)
+    return surf
+
+
+W_ = (1, 1, 1)
+A2 = (("A2a", lambda: cover_a2([[("BOLD. NOT ", W_), ("BALD.", RED)]], 392, 136)),
+      ("A2b", lambda: cover_a2([([("BOLD. NOT", W_)], 150), ([("BALD.", RED)], 230)], 356, 140, up=4, scale=1.0)),
+      ("A2c", lambda: cover_a2([[("I SAID ", W_), ("BOLD!", RED)]], 392, 150)))
+
+
 COVERS = (("A", cover_a), ("B", cover_b), ("C", cover_c))
 
 
@@ -154,6 +217,7 @@ def sheet(surfs, path):
         c.set_source_rgba(1, 0.2, 0.2, 0.9); c.set_line_width(1.5); c.set_dash([6, 4])
         c.rectangle(x, 40 + 60, 270, 360); c.stroke(); c.set_dash([])
         c.set_source_rgb(1, 1, 1); c.set_font_size(18); c.move_to(x, 28); c.show_text(name + "  (grid crop dashed)")
+        c.set_source_rgba(0.3, 0.6, 1, 0.8); c.set_line_width(1); c.rectangle(x, 40, 270, 60); c.rectangle(x, 40 + 418, 270, 62); c.stroke()
         x2 = n * 300 + 30 + i * 140
         c.save(); c.translate(x2, 40); c.scale(120 / 1080.0, 120 / 1080.0); c.set_source_surface(s, 0, 0); c.paint(); c.restore()
         c.set_source_rgb(1, 1, 1); c.move_to(x2, 28); c.show_text(name + " 120 px")
@@ -167,6 +231,11 @@ def main(out, with_sheet=False):
         s = f(); s.write_to_png(os.path.join(out, "pt_loop_cover_v1%s.png" % n)); surfs.append((n, s))
     if with_sheet:
         sheet(surfs, os.path.join(out, "pt_loop_cover_v1_checks.png"))
+    s2 = [("A (v1)", surfs[0][1])]
+    for n, f in A2:
+        s_ = f(); s_.write_to_png(os.path.join(out, "pt_loop_cover_v2%s.png" % n)); s2.append((n, s_))
+    if with_sheet:
+        sheet(s2, os.path.join(out, "pt_loop_cover_v2_checks.png"))
 
 
 if __name__ == "__main__":
