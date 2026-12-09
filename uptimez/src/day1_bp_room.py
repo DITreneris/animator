@@ -27,6 +27,29 @@ from charsheets import corp, wrap
 #   the press (down)   point_t  hands_ps   fingertip on the cap's top, the forearm solved by two bones of 48
 #   train shot, free   palm     hands_ps   palm mid-chest (bt+44, 14 to the arm's side), elbow low
 canon_hands.setup()
+import day1_sofia_hands as sofh                      # Sofía's canon hands (Tomas 9 Dec, "tobulinam")
+_SOF_RIG = film.mt.SofProxy.sofia
+
+
+def _sofia_canon(k, x, feet, *a, **kw):
+    return sofh.sofia(_SOF_RIG, k, x, feet, *a, **kw)
+
+
+film.mt.SofProxy.sofia = staticmethod(_sofia_canon)
+
+
+def gag_jobs(f):
+    """Her hands through the opening (the motion test's frame numbers): the press, the hit, the rest."""
+    mt = film.mt
+    if f < mt.RELEASE0:
+        return ("point", "quiet")
+    if f < mt.HIT - 1:
+        return ("palm", "quiet")                          # let go, on its way back
+    if f < mt.END0:
+        return ("palm", "palm")                           # both up to her chest
+    return ("quiet", "quiet")
+
+
 TIP = 38.0                         # point_t's fingertip from its wrist point, along the forearm (measured at kit scale 1)
 HW = 17 * 1.15                     # the hand width kit.arm passes to its hook (w * 1.15)
 
@@ -257,10 +280,11 @@ def people_front(k, st, sof_here):
         P.BADGE_HOOK = lambda k_, bt, seed: sb.day1_sticker(k_, 2, bt + 30)
         try:
             folder = "tuck" if st["sof_named"] in ("stand", "tuck", "mug") else ("offer" if st["sof_named"] == "offer" else "none")
-            sof = P.sofia(k, sx, sf, scale("SOFIA", sf), st["sof_pose"], st["sof_face"], look=st["sof_look"], lag=st["sof_lag"], seed=7, folder=folder)
+            sof = P.sofia(k, sx, sf, scale("SOFIA", sf), st["sof_pose"], st["sof_face"], look=st["sof_look"], lag=st["sof_lag"], seed=7, folder=folder,
+                          mug=bool(st["sof_mug"]) and st["sof_pose"] == "mug")
         finally:
             P.BADGE_HOOK = None
-        if st["sof_mug"]:
+        if st["sof_mug"] and st["sof_pose"] != "mug":
             hx, hy = sof["hands"][1]
             c.save(); c.translate(hx, hy); c.scale(scale("SOFIA", sf), scale("SOFIA", sf)); dk.mug(k, 4, 8, 1.0, steam=1.0); c.restore()
     PAM_OUT.clear()
@@ -307,6 +331,7 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
     old_press = film.mt.s4.POSES["press"]
     if sof_pose:
         film.mt.s4.POSES["press"] = sof_pose
+        sofh.JOBS[0] = ("palm", "quiet")                  # E2: the hand that reaches for the cup, then lets go
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(s); k = kit.Ctx(c, 0)
     c.set_source_surface(back, 0, 0); c.paint()
@@ -321,7 +346,11 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
             c.save(); bps.room_cam(c, W, H, cam); c.translate(742, 330); c.scale(SC["PAM"], SC["PAM"])
             dk.thermos(k, 0, 0); c.restore()
         if gag_f is not None:
-            bps.draw_gag(s, W, H, cam, gag_f)                  # the cabinet, the machine, Sofía, the arm: the opening's own frame
+            sofh.JOBS[0] = gag_jobs(gag_f)
+            try:
+                bps.draw_gag(s, W, H, cam, gag_f)
+            finally:
+                sofh.JOBS[0] = None                  # the cabinet, the machine, Sofía, the arm: the opening's own frame
         else:
             c.save(); bps.room_cam(c, W, H, cam); coffee_corner(k, st); c.restore()
         c.save(); bps.room_cam(c, W, H, cam)
@@ -341,6 +370,7 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
         kit.BADGE_HOOK = old[0]
         film.MACH.clear(); film.MACH.update(old_mach)
         film.mt.s4.POSES["press"] = old_press
+        sofh.JOBS[0] = None
     return s
 
 

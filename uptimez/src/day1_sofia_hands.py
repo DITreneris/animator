@@ -1,0 +1,96 @@
+"""Day One v4: Sofía's hands are the canon's (Tomas 9 Dec: "tobulinam", the hand-job table of that day).
+sofia_v4 with NO_BALL (the Noir 2 v44 way): her rig draws the arms and leaves the wrists bare; this draws the canon
+hand of the job at each wrist, along the forearm, screen-left arm -1 / screen-right +1 (hands_lr's sides).
+
+  pose            left        right       row
+  stand / REST    quiet       quiet       hands_ps
+  tuck            clutch      quiet       canon_hands.clutch (the folder's edge)
+  offer           board_two   board_two   hands_v6.board_two (the folder, then a clutch at each upper corner)
+  mug             quiet       wrap_palm   hands_v6.wrap_palm round the mug (back, the mug, front)
+  "Pam?" raised   quiet       palm        hands_ps (v6 palm)
+  press (0:00)    point       quiet       hands_ps: the fingertip on the BREW button, level
+  hit (JUMP)      palm        palm        both hands up to her chest, open
+  reach (E2)      palm        quiet       the hand that reaches for a thing
+JOBS[0] overrides the table for one drawing: (left, right)."""
+import math
+import kit
+import sofia_v4 as sv
+import canon_hands
+import hands_ps as hp
+import hands_v6 as h6
+
+canon_hands.setup()
+W_F = 15 * 1.15 * 1.25          # the canon's female hand (15) through kit.arm's hook scale (x1.15, x1.25)
+JOBS = [None]
+SKIN = sv.SKIN
+FOLDER = sv.FOLDER
+
+
+def _d(a):
+    return math.sin(math.radians(a)), math.cos(math.radians(a))
+
+
+def jobs_for(pose):
+    if JOBS[0] is not None:
+        return JOBS[0]
+    if pose in ("stand",):
+        return ("quiet", "quiet")
+    if pose == "tuck":
+        return ("clutch", "quiet")
+    if pose == "offer":
+        return ("board_two", "board_two")
+    if pose == "mug":
+        return ("quiet", "wrap_palm")
+    if isinstance(pose, str) and pose.startswith("_tw_"):
+        return ("quiet", "palm")                       # "Pam?": the right hand raised, open
+    if pose == "press":
+        return ("point", "quiet")
+    return ("quiet", "quiet")
+
+
+def sofia(orig, k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0), lag=(0, 0), seed=7, badge=True,
+          folder=None, mug=False):
+    """sofia_v4.sofia with the canon's hands. orig: the function that draws the rig (sofia_v4.sofia or a proxy).
+    mug: draw the mug in her right hand here (between the wrap's back and front)."""
+    left, right = jobs_for(pose)
+    rig_folder = "none" if left == "board_two" else folder
+    sv.NO_BALL[0] = True
+    try:
+        o = orig(k, x, feet, s, pose, face_kind, look=look, lag=lag, seed=seed, badge=badge, folder=rig_folder)
+    finally:
+        sv.NO_BALL[0] = False
+    a = sv.POSES.get(pose) or kit.ARM_POSES[pose]
+    bt = -300 * sv.H + 78
+    c = k.c
+    c.save(); c.translate(x, feet); c.scale(s, s)
+    ends = []
+    for i, side in enumerate((-1, 1)):
+        a1, a2 = a[2 * i], a[2 * i + 1]
+        sx, sy = side * 40, bt + 14
+        ln = 40 if (pose == "twirl" and side == 1) else 48
+        ex, ey = sx + _d(a1)[0] * ln, sy + _d(a1)[1] * ln
+        hx, hy = ex + _d(a1 + a2)[0] * ln, ey + _d(a1 + a2)[1] * ln
+        ends.append((hx, hy, _d(a1 + a2), side))
+    if left == "board_two":
+        (ax, ay, _, _), (bx, by, _, _) = ends
+        fx, fy = (ax + bx) / 2, (ay + by) / 2 - 6
+        def board(k_):
+            kit.rect(k_, fx - 34, fy - 26, 68, 50, FOLDER, seed + 51, lw=2)
+            k_.c.set_source_rgb(1, 1, 1); k_.c.rectangle(fx - 22, fy - 16, 30, 7); k_.c.fill()
+        h6.board_two(k, fx, fy - 1, 68, 50, 0.0, W_F, SKIN, SKIN, board)
+    else:
+        for (hx, hy, d, side), job in zip(ends, (left, right)):
+            if job == "clutch":
+                canon_hands.clutch(k, hx, hy, W_F, SKIN, side)
+            elif job == "wrap_palm":
+                ang = math.atan2(d[1], d[0]) + math.pi / 2
+                h6.wrap_palm(c, hx, hy, W_F, math.pi / 2, SKIN, side, "back")
+                if mug:
+                    import day1_kit as dk
+                    dk.mug(k, hx - 18, hy + 13, 1.0, steam=1.0)    # her fingers round its handle (handle at mug x+16..23, y-13)
+                h6.wrap_palm(c, hx, hy, W_F, math.pi / 2, SKIN, side, "front")
+            else:
+                hp.draw(k, job, hx, hy, W_F, SKIN, d, side)
+    c.restore()
+    o["canon_hands"] = (left, right)
+    return o
