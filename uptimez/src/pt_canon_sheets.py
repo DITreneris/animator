@@ -11,7 +11,7 @@ import pt42
 import pt4
 import don_v4 as dv
 import pam_mf as pm
-import rush_v2 as rv
+import rush_v3 as rv
 from kit import INK, rect, ellipse
 
 W, H, SC = 1200, 780, 2
@@ -69,7 +69,7 @@ EXPRS = [("neutral", (0, 0)), ("panic", (0, 0)), ("frantic", (0.5, 1)), ("ew", (
 
 
 def rush_sheet(out):
-    surf, c, k = base("RUSH", "Sales · panics first, thinks never · v2: the canon pass for the Prompt Telephone loop")
+    surf, c, k = base("RUSH", "Sales · The Human Emergency: mistakes speed for competence · v3")
     # front, on his teal wall
     box(c, 20, 76, 250, 470, fill=TEAL)
     clip(c, 20, 76, 250, 470); rv.rush(k, 145, 520, 1.38, "stand", "neutral", seed=601); c.restore()
@@ -81,13 +81,13 @@ def rush_sheet(out):
     dv.don(k, 370, 336, 0.62, "stand", "neutral"); pm.pam(k, 460, 336, 0.62, "stand", "neutral")
     rv.rush(k, 550, 336, 0.62, "stand", "neutral")
     c.restore()
-    t(c, "DON v4 · PAM mf · RUSH v2 (same scale)", 296, 345, 8.5, col=GREY)
+    t(c, "DON v4 · PAM mf · RUSH v3 (same scale)", 296, 345, 8.5, col=GREY)
     # expressions
     t(c, "EXPRESSIONS", 640, 92, 10, bold=True)
     for i, (f, lk) in enumerate(EXPRS):
         x, y = 640 + (i % 4) * 136, 100 + (i // 4) * 126
         box(c, x, y, 130, 120, f)
-        clip(c, x, y, 130, 106); rv.rush(k, x + 65, y + 330, 1.05, "stand", f, look=lk, seed=610 + i); c.restore()
+        clip(c, x, y, 130, 106); rv.rush(k, x + 38, y + 330, 1.05, "stand", f, look=lk, seed=610 + i); c.restore()
     # poses for this film
     t(c, "POSES FOR THE LOOP", 290, 380, 10, bold=True)
     poses = [("stand", "neutral", (0, 0), None), ("type · frantic", "frantic", (0.5, 1), "type"),
@@ -102,13 +102,13 @@ def rush_sheet(out):
             rv.sanitiser(k, p["hands"][1], 0.56, 640)
         c.restore()
     # what changed
-    t(c, "WHAT CHANGED (v1 → v2)", 20, 580, 10, bold=True)
+    t(c, "WHAT CHANGED (v1 → v3)", 20, 580, 10, bold=True)
     box(c, 20, 588, 250, 176)
     clip(c, 20, 588, 250, 176)
     pt42.branded_person(k, "RUSH", 85, 756, 0.55 / kit.PEOPLE["RUSH"]["h"], pose="stand", face="neutral", seed=71)
     rv.rush(k, 205, 756, 0.55, "stand", "neutral")
     c.restore()
-    t(c, "v1", 80, 600, 9, bold=True, col=GREY); t(c, "v2", 200, 600, 9, bold=True, col=GREY)
+    t(c, "v1", 80, 600, 9, bold=True, col=GREY); t(c, "v3", 200, 600, 9, bold=True, col=GREY)
     # colours
     t(c, "COLOURS", 290, 612, 10, bold=True)
     sw = [("skin", kit.PEOPLE["RUSH"]["skin"]), ("hair", kit.PEOPLE["RUSH"]["hair"]), ("shirt", rv.SHIRT),
@@ -121,12 +121,14 @@ def rush_sheet(out):
         t(c, lbl, x, 662, 8, bold=True)
         t(c, "#%02X%02X%02X" % tuple(int(v * 255) for v in col), x, 673, 7.5, col=GREY)
     # who / costume / rules
-    y = wrap(c, "WHO HE IS — Sales. Panics first, thinks never: types before he reads and rejects every "
-                "correction. In Prompt Telephone he wipes VIRAL off with sanitiser, types \"Bald.\" and stabs NO.",
+    y = wrap(c, "WHO HE IS — The Human Emergency. He mistakes speed for competence: he acts before he "
+                "understands, causes the crisis, then heroically tries to fix it. In Prompt Telephone he wipes VIRAL off with sanitiser, types \"Bald.\" and stabs NO.",
              290, 700, 9.5, 520)
-    wrap(c, "COSTUME — Same head, skin, hair, height, white shirt and red tie as v1. New: collar over the knot, "
-            "charcoal trousers, belt, black shoes, a pocket with two pens, the Day One badge, one cowlick that "
-            "stands up. Sweat drop at the temple on every nervous face.", 290, y + 4, 9.5, 520)
+    wrap(c, "COSTUME — Same head, skin, height, white shirt and red tie as v1. v2: collar, charcoal trousers, belt, "
+            "black shoes, the Day One badge, a sweat drop on nervous faces. v3 (review 9 Dec): a natural hairline "
+            "(not a helmet), the cowlick 30 % bigger and alive (up in a panic, drooping when let down), the tie "
+            "always crooked, a 5° lean into the hurry, asymmetric brows, three pens and one uncapped, panic with "
+            "tiny pupils.", 290, y + 4, 9.5, 520)
     wrap(c, "RULES — Faces never covered; reactions face the camera. Shorter than DON, about PAM's height. "
             "New faces: ew (the sanitiser), sure (the NO), frantic (typing). Voice: fast, high, breathless "
             "(Kokoro, dry).", 830, 612, 9.5, 350)
@@ -141,45 +143,103 @@ def rush_sheet(out):
     surf.write_to_png(out)
 
 
-# ---------------------------------------------------------------- LAPTOP v2
-def laptop_body(k, x, y, w, seed=3000):
-    """The deadpan laptop: lid, screen, base. Returns the screen rect."""
-    h = w * 0.64
-    rect(k, x - w * 0.04, y + h, w * 1.08, w * 0.05, (0.55, 0.56, 0.6), seed)
-    rect(k, x, y, w, h, (0.18, 0.18, 0.21), seed + 1)
-    m = w * 0.025
+# ---------------------------------------------------------------- LAPTOP v3
+# v3 (Tomas 9 Dec, outside review of v2): one seed, so the body is identical in every frame; a keyboard deck
+# in perspective, hinge, trackpad and a green LED, so it reads as a laptop and not a TV; a thin highlight on
+# the lid; the UI clean and geometric (the body stays hand-drawn); one eye system: small white eyes whose size
+# never changes, only the pupils move (looks, the freeze, the eye-roll).
+LSEED = 3000
+LID, DECK, DECK_DARK = (0.18, 0.18, 0.21), (0.62, 0.63, 0.67), (0.45, 0.46, 0.50)
+LED = (0.20, 0.85, 0.45)
+
+
+def laptop_body(k, x, y, w, seed=LSEED):
+    """The laptop, always with the same seed. Returns the screen rect."""
+    c = k.c
+    h = w * 0.62
+    d = w * 0.14                                                           # depth of the deck in perspective
+    cut_ = kit.cut
+    cut_(k, [(x - w * 0.02, y + h), (x + w * 1.02, y + h), (x + w * 1.10, y + h + d), (x - w * 0.10, y + h + d)],
+         DECK, seed=LSEED + 10) if False else None
+    kit.cut(k, [(x - w * 0.02, y + h), (x + w * 1.02, y + h), (x + w * 1.10, y + h + d), (x - w * 0.10, y + h + d)],
+            DECK)
+    c.set_source_rgb(*DECK_DARK); c.rectangle(x - w * 0.10, y + h + d, w * 1.20, w * 0.018); c.fill()   # darker edge
+    c.set_source_rgba(*DECK_DARK, 0.55)                                                         # key rows
+    for r in range(2):
+        yy = y + h + d * (0.22 + r * 0.26)
+        c.rectangle(x + w * (0.10 - r * 0.02), yy, w * (0.80 + r * 0.04), d * 0.14); c.fill()
+    c.set_source_rgb(*DECK_DARK); c.set_line_width(1.2)                                       # trackpad
+    c.rectangle(x + w * 0.40, y + h + d * 0.74, w * 0.20, d * 0.20); c.stroke()
+    ellipse(k, x + w * 0.94, y + h + d * 0.55, 2.2, 2.2, LED, LSEED + 3, shadow=False, outline=False)  # the LED
+    rect(k, x, y, w, h, LID, LSEED + 1)
+    c.set_source_rgba(1, 1, 1, 0.22); c.set_line_width(1.6)                                   # thin lid highlight
+    c.move_to(x + w * 0.06, y + 3.5); c.line_to(x + w * 0.55, y + 3.5); c.stroke()
+    m = w * 0.03
     sx, sy, sw, sh = x + m, y + m, w - 2 * m, h - 2 * m
-    rect(k, sx, sy, sw, sh, SCREEN, seed + 2, shadow=False, lw=1.5)
+    c.set_source_rgb(*SCREEN); c.rectangle(sx, sy, sw, sh); c.fill()                         # the screen: clean
+    c.set_source_rgba(1, 1, 1, 0.5); c.set_line_width(2)                                      # faint glass sheen
+    c.move_to(sx + sw * 0.70, sy + 2); c.line_to(sx + sw * 0.56, sy + sh * 0.45); c.stroke()
     return sx, sy, sw, sh
 
 
+def face3(k, cx, cy, s, look=(0, 0), roll=None):
+    """Small white eyes (same size always), pupils only move; flat mouth. roll 0..1 = the eye-roll."""
+    c = k.c
+    for dx in (-40, 40):
+        ex = cx + dx * s
+        c.set_source_rgb(1, 1, 1); c.arc(ex, cy, 13 * s, 0, 2 * math.pi); c.fill_preserve()
+        c.set_source_rgb(*INK); c.set_line_width(2.4 * s); c.stroke()
+        if roll is not None:
+            a = math.pi + roll * math.pi * 0.5                        # from the side, up, held at the top
+            px, py = ex + math.cos(a) * 7.5 * s, cy + math.sin(a) * 7.5 * s
+        else:
+            px, py = ex + look[0] * 6 * s, cy + look[1] * 6 * s
+        c.set_source_rgb(*INK); c.arc(px, py, 5.5 * s, 0, 2 * math.pi); c.fill()
+    c.set_line_width(4.5 * s); c.set_line_cap(1)
+    c.move_to(cx - 26 * s, cy + 34 * s); c.line_to(cx + 26 * s, cy + 34 * s); c.stroke()
+
+
+def _box(c, x, y, w, h, fill, r=6, lw=2.0, line=INK):
+    """A clean UI card (no jitter: the AI is the tidy one)."""
+    brand._rrect(c, x, y, w, h, r); c.set_source_rgb(*fill); c.fill_preserve()
+    c.set_source_rgb(*line); c.set_line_width(lw); c.stroke()
+
+
+def _ctext(c, s_, x, y, size, col=INK, bold=True):
+    c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    c.set_font_size(size); e = c.text_extents(s_)
+    c.set_source_rgb(*col); c.move_to(x - e.x_advance / 2, y + size * 0.35); c.show_text(s_)
+
+
 def ui_chat(k, sx, sy, sw, sh, typed):
+    c = k.c
     s = sw / 466
-    pt4.laptop_face(k, sx + sw / 2, sy + 70 * s, look=(0, 0.6), scale=s)
-    bx, by, bw, bh = sx + 16 * s, sy + sh - 96 * s, sw - 32 * s, 80 * s
-    rect(k, bx, by, bw, bh, (1, 1, 1), 3100, shadow=False, lw=2)
-    k.c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); k.c.set_font_size(60 * s)
-    k.c.move_to(bx + 18 * s, by + 60 * s); k.c.set_source_rgb(*INK); k.c.show_text(typed)
+    face3(k, sx + sw / 2, sy + 68 * s, s * 1.2, look=(-0.3, 0.8))
+    bx, by, bw, bh = sx + 18 * s, sy + sh - 92 * s, sw - 36 * s, 74 * s
+    _box(c, bx, by, bw, bh, (1, 1, 1), r=8 * s)
+    c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(56 * s)
+    c.set_source_rgb(*INK); c.move_to(bx + 20 * s, by + 56 * s); c.show_text(typed)
 
 
 def ui_dialog(k, sx, sy, sw, sh, pressed=False):
+    c = k.c
     s = sw / 466
     ui_chat(k, sx, sy, sw, sh, "Bald.")
-    dx, dy, dw, dh = sx + 30 * s, sy + 26 * s, sw - 60 * s, 176 * s
-    rect(k, dx, dy, dw, dh, (1, 1, 1), 3110, lw=2.5)
-    kit.text(k, "Did you mean:", dx + dw / 2, dy + 38 * s, 32 * s, INK)
-    kit.text(k, "Bold?", dx + dw / 2, dy + 82 * s, 46 * s, INK)
-    rect(k, dx + 30 * s, dy + 114 * s, 140 * s, 48 * s, UI_GREEN, 3111, lw=2)
-    kit.text(k, "Yes", dx + 100 * s, dy + 138 * s, 28 * s, (1, 1, 1))
-    off = 4 * s if pressed else 0
-    rect(k, dx + dw - 170 * s, dy + 114 * s + off, 140 * s, 48 * s, UI_RED if pressed else UI_GREY, 3112, lw=2)
-    kit.text(k, "NO", dx + dw - 100 * s, dy + 138 * s + off, 28 * s, (1, 1, 1))
+    dx, dy, dw, dh = sx + 36 * s, sy + 24 * s, sw - 72 * s, 168 * s
+    _box(c, dx, dy, dw, dh, (1, 1, 1), r=10 * s, lw=2.5)
+    _ctext(c, "Did you mean:", dx + dw / 2, dy + 34 * s, 28 * s, bold=False)
+    _ctext(c, "Bold?", dx + dw / 2, dy + 76 * s, 44 * s)
+    _box(c, dx + 28 * s, dy + 112 * s, 140 * s, 42 * s, UI_GREEN, r=21 * s, lw=0)
+    _ctext(c, "Yes", dx + 98 * s, dy + 133 * s, 24 * s, (1, 1, 1))
+    off = 3 * s if pressed else 0
+    _box(c, dx + dw - 168 * s, dy + 112 * s + off, 140 * s, 42 * s, UI_RED if pressed else UI_GREY, r=21 * s, lw=0)
+    _ctext(c, "NO", dx + dw - 98 * s, dy + 133 * s + off, 24 * s, (1, 1, 1))
 
 
 def don_photo(k, x0, y0, w, h):
-    """DON v4's own drawing, head and shoulders, clipped into the post's photo (pt4.don_portrait drew the old DON)."""
+    """DON v4's own drawing, head and shoulders, clipped into the post's photo."""
     c = k.c
-    rect(k, x0, y0, w, h, (0.72, 0.85, 0.95), 3125, shadow=False, lw=1.5)
+    c.set_source_rgb(0.72, 0.85, 0.95); c.rectangle(x0, y0, w, h); c.fill()
     c.save(); c.rectangle(x0, y0, w, h); c.clip()
     sc = h / 200 * 1.85
     dv.don(k, x0 + w / 2, y0 + h * 0.52 + 302 * sc, sc, "stand", "smug", seed=3126, badge=False, stain=False)
@@ -187,17 +247,17 @@ def don_photo(k, x0, y0, w, h):
 
 
 def ui_post(k, sx, sy, sw, sh):
-    """The simplified post (grill 9 Dec): logo + name, DON's photo, BALD, the reactions. No caption, no action bar."""
+    """The simplified post (grill 9 Dec): logo + name, DON's photo, BALD, the reactions."""
     s = sw / 466
     c = k.c
-    rect(k, sx, sy, sw, sh, (1, 1, 1), 3120, shadow=False, lw=1.5)
-    brand.mark(c, sx + 12 * s, sy + 10 * s, 34 * s, zzz=False)
-    t(c, "UptimeZ Inc.", sx + 54 * s, sy + 34 * s, 20 * s, bold=True)
-    don_photo(k, sx + 14 * s, sy + 52 * s, sw - 28 * s, sh - 128 * s)
-    kit.text(k, "BALD", sx + sw / 2, sy + sh - 48 * s, 44 * s, INK)
+    c.set_source_rgb(1, 1, 1); c.rectangle(sx, sy, sw, sh); c.fill()
+    brand.mark(c, sx + 14 * s, sy + 10 * s, 32 * s, zzz=False)
+    t(c, "UptimeZ Inc.", sx + 56 * s, sy + 32 * s, 19 * s, bold=True)
+    don_photo(k, sx + 14 * s, sy + 50 * s, sw - 28 * s, sh - 124 * s)
+    _ctext(c, "BALD", sx + sw / 2, sy + sh - 48 * s, 42 * s)
     for i, col in enumerate([(0.24, 0.45, 0.85), (0.88, 0.25, 0.30), (0.97, 0.72, 0.15)]):
-        ellipse(k, sx + (22 + i * 16) * s, sy + sh - 16 * s, 8 * s, 8 * s, col, 3130 + i, shadow=False, lw=1.2)
-    t(c, "Don and 2,431 others", sx + 74 * s, sy + sh - 11 * s, 14 * s, col=GREY)
+        c.set_source_rgb(*col); c.arc(sx + (24 + i * 15) * s, sy + sh - 16 * s, 7 * s, 0, 2 * math.pi); c.fill()
+    t(c, "Don and 2,431 others", sx + 74 * s, sy + sh - 11 * s, 13 * s, col=GREY)
 
 
 def new_order(k, sx, sy, sw, sh, u):
@@ -216,54 +276,54 @@ def new_order(k, sx, sy, sw, sh, u):
 
 
 def laptop_sheet(out):
-    surf, c, k = base("LAPTOP", "The AI · deadpan · v2: the face, the eye-roll and one UI kit for the Prompt Telephone loop")
-    t(c, "FACE", 20, 92, 10, bold=True)
-    faces = [("deadpan", dict(look=(0, 0))), ("looks at RUSH (down-left)", dict(look=(-0.8, 0.7))),
-             ("looks at DON (left)", dict(look=(-1, -0.2))), ("eye-roll 1/3", dict(roll=0.3)),
-             ("eye-roll 2/3", dict(roll=0.6)), ("eye-roll 3/3 (held)", dict(roll=0.9))]
+    surf, c, k = base("LAPTOP", "The AI · silently disappointed · v3: one body, one eye system, one clean UI kit")
+    t(c, "FACE · THREE REACTIONS, PUPILS ONLY", 20, 92, 10, bold=True)
+    faces = [("deadpan", dict()), ("looks at RUSH", dict(look=(-0.8, 0.7))), ("looks at DON", dict(look=(-1, -0.2))),
+             ("the freeze (0.5 s, nothing moves)", dict()), ("eye-roll 1/3", dict(roll=0.0)),
+             ("eye-roll 2/3", dict(roll=0.5)), ("eye-roll 3/3, held", dict(roll=1.0))]
     for i, (lbl, kw) in enumerate(faces):
-        x, y = 20 + (i % 3) * 194, 100 + (i // 3) * 158
-        box(c, x, y, 188, 152, lbl)
-        sx, sy, sw, sh = laptop_body(k, x + 24, y + 16, 140, 3000 + i * 5)
-        pt4.laptop_face(k, sx + sw / 2, sy + sh * 0.45, scale=sw / 330, **kw)
-    t(c, "UI KIT · ONE FILM, ONE LOOK", 610, 92, 10, bold=True)
+        x, y = 20 + (i % 4) * 146, 100 + (i // 4) * 166
+        box(c, x, y, 140, 160, lbl)
+        sx, sy, sw, sh = laptop_body(k, x + 12, y + 18, 116)
+        face3(k, sx + sw / 2, sy + sh * 0.42, sw / 230, **kw)
+    t(c, "UI KIT · ONE FILM, ONE LOOK (clean: the AI is the tidy one)", 610, 92, 10, bold=True)
     screens = [("1 · chat: \"Bald.\" (the typo in plain sight)", lambda *r: ui_chat(k, *r, "Bald.")),
                ("2 · Did you mean: Bold? [Yes] [NO]", lambda *r: ui_dialog(k, *r)),
                ("3 · NO pressed: red, pushed in", lambda *r: ui_dialog(k, *r, pressed=True)),
                ("4 · the post: logo, DON, BALD, reactions", lambda *r: ui_post(k, *r))]
     for i, (lbl, fn) in enumerate(screens):
-        x, y = 610 + (i % 2) * 290, 100 + (i // 2) * 210
-        box(c, x, y, 284, 204, lbl)
-        r = laptop_body(k, x + 22, y + 14, 240, 3050 + i * 5)
-        fn(*r)
-    t(c, "THE LOOP BEAT", 20, 438, 10, bold=True)
-    for i, u in enumerate((0.0, 0.5, 1.0)):
-        x = 20 + i * 194
-        box(c, x, 446, 188, 152, ["eye-roll held", "DON's printout slides in", "covers the screen → frame 0"][i])
-        clip(c, x, 446, 188, 152)
-        sx, sy, sw, sh = laptop_body(k, x + 24, 462, 140, 3080 + i * 5)
-        pt4.laptop_face(k, sx + sw / 2, sy + sh * 0.45, scale=sw / 330, roll=0.9)
-        if u > 0:
-            new_order(k, sx, sy, sw, sh, u)
+        x, y = 610 + (i % 2) * 290, 100 + (i // 2) * 216
+        box(c, x, y, 284, 210, lbl)
+        fn(*laptop_body(k, x + 30, y + 12, 224))
+    t(c, "THE LOOP BEAT · THE PAUSE BEFORE THE ROLL", 20, 452, 10, bold=True)
+    beats = [("post up: deadpan", dict()), ("the freeze, 0.5 s", dict()), ("slow eye-roll", dict(roll=0.5)),
+             ("held", dict(roll=1.0)), ("DON's printout → frame 0", dict(roll=1.0))]
+    for i, (lbl, kw) in enumerate(beats):
+        x = 20 + i * 117
+        box(c, x, 460, 112, 130, lbl)
+        clip(c, x, 460, 112, 130)
+        sx, sy, sw, sh = laptop_body(k, x + 16, 474, 80)
+        face3(k, sx + sw / 2, sy + sh * 0.42, sw / 230, **kw)
+        if i == 4:
+            new_order(k, sx, sy, sw, sh, 0.85)
         c.restore()
-    t(c, "RULES", 610, 540, 10, bold=True)
-    y = 556
-    for line in ["An ordinary laptop, not a robot or a mascot. No brand logos on it.",
-                 "Face: two dots and a flat line. It never smiles. Its one expression is the eye-roll, once, "
-                 "after the punchline, then DON's new printout covers it.",
-                 "The only competent one: it offers the right answer (Bold?) and gets overruled.",
-                 "UI kit: white cards, rounded corners, Inter bold; Yes green, NO grey until pressed (red, "
-                 "pushed in). One story word per screen is the biggest thing on it: Bald. · Bold? · BALD.",
-                 "The post is simplified (grill 9 Dec): logo + UptimeZ Inc., DON's own drawing as the photo, "
-                 "BALD, the reactions. No caption, no action bar.",
-                 "Voice: none. It speaks through the screen: a polite chime, a thud on NO, a pop on the post."]:
-        y = wrap(c, "• " + line, 610, y, 9.5, 570) + 3
+    t(c, "RULES", 610, 552, 10, bold=True)
+    y = 568
+    for line in ["An ordinary laptop, not a robot or a mascot. No brand logos. Keyboard deck, hinge, trackpad, a green LED.",
+                 "One body: always drawn with the same seed, identical in every frame. Hand-drawn body, clean UI.",
+                 "Eyes: two small white eyes, the same size in every reaction; only the pupils move. A flat mouth.",
+                 "Emotional economy: the more the humans flail, the less it moves. Three reactions: deadpan, the "
+                 "freeze, the eye-roll (once, after the punchline, after a 0.5 s pause).",
+                 "UI: rounded white cards, Inter bold; Yes green, NO grey until RUSH presses it (red, pushed in). "
+                 "One story word per screen is the biggest thing on it: Bald. · Bold? · BALD.",
+                 "\"DON is confidently incompetent. The laptop is silently disappointed.\" Voice: none; a chime, a thud, a pop."]:
+        y = wrap(c, "• " + line, 610, y, 9.2, 570) + 2
     t(c, "COLOURS", 20, 628, 10, bold=True)
-    for i, (lbl, col) in enumerate([("lid", (0.18, 0.18, 0.21)), ("screen", SCREEN), ("base", (0.55, 0.56, 0.6)),
+    for i, (lbl, col) in enumerate([("lid", LID), ("screen", SCREEN), ("deck", DECK), ("LED", LED),
                                     ("Yes", UI_GREEN), ("NO idle", UI_GREY), ("NO pressed", UI_RED)]):
-        x = 20 + i * 90
-        c.set_source_rgb(*col); c.rectangle(x, 636, 80, 30); c.fill()
-        c.set_source_rgb(*INK); c.set_line_width(0.8); c.rectangle(x, 636, 80, 30); c.stroke()
+        x = 20 + i * 82
+        c.set_source_rgb(*col); c.rectangle(x, 636, 74, 30); c.fill()
+        c.set_source_rgb(*INK); c.set_line_width(0.8); c.rectangle(x, 636, 74, 30); c.stroke()
         t(c, lbl, x, 678, 8, bold=True)
         t(c, "#%02X%02X%02X" % tuple(int(v * 255) for v in col), x, 689, 7.5, col=GREY)
     surf.write_to_png(out)
@@ -272,5 +332,5 @@ def laptop_sheet(out):
 if __name__ == "__main__":
     d = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(d, exist_ok=True)
-    rush_sheet(os.path.join(d, "uptimez-rush-v2-sheet.png"))
-    laptop_sheet(os.path.join(d, "uptimez-laptop-v2-sheet.png"))
+    rush_sheet(os.path.join(d, "uptimez-rush-v3-sheet.png"))
+    laptop_sheet(os.path.join(d, "uptimez-laptop-v3-sheet.png"))
