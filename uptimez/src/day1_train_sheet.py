@@ -128,5 +128,46 @@ def main(path):
     return path
 
 
+def main_v2(path, strip_png=None):
+    """C v2 alone: big (released and pressed), its silhouette, the shot's size and feed size; then the train beat in
+    the office with Don's hand on the button (strip_png, from day1_bp_board's tiles)."""
+    W, H = 1500, 1000 if strip_png is None else 1560
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(s); k = kit.Ctx(c, 0)
+    c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
+    c.set_source_rgb(*INK); c.select_font_face("Inter", 0, 1); c.set_font_size(28); c.move_to(24, 44)
+    c.show_text("DAY ONE · the approval train, C v2")
+    c.select_font_face("Inter", 0, 0); c.set_font_size(15); c.move_to(24, 72)
+    c.show_text("Engine with boiler, chimney, cab and cowcatcher; a coupling; the APPROVAL car with a panel, slots, a padlock, "
+                "a big plate; a button with a housing. Series wobble kept.")
+    def draw(k_, x, y, sc, pressed=False, rails=True):
+        k_.c.save(); k_.c.translate(x, y); k_.c.scale(sc, sc)
+        if rails:
+            k_.c.set_source_rgb(0.45, 0.32, 0.22); k_.c.set_line_width(2.5); k_.c.move_to(-160, 0); k_.c.line_to(200, 0); k_.c.stroke()
+        dk.train_c(k_, 645, 0, 645, 0.001, math.pi, -118, pressed)      # a straight run: engine at 0, car 120 to its right
+        k_.c.restore()
+    for j, (pressed, lbl) in enumerate(((False, "released"), (True, "pressed"))):
+        draw(k, 170 + j * 520, 420, 1.6, pressed)
+        c.set_source_rgb(*INK); c.select_font_face("Inter", 0, 1); c.set_font_size(16); c.move_to(120 + j * 520, 470); c.show_text(lbl)
+    sil = silhouette(lambda k_, x, y: dk.train_c(k_, 645, 0, 645, 0.001, math.pi, -118, False), 500, 300, 170, 250, 1.0)
+    c.set_source_surface(sil, 1000, 140); c.paint()
+    c.set_source_rgb(*INK); c.set_font_size(16); c.move_to(1110, 470); c.show_text("silhouette")
+    for j, (sc, lbl) in enumerate(((0.56 * 2.3 * 0.5 * 1.18, "the shot's size"), (0.56 * 2.3 * 0.25 * 1.18, "feed size (270 px)"))):
+        draw(k, 200 + j * 420, 760, sc)
+        c.set_source_rgb(*INK); c.select_font_face("Inter", 0, 0); c.set_font_size(13); c.move_to(120 + j * 420, 800); c.show_text(lbl)
+    if strip_png:
+        im = cairo.ImageSurface.create_from_png(strip_png)
+        c.set_source_rgb(*INK); c.select_font_face("Inter", 0, 1); c.set_font_size(18); c.move_to(24, 880)
+        c.show_text("In the office: he presses, his hand on it, the train takes it away (the board's camera)")
+        sc = min((W - 48) / im.get_width(), 640 / im.get_height())
+        c.save(); c.translate(24, 900); c.scale(sc, sc); c.set_source_surface(im, 0, 0); c.paint(); c.restore()
+    s.write_to_png(path)
+    return path
+
+
 if __name__ == "__main__":
-    print(main(sys.argv[1]))
+    if len(sys.argv) > 2 and sys.argv[2] == "v2":
+        print(main_v2(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else None))
+    else:
+        print(main(sys.argv[1]))
+

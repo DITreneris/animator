@@ -125,11 +125,11 @@ def zone_b(k, st):
     if st["part"] > 0.5:
         dk.railway(k, tx, ty, trx, tryy, front=True)
         if st["train"] is not None:
-            dk.FLATCAR[0] = True
+            dk.STYLE[0] = "C"                           # prop sheet pick C v2 (9 Dec)
             try:
                 btn = dk.train(k, tx, ty, trx, tryy, st["train"], button_y=sb.DESK_TOP - 16, pressed=st["pressed"], plaque=True)
             finally:
-                dk.FLATCAR[0] = False
+                dk.STYLE[0] = None
     p = kit.PEOPLE["DON"]
     if st.get("don_press_am") and btn is not None:
         sx_, sy_ = st["don_x"] + 40, sb.DON[1] - 300 * p["h"] + 78 + 14

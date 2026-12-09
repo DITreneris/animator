@@ -146,9 +146,96 @@ FLATCAR = [False]   # opt-in (Day One v4 in the office, cold test 9 Dec: "the po
                     # False draws exactly as before.
 
 
+STYLE = [None]      # opt-in: "C" draws train_c (Day One v4, prop sheet pick C, 9 Dec); None draws as before
+DARK = (0.16, 0.17, 0.20)
+YELLOW = (0.88, 0.72, 0.24)
+
+
+def approve_button(k, x, top, pressed=False, seed=960):
+    """A button you can press: a dark green housing with visible thickness, the cap on it, a highlight.
+    top: the housing's top edge. Pressed: the cap sinks into the housing. Returns the cap's centre."""
+    hw, hh = 26, 12
+    rect(k, x - hw, top, 2 * hw, hh, (0.12, 0.34, 0.22), seed, lw=2.2)                   # the housing's side
+    ellipse(k, x, top, hw, 7, (0.16, 0.42, 0.27), seed + 1, shadow=False, lw=2.2)          # its top rim
+    cap_y = top - (3 if pressed else 10)
+    if not pressed:
+        rect(k, x - 18, cap_y, 36, top - cap_y, GREEN, seed + 2, shadow=False, lw=2.0)     # the cap's side
+    ellipse(k, x, cap_y, 18, 6.5, (0.36, 0.84, 0.52), seed + 3, shadow=False, lw=2.0)     # the cap's top
+    k.c.set_source_rgba(1, 1, 1, 0.75); k.c.set_line_width(2.4)
+    k.c.arc(x - 6, cap_y - 1, 7, math.pi * 1.05, math.pi * 1.45); k.c.stroke()           # the highlight
+    return x, cap_y
+
+
+def _wheel(k, x, y, r, seed):
+    ellipse(k, x, y, r, r, DARK, seed, shadow=False, lw=2.0)
+    ellipse(k, x, y, r * 0.35, r * 0.35, METAL, seed + 1, shadow=False, lw=1.4)
+
+
+def train_c(k, cx, cy, rx, ry, ang, button_y, pressed=False, seed=430, K=1.18):
+    """Prop sheet C, v2 (outside review, 9 Dec): an engine you can name (boiler, chimney, cab with a window,
+    a cowcatcher, a dark chassis), a real coupling, a desk-high yellow APPROVAL car (a service panel, vent slots,
+    a padlock, a big industrial APPROVE plate) and the pressable button on its roof. Side view; series wobble kept.
+    The car sits behind the engine on the track; its roof is at button_y. Returns the button cap's centre."""
+    px, py = cx + math.cos(ang) * rx, cy + math.sin(ang) * ry
+    bx, by = cx + math.cos(ang - 0.66) * rx, cy + math.sin(ang - 0.66) * ry
+    c = k.c
+    d = -1 if bx < px else 1                                                    # the cab toward the car, the front away from it
+    sgn = 1 if px > bx else -1
+    axle = -8 * K
+    # the coupling: a bar with a pin at each end, between the two chassis
+    rect(k, min(px, bx) + 20 * K, (py + by) / 2 + axle - 4, abs(px - bx) - 40 * K, 7, DARK, seed + 40, shadow=False, lw=1.6)
+    for xx, yy in ((px - sgn * 24 * K * 1.35, py), (bx + sgn * 38 * K, by)):
+        ellipse(k, xx, yy + axle, 4, 4, METAL, seed + 41, shadow=False, lw=1.2)
+    # the car: chassis, body up to the button, panel, slots, padlock, plate
+    w = 38 * K
+    roof = button_y + 2
+    rect(k, bx - w - 4, by + axle - 6, 2 * w + 8, 8, DARK, seed + 20, shadow=False, lw=1.8)
+    rect(k, bx - w, roof, 2 * w, by + axle - 6 - roof, YELLOW, seed + 21, lw=2.4)
+    rect(k, bx - w - 3, roof - 5, 2 * w + 6, 7, (0.70, 0.56, 0.18), seed + 22, shadow=False, lw=1.8)   # the roof rim
+    ph = (by + axle - 6 - roof)
+    rect(k, bx - w + 8, roof + ph * 0.42, 2 * w - 16, ph * 0.46, (0.80, 0.64, 0.20), seed + 23, shadow=False, lw=1.8)  # service panel
+    c.set_source_rgba(*INK, 0.8); c.set_line_width(2)
+    for i in range(3):
+        yy = roof + ph * 0.52 + i * 7
+        c.move_to(bx - w + 16, yy); c.line_to(bx - 4, yy); c.stroke()             # vent slots
+    rect(k, bx + w - 24, roof + ph * 0.60, 10, 10, METAL, seed + 24, shadow=False, lw=1.4)   # the padlock
+    c.set_source_rgb(*INK); c.set_line_width(1.6); c.arc(bx + w - 19, roof + ph * 0.60, 4, math.pi, 0); c.stroke()
+    rect(k, bx - w + 6, roof + 6, 2 * w - 12, 20, (0.12, 0.30, 0.20), seed + 25, shadow=False, lw=1.8)  # the plate
+    text(k, "APPROVE", bx, roof + 16, 14, (1, 1, 1), font="Inter", bold=True)
+    for wx in (-w * 0.6, w * 0.6):
+        _wheel(k, bx + wx, by, 9 * K, seed + 26 + int(wx))
+    # the engine: chassis, boiler, chimney, cab, window, cowcatcher (bigger than the car's wheels suggest: it pulls it)
+    K = K * 1.35
+    L = 34 * K
+    rect(k, px - L, py + axle - 6, 2 * L, 8, DARK, seed, shadow=False, lw=1.8)
+    cab_x = px + d * L * 0.25                                                    # the cab at the car's end
+    cab_x0, cab_x1 = sorted((cab_x, px + d * L))
+    rect(k, cab_x0, py + axle - 6 - 46 * K, cab_x1 - cab_x0, 46 * K, TRAIN, seed + 1, lw=2.4)
+    rect(k, cab_x0 - 3, py + axle - 6 - 50 * K, cab_x1 - cab_x0 + 6, 6, DARK, seed + 2, shadow=False, lw=1.6)   # cab roof
+    win_x = (cab_x0 + cab_x1) / 2
+    rect(k, win_x - 7 * K, py + axle - 6 - 40 * K, 14 * K, 12 * K, (0.75, 0.88, 0.95), seed + 3, shadow=False, lw=1.6)
+    boil_x0, boil_x1 = sorted((px - d * L, cab_x))
+    rect(k, boil_x0, py + axle - 6 - 26 * K, boil_x1 - boil_x0, 26 * K, TRAIN, seed + 4, lw=2.4)   # the boiler
+    front = px - d * L
+    ellipse(k, front + d * 2, py + axle - 6 - 13 * K, 6 * K, 13 * K, (0.16, 0.36, 0.62), seed + 5, shadow=False, lw=2)
+    sx = px - d * L * 0.55                                                       # the chimney, flared top
+    rect(k, sx - 5 * K, py + axle - 6 - 42 * K, 10 * K, 16 * K, DARK, seed + 6, shadow=False, lw=1.6)
+    rect(k, sx - 8 * K, py + axle - 6 - 46 * K, 16 * K, 5 * K, DARK, seed + 7, shadow=False, lw=1.6)
+    cut(k, [(front, py + axle - 2), (front - d * 12 * K, py + 2), (front, py + 2)], (0.75, 0.20, 0.18), shadow=False, lw=1.6)
+    for wx in (-L * 0.55, 0, L * 0.55):
+        _wheel(k, px + wx, py, 8 * K, seed + 8 + int(wx))
+    return approve_button(k, bx, roof - 5, pressed)
+
+
+def by_default(cy, ry, ang):
+    return cy + math.sin(ang - 0.66) * ry - 120
+
+
 def train(k, cx, cy, rx, ry, ang, button_y=None, pressed=False, seed=430, plaque=False):
     """Engine at angle `ang` on the ellipse, the APPROVE wagon just behind it; the button sits on a tall
     pedestal whose top is at button_y (desk-top height). Returns the button centre."""
+    if STYLE[0] == "C":
+        return train_c(k, cx, cy, rx, ry, ang, by_default(cy, ry, ang) if button_y is None else button_y, pressed, seed)
     px, py = cx + math.cos(ang) * rx, cy + math.sin(ang) * ry
     bx, by = cx + math.cos(ang - 0.42) * rx, cy + math.sin(ang - 0.42) * ry
     if FLATCAR[0]:
