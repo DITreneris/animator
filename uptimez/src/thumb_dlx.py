@@ -101,6 +101,64 @@ def cover_b():
     return surf
 
 
+def cover_b2():
+    """B polished (review 9 Dec, concept kept): only the three places that carry information are lit (his face, the
+    skull, the document); both figures bigger and higher; FINAL (3) 30 % bigger; one cone from the lamp to KEVIN, half
+    the dust; the strata behind KEVIN quieter; DOWNLOADS. 6 % smaller, the outline 18 % thinner. Faces unchanged."""
+    import kevin_v3 as KV
+    import random
+    surf, c, k = new()
+    Z, CX, CY, TY = 1.95, 300.0, 299.0, 500.0
+    RX_, KX = 215.0, 385.0
+    feet_w = D.LEDGE_Y + 130
+    lamp = D.lamp_of(RX_, feet_w - 600, 0.95)
+    lamp = (lamp[0] + 6, lamp[1] + 6)
+    got = {}
+    c.save(); c.translate(270, TY); c.scale(Z, Z); c.translate(-CX, -CY)
+
+    def act(k_, y3):
+        ky = y3(D.LEDGE_Y) - 5
+        k_.c.save(); k_.c.translate(KX, ky); k_.c.rotate(math.radians(4)); k_.c.translate(-KX, -ky)
+        KV.kevin(k_, KX, ky, 0.8, "sit", final_size=got.setdefault("fs", 1.3 * KEV_FINAL))
+        k_.c.restore()
+        got["k"] = (KX, ky)
+        hands_lr.figure()
+        with canon_hands.people(left="fist", right="fist"):
+            o = RX.rush_x(k_, RX_, y3(feet_w), 0.95, "rope_a", "dlx_stare", look=(1, -0.2), rope=False)
+        L.rope_behind_head(k_, o, RX_, y3(feet_w), 0.95)
+    tgt = (KX, D.LEDGE_Y - 600 - 80)
+    D.cave(k, cam_y=600, action=act, rope=[], planes=(0, 1, 2, 3), action_dark=0.16, lamp=(lamp, tgt), beam=0.22, dark=0.80)
+    kx, ky = got["k"]
+    g = cairo.LinearGradient(0, ky + 18, 0, ky + 60)                                     # the strata under his ledge, 35 % quieter
+    g.add_color_stop_rgba(0, 0.05, 0.05, 0.06, 0.0); g.add_color_stop_rgba(1, 0.05, 0.05, 0.06, 0.38)
+    c.set_source(g); c.rectangle(RX_ + 70, ky + 18, 400, 500); c.fill()
+    # one cone from the lamp to KEVIN and his document, in the dusty air
+    c.set_operator(cairo.OPERATOR_SCREEN)
+    g = cairo.LinearGradient(lamp[0], lamp[1], kx, ky - 90)
+    g.add_color_stop_rgba(0, 1.0, 0.95, 0.72, 0.30); g.add_color_stop_rgba(1, 1.0, 0.95, 0.72, 0.07)
+    c.set_source(g)
+    c.move_to(lamp[0], lamp[1] - 3); c.line_to(kx + 56, ky - 196); c.line_to(kx + 62, ky - 6); c.line_to(lamp[0], lamp[1] + 3)
+    c.close_path(); c.fill()
+    for (x, y, r, a) in ((RX_ + 2, CY + 8, 40, 0.20), (RX_, CY - 44, 34, 0.10),            # his face; his hat
+                         (kx, ky - 150, 40, 0.14), (kx, ky - 62, 46, 0.12)):               # the skull; the document
+        g = cairo.RadialGradient(x, y, 4, x, y, r)
+        g.add_color_stop_rgba(0, 1.0, 0.96, 0.84, a); g.add_color_stop_rgba(1, 1.0, 0.96, 0.84, 0.0)
+        c.set_source(g); c.arc(x, y, r, 0, 2 * math.pi); c.fill()
+    c.set_operator(cairo.OPERATOR_OVER)
+    r = random.Random(5)
+    for i in range(18):                                                                  # half the dust, inside the cone
+        t = r.uniform(0.15, 0.95); w = r.uniform(-1, 1)
+        x = lamp[0] + (kx - lamp[0]) * t; y = lamp[1] + (ky - 100 - lamp[1]) * t + w * (6 + 70 * t)
+        c.set_source_rgba(1.0, 0.97, 0.82, r.uniform(0.45, 0.9)); c.arc(x, y, r.uniform(0.8, 1.7), 0, 2 * math.pi); c.fill()
+    c.restore()
+    g = cairo.LinearGradient(0, 0, 0, 310)                                               # the title's wall: the shaft's dark
+    g.add_color_stop_rgba(0, 0.05, 0.05, 0.06, 0.97); g.add_color_stop_rgba(0.78, 0.05, 0.05, 0.06, 0.86); g.add_color_stop_rgba(1, 0.05, 0.05, 0.06, 0.0)
+    c.set_source(g); c.rectangle(0, 0, 540, 310); c.fill()
+    c.identity_matrix()
+    headline(c, [([("IT'S IN", W_)], 150), ([("DOWNLOADS.", GOLD)], 165)], 380, 150, lw=18)
+    return surf
+
+
 def cover_c():
     """C. Resigned. RUSH against the machine: the office shredder has his beard and is taking him down with it."""
     surf, c, k = new()
@@ -117,6 +175,7 @@ def cover_c():
 
 
 COVERS = (("A", cover_a), ("B", cover_b), ("C", cover_c))
+KEV_FINAL = 15.0                                 # kevin_v3.kevin.s default size of the file.s name
 
 
 def sheet(surfs, path):
@@ -146,6 +205,11 @@ def main(out, with_sheet=False):
         print(n, "hand/arm faults:", hands_lr.check(), [a[1][:50] for a in hands_lr.check_arms()])
     if with_sheet:
         sheet(surfs, os.path.join(out, "dlx_cover_v1_checks.png"))
+    hands_lr.reset_log()
+    b2 = cover_b2(); b2.write_to_png(os.path.join(out, "dlx_cover_v2B.png"))
+    print("B2 hand/arm faults:", hands_lr.check(), [a[1][:50] for a in hands_lr.check_arms()])
+    if with_sheet:
+        sheet([("B (v1)", dict(surfs)["B"]), ("B2", b2)], os.path.join(out, "dlx_cover_v2_checks.png"))
 
 
 if __name__ == "__main__":
