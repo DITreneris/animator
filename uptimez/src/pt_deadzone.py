@@ -26,6 +26,7 @@ boxed(P, "sfx", lambda a: "SFX " + a[0], "text")
 boxed(kit, "bubble", lambda a: "bubble " + a[0], "text")
 boxed(P.kit, "bubble", lambda a: "bubble " + a[0], "text")
 boxed(pt4, "big_tile", lambda a: "tile " + a[0], "text")
+boxed(P, "gold_tile", lambda a: "tile " + a[0], "text")            # v4: the gold tiles (the audit was blind to them)
 for n in ("ui_chat", "ui_dialog", "ui_post"):
     boxed(ls, n, "screen " + n, "text")
 boxed(P, "marker", "Pam's marker", "prop")

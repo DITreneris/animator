@@ -1025,12 +1025,14 @@ def b2_pam_v9(k, u):
 
     def extra(k, slots):
         sx, sy = slots["AUTHENTIC!"]
-        if f <= 0:
-            pt4.big_tile(k, "AUTHENTIC!", sx, sy, 412)              # v10b: the nib draws the line itself
+        for i_, wd in ((0, "BOLD!"), (2, "VIRAL!")):                # v4 gold: hers is gold without the glint
+            gold_tile(k, wd, slots[wd][0], slots[wd][1], 410 + i_, "pam")
+        if f <= 0:                                                  # the gold dies behind her marker's line
+            gold_tile(k, "AUTHENTIC!", sx, sy, 412, "pam", die=strike, die_from_left=True)
         else:
             x_, y_ = pt4.fall(f, sx, sy, -120, 900, side=-1)
-            pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
-    side_tiles(k, WORDS, x0, y0, cheek, 410, hide=("AUTHENTIC!",), extra=extra, w=PAM_BOX_W)
+            gold_tile(k, "AUTHENTIC!", x_, y_, 412, "dead", rot=-f * 1.1, strike=1.0)
+    side_tiles(k, WORDS, x0, y0, cheek, 410, hide=WORDS, extra=extra, w=PAM_BOX_W)
     if f <= 0 and strike > 0:                                         # the red line is where the nib has been
         xn = lerp(STRIKE_X[0], STRIKE_X[1], strike)
         pts = [_tip(*_PATH[x_], _TILT.get(x_, 0.0)) for x_ in range(int(STRIKE_X[0]), int(xn) + 1, 3)]
@@ -1100,12 +1102,13 @@ def b3_rush_v9(k, u):
 
     def extra(k, slots):
         sx, sy = slots["VIRAL!"]
-        if f <= 0:
-            pt4.big_tile(k, "VIRAL!", sx, sy, 422, mist=mist)
+        gold_tile(k, "BOLD!", slots["BOLD!"][0], slots["BOLD!"][1], 420, "rush")    # v4 gold: his is matte already
+        if f <= 0:                                                  # the last shine goes with the mist
+            gold_tile(k, "VIRAL!", sx, sy, 422, "rush", die=mist, mist=mist)
         else:
             x, y = pt4.fall(f, sx, sy, 470, 900)
-            pt4.big_tile(k, "VIRAL!", x, y, 422, rot=f * 1.2)
-    side_tiles(k, ["BOLD!", "VIRAL!"], cheek[0] + 16, cheek[1] - 90, cheek, 420, hide=("VIRAL!",), extra=extra)
+            gold_tile(k, "VIRAL!", x, y, 422, "dead", rot=f * 1.2)
+    side_tiles(k, ["BOLD!", "VIRAL!"], cheek[0] + 16, cheek[1] - 90, cheek, 420, hide=("BOLD!", "VIRAL!"), extra=extra)
     if 0.10 < u < 0.50:
         sfx(k, "PSSHT", 330, 700 - 60, 42, rot=-0.08, fill=(1, 1, 1))
 
@@ -1155,6 +1158,16 @@ def b7_don_v10(k, u):
             k.c.move_to(hx + 49, hy - 8); k.c.line_to(tx_, ty_ - 10); k.c.stroke()
         kit.cut(k, [(tx_, ty_ - 15), (tx_ + 7, ty_ - 1), (tx_ + 6, ty_ + 6), (tx_, ty_ + 9), (tx_ - 6, ty_ + 6),
                     (tx_ - 7, ty_ - 1)], (0.45, 0.8, 1.0), shadow=False, lw=1.6)
+    gl = (u * BAR - 1.02) / 0.40                                     # v4 gold: the only gold left is in his eye:
+    if moved and 0 < gl < 1:                                         # one glint over the tear on "about ME"
+        a_ = math.sin(gl * math.pi); r_ = 26 * a_
+        k.c.save(); k.c.translate(tx_ + 2, ty_ - 4); k.c.rotate(0.4 * gl)
+        k.c.move_to(0, -r_)
+        for i_ in range(1, 8):
+            rr = r_ if i_ % 2 == 0 else r_ * 0.22
+            k.c.line_to(rr * math.sin(i_ * math.pi / 4), -rr * math.cos(i_ * math.pi / 4))
+        k.c.close_path(); k.c.set_source_rgb(*GOLD); k.c.fill_preserve()
+        k.c.set_source_rgb(*INK); k.c.set_line_width(1.8); k.c.stroke(); k.c.restore()
     line = "...Finally." if u < 0.39 else "A post about me."
     kit.bubble(k, line, hx, hy - 50 * sc_ + 10, y=150, size=44)         # overhead: the tail's tip on his scalp
 
@@ -1521,20 +1534,10 @@ def b1_don_v4(k, u):
     stage(k, CAM_A, on_desk=[_scr(sheet)], front=[don], pam=False)
     hd = (0.0, (bt - 94) * S_ + 6)
     scalp = (X - 6 + hd[0] * math.cos(rot) - hd[1] * math.sin(rot), F_ + hd[0] * math.sin(rot) + hd[1] * math.cos(rot) * br)
-    cues = _LIPS.get("cues", {})                                       # each word lands as he shouts it (measured
+    cues = _LIPS.get("cues", {})                                       # each word pops as he shouts it (measured
     tnow = u * BAR                                                     # on his take: pt_lips.py), 2 frames ahead
-
-    def words(k, slots):
-        for i_, wd in enumerate(WORDS):
-            d = (tnow + LIP_LEAD - cues.get(wd, 0.0)) * 30             # frames since its cue
-            if d < 0:
-                continue
-            sc = 0.55 + 0.45 * min(1.0, d / 2.0) + 0.22 * overshoot(max(0.0, d - 2), 1.0, 0.45, 1.1) if d < 14 else 1.0
-            sx, sy = slots[wd]
-            k.c.save(); k.c.translate(sx, sy); k.c.scale(sc, sc)
-            pt4.big_tile(k, wd, 0, 0, 410 + i_, rot=0.10 * overshoot(max(0.0, d - 1), 1.0, 0.5, 1.3))
-            k.c.restore()
-    overhead_tiles(k, WORDS, 270, 108, scalp, 400, hide=WORDS, extra=words)
+    since = {wd: (tnow + LIP_LEAD - cues.get(wd, 0.0)) * 30 for wd in WORDS}
+    grow_bubble(k, WORDS, 270, 352, scalp, 400, since)
     if 7 <= f < 26:                                                    # SLAM! pops on the contact frame
         pop = 1.0 + 0.35 * math.exp(-max(0.0, f - 7) / 2.0)
         sfx(k, "SLAM!", max(110, land[0] - 10), land[1] - 70, 56 * pop, rot=-0.1, fill=(1, 1, 1))
@@ -1542,3 +1545,107 @@ def b1_don_v4(k, u):
 
 
 BARS[0] = b1_don_v4
+
+
+# ================================================================ v4 gold (grill 9 Dec: "blizga pas Don, miršta krisdami")
+# The buzzwords are the gold of Don's own door plate (bp_set: 0.85, 0.70, 0.30). The shine fades down the chain:
+# DON full gold with a glint as each word pops; PAM gold, no glint; RUSH a matte pale yellow; a struck or sprayed
+# tile dies to grey card before it falls. No hanging sparkles (lesson 37: a glint comes and goes). The bubble grows
+# with each word (frame 0 has none): a new word pops in nearest his head and pushes the earlier ones up.
+GOLD = (0.85, 0.70, 0.30)
+TILE_FILL = {"don": GOLD, "pam": (0.86, 0.75, 0.42), "rush": (0.88, 0.83, 0.62), "dead": (0.74, 0.72, 0.68)}
+TILE_INK = {"don": (0.20, 0.13, 0.03), "pam": (0.20, 0.13, 0.03), "rush": (0.22, 0.17, 0.08), "dead": (0.38, 0.36, 0.34)}
+
+
+def _mix(a, b, t):
+    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+
+
+def gold_tile(k, word, x, y, seed, state="don", rot=0.0, size=52, glint=None, die=0.0, die_from_left=False,
+              strike=0.0, mist=0.0):
+    """pt4.big_tile in a state. glint: 0..1, a white band crossing once and a four-pointed star at its corner.
+    die: 0..1 toward grey card (from the left edge on, with die_from_left: behind Pam's marker line)."""
+    c = k.c
+    c.select_font_face(kit.FONT)
+    c.set_font_size(size)
+    w = c.text_extents(word).width + 36
+    h = pt4.TILE_H
+    fill, ink = TILE_FILL[state], TILE_INK[state]
+    c.save()
+    c.translate(x, y); c.rotate(rot)
+    if die_from_left and 0 < die < 1:
+        kit.rect(k, -w / 2, -h / 2, w, h, fill, seed, lw=2.4)
+        c.save(); c.rectangle(-w / 2 + 1.5, -h / 2 + 1.5, (w - 3) * die, h - 3); c.clip()
+        c.set_source_rgb(*TILE_FILL["dead"]); c.paint(); c.restore()
+        tcol = ink
+    else:
+        kit.rect(k, -w / 2, -h / 2, w, h, _mix(fill, TILE_FILL["dead"], die), seed, lw=2.4)
+        tcol = _mix(ink, TILE_INK["dead"], die)
+    if state == "don" and die == 0:                                    # a soft lit upper half: metal, not paint
+        c.save(); c.rectangle(-w / 2 + 3, -h / 2 + 3, w - 6, h * 0.36); c.clip()
+        c.set_source_rgba(1, 1, 1, 0.22); c.paint(); c.restore()
+    kit.text(k, word, 0, 0, size, tcol)
+    if die_from_left and 0 < die < 1:                                  # the dead part's letters go grey too
+        c.save(); c.rectangle(-w / 2, -h / 2, w * die, h); c.clip(); kit.text(k, word, 0, 0, size, TILE_INK["dead"]); c.restore()
+    if glint is not None and 0 < glint < 1:
+        gx = -w / 2 - 30 + (w + 60) * glint
+        c.save(); c.rectangle(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4); c.clip()
+        c.move_to(gx - 14, h / 2); c.line_to(gx + 6, -h / 2); c.line_to(gx + 26, -h / 2); c.line_to(gx + 6, h / 2)
+        c.close_path(); c.set_source_rgba(1, 1, 1, 0.80); c.fill(); c.restore()
+        a = math.sin(glint * math.pi)                                  # the star: grows, turns a little, goes
+        sx_, sy_, r = w / 2 - 8, -h / 2 + 6, 20 * a
+        c.save(); c.translate(sx_, sy_); c.rotate(0.3 * glint)
+        c.move_to(0, -r)
+        for i_ in range(1, 8):
+            rr = r if i_ % 2 == 0 else r * 0.22
+            c.line_to(rr * math.sin(i_ * math.pi / 4), -rr * math.cos(i_ * math.pi / 4))
+        c.close_path(); c.set_source_rgb(1, 1, 1); c.fill_preserve()
+        c.set_source_rgb(*INK); c.set_line_width(1.6); c.stroke(); c.restore()
+    if strike > 0:
+        c.set_source_rgb(0.85, 0.1, 0.1); c.set_line_width(9); c.set_line_cap(1)
+        x0 = -w / 2 + 6
+        c.move_to(x0, 6); c.line_to(x0 + (w - 12) * strike, -4 + 8 * math.sin(strike * 9)); c.stroke()
+    if mist > 0:
+        for i_ in range(7):
+            a_ = i_ / 7 * 2 * math.pi
+            r_ = 24 + 26 * mist
+            c.arc(math.cos(a_) * r_ * 1.6, math.sin(a_) * r_ * 0.6, 14 + 10 * mist, 0, 2 * math.pi)
+            c.set_source_rgba(0.85, 0.95, 1.0, 0.75 * (1 - mist * 0.5)); c.fill()
+    c.restore()
+    return w
+
+
+def grow_bubble(k, words, cx, bottom, scalp, seed, since, scale=0.86):
+    """Don's bubble, bottom-anchored over his scalp. since[word]: frames since its cue (negative: not yet). Each
+    word pops in at the bottom and the earlier ones step up; the box grows with them. Nothing before the first."""
+    c = k.c
+    sc = scale
+    step = pt4.TILE_H + 12
+    n_eff = 0.0
+    for wd in words:
+        d = since.get(wd, -1)
+        if d >= -2:                                                    # the box and the older words move 2 frames
+            n_eff += min(1.0, (d + 2) / 3.0) + 0.10 * overshoot(max(0.0, d - 1), 1.0, 0.45, 1.1)   # ahead: room first, then the word
+    if n_eff <= 0.02:
+        return
+    bh = 26 + n_eff * step
+    top = bottom - bh * sc
+    x0 = cx - 205 * sc
+    tail = [(cx - 16, bottom - 4), scalp, (cx + 16, bottom - 4)]
+    kit.cut(k, tail, (1, 1, 1))
+    c.save(); c.translate(x0, top); c.scale(sc, sc)
+    kit.cut(k, kit.rough_rect_pts(k, 0, 0, 410, bh, seed, j=1.6), (1, 1, 1))
+    c.restore()
+    c.move_to(*tail[0]); c.line_to(*tail[1]); c.line_to(*tail[2]); c.close_path(); c.set_source_rgb(1, 1, 1); c.fill()
+    c.save(); c.translate(x0, top); c.scale(sc, sc)
+    shown = [wd for wd in words if since.get(wd, -1) >= 0]
+    for i, wd in enumerate(shown):                                     # the newest at the bottom
+        d = since[wd]
+        below = sum(min(1.0, (since[w2] + 2) / 3.0) for w2 in words[words.index(wd) + 1:] if since.get(w2, -9) >= -2)
+        y = bh - 8 - step / 2 - below * step
+        pop = 0.55 + 0.45 * min(1.0, d / 2.0) + 0.22 * overshoot(max(0.0, d - 2), 1.0, 0.45, 1.1) if d < 14 else 1.0
+        c.save(); c.translate(205, y); c.scale(pop, pop)
+        gold_tile(k, wd, 0, 0, seed + 10 + words.index(wd), "don", rot=0.10 * overshoot(max(0.0, d - 1), 1.0, 0.5, 1.3),
+                  glint=(d - 1) / 9.0 if 1 <= d <= 10 else None)
+        c.restore()
+    c.restore()
