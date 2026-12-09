@@ -125,7 +125,7 @@ def beard2(k, hx, hy, s):
 
 
 def rush_x(k, x, feet, s=1.0, pose="stand", face="dlx_flat", look=(0, 0), seed=600, helmet=True, rope=True, beard=0.0,
-           lamp=1.0, sweat=False):
+           lamp=1.0, sweat=False, hat_lag=(0.0, 0.0)):
     """The expedition look. face: dlx_flat / dlx_stare / dlx_after / dlx_blink (or any RUSH v3 face). beard: 0 or 1."""
     hat = globals()["helmet"]
     rv.NO_LOCK[0] = bool(helmet)
@@ -150,8 +150,8 @@ def rush_x(k, x, feet, s=1.0, pose="stand", face="dlx_flat", look=(0, 0), seed=6
             rope2(k, x, feet + BT * s, s)
         if beard:
             beard2(k, hx, hy, s)
-        if helmet:
-            hat(k, hx, hy, s, lamp)
+        if helmet:                                                        # hat_lag: the hat a pixel or two behind the head
+            hat(k, hx + hat_lag[0], hy + hat_lag[1], s, lamp)
     k.c.restore()
     return o
 
