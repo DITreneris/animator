@@ -3,7 +3,7 @@ canon_hands.setup() once; a rig's hand on a wrist that holds a prop is recorded,
 row draws the one hand on that wrist (wrap_palm, clutch). Rows: docs/rules-hands-and-phones.md (uptimez canon)."""
 import math
 import kit
-from kit import INK, rect
+from kit import INK, rect, cut
 import hands_ps as hp
 import canon_hands
 import don_v4 as dv
@@ -107,8 +107,8 @@ def bottle(k, hx, hy, w, seed=640, tall=1.0):
 
 
 def new_order(k, sx, sy, sw, sh, u):
-    """DON's new printout pushed over the screen from the right by his flat palm on it (row palm), a white shirt stub
-    and cuff out of the right frame edge (close-ups: hand + short wrist stub at the frame's edge)."""
+    """DON's new printout pushed over the screen by his flat palm on it (row palm), his arm and shoulder in from the
+    bottom-right corner (don_arm_in)."""
     c = k.c
     px = sx + sw * (1.15 - 0.70 * u)
     py = sy + sh * 0.55
@@ -119,16 +119,38 @@ def new_order(k, sx, sy, sw, sh, u):
         c.move_to(-sw * 0.24, -sh * 0.28 + i * sh * 0.1); c.line_to(sw * (0.2 - 0.04 * (i % 2)), -sh * 0.28 + i * sh * 0.1)
         c.stroke()
     f = sw / 450                                                      # everything scales with the screen
-    skin = kit.PEOPLE["DON"]["skin"]
-    hw = 84 * f                                                        # the palm, flat ON the sheet, pushing it left
-    hx, hy = sw * 0.10, sh * 0.06                                      # (Tomas 9 Dec grill: "stumia delnu"; the same
-    wx = hx + 0.62 * hw                                                # picture as frame 0: a palm on a printout)
-    c.set_source_rgb(*INK); c.set_line_width(44 * f); c.set_line_cap(0)  # the shirt stub to the frame edge
-    c.move_to(wx, hy); c.line_to(wx + 420 * f, hy); c.stroke()
-    c.set_source_rgb(*dv.SHIRT); c.set_line_width(40 * f); c.move_to(wx + 2, hy); c.line_to(wx + 420 * f, hy); c.stroke()
-    c.set_source_rgb(*INK); c.set_line_width(2); c.move_to(wx + 16 * f, hy - 20 * f); c.line_to(wx + 16 * f, hy + 20 * f); c.stroke()
-    hp.draw(k, "palm", hx, hy, hw, skin, (-1.0, 0.0), 1)
+    hw = 84 * f
+    P_ = c.user_to_device(sw * 0.10, sh * 0.06)                       # the palm's place on the sheet (device)
     c.restore()
+    don_arm_in(k, P_, hw)
+
+
+def don_arm_in(k, palm, hw):
+    """DON's arm and shoulder into the frame from its bottom-right corner, to his flat palm on the sheet (cold test
+    v7, 2/2: the hand with a cuff stub 'floats in with no arm or body'). His rig's proportions at the palm's size:
+    two bones of 48 x s, the upper arm 19 x s wide, the forearm 15 x s, the elbow low (canon_hands.arm_ik); his white
+    sleeve over the navy vest's shoulder in the corner, so the arm has an owner."""
+    import rush_back as rb
+    c = k.c
+    s = hw / (17 * 1.15)
+    sh = (palm[0] + 200.0, palm[1] + 285.0)                          # his screen-left shoulder follows the palm in
+                                                                      # (he steps in with it): the arm keeps its bend
+    el, hd = canon_hands.arm_ik(sh, palm, 48 * s, 48 * s, elbow="low")
+    c.save(); c.identity_matrix()
+    cut(k, [(sh[0] - 70 * s / 4, sh[1] + 10), (sh[0] + 10, sh[1] - 55), (600, sh[1] - 70), (600, 1000),
+            (sh[0] - 90, 1000)], dv.VEST, shadow=False, lw=2.4)          # the vest's shoulder and his back in the corner
+    L_ = math.hypot(hd[0] - el[0], hd[1] - el[1]) or 1.0
+    d = ((hd[0] - el[0]) / L_, (hd[1] - el[1]) / L_)
+    wr = (hd[0] - d[0] * 0.55 * hw, hd[1] - d[1] * 0.55 * hw)
+    for e, col in ((2.4, INK), (0.0, dv.SHIRT)):
+        rb._limb(c, sh, el, 19 * s, 16 * s, col, e)
+        rb._limb(c, el, wr, 16 * s, 14 * s, col, e)
+    n_ = (-d[1], d[0]); cx_, cy_ = wr[0] - d[0] * 8, wr[1] - d[1] * 8
+    c.set_source_rgb(*INK); c.set_line_width(2.4); c.new_path()
+    c.move_to(cx_ + n_[0] * 7 * s, cy_ + n_[1] * 7 * s); c.line_to(cx_ - n_[0] * 7 * s, cy_ - n_[1] * 7 * s); c.stroke()
+    hp.draw(k, "palm", hd[0], hd[1], hw, kit.PEOPLE["DON"]["skin"], d, -1)
+    c.restore()
+    return sh, el, hd
 
 
 

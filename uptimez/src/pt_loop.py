@@ -80,17 +80,20 @@ DON_X, DON_FEET, DON_S = 315, 1000, 1.75                            # dead zones
 def b1_don(k, u):
     pt4.accent_wall(k, "DON")
     slam = ease(clamp(u / 0.12))                                   # the hand is already coming down at frame 0
-    target = (lerp(140, 160, slam), lerp(612, 690, slam))           # his RIGHT hand (screen left: he faces us) slams,
+    target = (lerp(140, 182, slam), lerp(615, 682, slam))           # (cold v7 2/2: a stiff pole, the sheet glued on)           # his RIGHT hand (screen left: he faces us) slams,
     ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], DON_S, -1, target[0], target[1], DON_X, DON_FEET, low=True)   # well below the shoulder
     kit.ARM_POSES["pt_slam"] = ang + (8, 0)                         # his left hangs; fixed bones, elbow down (262)
     desk(k, 672)                                                      # the desk top above the captions (y 720)
     a_ = math.radians(sum(ang))                                       # the forearm's direction: the palm's middle is
-    printout(k, hx + math.sin(a_) * 22, hy + 10 + math.cos(a_) * 8, -0.10, 1.0, flat=0.42)   # under the palm's middle
+    e_ang, end = kit_ik(kit.PEOPLE["DON"], DON_S, -1, 182, 682, DON_X, DON_FEET, low=True)   # where the palm lands:
+    ed = math.radians(sum(e_ang))                                     # the palm's middle is past the hand point along
+    printout(k, end[0] + math.sin(ed) * 30, end[1] + math.cos(ed) * 12 + 8, -0.10, 1.05, flat=0.42)   # the forearm; the
+                                                                      # sheet lies there and does not follow the hand
     with canon_hands.people(left="palm"):
         dv.don(k, DON_X, DON_FEET, DON_S, "pt_slam", "panic", look=(-0.3, 0.2))
     pt4.tile_bubble(k, WORDS, 270, 100, (300, 400), 400)
     if u < 0.30:
-        sfx(k, "SLAM!", 135, 600, 58, rot=-0.1, fill=(1, 1, 1))     # over his hand, above the captions, off his body
+        sfx(k, "SLAM!", 120, 548, 58, rot=-0.1, fill=(1, 1, 1))     # above his hand, above the captions, off his body
 
 
 PAM_X, PAM_FEET, PAM_S = 140, 980, 1.85      # up 80 (9 Dec audit: her fist sat in the captions/buttons corner)
@@ -279,9 +282,12 @@ def rush_face(k, face, look):
 # across, so the laptop sits within it: a small laptop in a world zoomed 1.4x (the proportions, and so the reach,
 # unchanged). World units below; the zoom puts the scene above the captions and left of the buttons.
 OTS_LAP = (40, 520, 240)                                              # laptop x, y, width (world)
-OTS_RUSH = (352, 945, 1.3)                                            # his x, feet, scale (world)
-OTS_ZOOM = ((270, 470), 1.4, (225, 690))                              # translate, scale, translate back
-KEYS = (200, 698)                                                     # where his finger types (world)
+OTS_RUSH = (390, 854, 1.3)                                            # his x, feet, scale (world): the laptop at his
+                                                                      # left, at shoulder height: his reach goes left through
+                                                                      # open air, never past his head (cold test v7 2/2:
+                                                                      # 'a head-scratch', 'folds up past his head')
+OTS_ZOOM = ((275, 470), 1.22, (250, 650))                             # translate, scale, translate back
+KEYS = (250, 670)                                                     # where his finger types (world): the deck
 
 
 def ots(k, screen, hand, face="neutral"):
@@ -301,12 +307,13 @@ def ots(k, screen, hand, face="neutral"):
     hx, hy, shape = hand(sx, sy, sw, sh, s_)
     X, Y = c.user_to_device(hx, hy)
     x, feet, s = OTS_RUSH
-    rush_back.rush_back(k, x, feet, s, arms={-1: ("to", X, Y, shape), 1: (8, 0)}, face=face, min_reach=1.3)
+    rush_back.rush_back(k, x, feet, s, arms={-1: ("to", X, Y, shape, "low"), 1: (8, 0)}, face=face, min_reach=1.3)
     c.restore()
 
 
 def _no_point(sx, sy, sw, sh, s_):
-    return sx + sw - 60 * s_ + 4, sy + 177 * s_ + 6                   # NO's right end: the word stays clear
+    return sx + sw - 60 * s_ + 12, sy + 177 * s_ + 8                  # past NO's right end: the fingertip on its edge,
+                                                                      # the word clear of the hand
 
 
 def b4_type(k, u):
@@ -368,11 +375,11 @@ def b7_don(k, u):
     moved = u > 0.20
     lean = ease(clamp(u / 0.4))
     if moved:                                       # palm on his chest, the screen-right arm, elbow out and down: dv.POSE_CHEST
-        sc_, ft = lerp(1.9, 2.05, lean), lerp(1060, 1000, lean)      # up: the chest palm above the captions (audit 9 Dec)
+        sc_, ft = lerp(1.9, 2.3, lean), lerp(1060, 1160, lean)       # bigger (cold v7 2/2: 'a clump'), the palm above y 720
         bt = -300 * kit.PEOPLE["DON"]["h"] + 78
         kit.ARM_POSES["pt_chest"] = kit_ik(kit.PEOPLE["DON"], sc_, -1, 270 + 14 * sc_, ft + (bt + 44) * sc_, 270, ft, low=True)[0] + (8, 0)   # his RIGHT hand on his heart (his left chest: screen right)   # mid-chest, elbow low: cold test 2/2 "me? flattered" (bt+74 read as the belly 2/2, bt+34 as the chin)
     with canon_hands.people(left="palm" if moved else "quiet"):
-        p = dv.don(k, 270, lerp(1060, 1000, lean), lerp(1.9, 2.05, lean), "pt_chest" if moved else "stand",
+        p = dv.don(k, 270, lerp(1060, 1160, lean), lerp(1.9, 2.3, lean), "pt_chest" if moved else "stand",
                    "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
     if moved:
         hx, hy = p["head"]
@@ -384,7 +391,7 @@ def b7_don(k, u):
         kit.cut(k, [(tx_, ty_ - 15), (tx_ + 7, ty_ - 1), (tx_ + 6, ty_ + 6), (tx_, ty_ + 9), (tx_ - 6, ty_ + 6),
                     (tx_ - 7, ty_ - 1)], (0.45, 0.8, 1.0), shadow=False, lw=1.6)
     line = "...Finally." if u < 0.45 else "A post about me."
-    kit.bubble(k, line, 270, 330, size=44)
+    kit.bubble(k, line, 270, 300, y=118, size=44)
 
 
 BARS = [b1_don, b2_pam, b3_rush, b4_type, b5_ask, b5_no, b6_post, b7_don, b8_roll]

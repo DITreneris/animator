@@ -121,7 +121,7 @@ def rush_back(k, x, feet, s=1.0, arms=None, face="neutral", legs=True, lean=True
                 d_ = math.hypot(tx - sh[0], ty - sh[1]) or 1e-6           # keeps the hand this far out (x a bone), so
                 if d_ < min_reach * LN:                                   # the elbow never folds under the corridor
                     tx, ty = sh[0] + (tx - sh[0]) / d_ * min_reach * LN, sh[1] + (ty - sh[1]) / d_ * min_reach * LN
-            el, hd = canon_hands.arm_ik(sh, (tx, ty), LN, LN, elbow="out", side=side)
+            el, hd = canon_hands.arm_ik(sh, (tx, ty), LN, LN, elbow=a[4] if len(a) > 4 else "out", side=side)
             shape = a[3]
         else:
             r1 = math.radians(a[0]); r12 = math.radians(a[0] + a[1])
