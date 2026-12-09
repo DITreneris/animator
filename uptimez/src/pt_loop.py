@@ -1764,7 +1764,7 @@ def _lap_insert_v4(k, screen_fn, after=None, zoom=1.0):
     c = k.c
     c.set_source_rgb(*_bs.WALL); c.paint()
     c.save(); _about(k, 245, 470, sx=zoom, sy=zoom)
-    kit.cut(k, [(-60, 700), (600, 700), (600, 1020), (-60, 1020)], _bs.TOP, shadow=False, lw=2.4)
+    kit.cut(k, [(-600, 700), (1200, 700), (1200, 2400), (-600, 2400)], _bs.TOP, shadow=False, lw=2.4)   # (room for a pull-back)
     sx, sy, sw, sh = ls.laptop_body(k, 40, 330, 410)
     screen_fn(sx, sy, sw, sh)
     if after:
@@ -1972,3 +1972,80 @@ def frame(k, t):
     if not any(a <= fb <= b for a, b in ONES.get(i, ())):
         f -= fb % 2
     _frame1(k, f / 30 + 1e-6)
+
+
+# ================================================================ v4e: the loop as a match cut on the action (Tomas 9 Dec: "darom A")
+# The last shot no longer lays the printout on the screen: Don's hand comes up in front of the laptop holding the
+# new order and LIFTS it; the last frame's palm is frame 0's palm (the same point, size 44, direction, the sheet at
+# the same offset and turn) and it arrives moving the way frame 0's anticipation goes on. docs/rules-loops.md,
+# kind 2 (match cut). One sheet, one motion across the seam.
+SEAM_PALM = (168.9, 505.0)                                           # frame 0's hand point (measured on bar 1)
+SEAM_HW = 43.9                                                        # its width on screen (24.4 x 1.8)
+SEAM_ROT = -0.35                                                      # the sheet's turn at frame 0
+
+
+def _bez(p0, p1, p2, p3, q):
+    a = (1 - q) ** 3; b = 3 * (1 - q) ** 2 * q; c_ = 3 * (1 - q) * q * q; d = q ** 3
+    return (a * p0[0] + b * p1[0] + c_ * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c_ * p2[1] + d * p3[1])
+
+
+def _arm_up(k, palm, hw):
+    """pt_hands.don_arm_in with the vest carried to the frame's corner (at this size its block ended in mid-frame)."""
+    import rush_back as rb
+    import hands_ps as hp
+    c = k.c
+    s = hw / (17 * 1.15)
+    g = hw / 84.0
+    sh = (palm[0] + 235.0 * g, palm[1] + 310.0 * g)                   # the forearm as frame 0's (-0.3, -0.95)
+    el, hd = canon_hands.arm_ik(sh, palm, 48 * s, 48 * s, elbow="low")
+    kit.cut(k, [(sh[0] - 70 * s / 4, sh[1] + 10 * g), (sh[0] + 10 * g, sh[1] - 55 * g), (620, sh[1] - 110 * g),
+                (620, 1020), (sh[0] - 90 * g, 1020)], dv.VEST, shadow=False, lw=2.4)
+    L_ = math.hypot(hd[0] - el[0], hd[1] - el[1]) or 1.0
+    d = ((hd[0] - el[0]) / L_, (hd[1] - el[1]) / L_)
+    wr = (hd[0] - d[0] * 0.55 * hw, hd[1] - d[1] * 0.55 * hw)
+    for e, col in ((2.4, INK), (0.0, dv.SHIRT)):
+        rb._limb(c, sh, el, 19 * s, 16 * s, col, e)
+        rb._limb(c, el, wr, 16 * s, 14 * s, col, e)
+    hp.draw(k, "palm", hd[0], hd[1], hw / 1.8 * 1.8, kit.PEOPLE["DON"]["skin"], d, -1)
+    return d
+
+
+def b8_roll_v4e(k, u):
+    tt = u * BAR
+    f = u * FPB
+    r = 0.0 if tt < 0.5 else ease(clamp((tt - 0.5) / 0.6))
+
+    def face(*rect_):
+        sx, sy, sw, sh = rect_
+        c = k.c
+        s = sw / 230
+        cx_, cy_ = sx + sw / 2, sy + sh * 0.42
+        c.set_source_rgb(*ls.SCREEN); c.rectangle(sx, sy, sw, sh); c.fill()
+        ls.face3(k, cx_, cy_, s, roll=r if tt >= 0.5 else None)
+        b = (0.5, 1.0, 1.0, 0.6, 0.3)[int(f) - 4] if 4 <= f < 9 else 0.0
+        if b:
+            for dx in (-40, 40):
+                c.set_source_rgb(*ls.SCREEN); c.rectangle(cx_ + dx * s - 16 * s, cy_ - 16 * s, 32 * s, 32 * s * b); c.fill()
+                c.set_source_rgb(*INK); c.set_line_width(2.4 * s)
+                c.move_to(cx_ + dx * s - 12 * s, cy_ - 16 * s + 32 * s * b); c.line_to(cx_ + dx * s + 12 * s, cy_ - 16 * s + 32 * s * b); c.stroke()
+        o = 0.0
+        if 0.55 - LIP_LEAD <= tt < 0.92:
+            o = math.sin(math.pi * (tt - 0.55 + LIP_LEAD) / 0.44)
+        if o > 0.1:
+            c.set_source_rgb(*ls.SCREEN); c.rectangle(cx_ - 32 * s, cy_ + 26 * s, 64 * s, 18 * s); c.fill()
+            c.save(); c.translate(cx_, cy_ + 36 * s); c.scale(20 * s, 3 * s + 9 * s * o); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+            c.set_source_rgb(*INK); c.fill()
+    t0 = 1.20
+    qz = ease(clamp((tt - t0) / (BAR - t0)))                           # the camera pulls back as his hand comes up: by the
+    _lap_insert_v4(k, face, zoom=lerp(1.0 + 0.04 * clamp(tt / 1.3), 0.52, qz))   # seam the laptop is the hand's own scale
+    if tt >= t0:                                                      # the new order comes up in front of the laptop
+        q = clamp((tt - t0) / (BAR - t0))                             # and is lifted: its last frame is frame 0's hand
+        palm = _bez((380, 900), (120, 780), (142, 566), SEAM_PALM, q)
+        rot = lerp(-0.05, SEAM_ROT, q)
+        with canon_hands.people():
+            pass
+        printout(k, palm[0] - 6, palm[1] + 6, rot, 1.0, flat=0.42)
+        _arm_up(k, palm, SEAM_HW)
+
+
+BARS[8] = b8_roll_v4e
