@@ -997,7 +997,7 @@ def _b2_layout():
     r = 50 * S_
     cheek = (X + r * 0.92, head[1] + r * 0.35)
     x0 = cheek[0] + 16
-    y0 = cheek[1] - 120
+    y0 = cheek[1] - 150                                             # v10b: raised; the mouth still inside the box's height
     return X, F_, S_, cheek, x0, y0
 
 
@@ -1005,11 +1005,11 @@ def b2_pam_v9(k, u):
     global PAM_X, PAM_FEET, PAM_S, TILE_Y, STRIKE_X
     X, F_, S_, cheek, x0, y0 = _b2_layout()
     PAM_X, PAM_FEET, PAM_S = X, F_, S_
-    sc = BOX_W / 410.0
-    tile_w = 412 * sc * 0.9
+    sc = PAM_BOX_W / 410.0
+    tile_w = 412 * sc * 0.74                                       # v10b: the word, not the tile's edges
     TILE_Y = y0 + (18 + pt4.TILE_H / 2 + 1 * (pt4.TILE_H + 12)) * sc
     STRIKE_X = (x0 + 205 * sc - tile_w / 2 + 8, x0 + 205 * sc + tile_w / 2 - 8)
-    HAND_MAX_Y[0] = to_screen(CAM_B, 0, DESK_TOP)[1] - 30
+    HAND_MAX_Y[0] = to_screen(CAM_B, 0, DESK_TOP)[1] - 75 - 20           # v10b: the desk top's BACK edge
     if not getattr(b2_pam_v9, "_built10", False):
         _PATH.clear(); _build_path(); b2_pam_v9._built10 = True
     c = k.c
@@ -1026,14 +1026,23 @@ def b2_pam_v9(k, u):
     def extra(k, slots):
         sx, sy = slots["AUTHENTIC!"]
         if f <= 0:
-            pt4.big_tile(k, "AUTHENTIC!", sx, sy, 412, strike=strike)
+            pt4.big_tile(k, "AUTHENTIC!", sx, sy, 412)              # v10b: the nib draws the line itself
         else:
             x_, y_ = pt4.fall(f, sx, sy, -120, 900, side=-1)
             pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
-    side_tiles(k, WORDS, x0, y0, cheek, 410, hide=("AUTHENTIC!",), extra=extra)
+    side_tiles(k, WORDS, x0, y0, cheek, 410, hide=("AUTHENTIC!",), extra=extra, w=PAM_BOX_W)
+    if f <= 0 and strike > 0:                                         # the red line is where the nib has been
+        xn = lerp(STRIKE_X[0], STRIKE_X[1], strike)
+        pts = [_tip(*_PATH[x_], _TILT.get(x_, 0.0)) for x_ in range(int(STRIKE_X[0]), int(xn) + 1, 3)]
+        if len(pts) > 1:
+            c.set_source_rgb(0.85, 0.1, 0.1); c.set_line_width(7.5); c.set_line_cap(1); c.set_line_join(1)
+            c.move_to(*pts[0])
+            for q in pts[1:]:
+                c.line_to(*q)
+            c.stroke()
     if _LAST_GRIP[0] is not None:                                     # the marker writes ON the tile: over the bubble
-        cx, cy, ang, w, side = _LAST_GRIP[0]
-        marker(k.c, cx, cy, ang, w)
+        cx, cy, ang, w, side, tl = _LAST_GRIP[0]
+        marker(k.c, cx, cy, ang + tl, w)
         canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
     if f >= 1:
         sfx(k, "CLUNK", 300, 660, 44, rot=-0.1, fill=(1, 1, 1))
@@ -1043,18 +1052,16 @@ def _b2_actors(k, u):
     strike = ease(clamp((u - 0.10) / 0.40))
     f = clamp((u - 0.62) / 0.33)
     x = lerp(STRIKE_X[0], STRIKE_X[1], strike) if f <= 0 else STRIKE_X[1]
-    a1, a2 = _arm_for(x)
-    if f > 0:
-        e = ease(clamp(f / 0.6))
-        a1, a2 = lerp(a1, 20.0, e), lerp(a2, 70.0, e)
+    a1, a2 = _arm_for(x)                                              # v10b: she holds the end pose while it falls
+    tl = math.radians(_tilt_for(x))                                    # (her fist stays above the desk)
     R.contact(k, PAM_X, PAM_FEET, 28 * PAM_S / 0.5)
     with canon_hands.people(right=_HELD):
         pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, a1, a2), "stare", look=(0.9, -0.9))
         rec = last_hand(1)
     cx, cy, ang, w, side = grip(k, rec, None, flip=1)
-    _LAST_GRIP[0] = (cx, cy, ang, w, side)
+    _LAST_GRIP[0] = (cx, cy, ang, w, side, tl)
     canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
-    marker(k.c, cx, cy, ang, w)
+    marker(k.c, cx, cy, ang + tl, w)
     canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
 
 
@@ -1153,3 +1160,148 @@ def b7_don_v10(k, u):
 
 
 BARS = [b1_don, b2_pam_v9, b3_rush_v9, b4_type_v9, b5_ask_v9, b5_no_v9, b6_post_v9, b7_don_v10, b8_roll_v9]
+
+
+# ================================================================ v10b (Tomas 9 Dec: "markeris per didelis", "ranką dengia stalas",
+# "rankos lankstosi 3-4 vietose"). Pam's arm: two bones, NO wrist bend (the marker crosses the fist as grip() holds it).
+# The model now puts the fist where the rig draws it: grip()'s centre sits 41 px on along the forearm, 1.9 across
+# (measured on pam_mf, constant over poses), so the nib in the solve is the nib on screen. Fist AND elbow above the
+# desk top's BACK edge (her arm behind the desk is hidden from there, not from the front edge). The elbow may go out
+# to shoulder height (canon arm_ik elbow="out"). The marker is the shortest that keeps the nib on the word, 240 at most.
+A1_RANGE = (5.0, 100.0)
+FIST_OFF = (41.0, 1.9)
+
+
+def _fist(a1, a2):
+    (hx, hy), d = _pam_arm(a1, a2)
+    return hx + FIST_OFF[0] * d[0] - FIST_OFF[1] * d[1], hy + FIST_OFF[0] * d[1] + FIST_OFF[1] * d[0], d
+
+
+def _tip(a1, a2):
+    fx, fy, d = _fist(a1, a2)
+    a = math.atan2(d[1], d[0]) - math.pi / 2
+    return fx + STICK_L * math.cos(a), fy + STICK_L * math.sin(a)
+
+
+def _elbow(a1):
+    ln = 48 * PAM_S
+    shx, shy = PAM_X + 40 * PAM_S, PAM_FEET + (pm.BT + 14) * PAM_S
+    r1 = math.radians(a1)
+    return shx + math.sin(r1) * ln, shy + math.cos(r1) * ln
+
+
+def _bad(a1, a2):
+    if HAND_MAX_Y[0] is None:
+        return False
+    return _fist(a1, a2)[1] > HAND_MAX_Y[0] or _pam_arm(a1, a2)[0][1] > HAND_MAX_Y[0] or _elbow(a1)[1] > HAND_MAX_Y[0] + 10
+
+
+def _solve(x, prev=None):
+    best = None
+    for i in range(96):
+        a1 = A1_RANGE[0] + (A1_RANGE[1] - A1_RANGE[0]) * i / 95
+        for j in range(71):
+            a2 = A2_RANGE[0] + (A2_RANGE[1] - A2_RANGE[0]) * j / 70
+            if _bad(a1, a2):
+                continue
+            tx, ty = _tip(a1, a2)
+            e = math.hypot(tx - x, ty - TILE_Y) + 0.05 * abs(a1 - 40)
+            if best is None or e < best[0]:
+                best = (e, a1, a2)
+    return best[1], best[2]
+
+
+def _build_path():
+    global STICK_L
+    xs = (STRIKE_X[0], sum(STRIKE_X) / 2, STRIKE_X[1])
+    best = None
+    for L in range(100, 241, 10):
+        STICK_L = float(L)
+        e = max(math.hypot(_tip(*_solve(x))[0] - x, _tip(*_solve(x))[1] - TILE_Y) for x in xs)
+        if best is None or e + 0.005 * L < best[0]:
+            best = (e + 0.005 * L, L, e)
+    STICK_L = float(best[1])
+    x0_, x1_ = int(STRIKE_X[0]), int(STRIKE_X[1])
+    a1, a2 = _solve(x0_)
+    _PATH.clear(); _PATH[x0_] = (a1, a2)
+    for x in range(x0_ + 1, x1_ + 1):
+        bb = None
+        for i in range(-10, 11):
+            b1 = min(A1_RANGE[1], max(A1_RANGE[0], a1 + i * 0.3))
+            for j in range(-10, 11):
+                b2 = min(A2_RANGE[1], max(A2_RANGE[0], a2 + j * 0.3))
+                if _bad(b1, b2):
+                    continue
+                tx, ty = _tip(b1, b2)
+                e = math.hypot(tx - x, ty - TILE_Y) + 0.02 * (abs(b1 - a1) + abs(b2 - a2))
+                if bb is None or e < bb[0]:
+                    bb = (e, b1, b2)
+        a1, a2 = bb[1], bb[2]
+        _PATH[x] = (a1, a2)
+
+
+PAM_BOX_W = 240                                                       # v10b: Pam's box a little narrower: the word in her reach
+
+
+
+# v10b: the marker may sit up to 20 deg slanted IN the fist (the fist and wrist stay straight on the forearm: no extra
+# joint). The slant goes toward the word, so her straight-armed reach stays inside the canon 145 deg.
+TILT_MAX = 20.0
+_TILT = {}
+
+
+def _tip(a1, a2, tl=0.0):
+    fx, fy, d = _fist(a1, a2)
+    a = math.atan2(d[1], d[0]) - math.pi / 2 + math.radians(tl)
+    return fx + STICK_L * math.cos(a), fy + STICK_L * math.sin(a)
+
+
+def _solve(x, prev=None):
+    best = None
+    for i in range(96):
+        a1 = A1_RANGE[0] + (A1_RANGE[1] - A1_RANGE[0]) * i / 95
+        for j in range(71):
+            a2 = A2_RANGE[0] + (A2_RANGE[1] - A2_RANGE[0]) * j / 70
+            if _bad(a1, a2):
+                continue
+            for tl in range(0, int(TILT_MAX) + 1, 4):
+                tx, ty = _tip(a1, a2, tl)
+                e = math.hypot(tx - x, ty - TILE_Y) + 0.05 * abs(a1 - 40) + 0.03 * tl
+                if best is None or e < best[0]:
+                    best = (e, a1, a2, float(tl))
+    return best[1:]
+
+
+def _build_path():
+    global STICK_L
+    xs = (STRIKE_X[0], sum(STRIKE_X) / 2, STRIKE_X[1])
+    best = None
+    for L in range(100, 241, 10):
+        STICK_L = float(L)
+        e = max(math.hypot(_tip(*_solve(x))[0] - x, _tip(*_solve(x))[1] - TILE_Y) for x in xs)
+        if best is None or e + 0.005 * L < best[0]:
+            best = (e + 0.005 * L, L, e)
+    STICK_L = float(best[1])
+    x0_, x1_ = int(STRIKE_X[0]), int(STRIKE_X[1])
+    a1, a2, tl = _solve(x0_)
+    _PATH.clear(); _TILT.clear(); _PATH[x0_] = (a1, a2); _TILT[x0_] = tl
+    for x in range(x0_ + 1, x1_ + 1):
+        bb = None
+        for i in range(-8, 9):
+            b1 = min(A1_RANGE[1], max(A1_RANGE[0], a1 + i * 0.35))
+            for j in range(-8, 9):
+                b2 = min(A2_RANGE[1], max(A2_RANGE[0], a2 + j * 0.35))
+                if _bad(b1, b2):
+                    continue
+                for m in (-0.5, 0.0, 0.5):
+                    v = min(TILT_MAX, max(0.0, tl + m))
+                    tx, ty = _tip(b1, b2, v)
+                    e = math.hypot(tx - x, ty - TILE_Y) + 0.02 * (abs(b1 - a1) + abs(b2 - a2) + abs(v - tl))
+                    if bb is None or e < bb[0]:
+                        bb = (e, b1, b2, v)
+        a1, a2, tl = bb[1:]
+        _PATH[x] = (a1, a2); _TILT[x] = tl
+
+
+def _tilt_for(x):
+    return _TILT.get(min(int(STRIKE_X[1]), max(int(STRIKE_X[0]), round(x))), 0.0)
