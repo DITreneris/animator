@@ -104,8 +104,13 @@ def star(k, x, y, r):
     cut(k, pts, (1.0, 0.86, 0.15), shadow=False, lw=2.4)
 
 
+ROOM = [None]   # opt-in (Day One in the Blueprint office): {"cam": fn(c, shake), "world": fn(k, st)}; None draws as before
+
+
 def frame(f, surf):
-    c = cairo.Context(surf); c.set_source_rgb(1, 1, 1); c.paint()
+    c = cairo.Context(surf)
+    if ROOM[0] is None:
+        c.set_source_rgb(1, 1, 1); c.paint()
     k = Ctx(c, int(f / 30 * 12) % 3)
     ht = (f - (HIT - 1)) / 30.0                             # seconds since the contact frame
     fist = fist_at(f)
@@ -147,9 +152,13 @@ def frame(f, surf):
         s4.HOOP_KICK[0] = (s4.HOOP_R * math.sin(th) * 1.1, -s4.HOOP_R * (1 - math.cos(th)))   # at most 5.4 up: clear of her eye
     sh = 6 * math.exp(-ht / 0.06) * math.cos(ht * 90) if ht >= 0 else 0
     cam = CAM_IN if INS0 <= f < INS1 else CAM
-    c.save(); c.translate(270 + sh, 480); c.scale(cam[2], cam[2]); c.translate(-cam[0], -cam[1])
+    c.save()
+    if ROOM[0] is None:
+        c.translate(270 + sh, 480); c.scale(cam[2], cam[2]); c.translate(-cam[0], -cam[1])
+    else:
+        ROOM[0]["cam"](c, sh)
     try:
-        av2.world(k, st)
+        (av2.world if ROOM[0] is None else ROOM[0]["world"])(k, st)
     finally:
         av2.sf, dk.coffee_maker, s4.POSES["press"] = old
         s4.HOOP_KICK[0] = None
@@ -159,7 +168,8 @@ def frame(f, surf):
     if 0 <= ht < 0.1:
         star(k, CONTACT[0] + m.MX, CONTACT[1] + sb.COUNTER, 13 - 30 * ht)
     c.restore()
-    grain(k, 0.06)
+    if ROOM[0] is None:
+        grain(k, 0.06)
 
 
 if __name__ == "__main__":
