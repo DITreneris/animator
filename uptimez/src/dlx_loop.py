@@ -507,8 +507,14 @@ def bar4(k, f):
     D.office(k, D.CAM_DOOR, behind=[D.rope_anchor(to=(mark[0] + 14, mark[1] - 2)), rush], door=1.0 if f < 32 else 0.0)
 
 
+CAM_R = (806, 318, 3.3)                          # bars 5-6: RUSH and the desk's end; Pam is an arm at the left edge
+CAM_P = (712, 300, 3.0)                          # bar 6: Pam and the desk; RUSH is a beard at the right edge
+# Reframed 9 Dec (docs/rules-bubbles.md, `reframe`; lesson 253): in the two-shot both lines sat in the gap between the
+# two faces. Each speaker now has a shot with clear wall beside the mouth.
+
+
 def bar5(k, f):
-    """He lays FINAL (27) on the one that lies there. "Got it." Pam types."""
+    """He lays FINAL (27) on the one that lies there. "Got it." Pam types (her arm, at the frame's edge)."""
     lay, back = ease((f - 10) / 8.0), ease((f - 21) / 8.0)
 
     def rush(k_):
@@ -518,24 +524,27 @@ def bar5(k, f):
             sheet_at(k_, hx + 2, hy + 2, "(27)", rot=0.04 - 0.12 * (1 - lay))
         else:
             rush_fig(k_, RUSH_DESK, mix_pose("desk_l", "stand", back), look=(-1, 0.3), speak=True)
-    office_shot(k, CAM_DESK, front=[rush], rope_to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4))
+    office_shot(k, CAM_R, front=[rush], rope_to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4))
     if 4 <= f < 22:                                                       # to one drawing after the last word (frame 18)
-        rh = head(CAM_DESK, RUSH_DESK, RX.HY)
-        say(k, "Got it.", rh, [head(CAM_DESK, D.PAM_MARK, HY_P)],
+        rh = head(CAM_R, RUSH_DESK, RX.HY)
+        say(k, "Got it.", rh, [],
             aim=(rh[0] - 0.80 * rh[2], rh[1] + 0.07 * rh[2]),             # his cheek's skin, between the hat and the beard
-            avoid=[srect(CAM_DESK, 756, 313, 812, 376)])                  # the sheet in his hand and the one on the desk
+            avoid=[srect(CAM_R, 756, 313, 812, 376)])                     # the sheet in his hand and the one on the desk
+
+
+B6_CUT = 31                                      # Pam's shot until one drawing after her last word, then RUSH's
 
 
 def bar6(k, f):
-    """Pam, typing with the other hand, slides FINAL (28) onto the pile. "New version." He takes it. One blink."""
+    """Pam, typing with the other hand, slides FINAL (28) onto the pile. "New version." Cut: he takes it. One blink."""
     reach = ease((f - 2) / 9.0) * (1 - ease((f - 15) / 8.0))
     left = f >= 13                                                        # her hand has let go of it
-    took = f >= 36
-    grab, lift = ease((f - 29) / 7.0), ease((f - 38) / 8.0)
+    took = f >= 40
+    grab, lift = ease((f - 33) / 7.0), ease((f - 42) / 8.0)
 
     def rush(k_):
-        face = "dlx_blink" if 49 <= f < 52 else "dlx_after"
-        if f < 29:
+        face = "dlx_blink" if 51 <= f < 54 else "dlx_after"
+        if f < 33:
             rush_fig(k_, RUSH_DESK, "stand", face, look=(-1, 0.5))
         elif not took:
             rush_fig(k_, RUSH_DESK, mix_pose("stand", "desk_l", grab), face, look=(-1, 0.5), left="fist")
@@ -544,13 +553,14 @@ def bar6(k, f):
             hx, hy = o["hands"][0]
             sheet_at(k_, hx + 2, hy + 2, "(28)", rot=0.04 - 0.12 * lift)
     lying = [("(27)", LYING)] + ([("(28)", (LYING[0] + 2, LYING[1] - 2))] if left and not took else [])
-    office_shot(k, CAM_DESK, front=[rush], sheets=lying, pam_reach=reach, pam_speak=True,
+    cam = CAM_P if f < B6_CUT else CAM_R
+    office_shot(k, cam, front=[rush], sheets=lying, pam_reach=reach, pam_speak=True,
                 pam_sheet=None if left else "(28)", rope_to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4))
-    if 3 <= f < 31:
-        ph = head(CAM_DESK, D.PAM_MARK, HY_P)
-        say(k, "New version.", ph, [head(CAM_DESK, RUSH_DESK, RX.HY)],
-            aim=(ph[0] + 0.62 * ph[2], ph[1] + 0.36 * ph[2]),             # on her cheek, under the glasses and above the earring
-            avoid=[srect(CAM_DESK, 716, 306, 812, 344)])                  # her hand and the sheets on the desk
+    if 3 <= f < B6_CUT:
+        ph = head(CAM_P, D.PAM_MARK, HY_P)
+        say(k, "New version.", ph, [],
+            aim=(ph[0] + 0.66 * ph[2], ph[1] + 0.36 * ph[2]),             # on her cheek, under the glasses and above the earring
+            avoid=[srect(CAM_P, 716, 306, 812, 344)])                     # her hand and the sheets on the desk
 
 
 WALK_FROM, WALK_TO, WALK_AT = D.DON_MARK[0], D.DON_MARK[0] - 84, 32    # he goes on his last word (frame 31): the box is held still

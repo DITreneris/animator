@@ -89,7 +89,7 @@ SFX = [(creak, T[0] + 5 * F, 0.30), (creak, T[0] + 13 * F, 0.26), (S.tick, T[0] 
        (S.thud, T[0] + 33 * F, 0.50), (scrape, T[0] + 33 * F, 0.55), (lambda: scrape(0.16), T[0] + 39 * F, 0.20),   # the desk jerks and settles
        (creak, T[3] + 4 * F, 0.26), (creak, T[3] + 13 * F, 0.26), (S.pat, T[3] + 23 * F, 0.22), (S.slam, T[3] + 32 * F, 0.55),
        (S.pat, T[4] + 18 * F, 0.22), (lambda: S.rustle(0.2), T[4] + 17 * F, 0.20),
-       (lambda: S.rustle(0.32), T[5] + 3 * F, 0.24), (lambda: S.rustle(0.25), T[5] + 37 * F, 0.24),
+       (lambda: S.rustle(0.32), T[5] + 3 * F, 0.24), (lambda: S.rustle(0.25), T[5] + 41 * F, 0.24),
        (S.pat, T[6] + 32 * F, 0.20), (S.pat, T[6] + 39 * F, 0.18), (S.pat, T[6] + 47 * F, 0.14),          # Don's steps, going
        (S.tick, T[7] + 4 * F, 0.30), (lambda: motor2(62 * F, 20 * F, 56 * F), T[7] + 4 * F, 0.50),     # one run: the sheet, then the beard under load
        (lambda: S.rustle(0.3), T[7] + 5 * F, 0.20), (S.tick, T[7] + 66 * F, 0.22), (beep, T[7] + 69 * F, 0.16),
