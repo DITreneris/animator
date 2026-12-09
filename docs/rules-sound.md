@@ -1,0 +1,38 @@
+# Rules: sound (music stops, silence, voices)
+
+From *Prompt Telephone* loop v3 (lesson 284): "skamba kaip klaida". If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins. Loop sound across the seam is in [`rules-loops.md`](rules-loops.md).
+
+## Read this
+
+- Before writing or changing any mix, and before stopping music on a joke.
+
+## 1. Never digital zero
+
+- A room tone runs under the whole film (air, a hum periodic over the loop). No 100 ms window under −60 dB: `tools/motion_gate.py` M2.
+- "Silence" for a joke is the room alone.
+
+## 2. Stopping music on a punchline
+
+- The music stops ON the hit (the THUD), and its last chord rings out for 1.5–2.5 s. Never a gate or a fade of milliseconds to nothing: that is the sound of a dropout.
+- Or a button: one to three notes on the hit frame.
+- The beat of room alone after it: 0.5–1.5 s. Five seconds is a fault in a feed.
+- The music comes back as something: here the theme, soft (slow attack, no drums), under the last line, and its last beat is a pickup into bar 1.
+
+## 3. The loop's length
+
+A whole number of frames and of bars: choose the tempo so a bar is whole frames (56 frames = 128.57 BPM; 128 BPM is 56.25). Tails wrap the seam (`add()` wraps; reverbs are circular over the loop).
+
+## 4. Voices and effects
+
+- One small room for every voice in a scene (decay about 0.45 s, low: noticed only when muted).
+- Music ducks under speech.
+- An effect lands on its picture's contact frame or one frame after, never earlier.
+- Master: −14 to −16 LUFS, true peak −1 dBTP or under, measured on the encoded file. A working convention; the platforms publish no target.
+
+## 5. What a measurement cannot say
+
+Whether a voice suits the character, whether the stop is funny, whether two lines blur: a person listens. Name those in the hand-over.
+
+## Where this was learned
+
+Lesson 284. Film Editing Pro on the music stop with a ring-out (https://www.filmeditingpro.com/the-most-powerful-trailer-editing-technique-you-could-ever-learn/); US patent 8,411,876 on silence read as a dropout; ITU-R BT.1359 and EBU R37 on sound against picture (https://tech.ebu.ch/docs/r/r037.pdf).
