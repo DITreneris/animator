@@ -46,12 +46,12 @@ def headline(c, txt, y, size=120, col=(1, 1, 1), rot=0.0):
     x = -e.x_advance / 2
     c.move_to(x + 8, 10); c.text_path(txt); c.set_source_rgba(0, 0, 0, 0.35); c.fill()
     c.move_to(x, 0); c.text_path(txt)
-    c.set_source_rgb(*INK); c.set_line_width(size * 0.18); c.set_line_join(1); c.stroke_preserve()
+    c.set_source_rgb(*INK); c.set_line_width(size * 0.14); c.set_line_join(1); c.stroke_preserve()   # v2 (review 9 Dec): 22 % thinner
     c.set_source_rgb(*col); c.fill()
     c.restore()
 
 
-def small_mark(c, x=48, y=250, s=58):
+def small_mark(c, x=44, y=246, s=68):          # v2: 17 % bigger
     """The brand once, small (inside the grid crop, clear of the bottom UI)."""
     brand.mark(c, x, y, s, zzz=False)
 
@@ -114,13 +114,28 @@ def p1_a():
     return surf
 
 
+def plan_pieces(a, k, pieces):
+    """v2 (review: "blue birthday confetti"): a few big strips of the plan itself, a garage and its number on each
+    (acts_ob.plan_strip, the strip the film puts in his palm); 7 keeps its red ring."""
+    keep = a.ac.GARAGES[0]
+    try:
+        for x, y, s, n, ang in pieces:
+            a.ac.GARAGES[0] = (n == 7)
+            a.ac.plan_strip(k, x, y, s, n=n, ang=ang, seed=60 + n)
+    finally:
+        a.ac.GARAGES[0] = keep
+
+
 def p1_b():
-    """WHERE'S MY PLAN?: the Client outraged in front, the strips raining on him; Don behind, cheering."""
+    """WHERE'S MY PLAN? v2: the Client in front, suspicious and angry (kit 'suspicious', picked at 120 px), big pieces
+    of his plan coming down round him; Don behind, pleased with himself, 7 % further in."""
     def d(a, k, c):
         lit_wall(c, 270, 420, 420)
-        a.don(k, 420, 450, 1.0, "hand_up", look=(-1, 0.2))
-        a.client(k, 230, 540, 1.45, "open", "shock", look=(0.3, -0.7))
-        strips_rain(a, k, 28, 5, (10, 330, 530, 880), s=1.4)
+        a.don(k, 380, 450, 1.0, "pro", look=(-1, 0.2), face="grin")
+        a.client(k, 230, 540, 1.45, "open", "suspicious", look=(0.2, -0.5))
+        strips_rain(a, k, 10, 5, (10, 330, 530, 880), s=1.4)
+        plan_pieces(a, k, [(96, 430, 1.25, 7, -0.35), (470, 640, 1.15, 3, 0.45), (96, 760, 1.05, 9, 0.25),
+                           (300, 352, 0.95, 1, 1.25)])
     surf, c = ob_stage(d, (270, 600, 1.25))
     headline(c, "WHERE'S MY PLAN?", 330)
     small_mark(c)
@@ -171,7 +186,7 @@ def of_shot(sid, cam=None, state=None, no_sign=True):
     return surf
 
 
-def lowered(surf, dy):
+def lowered(surf, dy, dx=0):
     """The picture moved down dy px (1080 scale), the top filled with its own top row: a plain wall for the title."""
     import numpy as np
     from PIL import Image
@@ -179,6 +194,8 @@ def lowered(surf, dy):
     a = np.frombuffer(surf.get_data(), np.uint8).reshape(h, surf.get_stride() // 4, 4)[:, :w].copy()
     if dy > 0:
         a = np.concatenate([np.repeat(a[:1], dy, axis=0), a[:-dy]], axis=0)
+    if dx > 0:                                   # the picture moved left dx px, the right edge filled with its own column
+        a = np.concatenate([a[:, dx:], np.repeat(a[:, -1:], dx, axis=1)], axis=1)
     out = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     buf = np.frombuffer(out.get_data(), np.uint8).reshape(h, out.get_stride() // 4, 4)
     buf[:, :w] = a; buf[..., 3] = 255
@@ -187,8 +204,9 @@ def lowered(surf, dy):
 
 
 def p2_a():
-    """UPTIME 99.9: Don on the throne, sweating, DAD calling (The Offer 3.7)."""
-    surf = lowered(of_shot("3.7", state=dict(don_over=dict(sweat=3, forward=1.0))), 240)
+    """UPTIME 99.9 v2: Don on the throne, DAD calling; one drop of sweat, a guilty sideways look (kit 'confused',
+    picked at 120 px), the picture 40 px left so the shredder reads (The Offer 3.7)."""
+    surf = lowered(of_shot("3.7", state=dict(don_over=dict(sweat=1, forward=1.0, face="confused", look=(0.9, 0.3)))), 240, 40)
     c = cairo.Context(surf)
     headline(c, "UPTIME 99.9", 340)
     small_mark(c)
