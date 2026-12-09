@@ -139,6 +139,7 @@ def coffee_corner(k, st):
 
 PAM_OUT = []
 # opt-ins for the film after the cold test of 9 Dec (defaults draw as before)
+DESK_CANON = [False]           # opt-in: Don's desk in the Blueprint desks' colours (bp_set TOP / FRONT), the same shape
 NO_FOLDER = [False]            # Tomas 9 Dec grill A: the folder is out; the mug is the one prop
 DON_JOBS = {}                  # don_pose -> (screen-left job, screen-right job) for his hands; default quiet
 ROB_JOBS = {}                  # rob_pose -> (left, right) canon rows for DON 2.0's hands
@@ -231,8 +232,14 @@ def zone_b(k, st):
     finally:
         kit.ARM_FN[0] = old_fn
         kit.HAND[0] = old_hand
-    kit.desk(k, 320, sb.DESK_TOP, 200, 501)
-    kit.rect(k, 326, sb.DESK_TOP + 24, 188, 116, (0.55, 0.40, 0.28), 502)
+    if DESK_CANON[0]:
+        TOP, FRONT, DARK = (0.93, 0.89, 0.80), (0.50, 0.44, 0.38), (0.38, 0.33, 0.29)    # as bps.cabinet (bp_set's desks)
+        kit.rect(k, 320, sb.DESK_TOP, 200, 26, TOP, 501)
+        kit.rect(k, 326, sb.DESK_TOP + 24, 188, 116, FRONT, 502)
+        kit.rect(k, 326, sb.DESK_TOP + 24, 188, 9, DARK, 503, shadow=False, lw=1.8)
+    else:
+        kit.desk(k, 320, sb.DESK_TOP, 200, 501)
+        kit.rect(k, 326, sb.DESK_TOP + 24, 188, 116, (0.55, 0.40, 0.28), 502)
     btn = None
     if st["part"] > 0.5:
         dk.railway(k, tx, ty, trx, tryy, front=True)

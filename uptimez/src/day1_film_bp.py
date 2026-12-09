@@ -73,6 +73,8 @@ def _fixed_state(orig):
             s["don_pose"] = DON_PROUD                     # she stands on Sofía's LEFT here: the right arm goes to her
         if 12.2 <= t < 20.2:
             s["rob_room"] = ROB_905
+        if t >= 20.2:                                       # 17:00 with Pam's mug in her hand (grill 18:07, B): coffee in her
+            s.update(sof_mug=True, sof_pose="mug")          # hand, and she still wants the machine's
         if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
             u = film.ez(min(1.0, max(0.0, (t - 22.0) / 0.8)))   # Pam's desk (grill A, 9 Dec): out of the ending's frames
             s["rob_room"] = (ROB_1700[0] + (ROB_PAM[0] - ROB_1700[0]) * u, ROB_1700[1] + (ROB_PAM[1] - ROB_1700[1]) * u)
@@ -131,6 +133,50 @@ def canon_mug(k, wx, wy, d, w, skin, arm, s):
     cu.thumb_on_handle(k, bx, by, s, handle, w, skin)
 
 
+def _talk(P):
+    """v3's mouths from the phonemes (day1_visemes.json) and Sofía's blinks, on this film's rigs: Don through
+    av2's own face hook (kit.face_draw, seed 530), Sofía v4 through the same mouth on sofia_v4.face (her mouth sits at
+    y + 29 as in v3). The room path had dropped them (rough cut 9: no lip sync). Returns the undo."""
+    av2 = film.av2
+    if P["kind"] != "mid":
+        return lambda: None
+    with film.Looks():
+        st = av2.state(P["t"])
+    av2.ACT.clear(); av2.ACT.update(don_mouth=st["don_mouth"], sof_mouth=st["sof_mouth"], sof_blink=st["sof_blink"])
+    kf, s4f = kit.face_draw, film.s4.face
+
+    def sof_face(k, x, y, kind="neutral", look=(0, 0), seed=0):
+        s4f(k, x, y, kind, look, seed)
+        c = k.c
+        if av2.ACT.get("sof_blink") and kind not in ("knowing", "flirty", "closed"):
+            for sx in (-17, 17):
+                kit.ellipse(k, x + sx, y, 13.5, 13.5, film.s4.SKIN, seed + sx + 70, shadow=False, outline=False)
+                c.set_source_rgb(*kit.INK); c.set_line_width(3.5)
+                c.arc(x + sx, y - 3, 10, 0.15 * math.pi, 0.85 * math.pi); c.stroke()
+        code = av2.ACT.get("sof_mouth", "")
+        if code:
+            av2.mouth(k, x, y + 29, code, lip_col=film.s4.RED, inner=(0.45, 0.06, 0.08), skin=film.s4.SKIN, seed=seed)
+    kit.face_draw = av2._don_face(kf)
+    film.s4.face = sof_face
+
+    def undo():
+        kit.face_draw, film.s4.face = kf, s4f
+        av2.ACT.clear()
+    return undo
+
+
+CAB = [None]
+
+
+def cab_mug(c, k, cam):
+    """Pam's mug, put down on the coffee cabinet before the end, so it stands there at frame 0 too (grill B):
+    the canon's mug at rest (da_cups, one size: 1.7 in her units), front right of the cabinet's top."""
+    cu = _cups()
+    c.save(); c.identity_matrix(); bps.room_cam(c, W, H, cam); bps.apply_G(c)
+    cu.mug(k, film.m.MX + 58, sb.COUNTER, 1.7, handle=1, state="rest")
+    c.restore()
+
+
 def gag_jobs(f):
     """Her hands in the opening: the press; then the pressing hand goes back to her side BEFORE the strike, so at the
     contact only her head and the hoop are near the fist (3/3 read 'it hits her hand'); then both palms to her chest."""
@@ -152,6 +198,7 @@ def apply_fixes():
     film.mt.OFF = film.mt.REST                              # after the press: to her side, not across to the machine
     film.m.THICK[0] = True                                  # the fist's links thicker and darker
     r.NO_FOLDER[0] = True
+    r.DESK_CANON[0] = True                                  # Don's desk in the Blueprint desks' colours (grill A)
     r.DON_JOBS[DON_CALL] = ("quiet", "point")
     r.DON_JOBS[DON_PROUD] = ("quiet", "thumb")
     film.mt.JUMP = STARTLE
@@ -236,6 +283,16 @@ def gag_cam():
     return (gx, gy, film.mt.CAM[2] / r.SC["SOFIA"])
 
 
+SIZES = (1.5, 2.5, 3.5)        # three camera sizes for the whole film (grill 18:07, A): outlines differ at most x2.3
+
+
+def snap(cam):
+    return (cam[0], cam[1], min(SIZES, key=lambda z: abs(z - cam[2])))
+
+
+GRADE_K = 0.5                   # the 17:00 grade at half strength (grill A)
+
+
 def plan(f):
     """film frame -> dict(kind, cam, t, gag_f, tag, u, grade, raw, shot)."""
     if f < film.OPEN_N:
@@ -246,7 +303,7 @@ def plan(f):
         g = f - film.E1_END
         w = 1 - film.ez(max(0.0, g - film.INS_N) / (film.E2_N - film.INS_N))
         if g < film.INS_N:
-            return dict(kind="end", cam=TR_CAM, t=23.5, tag="TR", u=g / film.INS_N, grade=w)
+            return dict(kind="end", cam=snap(TR_CAM), t=23.5, tag="TR", u=g / film.INS_N, grade=w)
         g2 = g - film.INS_N
         h0 = 30
         u = (g2 if g2 < h0 else (h0 if g2 < h0 + film.E2_HOLD else g2 - film.E2_HOLD)) / film.E2W
@@ -254,7 +311,7 @@ def plan(f):
     if f >= film.MID_END:
         r.setup_gag()
         mx, my = bps.G(film.m.MX, 700)
-        return dict(kind="end", cam=(mx + 10, my - 10, 3.0 / r.SC["SOFIA"]), t=24.9, tag="E1", u=(f - film.MID_END) / film.E1_N, grade=1.0)
+        return dict(kind="end", cam=snap((mx + 10, my - 10, 3.0 / r.SC["SOFIA"])), t=24.9, tag="E1", u=(f - film.MID_END) / film.E1_N, grade=1.0)
     raw = film.MID_T[f - film.OPEN_N]
     t = max(math.floor(raw * 12) / 12.0, shot_of(raw)[0])
     t0, t1, cam, bub, ding = shot_of(raw)
@@ -267,7 +324,7 @@ def plan(f):
     else:
         c = cam(t) if callable(cam) else cam
         rc = tuple(round(v, 2) for v in board.room_cam(c))
-    return dict(kind="mid", cam=rc, t=t, raw=raw, shot=(t0, t1, bub, ding), grade=1.0 if raw >= 20.2 else 0.0)
+    return dict(kind="mid", cam=snap(rc), t=t, raw=raw, shot=(t0, t1, bub, ding), grade=1.0 if raw >= 20.2 else 0.0)
 
 
 def layers_for(cams):
@@ -361,6 +418,8 @@ def _hook():
         HEADS[who] = (x, y, rr)
 
     def sof(k, x, feet, s=1.0, *a, **kw):
+        if CAB[0] is not None:                              # Pam's mug on the cabinet: behind her, before she is drawn
+            cab_mug(k.c, k, CAB[0])
         o = o_sof(k, x, feet, s, *a, **kw); rec(k, "sof", o, s); return o
 
     def per(k, name, x, feet, s=1.0, *a, **kw):
@@ -487,7 +546,9 @@ def _draw(f, cards=True, surf=None):
     layers_for([P["cam"]])
     lay = _LAY[P["cam"]]
     HEADS.clear()
+    CAB[0] = P["cam"] if (P["kind"] == "gag" or (P["kind"] == "end" and P["tag"] in ("E1", "E2"))) else None
     undo = _hook()
+    talk = _talk(P)
     try:
         if P["kind"] == "gag":
             s = r.frame(W, H, P["cam"], lay, P["t"], gag_f=P["gag_f"])
@@ -498,8 +559,9 @@ def _draw(f, cards=True, surf=None):
             film.av2.RAW_T = P["raw"]
             s = r.frame(W, H, P["cam"], lay, P["t"])
     finally:
-        undo()
+        undo(); talk()
     c = cairo.Context(s); k = kit.Ctx(c, int(f / film.FPS * 12) % 3)
+
     faults = []
     if P["kind"] == "end" and P["tag"] == "E2":
         steam_after(c, P["cam"], P["u"])
@@ -526,7 +588,7 @@ def _draw(f, cards=True, surf=None):
                 kit.rect(k, -e.x_advance / 2 - 24, -54, e.x_advance + 48, 92, (1, 1, 1), 1400, lw=3)
                 c.move_to(-e.x_advance / 2, 27); c.set_source_rgb(*kit.INK); c.show_text(lbl); c.restore()
     grain(k, 0.06)
-    film.grade(s, P["grade"])
+    film.grade(s, P["grade"] * GRADE_K)
     if cards:
         for x in faults:
             LOG.append((f, x))
