@@ -21,14 +21,28 @@ import day1_bp_sheets as bps
 from charsheets import corp, wrap
 
 mt = film.mt
-SC = {"DON": 354, "SOFIA": 339, "PAM": 329, "ROBOT": 371}
-SC = {"DON": 221 / 354, "SOFIA": 164 / 339, "PAM": 164 / 329, "ROBOT": 148 / 371}
+# Tomas, 9 Dec (grill, pick B): Day One scales people by depth, farther = smaller. The canon's rule ("depth is the
+# feet line, not a new scale") stays in bp_set; this is Day One's own. The scale follows the canon floor's own
+# perspective: bp_set._floor's seams narrow to 0.58 at y 403 from 1.0 at y 668, which puts the horizon at y ~37.
+HORIZON = 37.0
+H1 = {"DON": 354, "SOFIA": 339, "PAM": 329, "ROBOT": 371}            # Day One rigs at 1.0, measured
+REF = {"DON": (221, 500), "SOFIA": (164, 458), "PAM": (164 * 1.2, 418), "ROBOT": (148, 500)}   # canon height at its home plane
+# Pam x1.2 (Tomas: "Pam gali buti didesne uz stalo"): more of her above the canon desk; Don stays the tallest (0.89).
+
+
+def scale(who, feet):
+    h, y0 = REF[who]
+    return h / H1[who] * (feet - HORIZON) / (y0 - HORIZON)
+
+
+SC = {"DON": scale("DON", 452), "SOFIA": scale("SOFIA", 424), "PAM": scale("PAM", 418), "ROBOT": scale("ROBOT", 452)}
 DON_AT = (359, 452)                         # 25 left of plan v2: the partition clears the coffee cabinet (512-580)
 ROB_AT = (467, 452)
 PAM_HOME = (694, 418)
 SOF_MACH = (620, 424)                       # clear of Pam's desk's left end (658) and of Pam's head (694)
-PART = (427, 505, 470, 174)                 # x0, x1, feet, height
+PART = (427, 505, 470, 0)                   # x0, x1, feet, height (set below: hides DON 2.0 with a margin)
 PART_TRAVEL = 330
+PART = PART[:3] + (round(H1["ROBOT"] * SC["ROBOT"] + (PART[2] - 452) + 10),)
 
 
 def about_don(x, y):
@@ -89,19 +103,19 @@ def people_front(k, st, sof_here):
         P.BADGE_HOOK = lambda k_, bt, seed: sb.day1_sticker(k_, 2, bt + 30)
         try:
             folder = "tuck" if st["sof_named"] in ("stand", "tuck", "mug") else ("offer" if st["sof_named"] == "offer" else "none")
-            sof = P.sofia(k, sx, sf, SC["SOFIA"], st["sof_pose"], st["sof_face"], look=st["sof_look"], lag=st["sof_lag"], seed=7, folder=folder)
+            sof = P.sofia(k, sx, sf, scale("SOFIA", sf), st["sof_pose"], st["sof_face"], look=st["sof_look"], lag=st["sof_lag"], seed=7, folder=folder)
         finally:
             P.BADGE_HOOK = None
         if st["sof_mug"]:
             hx, hy = sof["hands"][1]
-            c.save(); c.translate(hx, hy); c.scale(SC["SOFIA"], SC["SOFIA"]); dk.mug(k, 4, 8, 1.0, steam=1.0); c.restore()
+            c.save(); c.translate(hx, hy); c.scale(scale("SOFIA", sf), scale("SOFIA", sf)); dk.mug(k, 4, 8, 1.0, steam=1.0); c.restore()
     px, pf = st["pam"]
     if px != sb.PAM[0]:
         x, f = about_don(px, pf)
-        pam = film.person(k, "PAM", x, f, SC["PAM"], pose=st["pam_pose"], face=st["pam_face"], look=st["pam_look"], seed=44)
+        pam = film.person(k, "PAM", x, f, scale("PAM", f), pose=st["pam_pose"], face=st["pam_face"], look=st["pam_look"], seed=44)
         if st.get("pam_mug"):
             hx, hy = pam["hands"][0]
-            c.save(); c.translate(hx, hy); c.scale(SC["PAM"], SC["PAM"]); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()
+            c.save(); c.translate(hx, hy); c.scale(scale("PAM", f), scale("PAM", f)); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()
 
 
 def frame(W, H, cam, lay, t, gag_f=None):
@@ -146,11 +160,13 @@ def sheets(d):
     Z = 1.2
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W * Z) + 40, int(H * Z) + 140)
     c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
-    corp(c, "DAY ONE v4 · the Blueprint office, one system (plan v2, canon heights)", 20, 50, 28, kit.INK, True)
-    wrap(c, "9:00, frame 0 of the loop. Every piece on its floor point: the coffee cabinet on the floor in FILES' place, "
-            "Don behind his desk, DON 2.0 hidden by the partition, Pam behind her canon desk.", 20, 82, 16, int(W * Z))
+    corp(c, "DAY ONE v4 · the Blueprint office, depth scale (farther = smaller), Pam x1.2", 20, 50, 28, kit.INK, True)
+    wrap(c, "9:00, frame 0. Scales follow the canon floor's perspective (horizon y 37): Don %d at his desk (452), "
+            "Sofía %d at the machine (424) and %d at 9:02 (508), Pam %d behind her desk, DON 2.0 %d behind a %d partition."
+            % (H1["DON"] * SC["DON"], H1["SOFIA"] * SC["SOFIA"], H1["SOFIA"] * scale("SOFIA", 508), H1["PAM"] * SC["PAM"],
+               H1["ROBOT"] * SC["ROBOT"], PART[3]), 20, 82, 16, int(W * Z))
     c.save(); c.translate(20, 118); c.scale(Z, Z); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
-    p = os.path.join(d, "day1_bp_room_v2.png"); s.write_to_png(p); out.append(p)
+    p = os.path.join(d, "day1_bp_room_v3.png"); s.write_to_png(p); out.append(p)
     W, H = 540, 960
     setup_gag()
     gx, gy = bps.G(mt.CAM[0], mt.CAM[1])
@@ -168,7 +184,7 @@ def sheets(d):
         x = 14 + i * (270 + 14)
         c.save(); c.translate(x, 70); c.scale(0.5, 0.5); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
         c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(12); c.move_to(x, 58); c.show_text(lbl)
-    p = os.path.join(d, "day1_bp_cams_v2.png"); s.write_to_png(p); out.append(p)
+    p = os.path.join(d, "day1_bp_cams_v3.png"); s.write_to_png(p); out.append(p)
     return out
 
 
