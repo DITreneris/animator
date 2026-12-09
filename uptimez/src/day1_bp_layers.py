@@ -25,6 +25,29 @@ from kit import INK  # noqa: E402
 assert os.path.dirname(os.path.abspath(bs.__file__)) == os.path.abspath(SRC), "bp_set must be the canon's"
 
 
+def _wink_faces(real_mf):
+    """Opt-in face "wink" (Day One v4, 9 Dec: three cold viewers read the canon's "wink" as a tired blink): the
+    canon neutral face, then the eye on screen right shut under a lid with a curved lash line, its brow down, the
+    other brow up; the glasses drawn again on top. Every other face goes straight through to the canon."""
+    import pam_mf as pm
+
+    def mf(inner, gstate, mouth_):
+        std = real_mf(inner, gstate, mouth_)
+
+        def face_draw(k, x, y, face, look, glasses=False, seed=0):
+            if face != "wink":
+                return std(k, x, y, face, look, glasses=glasses, seed=seed)
+            std(k, x, y, "neutral", (-1, look[1] if len(look) > 1 else 0), glasses=glasses, seed=seed)
+            c = k.c
+            c.new_path(); c.arc(x + 17, y - 1, 14.5, 0, 6.2832); c.set_source_rgb(*pm.SKIN); c.fill()
+            c.set_source_rgb(*INK); c.set_line_width(4.4); c.set_line_cap(1)
+            c.move_to(x + 5, y - 2); c.curve_to(x + 11, y + 6, x + 23, y + 6, x + 29, y - 2); c.stroke()
+            pm._brows(c, x, y, ((-27, -22), (-9, -25)), ((9, -12), (27, -15)), w=3.8)
+            pm.glasses_draw(k, x, y, gstate, seed)
+        return face_draw
+    return mf
+
+
 def blank_query(k, x, y, w, h):
     """fs.screen types "blueprint"; on day one the box is empty, the cursor blinking at its start."""
     c = k.c
@@ -118,10 +141,16 @@ def pam_layer(w, h, scale, cam, spec):
                 o_hand = kit.HAND[0]
                 cx_ = spec["x"]
                 kit.HAND[0] = lambda k_, hx, hy, *a: None if (hx > cx_) == (hide == "right") else o_hand(k_, hx, hy, *a)
+            import pam_mf as pm_
+            o_mf = pm_._mf_faces
+            if face == "wink":
+                pm_._mf_faces = _wink_faces(o_mf)
             try:
                 o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", face, look=tuple(spec.get("look", (0, 0))), seed=40)
             except Exception:
                 o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", "neutral", look=tuple(spec.get("look", (0, 0))), seed=40)
+            finally:
+                pm_._mf_faces = o_mf
     finally:
         del kit.ARM_POSES["_d1"]
     hands = [c.user_to_device(*xy) for xy in o["hands"]]

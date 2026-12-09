@@ -81,9 +81,11 @@ def _fixed_state(orig):
         if s["sof_pose"] in ("mug", SOF_ASK):
             s["sof_pose"] = "stand"                         # she asks with her words; a raised palm read as DON 2.0's hand (2/3)
         if 18.8 <= t < 20.2:
-            s.update(pam_pose=PAM_POINT, pam_face="wink", pam_jobs=("point", "quiet"))   # her help: a wink and a point at Don
+            s.update(pam_pose=PAM_POINT, pam_face="neutral", pam_jobs=("point", "quiet"))   # her help: the point at Don (the wink is her close-up's)
         if s.get("pam_pose") == "point_l":
             s.update(pam_pose=PAM_POINT, pam_jobs=("point", "quiet"))   # her point, elbow bent, the canon point (not a stick)
+        if 17.95 <= t < 18.8:
+            s.update(pam_face="wink", pam_look=(-1, 0))     # the close-up: a real one-eye wink with her "Don." (3/3 read a tired blink)
         if 9.6 <= t < 9.9:
             s.update(train=0.3, pressed=False)              # the train is there from the wide's first frame (it popped in at 9.9)
         if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
@@ -203,8 +205,24 @@ def gag_jobs(f):
     return ("quiet", "quiet")
 
 
+PAM_LINE = (18.05, 18.75, "Don.", "pam", "up")  # grill 19:37: Pam's one word, winking in her close-up (take: Secret Santa's "Don...")
+
+
 def apply_fixes():
     film.sb_state = _fixed_state(film.sb_state)
+    if not getattr(film.av2.state, "_wink", False):
+        o_state = film.av2.state
+
+        def state(t):                                       # no blink (v2's squint) through her wink: 3/3 read the
+            s = o_state(t)                                  # squint there as a tired blink
+            if 17.95 <= t < 20.2 and s.get("pam_face") == "squint":
+                s["pam_face"] = "wink" if t < 18.8 else "neutral"
+            return s
+        state._wink = True
+        film.av2.state = state
+    for sh in film.SHOTS:
+        if sh[0] == 17.8 and PAM_LINE not in sh[3]:
+            sh[3].append(PAM_LINE)
     r.gag_jobs = gag_jobs
     import speech
     speech.series_look()                                   # the series' one bubble look (Tomas 9 Dec, A)
@@ -424,7 +442,8 @@ HEADS = {}                                                  # who -> (x, y, r) o
 R_LOCAL = {"don": 52, "sof": 50, "rob": 46}                 # head radius in each rig's own units (checked on crops)
 MOUTH = {"don": 0.62,    # Don's mouth sits low: at 0.35 the tip landed on his headset (crop, frame 120)
          "sof": 0.33,    # Sofía: the tip on her cheek ABOVE the hoop earring (rules-bubbles side); the hoop starts ~0.47 r down
-         "rob": 0.35}
+         "rob": 0.35,
+         "pam": 0.40}    # Pam's head is her layer's (no rig hook): placed from heads()' estimate
 
 
 def _hook():
@@ -458,6 +477,9 @@ def _hook():
 PIN = {}
 
 
+AIM_K = {"sof": 0.62, "pam": 0.40}      # how far out on the cheek the tip lands, in head radii (Pam: inside her hair panel)
+
+
 def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
     """rules-bubbles.md: side for hair (Sofía); overhead for Don's scalp or the robot's antenna only with a face on each
     side of the speaker; a line that will not fit at 26 in 3 rows beside the face is reframe (a fault, not a smaller size).
@@ -466,14 +488,19 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
     hd = heads(st, cam)
     faces_est = [v[0] for w_, v in hd.items() if w_ not in HEADS and -50 < v[1][0] < W + 50 and 0 < v[1][1] < H]
     faces = [HEADS[w_] for w_ in HEADS] + [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2) for b in faces_est]
+    HD = dict(HEADS)
+    if "pam" in hd and "pam" not in HD:                     # Pam is drawn in her canon layer: her head from the estimate
+        b_ = hd["pam"][0]
+        HD["pam"] = ((b_[0] + b_[2]) / 2, b_[1] + 0.70 * (b_[3] - b_[1]), 0.31 * (b_[2] - b_[0]))   # measured on her close-up (frame 470)
+        faces = [f for f in faces if not (abs(f[0] - (b_[0] + b_[2]) / 2) < 2 and abs(f[1] - (b_[1] + b_[3]) / 2) < 2)] + [HD["pam"]]
     placed, faults = [], []
     for b0, b1, txt, who, side in bub:
         if not b0 <= t < b1:
             continue
         txt1 = txt.replace("\n", " ")
-        if who not in HEADS or not (0 < HEADS[who][0] < W and 0 < HEADS[who][1] < H):
+        if who not in HD or not (0 < HD[who][0] < W and 0 < HD[who][1] < H):
             faults.append("%s's line '%s': speaker out of frame (card needed)" % (who, txt1)); continue
-        head = HEADS[who]
+        head = HD[who]
         others = [f for f in faces if f is not head and abs(f[0] - head[0]) + abs(f[1] - head[1]) > 2]
         above = None
         if who in ("don", "rob"):
@@ -496,10 +523,11 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
         kw = dict(mouth=(head[0], head[1] + MOUTH[who] * head[2]), above=above, mono=mono, others=others,
                   avoid=[speech_gate.RAIL] + bodies + [p[1] for p in placed], pin=PIN.get((b0, txt)))
         aim = None
-        if who == "sof":       # her hair panels cover the face's outline: aim on the cheek skin inside them, above the hoop
+        if who == "sof":           # hair panels cover the face's outline: aim on the cheek skin inside them (Sofía: above the hoop)
             toward = 1 if head[0] < W / 2 else -1
+            ak = AIM_K[who]
             for sd in (toward, -toward):
-                a_ = (head[0] + sd * 0.62 * head[2], head[1] + MOUTH["sof"] * head[2])
+                a_ = (head[0] + sd * ak * head[2], head[1] + MOUTH[who] * head[2])
                 trial = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
                 tc = cairo.Context(trial); tc.set_source_surface(surf, 0, 0); tc.paint()
                 b_, t_ = speech.draw(kit.Ctx(tc, 0), txt1, head, aim=a_, **{x: v for x, v in kw.items() if x != "mouth"})
@@ -507,7 +535,7 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
                                          avoid=[speech_gate.RAIL] + bodies) and (sd * ((b_[0] + b_[2]) / 2 - head[0]) > 0):
                     aim = a_; break
             if aim is None:
-                aim = (head[0] + toward * 0.62 * head[2], head[1] + MOUTH["sof"] * head[2])
+                aim = (head[0] + toward * ak * head[2], head[1] + MOUTH[who] * head[2])
             kw.pop("mouth")
         box, tip = speech.draw(k, txt1, head, aim=aim, **kw)
         speech.SIGNS_FIRST[0] = old_sf; speech.MAX_W[0] = old_mw
