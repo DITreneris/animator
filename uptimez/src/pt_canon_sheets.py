@@ -265,12 +265,12 @@ def ui_post(k, sx, sy, sw, sh):
     c = k.c
     c.set_source_rgb(1, 1, 1); c.rectangle(sx, sy, sw, sh); c.fill()
     brand.mark(c, sx + 14 * s, sy + 10 * s, 32 * s, zzz=False)
-    t(c, "UptimeZ Inc.", sx + 56 * s, sy + 32 * s, 19 * s, bold=True)
-    don_photo(k, sx + 14 * s, sy + 50 * s, sw - 28 * s, sh - 124 * s)
-    _ctext(c, "BALD", sx + sw / 2, sy + sh - 48 * s, 42 * s)
+    t(c, "UptimeZ Inc.", sx + 56 * s, sy + 34 * s, 24 * s, bold=True)                 # readable at feed size
+    don_photo(k, sx + 14 * s, sy + 50 * s, sw - 28 * s, sh - 140 * s)
+    _ctext(c, "BALD", sx + sw / 2, sy + sh - 52 * s, 42 * s)
     for i, col in enumerate([(0.24, 0.45, 0.85), (0.88, 0.25, 0.30), (0.97, 0.72, 0.15)]):
-        c.set_source_rgb(*col); c.arc(sx + (24 + i * 15) * s, sy + sh - 16 * s, 7 * s, 0, 2 * math.pi); c.fill()
-    t(c, "Don and 2,431 others", sx + 74 * s, sy + sh - 11 * s, 13 * s, col=GREY)
+        c.set_source_rgb(*col); c.arc(sx + (28 + i * 20) * s, sy + sh - 18 * s, 11 * s, 0, 2 * math.pi); c.fill()
+    t(c, "Don and 2,431 others", sx + 92 * s, sy + sh - 10 * s, 22 * s, col=GREY, bold=True)   # 13 was 6 px at 270
 
 
 def new_order(k, sx, sy, sw, sh, u):

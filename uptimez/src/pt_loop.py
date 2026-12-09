@@ -1,5 +1,6 @@
-"""Prompt Telephone, the loop (Tomas 9 Dec grill): 15 s = 8 bars of 4/4 at 128 BPM (1.875 s a bar), one beat of
-the chain per bar, the canon cast (Don v4, Pam mf, RUSH v3, LAPTOP v3).
+"""Prompt Telephone, the loop (Tomas 9 Dec grill): 16.875 s = 9 bars of 4/4 at 128 BPM (1.875 s a bar), one beat of
+the chain per bar, the canon cast (Don v4, Pam mf, RUSH v3, LAPTOP v3). Every character voiced (second grill):
+the extra bar 5 holds "Bald." and lets the laptop ask.
 
 Loop kind (rules-loops §0): bring a new one. The last bar ends with DON's hand sliding a NEW printout over the
 laptop; frame 0 is that printout slammed on the desk under his order. Nothing is undone.
@@ -8,10 +9,12 @@ laptop; frame 0 is that printout slammed on the desk under his order. Nothing is
   bar 2  1.875  PAM strikes AUTHENTIC with a red marker and flicks it off
   bar 3  3.750  RUSH sprays VIRAL with sanitiser: "Ew. Bold."
   bar 4  5.625  the laptop: RUSH (frantic, his face in shot) types "Bald."
-  bar 5  7.500  "Did you mean: Bold?" -> RUSH, sure of himself, stabs NO (red, pushed in)
-  bar 6  9.375  the post: DON, BALD, the reactions climbing
-  bar 7  11.25  DON, hand on his heart, a tear: "...Finally." / "A post about me."
-  bar 8  13.125 the laptop: the 0.5 s freeze, the slow eye-roll, DON's new printout covers the screen -> frame 0
+  bar 5  7.500  "Bald." held, then the laptop: "Did you mean: Bold?"
+  bar 6  9.375  RUSH, sure of himself, stabs NO (red, pushed in): "No!"
+  bar 7  11.25  the post: DON, BALD, the reactions climbing
+  bar 8  13.125 DON, hand on his heart, a tear: "...Finally." / "A post about me."
+  bar 9  15.000 the laptop: the 0.5 s freeze, the slow eye-roll ("Ugh."), DON's palm pushes a new printout over
+                the screen -> frame 0
 
 Draws at 540x960 (engine_v); every bar is a function of the time in the film, t.
 """
@@ -42,7 +45,7 @@ import hands_lr  # noqa: E402  (canon_hands.setup() runs there)
 
 
 BAR = 60 / 128 * 4                       # 1.875 s
-L = 8 * BAR                              # 15.0 s
+L = 9 * BAR                              # 16.875 s (grill 9 Dec: +1 bar for the voices)
 WORDS = ["BOLD!", "AUTHENTIC!", "VIRAL!"]
 PAPER = (1, 1, 1)
 kit.ARM_POSES["pt_slam"] = (-8, 0, 30, 30)        # DON's palm down on the printout
@@ -122,14 +125,32 @@ def _solve(x, prev=None):
     return best[1], best[2]
 
 
-_SOLVED = {}
+_PATH = {}
+
+
+def _build_path():
+    """The tip's path solved once, left to right, each step searched only near the step before (one target path per
+    hand, no pops: rules, Poses before motion). Fixed bones, the elbow low, the bend in the corridor."""
+    a1, a2 = _solve(110)
+    _PATH[110] = (a1, a2)
+    for x in range(111, 431):
+        best = None
+        for i in range(-12, 13):
+            b1 = min(A1_RANGE[1], max(A1_RANGE[0], a1 + i * 0.25))
+            for j in range(-12, 13):
+                b2 = min(A2_RANGE[1], max(A2_RANGE[0], a2 + j * 0.25))
+                tx, ty = _tip(b1, b2)
+                e = math.hypot(tx - x, ty - TILE_Y) + 0.02 * (abs(b1 - a1) + abs(b2 - a2))
+                if best is None or e < best[0]:
+                    best = (e, b1, b2)
+        a1, a2 = best[1], best[2]
+        _PATH[x] = (a1, a2)
 
 
 def _arm_for(x):
-    key = round(x)
-    if key not in _SOLVED:
-        _SOLVED[key] = _solve(key)
-    return _SOLVED[key]
+    if not _PATH:
+        _build_path()
+    return _PATH[min(430, max(110, round(x)))]
 
 
 def marker(c, cx, cy, ang, w, seed=430):
@@ -240,12 +261,21 @@ def rush_face(k, face, look):
 
 
 def b4_type(k, u):
-    if u < 0.40:                                                      # 4a his frantic face (v04.1: show RUSH)
+    if u < 0.30:                                                      # 4a his frantic face (v04.1: show RUSH)
         rush_face(k, "frantic", (0.5, 1.0))
         return
     sx, sy, sw, sh = lap(k)                                           # 4b the screen: "Bald." types itself in
-    typed = "Bald."[:int(clamp((u - 0.42) / 0.40) * 5 + 0.999)]
+    typed = "Bald."[:int(clamp((u - 0.32) / 0.28) * 5 + 0.999)]
     ls.ui_chat(k, sx, sy, sw, sh, typed)
+
+
+def b5_ask(k, u):
+    """The extra bar (grill 9 Dec, '+1 taktas'): "Bald." stays on screen ~1.5 s, then the laptop asks."""
+    sx, sy, sw, sh = lap(k)
+    if u < 0.40:
+        ls.ui_chat(k, sx, sy, sw, sh, "Bald.")
+    else:
+        ls.ui_dialog(k, sx, sy, sw, sh, pressed=False)
 
 
 def b5_no(k, u):
@@ -302,15 +332,20 @@ def b7_don(k, u):
     if moved:
         hx, hy = p["head"]
         d = clamp((u - 0.35) / 0.6)
-        ellipse(k, hx + 36, hy + 20 + d * 60, 7, 10, (0.45, 0.8, 1.0), 560, shadow=False, lw=1.5)
+        tx_, ty_ = hx + 50, hy - 6 + d * 46                         # from the eye's outer corner down the cheek
+        if d > 0.05:                                                   # (grill 9 Dec: by the mouth it read as drool)
+            k.c.set_source_rgba(0.45, 0.8, 1.0, 0.55); k.c.set_line_width(4); k.c.set_line_cap(1)
+            k.c.move_to(hx + 49, hy - 8); k.c.line_to(tx_, ty_ - 10); k.c.stroke()
+        kit.cut(k, [(tx_, ty_ - 15), (tx_ + 7, ty_ - 1), (tx_ + 6, ty_ + 6), (tx_, ty_ + 9), (tx_ - 6, ty_ + 6),
+                    (tx_ - 7, ty_ - 1)], (0.45, 0.8, 1.0), shadow=False, lw=1.6)
     line = "...Finally." if u < 0.45 else "A post about me."
     kit.bubble(k, line, 270, 330, size=44)
 
 
-BARS = [b1_don, b2_pam, b3_rush, b4_type, b5_no, b6_post, b7_don, b8_roll]
+BARS = [b1_don, b2_pam, b3_rush, b4_type, b5_ask, b5_no, b6_post, b7_don, b8_roll]
 
 
-SPLIT = {3: 0.40, 4: 0.45}                                           # bars with two shots (face, then screen)
+SPLIT = {3: 0.30, 5: 0.45}                                           # bars with two shots (face, then screen)
 _SHOT = [None, None]                                                 # (shot id, hands_lr.shot() context)
 
 

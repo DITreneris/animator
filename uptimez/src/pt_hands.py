@@ -107,8 +107,8 @@ def bottle(k, hx, hy, w, seed=640, tall=1.0):
 
 
 def new_order(k, sx, sy, sw, sh, u):
-    """DON's new printout slides over the screen from the right: row clutch on the sheet's side edge, a white shirt
-    stub and cuff out of the right frame edge (close-ups: hand + short wrist stub at the frame's edge)."""
+    """DON's new printout pushed over the screen from the right by his flat palm on it (row palm), a white shirt stub
+    and cuff out of the right frame edge (close-ups: hand + short wrist stub at the frame's edge)."""
     c = k.c
     px = sx + sw * (1.15 - 0.70 * u)
     py = sy + sh * 0.55
@@ -119,13 +119,15 @@ def new_order(k, sx, sy, sw, sh, u):
         c.move_to(-sw * 0.24, -sh * 0.28 + i * sh * 0.1); c.line_to(sw * (0.2 - 0.04 * (i % 2)), -sh * 0.28 + i * sh * 0.1)
         c.stroke()
     f = sw / 450                                                      # everything scales with the screen
-    ex, ey = sw * 0.32, 0.0                                            # the sheet's right edge, middle
     skin = kit.PEOPLE["DON"]["skin"]
+    hw = 84 * f                                                        # the palm, flat ON the sheet, pushing it left
+    hx, hy = sw * 0.10, sh * 0.06                                      # (Tomas 9 Dec grill: "stumia delnu"; the same
+    wx = hx + 0.62 * hw                                                # picture as frame 0: a palm on a printout)
     c.set_source_rgb(*INK); c.set_line_width(44 * f); c.set_line_cap(0)  # the shirt stub to the frame edge
-    c.move_to(ex + 18 * f, ey); c.line_to(ex + 400 * f, ey); c.stroke()
-    c.set_source_rgb(*dv.SHIRT); c.set_line_width(40 * f); c.move_to(ex + 20 * f, ey); c.line_to(ex + 400 * f, ey); c.stroke()
-    c.set_source_rgb(*INK); c.set_line_width(2); c.move_to(ex + 34 * f, ey - 20 * f); c.line_to(ex + 34 * f, ey + 20 * f); c.stroke()
-    canon_hands.clutch(k, ex, ey, 34 * f, skin, 1)
+    c.move_to(wx, hy); c.line_to(wx + 420 * f, hy); c.stroke()
+    c.set_source_rgb(*dv.SHIRT); c.set_line_width(40 * f); c.move_to(wx + 2, hy); c.line_to(wx + 420 * f, hy); c.stroke()
+    c.set_source_rgb(*INK); c.set_line_width(2); c.move_to(wx + 16 * f, hy - 20 * f); c.line_to(wx + 16 * f, hy + 20 * f); c.stroke()
+    hp.draw(k, "palm", hx, hy, hw, skin, (-1.0, 0.0), 1)
     c.restore()
 
 
