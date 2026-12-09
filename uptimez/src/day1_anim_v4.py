@@ -401,7 +401,7 @@ def check():
     print(f"join: the tail drawn on to frame 0's pose vs frame 0: mean {d.mean():.3f}, max {d.max()}")
     # the machine itself: at rest after the opening vs at rest after the note has dropped back (same boil drawing)
     fa = OPEN_N - 3
-    fb = next(f for f in range(E2_END - 1, E1_END, -1) if int(f / FPS * 12) % 3 == int(fa / FPS * 12) % 3)
+    fb = next(f for f in range(E2_END - 1, E1_END, -1) if int(f / FPS * 12) % 3 == int((OPEN_F0 + fa) / FPS * 12) % 3)   # the opening boils on its own frame count
     pa = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960); pb = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
     frame(fa, pa); frame(fb, pb)
     A = np.frombuffer(pa.get_data(), np.uint8).reshape(960, 540, 4)[440:760, 0:205].astype(int)
