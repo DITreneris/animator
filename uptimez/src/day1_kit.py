@@ -24,7 +24,7 @@ ROBOT_POSES = {   # same convention as kit.arm: 0 = down, +90 = right, 180 = up
     "tug": (-10, 0, -20, -140),       # right hand up at its tie knot (copies Don)
     "wave": (-10, 0, 112, -42),       # Don's lazy wave toward Pam
     "hold": (-60, 60, 60, -60),       # holding a paper in front
-    "point_r": (-10, 0, 150, -15),     # Day One v4 (9 Dec): points up and over, to Pam (its right), clear of Sofía in front of it
+    "point_r": (-10, 0, 88, 6),        # Day One v4 (9 Dec): points level across the room to Pam (its right)
 }
 
 

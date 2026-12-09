@@ -38,8 +38,8 @@ def jobs_for(pose):
         return JOBS[0]
     if pose in ("stand",):
         return ("quiet", "quiet")
-    if ASK[0] is not None and pose == ASK[0]:
-        return ("palm", "quiet")
+    if ASK[0] is not None and pose == ASK[0][0]:
+        return ASK[0][1]
     if pose == "tuck":
         return ("clutch", "quiet")
     if pose == "offer":

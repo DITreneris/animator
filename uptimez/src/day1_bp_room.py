@@ -190,6 +190,8 @@ def zone_b(k, st):
                                                             # stopping short of the cabinet so the machine stays in view
     if st["don_x"] != sb.DON[0]:                            # 17:00: Don steps out to the button; DON 2.0 stands behind
         rob_at = ROB_EVENING                                # him, left and deeper, clear of him and of the cabinet
+    if st.get("rob_room"):                                  # opt-in: the film places DON 2.0 in room units
+        rob_at = st["rob_room"]
     old_rh = kit.HAND[0]
     rj = ROB_JOBS.get(st["rob_pose"])
     if rj:

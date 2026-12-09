@@ -40,8 +40,12 @@ def shot_of(raw):
 # ------------------------------------------------------------------ the cold test's fixes (Tomas 9 Dec grill, all A)
 import day1_sofia_hands as sofh
 import hands_ps as hp_
-SOF_ASK = anim.key((-25, -110, 8, 0))    # 9:05 "Can you help me?": her screen-left palm raised beside her, toward DON 2.0 (row palm)
-DON_CALL = anim.key((-8, 0, 140, 22))    # 9:02 "Pam?": his right arm raised ~45 deg toward Pam, elbow bent (row palm)
+SOF_ASK = anim.key((-8, 0, 28, 105))     # 9:05 "Can you help me?": her screen-right palm open toward DON 2.0, now on her right (row palm)
+DON_CALL = anim.key((-8, 0, 108, 8))     # 9:02 "Pam?": his right arm points right and a little up, over DON 2.0's head, at Pam (row point)
+ROB_905 = (590, 460)                     # 9:05: DON 2.0 has rolled to Sofía's right, in front of the coffee cabinet:
+                                         # its point to Pam's desk crosses nobody (Tomas 9 Dec grill B)
+ROB_PAM = (712, 446)                     # beside Pam's desk, past the ending's frame edge (x 659)
+ROB_1700 = (535, 452)                    # 17:00: between Don and the cabinet, a little deeper (grill A): overhead line
 PAM_GIVE_R = anim.key((-8, 0, 60, 10))  # Pam hands the mug with her screen-right arm, at chest height
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
 TR_CAM = (440, 345, 3.0)                 # the 17:00 press and the train leaving: Don whole (he stands at room x 433), the car big
@@ -58,6 +62,13 @@ def _fixed_state(orig):
             s["don_pose"] = DON_CALL
         if 18.8 <= t < 19.6:
             s["pam_pose"] = PAM_GIVE_R                     # she stands on Sofía's LEFT here: the right arm goes to her
+        if 12.2 <= t < 20.2:
+            s["rob_room"] = ROB_905
+        if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
+            u = film.ez(min(1.0, max(0.0, (t - 22.0) / 0.8)))   # Pam's desk (grill A, 9 Dec): out of the ending's frames
+            s["rob_room"] = (ROB_1700[0] + (ROB_PAM[0] - ROB_1700[0]) * u, ROB_1700[1] + (ROB_PAM[1] - ROB_1700[1]) * u)
+        if 7.6 <= t < 9.6:
+            s["don_look"] = (1, 0.1)                        # he looks where he points: at Pam
         if s["rob_pose"] == "wave" and 12.2 <= t < 20.2:
             s.update(rob_pose="point_r", rob_tilt=0.0)      # DON 2.0 points her to Pam
         return s
@@ -83,7 +94,8 @@ def apply_fixes():
     film.mt.OFF = film.mt.REST                              # after the press: to her side, not across to the machine
     film.m.THICK[0] = True                                  # the fist's links thicker and darker
     r.NO_FOLDER[0] = True
-    r.DON_JOBS[DON_CALL] = ("quiet", "palm")
+    r.DON_JOBS[DON_CALL] = ("quiet", "point")
+    r.ROB_EVENING = ROB_1700
     import day1_kit as dk
 
     class _RobJobs(dict):                                   # av2 eases the robot's pose into "_anim": read its angles
@@ -93,7 +105,7 @@ def apply_fixes():
     r.ROB_JOBS = _RobJobs()
     r.MUG[0] = (1.4, RED)
     sofh.MUG[0] = (1.4, RED)
-    sofh.ASK[0] = SOF_ASK
+    sofh.ASK[0] = (SOF_ASK, ("quiet", "palm"))
     board.OVERRIDE[22.8] = TR_CAM
     o_don = film.don_v4.don
 
@@ -118,12 +130,16 @@ def special(tag, u):
 
 
 # reframes for the bubbles (rules-bubbles: no wall beside the mouth = move the camera), film only; the board stays
-CAM_FIX = {12.2: (525, 415, 2.5),
+CAM_FIX = {12.2: (532, 415, 2.3),            # Sofía asks DON 2.0 on her right: both, her wall on the left
+           14.4: (560, 400, 2.5),            # DON 2.0 points to Pam: the arm across open wall
+           9.0: lambda t: (718, 318, 3.4) if t < 9.6 else None,   # v3's Pam single is back: she looks up at Don's "Pam?"
+                                             # and points at DON 2.0 (the reaction in its own shot), then the wide
            22.8: TR_CAM,
            18.8: (484, 365, 3.0),           # the mug from Pam to Sofía: closer, both hands on the mug in frame
                       # "Can you help me?": Sofía centred, wall on her right (left was DON 2.0's face)
            16.8: None,                       # "Perfect." is DON's line (v3): v3's camera about Don, not the board's DON 2.0
-           20.2: (500, 400, 1.5)}            # 17:00: one wide with DON 2.0 (behind Don) and Sofía at the machine: both
+           20.2: lambda t: (500, 400, 1.5) if t < 21.9 else (545, 400, 1.9)}   # v3's switch at 21.9 kept: DON 2.0's
+                                             # line in the wide; her "Pam?" closer, DON 2.0 still in frame (both speakers)            # 17:00: one wide with DON 2.0 (behind Don) and Sofía at the machine: both
                                              # speakers in frame for both lines (lesson 266, grill A)
 
 
@@ -196,6 +212,8 @@ def heads(st, cam, sof_here=True):
     ra = (min(r.ROB_AT[0] - ddx, 478), r.ROB_AT[1] + ddy)
     if st["don_x"] != sb.DON[0]:
         ra = r.ROB_EVENING
+    if st.get("rob_room"):
+        ra = st["rob_room"]
     h = r.H1["ROBOT"] * r.scale("ROBOT", ra[1])
     put("rob", ra[0], ra[1] - h, h)
     if sof_here:
@@ -304,6 +322,9 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
         bodies = [(f[0] - 0.9 * f[2], f[1] + f[2], f[0] + 0.9 * f[2], f[1] + 4 * f[2]) for f in others]   # nobody's line on another's chest
         before = speech_gate.snapshot(surf)
         old_sf = speech.SIGNS_FIRST[0]; speech.SIGNS_FIRST[0] = True      # a narrower box rather than one in the rail or on a body
+        old_mw = speech.MAX_W[0]
+        if above is not None:
+            speech.MAX_W[0] = 150                           # overhead between two heads: two short rows, not one wide one
         mono = who == "rob"
         kw = dict(mouth=(head[0], head[1] + MOUTH[who] * head[2]), above=above, mono=mono, others=others,
                   avoid=[speech_gate.RAIL] + bodies + [p[1] for p in placed], pin=PIN.get((b0, txt)))
@@ -322,7 +343,7 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
                 aim = (head[0] + toward * 0.62 * head[2], head[1] + MOUTH["sof"] * head[2])
             kw.pop("mouth")
         box, tip = speech.draw(k, txt1, head, aim=aim, **kw)
-        speech.SIGNS_FIRST[0] = old_sf
+        speech.SIGNS_FIRST[0] = old_sf; speech.MAX_W[0] = old_mw
         PIN.setdefault((b0, txt), box)
         bad = speech_gate.check(surf, box, tip, [head] + others, above=above, aim=aim, before=before, avoid=[speech_gate.RAIL] + bodies,
                                 fill=speech.TINT if (mono and speech.ROBOT[0]) else None)
