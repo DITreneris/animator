@@ -31,218 +31,21 @@ HY_D = -300 * kit.PEOPLE["DON"]["h"] + 78 - 44
 HY_P = -300 * kit.PEOPLE["PAM"]["h"] + 78 - 44
 
 
-def scr(cam, x, y):
-    return 270 + cam[2] * (x - cam[0]), 480 + cam[2] * (y - cam[1])
-
-
-def head(cam, mark, hy):
-    x, y = scr(cam, mark[0], mark[1] + hy * mark[2])
-    return (x, y, 50 * mark[2] * cam[2])
-
-
-def sheet_at(k, x, y, label, w=44, rot=-0.08):
-    """A FINAL sheet in world units, its whole name on it, big enough to read at phone size (polish checklist)."""
-    label = "FINAL " + label
-    w = max(w, 44)
-    file_sheet(k, x, y, w, w * 0.62, "", 9000 + len(label), rot=rot)
-    text(k, label, x, y + 0.5, w * 0.155, INK)
-
-
-def pam(face="stare", look=(0.9, 0.3), pose="stand"):
+def at(f):
     def d(k):
-        hands_lr.figure()
-        with canon_hands.people():
-            pm.pam(k, *D.PAM_MARK, pose, face, look=look)
+        L.frame(k, f)
     return d
 
 
-def clip_above_sill(k, fn):
-    x, y, w, h = D.DOOR
-    k.c.save(); k.c.rectangle(x - 60, 0, w + 120, y + h - 1); k.c.clip(); fn(k); k.c.restore()
-
-
-def kevin_on_ledge(k, y3, s=0.8, x=404):
-    k.c.save(); k.c.translate(x, y3(D.LEDGE_Y) - 5); k.c.rotate(math.radians(4)); k.c.translate(-x, -(y3(D.LEDGE_Y) - 5))
-    KV.kevin(k, x, y3(D.LEDGE_Y) - 5, s, "sit")
-    k.c.restore()
-
-
-def rush_on_rope(k, x, feet, s, face, look):
-    with canon_hands.people(left="fist", right="fist"):
-        o = RX.rush_x(k, x, feet, s, "abseil", face, look=look, rope=False)
-    hi = min(o["hands"], key=lambda p: p[1])
-    D.rope_through(k.c, hi[0], o["hands"], s)
-    return o
-
-
-# ------------------------------------------------------------------ the eighteen drawings
-def b1a(k):                                                              # frame 0: dlx_loop's own bar 1, with Pam's line over it
-    L.b1_hook(k, 0)
-    speech.draw(k, "Where's the final?", None, name="PAM")
-
-
-def b1b(k):                                                              # 1.0 s: he is gone; the rope pulls the desk; she types
-    j = 9.0
-
-    def moved(fn):
-        def d(k_, *a, **kw):
-            k_.c.save(); k_.c.translate(j, 0); fn(k_, *a, **kw); k_.c.restore()
-        return d
-    keep = bs._counter, R.desk_things
-    bs._counter, R.desk_things = moved(keep[0]), moved(keep[1])
-
-    def rope(k_):
-        k_.c.save(); k_.c.translate(j, 0); D.rope_anchor(taut=True)(k_); k_.c.restore()
-    try:
-        D.office(k, CAM_DESK, behind=[pam("stare", (0.2, 0.9), "type"), rope], door=1.0)
-    finally:
-        bs._counter, R.desk_things = keep
-
-
-def b2a(k):
-    def act(k_, y3):
-        kevin_on_ledge(k_, y3)
-        rush_on_rope(k_, 210, y3(D.LEDGE_Y) + 130, 0.95, "dlx_flat", (0, 1))
-    D.cave(k, cam_y=600, action=act, rope=[], action_dark=0.90,
-           lamp=(D.lamp_of(210, D.LEDGE_Y + 130 - 600, 0.95), (200, D.LEDGE_Y - 600 + 420)))
-
-
-def b2b(k):
-    k.c.save(); k.c.translate(270, 480); k.c.scale(1.32, 1.32); k.c.translate(-306, -350)
-
-    def act(k_, y3):
-        kevin_on_ledge(k_, y3)
-        rush_on_rope(k_, 210, y3(D.LEDGE_Y) + 130, 0.95, "dlx_stare", (1, -0.2))
-    D.cave(k, cam_y=600, action=act, rope=[], planes=(0, 1, 2, 3), action_dark=0.62,
-           lamp=(D.lamp_of(210, D.LEDGE_Y + 130 - 600, 0.95), (404, D.LEDGE_Y - 600 - 110)), beam=0.36)
-    k.c.restore()
-
-
-def _bottom(k, face, look, pulled):
-    def act(k_, y3):
-        with canon_hands.people(right="fist"):
-            o = RX.rush_x(k_, 200, y3(D.PILE_Y) - 70, 0.95, "dig", face, look=look)
-        r = random.Random(5)
-        for i in range(6):
-            file_sheet(k_, 150 + i * 22 + r.uniform(-6, 6), y3(D.PILE_Y) - 84 + r.uniform(-10, 14), 92, 60, "", 7600 + i,
-                       rot=r.uniform(-0.4, 0.4))
-        if pulled:
-            hx, hy = o["hands"][1]
-            file_sheet(k_, hx + 30, hy - 8, 112, 76, "", 7700, rot=-0.08); text(k_, "FINAL (27)", hx + 30, hy - 7, 19, INK)
-    hx_t = (330, D.PILE_Y - 1500 - 120) if not pulled else (320, D.PILE_Y - 1500 - 200)
-    D.cave(k, cam_y=1500, action=act, rope=[(270, -80), (262, D.PILE_Y - 330)],
-           lamp=(D.lamp_of(200, D.PILE_Y - 70 - 1500, 0.95), hx_t), beam=0.17, dark=0.80)
-
-
-def b3a(k):
-    _bottom(k, "dlx_flat", (1, 0.6), False)
-
-
-def b3b(k):
-    k.c.save(); k.c.translate(270, 480); k.c.scale(1.4, 1.4); k.c.translate(-290, -500)
-    _bottom(k, "dlx_flat", (1, 0.2), True)
-    k.c.restore()
-
-
-def b4a(k):                                                              # up the same rope: his hat and shoulders over the sill
-    def rush(k_):
-        def r(k__):
-            with canon_hands.people(left="fist", right="fist"):
-                RX.rush_x(k__, D.RUSH_MARK[0], D.RUSH_MARK[1] + 78, D.RUSH_MARK[2], "abseil", "dlx_after", beard=1, lamp=0.0, rope=False)
-        clip_above_sill(k_, r)
-    D.office(k, D.CAM_DOOR, behind=[D.rope_anchor(taut=True), rush], door=1.0)
-
-
-def b4b(k):                                                              # out, the door shut behind him; nobody looks
-    def rush(k_):
-        with canon_hands.people():
-            RX.rush_x(k_, D.RUSH_MARK[0] - 26, D.RUSH_MARK[1] + 6, 0.54, "stand", "dlx_after", beard=1, lamp=0.0)
-    D.office(k, D.CAM_DOOR, behind=[D.rope_anchor(to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4)), rush], door=0.0)
-
-
-def _office(k, cam, rush_face, rush_look, don=None, held=None, on_desk=None, rush_mark=RUSH_DESK, pam_look=(0.2, 0.9), pam_pose="type"):
-    def people(k_):
-        if don:
-            hands_lr.figure()
-            with canon_hands.people():
-                dv.don(k_, *D.DON_MARK, "stand", don[0], look=don[1])
-        hands_lr.figure()
-        with canon_hands.people(right="fist" if held else "quiet"):
-            o = RX.rush_x(k_, *rush_mark, "click" if held else "stand", rush_face, look=rush_look, beard=1, lamp=0.0)
-        if held:
-            hx, hy = o["hands"][1]
-            sheet_at(k_, hx + 10, hy - 6, held)
-
-    def desk(k_):
-        if on_desk:
-            sheet_at(k_, on_desk[1], bs.TOP_FRONT - 14, on_desk[0], rot=0.04)
-    D.office(k, cam, behind=[pam("stare", pam_look, pam_pose)], on_desk=[desk], front=[people], door=0.0)
-
-
-def b5a(k):
-    _office(k, CAM_DESK, "dlx_after", (-1, 0), held="(27)")
-    speech.draw(k, "Got it.", head(CAM_DESK, RUSH_DESK, HY_R), others=[head(CAM_DESK, D.PAM_MARK, HY_P)])
-
-
-def b5b(k):                                                              # FINAL (27) on the desk; Pam does not look up
-    _office(k, CAM_DESK, "dlx_after", (-1, 0.3), on_desk=("(27)", 790))
-
-
-def b6a(k):                                                              # she slides the next one over, eyes on her screen
-    _office(k, CAM_DESK, "dlx_after", (-1, 0.5), on_desk=("(28)", 776))
-    speech.draw(k, "New version.", head(CAM_DESK, D.PAM_MARK, HY_P), others=[head(CAM_DESK, RUSH_DESK, HY_R)])
-
-
-def b6b(k):                                                              # he takes it: one blink
-    _office(k, CAM_DESK, "dlx_blink", (0, 0), held="(28)")
-
-
-def b7a(k):
-    _office(k, CAM_TWO, "dlx_after", (-1, 0), don=("neutral", (1, 0)), held="(28)", rush_mark=D.RUSH_FRONT)
-    speech.draw(k, "Got the original?", head(CAM_TWO, D.DON_MARK, HY_D), others=[head(CAM_TWO, D.RUSH_FRONT, HY_R)])
-
-
-def b7b(k):
-    _office(k, CAM_TWO, "dlx_after", (0, 0), don=("neutral", (1, 0)), held="(28)", rush_mark=D.RUSH_FRONT)
-    speech.draw(k, "Downloads.", head(CAM_TWO, D.RUSH_FRONT, HY_R), others=[head(CAM_TWO, D.DON_MARK, HY_D)])
-
-
-def b8a(k):
-    L.b8_shred(k, 0)
-
-
-def b8b(k):
-    L.b8_shred(k, L.B8 - 1)
-
-
-def b9a(k):                                                              # wide: back at the door, opening it; Pam types
-    def rush(k_):
-        hands_lr.figure()
-        with canon_hands.people():
-            RX.rush_x_back(k_, D.RUSH_MARK[0] - 6, D.RUSH_MARK[1] + 4, D.RUSH_MARK[2])
-    D.office(k, D.CAM_OFFICE, behind=[pam("stare", (0.2, 0.9), "type"), D.rope_anchor(to=(D.RUSH_MARK[0] + 6, D.RUSH_MARK[1])), rush],
-             door=0.5)
-
-
-def b9b(k):
-    L.b1_hook(k, 0)
-
-
-BARS = [("1", "Where's the final?", b1a, b1b, "Frame 0: RUSH on the DOWNLOADS sill, on the rope, going down backwards while Pam asks. 0.6 s: only his eyes and hat. 1.0 s: gone, the rope jerks the desk; Pam types.", "PAM (off): Where's the final?"),
-        ("2", "KEVIN", b2a, b2b, "Down the rope. The lamp drops, then crosses the ledge: he is there. Hold; nobody moves.", ""),
-        ("3", "The final", b3a, b3b, "The bottom. He looks through the paper and takes out one sheet: FINAL (27).", ""),
-        ("4", "Back", b4a, b4b, "Up the same rope, with a beard. He shuts the door. The office is as it was.", ""),
-        ("5", "Got it.", b5a, b5b, "He walks to the desk and puts FINAL (27) down. Pam does not look up.", "RUSH: Got it."),
-        ("6", "New version.", b6a, b6b, "Pam slides FINAL (28) across, eyes on her screen. He takes it. One blink.", "PAM: New version."),
-        ("7", "The original", b7a, b7b, "Don, passing. RUSH answers with the same face.", "DON: Got the original?  RUSH: Downloads."),
-        ("8", "ARCHIVE", b8a, b8b, "The office shredder. He stands over it; the beard goes in from the end. The bin fills. Same face.", ""),
-        ("9", "The door", b9a, b9b, "Wide: he is back at the door, opening it on black. Cut in as he turns: the last drawing is frame 0.", "")]
+KEYS = [(0, 40), (4, 62), (4, 34), (10, 45), (6, 30), (8, 44), (12, 44), (0, 66), (14, 41)]                                        # two frames of each bar, drawn by the film itself (dlx_loop.frame)
+TEXT = [('1', "Where's the final?", 'Frame 0: RUSH on the DOWNLOADS sill, on the rope, going down backwards while Pam asks. 0.6 s: only his eyes and hat. 1.0 s: gone; cut to Pam typing; the rope jerks the desk.', "PAM (off): Where's the final?"), ('2', 'KEVIN', 'Down the rope. The lamp drops, then crosses the ledge: he is there. Hold; nobody moves.', ''), ('3', 'The final', 'The bottom. His hand in the paper; one sheet comes out: FINAL (27).', ''), ('4', 'Back', 'Up the same rope, with a beard. He steps out; the door shuts. The office is as it was.', ''), ('5', 'Got it.', 'He lays FINAL (27) on the one already lying there. Pam types.', 'RUSH: Got it.'), ('6', 'New version.', 'Pam, typing with the other hand, slides FINAL (28) onto the pile. He takes it. One blink.', 'PAM: New version.'), ('7', 'The original', 'Don, passing. RUSH answers with the same face.', 'DON: Got the original?  RUSH: Downloads.'), ('8', 'ARCHIVE', 'The office shredder takes the beard, and him down with it to the slot. The bin fills. He stands up. Same face.', ''), ('9', 'The door', 'Wide: he opens the door on black and steps onto the sill. Cut in as he turns: he takes up the rope. The last frame meets frame 0.', '')]
+BARS = [(n, t, at(L.STARTS[i] + KEYS[i][0]), at(L.STARTS[i] + KEYS[i][1]), a, l) for i, (n, t, a, l) in enumerate(TEXT)]
 
 
 def board(out):
     import pt_canon_sheets as ls
     t, wrap, GREY = ls.t, ls.wrap, ls.GREY
-    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "board v3 · 9 bars, 16.8 s · hook from the front, the shredder")
+    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "board v4 · 9 bars on the beat, 16.8 s · frames of the film")
     c.set_source_rgb(*ls.PAPER); c.rectangle(ls.W - 330, 20, 330, 24); c.fill()
     t(c, "UPTIMEZ INC. · BOARD", ls.W - 300, 34, 9, bold=True, col=GREY)
     w = 110; h = w * 16 / 9.0
@@ -250,7 +53,7 @@ def board(out):
         col, row = i % 5, i // 5
         x0, y0 = 20 + col * 236, 84 + row * 330
         t(c, "BAR %s · %s" % (num, name), x0, y0 - 4, 10, bold=True)
-        t(c, "%.1f-%.1f s" % (i * 56 / 30.0, (i + 1) * 56 / 30.0), x0 + 178, y0 - 4, 8, col=GREY)
+        t(c, "%.1f-%.1f s" % (L.STARTS[i] / 30.0, (L.STARTS[i] + 14 * L.BEATS[i]) / 30.0), x0 + 178, y0 - 4, 8, col=GREY)
         for j, fn in enumerate((fa, fb)):
             x = x0 + j * (w + 6)
             c.save(); c.rectangle(x, y0, w, h); c.clip(); c.translate(x, y0); c.scale(w / 540.0, w / 540.0)
@@ -261,15 +64,15 @@ def board(out):
             t(c, line, x0, y0 + h + 66, 8.2, bold=True, col=(0.75, 0.15, 0.15))
     x0 = 20 + 4 * 236
     t(c, "THE LOOP", x0, 84 + 330 + 8, 10, bold=True)
-    wrap(c, "Beard: on in bar 4, into the shredder in bar 8. Lamp: dead when he comes up, lights again in bar 1's hold "
-            "as he sinks into the dark. Door: he shuts it in bar 4, opens it in bar 9. Sheets: (27) stays on Pam's desk "
-            "edge out of bar 1's frame; (28) goes down with him. Last drawing = frame 0: one function draws both.",
+    wrap(c, "Beard: on in bar 4, into the shredder in bar 8. Lamp: dead when he comes up, lights in bar 1's hold. Door: "
+            "shut in bar 4, opened in bar 9. A FINAL (27) always lies on the desk; he lays his on it; (28) leaves with "
+            "him. The last frame is bar 1's own shot: 3.4 against a median step of 2.9.",
          x0, 84 + 330 + 26, 8.2, 222, col=GREY)
-    wrap(c, "Measured on these 18 drawings: canon hand and arm checks (hands_lr.check, check_arms). NOT checkable on "
-            "stills: the bars' timing, the seam in motion, lips, whether the shredder reads at phone size in motion.",
+    wrap(c, "Measured on all 504 frames: canon hand and arm checks 0 faults; no still run over 2 frames; seam step 3.4 "
+            "(cuts 47-134). NOT checkable without a render: the timing by eye, the lips with sound, the mix.",
          20, 752, 8.4, 1160, col=GREY)
     surf.write_to_png(out)
 
 
 if __name__ == "__main__":
-    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v3.png")
+    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v4.png")
