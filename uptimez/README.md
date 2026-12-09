@@ -60,6 +60,7 @@ DON says "Make it bold!", each layer of the company passes it on, and the AI end
 | `uptime_PT_v04_1.mp4` | v04.1 | 6 shots, visible cause before effect | −18.0 LUFS |
 | `uptimez_PT_v04_2.mp4` | v04.2 | **First UptimeZ-branded cut**: wall sign, badge marks, company post card, DON's portrait, chime | −18.3 LUFS |
 | `uptimez_PT_v04_3.mp4` | v04.3 | Bigger opening speaker, lip-sync, blinks, breathing, louder mix | −14.5 LUFS |
+| `uptimez_pt_loop_v5.mp4` | loop v5 | **The loop** (9 Dec): 9 bars of 56 frames, 16.8 s; lip sync, gold word tiles, the seam inside one shot, music handed down the telephone. Code `src/pt_loop.py`, `src/sound_pt_loop.py`, render `src/pt_loop_render.py`; cover `pt_loop_cover.png` | −14.9 LUFS |
 
 Scenario notes: `scenario_v01.md`, `scenario_v03.md`, `scenario_v04_1.md`, `scenario_v04_2.md` (v04.3 is v04.2 plus the polish pass above). Contact sheets: `panels_*.png`.
 
