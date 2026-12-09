@@ -1562,3 +1562,12 @@ Audit of main @ 37a4307 (PR #202): v20 was not closed. The live `ob_anim.py` wen
 - **Name the row before a new hand, leg or tail.** `hands_ob.edge` is a new hand (the table has `clutch` and `board_two`); 4.5 was a hand in mid-frame with no arm; `speak(..., outside=True)` is a new tail of about 150 px against the 10–20 px rule.
 - **The version names the files.** `build.sh ob` wrote the live module into `uptimez_ob_anim_v19*.mp4` and muxed `ob_anim_mix_v19.wav`; with `V = "v20"` a v20 picture would have worn the v19 name. Every name in `build_ob` now comes from `ob_anim.V`.
 - **A note to the next agent is not a close.** An `alwaysApply` rule for the whole repo and a count of "five frames" that listed six did not hold the faults. Shot 1.5's four hands are the v16 picture, the same in v19; they stay open until Tomas picks a fix.
+
+## 284. Covers: a frame of the film is not a cover; the brand goes last (7–9 Dec)
+
+Secret Santa v2 (a film frame, seven labels, a black band), the Meet the staff trailer cover v1 (two logos, a
+tagline strip, small neutral faces at the bottom) and the banner v1 all passed the crop and 120 px checks and still had
+no hook. What passed: one emotion, one conflict, one object, 2–4 words; faces about a quarter of the width; the cast
+as one group with contrasting reactions; icons instead of words on props and screens; the brand once and small; drawn
+with the rigs, not cropped from the film. A face's name is not its reading ("confused" read as angry at 120 px). The
+rules are now [`rules-covers.md`](rules-covers.md).
