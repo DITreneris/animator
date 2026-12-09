@@ -86,7 +86,7 @@ def b1_don(k, u):
 
 
 PAM_X, PAM_FEET, PAM_S = 150, 1060, 1.85
-STICK_L = 500.0                      # the demonstration stick, fist to tip (screen px); Tomas 9 Dec: "rašo kaip su
+STICK_L = 500.0                      # the giant marker, fist to nib (screen px), held by the stick's principle; Tomas 9 Dec: "rašo kaip su
 TILE_Y = 241                         # demonstravimo lazdele, didele lazdele"
 A1_RANGE = (5.0, 60.0)               # upper arm from straight down: the elbow BELOW the shoulder, by her side (lesson 262)
 A2_RANGE = (35.0, 106.0)             # the bend: elbow inner angle 74-145 deg (lesson 268's corridor)
@@ -132,14 +132,30 @@ def _arm_for(x):
     return _SOLVED[key]
 
 
-def stick(c, cx, cy, ang, w, seed=430):
-    """The demonstration stick: thin wood, tapering, a red felt tip; the butt comes out past the fist."""
+def marker(c, cx, cy, ang, w, seed=430):
+    """The giant whiteboard marker, fist to nib along `ang`: posted red cap out past the fist, white barrel with a
+    highlight and a shade edge, red band, grey neck, red felt nib. Narrower than the fist (0.66 w), or it reads as a block."""
     k = kit.Ctx(c, 0)
     c.save(); c.translate(cx, cy); c.rotate(ang)
-    t0, t1, ln = w * 0.34, w * 0.18, STICK_L
-    pts = [(-w * 0.75, -t0 / 2), (ln - 14, -t1 / 2), (ln - 14, t1 / 2), (-w * 0.75, t0 / 2)]
-    kit.cut(k, pts, (0.58, 0.38, 0.20), shadow=False, lw=2.0)
-    kit.cut(k, [(ln - 15, -t1 * 0.6), (ln + 6, 0), (ln - 15, t1 * 0.6)], (0.85, 0.08, 0.08), shadow=False, lw=1.6)
+    t, ln = w * 0.66, STICK_L
+    h = t / 2
+    ink = (0.86, 0.10, 0.12)
+    kit.cut(k, [(-w * 1.05, -h * 0.92), (-w * 0.35, -h * 0.92), (-w * 0.35, h * 0.92), (-w * 1.05, h * 0.92)],
+            ink, shadow=False, lw=2.0)                                                   # the posted cap behind the fist
+    kit.cut(k, [(-w * 1.05, -h * 0.5), (-w * 1.25, -h * 0.35), (-w * 1.25, h * 0.35), (-w * 1.05, h * 0.5)],
+            ink, shadow=False, lw=2.0)
+    kit.cut(k, [(-w * 0.35, -h), (ln - 62, -h), (ln - 62, h), (-w * 0.35, h)], (0.95, 0.95, 0.96), shadow=False, lw=2.2)
+    kit.cut(k, [(-w * 0.2, h * 0.45), (ln - 66, h * 0.45), (ln - 66, h * 0.85), (-w * 0.2, h * 0.85)],
+            (0.80, 0.81, 0.85), shadow=False, lw=0)                                      # shade on the lower edge
+    kit.cut(k, [(-w * 0.1, -h * 0.62), (ln - 80, -h * 0.62), (ln - 80, -h * 0.38), (-w * 0.1, -h * 0.38)],
+            (1, 1, 1), shadow=False, lw=0)                                                # highlight along the top
+    kit.cut(k, [(ln - 150, -h), (ln - 104, -h), (ln - 104, h), (ln - 150, h)], ink, shadow=False, lw=2.0)    # red band
+    kit.cut(k, [(ln - 141, -h * 0.18), (ln - 113, -h * 0.18), (ln - 113, h * 0.18), (ln - 141, h * 0.18)],
+            (1, 1, 1), shadow=False, lw=0)
+    kit.cut(k, [(ln - 62, -h), (ln - 22, -h * 0.42), (ln - 22, h * 0.42), (ln - 62, h)], (0.62, 0.64, 0.68),
+            shadow=False, lw=2.0)                                                         # the neck
+    kit.cut(k, [(ln - 23, -h * 0.40), (ln + 2, -h * 0.12), (ln + 2, h * 0.30), (ln - 23, h * 0.40)], ink,
+            shadow=False, lw=1.8)                                                         # the felt nib, chisel cut
     c.restore()
 
 
@@ -164,7 +180,7 @@ def b2_pam(k, u):
     pt4.tile_bubble(k, WORDS, 270, 100, (200, 470), 410, hide=("AUTHENTIC!",), extra=extra)
     cx, cy, ang, w, side = grip(k, rec, None, flip=1)
     canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
-    stick(k.c, cx, cy, ang, w)
+    marker(k.c, cx, cy, ang, w)
     canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
     if f >= 1:
         sfx(k, "CLUNK", 300, 860, 44, rot=-0.1, fill=(1, 1, 1))
