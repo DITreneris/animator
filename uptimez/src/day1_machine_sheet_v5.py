@@ -44,10 +44,10 @@ POSES = {"closed": (None, 2.6, 0, False), "pressed: pressure up": (None, 1.2, 0,
          "wind-up": ((22, -224), 0.45, 2, True), "frame 0": ((56, -200), 0.3, 3, True), "strike": (STRIKE, 0.12, 9, True)}
 
 
-def solve(fist, punch=False):
+def solve(fist, punch=False, sign=None):
     """punch=True: the elbow that sends the forearm across, toward her (the strike); else the elbow up."""
     best = None
-    for sign in (-1, 1):
+    for sign in ((-1, 1) if sign is None else (sign,)):
         dx, dy = fist[0] - SHOULDER[0], fist[1] - SHOULDER[1]
         d = max(1e-3, math.hypot(dx, dy))
         wx, wy = fist[0] - dx / d * FIST_R, fist[1] - dy / d * FIST_R
@@ -87,7 +87,7 @@ def fist_draw(k, wrist, fist):
     c.restore()
 
 
-def arm(k, fist, punch=False):
+def arm(k, fist, punch=False, sign=None):
     c = k.c
     if fist is None:
         rect(k, 22, -142, 39, 5, STEEL_D, 920, shadow=False, lw=1.8)             # the hatch, shut
@@ -100,7 +100,7 @@ def arm(k, fist, punch=False):
         fist_draw(k, (fist[0], fist[1] + 30), fist)
         rect(k, 24, -143, 35, 6, (0.06, 0.06, 0.07), 923, shadow=False, lw=1.6)
         return None
-    (ex, ey), (wx, wy) = solve(fist, punch)
+    (ex, ey), (wx, wy) = solve(fist, punch, sign)
     wj = (wx - (fist[0] - ex) / math.hypot(fist[0] - ex, fist[1] - ey) * 8,      # the forearm ends at the wrist joint
           wy - (fist[1] - ey) / math.hypot(fist[0] - ex, fist[1] - ey) * 8)
     cut(k, [(28, -141), (31, -152), (53, -152), (56, -141)], STEEL_D, shadow=False, lw=2.2)   # the turret it turns on
