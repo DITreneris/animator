@@ -103,7 +103,7 @@ def setup():
         ex, ey = sx + d(a1)[0] * ln, sy + d(a1)[1] * ln
         hx, hy = ex + d(a1 + a2)[0] * ln, ey + d(a1 + a2)[1] * ln
         dev = k.c.user_to_device
-        ARMS.append((_FRAME[0], dev(sx, sy), dev(ex, ey), dev(hx, hy)))
+        ARMS.append((_FRAME[0], dev(sx, sy), dev(ex, ey), dev(hx, hy), _FIG[0]))
         return o_arm(k, sx, sy, a1, a2, col, skin, seed, ln, w)
     kit.arm = kit_arm
     if hv is not None:
@@ -193,16 +193,35 @@ def check(log=None):
 def check_arms(arms=None):
     """Faults in the drawn arms: (frame, what). ELBOW: the elbow at or over the shoulder with the hand hanging below it
     (Pam's marker arm and Don's L-slam, 9 Dec); FOLD: the elbow's inner angle outside 74-145 (lessons 262, 268), a
-    straight hanging arm excepted. Arms drawn twice on one spot count once."""
+    straight hanging arm excepted; TUCK (9 Dec, Don's slam on the motion test: "alkūnė išlekia, ranka užlenda ant
+    kūno"): the hand out to the arm's side with the elbow inside the shoulder. TUCK needs the body's side: it is
+    checked where a figure (hands_lr.figure()) drew exactly two arms in the frame; the other shoulder is inward.
+    Arms drawn twice on one spot count once."""
     import canon_hands
     arms = ARMS if arms is None else arms
-    faults, seen = [], set()
-    for f, s, e, h in arms:
+    rows, seen = [], set()
+    for row in arms:
+        f, s, e, h = row[:4]
+        fig = row[4] if len(row) > 4 else None
         key = (f, round(s[0]), round(s[1]), round(h[0]), round(h[1]))
         if key in seen:
             continue
         seen.add(key)
-        faults += [(f, x) for x in canon_hands.arm_check(s, e, h)]
+        rows.append((f, s, e, h, fig))
+    groups = {}
+    for r in rows:
+        if r[4] is not None:
+            groups.setdefault((r[0], r[4]), []).append(r)
+    faults = []
+    for f, s, e, h, fig in rows:
+        inward = None
+        mates = groups.get((f, fig), ())
+        if len(mates) == 2:
+            other = mates[0] if mates[1][1] == s else mates[1]
+            dx = other[1][0] - s[0]
+            if abs(dx) > 1:
+                inward = 1 if dx > 0 else -1
+        faults += [(f, x) for x in canon_hands.arm_check(s, e, h, inward)]
     return faults
 
 

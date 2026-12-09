@@ -279,6 +279,7 @@ def arms_selftest():
         "Pam's old marker arm (elbow up, over the shoulder)": arm_check(sh, (268, 587), (341, 638)),
         "Don's L slam (elbow at shoulder height)": arm_check(sh, (312, 670), (312, 758)),
         "a folded lump (inner 40)": arm_check(sh, (224, 753), (254, 670)),
+        "Don's slam too near his body (elbow into the torso)": arm_check((267, 565), (301, 645), (216, 663), inward=1),
     }
     e, h = arm_ik(sh, (330, 700), bone, bone, "low")
     a1, a2, err = tool_reach(sh, bone, bone, (270, 241), 500.0)
@@ -286,18 +287,28 @@ def arms_selftest():
     el = (sh[0] + math.sin(r1) * bone, sh[1] + math.cos(r1) * bone)
     ha = (el[0] + math.sin(r12) * bone, el[1] + math.cos(r12) * bone)
     fixes = {"arm_ik low": arm_check(sh, e, h), "tool_reach to a word 420 px up": arm_check(sh, el, ha),
+             "the slam landed further out": arm_check((267, 565), (241, 648), (156, 663), inward=1),
+             "a palm on his own chest (hand inward, elbow out)": arm_check((230, 600), (205, 682), (284, 652), inward=1),
              "tool tip on target": [] if err < 3 else ["tip off by %.1f" % err]}
     ok = all(plants.values()) and not any(fixes.values())
     print("arms self-test:", "pass" if ok else "FAIL plants %s fixes %s" % (plants, fixes))
     return ok
 
 
-def arm_check(shoulder, elbow, hand):
-    """One arm's faults (the rules in docs/rules-hands-and-phones.md, The arm): ELBOW and FOLD."""
+def arm_check(shoulder, elbow, hand, inward=None):
+    """One arm's faults (the rules in docs/rules-hands-and-phones.md, The arm): ELBOW, FOLD and TUCK.
+    inward: +1 or -1, the screen x direction from this shoulder toward the body's middle (the other shoulder);
+    None: not known, TUCK is not checked."""
     out = []
     bone = math.hypot(elbow[0] - shoulder[0], elbow[1] - shoulder[1]) or 1e-6
     if elbow[1] < shoulder[1] + 0.15 * bone and hand[1] > elbow[1] + 0.3 * bone:
         out.append("ELBOW: elbow at or over the shoulder, the hand hanging below it (a chicken wing)")
+    if inward:
+        hand_out = -(hand[0] - shoulder[0]) * inward                   # how far the hand is to the arm's own side
+        elbow_in = (elbow[0] - shoulder[0]) * inward                   # how far the elbow is toward the body's middle
+        if hand_out > 0.25 * bone and elbow_in > 0.15 * bone:
+            out.append("TUCK: the hand out to the arm's side, the elbow %.0f px inside the shoulder (the upper arm "
+                       "folds into the torso; move the target away from the body)" % elbow_in)
     ang = inner_angle(shoulder, elbow, hand)
     hanging = hand[1] > elbow[1] > shoulder[1] and abs(hand[0] - shoulder[0]) < 0.5 * bone
     on_body = math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1]) < 0.9 * bone
