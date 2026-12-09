@@ -74,7 +74,8 @@ def b1_hook(k, f):
         c.translate(x, feet); c.rotate(math.radians(-lean)); c.translate(-x, -feet)
         hands_lr.figure()
         with canon_hands.people(left="fist", right="fist"):
-            o = RX.rush_x(k_, x, feet, s, "rope_a" if hand == 0 else "rope_b", "dlx_flat", rope=False, hat_lag=hat_lag(f))
+            o = RX.rush_x(k_, x, feet, s, "rope_a" if hand == 0 else "rope_b", "dlx_flat", rope=False, hat_lag=hat_lag(f),
+                          lamp=1.0 if f >= 22 else 0.0)        # the lamp comes on in the hold, at the edge of the dark
         m = c.get_matrix()
         c.restore()
         inv = c.get_matrix(); inv.invert()

@@ -1,4 +1,6 @@
-"""Downloads Expedition loop: the board, 8 bars of 56 frames (14.9 s), two key drawings a bar (9 Dec 2026).
+"""Downloads Expedition loop: the board v3, 9 bars of 56 frames (16.8 s), two key drawings a bar (9 Dec 2026).
+v3 (second grill): frame 0 is RUSH facing us, already going down; Pam asks over it; the beard goes into the office
+shredder in bar 8; bar 9 returns to the door.
 Grill picks: Don's door with a DOWNLOADS plate; Don asks for the original; frame 0 = RUSH at the door from behind;
 KEVIN stays; and after the set audit: no avalanche (he climbs out and shuts the door), Pam hands him FINAL (28).
 Everything is drawn by the canon rigs and dlx_set; the hands here are placeholders for the canon hands pass.
@@ -17,6 +19,8 @@ import dlx_set as D
 import rush_dlx as RX
 import kevin_v3 as KV
 import pam_mf as pm
+import pt_room as R
+import dlx_loop as L
 import don_v4 as dv
 
 CAM_DESK = (762, 292, 2.4)                       # bars 5-6: Pam, the desk's end, RUSH (faces a quarter of the width)
@@ -44,11 +48,11 @@ def sheet_at(k, x, y, label, w=44, rot=-0.08):
     text(k, label, x, y + 0.5, w * 0.155, INK)
 
 
-def pam(face="stare", look=(0.9, 0.3)):
+def pam(face="stare", look=(0.9, 0.3), pose="stand"):
     def d(k):
         hands_lr.figure()
         with canon_hands.people():
-            pm.pam(k, *D.PAM_MARK, "stand", face, look=look)
+            pm.pam(k, *D.PAM_MARK, pose, face, look=look)
     return d
 
 
@@ -71,21 +75,28 @@ def rush_on_rope(k, x, feet, s, face, look):
     return o
 
 
-# ------------------------------------------------------------------ the sixteen drawings
-def b1a(k):                                                              # frame 0
-    def rush(k_):
-        with canon_hands.people():
-            RX.rush_x_back(k_, *D.RUSH_MARK)
-    D.office(k, D.CAM_DOOR, behind=[D.rope_anchor(to=(D.RUSH_MARK[0] + 16, D.RUSH_MARK[1] - 2)), rush], door=0.0)
+# ------------------------------------------------------------------ the eighteen drawings
+def b1a(k):                                                              # frame 0: dlx_loop's own bar 1, with Pam's line over it
+    L.b1_hook(k, 0)
+    speech.draw(k, "Where's the final?", None, name="PAM")
 
 
-def b1b(k):                                                              # over the sill and down, already to his waist
-    def rush(k_):
-        def r(k__):
-            with canon_hands.people():
-                RX.rush_x_back(k__, D.RUSH_MARK[0], D.RUSH_MARK[1] + 62, D.RUSH_MARK[2])
-        clip_above_sill(k_, r)
-    D.office(k, D.CAM_DOOR, behind=[D.rope_anchor(taut=True), rush], door=1.0)
+def b1b(k):                                                              # 1.0 s: he is gone; the rope pulls the desk; she types
+    j = 9.0
+
+    def moved(fn):
+        def d(k_, *a, **kw):
+            k_.c.save(); k_.c.translate(j, 0); fn(k_, *a, **kw); k_.c.restore()
+        return d
+    keep = bs._counter, R.desk_things
+    bs._counter, R.desk_things = moved(keep[0]), moved(keep[1])
+
+    def rope(k_):
+        k_.c.save(); k_.c.translate(j, 0); D.rope_anchor(taut=True)(k_); k_.c.restore()
+    try:
+        D.office(k, CAM_DESK, behind=[pam("stare", (0.2, 0.9), "type"), rope], door=1.0)
+    finally:
+        bs._counter, R.desk_things = keep
 
 
 def b2a(k):
@@ -196,50 +207,110 @@ def b7b(k):
     speech.draw(k, "Downloads.", head(CAM_TWO, D.RUSH_FRONT, HY_R), others=[head(CAM_TWO, D.DON_MARK, HY_D)])
 
 
-def b8a(k):                                                              # he turns and goes back to the door; Don is already leaving
+CAM_SHRED = (560, 368, 2.6)                      # bar 8: the room's own shredder (ARCHIVE), RUSH behind it
+RUSH_SHRED = (561, 474, 0.66)                    # over the slot
+SLOT_Y = bs.SHRED_AT[1] - 119 * bs.SHRED_AT[2]   # the slot's line, world
+
+
+def _shred(k, beard, fill, look):
+    """The beard goes into the office shredder. He stands; the machine does it. beard 1..0: how much is left."""
+    import acts_ob as ac
+    x, feet, s = RUSH_SHRED
+    hy = feet + RX.HY * s
+
     def rush(k_):
+        hands_lr.figure()
         with canon_hands.people():
-            RX.rush_x_back(k_, D.RUSH_MARK[0] - 14, D.RUSH_MARK[1] + 22, 0.56)
-    D.office(k, D.CAM_DOOR, behind=[D.rope_anchor(to=(D.RUSH_MARK[0] + 2, D.RUSH_MARK[1] + 16))], front=[rush], door=0.0)
+            RX.rush_x(k_, x, feet, s, "stand", "dlx_after", look=look, lamp=0.0)
+
+    def whiskers(k_):                                                    # in front of the machine's top, down to the slot
+        if beard <= 0:
+            return
+        c = k_.c
+        c.save(); c.rectangle(0, 0, 960, SLOT_Y); c.clip()
+        RX._in_lean(k_, x, feet)
+        c.translate(0, -(1 - beard) * 150 * s)                           # it is pulled in from the end: the chin end goes last
+        c.rectangle(0, hy + 10 * s + (1 - beard) * 150 * s, 960, 600); c.clip()
+        RX.beard2(k_, x, hy + (1 - beard) * 150 * s, s)
+        c.restore(); c.restore()
+    keep, strip = ac.shredder, ac.STRIP
+    ac.STRIP = RX.BEARD2
+    ac.shredder = lambda k_, x_, f_, s_, fill=0.0, seed=20: keep(k_, x_, f_, s_, fill=fill_, seed=seed)
+    fill_ = fill
+    keep_s = bs._shredder
+
+    def between(k_):                                                     # he stands in front of the cabinet, behind the shredder
+        rush(k_); keep_s(k_)
+    bs._shredder = between
+    try:
+        D.office(k, CAM_SHRED, front=[whiskers], door=0.0)
+    finally:
+        ac.shredder, ac.STRIP, bs._shredder = keep, strip, keep_s
 
 
-BARS = [("1", "The door", b1a, b1b, "Frame 0: RUSH at DOWNLOADS, hat on, the rope tied to the desk leg. He opens it on black and lowers himself in. Pam types.", ""),
+def b8a(k):
+    _shred(k, 1.0, 0.0, (0, 0))
+
+
+def b8b(k):
+    _shred(k, 0.0, 0.7, (0, 0))
+
+
+def b9a(k):                                                              # wide: back at the door, opening it; Pam types
+    def rush(k_):
+        hands_lr.figure()
+        with canon_hands.people():
+            RX.rush_x_back(k_, D.RUSH_MARK[0] - 6, D.RUSH_MARK[1] + 4, D.RUSH_MARK[2])
+    D.office(k, D.CAM_OFFICE, behind=[pam("stare", (0.2, 0.9), "type"), D.rope_anchor(to=(D.RUSH_MARK[0] + 6, D.RUSH_MARK[1])), rush],
+             door=0.5)
+
+
+def b9b(k):
+    L.b1_hook(k, 0)
+
+
+BARS = [("1", "Where's the final?", b1a, b1b, "Frame 0: RUSH on the DOWNLOADS sill, on the rope, going down backwards while Pam asks. 0.6 s: only his eyes and hat. 1.0 s: gone, the rope jerks the desk; Pam types.", "PAM (off): Where's the final?"),
         ("2", "KEVIN", b2a, b2b, "Down the rope. The lamp drops, then crosses the ledge: he is there. Hold; nobody moves.", ""),
         ("3", "The final", b3a, b3b, "The bottom. He looks through the paper and takes out one sheet: FINAL (27).", ""),
         ("4", "Back", b4a, b4b, "Up the same rope, with a beard. He shuts the door. The office is as it was.", ""),
         ("5", "Got it.", b5a, b5b, "He walks to the desk and puts FINAL (27) down. Pam does not look up.", "RUSH: Got it."),
         ("6", "New version.", b6a, b6b, "Pam slides FINAL (28) across, eyes on her screen. He takes it. One blink.", "PAM: New version."),
         ("7", "The original", b7a, b7b, "Don, passing. RUSH answers with the same face.", "DON: Got the original?  RUSH: Downloads."),
-        ("8", "The door", b8a, b1a, "Cut on his answer: he is walking back to the door (the turn is in the cut). The last drawing is frame 0.", "")]
+        ("8", "ARCHIVE", b8a, b8b, "The office shredder. He stands over it; the beard goes in from the end. The bin fills. Same face.", ""),
+        ("9", "The door", b9a, b9b, "Wide: he is back at the door, opening it on black. Cut in as he turns: the last drawing is frame 0.", "")]
 
 
 def board(out):
     import pt_canon_sheets as ls
     t, wrap, GREY = ls.t, ls.wrap, ls.GREY
-    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "board v2 · polish, concept locked · 8 bars, 14.9 s")
+    surf, c, k = ls.base("DOWNLOADS EXPEDITION", "board v3 · 9 bars, 16.8 s · hook from the front, the shredder")
     c.set_source_rgb(*ls.PAPER); c.rectangle(ls.W - 330, 20, 330, 24); c.fill()
     t(c, "UPTIMEZ INC. · BOARD", ls.W - 300, 34, 9, bold=True, col=GREY)
-    w = 138; h = w * 16 / 9.0
+    w = 110; h = w * 16 / 9.0
     for i, (num, name, fa, fb, action, line) in enumerate(BARS):
-        col, row = i % 4, i // 4
-        x0, y0 = 20 + col * 294, 84 + row * 346
+        col, row = i % 5, i // 5
+        x0, y0 = 20 + col * 236, 84 + row * 330
         t(c, "BAR %s · %s" % (num, name), x0, y0 - 4, 10, bold=True)
-        t(c, "%.1f-%.1f s" % (i * 56 / 30.0, (i + 1) * 56 / 30.0), x0 + 232, y0 - 4, 8, col=GREY)
+        t(c, "%.1f-%.1f s" % (i * 56 / 30.0, (i + 1) * 56 / 30.0), x0 + 178, y0 - 4, 8, col=GREY)
         for j, fn in enumerate((fa, fb)):
             x = x0 + j * (w + 6)
             c.save(); c.rectangle(x, y0, w, h); c.clip(); c.translate(x, y0); c.scale(w / 540.0, w / 540.0)
             fn(kit.Ctx(c, 0)); c.restore()
             c.set_source_rgb(0.25, 0.25, 0.27); c.set_line_width(1); c.rectangle(x, y0, w, h); c.stroke()
-        y = wrap(c, action, x0, y0 + h + 13, 8.6, 282) or (y0 + h + 13)
+        y = wrap(c, action, x0, y0 + h + 13, 8.2, 222) or (y0 + h + 13)
         if line:
-            t(c, line, x0, y0 + h + 44, 8.6, bold=True, col=(0.75, 0.15, 0.15))
-    wrap(c, "POLISH CHECKLIST, measured on these 16 drawings — first = last: the same function draws both (0 px apart). "
-            "Hands and arms: canon checks (hands_lr.check, check_arms) 0 faults of 16. Rope: tied to the desk leg, taut "
-            "over the sill, through both fists, slack below. FINAL (27) / (28): whole name on every sheet. Light: two "
-            "sources, the lamp narrow. Proportions: canon rigs only. NOT checkable on stills: jitter, the bars' timing, "
-            "the seam in motion, lips. Lines: 2 to 3 words a bar.", 20, 752, 8.4, 1160, col=GREY)
+            t(c, line, x0, y0 + h + 66, 8.2, bold=True, col=(0.75, 0.15, 0.15))
+    x0 = 20 + 4 * 236
+    t(c, "THE LOOP", x0, 84 + 330 + 8, 10, bold=True)
+    wrap(c, "Beard: on in bar 4, into the shredder in bar 8. Lamp: dead when he comes up, lights again in bar 1's hold "
+            "as he sinks into the dark. Door: he shuts it in bar 4, opens it in bar 9. Sheets: (27) stays on Pam's desk "
+            "edge out of bar 1's frame; (28) goes down with him. Last drawing = frame 0: one function draws both.",
+         x0, 84 + 330 + 26, 8.2, 222, col=GREY)
+    wrap(c, "Measured on these 18 drawings: canon hand and arm checks (hands_lr.check, check_arms). NOT checkable on "
+            "stills: the bars' timing, the seam in motion, lips, whether the shredder reads at phone size in motion.",
+         20, 752, 8.4, 1160, col=GREY)
     surf.write_to_png(out)
 
 
 if __name__ == "__main__":
-    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v2.png")
+    board(sys.argv[1] if len(sys.argv) > 1 else "dlx_board_v3.png")
