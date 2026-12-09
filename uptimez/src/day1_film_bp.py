@@ -91,6 +91,8 @@ def gag_jobs(f):
 def apply_fixes():
     film.sb_state = _fixed_state(film.sb_state)
     r.gag_jobs = gag_jobs
+    import speech
+    speech.series_look()                                   # the series' one bubble look (Tomas 9 Dec, A)
     film.mt.OFF = film.mt.REST                              # after the press: to her side, not across to the machine
     film.m.THICK[0] = True                                  # the fist's links thicker and darker
     r.NO_FOLDER[0] = True
