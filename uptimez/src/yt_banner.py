@@ -16,6 +16,8 @@ import sofia_mf as sm
 import pam_mf as pm
 import robot_ss as rs
 
+ORIG_SCREEN = rs.screen
+
 W, H = 2560, 1440
 SAFE = (507, 508, 1546, 423)                  # x, y, w, h: shown on every device
 FADE = (960, 1130)                            # the busts fade out here, just under the safe zone
@@ -27,7 +29,7 @@ CAST = {                                      # v2: 9 % smaller (heads ~205 px);
     "don":   dict(x=620, feet=1244, s=2.0, face="smug", look=(1, 0)),        # antenna now inside the 1546x423 zone
     "sofia": dict(x=825, feet=1215, s=2.0, face="knowing", look=(1, 0)),
     "pam":   dict(x=1733, feet=1195, s=2.0, face="stare", look=(-1, 0)),
-    "robot": dict(x=1945, feet=1132, s=2.0, state="eager", look=(-1, 0)),
+    "robot": dict(x=1945, feet=1132, s=2.0, state="error", look=(-1, 0)),   # v3: System Failure, in his face
 }
 
 
@@ -54,6 +56,31 @@ def backdrop(c):
     c.stroke()
 
 
+def error_screen(k, state, look=(0, 0), talk=0.0, side=1, seed=0, t=0.0):
+    """v3: the robot's ERROR face, no words (it would be ~5 px on a phone): red glow, X eyes, a jagged mouth and
+    two glitch bars, drawn like robot_ss's own screens (same ellipse, same glow) so it is the same robot."""
+    if state != "error":
+        return ORIG_SCREEN(k, state, look, talk, side, seed, t)
+    c = k.c
+    SRX, SRY = rs.SRX, rs.SRY
+    c.set_source_rgba(*RED, 0.32)
+    c.save(); c.scale(SRX + 10, SRY + 10); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+    rs.ellipse(k, 0, 0, SRX, SRY, rs.w.SCREEN, seed, shadow=False, lw=2)
+    c.save(); c.scale(SRX - 3, SRY - 3); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgba(*RED, 0.16); c.fill_preserve(); c.clip()
+    c.set_source_rgba(*RED, 0.35)                                   # glitch bars across the screen
+    c.rectangle(-SRX, -20, SRX * 2, 4); c.fill(); c.rectangle(-SRX + 14, 15, SRX * 2, 3); c.fill()
+    c.set_source_rgb(*RED); c.set_line_cap(1); c.set_line_width(5)
+    for ex in (-15, 15):                                            # X eyes
+        c.move_to(ex - 7, -12); c.line_to(ex + 7, 2); c.stroke()
+        c.move_to(ex + 7, -12); c.line_to(ex - 7, 2); c.stroke()
+    c.set_line_width(4); c.set_line_join(1)                         # a jagged mouth
+    c.move_to(-16, 18)
+    for i, dx in enumerate(range(-10, 17, 6)):
+        c.line_to(dx, 14 if i % 2 == 0 else 21)
+    c.stroke()
+
+
 def busts(k, c):
     c.save()                                               # whole figures: TV shows them standing
     for name in ("don", "sofia", "robot", "pam"):          # back to front: the outer two behind the inner two
@@ -66,7 +93,11 @@ def busts(k, c):
         elif name == "pam":
             pm.pam(k, 0, 0, 1.0, "stand", p["face"], look=p["look"])
         else:
-            rs.robot(k, 0, 0, 1.0, "stand", p["state"], look=p["look"], side=-1)
+            rs.screen = error_screen
+            try:
+                rs.robot(k, 0, 0, 1.0, "stand", p["state"], look=p["look"], side=-1)
+            finally:
+                rs.screen = ORIG_SCREEN
         c.restore()
     c.restore()
     g = cairo.LinearGradient(0, FADE[0], 0, FADE[1])          # the bodies fade into the navy under the safe zone:
