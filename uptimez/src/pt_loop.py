@@ -783,9 +783,9 @@ def _rush_behind(face, look, arm=None, shape="point_t", rest=False):
         pose = "stand"
         if arm is not None:
             ang = kit_ik(kit.PEOPLE["RUSH"], s, -1, arm[0], arm[1], x, feet, low=True)[0]
-            kit.ARM_POSES["pt_rush_type"] = ang + ((-14, 64) if rest else (8, 0))   # the other hand on the desk top
+            kit.ARM_POSES["pt_rush_type"] = ang + ((12, -100) if rest else (-6, -4))   # v4d: rest = the idle hand on the desk top before him, elbow out;: the idle hand behind the desk   # the other hand on the desk top
             pose = "pt_rush_type"
-        with canon_hands.people(left=shape if arm is not None else "quiet", right="palm" if rest and arm else "quiet"):
+        with canon_hands.people(left=shape if arm is not None else "quiet", right="quiet"):
             rv.rush(k, x, feet, s, pose, face, look=look, seed=651)
     return d
 
@@ -1664,7 +1664,7 @@ def grow_bubble(k, words, cx, bottom, scalp, seed, since, scale=0.86):
 # toliau": characters on twos, strikes and screens on ones; the slam, the lips and the word pops approved).
 # Don big and snappy, Pam nearly still (her arm, her eyes after the falling word), RUSH fast and shaking.
 # Screens (grill): a slow push-in and a live interface. docs/rules-motion.md.
-ONES = {0: [(4, 13)], 4: [(0, 56)], 5: [(34, 46)], 6: [(0, 56)], 8: [(0, 56)]}   # bar: frame ranges drawn on ones
+ONES = {0: [(4, 13)], 4: [(0, 56)], 5: [(34, 56)], 6: [(0, 56)], 8: [(0, 56)]}   # bar: frame ranges drawn on ones
 
 
 def _jit(amp=1.2, hz=15.0, ph=0.0):
@@ -1696,7 +1696,7 @@ def _b2_actors(k, u):
     look = (0.9, -0.9) if f <= 0 else (lerp(0.9, -0.7, ease(clamp(f / 0.35))), lerp(-0.9, 0.9, ease(clamp(f / 0.5))))
     R.contact(k, PAM_X, PAM_FEET, 28 * PAM_S / 0.5)
     with canon_hands.people(right=_HELD):
-        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, a1, a2), "stare", look=look)
+        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (10, 8, a1, a2), "stare", look=look)   # her other hand behind the desk
         rec = last_hand(1)
     cx, cy, ang, w, side = grip(k, rec, None, flip=1)
     _LAST_GRIP[0] = (cx, cy, ang, w, side, tl)
@@ -1756,7 +1756,7 @@ def b4_type_v4(k, u):
         rush_face_v4(k, "frantic", zoom=1.0 + 0.05 * ease(clamp(u / 0.30)))
         return
     peck = -2.2 * abs(math.sin((u * 14) * math.pi)) if u < 0.62 else 0.0
-    stage2(k, CAM_E, behind=[_rush_shake(_rush_behind("frantic", (-0.9, 0.7), (KEYS_RUSH[0], KEYS_RUSH[1] + peck)), 0.5)])
+    stage2(k, CAM_E, behind=[_rush_shake(_rush_behind("frantic", (-0.9, 0.7), (KEYS_RUSH[0], KEYS_RUSH[1] + peck), rest=True), 0.5)])
 
 
 # ---------------------------------------------------------------- screens: a push-in and a live interface
@@ -1837,12 +1837,32 @@ def b5_no_v4(k, u):
     fe = f if f < hit else (hit if f < hit + 2 else f - 2)             # 2 frames of hit-stop
     ue = fe / FPB
     up = ease(clamp((ue - 0.45) / 0.15)); down = clamp((ue - 0.63) / 0.07) ** 2      # up eased, down accelerating
-    tx = lerp(KEYS_RUSH[0], 736, up); ty = lerp(KEYS_RUSH[1], 300, up)
-    tx = lerp(tx, 741, down); ty = lerp(ty, LAP_C[1] - LAP_C[2] * 0.62 + 8, down)
+    shw = (RUSH_W[0] - 40 * RUSH_W[2], RUSH_W[1] + (-300 * kit.PEOPLE["RUSH"]["h"] + 78 + 14) * RUSH_W[2])   # his shoulder
+
+    def polar(p0, p1, q):                                              # round the shoulder, never through it
+        r0, a0 = math.hypot(p0[0] - shw[0], p0[1] - shw[1]), math.atan2(p0[1] - shw[1], p0[0] - shw[0])
+        r1, a1 = math.hypot(p1[0] - shw[0], p1[1] - shw[1]), math.atan2(p1[1] - shw[1], p1[0] - shw[0])
+        if a0 < 0:
+            a0 += 2 * math.pi
+        if a1 < 0:
+            a1 += 2 * math.pi
+        rr, aa = lerp(r0, r1, q), lerp(a0, a1, q)
+        return shw[0] + rr * math.cos(aa), shw[1] + rr * math.sin(aa)
+    keys, top, key = KEYS_RUSH, (746, 262), (748, 326)                 # v4d: UP over the laptop (above his shoulder:
+    tx, ty = polar(keys, top, up)                                      # the laptop is 20 units from it, no room for a
+    if down > 0:                                                       # legal arm at its height), then down behind the
+        tx, ty = polar(top, key, down)                                 # lid, onto the keys
     g = f - hit
+    if g >= 5:                                                         # v4d (cold test, 2/2: "never saw NO pressed"):
+        p = min(1.0, (g - 5) / 2.0)                                    # the screen, NO going red under his finger's hit
+
+        def screen(sx, sy, sw, sh):
+            ls.ui_dialog(k, sx, sy, sw, sh, pressed=p > 0.5)
+        _lap_insert_v4(k, screen, zoom=1.05 + 0.03 * clamp((g - 5) / 12.0))
+        return
     shake = 4.0 * max(0.0, 1 - g / 4.0) * math.cos(g * math.pi) if 0 <= g < 4 else 0.0
     k.c.save(); k.c.translate(0, shake)
-    stage2(k, CAM_E, behind=[_rush_shake(_rush_behind("frantic", (-0.9, 0.6), (tx, ty)), 0.6 if g < 0 else 0.0)])
+    stage2(k, CAM_E, behind=[_rush_shake(_rush_behind("frantic", (-0.9, 0.6), (tx, ty), rest=True), 0.6 if g < 0 else 0.0)])
     if 0 <= g < 12:
         sfx(k, "THUD!", 300, 200, 56 * (1 + 0.35 * math.exp(-g / 2.0)), rot=0.1)
     k.c.restore()
@@ -1856,9 +1876,10 @@ def b7_don_v4(k, u):
     f = u * FPB
     lean = ease(clamp(u / 0.4))
     sc_ = lerp(1.9, 2.3, lean)
-    z = sc_ / R.DON_HOME[2]
-    ft = lerp(1060, 1160, lean)
-    cam = (R.DON_HOME[0], R.DON_HOME[1] - (ft - 480) / z, z)
+    z = sc_ / DON_DOOR[2]                                            # v4d: at his own door, where bar 1 left him
+    ft = lerp(960, 1060, lean)                                         # (cold test: 'suddenly in another room'); 100 px
+                                                                       # higher: his door plate above the bubble
+    cam = (DON_DOOR[0], DON_DOOR[1] - (ft - 480) / z, z)
     bt = -300 * kit.PEOPLE["DON"]["h"] + 78
     go = ease(clamp((f - 3) / 6.0))                                    # frames 3-9: the hand up to the chest
     rest = (270 - 46 * sc_, ft + (bt + 104) * sc_)                     # hanging by his side
