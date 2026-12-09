@@ -32,6 +32,13 @@ def main():
                 i = min(n - 1, int((a_ + b_) / 2 * n))
                 if code not in seq[max(0, i - 1):i + 2]:
                     seq[i] = code
+        alt = {"E": "C", "C": "E", "A": "C", "O": "U", "U": "O"}          # a shape held three drawings reads as a stuck mouth
+        for i in range(1, n - 1):                                          # (motion gate: 43 % on "New version."): the middle one
+            if seq[i - 1] == seq[i] == seq[i + 1] and seq[i] in alt:       # goes to its nearest neighbour
+                seq[i] = alt[seq[i]]
+        for i in range(n - 1):                                             # and a pair is split the same way when it is a vowel
+            if seq[i] == seq[i + 1] and seq[i] in ("A", "U", "E") and (i == 0 or seq[i - 1] != alt[seq[i]]):
+                seq[i + 1] = alt[seq[i]]
         for i, code in enumerate(seq):
             vis[who][(s0 + i) % steps] = code
         print(f"{who:5s} {text:22s} {ts:6.2f}-{te:6.2f} (frames {ts*30:5.0f}-{te*30:5.0f})  {''.join(seq)}")
