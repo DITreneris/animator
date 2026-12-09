@@ -33,6 +33,7 @@ Films that shipped never import this file and keep their drawing (the freeze rul
 
   python3 canon_hands.py      the self-test: a planted old-rule pair must fail first, then the canon pair must pass
 """
+import math
 import contextlib
 
 import kit
@@ -198,6 +199,113 @@ def _pair(c, old=False):
             hp.draw(k, "quiet", x, 120, 17, (0.96, 0.77, 0.66), d, arm)
     finally:
         hands_lr.MODE[0] = "fix"
+
+
+# ---------------------------------------------------------------- arms and holds (Prompt Telephone, Tomas 9 Dec)
+# "Visi daiktų laikymai blogi" and "alkūnės, ar taip kas nors laiko?": three canon gaps behind one day of bad arms.
+# grip(): wrap_palm attached at the arm's end, the thing across the forearm, its direction from the arm.
+# arm_ik(): two fixed bones, the elbow LOW by default (lesson 262's ELBOW_RULE).
+# tool_reach(): a thing out of reach is reached by a long tool across the fist, never by lifting the elbow.
+# hands_lr.check_arms() gates the result: ELBOW (chicken wing) and FOLD (outside 74-145 degrees).
+
+ELBOW_MIN, ELBOW_MAX = 74.0, 145.0          # the elbow's inner angle on a reach (lessons 262, 268)
+ELBOW_MIN_ON_BODY = 40.0                    # a hand on its own chest, mouth or ear (the over-the-mouth row: bend <= 140)
+
+
+def grip(hx, hy, w, d, flip=1):
+    """Row wrap_palm, attached the canon way. (hx, hy): where the rig's arm ends; w: the hand's width there; d: the
+    forearm's direction toward the hand. The wrist sits on the arm's end (hands_v6.wrap_wrist_anchor, inverted), the
+    thing crosses the forearm (a fist holds across, never along), flip picks which end of the thing points 'up'.
+    Returns (cx, cy, ang, w, side): wrap_palm(c, cx, cy, w, ang, skin, side, "back"), the thing along ang through
+    (cx, cy), then "front"."""
+    w = w * 0.8
+    ang = math.atan2(d[1], d[0]) - flip * math.pi / 2
+    ox, oy = flip * 1.30 * w, 0.06 * w
+    a = ang - math.pi / 2
+    return (hx - (ox * math.cos(a) - oy * math.sin(a)), hy - (ox * math.sin(a) + oy * math.cos(a)), ang, w, flip)
+
+
+def arm_ik(shoulder, hand, l1, l2, elbow="low", side=1):
+    """Two bones of FIXED length (of_scenes.ik2). elbow: "low" (the lower solution: the default, lesson 262) or "out"
+    (away from the body, `side` = the arm's screen side; for akimbo and phones at the ear, lesson 268).
+    A hand out of reach is pulled in to 0.97 of full length: shorten the travel, never stretch.
+    Returns (elbow, hand) on screen."""
+    sx, sy = shoulder
+    dx, dy = hand[0] - sx, hand[1] - sy
+    r = math.hypot(dx, dy) or 1e-6
+    d = min(r, 0.97 * (l1 + l2))
+    ux, uy = dx / r, dy / r
+    a = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    cands = [(sx + ux * a - uy * h * sg, sy + uy * a + ux * h * sg) for sg in (1, -1)]
+    e = max(cands, key=(lambda p: p[1]) if elbow == "low" else (lambda p: p[0] * side))
+    return e, (sx + ux * d, sy + uy * d)
+
+
+def inner_angle(shoulder, elbow, hand):
+    a = (shoulder[0] - elbow[0], shoulder[1] - elbow[1]); b = (hand[0] - elbow[0], hand[1] - elbow[1])
+    n = math.hypot(*a) * math.hypot(*b) or 1e-6
+    return math.degrees(math.acos(max(-1.0, min(1.0, (a[0] * b[0] + a[1] * b[1]) / n))))
+
+
+def tool_reach(shoulder, l1, l2, tip, length, a1_range=(5.0, 60.0), flip=1, prev=None):
+    """A target out of the arm's reach (a word high on a board): the elbow stays below the shoulder and by the side,
+    the bend inside ELBOW_MIN..ELBOW_MAX, and a long tool held across the fist (a giant marker, a pointer) reaches it.
+    Kit angles from straight down (+ = screen right); the arm on the screen-right side. Solves both bones for the
+    tool's tip on `tip`; of the solutions, the one nearest `prev` (a1, a2): one target path, no pops.
+    Returns (a1, a2, tip_error_px). Pick `length` so the error stays under a few px along the whole path."""
+    best = None
+    for i in range(111):
+        a1 = a1_range[0] + (a1_range[1] - a1_range[0]) * i / 110
+        r1 = math.radians(a1)
+        ex, ey = shoulder[0] + math.sin(r1) * l1, shoulder[1] + math.cos(r1) * l1
+        for j in range(143):
+            a2 = (180.0 - ELBOW_MAX) + (ELBOW_MAX - ELBOW_MIN) * j / 142
+            r12 = math.radians(a1 + a2)
+            dd = (math.sin(r12), math.cos(r12))
+            hx, hy = ex + dd[0] * l2, ey + dd[1] * l2
+            ang = math.atan2(dd[1], dd[0]) - flip * math.pi / 2
+            tx, ty = hx + length * math.cos(ang), hy + length * math.sin(ang)
+            err = math.hypot(tx - tip[0], ty - tip[1])
+            cost = err + (0.05 * (abs(a1 - prev[0]) + abs(a2 - prev[1])) if prev else 0.0)
+            if best is None or cost < best[0]:
+                best = (cost, a1, a2, err)
+    return best[1], best[2], best[3]
+
+def arms_selftest():
+    """The 9 Dec faults as plants: each must be caught, and the fixes must pass."""
+    sh, bone = (224.0, 664.0), 88.8
+    plants = {
+        "Pam's old marker arm (elbow up, over the shoulder)": arm_check(sh, (268, 587), (341, 638)),
+        "Don's L slam (elbow at shoulder height)": arm_check(sh, (312, 670), (312, 758)),
+        "a folded lump (inner 40)": arm_check(sh, (224, 753), (254, 670)),
+    }
+    e, h = arm_ik(sh, (330, 700), bone, bone, "low")
+    a1, a2, err = tool_reach(sh, bone, bone, (270, 241), 500.0)
+    r1, r12 = math.radians(a1), math.radians(a1 + a2)
+    el = (sh[0] + math.sin(r1) * bone, sh[1] + math.cos(r1) * bone)
+    ha = (el[0] + math.sin(r12) * bone, el[1] + math.cos(r12) * bone)
+    fixes = {"arm_ik low": arm_check(sh, e, h), "tool_reach to a word 420 px up": arm_check(sh, el, ha),
+             "tool tip on target": [] if err < 3 else ["tip off by %.1f" % err]}
+    ok = all(plants.values()) and not any(fixes.values())
+    print("arms self-test:", "pass" if ok else "FAIL plants %s fixes %s" % (plants, fixes))
+    return ok
+
+
+def arm_check(shoulder, elbow, hand):
+    """One arm's faults (the rules in docs/rules-hands-and-phones.md, The arm): ELBOW and FOLD."""
+    out = []
+    bone = math.hypot(elbow[0] - shoulder[0], elbow[1] - shoulder[1]) or 1e-6
+    if elbow[1] < shoulder[1] + 0.15 * bone and hand[1] > elbow[1] + 0.3 * bone:
+        out.append("ELBOW: elbow at or over the shoulder, the hand hanging below it (a chicken wing)")
+    ang = inner_angle(shoulder, elbow, hand)
+    hanging = hand[1] > elbow[1] > shoulder[1] and abs(hand[0] - shoulder[0]) < 0.5 * bone
+    on_body = math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1]) < 0.9 * bone
+    lo = ELBOW_MIN_ON_BODY if on_body else ELBOW_MIN
+    if ang < lo or (ang > ELBOW_MAX and not hanging):
+        out.append("FOLD: elbow inner angle %.0f (canon %d-%d; a hand on its own body from %d; a straight hanging "
+                   "arm excepted)" % (ang, ELBOW_MIN, ELBOW_MAX, ELBOW_MIN_ON_BODY))
+    return out
 
 
 def selftest():

@@ -34,6 +34,7 @@ _SHOT = [None]           # {index: side} inside shot(), else None
 _IDX = [0]
 _FRAME = [0]
 LOG = []                 # (frame, index, (x, y) device, a device, side, thumb x direction, w device)
+ARMS = []                # (frame, shoulder, elbow, hand) device: every kit.arm drawn (setup() hooks it), for check_arms()
 CUTS = set()             # frames that start a new pose
 MODE = ["fix"]           # "old": draw as hands_ps does, only log it (the before picture, and the gate's own test)
 
@@ -93,6 +94,17 @@ def setup():
     def hp_draw(k, g, hx, hy, w, skin, d, arm):
         return o_hp(k, g, hx, hy, w, skin, d, _pick(k, hx, hy, w, d, arm))
     hp.draw = hp_draw
+    import kit
+    o_arm = kit.arm
+
+    def kit_arm(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
+        d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+        ex, ey = sx + d(a1)[0] * ln, sy + d(a1)[1] * ln
+        hx, hy = ex + d(a1 + a2)[0] * ln, ey + d(a1 + a2)[1] * ln
+        dev = k.c.user_to_device
+        ARMS.append((_FRAME[0], dev(sx, sy), dev(ex, ey), dev(hx, hy)))
+        return o_arm(k, sx, sy, a1, a2, col, skin, seed, ln, w)
+    kit.arm = kit_arm
     if hv is not None:
         o_hv = hv.draw
 
@@ -101,15 +113,16 @@ def setup():
                 arm = _pick(k, hx, hy, w, d, arm)
             return o_hv(k, g, hx, hy, w, skin, d, arm)
         hv.draw = hv_draw
-    _SET[0] = [hp, o_hp, hv, hv.draw if hv else None, o_hv if hv else None]
+    _SET[0] = [hp, o_hp, hv, hv.draw if hv else None, o_hv if hv else None, kit, o_arm]
 
 
 def teardown():
     """Puts hands_ps.draw (and hands_v4.draw) back. For sheets that draw before and after in one process."""
     if not _SET[0]:
         return
-    hp, o_hp, hv, _w, o_hv = _SET[0]
+    hp, o_hp, hv, _w, o_hv, kit_, o_arm = _SET[0]
     hp.draw = o_hp
+    kit_.arm = o_arm
     if hv is not None:
         hv.draw = o_hv
     _SET[0] = False
@@ -140,7 +153,11 @@ def check(log=None):
     faults = []
     frames = {}
     for row in log:
-        frames.setdefault(row[0], []).append(row)
+        rows_ = frames.setdefault(row[0], [])
+        if any(abs(m[2][0] - row[2][0]) < 0.5 and abs(m[2][1] - row[2][1]) < 0.5 and abs(m[3] - row[3]) < 1e-3
+               for m in rows_):
+            continue                    # one hand drawn twice on the same spot (pam_mf draws each arm twice): one hand
+        rows_.append(row)
     for f, rows in sorted(frames.items()):
         for r in rows:
             (x, y), w = r[2], r[6]
@@ -164,8 +181,25 @@ def check(log=None):
     return faults
 
 
+def check_arms(arms=None):
+    """Faults in the drawn arms: (frame, what). ELBOW: the elbow at or over the shoulder with the hand hanging below it
+    (Pam's marker arm and Don's L-slam, 9 Dec); FOLD: the elbow's inner angle outside 74-145 (lessons 262, 268), a
+    straight hanging arm excepted. Arms drawn twice on one spot count once."""
+    import canon_hands
+    arms = ARMS if arms is None else arms
+    faults, seen = [], set()
+    for f, s, e, h in arms:
+        key = (f, round(s[0]), round(s[1]), round(h[0]), round(h[1]))
+        if key in seen:
+            continue
+        seen.add(key)
+        faults += [(f, x) for x in canon_hands.arm_check(s, e, h)]
+    return faults
+
+
 def reset_log():
     LOG.clear()
+    ARMS.clear()
     CUTS.clear()
     _FRAME[0] = 0
     _IDX[0] = 0

@@ -28,6 +28,8 @@ Name the job, then draw that row. If the job is not here, stop and add the row b
 | At rest | `quiet` | `hands_ps` |
 | Fingertip, level | `point` | `hands_ps` |
 | Fingertip, down or in an insert | `point_t` | `hands_ps` |
+| Palm on his own chest (flattered: "me? about me?") | `palm` | `canon_hands.arm_ik(..., elbow="low")`, the palm mid-chest (body point bt+44, 14 units to the arm's side), the elbow down by the body, inner angle 40° or more (a hand on its own body). Cold test 9 Dec, Prompt Telephone loop, 3 variants at feed size: 2/2 "me? flattered"; bt+74 read as "a hand on the belly / full after a meal" 2/2, bt+34 as "at the chin, grabbing the collar" 2/2 |
+| A thing far out of reach (a word high on a board) | `wrap_palm` + a long tool | `canon_hands.tool_reach`: the elbow stays below the shoulder by her side, the bend 74–145°, and a long tool held across the fist (a giant marker, a pointer; narrower than the fist, its butt past the fist) reaches it; the tip solved along the path. Never lift the elbow over the shoulder to reach (Prompt Telephone, 9 Dec: "alkūnės, ar taip kas nors laiko?") |
 | Fingertip, raised to a thing above the head (a screen over him) | `point` | `hands_ps`: the arm up toward it with the elbow a little bent (20° or more: a straight arm is a pole), the finger along the forearm, aimed at the thing's middle (within 15°), the tip short of its edge by a quarter to one and a quarter of the hand's width: a finger on a sign reads as holding it. The hand is `quiet` while the arm rises and points only on arrival (silhouette test 28 Nov, episode 16's 6.5: 2/2 over a 45° arm stopping short, "pointing over there", and an L-arm, "raising a hand in class, hailing") |
 | Holding a thing | `grab` | `hands_ps` (v2). Side-on it does not read as a hold (three versions: "a beak", "a claw, pliers"; its attempts are spent, 30 Nov). Where the hold must read, use `wrap_palm` |
 | Holding an edge (sheet, card, lid) | `clutch` | `canon_hands.clutch(k, x, y, w, skin, arm)`: **v6 from 30 Nov** (Tomas): `of_cast.clutch` with a side, the thumb under the edge on the body's side. `of_cast.clutch` itself has no side (two of them are two left hands) |
@@ -107,6 +109,10 @@ A review or a cold test that names a hand is not a request to patch that hand. I
 
 ### The arm
 
+- **The elbow stays low.** Of the two solutions take the lower elbow (`canon_hands.arm_ik(..., elbow="low")`, lesson 262's ELBOW_RULE); `elbow="out"` only for akimbo, a phone at the ear and the like. An elbow at or over the shoulder with the hand hanging below it is a chicken wing (Pam's marker arm, Don's L-slam, 9 Dec).
+- **The bend's corridor.** On a reach, the elbow's inner angle is 74–145° (lessons 262, 268). A hand on its own body (chest, mouth, ear: within 0.9 of a bone from the shoulder) may fold to 40°. A straight arm that hangs is fine.
+- **Out of reach: a tool, not a lifted elbow.** Move the target, shorten the travel, or give the hand a long tool (row above). A giant prop is fine; a giant prop on a chicken-wing arm is the fault.
+- **The gate checks arms, not only hands.** `hands_lr.setup()` hooks `kit.arm`; `hands_lr.check_arms()` returns ELBOW and FOLD faults per frame, next to `hands_lr.check()`. Run both over every frame of a shot. A gate at 0 on hands alone passed a day of bad elbows (9 Dec).
 - **Two bones, fixed length.** Out of reach, the arm goes straight and reads as a pole from the neck. Shorten the travel.
 - **A target near the shoulder folds the arm** into a V, or lays it across the head, and the drawing jumps. Catch the arm already up, and drop it straight down out of the frame.
 - **The wrist is narrower than the forearm. The upper arm is wider. The elbow is a real joint.** Equal widths read as a rubber tube.
@@ -137,6 +143,7 @@ What fails, in the order viewers say it: one stroke from the edge is a pole; an 
 
 ### Holding and moving things
 
+- **A held thing is attached at the arm's end.** `canon_hands.grip(hx, hy, w, d, flip)`: the wrist of `wrap_palm` sits on the end of the rig's arm (`hands_v6.wrap_wrist_anchor`, inverted), the thing crosses the forearm, and its direction comes from the arm, not from the scene. Put a `wrap_palm` at the rig's hand point and turn it toward the target, and the wrist sticks out sideways off the forearm ("visi daiktų laikymai blogi", 9 Dec). To aim the thing, move the arm.
 - **Draw the object, then the fingers over it.** A handle comes out past the fist.
 - **A prop in a rig's hand is drawn in that hand's coordinates.** Record the matrix at the hand call, draw the prop under it, call the same hand again on top. One hand, two passes. Drawn in scene coordinates, the prop sits off the hand and at the wrong size.
 - **Hold the object where its shape shows.**

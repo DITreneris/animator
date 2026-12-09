@@ -73,7 +73,7 @@ def printout(k, x, y, rot, s=1.0, seed=710, flat=1.0):
 def b1_don(k, u):
     pt4.accent_wall(k, "DON")
     slam = ease(clamp(u / 0.12))                                   # the hand is already coming down at frame 0
-    target = (lerp(430, 425, slam), lerp(720, 800, slam))           # the palm lands on the sheet on the desk
+    target = (lerp(440, 425, slam), lerp(712, 800, slam))           # the palm lands on the sheet on the desk
     ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], 1.9, 1, target[0], target[1], 250, 1150, low=True)   # elbow down by his side (262)
     kit.ARM_POSES["pt_slam"] = (-8, 0) + ang                        # fixed bones, elbow out (of_scenes.ik2)
     desk(k)
@@ -190,7 +190,7 @@ def b2_pam(k, u):
 
 
 # ---------------------------------------------------------------- bar 3: RUSH sprays VIRAL
-SPRAY = (-8, 0, 12, 110)        # canon: elbow below the shoulder and by the body (lesson 262), bend 110 (corridor 74-145)
+SPRAY = (-8, 0, 16, 100)        # canon: elbow below the shoulder and by the body (lesson 262), inner 80 (corridor 74-145)
 
 
 def b3_rush(k, u):
