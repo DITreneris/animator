@@ -68,9 +68,12 @@ def person(k, name, x, feet, s=1.0, pose="stand", face="neutral", seed=1, look=(
 
 
 def machine(k, x, y, s=1.0, state="waiting", **kw):
-    """The canon machine. waiting = the taped note; approved = it lifts the note like a flap and pours."""
+    """THE machine, one drawing for the whole film (9 Dec: the opening and the end drew it with two functions and it
+    was two machines). The same parts everywhere, in this order: the canon machine, its note (taped, or flipped up
+    when approved), the panel the opening uses (button, gauge, red lamp: day1_machine_sheet_v5.panel) and the fist's
+    hatch, shut. The opening still draws through day1_motion_test_v4, which uses these same functions and adds the arm."""
     ok = MACH["state"] == "approved" or state == "approved"
-    dh_props.CUP_XS[0] = ()
+    dh_props.CUP_XS[0] = mt.CUPS[0]
     dh_props.NOTE[0] = ("WAITING FOR", "APPROVAL", 10.5)
     try:
         dh_props.coffee_machine(k, m.MX, y, 1.0, "ok" if ok else "broken", t=kw.get("t", 0.4))
@@ -85,10 +88,9 @@ def machine(k, x, y, s=1.0, state="waiting", **kw):
         rect(k, -40, 0 if fl < 1 else -11, 80, h, (0.99, 0.98, 0.92), 2290, shadow=False, lw=1.6)
         c.set_source_rgba(0.85, 0.80, 0.55, 0.9); c.rectangle(-9, -4, 18, 8); c.fill()
         c.restore()
-    bx, by, br = m.BUTTON
-    ellipse(k, bx, by, br + 2.5, br + 2.5, dh_props.STEEL_D, 960, shadow=False, lw=1.8)
-    ellipse(k, bx, by, br, br, (0.86, 0.14, 0.14), 961, shadow=False, lw=2)
+    m.panel(k, 1.4 if ok else 2.6, False, False)            # the same button and gauge as the opening; the lamp is the canon's
     c.restore()
+    c.save(); c.translate(m.MX + mt.DX, y); m.arm(k, None); c.restore()     # the hatch, shut, where the fist lives
 
 
 # ---------------------------------------------------------------- the middle: v3's state and shots, v4's drawing
@@ -397,6 +399,15 @@ def check():
             mt.BASE_T[0] = 0.45; mt.EXTRA[0] = {}
     d = np.abs(np.frombuffer(a.get_data(), np.uint8).astype(int) - np.frombuffer(z.get_data(), np.uint8).astype(int))
     print(f"join: the tail drawn on to frame 0's pose vs frame 0: mean {d.mean():.3f}, max {d.max()}")
+    # the machine itself: at rest after the opening vs at rest after the note has dropped back (same boil drawing)
+    fa = OPEN_N - 3
+    fb = next(f for f in range(E2_END - 1, E1_END, -1) if int(f / FPS * 12) % 3 == int(fa / FPS * 12) % 3)
+    pa = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960); pb = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
+    frame(fa, pa); frame(fb, pb)
+    A = np.frombuffer(pa.get_data(), np.uint8).reshape(960, 540, 4)[440:760, 0:205].astype(int)
+    B = np.frombuffer(pb.get_data(), np.uint8).reshape(960, 540, 4)[440:760, 0:205].astype(int)
+    dm = np.abs(A - B).max(2)
+    print(f"the machine at rest, opening (frame {fa}) vs end (frame {fb}): mean {dm.mean():.3f}, pixels over 24: {(dm > 24).sum()}")
     print(f"frames {N} = {DURATION:.2f} s; opening {OPEN_N}, middle {MID_N}, approved cup {E1_N}+{E2_N}, tail {TAIL_N}")
     print(f"press at frame {mt.PRESS_F - OPEN_F0} = {(mt.PRESS_F - OPEN_F0) / FPS:.2f} s; contact at frame {mt.HIT - 1 - OPEN_F0} = {(mt.HIT - 1 - OPEN_F0) / FPS:.2f} s")
     b = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960); frame(N - 1, b)
