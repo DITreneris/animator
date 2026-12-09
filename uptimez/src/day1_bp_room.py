@@ -115,6 +115,7 @@ def coffee_corner(k, st):
 
 
 PAM_OUT = []
+PALM_THUMB = -1                # the hand on his chest: thumb UP (Tomas 9 Dec: "nyksti zemyn, turi buti aukstyn"); +1 drew it down
 ROB_EVENING = (385, 440)        # room: behind the right end of Don's desk (Tomas 9 Dec: robot hidden by Don and the car)
 TRAIN_ONLY_TO_PRESS = True     # the tall APPROVAL car comes in for the 9:00 DING and the 17:00 press only
 TRAIN_GONE = (11.2, 22.8)      # v3 seconds: after the morning DING's shot, until it rolls in at 17:00
@@ -232,7 +233,7 @@ def zone_b(k, st):
         PRESS_LOG.append(dict(side=side, reach=dist, target=(hx, hy), hand=end, cap=tgt, finger_angle=ang,
                               elbow_out=(e[0] - sx_) * side > 0))
     if st.get("don_palm_chest") and st["don_press"]:
-        arm_to(k, (st["don_x"] + 40, body_top + 14), (st["don_x"] + 14, body_top + 44), "palm", 1, film.don_v4.SHIRT, p["skin"], 510)
+        arm_to(k, (st["don_x"] + 40, body_top + 14), (st["don_x"] + 14, body_top + 44), "palm", PALM_THUMB, film.don_v4.SHIRT, p["skin"], 510)
     c.restore()
     if st["part"] < 1 and not NO_PARTITION:
         off = PART_TRAVEL * anim.ease(st["part"])
