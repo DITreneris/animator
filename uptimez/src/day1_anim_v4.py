@@ -101,7 +101,7 @@ def sb_state(t):
     if s["sof"] == sb.SOF_B:
         s["sof"] = SOF_B4                                   # closer to Don's partition: the two-shot can be tighter
     if 18.8 <= t < 19.6:
-        s["pam_pose"] = "point_l"                          # her arm goes TO Sofía (v3's reach read as pointing away)
+        s["pam_pose"] = PAM_GIVE                           # her arm goes TO Sofía, at chest height: the mug never crosses a face
     if 9.6 <= t < 10.3:
         s["pam_pose"] = "point_l"                          # she is still pointing as the partition slides: one shot
     if t >= 20.2:                                           # 17:00: no mug
@@ -164,12 +164,15 @@ def world(k, st):
         dk.partition(k, 315 + off, 640 + off, 640, 860)
     dk.counter(k, -60, 200, sb.COUNTER)
     dk.coffee_maker(k, sb.CM_X, sb.COUNTER, 1.0, st["cm"])    # the opening swaps in its own (gauge, lamp, cup hop)
-    if px != PAM[0]:
+    def pam_front():
         sb.shadow(k, px, pf + 2)
         pam = person(k, "PAM", px, pf, 1.0, pose=st["pam_pose"], face=st["pam_face"], look=st["pam_look"], seed=44)
         hx, hy = pam["hands"][1]
         dk.thermos(k, hx + 6, hy + 30)
-        pam_hand = pam["hands"][0]
+        return pam["hands"][0]
+    handing = bool(st.get("pam_mug")) and px != PAM[0]      # the handover: her arm is drawn in front of Sofía
+    if px != PAM[0] and not handing:
+        pam_front()
     sx, sfeet = st["sof"]
     sb.shadow(k, sx, sfeet + 2, 44, 9)
     named = st["sof_named"]
@@ -181,18 +184,21 @@ def world(k, st):
     if st["sof_mug"]:
         hx, hy = sof["hands"][1]
         dk.mug(k, hx + 4, hy + 8, 1.0, steam=1.0)
-    elif st.get("pam_mug") and px != PAM[0]:                # the mug in Pam's reaching hand, in front of Sofía
+    if handing:
+        pam_hand = pam_front()
         dk.mug(k, pam_hand[0] - 6, pam_hand[1] + 8, 1.0, steam=1.0)
     return {"don": don, "rob": rob, "sof": sof, "btn": btn}
 
 
 SOF_B4 = (300, 930)
+PAM_GIVE = anim.key((-58, -6, 8, 0))
 V3_CAMS = {t0: cam for t0, t1, cam, bub, ding in sb.SHOTS}
-CAMS = {3.0: (362, 588, 2.15),                              # Sofía and Don, both big; the partition is a strip, not half the frame
+CAMS = {3.0: (362, 630, 2.15),                              # Sofía and Don, both big; the partition is a strip, not half the frame
         5.6: (482, 515, 2.35), 7.6: (482, 513, 2.4),        # Don and the robot: faces in the upper middle
-        9.0: lambda t: (anim.lerp(510, 478, sb.u(t, 10.0, 0.55)), anim.lerp(700, 640, sb.u(t, 10.0, 0.55)), anim.lerp(1.0, 1.6, sb.u(t, 10.0, 0.55))),
+        # the wide: Don, the robot and Pam pointing; Sofía is out of it, so they can be a third bigger; then the push-in
+        9.0: lambda t: (anim.lerp(585, 478, sb.u(t, 10.0, 0.55)), anim.lerp(660, 640, sb.u(t, 10.0, 0.55)), anim.lerp(1.3, 1.6, sb.u(t, 10.0, 0.55))),
         11.6: (300, 668, 3.4),                              # her eyebrow, at her new mark
-        12.2: (440, 648, 2.1),
+        12.2: (440, 618, 2.1),                              # heads lower: the 9:05 card has the wall above Don
         18.8: (535, 640, 1.8), 20.2: lambda t: (345, 640, 2.0) if t < 21.9 else (310, 640, 2.0), 22.8: (520, 585, 2.0)}
 SIDES = {3.0: "up"}                                         # "I approve everything." goes above Don: Sofía now stands where it was
 SHOTS = []
@@ -212,7 +218,7 @@ class Looks:
     def __enter__(self):
         self.old = (av2.sf, dk.coffee_maker, pt42._orig_person, av2._world, sb.state, list(sb.CARDS), kit.PEOPLE["DON"]["body"])
         av2.sf, dk.coffee_maker, pt42._orig_person, av2._world, sb.state = mt.SofProxy, machine, person, world, sb_state
-        sb.CARDS[:] = [(t0, lbl, (270, 150)) for t0, lbl, _ in sb.CARDS if t0 > 0]
+        sb.CARDS[:] = [(t0, lbl, (135, 150)) for t0, lbl, _ in sb.CARDS if t0 > 0]   # top left: clear of the bubbles and of Don
         kit.PEOPLE["DON"]["body"] = don_v4.SHIRT
         return self
 
