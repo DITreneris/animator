@@ -7,7 +7,10 @@ New, synthesised here with numpy, for the new opening and the new end:
             (a thud and the hoop ringing as it swings), the arm going back, hatch shut;
   end       the pour and steam, the note flipping up, the approval train driving off (chuffs fading, a whistle),
             her reach, the note slapping down, the lamp dying.
-No voice is made here (no speech synthesis in this build): her gasps are not in the mix yet.
+Her two reactions are takes already in the repo (Tomas, 9 Dec: "mes turejome jau sofia irasyta oh ir ew"):
+  "Oh"   ob_voices/oh/oh_A.wav        (The Onboarding's pick, 17 Nov)            on the fist's hit
+  "Eww." fs_voices/film_v7/7.4.wav    (First Search; Pam and Sofía in unison)    when the note drops on her fingers
+The new foley is mixed at the level of the dialogue: rough cut 6 had it 10 dB under and it was not heard.
 Rules kept (docs/rules-loops.md): the sound runs through the join (every tail wraps, no fade), the room tone is
 continuous, events are placed by sample, the level is set by a memoryless saturator, measured after AAC.
 Usage: python3 sound_day1_v5.py ../sofia-day-one/uptimez_day1_loop_v3_1080.mp4 [gain_db]
@@ -137,6 +140,13 @@ def whistle(d=0.2, f=1280):
     return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.5 * t)) * 0.4 * np.minimum(1, t / 0.02) * np.minimum(1, (d - t) / 0.05)
 
 
+def take(path, rms=0.085):
+    a = v3_audio(path)
+    idx = np.where(np.abs(a) > 0.01)[0]
+    a = a[max(0, idx[0] - 300):idx[-1] + 1200]
+    return a / np.sqrt(np.mean(a ** 2)) * rms               # the same level as v3's lines
+
+
 def v3_audio(path):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.float32).astype(np.float64)
@@ -144,7 +154,7 @@ def v3_audio(path):
 
 def build(v3_path):
     v3 = v3_audio(v3_path)
-    mid = np.zeros(L); fx = np.zeros(L)
+    mid = np.zeros(L); fx = np.zeros(L); voice = np.zeros(L)
     XF = int(0.012 * SR)
     t_film = film.OPEN_N / FPS
     for a, b in film.KEEP:                                  # the middle: v3's mix, cut where the picture is cut
@@ -158,35 +168,38 @@ def build(v3_path):
 
     f2t = lambda mf: (mf - film.OPEN_F0) / FPS              # a motion-test frame -> film seconds
     # ---- the opening
-    add(fx, click(), f2t(mt.PRESS_F), 0.5)
-    add(fx, buzz(140, 0.12), f2t(mt.PRESS_F) + 0.03, 0.22)                 # the lamp: a refusal
-    add(fx, clack(), f2t(mt.OPEN_F), 0.5)
-    add(fx, servo((mt.WIND1 - mt.UP0) / FPS, 170, 520), f2t(mt.UP0), 0.16)  # the arm comes up and cocks
-    add(fx, ratchet(5, (mt.ANT1 - mt.WIND1) / FPS), f2t(mt.WIND1), 0.3)     # ... and trembles
-    add(fx, whoosh((mt.HIT - 1 - mt.ANT1) / FPS + 0.03), f2t(mt.ANT1), 0.3)
+    FX = 2.0                                                # +6 dB on the new foley
+    add(fx, click(), f2t(mt.PRESS_F), 0.36 * FX)
+    add(fx, buzz(140, 0.12), f2t(mt.PRESS_F) + 0.03, 0.22 * FX)                 # the lamp: a refusal
+    add(fx, clack(), f2t(mt.OPEN_F), 0.36 * FX)
+    add(fx, servo((mt.WIND1 - mt.UP0) / FPS, 170, 520), f2t(mt.UP0), 0.16 * FX)  # the arm comes up and cocks
+    add(fx, ratchet(5, (mt.ANT1 - mt.WIND1) / FPS), f2t(mt.WIND1), 0.3 * FX)     # ... and trembles
+    add(fx, whoosh((mt.HIT - 1 - mt.ANT1) / FPS + 0.03), f2t(mt.ANT1), 0.3 * FX)
     hit = f2t(mt.HIT - 1)
-    add(fx, thud(), hit, 0.55); add(fx, hoop_ring(), hit + 0.004, 0.2)
-    add(fx, servo((mt.RET1 - mt.HOLD1) / FPS, 480, 150), f2t(mt.HOLD1), 0.12)   # back in
-    add(fx, clack(210), f2t(mt.RET1), 0.4)
+    add(fx, thud(), hit, 0.34 * FX); add(fx, hoop_ring(), hit + 0.004, 0.2 * FX)
+    add(voice, take("ob_voices/oh/oh_A.wav"), hit + 0.10)                   # her "Oh"
+    add(fx, servo((mt.RET1 - mt.HOLD1) / FPS, 480, 150), f2t(mt.HOLD1), 0.12 * FX)   # back in
+    add(fx, clack(210), f2t(mt.RET1), 0.3 * FX)
     # ---- the end
     t_e1, t_ins = t_mid_end, film.E1_END / FPS
     t_e2 = t_ins + film.INS_N / FPS
-    e2_len = (film.E2_N - film.INS_N) / FPS
-    add(fx, fwip(up=True), t_e1 + 0.02, 0.35)                               # the note flips up
-    add(fx, pour(t_e2 + 0.45 * e2_len - t_e1 - 0.12), t_e1 + 0.12, 0.13)    # it pours until the note comes down
-    add(fx, hiss(0.9), t_e1 + 0.15, 0.05)
-    add(fx, chuffs(film.INS_N / FPS + 0.25, 6.5, 12), t_ins + 0.12, 0.3)    # the approval train leaves with the button
-    add(fx, whistle(), t_ins + 0.2, 0.1)
-    t_slam = t_e2 + 0.45 * e2_len
-    add(fx, fwip(0.05, up=False), t_slam, 0.4); add(fx, slap(), t_slam + 0.09 * e2_len, 0.6)
-    add(fx, power_down(), t_slam + 0.09 * e2_len + 0.02, 0.2)               # the lamp dies with it
+    e2_len = film.E2W / FPS
+    add(fx, fwip(up=True), t_e1 + 0.02, 0.35 * FX)                               # the note flips up
+    add(fx, pour(t_e2 + 0.45 * e2_len - t_e1 - 0.12), t_e1 + 0.12, 0.13 * FX)    # it pours until the note comes down
+    add(fx, hiss(0.9), t_e1 + 0.15, 0.05 * FX)
+    add(fx, chuffs(film.INS_N / FPS + 0.25, 6.5, 12), t_ins + 0.12, 0.3 * FX)    # the approval train leaves with the button
+    add(fx, whistle(), t_ins + 0.2, 0.1 * FX)
+    t_slam = film.SLAM_F / FPS
+    add(fx, fwip(0.05, up=False), t_slam, 0.4 * FX); add(fx, slap(), t_slam + 0.09 * e2_len, 0.36 * FX)
+    add(voice, take("fs_voices/film_v7/7.4.wav"), t_slam + 0.09 * e2_len + 0.06)   # "Eww.": over by the time her hand goes out again
+    add(fx, power_down(), t_slam + 0.09 * e2_len + 0.02, 0.2 * FX)               # the lamp dies with it
 
     # the machine's own hum, from the note's drop through the join into the opening: the sound does not stop at the seam
-    hd = (film.DURATION - t_slam) + f2t(mt.RET1) + 0.3
+    hd = (film.DURATION - t_slam) + film.OPEN_N / FPS - 0.1      # ... right up to the cut to Don: no dead air after the fist
     th = tt(hd)
     hum = (np.sin(2 * np.pi * 100 * th) + 0.5 * np.sin(2 * np.pi * 200 * th) + 0.25 * np.sin(2 * np.pi * 300 * th) + lp(noise(hd), 30) * 0.6)
     hum *= np.minimum(1, th / 0.25) * np.minimum(1, (hd - th) / 0.3) * (1 + 0.08 * np.sin(2 * np.pi * 6 * th))
-    add(fx, hum, t_slam + 0.15, 0.06)
+    add(fx, hum, t_slam + 0.15, 0.05)
     add(fx, fwip(0.09, up=True), film.DURATION - 0.1, 0.18)                 # her sleeve as the hand goes out again
 
     # ---- room tone where v3's is not playing: the opening and the end, joined through the seam
@@ -199,7 +212,7 @@ def build(v3_path):
     room[:wrapn] = room[:wrapn] * w + room[-wrapn:][::1] * (1 - w) * 0 + room[:wrapn] * 0
     room_loop = room.copy()
     room_loop[-wrapn:] = room[-wrapn:] * (1 - w) + room[:wrapn] * w        # the tail turns into the head's noise
-    return mid + fx * 0.75 + room_loop * np.clip(gate, 0, 1)
+    return mid + voice + fx * 0.75 + room_loop * np.clip(gate, 0, 1)
 
 
 def write(mix, path):

@@ -50,7 +50,9 @@ MID_N = len(MID_T)
 MID_END = OPEN_N + MID_N
 # it pours | the approval train drives off WITH the button (seen whole, on its track) | only then: she reaches, the note drops
 INS_N = 22
-E1_N, E2_N, TAIL_N = 20, INS_N + 36, OPEN_F0                      # the tail: her hand starts for the button again
+E2W, E2_HOLD = 36, 15                                       # her last shot, and the hold on her face for "Eww."
+E1_N, E2_N, TAIL_N = 20, INS_N + E2W + E2_HOLD, OPEN_F0
+SLAM_F = MID_END + 20 + INS_N + int(round(0.45 * E2W))      # the note starts down; it lands 3 frames later                      # the tail: her hand starts for the button again
 E1_END, E2_END = MID_END + E1_N, MID_END + E1_N + E2_N
 N = E2_END + TAIL_N
 DURATION = N / FPS
@@ -230,7 +232,8 @@ class Looks:
     def __enter__(self):
         self.old = (av2.sf, dk.coffee_maker, pt42._orig_person, av2._world, sb.state, list(sb.CARDS), kit.PEOPLE["DON"]["body"])
         av2.sf, dk.coffee_maker, pt42._orig_person, av2._world, sb.state = mt.SofProxy, machine, person, world, sb_state
-        sb.CARDS[:] = [(t0, lbl, (135, 150)) for t0, lbl, _ in sb.CARDS if t0 > 0]   # top left: clear of the bubbles and of Don
+        # top left: clear of the bubbles and of Don. 9:02 sits lower, over the wall above Sofía: Don's bubble has the top
+        sb.CARDS[:] = [(t0, lbl, (135, 300) if t0 == 3.0 else (135, 150)) for t0, lbl, _ in sb.CARDS if t0 > 0]
         kit.PEOPLE["DON"]["body"] = don_v4.SHIRT
         return self
 
@@ -271,7 +274,7 @@ def end_wide(k, u, boil):
     else:
         v = ez((u - 0.5) / 0.15)
         pose = tuple(a + (b - a) * v for a, b in zip(reach, mt.DOWN)); lean = -0.10 * (1 - v)
-        face, look = ("surprised" if u < 0.75 else ("eyebrow" if u < 0.92 else "neutral")), (-1, 0.5 if u < 0.92 else 0.4)
+        face, look = ("surprised" if u < 0.86 else ("eyebrow" if u < 0.94 else "neutral")), (-1, 0.5 if u < 0.94 else 0.4)
     st.update(sof=sb.SOF_A, sof_pose="press", sof_named="press", sof_face=face, sof_look=look, sof_lag=(0, 0), cm="waiting",
               don_mouth="", sof_mouth="", sof_blink=False, stream=False, rob_talk=0.0)
     mt.LEAN[0] = lean
@@ -336,7 +339,9 @@ def frame(f, surf):
             if g < INS_N:
                 train_leaves(k, g / INS_N)
             else:
-                end_wide(k, (g - INS_N) / (E2_N - INS_N), boil)
+                g2 = g - INS_N
+                h0 = 30                                     # hold here: the note is down, her hand is back, her mouth is open
+                end_wide(k, (g2 if g2 < h0 else (h0 if g2 < h0 + E2_HOLD else g2 - E2_HOLD)) / E2W, boil)
             grain(k, 0.06); grade(surf, w); return
         if f >= MID_END:
             end_close(k, (f - MID_END) / E1_N); grain(k, 0.06); grade(surf, 1.0); return
