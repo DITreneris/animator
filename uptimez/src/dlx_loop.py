@@ -524,7 +524,7 @@ def bar6(k, f):
         say(k, "New version.", head(CAM_DESK, D.PAM_MARK, HY_P), [head(CAM_DESK, RUSH_DESK, RX.HY)])
 
 
-WALK_FROM, WALK_TO, WALK_AT = D.DON_MARK[0], D.DON_MARK[0] - 84, 30    # he goes on his last word, out of the left edge
+WALK_FROM, WALK_TO, WALK_AT = D.DON_MARK[0], D.DON_MARK[0] - 84, 24    # he goes while still asking, out of the left edge
 
 
 def don_walk(k, x, look, code):
@@ -541,8 +541,10 @@ def don_walk(k, x, look, code):
         if code and o and "head" in o:
             bk.c.save(); bk.c.translate(*o["head"]); bk.c.scale(bs_, bs_); _im.don_mouth(bk, (0, 0), code); bk.c.restore()
         return o
-    if x >= WALK_FROM - 0.01:
-        k.c.save(); breathe(k, x, feet, 0.0); body(k, x, feet, s); k.c.restore()
+    if x >= WALK_FROM - 0.01:                                             # standing: the leg canon's own still, so the legs
+        k.c.save(); breathe(k, x, feet, 0.0)                              # he walks on are the legs he stood on (pick A, 9 Dec)
+        side.front(k, x, feet, s, "don", "contact", body)
+        k.c.restore()
         return
     spec = side.COSTUME["don"]
     step = 0.42 * spec["hip"] * s
