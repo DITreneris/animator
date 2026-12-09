@@ -1,0 +1,56 @@
+# Rules: motion (poses, holds, impacts)
+
+From *Prompt Telephone* loop v3 (lesson 285) and the practice research of 9 Dec. Frame counts are at 30 fps, converted from 24 fps animation guides and 60 fps game-feel guides: starting values, tuned by eye on a motion test. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins.
+
+## Read this
+
+- Before animating any bar, and before calling a board "ready to render".
+- Run `python3 tools/motion_gate.py FILM.mp4` on every render.
+
+## 1. A pose change is four phases, never one lerp
+
+| Phase | Frames | Rule |
+|---|---|---|
+| Anticipation | 5–8 | 10–20 % of the travel the opposite way, ease in and out |
+| Action | 3–5 (2–3 for a slam) | accelerating; on ones |
+| Overshoot | — | 5–15 % past the target (15–25 % for a big cartoon beat) |
+| Settle | 8–12 | one or two shrinking bounces: a damped spring, damping ratio 0.4–0.6 for heads, hands and props, 0.7–0.9 for torsos |
+| Hold | 6 at least, usually 15–45 | a moving hold (section 2) |
+
+Every frame is a function of its number, so the spring is the closed-form underdamped solution, not a step-by-step integration. Slow in, very fast across, slow out: the contrast is the impact.
+
+## 2. No hold is frozen
+
+- **Breath:** torso scale Y +1–2 % on a 90–120 frame sine, a different phase per character.
+- **Blink:** 2 frames closing, 1 shut, 3 opening, with a half-shut drawing each way (straight open-shut-open reads as a dropped frame). Every 60–120 frames, ±30 % from a seeded generator per character; never two characters together; one more on each head turn or change of gaze. Panic: 2 closing, 3 opening, no hold. A change of thought ("...Finally."): 3, 2, 4.
+- **Eyes:** a change of gaze takes 3–4 frames. Panic: 2–3 darts of 2–3 px with 6–10 frames between.
+- **Drift:** over a hold of 15 frames or more the pose eases 1–3 % further its own way.
+- A still screen in an insert needs its own life: a cursor, a blink of the face on it, a slow push-in.
+- The engine's line boil is not life (lesson 285).
+
+## 3. Not everything at once
+
+Two characters, or two limbs of one, never start on the same frame: 2–4 frames apart. The head follows the torso by 2–3 frames; a tie or hair by 3–5 (a looser spring, 0.3–0.5).
+
+## 4. Impacts (a slam, a key stab)
+
+- Wind-up 6–8 frames, strike 2–3 frames, the fast part stretched 1.2–1.4× along its path for 1–2 frames.
+- Hit-stop on contact: 3–4 frames for a slam, 2 for a key.
+- Camera shake along the blow, 15–25 px at 1080×1920 (6–8 px for a key), decaying to nothing in 4–6 frames. A shake that does not decay reads as a broken camera.
+- The sound on the contact frame or one frame after, never before ([`rules-sound.md`](rules-sound.md)).
+- Do not cut on the contact frame: contact, hit-stop, then the cut in the settle, or the reaction 4–8 frames later.
+
+## 5. Twos and ones (open: Tomas picks on a motion test)
+
+Characters stepped on twos (`f - f % 2`), the camera, shakes and strikes on ones. Smooth 30 fps interpolation of flat puppets reads as motion graphics; stepped poses read as a cartoon. Not decided for this series.
+
+## 6. Checking
+
+1. The board of stills checks staging only.
+2. A motion test of the hardest bar at 540 px before the full render (on "render").
+3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths.
+4. The cold mute test, as before.
+
+## Where this was learned
+
+Lesson 285. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
