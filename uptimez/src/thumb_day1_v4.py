@@ -30,6 +30,17 @@ def headline(c, lines, y, size=150, col=(1.0, 0.86, 0.15)):
         c.set_source_rgb(*col); c.fill()
 
 
+FACE = [None]                   # the cover's pick for Sofía's face (from the 120 px strip), None = the film's
+_face0 = film.mt.s4.face
+film.mt.s4.face = lambda k, x, y, kind="neutral", look=(0, 0), seed=0: _face0(k, x, y, FACE[0] or kind, look, seed)
+
+
+def headline2(c, small, big, y):
+    """Review 9 Dec, point 01 (Tomas: "She Survived Day One"): the small line over the dominant one."""
+    headline(c, [small], y, size=92, col=(1, 1, 1))
+    headline(c, [big], y + 176, size=196)
+
+
 def shot(f, cam):
     """Film frame f's staging, seen by the cover's own camera (room x, y, zoom at 540 wide), drawn at 1080x1920."""
     P = b.plan(f)
@@ -65,5 +76,25 @@ def main(out, which):
         s.write_to_png(p); print(p, cam)
 
 
+def a2(out, face="surprised", name="day1_cover_v4A2.png"):
+    """A polished (review 9 Dec + Tomas): SHE SURVIVED / DAY ONE., the figures raised and cut at the waist, the fist
+    bigger in the frame, the hit and its star kept (the film's gag), the note on the machine kept (Tomas)."""
+    FACE[0] = face
+    s = shot(25, A2_CAM)
+    FACE[0] = None
+    headline2(cairo.Context(s), "SHE SURVIVED", "DAY ONE.", 345)
+    p = os.path.join(out, name); s.write_to_png(p); print(p)
+    return p
+
+
+A2_CAM = (592, 323, 3.6)     # the note whole on the left, her face right of centre, her hair just under the title
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[2] == "strip":
+        for fc in ("surprised", "horrified", "curious", "eyebrow", "unimpressed"):
+            a2(sys.argv[1], fc, "a2_%s.png" % fc)
+        sys.exit()
+    if len(sys.argv) > 2 and sys.argv[2] == "A2":
+        a2(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else "surprised"); sys.exit()
     main(sys.argv[1], sys.argv[2:] or list("ABC"))
