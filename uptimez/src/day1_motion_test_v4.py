@@ -75,6 +75,7 @@ def fist_at(f):
     return bez(REC, (AX[0], -205), RISE0, ez((f - REC1 + 1) / (RET1 - REC1)))
 
 
+CUPS = [(4,)]                                               # the film sets () : no spare cup on top
 LEAN = [0.0]
 BASE_T = [0.45]
 EXTRA = [{}]
@@ -133,7 +134,7 @@ def frame(f, surf):
               don_mouth="", sof_mouth="", sof_blink=False, stream=False, rob_talk=0.0)
 
     def machine(k_, x, y, s=1.0, state="waiting", **kw):
-        dh_props.CUP_XS[0] = (4,)
+        dh_props.CUP_XS[0] = CUPS[0]
         try:
             m.machine(k_, m.MX, y, needle, cup, lamp, pressed=PRESS_F <= f < RELEASE0 + 1)
         finally:

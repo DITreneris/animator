@@ -37,10 +37,16 @@ FPS = 30
 # press 3, hatch 6, fist up 7-11, wind-up to 19, held to 23, strike 23-25 (contact on 25), back in by 42
 mt.PRESS_F, mt.OPEN_F, mt.UP0, mt.UP1, mt.WIND1, mt.ANT1, mt.HIT, mt.HOLD1, mt.REC1, mt.RET1 = 3, 6, 7, 11, 19, 23, 26, 28, 34, 42
 mt.RELEASE0, mt.RELEASE1, mt.INS0, mt.INS1, mt.END0 = 7, 10, 23, 32, 50
+mt.CUPS[0] = ()                                             # no spare cup on top: the steam is the machine's
+mt.CAM_IN = (m.HOOP[0] - 10, m.HOOP[1] - 8, 4.4)            # closer on the hoop (rough cut 1: 60-65 % named it)
 OPEN_F0, OPEN_F1 = 2, 77                                    # motion-test frames used as the opening: from the reaching hand
 OPEN_N = OPEN_F1 - OPEN_F0                                  # 75 frames
 V3_T0, V3_T1 = 3.0, 23.6
-MID_N = int(round((V3_T1 - V3_T0) * FPS))                   # 618
+# v3's time, with the dead beats cut (Tomas, 9 Dec: "kerpam"): after "I approve everything.", before "Pam?",
+# after "Can you help me?", the robot's lead-in and the hold after its "Pam?"
+KEEP = [(3.0, 5.1), (5.6, 7.3), (7.6, 14.0), (14.4, 14.5), (14.9, 16.3), (16.8, 23.6)]
+MID_T = [a + i / FPS for a, b in KEEP for i in range(int(round((b - a) * FPS)))]
+MID_N = len(MID_T)
 MID_END = OPEN_N + MID_N
 E1_N, E2_N, TAIL_N = 20, 36, OPEN_F0                      # the tail: her hand starts for the button again
 E1_END, E2_END = MID_END + E1_N, MID_END + E1_N + E2_N
@@ -63,7 +69,7 @@ def person(k, name, x, feet, s=1.0, pose="stand", face="neutral", seed=1, look=(
 def machine(k, x, y, s=1.0, state="waiting", **kw):
     """The canon machine. waiting = the taped note; approved = it lifts the note like a flap and pours."""
     ok = MACH["state"] == "approved" or state == "approved"
-    dh_props.CUP_XS[0] = (4,)
+    dh_props.CUP_XS[0] = ()
     dh_props.NOTE[0] = ("WAITING FOR", "APPROVAL", 10.5)
     try:
         dh_props.coffee_machine(k, m.MX, y, 1.0, "ok" if ok else "broken", t=kw.get("t", 0.4))
@@ -92,6 +98,10 @@ def sb_state(t):
     s = _sb_state0(t)
     s["sof_badge"] = "day1"
     s["pam_mug"] = 18.8 <= t < 19.4                         # the mug is in Pam's hand before it is in hers
+    if s["sof"] == sb.SOF_B:
+        s["sof"] = SOF_B4                                   # closer to Don's partition: the two-shot can be tighter
+    if 18.8 <= t < 19.6:
+        s["pam_pose"] = "point_l"                          # her arm goes TO Sofía (v3's reach read as pointing away)
     if 9.6 <= t < 10.3:
         s["pam_pose"] = "point_l"                          # she is still pointing as the partition slides: one shot
     if t >= 20.2:                                           # 17:00: no mug
@@ -159,9 +169,7 @@ def world(k, st):
         pam = person(k, "PAM", px, pf, 1.0, pose=st["pam_pose"], face=st["pam_face"], look=st["pam_look"], seed=44)
         hx, hy = pam["hands"][1]
         dk.thermos(k, hx + 6, hy + 30)
-        if st.get("pam_mug"):
-            hx0, hy0 = pam["hands"][0]
-            dk.mug(k, hx0 - 6, hy0 + 8, 1.0, steam=1.0)
+        pam_hand = pam["hands"][0]
     sx, sfeet = st["sof"]
     sb.shadow(k, sx, sfeet + 2, 44, 9)
     named = st["sof_named"]
@@ -173,16 +181,28 @@ def world(k, st):
     if st["sof_mug"]:
         hx, hy = sof["hands"][1]
         dk.mug(k, hx + 4, hy + 8, 1.0, steam=1.0)
+    elif st.get("pam_mug") and px != PAM[0]:                # the mug in Pam's reaching hand, in front of Sofía
+        dk.mug(k, pam_hand[0] - 6, pam_hand[1] + 8, 1.0, steam=1.0)
     return {"don": don, "rob": rob, "sof": sof, "btn": btn}
 
 
-CAMS = {18.8: (545, 640, 1.7), 20.2: lambda t: (345, 640, 2.0) if t < 21.9 else (310, 640, 2.0), 22.8: (520, 585, 2.0)}
+SOF_B4 = (300, 930)
+V3_CAMS = {t0: cam for t0, t1, cam, bub, ding in sb.SHOTS}
+CAMS = {3.0: (362, 588, 2.15),                              # Sofía and Don, both big; the partition is a strip, not half the frame
+        5.6: (482, 515, 2.35), 7.6: (482, 513, 2.4),        # Don and the robot: faces in the upper middle
+        9.0: lambda t: (anim.lerp(510, 478, sb.u(t, 10.0, 0.55)), anim.lerp(700, 640, sb.u(t, 10.0, 0.55)), anim.lerp(1.0, 1.6, sb.u(t, 10.0, 0.55))),
+        11.6: (300, 668, 3.4),                              # her eyebrow, at her new mark
+        12.2: (440, 648, 2.1),
+        18.8: (535, 640, 1.8), 20.2: lambda t: (345, 640, 2.0) if t < 21.9 else (310, 640, 2.0), 22.8: (520, 585, 2.0)}
+SIDES = {3.0: "up"}                                         # "I approve everything." goes above Don: Sofía now stands where it was
 SHOTS = []
 for t0, t1, cam, bub, ding in sb.SHOTS:
     if t0 == 9.0:
         continue                                            # Pam's single is folded into the wide: she points, it slides
     if t0 == 9.6:
         t0 = 9.0
+    if t0 in SIDES:
+        bub = [(b0, b1, txt, who, SIDES[t0]) for b0, b1, txt, who, side in bub]
     SHOTS.append((t0, t1, CAMS.get(t0, cam), bub, ding))
 MID = [(t0, t1, av2.make_shot(t0, t1, cam, bub, ding)) for t0, t1, cam, bub, ding in SHOTS if V3_T0 <= t0 < V3_T1]
 
@@ -282,7 +302,7 @@ def frame(f, surf):
             part = end_wide(k, (f - E1_END) / E2_N, boil); grain(k, 0.06); grade(surf, part); return
         if f >= MID_END:
             end_close(k, (f - MID_END) / E1_N); grain(k, 0.06); grade(surf, 1.0); return
-        raw = V3_T0 + (f - OPEN_N) / FPS
+        raw = MID_T[f - OPEN_N]
         t = math.floor(raw * 12) / 12.0
         av2.RAW_T = raw
         for t0, t1, fn in MID:
@@ -291,6 +311,46 @@ def frame(f, surf):
                 fn(k, tq, tq - t0)
                 break
         grain(k, 0.06)
+
+
+def mid_still(raw, v3cam=False):
+    """One still of the middle at v3 time raw; v3cam=True draws it with loop v3's camera, for the before/after sheet."""
+    global SOF_B4
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
+    c = cairo.Context(surf); c.set_source_rgb(1, 1, 1); c.paint(); k = Ctx(c, 0)
+    keep = SOF_B4
+    if v3cam:
+        SOF_B4 = sb.SOF_B                                   # v3's mark too
+    av2._base.cache_clear()
+    with Looks():
+        av2.RAW_T = raw
+        for t0, t1, cam, bub, ding in SHOTS:
+            if t0 <= raw < t1:
+                fn = av2.make_shot(t0, t1, V3_CAMS[9.6 if t0 == 9.0 else t0] if v3cam else cam, bub, ding)
+                fn(k, raw, raw - t0)
+    SOF_B4 = keep; av2._base.cache_clear()
+    grain(k, 0.06)
+    return surf
+
+
+def stills(out):
+    picks = [(4.2, "I approve everything."), (6.4, "Trained it myself."), (8.4, "Pam?"), (9.4, "Pam points, the partition slides"),
+             (10.75, "the approval train, DING"), (11.9, "her eyebrow"), (13.2, "Can you help me?"), (19.1, "Pam hands her the mug"),
+             (19.8, "she has it")]
+    tw, th = 240, 427
+    W, H = 20 + len(picks) * (tw + 10), 60 + 2 * (th + 34)
+    sh = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(sh); c.set_source_rgb(0.96, 0.95, 0.93); c.paint()
+    c.select_font_face("Inter", 0, 1); c.set_source_rgb(0.1, 0.1, 0.1)
+    c.set_font_size(18); c.move_to(20, 28); c.show_text("DAY ONE v4 · the middle, reframed. Top row: loop v3's camera. Bottom row: v4's camera (Sofía's 9:02 mark moved 70 toward Don).")
+    for i, (t, lbl) in enumerate(picks):
+        for r, v3 in enumerate((True, False)):
+            s = mid_still(t, v3cam=v3)
+            x, y = 20 + i * (tw + 10), 44 + r * (th + 34)
+            c.save(); c.translate(x, y); c.scale(tw / 540, tw / 540); c.set_source_surface(s, 0, 0); c.paint(); c.restore()
+            c.set_font_size(12); c.set_source_rgb(0.1, 0.1, 0.1); c.move_to(x, y + th + 14); c.show_text(("v3  " if v3 else "v4  ") + lbl)
+    sh.write_to_png(os.path.join(out, "day1_v4_middle_reframed.png"))
+    print(f"middle {MID_N / FPS:.2f} s (was {V3_T1 - V3_T0:.2f}); film {DURATION:.2f} s")
 
 
 def check():
@@ -315,12 +375,14 @@ def check():
 if __name__ == "__main__":
     if sys.argv[1] == "--check":
         check(); sys.exit(0)
+    if sys.argv[1] == "--stills":
+        stills(sys.argv[2]); sys.exit(0)
     out = sys.argv[1]
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", "540x960", "-r", "30", "-i", "-"]
-    if len(sys.argv) > 2:                                   # v3's voices for the middle, moved to their new time
-        cmd += ["-ss", str(V3_T0), "-t", str(V3_T1 - V3_T0), "-i", sys.argv[2],
-                "-filter_complex", f"[1:a]adelay={int(OPEN_N / FPS * 1000)}:all=1,apad=whole_dur={DURATION}[a]", "-map", "0:v", "-map", "[a]",
-                "-c:a", "aac", "-b:a", "160k"]
+    if len(sys.argv) > 2:                                   # v3's voices for the middle, cut and moved to their new time
+        fc = "".join(f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS[s{i}];" for i, (a, b) in enumerate(KEEP))
+        fc += "".join(f"[s{i}]" for i in range(len(KEEP))) + f"concat=n={len(KEEP)}:v=0:a=1,adelay={int(OPEN_N / FPS * 1000)}:all=1,apad=whole_dur={DURATION}[a]"
+        cmd += ["-i", sys.argv[2], "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k"]
     cmd += ["-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
             "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-t", str(DURATION), out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
