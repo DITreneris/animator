@@ -150,7 +150,25 @@ def world(k, st):
     c.save()
     dx = st["don_x"]
     c.translate(dx, DON[1]); c.rotate(st["don_tilt"]); c.translate(-dx, -DON[1])
-    don = person(k, "DON", dx, DON[1], 1.0, pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
+    # the pressing arm is drawn later, in front of the desk: the rig's own left arm is then NOT drawn (9 Dec: three arms)
+    press = st.get("don_press_am") or st["don_press"]
+    old_fn = kit.ARM_FN[0]
+    side = 1 if st.get("don_press_am") else -1             # in the morning the button stops by his right hand
+    def one_arm(k_, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
+        if sx * side > 0:
+            d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
+            return sx + (d(a1)[0] + d(a1 + a2)[0]) * ln, sy + (d(a1)[1] + d(a1 + a2)[1]) * ln
+        kit.ARM_FN[0] = old_fn
+        try:
+            return kit.arm(k_, sx, sy, a1, a2, col, skin, seed, ln, w)
+        finally:
+            kit.ARM_FN[0] = one_arm
+    if press:
+        kit.ARM_FN[0] = one_arm
+    try:
+        don = person(k, "DON", dx, DON[1], 1.0, pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
+    finally:
+        kit.ARM_FN[0] = old_fn
     c.restore()
     kit.desk(k, 320, DESK_TOP, 200, 501)
     rect(k, 326, DESK_TOP + 24, 188, 116, (0.55, 0.40, 0.28), 502)
@@ -164,11 +182,11 @@ def world(k, st):
             btn = dk.train(k, tx, ty, trx, tryy, st["train"], button_y=DESK_TOP - 16, pressed=st["pressed"], plaque=True)
     if st.get("don_press_am") and btn is not None:          # two bones from his shoulder down onto the button
         p = kit.PEOPLE["DON"]
-        sx_, sy_ = st["don_x"] - 40, DON[1] - 300 * p["h"] + 78 + 14
-        ddx, ddy = btn[0] - sx_, btn[1] - 6 - sy_
+        sx_, sy_ = st["don_x"] + 40, DON[1] - 300 * p["h"] + 78 + 14
+        ddx, ddy = btn[0] - 6 - sx_, btn[1] - 12 - sy_
         dist = min(95.0, math.hypot(ddx, ddy))
         a0 = math.degrees(math.atan2(ddx, ddy)); b0 = math.degrees(math.acos(dist / 96.0))
-        kit.arm(k, sx_, sy_, a0 - b0, 2 * b0, don_v4.SHIRT, p["skin"], 508)
+        kit.arm(k, sx_, sy_, a0 + b0, -2 * b0, don_v4.SHIRT, p["skin"], 508)
     if st["don_press"]:
         p = kit.PEOPLE["DON"]
         body_top = DON[1] - 300 * p["h"] + 78
