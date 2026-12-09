@@ -46,7 +46,11 @@ ROB_905 = (590, 460)                     # 9:05: DON 2.0 has rolled to Sofía's 
                                          # its point to Pam's desk crosses nobody (Tomas 9 Dec grill B)
 ROB_PAM = (712, 446)                     # beside Pam's desk, past the ending's frame edge (x 659)
 ROB_1700 = (535, 452)                    # 17:00: between Don and the cabinet, a little deeper (grill A): overhead line
-PAM_GIVE_R = anim.key((-8, 0, 60, 10))  # Pam hands the mug with her screen-right arm, at chest height
+PAM_GIVE_R = anim.key((-8, 0, 20, 80))  # Pam hands the mug with her screen-right arm bent, at chest height (not stretched)
+DON_PROUD = anim.key((-8, 0, -10, -125))  # "Trained it myself.": a thumbs-up in front of his chest (row thumb), not the tie tug
+STARTLE = (-8, 0, 38, 45)                 # after the hit: her machine-side arm stays down, the other palm opens out (not clasped, not toward the fist)
+MUG_L = (-60, 100, 8, 0)                  # her screen-left hand up in front of her left chest, toward Pam: she takes it there
+PAM_NEAR = (616, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
 TR_CAM = (440, 345, 3.0)                 # the 17:00 press and the train leaving: Don whole (he stands at room x 433), the car big
 
@@ -61,7 +65,11 @@ def _fixed_state(orig):
         if s["don_pose"] == sb.DON_WAVE:
             s["don_pose"] = DON_CALL
         if 18.8 <= t < 19.6:
-            s["pam_pose"] = PAM_GIVE_R                     # she stands on Sofía's LEFT here: the right arm goes to her
+            s["pam_pose"] = PAM_GIVE_R
+        if 18.8 <= t < 20.2 and s["pam"][0] != sb.PAM[0]:
+            s["pam"] = PAM_NEAR
+        if s["don_pose"] == sb.DON_TUG:
+            s["don_pose"] = DON_PROUD                     # she stands on Sofía's LEFT here: the right arm goes to her
         if 12.2 <= t < 20.2:
             s["rob_room"] = ROB_905
         if t >= 20.2:                                       # 17:00: says its line beside Don, then, told "Pam?", rolls off to
@@ -97,6 +105,9 @@ def apply_fixes():
     film.m.THICK[0] = True                                  # the fist's links thicker and darker
     r.NO_FOLDER[0] = True
     r.DON_JOBS[DON_CALL] = ("quiet", "point")
+    r.DON_JOBS[DON_PROUD] = ("quiet", "thumb")
+    film.mt.JUMP = STARTLE
+
     r.ROB_EVENING = ROB_1700
     import day1_kit as dk
 
@@ -128,6 +139,26 @@ def special(tag, u):
     if tag == "E2":                                         # the note falls over 6 frames and lands where it did (the slam)
         slam = min(1.0, max(0.0, (u - 0.37) / 0.17))
         mach = dict(state="waiting" if slam >= 1 else "approved", flap=1.0 - slam)
+        if u >= 0.45:                                       # her face after the drop: shock, the eyebrow, then back to
+            so = dict(so, sof_face="surprised" if u < 0.86 else ("eyebrow" if u < 0.94 else "neutral"))   # frame 0's calm
+    return so, mach, pose
+
+
+def steam_after(c, cam, u):
+    """E2: the poured cup is behind the note now; its steam goes on rising and fades (it was 'gone in one frame')."""
+    a = max(0.0, 1.0 - (u - 0.54) / 0.33) if u >= 0.54 else 0.0
+    if a <= 0:
+        return
+    c.save(); bps.room_cam(c, W, H, cam); bps.apply_G(c); c.translate(film.m.MX, sb.COUNTER)
+    c.set_source_rgba(1, 1, 1, 0.85 * a); c.set_line_width(4.5); c.set_line_cap(1)
+    for i, sx_ in enumerate((-14, 4, 22)):
+        ph = u * 9 + i
+        c.move_to(sx_, -168); c.curve_to(sx_ + 9 * math.sin(ph), -186, sx_ - 9 * math.sin(ph), -204, sx_ + 4, -224); c.stroke()
+    c.restore()
+
+
+def _unused():
+    so = mach = pose = None
     return so, mach, pose
 
 
@@ -416,6 +447,8 @@ def _draw(f, cards=True, surf=None):
         undo()
     c = cairo.Context(s); k = kit.Ctx(c, int(f / film.FPS * 12) % 3)
     faults = []
+    if P["kind"] == "end" and P["tag"] == "E2":
+        steam_after(c, P["cam"], P["u"])
     if P["kind"] == "mid" and not MUTE[0]:
         t = P["t"]; t0, t1, bub, ding = P["shot"]
         with film.Looks():

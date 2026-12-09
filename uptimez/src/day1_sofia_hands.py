@@ -23,6 +23,7 @@ import hands_v6 as h6
 canon_hands.setup()
 W_F = 15 * 1.15 * 1.25          # the canon's female hand (15) through kit.arm's hook scale (x1.15, x1.25)
 JOBS = [None]
+MUG_HAND = [1]             # which hand holds the mug: 1 screen-right (as shipped), 0 screen-left (the film: the hand by Pam)
 MUG = [(1.0, (1, 1, 1))]   # (scale, colour) of the mug in her wrapped hand; the film sets red x1.4
 ASK = [None]               # a pose key that asks with the screen-left palm (the film sets it)
 SKIN = sv.SKIN
@@ -45,7 +46,7 @@ def jobs_for(pose):
     if pose == "offer":
         return ("board_two", "board_two")
     if pose == "mug" or pose == anim.key(sv.POSES["mug"]):
-        return ("quiet", "wrap_palm")
+        return ("wrap_palm", "quiet") if MUG_HAND[0] == 0 else ("quiet", "wrap_palm")
     if isinstance(pose, str) and pose.startswith("_tw_"):
         return ("quiet", "palm")                       # "Pam?": the right hand raised, open
     if pose == "press":
