@@ -73,26 +73,31 @@ def printout(k, x, y, rot, s=1.0, seed=710, flat=1.0):
 
 
 # ---------------------------------------------------------------- bar 1: DON's new order (frame 0)
+DON_X, DON_FEET, DON_S = 315, 1000, 1.75                            # dead zones (9 Dec audit): the slam sat under the
+                                                                      # captions (y > 720) and the buttons (x > 470)
+
+
 def b1_don(k, u):
     pt4.accent_wall(k, "DON")
     slam = ease(clamp(u / 0.12))                                   # the hand is already coming down at frame 0
-    target = (lerp(440, 425, slam), lerp(712, 800, slam))           # the palm lands on the sheet on the desk
-    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], 1.9, 1, target[0], target[1], 250, 1150, low=True)   # elbow down by his side (262)
-    kit.ARM_POSES["pt_slam"] = (-8, 0) + ang                        # fixed bones, elbow out (of_scenes.ik2)
-    desk(k)
-    printout(k, 425, 808, 0.10, 1.25, flat=0.42)                     # flat on the desk top (y 760), under his palm
-    with canon_hands.people(right="palm"):
-        dv.don(k, 250, 1150, 1.9, "pt_slam", "panic", look=(0.3, 0.2))
-    pt4.tile_bubble(k, WORDS, 270, 100, (230, 520), 400)
+    target = (lerp(140, 160, slam), lerp(612, 690, slam))           # his RIGHT hand (screen left: he faces us) slams,
+    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], DON_S, -1, target[0], target[1], DON_X, DON_FEET, low=True)   # well below the shoulder
+    kit.ARM_POSES["pt_slam"] = ang + (8, 0)                         # his left hangs; fixed bones, elbow down (262)
+    desk(k, 672)                                                      # the desk top above the captions (y 720)
+    a_ = math.radians(sum(ang))                                       # the forearm's direction: the palm's middle is
+    printout(k, hx + math.sin(a_) * 22, hy + 10 + math.cos(a_) * 8, -0.10, 1.0, flat=0.42)   # under the palm's middle
+    with canon_hands.people(left="palm"):
+        dv.don(k, DON_X, DON_FEET, DON_S, "pt_slam", "panic", look=(-0.3, 0.2))
+    pt4.tile_bubble(k, WORDS, 270, 100, (300, 400), 400)
     if u < 0.30:
-        sfx(k, "SLAM!", 400, 890, 60, rot=0.1, fill=(1, 1, 1))     # on the desk's front, clear of his arm
+        sfx(k, "SLAM!", 135, 600, 58, rot=-0.1, fill=(1, 1, 1))     # over his hand, above the captions, off his body
 
 
-PAM_X, PAM_FEET, PAM_S = 150, 1060, 1.85
+PAM_X, PAM_FEET, PAM_S = 140, 980, 1.85      # up 80 (9 Dec audit: her fist sat in the captions/buttons corner)
 STICK_L = 500.0                      # the giant marker, fist to nib (screen px), held by the stick's principle; Tomas 9 Dec: "rašo kaip su
 TILE_Y = 241                         # demonstravimo lazdele, didele lazdele"
 A1_RANGE = (5.0, 60.0)               # upper arm from straight down: the elbow BELOW the shoulder, by her side (lesson 262)
-A2_RANGE = (35.0, 106.0)             # the bend: elbow inner angle 74-145 deg (lesson 268's corridor)
+A2_RANGE = (36.0, 106.0)             # the bend: elbow inner angle 74-145 deg (lesson 268's corridor)
 
 
 def _pam_arm(a1, a2):
@@ -130,7 +135,16 @@ _PATH = {}
 
 def _build_path():
     """The tip's path solved once, left to right, each step searched only near the step before (one target path per
-    hand, no pops: rules, Poses before motion). Fixed bones, the elbow low, the bend in the corridor."""
+    hand, no pops: rules, Poses before motion). Fixed bones, the elbow low, the bend in the corridor. The marker's
+    length is fitted first, so the tip stays on the word along the whole path."""
+    global STICK_L
+    best = None
+    for L in range(380, 620, 10):
+        STICK_L = float(L)
+        e = max(math.hypot(_tip(*_solve(x))[0] - x, _tip(*_solve(x))[1] - TILE_Y) for x in (110, 270, 430))
+        if best is None or e < best[0]:
+            best = (e, L)
+    STICK_L = float(best[1])
     a1, a2 = _solve(110)
     _PATH[110] = (a1, a2)
     for x in range(111, 431):
@@ -201,7 +215,7 @@ def b2_pam(k, u):
         if f <= 0:
             pt4.big_tile(k, "AUTHENTIC!", sx, sy, 412, strike=strike)
 
-    pt4.tile_bubble(k, WORDS, 270, 100, (200, 470), 410, hide=("AUTHENTIC!",), extra=extra)
+    pt4.tile_bubble(k, WORDS, 270, 100, (200, 395), 410, hide=("AUTHENTIC!",), extra=extra)
     cx, cy, ang, w, side = grip(k, rec, None, flip=1)
     canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
     marker(k.c, cx, cy, ang, w)
@@ -260,41 +274,72 @@ def rush_face(k, face, look):
         rv.rush(k, 270, 1330, 2.6, "stand", face, look=look, seed=660)
 
 
+# Over RUSH's shoulder (cold test 9 Dec: 2/2 could not tell who typed, 2/2 called the bottom-edge finger a pole).
+# Drawn with rush_back (the approved back sheet: his own rig, arms of two 48 bones). His reach is about one head
+# across, so the laptop sits within it: a small laptop in a world zoomed 1.4x (the proportions, and so the reach,
+# unchanged). World units below; the zoom puts the scene above the captions and left of the buttons.
+OTS_LAP = (40, 520, 240)                                              # laptop x, y, width (world)
+OTS_RUSH = (352, 945, 1.3)                                            # his x, feet, scale (world)
+OTS_ZOOM = ((270, 470), 1.4, (225, 690))                              # translate, scale, translate back
+KEYS = (200, 698)                                                     # where his finger types (world)
+
+
+def ots(k, screen, hand, face="neutral"):
+    """screen(sx, sy, sw, sh, s_) draws the UI; hand(sx, sy, sw, sh, s_) -> (world x, y, shape) for his screen-left
+    arm (the right one rests at his side)."""
+    import rush_back
+    c = k.c
+    kit.office_bg(k)
+    c.save()
+    (tx, ty), z, (bx, by) = OTS_ZOOM
+    c.translate(tx, ty); c.scale(z, z); c.translate(-bx, -by)
+    lx, ly, lw = OTS_LAP
+    desk(k, ly + lw * 0.76)
+    sx, sy, sw, sh = ls.laptop_body(k, lx, ly, lw)
+    s_ = sw / 466
+    screen(sx, sy, sw, sh, s_)
+    hx, hy, shape = hand(sx, sy, sw, sh, s_)
+    X, Y = c.user_to_device(hx, hy)
+    x, feet, s = OTS_RUSH
+    rush_back.rush_back(k, x, feet, s, arms={-1: ("to", X, Y, shape), 1: (8, 0)}, face=face, min_reach=1.3)
+    c.restore()
+
+
+def _no_point(sx, sy, sw, sh, s_):
+    return sx + sw - 60 * s_ + 4, sy + 177 * s_ + 6                   # NO's right end: the word stays clear
+
+
 def b4_type(k, u):
     if u < 0.30:                                                      # 4a his frantic face (v04.1: show RUSH)
         rush_face(k, "frantic", (0.5, 1.0))
         return
-    sx, sy, sw, sh = lap(k)                                           # 4b the screen: "Bald." types itself in
-    typed = "Bald."[:int(clamp((u - 0.32) / 0.28) * 5 + 0.999)]
-    ls.ui_chat(k, sx, sy, sw, sh, typed)
+    typed = "Bald."[:int(clamp((u - 0.32) / 0.28) * 5 + 0.999)]      # 4b over his shoulder: HE types it, one finger
+    peck = -7 * abs(math.sin((u * 14) * math.pi)) if u < 0.62 else 0.0
+    ots(k, lambda *r: ls.ui_chat(k, *r[:4], typed), lambda *r: (KEYS[0], KEYS[1] + peck, "point_t"), face="frantic")
 
 
 def b5_ask(k, u):
-    """The extra bar (grill 9 Dec, '+1 taktas'): "Bald." stays on screen ~1.5 s, then the laptop asks."""
-    sx, sy, sw, sh = lap(k)
-    if u < 0.40:
-        ls.ui_chat(k, sx, sy, sw, sh, "Bald.")
-    else:
-        ls.ui_dialog(k, sx, sy, sw, sh, pressed=False)
+    """The extra bar (grill 9 Dec, '+1 taktas'): "Bald." stays ~1.5 s, then the laptop asks; his hand waits."""
+    scr = (lambda *r: ls.ui_chat(k, *r[:4], "Bald.")) if u < 0.40 else (lambda *r: ls.ui_dialog(k, *r[:4], pressed=False))
+    ots(k, scr, lambda *r: (KEYS[0], KEYS[1], "palm"))
 
 
 def b5_no(k, u):
-    """Two shots on the half bar (v04.1: 'show RUSH's face as he presses'): his face, sure of himself, then the
-    screen big with his finger: row tap_insert v10, a cuffed stub out of the bottom edge."""
+    """His face, sure of himself, then over his shoulder: the same hand leaves the keys and stabs NO (row point_t,
+    the arm from his shoulder, the elbow in frame)."""
     if u < 0.45:
         rush_face(k, "sure", (0.6, 0.9))
         return
-    x, y, w = 0, 300, 540
-    sx, sy, sw, sh = lap(k, x, y, w)
     pressed = u > 0.70
-    ls.ui_dialog(k, sx, sy, sw, sh, pressed=pressed)
-    s_ = sw / 466
-    nx, ny = sx + 36 * s_ + (sw - 72 * s_) - 98 * s_, sy + 24 * s_ + 133 * s_ + (3 * s_ if pressed else 0)
     reach = ease(clamp((u - 0.45) / 0.25))
-    px, py = nx + 58 * s_, lerp(1060, ny + 14 * s_, reach)          # the pad on NO's right edge: the word stays clear
-    canon_hands.tap_insert(k, px, py, "bottom", 60, kit.PEOPLE["RUSH"]["skin"], cuff=rv.SHIRT)
+
+    def hand(sx, sy, sw, sh, s_):
+        nx, ny = _no_point(sx, sy, sw, sh, s_)
+        hx, hy = lerp(KEYS[0], nx, reach), lerp(KEYS[1], ny + (2 if pressed else 0), reach)
+        return hx, hy, "point_t"
+    ots(k, lambda *r: ls.ui_dialog(k, *r[:4], pressed=pressed), hand)
     if 0.70 < u < 0.90:
-        sfx(k, "THUD!", 440, 230, 56, rot=0.1)
+        sfx(k, "THUD!", 300, 200, 56, rot=0.1)                       # inside the safe area (was x 440)
 
 
 def b6_post(k, u):
@@ -323,11 +368,11 @@ def b7_don(k, u):
     moved = u > 0.20
     lean = ease(clamp(u / 0.4))
     if moved:                                       # palm on his chest, the screen-right arm, elbow out and down: dv.POSE_CHEST
-        sc_, ft = lerp(1.9, 2.2, lean), lerp(1150, 1250, lean)       # folded to the collar (read as "hand at his chin")
+        sc_, ft = lerp(1.9, 2.05, lean), lerp(1060, 1000, lean)      # up: the chest palm above the captions (audit 9 Dec)
         bt = -300 * kit.PEOPLE["DON"]["h"] + 78
-        kit.ARM_POSES["pt_chest"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], sc_, 1, 270 + 14 * sc_, ft + (bt + 44) * sc_, 270, ft, low=True)[0]   # mid-chest, elbow low: cold test 2/2 "me? flattered" (bt+74 read as the belly 2/2, bt+34 as the chin)
-    with canon_hands.people(right="palm" if moved else "quiet"):
-        p = dv.don(k, 270, lerp(1150, 1250, lean), lerp(1.9, 2.2, lean), "pt_chest" if moved else "stand",
+        kit.ARM_POSES["pt_chest"] = kit_ik(kit.PEOPLE["DON"], sc_, -1, 270 + 14 * sc_, ft + (bt + 44) * sc_, 270, ft, low=True)[0] + (8, 0)   # his RIGHT hand on his heart (his left chest: screen right)   # mid-chest, elbow low: cold test 2/2 "me? flattered" (bt+74 read as the belly 2/2, bt+34 as the chin)
+    with canon_hands.people(left="palm" if moved else "quiet"):
+        p = dv.don(k, 270, lerp(1060, 1000, lean), lerp(1.9, 2.05, lean), "pt_chest" if moved else "stand",
                    "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
     if moved:
         hx, hy = p["head"]

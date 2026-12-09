@@ -65,7 +65,28 @@ def _arm(k, sh, el, hd, side, shape="quiet"):
     hp.draw(k, shape, hd[0], hd[1], 17 * 1.15, SKIN, d, side)
 
 
-def rush_back(k, x, feet, s=1.0, arms=None, face="neutral", legs=True, lean=True, reach_away=False):
+def _trousers_back(k, waist):
+    """rush_v3._trousers seen from behind (Tomas 9 Dec: the front pair's dark fly gap read as a split seat): one
+    seat across both legs, the centre seam, two back pockets, the legs parting only below the seat, the shoes from
+    the heel (no toe shine)."""
+    c = k.c
+    crotch = waist * 0.52                                                 # where the legs part (y up is negative)
+    cut(k, [(-47, waist), (47, waist), (47, -18), (8, -22), (6, crotch), (-6, crotch), (-8, -22), (-47, -18)],
+        rv.TROUSER, shadow=False, lw=2)
+    c.set_source_rgb(*rv.TROUSER_GAP); c.set_line_width(1.8)
+    c.new_path(); c.move_to(0, waist + 4); c.line_to(0, crotch + 2); c.stroke()          # the seat's centre seam
+    c.new_path(); c.move_to(-31, crotch - 4); c.curve_to(-18, crotch + 4, -8, crotch + 2, -2, crotch - 2); c.stroke()
+    c.new_path(); c.move_to(31, crotch - 4); c.curve_to(18, crotch + 4, 8, crotch + 2, 2, crotch - 2); c.stroke()
+    for sx in (-1, 1):                                                    # back pockets
+        c.new_path(); c.rectangle(sx * 27 - 11, waist + 12, 22, 18); c.stroke()
+    for sx in (-1, 1):                                                    # shoes from the heel
+        cut(k, [(sx * 44, -2), (sx * 43, -16), (sx * 10, -18), (sx * 9, -2), (sx * 12, 0), (sx * 42, 0)],
+            rv.SHOE, shadow=False, lw=1.8)
+        c.set_source_rgba(0, 0, 0, 0.55); c.set_line_width(2)
+        c.new_path(); c.move_to(sx * 42, -5); c.line_to(sx * 11, -5); c.stroke()         # the heel's edge
+
+
+def rush_back(k, x, feet, s=1.0, arms=None, face="neutral", legs=True, lean=True, reach_away=False, min_reach=None):
     c = k.c
     arms = arms or {-1: (-8, 0), 1: (8, 0)}                              # hanging a little out, as in front
     bt = -300 * kit.PEOPLE["RUSH"]["h"] + 78
@@ -77,7 +98,7 @@ def rush_back(k, x, feet, s=1.0, arms=None, face="neutral", legs=True, lean=True
     m = c.get_matrix()
     out_arms = []
     waist = bt * 0.45                                                     # ALWAYS: the shirt ends at the belt, the
-    rv._trousers(k, waist)                                                # trousers below it (legs=False once ran the
+    _trousers_back(k, waist)                                              # trousers below it (legs=False once ran the
     rect(k, -45, waist - 6, 90, 11, rv.BELT, 7061, shadow=False, lw=1.6)  # shirt to the feet: v1's "white tube to the
     for bx in (-30, 0, 30):                                               # floor" again, Tomas 9 Dec)
         rect(k, bx - 2, waist - 8, 4, 14, rv.BELT, 7062 + bx, shadow=False, lw=1.0)
@@ -96,6 +117,10 @@ def rush_back(k, x, feet, s=1.0, arms=None, face="neutral", legs=True, lean=True
         elif a[0] == "to":
             inv = cairo_inv(m)
             tx, ty = inv(a[1], a[2])
+            if min_reach:                                                 # opt-in: a reach that passes the shoulder
+                d_ = math.hypot(tx - sh[0], ty - sh[1]) or 1e-6           # keeps the hand this far out (x a bone), so
+                if d_ < min_reach * LN:                                   # the elbow never folds under the corridor
+                    tx, ty = sh[0] + (tx - sh[0]) / d_ * min_reach * LN, sh[1] + (ty - sh[1]) / d_ * min_reach * LN
             el, hd = canon_hands.arm_ik(sh, (tx, ty), LN, LN, elbow="out", side=side)
             shape = a[3]
         else:
