@@ -81,6 +81,7 @@ def _costume(badge):
 
 HAIR_DOWN = {"confused", "hollow"}
 CALM = {"neutral", "sure", "smug", "happy", "pleased"}
+NO_LOCK = [False]                 # opt-in (rush_dlx): no cowlick, it is under a hard hat
 
 
 def _hair(k, hy, face, seed):
@@ -103,7 +104,8 @@ def _hair(k, hy, face, seed):
         lock = [(-6, hy - 50), (14, hy - 66), (24, hy - 58), (8, hy - 48)]             # drooping to the side
     else:
         lock = [(-7, hy - 50), (4, hy - 82), (14, hy - 72), (8, hy - 50)]              # the usual curl
-    cut(k, lock, hair, shadow=False, lw=1.8)
+    if not NO_LOCK[0]:
+        cut(k, lock, hair, shadow=False, lw=1.8)
 
 
 def _faces(orig, sweat):
