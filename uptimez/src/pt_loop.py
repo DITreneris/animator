@@ -169,11 +169,14 @@ def b2_pam(k, u):
 
 
 # ---------------------------------------------------------------- bar 3: RUSH sprays VIRAL
+SPRAY = (-8, 0, 12, 110)        # canon: elbow below the shoulder and by the body (lesson 262), bend 110 (corridor 74-145)
+
+
 def b3_rush(k, u):
     pt4.accent_wall(k, "RUSH")
     mist = clamp((u - 0.10) / 0.30) if u < 0.62 else 0.0
     f = clamp((u - 0.62) / 0.33)
-    kit.ARM_POSES["pt_spray"] = (-8, 0, 30, 60)                    # upper arm down-out, forearm level: the bottle upright
+    kit.ARM_POSES["pt_spray"] = SPRAY                               # elbow hangs by his side, forearm up-forward
     with canon_hands.people(right=_HELD):
         rv.rush(k, 190, 1150, 1.85, "pt_spray", "ew", look=(0.7, -0.8), seed=639)
         rec = last_hand(1)
