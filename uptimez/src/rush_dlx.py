@@ -111,14 +111,18 @@ def beard2(k, hx, hy, s):
     """To the chest (B): narrower and straighter than v10's, an uneven end, nearly one tone, two faint streaks."""
     bot = hy + 188 * s
     pts = [(hx - 45 * s, hy + 12 * s), (hx - 27 * s, hy + 42 * s), (hx + 27 * s, hy + 42 * s), (hx + 45 * s, hy + 12 * s),
-           (hx + 40 * s, hy + 80 * s), (hx + 27 * s, bot - 22 * s), (hx + 17 * s, bot - 4 * s), (hx + 9 * s, bot - 19 * s),
+           (hx + 40 * s, hy + 80 * s), (hx + 37 * s, hy + 106 * s), (hx + 42 * s, hy + 116 * s), (hx + 33 * s, hy + 134 * s),
+           (hx + 36 * s, hy + 146 * s), (hx + 27 * s, bot - 22 * s), (hx + 17 * s, bot - 4 * s), (hx + 9 * s, bot - 19 * s),
            (hx - 2 * s, bot + 5 * s), (hx - 11 * s, bot - 12 * s), (hx - 21 * s, bot - 3 * s), (hx - 30 * s, bot - 30 * s),
-           (hx - 40 * s, hy + 80 * s)]
+           (hx - 37 * s, hy + 140 * s), (hx - 33 * s, hy + 128 * s), (hx - 42 * s, hy + 112 * s), (hx - 38 * s, hy + 98 * s),
+           (hx - 40 * s, hy + 80 * s)]                                    # review 9 Dec: strands at the sides, not a cloth's edge
     cut(k, pts, BEARD2, lw=2.5)
     c = k.c
     c.set_source_rgb(*STREAK); c.set_line_width(2.0 * s); c.set_line_cap(1)
     c.move_to(hx - 10 * s, hy + 62 * s); c.line_to(hx - 8 * s, bot - 44 * s); c.stroke()
     c.move_to(hx + 13 * s, hy + 74 * s); c.line_to(hx + 10 * s, bot - 58 * s); c.stroke()
+    c.move_to(hx - 24 * s, hy + 90 * s); c.line_to(hx - 21 * s, bot - 70 * s); c.stroke()
+    c.move_to(hx + 26 * s, hy + 96 * s); c.line_to(hx + 22 * s, bot - 40 * s); c.stroke()
     ellipse(k, hx, hy + 31 * s, 14 * s, 7 * s, kit.PEOPLE["RUSH"]["skin"], 613, shadow=False, lw=1.5)
     c.set_source_rgb(*INK); c.set_line_width(2.6 * s)
     c.move_to(hx - 8 * s, hy + 31 * s); c.line_to(hx + 8 * s, hy + 31 * s); c.stroke()

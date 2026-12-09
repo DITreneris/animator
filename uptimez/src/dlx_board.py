@@ -160,7 +160,7 @@ def b4b(k):                                                              # out, 
     D.office(k, D.CAM_DOOR, behind=[D.rope_anchor(to=(D.RUSH_MARK[0] - 12, D.RUSH_MARK[1] + 4)), rush], door=0.0)
 
 
-def _office(k, cam, rush_face, rush_look, don=None, held=None, on_desk=None, rush_mark=RUSH_DESK, pam_look=(0.2, 0.9)):
+def _office(k, cam, rush_face, rush_look, don=None, held=None, on_desk=None, rush_mark=RUSH_DESK, pam_look=(0.2, 0.9), pam_pose="type"):
     def people(k_):
         if don:
             hands_lr.figure()
@@ -176,7 +176,7 @@ def _office(k, cam, rush_face, rush_look, don=None, held=None, on_desk=None, rus
     def desk(k_):
         if on_desk:
             sheet_at(k_, on_desk[1], bs.TOP_FRONT - 14, on_desk[0], rot=0.04)
-    D.office(k, cam, behind=[pam("stare", pam_look)], on_desk=[desk], front=[people], door=0.0)
+    D.office(k, cam, behind=[pam("stare", pam_look, pam_pose)], on_desk=[desk], front=[people], door=0.0)
 
 
 def b5a(k):

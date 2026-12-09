@@ -88,7 +88,7 @@ def kevin(k, x, y, s=1.0, pose="sit", seed=70, final="FINAL (3)", final_size=15,
     c.set_source_rgb(*LANYARD); c.set_line_width(3.2)
     c.move_to(-15, sh - 8); c.line_to(-34, sh + 10); c.stroke()
     c.move_to(15, sh - 8); c.line_to(-22, sh + 10); c.stroke()
-    c.save(); c.translate(-28, sh + 13); c.rotate(-0.07); badge(k, -26, 0, 52); c.restore()
+    c.save(); c.translate(-28, sh + 13); c.rotate(-0.07); badge(k, -26, 0, 52, name="KEVIN"); c.restore()
     c.restore()
     top = sh - 58
     skull(k, x, y + top * s, s, seed, lit)
@@ -130,7 +130,7 @@ def sheet(out):
     t(c, "WHAT STAYS HIS (alive or not)", 640, 268, 10, bold=True)
     box(c, 640, 276, 538, 96)
     clip(c, 640, 276, 538, 96)
-    c.save(); c.translate(672, 290); c.rotate(-0.06); badge(k, 0, 0, 84); c.restore()
+    c.save(); c.translate(672, 290); c.rotate(-0.06); badge(k, 0, 0, 84, name="KEVIN"); c.restore()
     cut(k, [(850, 294), (876, 286), (870, 318)], SHIRT, shadow=False, lw=2)
     cut(k, [(916, 294), (890, 286), (896, 318)], SHIRT, shadow=False, lw=2)
     cut(k, [(877, 292), (889, 292), (894, 330), (884, 340), (875, 328)], TIE, shadow=False, lw=2)

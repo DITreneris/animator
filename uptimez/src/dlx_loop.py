@@ -111,45 +111,52 @@ B8 = 84                                          # 6 beats, 2.8 s (review 9 Dec:
 ON, OFF = 10, 64                                 # the motor starts by itself, and stops
 
 
+D_CHIN = 76.0                                    # world units from standing to his chin at the slot
+
+
 def shred(f):
-    """How much of the beard is still out (1..0), how far the pull has his head down (world units), motor on?"""
+    """v2 (A): the beard stays on his chin and the machine takes him down with it. Returns how far down he is (world
+    units), whether the beard is still there, how full the bin is (0..1), motor on?"""
     if f < ON:
-        return 1.0, 0.0, False
-    pull = 5.0 * ease((f - ON) / 7.0) * (1 - ease((f - (OFF - 6)) / 6.0))     # down under the tension, back when it lets go
-    p = max(0.0, min(1.0, (f - ON - 4) / float(OFF - 4 - ON - 4)))             # a steady feed: an office machine
-    return 1.0 - p, pull, f < OFF
+        return 0.0, True, 0.0, False
+    if f < OFF - 4:
+        t = 5.0 * ease((f - ON) / 7.0)                                    # the pull takes up first
+        u = max(0.0, (f - ON - 4) / float(OFF - 4 - ON - 4))              # then a steady feed: an office machine
+        d = max(t, 5.0 + (D_CHIN - 5.0) * u)
+        return d, True, u, True
+    if f < OFF + 2:
+        return D_CHIN, False, 1.0, f < OFF                                # the last of it; the motor stops; a beat down there
+    return D_CHIN * (1 - ease((f - OFF - 2) / 13.0)), False, 1.0, False   # and he stands up again
 
 
 def b8_shred(k, f):
     import acts_ob as ac
-    left, pull, motor = shred(f)
+    down, bearded, full, motor = shred(f)
     x, feet, s = RUSH_SHRED
     hy = feet + RX.HY * s
-    gone = (1 - left) * 134 * s                                           # the beard has slid this far down into the slot
     shake = (0.5 if f % 2 else -0.5) if motor else 0.0
 
     def rush(k_):
         c = k_.c
-        c.save(); c.translate(x, feet); c.scale(1, 1 - pull / (254 * s)); c.translate(-x, -feet)
+        c.save(); c.rectangle(0, 0, 960, feet + 3); c.clip()              # he goes down on his knees behind it
+        c.translate(0, down)
         hands_lr.figure()
         with canon_hands.people():
-            RX.rush_x(k_, x, feet, s, "stand", "dlx_after", lamp=0.0)
+            RX.rush_x(k_, x, feet, s, "stand", "dlx_after", lamp=0.0, beard=1 if bearded else 0)
         c.restore()
 
     def whiskers(k_):                                                     # in front of the machine's top, down to the slot
-        if left <= 0:
+        if not bearded:
             return
         c = k_.c
         c.save(); c.rectangle(0, 0, 960, SLOT_Y + shake * 0.5); c.clip()
         RX._in_lean(k_, x, feet)
-        c.translate(0, gone + pull)
-        if gone > 0:                                                      # off his face: the mouth (above the beard's edge) stays his
-            c.rectangle(x - 80 * s, hy + 40.5 * s, 160 * s, 400 * s); c.clip()
+        c.translate(0, down)
         RX.beard2(k_, x, hy, s)
         c.restore(); c.restore()
     keep, strip, keep_s = ac.shredder, ac.STRIP, bs._shredder
     ac.STRIP = RX.BEARD2
-    ac.shredder = lambda k_, x_, f_, s_, fill=0.0, seed=20: keep(k_, x_, f_, s_, fill=0.72 * (1 - left), seed=seed)
+    ac.shredder = lambda k_, x_, f_, s_, fill=0.0, seed=20: keep(k_, x_, f_, s_, fill=0.72 * full, seed=seed)
 
     def between(k_):                                                      # he stands in front of the cabinet, behind the shredder
         rush(k_)

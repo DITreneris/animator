@@ -38,7 +38,7 @@ def skull(k, x, y, r=1.0, seed=70, lit=1.0, tilt=TILT, pivot=46):
         c.save(); c.set_source_rgba(0.05, 0.05, 0.07, 0.62 * (1 - lit)); c.arc(x, y, 66 * r, 0, 2 * math.pi); c.fill(); c.restore()
 
 
-def badge(k, x0, y0, w=56):
+def badge(k, x0, y0, w=56, name=None):
     """The Day One staff badge, INTERN large, TEMPORARY small under it (the contradiction is the joke)."""
     c = k.c
     h = w * 0.66
@@ -46,10 +46,11 @@ def badge(k, x0, y0, w=56):
     rect(k, x0, y0, w, h, (1, 1, 1), 1706, shadow=False, lw=1.6)
     c.set_source_rgb(*brand.GREEN); c.rectangle(x0 + 1.5, y0 + 1.5, w - 3, h * 0.26); c.fill()
     brand.mark(c, x0 + 3, y0 + 2, h * 0.22, zzz=False)
-    kit.text(k, "INTERN", x0 + w / 2, y0 + h * 0.56, w * 0.21, INK)
+    small = "INTERN · TEMPORARY" if name else "TEMPORARY"                 # review 9 Dec: his name must read on the badge
+    kit.text(k, name or "INTERN", x0 + w / 2, y0 + h * 0.56, w * (0.25 if name else 0.21), INK)
     c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(w * 0.085)
-    e = c.text_extents("TEMPORARY"); c.set_source_rgb(0.42, 0.45, 0.52)
-    c.move_to(x0 + w / 2 - e.x_advance / 2, y0 + h * 0.88); c.show_text("TEMPORARY")
+    e = c.text_extents(small); c.set_source_rgb(0.42, 0.45, 0.52)
+    c.move_to(x0 + w / 2 - e.x_advance / 2, y0 + h * 0.88); c.show_text(small)
 
 
 def spider(k, x, y, s=1.0, thread=40):
