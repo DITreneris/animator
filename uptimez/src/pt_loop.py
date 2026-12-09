@@ -1313,3 +1313,66 @@ def _thumb_up(c, cx, cy, w, ang, side, part):
     the same palm with its handle axis turned round and its side swapped, so the wrist stays on the forearm and only
     the finger order flips."""
     canon_hands.wrap_palm(c, cx, cy, w, ang + math.pi, pm.SKIN, -side, part)
+
+
+# ================================================================ v4 lips (Tomas 9 Dec: "tvarkom lūpas")
+# The repo's lip sync (docs/rules-lipsync.md; lessons 256, 272, 273): pt_lips.json (python3 pt_lips.py) holds a mouth
+# code per 1/12 s for DON, PAM and RUSH; the mouths are iwry_mouths' Day One set, drawn AFTER each rig's face (272).
+# The rigs are wrapped once, here, for this film's process only (283: a patch on import must not apply twice).
+# The mouth leads the sound by LIP_LEAD (2 frames; new to this repo, to be judged on the motion test).
+import json as _json
+import os
+import iwry_mouths as _im
+
+LIP_LEAD = 2 / 30
+_NOW = [0.0]
+try:
+    _LIPS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pt_lips.json")))
+except FileNotFoundError:
+    _LIPS = {}
+
+
+def lip(who):
+    seq = _LIPS.get(who)
+    if not seq:
+        return ""
+    return seq[int(((_NOW[0] + LIP_LEAD) % L) * 12) % len(seq)]
+
+
+def _mouth_on(k, head, s, fn):
+    c = k.c
+    c.save(); c.translate(head[0], head[1]); c.scale(s, s); fn(); c.restore()
+
+
+if not getattr(rv, "_pt_lips", False):
+    rv._pt_lips = True
+    _rush0, _don0, _pam0 = rv.rush, dv.don, pm.pam
+
+    def _rush_l(k, x, feet, s=1.0, *a, **kw):
+        o = _rush0(k, x, feet, s, *a, **kw)
+        code = lip("RUSH")
+        if code and o and "head" in o:
+            _mouth_on(k, o["head"], s, lambda: _im.mouth(k, 0, 4 + 24, code, kit.PEOPLE["RUSH"]["skin"],
+                                                         erase=(21, 13), seed=660))
+        return o
+
+    def _don_l(k, x, feet, s=1.0, *a, **kw):
+        o = _don0(k, x, feet, s, *a, **kw)
+        code = lip("DON")
+        if code and o and "head" in o:
+            _mouth_on(k, o["head"], s, lambda: _im.don_mouth(k, (0, 0), code, chin=kw.get("chin", 0)))
+        return o
+
+    def _pam_l(k, *a, **kw):
+        code = lip("PAM")
+        if code and "mouth" not in kw and len(a) < 11:
+            kw["mouth"] = code
+        return _pam0(k, *a, **kw)
+    rv.rush, dv.don, pm.pam = _rush_l, _don_l, _pam_l
+
+_frame0 = frame
+
+
+def frame(k, t):
+    _NOW[0] = t % L
+    _frame0(k, t)
