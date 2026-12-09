@@ -1609,3 +1609,17 @@ Remade as a loop from the canon (rigs, room, hands, the series' front walk, `spe
 - **A two-syllable line needs more than shapes:** a 1.6-unit dip of the body and a little more jaw on the stress took "Got it." from 54 % to 100 %.
 - **Stand a walker on the walk's own legs:** Don's block trousers popped into the leg canon's legs on his first step; standing on `bp_leg_side.front(..., "contact")` from the cut removed it.
 - **A beard goes into a shredder attached:** sliding it off his chin read as an apron. The machine takes him down to the slot, and he stands up without it.
+
+## 288. Moving a finished film onto the canon as a loop: what two remakes in one day taught (9 Dec)
+
+*Prompt Telephone* and *Downloads Expedition* were both rebuilt from the canon on 9 Dec (lessons 285–287). The same things went wrong in the same order, so this is the order for the next one (*Saved to Cloud*).
+
+- **Order of work.** A measured audit of the old film (seam, bars, canon gaps, what to protect); a grill on the essence (frame 0, the hook by 0:01, the loop's state, length, music or none); canon sheets for anyone or anything the canon lacks (KEVIN, RUSH's expedition look) before any shot; the set; the board; frame strips of the hardest bars; voices measured before the bars are fixed; a 540 draft only on "render"; every gate; the cover; merge on "suliek".
+- **One gate per kind of thing, and none stands in for another:** hands and arms (`hands_lr.check`, `check_arms`, per frame with `reset_log()`), bubbles (`speech_gate.check` on the pixels of every bubble frame), mouths, holds and silence (`tools/motion_gate.py`), the seam and loudness (`tools/loop_gate.py`), the per-bar level map. A gate is run on a known pass and a known fail before its number is believed.
+- **Read the kind's rules page before the first call, and grep the repo for the solved thing:** lip sync, the front walk (`bp_leg_side.front`), the bubble drawer and its `pin` / `avoid` / `above` / `aim` were all there and were all found late. A stand-in for a figure, a hand or a mouth is never drawn.
+- **A board cannot approve motion.** "A PNG sliding down" was only visible as a strip. After the board: strips of the bars that carry the joke, then the draft.
+- **A loop is a state.** Whatever changes is put back on screen by an action (the beard into the shredder, the sheet onto the pile); the last frames are in frame 0's own shot; bars are whole frames on the beat (14 frames) and may be uneven (4 5 3 4 3 4 4 6 3).
+- **Deadpan is in the situation.** Four outside reviews refused cute, horror and childish in turn; what passed was a plain face and a mechanism that is physically true (a taut rope, a shredder that takes the man down with his beard).
+- **A review's suggestion is not the person's pick.** A shot each for two speakers was built to satisfy a rule and refused in one line; an ambiguous rule is a question with options, not a rebuild.
+- **Ask about music at the grill and again on the first draft.** "No music" was picked on paper and a quiet bed was asked for on hearing it.
+- **A cover's light is built for the cover.** The film's own lighting left the hero in shadow at 120 px.
