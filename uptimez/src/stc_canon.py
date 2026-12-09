@@ -14,19 +14,20 @@ import pt_canon_sheets as ls
 
 CLOUD = (1.0, 1.0, 1.0)
 UNDER = (0.84, 0.89, 0.95)                       # its underside: one cooler tone, no gradient
-NOSE = (0.90, 0.36, 0.34)
+NOSE = (0.80, 0.50, 0.47)                       # v2: 30 % smaller and duller: a cold, not a clown
 MOUTH = (0.35, 0.10, 0.10)
 SKY = (0.62, 0.80, 0.94)
 PRIV = (0.96, 0.62, 0.66)
+PRIV2 = (0.90, 0.66, 0.67)                      # v2: an office sheet, not a card
 PEN = (0.13, 0.20, 0.55)
 RED = (0.86, 0.20, 0.18)
 MARKER = "Permanent Marker"
-BLOBS = [(-0.55, 0.10, 0.42), (-0.20, -0.25, 0.50), (0.25, -0.20, 0.48), (0.60, 0.12, 0.40), (0.0, 0.20, 0.55)]
+BLOBS = [(-0.58, 0.12, 0.40), (-0.24, -0.27, 0.47), (0.22, -0.17, 0.53), (0.63, 0.15, 0.36), (0.02, 0.20, 0.56)]   # v2: lopsided, as weather is
 FACES = ("asleep", "awake", "full", "tickle", "sneeze", "sniff")
 
 
 # ------------------------------------------------------------------ the Cloud
-def cloud(k, cx, cy, s, face="asleep", puff=1.0, seed=62, page=False, squash=1.0):
+def cloud(k, cx, cy, s, face="asleep", puff=1.0, seed=62, page=False, squash=1.0, lift=0.0):
     """The Cloud about (cx, cy), s wide across its middle puffs. puff: how full it is (1.0 empty, 1.3 full).
     squash: its height against its width in the sneeze (0.8) and the breath in (1.12). page: PAM / PRIVATE on its cheek."""
     c = k.c
@@ -40,29 +41,24 @@ def cloud(k, cx, cy, s, face="asleep", puff=1.0, seed=62, page=False, squash=1.0
     c.set_source_rgb(*INK); c.set_line_cap(1); c.set_line_join(1)
     ey, my = cy - 0.06 * h, cy + 0.17 * h
     ex = 0.20 * w
+    shut = face in ("asleep", "tickle", "sneeze")                       # v2: the sneeze is in the body; the eyes only shut
     for sx in (-1, 1):
         x = cx + sx * ex
-        if face == "asleep":
-            c.set_line_width(4.2 * u); c.move_to(x - 15 * u, ey); c.line_to(x + 15 * u, ey); c.stroke()
-        elif face in ("tickle", "sneeze"):
-            c.set_line_width(4.6 * u)
-            c.move_to(x - sx * 15 * u, ey - 10 * u); c.line_to(x + sx * 7 * u, ey); c.line_to(x - sx * 15 * u, ey + 10 * u); c.stroke()
+        if shut:
+            c.set_line_width(4.0 * u); c.move_to(x - 13 * u, ey); c.line_to(x + 13 * u, ey); c.stroke()
         else:
-            c.arc(x, ey, (7.5 if face != "full" else 6.5) * u, 0, 2 * math.pi); c.fill()
+            c.arc(x, ey, 5.8 * u, 0, 2 * math.pi); c.fill()            # v2: 23 % smaller
     if face in ("tickle", "sneeze", "sniff", "full"):                   # the cold: a nose, only when it is coming or just gone
-        ellipse(k, cx, cy + 0.045 * h, 7.5 * u, 5.5 * u, NOSE, seed + 40, shadow=False, lw=1.8 * u)
+        ellipse(k, cx, cy + 0.045 * h, 5.2 * u, 3.8 * u, NOSE, seed + 40, shadow=False, lw=1.5 * u)
     c.set_source_rgb(*INK)
     if face == "sneeze":
-        ellipse(k, cx, my + 10 * u, 30 * u, 25 * u, MOUTH, seed + 41, shadow=False, lw=3.0 * u)
+        ellipse(k, cx, my + 8 * u, 24 * u, 17 * u, MOUTH, seed + 41, shadow=False, lw=2.8 * u)
     elif face == "tickle":
-        ellipse(k, cx, my + 2 * u, 9 * u, 11 * u, MOUTH, seed + 42, shadow=False, lw=2.6 * u)
-    elif face == "sniff":
-        c.set_line_width(4.0 * u); c.move_to(cx - 13 * u, my + 2 * u)
-        c.curve_to(cx - 5 * u, my - 4 * u, cx + 5 * u, my + 8 * u, cx + 13 * u, my + 2 * u); c.stroke()
-    else:
-        c.set_line_width(4.2 * u); c.move_to(cx - (9 if face == "full" else 15) * u, my); c.line_to(cx + (9 if face == "full" else 15) * u, my); c.stroke()
-    if page:
-        private_file(k, cx + 0.46 * w, cy + 0.16 * h, 46 * u, seed + 50, rot=0.32)
+        ellipse(k, cx, my + 2 * u, 7 * u, 8 * u, MOUTH, seed + 42, shadow=False, lw=2.4 * u)
+    else:                                                               # every other face, the sniff too: a flat mouth
+        c.set_line_width(4.0 * u); c.move_to(cx - 13 * u, my); c.line_to(cx + 13 * u, my); c.stroke()
+    if page:                                                            # lift 0..1: the blast peeling it off, top corner first
+        private_file(k, cx + (0.46 + 0.10 * lift) * w, cy + (0.16 - 0.10 * lift) * h, 46 * u, seed + 50, rot=0.32 + 0.9 * lift)
 
 
 def private_file(k, x, y, w, seed, rot=0.0):
@@ -70,7 +66,7 @@ def private_file(k, x, y, w, seed, rot=0.0):
     c = k.c
     c.save(); c.translate(x, y); c.rotate(rot)
     h = w * 1.2
-    rect(k, -w / 2, -h / 2, w, h, PRIV, seed)
+    rect(k, -w / 2, -h / 2, w, h, PRIV2 if V2[0] else PRIV, seed)
     text(k, "PAM", 0, -h * 0.12, w * 0.24, INK)
     text(k, "PRIVATE", 0, h * 0.16, w * 0.17, (0.7, 0.08, 0.12))
     c.restore()
@@ -89,18 +85,31 @@ def wob(k, pts, closed=False, lw=4.5, col=PEN, fill=None, j=2.0, seed=0):
     if fill:
         c.set_source_rgb(*fill); c.fill_preserve()
     c.set_source_rgb(*col); c.set_line_width(lw)
-    c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+    c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    if not V2[0]:
+        c.stroke(); return
+    c.new_path()                                                        # v2: a ballpoint presses unevenly, stroke by stroke
+    pts2 = q + ([q[0]] if closed else [])
+    for i in range(len(pts2) - 1):
+        c.set_line_width(lw * r.uniform(0.72, 1.18))
+        c.move_to(*pts2[i]); c.line_to(*pts2[i + 1]); c.stroke()
 
 
 def circle_pts(cx, cy, rx, ry, n=28):
     return [(cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
+V2 = [False]                                     # review 9 Dec, shown beside v1 for the pick: horns 15 % smaller, a real pen's
+                                                 # uneven pressure, BOSS and MAKE IT BOLD! bigger, the pink duller
+
+
 def doodle(k, cx, cy, s=1.0):
     c = k.c
     c.save(); c.translate(cx, cy); c.scale(s, s)
-    wob(k, [(-48, -40), (-70, -118), (-22, -62)], closed=True, fill=RED, seed=1)
-    wob(k, [(48, -40), (70, -118), (22, -62)], closed=True, fill=RED, seed=2)
+    hy = -106 if V2[0] else -118
+    hx = 66 if V2[0] else 70
+    wob(k, [(-48, -40), (-hx, hy), (-22, -62)], closed=True, fill=RED, seed=1)
+    wob(k, [(48, -40), (hx, hy), (22, -62)], closed=True, fill=RED, seed=2)
     wob(k, [(-46, 58), (46, 58), (60, 150), (-60, 150)], closed=True, fill=(0.85, 0.85, 0.9), seed=3)
     wob(k, [(0, 60), (-12, 92), (0, 122), (12, 92)], closed=True, fill=RED, lw=3, seed=4)
     wob(k, [(55, 130), (100, 140), (128, 118), (120, 90), (100, 96)], lw=4, seed=5)
@@ -135,64 +144,83 @@ def page(k, cx, cy, w=460, h=380, rot=0.0, s=1.0):
     c = k.c
     c.save(); c.translate(cx, cy); c.rotate(rot); c.scale(s, s)
     rect(k, -w / 2, -h / 2, w, h, kit.PAPER, 480)
-    rect(k, -w / 2, -h / 2, w, 62, PRIV, 481, shadow=False)
+    rect(k, -w / 2, -h / 2, w, 62, PRIV2 if V2[0] else PRIV, 481, shadow=False)
     text(k, "PAM / PRIVATE", 0, -h / 2 + 32, 26, (0.7, 0.08, 0.12))
     doodle(k, 10, 58, 0.95)
-    scribble_text(k, "BOSS", -160, -80, 34, rot=-0.12)
+    scribble_text(k, "BOSS", -160, -80, 44 if V2[0] else 34, rot=-0.12)
     wob(k, [(-150, -58), (-118, -30), (-82, -12)], lw=3.5, seed=30)
     wob(k, [(-96, -24), (-82, -12), (-98, -6)], lw=3.5, seed=31)
-    wob(k, [(78, -112), (222, -112), (222, -62), (130, -62), (104, -40), (110, -62), (78, -62)], closed=True,
-        fill=(1, 1, 1), lw=3.5, seed=32)
-    scribble_text(k, "MAKE IT BOLD!", 150, -88, 19, rot=-0.04)
+    if V2[0]:
+        wob(k, [(40, -120), (226, -120), (226, -56), (126, -56), (102, -34), (108, -56), (40, -56)], closed=True,
+            fill=(1, 1, 1), lw=3.5, seed=32)
+        scribble_text(k, "MAKE IT BOLD!", 133, -89, 22, rot=-0.03)
+    else:
+        wob(k, [(78, -112), (222, -112), (222, -62), (130, -62), (104, -40), (110, -62), (78, -62)], closed=True,
+            fill=(1, 1, 1), lw=3.5, seed=32)
+        scribble_text(k, "MAKE IT BOLD!", 150, -88, 19, rot=-0.04)
     c.restore()
 
 
 # ------------------------------------------------------------------ the laptop's screens for this film
+CARD = (18, 110, 92)                             # the card: side margin, its top above the screen's bottom, its height (466-wide units)
+
+
+def _card(c, sx, sy, sw, sh, s, fill=(1, 1, 1), dy=0.0):
+    bx, by, bw, bh = sx + CARD[0] * s, sy + sh - CARD[1] * s + dy, sw - 2 * CARD[0] * s, CARD[2] * s
+    ls._box(c, bx, by, bw, bh, fill, r=6 * s, lw=2.0)
+    return bx, by, bw, bh
+
+
 def _status(k, sx, sy, sw, sh, line, kind="ok", look=(0, 0), roll=None, bar=None):
-    """The v3 face over one status card. kind: ok (a green tick: the stamp), warn (amber), plain."""
+    """The v3 face over one status card: a notification of dull company software. Every card is the same box, the
+    same icon circle, the same baseline. kind: ok (a green tick: the series' stamp), warn (amber), plain (grey)."""
     c = k.c
     s = sw / 466
     ls.face3(k, sx + sw / 2, sy + 70 * s, s * 1.2, look=look, roll=roll)
-    bx, by, bw, bh = sx + 18 * s, sy + sh - 104 * s, sw - 36 * s, 86 * s
-    ls._box(c, bx, by, bw, bh, (1, 1, 1), r=10 * s)
+    bx, by, bw, bh = _card(c, sx, sy, sw, sh, s)
     col = {"ok": ls.UI_GREEN, "warn": (0.93, 0.62, 0.12), "plain": ls.UI_GREY}[kind]
-    c.set_source_rgb(*col); c.arc(bx + 44 * s, by + bh / 2, 24 * s, 0, 2 * math.pi); c.fill()
-    c.set_source_rgb(1, 1, 1); c.set_line_width(6 * s); c.set_line_cap(1); c.set_line_join(1)
+    c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(13 * s)
+    c.set_source_rgb(*ls.GREY); c.move_to(bx + 76 * s, by + 22 * s); c.show_text("UptimeZ Backup")          # the app's name, as such software prints it
+    c.move_to(bx + bw - 26 * s, by + 23 * s); c.set_font_size(15 * s); c.show_text("×")
+    iy = by + bh * 0.56
+    c.set_source_rgb(*col); c.arc(bx + 40 * s, iy, 22 * s, 0, 2 * math.pi); c.fill()
+    c.set_source_rgb(1, 1, 1); c.set_line_width(5.5 * s); c.set_line_cap(1); c.set_line_join(1)
     if kind == "ok":
-        c.move_to(bx + 33 * s, by + bh / 2 + 1 * s); c.line_to(bx + 41 * s, by + bh / 2 + 9 * s); c.line_to(bx + 56 * s, by + bh / 2 - 9 * s); c.stroke()
+        c.move_to(bx + 30 * s, iy + 1 * s); c.line_to(bx + 37 * s, iy + 8 * s); c.line_to(bx + 51 * s, iy - 8 * s); c.stroke()
     elif kind == "warn":
-        c.move_to(bx + 44 * s, by + bh / 2 - 12 * s); c.line_to(bx + 44 * s, by + bh / 2 + 3 * s); c.stroke()
-        c.arc(bx + 44 * s, by + bh / 2 + 12 * s, 3 * s, 0, 2 * math.pi); c.fill()
-    c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    size = 40 * s
-    c.set_font_size(size)
-    while c.text_extents(line).x_advance > bw - 96 * s:
-        size -= 1; c.set_font_size(size)
-    c.set_source_rgb(*INK); c.move_to(bx + 80 * s, by + bh / 2 + size * 0.35 - (8 * s if bar is not None else 0)); c.show_text(line)
-    if bar is not None:
-        ls._box(c, bx + 80 * s, by + bh - 24 * s, bw - 100 * s, 12 * s, (0.90, 0.90, 0.92), r=6 * s, lw=0)
-        ls._box(c, bx + 80 * s, by + bh - 24 * s, (bw - 100 * s) * bar, 12 * s, col, r=6 * s, lw=0)
+        c.move_to(bx + 40 * s, iy - 11 * s); c.line_to(bx + 40 * s, iy + 3 * s); c.stroke()
+        c.arc(bx + 40 * s, iy + 11 * s, 2.8 * s, 0, 2 * math.pi); c.fill()
+    else:
+        c.arc(bx + 40 * s, iy - 9 * s, 2.8 * s, 0, 2 * math.pi); c.fill()
+        c.move_to(bx + 40 * s, iy - 2 * s); c.line_to(bx + 40 * s, iy + 11 * s); c.stroke()
+    c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(36 * s)
+    c.set_source_rgb(*INK); c.move_to(bx + 76 * s, by + 62 * s); c.show_text(line)                         # one size, one baseline
+    ls._box(c, bx + 76 * s, by + bh - 16 * s, bw - 96 * s, 7 * s, (0.90, 0.90, 0.92), r=3.5 * s, lw=0)      # the progress line every card has
+    ls._box(c, bx + 76 * s, by + bh - 16 * s, (bw - 96 * s) * (1.0 if bar is None else bar), 7 * s, col, r=3.5 * s, lw=0)
 
 
 def ui_button(k, sx, sy, sw, sh, pressed=False, look=(0, 0)):
+    """BACK UP ALL in the card's own box. Pressed: 6 units down, its ledge gone, a dark line inside its top edge."""
     c = k.c
     s = sw / 466
     ls.face3(k, sx + sw / 2, sy + 70 * s, s * 1.2, look=look)
-    off = 4 * s if pressed else 0
-    bx, by, bw, bh = sx + 48 * s, sy + sh - 110 * s + off, sw - 96 * s, 84 * s
+    off = 6 * s if pressed else 0
     if not pressed:
-        ls._box(c, bx, by + 6 * s, bw, bh, (0.12, 0.30, 0.58), r=14 * s, lw=0)
-    ls._box(c, bx, by, bw, bh, (0.17, 0.42, 0.75) if pressed else (0.25, 0.55, 0.90), r=14 * s, lw=2.2)
+        bx, by, bw, bh = _card(c, sx, sy, sw, sh, s, fill=(0.12, 0.30, 0.58), dy=6 * s)
+    bx, by, bw, bh = _card(c, sx, sy, sw, sh, s, fill=(0.17, 0.42, 0.75) if pressed else (0.25, 0.55, 0.90), dy=off)
+    if pressed:
+        c.set_source_rgba(0, 0, 0, 0.30); c.set_line_width(4 * s)
+        c.move_to(bx + 8 * s, by + 4 * s); c.line_to(bx + bw - 8 * s, by + 4 * s); c.stroke()
     ls._ctext(c, "BACK UP ALL", bx + bw / 2, by + bh / 2, 40 * s, (1, 1, 1))
 
 
 SCREENS = (("1 · the button", lambda k, *r: ui_button(k, *r)),
            ("2 · pressed (RUSH)", lambda k, *r: ui_button(k, *r, pressed=True, look=(0.6, 0.8))),
            ("3 · \"Saved to cloud.\"", lambda k, *r: _status(k, *r, "Saved to cloud", "ok")),
-           ("4 · \"Storage: full.\"", lambda k, *r: _status(k, *r, "Storage: full", "warn", look=(0.9, -0.6), bar=1.0)),
+           ("4 · \"Storage: full.\"", lambda k, *r: _status(k, *r, "Storage: full", "warn", look=(0.9, -0.6))),
            ("5 · \"Bless you.\"", lambda k, *r: _status(k, *r, "Bless you.", "plain", look=(0.9, -0.6))),
-           ("6 · the stamp: Shared", lambda k, *r: _status(k, *r, "Shared: everyone", "ok")),
-           ("7 · the eye-roll (once)", lambda k, *r: _status(k, *r, "Storage: full", "warn", roll=1.0, bar=1.0)))
+           ("6 · the stamp: \"Shared.\"", lambda k, *r: _status(k, *r, "Shared: everyone", "ok")),
+           ("7 · the eye-roll (once)", lambda k, *r: _status(k, *r, "Storage: full", "warn", roll=1.0)))
 
 
 # ------------------------------------------------------------------ sheets
@@ -201,99 +229,139 @@ def _sky(c, x, y, w, h):
     c.set_source_rgb(0.80, 0.78, 0.74); c.set_line_width(1); c.rectangle(x, y, w, h); c.stroke()
 
 
+def opening(k, cx, cy, s, t):
+    """PAM / PRIVATE between closed (t 0) and open (t 1): one sheet folded once, pink outside, the doodle inside.
+    It opens like a card as the air takes it: the cover swings left, the inside faces us."""
+    c = k.c
+    if t <= 0.02:
+        private_file(k, cx, cy, 230 * s, 71); return
+    w, h = 460 * s, 380 * s
+    c.save(); c.rectangle(cx, cy - h, w, 2 * h); c.clip()               # the inside's right half is already facing us
+    page(k, cx, cy, s=s); c.restore()
+    fw = w / 2 * math.cos(t * math.pi / 2 * 0.999 + 0.0) if t < 1 else 0.0
+    if t < 1:                                                           # the cover, foreshortened as it swings
+        pink = PRIV2 if V2[0] else PRIV
+        kit.cut(k, [(cx, cy - h / 2), (cx - fw, cy - h / 2 - 18 * s * (1 - t)), (cx - fw, cy + h / 2 - 18 * s * (1 - t)), (cx, cy + h / 2)], pink, lw=2.2)
+    else:
+        c.save(); c.rectangle(cx - w, cy - h, w, 2 * h); c.clip(); page(k, cx, cy, s=s); c.restore()
+
+
 def cloud_sheet(out):
-    surf, c, k = ls.base("THE CLOUD", "Storage with a cold · deadpan, never cute · v1")
+    surf, c, k = ls.base("THE CLOUD", "Storage with a cold · the situation is ridiculous, it is not · v2")
     t, GREY = ls.t, ls.GREY
-    t(c, "SIX FACES · the same dot eyes and flat mouth; the nose only when the cold shows", 20, 92, 10, bold=True)
-    notes = {"asleep": "asleep · the default", "awake": "awake · a file arrived", "full": "full · puff 1.3, page stuck",
-             "tickle": "tickle · ah…", "sneeze": "sneeze · ACHOO", "sniff": "sniff · after"}
+    t(c, "SIX FACES · small dot eyes, a flat mouth; the eyes only ever shut; the nose only when the cold shows", 20, 92, 10, bold=True)
+    notes = {"asleep": "asleep · the default", "awake": "awake · a file arrived", "full": "full · wider, page stuck",
+             "tickle": "ah…  eyes shut, a small mouth", "sneeze": "ACHOO · the body does it", "sniff": "after · neutral at once"}
     for i, f in enumerate(FACES):
         x = 20 + i * 196
         _sky(c, x, 100, 190, 170)
         ls.clip(c, x, 100, 190, 170)
-        cloud(k, x + 95, 178, 84, f, puff=1.3 if f == "full" else (1.15 if f in ("tickle", "sneeze") else 1.0),
-              page=f in ("full", "tickle", "sneeze"), squash=0.82 if f == "sneeze" else 1.0)
+        cloud(k, x + 95, 178, 84 if f != "sneeze" else 70, f, puff={"full": 1.3, "tickle": 1.2, "sneeze": 1.75}.get(f, 1.0),
+              page=f in ("full", "tickle"), squash=0.66 if f == "sneeze" else 1.0)
         c.restore()
         t(c, notes[f], x + 5, 264, 8.5, col=INK)
     t(c, "THE SNEEZE · four drawings into the seam (the last bar ends on 3; frame 0 is 4)", 20, 300, 10, bold=True)
-    steps = [("1 · full, still", "full", 1.30, 1.0), ("2 · ah…  it lifts", "tickle", 1.22, 1.10),
-             ("3 · ah…  higher, held", "tickle", 1.16, 1.20), ("4 · ACHOO: wide and flat", "sneeze", 1.50, 0.78)]
-    for i, (lbl, f, puff, sq) in enumerate(steps):
+    steps = [("1 · full, still", "full", 1.30, 1.0, 0.0), ("2 · ah…  it lifts and narrows", "tickle", 1.16, 1.14, 0.0),
+             ("3 · ah…  higher, held; the page's corner lifts", "tickle", 1.06, 1.28, 0.35), ("4 · ACHOO: wide and flat; the page is gone", "sneeze", 1.85, 0.62, None)]
+    for i, (lbl, f, puff, sq, lift) in enumerate(steps):
         x = 20 + i * 222
         _sky(c, x, 308, 216, 190)
         ls.clip(c, x, 308, 216, 190)
-        cloud(k, x + 108, 398 - (sq - 1) * 60, 80, f, puff=puff, squash=sq, page=True)
+        cloud(k, x + 108, 400 - (sq - 1) * 62, 76 if f != "sneeze" else 62, f, puff=puff, squash=sq, page=lift is not None, lift=lift or 0.0)
         c.restore()
         t(c, lbl, x + 5, 492, 8.5, col=INK)
-    t(c, "SIZES · the same drawing at every size", 912, 300, 10, bold=True)
+    t(c, "SIZES", 912, 300, 10, bold=True)
     _sky(c, 912, 308, 268, 190)
     cloud(k, 962, 360, 36, "asleep"); cloud(k, 1082, 400, 92, "awake")
     t(c, "in the window", 918, 492, 8.5, col=INK); t(c, "outside, full frame", 1040, 492, 8.5, col=INK)
-    t(c, "RULES", 20, 532, 10, bold=True)
-    y = 548
-    for line in ["A cloud that stores the office's files and has a cold. It never looks at the camera and never reacts to people.",
-                 "Five puffs, one outline, a cool underside. White on the sky; no blush, no smile, no eyelashes: it is weather, not a mascot.",
-                 "Face: two dot eyes and a flat mouth. Asleep: two lines. The nose (red) only when the cold shows: full, tickle, sneeze, sniff.",
-                 "Full: wider (puff 1.3), never taller; PAM / PRIVATE sticks to its right cheek and stays there until the sneeze.",
-                 "The sneeze is a squash: it lifts and narrows on each ah…, then goes wide and flat. Paper leaves from the mouth, toward the camera.",
-                 "It makes four sounds and no words: a snore, ah…, ACHOO, sniff. Lettered in the film's title type, not in a speech bubble."]:
-        y = ls.wrap(c, "· " + line, 20, y, 9.4, 1150)
+    t(c, "HOW THE PAGE LEAVES · the blast tears it off the cheek; it is never in the mouth", 20, 528, 10, bold=True)
+    ph = [("a · stuck, flat on the cheek", 0.0, None), ("b · ah…: its top corner lifts", 0.45, None),
+          ("c · ACHOO: torn off, it opens in the air", None, 0.5), ("d · open, on the lens (frame 0)", None, 1.0)]
+    for i, (lbl, lift, op) in enumerate(ph):
+        x = 20 + i * 222
+        _sky(c, x, 536, 216, 190)
+        ls.clip(c, x, 536, 216, 190)
+        if lift is not None:
+            cloud(k, x + 30, 628, 150, "full" if lift == 0 else "tickle", puff=1.3 if lift == 0 else 1.1, squash=1.0 if lift == 0 else 1.2, page=True, lift=lift)
+        elif op < 1:
+            cloud(k, x - 30, 640, 130, "sneeze", puff=1.8, squash=0.62)
+            opening(k, x + 120, 620, 0.30, op)
+        else:
+            c.save(); page(k, x + 108, 640, s=0.62, rot=-0.10); c.restore()
+        c.restore()
+        c.set_source_rgba(1, 1, 1, 0.78); c.rectangle(x + 1, 709, 214, 16); c.fill()
+        t(c, lbl, x + 5, 720, 8.5, col=INK)
+    t(c, "RULES", 912, 528, 10, bold=True)
+    y = 544
+    for line in ["It stores the office's files and has a cold. It never looks at the camera and never reacts to people.",
+                 "Five uneven puffs, one outline, a flat cool underside. No blush, no smile, no lashes: weather, not a mascot.",
+                 "The eyes are dots or shut. The mouth is flat, or open for ah… and ACHOO. The frame after the sneeze: neutral.",
+                 "Full is wider, never taller. The sneeze is a squash of the whole body, not a face.",
+                 "Sounds, no words: a snore, ah…, ACHOO, sniff. Lettered in the title type, never in a bubble."]:
+        y = ls.wrap(c, "· " + line, 912, y, 9.0, 270)
     surf.write_to_png(out)
 
 
 def laptop_sheet(out):
-    surf, c, k = ls.base("LAPTOP", "Saved to Cloud · its screens for this film on the v3 body · the status line is also its voice")
+    surf, c, k = ls.base("LAPTOP", "Saved to Cloud · its screens on the v3 body · it reports the disaster; it does not perform · v2")
     t = ls.t
-    t(c, "SEVEN SCREENS · one face, one card; the tick is the series' stamp: every one is technically true", 20, 92, 10, bold=True)
+    t(c, "SEVEN SCREENS · one body, one card grid, one baseline; the tick is the series' stamp: each is technically true", 20, 92, 10, bold=True)
     for i, (lbl, fn) in enumerate(SCREENS):
         x, y = 20 + (i % 4) * 292, 100 + (i // 4) * 232
         ls.box(c, x, y, 286, 226, lbl)
         fn(k, *ls.laptop_body(k, x + 31, y + 14, 224))
     t(c, "RULES", 900, 344, 10, bold=True)
     y = 360
-    for line in ["The v3 laptop unchanged: same body, same eyes, a flat mouth. It never smiles.",
+    for line in ["The v3 laptop unchanged: one body drawn with one seed (identical in every frame), the same eyes, a flat mouth.",
+                 "One card: the same box, icon circle, type size and baseline on every screen; the app's name and a close mark, as dull company software has them.",
                  "It says what the card says, flat, as the card appears. Nobody answers it.",
-                 "Green tick: done. Amber: a warning nobody reads. Grey: manners.",
-                 "Its pupils go to the window for the Cloud's lines (4, 5); to RUSH's hand when he presses.",
-                 "The eye-roll: once, in the last bar, after RUSH says: Don't sneeze."]:
-        y = ls.wrap(c, "· " + line, 900, y, 9.2, 280)
+                 "The button pressed: 6 units down, its ledge gone, a shadow inside its top edge.",
+                 "Pupils to the window for the Cloud (4, 5), to RUSH's hand when he presses. The eye-roll once, in the last bar; the mouth never changes."]:
+        y = ls.wrap(c, "· " + line, 900, y, 9.0, 282)
     surf.write_to_png(out)
 
 
 def doodle_sheet(out):
-    surf, c, k = ls.base("PAM / PRIVATE", "Pam's doodle of Don · a canon lock (STORYLINE): the drawing of S1v3.5, unchanged")
+    surf, c, k = ls.base("PAM / PRIVATE", "Pam's doodle of Don · a canon lock · v1 as it is in S1v3.5, v2 the review's polish: Tomas picks")
     t = ls.t
-    t(c, "THE PAGE · open, as it lands on his desk and as he holds it", 20, 92, 10, bold=True)
-    ls.box(c, 20, 100, 560, 470)
-    page(k, 300, 335, s=1.12)
-    t(c, "THE SAME PAGE AT THE FILM'S SIZES", 610, 92, 10, bold=True)
-    for i, (lbl, s_) in enumerate((("held up beside the portrait", 0.50), ("on the desk", 0.34), ("slapping the lens: bigger than the frame", 0.80))):
-        x = 610 + i * 196
-        ls.box(c, x, 100, 190, 220, lbl)
-        ls.clip(c, x, 100, 190, 206); page(k, x + 95, 200, s=s_, rot=(-0.06, 0.10, -0.18)[i]); c.restore()
-    t(c, "CLOSED · the pink sheet, until it opens", 610, 352, 10, bold=True)
-    ls.box(c, 610, 360, 190, 210, "in RUSH's armful, in the air")
-    private_file(k, 705, 455, 110, 71, rot=-0.08)
-    c.set_source_rgb(*SKY); c.rectangle(806, 360, 190, 196); c.fill()
-    cloud(k, 890, 462, 84, "full", puff=1.3, page=True)
-    t(c, "on the Cloud's cheek", 812, 566, 8.5, col=ls.GREY)
-    t(c, "RULES", 1010, 352, 10, bold=True)
-    y = 368
-    for line in ["Blue ballpoint, wobbly; Permanent Marker for BOSS and MAKE IT BOLD!. Nothing else in the film is drawn this way.",
-                 "Closed it is a pink sheet among white ones. It opens only twice: on the lens (frame 0) and on Don's desk.",
-                 "Don is not hurt by it. He approves of it."]:
-        y = ls.wrap(c, "· " + line, 1010, y, 9.2, 172)
-    t(c, "READS AT 120 px?  the page at the size it has in the feed:", 20, 600, 10, bold=True)
-    for i, s_ in enumerate((0.26, 0.20, 0.14)):
-        page(k, 90 + i * 150, 680, s=s_)
+    for j, (lbl, v) in enumerate((("v1 · the locked drawing, unchanged", False), ("v2 · horns 15 % smaller, uneven pen pressure, BOSS and MAKE IT BOLD! bigger, the pink duller", True))):
+        x = 20 + j * 392
+        head, _, rest = lbl.partition(", ")
+        t(c, head, x, 92, 10, bold=True)
+        if rest:
+            t(c, rest, x, 104, 8.5, col=ls.GREY)
+        ls.box(c, x, 110, 384, 330)
+        V2[0] = v
+        page(k, x + 192, 276, s=0.80)
+        for i, s_ in enumerate((0.26, 0.20, 0.14)):
+            page(k, x + 70 + i * 122, 500, s=s_)
+    V2[0] = False
+    t(c, "at the film's small sizes (0.26, 0.20, 0.14)", 20, 560, 8.5, col=ls.GREY)
+    t(c, "THE SHEET · folded once: pink outside, the doodle inside", 812, 92, 10, bold=True)
+    for i, (lbl, tt_) in enumerate((("closed: in the pile, in the air, on the cheek", 0.0), ("opening: the air takes the cover", 0.5), ("open: on the lens, on his desk, in his hand", 1.0))):
+        y = 110 + i * 152
+        ls.box(c, 812, y, 368, 146, lbl)
+        ls.clip(c, 812, y, 368, 132)
+        if tt_ == 0:
+            private_file(k, 900, y + 66, 84, 71, rot=-0.08)
+            c.set_source_rgb(*SKY); c.rectangle(990, y + 6, 180, 120); c.fill(); cloud(k, 1070, y + 66, 66, "full", puff=1.3, page=True)
+        else:
+            opening(k, 996, y + 66, 0.30, tt_)
+        c.restore()
+    t(c, "RULES", 20, 592, 10, bold=True)
+    y = 608
+    for line in ["Blue ballpoint, wobbly; Permanent Marker for BOSS and MAKE IT BOLD!. Nothing else in the film is drawn this way. No other words or jokes are added to it.",
+                 "It is Don: the bald dome with its shine, the grey tufts over the ears, the tie. The horns are hers.",
+                 "Closed it is a pink sheet among white ones. It opens twice: on the lens (frame 0) and on Don's desk. Don is not hurt by it. He approves of it."]:
+        y = ls.wrap(c, "· " + line, 20, y, 9.4, 1150)
     surf.write_to_png(out)
 
 
 def main(out):
     os.makedirs(out, exist_ok=True)
-    cloud_sheet(os.path.join(out, "uptimez-cloud-v1-sheet.png"))
-    laptop_sheet(os.path.join(out, "uptimez-laptop-stc-v1-sheet.png"))
-    doodle_sheet(os.path.join(out, "uptimez-doodle-v1-sheet.png"))
+    cloud_sheet(os.path.join(out, "uptimez-cloud-v2-sheet.png"))
+    laptop_sheet(os.path.join(out, "uptimez-laptop-stc-v2-sheet.png"))
+    doodle_sheet(os.path.join(out, "uptimez-doodle-v2-sheet.png"))
 
 
 if __name__ == "__main__":
