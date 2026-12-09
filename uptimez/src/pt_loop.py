@@ -1326,6 +1326,7 @@ import iwry_mouths as _im
 
 LIP_LEAD = 2 / 30
 _NOW = [0.0]
+_DON_MOUTH_S = [1.0]
 try:
     _LIPS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pt_lips.json")))
 except FileNotFoundError:
@@ -1360,7 +1361,9 @@ if not getattr(rv, "_pt_lips", False):
         o = _don0(k, x, feet, s, *a, **kw)
         code = lip("DON")
         if code and o and "head" in o:
-            _mouth_on(k, o["head"], s, lambda: _im.don_mouth(k, (0, 0), code, chin=kw.get("chin", 0)))
+            m = _DON_MOUTH_S[0]
+            _mouth_on(k, (o["head"][0], o["head"][1] + (4 + 28) * s * (1 - m)), s * m,
+                      lambda: _im.don_mouth(k, (0, 0), code, chin=kw.get("chin", 0)))
         return o
 
     def _pam_l(k, *a, **kw):
@@ -1376,3 +1379,153 @@ _frame0 = frame
 def frame(k, t):
     _NOW[0] = t % L
     _frame0(k, t)
+
+
+# ================================================================ v4 motion (docs/rules-motion.md; Tomas 9 Dec: "tvarkom judesį")
+# Shared: a blink per character on a seeded, jittered schedule (2 frames closing, 1 shut, 3 opening, a half-shut
+# drawing each way), a breath (torso scale on a ~100-frame sine, a phase per character), a damped overshoot.
+# Bar 1 first (the slam): anticipation, a 3-frame strike on ones, 3 frames of hit-stop, a decaying shake, the settle.
+import random as _random
+
+FPB = 56                                                              # frames per bar
+_DON_MOUTH_S = [1.0]
+
+
+def _blink_times(who):
+    r = _random.Random(sum(map(ord, who)) * 7)
+    out, f = [], r.uniform(20, 50)
+    n = int(round(L * 30))
+    while f < n - 10:
+        out.append(f); f += r.uniform(63, 117)                        # every 60-120 frames, jittered
+    return out
+
+
+_BLINKS = {w: _blink_times(w) for w in ("DON", "RUSH")}
+
+
+def blink(who, extra=()):
+    """0 open, 0.5 half, 1 shut at this frame."""
+    f = _NOW[0] * 30
+    for b in list(_BLINKS.get(who, ())) + list(extra):
+        d = f - b
+        if 0 <= d < 6:
+            return (0.5, 1.0, 1.0, 0.7, 0.4, 0.15)[int(d)]
+    return 0.0
+
+
+def _lids(k, skin, amount, r=13.5):
+    """Lids over both eyes in the face's own units (eyes at (+-17, 0)): skin down from the top, a lid line."""
+    c = k.c
+    for sx in (-17, 17):
+        c.save()
+        c.new_path(); c.arc(sx, 0, r + 1.2, 0, 2 * math.pi); c.clip()
+        yl = -r - 2 + (2 * r + 2) * (0.5 + 0.5 * amount) * amount ** 0.3
+        yl = min(yl, 3.0)
+        c.set_source_rgb(*skin); c.rectangle(sx - r - 2, -r - 3, 2 * r + 4, yl + r + 3); c.fill()
+        if amount >= 0.95:
+            c.set_source_rgb(*skin); c.rectangle(sx - r - 2, -r - 3, 2 * r + 4, 2 * r + 6); c.fill()
+        c.restore()
+        c.set_source_rgb(*INK); c.set_line_width(3.2); c.set_line_cap(1)
+        yy = 2.0 if amount >= 0.95 else yl
+        hw = math.sqrt(max(1.0, r * r - yy * yy)) if abs(yy) < r else 3
+        c.move_to(sx - hw, yy); c.curve_to(sx - hw * 0.4, yy + 2.5, sx + hw * 0.4, yy + 2.5, sx + hw, yy); c.stroke()
+
+
+def breath(who):
+    ph = {"DON": 0.0, "PAM": 2.1, "RUSH": 4.0}.get(who, 1.0)
+    return 1.0 + 0.012 * math.sin(2 * math.pi * _NOW[0] * 30 / 100 + ph)
+
+
+def overshoot(g, amp=1.0, decay=0.28, w=0.85):
+    """A damped bounce after an arrival, g frames ago: amp at 0, through zero, shrinking (closed form)."""
+    return amp * math.exp(-decay * g) * math.cos(w * g) if g >= 0 else 0.0
+
+
+_NO_BLINK = ("pleased", "happy", "smug", "squint", "hollow", "ew")
+_don1, _rush1 = dv.don, rv.rush
+
+
+def _don_m(k, x, feet, s=1.0, pose="stand", face="neutral", *a, **kw):
+    o = _don1(k, x, feet, s, pose, face, *a, **kw)
+    b = blink("DON")
+    if b and face not in _NO_BLINK and o and "head" in o:
+        _mouth_on(k, (o["head"][0], o["head"][1] + 4 * s), s, lambda: _lids(k, kit.PEOPLE["DON"]["skin"], b))
+    return o
+
+
+def _rush_m(k, x, feet, s=1.0, pose="stand", face="neutral", *a, **kw):
+    o = _rush1(k, x, feet, s, pose, face, *a, **kw)
+    b = blink("RUSH")
+    if b and face not in _NO_BLINK and o and "head" in o:
+        _mouth_on(k, (o["head"][0], o["head"][1]), s, lambda: _lids(k, kit.PEOPLE["RUSH"]["skin"], b, r=14.0))
+    return o
+
+
+if not getattr(rv, "_pt_motion", False):
+    rv._pt_motion = True
+    dv.don, rv.rush = _don_m, _rush_m
+
+
+def b1_don_v4(k, u):
+    f = u * FPB
+    fe = f if f < 7 else (7.0 if f < 10 else f - 3)                   # hit-stop: 3 frames held on the contact
+    g = fe - 7                                                         # frames since the contact (after the stop)
+    X, F_, S_ = to_screen(CAM_A, *DON_DOOR)
+    land = to_screen(CAM_A, 828, DESK_TOP)
+    bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+    sh = (X - 40 * S_, F_ + (bt + 14) * S_)
+    start = (sh[0] - 0.62 * 96 * S_, sh[1] - 0.30 * 96 * S_)           # the sheet held up at head height (frame 0)
+    back = (sh[0] - 0.50 * 96 * S_, sh[1] - 0.55 * 96 * S_)            # the anticipation: higher and back
+    if fe < 4:                                                         # anticipation: up and back, the body with it
+        a = ease(fe / 4)
+        target = (lerp(start[0], back[0], a), lerp(start[1], back[1], a))
+        fwd = -2.5 * a
+    elif fe < 7:                                                       # the strike: 3 frames, accelerating
+        q = ((fe - 4) / 3) ** 2
+        r0, a0 = math.hypot(back[0] - sh[0], back[1] - sh[1]), math.atan2(back[1] - sh[1], back[0] - sh[0])
+        r1, a1 = math.hypot(land[0] - sh[0], land[1] - sh[1]), math.atan2(land[1] - sh[1], land[0] - sh[0])
+        if a1 > 0 > a0:
+            a0 += 2 * math.pi                                          # the short way round: down the front, an arc
+        rr, aa = lerp(r0, r1, q), lerp(a0, a1, q)                      # (a straight line passed by the shoulder: 56 deg)
+        target = (sh[0] + rr * math.cos(aa), sh[1] + rr * math.sin(aa))
+        fwd = lerp(-2.5, 1.2, q)
+    else:                                                              # the settle: a damped bounce onto +2.5 deg
+        target = land
+        fwd = 0.2 + overshoot(g, 1.0)
+    rot = -math.radians(fwd)                                           # forward = toward the desk (screen-left)
+    br = breath("DON")
+    # the hand's target in the rig's own (leaning, breathing) frame, so the palm stays on the sheet
+    dx, dy = target[0] - X, target[1] - F_
+    tx = X + dx * math.cos(-rot) - dy * math.sin(-rot)
+    ty = F_ + (dx * math.sin(-rot) + dy * math.cos(-rot)) / br
+    ang, _h = kit_ik(kit.PEOPLE["DON"], S_, -1, tx, ty, X, F_, low=True)
+    kit.ARM_POSES["pt_slam"] = ang + (8, 0)
+    shake = 9.0 * max(0.0, 1 - g / 6.0) * math.cos(g * math.pi) if 0 <= g < 6 and f >= 7 else 0.0
+    c = k.c
+    c.save(); c.translate(0, shake)
+
+    def sheet(k):                                                      # the printout comes down under his palm
+        px, py = (target[0], target[1]) if fe < 7 else land
+        printout(k, px - 6, py + 6, -0.10 - 0.25 * max(0.0, (7 - fe) / 7), 1.0, flat=0.42)
+
+    def don(k):
+        R.contact(k, X, F_ + 2, 34 * S_ / 0.6)
+        k.c.save(); k.c.translate(X, F_); k.c.rotate(rot); k.c.scale(1, br); k.c.translate(-X, -F_)
+        _DON_MOUTH_S[0] = 1.4                                          # he shouts: the spoken mouths bigger
+        try:
+            with canon_hands.people(left="palm"):
+                dv.don(k, X, F_, S_, "pt_slam", "panic", look=(-0.3, 0.2))
+        finally:
+            _DON_MOUTH_S[0] = 1.0
+            k.c.restore()
+    stage(k, CAM_A, on_desk=[_scr(sheet)], front=[don], pam=False)
+    hd = (0.0, (bt - 94) * S_ + 6)
+    scalp = (X - 6 + hd[0] * math.cos(rot) - hd[1] * math.sin(rot), F_ + hd[0] * math.sin(rot) + hd[1] * math.cos(rot) * br)
+    overhead_tiles(k, WORDS, 270, 108, scalp, 400)
+    if 7 <= f < 26:                                                    # SLAM! pops on the contact frame
+        pop = 1.0 + 0.35 * math.exp(-max(0.0, f - 7) / 2.0)
+        sfx(k, "SLAM!", max(110, land[0] - 10), land[1] - 70, 56 * pop, rot=-0.1, fill=(1, 1, 1))
+    c.restore()
+
+
+BARS[0] = b1_don_v4

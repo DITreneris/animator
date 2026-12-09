@@ -215,7 +215,7 @@ LINES = [("DON", "Make it bold! Authentic! Viral!", 0.04, 1.80),
          ("DON", "...Finally.", 7 * B + 0.08, 0.70),
          ("DON", "A post about me.", 7 * B + 0.74, 1.12),
          ("LAPTOP", "Ugh.", 8 * B + 0.55, 0.60)]
-SFX = [(slam, 0.20, 0.9), (squeak, B + 0.19, 0.35), (clunk, B + 1.55, 0.6), (pssht, 2 * B + 0.19, 0.5),
+SFX = [(slam, 7 / 30, 0.9), (squeak, B + 0.19, 0.35), (clunk, B + 1.55, 0.6), (pssht, 2 * B + 0.19, 0.5),
        (clunk, 2 * B + 1.60, 0.6), (lambda: typing(0.55), 3 * B + 0.60, 0.5), (chime, 4 * B + 0.75, 0.45),
        (thud, 5 * B + THUD_T, 0.9), (pop, 6 * B + 0.02, 0.5), (chime, 6 * B + 0.10, 0.3), (whoosh, 8 * B + 1.30, 0.5)]
 
