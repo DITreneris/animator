@@ -1136,13 +1136,13 @@ def b7_don_v10(k, u):
     cam = (R.DON_HOME[0], R.DON_HOME[1] - (ft - 480) / z, z)
     if moved:
         bt = -300 * kit.PEOPLE["DON"]["h"] + 78
-        kit.ARM_POSES["pt_chest"] = kit_ik(kit.PEOPLE["DON"], sc_, -1, 270 + 6 * sc_, ft + (bt + 54) * sc_, 270, ft,
+        kit.ARM_POSES["pt_chest"] = kit_ik(kit.PEOPLE["DON"], sc_, -1, 270 + 14 * sc_, ft + (bt + 44) * sc_, 270, ft,
                                            low=True)[0] + (8, 0)
     out = {}
 
     def don(k):
         R.contact(k, 270, ft + 2, 34 * sc_ / 0.6)
-        with canon_hands.people(left="salute" if moved else "quiet"):
+        with canon_hands.people(left="palm" if moved else "quiet")   # canon row "Palm on his own chest" (9 Dec):
             out["p"] = dv.don(k, 270, ft, sc_, "pt_chest" if moved else "stand",
                               "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
     stage(k, cam, front=[don], pam=False)
