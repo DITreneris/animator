@@ -59,9 +59,9 @@ def desk(k, y=760):
     k.c.set_source_rgba(0, 0, 0, 0.12); k.c.rectangle(-20, y, 580, 14); k.c.fill()
 
 
-def printout(k, x, y, rot, s=1.0, seed=710):
+def printout(k, x, y, rot, s=1.0, seed=710, flat=1.0):
     c = k.c
-    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    c.save(); c.translate(x, y); c.scale(1.0, flat); c.rotate(rot); c.scale(s, s)
     rect(k, -70, -46, 140, 92, PAPER, seed, lw=2)
     c.set_source_rgb(0.70, 0.72, 0.76); c.set_line_width(2.4)
     for i in range(5):
@@ -73,16 +73,16 @@ def printout(k, x, y, rot, s=1.0, seed=710):
 def b1_don(k, u):
     pt4.accent_wall(k, "DON")
     slam = ease(clamp(u / 0.12))                                   # the hand is already coming down at frame 0
-    target = (lerp(400, 385, slam), lerp(735, 790, slam))
-    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], 1.9, 1, target[0], target[1], 250, 1150)
+    target = (lerp(430, 425, slam), lerp(720, 800, slam))           # the palm lands on the sheet on the desk
+    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], 1.9, 1, target[0], target[1], 250, 1150, low=True)   # elbow down by his side (262)
     kit.ARM_POSES["pt_slam"] = (-8, 0) + ang                        # fixed bones, elbow out (of_scenes.ik2)
     desk(k)
-    printout(k, hx - 4, hy + 10, 0.10, 1.2)                         # the printout goes where his palm lands
+    printout(k, 425, 808, 0.10, 1.25, flat=0.42)                     # flat on the desk top (y 760), under his palm
     with canon_hands.people(right="palm"):
         dv.don(k, 250, 1150, 1.9, "pt_slam", "panic", look=(0.3, 0.2))
     pt4.tile_bubble(k, WORDS, 270, 100, (230, 520), 400)
     if u < 0.30:
-        sfx(k, "SLAM!", 440, 680, 60, rot=0.1, fill=(1, 1, 1))
+        sfx(k, "SLAM!", 400, 890, 60, rot=0.1, fill=(1, 1, 1))     # on the desk's front, clear of his arm
 
 
 PAM_X, PAM_FEET, PAM_S = 150, 1060, 1.85
@@ -165,6 +165,12 @@ def b2_pam(k, u):
     f = clamp((u - 0.62) / 0.33)
     x = lerp(110, 430, strike) if f <= 0 else 430                   # the tip runs the tile's width with the red line
     a1, a2 = _arm_for(x)
+    if f > 0:                                                         # done: the marker stood up like a staff
+        e = ease(clamp(f / 0.6))
+        a1, a2 = lerp(a1, 20.0, e), lerp(a2, 70.0, e)
+    if f > 0:                                                         # the tile falls BEHIND her: never across her face
+        x_, y_ = pt4.fall(f, 270, 100 + 18 + 74 + 12 + 37, 110, 900, side=-1)
+        pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
     with canon_hands.people(right=_HELD):
         pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, a1, a2), "stare", look=(0.9, -0.9))
         rec = last_hand(1)
@@ -173,9 +179,6 @@ def b2_pam(k, u):
         sx, sy = slots["AUTHENTIC!"]
         if f <= 0:
             pt4.big_tile(k, "AUTHENTIC!", sx, sy, 412, strike=strike)
-        else:
-            x_, y_ = pt4.fall(f, sx, sy, 110, 900, side=-1)
-            pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
 
     pt4.tile_bubble(k, WORDS, 270, 100, (200, 470), 410, hide=("AUTHENTIC!",), extra=extra)
     cx, cy, ang, w, side = grip(k, rec, None, flip=1)
@@ -292,7 +295,7 @@ def b7_don(k, u):
     if moved:                                       # palm on his chest, the screen-right arm, elbow out and down: dv.POSE_CHEST
         sc_, ft = lerp(1.9, 2.2, lean), lerp(1150, 1250, lean)       # folded to the collar (read as "hand at his chin")
         bt = -300 * kit.PEOPLE["DON"]["h"] + 78
-        kit.ARM_POSES["pt_chest"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], sc_, 1, 270 + 10 * sc_, ft + (bt + 74) * sc_, 270, ft)[0]
+        kit.ARM_POSES["pt_chest"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], sc_, 1, 270 + 14 * sc_, ft + (bt + 44) * sc_, 270, ft, low=True)[0]   # mid-chest, elbow low: cold test 2/2 "me? flattered" (bt+74 read as the belly 2/2, bt+34 as the chin)
     with canon_hands.people(right="palm" if moved else "quiet"):
         p = dv.don(k, 270, lerp(1150, 1250, lean), lerp(1.9, 2.2, lean), "pt_chest" if moved else "stand",
                    "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)

@@ -71,7 +71,7 @@ def ik2(hand, shoulder, l1, l2, side):
     return (shoulder[0] + ux * a - uy * h * side, shoulder[1] + uy * a + ux * h * side)
 
 
-def kit_ik(p, s, side, tx, ty, x, feet, ln=48, max_reach=88.0):
+def kit_ik(p, s, side, tx, ty, x, feet, ln=48, max_reach=88.0, low=False):
     """kit arm angles (a1 upper, a2 fore relative) for kit.person's arm `side` toward screen (tx, ty), through the
     canon's of_scenes.ik2: two bones of fixed length (ln), the elbow OUT from the body, the reach capped so the
     elbow keeps a real bend (rules: "an elbow under about 20 deg that does not hang is a pole"). The hand lands
@@ -84,7 +84,7 @@ def kit_ik(p, s, side, tx, ty, x, feet, ln=48, max_reach=88.0):
     if r > max_reach:
         t = (sh[0] + dx * max_reach / r, sh[1] + dy * max_reach / r)
     cands = [ik2(t, sh, ln, ln, sd) for sd in (1, -1)]
-    el = max(cands, key=lambda e: e[0] * side)                       # the elbow away from the body
+    el = max(cands, key=lambda e: e[1] if low else e[0] * side)     # low: lesson 262's ELBOW_RULE (the lower elbow); else away from the body
     a1 = math.degrees(math.atan2(el[0] - sh[0], el[1] - sh[1]))
     a2 = math.degrees(math.atan2(t[0] - el[0], t[1] - el[1])) - a1
     return (a1, a2), (x + t[0] * s, feet + t[1] * s)
