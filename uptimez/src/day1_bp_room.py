@@ -26,8 +26,11 @@ mt = film.mt
 # perspective: bp_set._floor's seams narrow to 0.58 at y 403 from 1.0 at y 668, which puts the horizon at y ~37.
 HORIZON = 37.0
 H1 = {"DON": 354, "SOFIA": 339, "PAM": 329, "ROBOT": 371}            # Day One rigs at 1.0, measured
-REF = {"DON": (221, 500), "SOFIA": (164, 458), "PAM": (164 * 1.1, 418), "ROBOT": (148, 500)}   # canon height at its home plane
-# Pam x1.1 (Tomas: "Pam gali buti didesne uz stalo"; x1.2 made her a giant beside Sofía): more of her above the desk.
+# Heights from the Day One cast's own canon sheet (characters/uptimez-sofia-v4-sheet.png, HEIGHT LINE-UP):
+# PAM 1.02, SOFIA 1.02 (same as Pam), DON 1.12. Don anchors the room: 221 at the Blueprint front plane (500).
+V4 = {"DON": 1.12, "SOFIA": 1.02, "PAM": 1.02}
+REF = {"DON": (221, 500), "SOFIA": (221 * V4["SOFIA"] / V4["DON"], 500), "PAM": (221 * V4["PAM"] / V4["DON"], 500),
+       "ROBOT": (148, 500)}
 
 
 def scale(who, feet):
@@ -165,13 +168,13 @@ def sheets(d):
     Z = 1.2
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W * Z) + 40, int(H * Z) + 140)
     c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
-    corp(c, "DAY ONE v4 · the Blueprint office, depth scale (farther = smaller), Pam x1.1", 20, 50, 28, kit.INK, True)
+    corp(c, "DAY ONE v4 · heights from the v4 sheet (Pam = Sofía, Don x1.10)", 20, 50, 28, kit.INK, True)
     wrap(c, "9:00, frame 0. No partition: DON 2.0 beside Don from the start. Scales follow the canon floor's perspective (horizon y 37): Don %d at his desk (452), "
             "Sofía %d at the machine (450) and %d at 9:02 (508), Pam %d behind her desk, DON 2.0 %d."
             % (H1["DON"] * SC["DON"], H1["SOFIA"] * SC["SOFIA"], H1["SOFIA"] * scale("SOFIA", 508), H1["PAM"] * SC["PAM"],
                H1["ROBOT"] * SC["ROBOT"]), 20, 82, 16, int(W * Z))
     c.save(); c.translate(20, 118); c.scale(Z, Z); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
-    p = os.path.join(d, "day1_bp_room_v5.png"); s.write_to_png(p); out.append(p)
+    p = os.path.join(d, "day1_bp_room_v6.png"); s.write_to_png(p); out.append(p)
     W, H = 540, 960
     setup_gag()
     gx, gy = bps.G(mt.CAM[0], mt.CAM[1])
@@ -189,7 +192,7 @@ def sheets(d):
         x = 14 + i * (270 + 14)
         c.save(); c.translate(x, 70); c.scale(0.5, 0.5); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
         c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(12); c.move_to(x, 58); c.show_text(lbl)
-    p = os.path.join(d, "day1_bp_cams_v5.png"); s.write_to_png(p); out.append(p)
+    p = os.path.join(d, "day1_bp_cams_v6.png"); s.write_to_png(p); out.append(p)
     return out
 
 
