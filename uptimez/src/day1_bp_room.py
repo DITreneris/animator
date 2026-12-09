@@ -69,8 +69,13 @@ def coffee_corner(k, st):
     c.restore()
 
 
+NO_PARTITION = True   # Tomas, 9 Dec: "ismesk" - the partition is out; DON 2.0 stands beside Don from frame 0
+
+
 def zone_b(k, st):
     c = k.c
+    if NO_PARTITION:
+        st = dict(st, part=1.0)                    # the railway is there from the start, nothing slides
     tx, ty, trx, tryy = sb.TRACK
     c.save(); don_space(c)
     if st["part"] > 0.5:
@@ -88,7 +93,7 @@ def zone_b(k, st):
         if st["train"] is not None:
             dk.train(k, tx, ty, trx, tryy, st["train"], button_y=sb.DESK_TOP - 16, pressed=st["pressed"], plaque=True)
     c.restore()
-    if st["part"] < 1:
+    if st["part"] < 1 and not NO_PARTITION:
         off = PART_TRAVEL * anim.ease(st["part"])
         x0, x1, feet, h = PART
         dk.partition(k, x0 + off, x1 + off, feet - h, feet)
@@ -161,19 +166,19 @@ def sheets(d):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(W * Z) + 40, int(H * Z) + 140)
     c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
     corp(c, "DAY ONE v4 · the Blueprint office, depth scale (farther = smaller), Pam x1.1", 20, 50, 28, kit.INK, True)
-    wrap(c, "9:00, frame 0. Scales follow the canon floor's perspective (horizon y 37): Don %d at his desk (452), "
-            "Sofía %d at the machine (450) and %d at 9:02 (508), Pam %d behind her desk, DON 2.0 %d behind a %d partition."
+    wrap(c, "9:00, frame 0. No partition: DON 2.0 beside Don from the start. Scales follow the canon floor's perspective (horizon y 37): Don %d at his desk (452), "
+            "Sofía %d at the machine (450) and %d at 9:02 (508), Pam %d behind her desk, DON 2.0 %d."
             % (H1["DON"] * SC["DON"], H1["SOFIA"] * SC["SOFIA"], H1["SOFIA"] * scale("SOFIA", 508), H1["PAM"] * SC["PAM"],
-               H1["ROBOT"] * SC["ROBOT"], PART[3]), 20, 82, 16, int(W * Z))
+               H1["ROBOT"] * SC["ROBOT"]), 20, 82, 16, int(W * Z))
     c.save(); c.translate(20, 118); c.scale(Z, Z); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
-    p = os.path.join(d, "day1_bp_room_v4.png"); s.write_to_png(p); out.append(p)
+    p = os.path.join(d, "day1_bp_room_v5.png"); s.write_to_png(p); out.append(p)
     W, H = 540, 960
     setup_gag()
     gx, gy = bps.G(mt.CAM[0], mt.CAM[1])
     shots = [("CAM01 · coffee, 9:00", (622, 360, 2.6), 4.0, 0),
              ("CAM02 · the gag at contact", (gx, gy, mt.CAM[2] / SC["SOFIA"]), 4.0, mt.HIT - 1),
              ("CAM03 · 9:02 Sofía and Don", (335, 380, 2.6), 4.0, None),
-             ("CAM04 · 9:10 Don, DON 2.0, Pam points", (528, 330, 1.24), 9.8, None)]
+             ("CAM04 · 9:10 Pam points at DON 2.0", (528, 330, 1.24), 9.8, None)]
     lays = bps.layers(W, H, [cm for _, cm, _, _ in shots])
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4 * 270 + 5 * 14, 480 + 84)
     c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
@@ -184,7 +189,7 @@ def sheets(d):
         x = 14 + i * (270 + 14)
         c.save(); c.translate(x, 70); c.scale(0.5, 0.5); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
         c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(12); c.move_to(x, 58); c.show_text(lbl)
-    p = os.path.join(d, "day1_bp_cams_v4.png"); s.write_to_png(p); out.append(p)
+    p = os.path.join(d, "day1_bp_cams_v5.png"); s.write_to_png(p); out.append(p)
     return out
 
 
