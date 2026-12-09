@@ -128,12 +128,15 @@ def _solve(x, prev=None):
             a2 = A2_RANGE[0] + (A2_RANGE[1] - A2_RANGE[0]) * j / 142
             tx, ty = _tip(a1, a2)
             e = math.hypot(tx - x, ty - TILE_Y) + 0.15 * abs(a1 - 22)
+            if HAND_MAX_Y[0] is not None and _pam_arm(a1, a2)[0][1] > HAND_MAX_Y[0]:
+                e += 1000                                             # her fist above the desk top, never behind it
             if best is None or e < best[0]:
                 best = (e, a1, a2)
     return best[1], best[2]
 
 
 _PATH = {}
+HAND_MAX_Y = [None]                                                   # v9: the desk top in the frame, minus a margin
 
 
 def _build_path():
@@ -158,6 +161,8 @@ def _build_path():
                 b2 = min(A2_RANGE[1], max(A2_RANGE[0], a2 + j * 0.25))
                 tx, ty = _tip(b1, b2)
                 e = math.hypot(tx - x, ty - TILE_Y) + 0.02 * (abs(b1 - a1) + abs(b2 - a2))
+                if HAND_MAX_Y[0] is not None and _pam_arm(b1, b2)[0][1] > HAND_MAX_Y[0]:
+                    e += 1000
                 if best is None or e < best[0]:
                     best = (e, b1, b2)
         a1, a2 = best[1], best[2]
@@ -418,3 +423,471 @@ def frame(k, t):
     hands_lr.frame(cut=cut)
     i, u = bar_of(t % L)
     BARS[i](k, u)
+
+
+# ================================================================ v9: the canon room (Tomas 9 Dec)
+# "paimk sceną pagal kanoną", "yra stalas", "nereikia Mom daiktų, gali stovėti nugara, o ant stalo kompas".
+# The room is the Blueprint's (pt_room: the-blueprint/set-16x9.md, bp_set copied from the canon). Every shot is a
+# camera (cx, cy, z) into that world; people stand on its floor lines with contact shadows: Pam behind the desk at
+# her place (694, BACK 418, 0.50); Don at the desk's right end by his own door (872, 452, 0.60) for the slam, at home
+# (476, FRONT 500, 0.60) for the reaction; RUSH in front of the desk (770, 452, 0.60), turned to it from behind for the
+# laptop, which stands on the desk top at its left end facing us (and him). No Mom, none of her things on the desk.
+import pt_room as R
+import bp_set as _bs
+
+_BASE = [None]
+DESK_TOP = _bs.TOP_FRONT - 2                       # where things stand on the desk (world)
+RUSH_W = (795, 452, 0.60)
+DON_DOOR = (872, 452, 0.60)
+PAM_W = (694, _bs.BACK, 0.62)                      # (as RUSH: kit's Pam at 0.62 is the canon Pam's size)
+LAP_W = (728, DESK_TOP - 0.76 * 52, 52)            # laptop_body's (x, y, w): its deck on the desk top, its screen
+                                                    # below his shoulder line and left of his head (his reach)
+CAM_A = (840, 260, 2.6)                            # 1  Don at the desk's right end
+CAM_B = (700, 255, 2.6)                            # 2  Pam at her place
+CAM_C = (785, 300, 2.4)                            # 3  RUSH in front of the desk
+CAM_D = (775, 330, 3.2)                            # 4b 5? 6b  over RUSH's shoulder at the laptop
+CAM_L = (754, 316, 8.8)                            # 5 7 9  the laptop's screen (inserts, no hand)
+
+
+def to_screen(cam, x, y, s=None):
+    cx, cy, z = cam
+    X, Y = 270 + z * (x - cx), 480 + z * (y - cy)
+    return (X, Y) if s is None else (X, Y, s * z)
+
+
+def _scr(fn):
+    """Draw fn in frame units (540x960) from inside the room's view: the shot's actors between the room's planes."""
+    def d(k):
+        c = k.c
+        c.save(); c.set_matrix(_BASE[0]); fn(k); c.restore()
+    return d
+
+
+def _fig(fn):
+    def d(k):
+        hands_lr.figure(); fn(k)
+    return d
+
+
+def stage(k, cam, behind=(), on_desk=(), front=(), pam=True, pam_face="stare", pam_look=(0.9, -0.9)):
+    """The room under cam; behind/on_desk are world callables or _scr-wrapped frame callables; front: frame units,
+    drawn after the room."""
+    c = k.c
+    _BASE[0] = c.get_matrix()
+    c.save(); R.view(c, *cam)
+    b = list(behind)
+    b = [_fig(fn) for fn in b]
+    front = [_fig(fn) for fn in front]
+    if pam:
+        def pam_bg(k):
+            hands_lr.figure()
+            R.contact(k, PAM_W[0], PAM_W[1], 28)
+            with canon_hands.people():
+                pm.pam(k, *PAM_W, "stand", pam_face, look=pam_look)
+        b.insert(0, pam_bg)
+    R.room(k, behind=b, on_desk=on_desk, front=(), chairs=(True, False))
+    c.restore()
+    for fn in front:
+        fn(k)
+
+
+def _laptop_world(screen_fn=None):
+    def d(k):
+        sx, sy, sw, sh = ls.laptop_body(k, *LAP_W)
+        if screen_fn:
+            screen_fn(k, sx, sy, sw, sh)
+    return d
+
+
+# ---------------------------------------------------------------- 1: Don slams the new printout on the desk
+def b1_don(k, u):
+    slam = ease(clamp(u / 0.12))
+    X, F_, S_ = to_screen(CAM_A, *DON_DOOR)
+    land = to_screen(CAM_A, 828, DESK_TOP)                            # on the desk top, by its right end
+    target = (lerp(land[0] + 10, land[0], slam), lerp(land[1] - 80, land[1], slam))
+    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], S_, -1, target[0], target[1], X, F_, low=True)
+    kit.ARM_POSES["pt_slam"] = ang + (8, 0)                           # his RIGHT hand (screen left): the desk is on his right
+
+    def sheet(k):
+        printout(k, land[0] - 4, land[1] + 4, -0.10, 0.9, flat=0.42)
+
+    def don(k):
+        R.contact(k, X, F_ + 2, 34 * S_ / 0.6)
+        with canon_hands.people(left="palm"):
+            dv.don(k, X, F_, S_, "pt_slam", "panic", look=(-0.3, 0.2))
+    stage(k, CAM_A, on_desk=[_scr(sheet)], front=[don], pam=False)
+    head = (X, F_ + (-300 * kit.PEOPLE["DON"]["h"] + 78 - 94) * S_)
+    pt4.tile_bubble(k, WORDS, 270, 100, (X - 20, head[1] + 10), 400)
+    if u < 0.30:
+        sfx(k, "SLAM!", max(40, land[0] - 150), land[1] - 110, 56, rot=-0.1, fill=(1, 1, 1))
+
+
+# ---------------------------------------------------------------- 2: Pam at her place strikes AUTHENTIC
+_PAM_SCREEN = to_screen(CAM_B, *PAM_W)
+
+
+def b2_pam_v9(k, u):
+    global PAM_X, PAM_FEET, PAM_S
+    PAM_X, PAM_FEET, PAM_S = to_screen(CAM_B, *PAM_W)
+    HAND_MAX_Y[0] = to_screen(CAM_B, 0, DESK_TOP)[1] - 30
+    if not getattr(b2_pam_v9, "_built", False):
+        _PATH.clear(); _build_path(); b2_pam_v9._built = True
+    c = k.c
+    _BASE[0] = c.get_matrix()
+    c.save(); R.view(c, *CAM_B)
+
+    def behind(k):                                                    # Pam and her marker, behind the desk
+        c.save(); c.set_matrix(_BASE[0])
+        R_ = PAM_S / 0.5
+        c.save(); c.set_matrix(_BASE[0]); c.restore()
+        _b2_actors(k, u)
+        c.restore()
+    R.room(k, behind=[behind], chairs=(True, False))
+    c.restore()
+    _b2_bubble(k, u)
+
+
+def _b2_actors(k, u):
+    strike = ease(clamp((u - 0.10) / 0.40))
+    f = clamp((u - 0.62) / 0.33)
+    x = lerp(110, 430, strike) if f <= 0 else 430
+    a1, a2 = _arm_for(x)
+    if f > 0:
+        e = ease(clamp(f / 0.6))
+        a1, a2 = lerp(a1, 20.0, e), lerp(a2, 70.0, e)
+    R.contact(k, PAM_X, PAM_FEET, 28 * PAM_S / 0.5)
+    with canon_hands.people(right=_HELD):
+        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, a1, a2), "stare", look=(0.9, -0.9))
+        rec = last_hand(1)
+    cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
+    marker(k.c, cx, cy, ang, w)
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
+
+
+def _b2_bubble(k, u):
+    strike = ease(clamp((u - 0.10) / 0.40))
+    f = clamp((u - 0.62) / 0.33)
+
+    def extra(k, slots):
+        sx, sy = slots["AUTHENTIC!"]
+        if f <= 0:
+            pt4.big_tile(k, "AUTHENTIC!", sx, sy, 412, strike=strike)
+        else:
+            x_, y_ = pt4.fall(f, sx, sy, 110, 900, side=-1)
+            pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
+    head_y = PAM_FEET + (pm.BT - 94) * PAM_S
+    pt4.tile_bubble(k, WORDS, 270, 100, (PAM_X - 40, head_y + 10), 410, hide=("AUTHENTIC!",), extra=extra)
+    if f >= 1:
+        sfx(k, "CLUNK", 300, 660, 44, rot=-0.1, fill=(1, 1, 1))
+
+
+# ---------------------------------------------------------------- 3: RUSH, in front of the desk, sprays VIRAL
+def b3_rush_v9(k, u):
+    mist = clamp((u - 0.10) / 0.30) if u < 0.62 else 0.0
+    f = clamp((u - 0.62) / 0.33)
+    X, F_, S_ = to_screen(CAM_C, *RUSH_W)
+    kit.ARM_POSES["pt_spray"] = SPRAY
+
+    def rush(k):
+        R.contact(k, X, F_ + 2, 30 * S_ / 0.6)
+        with canon_hands.people(right=_HELD):
+            rv.rush(k, X, F_, S_, "pt_spray", "ew", look=(0.7, -0.8), seed=639)
+            rec = last_hand(1)
+        skin = kit.PEOPLE["RUSH"]["skin"]
+        cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+        if math.sin(ang) > 0:
+            cx, cy, ang, w, side = grip(k, rec, None, flip=-1)
+        canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "back")
+        k.c.save(); k.c.translate(cx, cy); k.c.rotate(ang + math.pi / 2); bottle(k, 0, 0, w * 0.62, tall=1.9); k.c.restore()
+        canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "front")
+    stage(k, CAM_C, on_desk=[_laptop_world()], front=[rush], pam_face="stare", pam_look=(0.8, 0))
+
+    def extra(k, slots):
+        sx, sy = slots["VIRAL!"]
+        if f <= 0:
+            pt4.big_tile(k, "VIRAL!", sx, sy, 422, mist=mist)
+        else:
+            x, y = pt4.fall(f, sx, sy, 470, 900)
+            pt4.big_tile(k, "VIRAL!", x, y, 422, rot=f * 1.2)
+    head_y = F_ + (-300 * kit.PEOPLE["RUSH"]["h"] + 78 - 94) * S_
+    pt4.tile_bubble(k, ["BOLD!", "VIRAL!"], 270, 100, (X, head_y + 10), 420, hide=("VIRAL!",), extra=extra)
+    if 0.10 < u < 0.50:
+        sfx(k, "PSSHT", 330, 400, 42, rot=-0.08, fill=(1, 1, 1))
+
+
+# ---------------------------------------------------------------- RUSH's face (4a, 6a): the same spot, closer
+def rush_face_v9(k, face, look):
+    S_ = 2.6
+    z = S_ / RUSH_W[2]
+    cam = (RUSH_W[0], RUSH_W[1] - (1330 - 480) / z, z)                # his feet at 1330, as the old face shot
+    def rush(k):
+        with canon_hands.people():
+            rv.rush(k, 270, 1330, S_, "stand", face, look=look, seed=660)
+    stage(k, cam, on_desk=[_laptop_world()], front=[rush], pam_face="stare", pam_look=(0.8, 0))
+
+
+# ---------------------------------------------------------------- over his shoulder at the laptop (4b, 6b)
+def ots_v9(k, screen_fn, hand_fn, face="neutral"):
+    """hand_fn(sx, sy, sw, sh, s_) -> (world x, y, shape) for his screen-left arm (his right rests at his side)."""
+    import rush_back
+    got = {}
+
+    def lap(k):
+        sx, sy, sw, sh = ls.laptop_body(k, *LAP_W)
+        s_ = sw / 466
+        screen_fn(sx, sy, sw, sh)
+        hx, hy, shape = hand_fn(sx, sy, sw, sh, s_)
+        got["t"] = (k.c.user_to_device(hx, hy), shape)
+
+    def rush(k):
+        X, F_, S_ = to_screen(CAM_D, *RUSH_W)
+        R.contact(k, X, F_ + 2, 30 * S_ / 0.6)
+        (DX, DY), shape = got["t"]
+        rush_back.rush_back(k, X, F_, S_, arms={-1: ("to", DX, DY, shape, "low"), 1: (8, 0)}, face=face, min_reach=1.3)
+    stage(k, CAM_D, on_desk=[lap], front=[rush], pam_face="stare", pam_look=(0.8, 0))
+
+
+KEYS_W = (LAP_W[0] + LAP_W[2] * 0.62, DESK_TOP - 4)                  # where his finger types (world): the deck's right
+
+
+def _no_world(sx, sy, sw, sh, s_):
+    return sx + sw - 60 * s_ + 1.2, sy + 177 * s_ + 0.8
+
+
+def b4_type_v9(k, u):
+    if u < 0.30:
+        rush_face_v9(k, "frantic", (-0.5, 0.9))
+        return
+    typed = "Bald."[:int(clamp((u - 0.32) / 0.28) * 5 + 0.999)]
+    peck = -0.8 * abs(math.sin((u * 14) * math.pi)) if u < 0.62 else 0.0
+    ots_v9(k, lambda *r: ls.ui_chat(k, *r, typed), lambda *r: (KEYS_W[0], KEYS_W[1] + peck, "point_t"), face="frantic")
+
+
+def _lap_insert(k, screen_fn, after=None):
+    """The laptop's screen, close (an insert: the screen alone, no hand)."""
+    def lap(k):
+        sx, sy, sw, sh = ls.laptop_body(k, *LAP_W)
+        screen_fn(sx, sy, sw, sh)
+        if after:
+            after(k, sx, sy, sw, sh)
+    stage(k, CAM_L, on_desk=[lap], pam=True, pam_face="stare")
+
+
+def b5_ask_v9(k, u):
+    if u < 0.40:
+        _lap_insert(k, lambda *r: ls.ui_chat(k, *r, "Bald."))
+    else:
+        _lap_insert(k, lambda *r: ls.ui_dialog(k, *r, pressed=False))
+
+
+def b5_no_v9(k, u):
+    if u < 0.45:
+        rush_face_v9(k, "sure", (-0.6, 0.9))
+        return
+    pressed = u > 0.70
+    reach = ease(clamp((u - 0.45) / 0.25))
+
+    def hand(sx, sy, sw, sh, s_):
+        nx, ny = _no_world(sx, sy, sw, sh, s_)
+        return lerp(KEYS_W[0], nx, reach), lerp(KEYS_W[1], ny + (0.3 if pressed else 0), reach), "point_t"
+    ots_v9(k, lambda *r: ls.ui_dialog(k, *r, pressed=pressed), hand)
+    if 0.70 < u < 0.90:
+        sfx(k, "THUD!", 300, 200, 56, rot=0.1)
+
+
+def b6_post_v9(k, u):
+    _lap_insert(k, lambda *r: ls.ui_post(k, *r))
+    if u < 0.20:
+        sfx(k, "POP", 380, 210, 46, rot=0.1, fill=(1, 1, 1))
+
+
+def b8_roll_v9(k, u):
+    tt = u * BAR
+    r = 0.0 if tt < 0.5 else ease(clamp((tt - 0.5) / 0.6))
+    cover = ease(clamp((tt - 1.35) / 0.50))
+
+    def face(*rect_):
+        sx, sy, sw, sh = rect_
+        c = k.c
+        c.set_source_rgb(*ls.SCREEN); c.rectangle(sx, sy, sw, sh); c.fill()
+        ls.face3(k, sx + sw / 2, sy + sh * 0.42, sw / 230, roll=r if tt >= 0.5 else None)
+
+    def after(k, sx, sy, sw, sh):
+        if cover > 0:
+            new_order(k, sx, sy, sw, sh, cover)
+    _lap_insert(k, face, after)
+
+
+# ---------------------------------------------------------------- 8: Don at home, his right hand on his heart
+def b7_don_v9(k, u):
+    moved = u > 0.20
+    lean = ease(clamp(u / 0.4))
+    sc_ = lerp(1.9, 2.3, lean)
+    z = sc_ / R.DON_HOME[2]
+    ft = 1160 if moved else lerp(1060, 1160, lean)
+    ft = lerp(1060, 1160, lean)
+    cam = (R.DON_HOME[0], R.DON_HOME[1] - (ft - 480) / z, z)          # the camera pushes in on him at home
+    if moved:
+        bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+        kit.ARM_POSES["pt_chest"] = kit_ik(kit.PEOPLE["DON"], sc_, -1, 270 + 14 * sc_, ft + (bt + 44) * sc_, 270, ft,
+                                           low=True)[0] + (8, 0)
+    out = {}
+
+    def don(k):
+        R.contact(k, 270, ft + 2, 34 * sc_ / 0.6)
+        with canon_hands.people(left="palm" if moved else "quiet"):
+            out["p"] = dv.don(k, 270, ft, sc_, "pt_chest" if moved else "stand",
+                              "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
+    stage(k, cam, front=[don], pam=False)
+    if moved:
+        hx, hy = out["p"]["head"]
+        d = clamp((u - 0.35) / 0.6)
+        tx_, ty_ = hx + 50, hy - 6 + d * 46
+        if d > 0.05:
+            k.c.set_source_rgba(0.45, 0.8, 1.0, 0.55); k.c.set_line_width(4); k.c.set_line_cap(1)
+            k.c.move_to(hx + 49, hy - 8); k.c.line_to(tx_, ty_ - 10); k.c.stroke()
+        kit.cut(k, [(tx_, ty_ - 15), (tx_ + 7, ty_ - 1), (tx_ + 6, ty_ + 6), (tx_, ty_ + 9), (tx_ - 6, ty_ + 6),
+                    (tx_ - 7, ty_ - 1)], (0.45, 0.8, 1.0), shadow=False, lw=1.6)
+    line = "...Finally." if u < 0.45 else "A post about me."
+    kit.bubble(k, line, 270, 300, y=118, size=44)
+
+
+BARS = [b1_don, b2_pam_v9, b3_rush_v9, b4_type_v9, b5_ask_v9, b5_no_v9, b6_post_v9, b7_don_v9, b8_roll_v9]
+
+
+# ================================================================ v9b: RUSH behind the desk, like Pam (Tomas 9 Dec pick)
+# Seen from behind at the desk he had to reach to shoulder and head height (the counter is his shoulder's height):
+# "a head-scratch", "his arm behind his back". He stands behind the desk at the second place, the desk at his waist,
+# facing us; the laptop stands on the desk between Pam and him, its lid's back to us, turned to him. We see him type
+# and jab; the screen is its own insert, from his side (no hand in it).
+RUSH_W = (800, _bs.BACK, 0.62)                     # kit rigs at 0.50 stood a head shorter than the Blueprint's: at
+LAP_C = (765, DESK_TOP, 50)                         # 0.62 the desk top is at his chest, as in the canon still; Don
+                                                    # (0.60 x h 1.12) stays the tallest                         # the laptop: centre x, the desk top, width (world)
+CAM_C = (790, 285, 2.6)                             # 3  RUSH behind the desk
+CAM_E = (785, 300, 3.4)                             # 4b 6b  RUSH typing / jabbing, the laptop beside him
+KEYS_RUSH = (752, DESK_TOP - 4)                     # behind the lid: his finger on the keys (world)
+
+
+def _lap_back(k):
+    R.laptop_back(k, *LAP_C)
+
+
+def _rush_behind(face, look, arm=None, shape="point_t", rest=False):
+    """RUSH behind the desk in world units; arm: a world target for his screen-left arm (his right), elbow low."""
+    def d(k):
+        x, feet, s = RUSH_W
+        R.contact(k, x, feet, 26)
+        pose = "stand"
+        if arm is not None:
+            ang = kit_ik(kit.PEOPLE["RUSH"], s, -1, arm[0], arm[1], x, feet, low=True)[0]
+            kit.ARM_POSES["pt_rush_type"] = ang + ((-14, 64) if rest else (8, 0))   # the other hand on the desk top
+            pose = "pt_rush_type"
+        with canon_hands.people(left=shape if arm is not None else "quiet", right="palm" if rest and arm else "quiet"):
+            rv.rush(k, x, feet, s, pose, face, look=look, seed=651)
+    return d
+
+
+def stage2(k, cam, behind=(), front=(), pam=True):
+    stage(k, cam, behind=behind, on_desk=[_lap_back], front=front, pam=pam, pam_face="stare", pam_look=(0.9, 0.3))
+
+
+def b3_rush_v9(k, u):
+    mist = clamp((u - 0.10) / 0.30) if u < 0.62 else 0.0
+    f = clamp((u - 0.62) / 0.33)
+    X, F_, S_ = to_screen(CAM_C, *RUSH_W)
+    kit.ARM_POSES["pt_spray"] = SPRAY
+
+    def rush(k):                                                      # behind the desk: drawn in frame units
+        c = k.c
+        c.save(); c.set_matrix(_BASE[0])
+        with canon_hands.people(right=_HELD):
+            rv.rush(k, X, F_, S_, "pt_spray", "ew", look=(0.7, -0.8), seed=639)
+            rec = last_hand(1)
+        skin = kit.PEOPLE["RUSH"]["skin"]
+        cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+        if math.sin(ang) > 0:
+            cx, cy, ang, w, side = grip(k, rec, None, flip=-1)
+        canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "back")
+        k.c.save(); k.c.translate(cx, cy); k.c.rotate(ang + math.pi / 2); bottle(k, 0, 0, w * 0.62, tall=1.9); k.c.restore()
+        canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "front")
+        c.restore()
+
+    def shadow(k):
+        R.contact(k, RUSH_W[0], RUSH_W[1], 26)
+    stage2(k, CAM_C, behind=[shadow, rush])
+
+    def extra(k, slots):
+        sx, sy = slots["VIRAL!"]
+        if f <= 0:
+            pt4.big_tile(k, "VIRAL!", sx, sy, 422, mist=mist)
+        else:
+            x, y = pt4.fall(f, sx, sy, 470, 900)
+            pt4.big_tile(k, "VIRAL!", x, y, 422, rot=f * 1.2)
+    head_y = F_ + (-300 * kit.PEOPLE["RUSH"]["h"] + 78 - 94) * S_
+    pt4.tile_bubble(k, ["BOLD!", "VIRAL!"], 270, 100, (X, head_y + 10), 420, hide=("VIRAL!",), extra=extra)
+    if 0.10 < u < 0.50:
+        sfx(k, "PSSHT", 360, 640, 42, rot=-0.08, fill=(1, 1, 1))     # by the bottle, off his face
+
+
+def rush_face_v9(k, face, look):
+    S_ = 2.6
+    z = S_ / RUSH_W[2]
+    cam = (RUSH_W[0], RUSH_W[1] - (1330 - 480) / z, z)
+    stage2(k, cam, behind=[_rush_behind(face, look)])
+
+
+def b4_type_v9(k, u):
+    if u < 0.30:
+        rush_face_v9(k, "frantic", (-0.6, 0.8))
+        return
+    peck = -1.6 * abs(math.sin((u * 14) * math.pi)) if u < 0.62 else 0.0
+    stage2(k, CAM_E, behind=[_rush_behind("frantic", (-0.9, 0.7), (KEYS_RUSH[0], KEYS_RUSH[1] + peck))])
+
+
+def b5_no_v9(k, u):
+    if u < 0.45:
+        rush_face_v9(k, "sure", (-0.7, 0.8))
+        return
+    up = ease(clamp((u - 0.45) / 0.15)); down = ease(clamp((u - 0.62) / 0.08))
+    tx = lerp(KEYS_RUSH[0], 736, up); ty = lerp(KEYS_RUSH[1], 300, up)   # up over the lid, left of his face
+    tx = lerp(tx, 741, down); ty = lerp(ty, LAP_C[1] - LAP_C[2] * 0.62 + 8, down)   # the jab: down behind the lid's top
+    stage2(k, CAM_E, behind=[_rush_behind("sure", (-0.9, 0.6), (tx, ty))])
+    if 0.70 < u < 0.90:
+        sfx(k, "THUD!", 300, 200, 56, rot=0.1)
+
+
+def _lap_insert(k, screen_fn, after=None):
+    """The screen from his side (an insert: the screen alone, no hand): the laptop big on the desk top, the wall."""
+    c = k.c
+    c.set_source_rgb(*_bs.WALL); c.paint()
+    kit.cut(k, [(-20, 700), (560, 700), (560, 980), (-20, 980)], _bs.TOP, shadow=False, lw=2.4)    # the desk top
+    sx, sy, sw, sh = ls.laptop_body(k, 40, 330, 410)                   # the screen inside x 470 (the buttons)
+    screen_fn(sx, sy, sw, sh)
+    if after:
+        after(k, sx, sy, sw, sh)
+
+
+def b1_don(k, u):                                                     # the laptop's back on the desk here too
+    slam = ease(clamp(u / 0.12))
+    X, F_, S_ = to_screen(CAM_A, *DON_DOOR)
+    land = to_screen(CAM_A, 828, DESK_TOP)
+    target = (lerp(land[0] - 60, land[0], slam), lerp(land[1] - 45, land[1], slam))   # the wind-up out to the side (inner 105)
+    ang, (hx, hy) = kit_ik(kit.PEOPLE["DON"], S_, -1, target[0], target[1], X, F_, low=True)
+    kit.ARM_POSES["pt_slam"] = ang + (8, 0)
+
+    def sheet(k):
+        printout(k, land[0] - 4, land[1] + 4, -0.10, 0.9, flat=0.42)
+
+    def don(k):
+        R.contact(k, X, F_ + 2, 34 * S_ / 0.6)
+        with canon_hands.people(left="palm"):
+            dv.don(k, X, F_, S_, "pt_slam", "panic", look=(-0.3, 0.2))
+    stage(k, CAM_A, on_desk=[_lap_back, _scr(sheet)], front=[don], pam=False)
+    head = (X, F_ + (-300 * kit.PEOPLE["DON"]["h"] + 78 - 94) * S_)
+    pt4.tile_bubble(k, WORDS, 270, 100, (X - 20, head[1] + 10), 400)
+    if u < 0.30:
+        sfx(k, "SLAM!", max(60, land[0] - 120), land[1] - 120, 56, rot=-0.1, fill=(1, 1, 1))
+
+
+BARS = [b1_don, b2_pam_v9, b3_rush_v9, b4_type_v9, b5_ask_v9, b5_no_v9, b6_post_v9, b7_don_v9, b8_roll_v9]

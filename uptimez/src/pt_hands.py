@@ -121,6 +121,7 @@ def new_order(k, sx, sy, sw, sh, u):
     f = sw / 450                                                      # everything scales with the screen
     hw = 84 * f
     P_ = c.user_to_device(sw * 0.10, sh * 0.06)                       # the palm's place on the sheet (device)
+    m = c.get_matrix(); hw = hw * math.sqrt(abs(m.xx * m.yy - m.xy * m.yx))   # its width in device units too
     c.restore()
     don_arm_in(k, P_, hw)
 
@@ -133,12 +134,13 @@ def don_arm_in(k, palm, hw):
     import rush_back as rb
     c = k.c
     s = hw / (17 * 1.15)
-    sh = (palm[0] + 200.0, palm[1] + 285.0)                          # his screen-left shoulder follows the palm in
+    g = hw / 84.0                                                     # device units per 540-frame unit at this size
+    sh = (palm[0] + 200.0 * g, palm[1] + 285.0 * g)                  # his screen-left shoulder follows the palm in
                                                                       # (he steps in with it): the arm keeps its bend
     el, hd = canon_hands.arm_ik(sh, palm, 48 * s, 48 * s, elbow="low")
     c.save(); c.identity_matrix()
-    cut(k, [(sh[0] - 70 * s / 4, sh[1] + 10), (sh[0] + 10, sh[1] - 55), (600, sh[1] - 70), (600, 1000),
-            (sh[0] - 90, 1000)], dv.VEST, shadow=False, lw=2.4)          # the vest's shoulder and his back in the corner
+    cut(k, [(sh[0] - 70 * s / 4, sh[1] + 10 * g), (sh[0] + 10 * g, sh[1] - 55 * g), (sh[0] + 400 * g, sh[1] - 70 * g),
+            (sh[0] + 400 * g, sh[1] + 400 * g), (sh[0] - 90 * g, sh[1] + 400 * g)], dv.VEST, shadow=False, lw=2.4)          # the vest's shoulder and his back in the corner
     L_ = math.hypot(hd[0] - el[0], hd[1] - el[1]) or 1.0
     d = ((hd[0] - el[0]) / L_, (hd[1] - el[1]) / L_)
     wr = (hd[0] - d[0] * 0.55 * hw, hd[1] - d[1] * 0.55 * hw)

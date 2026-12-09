@@ -33,6 +33,7 @@ _SET = [False]
 _SHOT = [None]           # {index: side} inside shot(), else None
 _IDX = [0]
 _FRAME = [0]
+_FIG = [0]                # which figure in this frame (figure()); hands pair only within one
 LOG = []                 # (frame, index, (x, y) device, a device, side, thumb x direction, w device)
 ARMS = []                # (frame, shoulder, elbow, hand) device: every kit.arm drawn (setup() hooks it), for check_arms()
 CUTS = set()             # frames that start a new pose
@@ -61,7 +62,7 @@ def _record(k, hx, hy, w, d, s):
     a = math.atan2(fy, fx)
     tx, _ty = c.user_to_device_distance(-d[1] * s, d[0] * s)     # local +y, times the side
     ww = abs(c.user_to_device_distance(w, 0)[0]) or w
-    LOG.append((_FRAME[0], _IDX[0], (x, y), a, s, _sgn(tx) if abs(tx) > 1e-9 else 0, ww))
+    LOG.append((_FRAME[0], _IDX[0], (x, y), a, s, _sgn(tx) if abs(tx) > 1e-9 else 0, ww, _FIG[0]))
 
 
 def _pick(k, hx, hy, w, d, arm):
@@ -143,8 +144,15 @@ def frame(cut=False):
     """Before each frame. cut: this frame does not continue the last one (a new pose), so no jump is checked."""
     _FRAME[0] += 1
     _IDX[0] = 0
+    _FIG[0] = 0
     if cut:
         CUTS.add(_FRAME[0])
+
+
+def figure():
+    """Before each figure of a frame with several people: the mirror checks pair two hands of one figure only
+    (Prompt Telephone 9 Dec: Pam behind the desk and RUSH beside her read as one figure, 196 false faults)."""
+    _FIG[0] += 1
 
 
 def check(log=None):
@@ -161,7 +169,8 @@ def check(log=None):
     for f, rows in sorted(frames.items()):
         for r in rows:
             (x, y), w = r[2], r[6]
-            mates = [m for m in rows if m is not r and abs(m[2][0] - x) < 6 * w and abs(m[2][1] - y) < 2.5 * w]
+            mates = [m for m in rows if m is not r and abs(m[2][0] - x) < 6 * w and abs(m[2][1] - y) < 2.5 * w
+                     and (len(m) < 8 or len(r) < 8 or m[7] == r[7])]
             if not mates:
                 continue
             m = min(mates, key=lambda m: abs(m[2][0] - x))

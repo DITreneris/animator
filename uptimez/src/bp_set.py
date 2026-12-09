@@ -8,6 +8,7 @@ import math
 
 import cairo
 
+import blinds
 import brand
 import fs_set as fs
 import fs_set3 as s3
@@ -64,6 +65,13 @@ OCHRE = (0.769, 0.545, 0.271)         # #C48B45
 TERRA = (0.608, 0.349, 0.271)         # #9B5945
 # CEO door, on the back wall. Bottom flush with F. Not fs_set3's 330px door.
 DOOR = (888, F - 196, 44, 196)   # 16px right of the last place, clear of the desk
+# Don's office front, behind Pam and Mom, below the wall items, the sill behind the desk top (lock v2).
+OFFICE_GLASS = (650, 166, 206, 148)
+BLINDS = ["closed"]      # The Blueprint. Episodes 2 and 3 set tilted, raised or peek
+INSIDE = [None]          # callable(k) for the room behind the glass. None: office_inside
+PEEK = [None]            # (x, y) of the parted slats, for peek
+# The front door's blind, on the frame's head so the door slides under it (Pick a Side's door, episode 2).
+DOOR_BLINDS = ["raised"]  # The Blueprint: up, both cords. None: no blind
 
 
 def _contact(k, x, y, w):
@@ -383,6 +391,50 @@ def _certificate(k, x, y):
     ellipse(k, x + 44, y + 32, 5, 5, (0.85, 0.70, 0.30), 102, shadow=False, lw=1)
 
 
+def _day_tone(col):
+    """Blinds in the room's warm light, a step under the wall."""
+    return tuple(v * 0.80 + wv * 0.12 for v, wv in zip(col, WALL))
+
+
+def office_inside(k):
+    """Don's office through the glass: a darker wall and his tall chair, in a gap between Pam's and Mom's heads."""
+    x, y, w, h = OFFICE_GLASS
+    c = k.c
+    c.set_source_rgb(*[v * 0.70 for v in WALL])                 # the office lights are off by day
+    c.rectangle(x, y, w, h)
+    c.fill()
+    rect(k, x + 6, y + 58, 50, 6, WOOD_DARK, 821, shadow=False, lw=1.2)
+    cut(k, [(722, y + h), (724, y + 74), (731, y + 64), (747, y + 64), (754, y + 74), (756, y + h)],
+        (0.16, 0.15, 0.15), shadow=False, lw=1.6)
+
+
+def _office_glass(k, tone=None, leak=None):
+    """Don's office front, left of his door, behind Pam and Mom. Lock v2 (26 Nov): closed in The Blueprint."""
+    x, y, w, h = OFFICE_GLASS
+    day = tone is None
+    tone = tone or _day_tone
+    c = k.c
+    rect(k, x - 4, y - 4, w + 8, h + 8, tone(FRAME), 820, shadow=False, lw=2)
+
+    def inside(kk):
+        (INSIDE[0] or office_inside)(kk)
+        c.set_source_rgba(*COOL, 0.16)                          # the pane, and 14% less contrast
+        c.rectangle(x, y, w, h)
+        c.fill()
+        c.set_source_rgba(*WALL, 0.14)
+        c.rectangle(x, y, w, h)
+        c.fill()
+
+    blinds.draw(k, OFFICE_GLASS, BLINDS[0], inside=inside, peek=PEEK[0], leak=leak, tone=tone, seed=830, cord=-1)
+    if day:                                                       # the window's bars fall on the slats too
+        c.save()
+        c.rectangle(x - 6, y - 6, w + 12, h + 12)
+        c.clip()
+        _ambience(k)
+        c.restore()
+    rect(k, x - 6, y + h, w + 12, 5, tone(BASE), 822, shadow=False, lw=1.4)
+
+
 def _ceo_door(k):
     """One leaf, ajar, hinged on the right. The old 330px door hung a panel below the floor."""
     x, y, w, h = DOOR
@@ -622,7 +674,7 @@ _people.hide_plan = False
 SKIP_CLIENT = [False]
 # None on the locked room. A dict only while a hand still paints, then cleared.
 HAND_JOB = [None]
-# Picture v3 sets this for shot 01 only. Off, the wall portrait stays and the locked stills do not change.
+# Picture frames set this for a shot that hides the wall portrait. Off, the portrait stays.
 SKIP_PORTRAIT = [False]
 
 
@@ -641,6 +693,8 @@ def draw(k, hide_plan=False):
         _ambience(k)
         st.door(k, 0.85)
         _glass_cool(k)
+        if DOOR_BLINDS[0]:
+            blinds.draw(k, st.DOOR, DOOR_BLINDS[0], tone=_day_tone, seed=4900, cord=2)
         _mat(k)
         _ficus(k)
         fs.screen(k, "query", 148, 48, 136, 72)
@@ -652,6 +706,7 @@ def draw(k, hide_plan=False):
         _board(k, 668, 88)
         _cctv(k, 756, 100)
         _certificate(k, 796, 96)
+        _office_glass(k)
         _ceo_door(k)
         _people(k)
     finally:
