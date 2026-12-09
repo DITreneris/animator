@@ -87,7 +87,7 @@ def zone_b(k, st):
     s = SC["ROBOT"]
     rx, ry = st["rob"]                                      # v3 moves the robot toward Sofía at the machine: she was on its LEFT
     dx, dy = SC["DON"] * (rx - sb.ROB[0]), SC["DON"] * (ry - sb.ROB[1])
-    rob_at = (min(ROB_AT[0] - dx, 497), ROB_AT[1] + dy)    # here she is on its RIGHT: the same move, mirrored in x,
+    rob_at = (min(ROB_AT[0] - dx, 478), ROB_AT[1] + dy)    # here she is on its RIGHT: the same move, mirrored in x,
                                                             # stopping short of the cabinet so the machine stays in view
     dk.robot(k, rob_at[0], rob_at[1], scale("ROBOT", rob_at[1]), st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
              talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
@@ -110,7 +110,12 @@ def zone_b(k, st):
 def people_front(k, st, sof_here):
     c = k.c
     if sof_here:
-        sx, sf = SOF_MACH if tuple(st["sof"]) == tuple(sb.SOF_A) else about_don(*st["sof"])
+        if tuple(st["sof"]) == tuple(sb.SOF_A):
+            sx, sf = SOF_MACH
+        else:
+            sx, sf = about_don(*st["sof"])
+            if st["sof"][0] > 400:                          # at the robot in v3: here she stands on its right, in front of the
+                sx = 525                                    # coffee cabinet, clear of Don and of DON 2.0
         bps.cabinet  # noqa
         P = mt.SofProxy
         P.BADGE_HOOK = lambda k_, bt, seed: sb.day1_sticker(k_, 2, bt + 30)
@@ -131,12 +136,21 @@ def people_front(k, st, sof_here):
             c.save(); c.translate(hx, hy); c.scale(scale("PAM", f), scale("PAM", f)); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()
 
 
-def frame(W, H, cam, lay, t, gag_f=None):
-    """gag_f: the opening's frame number when Sofía is at the machine (drawn by mt.frame), else None."""
+def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None):
+    """gag_f: the opening's frame number when Sofía is at the machine (drawn by mt.frame), else None.
+    st_over: state keys to replace (the ending's shots); mach: film.MACH keys for this frame; sof_pose: a press pose."""
     setup_gag()
     back, desk = lay
     with film.Looks():
         st = dict(film.av2.state(t))
+    if st_over:
+        st.update(st_over)
+    old_mach = dict(film.MACH)
+    if mach:
+        film.MACH.update(mach)
+    old_press = film.mt.s4.POSES["press"]
+    if sof_pose:
+        film.mt.s4.POSES["press"] = sof_pose
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(s); k = kit.Ctx(c, 0)
     c.set_source_surface(back, 0, 0); c.paint()
@@ -149,6 +163,9 @@ def frame(W, H, cam, lay, t, gag_f=None):
                         face=st["pam_face"], look=st["pam_look"], seed=44)
         c.restore()
         c.set_source_surface(desk, 0, 0); c.paint()
+        if st["pam"][0] == sb.PAM[0] and not st.get("pam_mug"):
+            c.save(); bps.room_cam(c, W, H, cam); c.translate(742, 330); c.scale(SC["PAM"], SC["PAM"])
+            dk.thermos(k, 0, 0); c.restore()
         if gag_f is not None:
             bps.draw_gag(s, W, H, cam, gag_f)                  # the cabinet, the machine, Sofía, the arm: the opening's own frame
         else:
@@ -160,6 +177,8 @@ def frame(W, H, cam, lay, t, gag_f=None):
         c.restore()
     finally:
         kit.BADGE_HOOK = old[0]
+        film.MACH.clear(); film.MACH.update(old_mach)
+        film.mt.s4.POSES["press"] = old_press
     return s
 
 
