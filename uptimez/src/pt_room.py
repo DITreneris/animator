@@ -22,6 +22,10 @@ DON_HOME = bs.DON                    # 476, FRONT, 0.60
 LAPTOP = (748, bs.TOP_FRONT - 12, 44)  # beside RUSH (his face stays clear), on the top, width (world)
 
 
+DECOR = [False]                      # Tomas 9 Dec: "gal per daug rekvizito ant sienos": the wall keeps the blinds, Don's
+                                     # door, the logo and the portrait; screen, poster, clock, board, camera, certificate off
+
+
 def view(c, cx, cy, z):
     """World point (cx, cy) to the 540x960 frame's centre, zoom z."""
     c.translate(270, 480); c.scale(z, z); c.translate(-cx, -cy)
@@ -53,10 +57,12 @@ def room(k, behind=(), on_desk=(), front=(), chairs=(True, True)):
         if bs.DOOR_BLINDS[0]:
             bs.blinds.draw(k, st.DOOR, bs.DOOR_BLINDS[0], tone=bs._day_tone, seed=4900, cord=2)
         bs._mat(k); bs._ficus(k)
-        bs.fs.screen(k, "query", 148, 48, 136, 72)
-        bs._logo(k); bs._poster(k, 300, 78)
+        if DECOR[0]:
+            bs.fs.screen(k, "query", 148, 48, 136, 72)
+            bs._poster(k, 300, 78)
+            bs._clock(k, 612, 118); bs._board(k, 668, 88); bs._cctv(k, 756, 100); bs._certificate(k, 796, 96)
+        bs._logo(k)
         bs.fs.portrait(k, 508, 128, 0.72)
-        bs._clock(k, 612, 118); bs._board(k, 668, 88); bs._cctv(k, 756, 100); bs._certificate(k, 796, 96)
         bs._office_glass(k); bs._ceo_door(k)
         if chairs[0]:
             bs._chair(k, PAM[0] - 36, BACK)
