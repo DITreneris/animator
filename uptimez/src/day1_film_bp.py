@@ -1,0 +1,413 @@
+"""Day One v4 on the Blueprint office: the film's frames (Tomas 9 Dec grill: B wire then strip, A bubbles placed
+by the speaker with a check, A the timing of rough cut 8).
+
+The time map is day1_anim_v4's, unchanged (N 725): the opening (the gag), the middle at v3's times (KEEP), E1 the pour,
+the train leaving with the button, E2 the note dropping, the tail. Each frame is day1_bp_room.frame on the room's own
+layers, with the board's cameras (day1_bp_board), one fixed camera per shot (v3's 2.5 % push-in is gone: the canon
+room is rendered as layers per camera).
+
+Bubbles: v3's texts and times. The box goes where the speaker is in this frame: above the head or beside the mouth,
+the first side that keeps it inside the frame and off every face and every other bubble. Cards (9:02, 9:05, 17:00):
+the first of a few spots that is clear of faces and bubbles for the card's whole 0.7 s. LOG gets every frame whose
+bubble or card could not be placed clear: the gate.
+python3 day1_film_bp.py strip OUTDIR        the 10 fps / 4 fps sheets, no video"""
+import math, os, sys
+import cairo
+import kit, anim
+import day1_anim_v4 as film
+import day1_bp_room as r
+import day1_bp_sheets as bps
+import day1_bp_board as board
+import day1_sb_v3 as sb
+from kit import grain
+
+W, H = 540, 960
+sb_ = sb
+LOG = []
+MUTE = [False]                                              # the cold test: no bubbles, cards or DING
+_LAY = {}
+_CARD = {}
+
+
+# ------------------------------------------------------------------ what each film frame is
+def shot_of(raw):
+    for t0, t1, cam, bub, ding in film.SHOTS:
+        if t0 <= raw < t1:
+            return t0, t1, cam, bub, ding
+    return None
+
+
+# reframes for the bubbles (rules-bubbles: no wall beside the mouth = move the camera), film only; the board stays
+CAM_FIX = {12.2: (525, 415, 2.5),            # "Can you help me?": Sofía centred, wall on her right (left was DON 2.0's face)
+           16.8: None,                       # "Perfect." is DON's line (v3): v3's camera about Don, not the board's DON 2.0
+           20.2: lambda t: (400, 365, 1.75) if t < 21.9 else (515, 365, 1.75)}   # v3's own switch at 21.9: DON 2.0's line
+                                             # with wall on its left, then Sofía's "Pam?" at the machine
+
+
+def gag_cam():
+    r.setup_gag()
+    gx, gy = bps.G(film.mt.CAM[0], film.mt.CAM[1])
+    return (gx, gy, film.mt.CAM[2] / r.SC["SOFIA"])
+
+
+def plan(f):
+    """film frame -> dict(kind, cam, t, gag_f, tag, u, grade, raw, shot)."""
+    if f < film.OPEN_N:
+        return dict(kind="gag", cam=gag_cam(), t=0.45, gag_f=film.OPEN_F0 + f, grade=0.0)
+    if f >= film.E2_END:
+        return dict(kind="gag", cam=gag_cam(), t=0.45, gag_f=f - film.E2_END, grade=0.0)
+    if f >= film.E1_END:
+        g = f - film.E1_END
+        w = 1 - film.ez(max(0.0, g - film.INS_N) / (film.E2_N - film.INS_N))
+        if g < film.INS_N:
+            return dict(kind="end", cam=board.OVERRIDE[22.8], t=23.5, tag="TR", u=g / film.INS_N, grade=w)
+        g2 = g - film.INS_N
+        h0 = 30
+        u = (g2 if g2 < h0 else (h0 if g2 < h0 + film.E2_HOLD else g2 - film.E2_HOLD)) / film.E2W
+        return dict(kind="end", cam=gag_cam(), t=24.9, tag="E2", u=u, grade=w)
+    if f >= film.MID_END:
+        r.setup_gag()
+        mx, my = bps.G(film.m.MX, 700)
+        return dict(kind="end", cam=(mx + 10, my - 10, 3.0 / r.SC["SOFIA"]), t=24.9, tag="E1", u=(f - film.MID_END) / film.E1_N, grade=1.0)
+    raw = film.MID_T[f - film.OPEN_N]
+    t = max(math.floor(raw * 12) / 12.0, shot_of(raw)[0])
+    t0, t1, cam, bub, ding = shot_of(raw)
+    if t0 in CAM_FIX:
+        rc = CAM_FIX[t0](t) if callable(CAM_FIX[t0]) else CAM_FIX[t0]
+        if rc is None:
+            rc = tuple(round(v, 2) for v in board.room_cam(cam(t) if callable(cam) else cam))
+    elif t0 in board.OVERRIDE:
+        rc = board.OVERRIDE[t0]
+    else:
+        c = cam(t) if callable(cam) else cam
+        rc = tuple(round(v, 2) for v in board.room_cam(c))
+    return dict(kind="mid", cam=rc, t=t, raw=raw, shot=(t0, t1, bub, ding), grade=1.0 if raw >= 20.2 else 0.0)
+
+
+def layers_for(cams):
+    need = [c for c in dict.fromkeys(cams) if c not in _LAY]
+    for i in range(0, len(need), 12):
+        part = need[i:i + 12]
+        for c, lay in zip(part, bps.layers(W, H, part)):
+            _LAY[c] = lay
+
+
+# ------------------------------------------------------------------ where the speakers' heads are, on screen
+def _scr(cam, x, y):
+    return W / 2 + (x - cam[0]) * cam[2], H / 2 + (y - cam[1]) * cam[2]
+
+
+def heads(st, cam, sof_here=True):
+    """who -> (face box (x0, y0, x1, y1), head top (x, y), mouth (x, y), half width), all on screen."""
+    out = {}
+    def put(who, x, top, h):
+        z = cam[2]
+        cx, ty = _scr(cam, x, top)
+        hw = 0.19 * h * z
+        out[who] = ((cx - hw, ty, cx + hw, ty + 0.34 * h * z), (cx, ty), (cx, ty + 0.22 * h * z), hw)
+    dx = st["don_x"] + (r.EVENING_STEP if st["don_x"] != sb.DON[0] else 0)
+    hx, ht = r.about_don(dx, sb.DON[1] - r.H1["DON"])
+    put("don", hx, ht, r.H1["DON"] * r.SC["DON"])
+    rx, ry = st["rob"]
+    ddx, ddy = r.SC["DON"] * (rx - sb.ROB[0]), r.SC["DON"] * (ry - sb.ROB[1])
+    ra = (min(r.ROB_AT[0] - ddx, 478), r.ROB_AT[1] + ddy)
+    if st["don_x"] != sb.DON[0]:
+        ra = r.ROB_EVENING
+    h = r.H1["ROBOT"] * r.scale("ROBOT", ra[1])
+    put("rob", ra[0], ra[1] - h, h)
+    if sof_here:
+        if tuple(st["sof"]) == tuple(sb.SOF_A):
+            sx, sf = r.SOF_MACH
+        else:
+            sx, sf = r.about_don(*st["sof"])
+            if tuple(st["sof"]) == tuple(film.SOF_B4):
+                sx -= 25
+            if st["sof"][0] > 400:
+                sx = 525
+        h = r.H1["SOFIA"] * r.scale("SOFIA", sf)
+        put("sof", sx, sf - h, h)
+    px, pf = st["pam"]
+    pa = r.PAM_HOME if px == sb.PAM[0] else r.about_don(px, pf)
+    h = r.H1["PAM"] * r.scale("PAM", pa[1])
+    put("pam", pa[0], pa[1] - h, h)
+    return out
+
+
+def _box(k, s, anchor, side, size=30):
+    c = k.c
+    lines = s.split("\n")
+    c.select_font_face(kit.FONT); c.set_font_size(size)
+    tw = max(c.text_extents(l).x_advance for l in lines)
+    bw, bh = tw + 44, size * 1.12 * len(lines) + 30
+    mx, my = anchor
+    if side in ("left", "right"):
+        bx = mx + 34 if side == "right" else mx - 34 - bw
+        by = my - bh / 2
+    else:
+        bx, by = mx - bw / 2, my - 30 - bh
+    bx = anim.clamp(bx, 20, W * 0.88 - bw) if hasattr(anim, "clamp") else min(max(bx, 20), W * 0.88 - bw)
+    by = min(max(by, H * 0.11), H * 0.84 - bh)
+    return (bx, by, bx + bw, by + bh)
+
+
+def _over(a, b):
+    return max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+
+
+HEADS = {}                                                  # who -> (x, y, r) on screen, as the rig drew it this frame
+R_LOCAL = {"don": 52, "sof": 50, "rob": 46}                 # head radius in each rig's own units (checked on crops)
+MOUTH = {"don": 0.62,    # Don's mouth sits low: at 0.35 the tip landed on his headset (crop, frame 120)
+         "sof": 0.33,    # Sofía: the tip on her cheek ABOVE the hoop earring (rules-bubbles side); the hoop starts ~0.47 r down
+         "rob": 0.35}
+
+
+def _hook():
+    """Record where the rigs put their heads (device coordinates) while a frame is drawn."""
+    import day1_kit as dk
+    o_sof, o_per, o_rob = film.mt.SofProxy.sofia, film.person, dk.robot
+
+    def rec(k, who, o, s):
+        c = k.c
+        x, y = c.user_to_device(*o["head"])
+        rr = abs(c.user_to_device_distance(R_LOCAL[who] * s, 0)[0])
+        HEADS[who] = (x, y, rr)
+
+    def sof(k, x, feet, s=1.0, *a, **kw):
+        o = o_sof(k, x, feet, s, *a, **kw); rec(k, "sof", o, s); return o
+
+    def per(k, name, x, feet, s=1.0, *a, **kw):
+        o = o_per(k, name, x, feet, s, *a, **kw)
+        if name == "DON" and o:
+            rec(k, "don", o, s)
+        return o
+
+    def rob(k, x, feet, s=1.0, *a, **kw):
+        o = o_rob(k, x, feet, s, *a, **kw); rec(k, "rob", o, s); return o
+    film.mt.SofProxy.sofia = staticmethod(sof); film.person = per; dk.robot = rob
+    return lambda: (setattr(film.mt.SofProxy, "sofia", staticmethod(o_sof)), setattr(film, "person", o_per), setattr(dk, "robot", o_rob))
+
+
+PIN = {}
+
+
+def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
+    """rules-bubbles.md: side for hair (Sofía); overhead for Don's scalp or the robot's antenna only with a face on each
+    side of the speaker; a line that will not fit at 26 in 3 rows beside the face is reframe (a fault, not a smaller size).
+    -> [(text, box)], faults, faces."""
+    import speech, speech_gate
+    hd = heads(st, cam)
+    faces_est = [v[0] for w_, v in hd.items() if w_ not in HEADS and -50 < v[1][0] < W + 50 and 0 < v[1][1] < H]
+    faces = [HEADS[w_] for w_ in HEADS] + [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2) for b in faces_est]
+    placed, faults = [], []
+    for b0, b1, txt, who, side in bub:
+        if not b0 <= t < b1:
+            continue
+        txt1 = txt.replace("\n", " ")
+        if who not in HEADS or not (0 < HEADS[who][0] < W and 0 < HEADS[who][1] < H):
+            faults.append("%s's line '%s': speaker out of frame (card needed)" % (who, txt1)); continue
+        head = HEADS[who]
+        others = [f for f in faces if f is not head and abs(f[0] - head[0]) + abs(f[1] - head[1]) > 2]
+        above = None
+        if who in ("don", "rob"):
+            lft = any(f[0] < head[0] - head[2] and abs(f[1] - head[1]) < 3 * head[2] for f in others)
+            rgt = any(f[0] > head[0] + head[2] and abs(f[1] - head[1]) < 3 * head[2] for f in others)
+            if lft and rgt:
+                above = (head[0], head[1] - head[2] * (1.0 if who == "don" else 1.25))
+        if not draw:
+            continue
+        bodies = [(f[0] - 0.9 * f[2], f[1] + f[2], f[0] + 0.9 * f[2], f[1] + 4 * f[2]) for f in others]   # nobody's line on another's chest
+        before = speech_gate.snapshot(surf)
+        old_sf = speech.SIGNS_FIRST[0]; speech.SIGNS_FIRST[0] = True      # a narrower box rather than one in the rail or on a body
+        mono = who == "rob"
+        kw = dict(mouth=(head[0], head[1] + MOUTH[who] * head[2]), above=above, mono=mono, others=others,
+                  avoid=[speech_gate.RAIL] + bodies + [p[1] for p in placed], pin=PIN.get((b0, txt)))
+        aim = None
+        if who == "sof":       # her hair panels cover the face's outline: aim on the cheek skin inside them, above the hoop
+            toward = 1 if head[0] < W / 2 else -1
+            for sd in (toward, -toward):
+                a_ = (head[0] + sd * 0.62 * head[2], head[1] + MOUTH["sof"] * head[2])
+                trial = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+                tc = cairo.Context(trial); tc.set_source_surface(surf, 0, 0); tc.paint()
+                b_, t_ = speech.draw(kit.Ctx(tc, 0), txt1, head, aim=a_, **{x: v for x, v in kw.items() if x != "mouth"})
+                if not speech_gate.check(trial, b_, t_, [head] + others, aim=a_, before=speech_gate.snapshot(surf),
+                                         avoid=[speech_gate.RAIL] + bodies) and (sd * ((b_[0] + b_[2]) / 2 - head[0]) > 0):
+                    aim = a_; break
+            if aim is None:
+                aim = (head[0] + toward * 0.62 * head[2], head[1] + MOUTH["sof"] * head[2])
+            kw.pop("mouth")
+        box, tip = speech.draw(k, txt1, head, aim=aim, **kw)
+        speech.SIGNS_FIRST[0] = old_sf
+        PIN.setdefault((b0, txt), box)
+        bad = speech_gate.check(surf, box, tip, [head] + others, above=above, aim=aim, before=before, avoid=[speech_gate.RAIL] + bodies,
+                                fill=speech.TINT if (mono and speech.ROBOT[0]) else None)
+        for x in bad:
+            faults.append("'%s' (%s, %s): %s" % (txt1, who, "overhead" if above else "side", x))
+        placed.append((txt1, box))
+    return placed, faults, faces
+
+
+CARD_SPOTS = [(270, 160), (150, 160), (390, 160), (150, 300), (390, 300)]   # under the top bar (CLAUDE.md Text)
+
+
+def _card_rect(k, text, p):
+    c = k.c
+    c.select_font_face(kit.FONT); c.set_font_size(76)
+    w = c.text_extents(text).x_advance + 48
+    return (p[0] - w / 2 - 6, p[1] - 60, p[0] + w / 2 + 6, p[1] + 44)
+
+
+LAYOUT = {}                                                 # film frame -> (faces, bubble boxes), filled as frames are drawn
+
+
+def card_spot(k, t0, text, f_now):
+    """The first spot clear of the faces and bubbles of the card's frames drawn so far (a card's 0.7 s is drawn in order)."""
+    frames = [f for f in range(film.OPEN_N, film.MID_END) if t0 <= film.MID_T[f - film.OPEN_N] < t0 + 0.7]
+    for f in frames:
+        if f not in LAYOUT:
+            _draw(f, cards=False)
+    best = None
+    for p in CARD_SPOTS:
+        rc = _card_rect(k, text, p)
+        bad = 0
+        for f in frames:
+            fc, bx = LAYOUT[f]
+            bad += sum(_over(rc, (x - r_, y - r_, x + r_, y + r_)) for x, y, r_ in fc) + sum(_over(rc, b_) for b_ in bx)
+        if best is None or bad < best[0]:
+            best = (bad, p)
+        if bad == 0:
+            break
+    return best
+
+
+# ------------------------------------------------------------------ the frame
+def frame(f, surf=None):
+    return _draw(f, cards=True, surf=surf)
+
+
+def _draw(f, cards=True, surf=None):
+    P = plan(f)
+    layers_for([P["cam"]])
+    lay = _LAY[P["cam"]]
+    HEADS.clear()
+    undo = _hook()
+    try:
+        if P["kind"] == "gag":
+            s = r.frame(W, H, P["cam"], lay, P["t"], gag_f=P["gag_f"])
+        elif P["kind"] == "end":
+            so, mach, pose = board.special(P["tag"], P["u"])
+            s = r.frame(W, H, P["cam"], lay, P["t"], st_over=so, mach=mach, sof_pose=pose)
+        else:
+            film.av2.RAW_T = P["raw"]
+            s = r.frame(W, H, P["cam"], lay, P["t"])
+    finally:
+        undo()
+    c = cairo.Context(s); k = kit.Ctx(c, int(f / film.FPS * 12) % 3)
+    faults = []
+    if P["kind"] == "mid" and not MUTE[0]:
+        t = P["t"]; t0, t1, bub, ding = P["shot"]
+        with film.Looks():
+            st = dict(film.av2.state(t))
+        placed, faults, faces = place_bubbles(k, st, P["cam"], bub, t, draw=True, surf=s)
+        LAYOUT[f] = (faces, [b_ for _, b_ in placed])
+        if st["train"] is not None and not (r.TRAIN_ONLY_TO_PRESS and r.TRAIN_GONE[0] <= t < r.TRAIN_GONE[1]):
+            ang = st["train"] + (r.MORNING_SHIFT if st["don_x"] == sb.DON[0] else 0)
+            bx, by = r.cap_at(ang, st.get("pressed", False))
+            bs = _scr(P["cam"], *r.about_don(bx, by))
+            if 0 < bs[0] < W and 0 < bs[1] < H:
+                sb.ding(k, t, min(bs[0] + 90, 430), min(bs[1] + 70, 700), btn=bs, z=P["cam"][2] / 2.0 * r.SC["DON"])
+        for ct0, lbl, _ in sb.CARDS:
+            if cards and ct0 > 0 and ct0 <= t < ct0 + 0.7:
+                bad, p = card_spot(k, ct0, lbl, f)
+                if bad:
+                    faults.append("card %s: no spot clear of faces and bubbles (%d px²)" % (lbl, bad))
+                sc = max(0.02, anim.back_out(min(1.0, (t - ct0) / 0.18), 2.0))
+                c.save(); c.translate(*p); c.rotate(-0.05); c.scale(sc, sc)
+                c.select_font_face(kit.FONT); c.set_font_size(76); e = c.text_extents(lbl)
+                kit.rect(k, -e.x_advance / 2 - 24, -54, e.x_advance + 48, 92, (1, 1, 1), 1400, lw=3)
+                c.move_to(-e.x_advance / 2, 27); c.set_source_rgb(*kit.INK); c.show_text(lbl); c.restore()
+    grain(k, 0.06)
+    film.grade(s, P["grade"])
+    if cards:
+        for x in faults:
+            LOG.append((f, x))
+    if surf is not None:
+        cc = cairo.Context(surf); cc.set_source_surface(s, 0, 0); cc.paint()
+    return s
+
+
+# ------------------------------------------------------------------ sheets (no video)
+def stamp(f):
+    return "%d · %.2f s" % (f, f / film.FPS)
+
+
+def sheet(path, frames, tw, cols, title):
+    th = int(tw * H / W)
+    rows = (len(frames) + cols - 1) // cols
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, cols * (tw + 8) + 8, rows * (th + 22) + 46)
+    c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
+    c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(16); c.move_to(8, 26); c.show_text(title)
+    for i, f in enumerate(frames):
+        x, y = 8 + (i % cols) * (tw + 8), 40 + (i // cols) * (th + 22)
+        img = _CACHE.get(f) or frame(f)
+        _CACHE[f] = img
+        c.save(); c.translate(x, y + 14); c.scale(tw / W, tw / W); c.set_source_surface(img, 0, 0); c.paint(); c.restore()
+        c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 0); c.set_font_size(10); c.move_to(x, y + 10)
+        c.show_text("%d. %s" % (i + 1, stamp(f)))
+    s.write_to_png(path)
+    return path
+
+
+_CACHE = {}
+
+
+def plan_all(frames):
+    layers_for([plan(f)["cam"] for f in frames])
+
+
+def strip(d):
+    os.makedirs(d, exist_ok=True)
+    every4 = list(range(0, film.N, 8))                       # ~4 fps (30/8)
+    gag = list(range(0, 36, 3))                              # the first 1.2 s at 10 fps
+    tr = list(range(film.E1_END, film.E1_END + film.INS_N, 3))
+    seam = list(range(film.N - 30, film.N, 3)) + list(range(0, 15, 3))
+    plan_all(every4 + gag + tr + seam)
+    out = []
+    half = len(every4) // 2
+    out.append(sheet(os.path.join(d, "day1_film_4fps_a.png"), every4[:half], 180, 8, "DAY ONE v4 on the Blueprint office · the film at ~4 fps (1/2)"))
+    out.append(sheet(os.path.join(d, "day1_film_4fps_b.png"), every4[half:], 180, 8, "DAY ONE v4 on the Blueprint office · the film at ~4 fps (2/2)"))
+    out.append(sheet(os.path.join(d, "day1_film_10fps_gag_train_seam.png"), gag + tr + seam, 180, 12,
+                     "10 fps: the gag (12) · the train leaves (8) · the seam: the last second, then frames 0-14 (15)"))
+    out.append(sheet(os.path.join(d, "day1_film_feed.png"), every4[::2], 135, 12, "feed size (~2 fps)"))
+    return out
+
+
+def mute_sheets(d):
+    """Neutral sheets for cold viewers: no text drawn, no titles that name anything."""
+    os.makedirs(d, exist_ok=True)
+    MUTE[0] = True; _CACHE.clear()
+    every4 = list(range(0, film.N, 8))
+    plan_all(every4 + list(range(0, 36, 4)))
+    n = (len(every4) + 2) // 3
+    out = []
+    for i in range(3):
+        out.append(sheet(os.path.join(d, "sheet_%d.png" % (i + 1)), every4[i * n:(i + 1) * n], 240, 8, "frames %d of 3, in order" % (i + 1)))
+    out.append(sheet(os.path.join(d, "sheet_start_closer.png"), list(range(0, 36, 4)), 300, 9, "the first 1.2 seconds, 8 per second"))
+    out.append(sheet(os.path.join(d, "sheet_phone_size.png"), every4, 135, 14, "the same frames at phone size"))
+    MUTE[0] = False; _CACHE.clear()
+    return out
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "strip":
+        for p in strip(sys.argv[2]):
+            print(p)
+        print("faults:", len(LOG))
+        for f, x in LOG:
+            print(" ", stamp(f), x)
+    elif sys.argv[1] == "mute":
+        for p in mute_sheets(sys.argv[2]):
+            print(p)
+    elif sys.argv[1] == "one":
+        frame(int(sys.argv[2])).write_to_png(sys.argv[3])
+        print(LOG)
+
