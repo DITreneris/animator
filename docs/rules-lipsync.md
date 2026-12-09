@@ -1,26 +1,28 @@
 # Rules: lip sync
 
-From *Prompt Telephone* loop v3 (lesson 284): every line was voiced and no mouth moved. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins. Status: the rules are set; the mouth itself (one parametric drawing for every rig) is not built yet and gets a sheet and Tomas's approval first.
+From *Prompt Telephone* loop v3 (lesson 284): every line was voiced and no mouth moved, although the repo had solved lip sync four films earlier (lessons 256, 272, 273). This page gathers that method so it is found. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins.
 
 ## Read this
 
 - Before any shot in which a character with a visible mouth speaks.
 
-## 1. The shapes
+## 1. The shapes: the Day One set, never a new mouth
 
-The Hanna-Barbera six that Rhubarb Lip Sync names A–F, plus rest. One mouth drawn from parameters, never a drawing per rig.
+`uptimez/src/iwry_mouths.py`: `mouth(k, x, my, code, skin, ...)` draws over the face's own mouth (an erase in skin, then the shape). Per character only the skin, the lip colour and the erase size change (lesson 273): `don_mouth`, `sof_mouth`, `pam_mf.pam(..., mouth=code)`; a new speaker gets a two-line wrapper, not a new drawing.
 
-| Shape | For | Mouth |
+| Code | For | Mouth |
 |---|---|---|
-| X | rest | the face's own mouth |
-| A | M, B, P | shut, pressed |
-| B | most consonants (K, S, T) | a little open, teeth |
-| C | EH, AE | open |
-| D | AA | wide open |
-| E | AO, ER | rounded, no wider open than C |
-| F | OO, W | puckered |
+| "" | rest | the face's own mouth |
+| M | m, b, p | shut lips |
+| C | other consonants, the neutral vowel | small, open, teeth |
+| E | e, i | wide, teeth |
+| A | a | open, tongue |
+| O | o | round |
+| U | u, w, r | small and round |
+| F | f, v | the lip under the teeth |
 
-With only three: shut, open, round.
+- The moving mouth is drawn AFTER any face wrapper, or a stock expression paints over it (lesson 272). Test every face a speaker uses: one that ignores the spoken mouth hides for months (lesson 352's "smug").
+- The listener's mouth is shut: a static open "panic" mouth reads as talking (lesson 173).
 
 ## 2. Timing (30 fps)
 
@@ -33,11 +35,11 @@ With only three: shut, open, round.
 
 ## 3. Where the timings come from
 
-1. **Rhubarb Lip Sync** (MIT, command line): the line's WAV and its text (`--dialogFile`), TSV out (time, shape). English only on its default recognizer.
-2. Kokoro's own predicted phoneme durations, where the wrapper exposes them: approximate, check against the waveform once.
-3. The loudness envelope, for background characters only: 3–4 levels, 80 ms smoothing, the 2-frame hold, shut at word ends. It reads as "talking", not as words.
+1. **The repo's method** (`tg_visemes.py`, from `day1_visemes.py`; lessons 85, 256): the line's phonemes from Kokoro's own phonemizer, spread over the take's voiced span (from its loudness), vowels given more time, every m/b/p and f/v kept as a drawing, sampled on the 12 fps drawing grid. Measured takes, never typed times.
+2. Rhubarb Lip Sync (MIT, command line, `--dialogFile`) where a line's spread is visibly off: it finds each sound in the audio instead of spreading them evenly. Not yet tried in this repo.
+3. The loudness envelope, for background characters only.
 
-Timings are taken from the dry line before the mix and placed with the line's start in the film.
+The 2-frame lead in section 2 is new to this repo (the old films placed mouths on the voiced span itself): try it on one bar's motion test before it becomes the rule.
 
 ## 4. Checking
 
