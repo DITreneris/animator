@@ -141,18 +141,41 @@ def railway(k, cx, cy, rx, ry, front=True, seed=420):
         c.line_to(px + math.cos(a) * 9, py + math.sin(a) * 9 * ry / rx); c.stroke()
 
 
+FLATCAR = [False]   # opt-in (Day One v4 in the office, cold test 9 Dec: "the pole sits on the train like a sticker"):
+                    # a bigger engine, a coupling bar, a flatcar on wheels and the pole in a braced socket on it.
+                    # False draws exactly as before.
+
+
 def train(k, cx, cy, rx, ry, ang, button_y=None, pressed=False, seed=430, plaque=False):
     """Engine at angle `ang` on the ellipse, the APPROVE wagon just behind it; the button sits on a tall
     pedestal whose top is at button_y (desk-top height). Returns the button centre."""
     px, py = cx + math.cos(ang) * rx, cy + math.sin(ang) * ry
     bx, by = cx + math.cos(ang - 0.42) * rx, cy + math.sin(ang - 0.42) * ry
-    rect(k, px - 26, py - 30, 52, 30, TRAIN, seed, lw=2)
-    rect(k, px - 22, py - 46, 18, 18, TRAIN, seed + 1, shadow=False, lw=2)
-    for wx in (-14, 14):
-        ellipse(k, px + wx, py, 7, 7, INK, seed + 2 + wx, shadow=False, outline=False)
-    rect(k, bx - 24, by - 22, 48, 22, (0.85, 0.70, 0.25), seed + 5, lw=2)
-    top = by - 120 if button_y is None else button_y
-    rect(k, bx - 5, top, 10, by - 22 - top, METAL, seed + 6, shadow=False, lw=1.5)
+    if FLATCAR[0]:
+        K = 1.35
+        k.c.set_source_rgb(*INK); k.c.set_line_width(4); k.c.move_to(px, py - 10); k.c.line_to(bx, by - 10); k.c.stroke()
+        rect(k, px - 26 * K, py - 30 * K, 52 * K, 30 * K, TRAIN, seed, lw=2.4)
+        rect(k, px - 22 * K, py - 46 * K, 18 * K, 18 * K, TRAIN, seed + 1, shadow=False, lw=2.4)
+        rect(k, px + 6 * K, py - 40 * K, 12 * K, 10 * K, (0.75, 0.88, 0.95), seed + 3, shadow=False, lw=1.6)
+        for wx in (-14, 14):
+            ellipse(k, px + wx * K, py, 7 * K, 7 * K, INK, seed + 2 + wx, shadow=False, outline=False)
+        rect(k, bx - 34, by - 16, 68, 9, (0.85, 0.70, 0.25), seed + 5, lw=2.2)        # the flatcar's deck
+        for wx in (-22, 22):
+            ellipse(k, bx + wx, by - 2, 8, 8, INK, seed + 10 + wx, shadow=False, outline=False)
+        top = by - 120 if button_y is None else button_y
+        c = k.c                                                              # two braces from the deck into the pole
+        c.set_source_rgb(*INK); c.set_line_width(3.2)
+        c.move_to(bx - 24, by - 16); c.line_to(bx - 4, by - 52); c.move_to(bx + 24, by - 16); c.line_to(bx + 4, by - 52); c.stroke()
+        rect(k, bx - 9, by - 30, 18, 14, METAL, seed + 11, shadow=False, lw=1.6)  # the socket
+        rect(k, bx - 5, top, 10, by - 30 - top, METAL, seed + 6, shadow=False, lw=1.5)
+    else:
+        rect(k, px - 26, py - 30, 52, 30, TRAIN, seed, lw=2)
+        rect(k, px - 22, py - 46, 18, 18, TRAIN, seed + 1, shadow=False, lw=2)
+        for wx in (-14, 14):
+            ellipse(k, px + wx, py, 7, 7, INK, seed + 2 + wx, shadow=False, outline=False)
+        rect(k, bx - 24, by - 22, 48, 22, (0.85, 0.70, 0.25), seed + 5, lw=2)
+        top = by - 120 if button_y is None else button_y
+        rect(k, bx - 5, top, 10, by - 22 - top, METAL, seed + 6, shadow=False, lw=1.5)
     r = 21 if not pressed else 19
     ellipse(k, bx, top - 6, r + 6, 9, (0.15, 0.40, 0.25), seed + 7, shadow=False, lw=2)
     ellipse(k, bx, top - 12 + (3 if pressed else 0), r, 12, GREEN, seed + 8, lw=2)

@@ -15,7 +15,7 @@ OVERRIDE = {5.6: (415, 345, 2.8), 7.6: (415, 345, 2.8),   # Don and DON 2.0: bot
             18.8: (505, 380, 2.4),                          # the mug from Pam to Sofía: both whole
             16.8: (467, 360, 2.9),                         # "Perfect.": DON 2.0
             17.8: (718, 318, 3.4),                         # Pam at her desk with her thermos (v3's x 730 is the coffee corner)
-            20.2: (548, 360, 2.2),
+            20.2: (535, 365, 2.0),                         # Don, DON 2.0, the machine and Sofía: nobody cut
             22.8: (425, 360, 2.9)}                         # Don, the button AND the train on its track: the train is the cause                         # 17:00: Sofía at the machine, DON 2.0 beside her
 
 
@@ -54,6 +54,9 @@ def shots():
     return out
 
 
+TRAVEL = 1.40     # rad: the wagon at the track's right end, as far from his pressing hand as the track goes
+
+
 def special(tag, u):
     """The ending's state for a room frame: (st_over, mach, sof_pose)."""
     ez = film.ez
@@ -61,7 +64,7 @@ def special(tag, u):
         return dict(film.EVENING, sof=(-5000, 0), pam=film.sb.PAM), dict(state="approved", flap=ez(u / 0.25)), None
     if tag == "TR":
         go = ez(max(0.0, (u - 0.18) / 0.82)) ** 1.5
-        return dict(train=film.sb.TRAIN_5PM - 1.45 * go, pressed=u < 0.12, don_press=True, don_pose=film.sb.DON_PRESS,
+        return dict(train=film.sb.TRAIN_5PM - TRAVEL * go, pressed=u < 0.12, don_press=True, don_pose=film.anim.key((film.sb.DON_PRESS_ARM[0], film.sb.DON_PRESS_ARM[1], 35, -115)),   # his other hand on his hip: it is not the one that 'got' the button
                     rob_look=(0.3 + 0.7 * go, 0.8), rob_eyes="wide" if u > 0.3 else "neutral"), None, None
     reach = (-78, 8, 8, 0)
     drop = u >= 0.45
