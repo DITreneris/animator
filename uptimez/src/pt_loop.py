@@ -1043,7 +1043,7 @@ def b2_pam_v9(k, u):
     if _LAST_GRIP[0] is not None:                                     # the marker writes ON the tile: over the bubble
         cx, cy, ang, w, side, tl = _LAST_GRIP[0]
         marker(k.c, cx, cy, ang + tl, w)
-        canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
+        _thumb_up(k.c, cx, cy, w, ang, side, "front")
     if f >= 1:
         sfx(k, "CLUNK", 300, 660, 44, rot=-0.1, fill=(1, 1, 1))
 
@@ -1060,9 +1060,9 @@ def _b2_actors(k, u):
         rec = last_hand(1)
     cx, cy, ang, w, side = grip(k, rec, None, flip=1)
     _LAST_GRIP[0] = (cx, cy, ang, w, side, tl)
-    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
+    _thumb_up(k.c, cx, cy, w, ang, side, "back")
     marker(k.c, cx, cy, ang + tl, w)
-    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
+    _thumb_up(k.c, cx, cy, w, ang, side, "front")
 
 
 # ---------------------------------------------------------------- 3
@@ -1305,3 +1305,11 @@ def _build_path():
 
 def _tilt_for(x):
     return _TILT.get(min(int(STRIKE_X[1]), max(int(STRIKE_X[0]), round(x))), 0.0)
+
+
+def _thumb_up(c, cx, cy, w, ang, side, part):
+    """v10c (Tomas 9 Dec: "nykštys turi būti viršuje"): hands_v6.wrap_palm puts the little finger toward the handle's
+    top and the thumb toward its bottom (a dagger held point down). A marker is held thumb and index toward the nib:
+    the same palm with its handle axis turned round and its side swapped, so the wrist stays on the forearm and only
+    the finger order flips."""
+    canon_hands.wrap_palm(c, cx, cy, w, ang + math.pi, pm.SKIN, -side, part)
