@@ -1537,7 +1537,7 @@ def b1_don_v4(k, u):
     cues = _LIPS.get("cues", {})                                       # each word pops as he shouts it (measured
     tnow = u * BAR                                                     # on his take: pt_lips.py), 2 frames ahead
     since = {wd: (tnow + LIP_LEAD - cues.get(wd, 0.0)) * 30 for wd in WORDS}
-    grow_bubble(k, WORDS, 270, 352, scalp, 400, since)
+    grow_bubble(k, WORDS, 222, 350, scalp, 400, since, scale=0.84)   # v4b: left of the gold door plate
     if 7 <= f < 26:                                                    # SLAM! pops on the contact frame
         pop = 1.0 + 0.35 * math.exp(-max(0.0, f - 7) / 2.0)
         sfx(k, "SLAM!", max(110, land[0] - 10), land[1] - 70, 56 * pop, rot=-0.1, fill=(1, 1, 1))
@@ -1630,11 +1630,18 @@ def grow_bubble(k, words, cx, bottom, scalp, seed, since, scale=0.86):
         return
     bh = 26 + n_eff * step
     top = bottom - bh * sc
-    x0 = cx - 205 * sc
-    tail = [(cx - 16, bottom - 4), scalp, (cx + 16, bottom - 4)]
+    c.select_font_face(kit.FONT); c.set_font_size(52)                 # v4b: the box as wide as its widest word (a small
+    bw = 0.0                                                           # tile in a 410 box was mostly white)
+    for wd in words:
+        d = since.get(wd, -9)
+        if d >= -2:
+            bw = max(bw, (c.text_extents(wd).width + 36 + 44) * min(1.0, 0.6 + 0.4 * (d + 2) / 3.0))
+    x0 = cx - bw / 2 * sc
+    tb = max(x0 + 24, min(x0 + bw * sc - 24, scalp[0] - 30))           # the tail leaves the box nearest his scalp
+    tail = [(tb - 16, bottom - 4), (scalp[0] - 14, scalp[1] + 4), (tb + 16, bottom - 4)]
     kit.cut(k, tail, (1, 1, 1))
     c.save(); c.translate(x0, top); c.scale(sc, sc)
-    kit.cut(k, kit.rough_rect_pts(k, 0, 0, 410, bh, seed, j=1.6), (1, 1, 1))
+    kit.cut(k, kit.rough_rect_pts(k, 0, 0, bw, bh, seed, j=1.6), (1, 1, 1))
     c.restore()
     c.move_to(*tail[0]); c.line_to(*tail[1]); c.line_to(*tail[2]); c.close_path(); c.set_source_rgb(1, 1, 1); c.fill()
     c.save(); c.translate(x0, top); c.scale(sc, sc)
@@ -1644,7 +1651,7 @@ def grow_bubble(k, words, cx, bottom, scalp, seed, since, scale=0.86):
         below = sum(min(1.0, (since[w2] + 2) / 3.0) for w2 in words[words.index(wd) + 1:] if since.get(w2, -9) >= -2)
         y = bh - 8 - step / 2 - below * step
         pop = 0.55 + 0.45 * min(1.0, d / 2.0) + 0.22 * overshoot(max(0.0, d - 2), 1.0, 0.45, 1.1) if d < 14 else 1.0
-        c.save(); c.translate(205, y); c.scale(pop, pop)
+        c.save(); c.translate(bw / 2, y); c.scale(pop, pop)
         gold_tile(k, wd, 0, 0, seed + 10 + words.index(wd), "don", rot=0.10 * overshoot(max(0.0, d - 1), 1.0, 0.5, 1.3),
                   glint=(d - 1) / 9.0 if 1 <= d <= 10 else None)
         c.restore()
