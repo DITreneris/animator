@@ -1399,6 +1399,7 @@ def frame(k, t):
 # drawing each way), a breath (torso scale on a ~100-frame sine, a phase per character), a damped overshoot.
 # Bar 1 first (the slam): anticipation, a 3-frame strike on ones, 3 frames of hit-stop, a decaying shake, the settle.
 import random as _random
+import cairo
 
 FPB = 56                                                              # frames per bar
 _DON_MOUTH_S = [1.0]
@@ -1657,3 +1658,296 @@ def grow_bubble(k, words, cx, bottom, scalp, seed, since, scale=0.86):
                   glint=(d - 1) / 9.0 if 1 <= d <= 10 else None)
         c.restore()
     c.restore()
+
+
+# ================================================================ v4 motion, bars 2-9 (Tomas 9 Dec after the bar 1 test: "B, judam
+# toliau": characters on twos, strikes and screens on ones; the slam, the lips and the word pops approved).
+# Don big and snappy, Pam nearly still (her arm, her eyes after the falling word), RUSH fast and shaking.
+# Screens (grill): a slow push-in and a live interface. docs/rules-motion.md.
+ONES = {0: [(4, 13)], 4: [(0, 56)], 5: [(34, 46)], 6: [(0, 56)], 8: [(0, 56)]}   # bar: frame ranges drawn on ones
+
+
+def _jit(amp=1.2, hz=15.0, ph=0.0):
+    """RUSH's shake: a small two-axis tremble (sampled on the frame, so on twos it steps)."""
+    t = _NOW[0]
+    return amp * math.sin(2 * math.pi * hz * t + ph), amp * 0.6 * math.sin(2 * math.pi * hz * 1.37 * t + ph + 1.0)
+
+
+def _dart(period=7, a=(-0.6, 0.8), b=(0.5, 0.7)):
+    """Panic eyes: the gaze jumps between two points every `period` frames."""
+    return a if int(_NOW[0] * 30 / period) % 2 == 0 else b
+
+
+def _about(k, x, y, rot=0.0, sx=1.0, sy=1.0, dx=0.0, dy=0.0):
+    c = k.c
+    c.translate(x + dx, y + dy); c.rotate(rot); c.scale(sx, sy); c.translate(-x, -y)
+
+
+# ---------------------------------------------------------------- 2: Pam's eyes follow the dead word down
+_b2_actors_v10 = _b2_actors
+
+
+def _b2_actors(k, u):
+    strike = ease(clamp((u - 0.10) / 0.40))
+    f = clamp((u - 0.62) / 0.33)
+    x = lerp(STRIKE_X[0], STRIKE_X[1], strike) if f <= 0 else STRIKE_X[1]
+    a1, a2 = _arm_for(x)
+    tl = math.radians(_tilt_for(x))
+    look = (0.9, -0.9) if f <= 0 else (lerp(0.9, -0.7, ease(clamp(f / 0.35))), lerp(-0.9, 0.9, ease(clamp(f / 0.5))))
+    R.contact(k, PAM_X, PAM_FEET, 28 * PAM_S / 0.5)
+    with canon_hands.people(right=_HELD):
+        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, a1, a2), "stare", look=look)
+        rec = last_hand(1)
+    cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+    _LAST_GRIP[0] = (cx, cy, ang, w, side, tl)
+    _thumb_up(k.c, cx, cy, w, ang, side, "back")
+    marker(k.c, cx, cy, ang + tl, w)
+    _thumb_up(k.c, cx, cy, w, ang, side, "front")
+
+
+# ---------------------------------------------------------------- 3: RUSH recoils from his own spray, shaking
+_b3_v10 = b3_rush_v9
+
+
+def b3_rush_v4(k, u):
+    f = u * FPB
+    g = f - 6                                                          # the squeeze at frame 6
+    back = (2.5 + overshoot(g, 2.0, 0.22, 0.7)) if g >= 0 else -1.5 * ease(clamp(f / 6))   # in, then away from it
+    jx, jy = _jit(1.3)
+    X, F_, S_ = to_screen(CAM_C, *RUSH_W)
+    old = rv.rush
+
+    def shaken(k_, x, feet, s=1.0, *a, **kw):
+        k_.c.save(); _about(k_, x, feet, rot=math.radians(-back), dx=jx, dy=jy)
+        try:
+            return old(k_, x, feet, s, *a, **kw)
+        finally:
+            k_.c.restore()
+    rv.rush = shaken
+    try:
+        _b3_v10(k, u)
+    finally:
+        rv.rush = old
+
+
+# ---------------------------------------------------------------- 4: panic eyes, then typing with the whole body
+def rush_face_v4(k, face, zoom=1.0):
+    S_ = 2.6 * zoom
+    z = S_ / RUSH_W[2]
+    cam = (RUSH_W[0], RUSH_W[1] - (1330 - 480) / z * zoom, z)
+    stage2(k, cam, behind=[_rush_behind(face, _dart())])
+
+
+def _rush_shake(fn, amp=1.2):
+    """fn(k) drawn with RUSH trembling about his feet."""
+    def d(k):
+        jx, jy = _jit(amp)
+        k.c.save(); k.c.translate(jx, jy)
+        try:
+            fn(k)
+        finally:
+            k.c.restore()
+    return d
+
+
+def b4_type_v4(k, u):
+    f = u * FPB
+    if u < 0.30:
+        rush_face_v4(k, "frantic", zoom=1.0 + 0.05 * ease(clamp(u / 0.30)))
+        return
+    peck = -2.2 * abs(math.sin((u * 14) * math.pi)) if u < 0.62 else 0.0
+    stage2(k, CAM_E, behind=[_rush_shake(_rush_behind("frantic", (-0.9, 0.7), (KEYS_RUSH[0], KEYS_RUSH[1] + peck)), 0.5)])
+
+
+# ---------------------------------------------------------------- screens: a push-in and a live interface
+def _lap_insert_v4(k, screen_fn, after=None, zoom=1.0):
+    c = k.c
+    c.set_source_rgb(*_bs.WALL); c.paint()
+    c.save(); _about(k, 245, 470, sx=zoom, sy=zoom)
+    kit.cut(k, [(-60, 700), (600, 700), (600, 1020), (-60, 1020)], _bs.TOP, shadow=False, lw=2.4)
+    sx, sy, sw, sh = ls.laptop_body(k, 40, 330, 410)
+    screen_fn(sx, sy, sw, sh)
+    if after:
+        after(k, sx, sy, sw, sh)
+    c.restore()
+
+
+def b5_ask_v4(k, u):
+    f = u * FPB
+    pop_f = f - 0.40 * FPB                                             # the dialog arrives on the chime
+
+    def screen(sx, sy, sw, sh):
+        c = k.c
+        s = sw / 466
+        ls.ui_chat(k, sx, sy, sw, sh, "Bald.")
+        c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(56 * s)
+        cx_ = sx + 18 * s + 20 * s + c.text_extents("Bald.").x_advance + 8 * s
+        if int(f / 8) % 2 == 0:                                        # the cursor waits after his word
+            c.set_source_rgb(*INK); c.rectangle(cx_, sy + sh - 92 * s + 14 * s, 4 * s, 48 * s); c.fill()
+        if pop_f >= 0:
+            p = 0.6 + 0.4 * min(1.0, pop_f / 2.0) + 0.12 * overshoot(max(0.0, pop_f - 2), 1.0, 0.4, 1.0) if pop_f < 14 else 1.0
+            dx, dy, dw, dh = sx + 36 * s, sy + 24 * s, sw - 72 * s, 168 * s
+            c.save(); _about(k, dx + dw / 2, dy + dh / 2, sx=p, sy=p)
+            c.rectangle(dx - 4, dy - 4, dw + 8, dh + 8); c.clip()
+            ls.ui_dialog(k, sx, sy, sw, sh, pressed=False)
+            c.restore()
+    _lap_insert_v4(k, screen, zoom=1.0 + 0.05 * u)
+
+
+def _ui_post_live(k, sx, sy, sw, sh, f):
+    """ls.ui_post alive: the card slides up into the screen, the reactions pop one by one, the count runs to 2,431."""
+    c = k.c
+    s = sw / 466
+    c.set_source_rgb(*ls.SCREEN); c.rectangle(sx, sy, sw, sh); c.fill()
+    c.save(); c.rectangle(sx, sy, sw, sh); c.clip()
+    rise = (1 - min(1.0, f / 6.0)) ** 2 * sh - 10 * s * overshoot(max(0.0, f - 6), 1.0, 0.35, 0.9)
+    c.translate(0, rise)
+    c.set_source_rgb(1, 1, 1); c.rectangle(sx, sy, sw, sh); c.fill()
+    ls.brand.mark(c, sx + 14 * s, sy + 10 * s, 32 * s, zzz=False)
+    ls.t(c, "UptimeZ Inc.", sx + 56 * s, sy + 34 * s, 24 * s, bold=True)
+    ls.don_photo(k, sx + 14 * s, sy + 50 * s, sw - 28 * s, sh - 140 * s)
+    ls._ctext(c, "BALD", sx + sw / 2, sy + sh - 52 * s, 42 * s)
+    for i, col in enumerate([(0.24, 0.45, 0.85), (0.88, 0.25, 0.30), (0.97, 0.72, 0.15)]):
+        d = f - (12 + i * 5)
+        if d < 0:
+            continue
+        r = 11 * s * (min(1.0, d / 2.0) + 0.35 * overshoot(max(0.0, d - 2), 1.0, 0.4, 1.1))
+        c.set_source_rgb(*col); c.arc(sx + (28 + i * 20) * s, sy + sh - 18 * s, max(0.5, r), 0, 2 * math.pi); c.fill()
+    if f >= 14:
+        q = clamp((f - 14) / 30.0)
+        n = int(round(2 + (2431 - 2) * (1 - (1 - q) ** 3)))            # fast, then slowing onto 2,431
+        ls.t(c, "Don and {:,} others".format(n), sx + 92 * s, sy + sh - 10 * s, 22 * s, col=ls.GREY, bold=True)
+    c.restore()
+
+
+def b6_post_v4(k, u):
+    f = u * FPB
+    _lap_insert_v4(k, lambda *r: _ui_post_live(k, *r, f), zoom=1.0 + 0.06 * ease(u))
+    if 2 <= f < 14:
+        sfx(k, "POP", 380, 210, 46 * (1 + 0.3 * math.exp(-(f - 2) / 2.0)), rot=0.1, fill=(1, 1, 1))
+
+
+# ---------------------------------------------------------------- 6: the NO with a hit
+def b5_no_v4(k, u):
+    f = u * FPB
+    if u < 0.45:
+        rush_face_v4(k, "frantic", zoom=1.0 + 0.04 * ease(clamp(u / 0.45)))
+        return
+    hit = 0.70 * FPB                                                   # 39.2: the contact (the THUD's frame)
+    fe = f if f < hit else (hit if f < hit + 2 else f - 2)             # 2 frames of hit-stop
+    ue = fe / FPB
+    up = ease(clamp((ue - 0.45) / 0.15)); down = clamp((ue - 0.63) / 0.07) ** 2      # up eased, down accelerating
+    tx = lerp(KEYS_RUSH[0], 736, up); ty = lerp(KEYS_RUSH[1], 300, up)
+    tx = lerp(tx, 741, down); ty = lerp(ty, LAP_C[1] - LAP_C[2] * 0.62 + 8, down)
+    g = f - hit
+    shake = 4.0 * max(0.0, 1 - g / 4.0) * math.cos(g * math.pi) if 0 <= g < 4 else 0.0
+    k.c.save(); k.c.translate(0, shake)
+    stage2(k, CAM_E, behind=[_rush_shake(_rush_behind("frantic", (-0.9, 0.6), (tx, ty)), 0.6 if g < 0 else 0.0)])
+    if 0 <= g < 12:
+        sfx(k, "THUD!", 300, 200, 56 * (1 + 0.35 * math.exp(-g / 2.0)), rot=0.1)
+    k.c.restore()
+
+
+# ---------------------------------------------------------------- 8: his hand travels to his heart
+_b7_v10 = b7_don_v10
+
+
+def b7_don_v4(k, u):
+    f = u * FPB
+    lean = ease(clamp(u / 0.4))
+    sc_ = lerp(1.9, 2.3, lean)
+    z = sc_ / R.DON_HOME[2]
+    ft = lerp(1060, 1160, lean)
+    cam = (R.DON_HOME[0], R.DON_HOME[1] - (ft - 480) / z, z)
+    bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+    go = ease(clamp((f - 3) / 6.0))                                    # frames 3-9: the hand up to the chest
+    rest = (270 - 46 * sc_, ft + (bt + 104) * sc_)                     # hanging by his side
+    chest = (270 + 14 * sc_, ft + (bt + 44) * sc_ - 4 * sc_ * overshoot(f - 9, 1.0, 0.35, 0.9) * (1 if f >= 9 else 0))
+    tgt = (lerp(rest[0], chest[0], go), lerp(rest[1], chest[1], go))
+    moved = f >= 3
+    if moved:
+        kit.ARM_POSES["pt_chest"] = kit_ik(kit.PEOPLE["DON"], sc_, -1, tgt[0], tgt[1], 270, ft, low=True)[0] + (8, 0)
+    happy = f >= 6
+    br = breath("DON")
+    out = {}
+
+    def don(k):
+        R.contact(k, 270, ft + 2, 34 * sc_ / 0.6)
+        k.c.save(); _about(k, 270, ft, sy=br)
+        try:
+            with canon_hands.people(left="palm" if go > 0.5 else "quiet"):   # canon row "Palm on his own chest" (9 Dec)
+                out["p"] = dv.don(k, 270, ft, sc_, "pt_chest" if moved else "stand",
+                                  "pleased" if happy else "shock", look=(0, 0.4), chin=1 if happy else 0)
+        finally:
+            k.c.restore()
+    stage(k, cam, front=[don], pam=False)
+    hx, hy = out["p"]["head"]
+    hy = ft + (hy - ft) * br
+    if happy:
+        d = clamp((u - 0.35) / 0.6)
+        tx_, ty_ = hx + 50, hy - 6 + d * 46
+        if d > 0.05:
+            k.c.set_source_rgba(0.45, 0.8, 1.0, 0.55); k.c.set_line_width(4); k.c.set_line_cap(1)
+            k.c.move_to(hx + 49, hy - 8); k.c.line_to(tx_, ty_ - 10); k.c.stroke()
+        kit.cut(k, [(tx_, ty_ - 15), (tx_ + 7, ty_ - 1), (tx_ + 6, ty_ + 6), (tx_, ty_ + 9), (tx_ - 6, ty_ + 6),
+                    (tx_ - 7, ty_ - 1)], (0.45, 0.8, 1.0), shadow=False, lw=1.6)
+        gl = (u * BAR - 1.02) / 0.40
+        if 0 < gl < 1:
+            a_ = math.sin(gl * math.pi); r_ = 26 * a_
+            k.c.save(); k.c.translate(tx_ + 2, ty_ - 4); k.c.rotate(0.4 * gl)
+            k.c.move_to(0, -r_)
+            for i_ in range(1, 8):
+                rr = r_ if i_ % 2 == 0 else r_ * 0.22
+                k.c.line_to(rr * math.sin(i_ * math.pi / 4), -rr * math.cos(i_ * math.pi / 4))
+            k.c.close_path(); k.c.set_source_rgb(*GOLD); k.c.fill_preserve()
+            k.c.set_source_rgb(*INK); k.c.set_line_width(1.8); k.c.stroke(); k.c.restore()
+    line = "...Finally." if u < 0.39 else "A post about me."
+    if f >= 2:
+        kit.bubble(k, line, hx, hy - 50 * sc_ + 10, y=150, size=44)
+
+
+# ---------------------------------------------------------------- 9: the screen blinks, says "Ugh.", rolls its eyes
+def b8_roll_v4(k, u):
+    tt = u * BAR
+    f = u * FPB
+    r = 0.0 if tt < 0.5 else ease(clamp((tt - 0.5) / 0.6))
+    cover = ease(clamp((tt - 1.35) / 0.50))
+
+    def face(*rect_):
+        sx, sy, sw, sh = rect_
+        c = k.c
+        s = sw / 230
+        cx_, cy_ = sx + sw / 2, sy + sh * 0.42
+        c.set_source_rgb(*ls.SCREEN); c.rectangle(sx, sy, sw, sh); c.fill()
+        ls.face3(k, cx_, cy_, s, roll=r if tt >= 0.5 else None)
+        b = (0.5, 1.0, 1.0, 0.6, 0.3)[int(f) - 4] if 4 <= f < 9 else 0.0       # a blink before the roll
+        if b:
+            for dx in (-40, 40):
+                c.set_source_rgb(*ls.SCREEN); c.rectangle(cx_ + dx * s - 16 * s, cy_ - 16 * s, 32 * s, 32 * s * b); c.fill()
+                c.set_source_rgb(*INK); c.set_line_width(2.4 * s)
+                c.move_to(cx_ + dx * s - 12 * s, cy_ - 16 * s + 32 * s * b); c.line_to(cx_ + dx * s + 12 * s, cy_ - 16 * s + 32 * s * b); c.stroke()
+        o = 0.0                                                         # "Ugh." (8B + 0.55 s, about 0.35 s): the flat
+        if 0.55 - LIP_LEAD <= tt < 0.92:                                # mouth opens and shuts once
+            o = math.sin(math.pi * (tt - 0.55 + LIP_LEAD) / 0.44)
+        if o > 0.1:
+            c.set_source_rgb(*ls.SCREEN); c.rectangle(cx_ - 32 * s, cy_ + 26 * s, 64 * s, 18 * s); c.fill()
+            c.save(); c.translate(cx_, cy_ + 36 * s); c.scale(20 * s, 3 * s + 9 * s * o); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+            c.set_source_rgb(*INK); c.fill()
+
+    def after(k, sx, sy, sw, sh):
+        if cover > 0:
+            new_order(k, sx, sy, sw, sh, cover)
+    _lap_insert_v4(k, face, after, zoom=1.0 + 0.04 * clamp(tt / 1.3))
+
+
+BARS = [b1_don_v4, b2_pam_v9, b3_rush_v4, b4_type_v4, b5_ask_v4, b5_no_v4, b6_post_v4, b7_don_v4, b8_roll_v4]
+_frame1 = frame
+
+
+def frame(k, t):
+    """Characters on twos, the listed ranges on ones (the picture's time; the lips and blinks read it)."""
+    f = int(round((t % L) * 30))
+    i, fb = f // FPB, f % FPB
+    if not any(a <= fb <= b for a, b in ONES.get(i, ())):
+        f -= fb % 2
+    _frame1(k, f / 30 + 1e-6)

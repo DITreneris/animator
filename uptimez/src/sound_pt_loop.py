@@ -226,6 +226,9 @@ def main(out):
         add(voice, say(who, text, fit), t0, 0.9)
     for fn, t0, g in SFX:
         add(fx, fn(), t0, g)
+    for j in range(14):                                                            # v4: the like count runs up (bar 7,
+        q = j / 13.0                                                                # frames 14-44), ticks slowing
+        add(fx, hat(), 6 * B + (14 + 30 * (1 - (1 - q) ** 2)) / 30, 0.16)
     import json
     cues = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pt_lips.json"))).get("cues", {})
     for i, wd in enumerate(("BOLD!", "AUTHENTIC!", "VIRAL!")):          # v4: each tile lands with a small pop, rising
