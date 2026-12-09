@@ -12,6 +12,8 @@ import pt4
 import don_v4 as dv
 import pam_mf as pm
 import rush_v3 as rv
+import canon_hands
+import pt_hands as ph
 from kit import INK, rect, ellipse
 
 W, H, SC = 1200, 780, 2
@@ -69,6 +71,11 @@ EXPRS = [("neutral", (0, 0)), ("panic", (0, 0)), ("frantic", (0.5, 1)), ("ew", (
 
 
 def rush_sheet(out):
+    with canon_hands.people():
+        return _rush_sheet(out)
+
+
+def _rush_sheet(out):
     surf, c, k = base("RUSH", "Sales · The Human Emergency: mistakes speed for competence · v3")
     # front, on his teal wall
     box(c, 20, 76, 250, 470, fill=TEAL)
@@ -97,9 +104,15 @@ def rush_sheet(out):
         x, y = 290 + i * 150, 388
         box(c, x, y, 144, 200, lbl)
         clip(c, x, y, 144, 186)
-        p = rv.rush(k, x + (52 if pose == "spray" else 72), y + 180, 0.56, pose or "stand", f, look=lk, seed=620 + i)
-        if pose == "spray":
-            rv.sanitiser(k, p["hands"][1], 0.56, 640)
+        with canon_hands.people(right=ph._HELD if pose == "spray" else ("point_t" if pose == "stab" else "quiet")):
+            rv.rush(k, x + (52 if pose == "spray" else 72), y + 180, 0.56, pose or "stand", f, look=lk, seed=620 + i)
+            rec = ph.last_hand(1)
+        if pose == "spray":                                            # wrap_palm round the bottle (hands canon)
+            hx, hy, w, d = ph.to_base(k, rec)
+            skin = kit.PEOPLE["RUSH"]["skin"]
+            canon_hands.wrap_palm(c, hx, hy, w * 0.8, math.pi / 2, skin, 1, "back")
+            ph.bottle(k, hx, hy, w)
+            canon_hands.wrap_palm(c, hx, hy, w * 0.8, math.pi / 2, skin, 1, "front")
         c.restore()
     # what changed
     t(c, "WHAT CHANGED (v1 → v3)", 20, 580, 10, bold=True)
@@ -305,7 +318,7 @@ def laptop_sheet(out):
         sx, sy, sw, sh = laptop_body(k, x + 16, 474, 80)
         face3(k, sx + sw / 2, sy + sh * 0.42, sw / 230, **kw)
         if i == 4:
-            new_order(k, sx, sy, sw, sh, 0.85)
+            ph.new_order(k, sx, sy, sw, sh, 0.85)
         c.restore()
     t(c, "RULES", 610, 552, 10, bold=True)
     y = 568

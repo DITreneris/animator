@@ -24,6 +24,21 @@ import pam_mf as pm
 import rush_v3 as rv
 import pt_canon_sheets as ls
 import hands_ps as hp
+import canon_hands
+
+# ---------------------------------------------------------------- hands (Tomas 9 Dec: "per the canon")
+# docs/rules-hands-and-phones.md 0.0, the hands of the script before any hand is drawn:
+#   bar  who    hand    job                                   row (function)
+#   1    DON    right   palm flat on the printout, the slam   palm (hands_ps v6), arm to it by IK, contact all the way
+#   2    PAM    right   holds the giant marker                wrap_palm (canon_hands), back / marker / front
+#   3    RUSH   right   holds the sanitiser                   wrap_palm
+#   4a   RUSH   both    typing, out of frame (face shot)      none drawn
+#   5b   RUSH   right   presses NO in the screen insert       tap_insert v10 (canon_hands), stub out of the bottom
+#   7    DON    right   hand on his heart                     palm (NEW JOB: no row yet; silhouettes + 2 cold viewers first)
+#   8    DON    right   slides the new printout in            clutch on the sheet's side edge + cuffed stub (insert_cuff)
+#   all  rest   other   at rest                               quiet (canon_hands.people)
+from pt_hands import _HELD, last_hand, to_base, held, kit_ik, bottle, new_order  # noqa: E402  (canon_hands.setup() runs there)
+
 
 BAR = 60 / 128 * 4                       # 1.875 s
 L = 8 * BAR                              # 15.0 s
@@ -57,14 +72,16 @@ def printout(k, x, y, rot, s=1.0, seed=710):
 def b1_don(k, u):
     pt4.accent_wall(k, "DON")
     slam = ease(clamp(u / 0.12))                                   # the hand is already coming down at frame 0
-    p = dv.don(k, 250, 1150, 1.9, "pt_slam", "panic", look=(0.3, 0.2))
+    px, py = lerp(400, 380, slam), lerp(740, 800, slam)
+    tx, ty = px + 6, py - 8                                         # his palm flat on the printout, contact all the way
+    kit.ARM_POSES["pt_slam"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], 1.9, 1, tx, ty, 250, 1150)
     desk(k)
-    printout(k, lerp(400, 380, slam), lerp(740, 800, slam), 0.10, 1.2)
-    hx, hy = p["hands"][1]
-    ellipse(k, 395, lerp(740, 790, slam), 26, 22, kit.PEOPLE["DON"]["skin"], 720, shadow=False, lw=2.2)   # his palm on it
+    printout(k, px, py, 0.10, 1.2)
+    with canon_hands.people(right="palm"):
+        dv.don(k, 250, 1150, 1.9, "pt_slam", "panic", look=(0.3, 0.2))
     pt4.tile_bubble(k, WORDS, 270, 100, (230, 520), 400)
     if u < 0.30:
-        sfx(k, "SLAM!", 420, 700, 60, rot=0.1, fill=(1, 1, 1))
+        sfx(k, "SLAM!", 430, 690, 60, rot=0.1, fill=(1, 1, 1))
 
 
 # ---------------------------------------------------------------- bar 2: PAM strikes AUTHENTIC
@@ -72,26 +89,34 @@ MK = (300, 600)                                                    # her fist, o
 MK_R = 359                                                         # a giant marker: her edit power, tip on the tile
 
 
-def marker(k, tip, seed=430):
-    """The giant red marker from her fist to the tip; her fist drawn over it (hands canon: object, then fingers)."""
+def marker_held(k, rec, tip, seed=430):
+    """The giant red marker in her fist (wrap_palm): back of the hand, marker, fingers over it."""
     c = k.c
-    a = math.atan2(tip[1] - MK[1], tip[0] - MK[0])
-    c.save(); c.translate(*MK); c.rotate(a)
-    rect(k, -30, -13, MK_R - 4, 26, (0.85, 0.10, 0.10), seed, lw=2.2)            # body
-    rect(k, MK_R - 40, -9, 34, 18, (0.95, 0.95, 0.95), seed + 1, shadow=False, lw=1.8)   # collar
-    kit.cut(k, [(MK_R - 8, -7), (MK_R + 8, 0), (MK_R - 8, 7)], (0.70, 0.05, 0.05), shadow=False, lw=1.6)  # felt tip
+    hx, hy, w, d = to_base(k, rec)
+    a = math.atan2(tip[1] - hy, tip[0] - hx)
+    ln = math.hypot(tip[0] - hx, tip[1] - hy)
+    skin = kit.PEOPLE["PAM"]["skin"] if "PAM" in kit.PEOPLE else pm.SKIN
+    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, 1, "back")
+    c.save(); c.translate(hx, hy); c.rotate(a)
+    rect(k, -40, -13, ln + 36, 26, (0.85, 0.10, 0.10), seed, lw=2.2)                    # body, past the fist behind
+    rect(k, ln - 40, -9, 34, 18, (0.95, 0.95, 0.95), seed + 1, shadow=False, lw=1.8)     # collar
+    kit.cut(k, [(ln - 8, -7), (ln + 8, 0), (ln - 8, 7)], (0.70, 0.05, 0.05), shadow=False, lw=1.6)  # felt tip
     c.restore()
-    hp.draw(k, "fist", MK[0], MK[1], 46, kit.PEOPLE["PAM"]["skin"], (math.cos(a), math.sin(a)), 1)
+    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, 1, "front")
 
 
 def b2_pam(k, u):
     pt4.accent_wall(k, "PAM")
     tx, ty = (MK[0] - 150) / 1.85, (MK[1] - 1060) / 1.85            # her right fist at MK, in her body units
-    pm.pam(k, 150, 1060, 1.85, (-8, 0) + pm.ik(1, tx, ty), "stare", look=(0.9, -0.9))
+    with canon_hands.people(right=_HELD):
+        pm.pam(k, 150, 1060, 1.85, (-8, 0) + pm.ik(1, tx, ty), "stare", look=(0.9, -0.9))
+        rec = last_hand(1)
     strike = ease(clamp((u - 0.10) / 0.40))
     f = clamp((u - 0.62) / 0.33)
+    hx, hy, _, _ = to_base(k, rec)
+    R = hy - 241                                                      # the tip passes through the tile's middle
     x = lerp(150, 420, strike)
-    tip = (x, MK[1] - math.sqrt(MK_R ** 2 - (x - MK[0]) ** 2))
+    tip = (x, hy - math.sqrt(max(R ** 2 - (x - hx) ** 2, 0)))
 
     def extra(k, slots):
         sx, sy = slots["AUTHENTIC!"]
@@ -102,7 +127,7 @@ def b2_pam(k, u):
             pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
 
     pt4.tile_bubble(k, WORDS, 270, 100, (200, 470), 410, hide=("AUTHENTIC!",), extra=extra)
-    marker(k, tip if f <= 0 else (440, 330))
+    marker_held(k, rec, tip if f <= 0 else (hx + 150, hy - R * 0.95))
     if f >= 1:
         sfx(k, "CLUNK", 300, 860, 44, rot=-0.1, fill=(1, 1, 1))
 
@@ -112,8 +137,13 @@ def b3_rush(k, u):
     pt4.accent_wall(k, "RUSH")
     mist = clamp((u - 0.10) / 0.30) if u < 0.62 else 0.0
     f = clamp((u - 0.62) / 0.33)
-    p = rv.rush(k, 235, 1150, 1.85, "spray", "ew", look=(0.7, -0.8), seed=639)
-    rv.sanitiser(k, p["hands"][1], 1.85)
+    with canon_hands.people(right=_HELD):
+        rv.rush(k, 235, 1150, 1.85, "spray", "ew", look=(0.7, -0.8), seed=639)
+        rec = last_hand(1)
+    hx, hy, w, d = to_base(k, rec)
+    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, rv.SHIRT and kit.PEOPLE["RUSH"]["skin"], 1, "back")
+    bottle(k, hx, hy, w)
+    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, kit.PEOPLE["RUSH"]["skin"], 1, "front")
 
     def extra(k, slots):
         sx, sy = slots["VIRAL!"]
@@ -138,28 +168,27 @@ def lap(k, x=LX, y=LY, w=LW):
     return ls.laptop_body(k, x, y, w)
 
 
-def rush_in_shot(k, face, look, pose="type"):
-    """RUSH at the laptop, from the chest up, lower left: his face is in the shot (v04.1 fix: show him press NO)."""
-    c = k.c
-    c.save(); c.rectangle(0, 0, 540, 960); c.clip()
-    p = rv.rush(k, 120, 1180, 1.6, pose, face, look=look, seed=650)
-    c.restore()
-    return p
+def rush_face(k, face, look):
+    """RUSH's face shot: chest up, his hands below the frame (typing / about to press): no hand drawn."""
+    pt4.accent_wall(k, "RUSH")
+    with canon_hands.people():
+        rv.rush(k, 270, 1330, 2.6, "stand", face, look=look, seed=660)
 
 
 def b4_type(k, u):
-    sx, sy, sw, sh = lap(k)
-    typed = "Bald."[:int(clamp(u / 0.55) * 5 + 0.999)]
+    if u < 0.40:                                                      # 4a his frantic face (v04.1: show RUSH)
+        rush_face(k, "frantic", (0.5, 1.0))
+        return
+    sx, sy, sw, sh = lap(k)                                           # 4b the screen: "Bald." types itself in
+    typed = "Bald."[:int(clamp((u - 0.42) / 0.40) * 5 + 0.999)]
     ls.ui_chat(k, sx, sy, sw, sh, typed)
-    rush_in_shot(k, "frantic", (0.6, -0.6))
 
 
 def b5_no(k, u):
     """Two shots on the half bar (v04.1: 'show RUSH's face as he presses'): his face, sure of himself, then the
-    screen big with his finger: hand + a short wrist stub out of the bottom edge (hands rules, close-ups)."""
+    screen big with his finger: row tap_insert v10, a cuffed stub out of the bottom edge."""
     if u < 0.45:
-        pt4.accent_wall(k, "RUSH")
-        rv.rush(k, 270, 1330, 2.6, "stand", "sure", look=(0.6, 0.9), seed=660)
+        rush_face(k, "sure", (0.6, 0.9))
         return
     x, y, w = 0, 300, 540
     sx, sy, sw, sh = lap(k, x, y, w)
@@ -168,12 +197,8 @@ def b5_no(k, u):
     s_ = sw / 466
     nx, ny = sx + 36 * s_ + (sw - 72 * s_) - 98 * s_, sy + 24 * s_ + 133 * s_ + (3 * s_ if pressed else 0)
     reach = ease(clamp((u - 0.45) / 0.25))
-    hx, hy = nx + 58 * s_, lerp(990, ny + 26 * s_, reach)         # the button's right edge: NO stays readable
-    c = k.c
-    c.save(); c.translate(hx, hy); c.rotate(-0.25)
-    rect(k, -24, 30, 48, 260, rv.SHIRT, 670, lw=2.2)                                   # his cuff and sleeve
-    c.restore()
-    hp.draw(k, "point_t", hx, hy, 52, kit.PEOPLE["RUSH"]["skin"], (0.25, -1.0), 1)
+    px, py = nx + 58 * s_, lerp(1060, ny + 14 * s_, reach)          # the pad on NO's right edge: the word stays clear
+    canon_hands.tap_insert(k, px, py, "bottom", 60, kit.PEOPLE["RUSH"]["skin"], cuff=rv.SHIRT)
     if 0.70 < u < 0.90:
         sfx(k, "THUD!", 440, 230, 56, rot=0.1)
 
@@ -195,7 +220,7 @@ def b8_roll(k, u):
         ls.face3(k, sx + sw / 2, sy + sh * 0.42, sw / 230, roll=r)
     cover = ease(clamp((tt - 1.35) / 0.50))                                         # DON's new printout
     if cover > 0:
-        ls.new_order(k, sx, sy, sw, sh, cover)
+        new_order(k, sx, sy, sw, sh, cover)
 
 
 # ---------------------------------------------------------------- bar 7: DON's reaction
@@ -203,8 +228,13 @@ def b7_don(k, u):
     pt4.accent_wall(k, "DON")
     moved = u > 0.20
     lean = ease(clamp(u / 0.4))
-    p = dv.don(k, 270, lerp(1150, 1250, lean), lerp(1.9, 2.2, lean), "pt_chest" if moved else "stand",
-               "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
+    if moved:                                                         # his palm flat on his heart (screen-right chest)
+        sc_ = lerp(1.9, 2.2, lean); ft = lerp(1150, 1250, lean)
+        bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+        kit.ARM_POSES["pt_chest"] = (-8, 0) + kit_ik(kit.PEOPLE["DON"], sc_, 1, 270 + 18 * sc_, ft + (bt + 34) * sc_, 270, ft)
+    with canon_hands.people(right="palm" if moved else "quiet"):
+        p = dv.don(k, 270, lerp(1150, 1250, lean), lerp(1.9, 2.2, lean), "pt_chest" if moved else "stand",
+                   "pleased" if moved else "shock", look=(0, 0.4), chin=1 if moved else 0)
     if moved:
         hx, hy = p["head"]
         d = clamp((u - 0.35) / 0.6)
