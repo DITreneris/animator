@@ -14,6 +14,7 @@ hand of the job at each wrist, along the forearm, screen-left arm -1 / screen-ri
 JOBS[0] overrides the table for one drawing: (left, right)."""
 import math
 import kit
+import anim
 import sofia_v4 as sv
 import canon_hands
 import hands_ps as hp
@@ -22,6 +23,8 @@ import hands_v6 as h6
 canon_hands.setup()
 W_F = 15 * 1.15 * 1.25          # the canon's female hand (15) through kit.arm's hook scale (x1.15, x1.25)
 JOBS = [None]
+MUG = [(1.0, (1, 1, 1))]   # (scale, colour) of the mug in her wrapped hand; the film sets red x1.4
+ASK = [None]               # a pose key that asks with the screen-left palm (the film sets it)
 SKIN = sv.SKIN
 FOLDER = sv.FOLDER
 
@@ -35,11 +38,13 @@ def jobs_for(pose):
         return JOBS[0]
     if pose in ("stand",):
         return ("quiet", "quiet")
+    if ASK[0] is not None and pose == ASK[0]:
+        return ("palm", "quiet")
     if pose == "tuck":
         return ("clutch", "quiet")
     if pose == "offer":
         return ("board_two", "board_two")
-    if pose == "mug":
+    if pose == "mug" or pose == anim.key(sv.POSES["mug"]):
         return ("quiet", "wrap_palm")
     if isinstance(pose, str) and pose.startswith("_tw_"):
         return ("quiet", "palm")                       # "Pam?": the right hand raised, open
@@ -87,7 +92,8 @@ def sofia(orig, k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0)
                 h6.wrap_palm(c, hx, hy, W_F, math.pi / 2, SKIN, side, "back")
                 if mug:
                     import day1_kit as dk
-                    dk.mug(k, hx - 18, hy + 13, 1.0, steam=1.0)    # her fingers round its handle (handle at mug x+16..23, y-13)
+                    ms, mcol = MUG[0]
+                    dk.mug(k, hx - 19.5 * ms + 1.5, hy + 13 * ms, ms, steam=1.0, col=mcol, rim=ms != 1.0)    # her fingers round its handle (handle at mug x+16..23, y-13)
                 h6.wrap_palm(c, hx, hy, W_F, math.pi / 2, SKIN, side, "front")
             else:
                 if job == "palm" and d[1] > 0.7:

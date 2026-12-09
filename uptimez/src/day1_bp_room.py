@@ -138,6 +138,11 @@ def coffee_corner(k, st):
 
 
 PAM_OUT = []
+# opt-ins for the film after the cold test of 9 Dec (defaults draw as before)
+NO_FOLDER = [False]            # Tomas 9 Dec grill A: the folder is out; the mug is the one prop
+DON_JOBS = {}                  # don_pose -> (screen-left job, screen-right job) for his hands; default quiet
+ROB_JOBS = {}                  # rob_pose -> (left, right) canon rows for DON 2.0's hands
+MUG = [None]                   # (scale, colour): Pam's mug, drawn UNDER her canon layer so her fingers are over it
 PALM_THUMB = -1                # the hand on his chest: thumb UP (Tomas 9 Dec: "nyksti zemyn, turi buti aukstyn"); +1 drew it down
 ROB_EVENING = (385, 440)        # room: behind the right end of Don's desk (Tomas 9 Dec: robot hidden by Don and the car)
 TRAIN_ONLY_TO_PRESS = True     # the tall APPROVAL car comes in for the 9:00 DING and the 17:00 press only
@@ -185,8 +190,15 @@ def zone_b(k, st):
                                                             # stopping short of the cabinet so the machine stays in view
     if st["don_x"] != sb.DON[0]:                            # 17:00: Don steps out to the button; DON 2.0 stands behind
         rob_at = ROB_EVENING                                # him, left and deeper, clear of him and of the cabinet
-    dk.robot(k, rob_at[0], rob_at[1], scale("ROBOT", rob_at[1]), st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
-             talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
+    old_rh = kit.HAND[0]
+    rj = ROB_JOBS.get(st["rob_pose"])
+    if rj:
+        kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: hp.draw(k_, rj[0 if hx < 0 else 1], hx, hy, ww * 1.25, sk, d, -1 if hx < 0 else 1)
+    try:
+        dk.robot(k, rob_at[0], rob_at[1], scale("ROBOT", rob_at[1]), st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
+                 talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
+    finally:
+        kit.HAND[0] = old_rh
     # Don is drawn in v3's own coordinates inside don_space (his scale), so his pressing arm can reach the button on
     # the train the way v3 drew it; the rig's own arm on that side is hidden (9 Dec: three arms). Cold test 9 Dec:
     # without the pressing arm, his "hand still on the button as the train leaves" read as a "ta-da".
@@ -208,7 +220,8 @@ def zone_b(k, st):
     if press:
         kit.ARM_FN[0] = one_arm
     old_hand = kit.HAND[0]
-    kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: hp.draw(k_, "quiet", hx, hy, ww * 1.25, sk, d, 1 if hx > st["don_x"] - sb.DON[0] + sb.DON[0] else -1)
+    dj = DON_JOBS.get(st["don_pose"], ("quiet", "quiet"))
+    kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: hp.draw(k_, dj[1 if hx > st["don_x"] else 0], hx, hy, ww * 1.25, sk, d, 1 if hx > st["don_x"] - sb.DON[0] + sb.DON[0] else -1)
     try:
         film.person(k, "DON", st["don_x"], sb.DON[1], 1.0, pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
     finally:
@@ -280,13 +293,16 @@ def people_front(k, st, sof_here):
         P.BADGE_HOOK = lambda k_, bt, seed: sb.day1_sticker(k_, 2, bt + 30)
         try:
             folder = "tuck" if st["sof_named"] in ("stand", "tuck", "mug") else ("offer" if st["sof_named"] == "offer" else "none")
+            if NO_FOLDER[0]:
+                folder = "none"
             sof = P.sofia(k, sx, sf, scale("SOFIA", sf), st["sof_pose"], st["sof_face"], look=st["sof_look"], lag=st["sof_lag"], seed=7, folder=folder,
-                          mug=bool(st["sof_mug"]) and st["sof_pose"] == "mug")
+                          mug=bool(st["sof_mug"]) and (st["sof_pose"] == "mug" or (MUG[0] and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"]))))
         finally:
             P.BADGE_HOOK = None
-        if st["sof_mug"] and st["sof_pose"] != "mug":
+        if st["sof_mug"] and st["sof_pose"] != "mug" and not (MUG[0] and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"])):
             hx, hy = sof["hands"][1]
-            c.save(); c.translate(hx, hy); c.scale(scale("SOFIA", sf), scale("SOFIA", sf)); dk.mug(k, 4, 8, 1.0, steam=1.0); c.restore()
+            ms, mcol = MUG[0] if MUG[0] else (1.0, (1, 1, 1))
+            c.save(); c.translate(hx, hy); c.scale(scale("SOFIA", sf), scale("SOFIA", sf)); dk.mug(k, 4 if not MUG[0] else -19.5 * ms + 1.5, 8 if not MUG[0] else 13 * ms, ms, steam=1.0, col=mcol, rim=bool(MUG[0])); c.restore()
     PAM_OUT.clear()
     px, pf = st["pam"]
     if px != sb.PAM[0]:
@@ -361,8 +377,14 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
         if PAM_OUT:
             x, f = PAM_OUT[0]
             ps_, hands = pam_canon(W, H, cam, x, f, st)
+            if st.get("pam_mug") and MUG[0]:
+                (hx, hy) = max(hands, key=lambda h: h[0])           # the hand toward Sofía
+                sc = scale("PAM", f) * cam[2]
+                ms, mcol = MUG[0]
+                c.save(); c.translate(hx, hy); c.scale(-sc, sc)     # mirrored: the handle in her hand, the mug toward Sofía
+                dk.mug(k, -19.5 * ms, 13 * ms, ms, steam=1.0, col=mcol, rim=True); c.restore()
             c.set_source_surface(ps_, 0, 0); c.paint()
-            if st.get("pam_mug"):
+            if st.get("pam_mug") and not MUG[0]:
                 (hx, hy) = hands[0]
                 sc = scale("PAM", f) * cam[2]
                 c.save(); c.translate(hx, hy); c.scale(sc, sc); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()

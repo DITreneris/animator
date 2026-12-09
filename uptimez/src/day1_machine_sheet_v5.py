@@ -87,6 +87,9 @@ def fist_draw(k, wrist, fist):
     c.restore()
 
 
+THICK = [False]   # opt-in (Day One v4 Blueprint, cold test 9 Dec: the fist read 'detached'): thicker, darker links
+
+
 def arm(k, fist, punch=False, sign=None):
     c = k.c
     if fist is None:
@@ -104,10 +107,11 @@ def arm(k, fist, punch=False, sign=None):
     wj = (wx - (fist[0] - ex) / math.hypot(fist[0] - ex, fist[1] - ey) * 8,      # the forearm ends at the wrist joint
           wy - (fist[1] - ey) / math.hypot(fist[0] - ex, fist[1] - ey) * 8)
     cut(k, [(28, -141), (31, -152), (53, -152), (56, -141)], STEEL_D, shadow=False, lw=2.2)   # the turret it turns on
-    _quad(k, SHOULDER, (ex, ey), 18, 15, DARK, lw=2.6)                           # upper lever
+    T = 1.35 if THICK[0] else 1.0
+    _quad(k, SHOULDER, (ex, ey), 18 * T, 15 * T, DARK, lw=2.6 * (1.25 if THICK[0] else 1))   # upper lever
     mid = (ex + (wj[0] - ex) * 0.58, ey + (wj[1] - ey) * 0.58)
-    _quad(k, mid, wj, 7.5, 7.5, STEEL, lw=2)                                     # the piston's rod
-    _quad(k, (ex, ey), mid, 14, 14, DARK, lw=2.4)                                # its cylinder
+    _quad(k, mid, wj, 7.5 * (1.9 if THICK[0] else 1), 7.5 * (1.9 if THICK[0] else 1), STEEL_D if THICK[0] else STEEL, lw=2.6 if THICK[0] else 2)   # the piston's rod
+    _quad(k, (ex, ey), mid, 14 * T, 14 * T, DARK, lw=2.4 * (1.25 if THICK[0] else 1))   # its cylinder
     _quad(k, (mid[0] - (wj[0] - ex) * 0.04, mid[1] - (wj[1] - ey) * 0.04), mid, 16, 16, STEEL_D, lw=2)   # the gland
     ellipse(k, ex, ey, 10, 10, STEEL_D, 922, shadow=False, lw=2.4)               # the elbow
     c.set_source_rgb(*INK); c.arc(ex, ey, 2.6, 0, 2 * math.pi); c.fill()

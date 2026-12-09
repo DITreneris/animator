@@ -24,6 +24,7 @@ ROBOT_POSES = {   # same convention as kit.arm: 0 = down, +90 = right, 180 = up
     "tug": (-10, 0, -20, -140),       # right hand up at its tie knot (copies Don)
     "wave": (-10, 0, 112, -42),       # Don's lazy wave toward Pam
     "hold": (-60, 60, 60, -60),       # holding a paper in front
+    "point_r": (-10, 0, 150, -15),     # Day One v4 (9 Dec): points up and over, to Pam (its right), clear of Sofía in front of it
 }
 
 
@@ -288,11 +289,22 @@ def thermos(k, x, y, s=1.0, seed=450):
     c.restore()
 
 
-def mug(k, x, y, s=1.0, steam=0.0, seed=460):
+def mug(k, x, y, s=1.0, steam=0.0, seed=460, col=(1, 1, 1), rim=False):
     c = k.c
     c.save(); c.translate(x, y); c.scale(s, s)
-    rect(k, -14, -26, 28, 26, (1, 1, 1), seed, lw=2)
+    rect(k, -14, -26, 28, 26, col, seed, lw=2)
     c.set_source_rgb(*INK); c.set_line_width(2.4); c.arc(16, -13, 7, -1.4, 1.4); c.stroke()
+    if rim:                                  # opt-in (Day One v4, cold test 9 Dec: a plain block read as a "note"): the
+        c.save(); c.translate(0, -26); c.scale(14, 4.5)                   # coffee seen at the rim, and stronger steam
+        c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        c.set_source_rgb(0.36, 0.22, 0.12); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.8); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.95 * steam); c.set_line_width(3.4); c.set_line_cap(1)
+        for dx in (-6, 5):
+            c.move_to(dx, -32); c.curve_to(dx - 7, -44, dx + 7, -52, dx, -64); c.stroke()
+        c.set_source_rgba(0.45, 0.42, 0.40, 0.8 * steam); c.set_line_width(1.2)
+        for dx in (-6, 5):
+            c.move_to(dx, -32); c.curve_to(dx - 7, -44, dx + 7, -52, dx, -64); c.stroke()
+        steam = 0.0
     if steam > 0:
         c.set_source_rgba(0.6, 0.6, 0.6, 0.6 * steam); c.set_line_width(2.4)
         for i, dx in enumerate((-6, 4)):

@@ -37,11 +37,94 @@ def shot_of(raw):
     return None
 
 
+# ------------------------------------------------------------------ the cold test's fixes (Tomas 9 Dec grill, all A)
+import day1_sofia_hands as sofh
+import hands_ps as hp_
+SOF_ASK = anim.key((-25, -110, 8, 0))    # 9:05 "Can you help me?": her screen-left palm raised beside her, toward DON 2.0 (row palm)
+DON_CALL = anim.key((-8, 0, 140, 22))    # 9:02 "Pam?": his right arm raised ~45 deg toward Pam, elbow bent (row palm)
+PAM_GIVE_R = anim.key((-8, 0, 60, 10))  # Pam hands the mug with her screen-right arm, at chest height
+RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
+TR_CAM = (440, 345, 3.0)                 # the 17:00 press and the train leaving: Don whole (he stands at room x 433), the car big
+
+
+def _fixed_state(orig):
+    def st(t):
+        s = dict(orig(t))
+        if s["sof_pose"] == "tuck":
+            s["sof_pose"] = "stand"                         # no folder: her hands rest
+        if s["sof_pose"] == "offer":
+            s["sof_pose"] = SOF_ASK                         # she asks DON 2.0 with an open palm
+        if s["don_pose"] == sb.DON_WAVE:
+            s["don_pose"] = DON_CALL
+        if 18.8 <= t < 19.6:
+            s["pam_pose"] = PAM_GIVE_R                     # she stands on Sofía's LEFT here: the right arm goes to her
+        if s["rob_pose"] == "wave" and 12.2 <= t < 20.2:
+            s.update(rob_pose="point_r", rob_tilt=0.0)      # DON 2.0 points her to Pam
+        return s
+    return st
+
+
+def gag_jobs(f):
+    """Her hands in the opening: the press; then the pressing hand goes back to her side BEFORE the strike, so at the
+    contact only her head and the hoop are near the fist (3/3 read 'it hits her hand'); then both palms to her chest."""
+    mt = film.mt
+    if f < mt.RELEASE0:
+        return ("point", "quiet")
+    if f < mt.HIT - 1:
+        return ("quiet", "quiet")
+    if f < mt.END0:
+        return ("palm", "palm")
+    return ("quiet", "quiet")
+
+
+def apply_fixes():
+    film.sb_state = _fixed_state(film.sb_state)
+    r.gag_jobs = gag_jobs
+    film.mt.OFF = film.mt.REST                              # after the press: to her side, not across to the machine
+    film.m.THICK[0] = True                                  # the fist's links thicker and darker
+    r.NO_FOLDER[0] = True
+    r.DON_JOBS[DON_CALL] = ("quiet", "palm")
+    import day1_kit as dk
+
+    class _RobJobs(dict):                                   # av2 eases the robot's pose into "_anim": read its angles
+        def get(self, name, default=None):
+            a = dk.ROBOT_POSES.get(name)
+            return ("quiet", "point_t") if a is not None and a[2] > 60 else default
+    r.ROB_JOBS = _RobJobs()
+    r.MUG[0] = (1.4, RED)
+    sofh.MUG[0] = (1.4, RED)
+    sofh.ASK[0] = SOF_ASK
+    board.OVERRIDE[22.8] = TR_CAM
+    o_don = film.don_v4.don
+
+    def don_cuffs(*a, **kw):                                # rules-legs `stand`: the figure's own (canon) legs, not the
+        kw.setdefault("legs", "cuffs")                      # shipped trouser block (cold test: "a cardboard box")
+        return o_don(*a, **kw)
+    film.don_v4.don = don_cuffs
+    board.TRAVEL = 1.45
+
+
+apply_fixes()
+
+
+def special(tag, u):
+    so, mach, pose = board.special(tag, u)
+    if tag == "TR":
+        so = dict(so, don_palm_chest=False)                 # the free hand hangs: nothing on his chest to read as a cup
+    if tag == "E2":                                         # the note falls over 6 frames and lands where it did (the slam)
+        slam = min(1.0, max(0.0, (u - 0.37) / 0.17))
+        mach = dict(state="waiting" if slam >= 1 else "approved", flap=1.0 - slam)
+    return so, mach, pose
+
+
 # reframes for the bubbles (rules-bubbles: no wall beside the mouth = move the camera), film only; the board stays
-CAM_FIX = {12.2: (525, 415, 2.5),            # "Can you help me?": Sofía centred, wall on her right (left was DON 2.0's face)
+CAM_FIX = {12.2: (525, 415, 2.5),
+           22.8: TR_CAM,
+           18.8: (484, 365, 3.0),           # the mug from Pam to Sofía: closer, both hands on the mug in frame
+                      # "Can you help me?": Sofía centred, wall on her right (left was DON 2.0's face)
            16.8: None,                       # "Perfect." is DON's line (v3): v3's camera about Don, not the board's DON 2.0
-           20.2: lambda t: (400, 365, 1.75) if t < 21.9 else (515, 365, 1.75)}   # v3's own switch at 21.9: DON 2.0's line
-                                             # with wall on its left, then Sofía's "Pam?" at the machine
+           20.2: (500, 400, 1.5)}            # 17:00: one wide with DON 2.0 (behind Don) and Sofía at the machine: both
+                                             # speakers in frame for both lines (lesson 266, grill A)
 
 
 def gag_cam():
@@ -60,7 +143,7 @@ def plan(f):
         g = f - film.E1_END
         w = 1 - film.ez(max(0.0, g - film.INS_N) / (film.E2_N - film.INS_N))
         if g < film.INS_N:
-            return dict(kind="end", cam=board.OVERRIDE[22.8], t=23.5, tag="TR", u=g / film.INS_N, grade=w)
+            return dict(kind="end", cam=TR_CAM, t=23.5, tag="TR", u=g / film.INS_N, grade=w)
         g2 = g - film.INS_N
         h0 = 30
         u = (g2 if g2 < h0 else (h0 if g2 < h0 + film.E2_HOLD else g2 - film.E2_HOLD)) / film.E2W
@@ -211,6 +294,9 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
         if who in ("don", "rob"):
             lft = any(f[0] < head[0] - head[2] and abs(f[1] - head[1]) < 3 * head[2] for f in others)
             rgt = any(f[0] > head[0] + head[2] and abs(f[1] - head[1]) < 3 * head[2] for f in others)
+            if who == "rob":                                # the frame edge closes a side as a face does (no wall there)
+                lft = lft or head[0] - head[2] - 15 - 140 < 18 or any(head[0] - 220 < f[0] < head[0] and abs(f[1] - head[1]) < 120 for f in others)
+                rgt = rgt or head[0] + head[2] + 15 + 140 > 470 or any(head[0] < f[0] < head[0] + 220 and abs(f[1] - head[1]) < 120 for f in others)
             if lft and rgt:
                 above = (head[0], head[1] - head[2] * (1.0 if who == "don" else 1.25))
         if not draw:
@@ -240,6 +326,10 @@ def place_bubbles(k, st, cam, bub, t, draw=False, surf=None):
         PIN.setdefault((b0, txt), box)
         bad = speech_gate.check(surf, box, tip, [head] + others, above=above, aim=aim, before=before, avoid=[speech_gate.RAIL] + bodies,
                                 fill=speech.TINT if (mono and speech.ROBOT[0]) else None)
+        size = speech.MONO_SIZE[0] if mono else speech.SIZE[0]
+        rows = round((box[3] - box[1] - 18) / (size * 1.15))
+        if rows > 3:
+            bad = bad + ["%d rows: that is reframe, not a narrower box (rules-bubbles)" % rows]
         for x in bad:
             faults.append("'%s' (%s, %s): %s" % (txt1, who, "overhead" if above else "side", x))
         placed.append((txt1, box))
@@ -294,7 +384,7 @@ def _draw(f, cards=True, surf=None):
         if P["kind"] == "gag":
             s = r.frame(W, H, P["cam"], lay, P["t"], gag_f=P["gag_f"])
         elif P["kind"] == "end":
-            so, mach, pose = board.special(P["tag"], P["u"])
+            so, mach, pose = special(P["tag"], P["u"])
             s = r.frame(W, H, P["cam"], lay, P["t"], st_over=so, mach=mach, sof_pose=pose)
         else:
             film.av2.RAW_T = P["raw"]
