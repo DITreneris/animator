@@ -46,11 +46,11 @@ ROB_905 = (590, 460)                     # 9:05: DON 2.0 has rolled to Sofía's 
                                          # its point to Pam's desk crosses nobody (Tomas 9 Dec grill B)
 ROB_PAM = (712, 446)                     # beside Pam's desk, past the ending's frame edge (x 659)
 ROB_1700 = (535, 452)                    # 17:00: between Don and the cabinet, a little deeper (grill A): overhead line
-PAM_GIVE_R = anim.key((-8, 0, 20, 80))  # Pam hands the mug with her screen-right arm bent, at chest height (not stretched)
+PAM_GIVE_R = anim.key((-8, 0, 0, 100))  # Pam hands the mug with her screen-right arm bent, at chest height (not stretched)
 DON_PROUD = anim.key((-8, 0, -10, -125))  # "Trained it myself.": a thumbs-up in front of his chest (row thumb), not the tie tug
 STARTLE = (-8, 0, 38, 45)                 # after the hit: her machine-side arm stays down, the other palm opens out (not clasped, not toward the fist)
 MUG_L = (-60, 100, 8, 0)                  # her screen-left hand up in front of her left chest, toward Pam: she takes it there
-PAM_NEAR = (616, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
+PAM_NEAR = (596, 948)                     # the handover: Pam one step closer to Sofía, so her arm is not stretched
 RED = (0.85, 0.30, 0.35)                 # Pam's thermos red: the mug is hers
 TR_CAM = (440, 345, 3.0)                 # the 17:00 press and the train leaving: Don whole (he stands at room x 433), the car big
 
@@ -81,6 +81,53 @@ def _fixed_state(orig):
             s.update(rob_pose="point_r", rob_tilt=0.0)      # DON 2.0 points her to Pam
         return s
     return st
+
+
+def _cups():
+    """da_cups as it is on main. Its da_set / da_props imports no longer load on main (client_of cannot patch today's
+    client_ob), and the mug and the thumb need only kit: stand-ins carry da_set's mustard (329) and da_props' blue (94)."""
+    import sys, types
+    if "da_cups" in sys.modules:
+        return sys.modules["da_cups"]
+    keep = {n: sys.modules.get(n) for n in ("da_set", "da_props")}
+    ds = types.ModuleType("da_set"); ds.MUG = (0.86, 0.66, 0.16); ds.MUG_V2 = [False]; ds.pam_mug = None
+    dpr = types.ModuleType("da_props"); dpr.BLUE_MUG = (0.36, 0.62, 0.80); dpr.cup_and_saucer_v2 = None; dpr.bow_v2 = None
+    sys.modules["da_set"], sys.modules["da_props"] = ds, dpr
+    try:
+        import da_cups
+    finally:
+        for n, m in keep.items():
+            if m is None:
+                sys.modules.pop(n, None)
+            else:
+                sys.modules[n] = m
+    return da_cups
+
+
+def canon_mug(k, wx, wy, d, w, skin, arm, s):
+    """The canon's mug in the canon's hold (CANON.md: da_cups; rules-hands: a mug is held by its handle): Pam's
+    mustard mug first, then the CUP_GRIP fist closed on its handle at this wrist, then the thumb along the handle's top
+    (da_anim_s7's order). s: 1.7 x the holder's rig scale (da_cups MUG_K); w: cu.hand_w."""
+    import hand_lib_v4 as hl
+    import hands_lr as lr
+    cu = _cups()
+    n = math.hypot(*d) or 1.0
+    d = (d[0] / n, d[1] / n)
+    ang = math.atan2(d[1], d[0])
+    side = lr.side(arm, d)
+    gx, gy = hl.to_screen("CUP_GRIP", wx, wy, ang, w, side, hl.contact("CUP_GRIP", "handle"))
+    away = (1 if d[0] > 0 else -1) if abs(d[0]) > 0.35 else arm
+    handle = -away                                            # the mug beyond the hand, its handle toward it
+    bx, by = gx - handle * cu.HC * s, gy + 15 * s
+    cu.mug(k, bx, by, s, handle=handle, kind="mustard", state="held")
+    c = k.c
+    c.set_source_rgba(1, 1, 1, 0.85); c.set_line_width(2.2 * s); c.set_line_cap(1)
+    for dx in (-6, 5):                                        # hot (da_anim_s7's steam, at this size)
+        c.new_path(); c.move_to(bx + dx * s, by - 36 * s)
+        c.curve_to(bx + (dx - 6) * s, by - 46 * s, bx + (dx + 6) * s, by - 56 * s, bx + dx * s, by - 68 * s); c.stroke()
+    c.set_line_cap(0)
+    hl.draw_lr(k, "CUP_GRIP", wx, wy, d, w, skin, arm)
+    cu.thumb_on_handle(k, bx, by, s, handle, w, skin)
 
 
 def gag_jobs(f):
@@ -116,8 +163,8 @@ def apply_fixes():
             a = dk.ROBOT_POSES.get(name)
             return ("quiet", "point_t") if a is not None and a[2] > 60 else default
     r.ROB_JOBS = _RobJobs()
-    r.MUG[0] = (1.4, RED)
-    sofh.MUG[0] = (1.4, RED)
+    r.MUG_FN[0] = canon_mug                                 # da_cups: Pam's mustard mug held by its handle (CUP_GRIP)
+    sofh.MUG_FN[0] = canon_mug
     sofh.ASK[0] = (SOF_ASK, ("quiet", "palm"))
     board.OVERRIDE[22.8] = TR_CAM
     o_don = film.don_v4.don

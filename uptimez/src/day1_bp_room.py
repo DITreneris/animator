@@ -143,6 +143,8 @@ NO_FOLDER = [False]            # Tomas 9 Dec grill A: the folder is out; the mug
 DON_JOBS = {}                  # don_pose -> (screen-left job, screen-right job) for his hands; default quiet
 ROB_JOBS = {}                  # rob_pose -> (left, right) canon rows for DON 2.0's hands
 MUG = [None]                   # (scale, colour): Pam's mug, drawn UNDER her canon layer so her fingers are over it
+MUG_D = [(0.98, -0.17)]       # the giving forearm's direction on screen (the film's give pose)
+MUG_FN = [None]                # opt-in: fn(k, wrist_x, wrist_y, d, w, skin, arm, s): the canon mug in a CUP_GRIP (da_cups)
 PALM_THUMB = -1                # the hand on his chest: thumb UP (Tomas 9 Dec: "nyksti zemyn, turi buti aukstyn"); +1 drew it down
 ROB_EVENING = (385, 440)        # room: behind the right end of Don's desk (Tomas 9 Dec: robot hidden by Don and the car)
 TRAIN_ONLY_TO_PRESS = True     # the tall APPROVAL car comes in for the 9:00 DING and the 17:00 press only
@@ -298,10 +300,15 @@ def people_front(k, st, sof_here):
             if NO_FOLDER[0]:
                 folder = "none"
             sof = P.sofia(k, sx, sf, scale("SOFIA", sf), st["sof_pose"], st["sof_face"], look=st["sof_look"], lag=st["sof_lag"], seed=7, folder=folder,
-                          mug=bool(st["sof_mug"]) and (st["sof_pose"] == "mug" or (MUG[0] and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"]))))
+                          mug=bool(st["sof_mug"]) and (st["sof_pose"] == "mug" or ((MUG[0] or MUG_FN[0]) and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"]))))
         finally:
             P.BADGE_HOOK = None
-        if st["sof_mug"] and st["sof_pose"] != "mug" and not (MUG[0] and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"])):
+        if st["sof_mug"] and st["sof_pose"] != "mug" and not ((MUG[0] or MUG_FN[0]) and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"])) and MUG_FN[0]:
+            hx, hy = sof["hands"][sofh.MUG_HAND[0]]                # (her arm on its way: the canon grip at that wrist)
+            s_ = scale("SOFIA", sf)
+            c.save(); c.translate(hx, hy); c.scale(s_, s_)
+            MUG_FN[0](k, 0, 0, (-1.0, 0.0), 15 * 1.15 * 1.25, sofh.SKIN, 1, 1.7); c.restore()
+        elif st["sof_mug"] and st["sof_pose"] != "mug" and not (MUG[0] and st["sof_pose"] == anim.key(film.mt.s4.POSES["mug"])):
             hx, hy = sof["hands"][sofh.MUG_HAND[0]]
             ms, mcol = MUG[0] if MUG[0] else (1.0, (1, 1, 1))
             c.save(); c.translate(hx, hy); c.scale(scale("SOFIA", sf), scale("SOFIA", sf)); dk.mug(k, 4 if not MUG[0] else -19.5 * ms + 1.5, 8 if not MUG[0] else 13 * ms, ms, steam=1.0, col=mcol, rim=bool(MUG[0])); c.restore()
@@ -326,6 +333,8 @@ def pam_canon(W, H, cam, x, feet, st):
     import json, subprocess, tempfile
     d = tempfile.mkdtemp(prefix="pam_")
     spec = dict(x=x, feet=feet, s=scale("PAM", feet), pose=pam_pose(st), face=st["pam_face"], look=list(st["pam_look"]))
+    if st.get("pam_mug") and MUG_FN[0]:
+        spec["hide"] = "right"                              # her mug hand is the canon CUP_GRIP, drawn by the film
     open(os.path.join(d, "spec.txt"), "w").write(json.dumps(dict(cam=list(cam), spec=spec)))
     subprocess.run(["python3", bps.LAYERS, "pam", d, str(W), str(H), "1", os.path.join(d, "spec.txt")], check=True,
                    env=dict(os.environ, UPTIMEZ_SRC=bps.UPTIMEZ_SRC), capture_output=True)
@@ -379,14 +388,21 @@ def frame(W, H, cam, lay, t, gag_f=None, st_over=None, mach=None, sof_pose=None)
         if PAM_OUT:
             x, f = PAM_OUT[0]
             ps_, hands = pam_canon(W, H, cam, x, f, st)
-            if st.get("pam_mug") and MUG[0]:
+            if st.get("pam_mug") and MUG_FN[0]:
+                c.set_source_surface(ps_, 0, 0); c.paint()          # her layer (that hand left out), then the canon hold
+                (hx, hy) = max(hands, key=lambda h: h[0])
+                sc = scale("PAM", f) * cam[2]
+                MUG_FN[0](k, hx, hy, MUG_D[0], 15 * 1.15 * 1.25 * sc, kit.PEOPLE["PAM"]["skin"], 1, 1.7 * sc)
+                ps_ = None
+            elif st.get("pam_mug") and MUG[0]:
                 (hx, hy) = max(hands, key=lambda h: h[0])           # the hand toward Sofía
                 sc = scale("PAM", f) * cam[2]
                 ms, mcol = MUG[0]
                 c.save(); c.translate(hx, hy); c.scale(-sc, sc)     # mirrored: the handle in her hand, the mug toward Sofía
                 dk.mug(k, -19.5 * ms, 13 * ms, ms, steam=1.0, col=mcol, rim=True); c.restore()
-            c.set_source_surface(ps_, 0, 0); c.paint()
-            if st.get("pam_mug") and not MUG[0]:
+            if ps_ is not None:
+                c.set_source_surface(ps_, 0, 0); c.paint()
+            if st.get("pam_mug") and not MUG[0] and not MUG_FN[0]:
                 (hx, hy) = hands[0]
                 sc = scale("PAM", f) * cam[2]
                 c.save(); c.translate(hx, hy); c.scale(sc, sc); dk.mug(k, -6, 8, 1.0, steam=1.0); c.restore()

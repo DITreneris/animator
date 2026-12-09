@@ -113,6 +113,11 @@ def pam_layer(w, h, scale, cam, spec):
     face = spec.get("face", "neutral")
     try:
         with ac.arms(), canon_hands.people():
+            hide = spec.get("hide")                         # opt-in: leave one hand undrawn (the film draws the canon grip there)
+            if hide:
+                o_hand = kit.HAND[0]
+                cx_ = spec["x"]
+                kit.HAND[0] = lambda k_, hx, hy, *a: None if (hx > cx_) == (hide == "right") else o_hand(k_, hx, hy, *a)
             try:
                 o = pb.pam(k, spec["x"], spec["feet"], spec["s"], "_d1", face, look=tuple(spec.get("look", (0, 0))), seed=40)
             except Exception:

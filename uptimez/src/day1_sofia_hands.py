@@ -24,6 +24,7 @@ canon_hands.setup()
 W_F = 15 * 1.15 * 1.25          # the canon's female hand (15) through kit.arm's hook scale (x1.15, x1.25)
 JOBS = [None]
 MUG_HAND = [1]             # which hand holds the mug: 1 screen-right (as shipped), 0 screen-left (the film: the hand by Pam)
+MUG_FN = [None]            # opt-in: fn(k, wx, wy, d, w, skin, arm, s): the canon mug in its CUP_GRIP (da_cups), replaces wrap_palm
 MUG = [(1.0, (1, 1, 1))]   # (scale, colour) of the mug in her wrapped hand; the film sets red x1.4
 ASK = [None]               # a pose key that asks with the screen-left palm (the film sets it)
 SKIN = sv.SKIN
@@ -88,6 +89,11 @@ def sofia(orig, k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0)
         for (hx, hy, d, side), job in zip(ends, (left, right)):
             if job == "clutch":
                 canon_hands.clutch(k, hx, hy, W_F, SKIN, side)
+            elif job == "wrap_palm" and MUG_FN[0] is not None:
+                if mug:
+                    MUG_FN[0](k, hx, hy, d, W_F, SKIN, side, 1.7)
+                else:
+                    hp.draw(k, "quiet", hx, hy, W_F, SKIN, d, side)
             elif job == "wrap_palm":
                 ang = math.atan2(d[1], d[0]) + math.pi / 2
                 h6.wrap_palm(c, hx, hy, W_F, math.pi / 2, SKIN, side, "back")
