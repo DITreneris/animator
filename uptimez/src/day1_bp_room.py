@@ -115,6 +115,7 @@ def coffee_corner(k, st):
 
 
 PAM_OUT = []
+ROB_EVENING = (385, 440)        # room: behind the right end of Don's desk (Tomas 9 Dec: robot hidden by Don and the car)
 TRAIN_ONLY_TO_PRESS = True     # the tall APPROVAL car comes in for the 9:00 DING and the 17:00 press only
 TRAIN_GONE = (11.2, 22.8)      # v3 seconds: after the morning DING's shot, until it rolls in at 17:00
 NO_PARTITION = True   # Tomas, 9 Dec: "ismesk" - the partition is out; DON 2.0 stands beside Don from frame 0
@@ -158,6 +159,8 @@ def zone_b(k, st):
     dx, dy = SC["DON"] * (rx - sb.ROB[0]), SC["DON"] * (ry - sb.ROB[1])
     rob_at = (min(ROB_AT[0] - dx, 478), ROB_AT[1] + dy)    # here she is on its RIGHT: the same move, mirrored in x,
                                                             # stopping short of the cabinet so the machine stays in view
+    if st["don_x"] != sb.DON[0]:                            # 17:00: Don steps out to the button; DON 2.0 stands behind
+        rob_at = ROB_EVENING                                # him, left and deeper, clear of him and of the cabinet
     dk.robot(k, rob_at[0], rob_at[1], scale("ROBOT", rob_at[1]), st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
              talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
     # Don is drawn in v3's own coordinates inside don_space (his scale), so his pressing arm can reach the button on

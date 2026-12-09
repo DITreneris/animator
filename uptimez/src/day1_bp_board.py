@@ -15,7 +15,7 @@ OVERRIDE = {5.6: (415, 345, 2.8), 7.6: (415, 345, 2.8),   # Don and DON 2.0: bot
             18.8: (505, 380, 2.4),                          # the mug from Pam to Sofía: both whole
             16.8: (467, 360, 2.9),                         # "Perfect.": DON 2.0
             17.8: (718, 318, 3.4),                         # Pam at her desk with her thermos (v3's x 730 is the coffee corner)
-            20.2: (535, 365, 2.0),                         # Don, DON 2.0, the machine and Sofía: nobody cut
+            20.2: (515, 365, 1.75),                        # Don, DON 2.0, the machine and Sofía: nobody cut
             22.8: (410, 390, 2.3)}                         # Don, the button AND the train on its track: the train is the cause                         # 17:00: Sofía at the machine, DON 2.0 beside her
 
 
