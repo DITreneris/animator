@@ -64,7 +64,7 @@ def special(tag, u):
         return dict(film.EVENING, sof=(-5000, 0), pam=film.sb.PAM), dict(state="approved", flap=ez(u / 0.25)), None
     if tag == "TR":
         go = ez(max(0.0, (u - 0.18) / 0.82)) ** 1.5
-        return dict(train=film.sb.TRAIN_5PM - TRAVEL * go, pressed=u < 0.12, don_press=True, don_pose=film.anim.key((film.sb.DON_PRESS_ARM[0], film.sb.DON_PRESS_ARM[1], 35, -115)),   # his other hand on his hip: it is not the one that 'got' the button
+        return dict(train=film.sb.TRAIN_5PM - TRAVEL * go, pressed=u < 0.12, don_press=True, don_pose=film.sb.DON_PRESS, don_palm_chest=True,   # his free hand: canon palm on his chest (it is not the one that 'got' the button)
                     rob_look=(0.3 + 0.7 * go, 0.8), rob_eyes="wide" if u > 0.3 else "neutral"), None, None
     reach = (-78, 8, 8, 0)
     drop = u >= 0.45

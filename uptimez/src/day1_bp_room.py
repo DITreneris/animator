@@ -18,7 +18,48 @@ import day1_anim_v4 as film
 import day1_kit as dk
 import day1_sb_v3 as sb
 import day1_bp_sheets as bps
+import canon_hands
+import hands_ps as hp
 from charsheets import corp, wrap
+
+# Don's hands are the canon's (Tomas 9 Dec: "plastakas reikia daryti DON"). Rows of docs/rules-hands-and-phones.md:
+#   at rest            quiet    hands_ps
+#   the press (down)   point_t  hands_ps   fingertip on the cap's top, the forearm solved by two bones of 48
+#   train shot, free   palm     hands_ps   palm mid-chest (bt+44, 14 to the arm's side), elbow low
+canon_hands.setup()
+TIP = 38.0                         # point_t's fingertip from its wrist point, along the forearm (measured at kit scale 1)
+HW = 17 * 1.15                     # the hand width kit.arm passes to its hook (w * 1.15)
+
+
+def ik_low(shoulder, target, l1=48.0, l2=48.0, side=0):
+    """canon_hands.arm_ik: fixed bones, out of reach pulled in to 0.97. side 0: elbow "low"; side +-1: elbow "out",
+    away from the body on that screen side (9 Dec, Tomas: the pressing elbows bent in, toward the body). Returns (elbow, hand)."""
+    sx, sy = shoulder
+    dx, dy = target[0] - sx, target[1] - sy
+    r = math.hypot(dx, dy) or 1e-6
+    d = min(r, 0.97 * (l1 + l2))
+    ux, uy = dx / r, dy / r
+    a = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    cands = [(sx + ux * a - uy * h * sg, sy + uy * a + ux * h * sg) for sg in (1, -1)]
+    pick = (lambda p: p[1]) if side == 0 else (lambda p: p[0] * side)
+    return max(cands, key=pick), (sx + ux * d, sy + uy * d)
+
+
+def arm_to(k, shoulder, wrist, gest, side, col, skin, seed, hand_dir=None, elbow_out=False):
+    """Two bones to the wrist; the canon hand `gest` at its end, along hand_dir if given (a bent wrist), else along
+    the forearm. Returns (elbow, wrist, the hand's direction)."""
+    e, w = ik_low(shoulder, wrist, side=side if elbow_out else 0)
+    a1 = math.degrees(math.atan2(e[0] - shoulder[0], e[1] - shoulder[1]))
+    a2 = math.degrees(math.atan2(w[0] - e[0], w[1] - e[1])) - a1
+    old = kit.HAND[0]
+    kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: hp.draw(k_, gest, hx, hy, ww * 1.25, sk, hand_dir or d, side)
+    try:
+        kit.arm(k, shoulder[0], shoulder[1], a1, a2, col, skin, seed)
+    finally:
+        kit.HAND[0] = old
+    fx, fy = w[0] - e[0], w[1] - e[1]; n = math.hypot(fx, fy) or 1.0
+    return e, w, hand_dir or (fx / n, fy / n)
 
 mt = film.mt
 # Tomas, 9 Dec (grill, pick B): Day One scales people by depth, farther = smaller. The canon's rule ("depth is the
@@ -78,7 +119,11 @@ NO_PARTITION = True   # Tomas, 9 Dec: "ismesk" - the partition is out; DON 2.0 s
 # The railway, in v3's coordinates inside don_space: moved forward (9 Dec, Tomas: "the train drives through the robot")
 # so it runs on the open floor in front of Don's desk and in front of DON 2.0's feet: centre at room (380, 500).
 TRACK_BP = (468, 926, 170, 36)
-MORNING_SHIFT = 0.25                 # rad: v3's 9:00 stop (1.75) left the cap 114 from his shoulder, out of an arm of 96
+MORNING_SHIFT = 0.26                 # rad: v3's 9:00 stop (1.75) left the cap out of reach; with the canon point_t
+                                     # (a finger 38 long) this leaves the arm at about 0.8 of its length: bent, not folded
+EVENING_STEP = 26                    # 17:00: Don stands this much further from the button (v3 units): the same reason
+BUTTON_Y = sb.DESK_TOP + 20           # the car's roof (v3 units): a little under the desk top, so his arm
+                                     # reaches down to it bent, not folded at the shoulder (press check v2)
 HAND_ABOVE = 7                       # the hand ball's centre above the cap's top: touching it (ball radius ~5 + line)
 PRESS_LOG = []                       # what the last frame's pressing arms did (for the press check sheet)
 
@@ -87,7 +132,7 @@ def cap_at(ang, pressed):
     """Where train_c puts the button cap's centre at angle ang (v3 coordinates): the same numbers train_c uses."""
     tx, ty, trx, tryy = TRACK_BP
     bx = tx + math.cos(ang - 0.66) * trx
-    roof = sb.DESK_TOP - 16 + 2
+    roof = BUTTON_Y + 2
     return bx, roof - 5 - (3 if pressed else 10)
 
 
@@ -98,6 +143,8 @@ def zone_b(k, st):
     tx, ty, trx, tryy = TRACK_BP
     if st["train"] is not None and st["don_x"] == sb.DON[0]:
         st = dict(st, train=st["train"] + MORNING_SHIFT)   # 9:00: the car stops within reach of his right hand
+    elif st["don_x"] != sb.DON[0]:
+        st = dict(st, don_x=st["don_x"] + EVENING_STEP)
     c.save(); don_space(c)
     if st["part"] > 0.5:
         dk.railway(k, tx, ty, trx, tryy, front=False)
@@ -116,9 +163,10 @@ def zone_b(k, st):
     press = st.get("don_press_am") or st["don_press"]
     old_fn = kit.ARM_FN[0]
     side = 1 if st.get("don_press_am") else -1
+    hide = {side} | ({1} if st.get("don_palm_chest") else set())
 
     def one_arm(k_, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
-        if sx * side > 0:
+        if (1 if sx > 0 else -1) in hide and press:
             d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
             return sx + (d(a1)[0] + d(a1 + a2)[0]) * ln, sy + (d(a1)[1] + d(a1 + a2)[1]) * ln
         kit.ARM_FN[0] = old_fn
@@ -128,10 +176,13 @@ def zone_b(k, st):
             kit.ARM_FN[0] = one_arm
     if press:
         kit.ARM_FN[0] = one_arm
+    old_hand = kit.HAND[0]
+    kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: hp.draw(k_, "quiet", hx, hy, ww * 1.25, sk, d, 1 if hx > st["don_x"] - sb.DON[0] + sb.DON[0] else -1)
     try:
         film.person(k, "DON", st["don_x"], sb.DON[1], 1.0, pose=st["don_pose"], face=st["don_face"], look=st["don_look"], seed=500)
     finally:
         kit.ARM_FN[0] = old_fn
+        kit.HAND[0] = old_hand
     kit.desk(k, 320, sb.DESK_TOP, 200, 501)
     kit.rect(k, 326, sb.DESK_TOP + 24, 188, 116, (0.55, 0.40, 0.28), 502)
     btn = None
@@ -140,7 +191,7 @@ def zone_b(k, st):
         if st["train"] is not None:
             dk.STYLE[0] = "C"                           # prop sheet pick C v2 (9 Dec)
             try:
-                btn = dk.train(k, tx, ty, trx, tryy, st["train"], button_y=sb.DESK_TOP - 16, pressed=st["pressed"], plaque=True)
+                btn = dk.train(k, tx, ty, trx, tryy, st["train"], button_y=BUTTON_Y, pressed=st["pressed"], plaque=True)
             finally:
                 dk.STYLE[0] = None
     p = kit.PEOPLE["DON"]
@@ -158,12 +209,22 @@ def zone_b(k, st):
             at_mark = st["train"] is not None and abs(st["train"] - sb.TRAIN_5PM) < 1e-6
             tgt = cap_at(sb.TRAIN_5PM, st["pressed"] if at_mark else True)
         sx_, sy_ = st["don_x"] + side * 40, body_top + 14
-        hx, hy = tgt[0], tgt[1] - HAND_ABOVE
-        dist = math.hypot(hx - sx_, hy - sy_)
-        a0 = math.degrees(math.atan2(hx - sx_, hy - sy_)); b0 = math.degrees(math.acos(min(1.0, dist / 96.0)))
-        a1, a2 = (a0 + b0, -2 * b0) if side == 1 else (a0 - b0, 2 * b0)
-        end = kit.arm(k, sx_, sy_, a1, a2, film.don_v4.SHIRT, p["skin"], 508 if side == 1 else 509)
-        PRESS_LOG.append(dict(side=side, reach=dist, target=(hx, hy), hand=end, cap=tgt))
+        tip = (tgt[0], tgt[1] - 6.0)                         # the cap's top
+        # the finger presses DOWN: the hand mostly vertical, a little along the forearm (a bent wrist, not a pole)
+        wrist0 = (tip[0], tip[1] - TIP)
+        e0, w0 = ik_low((sx_, sy_), wrist0, side=side)
+        fx, fy = w0[0] - e0[0], w0[1] - e0[1]; n = math.hypot(fx, fy) or 1.0
+        hx_, hy_ = 0.3 * fx / n, 0.3 * fy / n + 0.7; m_ = math.hypot(hx_, hy_); hand_d = (hx_ / m_, hy_ / m_)
+        wrist = (tip[0] - TIP * hand_d[0], tip[1] - TIP * hand_d[1])
+        dist = math.hypot(wrist[0] - sx_, wrist[1] - sy_)
+        e, w_, d = arm_to(k, (sx_, sy_), wrist, "point_t", side, film.don_v4.SHIRT, p["skin"], 508 if side == 1 else 509, hand_d, elbow_out=True)
+        got_tip = (w_[0] + TIP * d[0], w_[1] + TIP * d[1])
+        hx, hy = tip
+        end = got_tip
+        ang = math.degrees(math.atan2(d[0], d[1]))          # 0 = straight down
+        PRESS_LOG.append(dict(side=side, reach=dist, target=(hx, hy), hand=end, cap=tgt, finger_angle=ang))
+    if st.get("don_palm_chest") and st["don_press"]:
+        arm_to(k, (st["don_x"] + 40, body_top + 14), (st["don_x"] + 14, body_top + 44), "palm", 1, film.don_v4.SHIRT, p["skin"], 510)
     c.restore()
     if st["part"] < 1 and not NO_PARTITION:
         off = PART_TRAVEL * anim.ease(st["part"])

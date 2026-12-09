@@ -39,7 +39,7 @@ def main(path):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, len(tiles) * (tw + 12) + 12, th + 150)
     c = cairo.Context(s); c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
     c.set_source_rgb(*kit.INK); c.select_font_face("Inter", 0, 1); c.set_font_size(20); c.move_to(12, 30)
-    c.show_text("DAY ONE v4 · the press, checked: hand on the cap at every moment (numbers in v3 units)")
+    c.show_text("DAY ONE v4 · the press, checked: canon point_t, fingertip on the cap (numbers in v3 units)")
     for i, (name, f, log) in enumerate(tiles):
         x = 12 + i * (tw + 12)
         c.save(); c.translate(x, 60); c.scale(tw / 540, tw / 540); c.set_source_surface(f, 0, 0); c.paint(); c.restore()
@@ -49,7 +49,7 @@ def main(path):
         for e in log:
             off = math.hypot(e["hand"][0] - e["target"][0], e["hand"][1] - e["target"][1])
             for line in ("%s arm: reach %.0f / 96" % ("right" if e["side"] == 1 else "left", e["reach"]),
-                         "hand off target: %.1f" % off, "cap %s" % ("down (pressed)" if e["target"][1] + r.HAND_ABOVE > r.cap_at(film.sb.TRAIN_5PM, False)[1] + 1 else "up")):
+                         "fingertip off the cap: %.1f" % off, "finger %.0f deg from straight down" % e["finger_angle"], "cap %s" % ("down (pressed)" if e["target"][1] + r.HAND_ABOVE > r.cap_at(film.sb.TRAIN_5PM, False)[1] + 1 else "up")):
                 c.move_to(x, y); c.show_text(line); y += 15
         if not log:
             c.move_to(x, y); c.show_text("no hand on the button")
