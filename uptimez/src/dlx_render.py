@@ -36,7 +36,8 @@ def main(out, w=540):
     wav = base + "_mix.wav"
     S.main(wav)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", wav,
-                    "-af", "loudnorm=I=-14.5:TP=-2.5:LRA=9,alimiter=limit=0.70:level=false",
+                    "-af", "alimiter=limit=0.35:attack=1:release=40:level=false,loudnorm=I=-15:TP=-3:LRA=9:linear=true,"
+                           "alimiter=limit=0.7:attack=0.5:release=30:level=false",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", out], check=True)
 
 
