@@ -1596,3 +1596,16 @@ Tomas on the v3 render: "skamba kaip klaida, atrodo klaikiai, animacija bloga". 
 - **Effects on the contact frame, measured from the code:** both CLUNKs were 0.2 s before the tile landed (u 0.95), the POP 1.4 frames early.
 - **`alimiter` raises the level unless told not to:** `level=disabled`, or the master comes out 3 dB hot and over 0 dBFS after AAC.
 - **The hands log is not reset per frame:** a fault on one frame repeats on every later frame of a whole-film run. Call `hands_lr.reset_log()` per frame to see which frames are at fault.
+
+## 287. *Downloads Expedition* loop: the bubbles were never checked, and a gate that measured nothing (9 Dec)
+
+Remade as a loop from the canon (rigs, room, hands, the series' front walk, `speech.draw`). Every hand and motion check was green on the first draft; Tomas asked "do the bubbles meet the standard?" and one of five did.
+
+- **A bubble has its own rules page and its own gate; hands and motion gates say nothing about it.** Read `docs/rules-bubbles.md` before the first `speech.draw`, name each line's place (`side`, `overhead`, `card`, `reframe`), and run `speech_gate.check` on the pixels of every frame that has a bubble (`dlx_bubble_audit.py`). Found: a card on the blinds and against a sign, a box over a held sheet, a tip on hair by an earring, a tip on Don's headset with the box on the other face, a box walking with its speaker.
+- **Call the drawer with what the page asks for:** `pin` (the box of the line's first drawing), `avoid` (signs, story props, hands, the rail), `above` for Don's scalp, `aim` for a tip measured on skin. The drawer's face box is 0.8 r: an `aim` nearer than that plus the tail puts the box on the speaker's own face.
+- **A speaker does not walk under a held box:** he goes on his last word.
+- **"Not in the gap between two faces" is about a gap that cannot hold the line** (lesson 253, the 91 px squeeze). A shot each for the two speakers was refused: "jie turi būti viename kadre". With 190 px of wall between cheek and hat the two-shot stands.
+- **`tools/motion_gate.py` M3 padded every line with copies of its first frame** (`trim` without `setpts`), so every line after a film's first read 0–4 % and the first film it was written for happened to start at 0 s. Fixed. A gate is tested on a known pass and a known fail before its number is believed.
+- **A two-syllable line needs more than shapes:** a 1.6-unit dip of the body and a little more jaw on the stress took "Got it." from 54 % to 100 %.
+- **Stand a walker on the walk's own legs:** Don's block trousers popped into the leg canon's legs on his first step; standing on `bp_leg_side.front(..., "contact")` from the cut removed it.
+- **A beard goes into a shredder attached:** sliding it off his chin read as an apron. The machine takes him down to the slot, and he stands up without it.

@@ -69,7 +69,7 @@ def main(argv):
     if not voices:
         print("M3_mouths   NOT RUN (no --voice given)")
     for t0, t1, x, y, bw, bh in voices:
-        m = frames(path, "trim=%f:%f,crop=%d:%d:%d:%d" % (t0, t1, bw, bh, x, y), int(bw), int(bh))
+        m = frames(path, "trim=%f:%f,setpts=PTS-STARTPTS,crop=%d:%d:%d:%d" % (t0, t1, bw, bh, x, y), int(bw), int(bh))   # setpts: without it ffmpeg pads the line with copies of its first frame from 0 s (found 9 Dec: every line after the first read 0-4 %)
         ch = ((np.abs(np.diff(m, axis=0)) > 20).mean(axis=(1, 2)) > 0.01).mean() * 100 if len(m) > 1 else 0.0
         ok = ch >= 60
         fail |= not ok
