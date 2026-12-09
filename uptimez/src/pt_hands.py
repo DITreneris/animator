@@ -97,10 +97,10 @@ def wrap_side(hand, elbow_dir, ang):
 
 
 
-def bottle(k, hx, hy, w, seed=640):
+def bottle(k, hx, hy, w, seed=640, tall=1.0):
     """The pump bottle, upright, its body through the fist; the pump and nozzle above it."""
     c = k.c
-    bw, bh = w * 0.95, w * 1.9
+    bw, bh = w * 0.95, w * 1.9 * tall
     rect(k, hx - bw / 2, hy - bh * 0.62, bw, bh, (0.80, 0.93, 0.96), seed, shadow=False, lw=1.8)
     rect(k, hx - bw * 0.22, hy - bh * 0.62 - w * 0.5, bw * 0.44, w * 0.5, (0.95, 0.95, 0.95), seed + 2, shadow=False, lw=1.5)
     rect(k, hx - bw * 0.22, hy - bh * 0.62 - w * 0.72, bw * 1.05, w * 0.24, (0.95, 0.95, 0.95), seed + 3, shadow=False, lw=1.5)
@@ -129,3 +129,20 @@ def new_order(k, sx, sy, sw, sh, u):
     c.restore()
 
 
+
+
+def grip(k, rec, prop, flip=1):
+    """Row wrap_palm, attached the canon way (9 Dec: 'visi daiktų laikymai blogi'): the hand's wrist sits on the arm's
+    end (hands_v6.wrap_wrist_anchor), the thing crosses the forearm (a fist holds across, never along it); the
+    thing's direction comes from the arm, not from the scene. prop(c, cx, cy, ang, w) draws the thing with its axis
+    at ang (pointing to its 'top') through the hand centre. Returns (cx, cy, ang, w)."""
+    hx, hy, w, d = to_base(k, rec)
+    w = w * 0.8
+    a_d = math.atan2(d[1], d[0])                                     # along the forearm, toward the hand
+    ang = a_d - flip * math.pi / 2                                    # the thing's axis: across the forearm
+    side = flip                                                       # the wrist on the elbow's side (checked: anchor = arm end)
+    ox, oy = side * 1.30 * w, 0.06 * w                                # hands_v6.wrap_wrist_anchor, inverted
+    a = ang - math.pi / 2
+    cx = hx - (ox * math.cos(a) - oy * math.sin(a))
+    cy = hy - (ox * math.sin(a) + oy * math.cos(a))
+    return cx, cy, ang, w, side

@@ -37,7 +37,7 @@ import canon_hands
 #   7    DON    right   hand on his heart                     palm (NEW JOB: no row yet; silhouettes + 2 cold viewers first)
 #   8    DON    right   slides the new printout in            clutch on the sheet's side edge + cuffed stub (insert_cuff)
 #   all  rest   other   at rest                               quiet (canon_hands.people)
-from pt_hands import _HELD, last_hand, to_base, held, kit_ik, wrap_side, bottle, new_order
+from pt_hands import _HELD, last_hand, to_base, held, kit_ik, wrap_side, bottle, new_order, grip
 import hands_lr  # noqa: E402  (canon_hands.setup() runs there)
 
 
@@ -85,39 +85,71 @@ def b1_don(k, u):
         sfx(k, "SLAM!", 440, 680, 60, rot=0.1, fill=(1, 1, 1))
 
 
-MK = (300, 600)                                                    # her fist, on screen
-MK_R = 359                                                         # a giant marker: her edit power, tip on the tile
+PAM_X, PAM_FEET, PAM_S = 150, 1060, 1.85
+PAM_A1, PAM_A2 = 150.0, -95.0       # her right arm up beside her head, the forearm across: the marker stands up from her fist
+MK_L = 300.0                         # the giant marker, fist to tip (screen px)
+TILE_Y = 241
 
 
-def marker_held(k, rec, tip, seed=430):
-    """The giant red marker in her fist (wrap_palm): back of the hand, marker, fingers over it."""
-    c = k.c
-    hx, hy, w, d = to_base(k, rec)
-    a = math.atan2(tip[1] - hy, tip[0] - hx)
-    ln = math.hypot(tip[0] - hx, tip[1] - hy)
-    skin = kit.PEOPLE["PAM"]["skin"] if "PAM" in kit.PEOPLE else pm.SKIN
-    side = -wrap_side((hx, hy), (-d[0], -d[1]), a)                    # the forearm's side of the marker (left/right)
-    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, side, "back")
-    c.save(); c.translate(hx, hy); c.rotate(a)
-    rect(k, -40, -13, ln + 36, 26, (0.85, 0.10, 0.10), seed, lw=2.2)                    # body, past the fist behind
-    rect(k, ln - 40, -9, 34, 18, (0.95, 0.95, 0.95), seed + 1, shadow=False, lw=1.8)     # collar
-    kit.cut(k, [(ln - 8, -7), (ln + 8, 0), (ln - 8, 7)], (0.70, 0.05, 0.05), shadow=False, lw=1.6)  # felt tip
+def _pam_arm(phi):
+    """Her right arm turned by phi about the shoulder (rigid, the elbow kept): hand and forearm on screen."""
+    ln = 48
+    shx, shy = PAM_X + 40 * PAM_S, PAM_FEET + (pm.BT + 14) * PAM_S
+    a1 = math.radians(PAM_A1 + phi); a12 = math.radians(PAM_A1 + phi + PAM_A2)
+    ex, ey = shx + math.sin(a1) * ln * PAM_S, shy + math.cos(a1) * ln * PAM_S
+    hx, hy = ex + math.sin(a12) * ln * PAM_S, ey + math.cos(a12) * ln * PAM_S
+    return (hx, hy), (math.sin(a12), math.cos(a12))
+
+
+def _tip(phi):
+    (hx, hy), d = _pam_arm(phi)
+    a = math.atan2(d[1], d[0]) - math.pi / 2                        # grip(flip=1): the axis across the forearm
+    return hx + MK_L * math.cos(a), hy + MK_L * math.sin(a)
+
+
+def _phi_for(x):
+    lo, hi = -60.0, 60.0                                              # the tip x grows with phi or falls: search both
+    best = min((abs(_tip(p)[0] - x), p) for p in [lo + i * 0.5 for i in range(241)])
+    return best[1]
+
+
+def _fit_length():
+    """The marker's length that puts its tip on the tile's middle line at the tile's middle (rigid sweep about the
+    shoulder: the tip stays on one circle, so the line it draws stays on the tile)."""
+    global MK_L
+    best = None
+    for L in range(200, 420, 4):
+        MK_L = float(L)
+        tx, ty = _tip(_phi_for(270))
+        e = abs(ty - TILE_Y)
+        if best is None or e < best[0]:
+            best = (e, L)
+    MK_L = float(best[1])
+
+
+_fit_length()
+
+
+def marker(c, cx, cy, ang, w, seed=430):
+    k = kit.Ctx(c, 0)
+    c.save(); c.translate(cx, cy); c.rotate(ang)
+    thick = w * 0.55                                                  # narrower than the fist, or the hold reads as a block
+    ln = MK_L
+    rect(k, -w * 0.9, -thick / 2, ln + w * 0.9, thick, (0.85, 0.10, 0.10), seed, lw=2.0)        # the cap end past the fist
+    rect(k, ln - 30, -thick * 0.36, 26, thick * 0.72, (0.95, 0.95, 0.95), seed + 1, shadow=False, lw=1.6)
+    kit.cut(k, [(ln - 6, -thick * 0.28), (ln + 9, 0), (ln - 6, thick * 0.28)], (0.70, 0.05, 0.05), shadow=False, lw=1.5)
     c.restore()
-    canon_hands.wrap_palm(c, hx, hy, w * 0.8, a, pm.SKIN, side, "front")
 
 
 def b2_pam(k, u):
     pt4.accent_wall(k, "PAM")
-    tx, ty = (MK[0] - 150) / 1.85, (MK[1] - 1060) / 1.85            # her right fist at MK, in her body units
-    with canon_hands.people(right=_HELD):
-        pm.pam(k, 150, 1060, 1.85, (-8, 0) + pm.ik(1, tx, ty), "stare", look=(0.9, -0.9))
-        rec = last_hand(1)
     strike = ease(clamp((u - 0.10) / 0.40))
     f = clamp((u - 0.62) / 0.33)
-    hx, hy, _, _ = to_base(k, rec)
-    R = hy - 241                                                      # the tip passes through the tile's middle
-    x = lerp(150, 420, strike)
-    tip = (x, hy - math.sqrt(max(R ** 2 - (x - hx) ** 2, 0)))
+    x = lerp(110, 430, strike) if f <= 0 else 430                   # the tip runs the tile's width with the red line
+    phi = _phi_for(x)
+    with canon_hands.people(right=_HELD):
+        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, PAM_A1 + phi, PAM_A2), "stare", look=(0.9, -0.9))
+        rec = last_hand(1)
 
     def extra(k, slots):
         sx, sy = slots["AUTHENTIC!"]
@@ -128,7 +160,10 @@ def b2_pam(k, u):
             pt4.big_tile(k, "AUTHENTIC!", x_, y_, 412, rot=-f * 1.1, strike=1.0)
 
     pt4.tile_bubble(k, WORDS, 270, 100, (200, 470), 410, hide=("AUTHENTIC!",), extra=extra)
-    marker_held(k, rec, tip if f <= 0 else (hx + 150, hy - R * 0.95))
+    cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
+    marker(k.c, cx, cy, ang, w)
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
     if f >= 1:
         sfx(k, "CLUNK", 300, 860, 44, rot=-0.1, fill=(1, 1, 1))
 
@@ -138,17 +173,17 @@ def b3_rush(k, u):
     pt4.accent_wall(k, "RUSH")
     mist = clamp((u - 0.10) / 0.30) if u < 0.62 else 0.0
     f = clamp((u - 0.62) / 0.33)
-    ang, _ = kit_ik(kit.PEOPLE["RUSH"], 1.85, 1, 450, 600, 235, 1150)   # bottle out toward the tile, elbow bent
-    kit.ARM_POSES["pt_spray"] = (-8, 0) + ang
+    kit.ARM_POSES["pt_spray"] = (-8, 0, 30, 60)                    # upper arm down-out, forearm level: the bottle upright
     with canon_hands.people(right=_HELD):
-        rv.rush(k, 235, 1150, 1.85, "pt_spray", "ew", look=(0.7, -0.8), seed=639)
+        rv.rush(k, 190, 1150, 1.85, "pt_spray", "ew", look=(0.7, -0.8), seed=639)
         rec = last_hand(1)
-    hx, hy, w, d = to_base(k, rec)
     skin = kit.PEOPLE["RUSH"]["skin"]
-    side = -wrap_side((hx, hy), (-d[0], -d[1]), math.pi / 2)
-    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, skin, side, "back")
-    bottle(k, hx, hy, w)
-    canon_hands.wrap_palm(k.c, hx, hy, w * 0.8, math.pi / 2, skin, side, "front")
+    cx, cy, ang, w, side = grip(k, rec, None, flip=1)
+    if math.sin(ang) > 0:                                              # the bottle's top up, whichever way the arm came
+        cx, cy, ang, w, side = grip(k, rec, None, flip=-1)
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "back")
+    k.c.save(); k.c.translate(cx, cy); k.c.rotate(ang + math.pi / 2); bottle(k, 0, 0, w * 0.62, tall=1.9); k.c.restore()   # narrower than the fist, tall enough to read
+    canon_hands.wrap_palm(k.c, cx, cy, w, ang, skin, side, "front")
 
     def extra(k, slots):
         sx, sy = slots["VIRAL!"]
