@@ -75,11 +75,16 @@ def coffee_corner(k, st):
 NO_PARTITION = True   # Tomas, 9 Dec: "ismesk" - the partition is out; DON 2.0 stands beside Don from frame 0
 
 
+# The railway, in v3's coordinates inside don_space: moved forward (9 Dec, Tomas: "the train drives through the robot")
+# so it runs on the open floor in front of Don's desk and in front of DON 2.0's feet: centre at room (380, 500).
+TRACK_BP = (468, 926, 170, 36)
+
+
 def zone_b(k, st):
     c = k.c
     if NO_PARTITION:
         st = dict(st, part=1.0)                    # the railway is there from the start, nothing slides
-    tx, ty, trx, tryy = sb.TRACK
+    tx, ty, trx, tryy = TRACK_BP
     c.save(); don_space(c)
     if st["part"] > 0.5:
         dk.railway(k, tx, ty, trx, tryy, front=False)
@@ -149,6 +154,8 @@ def people_front(k, st, sof_here):
             sx, sf = SOF_MACH
         else:
             sx, sf = about_don(*st["sof"])
+            if tuple(st["sof"]) == tuple(film.SOF_B4):
+                sx -= 25                                    # 9:02: outside the railway's left end, not on the track
             if st["sof"][0] > 400:                          # at the robot in v3: here she stands on its right, in front of the
                 sx = 525                                    # coffee cabinet, clear of Don and of DON 2.0
         bps.cabinet  # noqa
