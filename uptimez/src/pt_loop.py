@@ -86,58 +86,60 @@ def b1_don(k, u):
 
 
 PAM_X, PAM_FEET, PAM_S = 150, 1060, 1.85
-PAM_A1, PAM_A2 = 150.0, -95.0       # her right arm up beside her head, the forearm across: the marker stands up from her fist
-MK_L = 300.0                         # the giant marker, fist to tip (screen px)
-TILE_Y = 241
+STICK_L = 500.0                      # the demonstration stick, fist to tip (screen px); Tomas 9 Dec: "rašo kaip su
+TILE_Y = 241                         # demonstravimo lazdele, didele lazdele"
+A1_RANGE = (5.0, 60.0)               # upper arm from straight down: the elbow BELOW the shoulder, by her side (lesson 262)
+A2_RANGE = (35.0, 106.0)             # the bend: elbow inner angle 74-145 deg (lesson 268's corridor)
 
 
-def _pam_arm(phi):
-    """Her right arm turned by phi about the shoulder (rigid, the elbow kept): hand and forearm on screen."""
-    ln = 48
+def _pam_arm(a1, a2):
+    """Her right arm (two bones of fixed length 48 units) at kit angles a1, a2: hand and forearm direction on screen."""
+    ln = 48 * PAM_S
     shx, shy = PAM_X + 40 * PAM_S, PAM_FEET + (pm.BT + 14) * PAM_S
-    a1 = math.radians(PAM_A1 + phi); a12 = math.radians(PAM_A1 + phi + PAM_A2)
-    ex, ey = shx + math.sin(a1) * ln * PAM_S, shy + math.cos(a1) * ln * PAM_S
-    hx, hy = ex + math.sin(a12) * ln * PAM_S, ey + math.cos(a12) * ln * PAM_S
-    return (hx, hy), (math.sin(a12), math.cos(a12))
+    r1 = math.radians(a1); r12 = math.radians(a1 + a2)
+    ex, ey = shx + math.sin(r1) * ln, shy + math.cos(r1) * ln
+    return (ex + math.sin(r12) * ln, ey + math.cos(r12) * ln), (math.sin(r12), math.cos(r12))
 
 
-def _tip(phi):
-    (hx, hy), d = _pam_arm(phi)
-    a = math.atan2(d[1], d[0]) - math.pi / 2                        # grip(flip=1): the axis across the forearm
-    return hx + MK_L * math.cos(a), hy + MK_L * math.sin(a)
+def _tip(a1, a2):
+    (hx, hy), d = _pam_arm(a1, a2)
+    a = math.atan2(d[1], d[0]) - math.pi / 2                        # grip(flip=1): the stick across the fist, upward
+    return hx + STICK_L * math.cos(a), hy + STICK_L * math.sin(a)
 
 
-def _phi_for(x):
-    lo, hi = -60.0, 60.0                                              # the tip x grows with phi or falls: search both
-    best = min((abs(_tip(p)[0] - x), p) for p in [lo + i * 0.5 for i in range(241)])
-    return best[1]
-
-
-def _fit_length():
-    """The marker's length that puts its tip on the tile's middle line at the tile's middle (rigid sweep about the
-    shoulder: the tip stays on one circle, so the line it draws stays on the tile)."""
-    global MK_L
+def _solve(x, prev=None):
+    """Arm angles that put the stick's tip on (x, TILE_Y): the shoulder fixed, both bones fixed, the elbow kept low.
+    Of all solutions, the one nearest the previous drawing (one target path, no pops)."""
     best = None
-    for L in range(200, 420, 4):
-        MK_L = float(L)
-        tx, ty = _tip(_phi_for(270))
-        e = abs(ty - TILE_Y)
-        if best is None or e < best[0]:
-            best = (e, L)
-    MK_L = float(best[1])
+    for i in range(81):
+        a1 = A1_RANGE[0] + (A1_RANGE[1] - A1_RANGE[0]) * i / 80
+        for j in range(143):
+            a2 = A2_RANGE[0] + (A2_RANGE[1] - A2_RANGE[0]) * j / 142
+            tx, ty = _tip(a1, a2)
+            e = math.hypot(tx - x, ty - TILE_Y) + 0.15 * abs(a1 - 22)
+            if best is None or e < best[0]:
+                best = (e, a1, a2)
+    return best[1], best[2]
 
 
-_fit_length()
+_SOLVED = {}
 
 
-def marker(c, cx, cy, ang, w, seed=430):
+def _arm_for(x):
+    key = round(x)
+    if key not in _SOLVED:
+        _SOLVED[key] = _solve(key)
+    return _SOLVED[key]
+
+
+def stick(c, cx, cy, ang, w, seed=430):
+    """The demonstration stick: thin wood, tapering, a red felt tip; the butt comes out past the fist."""
     k = kit.Ctx(c, 0)
     c.save(); c.translate(cx, cy); c.rotate(ang)
-    thick = w * 0.55                                                  # narrower than the fist, or the hold reads as a block
-    ln = MK_L
-    rect(k, -w * 0.9, -thick / 2, ln + w * 0.9, thick, (0.85, 0.10, 0.10), seed, lw=2.0)        # the cap end past the fist
-    rect(k, ln - 30, -thick * 0.36, 26, thick * 0.72, (0.95, 0.95, 0.95), seed + 1, shadow=False, lw=1.6)
-    kit.cut(k, [(ln - 6, -thick * 0.28), (ln + 9, 0), (ln - 6, thick * 0.28)], (0.70, 0.05, 0.05), shadow=False, lw=1.5)
+    t0, t1, ln = w * 0.34, w * 0.18, STICK_L
+    pts = [(-w * 0.75, -t0 / 2), (ln - 14, -t1 / 2), (ln - 14, t1 / 2), (-w * 0.75, t0 / 2)]
+    kit.cut(k, pts, (0.58, 0.38, 0.20), shadow=False, lw=2.0)
+    kit.cut(k, [(ln - 15, -t1 * 0.6), (ln + 6, 0), (ln - 15, t1 * 0.6)], (0.85, 0.08, 0.08), shadow=False, lw=1.6)
     c.restore()
 
 
@@ -146,9 +148,9 @@ def b2_pam(k, u):
     strike = ease(clamp((u - 0.10) / 0.40))
     f = clamp((u - 0.62) / 0.33)
     x = lerp(110, 430, strike) if f <= 0 else 430                   # the tip runs the tile's width with the red line
-    phi = _phi_for(x)
+    a1, a2 = _arm_for(x)
     with canon_hands.people(right=_HELD):
-        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, PAM_A1 + phi, PAM_A2), "stare", look=(0.9, -0.9))
+        pm.pam(k, PAM_X, PAM_FEET, PAM_S, (-8, 0, a1, a2), "stare", look=(0.9, -0.9))
         rec = last_hand(1)
 
     def extra(k, slots):
@@ -162,7 +164,7 @@ def b2_pam(k, u):
     pt4.tile_bubble(k, WORDS, 270, 100, (200, 470), 410, hide=("AUTHENTIC!",), extra=extra)
     cx, cy, ang, w, side = grip(k, rec, None, flip=1)
     canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "back")
-    marker(k.c, cx, cy, ang, w)
+    stick(k.c, cx, cy, ang, w)
     canon_hands.wrap_palm(k.c, cx, cy, w, ang, pm.SKIN, side, "front")
     if f >= 1:
         sfx(k, "CLUNK", 300, 860, 44, rot=-0.1, fill=(1, 1, 1))
