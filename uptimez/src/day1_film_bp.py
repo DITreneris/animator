@@ -270,7 +270,7 @@ def apply_fixes():
     class _RobJobs(dict):                                   # av2 eases the robot's pose into "_anim": read its angles
         def get(self, name, default=None):
             a = dk.ROBOT_POSES.get(name)
-            return ("quiet", "point_t") if a is not None and a[2] > ROB_PT_MIN else default
+            return ("rest", "grip") if a is not None and a[2] > ROB_PT_MIN else default   # the canon's two robot hands (CANON.md)
     r.ROB_JOBS = _RobJobs()
     r.MUG_FN[0] = canon_mug                                 # da_cups: Pam's mustard mug held by its handle (CUP_GRIP)
     sofh.MUG_FN[0] = canon_mug

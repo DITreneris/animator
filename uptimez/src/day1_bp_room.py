@@ -199,7 +199,20 @@ def zone_b(k, st):
     old_rh = kit.HAND[0]
     rj = ROB_JOBS.get(st["rob_pose"])
     if rj:
-        kit.HAND[0] = lambda k_, hx, hy, ww, sk, sd, d, sg: hp.draw(k_, rj[0 if hx < 0 else 1], hx, hy, ww * 1.25, sk, d, -1 if hx < 0 else 1)
+        def rob_hand(k_, hx, hy, ww, sk, sd, d, sg):
+            job = rj[0 if hx < 0 else 1]
+            if job == "rest":                               # CANON.md: the robot has two hands, at rest and the gripper
+                return kit.ellipse(k_, hx, hy, ww / 1.15 * 0.6, ww / 1.15 * 0.6, sk, sd, shadow=False, lw=2)   # kit's own ball
+            if job == "grip":                               # the canon gripper (bp_hand_sheet._robot_grip), along the forearm,
+                import bp_hand_sheet as bh_                  # without the sheet's own arm (the rig's forearm is there)
+                c_ = k_.c
+                c_.save(); c_.translate(hx, hy); c_.rotate(math.atan2(d[1], d[0])); c_.scale(ww / 22.0, ww / 22.0)
+                c_.rectangle(1, -60, 120, 120); c_.clip()
+                bh_._robot_grip(c_, -6, 0)
+                c_.restore()
+                return None
+            return hp.draw(k_, job, hx, hy, ww * 1.25, sk, d, -1 if hx < 0 else 1)
+        kit.HAND[0] = rob_hand
     try:
         dk.robot(k, rob_at[0], rob_at[1], scale("ROBOT", rob_at[1]), st["rob_pose"], st["rob_eyes"], look=st["rob_look"], tilt=st["rob_tilt"],
                  talk=st["rob_talk"], paper=st["rob_paper"], badge="DON 2.0")
