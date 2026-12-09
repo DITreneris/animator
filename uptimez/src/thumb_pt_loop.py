@@ -236,6 +236,7 @@ def main(out, with_sheet=False):
         s_ = f(); s_.write_to_png(os.path.join(out, "pt_loop_cover_v2%s.png" % n)); s2.append((n, s_))
     if with_sheet:
         sheet(s2, os.path.join(out, "pt_loop_cover_v2_checks.png"))
+    dict(s2)["A2b"].write_to_png(os.path.join(out, "..", "pt_loop_cover.png"))   # Tomas picked A2b (9 Dec): the cover
 
 
 if __name__ == "__main__":
