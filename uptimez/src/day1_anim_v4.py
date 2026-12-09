@@ -1,16 +1,19 @@
 """How Sofía Survived Day One, v4 ROUGH CUT (540x960). Loop v3 (day1_anim_v2.py) is untouched.
 
 What v4 is (Tomas, 9 Dec):
-- a physical first joke by 0:01: she pressed, the coffee machine's steel fist knocks her hoop earring (frame 0 is
-  the fist already cocked; the contact is at 0:00.13, with a cut-in on the hoop);
-- a seamless join: at the end she presses again and the fist comes up into exactly frame 0's picture
-  (the partition slides shut and the light turns back to morning ON SCREEN);
+- a physical first joke by 0:01, WITH ITS CAUSE ON SCREEN (Tomas, 9 Dec, after rough cut 1 opened on the fist:
+  "net nesimato, kad Sofia kazka padaro"): frame 0 is her hand going to the button; she presses at 0:00.03,
+  the lamp goes red, the hatch opens, the fist comes up, cocks and knocks her hoop earring at 0:00.77;
+- a seamless join on that reaching hand: at the end the note drops back, her hand jumps away and goes to the
+  button again; the last frame is one step before frame 0 (the partition slides shut and the light turns back
+  to morning ON SCREEN, during the note's drop, not in the last frames);
 - canon looks: Sofía = sofia_v4, Don = don_v4, Pam = pam_mf without the chain (pam_fs), the machine =
   dh_props.coffee_machine. The robot is the Day One desk robot (DON 2.0);
 - she wears the DAY 1 sticker to the end; clock cards at the top; no mug at 17:00;
 - the approved coffee: the machine lifts its own note and pours; the note drops back before she can take the cup.
 
 Time map (30 fps):  0 .. OPEN_N            the opening = day1_motion_test_v4 frames 31..85
+                    (the motion test's timing is tightened here so the contact lands inside the first second)
                     OPEN_N .. MID_END      loop v3's 3.0 s .. 23.6 s, staging and bubbles as they were
                     MID_END .. E2_END      the approved cup, the note drops back
                     E2_END .. N            day1_motion_test_v4 frames 0..31, drawn from the 17:00 state
@@ -31,12 +34,15 @@ from kit import Ctx, rect, ellipse, grain, INK
 from day1_motion_test import ez
 
 FPS = 30
-OPEN_F0, OPEN_F1 = 31, 86                                   # motion-test frames used as the opening
-OPEN_N = OPEN_F1 - OPEN_F0                                  # 55 frames
+# press 3, hatch 6, fist up 7-11, wind-up to 19, held to 23, strike 23-25 (contact on 25), back in by 42
+mt.PRESS_F, mt.OPEN_F, mt.UP0, mt.UP1, mt.WIND1, mt.ANT1, mt.HIT, mt.HOLD1, mt.REC1, mt.RET1 = 3, 6, 7, 11, 19, 23, 26, 28, 34, 42
+mt.RELEASE0, mt.RELEASE1, mt.INS0, mt.INS1, mt.END0 = 7, 10, 23, 32, 50
+OPEN_F0, OPEN_F1 = 2, 77                                    # motion-test frames used as the opening: from the reaching hand
+OPEN_N = OPEN_F1 - OPEN_F0                                  # 75 frames
 V3_T0, V3_T1 = 3.0, 23.6
 MID_N = int(round((V3_T1 - V3_T0) * FPS))                   # 618
 MID_END = OPEN_N + MID_N
-E1_N, E2_N, TAIL_N = 20, 24, 31
+E1_N, E2_N, TAIL_N = 20, 36, OPEN_F0                      # the tail: her hand starts for the button again
 E1_END, E2_END = MID_END + E1_N, MID_END + E1_N + E2_N
 N = E2_END + TAIL_N
 DURATION = N / FPS
@@ -147,7 +153,7 @@ def world(k, st):
         off = 520 * anim.ease(st["part"])
         dk.partition(k, 315 + off, 640 + off, 640, 860)
     dk.counter(k, -60, 200, sb.COUNTER)
-    machine(k, sb.CM_X, sb.COUNTER, 1.0, st["cm"])
+    dk.coffee_maker(k, sb.CM_X, sb.COUNTER, 1.0, st["cm"])    # the opening swaps in its own (gauge, lamp, cup hop)
     if px != PAM[0]:
         sb.shadow(k, px, pf + 2)
         pam = person(k, "PAM", px, pf, 1.0, pose=st["pam_pose"], face=st["pam_face"], look=st["pam_look"], seed=44)
@@ -215,17 +221,19 @@ EVENING = dict(sof_badge="day1", sof_mug=False, train=None, pressed=False, don_p
 
 def end_wide(k, u, boil):
     """E2: she reaches for the poured cup; the note drops back; her hand jumps away. u: 0..1 over the shot."""
-    st = dict(_sb_state0(24.9)); st.update(EVENING, part=1.0)
-    drop = u >= 0.5
-    MACH.update(state="waiting" if drop else "approved", flap=1.0)
+    part = 1.0 if u < 0.45 else 1 - ez((u - 0.45) / 0.5)     # the partition shuts while the note drops: a ramp, not a snap
+    st = dict(_sb_state0(24.9)); st.update(EVENING, part=part)
+    drop = u >= 0.45
+    slam = min(1.0, max(0.0, (u - 0.45) / 0.09))            # the note slaps down over three frames, the lamp dies with it
+    MACH.update(state="waiting" if slam >= 1 else "approved", flap=1.0 - slam)
     reach = (-78, 8, 8, 0)
     if not drop:
         pose = tuple(a + (b - a) * ez(u / 0.4) for a, b in zip(mt.REST, reach)); lean = -0.10 * ez(u / 0.4)
         face, look = "smile", (-1, 0.6)
     else:
-        v = ez((u - 0.5) / 0.2)
+        v = ez((u - 0.5) / 0.15)
         pose = tuple(a + (b - a) * v for a, b in zip(reach, mt.DOWN)); lean = -0.10 * (1 - v)
-        face, look = ("surprised" if u < 0.8 else "eyebrow"), (-1, 0.5)
+        face, look = ("surprised" if u < 0.75 else ("eyebrow" if u < 0.92 else "neutral")), (-1, 0.5 if u < 0.92 else 0.4)
     st.update(sof=sb.SOF_A, sof_pose="press", sof_named="press", sof_face=face, sof_look=look, sof_lag=(0, 0), cm="waiting",
               don_mouth="", sof_mouth="", sof_blink=False, stream=False, rob_talk=0.0)
     mt.LEAN[0] = lean
@@ -237,6 +245,7 @@ def end_wide(k, u, boil):
     finally:
         s4.POSES["press"] = oldp; mt.LEAN[0] = 0.0; MACH.update(state="waiting", flap=0.0)
     c.restore()
+    return part
 
 
 def end_close(k, u):
@@ -256,25 +265,21 @@ def frame(f, surf):
     """Film frame f -> surf (540x960)."""
     with Looks():
         if f < OPEN_N:
-            mt.frame(OPEN_F0 + f, surf)
-            if f >= 30:
-                card(surf, "9:00", (f - 30) / FPS)
+            mt.frame(OPEN_F0 + f, surf)                    # no 9:00 card: 9:02 follows at once, and frame 0 must be clean
             return
         if f >= E2_END:                                     # the fist comes up again, from the 17:00 state
             g = f - E2_END
-            part = 1 - ez((g - 6) / 20)
-            mt.BASE_T[0] = 24.9; mt.EXTRA[0] = dict(EVENING, part=part)
+            mt.BASE_T[0] = 24.9; mt.EXTRA[0] = dict(EVENING, part=0.0)
             try:
                 mt.frame(g, surf)
             finally:
                 mt.BASE_T[0] = 0.45; mt.EXTRA[0] = {}
-            grade(surf, part)
             return
         c = cairo.Context(surf); c.set_source_rgb(1, 1, 1); c.paint()
         boil = int(f / FPS * 12) % 3
         k = Ctx(c, boil)
         if f >= E1_END:
-            end_wide(k, (f - E1_END) / E2_N, boil); grain(k, 0.06); grade(surf, 1.0); return
+            part = end_wide(k, (f - E1_END) / E2_N, boil); grain(k, 0.06); grade(surf, part); return
         if f >= MID_END:
             end_close(k, (f - MID_END) / E1_N); grain(k, 0.06); grade(surf, 1.0); return
         raw = V3_T0 + (f - OPEN_N) / FPS
@@ -301,7 +306,10 @@ def check():
     d = np.abs(np.frombuffer(a.get_data(), np.uint8).astype(int) - np.frombuffer(z.get_data(), np.uint8).astype(int))
     print(f"join: the tail drawn on to frame 0's pose vs frame 0: mean {d.mean():.3f}, max {d.max()}")
     print(f"frames {N} = {DURATION:.2f} s; opening {OPEN_N}, middle {MID_N}, approved cup {E1_N}+{E2_N}, tail {TAIL_N}")
-    print(f"contact at frame {mt.HIT - 1 - OPEN_F0} = {(mt.HIT - 1 - OPEN_F0) / FPS:.2f} s")
+    print(f"press at frame {mt.PRESS_F - OPEN_F0} = {(mt.PRESS_F - OPEN_F0) / FPS:.2f} s; contact at frame {mt.HIT - 1 - OPEN_F0} = {(mt.HIT - 1 - OPEN_F0) / FPS:.2f} s")
+    b = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960); frame(N - 1, b)
+    d2 = np.abs(np.frombuffer(a.get_data(), np.uint8).astype(int) - np.frombuffer(b.get_data(), np.uint8).astype(int))
+    print(f"the real last frame vs frame 0 (one step of her hand apart): mean {d2.mean():.3f}")
 
 
 if __name__ == "__main__":
