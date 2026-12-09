@@ -1988,7 +1988,8 @@ def _seam_don(k, fb):
     sh = (X - 40 * S_, F_ + (bt + 14) * S_)
     start = (sh[0] - 0.62 * 96 * S_, sh[1] - 0.30 * 96 * S_)           # frame 0's hand (b1_don_v4)
     r1, a1 = math.hypot(start[0] - sh[0], start[1] - sh[1]), math.atan2(start[1] - sh[1], start[0] - sh[0]) % (2 * math.pi)
-    r0, a0 = 0.92 * 96 * S_, math.radians(102)                         # hanging by his side
+    r0, a0 = 0.90 * 96 * S_, math.radians(120)                         # by his side, the hand a little out from the hip (at
+                                                                       # 100-102 deg the elbow sat 20 px inside the shoulder: TUCK)
     e = ease(clamp((fb - 42) / 12.0))                                  # the lift: frames 42-54, held on frame 0's pose
     rr, aa = lerp(r0, r1, e), lerp(a0, a1, e)
     target = (sh[0] + rr * math.cos(aa), sh[1] + rr * math.sin(aa))
