@@ -179,6 +179,10 @@ def wet_filter(k, x, y, s=1.0, ang=0.0, seed=2100, drips=False):
     c.restore()
 
 
+WAND = [True]                                 # opt-in: False leaves the steam wand to the caller (Day One v4)
+NOTE = [("OUT OF", "ORDER", 13.5)]            # opt-in: the taped note's two lines and their size
+
+
 def coffee_machine(k, x, base, s=1.0, state="broken", t=0.0, seed=2200, cup=True):
     """v2 (after the props review): it has to read as a coffee machine at 270 px. A chrome espresso machine with red
     sides: a group head with a black-handled portafilter sticking out, a spout, a white cup under it, a steam wand, cups
@@ -207,9 +211,10 @@ def coffee_machine(k, x, base, s=1.0, state="broken", t=0.0, seed=2200, cup=True
     cut(k, [(-12, -70), (-52, -58), (-56, -68), (-14, -78)], (0.08, 0.08, 0.09), shadow=False, lw=2)   # its handle, out to the left
     for sx in (-4, 4):                                                       # the twin spout
         c.set_source_rgb(*INK); c.set_line_width(3.2); c.move_to(sx, -62); c.line_to(sx, -54); c.stroke()
-    c.set_source_rgb(*INK); c.set_line_width(5); c.set_line_cap(1)           # the steam wand, on the right
-    c.move_to(46, -88); c.curve_to(54, -70, 50, -50, 40, -36); c.stroke()
-    c.set_source_rgb(*STEEL); c.set_line_width(2.6); c.move_to(46, -88); c.curve_to(54, -70, 50, -50, 40, -36); c.stroke()
+    if WAND[0]:                                                              # opt-in off: the caller draws the wand (Day One v4)
+        c.set_source_rgb(*INK); c.set_line_width(5); c.set_line_cap(1)       # the steam wand, on the right
+        c.move_to(46, -88); c.curve_to(54, -70, 50, -50, 40, -36); c.stroke()
+        c.set_source_rgb(*STEEL); c.set_line_width(2.6); c.move_to(46, -88); c.curve_to(54, -70, 50, -50, 40, -36); c.stroke()
     if cup:                                                                  # the cup under the spout
         cut(k, [(-13, -34), (13, -34), (10, -11), (-10, -11)], (0.97, 0.96, 0.92), shadow=False, lw=2)
         c.set_source_rgb(*INK); c.set_line_width(2.2); c.arc(14, -24, 6, -1.2, 1.2); c.stroke()
@@ -232,7 +237,7 @@ def coffee_machine(k, x, base, s=1.0, state="broken", t=0.0, seed=2200, cup=True
     if state == "broken":                                                    # the note, taped across the bay
         c.save(); c.translate(4, -38); c.rotate(-0.07)
         rect(k, -40, -17, 80, 34, (0.99, 0.98, 0.92), seed + 12, lw=1.8)
-        _T(c, "OUT OF", 0, -2, 13.5); _T(c, "ORDER", 0, 12.5, 13.5)
+        _T(c, NOTE[0][0], 0, -2, NOTE[0][2]); _T(c, NOTE[0][1], 0, 12.5, NOTE[0][2])
         c.set_source_rgba(0.85, 0.80, 0.55, 0.9); c.rectangle(-9, -21, 18, 8); c.fill()
         c.restore()
     if state == "pop":                                                       # ONE big pop: a starburst, coffee flying
