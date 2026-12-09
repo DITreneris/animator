@@ -7,6 +7,7 @@ The numbers live in `uptimez/src/speech_gate.py` and `uptimez/src/speech.py`. A 
 ## Read this
 
 - **One drawer for a new episode.** `speech.draw`. The check is `speech_gate.check`.
+- **One look for a new episode (9 Dec 2026, Tomas):** call `speech.series_look()` once before drawing: a person's line size 30, rows up to `MAX_W` 300, the robot in bold `kit.MONO` 26 on its tinted bubble (One Star v15 onward). An episode does not pick its own size or robot style. The bare defaults (26 / 24 / 220, white) are only for the films that shipped with them.
 - **Films already shipped** keep the drawer they shipped with: `bc_sb.bubble`, `kit.bubble`, `fs_animatic.speech`, `xmas_bubbles`. Do not point them at `speech.draw`.
 - **Do not write another bubble module, another tail length, or another `TAIL_K` table.** A new module already passed its own check and looked worse (lesson 203).
 - **The tail is how the viewer knows who speaks.** A name on the box is only for someone who is off the frame.
@@ -52,7 +53,7 @@ Measured in user space. At 1920×1080 the same length is twice as many pixels.
 
 | | User space | On a 1920 frame |
 |---|---|---|
-| Type | Lilita One (`kit.FONT`), size 26 | 52 px |
+| Type | Lilita One (`kit.FONT`), size 30 with `series_look()` (bare default 26, shipped films only) | 60 px |
 | Robot type | `kit.MONO`, size 24. Tint `(0.90, 0.96, 1.0)` only while `speech.ROBOT` is on | 48 px |
 | Widest row | `speech.MAX_W` 220 | 440 px |
 | Rows | A line that needs more than 3 rows is in the wrong place. Move the camera or use `above` | |
@@ -66,7 +67,7 @@ Measured in user space. At 1920×1080 the same length is twice as many pixels.
 | Safe, 9:16 | `(18, 96, 522, 820)`, and off the button rail `(470, 380, 540, 860)` | |
 | Safe, 16:9 | `SAFE_16X9` `(24, 24, 936, 516)`. There is no top bar to duck under | |
 
-The Offer may set size 30, mono 28, and `MAX_W` 300 for that film only. The defaults stay 26 / 24 / 220, so every earlier film rebuilds the same bytes.
+The Offer set size 30, mono 28, and `MAX_W` 300 for itself; One Star v15 and Pick a Side then used 30 / bold mono 26 / tint. From 9 Dec 2026 that is the series look for every new film, through `speech.series_look()`. The bare defaults stay 26 / 24 / 220, so every earlier film rebuilds the same bytes.
 
 Aim at the head and the mouth the rig drew in that frame. An audit head (feet minus a drop) can sit on the coat. On Blueprint shot 02, Sofía's drawn head is `sofia_fs.HY` and the charm mouth is 33 local units under the head centre.
 
@@ -77,7 +78,7 @@ The box is measured once per picture and held still. Only the tail follows the m
 1. Name the place from the table.
 2. Measure the wall beside the mouth, in user pixels, against the other heads as they were drawn.
 3. Measure the mouth under the hair crown. More than 20 px and `above` is not available on that camera. On Blueprint PUSH, Sofía's mouth is 53 px under the crown.
-4. If that wall cannot hold the line in at most three rows at size 26 and `MAX_W` 220, the place is `reframe`. It is not a smaller size. `draw()` will lower the size toward 15 when no wall fits. Read the size it painted. Under 26, or more than three rows, is that squeeze. Do not ship it.
+4. If that wall cannot hold the line in at most three rows at the film's size (30 and `MAX_W` 300 with `series_look()`), the place is `reframe`. It is not a smaller size. `draw()` will lower the size toward 15 when no wall fits. Read the size it painted. Under the film's size, or more than three rows, is that squeeze. Do not ship it.
 5. One still, full size, and a crop of the joint between the box and the tail, before any render. In that crop the tip is on skin.
 6. `speech_gate.check` on the pixels. A check that reads the coordinates the drawer just returned does not count. A clear gate is not a pass while the tip sits on a prop on the cheek, a named card sits on hair outside the face circle, or the painted size is under 26. Those three have no plant in `speech_gate` yet. `bp_canon_check.py` refuses them on the canon sheet. The PNG is the check.
 
