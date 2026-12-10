@@ -230,6 +230,7 @@ def mix_pose(a, b, t, name="_m"):
 
 REACH4_N = [7.0]
 REACH4_BEND = [2.0, 0.5]
+GRAB4 = [15]
 
 
 def bar4(k, f):
@@ -246,7 +247,8 @@ def bar4(k, f):
         te = clamp(REACH4_BEND[1] + t * REACH4_BEND[0]) if t > 0 else 0.0
         kit.ARM_POSES["_pam4"] = tuple(pa[:2]) + (pa[2] + (pb[2] - pa[2]) * t, pa[3] + (pb[3] - pa[3]) * te)
         pam_talk(kk, *P.PAM_W, "_pam4" if t > 0 else "stand", "stare", look=(1, 0),
-                 right="palm" if t > 0 else "quiet")    # rules: an open hand is the one that reaches (stc_hand_jobs_v1)
+                 right=("fist" if f - ST[3] >= GRAB4[0] else "palm") if t > 0 else "quiet")   # open as it reaches;
+        # it closes on the air once the page has gone past (cold test 10 Dec: "grabbing it or pointing at Don?")
 
     def pam_once(kk):                                      # Pam drawn ONCE, after the desk and the laptop, so her arm goes
         import bp_set as bs_                               # over them; the desk still in front of her: she is clipped out

@@ -99,9 +99,21 @@ def window(k, inside=None):
     c.set_source_rgb(*INK); c.set_line_width(1.4); c.rectangle(x - 9, y - 9, w + 18, h + 18); c.stroke()
     c.save(); c.rectangle(x, y, w, h); c.clip()
     (inside or sky_inside)(k)
+    c.set_source_rgba(1, 1, 1, 0.20); c.rectangle(x, y, w / 2, h); c.fill()      # v2: the left pane is glass; the
+    c.set_source_rgba(1, 1, 1, 0.28)                                    # right one is OPEN (cold test 10 Dec: "papers
+    c.move_to(x + 10, y + h * 0.75); c.line_to(x + w * 0.30, y + 36); c.line_to(x + w * 0.40, y + 36)   # pass through
+    c.line_to(x + 18, y + h * 0.95); c.close_path(); c.fill()           # closed glass")
     c.restore()
     c.set_source_rgb(*FRAME_G); c.rectangle(x + w / 2 - 3, y + 30, 6, h - 30); c.fill()
     c.set_source_rgba(*INK, 0.6); c.set_line_width(1.0); c.rectangle(x + w / 2 - 3, y + 30, 6, h - 30); c.stroke()
+    sx0, sw_ = x + w, 34                                                # the right sash swung into the room on its hinge
+    pts = [(sx0, y + 30), (sx0 + sw_, y + 20), (sx0 + sw_, y + h + 10), (sx0, y + h)]
+    c.move_to(*pts[0])
+    for q in pts[1:]:
+        c.line_to(*q)
+    c.close_path(); c.set_source_rgb(*FRAME_G); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.3); c.stroke()
+    c.move_to(sx0 + 6, y + 36); c.line_to(sx0 + sw_ - 6, y + 28); c.line_to(sx0 + sw_ - 6, y + h + 2); c.line_to(sx0 + 6, y + h - 6)
+    c.close_path(); c.set_source_rgba(0.80, 0.90, 0.97, 0.85); c.fill()
     c.set_line_width(1.0)                                               # the stack: six slats, one thickness, one gap
     for i in range(6):
         yy = y + 9 + i * 3.6
@@ -178,8 +190,12 @@ def outside(k, face="full", puff=1.3, page=True, squash=1.0, lift=0.0, inside=No
     c.set_source_rgb(0.40, 0.42, 0.46); c.rectangle(wx, wy, ww, wh); c.fill()               # the room is darker than the day
     c.set_source_rgb(*blinds.SLAT); c.rectangle(wx, wy, ww, 26); c.fill()                   # the raised stack, from outside
     blinds._slat_lines(c, wx, ww, wy, wy + 26, blinds.SLAT_D)
-    c.set_source_rgba(1, 1, 1, 0.18)                                                         # the sky in the glass
-    c.move_to(wx, wy + 60); c.line_to(wx + 90, wy + 26); c.line_to(wx + 130, wy + 26); c.line_to(wx, wy + 100); c.fill()
+    c.set_source_rgb(0.62, 0.66, 0.72); c.rectangle(wx, wy + 26, ww / 2, wh - 26); c.fill()   # v2: the left pane, glass
+    c.set_source_rgba(1, 1, 1, 0.30)                                                         # the sky in the glass
+    c.move_to(wx, wy + 70); c.line_to(wx + 60, wy + 26); c.line_to(wx + 90, wy + 26); c.line_to(wx, wy + 110); c.fill()
+    c.set_source_rgb(0.22, 0.22, 0.26); c.rectangle(wx + ww / 2, wy + 26, ww / 2, wh - 26); c.fill()   # the right one open:
+    rect(k, wx + ww / 2 - 4, wy, 8, wh, (0.36, 0.38, 0.44), 7203, shadow=False, lw=1.6)     # the room dark behind it
+    rect(k, wx - 16, wy + wh + 6, ww + 32, 12, (0.66, 0.64, 0.60), 7204, shadow=False, lw=1.8)   # its sill
 
 
 # ------------------------------------------------------------------ the sheet

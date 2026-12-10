@@ -136,7 +136,7 @@ def s6(k, f, d):
     L.bar4(k, L.ST[3] + d)
     t = clamp(d / 21.0)                                    # over her head, down past her hand, into his door
     x = lerp(-50, 470, t)
-    y = 330 + 135 * ease((t - 0.25) / 0.5)
+    y = 250 + 215 * ease((t - 0.25) / 0.5)                # over her head, not on it (cold test 10 Dec: "a hat")
     if x < 462:
         k.c.save(); k.c.rectangle(-100, 0, 562, 960); k.c.clip()
         sheet_of(k, x, y, 0.4 + 5.0 * t, lerp(0.75, 0.55, t), pink=True)
@@ -200,6 +200,19 @@ def s8_top():
 S.dl.photo22 = _desk_layer(S.dl.photo22)
 
 
+def _chair_behind_him(orig):
+    """His chair's back sits behind him, not out at his left: his arm out to that side read as coming from behind the
+    chair, "too long" (cold test 10 Dec, both viewers)."""
+    def chair(k, x, y, *a, **kw):
+        return orig(k, x + CHAIR_DX[0] if x == 336 else x, y, *a, **kw)
+    return chair
+
+
+CHAIR_DX = [34]
+import da_s8 as _s8
+_s8.chair = _chair_behind_him(_s8.chair)
+
+
 def desk_horns():
     """The horns standing on the desk (stc_horns_rest: the ends on the top), where he will grab them."""
     cx, cy = horns_at_fist(*GRAB)
@@ -223,7 +236,10 @@ def office(k, drop, with_horns, chin=0.0, far=None, page=PAGE):
             got["o"] = L.dv.don(kk, L.X5, L.F5 + drop, L.S5, "stand", "neutral", look=(0.0, 0.1))
             code = L.lip("DON") if L.on(0, ("DON", "Nice. Shared.")) else ""
             if code:
-                kk.c.save(); kk.c.translate(*got["o"]["head"]); kk.c.scale(L.S5, L.S5); L.im.don_mouth(kk, (0, 0), code); kk.c.restore()
+                kk.c.save(); kk.c.translate(*got["o"]["head"]); kk.c.scale(L.S5, L.S5)
+                my = 4 + 28                                # cold test 10 Dec: the big open mouth under the horns read as
+                kk.c.translate(0, my); kk.c.scale(MOUTH_S, MOUTH_S); kk.c.translate(0, -my)   # shock: smaller
+                L.im.don_mouth(kk, (0, 0), code); kk.c.restore()
     DESK_PAGE[0] = page
     S.don_office(k, page=None, actor=don if drop is not None else None, far=far)
     return got["o"]["head"] if got else None
@@ -331,6 +347,7 @@ def s10(k, f, d):
 
 PICK_MODE = ["A"]                                          # A: a cut from the horns on the desk to them in his fist
 CUT_AT = 8
+MOUTH_S = 0.6
 LOOK_HAND = (-72, -165)
 LIFT = [12]                                                # 12: more and the forearm crosses level (the thumb flips)
 
@@ -445,7 +462,9 @@ def s15(k, f, d):
     def hand(sx, sy, sw, sh, s_):
         bx, by, bw, bh = sx + sc.CARD[0] * s_, sy + sh - sc.CARD[1] * s_ + 6 * s_, sw - 2 * sc.CARD[0] * s_, sc.CARD[2] * s_
         tx, ty = bx + bw * 0.24, by + bh * 0.55 + 12
-        return tx + (1 - a) * 14 + (1 - down) * 1.6, ty + (1 - a) * 26 + (1 - down) * 3.2, "point_t"    # over it, then on it
+        return tx - (1 - a) * 6 + (1 - down) * 1.6, ty - (1 - a) * 12 + (1 - down) * 3.2, "point_t"    # over it, then on it:
+        # v2, cold test 10 Dec ("his arm stretches across the whole desk, rubbery"): it started below the desk's edge and
+        # came up; now it hovers just over the button and comes down onto it
     B.ots(k, screen, hand, face="neutral")
     if PRESS <= f < PRESS + 8:
         sfx(k, "CLICK.", 120, 560, 50, rot=-0.08)
