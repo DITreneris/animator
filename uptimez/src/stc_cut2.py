@@ -188,7 +188,10 @@ def _desk_layer(orig):
             c.restore()
             import hands_lr as _hl
             _hl.figure()                                   # the photo's little Don is his own figure
-        return orig(k, *a, **kw)
+        c.save(); c.translate(PHOTO_DX[0], 0)              # grill 10 Dec, 2/5 A: the gold frame in front of his middle,
+        out = orig(k, *a, **kw)                            # not where his left hand hangs ("he has no arms")
+        c.restore()
+        return out
     return photo22
 
 
@@ -198,6 +201,20 @@ def s8_top():
 
 
 S.dl.photo22 = _desk_layer(S.dl.photo22)
+
+_don_block = L.dv.don
+
+
+def _don_cuffs(*a, **kw):
+    """Don's two trouser legs and two shoes (don_v4 legs="cuffs", the Blueprint leg canon) in this cut: the shipped
+    block read as "a beige box, no feet" (cold tests 10 Dec, three viewers of four). The legs table's `stand` row:
+    the figure's own legs, no new drawing."""
+    kw.setdefault("legs", DON_LEGS[0])
+    return _don_block(*a, **kw)
+
+
+DON_LEGS = ["cuffs"]
+L.dv.don = _don_cuffs
 
 
 def _chair_behind_him(orig):
@@ -209,6 +226,7 @@ def _chair_behind_him(orig):
 
 
 CHAIR_DX = [34]
+PHOTO_DX = [65]
 import da_s8 as _s8
 _s8.chair = _chair_behind_him(_s8.chair)
 
@@ -526,7 +544,7 @@ def s20(k, f, d):
 
 
 # ------------------------------------------------------------------ 21  at the window: "Don't sneeze." (476-503)
-CAM21 = (-110, 300, 1.75)
+CAM21 = (-110, 300, 1.45)                              # grill 10 Dec, 4/5 A: back, Pam whole (she was cut at the right edge)
 
 
 def s21(k, f, d):
