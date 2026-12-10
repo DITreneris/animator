@@ -21,13 +21,13 @@ import stc_set as S
 
 BARS = [  # (beats, title, picture, lines)
     (4, "ACHOO", "The Cloud sneezes; paper bursts in through the window, PAM / PRIVATE folded in the air (frame 0).", 'LAPTOP: "Bless you."'),
-    (5, "Paper rain", "Sheets come down on the desk. Pam does not look up. The laptop: Shared: everyone.", 'PAM: "Nice. Shared."'),
+    (4, "Paper rain", "Sheets come down on the desk. Pam does not look up. The laptop: Shared: everyone.", 'PAM: "Nice. Shared."'),
     (4, "Don's desk", "The pink page drifts through his open door and lands face up by the gold photo. Insert: it is him.", ""),
     (4, "Too late", "Pam sees whose door. Her hand is already out. It stays out.", ""),
-    (5, "Nice. Shared.", "He holds it up by his face, neutral. Looks at it; looks at Pam, her hand still out behind the glass. 0.5 s of nothing.", 'DON: "Nice. Shared."'),
-    (5, "Backing up", "Don in his door. RUSH already running, a sheaf in his fist: the answer is the run.", 'DON: "Everything backed up?"'),
+    (6, "Nice. Shared.", "He holds it up by his face, neutral. Looks at it; looks at Pam, her hand still out behind the glass. 0.5 s of nothing.", 'DON: "Nice. Shared."'),
+    (4, "Backing up", "Don in his door. RUSH already running, a sheaf in his fist: the answer is the run.", 'DON: "Everything backed up?"'),
     (5, "BACK UP ALL", "RUSH hits it too hard. BACK UP ALL, readable. The paper is pulled out of the window, the pink page last; Pam's hand one frame late.", 'LAPTOP: "Saved to cloud."'),
-    (4, "Full", "Outside: the Cloud 15 % fuller, corners of pages poking out, the pink page on its cheek.", 'LAPTOP: "Storage: full."  RUSH: "Don\'t sneeze."'),
+    (5, "Full", "Outside: the Cloud 15 % fuller, corners of pages poking out, the pink page on its cheek.", 'LAPTOP: "Storage: full."  RUSH: "Don\'t sneeze."'),
     (4, "ah… ah…", "Through the window: the Cloud draws breath, the page's corner lifts. The laptop's one eye-roll. → frame 0.", ""),
 ]
 PAPERS = ((120, 300, 0.5), (380, 220, -0.4), (470, 470, 0.9), (450, 600, -0.2), (60, 700, 0.3), (330, 820, -0.7))
@@ -174,7 +174,7 @@ def sheet(out):
     old = ls.H
     ls.H = 1610
     try:
-        surf, c, k = ls.base("SAVED TO CLOUD · BOARD v2", "40 beats, 18.7 s, 7 lines · no bubbles yet")
+        surf, c, k = ls.base("SAVED TO CLOUD · BOARD v3", "40 beats, 18.7 s, 7 lines · beats from the measured voices (stc_timing) · no bubbles yet")
     finally:
         ls.H = old
     tw, gap, cols = 214, 16, 5
