@@ -38,10 +38,17 @@ def cloud(k, cx, cy, s, face="asleep", puff=1.0, seed=62, page=False, squash=1.0
     u = s / 200.0                                                       # the face's unit: lines scale with the Cloud
     w, h = s * puff, s * squash
     edge = 3.0 * u
-    for fill, dy, add, base in ((INK, 0.0, edge, 0), (UNDER, 0.0, 0.0, 0), (CLOUD, -0.04, -0.035 * s, 0)):
-        for i, (bx, by, br) in enumerate(BLOBS):                        # one outline round all five: ink, the cool underside, the lit top
-            ellipse(k, cx + bx * w, cy + (by + dy) * h, br * w + add, br * h * 0.85 + add, fill, seed + base + i,
-                    shadow=False, outline=False)
+    for fill, add in ((INK, edge), (UNDER, 0.0)):                      # one outline round all five, then the cool underside
+        for i, (bx, by, br) in enumerate(BLOBS):
+            ellipse(k, cx + bx * w, cy + by * h, br * w + add, br * h * 0.85 + add, fill, seed + i, shadow=False, outline=False)
+    c.save(); c.new_path()                                              # v3 (set review 10 Dec): the lit top inside the same
+    for bx, by, br in BLOBS:                                            # silhouette, raised, so the cool tone is a crescent under
+        c.save(); c.translate(cx + bx * w, cy + by * h); c.scale(br * w - 1.0 * u, br * h * 0.85 - 1.0 * u)  # it, not a grey rim
+        c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.clip()
+    for i, (bx, by, br) in enumerate(BLOBS):
+        ellipse(k, cx + bx * w, cy + (by - 0.075) * h, br * w, br * h * 0.85, CLOUD, seed + i, shadow=False, outline=False)
+    c.restore()
     c.set_source_rgb(*INK); c.set_line_cap(1); c.set_line_join(1)
     ey, my = cy - 0.06 * h, cy + 0.17 * h
     ex = 0.20 * w

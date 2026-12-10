@@ -28,8 +28,54 @@ CAM_DESK = (735, 262, 2.0)                    # 9:16 on Pam's desk and the lapto
 FACADE = (0.80, 0.78, 0.74)
 
 
-def _wide_span():
-    return -480, 2200                        # (x0, width)
+EXT = -620                                    # the wall and floor carried this far left of the canon's span (-120)
+
+
+def extension(k):
+    """The canon room left of its span, in the tones the canon's gradients have at their left end (full warm), so
+    nothing shows a seam: the wall, its band, the floor and its first shade rows, the baseboard, the window's light
+    bars continued at their left strength, two more floor boards on the canon's own perspective (vanishing at 480)."""
+    import cairo
+    c = k.c
+    x0, _ = bs._span()
+    w = x0 - EXT
+    c.save(); c.rectangle(EXT, -60, w, 900); c.clip()
+    c.set_source_rgb(*bs.WALL); c.rectangle(EXT, -60, w, bs.F + 60); c.fill()
+    c.set_source_rgba(*bs.OCHRE, 0.09); c.rectangle(EXT, 0, w, bs.F); c.fill()          # the canon's warm starts at y 0
+    c.set_source_rgb(*bs.FLOOR_C); c.rectangle(EXT, bs.F, w, 360); c.fill()
+    for i, a in enumerate((0.045, 0.025, 0.012)):
+        c.set_source_rgba(*bs.SHADE, a); c.rectangle(EXT, bs.F + i * 18, w, 18); c.fill()
+    c.set_source_rgba(*bs.OCHRE, 0.16); c.rectangle(EXT, bs.F, w, 360); c.fill()
+    slope, pitch = 0.36, 48                                             # bp_set._ambience's bars, at their left alpha
+    for i in range(6):
+        y0 = 24 + i * pitch
+        for thick, a_l in ((16, 0.045), (8, 0.09)):
+            pad = (16 - thick) / 2.0
+            for clip_y, clip_h, sc_ in ((-60, bs.F + 60, 1.0), (bs.F, 360, 0.72)):
+                c.save(); c.rectangle(EXT, clip_y, w, clip_h); c.clip()
+                c.set_source_rgba(*bs.SHADE, a_l * sc_)
+                yy = y0 + pad - (x0 - EXT) * slope
+                c.move_to(EXT, yy); c.line_to(x0, yy + (x0 - EXT) * slope)
+                c.line_to(x0, yy + (x0 - EXT) * slope + thick); c.line_to(EXT, yy + thick); c.close_path(); c.fill()
+                c.restore()
+    c.restore()
+    c.save(); c.rectangle(EXT, bs.F, 4 - EXT, 360); c.clip()               # floor boards left of the mat (it starts at 4)
+    c.set_source_rgba(*bs.SHADE, 0.42); c.set_line_width(1.15); c.set_line_cap(1)
+    for i, xf in enumerate((-90, -330, -570)):
+        xw = 480 + (xf - 480) * 0.58
+        c.move_to(xw, bs.F + 3); c.line_to(xf, bs.F + 268); c.stroke()
+    c.restore()
+    c.set_source_rgb(*INK); c.set_line_width(2); c.move_to(EXT, bs.F); c.line_to(x0 + 1, bs.F); c.stroke()
+    c.set_source_rgba(0.42, 0.34, 0.26, 0.04); c.rectangle(EXT, bs.F - 72, -EXT, 72); c.fill()    # bp_set._wall_band, carried
+    c.set_source_rgba(0.35, 0.28, 0.22, 0.16); c.set_line_width(1.1)                            # to the door's frame
+    c.move_to(EXT, bs.F - 72); c.line_to(0, bs.F - 72); c.stroke()
+    c.set_source_rgb(*bs.BASE); c.rectangle(EXT, bs.F - 9, -80 - EXT + 2, 9); c.fill()          # the baseboard, into the canon's
+    c.set_source_rgb(*INK); c.set_line_width(1.3)                                                # first run with no joint
+    c.move_to(EXT, bs.F - 9); c.line_to(-78, bs.F - 9); c.stroke()
+
+
+SILL = (0.93, 0.91, 0.87)
+FRAME_G = (0.36, 0.38, 0.44)
 
 
 def sky_inside(k, face="asleep", puff=1.0, page=False, squash=1.0):
@@ -41,25 +87,43 @@ def sky_inside(k, face="asleep", puff=1.0, page=False, squash=1.0):
 
 
 def window(k, inside=None):
-    """The window: a frame like the door's, the blinds raised under the rail, the sky inside, a sill."""
+    """The window: a frame in the door's grey, thin lines (a window is background), the sky, one mullion, the raised
+    blind as an even stack with one cord from the rail's end, a sill with a top and a front face; its shadow on the wall."""
     x, y, w, h = WIN
-    rect(k, x - 9, y - 9, w + 18, h + 18, (0.36, 0.38, 0.44), 7101, shadow=False, lw=2.2)
-    blinds.draw(k, WIN, "raised", inside=inside or sky_inside, tone=bs._day_tone, seed=7110, cord=1)
     c = k.c
-    c.set_source_rgb(0.36, 0.38, 0.44); c.rectangle(x + w / 2 - 3, y + 34, 6, h - 34); c.fill()  # one mullion
-    rect(k, x - 18, SILL_Y + 4, w + 36, 10, (0.90, 0.88, 0.84), 7102, shadow=False, lw=2.0)     # the sill
+    c.set_source_rgba(*bs.SHADE, 0.16)                                  # light from the left: the shadow falls right and down
+    c.rectangle(x + w + 9, y - 3, 7, h + 14); c.fill()
+    c.rectangle(x - 9, SILL_Y + 16, w + 40, 6); c.fill()
+    c.set_source_rgb(*FRAME_G); c.rectangle(x - 9, y - 9, w + 18, h + 18); c.fill()
+    c.set_source_rgb(*INK); c.set_line_width(1.4); c.rectangle(x - 9, y - 9, w + 18, h + 18); c.stroke()
+    c.save(); c.rectangle(x, y, w, h); c.clip()
+    (inside or sky_inside)(k)
+    c.restore()
+    c.set_source_rgb(*FRAME_G); c.rectangle(x + w / 2 - 3, y + 30, 6, h - 30); c.fill()
+    c.set_source_rgba(*INK, 0.6); c.set_line_width(1.0); c.rectangle(x + w / 2 - 3, y + 30, 6, h - 30); c.stroke()
+    c.set_line_width(1.0)                                               # the stack: six slats, one thickness, one gap
+    for i in range(6):
+        yy = y + 9 + i * 3.6
+        c.set_source_rgb(*(blinds.SLAT if i % 2 else (0.88, 0.88, 0.85))); c.rectangle(x - 1, yy, w + 2, 3.6); c.fill()
+        c.set_source_rgb(*blinds.SLAT_D); c.move_to(x - 1, yy + 3.6); c.line_to(x + w + 1, yy + 3.6); c.stroke()
+    c.set_source_rgb(*blinds.RAIL); c.rectangle(x - 2, y + 9 + 6 * 3.6, w + 4, 5); c.fill()        # the bottom bar
+    c.set_source_rgb(*INK); c.set_line_width(1.1); c.rectangle(x - 2, y + 9 + 6 * 3.6, w + 4, 5); c.stroke()
+    c.set_source_rgb(*blinds.RAIL); c.rectangle(x - 5, y - 2, w + 10, 10); c.fill()                  # the rail
+    c.set_line_width(1.3); c.set_source_rgb(*INK); c.rectangle(x - 5, y - 2, w + 10, 10); c.stroke()
+    blinds._cord(c, x + w - 10, y + 8, y + h * 0.48, bs._day_tone)    # through the rail's end, down past the stack
+    c.set_source_rgb(*SILL); c.rectangle(x - 18, SILL_Y + 2, w + 36, 6); c.fill()                   # the sill's top
+    c.set_source_rgb(*[v * 0.86 for v in SILL]); c.rectangle(x - 18, SILL_Y + 8, w + 36, 8); c.fill()  # its front face
+    c.set_source_rgb(*INK); c.set_line_width(1.4)
+    c.rectangle(x - 18, SILL_Y + 2, w + 36, 14); c.stroke()
+    c.move_to(x - 18, SILL_Y + 8); c.line_to(x + w + 18, SILL_Y + 8); c.stroke()
 
 
 def room(k, inside=None, **kw):
-    """pt_room.room with the wall carried left and the window drawn on it, before anything stands in front."""
-    old = bs._span
-    bs._span = _wide_span
-    try:
-        def win(kk):
-            window(kk, inside)
-        R.room(k, behind=[win] + list(kw.pop("behind", ())), **kw)
-    finally:
-        bs._span = old
+    """pt_room.room as the canon draws it; left of its span, extension() and the window, before anything stands there."""
+    def win(kk):
+        extension(kk)
+        window(kk, inside)
+    R.room(k, behind=[win] + list(kw.pop("behind", ())), **kw)
 
 
 # ------------------------------------------------------------------ Don's office (episode 15's S8, emptied)
@@ -126,11 +190,11 @@ def _cam(cam, inside=None):
 
 
 def sheet(out):
-    surf, c, k = ls.base("SAVED TO CLOUD · SET", "the canon room with its window, Don's office, outside · v1")
+    surf, c, k = ls.base("SAVED TO CLOUD · SET", "the canon room with its window, Don's office, outside · v2")
     t = ls.t
     t(c, "THE ROOM · the Blueprint room, its wall carried left of the front door: the window the canon's light comes from, blinds up", 20, 92, 10, bold=True)
-    s = 0.62                                                                                   # the world strip
-    c.save(); c.translate(20, 100); c.rectangle(0, 0, 1160, 300); c.clip(); c.scale(s, s); c.translate(330, -20)
+    s = 1160 / 1860.0                                                                          # the world strip: x -620 .. 1240
+    c.save(); c.translate(20, 100); c.rectangle(0, 0, 1160, 300); c.clip(); c.scale(s, s); c.translate(620, -20)
     room(kit.Ctx(c, 0))
     c.restore()
     c.set_source_rgb(0.7, 0.7, 0.7); c.rectangle(20.5, 100.5, 1159, 299); c.stroke()
