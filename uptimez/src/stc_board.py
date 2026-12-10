@@ -30,6 +30,12 @@ BARS = [  # (beats, title, picture, lines)
     (5, "Full", "Outside: the Cloud 15 % fuller, corners of pages poking out, the pink page on its cheek.", 'LAPTOP: "Storage: full."  RUSH: "Don\'t sneeze."'),
     (4, "ah… ah…", "Through the window: the Cloud draws breath, the page's corner lifts. The laptop's one eye-roll. → frame 0.", ""),
 ]
+def _idle(k, sx, sy, sw, sh):
+    """LAPTOP v3 at rest: its face on the screen, deadpan (a blank white screen is not the canon laptop)."""
+    ls.face3(k, sx + sw / 2, sy + sh * 0.48, sw / 466 * 1.5)
+
+
+LAP_IDLE = P._laptop_world(_idle)
 PAPERS = ((120, 300, 0.5), (380, 220, -0.4), (470, 470, 0.9), (450, 600, -0.2), (60, 700, 0.3), (330, 820, -0.7))
 
 
@@ -85,7 +91,7 @@ def b4(k):
         R.contact(kk, P.PAM_W[0], P.PAM_W[1], 28)
         with canon_hands.people(right="quiet"):
             pm.pam(kk, *P.PAM_W, "reach_r", "stare", look=(1, 0))
-    P.stage(k, CAM_DOOR, behind=[pam], on_desk=[P._laptop_world()], pam=False)
+    P.stage(k, CAM_DOOR, behind=[pam], on_desk=[LAP_IDLE], pam=False)
 
 
 def _b5(k, look):
@@ -136,7 +142,7 @@ def b6(k):
         for i in range(5):                                    # (drawn after him, as DLX's FINAL at RUSH's fist)
             kk.c.save(); kk.c.translate(hx + 2 + i * 1.5, hy + 4); kk.c.rotate(math.pi / 2 + 0.06 * (i - 2))
             P.printout(kk, 46 * S_ / 1.3, 0, 0, 0.42 * S_ / 1.3, seed=760 + i); kk.c.restore()
-    P.stage(k, CAM_RUN, on_desk=[P._laptop_world()], front=[don, rush], pam_face="stare", pam_look=(0.6, 0.6))
+    P.stage(k, CAM_RUN, on_desk=[LAP_IDLE], front=[don, rush], pam_face="stare", pam_look=(0.6, 0.6))
 
 
 CAM_OTS = (752, 330, 3.2)                       # pt_loop.CAM_D (775) cut Pam's face at the left edge: 23 units left
