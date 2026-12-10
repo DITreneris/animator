@@ -51,7 +51,8 @@ def extension(k):
         y0 = 24 + i * pitch
         for thick, a_l in ((16, 0.045), (8, 0.09)):
             pad = (16 - thick) / 2.0
-            for clip_y, clip_h, sc_ in ((-60, bs.F + 60, 1.0), (bs.F, 360, 0.72)):
+            wall = 0.40 if bs.POLISH[0] else 1.0                             # lock v3: a trace on the wall
+            for clip_y, clip_h, sc_ in ((-60, bs.F + 60, wall), (bs.F, 360, 0.72)):
                 c.save(); c.rectangle(EXT, clip_y, w, clip_h); c.clip()
                 c.set_source_rgba(*bs.SHADE, a_l * sc_)
                 yy = y0 + pad - (x0 - EXT) * slope
@@ -61,7 +62,7 @@ def extension(k):
     c.restore()
     c.save(); c.rectangle(EXT, bs.F, 4 - EXT, 360); c.clip()               # floor boards left of the mat (it starts at 4)
     c.set_source_rgba(*bs.SHADE, 0.42); c.set_line_width(1.15); c.set_line_cap(1)
-    for i, xf in enumerate((-90, -330, -570)):
+    for i, xf in enumerate((-330, -570) if bs.POLISH[0] else (-90, -330, -570)):   # lock v3 draws -90 itself
         xw = 480 + (xf - 480) * 0.58
         c.move_to(xw, bs.F + 3); c.line_to(xf, bs.F + 268); c.stroke()
     c.restore()
@@ -190,10 +191,10 @@ def _cam(cam, inside=None):
 
 
 def sheet(out):
-    surf, c, k = ls.base("SAVED TO CLOUD · SET", "the canon room with its window, Don's office, outside · v2")
+    surf, c, k = ls.base("SAVED TO CLOUD · SET", "room, window, Don's office, outside · v3")
     t = ls.t
     t(c, "THE ROOM · the Blueprint room, its wall carried left of the front door: the window the canon's light comes from, blinds up", 20, 92, 10, bold=True)
-    s = 1160 / 1860.0                                                                          # the world strip: x -620 .. 1240
+    s = 1160 / 1740.0                                                                          # the world strip: x -620 .. 1120 (the span's end)
     c.save(); c.translate(20, 100); c.rectangle(0, 0, 1160, 300); c.clip(); c.scale(s, s); c.translate(620, -20)
     room(kit.Ctx(c, 0))
     c.restore()
