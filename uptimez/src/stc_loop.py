@@ -235,14 +235,16 @@ def bar4(k, f):
         reach_pose("stc_reach_r", "PAM", 1, 118.9, -177.2)       # her hand out over the desk toward his door, by two bones
         pam_talk(kk, *P.PAM_W, mix_pose("stand", "stc_reach_r", t, "_pam4"), "stare", look=(1, 0),
                  right="palm" if t > 0 else "quiet")    # rules: an open hand is the one that reaches (stc_hand_jobs_v1)
-    def arm_over(kk):                                      # her arm over the desk and the laptop, not behind them:
-        if t <= 0:                                         # the same figure again, clipped to the arm's side above the
-            return                                         # desk's front edge (DLX's pam_fig clip, 9 Dec)
-        import bp_set as bs_
-        kk.c.save(); kk.c.rectangle(P.PAM_W[0] + 30, 0, 400, bs_.TOP_FRONT + 2); kk.c.clip()   # the arm only, past her shoulder
+    def pam_once(kk):                                      # Pam drawn ONCE, after the desk and the laptop, so her arm goes
+        import bp_set as bs_                               # over them; the desk still in front of her body: she is clipped
+        c_ = kk.c                                          # out of the desk top and its rail (between its back edge and the
+        c_.save(); c_.new_path()                           # rail's foot), and seen above it and under it
+        c_.rectangle(-2000, -2000, 4000, 2000 + bs_.TOP_FRONT - bs_.TOP_D)
+        c_.rectangle(-2000, bs_.TOP_FRONT + bs_.LIP + 6, 4000, 2000)
+        c_.clip()
         pam(kk)
-        kk.c.restore()
-    P.stage(k, B.CAM_DOOR, behind=[pam], on_desk=[B.LAP_IDLE, arm_over], pam=False)
+        c_.restore()
+    P.stage(k, B.CAM_DOOR, on_desk=[B.LAP_IDLE, pam_once], pam=False)
 
 
 # ------------------------------------------------------------------ 5  Nice. Shared. (224-307)
