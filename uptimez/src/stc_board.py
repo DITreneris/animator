@@ -76,7 +76,7 @@ def b3(k):
     papers(k, ((420, 260, 0.5),), 0.6)                    # one more coming past the glass outside
 
 
-CAM_DOOR = (782, 280, 2.3)
+CAM_DOOR = (791, 290, 1.86)                           # Pam whole and his door with its sign: both in
 
 
 def b4(k):
@@ -139,12 +139,37 @@ def b6(k):
     P.stage(k, CAM_RUN, on_desk=[P._laptop_world()], front=[don, rush], pam_face="stare", pam_look=(0.6, 0.6))
 
 
+CAM_OTS = (752, 330, 3.2)                       # pt_loop.CAM_D (775) cut Pam's face at the left edge: 23 units left
+RUSH_OTS = (820, 470, 0.66)                     # in FRONT of the desk (its feet at 448): at pt_loop's RUSH_W (418) he
+                                                # stood on the line behind it while drawn over it, so he hung in the air
+
+
+def ots(k, screen_fn, hand_fn, face="neutral"):
+    """pt_loop.ots_v9 with this film's camera and RUSH's feet on the floor in front of the desk."""
+    import rush_back
+    got = {}
+
+    def lap(kk):
+        sx, sy, sw, sh = ls.laptop_body(kk, *P.LAP_W)
+        s_ = sw / 466
+        screen_fn(sx, sy, sw, sh)
+        hx, hy, shape = hand_fn(sx, sy, sw, sh, s_)
+        got["t"] = (kk.c.user_to_device(hx, hy), shape)
+
+    def rush(kk):
+        X, F_, S_ = P.to_screen(CAM_OTS, *RUSH_OTS)
+        R.contact(kk, X, F_ + 2, 30 * S_ / 0.6)
+        (DX, DY), shape = got["t"]
+        rush_back.rush_back(kk, X, F_, S_, arms={-1: ("to", DX, DY, shape, "low"), 1: (8, 0)}, face=face, min_reach=1.3)
+    P.stage(k, CAM_OTS, on_desk=[lap], front=[rush], pam_face="stare", pam_look=(0.8, 0))
+
+
 def b7(k):
     def hand(sx, sy, sw, sh, s_):
         bx, by, bw, bh = sx + sc.CARD[0] * s_, sy + sh - sc.CARD[1] * s_ + 6 * s_, sw - 2 * sc.CARD[0] * s_, sc.CARD[2] * s_
-        return bx + bw * 0.62, by + bh * 0.55, "point_t"
-    P.ots_v9(k, lambda *r: sc.ui_button(k, *r, pressed=True, look=(0.6, 0.8)), hand, face="neutral")
-    sfx(k, "CLICK.", 150, 430, 50, rot=-0.08)
+        return bx + bw * 0.24, by + bh * 0.55 + 12, "point_t"          # the wrist under the button: the fingertip on it
+    ots(k, lambda *r: sc.ui_button(k, *r, pressed=True, look=(0.6, 0.8)), hand, face="neutral")
+    sfx(k, "CLICK.", 120, 560, 50, rot=-0.08)
 
 
 def b8(k):
