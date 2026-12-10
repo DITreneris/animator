@@ -230,9 +230,17 @@ def bar4(k, f):
     t = clamp((f - ST[3] - 6) / 5.0)                       # her hand goes out in 5 frames, then nothing moves
 
     def pam(kk):
-        reach_pose("stc_reach_r", "PAM", 1, 96, -150)       # her hand out over the desk toward his door, by two bones
-        pam_talk(kk, *P.PAM_W, mix_pose("stand", "stc_reach_r", t, "_pam4"), "stare", look=(1, 0))
-    P.stage(k, B.CAM_DOOR, behind=[pam], on_desk=[B.LAP_IDLE], pam=False)
+        reach_pose("stc_reach_r", "PAM", 1, 118.9, -177.2)       # her hand out over the desk toward his door, by two bones
+        pam_talk(kk, *P.PAM_W, mix_pose("stand", "stc_reach_r", t, "_pam4"), "stare", look=(1, 0),
+                 right="palm" if t > 0 else "quiet")    # rules: an open hand is the one that reaches (stc_hand_jobs_v1)
+    def arm_over(kk):                                      # her arm over the desk and the laptop, not behind them:
+        if t <= 0:                                         # the same figure again, clipped to the arm's side above the
+            return                                         # desk's front edge (DLX's pam_fig clip, 9 Dec)
+        import bp_set as bs_
+        kk.c.save(); kk.c.rectangle(P.PAM_W[0] + 16, 0, 400, bs_.TOP_FRONT + 2); kk.c.clip()
+        pam(kk)
+        kk.c.restore()
+    P.stage(k, B.CAM_DOOR, behind=[pam], on_desk=[B.LAP_IDLE, arm_over], pam=False)
 
 
 # ------------------------------------------------------------------ 5  Nice. Shared. (224-307)
@@ -281,7 +289,7 @@ def bar5(k, f):
     def pam(kk):                                                   # her hand still out from bar 4, toward his door
         reach_pose("stc_reach_l", "PAM", -1, -96, -196)            # right of him now (Tomas 10 Dec), her hand still out
         hands_lr.figure()                                          # out toward his door, as in bar 4. She does not move.
-        with canon_hands.people(left="quiet"):
+        with canon_hands.people(left="palm"):
             pm.pam(kk, 236, 585, 0.80, "stc_reach_l", "stare", look=(-0.8, 0.4))
     S.don_office(k, actor=don, far=pam)
     if on(f, ("DON", "Nice. Shared.")):
@@ -324,7 +332,7 @@ INK_ = kit.INK
 def bar6(k, f):
     cam = B.CAM_RUN
     don_at = P.to_screen(cam, *P.DON_DOOR)
-    run_at = P.to_screen(cam, 768, 452, 0.60)
+    run_at = P.to_screen(cam, 778, 452, 0.60)
     pant = 3.0 * abs(math.sin((f - ST[5]) / 30.0 * math.pi * 2.2))
     got = {}
 
@@ -339,17 +347,14 @@ def bar6(k, f):
             s_ = 0.60 * 2.2
             kk.c.save(); kk.c.translate(*o["head"]); kk.c.scale(s_, s_); im.don_mouth(kk, (0, 0), code); kk.c.restore()
 
-    def rush(kk):
-        X, F_, S_ = run_at
+    def rush(kk):                                          # out of breath, empty hands (stc_hand_jobs_v1: no sheaf; a
+        X, F_, S_ = run_at                                 # sheet hanging from one fist reads as glued, rules 145)
         R.contact(kk, X, F_ + 2, 30 * S_ / 0.6)
         hands_lr.figure()
-        with canon_hands.people(right="fist"):
+        with canon_hands.people():
             o = rv.rush(kk, X, F_ + pant * 0.3, S_, "stand", "neutral", look=(1, -0.2))
         got["rush"] = o
-        hx, hy = o["hands"][1]
-        for i in range(5):
-            kk.c.save(); kk.c.translate(hx + 2 + i * 1.5, hy + 4); kk.c.rotate(math.pi / 2 + 0.06 * (i - 2))
-            P.printout(kk, 46 * S_ / 1.3, 0, 0, 0.42 * S_ / 1.3, seed=760 + i); kk.c.restore()
+
     P.stage(k, cam, on_desk=[B.LAP_IDLE], front=[don, rush], pam_face="stare", pam_look=(0.6, 0.6))
     if on(f, ("DON", "Everything backed up?")):
         x, y = got["don"]["head"]
