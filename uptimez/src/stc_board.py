@@ -22,20 +22,24 @@ import stc_set as S
 BARS = [  # (beats, title, picture, lines)
     (4, "ACHOO", "The Cloud sneezes; paper bursts in through the window, PAM / PRIVATE folded in the air (frame 0).", 'LAPTOP: "Bless you."'),
     (5, "Paper rain", "Sheets come down on the desk. Pam does not look up. The laptop: Shared: everyone.", 'PAM: "Nice. Shared."'),
-    (4, "Don's desk", "One page drifts through his open door and lands face up by the gold photo.", ""),
+    (4, "Don's desk", "The pink page drifts through his open door and lands face up by the gold photo. Insert: it is him.", ""),
     (4, "Too late", "Pam sees whose door. Her hand is already out. It stays out.", ""),
-    (5, "Nice. Shared.", "Don holds it up beside DON · CEO. Same face as the photo. Behind the glass, Pam's hand is still out.", 'DON: "Nice. Shared."'),
-    (5, "Backing up", "Don in his door. RUSH at a run, arms full of paper.", 'DON: "Everything backed up?"  RUSH: "Backing up!"'),
-    (5, "BACK UP ALL", "RUSH presses it. The paper goes out of the window, the doodle with it. Pam, silent, one frame late.", 'LAPTOP: "Saved to cloud."'),
-    (4, "Full", "Outside: the Cloud, full, the doodle on its cheek.", 'LAPTOP: "Storage: full."  RUSH: "Don\'t sneeze."'),
+    (5, "Nice. Shared.", "He holds it up by his face, neutral. Looks at it; looks at Pam, her hand still out behind the glass. 0.5 s of nothing.", 'DON: "Nice. Shared."'),
+    (5, "Backing up", "Don in his door. RUSH already running, a sheaf in his fist: the answer is the run.", 'DON: "Everything backed up?"'),
+    (5, "BACK UP ALL", "RUSH hits it too hard. BACK UP ALL, readable. The paper is pulled out of the window, the pink page last; Pam's hand one frame late.", 'LAPTOP: "Saved to cloud."'),
+    (4, "Full", "Outside: the Cloud 15 % fuller, corners of pages poking out, the pink page on its cheek.", 'LAPTOP: "Storage: full."  RUSH: "Don\'t sneeze."'),
     (4, "ah… ah…", "Through the window: the Cloud draws breath, the page's corner lifts. The laptop's one eye-roll. → frame 0.", ""),
 ]
 PAPERS = ((120, 300, 0.5), (380, 220, -0.4), (470, 470, 0.9), (450, 600, -0.2), (60, 700, 0.3), (330, 820, -0.7))
 
 
-def papers(k, pts, s=0.55, seed=700):
+def papers(k, pts, s=0.55, seed=700, alpha=0.55):
+    """The white pages: drawn at low contrast (review 10 Dec), so PAM / PRIVATE is the one thing to follow."""
+    c = k.c
+    c.push_group()
     for i, (x, y, r) in enumerate(pts):
         P.printout(k, x, y, r, s, seed=seed + i)
+    c.pop_group_to_source(); c.paint_with_alpha(alpha)
 
 
 def b1(k):
@@ -54,6 +58,14 @@ def b2(k):
     lap = P._laptop_world(lambda kk, *r: sc._status(kk, *r, "Shared: everyone", "ok"))
     P.stage(k, CAM_DESK, on_desk=[lambda kk: lap(kk)], pam_face="stare", pam_look=(0.9, 0.6))
     papers(k, PAPERS)
+
+
+def b3b(k):
+    """Insert: the page on the desk, close. At 270 px the drawing must read as Don: the scalp, the tufts, the tie."""
+    c = k.c
+    c.save(); c.translate(270, 480); c.scale(3.2, 3.2); c.translate(-160, -618)
+    b3(k)
+    c.restore()
 
 
 def b3(k):
@@ -76,14 +88,15 @@ def b4(k):
     P.stage(k, CAM_DOOR, behind=[pam], on_desk=[P._laptop_world()], pam=False)
 
 
-def b5(k):
+def _b5(k, look):
     held = {}
 
     def don(kk):
         hands_lr.figure()
         with canon_hands.people(right="grab"):
-            o = dv.don(kk, 300, 880, 1.6, "hold_up", "neutral", look=(0.3, 0.1))
+            o = dv.don(kk, 300, 880, 1.6, "hold_up", "neutral", look=look)
         held["h"] = o["hands"][1]
+
     def pam(kk):                                          # Tomas 10 Dec: the gag behind his back. Pam, just outside
         kit.ARM_POSES["stc_reach_l"] = (-80, -10, 20, 0)  # the glass, turned in toward his door (on our left from in
         hands_lr.figure()                                 # here), her hand still out from bar 4. She does not move.
@@ -92,6 +105,14 @@ def b5(k):
     S.don_office(k, actor=don, far=pam)
     hx, hy = held["h"]
     sc.page(k, hx + 52, hy + 16, rot=0.05, s=0.28)
+
+
+def b5(k):
+    _b5(k, (0.9, -0.5))                                   # at the page
+
+
+def b5b(k):
+    _b5(k, (-1.0, 0.0))                                   # at Pam. Nothing else moves.
 
 
 CAM_RUN = (850, 292, 2.2)                           # Pam out of this one: no half face at the edge
@@ -127,45 +148,56 @@ def b7(k):
 
 
 def b8(k):
-    S.outside(k, "full", 1.3, page=True)
+    def held(kk):                                         # pages it swallowed, corners out past its outline
+        papers(kk, ((92, 360, -0.6), (452, 330, 0.7), (180, 520, 2.6), (400, 540, -2.4), (270, 250, 0.1)), 0.8, alpha=0.9)
+    S.outside(k, "full", 1.36, page=True, inside=held)
 
 
 def b9(k):
     S._cam(S.CAM_WIN, inside=lambda kk: S.sky_inside(kk, "tickle", 1.10, page=True, squash=1.22))(k)
-    sfx(k, "ah…", 120, 640, 64, rot=-0.08, fill=(1, 1, 1))
+    sfx(k, "ah…", 150, 250, 64, rot=-0.08)
 
 
 def b9b(k):
     P._lap_insert(k, lambda *r: sc._status(k, *r, "Storage: full", "warn", look=(0, -1.25)))
 
 
-PANELS = [b1, b2, b3, b4, b5, b6, b7, b8, (b9, b9b)]
+def b7b(k):
+    P._lap_insert(k, lambda *r: sc.ui_button(k, *r, pressed=True))
+
+
+PANELS = [b1, b2, (b3, b3b), b4, (b5, b5b), b6, (b7, b7b), b8, (b9, b9b)]
 
 
 def sheet(out):
+    """Every drawing gets a full slot; a bar with two drawings takes two slots, labelled on the first."""
     old = ls.H
-    ls.H = 1290                                          # two rows of 9:16 panels do not fit the 780 sheet
+    ls.H = 1610
     try:
-        surf, c, k = ls.base("SAVED TO CLOUD · BOARD v1", "9 bars, 40 beats, 18.7 s · lock v3 room · no bubbles yet")
+        surf, c, k = ls.base("SAVED TO CLOUD · BOARD v2", "40 beats, 18.7 s, 7 lines · no bubbles yet")
     finally:
         ls.H = old
     tw, gap, cols = 214, 16, 5
     th = tw * 960 / 540.0
+    slots = []
     t0 = 0
-    for i, ((beats, title, pic, lines), fn) in enumerate(zip(BARS, PANELS)):
-        col, row = i % cols, i // cols
-        x, y = 20 + col * (tw + gap), 92 + row * (th + 118)
+    for (beats, title, pic, lines), fn in zip(BARS, PANELS):
         fns = fn if isinstance(fn, tuple) else (fn,)
-        w = tw if len(fns) == 1 else (tw - 6) / 2
         for j, f in enumerate(fns):
-            xx = x + j * (w + 6)
-            _panel(c, xx, y + 16, w, f)
-        t_a = t0 * 14 / 30.0; t0 += beats; t_b = t0 * 14 / 30.0
-        ls.t(c, "%d · %s" % (i + 1, title), x, y + 10, 11, bold=True)
-        ls.t(c, "%d beats · %.1f–%.1f s" % (beats, t_a, t_b), x + tw - 112, y + 10, 9)
-        yy = ls.wrap(c, pic, x, y + 16 + th + 14, 8.6, tw)
-        if lines:
-            ls.wrap(c, lines, x, yy + 3, 8.6, tw, col=(0.10, 0.30, 0.55))
+            slots.append((f, (beats, title, pic, lines, t0) if j == 0 else None, len(fns)))
+        t0 += beats
+    for i, (f, head, n) in enumerate(slots):
+        col, row = i % cols, i // cols
+        x, y = 20 + col * (tw + gap), 92 + row * (th + 120)
+        _panel(c, x, y + 16, tw, f)
+        if head:
+            beats, title, pic, lines, ta = head
+            ls.t(c, "%d · %s" % (BARS.index(next(b for b in BARS if b[1] == title)) + 1, title), x, y + 10, 11, bold=True)
+            ls.t(c, "%d beats · %.1f–%.1f s" % (beats, ta * 14 / 30.0, (ta + beats) * 14 / 30.0), x + tw - 112, y + 10, 9)
+            wdt = tw * n + gap * (n - 1)
+            yy = ls.wrap(c, pic, x, y + 16 + th + 14, 8.6, wdt)
+            if lines:
+                ls.wrap(c, lines, x, yy + 3, 8.6, wdt, col=(0.10, 0.30, 0.55))
     surf.write_to_png(out)
 
 

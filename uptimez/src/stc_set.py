@@ -161,10 +161,12 @@ def don_office(k, page=None, actor=None, far=None):
 
 
 # ------------------------------------------------------------------ outside
-def outside(k, face="full", puff=1.3, page=True, squash=1.0, lift=0.0):
+def outside(k, face="full", puff=1.3, page=True, squash=1.0, lift=0.0, inside=None):
     """Frame units: the sky, the Cloud full and big, the office's window at the foot from the street side."""
     c = k.c
     c.set_source_rgb(*sc.SKY); c.paint()
+    if inside:                                                          # what it holds, drawn under it: corners poke out
+        inside(k)
     sc.cloud(k, 270, 420 - (squash - 1) * 120, 196, face, puff=puff, page=page, squash=squash, lift=lift, seed=62)
     c.set_source_rgb(*FACADE); c.rectangle(0, 790, 540, 170); c.fill()                       # the building's top floor
     c.set_source_rgb(*INK); c.set_line_width(2.4); c.move_to(0, 790); c.line_to(540, 790); c.stroke()
