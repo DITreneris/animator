@@ -128,7 +128,7 @@ def room(k, inside=None, **kw):
 
 
 # ------------------------------------------------------------------ Don's office (episode 15's S8, emptied)
-def don_office(k, page=None, actor=None):
+def don_office(k, page=None, actor=None, far=None):
     """page: None, or (x, y, rot, s) where PAM / PRIVATE lies open on the desk. actor(k): drawn between his chair
     and his desk (someone standing behind it)."""
     import da_s8 as s8
@@ -142,6 +142,8 @@ def don_office(k, page=None, actor=None):
     rect(k, x - 4, s8.HZ - 10, w + 8, 12, s8.SKIRT, 5601, shadow=False, lw=1.6)
     c.set_source_rgb(*kit.FLOOR); c.rectangle(x, s8.HZ + 2, w, y + h - s8.HZ); c.fill()
     s8.counter_back(k)
+    if far:                                                             # someone in the main room, seen through the glass
+        far(k)
     c.set_source_rgba(0.66, 0.71, 0.75, 0.30); c.rectangle(x, y, w, h); c.fill()
     c.set_source_rgba(1, 1, 1, 0.08); c.rectangle(x, y, w, h); c.fill()
     c.restore()

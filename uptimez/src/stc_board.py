@@ -24,7 +24,7 @@ BARS = [  # (beats, title, picture, lines)
     (5, "Paper rain", "Sheets come down on the desk. Pam does not look up. The laptop: Shared: everyone.", 'PAM: "Nice. Shared."'),
     (4, "Don's desk", "One page drifts through his open door and lands face up by the gold photo.", ""),
     (4, "Too late", "Pam sees whose door. Her hand is already out. It stays out.", ""),
-    (5, "Nice. Shared.", "Don holds it up beside DON · CEO. Same face as the photo.", 'DON: "Nice. Shared."'),
+    (5, "Nice. Shared.", "Don holds it up beside DON · CEO. Same face as the photo. Behind the glass, Pam's hand is still out.", 'DON: "Nice. Shared."'),
     (5, "Backing up", "Don in his door. RUSH at a run, arms full of paper.", 'DON: "Everything backed up?"  RUSH: "Backing up!"'),
     (5, "BACK UP ALL", "RUSH presses it. The paper goes out of the window, the doodle with it. Pam, silent, one frame late.", 'LAPTOP: "Saved to cloud."'),
     (4, "Full", "Outside: the Cloud, full, the doodle on its cheek.", 'LAPTOP: "Storage: full."  RUSH: "Don\'t sneeze."'),
@@ -82,11 +82,16 @@ def b5(k):
     def don(kk):
         hands_lr.figure()
         with canon_hands.people(right="grab"):
-            o = dv.don(kk, 236, 880, 1.6, "hold_up", "neutral", look=(0.3, 0.1))
+            o = dv.don(kk, 300, 880, 1.6, "hold_up", "neutral", look=(0.3, 0.1))
         held["h"] = o["hands"][1]
-    S.don_office(k, actor=don)
+    def pam(kk):                                          # Tomas 10 Dec: the gag behind his back. Pam, just outside
+        kit.ARM_POSES["stc_reach_l"] = (-80, -10, 20, 0)  # the glass, turned in toward his door (on our left from in
+        hands_lr.figure()                                 # here), her hand still out from bar 4. She does not move.
+        with canon_hands.people(left="quiet"):
+            pm.pam(kk, 150, 585, 0.80, "stc_reach_l", "stare", look=(0.8, 0.4))
+    S.don_office(k, actor=don, far=pam)
     hx, hy = held["h"]
-    sc.page(k, hx + 70, hy + 14, rot=0.05, s=0.30)
+    sc.page(k, hx + 52, hy + 16, rot=0.05, s=0.28)
 
 
 CAM_RUN = (850, 292, 2.2)                           # Pam out of this one: no half face at the edge
