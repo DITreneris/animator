@@ -97,6 +97,20 @@ def falling(u, n=6, seed=0, x0=0, w=540, speed=520, s=0.55):
     return out
 
 
+def reach_pose(name, who, side, tx, ty, other=(-8, 0)):
+    """An arm pose by the canon's two bones with the elbow LOW (canon_hands.arm_ik, rules: "a rig's ik that always puts
+    the elbow outward is not used for a hand in front of the body"): the hand of arm `side` at (tx, ty) in the rig's
+    own units (feet at 0, x from the body's centre); the other arm hangs. Out of reach: pulled in, never stretched."""
+    sy = -300 * kit.PEOPLE[who]["h"] + 78 + 14
+    sh = (side * 40, sy)
+    (ex, ey), (hx, hy) = canon_hands.arm_ik(sh, (tx, ty), 48, 48, elbow="low", side=side)
+    a1 = math.degrees(math.atan2(ex - sh[0], ey - sh[1]))          # kit: 0 = down, +90 = screen right
+    a2 = math.degrees(math.atan2(hx - ex, hy - ey)) - a1
+    a2 = (a2 + 180) % 360 - 180
+    kit.ARM_POSES[name] = ((a1, a2) + tuple(other)) if side < 0 else (tuple(other) + (a1, a2))
+    return name
+
+
 # ------------------------------------------------------------------ 1  ACHOO (0-55): the window shot, the seam
 WIN_CLOUD = (223.2, 347.4, 84 * 1.95)                    # the Cloud in the window, in frame units (stc_set.CLOUD_IN)
 
@@ -216,48 +230,94 @@ def bar4(k, f):
     t = clamp((f - ST[3] - 6) / 5.0)                       # her hand goes out in 5 frames, then nothing moves
 
     def pam(kk):
-        kit.ARM_POSES["stc_reach_r"] = (-8, 0, 38, 52)      # out low across the desk: bent (FOLD 74-145), and under
-                                                            # 40 degrees, past which the canon hand turns into a left one
+        reach_pose("stc_reach_r", "PAM", 1, 96, -150)       # her hand out over the desk toward his door, by two bones
         pam_talk(kk, *P.PAM_W, mix_pose("stand", "stc_reach_r", t, "_pam4"), "stare", look=(1, 0))
     P.stage(k, B.CAM_DOOR, behind=[pam], on_desk=[B.LAP_IDLE], pam=False)
 
 
 # ------------------------------------------------------------------ 5  Nice. Shared. (224-307)
+FLIP5 = [1]
+HOLD5 = (-110.4, -201.5)                                           # the hand, forearm level, elbow in range
+X5, F5, S5 = 362, 800, 1.3 # Don behind his desk, left of the gold photo; the
+                                                                   # page in front of his chest, above the desk's top
 def bar5(k, f):
     d = f - ST[4]
-    look = (0.9, -0.5) if d < 14 else ((-1.0, 0.0) if d < 39 else (0.0, 0.1))   # page; Pam; us, for the line
+    look = (-0.9, -0.3) if d < 14 else ((-0.9, -0.5) if d < 39 else (0.0, 0.1))   # at the page; Pam (up left, behind the glass); us
     held = {}
 
     def don(kk):
-        probe = cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 4, 4))   # where his hand will be (not drawn)
-        probe.set_matrix(kk.c.get_matrix())
-        with canon_hands.people(right="grab"):
-            kit.ARM_POSES["stc_hold"] = (-14, 40, 150, 38)
-            px, py = dv.don(kit.Ctx(probe, 0), 300, 960, 1.6, "stc_hold", "neutral", look=look)["hands"][1]
-        hands_lr.LOG[:] = [r for r in hands_lr.LOG if r[0] != hands_lr._FRAME[0] or r[7] != hands_lr._FIG[0]]
-        hands_lr.ARMS[:] = [r for r in hands_lr.ARMS if r[0] != hands_lr._FRAME[0] or r[4] != hands_lr._FIG[0]]
-        sc.page(kk, px + 460 * 0.28 / 2 - 10, py, rot=0.03, s=0.28)   # the page first, its edge at his hand: his own
-        hands_lr.figure()                                              # hand is then drawn over it (one hand per wrist)
-        with canon_hands.people(right="grab"):
-            kit.ARM_POSES["stc_hold"] = (-14, 40, 150, 38)      # hold_up bent: straight up fails FOLD
-            o = dv.don(kk, 300, 960, 1.6, "stc_hold", "neutral", look=look)    # 80 lower than the board: room over his scalp for the box under the app's top zone
+        """One raised hand, a NEW hand drawn for this hold (Tomas 10 Dec: "padarysi naują"). He shows the page to us,
+        so it is held the way a person shows a sheet: the thumb on its FRONT near the near edge, the palm and fingers
+        behind it. Order: his rig with the right hand left out (its forearm ends at the wrist), the palm behind the
+        page's edge, the page, then the thumb over the page's front. One hand on the wrist; the forearm runs into it
+        from below (elbow low, two bones)."""
+        reach_pose("stc_hold_n", "DON", -1, HOLD5[0], HOLD5[1])   # his screen-left arm; the forearm level, so the page stands upright across it
+        got = {}
+        keep = kit.HAND[0]
+        hands_lr.figure()
+        try:
+            with canon_hands.people():
+                base = kit.HAND[0]
+
+                calls = []
+
+                def hook(k_, hx, hy, w, skin, seed, d, side):
+                    calls.append(1)                                # kit draws the screen-left arm first, then the
+                    if len(calls) == 1:                            # right: the holding (screen-left) hand is the 1st call;
+                        got["h"] = (hx, hy, d, w)                  # record it, draw nothing (the hold draws it)
+                        return
+                    return base(k_, hx, hy, w, skin, seed, d, side)
+                kit.HAND[0] = hook
+                o = dv.don(kk, X5, F5, S5, "stc_hold_n", "neutral", look=look)
+        finally:
+            kit.HAND[0] = keep
         held["o"] = o
         code = lip("DON") if on(f, ("DON", "Nice. Shared.")) else ""
         if code:
-            kk.c.save(); kk.c.translate(*o["head"]); kk.c.scale(1.6, 1.6); im.don_mouth(kk, (0, 0), code); kk.c.restore()
+            kk.c.save(); kk.c.translate(*o["head"]); kk.c.scale(S5, S5); im.don_mouth(kk, (0, 0), code); kk.c.restore()
+        hx, hy, d, w = got["h"]                                    # in his rig's own units (inside its transform)
+        held["page"] = show_page(kk, o["hands"][0], d, S5, flip=FLIP5[0], arm=-1, ps=0.40)
 
-    def pam(kk):
-        kit.ARM_POSES["stc_reach_l"] = (-72, -40, 8, 0)
-        hands_lr.figure()
+    def pam(kk):                                                   # her hand still out from bar 4, toward his door
+        reach_pose("stc_reach_l", "PAM", -1, -96, -196)            # right of him now (Tomas 10 Dec), her hand still out
+        hands_lr.figure()                                          # out toward his door, as in bar 4. She does not move.
         with canon_hands.people(left="quiet"):
-            pm.pam(kk, 150, 585, 0.80, "stc_reach_l", "stare", look=(0.8, 0.4))
+            pm.pam(kk, 236, 585, 0.80, "stc_reach_l", "stare", look=(-0.8, 0.4))
     S.don_office(k, actor=don, far=pam)
-    hx, hy = held["o"]["hands"][1]
     if on(f, ("DON", "Nice. Shared.")):
         x, y = held["o"]["head"]
-        r = 50 * 1.6
-        say(k, "Nice. Shared.", (x, y, r), others=[(150, 372, 40)], above=(x, y - 0.98 * r),
-            avoid=[(hx, hy - 60, hx + 130, hy + 90), (30, 300, 230, 470)], key="don5")   # the page; Pam behind the glass
+        r = 50 * S5
+        say(k, "Nice. Shared.", (x, y, r), others=[(236, 372, 34)], above=(x, y - 0.98 * r),
+            avoid=[held["page"], (196, 330, 272, 420)], key="don5")   # the page; Pam behind the glass
+
+
+def show_page(k, hand, d, s_, flip=-1, arm=1, ps=0.26):
+    """Tomas 10 Dec (the review he sent): the thumb on the page's FRONT, the other fingers BEHIND it; the wrist
+    continues the forearm. One canon hand (wrap_palm, attached by canon_hands.grip at the rig's arm end; the rig's own
+    hand not drawn), in two passes ("one hand, two passes"): the whole hand first, the page over it, then the same
+    hand's thumb again on top. arm: the screen side of the holding arm; the page stands on that side of the hand.
+    Returns the page's box on screen."""
+    import hands_v6 as h6
+    import hands_ps as hp
+    c = k.c
+    skin = kit.PEOPLE["DON"]["skin"]
+    w0 = 17 * 1.15 * s_
+    n = math.hypot(*d) or 1.0
+    d = (d[0] / n, d[1] / n)
+    cx, cy, ang, w, side = canon_hands.grip(hand[0], hand[1], w0, d, flip=flip)
+    h6.wrap_palm(c, cx, cy, w, ang, skin, side, "all")            # the whole hand, behind the page
+    pw, ph = 460 * ps, 380 * ps
+    ex = cx - arm * 0.5 * w                                        # the page's near edge through the hand
+    pcx, pcy = ex + arm * pw / 2, cy - ph * 0.28
+    sc.page(k, pcx, pcy, rot=0.0, s=ps)
+    c.save()                                                       # the same hand's thumb, second pass, on the front
+    c.translate(cx, cy); c.rotate(ang - math.pi / 2); c.scale(1 if side > 0 else -1, 1)
+    hp._cap(c, [(0.66 * w, -0.30 * w), (0.30 * w, -0.52 * w), (-0.02 * w, -0.49 * w)], 0.25 * w, skin)
+    c.restore()
+    return (pcx - pw / 2 - 4, pcy - ph / 2 - 4, pcx + pw / 2 + 4, pcy + ph / 2 + 4)
+
+
+INK_ = kit.INK
 
 
 # ------------------------------------------------------------------ 6  backing up (308-363)
