@@ -228,12 +228,24 @@ def mix_pose(a, b, t, name="_m"):
     return name
 
 
+REACH4_N = [7.0]
+REACH4_BEND = [2.0, 0.5]
+
+
 def bar4(k, f):
-    t = clamp((f - ST[3] - 6) / 5.0)                       # her hand goes out in 5 frames, then nothing moves
+    t = ease(clamp((f - ST[3] - 5) / REACH4_N[0]))        # her hand goes out over 7 frames, then nothing moves
 
     def pam(kk, t=t):
-        reach_pose("stc_reach_r", "PAM", 1, 122, -208)     # her hand out above the laptop, toward his door, by two bones
-        pam_talk(kk, *P.PAM_W, mix_pose("stand", "stc_reach_r", t, "_pam4"), "stare", look=(1, 0),
+        # v2, Tomas 10 Dec, option A (f107: "ranka sulindusi į kompą"; then "alkūnė ant kūno"): the shoulder and the elbow
+        # each turn evenly from hanging to the reach, end to end. mix_pose snapped its ends (2 in-between frames: the
+        # thumb jumped); a path for the hand by IK folded the elbow onto her body. The elbow bends ahead of the swing,
+        # so the arm is never straight in the air (gate FOLD); the laptop is erased from her (pam_once): the forearm
+        # goes up behind it and the open hand comes out over its top.
+        reach_pose("_pam4_end", "PAM", 1, 122, -208)       # her hand out above the laptop, toward his door, by two bones
+        pa, pb = kit.ARM_POSES["stand"], kit.ARM_POSES["_pam4_end"]
+        te = clamp(REACH4_BEND[1] + t * REACH4_BEND[0]) if t > 0 else 0.0
+        kit.ARM_POSES["_pam4"] = tuple(pa[:2]) + (pa[2] + (pb[2] - pa[2]) * t, pa[3] + (pb[3] - pa[3]) * te)
+        pam_talk(kk, *P.PAM_W, "_pam4" if t > 0 else "stand", "stare", look=(1, 0),
                  right="palm" if t > 0 else "quiet")    # rules: an open hand is the one that reaches (stc_hand_jobs_v1)
 
     def pam_once(kk):                                      # Pam drawn ONCE, after the desk and the laptop, so her arm goes
@@ -257,6 +269,8 @@ def bar4(k, f):
         pam(kk)
         c_.set_operator(cairo.OPERATOR_DEST_OUT)           # the monitor on the desk is in front of her too: its own
         bs_.s3.monitor(kk, 676, top - 10, 0.38)            # shape (bp_set._desk_things) erased from her, not redrawn
+        B.LAP_IDLE(kk)                                     # v2: the laptop is in front of her too (her arm went over its
+        c_.set_operator(cairo.OPERATOR_OVER)               # face, then was cut at the desk's back edge: "into the kompas")
         c_.pop_group_to_source(); c_.paint()
         c_.restore()
     P.stage(k, B.CAM_DOOR, on_desk=[B.LAP_IDLE, pam_once], pam=False)
