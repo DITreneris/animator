@@ -231,18 +231,33 @@ def mix_pose(a, b, t, name="_m"):
 def bar4(k, f):
     t = clamp((f - ST[3] - 6) / 5.0)                       # her hand goes out in 5 frames, then nothing moves
 
-    def pam(kk):
-        reach_pose("stc_reach_r", "PAM", 1, 118.9, -177.2)       # her hand out over the desk toward his door, by two bones
+    def pam(kk, t=t):
+        reach_pose("stc_reach_r", "PAM", 1, 122, -208)     # her hand out above the laptop, toward his door, by two bones
         pam_talk(kk, *P.PAM_W, mix_pose("stand", "stc_reach_r", t, "_pam4"), "stare", look=(1, 0),
                  right="palm" if t > 0 else "quiet")    # rules: an open hand is the one that reaches (stc_hand_jobs_v1)
+
     def pam_once(kk):                                      # Pam drawn ONCE, after the desk and the laptop, so her arm goes
-        import bp_set as bs_                               # over them; the desk still in front of her body: she is clipped
-        c_ = kk.c                                          # out of the desk top and its rail (between its back edge and the
-        c_.save(); c_.new_path()                           # rail's foot), and seen above it and under it
-        c_.rectangle(-2000, -2000, 4000, 2000 + bs_.TOP_FRONT - bs_.TOP_D)
-        c_.rectangle(-2000, bs_.TOP_FRONT + bs_.LIP + 6, 4000, 2000)
-        c_.clip()
+        import bp_set as bs_                               # over them; the desk still in front of her: she is clipped out
+        c_ = kk.c                                          # of the desk's own shape (top, front, rail, legs), not of a band
+        top, back, lip_b = bs_.TOP_FRONT, bs_.TOP_FRONT - bs_.TOP_D, bs_.TOP_FRONT + bs_.LIP   # across the frame
+        x0, x1 = bs_.CX0 + 8, bs_.CX1 - 2
+        c_.save(); c_.new_path()
+        c_.rectangle(-2000, -2000, 6000, 6000)
+        for pts in ([(bs_.CX0 + 10, top), (bs_.CX1 - 2, top), (bs_.CX1 - 8, back), (bs_.CX0 + 18, back)],
+                    [(x0, top), (x1, top), (x1, lip_b), (x0, lip_b)],
+                    [(x0 + 14, lip_b), (x1 - 14, lip_b), (x1 - 14, lip_b + 5), (x0 + 14, lip_b + 5)]) + tuple(
+                    [(lx - 3, lip_b), (lx + 12, lip_b), (lx + 12, bs_.DESK_FEET), (lx - 3, bs_.DESK_FEET)]
+                    for lx in (bs_.CX0 + 4, bs_.CX1 - 24)):
+            c_.move_to(*pts[0])
+            for q in pts[1:]:
+                c_.line_to(*q)
+            c_.close_path()
+        c_.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c_.clip(); c_.set_fill_rule(cairo.FILL_RULE_WINDING)
+        c_.push_group()
         pam(kk)
+        c_.set_operator(cairo.OPERATOR_DEST_OUT)           # the monitor on the desk is in front of her too: its own
+        bs_.s3.monitor(kk, 676, top - 10, 0.38)            # shape (bp_set._desk_things) erased from her, not redrawn
+        c_.pop_group_to_source(); c_.paint()
         c_.restore()
     P.stage(k, B.CAM_DOOR, on_desk=[B.LAP_IDLE, pam_once], pam=False)
 
