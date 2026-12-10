@@ -121,15 +121,29 @@ V2 = [True]                                      # v2 picked 9 Dec (v1 kept for 
                                                  # uneven pressure, BOSS and MAKE IT BOLD! bigger, the pink duller
 
 
+HORNS_V3 = [True]                                # v3 is the film's (Tomas 10 Dec: tinka): his horns, eyes and vest
+HORN_PTS = [(18.2, -46.8), (23.6, -52.6), (28.8, -57.8), (33.3, -62.8), (36.6, -67.8), (38.0, -73.0), (41.4, -66.3), (43.5, -58.6), (43.4, -50.7), (40.4, -43.3), (33.8, -37.2)]
+
+
 def doodle(k, cx, cy, s=1.0):
     c = k.c
     c.save(); c.translate(cx, cy); c.scale(s, s)
     hy = -106 if V2[0] else -118
     hx = 66 if V2[0] else 70
-    wob(k, [(-48, -40), (-hx, hy), (-22, -62)], closed=True, fill=RED, seed=1)
-    wob(k, [(48, -40), (hx, hy), (22, -62)], closed=True, fill=RED, seed=2)
-    wob(k, [(-46, 58), (46, 58), (60, 150), (-60, 150)], closed=True, fill=(0.85, 0.85, 0.9), seed=3)
-    wob(k, [(0, 60), (-12, 92), (0, 122), (12, 92)], closed=True, fill=RED, lw=3, seed=4)
+    if HORNS_V3[0]:                                 # v3 (Tomas 10 Dec): the horns Don puts on (stc_horns "D"), in her pen:
+        for sx, seed in ((-1, 1), (1, 2)):          # curved, the tip turning in; a third bigger than the real ones
+            wob(k, [(sx * (33 + (x - 26) * 1.4), -51 + (y + 42) * 1.4) for x, y in HORN_PTS], closed=True, fill=RED, seed=seed)
+    else:
+        wob(k, [(-48, -40), (-hx, hy), (-22, -62)], closed=True, fill=RED, seed=1)
+        wob(k, [(48, -40), (hx, hy), (22, -62)], closed=True, fill=RED, seed=2)
+    if HORNS_V3[0]:                                 # v3: his vest, open over the shirt (he wears no tie in the loop films)
+        wob(k, [(-46, 58), (46, 58), (60, 150), (-60, 150)], closed=True, fill=(0.97, 0.96, 0.93), seed=3)
+        for sx, seed in ((-1, 4), (1, 30)):
+            wob(k, [(sx * 46, 58), (sx * 13, 58), (sx * 19, 150), (sx * 60, 150)], closed=True, fill=(0.42, 0.50, 0.80), lw=3.5, seed=seed)
+            wob(k, [(sx * 13, 58), (sx * 27, 74), (sx * 15, 82)], lw=3, seed=seed + 1)          # the collar's point
+    else:
+        wob(k, [(-46, 58), (46, 58), (60, 150), (-60, 150)], closed=True, fill=(0.85, 0.85, 0.9), seed=3)
+        wob(k, [(0, 60), (-12, 92), (0, 122), (12, 92)], closed=True, fill=RED, lw=3, seed=4)
     wob(k, [(55, 130), (100, 140), (128, 118), (120, 90), (100, 96)], lw=4, seed=5)
     wob(k, [(92, 84), (106, 90), (96, 104)], closed=True, fill=RED, lw=3, seed=6)
     wob(k, [(-60, 120), (-118, -10)], lw=4.5, seed=7)
@@ -138,10 +152,17 @@ def doodle(k, cx, cy, s=1.0):
     wob(k, [(-24, -42), (-12, -50)], lw=3.5, seed=10)
     for sx in (-1, 1):
         wob(k, [(sx * 56, -12), (sx * 68, -6), (sx * 58, 2), (sx * 70, 8), (sx * 58, 16)], lw=3.5, seed=11 + sx)
-    wob(k, [(-36, -20), (-10, -10)], lw=5, seed=13)
-    wob(k, [(36, -20), (10, -10)], lw=5, seed=14)
-    for sx in (-20, 20):
-        c.set_source_rgb(*PEN); c.arc(sx, -2, 5, 0, 2 * math.pi); c.fill()
+    if HORNS_V3[0]:                                 # v3: his big round eyes, under the same angry brows
+        for sx, seed in ((-21, 31), (21, 32)):
+            wob(k, circle_pts(sx, 0, 14, 14), closed=True, fill=(1, 1, 1), lw=3, j=1.0, seed=seed)
+            c.set_source_rgb(*PEN); c.arc(sx + (2 if sx < 0 else -2), 1, 5.5, 0, 2 * math.pi); c.fill()
+        wob(k, [(-40, -25), (-7, -12)], lw=5.5, seed=13)
+        wob(k, [(40, -25), (7, -12)], lw=5.5, seed=14)
+    else:
+        wob(k, [(-36, -20), (-10, -10)], lw=5, seed=13)
+        wob(k, [(36, -20), (10, -10)], lw=5, seed=14)
+        for sx in (-20, 20):
+            c.set_source_rgb(*PEN); c.arc(sx, -2, 5, 0, 2 * math.pi); c.fill()
     wob(k, [(-24, 34), (-14, 26), (-4, 34), (6, 26), (16, 34), (24, 28)], lw=4, seed=15)
     for i, (x, y) in enumerate(((-86, -60), (86, -66), (-96, -30))):
         wob(k, [(x, y), (x + (8 if x > 0 else -8), y - 14)], lw=3.5, seed=20 + i)

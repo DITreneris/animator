@@ -347,22 +347,23 @@ INK_ = kit.INK
 
 
 # ------------------------------------------------------------------ 6  backing up (308-363)
+RUN_X = 778                                              # RUSH's mark in bar 6 (world x)
 def bar6(k, f):
     cam = B.CAM_RUN
     don_at = P.to_screen(cam, *P.DON_DOOR)
-    run_at = P.to_screen(cam, 778, 452, 0.60)
+    run_at = P.to_screen(cam, RUN_X, 452, 0.60)
     pant = 3.0 * abs(math.sin((f - ST[5]) / 30.0 * math.pi * 2.2))
     got = {}
 
     def don(kk):
-        R.contact(kk, don_at[0], don_at[1] + 2, 34 * 2.2)
+        R.contact(kk, don_at[0], don_at[1] + 2, 34 * cam[2])
         hands_lr.figure()
         with canon_hands.people():
-            o = dv.don(kk, don_at[0], don_at[1], 0.60 * 2.2, "stand", "neutral", look=(-1, 0))
+            o = dv.don(kk, don_at[0], don_at[1], 0.60 * cam[2], "stand", "neutral", look=(-1, 0))
         got["don"] = o
         code = lip("DON") if on(f, ("DON", "Everything backed up?")) else ""
         if code:
-            s_ = 0.60 * 2.2
+            s_ = 0.60 * cam[2]
             kk.c.save(); kk.c.translate(*o["head"]); kk.c.scale(s_, s_); im.don_mouth(kk, (0, 0), code); kk.c.restore()
 
     def rush(kk):                                          # out of breath, empty hands (stc_hand_jobs_v1: no sheaf; a
@@ -376,7 +377,7 @@ def bar6(k, f):
     P.stage(k, cam, on_desk=[B.LAP_IDLE], front=[don, rush], pam_face="stare", pam_look=(0.6, 0.6))
     if on(f, ("DON", "Everything backed up?")):
         x, y = got["don"]["head"]
-        r = 50 * 0.60 * 2.2
+        r = 50 * 0.60 * cam[2]
         rx, ry = got["rush"]["head"]
         say(k, "Everything backed up?", (x, y, r), others=[(rx, ry, 50 * run_at[2] / 1.0 * 0.6 / 0.6)],
             above=(x, y - 0.98 * r), avoid=[(330, 120, 520, 220)])
