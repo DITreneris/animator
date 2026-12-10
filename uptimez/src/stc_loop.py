@@ -229,7 +229,15 @@ def bar5(k, f):
     held = {}
 
     def don(kk):
-        hands_lr.figure()
+        probe = cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 4, 4))   # where his hand will be (not drawn)
+        probe.set_matrix(kk.c.get_matrix())
+        with canon_hands.people(right="grab"):
+            kit.ARM_POSES["stc_hold"] = (-14, 40, 150, 38)
+            px, py = dv.don(kit.Ctx(probe, 0), 300, 960, 1.6, "stc_hold", "neutral", look=look)["hands"][1]
+        hands_lr.LOG[:] = [r for r in hands_lr.LOG if r[0] != hands_lr._FRAME[0] or r[7] != hands_lr._FIG[0]]
+        hands_lr.ARMS[:] = [r for r in hands_lr.ARMS if r[0] != hands_lr._FRAME[0] or r[4] != hands_lr._FIG[0]]
+        sc.page(kk, px + 460 * 0.28 / 2 - 10, py, rot=0.03, s=0.28)   # the page first, its edge at his hand: his own
+        hands_lr.figure()                                              # hand is then drawn over it (one hand per wrist)
         with canon_hands.people(right="grab"):
             kit.ARM_POSES["stc_hold"] = (-14, 40, 150, 38)      # hold_up bent: straight up fails FOLD
             o = dv.don(kk, 300, 960, 1.6, "stc_hold", "neutral", look=look)    # 80 lower than the board: room over his scalp for the box under the app's top zone
@@ -245,29 +253,11 @@ def bar5(k, f):
             pm.pam(kk, 150, 585, 0.80, "stc_reach_l", "stare", look=(0.8, 0.4))
     S.don_office(k, actor=don, far=pam)
     hx, hy = held["o"]["hands"][1]
-    don_holds_page(k, hx, hy, 1.6)
     if on(f, ("DON", "Nice. Shared.")):
         x, y = held["o"]["head"]
         r = 50 * 1.6
         say(k, "Nice. Shared.", (x, y, r), others=[(150, 372, 40)], above=(x, y - 0.98 * r),
             avoid=[(hx, hy - 60, hx + 130, hy + 90), (30, 300, 230, 470)], key="don5")   # the page; Pam behind the glass
-
-
-def don_holds_page(k, hx, hy, s_):
-    """The canon row for a sheet: `clutch` on its side edge (rules-hands-and-phones, "Holding an edge"), drawn the
-    canon way: the page first with its left edge in the hand, then the clutch again on top at the rig's hand, turned
-    to his real forearm (noir2_cast.clutch_to, 8 Dec), thumb under the edge on his body's side. The page sits beside
-    the hand, not over it, so his forearm is seen going into the hand (lesson 150: a sheet that hides the wrist
-    turns the hand into a stamp)."""
-    import noir2_cast as nc
-    el = [a for a in hands_lr.ARMS if a[0] == hands_lr._FRAME[0]][-1]  # his right arm, drawn last: (frame, sh, elbow, hand)
-    c = k.c
-    ex, ey = c.device_to_user(*el[2]); wx, wy = c.device_to_user(*el[3])
-    d_ = (wx - ex, wy - ey)
-    ps = 0.28
-    pw = 460 * ps
-    sc.page(k, hx + pw / 2 - 6 * s_, hy - 4 * s_, rot=0.03, s=ps)
-    nc.clutch_to(k, hx, hy, 17 * s_, d_, 1, kit.PEOPLE["DON"]["skin"])
 
 
 # ------------------------------------------------------------------ 6  backing up (308-363)
