@@ -152,6 +152,8 @@ def don_office(k, page=None, actor=None, far=None):
     if actor:
         actor(k)
     s8.desk(k)
+    import hands_lr
+    hands_lr.figure()                                                   # the photo's little Don is his own figure
     dl.photo22(k, 0.0)
     if page:
         px, py, rot, s = page
