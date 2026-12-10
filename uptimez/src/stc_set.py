@@ -128,8 +128,9 @@ def room(k, inside=None, **kw):
 
 
 # ------------------------------------------------------------------ Don's office (episode 15's S8, emptied)
-def don_office(k, page=None):
-    """page: None, or (x, y, rot, s) where PAM / PRIVATE lies open on the desk."""
+def don_office(k, page=None, actor=None):
+    """page: None, or (x, y, rot, s) where PAM / PRIVATE lies open on the desk. actor(k): drawn between his chair
+    and his desk (someone standing behind it)."""
     import da_s8 as s8
     import da_set as ds
     s8.CHAIR_VARIANT[0] = "L"; ds.MUG_V2[0] = True
@@ -146,6 +147,8 @@ def don_office(k, page=None):
     c.restore()
     s8.glass(k, "tidy8")
     s8.chair(k, 336, 378, 1.0)
+    if actor:
+        actor(k)
     s8.desk(k)
     dl.photo22(k, 0.0)
     if page:
