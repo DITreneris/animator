@@ -202,6 +202,13 @@ def s8_top():
 
 S.dl.photo22 = _desk_layer(S.dl.photo22)
 
+import hands_v7 as _h7                                     # hand attempt v7: one outline at the wrist joint
+_h7.enable()
+import rv_hands as _rvh                                    # the canon's arm (rules, "The arm": TAPER, episode 16): one
+kit.ARM_FN[0] = _rvh.arm_tapered                           # cut-out, w + 3 at the shoulder to w - 4 at the wrist, so the
+                                                           # sleeve is no wider than the wrist and no second outline runs
+                                                           # beside it (Tomas 10 Dec, "dvigubi riešai")
+
 _don_block = L.dv.don
 
 
@@ -221,11 +228,14 @@ def _chair_behind_him(orig):
     """His chair's back sits behind him, not out at his left: his arm out to that side read as coming from behind the
     chair, "too long" (cold test 10 Dec, both viewers)."""
     def chair(k, x, y, *a, **kw):
+        if x == 336:                                       # third cold test: variant L's back over the desk read as "a
+            kw["variant"] = CHAIR_V[0]                      # black box, a printer"; A's tufted back reads as a chair
         return orig(k, x + CHAIR_DX[0] if x == 336 else x, y, *a, **kw)
     return chair
 
 
 CHAIR_DX = [34]
+CHAIR_V = ["A"]
 PHOTO_DX = [65]
 import da_s8 as _s8
 _s8.chair = _chair_behind_him(_s8.chair)
@@ -251,8 +261,9 @@ def office(k, drop, with_horns, chin=0.0, far=None, page=PAGE):
     def don(kk):
         hands_lr.figure()
         with canon_hands.people(), B6.don_as(chin=chin, with_horns=with_horns):
-            got["o"] = L.dv.don(kk, L.X5, L.F5 + drop, L.S5, "stand", "neutral", look=(0.0, 0.1))
             code = L.lip("DON") if L.on(0, ("DON", "Nice. Shared.")) else ""
+            face = "grin" if with_horns and not code else "neutral"   # third cold test (all six viewers): the small "o"
+            got["o"] = L.dv.don(kk, L.X5, L.F5 + drop, L.S5, "stand", face, look=(0.0, 0.1))   # said nothing; he grins
             if code:
                 kk.c.save(); kk.c.translate(*got["o"]["head"]); kk.c.scale(L.S5, L.S5)
                 my = 4 + 28                                # cold test 10 Dec: the big open mouth under the horns read as
@@ -282,6 +293,9 @@ def s7(k, f, d):
     else:
         sc.page(k, 0, 0, s=0.29)
     c.restore()
+    if t > 0.6:                                            # the horns stand on the desk, nearer than the page lying
+        cx, cy = horns_at_fist(*GRAB)                       # down: they stay over it (it hid one horn)
+        horns(k, (cx, cy), S5)
 
 
 def s8(k, f, d):
@@ -544,7 +558,8 @@ def s20(k, f, d):
 
 
 # ------------------------------------------------------------------ 21  at the window: "Don't sneeze." (476-503)
-CAM21 = (-110, 300, 1.45)                              # grill 10 Dec, 4/5 A: back, Pam whole (she was cut at the right edge)
+CAM21 = (-192, 300, 1.45)                              # grill 10 Dec: both whole; the next room's glass (world x 10+)
+RUSH21, PAM21 = -150, -66                               # out of the frame (third cold test: "a second window cut off")
 
 
 def s21(k, f, d):
@@ -558,14 +573,14 @@ def s21(k, f, d):
         sc.cloud(kk, cx, cy, cw, "full", puff=1.3, page=True, seed=62)
     c.save(); R.view(c, *CAM21)
     S.room(k, inside=inside)
-    R.contact(k, -78, 454, 30); R.contact(k, 6, 454, 28)
+    R.contact(k, RUSH21, 454, 30); R.contact(k, PAM21, 454, 28)
     hands_lr.figure()
     with canon_hands.people():
-        o = L.rv.rush(k, -78, 452, 0.60, "stand", "neutral", look=(-1, -0.8))
+        o = L.rv.rush(k, RUSH21, 452, 0.60, "stand", "neutral", look=(-1, -0.8))
         code = L.lip("RUSH") if L.on(f, ("RUSH", "Don't sneeze.")) else ""
     hands_lr.figure()
     with canon_hands.people():
-        L.pm.pam(k, 6, 452, 0.62, "stand", "stare", look=(0, 0.2))
+        L.pm.pam(k, PAM21, 452, 0.62, "stand", "stare", look=(0, 0.2))
     c.restore()
     if L.on(f, ("RUSH", "Don't sneeze.")):
         hx, hy = L.scr(CAM21, *o["head"])
