@@ -174,6 +174,7 @@ def lips(k, x, my, w=13):
 
 
 BADGE_HOOK = None   # callable(k, body_top, seed); None = the v2 sheet badge
+HOOP_KICK = [None]  # opt-in: (dx, dy) added to the screen-left hoop; None draws exactly as before
 
 
 def sofia(k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0), lag=(0, 0), seed=7, badge=True,
@@ -259,6 +260,8 @@ def sofia(k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0), lag=
             HAIR, shadow=False, lw=2)                    # fuller locks with a curled end
     for sx in (-1, 1):                                   # gold hoops below the locks, swinging with lag
         hx0, hy0 = sx * 48 + lgx * 0.8, hy + 26 + HOOP_R + abs(lgx) * 0.2
+        if HOOP_KICK[0] is not None and sx < 0:         # opt-in (Day One v4): the screen-left hoop knocked aside
+            hx0, hy0 = hx0 + HOOP_KICK[0][0], hy0 + HOOP_KICK[0][1]
         c.set_source_rgb(*INK); c.set_line_width(8.2); c.arc(hx0, hy0, HOOP_R, 0, 2 * math.pi); c.stroke()
         c.set_source_rgb(*GOLD); c.set_line_width(5.4); c.arc(hx0, hy0, HOOP_R, 0, 2 * math.pi); c.stroke()
         c.set_source_rgb(*GOLD_LIGHT); c.set_line_width(2)
