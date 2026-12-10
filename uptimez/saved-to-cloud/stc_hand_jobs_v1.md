@@ -14,7 +14,7 @@ drawn first and is listed as it now is.
 | 4 | Pam | left | hanging | `quiet` |
 | 5 | Don | left (his right) | shows the page in one hand: thumb on its front, fingers behind | `wrap_palm` (a hold that must read) at the arm's end by `canon_hands.grip`, rig hand not drawn; whole hand behind the page, the same hand's thumb again on top ("one hand, two passes") |
 | 5 | Don | right | hanging | `quiet` |
-| 5 | Pam (behind the glass) | right | her hand still out (from bar 4) | `palm`; behind the page, not seen |
+| 5 | Pam (behind the glass) | both | hanging (her hand by the page's top read as a second hand holding it, Tomas 10 Dec) | `quiet` |
 | 6 | Don | both | in his door, hanging | `quiet` |
 | 6 | RUSH | both | out of breath, empty hands (the run answers Don; no sheaf: a sheet hanging from one fist reads as glued, rules 145) | `quiet` |
 | 7 | RUSH (from behind) | screen-left | presses BACK UP ALL on the screen | `point_t` via `rush_back` (Prompt Telephone's shipped OTS) |

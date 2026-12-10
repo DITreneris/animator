@@ -237,7 +237,7 @@ def bar4(k, f):
         if t <= 0:                                         # the same figure again, clipped to the arm's side above the
             return                                         # desk's front edge (DLX's pam_fig clip, 9 Dec)
         import bp_set as bs_
-        kk.c.save(); kk.c.rectangle(P.PAM_W[0] + 16, 0, 400, bs_.TOP_FRONT + 2); kk.c.clip()
+        kk.c.save(); kk.c.rectangle(P.PAM_W[0] + 30, 0, 400, bs_.TOP_FRONT + 2); kk.c.clip()   # the arm only, past her shoulder
         pam(kk)
         kk.c.restore()
     P.stage(k, B.CAM_DOOR, behind=[pam], on_desk=[B.LAP_IDLE, arm_over], pam=False)
@@ -287,10 +287,9 @@ def bar5(k, f):
         held["page"] = show_page(kk, o["hands"][0], d, S5, flip=FLIP5[0], arm=-1, ps=0.40)
 
     def pam(kk):                                                   # her hand still out from bar 4, toward his door
-        reach_pose("stc_reach_l", "PAM", -1, -96, -196)            # right of him now (Tomas 10 Dec), her hand still out
-        hands_lr.figure()                                          # out toward his door, as in bar 4. She does not move.
-        with canon_hands.people(left="palm"):
-            pm.pam(kk, 236, 585, 0.80, "stc_reach_l", "stare", look=(-0.8, 0.4))
+        hands_lr.figure()                                          # her hands hang: a hand of hers by the page's top
+        with canon_hands.people():                                 # read as a second hand holding it (Tomas 10 Dec)
+            pm.pam(kk, 236, 585, 0.80, "stand", "stare", look=(0.8, 0.4))
     S.don_office(k, actor=don, far=pam)
     if on(f, ("DON", "Nice. Shared.")):
         x, y = held["o"]["head"]
