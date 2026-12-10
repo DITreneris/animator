@@ -245,12 +245,29 @@ def bar5(k, f):
             pm.pam(kk, 150, 585, 0.80, "stc_reach_l", "stare", look=(0.8, 0.4))
     S.don_office(k, actor=don, far=pam)
     hx, hy = held["o"]["hands"][1]
-    sc.page(k, hx + 52, hy + 16, rot=0.05, s=0.28)
+    don_holds_page(k, hx, hy, 1.6)
     if on(f, ("DON", "Nice. Shared.")):
         x, y = held["o"]["head"]
         r = 50 * 1.6
         say(k, "Nice. Shared.", (x, y, r), others=[(150, 372, 40)], above=(x, y - 0.98 * r),
             avoid=[(hx, hy - 60, hx + 130, hy + 90), (30, 300, 230, 470)], key="don5")   # the page; Pam behind the glass
+
+
+def don_holds_page(k, hx, hy, s_):
+    """The canon row for a sheet: `clutch` on its side edge (rules-hands-and-phones, "Holding an edge"), drawn the
+    canon way: the page first with its left edge in the hand, then the clutch again on top at the rig's hand, turned
+    to his real forearm (noir2_cast.clutch_to, 8 Dec), thumb under the edge on his body's side. The page sits beside
+    the hand, not over it, so his forearm is seen going into the hand (lesson 150: a sheet that hides the wrist
+    turns the hand into a stamp)."""
+    import noir2_cast as nc
+    el = [a for a in hands_lr.ARMS if a[0] == hands_lr._FRAME[0]][-1]  # his right arm, drawn last: (frame, sh, elbow, hand)
+    c = k.c
+    ex, ey = c.device_to_user(*el[2]); wx, wy = c.device_to_user(*el[3])
+    d_ = (wx - ex, wy - ey)
+    ps = 0.28
+    pw = 460 * ps
+    sc.page(k, hx + pw / 2 - 6 * s_, hy - 4 * s_, rot=0.03, s=ps)
+    nc.clutch_to(k, hx, hy, 17 * s_, d_, 1, kit.PEOPLE["DON"]["skin"])
 
 
 # ------------------------------------------------------------------ 6  backing up (308-363)
