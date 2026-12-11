@@ -150,7 +150,12 @@ QUIET_SHOTS = (0, 2, 3, 4, 5, 7, 9)                  # shots 1, 3, 4, 5, 8, 10: 
 # Rows: "Palm on his own chest (flattered: me?)" = palm, canon_hands/pt_hands.kit_ik low, mid-chest bt+44, his screen-left
 # arm to 14 right of centre (as Prompt Telephone's cold-tested pose, pt_loop.b7_don); "Thumbs-up" = thumb on the
 # screen-right arm: hanging, then the rise (quiet, the elbow inside 74-145 on every drawing), then thumb on arrival.
-from pt_hands import kit_ik as _kit_ik
+_setup = canon_hands.setup                       # pt_hands pins its own film to edition 2026-12-10 (animator #219); IWRY
+canon_hands.setup = lambda *a, **kw: _setup()      # v3 was approved drawn in the current edition (2026-12-11b): keep it
+try:
+    from pt_hands import kit_ik as _kit_ik
+finally:
+    canon_hands.setup = _setup
 _BT = -300 * kit.PEOPLE["DON"]["h"] + 78
 CHEST = _kit_ik(kit.PEOPLE["DON"], 1.0, -1, 14, _BT + 44, 0, 0, low=True)[0]
 _tp = _kit_ik(kit.PEOPLE["DON"], 1.0, 1, 70, _BT - 6, 0, 0, low=True)[0]    # elbow down by his side, the hand up at the
@@ -267,7 +272,11 @@ THUMB = [False]
 # screen-left hand = hidden behind the counter, as v2. The arm: elbow down by her side (low IK), never across the body,
 # never lifted; checked by the canon's canon_hands.arm_check (ELBOW, FOLD, TUCK) on every drawing.
 import sofia_v4 as _sv
-import day1_sofia_hands as _dsh
+canon_hands.setup = lambda *a, **kw: _setup()      # day1_sofia_hands pins 2026-12-10 too (see pt_hands above)
+try:
+    import day1_sofia_hands as _dsh
+finally:
+    canon_hands.setup = _setup
 _sofia = _sv.sofia
 SOF_SHOULDER = (ck.STAGE[12]["sof"] + 40, ck.SOF[1] + (-300 * _sv.H + 78 + 14))
 HANG = (SOF_SHOULDER[0] + 13, SOF_SHOULDER[1] + 95)           # the v2 hand, hanging behind the counter
