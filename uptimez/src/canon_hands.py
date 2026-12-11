@@ -41,7 +41,7 @@ import kit
 
 PHONE, HANDLE = "v4c", "v5b"                 # the class sheet's accepted rows a film opts in to
 _SET = [None]
-TAPER = [False]      # the canon's tapered arm (arm_taper.py, Tomas 11 Dec): off until it is picked with the v6/v7 comparison
+TAPER = [False]      # force the tapered arm on in any edition (sheets); editions from 2026-12-11b have it on
 
 
 def _quiet(g):
@@ -54,8 +54,9 @@ def _quiet(g):
 EDITIONS = {
     "2026-12-10": {"quiet": "v6", "taper": False},   # every script that called setup() before 11 Dec
     "2026-12-11": {"quiet": "v8", "taper": False},   # quiet v8 (blind test 4/4); the taper waits for its own pick
+    "2026-12-11b": {"quiet": "v8", "taper": True},   # + arm_taper (Tomas 11 Dec: "įeina"; sheet arm_taper_v1)
 }
-CURRENT = "2026-12-11"
+CURRENT = "2026-12-11b"
 
 
 def setup(phone=PHONE, handle=HANDLE, edition=None):
