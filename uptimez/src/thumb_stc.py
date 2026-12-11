@@ -1,6 +1,7 @@
 """Covers for the Saved to Cloud loop (docs/rules-covers.md; /cover 11 Dec 2026). No old cover: three versions, each one
 emotion, one conflict, one object, one headline. Drawn by the cut's own shot renderer (stc_cut2.frame) with a cover
 camera and no bubbles, never a cropped film frame; the title on a plain wall; Lilita One.
+Tomas 11 Dec: A (saved-to-cloud/stc_cover.png).
 Usage: python3 thumb_stc.py OUT_DIR [--sheet]"""
 import os
 import sys
