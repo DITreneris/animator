@@ -47,6 +47,7 @@ TOP = (0.93, 0.89, 0.80)
 # The front was the same sand as the wall. Darker, and a step cooler, so the top stays the light plane.
 FRONT = (0.50, 0.44, 0.38)
 FRONT_DARK = (0.38, 0.33, 0.29)
+FRONT_V3, FRONT_DARK_V3 = (0.55, 0.44, 0.34), (0.42, 0.32, 0.25)   # lock v3: the counter's wood warm, not grey
 # CEO leaf, about 13% lighter than the last pass. The opening stays dark.
 WOOD = (0.67, 0.51, 0.37)
 WOOD_DARK = (0.62, 0.47, 0.34)
@@ -71,20 +72,26 @@ BLINDS = ["closed"]      # The Blueprint. Episodes 2 and 3 set tilted, raised or
 INSIDE = [None]          # callable(k) for the room behind the glass. None: office_inside
 PEEK = [None]            # (x, y) of the parted slats, for peek
 # The front door's blind, on the frame's head so the door slides under it (Pick a Side's door, episode 2).
+POLISH = [True]          # Lock v3, 10 Dec 2026 (Tomas: "reikia tobulinti kanoną"): the same room, nothing moved. Ground
+                         # contact, one baseboard and band across the room, straight furniture, the window's light read
+                         # on the objects rather than as stripes on the wall. False draws lock v2 exactly.
 DOOR_BLINDS = ["raised"]  # The Blueprint: up, both cords. None: no blind
 
 
 def _contact(k, x, y, w):
-    """Down and to the right. One brown, one weight, under every foot."""
+    """Down and to the right. One brown, one weight, under every foot. v3: a soft spread and a tight core where the
+    object meets the floor, so it stands on it."""
     c = k.c
-    c.save()
-    c.translate(x + 8, y + 3)
     ww = max(18, w)
-    c.scale(ww * 0.46, ww * 0.10)
-    c.set_source_rgba(*SHADE, 0.18)
-    c.arc(0, 0, 1, 0, 2 * math.pi)
-    c.fill()
-    c.restore()
+    layers = ((0.46, 0.10, 0.18, 8, 3),) if not POLISH[0] else ((0.56, 0.13, 0.14, 9, 3), (0.40, 0.065, 0.26, 4, 1.5))
+    for sx, sy, a, dx, dy in layers:
+        c.save()
+        c.translate(x + dx, y + dy)
+        c.scale(ww * sx, ww * sy)
+        c.set_source_rgba(*SHADE, a)
+        c.arc(0, 0, 1, 0, 2 * math.pi)
+        c.fill()
+        c.restore()
 
 
 def _fit(c, text, x, y, w, size, col):
@@ -104,7 +111,8 @@ def _baseboard(k):
     """Meets both door frames and runs past the close-up edges."""
     dx, _, dw, _ = DOOR
     # Entrance frame starts near x=10. CEO frame ends near x=940. Close-ups look past 0 and 960.
-    runs = ((-80, 90), (138, dx - 8 - 138), (dx + dw + 8, 1100 - (dx + dw + 8)))
+    end = (_span()[0] + _span()[1]) if POLISH[0] else 1100              # v3: to the room's edge, no stub
+    runs = ((-80, 90), (138, dx - 8 - 138), (dx + dw + 8, end - (dx + dw + 8)))
     y, h = F - 9, 9
     for i, (x, w) in enumerate(runs):
         if w < 8:
@@ -119,13 +127,14 @@ def _baseboard(k):
 def _wall_band(k):
     """A rail and a slightly darker lower wall. One seam. Not five new posters."""
     c = k.c
-    c.set_source_rgba(0.42, 0.34, 0.26, 0.04)
-    c.rectangle(0, F - 72, 960, 72)
+    x0, x1 = (0, 960) if not POLISH[0] else (0, _span()[0] + _span()[1])   # v3: the band runs on past 960 (it ended
+    c.set_source_rgba(0.42, 0.34, 0.26, 0.04)                                  # in a step on the wall beside Don's door)
+    c.rectangle(x0, F - 72, x1 - x0, 72)
     c.fill()
     c.set_source_rgba(0.35, 0.28, 0.22, 0.16)
     c.set_line_width(1.1)
-    c.move_to(0, F - 72)
-    c.line_to(960, F - 72)
+    c.move_to(x0, F - 72)
+    c.line_to(x1, F - 72)
     c.stroke()
 
 
@@ -148,7 +157,8 @@ def _floor(k):
     c.set_source_rgba(*SHADE, 0.42)
     c.set_line_width(1.15)
     c.set_line_cap(1)
-    for i, xf in enumerate((150, 370, 610, 870)):
+    boards = (150, 370, 610, 870) + ((-90, 1110) if POLISH[0] else ())       # v3: the same spacing past both ends
+    for i, xf in enumerate(boards):
         xw = 480 + (xf - 480) * 0.58
         r = k.rng(70 + i)
         c.move_to(xw + r.uniform(-1.2, 1.2), F + 3)
@@ -197,7 +207,8 @@ def _ambience(k):
         drop = (x1 - x0) * slope
         for thick, a_l, a_r in ((16, 0.045, 0.016), (8, 0.09, 0.034)):
             pad = (16 - thick) / 2.0
-            for clip_y, clip_h, scale in ((0, F, 1.0), (F, 360, 0.72)):
+            wall = 0.40 if POLISH[0] else 1.0                     # v3: on the wall a trace; the floor carries the window
+            for clip_y, clip_h, scale in ((0, F, wall), (F, 360, 0.72)):
                 c.save()
                 c.rectangle(x0, clip_y, w, clip_h)
                 c.clip()
@@ -218,6 +229,11 @@ def _ambience(k):
 
 def _mat(k):
     """Wider than the opening, darker, so the entrance is its own zone."""
+    if POLISH[0]:                                                     # v3: it lies on the floor: a thin shade at its right and front
+        c0 = k.c
+        c0.set_source_rgba(*SHADE, 0.30)
+        c0.move_to(168, F + 6); c0.line_to(173, F + 9); c0.line_to(173, F + 52); c0.line_to(10, F + 52); c0.line_to(6, F + 48)
+        c0.line_to(168, F + 48); c0.close_path(); c0.fill()
     rect(k, 4, F + 2, 164, 46, (0.34, 0.24, 0.20), 21, shadow=False, lw=1.6)
     c = k.c
     c.set_source_rgba(*GLASS_BLUE, 0.45)
@@ -256,6 +272,8 @@ def _ficus(k):
     c.save()
     c.translate(x, F)
     cut(k, [(-20, -34), (20, -34), (14, 0), (-14, 0)], TERRA, shadow=False, lw=1.5)
+    if POLISH[0]:                                                     # v3: the pot's right side away from the window
+        cut(k, [(6, -34), (20, -34), (14, 0), (3, 0)], (0.50, 0.28, 0.22), shadow=False, outline=False)
     rect(k, -24, -40, 48, 8, OCHRE, 441, shadow=False, lw=1.2)
     c.set_source_rgb(0.34, 0.24, 0.16)
     c.set_line_width(3.4)
@@ -497,6 +515,8 @@ def _leg(k, x, lip_b):
 
 def _counter(k):
     """One top, one front, two legs clear of the people, a rail under the top."""
+    if POLISH[0]:
+        return _counter_v3(k)
     top = TOP_FRONT
     back = top - TOP_D
     lip_b = top + LIP
@@ -511,6 +531,32 @@ def _counter(k):
     c.fill()
     _leg(k, CX0 + 4, lip_b)
     _leg(k, CX1 - 24, lip_b)
+
+
+def _counter_v3(k):
+    """Lock v3: the same counter built square. A flat top (no sag), one lip, a rail, two legs of one width that end
+    in the rail with a block, feet, shadows under the top and on the floor. Light from the left: the front is a step
+    darker than the top, each leg's right edge a step darker again. Straight edges; only the outline is hand-drawn."""
+    c = k.c
+    top = TOP_FRONT
+    back = top - TOP_D
+    lip_b = top + LIP
+    x0, x1 = CX0 + 8, CX1 - 2
+
+    def poly(pts, fill, lw):
+        cut(k, pts, fill, shadow=False, lw=lw)
+
+    poly([(CX0 + 10, top), (CX1 - 2, top), (CX1 - 8, back), (CX0 + 18, back)], TOP, 1.6)
+    poly([(x0, top), (x1, top), (x1, lip_b), (x0, lip_b)], FRONT_V3, 1.6)
+    c.set_source_rgb(*FRONT_DARK_V3); c.rectangle(x0 + 1, lip_b - 5, x1 - x0 - 2, 4); c.fill()
+    c.set_source_rgba(*SHADE, 0.26); c.rectangle(x0 + 6, lip_b, x1 - x0 - 12, 9); c.fill()     # under the top
+    poly([(x0 + 14, lip_b), (x1 - 14, lip_b), (x1 - 14, lip_b + 5), (x0 + 14, lip_b + 5)], FRONT_DARK_V3, 1.0)
+    for lx in (CX0 + 4, CX1 - 24):
+        _contact(k, lx + 4, DESK_FEET, 22)
+        poly([(lx, lip_b), (lx + 9, lip_b), (lx + 9, DESK_FEET - 5), (lx, DESK_FEET - 5)], FRONT_V3, 1.3)
+        c.set_source_rgb(*FRONT_DARK_V3); c.rectangle(lx + 6, lip_b + 1, 2.5, DESK_FEET - 6 - lip_b); c.fill()
+        poly([(lx - 2, lip_b), (lx + 11, lip_b), (lx + 11, lip_b + 7), (lx - 2, lip_b + 7)], FRONT_DARK_V3, 1.0)  # the block
+        poly([(lx - 3, DESK_FEET - 5), (lx + 12, DESK_FEET - 5), (lx + 12, DESK_FEET), (lx - 3, DESK_FEET)], FRONT_DARK_V3, 1.0)
 
 
 def _nameplate(k, x, y):

@@ -286,7 +286,15 @@ def pam(k, x, feet, s=1.0, pose="stand", face="neutral", look=(0, 0), seed=40, b
         if not isinstance(pose, str):
             kit.ARM_POSES["_mf"] = pose
             pose = "_mf"
-        out = kit.person(k, "PAM", x, feet, s, pose=pose, face=face, seed=seed, look=look, badge=True)
+        arm0 = kit.arm                                      # one hand per wrist (Tomas 10 Dec): the arms are drawn once,
+        def _no_arm(k_, sx, sy, a1, a2, col, skin, seed_, ln=48, w=17):   # in the pass below; this pass only finds
+            d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))   # where the hands are. Two passes
+            return (sx + d(a1)[0] * ln + d(a1 + a2)[0] * ln, sy + d(a1)[1] * ln + d(a1 + a2)[1] * ln)  # with two seeds
+        kit.arm = _no_arm                                   # drew two outlines: doubled sleeves and hands
+        try:
+            out = kit.person(k, "PAM", x, feet, s, pose=pose, face=face, seed=seed, look=look, badge=True)
+        finally:
+            kit.arm = arm0
         c.restore()
         c.save(); c.translate(x, feet); c.scale(s, s)
         c.set_source_rgb(*INK); c.set_line_width(2.2); c.set_line_join(1)
@@ -295,8 +303,24 @@ def pam(k, x, feet, s=1.0, pose="stand", face="neutral", look=(0, 0), seed=40, b
         a = kit.ARM_POSES[pose]
         fore = (a[0] + a[1], a[2] + a[3])
         hands = []
-        for side, (u, f) in ((-1, (a[0], a[1])), (1, (a[2], a[3]))):
-            hands.append(kit.arm(k, side * 40, bt + 14, u, f, PURPLE, SKIN, seed + 10 + side))
+        cut0 = kit.cut                                    # one wrist (Tomas 10 Dec: "du riešus ant kiekvienos rankos"):
+        n_cut = [0]                                       # the sleeve ran to the hand's point, so it showed on both
+                                                          # sides of the canon's narrower bare wrist up to the palm.
+        def _cut(k_, pts, *ca, **ckw):                    # The forearm (kit.arm's second segment) now ends where the
+            n_cut[0] += 1                                 # wrist starts: a cuff, then the wrist, then the hand.
+            if n_cut[0] % 2 == 0 and len(pts) == 4:
+                (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pts
+                ln_ = math.hypot(x1 - x0, y1 - y0) or 1.0
+                pull = min(0.5 * 17 * 1.15 * 1.25, ln_ * 0.4)
+                dx, dy = (x1 - x0) / ln_ * pull, (y1 - y0) / ln_ * pull
+                pts = [(x0, y0), (x1 - dx, y1 - dy), (x2 - dx, y2 - dy), (x3, y3)]
+            return cut0(k_, pts, *ca, **ckw)
+        kit.cut = _cut
+        try:
+            for side, (u, f) in ((-1, (a[0], a[1])), (1, (a[2], a[3]))):
+                hands.append(kit.arm(k, side * 40, bt + 14, u, f, PURPLE, SKIN, seed + 10 + side))
+        finally:
+            kit.cut = cut0
         c.restore()
     finally:
         kit.ARM_POSES.pop("_mf", None)
