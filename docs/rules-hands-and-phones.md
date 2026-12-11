@@ -13,6 +13,8 @@ Copied from [DITreneris/animator](https://github.com/DITreneris/animator) `docs/
 
 - **One way in (30 Nov): `canon_hands.setup()`** ([`src/canon_hands.py`](../src/canon_hands.py)). It does the wiring every episode used to do for itself, each a little differently: `hands_lr.setup()`, then `hands_v4.enable(phone="v4c", handle="v5b")` with every held phone v4c, `relax` drawn as `quiet` (`hands_ps.reset`'s own default is `relax`, which is not a row), and, inside `with canon_hands.people():`, `kit.HAND = hands_ps.hand`. `with canon_hands.shot(label, jobs=n):` runs the left-right check and counts the hands against the shot's job list. Its self-test (`python3 canon_hands.py`) plants the old thumb rule and a missing hand; both must fail. An episode's own adapter (animator `da_hands`, `rv_hands`, `on5_hands`) keeps only what is the episode's: its rigs' own hand hooks and its job lists.
 
+**Editions (11 Dec):** `canon_hands.setup(edition=...)`. A film approved before a row changed keeps its edition (`"2026-12-10"` for every script before 11 Dec); a new film calls `setup()` and gets the current one. See `CANON.md`.
+
 A film that cannot import these modules still uses these shapes. It does not invent another hand.
 
 ## Jobs
@@ -21,7 +23,7 @@ Name the job, then draw that row. If the job is not here, stop and add the row b
 
 | Job | Shape | Function |
 |---|---|---|
-| At rest | `quiet` | `hands_ps` |
+| At rest | `quiet` | `hands_ps`; **v8 from 11 Dec** (Tomas; blind test 4/4 over v6, `docs/hands-attempts-v7.md`) after `canon_hands.setup()`: a relaxed hand longer than wide, the fingertips curling toward the body, the thumb hidden, the palm's edge straight back to the wrist, one outline with the wrist (`hands_v8_quiet.quiet_v8`). v6's thumb oval read "a lump, a ball, a lightbulb" |
 | Fingertip, level | `point` | `hands_ps` |
 | Fingertip, down or in an insert | `point_t` | `hands_ps` |
 | Palm on his own chest (flattered: "me? about me?") | `palm` | `canon_hands.arm_ik(..., elbow="low")`, the palm mid-chest (body point bt+44, 14 units to the arm's side), the elbow down by the body, inner angle 40° or more (a hand on its own body). Cold test 9 Dec, Prompt Telephone loop, 3 variants at feed size: 2/2 "me? flattered"; bt+74 read as "a hand on the belly / full after a meal" 2/2, bt+34 as "at the chin, grabbing the collar" 2/2 |

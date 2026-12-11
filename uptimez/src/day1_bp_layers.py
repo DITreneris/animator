@@ -116,7 +116,7 @@ def pam_layer(w, h, scale, cam, spec):
     import acts_ob as ac
     import pam_bc as pb
     import canon_hands
-    canon_hands.setup()
+    canon_hands.setup(edition="2026-12-10")
     s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(w * scale), int(h * scale))
     s_.set_device_scale(scale, scale)
     c = cairo.Context(s_); k = kit.Ctx(c, 0)

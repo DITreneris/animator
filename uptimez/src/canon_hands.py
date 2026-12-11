@@ -22,6 +22,7 @@ What setup() does, in the order the rules page asks for it (docs/rules-hands-and
                      wrist, a `board_two` with a left and a right hand; and, called by name:
                      canon_hands.clutch(k, x, y, w, skin, arm) and canon_hands.wrap_palm(...) (a hold from the palm
                      side: use it where the hold must read; a side-on `grab` did not, in three versions)
+  7 quiet v8 (11 Dec, hands_v8_quiet.py): the resting hand, a relaxed curl, one outline with the wrist
   6 pinch v9.1 (1 Dec, hands_v9_pinch.py): hands_ps.draw(k, "pinch", ...) draws its grip; canon_hands.pinch(...,
                      pose="reach"|"grip"|"hold") draws the three poses of the job
 
@@ -40,20 +41,38 @@ import kit
 
 PHONE, HANDLE = "v4c", "v5b"                 # the class sheet's accepted rows a film opts in to
 _SET = [None]
+TAPER = [False]      # the canon's tapered arm (arm_taper.py, Tomas 11 Dec): off until it is picked with the v6/v7 comparison
 
 
 def _quiet(g):
     return "quiet" if g in ("relax", "relax_s") else g
 
 
-def setup(phone=PHONE, handle=HANDLE):
+# Editions (Tomas 11 Dec: "sutvarkyk"): a film that was approved keeps the canon it was drawn with. Its scripts call
+# setup(edition="2026-12-10"); a new film calls setup() and gets CURRENT. A row accepted later is a new edition, never a
+# change to an old one. What each edition draws, beyond 30 Nov's wiring (all of them have that):
+EDITIONS = {
+    "2026-12-10": {"quiet": "v6", "taper": False},   # every script that called setup() before 11 Dec
+    "2026-12-11": {"quiet": "v8", "taper": False},   # quiet v8 (blind test 4/4); the taper waits for its own pick
+}
+CURRENT = "2026-12-11"
+
+
+def setup(phone=PHONE, handle=HANDLE, edition=None):
     if _SET[0]:
+        if edition and _SET[0][5] != edition:
+            raise RuntimeError("canon_hands: set up as edition %s, asked for %s in the same process" % (_SET[0][5], edition))
         return
+    edition = edition or CURRENT
+    ed = EDITIONS[edition]
     import hands_lr
     import hands_ps as hp
     import hands_v4 as hv
     if getattr(hv, "_ORIG", None):               # hands_lr must wrap first
         hv.disable()
+    if TAPER[0] or ed["taper"]:                  # before hands_lr: it wraps whatever kit.arm is now
+        import arm_taper
+        arm_taper.enable()
     hands_lr.setup()
     hv.enable(phone=phone, handle=handle)
     all_v4c = hv.ALL_V4C[0]
@@ -68,22 +87,27 @@ def setup(phone=PHONE, handle=HANDLE):
     hv.DRAW["palm"], hv.DRAW["fist"] = h6.palm, h6.fist
     import hands_v9_pinch as h9                         # 1 Dec (Tomas): pinch v9.1, blind test 2/2 over v8
     hv.DRAW["pinch"] = h9.pinch
+    if ed["quiet"] == "v8":                             # 11 Dec (Tomas): quiet v8, the curl, blind test 4/4 over v6
+        import hands_v8_quiet as q8
+        hv.DRAW["quiet"] = q8.quiet_v8
     hp._wrist = h6.wrist
     hv.board_two = h6.board_two
-    _SET[0] = (hp, keep, hv, all_v4c, rows)
+    _SET[0] = (hp, keep, hv, all_v4c, rows, edition)
 
 
 def teardown():
     if not _SET[0]:
         return
     import hands_lr
-    hp, keep, hv, all_v4c, rows = _SET[0]
+    hp, keep, hv, all_v4c, rows, _ed = _SET[0]
     hv.DRAW.clear(); hv.DRAW.update(rows[0])
     hp._wrist, hv.board_two = rows[1], rows[2]
     hp.reset = keep
     hv.ALL_V4C[0] = all_v4c
     hv.disable()
     hands_lr.teardown()
+    import arm_taper
+    arm_taper.disable()
     _SET[0] = None
 
 

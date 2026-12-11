@@ -2,7 +2,7 @@ import sys, math, cairo
 sys.path.insert(0, '/tmp/cw/uptimez/src')
 import kit, canon_hands, pt_spray_variants as V
 import numpy as np
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 VARS = (("A  finger pump (two hands)", V.variant_a, (170, 580)), ("B  trigger (pistol grip)", V.variant_b, (90, 420)),
         ("C  aerosol (thumb)", V.variant_c, (150, 420)))
 

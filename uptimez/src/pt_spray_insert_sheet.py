@@ -1,7 +1,7 @@
 import sys, cairo
 sys.path.insert(0, '/tmp/cw/uptimez/src')
 import kit, canon_hands, pt_spray_insert as I
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 W = 8 * 270
 out = cairo.ImageSurface(cairo.FORMAT_RGB24, W, 520 + 40); oc = cairo.Context(out); oc.set_source_rgb(1, 1, 1); oc.paint()
 for p in range(8):

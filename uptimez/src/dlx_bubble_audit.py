@@ -1,7 +1,7 @@
 import sys, cairo, collections
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import kit, hands_lr, canon_hands
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 import speech, speech_gate as G
 import dlx_loop as L
 rec = {}

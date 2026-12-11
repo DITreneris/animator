@@ -1,5 +1,5 @@
 """Canon hands for Prompt Telephone (the loop and its canon sheets), Tomas 9 Dec: "rankas pagal kanoną".
-canon_hands.setup() once; a rig's hand on a wrist that holds a prop is recorded, not drawn (_HELD), and the prop's
+canon_hands.setup(edition="2026-12-10") once; a rig's hand on a wrist that holds a prop is recorded, not drawn (_HELD), and the prop's
 row draws the one hand on that wrist (wrap_palm, clutch). Rows: docs/rules-hands-and-phones.md (uptimez canon)."""
 import math
 import kit
@@ -8,7 +8,7 @@ import hands_ps as hp
 import canon_hands
 import don_v4 as dv
 
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 _HELD = "_held"                                                    # the rig's hand is recorded, not drawn: the prop's
 _orig_draw = hp.draw                                               # wrap_palm draws the one hand on that wrist
 

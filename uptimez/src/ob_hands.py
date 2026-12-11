@@ -395,7 +395,7 @@ def setup():
     import of_scenes                                   # noqa: F401 first: it sets kit.HAND to of_cast's cartoon hand on
     #                                                    import, and client_of reads client_ob.client's source (unpatched)
     import canon_hands
-    canon_hands.setup()
+    canon_hands.setup(edition="2026-12-10")
     kit.HAND[0] = hand
     import rv_hands, acts_ob as _ac, client_ob as _co
     _ac.arm = rv_hands.arm_tapered                     # canon "The arm": TAPER, SHOULDER, ELBOW (episode 16's own)

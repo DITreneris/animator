@@ -7,7 +7,7 @@ import sys
 import cairo
 import kit
 import canon_hands
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 import dlx_loop as L
 import sound_dlx as S
 

@@ -28,7 +28,7 @@ import stc_motion as MO
 import stc_board as B
 import stc_timing as T
 
-canon_hands.setup()                                       # the canon's one way in (rules-hands, 30 Nov): left and right
+canon_hands.setup(edition="2026-12-10")                                       # the canon's one way in (rules-hands, 30 Nov): left and right
                                                           # mirrored (a hanging thumb toward the body), v6 wrist and rows
 W, H = 540, 960
 N = T.N

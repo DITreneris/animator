@@ -1228,7 +1228,7 @@ def frame(row, tl, t):
     co.LIMB44[0] = n._client_limb44 if V44[0] else None                  # v44: the Client's arm, the one arm drawer (8 Dec)
     b.ARM44[0] = V44[0]                                                  # v44: the Shadow's arm, two bones (Tomas 7 Dec)
     if V44[0]:
-        _ch.setup()
+        _ch.setup(edition="2026-12-10")
         _ch.frame(cut=row["shot"] != _LAST[0])
         _LAST[0] = row["shot"]
     else:

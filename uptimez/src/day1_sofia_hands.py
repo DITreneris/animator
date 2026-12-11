@@ -20,7 +20,7 @@ import canon_hands
 import hands_ps as hp
 import hands_v6 as h6
 
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 W_F = 15 * 1.15 * 1.25          # the canon's female hand (15) through kit.arm's hook scale (x1.15, x1.25)
 JOBS = [None]
 MUG_HAND = [1]             # which hand holds the mug: 1 screen-right (as shipped), 0 screen-left (the film: the hand by Pam)
