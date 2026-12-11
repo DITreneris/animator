@@ -24,6 +24,8 @@ SEAT = ms.FEET + ms.SEAT_DROP
 PAM_ARM = pm.ik(-1, -34, pm.BT + 52) + (8, 0)
 STAND = (-8, 0, 8, 0)
 CHAIN_L = 205                       # world units of chain between the two cuffs: taut at this distance
+CUFF_CANON = [False]                # v5 (Tomas 11 Dec): the cuffs on the rigs' own wrists (mf_cuffs, canon cuffed_wrist)
+PAM_CUFF = pm.ik(-1, -70, ms.TABLE_TOP + 8 - SEAT)  # her cuffed (screen-left) hand on the table, toward Don
 
 
 def clamp(v, a=0.0, b=1.0):
@@ -100,6 +102,8 @@ def frame(k, t, tl):
     else:
         pf, pose, kw = "dinner", PAM_ARM, dict(glasses="up")
     o_p = {}
+    if CUFF_CANON[0]:
+        return _frame_v5(k, t, c, jerk, pose, pf, kw)
     ms.seated(k, lambda: o_p.update(pm.pam(k, X["pam"] - jerk, SEAT, 1.0, pose, pf, seed=96, **kw)))
     rm.robot(k, X["robot"], ms.FEET_BACK, 1.0, "stand", "eager", seed=97)
     # Don
@@ -135,6 +139,78 @@ def frame(k, t, tl):
         for j in range(3):
             c.move_to(dx + 60, 420 + j * 40); c.line_to(dx + 110, 420 + j * 40); c.stroke()
     c.restore()
+
+
+def _frame_v5(k, t, c, jerk, pose, pf, kw):
+    """v5: Pam's own screen-left hand on the table, Don's own right hand, each with the canon's cuff; the chain of
+    fixed length (taut at CHAIN_L) behind the hands; no hand-drawn skin ball. Everything else as v4."""
+    import mf_cuffs as mc
+    pose = PAM_CUFF + tuple(pose[2:])
+    dx, dfeet, lean, dpose, face, cap = don_state(t)
+    head_cap = cap if (cap is True or abs(cap[1]) < 20) else False
+    don_hand = "fist" if 0.30 <= t < 1.20 else "quiet"            # the canon's hands: a fist while he pulls
+
+    def draw_pam(k_):
+        with mc.hands("quiet", "quiet"):
+            ms.seated(k_, lambda: pm.pam(k_, X["pam"] - jerk, SEAT, 1.0, pose, pf, seed=96, **kw))
+
+    def draw_don(k_):
+        k_.c.save(); k_.c.rectangle(-4000, -4000, 9000, 4000 + ms.FEET + 14); k_.c.clip()
+        try:
+            with mc.hands("quiet", don_hand):
+                return dm.don(k_, dx, dfeet, 1.0, dpose, face, lean=lean, look=(-1, 0) if t < 1.0 else (0, 0.4),
+                              belt_cuffs_on=False, cap=head_cap, seed=98)
+        finally:
+            k_.c.restore()
+    rp, rd = mc.record(c, draw_pam)[0], mc.record(c, draw_don)[1]
+    wp, wd = mc.wrist(c, rp), mc.wrist(c, rd)
+    pull = 1.0 if 0.80 <= t < 1.05 else (0.6 if 0.55 <= t < 0.80 else 0.0)
+    lp = mc.cuff(kit.Ctx(_scratch(c), 0), rp, "back", wd, pull)
+    ld = mc.cuff(kit.Ctx(_scratch(c), 0), rd, "back", wp, pull)
+    behind = ld[1] < lp[1] - 110                                   # his hand flung up: the chain passes behind her head
+    if behind:
+        mc.chain(k, ld, lp)
+    mc.cuff(k, rp, "back", wd, pull)
+    draw_pam(k)
+    rm.robot(k, X["robot"], ms.FEET_BACK, 1.0, "stand", "eager", seed=97)
+    if t >= 0.2 and dfeet < ms.FEET + 31:
+        ms.chair_back(k, X["don"], seed=130)
+    mc.cuff(k, rd, "back", wp, pull)
+    d = draw_don(k)
+    if cap is not True and head_cap is False:
+        hx, hy = d["head"]
+        dm.police_cap(k, hx + cap[0], hy - 70 + cap[1], 1.0, cap[2], seed=5)
+    ms.table(k)
+    if behind:                                                     # again only over the table's top, under her hand
+        c.save(); c.rectangle(-4000, ms.TABLE_TOP - 40, 9000, 58); c.clip()
+        info = mc.chain(k, ld, lp)
+        c.restore()
+    else:
+        info = mc.chain(k, ld, lp)                                 # behind the hands; at rest it hangs over the edge
+    mc.arm_again_canon(k, rp, ms.TABLE_TOP - 30, ms.TABLE_TOP + 18, "quiet", -1)   # her hand lies on the table's top
+    mc.arm_again_canon(k, rd, -4000, ms.TABLE_TOP + 18, don_hand, 1)                # his arm over the chain
+    mc.cuff(k, rp, "front", wd, pull)
+    mc.cuff(k, rd, "front", wp, pull)
+    FRAME_INFO[:] = [info]
+    if 0.80 <= t < 1.05:                                   # the twang
+        mx, my = (ld[0] + lp[0]) / 2, (ld[1] + lp[1]) / 2
+        c.set_source_rgb(*INK); c.set_line_width(3); c.set_line_cap(1)
+        for j in range(3):
+            c.move_to(mx - 20 + j * 18, my - 22); c.line_to(mx - 12 + j * 18, my - 34); c.stroke()
+    if 0.30 <= t < 0.75:
+        c.set_source_rgba(0.35, 0.40, 0.50, 0.8); c.set_line_width(3)
+        for j in range(3):
+            c.move_to(dx + 60, 420 + j * 40); c.line_to(dx + 110, 420 + j * 40); c.stroke()
+    c.restore()
+
+
+FRAME_INFO = []
+
+
+def _scratch(c):
+    import cairo
+    sc = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)); sc.set_matrix(c.get_matrix())
+    return sc
 
 
 def shake(t):

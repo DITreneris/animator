@@ -26,6 +26,7 @@ import don_mf as dm
 import pam_mf as pm
 import robot_mf as rm
 import props_mf as pr
+CUFF_CANON = [False]                # v5 (Tomas 11 Dec): cuffs on the rigs' own wrists (mf_cuffs); False draws v4 exactly
 import xmas_bubbles as xb
 import emoji as _emoji
 
@@ -347,9 +348,78 @@ def s9b(k, t, tl):
 CAM10 = (764, 622, 3.2)
 
 
+CAM10_V5 = (770, 664, 5.5)          # v5: the insert sits low: the arms come in over the table, every face out of frame
+DON_CUFF_TABLE = dm.ik(1, 45, ms.TABLE_TOP + 8 - (SEAT - 20))
+DON_CUFF_INSERT = dm.ik(1, 45, ms.TABLE_TOP + 8 - SEAT)             # v5.3: the insert, seated as low as Pam      # v5: his cuffed right hand on the table, toward Pam
+PAM_CUFF_TABLE = pm.ik(-1, -40, ms.TABLE_TOP + 8 - SEAT)            # v5: hers, toward him (a gap: not a handshake)
+
+
+def cuffed_pair(k, tl, cam, name, don_face="neutral", pam_face="neutral", don_left=(-24, 6), state=("closed", "closed"),
+                clicks=None, after=None, don_seat=None, don_cuff=None):
+    """v5, shots 10 and 12: both seated at the table, each cuffed hand the rig's own, lying on the table; the canon's
+    cuff round each wrist; the chain behind the hands. state per wrist: "closed" or "open" (before its click)."""
+    import mf_cuffs as mc
+    don_seat = SEAT - 20 if don_seat is None else don_seat
+    dpose = tuple(don_left) + tuple(don_cuff or DON_CUFF_TABLE)
+    ppose = PAM_CUFF_TABLE + (8, 0)
+    out = {}
+
+    def draw_don(k_):
+        with mc.hands("quiet", "quiet"):
+            ms.seated(k_, lambda: out.update(don=dm.don(k_, X["don"], don_seat, 1.0, dpose, don_face,
+                                                         belt_cuffs_on=False, seed=98)))
+
+    def draw_pam(k_):
+        with mc.hands("quiet", "quiet"):
+            ms.seated(k_, lambda: out.update(pam=pm.pam(k_, X["pam"], SEAT, 1.0, ppose, pam_face, seed=96)))
+
+    def draw():
+        c = k.c
+        ss.base(k, empty_chair=False)
+        rd, rp = mc.record(c, draw_don)[1], mc.record(c, draw_pam)[0]
+        wd, wp = mc.wrist(c, rd), mc.wrist(c, rp)
+        if state[0] == "closed":
+            mc.cuff(k, rd, "back", wp, 0.0)
+        if state[1] == "closed":
+            mc.cuff(k, rp, "back", wd, 0.0)
+        draw_don(k)
+        draw_pam(k)
+        out["robot"] = rm.robot(k, X["robot"], ms.FEET_BACK, 1.0, "stand", "detected" if name == "s12" and tl >= 1.0
+                                else "scan", t=tl, seed=97) if name == "s12" else None
+        ms.table(k)
+        sc = mc.record.__globals__["cairo"].Context(mc.record.__globals__["cairo"].ImageSurface(0, 4, 4))
+        sc.set_matrix(c.get_matrix())
+        ld = mc.cuff(kit.Ctx(sc, 0), rd, "back", wp, 0.0)
+        lp = mc.cuff(kit.Ctx(sc, 0), rp, "back", wd, 0.0)
+        mc.chain(k, ld, lp)                          # v5.3: one pair: the chain joins the cuffs open or shut
+        mc.arm_again_canon(k, rd, ms.TABLE_TOP - 40, ms.TABLE_TOP + 18, "quiet", 1)
+        mc.arm_again_canon(k, rp, ms.TABLE_TOP - 40, ms.TABLE_TOP + 18, "quiet", -1)
+        for rec, other, st in ((rd, wp, state[0]), (rp, wd, state[1])):
+            if st == "closed":
+                mc.cuff(k, rec, "front", other, 0.0)
+            else:
+                mc.cuff_open(k, rec, other)
+        out["loops"] = (ld, lp)
+        if clicks:
+            clicks(k, ld, lp)
+        if after:
+            after(k, out)
+        return out.get("robot")
+    return world(k, tl, name, cam, draw), out
+
+
 def s10(k, t, tl):
     don_open = 0.0 if tl >= 0.6 else 1.0
     pam_open = 0.0 if tl >= 1.4 else 1.0
+    if CUFF_CANON[0]:
+        def clicks(k_, ld, lp):
+            if 0.6 <= tl < 1.0:
+                pr.click(k_, ld[0] - 14, ld[1] - 26, 0.9)
+            if 1.4 <= tl < 1.9:
+                pr.click(k_, lp[0] + 14, lp[1] - 26, 1.5)
+        cuffed_pair(k, tl, CAM10_V5, "s10", state=("open" if don_open else "closed", "open" if pam_open else "closed"),
+                    clicks=clicks, don_seat=SEAT, don_cuff=DON_CUFF_INSERT)   # v5.3 (Tomas A): in the insert he sits
+        return                                                       # as low as Pam: his hand on the table's top
 
     def draw():
         ss.base(k, empty_chair=False)
@@ -385,6 +455,8 @@ CAM12 = (636, 500, 0.98)
 def s12(k, t, tl):
     land = tl >= 1.0
     state = "scan" if not land else "detected"
+    if CUFF_CANON[0]:
+        return _s12_v5(k, t, tl, land)
 
     def draw():
         ss.base(k, empty_chair=False)
@@ -405,6 +477,20 @@ def s12(k, t, tl):
             ss.laser(k, (sx_ + 44, sy_ + 6), (tx, ty), rm.GREEN if land else rm.CYAN)
         return o
     o = world(k, tl, "s12", CAM12, draw)
+    if t >= 30.9:
+        xb.speech(k, "Mandatory fun.\nSuccessful.", above(CAM12, o["screen"], 50), t, 30.9, size=24)
+
+
+def _s12_v5(k, t, tl, land):
+    def beam(k_, out):
+        if tl >= 0.2:                                      # from the screen's edge to the smile, across Don's face
+            u = ease((tl - 0.2) / 0.7)
+            d, p_ = out["don"], out["pam"]
+            tx = lerp(d["head"][0], p_["head"][0], u)
+            ty = lerp(d["head"][1] + 30, p_["head"][1] + 30, u)
+            sx_, sy_ = out["robot"]["screen"]
+            ss.laser(k_, (sx_ + 44, sy_ + 6), (tx, ty), rm.GREEN if land else rm.CYAN)
+    o, out = cuffed_pair(k, tl, CAM12, "s12", don_face="panic", pam_face="happy", after=beam)
     if t >= 30.9:
         xb.speech(k, "Mandatory fun.\nSuccessful.", above(CAM12, o["screen"], 50), t, 30.9, size=24)
 
