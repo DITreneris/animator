@@ -1,8 +1,8 @@
 {
   "repo": "DITreneris/uptimez",
-  "commit": "c9093bb54c00821e37b46273b0408afad436751a",
+  "commit": "86587996b23b180357d8e102b2e2536b766f8554",
   "files": {
-    "src/canon_hands.py": "f27b8d7fed066e7612e080a13414213ce0a0dec59a0476a7840a947af5d4f29a",
+    "src/canon_hands.py": "255a9afc7feaec7bb134829fec7a825d4073028d846d5e71e56c084425b74ec7",
     "src/hands_lr.py": "ecf421931c1ac63b282620ab3fba20aae79c05c41317dea69a759f3a03b7a948",
     "src/hands_v4.py": "da4b9b777b269af335ef682b15e07aedc6541ea4c0849f6f0a4c93176f08fd82",
     "src/hands_v6.py": "2f5cec69dd640c69121074fb8c110016245df7434ebbd6347be99590ee13124b",
@@ -12,6 +12,6 @@
     "src/hands_v8_quiet.py": "13ca48da9c0e96793bc50abd8d32d072e568ac91601061311092530ac06f1f6b",
     "src/arm_taper.py": "76bf08e6c73cf19a461d266a06fbc6e91864a8b8add4445ec57796bc7943b2e2",
     "src/hands_cuff.py": "505ac9a77f4a4c59b4f1f0578d9b3a8fade698809471f21b53bb674b98b0ecd7",
-    "docs/rules-hands-and-phones.md": "3f2c98b8018350785cbb2e4698762549e38c42862083d77aec4956c66cb8187b"
+    "docs/rules-hands-and-phones.md": "873ae0c12bb0f2aac9124b28f7dffb9323ce22969156cd89d71e8127ffc9cd6a"
   }
 }

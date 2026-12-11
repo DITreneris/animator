@@ -13,7 +13,7 @@ Copied from [DITreneris/animator](https://github.com/DITreneris/animator) `docs/
 
 - **One way in (30 Nov): `canon_hands.setup()`** ([`src/canon_hands.py`](../src/canon_hands.py)). It does the wiring every episode used to do for itself, each a little differently: `hands_lr.setup()`, then `hands_v4.enable(phone="v4c", handle="v5b")` with every held phone v4c, `relax` drawn as `quiet` (`hands_ps.reset`'s own default is `relax`, which is not a row), and, inside `with canon_hands.people():`, `kit.HAND = hands_ps.hand`. `with canon_hands.shot(label, jobs=n):` runs the left-right check and counts the hands against the shot's job list. Its self-test (`python3 canon_hands.py`) plants the old thumb rule and a missing hand; both must fail. An episode's own adapter (animator `da_hands`, `rv_hands`, `on5_hands`) keeps only what is the episode's: its rigs' own hand hooks and its job lists.
 
-**Editions (11 Dec):** `canon_hands.setup(edition=...)`. A film approved before a row changed keeps its edition (`"2026-12-10"` for every script before 11 Dec); a new film calls `setup()` and gets the current one. See `CANON.md`.
+**Editions (11 Dec):** `canon_hands.setup(edition=...)`. A film approved before a row changed keeps its edition (`"2026-12-10"` for every script before 11 Dec); a new film calls `setup()` and gets the current one (from 11 Dec `"2026-12-11b"`: `quiet` v8 and the tapered arm). See `CANON.md`.
 
 A film that cannot import these modules still uses these shapes. It does not invent another hand.
 
