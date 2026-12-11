@@ -114,7 +114,7 @@ def belt_cuffs(k, seed=0):
 
 
 def _mf_faces(inner, mouth):
-    own = ("hero", "wink", "pout", "indignant", "snap", "panic")
+    own = ("hero", "wink", "pout", "indignant", "snap", "panic", "panic_o")
 
     def face_draw(k, x, y, face, look, glasses=False, seed=0):
         c = k.c
@@ -164,6 +164,21 @@ def _mf_faces(inner, mouth):
             c.move_to(x + 9, y - 32); c.line_to(x + 27, y - 28); c.stroke()
             ellipse(k, x + 1, my, 20, 12, SKIN, seed + 90, shadow=False, outline=False)
             ellipse(k, x + 1, my + 2, 8, 10, (0.35, 0.08, 0.08), seed + 92, shadow=False, lw=2.4)
+        elif face == "panic_o":                                   # cover v3 (opt-in by name): panic's eyes, brows
+            inner(k, x, y, "neutral", (0, 0), glasses=glasses, seed=seed)   # up at the inner ends, pupils on `look`,
+            px, py = look[0] * 5, look[1] * 5                             # snap's O mouth (panic's read as a grin at 120 px)
+            ellipse(k, x - 17, y - 1, 13.5, 13.5, (1, 1, 1), seed + 50, shadow=False, lw=2.2)
+            ellipse(k, x + 17, y + 1, 10.5, 10.5, (1, 1, 1), seed + 52, shadow=False, lw=2.2)
+            ellipse(k, x - 15 + px, y - 1 + py, 2.6, 2.6, INK, seed + 51, shadow=False, outline=False)
+            ellipse(k, x + 18 + px, y + 1 + py, 2.4, 2.4, INK, seed + 53, shadow=False, outline=False)
+            c.set_source_rgb(*INK); c.set_line_width(4); c.set_line_cap(1)
+            c.move_to(x - 29, y - 22); c.line_to(x - 9, y - 31); c.stroke()
+            c.move_to(x + 9, y - 31); c.line_to(x + 27, y - 22); c.stroke()
+            ellipse(k, x + 1, my, 21, 12, SKIN, seed + 90, shadow=False, outline=False)
+            ellipse(k, x + 1, my + 2, 8, 10, (0.35, 0.08, 0.08), seed + 92, shadow=False, lw=2.4)
+            for sx_, sy_ in ((40, -18), (-42, -8)):
+                import don_xmas
+                don_xmas.sweat_drop(k, x + sx_, y + sy_, 0.8)
         elif face == "panic":                                     # 12: he can't get out: no smile anywhere
             inner(k, x, y, "neutral", (0, 0), glasses=glasses, seed=seed)
             ellipse(k, x - 17, y - 1, 13.5, 13.5, (1, 1, 1), seed + 50, shadow=False, lw=2.2)

@@ -364,14 +364,22 @@ def cuffed_pair(k, tl, cam, name, don_face="neutral", pam_face="neutral", don_le
     ppose = PAM_CUFF_TABLE + (8, 0)
     out = {}
 
+    ov = S12_OVR if name == "s12" else {}                # v6 (opt-in): the take at the end, breathing; the cover
+    dh = ov.get("don_hand", "quiet")
+    if "pam_cuff" in ov:
+        ppose = tuple(ov["pam_cuff"]) + (8, 0)
+    don_face = ov.get("don_face", don_face)
+    dkw = {k_: ov[k_] for k_ in ("look", "lean") if k_ in ov}
+    db, pb = ov.get("don_breath", 0.0), ov.get("pam_breath", 0.0)
+
     def draw_don(k_):
-        with mc.hands("quiet", "quiet"):
-            ms.seated(k_, lambda: out.update(don=dm.don(k_, X["don"], don_seat, 1.0, dpose, don_face,
-                                                         belt_cuffs_on=False, seed=98)))
+        with mc.hands("quiet", dh):
+            ms.seated(k_, lambda: out.update(don=dm.don(k_, X["don"], don_seat + db, 1.0, dpose, don_face,
+                                                         belt_cuffs_on=False, seed=98, **dkw)))
 
     def draw_pam(k_):
         with mc.hands("quiet", "quiet"):
-            ms.seated(k_, lambda: out.update(pam=pm.pam(k_, X["pam"], SEAT, 1.0, ppose, pam_face, seed=96)))
+            ms.seated(k_, lambda: out.update(pam=pm.pam(k_, X["pam"], SEAT + pb, 1.0, ppose, pam_face, seed=96)))
 
     def draw():
         c = k.c
@@ -392,7 +400,7 @@ def cuffed_pair(k, tl, cam, name, don_face="neutral", pam_face="neutral", don_le
         ld = mc.cuff(kit.Ctx(sc, 0), rd, "back", wp, 0.0)
         lp = mc.cuff(kit.Ctx(sc, 0), rp, "back", wd, 0.0)
         mc.chain(k, ld, lp)                          # v5.3: one pair: the chain joins the cuffs open or shut
-        mc.arm_again_canon(k, rd, ms.TABLE_TOP - 40, ms.TABLE_TOP + 18, "quiet", 1)
+        mc.arm_again_canon(k, rd, ms.TABLE_TOP - 40, ms.TABLE_TOP + 18, dh, 1)
         mc.arm_again_canon(k, rp, ms.TABLE_TOP - 40, ms.TABLE_TOP + 18, "quiet", -1)
         for rec, other, st in ((rd, wp, state[0]), (rp, wd, state[1])):
             if st == "closed":
@@ -444,7 +452,7 @@ def s11(k, t, tl):
     yk.RAW_T = yt
     yk.frame(k, yt, yt)
     if t >= 27.6:
-        hx, hy = scr(yk.CAM, X["pam"], SEAT + pm.HY - 30)
+        hx, hy = scr(yk.CAM_NOW if yk.YANK_V6[0] else yk.CAM, X["pam"], SEAT + pm.HY - 30)
         xb.speech(k, "So… dinner?", (hx, hy), t, 27.6, size=28)
 
 
@@ -481,9 +489,13 @@ def s12(k, t, tl):
         xb.speech(k, "Mandatory fun.\nSuccessful.", above(CAM12, o["screen"], 50), t, 30.9, size=24)
 
 
+S12_OVR = {}         # v6 (mf_anim6): face, look, lean, breathing, bubble on/off; empty = v5 exactly
+S12_OUT = []
+
+
 def _s12_v5(k, t, tl, land):
     def beam(k_, out):
-        if tl >= 0.2:                                      # from the screen's edge to the smile, across Don's face
+        if tl >= 0.2 and S12_OVR.get("beam", True):                                      # from the screen's edge to the smile, across Don's face
             u = ease((tl - 0.2) / 0.7)
             d, p_ = out["don"], out["pam"]
             tx = lerp(d["head"][0], p_["head"][0], u)
@@ -491,7 +503,8 @@ def _s12_v5(k, t, tl, land):
             sx_, sy_ = out["robot"]["screen"]
             ss.laser(k_, (sx_ + 44, sy_ + 6), (tx, ty), rm.GREEN if land else rm.CYAN)
     o, out = cuffed_pair(k, tl, CAM12, "s12", don_face="panic", pam_face="happy", after=beam)
-    if t >= 30.9:
+    S12_OUT[:] = [out]
+    if t >= 30.9 and S12_OVR.get("bubble", True):
         xb.speech(k, "Mandatory fun.\nSuccessful.", above(CAM12, o["screen"], 50), t, 30.9, size=24)
 
 

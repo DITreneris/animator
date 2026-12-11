@@ -105,12 +105,16 @@ def half_moon(c, cx, top, w, h):
 GCHAIN_DX = [0.0]                                          # opt-in (24 Nov, episode 13), px at the chain's end
 
 
+GLASS_DROP = [0.0]
+APPROVE_LIPS = [False]  # opt-in (Mandatory Fun v6): "APPROVED!" spoken with her viseme mouths, not a fixed O      # opt-in (Mandatory Fun v6 yank): the glasses slid this much further down the nose
+
+
 def glasses_draw(k, x, y, state, seed=0):
     """Reading glasses: half-moon lenses low on the nose, the eyes peek over; a gold bead chain from the temples."""
     if state in (None, "off"):
         return
     c = k.c
-    top = y - 4 if state == "up" else y + 9
+    top = (y - 4 if state == "up" else y + 9) + GLASS_DROP[0]
     # the chain first (behind the lenses): from each temple tip down past the jaw to the shoulders
     for sx in (-1, 1):
         x0, y0 = x + sx * 41, top + 3
@@ -226,7 +230,12 @@ def _mf_faces(inner, gstate, mouth):
             c.save(); c.move_to(x - 13, y + 23); c.curve_to(x - 6, y + 37, x + 7, y + 37, x + 14, y + 23); c.close_path()
             c.set_source_rgb(0.35, 0.08, 0.08); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.6); c.stroke()
             c.restore()
-        if mouth and face == "approve":
+        if mouth and face == "approve" and APPROVE_LIPS[0]:   # opt-in (MF v6): the shout's mouth follows her track
+            _mouth_erase(k, x, y, seed)
+            c.save(); c.translate(x + 1, y + 30); c.scale(1.15, 1.15)
+            im.mouth(k, 0, 0, mouth, SKIN, erase=(1, 1), seed=seed + 96)
+            c.restore()
+        elif mouth and face == "approve":
             pass
         elif mouth and face in base_of:                   # speaking on an MF face: her small mouths
             _mouth_erase(k, x, y, seed)
