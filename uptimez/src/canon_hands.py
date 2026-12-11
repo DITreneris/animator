@@ -117,6 +117,14 @@ def clutch(k, x, y, w, skin, arm):
     return hands_v6.clutch(k, x, y, w, skin, arm)
 
 
+def cuffed_wrist(k, hx, hy, w, d, part="front", toward=None, pull=0.0):
+    """Row cuffed_wrist (Tomas, 11 Dec; silhouettes 2/2; v2 a ring after the review): a toy cuff round the wrist right
+    behind the rig's hand, in two passes round the rig (part="back" before it, "front" after); its loop turns toward
+    `toward` as `pull` goes 0..1. Returns the loop's centre; the chain is hands_cuff.chain (fixed links)."""
+    import hands_cuff
+    return hands_cuff.cuffed_wrist(k, hx, hy, w, d, part, toward, pull)
+
+
 def tap_insert(k, x, y, edge, w, skin, cuff=(0.20, 0.22, 0.30), arm=1):
     """Row tap_insert for an INSERT, v10 (Tomas, 8 Dec): the pad at (x, y), the hand's back, a cuffed stub out of the
     frame's edge. At film size the row is still hands_v4.tap_insert (point_t)."""
