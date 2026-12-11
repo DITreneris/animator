@@ -1,0 +1,14 @@
+{
+  "repo": "DITreneris/uptimez",
+  "commit": "736656b1aa10ed020270cbd588256fdba6d6780f",
+  "files": {
+    "src/canon_hands.py": "65056002b1133ef508a720a4dc1afe6b3d32947d40a8d44dd20684a4a60abd6e",
+    "src/hands_lr.py": "ecf421931c1ac63b282620ab3fba20aae79c05c41317dea69a759f3a03b7a948",
+    "src/hands_v4.py": "da4b9b777b269af335ef682b15e07aedc6541ea4c0849f6f0a4c93176f08fd82",
+    "src/hands_v6.py": "2f5cec69dd640c69121074fb8c110016245df7434ebbd6347be99590ee13124b",
+    "src/hands_v7.py": "ae2074234a69ff6b782c834324c4bb2c8102c005ef846074abd1029e21580144",
+    "src/hands_v9_pinch.py": "c25e1d55d8862fcb38bb9482795e6fdb5b48403c9a1c5d54b5555fbeb5f8fe30",
+    "src/hands_v10_insert.py": "a97ca3af39ed9dbc76e76c62b53f45c5ff54da426236f66ee6456a26ba165e38",
+    "docs/rules-hands-and-phones.md": "7a378858fa23b4506cf8690031ca0d54facf4c49b783a1f52ed6370d9e0ed367"
+  }
+}

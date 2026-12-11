@@ -201,6 +201,7 @@ def _pair(c, old=False):
         hands_lr.MODE[0] = "fix"
 
 
+
 # ---------------------------------------------------------------- arms and holds (Prompt Telephone, Tomas 9 Dec)
 # "Visi daiktų laikymai blogi" and "alkūnės, ar taip kas nors laiko?": three canon gaps behind one day of bad arms.
 # grip(): wrap_palm attached at the arm's end, the thing across the forearm, its direction from the arm.
@@ -272,6 +273,26 @@ def tool_reach(shoulder, l1, l2, tip, length, a1_range=(5.0, 60.0), flip=1, prev
                 best = (cost, a1, a2, err)
     return best[1], best[2], best[3]
 
+def selftest():
+    import cairo
+    c = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 240, 240))
+    setup()
+    res = {}
+    for name, old, jobs in (("plant: the old thumb rule", True, 2), ("plant: one hand missing", False, 3),
+                            ("the canon pair", False, 2)):
+        try:
+            with shot(name, jobs=jobs):
+                _pair(c, old)
+            res[name] = True
+        except AssertionError:
+            res[name] = False
+    teardown()
+    ok = (not res["plant: the old thumb rule"]) and (not res["plant: one hand missing"]) and res["the canon pair"]
+    ok = arms_selftest() and ok
+    print("self-test:", "pass" if ok else "FAIL %s" % res)
+    return ok
+
+
 def arms_selftest():
     """The 9 Dec faults as plants: each must be caught, and the fixes must pass."""
     sh, bone = (224.0, 664.0), 88.8
@@ -317,25 +338,6 @@ def arm_check(shoulder, elbow, hand, inward=None):
         out.append("FOLD: elbow inner angle %.0f (canon %d-%d; a hand on its own body from %d; a straight hanging "
                    "arm excepted)" % (ang, ELBOW_MIN, ELBOW_MAX, ELBOW_MIN_ON_BODY))
     return out
-
-
-def selftest():
-    import cairo
-    c = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 240, 240))
-    setup()
-    res = {}
-    for name, old, jobs in (("plant: the old thumb rule", True, 2), ("plant: one hand missing", False, 3),
-                            ("the canon pair", False, 2)):
-        try:
-            with shot(name, jobs=jobs):
-                _pair(c, old)
-            res[name] = True
-        except AssertionError:
-            res[name] = False
-    teardown()
-    ok = (not res["plant: the old thumb rule"]) and (not res["plant: one hand missing"]) and res["the canon pair"]
-    print("self-test:", "pass" if ok else "FAIL %s" % res)
-    return ok
 
 
 if __name__ == "__main__":
