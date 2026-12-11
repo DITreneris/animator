@@ -67,8 +67,49 @@ def cuff(k, rec, part, toward, pull):
     return hands_cuff.cuffed_wrist(k, hx, hy, w, d, part=part, toward=toward, pull=pull)
 
 
-def chain(k, a, b):
-    return hands_cuff.chain(k, a, b, LINKS, LINK)
+def chain(k, a, b, swing=0.0):
+    """swing (v6 yank, opt-in): the hanging chain's low point thrown sideways this far, then drawn with the canon's
+    links (hands_cuff's own drawing code, its curve bent by a sideways parabola)."""
+    if not swing:
+        return hands_cuff.chain(k, a, b, LINKS, LINK)
+    import math as _m
+    span = _m.hypot(b[0] - a[0], b[1] - a[1])
+    sag = hands_cuff._sag_for(span, LINKS * LINK)
+    c = k.c
+    if sag <= 1e-6:
+        return hands_cuff.chain(k, a, b, LINKS, LINK)
+    n = 200
+    pts = []
+    for i in range(n + 1):
+        t = i / n
+        d = 4 * t * (1 - t)
+        pts.append((a[0] + (b[0] - a[0]) * t + swing * d, a[1] + (b[1] - a[1]) * t + sag * d))
+    cum = [0.0]
+    for i in range(n):
+        cum.append(cum[-1] + _m.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]))
+    total = cum[-1]
+
+    def at(s_):
+        s_ = min(max(s_, 0.0), total)
+        j = next((j for j in range(1, n + 1) if cum[j] >= s_), n)
+        f = (s_ - cum[j - 1]) / ((cum[j] - cum[j - 1]) or 1.0)
+        return (pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f,
+                _m.atan2(pts[j][1] - pts[j - 1][1], pts[j][0] - pts[j - 1][0]))
+    link, links = LINK, LINKS
+    step = min(link, total / links)
+    for i in range(links):
+        x, y, ang = at((i + 0.5) * step + (total - step * links) / 2)
+        c.save(); c.translate(x, y); c.rotate(ang); c.new_path()
+        if i % 2 == 0:
+            c.save(); c.scale(link * 0.62, link * 0.36); c.arc(0, 0, 1, 0, 2 * _m.pi); c.restore()
+            c.set_source_rgb(*kit.INK); c.set_line_width(link * 0.29 + 2); c.stroke_preserve()
+            c.set_source_rgb(*hands_cuff.YELLOW); c.set_line_width(link * 0.29); c.stroke()
+        else:
+            c.rectangle(-link * 0.55, -link * 0.13, link * 1.10, link * 0.26)
+            c.set_source_rgb(*hands_cuff.YELLOW_DARK); c.fill_preserve(); c.set_source_rgb(*kit.INK)
+            c.set_line_width(1.2); c.stroke()
+        c.restore()
+    return {"span": span, "length": links * link, "sag": sag, "over": 0.0}
 
 
 def arm_again(k, rec, top, bottom):
