@@ -42,7 +42,7 @@ def picture():
     c.move_to(30, 420); c.curve_to(70, 440, 110, 470, 140, 520); c.stroke()     # his collar, clear of her hair
     if V4[0]:                                                            # v4: from his own shoulder, the one arm drawer
         import canon_hands as ch
-        ch.setup()
+        ch.setup(edition="2026-12-10")
         b.ARM44[0] = True
         try:
             b.arm_in(k, -70, 900, hx - 150, hy + 245, shoulder=(40, 720), shape="palm")   # his near shoulder, in his coat on the left

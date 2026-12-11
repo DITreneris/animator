@@ -21,7 +21,7 @@ def rush_mouth(k, head, code, seed=660):
 
 
 def main(out):
-    canon_hands.setup()
+    canon_hands.setup(edition="2026-12-10")
     W, H = 8 * 250, 3 * 300 + 60
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s); c.set_source_rgb(0.91, 0.88, 0.80); c.paint()
     k = kit.Ctx(c, 0)

@@ -19,7 +19,7 @@ def guide(c, x0, x1, y, label):
 
 
 def sheet(out):
-    canon_hands.setup()
+    canon_hands.setup(edition="2026-12-10")
     with canon_hands.people():
         surf, c, k = base("RUSH", "from behind · for over-the-shoulder shots · v3 back")
         # the back, big, on his teal wall

@@ -3,7 +3,7 @@ Zones: app bar y<105; captions y>720; right buttons x>470 for 380<y<860; left x<
 import sys, math, collections
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cairo, kit, canon_hands
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 import pt_loop as P, pt4, pt_hands as ph, pt_canon_sheets as ls, hands_ps as hp
 LOG = []
 def boxed(mod, name, label, kind):

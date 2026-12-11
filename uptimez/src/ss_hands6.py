@@ -110,7 +110,7 @@ def setup():
     import sofia_ss as so
     import don_ss as ds
     import pam_ss as ps
-    canon_hands.setup()
+    canon_hands.setup(edition="2026-12-10")
     _SAVED["sv_arm"] = sv._arm
     sv._arm = _sofia_arm
     for mod, skin in ((so, sv.SKIN), (ds, ds.SKIN), (ps, ps.SKIN)):

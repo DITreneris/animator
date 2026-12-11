@@ -26,7 +26,7 @@ from charsheets import corp, wrap
 #   at rest            quiet    hands_ps
 #   the press (down)   point_t  hands_ps   fingertip on the cap's top, the forearm solved by two bones of 48
 #   train shot, free   palm     hands_ps   palm mid-chest (bt+44, 14 to the arm's side), elbow low
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 import day1_sofia_hands as sofh                      # Sofía's canon hands (Tomas 9 Dec, "tobulinam")
 _SOF_RIG = film.mt.SofProxy.sofia
 

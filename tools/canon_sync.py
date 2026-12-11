@@ -30,6 +30,8 @@ FILES = {                                     # uptimez path -> animator path
     "src/hands_v7.py": "uptimez/src/hands_v7.py",
     "src/hands_v9_pinch.py": "uptimez/src/hands_v9_pinch.py",
     "src/hands_v10_insert.py": "uptimez/src/hands_v10_insert.py",
+    "src/hands_v8_quiet.py": "uptimez/src/hands_v8_quiet.py",
+    "src/arm_taper.py": "uptimez/src/arm_taper.py",
     "docs/rules-hands-and-phones.md": "docs/rules-hands-and-phones.md",
 }
 

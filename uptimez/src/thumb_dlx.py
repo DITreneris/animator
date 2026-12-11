@@ -9,7 +9,7 @@ import cairo
 import kit
 from kit import file_sheet
 import canon_hands
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-10")
 import hands_lr
 import dlx_loop as L
 import dlx_set as D
