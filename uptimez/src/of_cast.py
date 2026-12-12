@@ -747,6 +747,8 @@ def phone_grip(k, x, y, s, screen=None, ang=0.0, skin=SKIN_LIGHT, thumb=None, wr
     middle, same units): toward the body (inner_thumb). A call without body_x, or a thumb= that disagrees, fails G5.
     part: "back" (the palm only), "front" (the thumb and fingertips only), "all"; an insert that draws its own big
     phone between the two keeps this same hand. ink: the outline's weight, for a hand drawn very large."""
+    import hands_ps as hp
+    hp._guard()
     c = k.c
     want = None if body_x is None else inner_thumb(x, body_x, back)
     if thumb is None:
@@ -775,6 +777,8 @@ def phone_grip(k, x, y, s, screen=None, ang=0.0, skin=SKIN_LIGHT, thumb=None, wr
 def handle_grip(k, x, y, w, ang, skin=SKIN_LIGHT):
     """a fist ROUND a handle (the lamp, the lighter's case): drawn over it; ang: the handle's axis. Four finger bands
     across the handle, the thumb over them, the back of the hand behind."""
+    import hands_ps as hp
+    hp._guard()
     c = k.c
     log_grip(c, "handle", x, y)
     c.save(); c.translate(x, y); c.rotate(ang)
@@ -791,6 +795,8 @@ KNUCKLE = [None]   # opt-in (Noir 2 v44): the knuckles' highlight colour (a glov
 def clutch(k, x, y, w, skin=SKIN_LIGHT):
     """v3 (iteration 2): a fist CLUTCHING an edge, (x, y) on the edge's top: the back of the hand on top of it, four
     fingers curling DOWN over its front (long, side by side, the knuckles white), the thumb under it."""
+    import hands_ps as hp
+    hp._guard()
     c = k.c
     log_grip(c, "clutch", x, y)
     c.save(); c.translate(x, y)

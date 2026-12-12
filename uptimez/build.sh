@@ -33,6 +33,10 @@ ROOT=../..
 HERE=$(pwd)
 export KOKORO_DIR=${KOKORO_DIR:-$HERE/src/models}
 
+# Hands canon copies must match uptimez/canon.lock (DITreneris/uptimez). Drift = edit in uptimez, then
+# python3 ../tools/canon_sync.py --pull <uptimez checkout>. Plant: python3 ../tools/canon_sync.py --plant
+python3 "$HERE/../tools/canon_sync.py"
+
 # fonts used by the kit (installed per-user if missing)
 for f in LilitaOne-Regular.ttf Inter-400.ttf Inter-700.ttf Inter-800.ttf PermanentMarker-Regular.ttf SpecialElite-Regular.ttf; do
   if [ -f "$ROOT/fonts/$f" ] && ! fc-list | grep -qi "${f%%[-.]*}"; then
