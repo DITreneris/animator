@@ -1,4 +1,29 @@
-# Comfort Zone (Hoodyz) — FROZEN (30 Nov)
+# Comfort Zone (Hoodyz) — V9 in work (12 Dec), v1–v8 frozen
+
+## V9 (12 Dec): a clean rebuild on one master scene — gates G1–G4 drawn, not yet animated
+
+Tomas's picks (12 Dec): the ending is Eva's photo that becomes frame 0 (no TV, no room); the lightning knocks the medal down and it rolls
+along the floor into the zone to the robot; one new clean file with a master scene and gates, stills to him after each gate; at the medal
+moment Eva turns her phone to the robot and at the very end back to Hoody, who snaps into the hero pose; the robot is naive and delighted,
+never smug; the robot sits in pose A2 (A's hanging legs, a hand on the cat, the plaid as cloth).
+
+| File | What it is | Sheets it writes |
+|---|---|---|
+| `scene_v9.py` | The master set: one coordinate system, the prop registry (anchor, parent, z, states), the cast's marks | `cz9_g1_set.png`, `cz9_g1_marks.png` (`python3 scene_v9.py g1`, exits 1 if a text box leaves the safe zone) |
+| `stage_v9.py` | The cast on their marks, the seated robot (A2), `frame()` draws any state of the scene | `cz9_g2_*.png` (`python3 stage_v9.py g2`) |
+| `sit_v9.py` | Pose sheets for the seated robot | `cz9_sit_sheet.png`, `cz9_sit_a2.png` |
+| `g3_v9.py` | The object tests: 20 key stills (slippers 1–5, the seat 6–9, the medal's fall 10–15, the pick-up and the end 16–20) | `cz9_g3_*.png` |
+| `cam_v9.py` | The camera test: 14 shots, four cameras (WIDE, TWO, SOFA, ZONE), each a window on the master scene; measured checks | `cz9_g4_shots.png`, `cz9_g4_cameras.png` (exits 1 on a fault) |
+
+v1–v8 are not imported by V9. `cast_cz2.py` got one opt-in hook (`EVA_PH`, empty by default) for Eva's phone pose towards the robot;
+v1–v8 were not re-rendered to compare.
+
+**Open after the G4 audit (outside, 8/10, "GO with polish"), waiting for Tomas:** may the floor label drop below y 1600 or be cropped in the
+TWO and SOFA shots (it frees the title bar from his hair); the medal 12 % bigger everywhere; Eva leaning over the sofa back to film the robot
+in shot 13. Known notes in TWO: the label cropped to "ZONE", his hair behind the title pill, the cat cut by the frame edge in shot 2.
+Not done yet: G5 (loop test), animation, sound. No cold test was run on the G3 v2 and G4 sheets.
+
+## v1–v8: FROZEN (30 Nov)
 
 **Status: development frozen by Tomas on 30 Nov after the V8 audit (FAIL).** Nothing here is a master. Do not render, patch or extend v8. The next step is the V9 plan below, and only on Tomas's go.
 
