@@ -30,9 +30,11 @@ ON_TOP = ("salute", "cup", "two", "two_s")
 DRAWN = []                                                  # every hand drawn since reset(): (matrix, draw args)
 DIRS = []                                                   # (d, arm) per hand drawn since reset(): to place a held prop
 LW = 2.0
-# Hard entry (12 Dec audit): off by default so frozen films rebuild byte for byte. New films call
-# canon_enforce.setup() / require(), which flips this on; then draw()/hand() refuse work without canon_hands.setup().
+# Hard entry (12 Dec audit / review): off by default so frozen films rebuild byte for byte.
+# Once canon_hands.setup() has run, STRICT arms (via hooks + _guard auto-arm). teardown() clears it.
+# Manual STRICT[0]=True still refuses draws when setup is missing (plant / canon_enforce).
 STRICT = [False]
+_HOOKED = [False]
 
 
 PINCH_CLOSE = [0.0]                                                  # 0 = v10's open V .. 1 = the tips meet over the nose (Tomas 26 Nov: 'horns' 2/2)
@@ -42,16 +44,61 @@ PINCH_V2 = [False]                                                   # opt-in: t
 PALM_VAR = [False]                                                    # opt-in: palm fingers of unequal length (One Star)
 
 
+def _wrap_drawer(fn):
+    """Call _guard before a canon drawer that does not go through draw()/hand()."""
+    if getattr(fn, "_ps_guarded", False):
+        return fn
+
+    def wrapped(*a, **k):
+        _guard()
+        return fn(*a, **k)
+    wrapped._ps_guarded = True
+    wrapped.__name__ = getattr(fn, "__name__", "wrapped")
+    wrapped.__doc__ = getattr(fn, "__doc__", None)
+    return wrapped
+
+
+def _install_hooks(ch):
+    """Arm STRICT on setup, clear on teardown; guard canon_hands drawers that bypass draw()."""
+    if _HOOKED[0] or getattr(ch.setup, "_ps_hooked", False):
+        _HOOKED[0] = True
+        return
+    orig_setup, orig_teardown = ch.setup, ch.teardown
+
+    def setup(*a, **k):
+        orig_setup(*a, **k)
+        STRICT[0] = True
+
+    def teardown():
+        orig_teardown()
+        STRICT[0] = False
+
+    setup._ps_hooked = True
+    ch.setup, ch.teardown = setup, teardown
+    for name in ("clutch", "wrap_palm", "pinch", "tap_insert", "phone_insert", "cuffed_wrist"):
+        fn = getattr(ch, name, None)
+        if callable(fn):
+            setattr(ch, name, _wrap_drawer(fn))
+    _HOOKED[0] = True
+    if ch._SET[0]:                                                   # setup was already live before hooks
+        STRICT[0] = True
+
+
 def _guard():
-    """Refuse a hand draw when STRICT is on and canon_hands.setup() has not run in this process."""
+    """Refuse a hand draw when STRICT is on and canon_hands.setup() is not live."""
+    import canon_hands as ch
+    _install_hooks(ch)
+    if ch._SET[0]:                                                   # setup live → canon mode (covers first setup before wrap)
+        STRICT[0] = True
     if not STRICT[0]:
         return
-    import canon_hands as ch
     if not ch._SET[0]:
         raise RuntimeError(
             "hands canon: draw refused without canon_hands.setup(). "
-            "New film: import canon_enforce; canon_enforce.setup(). "
-            "Frozen film: leave hands_ps.STRICT off (default)."
+            "New film: import canon_enforce; canon_enforce.setup() "
+            "(or call canon_hands.setup() — STRICT arms automatically). "
+            "After teardown(), setup again before drawing. "
+            "Frozen film: never call setup(); leave STRICT off."
         )
 
 
