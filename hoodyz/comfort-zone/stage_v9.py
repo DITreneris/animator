@@ -56,6 +56,15 @@ def cat(c, x, y, s=CS, state='asleep', look=1, tilt=0., tail='up'):
 # ---- his hero face (world_v3's, unchanged): set brows, a grin, eyes to the camera
 K = F.K
 K.FACES['hero'] = ('open', ('set', 'set'), 'grin')
+K.FACES['doubt'] = ('open', ('raised', 'flat'), 'meh')                    # (G4 polish) watching the robot take his place: one brow up, the mouth unsure
+K.FACES['forced'] = ('open', ('worried', 'worried'), 'grit')              # the last pose: a smile through gritted teeth, the brows giving him away
+_mouth = K.mouth
+def mouth(c, kind, op):
+    if kind != 'grit' or op > 0: return _mouth(c, kind, op)
+    rr(c, -32, 58, 64, 26, 9); fs(c, (1, 1, 1), 6)
+    for xx in (-16, 0, 16): c.move_to(xx, 59); c.line_to(xx, 83)
+    c.move_to(-31, 71); c.line_to(31, 71); c.set_source_rgb(*INK); c.set_line_width(3.5); c.stroke()
+K.mouth = mouth
 _brow = K.brow
 def brow(c, q, kind):
     if kind != 'set': return _brow(c, q, kind)
@@ -68,19 +77,40 @@ def hoody(c, x, expr='hero', arms=('hip', 'pointfwd'), feet='slippers', gaze=14,
     SC.shadow(c, x, MID, 78 * HS, .3)
     FEET['mode'] = feet; FEET['tip'] = tiptoe; out = CV.hoody2(c, x, MID - tiptoe, HS, expr, 'light', gaze=gaze, arms=arms, step=step); FEET['mode'] = 'shoes'; FEET['tip'] = 0
     if wet:                                                              # soaked: drops fall off his hood, sleeves and hem
-        for dx, dy in ((-74, -392), (80, -372), (-104, -262), (108, -248), (-64, -150), (70, -138), (-12, -196)):
-            c.save(); c.translate(x + dx, MID + dy); c.move_to(0, -13); c.curve_to(9, 0, 8, 10, 0, 10); c.curve_to(-8, 10, -9, 0, 0, -13); c.close_path()
+        for dx, dy, k in ((-98, -150, 1.), (100, -158, 1.), (-44, -206, .9), (36, -202, .9), (-92, -96, .7), (104, -84, .7), (-40, -150, .7), (-150 * 0 + 60, -120, .6)):   # (G4 polish) water running OFF him: drips under his cuffs and hem, smaller drops falling below them (drops on his body read as sweat)
+            c.save(); c.translate(x + dx, MID + dy); c.scale(k, k); c.move_to(0, -13); c.curve_to(9, 0, 8, 10, 0, 10); c.curve_to(-8, 10, -9, 0, 0, -13); c.close_path()
             c.set_source_rgb(*hx('9fd0ff')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(3); c.stroke(); c.restore()
     return out
 
 EVA_X = MARKS['eva_behind_sofa'][0]
-CV.EVA_PH['torobot'] = lambda x, hy, sh_y, waist_y, s: ((x - 205 * s, sh_y - 30 * s), math.pi / 2 - .9)   # the phone at arm's length in front of her, tipped steeply down at the robot on the sofa (out from her face: not at the ear or cheek)
-def eva(c, expr='evacalm', pose='out2', gaze=26, flash=0.0):
-    """Behind the sofa, mirrored: her phone points right, at him. Drawn before the sofa (it hides her from the hips down)."""
-    x = EVA_X
-    c.save(); c.translate(x, BACK); c.scale(-1, 1); c.translate(-x, -BACK); CV.eva2(c, x, BACK, HS, expr, pose=pose, gaze=-gaze, flash=flash); c.restore()
-def eva_phone():
-    hy = BACK - 690 * HS; return (EVA_X + 182 * HS, hy + 112 * HS + 46 * HS)
+EVA_HIP = GL - 285                                                       # the line she bends at, hidden behind the sofa's back (its top is GL - 310)
+def unlean(pt, a):
+    """A point on the set -> the rig's own (unmirrored, unleaned) coordinates, so an arm target can be given on the set."""
+    dx, dy = pt[0] - EVA_X, pt[1] - EVA_HIP; ca, sa = math.cos(-a), math.sin(-a)
+    return (EVA_X - (dx * ca - dy * sa), EVA_HIP + dx * sa + dy * ca)
+# Her two poses (pose sheet eva_v9, Tomas 12 Dec: one hand on the phone, the free fist on her hip; nothing crosses her body):
+#   him    - the rig's own 'out1': the phone level at arm's length, at Hoody (silhouette test 2/2 "photographing him")
+#   selfie - a selfie WITH the robot: she leans her head to it, the arm long and up, the phone upright over them both
+EVA_POSE = dict(him=dict(rig='him', lens=(EVA_X + 232 * HS + 30, BACK - 690 * HS + 112 * HS - 26)),
+                selfie=dict(rig='selfie', a=.22, head=.16, phone=(338, 945), tilt=1.3, lens=(334, 928)))
+_s = EVA_POSE['selfie']
+CV.EVA_PH['him'] = lambda x, hy, sh_y, waist_y, s: ((x - 232 * s, sh_y - 30 * s), math.pi / 2, ((x + 70 * s, waist_y + 8 * s), -1, 'fist', -1))   # 'out1' with the phone 27 px higher: clear of the seated robot's antenna
+CV.EVA_PH['selfie'] = lambda x, hy, sh_y, waist_y, s: (unlean(_s['phone'], _s['a']), math.pi / 2 - _s['tilt'] - _s['a'], ((x + 70 * s, waist_y + 8 * s), -1, 'fist', -1))
+def eva(c, expr='evacalm', pose='him', gaze=26, flash=0.0):
+    """Behind the sofa, mirrored (she faces right). Drawn before the sofa (it hides her from the hips down). flash: her phone's flash fires."""
+    p = EVA_POSE.get(pose) or dict(rig=pose, lens=(EVA_X + 182 * HS, BACK - 690 * HS + 112 * HS + 46 * HS)); a = p.get('a', 0.); x = EVA_X   # any other name is the rig's own pose (the older sheets' 'out2')
+    def fig(): c.save(); c.translate(x, BACK); c.scale(-1, 1); c.translate(-x, -BACK); CV.eva2(c, x, BACK, HS, expr, pose=p['rig'], gaze=-gaze, head_tilt=-p.get('head', 0.)); c.restore()
+    if a:
+        c.save(); c.rectangle(-400, EVA_HIP, W + 800, H); c.clip(); fig(); c.restore()                           # her hips and legs stand as they are
+        c.save(); c.translate(x, EVA_HIP); c.rotate(a); c.translate(-x, -EVA_HIP); c.rectangle(-400, -400, W + 800, EVA_HIP + 400); c.clip(); fig(); c.restore()   # she bends at the hips
+    else: fig()
+    if flash:                                                            # the flash, at the phone, in her own layer (the rig's flash is a grey disc in a still)
+        fx, fy = p['lens']; g = cairo.RadialGradient(fx, fy, 6, fx, fy, 120); g.add_color_stop_rgba(0, 1, 1, .92, .85 * flash); g.add_color_stop_rgba(1, 1, 1, .9, 0)
+        ell(c, fx, fy, 120, 120); c.set_source(g); c.fill()
+        for i in range(8):
+            t = i * math.pi / 4 + .2; r1 = 62 if i % 2 == 0 else 38
+            c.move_to(fx + 14 * math.cos(t), fy + 14 * math.sin(t)); c.line_to(fx + r1 * math.cos(t), fy + r1 * math.sin(t)); c.set_source_rgba(1, 1, 1, flash); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+        ell(c, fx, fy, 15, 15); c.set_source_rgba(1, 1, 1, flash); c.fill()
 
 def medal_on_chest(c, x, gy):
     """The same medal, the same size as on the hook, on a short ribbon round its neck: high on the chest, clear of the cat."""
@@ -115,12 +145,15 @@ def plaid_lap(c, x, top, w=236, h=44):
         c.move_to(fx, top + 26); c.curve_to(fx + dx, top + 50, fx + dx * 1.5, top + 70, fx + dx * 2, top + h + 16); c.set_source_rgba(.35, .06, .05, .4); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
     c.restore(); path(); c.set_source_rgb(*INK); c.set_line_width(8); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
 
-def robot_seated(c, medal=True, plaid=True, cat_on=True, slip=True, x=RX, **kw):
+def robot_seated(c, medal=True, plaid=True, cat_on=True, slip=True, x=RX, wave=False, **kw):
+    """wave: it waves at her phone with its far hand (the selfie); its other hand stays on the cushion, the cat sleeps on."""
+    pet = cat_on and not wave
     gy = SEAT_GY; hipy = SEAT_Y + SINK - 6
     kw.setdefault('eye', 'happy'); kw.setdefault('tilt', 7 if cat_on else 0)
     c.save(); c.translate(x, SEAT_Y + 6); c.scale(1, .22); c.arc(0, 0, 96, 0, 2 * math.pi); c.restore(); c.set_source_rgba(.16, .26, .12, .45); c.fill()   # the cushion dips under it
     c.save(); c.rectangle(0, 0, W, H); c.rectangle(x - 62, hipy + 8, 124, 400); c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.clip(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
-    AI.myai(c, x, gy, AS, arms=(ARM_REST, None if cat_on else ARM_REST), **kw); c.restore()   # only the rig's standing legs are masked; the hands stay whole
+    AI.myai(c, x, gy, AS, arms=(ARM_REST, None if pet else ('wave' if wave else ARM_REST)), **kw); c.restore()   # only the rig's standing legs are masked; the hands stay whole
+    ell(c, x, hipy + 64, 84, 13); c.set_source_rgba(.1, .2, .08, .22); c.fill()                                 # (G4 polish) its legs' shadow on the sofa's front
     feet = []
     for q, drop, toe in ((-1, 0, 0.), (1, 9, .28)):
         hip = (x + q * 34 * AS, hipy); knee = (x + q * 42 * AS, hipy + 20); foot = (knee[0] + (4 if q > 0 else 0), knee[1] + 51 + (drop - 9 if q > 0 else 0))
@@ -132,13 +165,15 @@ def robot_seated(c, medal=True, plaid=True, cat_on=True, slip=True, x=RX, **kw):
     if medal: medal_on_chest(c, x - 4, gy)
     if plaid: plaid_lap(c, x, hipy + 2)
     if cat_on:
+        ell(c, CAT_LAP[0] - 4, CAT_LAP[1] + 3, 78, 10); c.set_source_rgba(.25, .03, .03, .35); c.fill()            # (G4 polish) the cat's contact shadow on the plaid
         cat(c, *CAT_LAP, -CS, 'asleep', tail='low')
+    if pet:
         c.save(); c.translate(x, gy - 280 * AS); c.scale(AS, AS); c.set_line_cap(cairo.LINE_CAP_ROUND); AI.arm(c, 1, ARM_CAT); c.restore()   # its own arm, after the cat: the hand rests on the cat's back
     return gy
 
 CAT_AT = dict(right=(MARKS['cat'][0], SEAT_Y), left=(206, SEAT_Y))
 
-def frame(c, hoody_=None, eva_=('evacalm', 'out2'), robot=None, cat_='right', medal='hook', plaid='back', slippers='hoody', weather=None, fx=None):
+def frame(c, hoody_=None, eva_=('evacalm', 'him'), robot=None, cat_='right', medal='hook', plaid='back', slippers='hoody', weather=None, fx=None):
     """ONE function draws every state of the scene (G3 on): the set, then each cast member and prop in its state.
     hoody_: dict(x, expr, arms, feet, gaze, step, tiptoe, wet) | eva_: (expr, pose[, gaze, flash]) | robot: ('stand', x, y, kw) or ('seat', kw)
     cat_: right / left / lap / seatplaid | medal: 'hook', None, 'chest', ('free', cx, cy, spin, trail, limp[, 'front'])
@@ -150,7 +185,8 @@ def frame(c, hoody_=None, eva_=('evacalm', 'out2'), robot=None, cat_='right', me
     if medal == 'hook': SC.medal(c, *SC.A['medal'])
     SC.arrow(c); SC.glow(c); SC.rug(c); B['label'] = SC.label(c); SC.zone_line(c)
     SC.lamp(c)
-    if eva_: eva(c, *eva_)
+    if callable(eva_): eva_(c)                                                            # a pose drawn by a pose sheet (eva_v9), before it is approved into the film
+    elif eva_: eva(c, *eva_)
     SC.sofa(c)
     if plaid == 'back': SC.plaid(c, *SC.A['plaid'])
     SC.cup(c, *SC.A['cup'])
@@ -184,7 +220,7 @@ def frame(c, hoody_=None, eva_=('evacalm', 'out2'), robot=None, cat_='right', me
 
 def stage(c, beat):
     if beat == 'start': return frame(c, hoody_=dict(x=A_X), robot=('stand', *MARKS['robot_start'], dict(eye='happy', look=(16, -6))))
-    return frame(c, hoody_=dict(x=B_X, expr='deadpan', arms=('rest', 'ease'), feet='socks', gaze=-20), eva_=('laugh', 'out2'),
+    return frame(c, hoody_=dict(x=B_X, expr='deadpan', arms=('rest', 'ease'), feet='socks', gaze=-20), eva_=('laugh', 'him'),
                  robot=('seat', dict(look=(14, -4))), cat_='lap', medal='chest', plaid='lap', slippers='robot', weather=1)
 
 def shot(state, bar='HIS MEDAL'):

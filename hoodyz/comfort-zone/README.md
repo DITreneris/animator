@@ -1,27 +1,39 @@
 # Comfort Zone (Hoodyz) — V9 in work (12 Dec), v1–v8 frozen
 
-## V9 (12 Dec): a clean rebuild on one master scene — gates G1–G4 drawn, not yet animated
+## V9 (12 Dec): a clean rebuild on one master scene — gates G1–G5 drawn and measured, not yet animated
 
-Tomas's picks (12 Dec): the ending is Eva's photo that becomes frame 0 (no TV, no room); the lightning knocks the medal down and it rolls
-along the floor into the zone to the robot; one new clean file with a master scene and gates, stills to him after each gate; at the medal
-moment Eva turns her phone to the robot and at the very end back to Hoody, who snaps into the hero pose; the robot is naive and delighted,
-never smug; the robot sits in pose A2 (A's hanging legs, a hand on the cat, the plaid as cloth).
+Tomas's picks (12 Dec):
+- The ending is Eva's photo that becomes frame 0 (no TV, no room). The card carries his caption LEAVE YOUR COMFORT ZONE! on its bottom edge; the title bar turns back to HIS MEDAL only when the card has landed.
+- The lightning hits the sign, the hook flings the medal into the zone, it rolls along the floor to the robot.
+- One master scene with gates, stills to him after each gate.
+- Eva holds the phone in ONE hand (the free fist on her hip). At the medal moment she takes a **selfie with the robot** (it waves at the phone, the flash fires, the bar turns to ITS MEDAL); at the very end the phone goes back to Hoody, who poses with a forced smile.
+- The robot is naive and delighted, never smug. It sits in pose A2 (A's hanging legs, a hand on the cat, the plaid as cloth).
+- G4 polish (one round, closed): the floor label is free in the two close cameras; the medal 12 % bigger everywhere; Hoody's faces run pride > optimism > doubt > hope > shock > let down > forced smile; contact shadows under the cat and the robot's legs; drips off his cuffs and hem; a quieter arrow and a tighter lamp pool. His wrists and cuffs are left for the hands canon (a shared rig).
 
 | File | What it is | Sheets it writes |
 |---|---|---|
 | `scene_v9.py` | The master set: one coordinate system, the prop registry (anchor, parent, z, states), the cast's marks | `cz9_g1_set.png`, `cz9_g1_marks.png` (`python3 scene_v9.py g1`, exits 1 if a text box leaves the safe zone) |
-| `stage_v9.py` | The cast on their marks, the seated robot (A2), `frame()` draws any state of the scene | `cz9_g2_*.png` (`python3 stage_v9.py g2`) |
-| `sit_v9.py` | Pose sheets for the seated robot | `cz9_sit_sheet.png`, `cz9_sit_a2.png` |
+| `stage_v9.py` | The cast on their marks, Eva's two poses (`him`, `selfie`) and her flash, the seated robot (A2), `frame()` draws any state | `cz9_g2_*.png` (`python3 stage_v9.py g2`) |
+| `sit_v9.py`, `eva_v9.py` | Pose sheets: the seated robot; Eva's phone poses with their silhouette tests (`eva_test*/`) | `cz9_sit_*.png`, `cz9_eva_*.png` |
 | `g3_v9.py` | The object tests: 20 key stills (slippers 1–5, the seat 6–9, the medal's fall 10–15, the pick-up and the end 16–20) | `cz9_g3_*.png` |
 | `cam_v9.py` | The camera test: 14 shots, four cameras (WIDE, TWO, SOFA, ZONE), each a window on the master scene; measured checks | `cz9_g4_shots.png`, `cz9_g4_cameras.png` (exits 1 on a fault) |
+| `loop_v9.py` | The loop test: the photo card that becomes frame 0; the seam must be exact; lists every state the photo resets | `cz9_g5_loop.png`, `loop_test/strip.png` (exits 1 unless the seam is 0 of 255) |
+| `sound_v9/` | Tomas's recordings for the rain and the thunder, with how each is used | |
 
-v1–v8 are not imported by V9. `cast_cz2.py` got one opt-in hook (`EVA_PH`, empty by default) for Eva's phone pose towards the robot;
-v1–v8 were not re-rendered to compare.
+v1–v8 are not imported by V9. `cast_cz2.py` got one opt-in hook (`EVA_PH`, empty by default) for Eva's new phone poses and their free arm;
+v1–v8 were not re-rendered to compare. `cz9_sit_*.png` are the sheets Tomas approved the pose on; they were not redrawn after the polish.
 
-**Open after the G4 audit (outside, 8/10, "GO with polish"), waiting for Tomas:** may the floor label drop below y 1600 or be cropped in the
-TWO and SOFA shots (it frees the title bar from his hair); the medal 12 % bigger everywhere; Eva leaning over the sofa back to film the robot
-in shot 13. Known notes in TWO: the label cropped to "ZONE", his hair behind the title pill, the cat cut by the frame edge in shot 2.
-Not done yet: G5 (loop test), animation, sound. No cold test was run on the G3 v2 and G4 sheets.
+**Cold tests (two fresh viewers each, 12 Dec):** Eva photographing him one-handed 2/2; "photographing the robot" failed in five variants over two
+tests (the robot sits 165 px from her, the arm is 172 px), a selfie with it read 2/2 with a hedge; the ending's meaning read 2/2 after the
+caption ("just a slogan on a postcard", the cycle repeats); the way back to the start still reads as a reset device, not a cause (the cost of
+the photo ending, Tomas's pick; viewers saw the last six frames only).
+
+**Known notes:** in the TWO camera the label is cropped to "ZONE", the sign's bottom edge shows above the title bar, the cat is cut by the
+frame edge in shot 2; the cup on the sofa's arm stands in front of Eva's hip; Eva's skirt reaches the left frame edge in the wide.
+
+**Next:** animation (about 19 s, 14 shots): a silent cut with the motion measure and a cold mute test first, then sound (the rain and thunder
+from `sound_v9/`, a synthesised low rumble under the thunder), then QA. In-betweens still to draw: the foot leaving the slipper, the robot
+stepping into them, the medal's bounce, Eva swinging the phone back to him before his forced pose.
 
 ## v1–v8: FROZEN (30 Nov)
 
