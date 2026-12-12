@@ -30,6 +30,9 @@ ON_TOP = ("salute", "cup", "two", "two_s")
 DRAWN = []                                                  # every hand drawn since reset(): (matrix, draw args)
 DIRS = []                                                   # (d, arm) per hand drawn since reset(): to place a held prop
 LW = 2.0
+# Hard entry (12 Dec audit): off by default so frozen films rebuild byte for byte. New films call
+# canon_enforce.setup() / require(), which flips this on; then draw()/hand() refuse work without canon_hands.setup().
+STRICT = [False]
 
 
 PINCH_CLOSE = [0.0]                                                  # 0 = v10's open V .. 1 = the tips meet over the nose (Tomas 26 Nov: 'horns' 2/2)
@@ -37,6 +40,20 @@ PINCH_V4 = [False]                                                   # opt-in: t
 PINCH_V3 = [False]                                                   # opt-in: the C-shaped pinch (review 26 Nov)
 PINCH_V2 = [False]                                                   # opt-in: the simpler pinch (index and thumb straight)
 PALM_VAR = [False]                                                    # opt-in: palm fingers of unequal length (One Star)
+
+
+def _guard():
+    """Refuse a hand draw when STRICT is on and canon_hands.setup() has not run in this process."""
+    if not STRICT[0]:
+        return
+    import canon_hands as ch
+    if not ch._SET[0]:
+        raise RuntimeError(
+            "hands canon: draw refused without canon_hands.setup(). "
+            "New film: import canon_enforce; canon_enforce.setup(). "
+            "Frozen film: leave hands_ps.STRICT off (default)."
+        )
+
 
 def reset(left="relax", right="relax"):
     GEST[0] = (left, right); _N[0] = 0; LATE.clear(); DIRS.clear(); DRAWN.clear()
@@ -93,6 +110,7 @@ def _wrist(c, w, skin):
 
 def hand(k, hx, hy, w, skin, seed, d, side):
     """kit.HAND hook. The forearm runs along d into (hx, hy); arms arrive screen-left first."""
+    _guard()
     g = GEST[0][_N[0] % 2]; arm = -1 if _N[0] % 2 == 0 else 1; _N[0] += 1
     DIRS.append((d, arm))
     DRAWN.append((k.c.get_matrix(), (g, hx, hy, w * 1.25, skin, d, arm)))   # record only (a held prop may redraw it on top)
@@ -194,6 +212,7 @@ def _glove(k, g, hx, hy, w, skin, d, arm):
 
 def draw(k, g, hx, hy, w, skin, d, arm):
     """arm: -1 his left arm as we see it (screen-left), 1 screen-right. w: the hand's width."""
+    _guard()
     if GLOVE[0] is not None and g in GLOVE_SHAPES:
         return _glove(k, g, hx, hy, w, skin, d, arm)
     c = k.c

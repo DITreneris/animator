@@ -22,6 +22,7 @@ A shot is staged on the set's own page, not re-measured from an old film.
 
 ## Hands
 
+- **Agent on-ramp:** [`HANDS.md`](HANDS.md). New scripts: `canon_enforce.setup()` (STRICT refuses draws without `canon_hands.setup()`). Frozen films stay off STRICT.
 - **Rules and the job table:** [`../docs/rules-hands-and-phones.md`](../docs/rules-hands-and-phones.md). Name the job from the table before drawing. A new job is a new row on that page.
 - **The picture of the table:** [`the-blueprint/rough_work/pic_hands/bp_hand_classes_v4.png`](the-blueprint/rough_work/pic_hands/bp_hand_classes_v4.png). Male hand width 17, female 15, the same shapes, no nail. The robot has two: at rest and the gripper.
 - **Which drawing each row uses:** `ACCEPTED` in [`src/bp_hand_sheet_v4.py`](src/bp_hand_sheet_v4.py). Today `grab` and `pinch` are v2, `phone_grip` is v4b (one silhouette: forearm, palm, the side of the hand, three fingers over the far edge, the thumb on the near edge). Every other row is as on the v2 sheet.
