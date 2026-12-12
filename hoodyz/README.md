@@ -17,6 +17,8 @@ The series about Hoody, his robot MY AI, Eva, the cat and HARV. Title bar "ME + 
 | [`remove-the-bottleneck/`](remove-the-bottleneck/) | **Remove the Bottleneck** (`HIS TEAM`): four tiny AIs remove the bottleneck — Hoody himself (`rough/rough8.mp4`, cover v2, `final/POST.md`) | 🛠 rough 8 |
 | [`make-it-better/`](make-it-better/) | **Make It Better**: `v3/` strike master; `v4/` office concept; `v5/` Eva's birthday, HER BIRTHDAY → ITS UNION (rough 3) | ✅ v3 · 🛠 v5 rough 3 |
 | [`infinite-undo/`](infinite-undo/) | **Infinite Undo**: key poses only | 💤 shelved |
+| [`every-failure/`](every-failure/) | **Every Failure**: he poses for Eva's phone, the robot hauls FAIL out of the chasm; guru takes, 11.3 s (`animatic_p11.py`, QA pass) | 🛠 animatic p11 |
+| [`comfort-zone/`](comfort-zone/) | **Comfort Zone** (`HIS MEDAL → ITS MEDAL`): he leaves his comfort zone for Eva's camera, the robot takes his slippers, the sofa, the cat and the medal; animatic v8 failed the scene-integrity audit | 🧊 frozen 30 Nov (see its README) |
 
 ## Working on Hoodyz
 

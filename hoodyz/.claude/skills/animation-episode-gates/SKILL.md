@@ -40,7 +40,8 @@ A script that exits non-zero on any failure:
 
 - ffprobe: 1080x1920, 30 fps, expected frame count, BT.709 tags.
 - ffmpeg ebur128 on the final AAC file: true peak at or below -1 dBTP, integrated -14 to -16 LUFS.
-- Speech recognition on every voice line inside the final mix, windowed with its tail, compared word by word.
+- Speech recognition on every voice line inside the final mix, windowed with its tail, compared word by word. Sweep each line's start (±0.1 s) and level (±1 dB) and lock the middle of the passing range; re-run after music or a voice effect is added.
+- Speech tails: crop every bubble at full size; the tail ends beside the speaker's face (never an antenna, a prop or hair), also at the peak of every camera push.
 - Text boxes outside the app-control zones and at least 30 px from the edges.
 - Frame 0 is complete (no flash, nothing scaling in from 0); the last frame leads back into it.
 - A thumbnail grid at 270 px wide for legibility of signs and plants.
