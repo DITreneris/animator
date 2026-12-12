@@ -133,7 +133,7 @@ def shoe(c, x, y, s, q, k=1.2, toe=0.0):
     c.restore()
 
 FREE = {}
-def hoody2(c, x, gy, s, expr='calm', variant='full', gaze=0, arms=('rest', 'rest'), rock=None, crouch=0.0, step=None):
+def hoody2(c, x, gy, s, expr='calm', variant='full', gaze=0, arms=('rest', 'rest'), rock=None, crouch=0.0, step=None, head=None, step_l=None):
     """Hoody, standing. variant 'light' (shoes, pocket, cuffs) or 'full' (the audit's proportions too)."""
     full = variant == 'full'
     head_k = .9 if full else 1.0; tw = .88 if full else 1.0
@@ -144,9 +144,10 @@ def hoody2(c, x, gy, s, expr='calm', variant='full', gaze=0, arms=('rest', 'rest
         hip = (x + q * 38 * s * tw, waist - 6 * s); knee = (x + kx * s, waist + 140 * s - ease * s); ank = (x + fx * s, gy - 22 * s)
         if crouch: knee, ank = F.ik2(hip, (x + (fx + q * crouch * .5) * s, gy - 22 * s), 146 * s, 140 * s, -q)
         if step and q > 0: knee, ank = F.ik2(hip, step, 146 * s, 140 * s, -1)          # this foot steps to a point (fixed bones)
+        if step_l and q < 0: knee, ank = F.ik2(hip, step_l, 146 * s, 140 * s, -1)      # (opt-in, V9 walk) the left foot too, the knee forward like the right's
         if full: taper(c, [hip, knee, ank], [52 * s, 40 * s, 30 * s], JEANS)
         else: taper(c, [hip, knee, ank], [44 * s, 40 * s, 38 * s], JEANS)
-        shoe(c, ank[0] + q * 2 * s, (ank[1] + 12 * s) if (step and q > 0) else gy - 10 * s, s, q, k=1.2 if full else 1.1)
+        shoe(c, ank[0] + q * 2 * s, (ank[1] + 12 * s) if ((step and q > 0) or (step_l and q < 0)) else gy - 10 * s, s, q, k=1.2 if full else 1.1)
     # the jeans hip block: joins hoodie and legs (no more legs straight out of the jumper)
     rr(c, x - 70 * s * tw, waist - 40 * s, 140 * s * tw, 62 * s, 22 * s); fs(c, JEANS, max(3, 7 * s))
     if full:                                                                     # hood: a soft collar of fabric behind the neck
@@ -191,6 +192,11 @@ def hoody2(c, x, gy, s, expr='calm', variant='full', gaze=0, arms=('rest', 'rest
           'fanout': lambda q, sh: ((sh[0] + q * 168 * s, sh[1] - 12 * s), -q, 'fan', -1),
           'fanup': lambda q, sh: ((sh[0] + q * 140 * s, sh[1] - 160 * s), q, 'fan', -1),
           'free': lambda q, sh: FREE[q]}                                 # v2: a target placed by the animatic (in-betweens)
+    if ARM_MIX:                                                              # opt-in (V9 motion): 'mix' = an in-between of two named arm poses; empty = as before
+        def _mix(q, sh, T=dict(TG)):
+            A, B, u = ARM_MIX[q]; (ta, ba, sa, xa), (tb, bb, sb, xb) = T[A](q, sh), T[B](q, sh)
+            return ((ta[0] + (tb[0] - ta[0]) * u, ta[1] + (tb[1] - ta[1]) * u), bb if u > .5 else ba, sb if u > .5 else sa, xb if u > .5 else xa)
+        TG['mix'] = _mix
     hands_out = []
     for q, a in zip((-1, 1), arms):
         sh = (x + q * (W_ - 14 * s), neck + 18 * s)
@@ -211,11 +217,12 @@ def hoody2(c, x, gy, s, expr='calm', variant='full', gaze=0, arms=('rest', 'rest
             for st, col in ((24 * s, INK), (13 * s, SKIN_H)):
                 c.move_to(q * 50 * s, by - 44 * s); c.line_to(q * 34 * s, by - 26 * s); c.set_source_rgb(*col); c.set_line_width(st); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
             c.restore()
-    K.hoodyz_head(c, x, hy, s * head_k, era='young', expr=expr, gaze=gaze)
+    K.hoodyz_head(c, x, hy, s * head_k, era='young', expr=expr, gaze=gaze, **(head or {}))      # head (opt-in, V9): op (mouth open), blink, f; None = as before
     return hands_out, rock_c
 
+ARM_MIX = {}                                                             # opt-in (V9 motion): q -> (pose A, pose B, u) for arms='mix'
 EVA_PH = {}                                                              # opt-in (V9): extra phone poses, name -> fn(x, hy, sh_y, waist_y, s) -> ((px, py), rot[, free]); free = (target, bend, shape, thumb side) for the other arm, else it holds the phone too like 'out2'. Empty = every film as before
-def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, head_tilt=0, flash=0.0):
+def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, head_tilt=0, flash=0.0, head=None):
     """Eva in the summer dress: shoulders, waist, hips; weight on her right leg (screen-left), the other knee eased forward."""
     hy = gy - 690 * s
     hipy = gy - 300 * s; waist_y = hy + 300 * s; sh_y = hy + 112 * s           # shoulders up under the chin: no floating head
@@ -289,7 +296,7 @@ def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, 
         if pose == 'shoot':                                                             # the second hand: palm under the phone, its thumb up to the shutter
             c.save(); c.translate(*P(6, 62)); c.rotate(prot); rr(c, -34 * s, -8 * s, 66 * s, 34 * s, 15 * s); c.set_source_rgb(*SKIN_E); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke(); c.restore()
             cap(P(26, 56), P(20, 30), 11 * s)
-    EVA.eva_head(c, x, hy, .74 * s, expr, gaze, head_tilt)
+    EVA.eva_head(c, x, hy, .74 * s, expr, gaze, head_tilt, **(head or {}))                      # head (opt-in, V9): blink, op; None = as before
 
 def hold_stone(c, x, gy, s, word='LATE'):
     """Hoody holding a stone up on one palm: heel under it (drawn by hoody2), the stone, then the fingertips over its front."""

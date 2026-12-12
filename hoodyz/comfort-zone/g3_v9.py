@@ -38,17 +38,17 @@ LAND_X, STOP_X = 590, 470                                               # it lan
 FALL = [
  ('10 rain; on tiptoe he reaches, a palm short', dict(hoody_=REACH, weather=1, **COMFY)),
  ('11 lightning hits the sign: the hook flings it', dict(hoody_=dict(REACH, expr='shock'), weather=1, fx=dict(bolt=1, jerk=.11, spark=1), medal=('free', HOOKC[0] - 44, HOOKC[1] - 6, -.5, -.5, .2, 'front'), **COMFY)),
- ('12 it flies over the line, into the zone', dict(hoody_=SHOCK, weather=1, medal=('free', 628, 1070, -1.6, -.9, .4, 'front'), **COMFY)),
+ ('12 it flies over the line, into the zone', dict(hoody_=SHOCK, weather=1, medal=('free', 612, 1170, -1.6, -.9, .4, 'front'), **COMFY)),
  ('13 it lands on its edge', dict(hoody_=SHOCK, weather=1, fx=dict(hit=(LAND_X, FRONT + 6)), medal=('free', LAND_X, fl, -2.4, -1.1, .8, 'front'), **COMFY)),
- ('14 it rolls on, the ribbon dragging', dict(hoody_=SHOCK, weather=1, medal=('free', 520, fl, -4.0, .12, 1.0, 'front'), **COMFY)),
- ('15 it stops at the sofa, under the slippers', dict(hoody_=SHOCK, weather=1, medal=('free', STOP_X, fl, -5.5, .2, 1.0, 'front'), robot=('seat', dict(look=(10, 20), eye='wide')), cat_='lap', plaid='lap', slippers='robot')),
+ ('14 it rolls on, the ribbon dragging', dict(hoody_=dict(SHOCK, expr='realise'), weather=1, medal=('free', 520, fl, -4.0, .12, 1.0, 'front'), **COMFY)),
+ ('15 it stops at the sofa, under the slippers', dict(hoody_=dict(SHOCK, expr='realise'), weather=1, medal=('free', STOP_X, fl, -5.5, .2, 1.0, 'front'), robot=('seat', dict(look=(10, 20), eye='wide')), cat_='lap', plaid='lap', slippers='robot')),
 ]
 PX = STOP_X + MD - 4 + 139                                              # where it lands: bent, its left hand (pose 30/10, lean .22) closes on the disc's near edge, the disc showing whole beside it
 DOWN = dict(slippers='robot', plaid='seat', cat_='left', weather=1)   # the cat jumps back to the left cushion when it hops down
 PICK = [
- ('16 the robot hops down beside it', dict(hoody_=SHOCK, medal=('free', STOP_X, fl, -5.5, .2, 1.0), robot=('stand', 540, FRONT - 56, dict(eye='wide', look=(-10, 18), arms=('wave', 'wave'), air=56)), **DOWN)),
- ('17 it bends: its hand on the medal', dict(hoody_=SHOCK, medal=('free', STOP_X, fl, -5.5, .2, 1.0), robot=('stand', PX, FRONT, dict(eye='wide', look=(-20, 18), arms=((30, 10), 'down'), rot=-.22)), **DOWN)),
- ('18 it lifts it: a shiny thing!', dict(hoody_=SHOCK, eva_=('charmed', 'him', 10), medal=None, robot=('stand', PX, FRONT, dict(eye='wide', look=(-22, 8), arms=((95, 30), 'down'), held='L', tilt=-8)), **DOWN)),
+ ('16 the robot hops down beside it', dict(hoody_=dict(SHOCK, expr='disbelief'), medal=('free', STOP_X, fl, -5.5, .2, 1.0), robot=('stand', 540, FRONT - 56, dict(eye='wide', look=(-10, 18), arms=('wave', 'wave'), air=56)), **DOWN)),
+ ('17 it bends: its hand on the medal', dict(hoody_=dict(SHOCK, expr='disbelief'), medal=('free', STOP_X, fl, -5.5, .2, 1.0), robot=('stand', PX, FRONT, dict(eye='wide', look=(-20, 18), arms=((30, 10), 'down'), rot=-.22)), **DOWN)),
+ ('18 it lifts it: a shiny thing!', dict(hoody_=dict(SHOCK, expr='resent'), eva_=('charmed', 'him', 10), medal=None, robot=('stand', PX, FRONT, dict(eye='wide', look=(-22, 8), arms=((95, 30), 'down'), held='L', tilt=-8)), **DOWN)),
  ('19 ITS MEDAL: a selfie with the robot', dict(hoody_=dict(SHOCK, expr='deadpan', wet=True), weather=1, eva_=EVA_BOT, medal='chest', **dict(COMFY, robot=('seat', dict(look=(-10, -16), wave=True))))),
  ('20 phone back on him: he poses', dict(hoody_=dict(OUT, wet=True, expr='forced'), weather=1, eva_=EVA_HIM, medal='chest', **COMFY)),
 ]

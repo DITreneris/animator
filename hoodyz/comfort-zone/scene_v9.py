@@ -21,7 +21,7 @@ RUG = (350, GL + 12, 362, 92)                                            # centr
 SOFA = (110, 510)                                                        # x0, x1
 SEAT_Y = GL - 160                                                        # the top of the seat cushion
 LAMP_X, LAMP_H = 496, 745                                                # behind the sofa's right arm, tall: the shade hangs above every head (G2: at 590 it met his hair and Eva's phone)
-SIGN = (828, 620, 232, 150)                                              # (G1 audit) 40 px higher: the medal hangs 70 px clear of his hair                                              # centre x, y, plate w, h; the post at its right end
+SIGN = (828, 540, 232, 150)                                              # (Tomas 12 Dec, the leap) 80 px higher again: he leaps under the medal, which hangs over his path                                              # (G1 audit) 40 px higher: the medal hangs 70 px clear of his hair                                              # centre x, y, plate w, h; the post at its right end
 POST_X = SIGN[0] + SIGN[2] / 2 + 14
 HOOK = (SIGN[0] - SIGN[2] / 2 + 22, SIGN[1] + SIGN[3] / 2 + 13)          # under the plate's left end: the prize hangs over the line
 MEDAL_K = .874                                                           # (G4 polish, Tomas 12 Dec) +12 % everywhere: one size on the hook, in the air, in the hand, on the chest
@@ -108,12 +108,25 @@ def cup(c, x, y, steam=True):
         for k in (-1, 1): c.move_to(k * 6, -40); c.curve_to(k * 6 - 6, -52, k * 6 + 6, -60, k * 6, -72); c.set_source_rgba(1, 1, 1, .7); c.set_line_width(4); c.stroke()
     c.restore()
 
-def slipper(c, x, y, q=1, s=.877):
-    shadow(c, x + q * 6, y + 8, 40 * s, .25)
-    c.save(); c.translate(x, y); c.scale(q * s, s)
-    c.move_to(-30, 8); c.curve_to(-32, -16, -4, -24, 14, -16); c.curve_to(34, -10, 46, -2, 44, 10); c.line_to(-30, 10); c.close_path(); fs(c, hx('d98c5f'), 5)
-    for i in range(5): ell(c, -18 + i * 9, -16 + abs(i - 2) * 2, 8, 6); c.set_source_rgb(*hx('f6e3cf')); c.fill()
-    c.restore()
+# HIS SLIPPERS (Tomas 12 Dec, prop sheet: B, white bunny slippers; peach on the orange rug read 4/10 on a phone, four cold reads missed them).
+# One design everywhere (on the floor, on his feet, on the robot's): white, pink inside, two eyes and a pink nose on each, two ears
+# leaning forward (15 % shorter than the sheet: they read as antennae). EAR['flop'] bends the ears for a moment when a foot drops in.
+ENVS = {}                                                                # opt-in (V9 motion): sway (the medal on its hook), chase (the sign's bulbs), lamp_off; empty = stills as before
+BUNNY_K = 1.25                                                          # 25 % bigger than the old pair (the two stay apart on the rug)
+EAR = {'flop': 0.0}
+def bunny(c):
+    """One bunny slipper in its own units: toe to +x, the sole on y = 10."""
+    W_, P_ = hx('fbfbfb'), hx('f4a7b9')
+    c.translate(12, 0)                                                   # the foot (the origin) sits in the opening, not on the heel: the two heels part (Tomas: two slippers, not one prop)
+    for ex, r in ((12, -.12), (23, .26)):                               # the ears, behind the body
+        c.save(); c.translate(ex, -14); c.rotate(r + .28 + EAR['flop']); ell(c, 0, -18.5, 6.5, 18.5); fs(c, W_, 4); ell(c, 0, -17, 3.2, 12.5); c.set_source_rgb(*P_); c.fill(); c.restore()
+    c.move_to(-30, 8); c.curve_to(-32, -16, -4, -24, 14, -16); c.curve_to(34, -10, 46, -2, 44, 10); c.line_to(-30, 10); c.close_path(); fs(c, W_, 5)
+    ell(c, -17, -12, 10, 5); c.set_source_rgb(*P_); c.fill()                                   # the opening: the foot goes in here
+    for ex in (25, 34): ell(c, ex, -5, 3.2, 3.8); c.set_source_rgb(*INK); c.fill(); ell(c, ex + .8, -6.3, 1, 1); c.set_source_rgb(1, 1, 1); c.fill()
+    ell(c, 41, 1, 3.6, 2.8); c.set_source_rgb(*P_); c.fill()                                    # the nose, on the toe
+def slipper(c, x, y, q=1, s=.96):                                        # (was .877) the size they have on his feet (HS*1.2) and on the robot's (AS*1.1)
+    shadow(c, x + q * 6, y + 8, 40 * s * BUNNY_K, .3)
+    c.save(); c.translate(x, y); c.scale(q * s * BUNNY_K, s * BUNNY_K); bunny(c); c.restore()
 
 def sign(c, glint=0.0, jerk=0.0, spark=False):
     """jerk: the plate kicked about its brackets (radians; + lifts the hook's end) when the lightning hits its right corner."""
@@ -128,7 +141,9 @@ def sign(c, glint=0.0, jerk=0.0, spark=False):
     rr(c, x - w / 2 - 13, y - h / 2 - 13, w + 26, h + 26, 32); fs(c, hx('bfe0ff'), 8)
     rr(c, x - w / 2, y - h / 2, w, h, 22); fs(c, hx('14224a'), 5)
     for i in range(9):
-        for yy in (y - h / 2 - 6, y + h / 2 + 6): ell(c, x - w / 2 + 9 + i * (w - 18) / 8, yy, 5.5, 5.5); c.set_source_rgb(1, 1, 1); c.fill()
+        for j, yy in enumerate((y - h / 2 - 6, y + h / 2 + 6)):
+            on = ENVS.get('chase') is None or (i + j + ENVS['chase']) % 3 == 0
+            ell(c, x - w / 2 + 9 + i * (w - 18) / 8, yy, 5.5 if on else 4.5, 5.5 if on else 4.5); c.set_source_rgb(*((1, 1, 1) if on else (.45, .6, .85))); c.fill()
     txt(c, 'WHERE THE', x, y - 44, 26, hx('bfe0ff'), lw=0); txt(c, 'MAGIC', x, y + 2, 64, hx('ffe27a'), lw=0); txt(c, 'HAPPENS', x, y + 50, 28, hx('bfe0ff'), lw=0)
     c.move_to(HOOK[0], HOOK[1]); c.line_to(HOOK[0], HOOK[1] + 20); c.set_source_rgb(*hx('bfe0ff')); c.set_line_width(6); c.stroke()   # the hook
     if spark:
@@ -162,14 +177,14 @@ def medal_free(c, cx, cy, spin=0.0, trail=-math.pi / 2, limp=1.0, k=MEDAL_K):
     ell(c, 0, 0, r, r); fs(c, F.GOLD, 6); ell(c, 0, 0, 30 * k, 30 * k); c.set_source_rgb(*hx('ffe27a')); c.fill(); txt(c, '1', 0, 2 * k, 44 * k, hx('a8780f'), lw=0)
     c.restore()
 
-def cloud(c, x, y, rain=1.0, seed=3):
+def cloud(c, x, y, rain=1.0, seed=3, t=0):
     """keys_v1's cloud, unchanged (1.25x)."""
     import random
     for bx, by, r in ((-70, 10, 46), (-20, -14, 60), (40, -6, 54), (86, 14, 40), (0, 24, 50)): ell(c, x + bx * 1.25, y + by * 1.25, r * 1.25, r); c.set_source_rgb(*hx('2a3354')); c.fill()
     for bx, by, r in ((-70, 10, 46), (-20, -14, 60), (40, -6, 54), (86, 14, 40)): ell(c, x + bx * 1.25, y + by * 1.25 - 10, r, r * .62); c.set_source_rgb(*hx('3b4670')); c.fill()
     r_ = random.Random(seed)
     for _ in range(int(30 * rain)):
-        rx, ry = x + r_.uniform(-130, 130), y + 60 + r_.uniform(0, 760)
+        rx, ry = x + r_.uniform(-130, 130), y + 60 + (r_.uniform(0, 760) + t * 34) % 760     # t (frames, V9 motion): the drops fall; t=0 draws as before
         c.move_to(rx, ry); c.line_to(rx - 7, ry + 30); c.set_source_rgba(.7, .85, 1, .8); c.set_line_width(4); c.stroke()
 
 def bolt(c, x0, y0, x1, y1, seed=2):
