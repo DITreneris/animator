@@ -33,6 +33,7 @@ FILES = {                                     # uptimez path -> animator path
     "src/hands_v8_quiet.py": "uptimez/src/hands_v8_quiet.py",
     "src/arm_taper.py": "uptimez/src/arm_taper.py",
     "src/hands_cuff.py": "uptimez/src/hands_cuff.py",
+    "src/canon_picture.py": "uptimez/src/canon_picture.py",
     "docs/rules-hands-and-phones.md": "docs/rules-hands-and-phones.md",
 }
 
@@ -80,8 +81,12 @@ def pull(src_dir):
         f.write("\n")
     print("canon sync: pulled uptimez %s" % head[:7])
     ok = check()
-    st = subprocess.run([sys.executable, "canon_hands.py"], cwd=os.path.join(ROOT, "uptimez", "src"))
-    return ok and st.returncode == 0
+    src = os.path.join(ROOT, "uptimez", "src")
+    st = subprocess.run([sys.executable, "canon_hands.py"], cwd=src)
+    pic = subprocess.run([sys.executable, "canon_picture.py"], cwd=src)
+    if pic.returncode != 0:
+        print("canon sync: canon_picture.py self-test failed after pull (picture gate)")
+    return ok and st.returncode == 0 and pic.returncode == 0
 
 
 def plant():
