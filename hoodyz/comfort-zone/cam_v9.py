@@ -16,13 +16,14 @@ CAMS = dict(
     WIDE=(1.0, 0, 0),
     SOFA=(1.7, 0, 640),                                                  # Eva, the sofa, the robot's seat, the whole COMFORT ZONE label; he is wholly out
     ZONE=(1.55, 0, 570),                                                 # the whole zone to its line: where the medal lands and rolls; he is wholly out
+    FEET=(4.4, 615 - 1080 / 8.8, 1205),                                  # (Tomas 12 Dec, 1A) at the floor on his slippers: only the feet that step into them
     TWO=(1.918, 402, 668),                                                # Hoody and what is at his feet: his slippers, later the robot at the medal. Eva wholly out; the label is cropped to its word ZONE
 )
 K = {t.split()[0]: st for t, st in G.SLIPPERS + G.SEATK + G.FALL + G.PICK}
 SHOTS = [                                                                # shot, camera, the G3 key it shows, what it must tell
     ('1 hero pose for her photo', 'WIDE', '1'), ('2 a foot out of the slipper', 'TWO', '2'), ('3 outside; slippers stay', 'WIDE', '3'),
     ('4 the robot steps into them', 'WIDE', '5'), ('5 it sits', 'SOFA', '7'), ('6 plaid, cat', 'SOFA', '9'),
-    ('7 rain; he reaches', 'WIDE', '10'), ('8 lightning: the medal flies', 'WIDE', '11'), ('9 it lands in the zone', 'ZONE', '13'),
+    ('7 rain; he reaches', 'WIDE', '10'), ('8 lightning: the medal flies', 'WIDE', '11'), ('9a it flies in over the line', 'ZONE', '12'), ('9 it lands in the zone', 'ZONE', '13'),
     ('10 it stops under the slippers', 'ZONE', '15'), ('11 the robot bends to it', 'TWO', '17'), ('12 it lifts it', 'TWO', '18'),
     ('13 ITS MEDAL: selfie with it', 'WIDE', '19'), ('14 he poses again: the photo', 'WIDE', '20'),
 ]
@@ -68,7 +69,7 @@ def check(name, state, cam):
 
 if __name__ == '__main__':
     font = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 20); tw = 432; th = int(tw * H / W)
-    cols = 7; rows = (len(SHOTS) + cols - 1) // cols
+    cols = 8; rows = (len(SHOTS) + cols - 1) // cols
     out = Image.new('RGB', (cols * tw, rows * (th + 34)), (22, 22, 22)); d = ImageDraw.Draw(out); bad = 0
     for i, (name, cam, key) in enumerate(SHOTS):
         st = K[key]; bar = 'ITS MEDAL' if st.get('medal') == 'chest' else 'HIS MEDAL'

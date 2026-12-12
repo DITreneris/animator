@@ -19,9 +19,8 @@ def shoe(c, x, y, s, q, k=1.2, toe=0.0):
     tip = FEET.get('tip', 0)
     c.save(); c.translate(x, y + tip); c.rotate(toe); c.scale(q * s * k, s * k)
     if tip: c.translate(36, 8); c.rotate(.46); c.translate(-36, -8)                # on tiptoe: the heel up, the toes on the floor
-    if m == 'slippers':
-        c.move_to(-30, 8); c.curve_to(-32, -16, -4, -24, 14, -16); c.curve_to(34, -10, 46, -2, 44, 10); c.line_to(-30, 10); c.close_path(); fs(c, hx('d98c5f'), 5)
-        for i in range(5): ell(c, -18 + i * 9, -16 + abs(i - 2) * 2, 8, 6); c.set_source_rgb(*hx('f6e3cf')); c.fill()
+    if m == 'slippers':                                                     # HIS SLIPPERS: the same bunny as on the floor (scene_v9.bunny), the same size
+        c.scale(SC.BUNNY_K, SC.BUNNY_K); SC.bunny(c)
     else:
         c.move_to(-24, 6); c.curve_to(-26, -14, -4, -16, 10, -10); c.curve_to(26, -6, 36, 0, 36, 8); c.line_to(-24, 8); c.close_path(); fs(c, hx('c9ccd6'), 5)
         c.move_to(-8, -12); c.line_to(-8, 6); c.set_source_rgb(*hx('9aa0b0')); c.set_line_width(4); c.stroke()
@@ -29,11 +28,13 @@ def shoe(c, x, y, s, q, k=1.2, toe=0.0):
 CV.shoe = shoe
 
 # ---- the cat (animatic_v3.cat2, unchanged)
+CATFX = {}
 TAB, TAB_D, PINK, CREAM = hx('e8a04a'), hx('b56f22'), hx('f29aa6'), hx('fbe7c6')
 def cat(c, x, y, s=CS, state='asleep', look=1, tilt=0., tail='up'):
     c.save(); c.translate(x, y); c.scale(s, abs(s))
-    if tail == 'low': c.move_to(-82, -22); c.curve_to(-128, -18, -150, -30, -146, -54); c.curve_to(-144, -66, -128, -66, -126, -54)   # V9: the tail curled low on the plaid, clear of the medal
-    else: c.move_to(-82, -26); c.curve_to(-150, -30, -150, -110, -108, -132); c.curve_to(-96, -140, -84, -130, -92, -118)
+    w = CATFX.get('wag', 0.)                                                 # opt-in (V9 motion): the tail's tip swings
+    if tail == 'low': c.move_to(-82, -22); c.curve_to(-128, -18, -150, -30, -146 + w * .6, -54 - w * .5); c.curve_to(-144 + w * .6, -66 - w * .5, -128 + w * .6, -66 - w * .5, -126 + w * .6, -54 - w * .5)   # V9: the tail curled low on the plaid, clear of the medal
+    else: c.move_to(-82, -26); c.curve_to(-150, -30, -150 + w, -110, -108 + w * 1.6, -132); c.curve_to(-96 + w * 1.6, -140, -84 + w * 1.6, -130, -92 + w * 1.6, -118)
     c.set_source_rgb(*INK); c.set_line_width(26); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke_preserve(); c.set_source_rgb(*TAB); c.set_line_width(14); c.stroke()
     ell(c, 0, -34, 92, 42); fs(c, TAB, 8)
     for i in range(4): c.arc(-50 + i * 28, -56, 20, math.pi * 1.2, math.pi * 1.8); c.set_source_rgb(*TAB_D); c.set_line_width(7); c.stroke()
@@ -56,6 +57,9 @@ def cat(c, x, y, s=CS, state='asleep', look=1, tilt=0., tail='up'):
 # ---- his hero face (world_v3's, unchanged): set brows, a grin, eyes to the camera
 K = F.K
 K.FACES['hero'] = ('open', ('set', 'set'), 'grin')
+K.FACES['realise'] = ('big', ('worried', 'worried'), 'flat')                # (faces sheet, Tomas 12 Dec) shots 9-12: shock > realise > disbelief > resent; cold 2/2 read it as a progression
+K.FACES['disbelief'] = ('big', ('raised', 'flat'), 'wobble')
+K.FACES['resent'] = ('half', ('angry', 'angry'), 'frown')                   # the face carries it; the arms stay as they are (no body variant read, 0/2)
 K.FACES['doubt'] = ('open', ('raised', 'flat'), 'meh')                    # (G4 polish) watching the robot take his place: one brow up, the mouth unsure
 K.FACES['forced'] = ('open', ('worried', 'worried'), 'grit')              # the last pose: a smile through gritted teeth, the brows giving him away
 _mouth = K.mouth
@@ -72,10 +76,11 @@ def brow(c, q, kind):
 K.brow = brow
 
 # ---- the cast on their marks
-def hoody(c, x, expr='hero', arms=('hip', 'pointfwd'), feet='slippers', gaze=14, step=None, tiptoe=0, wet=False):
+def hoody(c, x, expr='hero', arms=('hip', 'pointfwd'), feet='slippers', gaze=14, step=None, tiptoe=0, wet=False, step_l=None, crouch=0.0, free=None, head=None, air=0.0):
     if wet: ell(c, x + 4, MID + 12, 128, 17); c.set_source_rgba(.55, .75, 1, .3); c.fill_preserve(); c.set_source_rgba(.75, .88, 1, .55); c.set_line_width(3); c.stroke()   # a puddle under him
-    SC.shadow(c, x, MID, 78 * HS, .3)
-    FEET['mode'] = feet; FEET['tip'] = tiptoe; out = CV.hoody2(c, x, MID - tiptoe, HS, expr, 'light', gaze=gaze, arms=arms, step=step); FEET['mode'] = 'shoes'; FEET['tip'] = 0
+    SC.shadow(c, x, MID, 78 * HS * (1 - min(.5, air / 300.)), .3 * (1 - min(.6, air / 200.)))   # air: in a jump the shadow stays on the floor and shrinks
+    FEET['mode'] = feet; FEET['tip'] = tiptoe; saved = dict(CV.FREE); CV.FREE.update(free or {})
+    out = CV.hoody2(c, x, MID - tiptoe - air, HS, expr, 'light', gaze=gaze, arms=arms, step=step, step_l=step_l, crouch=crouch, head=head); CV.FREE.clear(); CV.FREE.update(saved); FEET['mode'] = 'shoes'; FEET['tip'] = 0
     if wet:                                                              # soaked: drops fall off his hood, sleeves and hem
         for dx, dy, k in ((-98, -150, 1.), (100, -158, 1.), (-44, -206, .9), (36, -202, .9), (-92, -96, .7), (104, -84, .7), (-40, -150, .7), (-150 * 0 + 60, -120, .6)):   # (G4 polish) water running OFF him: drips under his cuffs and hem, smaller drops falling below them (drops on his body read as sweat)
             c.save(); c.translate(x + dx, MID + dy); c.scale(k, k); c.move_to(0, -13); c.curve_to(9, 0, 8, 10, 0, 10); c.curve_to(-8, 10, -9, 0, 0, -13); c.close_path()
@@ -145,7 +150,7 @@ def plaid_lap(c, x, top, w=236, h=44):
         c.move_to(fx, top + 26); c.curve_to(fx + dx, top + 50, fx + dx * 1.5, top + 70, fx + dx * 2, top + h + 16); c.set_source_rgba(.35, .06, .05, .4); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
     c.restore(); path(); c.set_source_rgb(*INK); c.set_line_width(8); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
 
-def robot_seated(c, medal=True, plaid=True, cat_on=True, slip=True, x=RX, wave=False, **kw):
+def robot_seated(c, medal=True, plaid=True, cat_on=True, slip=True, x=RX, wave=False, kick=(0., 0.), **kw):   # kick (V9 motion, opt-in): its lower legs swing up, its slippers show
     """wave: it waves at her phone with its far hand (the selfie); its other hand stays on the cushion, the cat sleeps on."""
     pet = cat_on and not wave
     gy = SEAT_GY; hipy = SEAT_Y + SINK - 6
@@ -157,6 +162,8 @@ def robot_seated(c, medal=True, plaid=True, cat_on=True, slip=True, x=RX, wave=F
     feet = []
     for q, drop, toe in ((-1, 0, 0.), (1, 9, .28)):
         hip = (x + q * 34 * AS, hipy); knee = (x + q * 42 * AS, hipy + 20); foot = (knee[0] + (4 if q > 0 else 0), knee[1] + 51 + (drop - 9 if q > 0 else 0))
+        kq = kick[0 if q < 0 else 1]
+        if kq: L_ = foot[1] - knee[1]; foot = (knee[0] + q * L_ * math.sin(kq) * .5, knee[1] + L_ * math.cos(kq))   # the shin swings out and up
         AI.limb(c, [hip, knee, foot], 34 * AS + 14, INK); AI.limb(c, [hip, knee, foot], 34 * AS, AI.WHITE); feet.append((foot, q, toe))
         c.arc(knee[0], knee[1], 15 * AS, math.pi * 1.1, math.pi * 1.9); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
     for (fx, fy), q, toe in feet:
@@ -179,11 +186,14 @@ def frame(c, hoody_=None, eva_=('evacalm', 'him'), robot=None, cat_='right', med
     cat_: right / left / lap / seatplaid | medal: 'hook', None, 'chest', ('free', cx, cy, spin, trail, limp[, 'front'])
     slippers: hoody / floor / floorR (his right foot is out, the left still in) / robot | fx: dict(bolt, jerk, spark, hit=(x, y))."""
     fx = fx or {}; SC.void(c); B = {}
-    if weather: SC.cloud(c, B_X, 430, rain=weather)
+    if weather: SC.cloud(c, B_X + (weather[2] if isinstance(weather, tuple) and len(weather) > 2 else 0), 392, rain=weather if not isinstance(weather, tuple) else weather[0], t=0 if not isinstance(weather, tuple) else weather[1])   # (amount, frame[, x drift])   # weather=(amount, frame) in motion                    # (the sign went 80 px up) the cloud sits just above its plate
     B['sign'] = SC.sign(c, jerk=fx.get('jerk', 0.), spark=fx.get('spark', False))
-    if fx.get('bolt'): SC.bolt(c, B_X + 120, 392, SC.SIGN[0] + SC.SIGN[2] / 2 + 6, SC.SIGN[1] - SC.SIGN[3] / 2 - 12)   # onto the plate's right corner, by the post
-    if medal == 'hook': SC.medal(c, *SC.A['medal'])
-    SC.arrow(c); SC.glow(c); SC.rug(c); B['label'] = SC.label(c); SC.zone_line(c)
+    if fx.get('bolt'): c.set_source_rgba(.75, .85, 1, .16); c.paint()                      # the lightning lights the sky
+    if fx.get('bolt'): SC.bolt(c, B_X + 120, 400, SC.SIGN[0] + SC.SIGN[2] / 2 + 6, SC.SIGN[1] - SC.SIGN[3] / 2 - 12)   # onto the plate's right corner, by the post
+    if medal == 'hook': SC.medal(c, *SC.A['medal'], rot=SC.ENVS.get('sway', 0.))
+    SC.arrow(c)
+    if not SC.ENVS.get('lamp_off'): SC.glow(c)
+    SC.rug(c); B['label'] = SC.label(c); SC.zone_line(c)
     SC.lamp(c)
     if callable(eva_): eva_(c)                                                            # a pose drawn by a pose sheet (eva_v9), before it is approved into the film
     elif eva_: eva(c, *eva_)
@@ -191,9 +201,11 @@ def frame(c, hoody_=None, eva_=('evacalm', 'him'), robot=None, cat_='right', med
     if plaid == 'back': SC.plaid(c, *SC.A['plaid'])
     SC.cup(c, *SC.A['cup'])
     if cat_ in CAT_AT: cat(c, *CAT_AT[cat_], CS, 'awake', look=1)
+    elif isinstance(cat_, tuple): cat(c, cat_[1], cat_[2], CS, 'awake', look=1)              # in motion: ('at', x, y) is drawn at that point
     if robot and robot[0] == 'seat':
         robot_seated(c, medal=(medal == 'chest'), plaid=(plaid == 'lap'), cat_on=(cat_ == 'lap'), slip=(slippers == 'robot'), **dict(robot[1]))
     if plaid == 'seat': plaid_lap(c, RX, SEAT_Y + SINK - 4)                              # left on the cushion when it hops down
+    if isinstance(plaid, tuple): SC.plaid(c, *plaid[1:])                                  # in motion (V9): ('at', cx, cy, w, h, rot), over the seated robot
     if cat_ == 'seatplaid': cat(c, RX - 6, SEAT_Y + 46, CS, 'awake', look=1, tail='low')  # the cat stays on it, awake, watching
     if slippers in ('floor', 'floorL'): SC.slipper(c, *SC.A['slipperL'], q=-1)
     if slippers in ('floor', 'floorR'): SC.slipper(c, *SC.A['slipperR'])
@@ -205,6 +217,7 @@ def frame(c, hoody_=None, eva_=('evacalm', 'him'), robot=None, cat_='right', med
         if held:                                                                          # the medal hangs from its fist by the ribbon: drawn first, the hand over it
             q = -1 if held == 'L' else 1; h = AI.hand_at(x, y, AS, q, kw['arms'][0 if q < 0 else 1]); SC.medal(c, h[0], h[1] + 8)
         AI.myai(c, x, y, AS, **kw)
+        if medal == 'chest': medal_on_chest(c, x, y - kw.get('bob', 0))                   # (V9 motion, opt-in) it puts the medal on standing up
         if slippers == 'robot':
             FEET['mode'] = 'slippers'
             for q in (-1, 1): shoe(c, x + q * 34 * AS, y - 2, AS, q, 1.1)

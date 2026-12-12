@@ -1,4 +1,28 @@
-# Comfort Zone (Hoodyz) — V9 in work (12 Dec), v1–v8 frozen
+# Comfort Zone (Hoodyz) — V9 animated with sound (12 Dec), v1–v8 frozen
+
+## V9 status (12 Dec, evening): animated, with sound — `cz9_v9.mp4` (18 s, 1080×1920, 30 fps, 540 frames). Tomas: "tinka".
+
+Build: `python3 motion_v9.py` (picture, silent `cz9_motion.mp4`) then `python3 sound_v9.py` (mix, `cz9_v9.mp4`, `lines_v9.json`);
+QA: `ASR_DIR=… python3 ../qa.py comfort-zone/cz9_v9.mp4 540 comfort-zone/lines_v9.json` (GATE PASS: −15.1 LUFS, −4.2 dBTP, both lines 100 %, also at ±0.1 s and ±1 dB); loop seam 0/255.
+
+| File | What |
+|---|---|
+| `timing_v9.py` | the one source of frames: 120 BPM, 9 bars; shots, lines, sfx, label switch (ITS at 436) |
+| `walk_v9.py`, `robot_v9.py`, `medal_v9.py`, `pickup_v9.py`, `phone_v9.py` | the five motion tests Tomas approved one by one (leap, slippers and seat, medal physics, pickup, phone swing); each still renders its own test clip |
+| `motion_v9.py` | the film: the tests on their frames, the in-betweens, secondary motion, polish rounds 1 and 2, the label pop |
+| `sound_v9.py` | synthesised warm music (bed A; `MUSIC=B` is a rejected "motivational" try), Tomas's voice (motto: rec70 with "your" 30 % shorter; magic: rec73), his rain/thunder recordings, synthesised sfx |
+| `props_slippers_v9.py` | prop sheet HIS SLIPPERS (Tomas picked B, white bunny slippers; one design and size everywhere, `scene_v9.bunny`) |
+
+Decisions closed by Tomas on 12 Dec (protect list): the payoff card at both ends; hard cuts between cameras, shake only on the thunder; Hoody leaves by a leap; the medal's drop continues across the cut to the ZONE camera; the FEET shot for the slippers; the robot hops back onto the seat before the selfie; bunny slippers; music bed A; two polish rounds, both used.
+
+Lessons from this build:
+- A prop that carries a transfer needs contrast and a silhouette on the set it lies on: peach slippers on an orange rug were missed by four cold reads; the white bunny pair read at once and one viewer traced the whole transfer unprompted.
+- A cause nobody reads silent (nine reads missed a 50 px bolt) needs a shape, a duration and a trace: a long forked bolt, 10 frames, a burnt corner that stays. Then 2/2 read it.
+- The same misread three times: change the gesture (walk → leap; hop off the sofa → slip off its edge), not its timing.
+- A rumble under a one-word line changes what ASR hears ("magic" → "Imagine"): end the tail before the line, test the line at ±0.1 s.
+- Scaling the whole title pill for the label pop ran it off the frame; the series' capsule pop (every-failure `capsule_pop`) keeps the bar still.
+
+Left open (seen by cold viewers, not polish): the robot stands up from the seat across a cut; in the wide shot Hoody's dark sleeve melts into the night; Eva's body barely moves.
 
 ## V9 (12 Dec): a clean rebuild on one master scene — gates G1–G5 drawn and measured, not yet animated
 
