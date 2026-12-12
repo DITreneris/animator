@@ -81,8 +81,12 @@ def pull(src_dir):
         f.write("\n")
     print("canon sync: pulled uptimez %s" % head[:7])
     ok = check()
-    st = subprocess.run([sys.executable, "canon_hands.py"], cwd=os.path.join(ROOT, "uptimez", "src"))
-    return ok and st.returncode == 0
+    src = os.path.join(ROOT, "uptimez", "src")
+    st = subprocess.run([sys.executable, "canon_hands.py"], cwd=src)
+    pic = subprocess.run([sys.executable, "canon_picture.py"], cwd=src)
+    if pic.returncode != 0:
+        print("canon sync: canon_picture.py self-test failed after pull (picture gate)")
+    return ok and st.returncode == 0 and pic.returncode == 0
 
 
 def plant():

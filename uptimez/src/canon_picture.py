@@ -26,17 +26,20 @@ import numpy as np
 FLAG = (1.0, 0.0, 1.0)
 GAP_OK = 0.6                     # a skin shape within 0.6 hand widths of a flagged hand belongs to it (wrist, sleeve end)
 
+# Every canon hand drawer that paints skin: (module, function, index of `skin` among positional args).
+# hands_v9_pinch.draw(c, x, y, w, skin, d, arm, ...) — pose reach/grip/hold via canon_hands.pinch (not hands_ps.draw).
+FLAGGED_HANDS = [("hands_ps", "draw", 5), ("of_cast", "clutch", 4), ("of_cast", "handle_grip", 5),
+                 ("of_cast", "phone_grip", 6), ("hands_v6", "wrap_palm", 5), ("hands_v6", "clutch", 4),
+                 ("hands_v4", "handle_grip_v5b", 5), ("hands_v10_insert", "tap_insert_v10", 5),
+                 ("hands_v10_insert", "phone_v5", 5), ("hands_v9_pinch", "draw", 4)]
+
 
 @contextlib.contextmanager
 def flagged():
-    """Every canon hand function draws in FLAG. (module, function, index of `skin` among the positional args)"""
+    """Every canon hand function draws in FLAG."""
     import importlib
-    targets = [("hands_ps", "draw", 5), ("of_cast", "clutch", 4), ("of_cast", "handle_grip", 5),
-               ("of_cast", "phone_grip", 6), ("hands_v6", "wrap_palm", 5), ("hands_v6", "clutch", 4),
-               ("hands_v4", "handle_grip_v5b", 5), ("hands_v10_insert", "tap_insert_v10", 5),
-               ("hands_v10_insert", "phone_v5", 5)]
     saved = []
-    for mod_name, fn, pos in targets:
+    for mod_name, fn, pos in FLAGGED_HANDS:
         try:
             mod = importlib.import_module(mod_name)
         except ImportError:
@@ -151,9 +154,19 @@ def selftest():
     def pam_extra(k):                                                # a skin ball drawn by hand beside her (MF's cuffs)
         pam(k)
         kit.ellipse(k, 240, 300, 10, 10, pam_mf.SKIN, 8, shadow=False, lw=2)
+
     res = {"canon": check(pam, size, heads, 17 * s), "plant: kit's ball hand": check(pam_ball, size, heads, 17 * s),
            "plant: a skin ball by hand": check(pam_extra, size, heads, 17 * s)}
-    ok = (not res["canon"]) and bool(res["plant: kit's ball hand"]) and bool(res["plant: a skin ball by hand"])
+    # pinch silhouettes often fail the forearm aspect filter alone; assert the wrap is wired instead
+    import hands_v9_pinch as h9
+    pinch_listed = ("hands_v9_pinch", "draw", 4) in FLAGGED_HANDS
+    before = h9.draw
+    with flagged():
+        wrapped = h9.draw is not before
+    res["flag: hands_v9_pinch.draw"] = [] if (pinch_listed and wrapped) else [
+        "hands_v9_pinch.draw missing from FLAGGED_HANDS or not wrapped (pose pinch false-fails PICTURE)"]
+    ok = (not res["canon"]) and bool(res["plant: kit's ball hand"]) and bool(res["plant: a skin ball by hand"]) and (
+        not res["flag: hands_v9_pinch.draw"])
     for kk, v in res.items():
         print("picture %-28s %s" % (kk + ":", "PASS" if not v else "FAIL %d %s" % (len(v), v[0][:60])))
     print("picture self-test:", "pass" if ok else "FAIL")
