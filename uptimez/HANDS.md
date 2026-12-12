@@ -13,19 +13,19 @@ Agents forget the canon when they copy the nearest episode drawer. This card is 
    ch.setup()                 # current edition; or setup(edition="2026-12-10") for a pinned film
    ch.job("pinch")            # fails if the name is not a table row
    ```
-   That calls `canon_hands.setup()` and turns **STRICT** on: `hands_ps.draw` / grips refuse to run without setup.
+   `setup()` arms **STRICT**. After that, `hands_ps.draw` / grips / `cartoon_hand` / canon drawers (`wrap_palm`, …) refuse work until setup is live again. `teardown()` clears STRICT (V44-off / opt-out still works). Call `setup()` again before more canon draws.
 4. **Still first.** Full size + 270 px crop of the hand. Then a render. Then `picture_pass` / `--grips` (plant must fail). A green name-gate or `uz_check` limbs is **not** a hand pass.
-5. **Do not** grep `docs/lessons.md` for a hand shape. **Do not** write an episode hands file. **Do not** import `hand_lib_*` or leave `client_ps.hand` / kit balls for a new shot.
+5. **Do not** grep `docs/lessons.md` for a hand shape. **Do not** write an episode hands file. **Do not** import `hand_lib_*` or leave `client_ps.hand` / kit balls / `of_cast.cartoon_hand` for a new shot.
 
 ## Frozen films
 
-Shipped films keep their drawing. They never import `canon_enforce`; `hands_ps.STRICT` stays off. Do not “upgrade” them as a side effect.
+Shipped films keep their drawing. They never call `canon_hands.setup()` (and never import `canon_enforce`); `hands_ps.STRICT` stays off. Do not “upgrade” them as a side effect.
 
 ## Checks that must stay red when broken
 
 ```bash
 python3 ../tools/canon_sync.py                  # locked copies match uptimez/canon.lock
-python3 canon_enforce.py                        # from src/: STRICT refuse is planted
+python3 canon_enforce.py                        # from src/: STRICT / teardown / bypass plant
 python3 canon_hands.py                          # left-right / missing-hand plants
 ```
 

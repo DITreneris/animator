@@ -697,6 +697,8 @@ def client_lying(k, s=1.6, sway=0.0, wrench_up=False):
 def cartoon_hand(k, hx, hy, w, skin, seed, d, side):
     """episode 13's hand for everyone (23 Nov, decided): a chunky cartoon hand, a palm, three fingers and a thumb,
     a bold outline, turned along the forearm (d) with the thumb on the elbow's inner side."""
+    import hands_ps as hp
+    hp._guard()                                                          # STRICT: no second-system hand after setup()
     c = k.c
     if abs(skin[0] - skin[2]) < 0.08 and abs(skin[0] - skin[1]) < 0.08:                    # grey: the robot keeps its claw
         ellipse(k, hx, hy, w * 0.6, w * 0.6, skin, seed, shadow=False, lw=2)
