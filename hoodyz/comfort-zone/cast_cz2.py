@@ -214,7 +214,7 @@ def hoody2(c, x, gy, s, expr='calm', variant='full', gaze=0, arms=('rest', 'rest
     K.hoodyz_head(c, x, hy, s * head_k, era='young', expr=expr, gaze=gaze)
     return hands_out, rock_c
 
-EVA_PH = {}                                                              # opt-in (V9): extra phone poses, name -> fn(x, hy, sh_y, waist_y, s) -> ((px, py), rot); held in two hands like 'out2'. Empty = every film as before
+EVA_PH = {}                                                              # opt-in (V9): extra phone poses, name -> fn(x, hy, sh_y, waist_y, s) -> ((px, py), rot[, free]); free = (target, bend, shape, thumb side) for the other arm, else it holds the phone too like 'out2'. Empty = every film as before
 def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, head_tilt=0, flash=0.0):
     """Eva in the summer dress: shoulders, waist, hips; weight on her right leg (screen-left), the other knee eased forward."""
     hy = gy - 690 * s
@@ -255,6 +255,7 @@ def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, 
           'out2': ((x - 182 * s, sh_y + 46 * s), math.pi / 2), 'out1': ((x - 232 * s, sh_y + 4 * s), math.pi / 2),
           'low': ((x - 124 * s, waist_y + 64 * s), .3), 'yawn': ((x - 120 * s, waist_y + 96 * s), .12),
           'both': ((x - 150 * s, sh_y + 116 * s), math.pi / 2), 'both2': ((x - 150 * s, waist_y - 110 * s), .06)}[pose]
+    FREE_ARM = PH[2] if len(PH) > 2 else None; PH = PH[:2]
     LIT = pose in ('scroll', 'low', 'both', 'both2')
     (px, py), prot = PH
     ca, sa = math.cos(prot), math.sin(prot)
@@ -263,7 +264,8 @@ def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, 
         for st, col in ((t + 8 * s, INK), (t, SKIN_E)): c.move_to(*a_); c.line_to(*b_); c.set_source_rgb(*col); c.set_line_width(st); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
     # the free arm first (it is behind the phone hand in 'shoot')
     shr = (x + sw * .8, sh_y + 30 * s)
-    if pose in ('film', 'out1'): tg, bd, shp, ts = (x + ww + 10 * s, waist_y + 8 * s), -1, 'fist', -1
+    if FREE_ARM: tg, bd, shp, ts = FREE_ARM
+    elif pose in ('film', 'out1'): tg, bd, shp, ts = (x + ww + 10 * s, waist_y + 8 * s), -1, 'fist', -1
     elif pose in ('out2', 'both') or pose in EVA_PH: tg, bd, shp, ts = P(4, -46), 1, 'mitt', 1              # the second hand on the phone's other end
     elif pose == 'yawn': tg, bd, shp, ts = (x + 24 * s, hy + 64 * s), 1, 'mitt', 1         # a hand to the mouth
     elif pose == 'shoot': tg, bd, shp, ts = P(8, 66), 1, None, 1                       # the second hand comes under the phone

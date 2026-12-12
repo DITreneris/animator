@@ -24,7 +24,7 @@ LAMP_X, LAMP_H = 496, 745                                                # behin
 SIGN = (828, 620, 232, 150)                                              # (G1 audit) 40 px higher: the medal hangs 70 px clear of his hair                                              # centre x, y, plate w, h; the post at its right end
 POST_X = SIGN[0] + SIGN[2] / 2 + 14
 HOOK = (SIGN[0] - SIGN[2] / 2 + 22, SIGN[1] + SIGN[3] / 2 + 13)          # under the plate's left end: the prize hangs over the line
-MEDAL_K = .78
+MEDAL_K = .874                                                           # (G4 polish, Tomas 12 Dec) +12 % everywhere: one size on the hook, in the air, in the hand, on the chest
 CHALK, WARM = (1, .97, .88), hx('ffbf66')
 
 # where the cast will stand (G2); no one is drawn in G1
@@ -45,7 +45,7 @@ def void(c):
     for _ in range(40): x, y = r.uniform(620, 1080), r.uniform(380, GL - 110); ell(c, x, y, 3, 3); c.set_source_rgba(.75, .85, 1, r.uniform(.15, .45)); c.fill()
 
 def glow(c, k=1.0):
-    g = cairo.RadialGradient(LAMP_X, GL - 560, 40, LAMP_X - 150, GL - 260, 520)   # (G1 audit) a tighter pool: the lamp lights the island, not the void
+    g = cairo.RadialGradient(LAMP_X, GL - 560, 40, LAMP_X - 150, GL - 260, 470)   # (G1 audit) a tighter pool: the lamp lights the island, not the void
     g.add_color_stop_rgba(0, 1, .78, .42, .6 * k); g.add_color_stop_rgba(.55, 1, .66, .3, .24 * k); g.add_color_stop_rgba(1, 1, .6, .25, 0)
     c.rectangle(-400, -400, W + 800, H + 800); c.set_source(g); c.fill()
 
@@ -69,7 +69,8 @@ def label(c):
 def arrow(c):
     tx, ty = B_X, FRONT + 34                                              # (G1 audit) it points at his mark outside, not at the post; the line's own dash
     c.move_to(LINE_X - 50, FRONT + 74); c.curve_to(LINE_X + 20, FRONT + 96, tx + 30, FRONT + 100, tx + 6, ty + 10)
-    c.set_source_rgb(*CHALK); c.set_line_width(8); c.set_dash([30, 20]); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_dash([])
+    c.set_source_rgba(*CHALK, .6);                                        # (G4 polish) quieter for the whole film: it must not compete with the cast
+    c.set_line_width(8); c.set_dash([30, 20]); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_dash([])
     c.move_to(tx - 24, ty + 22); c.line_to(tx, ty); c.line_to(tx + 28, ty + 20); c.stroke()
 
 def shadow(c, x, y, w, a=.3):
