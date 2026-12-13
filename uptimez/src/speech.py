@@ -23,6 +23,14 @@ MONO_SIZE = [24]   # the robot's
 MAX_W = [220]      # the widest a line may wrap to before it takes a second row
 MONO_BOLD = [False]
 SIGNS_FIRST = [False]   # rather a narrower box than one over a story prop
+def series_look():
+    """The series' bubble look for every new film from 9 Dec 2026 (Tomas, after Day One v4 showed three looks side by
+    side): a person's line Lilita 30, rows up to 300 wide; the robot bold mono 26 on its tinted bubble. As One Star v15+.
+    The defaults below stay 26 / 24 / 220 so the films already shipped rebuild the same bytes."""
+    SIZE[0], MONO_SIZE[0], MAX_W[0] = 30, 26, 300
+    MONO_BOLD[0] = ROBOT[0] = True
+
+
 TOP_FIRST = [False]                                     # opt-in (The Offer v47): with `above`, the box over the head wins when it fits
 
 

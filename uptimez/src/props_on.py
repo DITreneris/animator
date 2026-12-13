@@ -306,3 +306,43 @@ def lens_view(c, src, x, y, r, zoom=1.6, rot=0.6, toy=False):
     c.set_source_surface(src, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint()
     c.restore()
     magnifier(c, x, y, r, rot, toy, glass=False)
+
+
+# ---- v10 candidate (Office Noir audit tier 2; prop sheet pending his approval) ---------------------------------
+
+GLASS = (0.86, 0.88, 0.90)
+WHISKEY = (0.42, 0.40, 0.38)
+
+
+def tumbler(k, x, y, s=1.0, seed=0, straw=True):
+    """ONE DRINK v10 candidate: a heavy whiskey tumbler, two ice cubes, and the milk carton's bendy straw (the rhyme
+    the bedroom pays off). (x, y) the bottom middle."""
+    c = k.c
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if straw:                                                           # behind the glass, out of the drink
+        pts = [(8, -20), (8, -78), (14, -86), (26, -88)]
+        for wd, col in ((7, INK), (5, (1, 1, 1))):
+            c.set_source_rgb(*col); c.set_line_width(wd); c.set_line_cap(1)
+            c.new_path(); c.move_to(*pts[0]); c.line_to(*pts[1]); c.curve_to(8, -82, 10, -86, 14, -86)
+            c.line_to(*pts[3]); c.stroke()
+        c.set_source_rgb(0.55, 0.55, 0.55); c.set_line_width(5); c.set_dash([4, 4])
+        c.new_path(); c.move_to(*pts[0]); c.line_to(*pts[1]); c.curve_to(8, -82, 10, -86, 14, -86); c.line_to(*pts[3])
+        c.stroke(); c.set_dash([]); c.set_line_cap(0)
+    body = [(-30, 0), (30, 0), (34, -60), (-34, -60)]
+    cut(k, [(-31, 0), (31, 0), (32, -12), (-32, -12)], (0.78, 0.80, 0.82), shadow=False, lw=2.2)   # the heavy base
+    c.new_path(); c.move_to(-32, -12); c.line_to(32, -12); c.line_to(33.4, -38); c.line_to(-33.4, -38); c.close_path()
+    c.set_source_rgb(*WHISKEY); c.fill()                                # the drink, two thirds up
+    for cx, cy, a in ((-12, -40, 0.2), (12, -42, -0.25)):              # two ice cubes at the surface
+        c.save(); c.translate(cx, cy); c.rotate(a)
+        rect(k, -9, -9, 18, 18, (0.93, 0.94, 0.95), seed + int(cx), shadow=False, lw=1.6)
+        c.restore()
+    c.new_path(); c.move_to(*body[0])
+    for p in body[1:]:
+        c.line_to(*p)
+    c.close_path(); c.set_source_rgba(*GLASS, 0.18); c.fill_preserve()
+    c.set_source_rgb(*INK); c.set_line_width(2.6); c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.7); c.set_line_width(3.5)            # the hard-light streak
+    c.new_path(); c.move_to(-24, -6); c.line_to(-27, -52); c.stroke()
+    c.set_source_rgb(*INK); c.set_line_width(2.2)                      # the rim
+    c.new_path(); c.move_to(-34, -60); c.line_to(34, -60); c.stroke()
+    c.restore()

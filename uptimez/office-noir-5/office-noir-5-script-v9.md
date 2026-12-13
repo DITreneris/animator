@@ -87,7 +87,7 @@ The audit of v1: the run was physical, the club and the betrayal were plot (four
 | 1 | The yarn ties Don to his suspect | 6.4, 6.5, 6.7 |
 | 2 | The quick-change on screen, three swings of the door | 5.10 |
 | 3 | The sleeping Client topples, onto Sofía, then onto Father | 5.6, 5.7, 5.8 |
-| 4 | The child-proof cap flies to the stage; Pam catches it | 5.2, 5.3 |
+| 4 | The poison bottle's cork pops and flies out of frame (Tomas 30 Nov: a skull-and-crossbones bottle, not pills; Pam no longer catches anything from the booth) | 5.2 |
 | 5 | Her finger tips Don's mug onto his vest | 7.1, 7.3 |
 | 6 | The fly-paper beard: cap, glove, torch, her shoulder | 6.1, 6.2, 6.3, 6.5 |
 | 7 | The keys caught on her shoe | 5.8, 5.9 |
@@ -105,7 +105,7 @@ Gags 1 and 6 share the interrogation, so they take turns: the beard travels in 6
 | The one red | Mom's yarn (Sofía's lips grey) | every beat; the keys hang on it in 7.3 |
 | Narration | a counting refrain | One message. / One boss. / One glass. / One key. / One office. |
 | Don's dodge in the meeting | he straightens his vest, eyes up (now over the coffee stain) | 7.3 |
-| Pam's sign | a wink and a finger to her lips | 5.3 |
+| Pam's sign | the fork caught without looking, and a wink to us | 5.3 |
 | Title | *The Red Thread* | |
 
 ## What the film is about
@@ -129,7 +129,7 @@ Don promises Sofía an office for Father's keys. She thinks she has been trusted
 - **The knitting is longer in every place:** a few rows in the alley, a hand's length at the garages, a forearm at the crossing, an arm in the club, a scarf in the meeting.
 - **The yarn is in every place she has passed:** the doorway rail, the garage roof, the crossing, under the club door, round the key ring.
 - **Each character has a way of being filmed.** Sofía: the camera hurries with her. Mom: the switch happens behind the umbrella; in every reaction shot her face is clear of it. Father: never moves his head, only eyes and one hand, even with a man asleep on his shoulder. Don: square on, shrinking. Pam: on the stage, in the light, square on.
-- **Turns are actions, not glances** (Noir 2's lesson): the wink with a finger, the hand sliding keys, the pointed finger, the vest.
+- **Turns are actions, not glances** (Noir 2's lesson): the catch and the wink, the hand sliding keys, the pointed finger, the vest.
 - **One thing moves per shot** in the club: the pills, the swap, the drink, the report, the keys each get their own shot.
 - **Every hand has its owner in the frame** (rules page: inserts): the phone in 1.3, the pills in 5.2, Father's hand in 5.8, Don's glove in 6.5.
 - **Nobody is hurt:** sleeping pills; the Client sleeps smiling.
@@ -164,19 +164,19 @@ Don promises Sofía an office for Father's keys. She thinks she has been trusted
 |---|---|---|---|---|---|---|
 | 4.1 | 14.4 +1.6 | wide | The square, the club's marquee across it. Santa Don by an old crate, the beard on his chin, a gold trumpet held level at his mouth, his trumpet case open on the stones with three coins. Behind him the market is over: shutters down, the tree coming down. A sagging tune | N: "One boss." | | Sofía to him |
 | 4.2 | 16.0 +1.4 | two-shot | She stops. Under the Santa coat: his vest, the ketchup stain. He pulls the Santa hat down to his eyebrows and plays louder | | she knows him → he hides under the hat | she to the stain; he anywhere else |
-| 4.3 | 17.4 +1.6 | medium, low | She drops one coin into the open case from shoulder height. Clink; his note dives. He takes the hat off and raises it to her (the doff). She is already at the club's door | | the coin → the doff | Don to the coin |
+| 4.3 | 17.4 +1.6 (to retime: about +0.6 s) | medium, low | She drops one coin into the open case from shoulder height. Clink; his note dives. Instead of the doff he reaches into the case and holds out a gift: a small dark bottle, a skull and crossbones on its label, a bow on its neck. She takes it without a word. Behind them on a bench the granny's needles stop; her eyes come up over her glasses to the bottle (Tomas 30 Nov) | | the coin → the gift → the needles stop | Sofía to the bottle; the granny to the bottle |
 
 ## Beat 05 · The cabaret (Father's) · 0:18–0:47
 
 | Shot | Time | Size | What we see | Line | Action → reaction | Eyeline |
 |---|---|---|---|---|---|---|
 | 5.1 | 19.0 +3.0 | wide | The cabaret's hall. On the stage, in the spotlight, the throwing act: Pam as Pierrot against the board, the robot throwing forks round her outline; on its screen before each throw: APPROVE? Pam nods. The booth: Father and the Client, two glasses, a ring of keys by Father's hand; a bodyguard at each end of the booth, standing by the side walls, facing the hall (29 Nov, Tomas, after the cold tests: behind the booth they read as seated). Every other head to the stage. Sofía comes in at the edge; the red thread comes in under the door | | (music) | all to Pam |
-| 5.2 | 22.0 +3.4 | medium, the booth from behind, Sofía in frame | A pill bottle in her hands; the cap will not turn. Both hands; her teeth. Pop: the cap flies out of frame toward the stage. Two pills into Father's glass | N: "One glass." | the cap flies → nobody in the booth turns, not even the guards | Sofía to the bottle |
-| 5.3 | 25.4 +1.6 | medium, the stage | Against the board, forks round her, without looking, Pam (Pierrot) catches the cap in one glove; the robot's next fork waits (APPROVE?). On the beat she winks at us and lays a finger on her lips | | the catch → the wink and the finger | Pam to us |
+| 5.2 | 22.0 +3.4 | medium, the booth from behind, Sofía in frame | Santa's gift in her hands, the bow still on its neck: a small poison bottle (dark glass, a skull and crossbones on the label; Tomas 30 Nov, not pills); the cork will not come. Both hands; her teeth. Pop: the cork flies out of frame. She tips the bottle over Father's glass: drops fall in | N: "One glass." | the cork pops → nobody in the booth turns, not even the guards | Sofía to the bottle |
+| 5.3 | 25.4 +1.6 | medium, the stage; at 0.6 s waist up | Against the board, forks round her. The robot throws the next fork; without looking, Pam (Pierrot, bare hands) catches it in her right hand, her left hand still on the board. The robot's screen: APPROVED ✓, eyes wide. Waist up: the fork held out in her fist; she winks at us (Tomas 30 Nov: no hush, no magic, no cap) | | the catch → APPROVED ✓ → the wink | Pam to us |
 | 5.4 | 27.0 +3.0 | medium, low, the table | An umbrella opens in front of the table like a curtain, the knitting, an arm long now, over its handle. Under its edge two black gloves swap the glasses. It shuts: the granny shuffles past, knitting | | the swap → the picture answers "one glass" | |
 | 5.5 | 30.0 +3.2 | two-shot, the Client and Sofía | The Client lifts the glass to her and drinks it down. Her eyes go wide | CLIENT: "To the lady." | he drinks → Sofía: *Wrong man.* | he to her; she to the glass |
 | 5.6 | 33.2 +2.4 | two-shot, the Client and Sofía | He nods off smiling and slides sideways onto her shoulder. She checks who noticed and props him upright with one finger | | he topples → she props him | Sofía to the room |
-| 5.7 | 35.6 +3.4 | medium, the booth | Mom tilts her open umbrella to Father, its inside to him (and to us): the board, stage 2. Eight photos now (Sofía, Father, the glass, the keys, the Client, Pam, the club round Don at the hub); every red thread runs to Don. The Client tips slowly the other way and lands on Father's shoulder. Father's head does not move; his eyes go along a thread to Sofía and stay | | the board, the topple → the look. Hold 1 s | Father to the board, then to Sofía |
+| 5.7 | 35.6 +3.4 | medium, the booth | Mom tilts her open umbrella to Father, its inside to him (and to us): the board, stage 2. Nine photos now (Sofía, Father, the glass, the keys, the Client, Pam, Santa's gift: the bottle passing from Santa to Sofía, the club round Don at the hub); every red thread runs to Don. The Client tips slowly the other way and lands on Father's shoulder. Father's head does not move; his eyes go along a thread to Sofía and stay | | the board, the topple → the look. Hold 1 s | Father to the board, then to Sofía |
 | 5.8 | 39.0 +3.4 | medium, Father's hand, his sleeve and chin in frame, the Client's head on his shoulder | His face to the stage. His ringed hand slides the keys to the table's edge, toward her, and over it | | the slide → they fall | Father to the stage |
 | 5.9 | 42.4 +3.2 | medium, Sofía, then low | Without looking down she catches the ring on the toe of her shoe, flips it up into her hand and holds it up, pleased: a dozen keys. A red thread runs from the ring down under the table; she does not see it | N: "One key." | the catch → the jingle | Sofía to the keys |
 | 5.10 | 45.6 +2.8 | medium, Father, then the cloakroom door, a swing door | Father's eyes leave Sofía and travel to the door: Santa Don, peering in. Don gulps and backs through the cloakroom door. It swings open three times: Santa; the cap on, one white glove, the Santa trousers at his knees; the cop | | Father's eyes find him → three swings | Father to Don |
@@ -212,7 +212,7 @@ Don promises Sofía an office for Father's keys. She thinks she has been trusted
 | Things to read | 2: KEYS = OFFICE, the robot's APPROVE? (plus the cabaret's marquee) |
 | Set-ups | 34 |
 | Sets | 6: alley, garages, crossing, square, club (hall, booth, stage, cloakroom door), meeting room |
-| Physical jokes, one every 3–4 s | the pop (1.2), the sway (2.3), the foot (3.3), the raps on the bonnet (3.4), the coin and the beard's snap (4.3), the cap and the catch (5.2–5.3), the swap (5.4), the wrong man (5.5), the topple twice (5.6–5.7), the catch on her shoe (5.9), three swings of the door (5.10), the beard on glove and torch (6.1–6.3), the yarn round his legs (6.4–6.5), the beard on her shoulder (6.5), the finger and the hop (6.7), the mug (7.1), the scarf, the keys and the vest (7.3), the board (1.2, 5.7, 7.5) |
+| Physical jokes, one every 3–4 s | the pop (1.2), the sway (2.3), the foot (3.3), the raps on the bonnet (3.4), the coin and the beard's snap (4.3), the cork's pop (5.2), the fork caught (5.3), the swap (5.4), the wrong man (5.5), the topple twice (5.6–5.7), the catch on her shoe (5.9), three swings of the door (5.10), the beard on glove and torch (6.1–6.3), the yarn round his legs (6.4–6.5), the beard on her shoulder (6.5), the finger and the hop (6.7), the mug (7.1), the scarf, the keys and the vest (7.3), the board (1.2, 5.7, 7.5) |
 | Holds to protect | the pop (1.2); Father's look (5.7); the slide (5.8); the clean question (6.6); the finger and the turn (6.7); the scarf and the keys (7.3) |
 | First cuts if it runs long | 3.4 (the bonnet); 6.3 (the beard on the torch); the second circle of 6.5 into 6.4 |
 

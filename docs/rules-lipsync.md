@@ -1,0 +1,51 @@
+# Rules: lip sync
+
+From *Prompt Telephone* loop v3 (lesson 285): every line was voiced and no mouth moved, although the repo had solved lip sync four films earlier (lessons 256, 272, 273). This page gathers that method so it is found. If a lesson in [`lessons.md`](lessons.md) is newer than this page, the lesson wins.
+
+## Read this
+
+- Before any shot in which a character with a visible mouth speaks.
+
+## 1. The shapes: the Day One set, never a new mouth
+
+`uptimez/src/iwry_mouths.py`: `mouth(k, x, my, code, skin, ...)` draws over the face's own mouth (an erase in skin, then the shape). Per character only the skin, the lip colour and the erase size change (lesson 273): `don_mouth`, `sof_mouth`, `pam_mf.pam(..., mouth=code)`; a new speaker gets a two-line wrapper, not a new drawing.
+
+| Code | For | Mouth |
+|---|---|---|
+| "" | rest | the face's own mouth |
+| M | m, b, p | shut lips |
+| C | other consonants, the neutral vowel | small, open, teeth |
+| E | e, i | wide, teeth |
+| A | a | open, tongue |
+| O | o | round |
+| U | u, w, r | small and round |
+| F | f, v | the lip under the teeth |
+
+- The moving mouth is drawn AFTER any face wrapper, or a stock expression paints over it (lesson 272). Test every face a speaker uses: one that ignores the spoken mouth hides for months (lesson 352's "smug").
+- The listener's mouth is shut: a static open "panic" mouth reads as talking (lesson 173).
+
+## 2. Timing (30 fps)
+
+- The mouth leads the sound by 2 frames; 3–4 on a stressed word (BOLD, VIRAL, NO). Picture early is the safe side: sound early is noticed from about 45 ms, sound late only from about 125 ms (ITU-R BT.1359).
+- Every shape holds 2 frames at least; a shorter one merges into its stronger neighbour.
+- M, B, P always shut, 2 frames, even if the vowels beside them lose time. This matters more than any vowel.
+- Not every phoneme: small ones are dropped. Gaps under 0.25 s inside a line hold A or B; rest only on a real pause; back to rest within 3 frames of the line's end.
+- Shapes swap, they are not blended.
+- The loudest syllable of a phrase: a head nod of 2–4° and a little more jaw, eased over 3–4 frames.
+
+## 3. Where the timings come from
+
+1. **The repo's method** (`tg_visemes.py`, from `day1_visemes.py`; lessons 85, 256): the line's phonemes from Kokoro's own phonemizer, spread over the take's voiced span (from its loudness), vowels given more time, every m/b/p and f/v kept as a drawing, sampled on the 12 fps drawing grid. Measured takes, never typed times.
+2. Rhubarb Lip Sync (MIT, command line, `--dialogFile`) where a line's spread is visibly off: it finds each sound in the audio instead of spreading them evenly. Not yet tried in this repo.
+3. The loudness envelope, for background characters only.
+
+The 2-frame lead in section 2 is new to this repo (the old films placed mouths on the voiced span itself): try it on one bar's motion test before it becomes the rule.
+
+## 4. Checking
+
+- `tools/motion_gate.py --voice t0,t1,x,y,w,h` per line: the mouth box changes in 60 % of the line's frames or more.
+- Mute test: it reads as speech, not flapping.
+
+## Where this was learned
+
+Lesson 285. Rhubarb Lip Sync (https://github.com/DanielSWolf/rhubarb-lip-sync); Escape Studios Animation Blog, "Lipsync - Two Frames Ahead of the Audio" (https://escapestudiosanimation.blogspot.com/2022/04/lipsync-two-frames-ahead-of-audio.html); Aneja and Li, Adobe Research (https://arxiv.org/pdf/1910.08685).

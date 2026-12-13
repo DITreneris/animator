@@ -13,7 +13,7 @@ Setups: **S0** full desk. **SHRED** two-shot on the shredder. **COUNTER** Pam's 
 | Time | Dur | Source | Line | Take | Decision | 16:9 |
 |---|---:|---|---|---|---|---|
 | 0:00 | 18 s | ep 9 v19 open: frame and leaf | — | — | KEEP. Motion test A, the falling frame | S0 |
-| 0:18 | 32 s | ob 3.1, 3.2, 3.3, 3.7, 3.12 | Ten garages. Missus. I live alone. Oh… Can it find this when I lose it? | `ob_voices/film` keys 3.1, 3.2, 3.3, 3.7, 3.12 | KEEP | S0 then PUSH |
+| 0:18 | 32 s | ob 3.1, 3.2, 3.3, 3.7, 3.12 | Ten garages. Missus. I live alone. Oh… Can it find this when I lose it? | `ob_voices/film` keys 3.1, 3.2, 3.3, 3.7, 3.12 | KEEP | PUSH (rough v2, 25 Nov 2026: the pearl reads on PUSH, the camera was not split) |
 | 0:50 | 30 s | ob 4.1, 4.3, the shred, 5.4, 5.5 | Here, you will never lose anything again. We'll take care of it. One month. I ask, you find it. Approved. | `ob_voices/film` 4.1, 4.3, 5.4, 5.5 | KEEP. The shred and the finger are silent. Motion tests B and C | SHRED |
 | 1:20 | 20 s | ob 8.1, 8.3, 9.1, 10.4 | FIRST CUSTOMER. SOFÍA! WE HAVE A CUSTOMER! Some shit, others scoop. ONBOARDING COMPLETE. | `ob_voices/film` 8.1, 8.3, 10.4. Scoop is **not** in `ob_voices/film/takes.json`. Inherit `ob_voices/film_v10` key 9.1 | KEEP. The walk back to the door is the loop. CUT | S0 |
 | 1:40 | 40 s | new | Put recovered on it. Recovered from what? He needs a page by Friday. He needs the bays. I won't draw one. I'm matching them. | none. New | KEEP. The only new talk | NIGHT |
@@ -22,7 +22,7 @@ Setups: **S0** full desk. **SHRED** two-shot on the shredder. **COUNTER** Pam's 
 | 3:25 | 30 s | fs T week, T2 | — | — | KEEP as mute pictures: retries, STUPID in lipstick, calendar MON 1 to THU, one deleted message. No new talk | COUNTER |
 | 3:55 | 30 s | fs H, X, young man, R2 | Where's my blueprint? Where is his blueprint? Ask the machine. Zero results. Young man. See you in court. | `fs_voices/film_v13` | KEEP. Mom is this one thumb and nothing else | S0 |
 | 4:25 | 20 s | cs 1.1–1.4, Stupid human | Paid $999… Reply drafted. Approved. Stupid human. | `cs_voices/film_v9` | KEEP | COUNTER |
-| 4:45 | 50 s | cs 3.3–4.4 | Is this a joke? Check your pocket. The result was obtained by a h-human. | `cs_voices/film_v9` | KEEP. Motion test D, the pocket | COUNTER |
+| 4:45 | 50 s | cs 3.3–4.4 | Is this a joke? Check your pocket. The result was obtained by a h-human. | `cs_voices/film_v9` | KEEP. Motion test D, the pocket | PUSH (geometry, 25 Nov 2026: COUNTER drops the Client and both pocket points) |
 | 5:35 | 40 s | cs 5–6 | Your number. Customer success. Some post. Others find. Still one star. | `cs_voices/film_v9` | KEEP. The new picture is Sofía's look at Pam, silent | S0 |
 | 6:15 | 25 s | new button | — | — | KEEP. Motion test E. Robot stamps CUSTOMER SUCCESS on the one-star page. No loop | S0 |
 
@@ -54,6 +54,16 @@ Sofía will not draw a fake bay. Pam does not stop matching strips. Nobody names
 4. PAM: "He needs the bays."
 5. SOFÍA: "I won't draw one."
 6. PAM: "I'm matching them."
+
+## Direct questions (cold viewers)
+
+Asked after the open prompt, 26 Nov 2026 on.
+
+1. What did the Client lose?
+2. What does Don do with it?
+3. Does the search find it?
+4. Who finds it in the end?
+5. What does the robot stamp?
 
 ## Acceptance
 

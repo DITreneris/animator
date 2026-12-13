@@ -366,6 +366,73 @@ def chirp():
     return np.sin(2 * np.pi * np.cumsum(3000 + 1500 * t / 0.09) / SR) * np.sin(np.pi * t / 0.09) * 0.05
 
 
+# ------------------------------------------------------------------ v10 (13 Dec, his pick "A"): his recordings
+REC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "office-noir", "sound_v10")
+
+
+def _rec(name, a, b):
+    import subprocess as sp_
+    raw = sp_.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", os.path.join(REC_DIR, name),
+                   "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+
+
+def _bw(x, fc, kind):
+    from scipy.signal import butter, sosfilt
+    return sosfilt(butter(2, fc, kind, fs=SR, output="sos"), x)
+
+
+def _rms(x):
+    return float(np.sqrt(np.mean(x ** 2)) + 1e-12)
+
+
+_RAIN = {}
+RAIN_V10 = 10 ** (-3 / 20)          # v10b: 3 dB under v9's bed
+
+
+def rain_loop():
+    """rec67 5.0-12.5 s, high-passed at 300 Hz, made periodic: its last 0.25 s crossfaded into its start. At the
+    level of v9's bed (rain() * 0.6)."""
+    if "p" not in _RAIN:
+        keep = rng.bit_generator.state                                  # the other sounds keep v9's random draws
+        seg = _bw(_rec("tomas_rec67_rain.m4a", 5.0, 12.5), 300, "high")
+        xf = int(0.25 * SR); P = len(seg) - xf
+        r = seg[:P].copy(); w = np.linspace(0, 1, xf)
+        r[:xf] = seg[:xf] * w + seg[P:] * (1 - w)
+        _RAIN["p"] = r * (_rms(rain(5.0) * 0.6) / _rms(r))
+        rng.bit_generator.state = keep
+    return _RAIN["p"]
+
+
+def rain_at(t0, n):
+    """n samples of the periodic rain from film time t0 (negative: before frame 0, i.e. the end of the loop)."""
+    r = rain_loop()
+    return r[(int(round(t0 * SR)) + np.arange(n)) % len(r)]
+
+
+def thunder_rec():
+    """The crack (rec67 12.7-13.9), the roll (rec69 0.1-2.1, half speed, low-passed 900), the tail (rec68 6.3-10.1, half
+    speed, low-passed 500) and a synthesised low end; v9b's envelope: the crack full, the rest -20 dB by 0.14 s.
+    Scaled to v9's thunder_soft over its first 0.1 s."""
+    from scipy.signal import resample_poly
+    keep = rng.bit_generator.state
+    crack = _bw(_rec("tomas_rec67_rain.m4a", 12.7, 13.9), 200, "high")
+    roll = _bw(resample_poly(_rec("tomas_rec69_thunder.m4a", 0.1, 2.1), 2, 1), 900, "low")
+    tail = _bw(resample_poly(_rec("tomas_rec68_rumble.m4a", 6.3, 10.1), 2, 1), 500, "low")
+    n = int(1.2 * SR) + len(tail); out = np.zeros(n)
+    nz = lambda x: x / _rms(x)
+    out[:len(crack)] += nz(crack) * 1.0
+    i = int(0.10 * SR); out[i:i + len(roll)] += nz(roll) * 0.9
+    i = int(1.2 * SR); out[i:i + len(tail)] += nz(tail) * 0.45 * np.minimum(1, np.arange(len(tail)) / (0.4 * SR))
+    t = np.arange(n) / SR
+    low = _bw(rng.standard_normal(n), 70, "low"); out += nz(low) * np.exp(-t * 1.1) * np.minimum(1, t / 0.08) * 0.8
+    env = np.where(t < 0.08, 1.0, np.maximum(0.1, 1.0 - (t - 0.08) / 0.06 * 0.9))
+    out *= env
+    ref = thunder_soft()[:int(0.1 * SR)]
+    rng.bit_generator.state = keep
+    return out * (_rms(ref) / _rms(out[:int(0.1 * SR)]))
+
+
 def mix(T, mom, out="on_mix.wav", music=True):
     """T: on_timing.json (beat starts, total). v2: the jazz-noir cue (sound_on_jazz) replaces the temp drone,
     ducked under every voice; rain in the noir world, cut dead on the colour cut; the bedroom: room tone and two
@@ -375,11 +442,30 @@ def mix(T, mom, out="on_mix.wav", music=True):
     L = int(total * SR); buf = np.zeros(L); vox = np.zeros(L)
     load = lambda n: sf.read(f"{OUT}/{n}.wav")[0]
     cut10 = st[29]                                                     # v5: the noir world dies on DONNIE!
-    bed = rain(cut10) * 0.6
+    v10 = T.get("v10", False)
+    bed = rain_at(0.0, int(cut10 * SR)) if v10 else rain(cut10) * 0.6   # v10: his rec67, read by film time
+    if v10:                                                            # v10b (his note: "too intense, only in breaks"):
+        g = np.zeros(len(bed)); f = int(0.4 * SR)                      # rain only where the window shows it, 3 dB down
+        for a, b in ((0.0, st[2]), (st[27], cut10)):                   # the office open; the brag by the rain window
+            i0, i1 = int(a * SR), min(len(bed), int(b * SR))
+            g[i0:i1] = 1.0
+            if i0 > 0:
+                g[i0:i0 + f] = np.linspace(0, 1, f)
+            if b < cut10:
+                g[i1 - f:i1] = np.linspace(1, 0, f)
+        bed = bed * g * RAIN_V10
     bed[-int(0.004 * SR):] *= np.linspace(1, 0, int(0.004 * SR))       # cut dead
     si.add(buf, bed, 0.0)
     si.add(buf, rng.standard_normal(L - int(cut10 * SR)) * 0.004, cut10)       # bedroom room tone
     for name, t0, gain in T["cues"]:
+        if v10 and name == "sfx:rain_in":                              # v10: the same rain, continuing into frame 0:
+            n = L - int(t0 * SR)                                       # up to full by 0.3 s before the end, then flat
+            g = np.clip(np.arange(n) / max(1, n - int(0.3 * SR)), 0, 1) ** 1.5
+            si.add(buf, rain_at(t0 - total, n) * g * RAIN_V10, t0, gain)
+            continue
+        if v10 and name == "sfx:thunder_soft":                          # v10: his thunder
+            si.add(buf, thunder_rec(), t0, gain)
+            continue
         if name.startswith("sfx:"):
             fx = {"thunder": thunder, "sting": sting, "flask": lambda: metal_click(2800), "gun": gun_click,
                   "shutter": shutter, "snag": snag, "pop": pop, "dry": lambda: metal_click(4800, 0.03),

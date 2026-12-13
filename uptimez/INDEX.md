@@ -6,13 +6,17 @@ A map of every document in `uptimez/`, so a person, worker or agent can find the
 
 | # | Document | What it's for | Authority |
 |---|---|---|---|
-| 0 | [`CANON.md`](CANON.md) | **Where the current canon is:** scenes (the set pages and locked stills), character looks, and the hand class sheet with how a row changes | Map. The page it links wins |
+| 0 | [`CANON.md`](CANON.md) | **Where the current canon is:** scenes (the set pages and locked stills), character looks, the hand class sheet with how a row changes, and speech bubbles | Map. The page it links wins |
+| 0b | [`HANDS.md`](HANDS.md) | **One-screen hands on-ramp for agents:** name the job row, `canon_enforce.setup()`, still before render, picture pass. Stops the “copy the episode drawer / skip setup” path | Process. Rules page wins on shapes |
 | 1 | [`STORYLINE.md`](STORYLINE.md) | **The series bible (v3.5).** Premise, world rules (why Find returns 0), the four leads (want, private lie, contradiction, silent reaction, moral line), the supporting cast, relationships, Season 1 in four acts (including physical *Civil War*), episode rules, canon locks | **Canon.** Overrides anything older |
 | — | [`series/production-process.md`](series/production-process.md) | v1, current (22 Nov): how an episode goes from script to final film; stages, checks, Tomas's five stops, version budgets | Process |
 | — | [`gates-v2-plan.md`](gates-v2-plan.md) | v1 (23 Nov): the four measured gates (`src/gates_os.py`) — **GV** shot variety, **GP** proportions, **GD** depth and volume, **GH** hands | Gates |
 | 2 | [`CLAUDE.md`](CLAUDE.md) | **How to work here:** gates, production rules, QA, rules for bubbles and tails, how Tomas wants decisions asked | Process |
 | 3 | [`README.md`](README.md) | Cast table, brand, every episode (synopsis + files + how it's built) | Episode facts |
-| 4 | [`../docs/rules-hands-and-phones.md`](../docs/rules-hands-and-phones.md) | The hand for every film: one job table (`quiet`, `point`, `grab`, `clutch`, `pinch`, `phone_grip`, …), then the drawing rules. History stays at the bottom. A new job is a new row on this page | Craft rules |
+| 4 | [`../docs/rules-hands-and-phones.md`](../docs/rules-hands-and-phones.md) | The hand for every film: one job table (`quiet`, `point`, `grab`, `clutch`, `pinch`, `phone_grip`, …), then the drawing rules. History stays at the bottom. A new job is a new row on this page. New scripts enter through `src/canon_enforce.py` | Craft rules |
+| 4b | [`../docs/rules-bubbles.md`](../docs/rules-bubbles.md) | The speech bubble for a new episode: one place table (`side`, `reframe`, `overhead`, `above`, `card`), then the drawing. `speech.draw` and `speech_gate`. A new place is a new row on this page | Craft rules |
+| 4c | [`../docs/bubbles-where-to-check.md`](../docs/bubbles-where-to-check.md) | Where an agent checks a bubble: the rules page, `speech.draw`, `speech_gate`, then the 27 Nov outside sources. The rules page wins | Map |
+| 4d | [`../docs/rules-legs.md`](../docs/rules-legs.md) | The legs for a UptimeZ walk: one job table (`stand`, `front`, `side`, `onto a mark`, `under`, `off the frame`), then the picture in [`the-blueprint/rough_work/pic_legs/`](the-blueprint/rough_work/pic_legs/). A new job is a new row on this page. The pass is the PNG and a stance foot at 0 px of slide | Craft rules |
 | 5 | [`../docs/lessons.md`](../docs/lessons.md) | What went wrong before and the rule it produced, by episode | Craft rules |
 | 6 | [`../docs/sessions.md`](../docs/sessions.md) | Work log for the whole repo: what each session made and what's in the repo | History |
 
@@ -46,7 +50,7 @@ Episodes in **story order** (STORYLINE.md, Season 1). Each folder holds its rend
 | 7 | *Office Noir: The Secret of a Stolen Heart* | [`office-noir/`](office-noir/) | README section |
 | — | *Office Noir 2: The Shadow of Fate* (New Year special) | [`office-noir-2/`](office-noir-2/) | `office-noir-2-script-v6.md` (current, release v28); concepts v1–v4; README section |
 | 8 | *The Best Candidate* | [`the-best-candidate/`](the-best-candidate/) | `the-best-candidate-interview-script-v1.md` … `v6.md` (v6 is current) |
-| 9 | *The Onboarding* | [`the-onboarding/`](the-onboarding/) | `the-onboarding-script-v11.md` (current, line by line with the shot list; animation v12–v19 changes are in `src/ob_anim.py`); concepts v1–v9; `storyline-proposal-act-b.md` (STORYLINE v3.2 decides). Release: `uptimez_ob_anim_v19.mp4` (+ cover `ob_cover_v1.png`) |
+| 9 | *The Onboarding* | [`the-onboarding/`](the-onboarding/) | `the-onboarding-film-v21.md` (current: the film as built, shot by shot); `the-onboarding-script-v11.md`; concepts v1–v9; `storyline-proposal-act-b.md` (STORYLINE v3.2 decides). Release: animation v21 (`./build.sh ob`; v19's `uptimez_ob_anim_v19.mp4` kept) + cover `ob_cover_v1.png` |
 | 10 | *First Search* | [`first-search/`](first-search/) | `first-search-film-v35.md` (current: the film as built, shot by shot); film `fs_film35_540.mp4` (62.9 s; `fs_film36`–`v37` tail/limb fixes in `src/`); scripts v1–v10, concepts v1–v6 and premises v1–v3 kept |
 | — | *Office Noir 3: The Last Round* (Client's dream, between 10 and 11) | [`office-noir-3/`](office-noir-3/) | `office-noir-3-script-v73.md` (current; v1–v72 kept); `office-noir-3-concept-v1.md`; `ring-set.md`. Release: `office_noir_3_release_v6_540.mp4` (87.2 s; native 1080 rebuilt by `src/on3_native.py`), `on3_cover_v1.png` |
 | 11 | *One Star* (working title: Customer Success) | [`customer-success/`](customer-success/) | **Master:** `one_star_master_v13_540.mp4` + `one_star_cover_v1.png` (`one-star-master-v13.md`, 61.3 s); `one-star-shot-list-v19.md`; `one-star-gates-v19-r2.md` (GV/GP/GD/GH pass); `customer-success-script-v18.md` |

@@ -60,6 +60,7 @@ DON says "Make it bold!", each layer of the company passes it on, and the AI end
 | `uptime_PT_v04_1.mp4` | v04.1 | 6 shots, visible cause before effect | −18.0 LUFS |
 | `uptimez_PT_v04_2.mp4` | v04.2 | **First UptimeZ-branded cut**: wall sign, badge marks, company post card, DON's portrait, chime | −18.3 LUFS |
 | `uptimez_PT_v04_3.mp4` | v04.3 | Bigger opening speaker, lip-sync, blinks, breathing, louder mix | −14.5 LUFS |
+| `uptimez_pt_loop_v5.mp4` | loop v5 | **The loop** (9 Dec): 9 bars of 56 frames, 16.8 s; lip sync, gold word tiles, the seam inside one shot, music handed down the telephone. Code `src/pt_loop.py`, `src/sound_pt_loop.py`, render `src/pt_loop_render.py`; cover `pt_loop_cover.png` | −14.9 LUFS |
 
 Scenario notes: `scenario_v01.md`, `scenario_v03.md`, `scenario_v04_1.md`, `scenario_v04_2.md` (v04.3 is v04.2 plus the polish pass above). Contact sheets: `panels_*.png`.
 
@@ -106,6 +107,8 @@ Sofía's first day. At 9:00 the coffee maker refuses her: WAITING FOR APPROVAL. 
 
 | File | Version | Notes |
 |---|---|---|
+| `uptimez_day1_loop_v4_1080.mp4` | loop v4 (9 Dec, awaiting Tomas's approval; v3 stays current until then) | **1080×1920** native (2× by device scale), 725 frames, 24.17 s, BT.709, −15.8 LUFS, −1.2 dBTP. Redrawn to the character canon in the Blueprint office (DITreneris/uptimez `bp_set`): the 0:01 gag (she presses, the coffee machine's fist hits her hoop earring), canon hands for the cast, DON 2.0's canon gripper, bubbles through `speech.draw` in the series look, three camera sizes, Pam's wink and her one word "Don." (Secret Santa's take), a seamless join (the last frames walk into frame 0), a synthesised beat-and-bass bed that loops on the beat. Checks: bubble gate 0 faults; cold mute test on rough cut 14, 3 viewers (the earring 3/3, the wink 3/3, the loop 3/3; left as they are: Don's finger hovering at 9.3 s, DON 2.0 in front of the machine at 17:00, Pam back at her desk at 17:00). Speech is to be checked by ear (Tomas); no Whisper pass was run. Build: `python3 sound_day1_v7.py ../sofia-day-one/uptimez_day1_loop_v3_1080.mp4 -1.4 3`, then `python3 day1_film_bp.py render_hi ../sofia-day-one/uptimez_day1_loop_v4_1080.mp4 day1_mix_v7.wav` (needs the uptimez checkout, `UPTIMEZ_SRC`) |
+| `day1_cover_v4A2.png`, `day1_cover_v4A2_checks.png` | cover v4 | SHE SURVIVED / DAY ONE. (`src/thumb_day1_v4.py`; A/B/C and the review of 9 Dec in `day1_cover_v4_checks.png`) |
 | `uptimez_day1_loop_v3_1080.mp4` | **loop v3 (current)** | **1080×1920**, 25 s, BT.709, −16.2 LUFS, −1.6 dBFS peak. Mouth shapes from each line's phonemes (lips close on m/b/p, teeth on f/v); matched loop frame: after the reset the coffee rewinds, the evening light returns to morning and the camera settles on the close-up the film opens on |
 | `uptimez_day1_loop_v2_1080.mp4` | loop v2 | 1080×1920. Sound pass: the opening is the joke in sound (each BREW press gets an angrier denial over the machine hum), Sofía's heels, PAM's typing (dead stop for her look to camera) |
 | `uptimez_day1_loop_v1.mp4` | loop v1 | 540×960. Full animation: eased poses, loudness lip-sync, blinks, hair and hoop lag, screen-reset loop ending |
@@ -150,6 +153,9 @@ Christmas at the office. PAM, uncapping a dusty-rose lipstick, whispers: "Sofía
 | `uptimez_ss_anim_v2_1080.mp4` | **release (current)** | **1080×1920**, v1 with Don's lips synced (v1 played his lines on his fixed face: his mouth is drawn on top with `iwry_mouths.don_mouth`, not through `mouth=`) |
 | `uptimez_ss_anim_v2.mp4` | release, 540 rough | Same, 540×960 |
 | `uptimez_ss_anim_v5.mp4` | **animation v5 (final, 18 Nov)**, 540 | 41.9 s, −15.9 LUFS, true peak −3.2 dB, 13/13 lines heard by Whisper, the last frame is frame 0. `ss_anim5.py` over v4: the cold open 1.3× slower; a SOFÍA name plate on her desk; a glint on Don's polished dome; the robot's arm drawn sharp; PERSONAL DATA DETECTED in light text; APPROVED under FROM: DON; a light camera (creeps on Pam's melt, hurt and stare and on the line-up, a small punch-in on each THUNK). Lips, blinks and breaths keep v4's clock. Sound `ss_sound_v5.py` (encoded through a 16 kHz low-pass at 256k: plain 192k AAC overshot to +0.4 dBTP on the kiss THUNK) |
+| `uptimez_ss_anim_v6.mp4` (not in git) | **animation v6 (30 Nov)**, 540 | 41.9 s, −15.3 LUFS, true peak −3.9 dB, 1256 frames; the last frame is frame 0 (mean difference 1.5 of 255 on the encoded file). `ss_anim6.py` over v5: a new first second (the signed tag in her hand, the kiss to the camera, the robot's arm bars DON and the kiss) and a new last second (a new signed tag); `ss_sound_v6.py`. Whisper on the lines not rerun (voices unchanged after 1.3 s). Still open from the v5 cold test: "He won't." on screen 0.5 s, the glasses insert, THUNK and the tick, the code tidy |
+| `uptimez_ss_anim_v6_2.mp4` (not in git) | **animation v6.2 (30 Nov)**, 540 | 41.9 s, 1256 frames, −15.3 LUFS, peak −2.5 dBFS, loop difference 1.7 of 255. Over v6: the canon hands, then v6.1/v6.2 after a cold test (4/10) and two outside audits: Don polishes his dome with a rag from the shot's first frame, the glasses insert at 80 % held by the temple, the tag held from below, the two fists cut, bubble tails capped at 95 px, the soft foreground off Don's face, the pressed lips become the print, the string hole up and the kiss bar fitted. `ss_hands6.py`, `ss_anim6.py`, `ss6_props.py`; props sheet `secret-santa/ss_v6_props_sheet_v3.png` |
+| `uptimez_ss_anim_v6_2e.mp4` (not in git) | **animation v6.2e (1 Dec)**, 540 | 42.4 s, 1272 frames, −15.4 LUFS. After Tomas's frame-by-frame audit and an outside audit: the middle's tag is the opening's (same print, hits DON, kiss, PAM), every stamp on the robot's arm, the pencil in Pam's hand written under its tip, no hand at her chin, bent arms (Sofía, Don, Pam with her glasses), Don's gift on the floor, He won't. held 1.2 s, bubbles one size and off the robot's face, APPROVED inside his card; the glasses insert without a hand, Don without the rag, Don walks in. Cold test 5/5 beats, 2/2 |
 | `uptimez_ss_anim_v4.mp4` | **animation v4 (final, 18 Nov)**, 540 | 41.6 s, −15.7 LUFS, the last frame is frame 0. `ss_anim4.py` after two rounds of cold mute viewers: Pam herself leans in and kisses the blank tag, then the robot's stamp bars the kiss (THUNK at 0.66 s); no UptimeZ sign behind the first bubbles, each bubble just above its speaker and one at a time; a full-screen insert of her half-moon glasses with Don's reflection in both lenses; the payoff as a 2.1 s insert (her barred tag over his TO: SOFÍA ♥ / FROM: DON, APPROVED stamped down), the wide shot without signs, UNCLAIMED or "(SECRET!)". Sound `ss_sound_v4.py`. 1080 rebuilt, not committed |
 | `uptimez_ss_anim_v3.mp4` | animation v3, 540 | The joke at 0:01 (`ss_anim3.py`): the tag is kissed off-frame and the robot's stamp bars it; frame 0 holds the fresh tag, so the loop joins. Cold viewers took the stamp for the kisser, hence v4 |
 | `uptimez_ss_anim_v1_1080.mp4` | release v1 | **1080×1920**, 40.8 s, −15.8 LUFS, −2.4 dBTP, BT.709. Animatic v3 plus blinks, an idle breathing sway, Sofía's crystal earrings swinging; Don's vest card and the UptimeZ sign always whole |
@@ -229,7 +235,9 @@ New Year special. SOFÍA dreams she is a femme fatale in a black-and-white city 
 
 | File | Version | Notes |
 |---|---|---|
-| `on2_film_v43_1080.mp4` | **release v43 (current, 25 Nov)**, not committed | 1080×1920, native 1080, 79.5 s, 30 fps, BT.709, −15.0 LUFS, −2.2 dB peak, 2385 frames, the last frame equals frame 0; v43: the raven's scene 0.92 s (perched, crouch, flight, head, strike, wipe), the first shot at 1.5 s; v42: the raven at 0:00 and on the lamp at the end (the loop), the series' glove hands, the bar's hat shadows and her wink, "I only want my blueprint—". v28 (20 Nov) was the release before |
+| `on2_film_v44_1080.mp4` | **release v44 (current, 8 Dec)**, not committed | 1080×1920, native 1080, 79.5 s, 30 fps, BT.709, −15.0 LUFS, −2.2 dB peak, 2385 frames, the last frame equals frame 0; the sound is v43's, bit for bit. v44: the hands (Tomas, 7–8 Dec): one arm drawer for everyone (`noir2_cast._limb44`, the elbow down, the wrist at the forearm's end, measured on every drawing), the bartender's five acts, Don's and Pam's arms, the Shadow's lit hand, Mom, the Client, Sofía's compact, fan and hide, 6.2's drawer over her shoulder, awake Sofía's sleeve and elbow, Don's thumb. Behind `on2_motion.V44`; with it off v43 draws byte for byte. Steps and open items: [`on2-hand-jobs-v44.md`](office-noir-2/on2-hand-jobs-v44.md) |
+| `on2_motion_test_v44.mp4` | v44, 540 preview, not committed | The motion test the 1080 was checked against (PSNR per frame, no shot dips) |
+| `on2_film_v43_1080.mp4` | release v43 (25 Nov), not committed | 1080×1920, native 1080, 79.5 s, 30 fps, BT.709, −15.0 LUFS, −2.2 dB peak, 2385 frames, the last frame equals frame 0; v43: the raven's scene 0.92 s (perched, crouch, flight, head, strike, wipe), the first shot at 1.5 s; v42: the raven at 0:00 and on the lamp at the end (the loop), the series' glove hands, the bar's hat shadows and her wink, "I only want my blueprint—". v28 (20 Nov) was the release before |
 | `on2_motion_test_v29.mp4` … `_v42.mp4` | 540 previews, not committed | v29 raven; v30 blueprint, desk, push-in; v31–v32 the raven whole, compact, wet stones; v33–v36 hands; v37–v41 the bar; v42 last polish |
 | `on2_cold_test_v29.md` … `_v41_bar.md`, `on2_raven_v1..v3` stills | tests | Cold mute tests of each version (three viewers each) |
 | `on2_film_v28_1080.mp4` | release v28 (20 Nov), not committed | 1080×1920, native 1080, 79.2 s, 30 fps, BT.709, −15.0 LUFS, −2.5 dBTP, 16/16 lines heard by Whisper, the last drawing is the first. Rebuild with `./uptimez/build.sh on2`. v27 (18 Nov) was the release before |
@@ -237,7 +245,8 @@ New Year special. SOFÍA dreams she is a femme fatale in a black-and-white city 
 | `office-noir-2-script-v7.md` | script (current) | What changed from v28 to v42; v6 below is the shot list of v28 |
 | `office-noir-2-script-v6.md` | script (v28) | Line by line with the shot list, as of v28 (the look of v25–v27, the new opening); v1–v5 and concepts v1–v4 kept |
 | `on2_shotboard_v8.png` | shot board | One frame from each of the 48 set-ups of v24 |
-| `on2_cover_v3.png` (v1, v2 kept) | cover | Her face close, her eyes on the Shadow, his lit hand on her shoulder; OFFICE NOIR 2 label, "The Shadow of Fate". Checked at feed size (120 px) |
+| `on2_cover_v4.png` (v1–v3 kept) | cover (current, 8 Dec) | v3 with the Shadow's arm and hand as the film's v44 draws them (`thumb_on2.py --v4`): from his own shoulder in his coat, the elbow down, the white cuff, the watch on the wrist, the canon's palm at her shoulder. Without `--v4`, v3 draws byte for byte |
+| `on2_cover_v3.png` | cover | Her face close, her eyes on the Shadow, his lit hand on her shoulder; OFFICE NOIR 2 label, "The Shadow of Fate". Checked at feed size (120 px) |
 | `on2_anim_mute_test_v8.md`, `on2_board_mute_test_v1.md`, `_v4.md`, `on2_pacing_test_v15.md` | tests | Cold mute tests of the board and the animation; the cold pacing test |
 | `on1_vs_on2_*.png`, `on2_look_proto_v1.png`, `on2_look_v25_six.png`, `on2_v25_sixteen.png`, `on2_v26_fixed_frames.png` | look | Why the first Noir looked better, and the before/after of the new look |
 | `on2_board_v1..v7.png`, `on2_board_mute_v*`, `on2_cast_v1..v5.png` (+ phone), `on2_don_back_v1.png`, `on2_shadow_hat_v1.png`, `on2_two_men_v1.png`, `on2_animatic_v1.mp4`, `on2_narration_*` | development | Board, cast, animatic, narration auditions (A2 chosen) |
@@ -276,17 +285,19 @@ Episode 9. A garage owner with ten garages walks in to sign up, because he keeps
 
 | File | Version | Notes |
 |---|---|---|
-| `uptimez_ob_anim_v19.mp4` (+ `_1080`, not committed) | **animation v19 (current, 18 Nov)** | 540 and native 1080, 76.8 s, −14.0 LUFS, −1.4 dBTP, 21/21 lines heard. The first joke at 1.7 s: the door slams, OUR FIRST CLIENT drops onto the Client and a ficus leaf onto his head; he signs up wearing it; Pam hangs it back, crooked. The plan is MY GARAGES (no. 7 ringed); the film loops (he has lost the strip again and comes back to the door). v12–v18 previews kept |
+| `uptimez_ob_anim_v21.mp4` (+ `_1080`; not committed, `./build.sh ob`) | **animation v21 (current, 7 Dec)** | 540 and native 1080, 76.8 s, −14.0 LUFS, −1.4 dBTP, 21/21 lines heard, hand gate 0 faults. v19's picture with Tomas's fixes: Pam's four hands gone and 1.5 cut in two (she ends on a step stool under the re-hung frame), the canon phone grip for Sofía's tablet, canon clutches on the plan, Don's arms off the stain, 10.2's wrist to the edge. Shot by shot: [`the-onboarding-film-v21.md`](the-onboarding/the-onboarding-film-v21.md) |
+| `uptimez_ob_anim_v19.mp4` (+ `_1080`, not committed) | animation v19 (18 Nov, the release until v21) | 540 and native 1080, 76.8 s, −14.0 LUFS, −1.4 dBTP, 21/21 lines heard. The first joke at 1.7 s: the door slams, OUR FIRST CLIENT drops onto the Client and a ficus leaf onto his head; he signs up wearing it; Pam hangs it back, crooked. The plan is MY GARAGES (no. 7 ringed); the film loops (he has lost the strip again and comes back to the door). v12–v18 previews kept |
 | `ob_cover_v1.png` | cover | THE FIRST CLIENT: him with the frame round his neck and the leaf, "Hi. I'd like to sign up." (`src/thumb_ob.py`) |
 | `ob_v19_fixed_shots.png` | check | The Client's size and the dressed walls, v19 |
-| `the-onboarding-script-v11.md` | script (current) | Line by line with the shot list, as of animation v11; v12–v19 changes are in the `ob_anim.py` notes; v1–v10 kept |
+| `the-onboarding-film-v21.md` | the film as built (current) | Shot by shot against v19, the gates and the viewer tests |
+| `the-onboarding-script-v11.md` | script | Line by line with the shot list, as of animation v11; v1–v10 kept |
 | `the-onboarding-concept-v1.md` … `v9.md` | concepts | The development |
 | `ob_storyboard_v1..v3.png` (+ `_mute`), `ob_chain_v1..v2.png` | storyboard | The reaction chain and the mute versions |
 | `ob_cast_v1..v6.png`, `ob_client_looks_v1..v3.png`, `ob_sofia_v1..v3.png`, `ob_set_v1..v5.png` (+ phone checks) | sheets | The Client's looks, Sofía's pearls, the set |
 | `ob_animatic_v1..v2.mp4`, `ob_client_voices_v1.mp4`, `ob_sofia_oh_v1.mp4` | animatics, auditions | The Client's voice is B (`am_fenrir` −4 semitones); "Oh..." take A |
 | `storyline-proposal-act-b.md` | proposal | Act B around the blueprint; STORYLINE v3.2 decides |
 
-Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob`.
+Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob` (file names from `ob_anim.V`). The gates are `qa_ob.py` (bubbles, tails, faces, badges) and `qa_ob_hands.py` (one hand per wrist, a hand shows its forearm; its plant is v19's 1.5). v20 (commit `c7c673e`) was not approved; see lessons 283–284.
 
 ### First Search — [`first-search/`](first-search/)
 
@@ -378,6 +389,9 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 
 | File | Notes |
 |---|---|
+| `on4_v25_1080_part1.mp4`, `on4_v25_1080_part2.mp4` | **The release in two loops (8 Dec), not committed.** 1080×1920, 30 fps, BT.709. Part 1, the teaser (45.6 s, −15.0 LUFS): 0–45.6 s, ends on the white of the club's tunnel into frame 0. Part 2 (44.9 s, −15.6 LUFS): the dark with the cat's eyes dissolving into 2.1–2.3 (the fire escape, the envelope handed over), then 4.1 to the dark: last and first drawing are neighbours in the film. `src/on4_parts.py` cuts them from the master |
+| `on4_film_v25_1080.mp4` | v25 drawn at 1080 (`src/on4_native.py`: every surface 2×, the film's own scale multiplied; the words by `on4_text`), the mask's ears on its top edge (`on4_cast.EARS_ON_MASK`), 80.1 s, not committed |
+| `on4_cover_part1_v1.png`, `on4_cover_part2_v1.png` | Covers v1 (`src/thumb_on4.py`): "Seven Lives" (her hero pose in the lane), "Only for You" (the envelope with the red heart on stage) |
 | `on4_rough_v1.mp4` | **Rough v1**: the animatic with the four voice takes, 68.9 s |
 | `office-noir-4-script-v16.md` | **Current script**, generated from `src/on4_scenes.py`; board v1–v9 changes listed in it |
 | `office-noir-4-concept-v2.md`, `on4_coldtest_*.md`, `on4_motiontest_v*.md` | The concept and the cold and motion tests of the board |
@@ -388,6 +402,7 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 
 | File | Notes |
 |---|---|
+| `bp_pic_v6.mp4` | One picture past the budget, 400 s, rendered and not watched. The Client's two walks. No-night cut `bp_pic_v6_nonight.mp4` is 360 s. Note `rough/bp_pic_v6_note.md`. The watched cut stays v5 |
 | `bp_pic_v5.mp4` | **Current picture**, 400 s, watched 27 Nov 2026. Sheet look plus clutch on shred, card and tape. No-night cut `bp_pic_v5_nonight.mp4` is 360 s. Note `rough/bp_pic_v5_note.md`. Watched v4 stays at tag `uptimez-blueprint-pic-v4` |
 | `bp_sound_v4.mp4` | **Current mix**, 400 s, −15.2 LUFS, on `bp_pic_v5`. No-night cut `bp_sound_v4_nonight.mp4` is 360 s. Local only: the six night lines are Kokoro. Note `rough/bp_sound_v4_note.md` |
 | `bp_pic_v3.mp4` | Picture v3. The portrait falls, the cannon fires, and Pam matches the strips. Cold watch 5 of 5 and 4 of 5. v1 is the attribution picture. v2 is the hands |
@@ -395,7 +410,7 @@ Office Noir 4, Pam's dream (a Valentine's special), **first moving rough v1 (24 
 | `set-16x9.md`, `stills/bp_still_s0.png` | Locked room, 25 Nov. Close views `bp_still_shred.png`, `bp_still_counter.png`. Night still approved the same day |
 | `rough/bp_stop4.md`, `changelog.md` | Stop 4, and the progress log |
 
-Built from `src/bp_set.py`, `bp_frame.py`, `bp_scenes.py`, `bp_picture.py`, `bp_sound.py`, `bp_voices.py`. **Still open:** no public master until the Kokoro licence is decided. Picture budget spent; sound budget one left (`bp_sound_v5`).
+Built from `src/bp_set.py`, `bp_frame.py`, `bp_scenes.py`, `bp_picture.py`, `bp_sound.py`, `bp_voices.py`. **Kokoro-82M v1.0 is Apache-2.0** ([`../docs/licenses/kokoro.md`](../docs/licenses/kokoro.md), 28 Nov 2026), so the night lines may ship in a public master. The master itself is still unmade. Picture budget v1 to v5 is spent. One more picture is [`the-blueprint/bp_pic_v6.mp4`](the-blueprint/bp_pic_v6.mp4), rendered and not watched. The reason is [`the-blueprint/rough/bp_one_picture.md`](the-blueprint/rough/bp_one_picture.md). Sound budget one left (`bp_sound_v5`), and it is not mixed onto that picture.
 
 ### Happy Compliance (Christmas special) — [`happy-compliance/`](happy-compliance/)
 
@@ -471,4 +486,4 @@ Stills for checking: `cd uptimez/src && python3 engine.py pt43 0 60 240` writes 
 
 How it works: `engine.py` draws each frame with pycairo (paper-cutout kit in `kit.py`, 12 fps boil, slow push-in per panel) and pipes raw frames to ffmpeg; each `sound*.py` voices the lines with Kokoro, synthesizes music and effects in NumPy and writes `<key>_mix.wav`. Newer episodes wrap older modules at runtime (`pt42` wraps `pt4`, `pt43` wraps `pt42` and the kit) instead of editing them, so every earlier cut still rebuilds unchanged. Rebuilding `pt43` and `ptb` from this folder gave frames and loudness identical to the committed files.
 
-Kokoro's model licence hasn't been confirmed for commercial use.
+Kokoro-82M v1.0 weights are Apache-2.0 ([`../docs/licenses/kokoro.md`](../docs/licenses/kokoro.md), decided 28 Nov 2026). The model files stay out of git. The films stay all rights reserved.

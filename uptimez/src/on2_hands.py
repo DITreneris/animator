@@ -28,7 +28,7 @@ def forearm(k, x0, y0, x1, y1, w0, w1, hem=True):
     return (math.cos(a), math.sin(a))
 
 
-def over_shoulder(k, wrist, shape, w, arm=1, under=None, side=1):
+def over_shoulder(k, wrist, shape, w, arm=1, under=None, side=1, low=0, hand_behind=False):
     """v35 (cold test v34: "a red hose from the corner", 3/3): the camera over her shoulder. Her hair and her bare
     shoulder big in the near corner, the upper arm (skin, then the glove's top) to an elbow inside the frame, the
     forearm to the wrist, the hand on it (hands_ps glove)"""
@@ -36,7 +36,8 @@ def over_shoulder(k, wrist, shape, w, arm=1, under=None, side=1):
     import sofia_ob as so
     c = k.c
     W, H = 540, 960
-    shx, shy = (W - 120, H - 70) if side > 0 else (120, H - 70)
+    shx, shy = (W - 120, H - 70 + low) if side > 0 else (120, H - 70 + low)   # low (v44, opt-in): her shoulder lower,
+                                                                              # the hair off a read word
     ex, ey = (wrist[0] + shx) / 2 + side * 40, max(wrist[1], shy - 220) + 70
     ex = min(W - 40, max(40, ex)); ey = min(H - 40, ey)
     c.set_source_rgb(*so.SKIN); c.new_path()                                                  # her bare shoulder and back, near
@@ -51,6 +52,10 @@ def over_shoulder(k, wrist, shape, w, arm=1, under=None, side=1):
     c.set_source_rgb(*n.KEY); c.new_path(); c.arc(ex, ey, w * 0.52, 0, 2 * math.pi); c.fill()             # the elbow, round
     d = forearm(k, ex, ey, wrist[0], wrist[1], w * 0.95, w * 0.62)
     c.set_source_rgb(*n.KEY); c.new_path(); c.arc(ex, ey, w * 0.46, 0, 2 * math.pi); c.fill()
+    if hand_behind:                                        # v44 (opt-in, Tomas 7 Dec: "from behind, the hand climbed onto her
+        if under:                                          # head"): her hair is nearest, so it covers her own hand too
+            under()
+        _row(k, shape, wrist[0] + d[0] * w * 0.30, wrist[1] + d[1] * w * 0.30, w, d, arm)
     c.set_source_rgb(*ss.HAIR); c.new_path()                                                  # her hair over the shoulder, nearest of all
     c.move_to(shx + side * 120, shy - 320); c.curve_to(shx - side * 30, shy - 300, shx - side * 60, shy - 160, shx - side * 40, shy - 40)
     c.curve_to(shx - side * 20, shy + 10, shx + side * 40, shy + 40, shx + side * 140, shy + 40); c.close_path()
@@ -58,10 +63,19 @@ def over_shoulder(k, wrist, shape, w, arm=1, under=None, side=1):
     c.set_source_rgb(*ss.HAIR_SHADE); c.set_line_width(2.4); c.set_line_cap(1)
     for i in range(4):
         c.move_to(shx + side * (100 - i * 30), shy - 300 + i * 20); c.curve_to(shx - side * (10 + i * 8), shy - 220 + i * 30, shx - side * (30 - i * 10), shy - 120, shx - side * (10 - i * 12), shy - 20); c.stroke()
+    if hand_behind:
+        return d
     if under:
         under()
-    hp.draw(k, shape, wrist[0] + d[0] * w * 0.30, wrist[1] + d[1] * w * 0.30, w, n.KEY, d, arm)
+    _row(k, shape, wrist[0] + d[0] * w * 0.30, wrist[1] + d[1] * w * 0.30, w, d, arm)
     return d
+
+
+def _row(k, shape, x, y, w, d, arm):
+    """v44: a row of the canon at the wrist: hands_ps's, or "clutch" (canon_hands.clutch, turned to the forearm)"""
+    if shape == "clutch":
+        return n.clutch_to(k, x, y, w, d, arm, n.KEY)
+    return hp.draw(k, shape, x, y, w, n.KEY, d, arm)
 
 
 def insert(k, edge, wrist, shape, w, arm=1, under=None):
@@ -69,7 +83,7 @@ def insert(k, edge, wrist, shape, w, arm=1, under=None):
     d = forearm(k, edge[0], edge[1], wrist[0], wrist[1], w * 0.95, w * 0.62)
     if under:
         under()
-    hp.draw(k, shape, wrist[0] + d[0] * w * 0.30, wrist[1] + d[1] * w * 0.30, w, n.KEY, d, arm)
+    _row(k, shape, wrist[0] + d[0] * w * 0.30, wrist[1] + d[1] * w * 0.30, w, d, arm)
     return d
 
 

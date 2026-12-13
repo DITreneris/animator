@@ -7,7 +7,7 @@ meas(){ ffmpeg -hide_banner -i "$1" -af ebur128 -f null - 2>&1 | awk '/Summary/{
 ffmpeg -v error -y -i "$1" -af 'pan=stereo|c0=c0|c1=c0' -ar 48000 _st.wav
 G=$(python3 -c "print(-14-($(meas _st.wav)))")
 for pass in 1 2; do
-  ffmpeg -v error -y -i _st.wav -af "volume=${G}dB,alimiter=limit=0.70:attack=4:release=60:level=false" -ar 48000 "$2"
+  ffmpeg -v error -y -i _st.wav -af "volume=${G}dB,alimiter=limit=${LIMIT:-0.70}:attack=4:release=60:level=false" -ar 48000 "$2"
   G=$(python3 -c "print($G+(-14-($(meas "$2"))))")
 done
 rm -f _st.wav

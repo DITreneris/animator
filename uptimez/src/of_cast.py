@@ -697,6 +697,8 @@ def client_lying(k, s=1.6, sway=0.0, wrench_up=False):
 def cartoon_hand(k, hx, hy, w, skin, seed, d, side):
     """episode 13's hand for everyone (23 Nov, decided): a chunky cartoon hand, a palm, three fingers and a thumb,
     a bold outline, turned along the forearm (d) with the thumb on the elbow's inner side."""
+    import hands_ps as hp
+    hp._guard()                                                          # STRICT: no second-system hand after setup()
     c = k.c
     if abs(skin[0] - skin[2]) < 0.08 and abs(skin[0] - skin[1]) < 0.08:                    # grey: the robot keeps its claw
         ellipse(k, hx, hy, w * 0.6, w * 0.6, skin, seed, shadow=False, lw=2)
@@ -747,6 +749,8 @@ def phone_grip(k, x, y, s, screen=None, ang=0.0, skin=SKIN_LIGHT, thumb=None, wr
     middle, same units): toward the body (inner_thumb). A call without body_x, or a thumb= that disagrees, fails G5.
     part: "back" (the palm only), "front" (the thumb and fingertips only), "all"; an insert that draws its own big
     phone between the two keeps this same hand. ink: the outline's weight, for a hand drawn very large."""
+    import hands_ps as hp
+    hp._guard()
     c = k.c
     want = None if body_x is None else inner_thumb(x, body_x, back)
     if thumb is None:
@@ -775,6 +779,8 @@ def phone_grip(k, x, y, s, screen=None, ang=0.0, skin=SKIN_LIGHT, thumb=None, wr
 def handle_grip(k, x, y, w, ang, skin=SKIN_LIGHT):
     """a fist ROUND a handle (the lamp, the lighter's case): drawn over it; ang: the handle's axis. Four finger bands
     across the handle, the thumb over them, the back of the hand behind."""
+    import hands_ps as hp
+    hp._guard()
     c = k.c
     log_grip(c, "handle", x, y)
     c.save(); c.translate(x, y); c.rotate(ang)
@@ -785,9 +791,14 @@ def handle_grip(k, x, y, w, ang, skin=SKIN_LIGHT):
     c.restore()
 
 
+KNUCKLE = [None]   # opt-in (Noir 2 v44): the knuckles' highlight colour (a glove's shine, not white skin); None: as before
+
+
 def clutch(k, x, y, w, skin=SKIN_LIGHT):
     """v3 (iteration 2): a fist CLUTCHING an edge, (x, y) on the edge's top: the back of the hand on top of it, four
     fingers curling DOWN over its front (long, side by side, the knuckles white), the thumb under it."""
+    import hands_ps as hp
+    hp._guard()
     c = k.c
     log_grip(c, "clutch", x, y)
     c.save(); c.translate(x, y)
@@ -796,7 +807,7 @@ def clutch(k, x, y, w, skin=SKIN_LIGHT):
     c.set_source_rgb(*skin); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.2); c.stroke()
     for kx in (-0.40, -0.13, 0.14, 0.41):                                                   # four fingers, down over the front
         _capsule(c, kx * w, -0.05 * w, kx * w, 0.42 * w, 0.22 * w, skin)
-        c.set_source_rgb(0.99, 0.93, 0.88); c.arc(kx * w, -0.02 * w, 0.07 * w, 0, 2 * math.pi); c.fill()   # white knuckles
+        c.set_source_rgb(*(KNUCKLE[0] or (0.99, 0.93, 0.88))); c.arc(kx * w, -0.02 * w, 0.07 * w, 0, 2 * math.pi); c.fill()   # white knuckles
     c.restore()
 
 

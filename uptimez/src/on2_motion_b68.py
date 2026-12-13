@@ -117,6 +117,10 @@ def m6_1(k, tl, dur):
     if not shut:                                                          # v9: her back to us; the door swings shut in front of her
         wd = 250 * (1 - d / 4.0)
         cc.set_source_rgb(0.08, 0.08, 0.09); cc.rectangle(40 + wd, 120, 250 - wd, 760); cc.fill()
+        if getattr(m, "V44", [False])[0]:                                 # v44 (Tomas 7 Dec): one hand pushes the door: her right
+            n.star_back(k, 140, 890, 1.9, step=None, wrap=False,           # arm raised by two bones, row palm on the shutting leaf
+                        push=(None, (72, -260)))                           # just outside her hair; the left hangs, row quiet
+            return
         for sx in (-1, 1):                                                # v10: her gloves, flat on the door, pushing it shut;
             hx = 170 + sx * 138 - (d * 5 if sx < 0 else 0)                # the arms go behind her hair
             n._seg(k, 170 + sx * 50, 600, hx, 500, 30, 26, n.KEY, 2.4)
@@ -159,6 +163,21 @@ def m6_2(k, tl, dur):
         gx, gy = m.lerp(-120, hx - 6, r_), m.lerp(1010, hy + 8, r_)
         if getattr(m, "V34", [False])[0]:                                 # v34: a forearm from the edge, her fist on the handle
             import on2_hands as oh
+            if m.V44[0] and DRAWER44[0]:                                  # v44 (8 Dec, cold viewers 2/2: "a straight red plank
+                wx_, wy_ = (m.lerp(190, hx - 30, r_), m.lerp(800, hy + 14, r_))     # with a fist"): the camera over her shoulder, as
+                oh.over_shoulder(k, (wx_, wy_), "palm" if r_ < 1.0 else "fist", 104, arm=-1, side=-1)   # 5.4/5.7: her hair and
+                return                                                    # shoulder near, the elbow in frame, the hand on the handle
+            if m.V44[0]:                                                  # v44: reach with palm; on the handle, row handle_grip (v5b)
+                import hands_v4 as hv
+                if r_ < 1.0:
+                    oh.insert(k, (gx - 200, gy + 250), (gx - 44, gy + 56), "palm", 104, arm=-1)
+                else:
+                    W_ = 104 * 0.62
+                    wx_, wy_ = hv.wrist_anchor_v5b(hx, hy, W_, 0.0, -1) if hasattr(hv, "wrist_anchor_v5b") else (hx - 40, hy + 40)
+                    oh.forearm(k, gx - 200, gy + 250, wx_, wy_, 104 * 0.95, 104 * 0.62)
+                    hv.handle_grip_v5b(cc, hx, hy, W_, 0.0, n.KEY, -1,
+                                       handle=lambda c_: ellipse(k, 0, 0, 12, 28, n.SILVER, 27, shadow=False, lw=2.4))
+                return
             oh.insert(k, (gx - 200, gy + 250), (gx - 44, gy + 56), "fist", 104, arm=-1)
             return
         n._seg(k, gx - 170, gy + 210, gx - 10, gy + 18, 96, 84, n.KEY, 3.2)
@@ -181,7 +200,7 @@ def m6_2(k, tl, dur):
     tap = -10 if d in (18, 21) else 0
     if getattr(m, "V33", [False])[0]:                                     # v33: a forearm from the edge, the index on the plan
         import on2_hands as oh
-        oh.insert(k, (-90 + ox * 0.4, 800), (84 + ox, 622 + tap), "point", 104, arm=-1)
+        oh.insert(k, (-90 + ox * 0.4, 800), (84 + ox, 622 + tap), "point_t" if m.V44[0] else "point", 104, arm=-1)
         return
     n._seg(k, -60 + ox * 0.4, 760, 110 + ox, 600 + tap, 96, 84, n.KEY, 3.2)
     n.hand(k, 110 + ox, 600 + tap, 5.0, 1.2, 0.0, flip=-1)
@@ -218,13 +237,26 @@ def m6_4(k, tl, dur):
         ac.roll(k, 236 + 110 * (1 - m.ease((d - 1) / 3.0)), 636, 1.2, math.pi / 2, ln=170)
 
 
+BECKON44 = [(70, 30)]                                     # v44: the beckoning hand's target from her shoulder (x, y below BT)
+
+
 def m6_5(k, tl, dur):
     n, b = m.n, m.b
     d = d12_(tl)
     b.office(k, lamp_on=(460, 300), frame=False)
     if d < 8:                                                             # one red finger, slowly, once
         curl = (0.0, 0.15, 0.4, 0.7, 1.0, 0.7, 0.4, 0.15)[d % 8]
-        n.star(k, 230, 1180, 3.0, "g_beckon3", "knowing", (-1.0, 0.0), wrap=False, curl=curl)
+        if getattr(m, "V44", [False])[0]:                                 # v44 (0:54, "the left hand, something wrong"): the
+            old_p = n.so.POSES["g_beckon3"]                               # beckon lower and out from her face (at her cheek it read
+            old_h = n.POSE_HANDS["g_beckon3"]                             # as a claw, and a hand at the cheek reads as a phone);
+            n.so.POSES["g_beckon3"] = n.so.LOW + n.so._ik(1, BECKON44[0][0], n.BT + BECKON44[0][1])   # the hanging hand relaxed
+            n.POSE_HANDS["g_beckon3"] = ("relax", "tuck")
+            try:
+                n.star(k, 230, 1180, 3.0, "g_beckon3", "knowing", (-1.0, 0.0), wrap=False, curl=curl)
+            finally:
+                n.so.POSES["g_beckon3"] = old_p; n.POSE_HANDS["g_beckon3"] = old_h
+        else:
+            n.star(k, 230, 1180, 3.0, "g_beckon3", "knowing", (-1.0, 0.0), wrap=False, curl=curl)
     else:                                                                 # and she holds out her hand
         n.star(k, 230, 1180, 3.0, "g_offer", "knowing", (-1.0, 0.0), wrap=False)
 
@@ -514,6 +546,9 @@ def m8_4(k, tl, dur):
     b.party(k, 800)
     falling(k, tl + 7, 800, 10)
     st.robot(k, 462, 800 - (4 if d in (6, 7) else 0), 1.15, "idle", look=(-1, 0), side=-1)
+    if m.V44[0]:
+        m8_4_v44(k, d)
+        return
     with m.lids(co.SKIN, d in (15, 16), line=True):
         o = co.client(k, 110, 800, 1.45, co.POSES["open"][:2] + co._ik(1, 40, co.BT + 40), "warm", look=(0.6, 0.2), roll=False)
     rx, ry = o["hands"][1]
@@ -547,6 +582,50 @@ def m8_4(k, tl, dur):
     ellipse(k, qx, qy - 30, 22, 20, skin, 34, shadow=False, lw=3)
 
 
+def m8_4_v44(k, d):
+    """v44 (hand-jobs table): the Client's cork in a pinch; Don's thumbs-up (row thumb) and the coupe by its stem
+    (row wrap_palm), each hand at its arm's end; no ball, no ellipse hand."""
+    n = m.n
+    cc = k.c
+    keep = co.CANON_HANDS[0]
+    co.CANON_HANDS[0] = ("quiet", None)
+    try:
+        with m.lids(co.SKIN, d in (15, 16), line=True):
+            o = co.client(k, 110, 800, 1.45, co.POSES["open"][:2] + co._ik(1, 40, co.BT + 40), "warm", look=(0.6, 0.2), roll=False)
+    finally:
+        co.CANON_HANDS[0] = keep
+    rx, ry = o["hands"][1]
+    ex, ey = 110 + 52 * 1.45, 800 + (co.BT + 26) * 1.45          # his shoulder, for the forearm's line
+    lim_ = [L_ for L_ in n.LIMBS44 if L_["who"] == "Client" and L_["side"] == 1]
+    if lim_:                                                              # v44 (8 Dec): the forearm's line from his real elbow
+        ex, ey = cc.device_to_user(*lim_[-1]["E"]); rx, ry = cc.device_to_user(*lim_[-1]["H"])
+    fx, fy = rx - ex, ry - ey; fl = math.hypot(fx, fy) or 1.0
+    wc = co.HAND * 2 * 0.8 * 1.25 * 1.45
+    ellipse(k, rx + fx / fl * wc * 0.55, ry + fy / fl * wc * 0.55, 10, 12, (0.80, 0.66, 0.42), 31, shadow=False, lw=2.2)   # the cork
+    n._bare_hand(k, "pinch", rx, ry, wc, (fx, fy), 1, co.SKIN)
+    up = d >= 11                                                          # Don, in a paper crown: the thumb
+    Hh = kit.PEOPLE["DON"]["h"]; sy = -300 * Hh + 92
+    kit.ARM_POSES["_on2"] = ac._pose(Hh, left=(0, sy + 56), right=(86, sy + 4) if d >= 12 else (96, sy + 50) if up else (50, sy + 98))   # (8 Dec) d11: on its way up
+    try:                                                                  # (8 Dec, cold viewers: "the elbow out like a wing"):
+        with n._swap((kit, "ARM_FN", [n._kit_arm44]), (n, "KIT_WHO", ["Don"])), n.no_hands() as ends:   # the one arm drawer
+            o = dv.don(k, 300, 800 - (7 if d == 11 else 0), 1.7, "_on2", "happy", look=(0, 0.3))
+    finally:
+        del kit.ARM_POSES["_on2"]
+    hx, hy = o["head"]
+    cut(k, [(hx - 46, hy - 60), (hx - 46, hy - 104), (hx - 22, hy - 80), (hx, hy - 110), (hx + 22, hy - 80), (hx + 46, hy - 104),
+            (hx + 46, hy - 60)], (0.98, 0.84, 0.25), shadow=False, lw=3)
+    skin = kit.PEOPLE["DON"]["skin"]
+    (qx, qy), (tx, ty) = o["hands"]
+    el = [cc.device_to_user(e[2], e[3]) for e in ends[-2:]]
+    W = 17 * 1.15 * 1.25 * 1.7
+    n._bare_hand(k, "thumb" if d >= 12 else "fist", tx, ty, W, (tx - el[1][0], ty - el[1][1]), 1, skin)
+    n._wrap_on(k, qx, qy, W * 0.62, math.pi / 2, el[0], skin, lambda: n.coupe(k, qx, qy + 15 * 1.9, 1.9))   # the coupe he took at the bar
+
+
+DRAWER44 = [True]                                                         # v44 (8 Dec): 6.2's drawer arm over her shoulder
+PAM85_OFF = []                                                            # v44: her wrists, degrees off square to the handle
+
+
 def m8_5(k, tl, dur):
     n, b = m.n, m.b
     d = d12_(tl)
@@ -566,11 +645,25 @@ def m8_5(k, tl, dur):
         for i, (dx, r) in enumerate(((-14, 13), (6, 16), (22, 11))):
             k.c.set_source_rgba(1, 1, 1, 0.75 * (1 - q)); k.c.new_path()
             k.c.arc(262 + 1.5 * dx, 890 - 70 * q - i * 9, 1.6 * r * (0.8 + 0.9 * q), 0, 2 * math.pi); k.c.fill()
+    ends = None
     with m.talking(kit.PEOPLE["PAM"]["skin"], m.said("8.5", tl, "CAMEEEEMMAAEECCUEM", lead=m.LEAD - 1 / 12.0), (0.66, 0.20, 0.42)):     # v8: "Some dream. Others sweep."
-        o = swayed(k, 170, 940, 1.6 * (stroke - 0.5) if d < 20 else 0.0, lambda: ac.pam(k, 170, 940, 2.2, "stand", (0.2, 0.9)))
+        if m.V44[0]:                                                      # v44 (row wrap_palm): both hands on the handle, each
+            hx1 = 330 - (70 * stroke if d < 20 else 0)                    # where her arm ends; no ball, no hand off the wrist
+            T, Hd = (195.0, 560.0), (hx1, 930.0)
+            at = lambda f: ((T[0] + (Hd[0] - T[0]) * f - 170) / 2.2, (T[1] + (Hd[1] - T[1]) * f - 940) / 2.2)
+            with n.no_hands() as ends:
+                o = swayed(k, 170, 940, 1.6 * (stroke - 0.5) if d < 20 else 0.0,
+                           lambda: ac.pam(k, 170, 940, 2.2, "stand", (0.2, 0.9), hands=(at(0.07), at(0.27))))
+        else:
+            o = swayed(k, 170, 940, 1.6 * (stroke - 0.5) if d < 20 else 0.0, lambda: ac.pam(k, 170, 940, 2.2, "stand", (0.2, 0.9)))
     (lx, ly), (rx, ry) = o["hands"]
-    n.broom(k, rx + 10, ry - 150, 330 - (70 * stroke if d < 20 else 0), 930, 2.0)
-    ellipse(k, rx + 6, ry - 30, 18, 18, kit.PEOPLE["PAM"]["skin"], 35, shadow=False, lw=3)
+    if ends is None:
+        n.broom(k, rx + 10, ry - 150, 330 - (70 * stroke if d < 20 else 0), 930, 2.0)
+        ellipse(k, rx + 6, ry - 30, 18, 18, kit.PEOPLE["PAM"]["skin"], 35, shadow=False, lw=3)
+    else:
+        p0, p1 = T, Hd                                                    # the handle as planned: the head sweeps, the hands ride it
+        PAM85_OFF[:] = n.stick_hands(k, ends, 13 * 2.2, kit.PEOPLE["PAM"]["skin"], p0, p1,
+                                     lambda: n.broom(k, p0[0], p0[1], p1[0], p1[1], 2.0))
     hx, hy = o["head"]
     TIP["8.5"] = ((hx - 122, hy + 56), (22, hy - 250))                     # down the outside of her head, to beside her mouth
 

@@ -1,0 +1,10 @@
+Office Noir v10 (13 Dec 2026), on_film_1080.mp4 (not committed: rebuilt by on_film.py release)
+PASS  format     1080x1920 30/1 1202 frames (want 1202) tags ('bt709', 'bt709', 'bt709')
+PASS  loudness   -15.9 LUFS, true peak -2.7 dBTP
+PASS  frame 0    heart frame 0 (152, 321) last (151, 321) (<= 20 px at 270 wide)
+PASS  text       20 distinct boxes, 0 outside the safe area
+PASS  tails      113 bubble drawings; misses none
+NOT RUN speech   (no Whisper model in the session; the takes are v9's, only their timing moved)
+LOOP GATE (tools/loop_gate.py): PASS  seam 1.04 (p80 5.89), sound wrap step 0.0216, 1202 frames, BT.709, -15.9 LUFS, -2.7 dBFS
+Brim arm (10B beat 3): canon_hands.arm_check on every drawing, 0 faults; hand inside the frame (right edge <= 442 px)
+Dead zones (CLAUDE.md G3): the heart clears y > 720 everywhere except the CCTV exit wide (19.9-20.3 s), left as v9

@@ -37,6 +37,7 @@ import on_sb as sb
 import cat_on as ct
 
 FPS, DRAW = 30, 15
+LIFT_V10 = {0: 180.0, 1: 180.0, 27: 80.0, 28: 80.0, 29: 80.0, 30: 180.0, 31: 180.0, 32: 180.0, 33: 180.0}   # LOCK (13 Dec, his pick +180)
 FLASH_T = 2 / 15                     # v6: the lightning strikes on the third drawing; frame 0 is the thumbnail
 SR = 48000
 ANIM = {"don": {}, "sofia": {}, "pam": {}, "mom": {}}
@@ -257,8 +258,15 @@ class Film:
         sb.SUSPECT_HUD = True                                         # v8: the robot's line as a CCTV readout
         sb.SUSPECT_TIP = (509, 929)                                   # v7: into the CCTV corner bracket
         self.open = T.get("open", 0.0)                                  # v9: the cold open (the black cat)
+        self.cold_shift = T.get("cold_shift", 0.0)                      # v10: the cold open starts this far in
+        self.v10 = T.get("v10", False)                                  # v10: the caption from frame 0
         self.flash_t = self.open + FLASH_T
         self.loop = T.get("loop", 0.0)                                  # v9d: the true loop at the end
+        if self.v10:                                                    # v10 picks (13 Dec): red empty sticker, tumbler, lit wall
+            d.OUTLINE_STYLE = "red"; sb.V10_DRINK = True; setsh.V10_BOSS = True
+            st.BLINDS_SCALE = 0.82                                      # v10: the slats 18 % softer (his polish note 01)
+            import canon_hands, pam_sheet_on as pms_
+            canon_hands.setup(); pms_.PRESS_V10 = True                  # v10: Pam's two-finger press (his pick 2)
         self.P = sb.build()                                        # the static panels (captions on)
         d.FEDORA_BAND, d.FEDORA_RIM = (0.42, 0.42, 0.44), True
         base = surf(); sb.k2b_base(Ctx(cairo.Context(base), 0)); eng.accent_pass(base, sb.ACC)
@@ -336,7 +344,7 @@ class Film:
             d.heart(kk.c, sb.HEART0[0], sb.HEART0[1], sb.HEART0[2])
         out = sb.noir(draw, sb.l1)
         if 0.18 <= t < 1.08:                                          # the cat, drawn after the noir pass: its eyes glow
-            kk = Ctx(cairo.Context(out), 0)
+            kk = sb._ctx(out)
             if t < 0.50:
                 e = ease((t - 0.18) / 0.32)
                 ct.black_cat(kk, 640 + (390 - 640) * e, 784, 1.6, "walk", t)
@@ -361,15 +369,17 @@ class Film:
             if m:
                 ANIM[who]["kw"] = {"mouth": m}
         noir, say, two = sb.noir, sb.say, sb.two_cards
-        if i == 0 and t < self.open:                                 # v9: the cold open
-            return self.cold(t)
+        sb.LIFT = (LIFT_V10.get(i, 0.0) if self.v10 else 0.0)            # v10: the camera rises off the bottom zone
+        cap = (lambda sf: two(sf, "Monday. Somebody", "left Pam a heart.")) if self.v10 else (lambda sf: sf)
+        if i == 0 and t < self.open:                                 # v9: the cold open (v10: captioned, starts later)
+            return cap(self.cold(t + self.cold_shift))
         if i == 0 and t < self.flash_t:                              # v6: frame 0 is the readable office, not the flash
-            if self.open:
+            if self.open and not self.v10:
                 return noir(lambda kk: sb.k1(kk, t), sb.l1)
             return two(noir(lambda kk: sb.k1(kk, t), sb.l1), "Monday. Somebody", "left Pam a heart.")
         if i == 0:
-            return noir(lambda kk: sb.k1(kk, t), lambda c: (sb.l1(c), st.flash(c, 0.5),
-                                                          st.blinds(c, 0, 120, 540, 700, -0.30, 22, 10, 0.5)))
+            return cap(noir(lambda kk: sb.k1(kk, t), lambda c: (sb.l1(c), st.flash(c, 0.5),
+                                                              st.blinds(c, 0, 120, 540, 700, -0.30, 22, 10, 0.5))))
         if i == 1:
             return two(noir(lambda kk: sb.k1(kk, t), sb.l1), "Monday. Somebody", "left Pam a heart.")
         if i == 2:
@@ -449,8 +459,9 @@ class Film:
                 sb.shout(out, "DONNIE!")
             return out
         if i == 30:
+            setsh.BLANKET_EXTRA = sb.LIFT + 40                         # v10: no undrawn band under the lifted bed
             out = sb.colour(setsh.k10a)
-            c = cairo.Context(out); steam(c, t, 545, 600)
+            c = sb._ctx(out).c; steam(c, t, 545, 600)
             if tl < 2.0 / DRAW:                                       # v5: the boss shadow flashes over Mom
                 hx, hy = self.mom_head
                 c.save(); c.rectangle(hx - 170, 0, 540, 960); c.clip()          # on Mom only, not on Don's face
@@ -470,6 +481,7 @@ class Film:
                 ANIM["don"].setdefault("kw", {}).update(look=look, face="neutral")   # pupils that can travel
                 ANIM["don"]["blink"] = 0.48 < u < 0.56
             sweat = True
+            pose, fold, palm = None, True, None
             if beat == 3:                                            # v6: slide under, then the brim comes down (C)
                 e3 = ease((u - 0.5) / 0.3)
                 drop = 8.5 * e3
@@ -477,25 +489,56 @@ class Film:
                 ANIM["don"].setdefault("kw", {}).update(look=(0.2, 0.6) if e3 < 0.5 else (0.15, 0.2),
                                                         **({"face": "squint"} if e3 >= 0.5 else {}))
                 sweat = u < 0.5                                      # dignity restored: no more sweat
-                if 0.42 < u < 0.9:
-                    s_ = sb.HEART0[2] / 13.0
-                    x = sb.HEART0[0] - 25 * s_; feet = sb.HEART0[1] - (d.BT + 48) * s_
-                    hand = (x + 46 * s_, feet + (d.HY - 26 - 6 + drop) * s_ + (2 + 18 * e3) * s_, s_,
-                            feet + d.HY * s_ + 74 * s_)                      # on the brim's bent front; the shoulder
+                if (0.42 < u < 0.9) or (self.v10 and u >= 0.9):
+                    if self.v10:                                     # (v10: the hand stays on the brim to the end, no pop)                                     # v10: his own arm from the fold up to the brim
+                        import on10_brim as brm
+                        s_ = sb.HEART0[2] / 13.0
+                        x = sb.HEART0[0] - 25 * s_; feet = sb.HEART0[1] - (d.BT + 48) * s_
+                        bl = sb.HEART0[1] + 92
+                        brim = (20.0, d.HY - 32 + drop + 2 + 16 * e3 + 9 - 18 * e3)   # the palm on top of the brim, rig units:
+                        # x 20 keeps the elbow in frame and 74-145; 18 up keeps his eye clear (a face beats a gesture)
+                        side = (54.0, d.HY + 4)                                    # the rise passes beside his head
+                        fold_pt = ((380 - x) / s_, (bl + 4 - feet) / s_)
+                        r = ease(min(1.0, (u - 0.42) / 0.10))                     # the rise: 0.1 of the beat
+                        if r < 0.5:                                                # fold -> beside the head -> the brim
+                            q = r / 0.5; a_, b_ = fold_pt, side
+                        else:
+                            q = (r - 0.5) / 0.5; a_, b_ = side, brim
+                        tgt = (a_[0] + (b_[0] - a_[0]) * q, a_[1] + (b_[1] - a_[1]) * q)
+                        pose, el, hd, faults = brm.pose_for(tgt)
+                        self.qa_arm = getattr(self, "qa_arm", []) + [(round(t, 2), faults)]
+                        fold = False
+                        palm = (x + hd[0] * s_, feet + hd[1] * s_, s_) if r >= 0.999 else None
+                    else:
+                        s_ = sb.HEART0[2] / 13.0
+                        x = sb.HEART0[0] - 25 * s_; feet = sb.HEART0[1] - (d.BT + 48) * s_
+                        hand = (x + 46 * s_, feet + (d.HY - 26 - 6 + drop) * s_ + (2 + 18 * e3) * s_, s_,
+                                feet + d.HY * s_ + 74 * s_)                      # on the brim's bent front; the shoulder
+            keep_hand = kit.HAND[0]
             try:
-                out = sb.colour(lambda kk: sb.k10b(kk, beat, slide=ease(u / 0.4) if beat == 3 else 1.0, sweat=sweat))
+                if pose:
+                    import on10_brim as brm
+                    kit.HAND[0] = brm.hook()
+                out = sb.colour(lambda kk: sb.k10b(kk, beat, slide=ease(u / 0.4) if beat == 3 else 1.0, sweat=sweat,
+                                                   pose=pose, fold_hand=fold))
             finally:
+                kit.HAND[0] = keep_hand
                 d.PJ_BRIM_DROP, d.PJ_HAT_SCALE, d.PJ_BRIM_FLAP = 0.0, 1.0, 0.0
-            if hand:                                                 # one finger on the brim, the sleeve from below
+            if palm:                                                 # v10: the same hand again, over the brim
+                import on10_brim as brm
+                kk = sb._ctx(out); kk.c.save(); kk.c.translate(palm[0], palm[1]); kk.c.scale(palm[2], palm[2])
+                brm.finger_hand(kk, 0, 0, 1.0); kk.c.restore()
+            if hand:                                                 # v9: one finger on the brim, the sleeve from below
                 hx, hy, s_, sy = hand
-                c = cairo.Context(out); kk = Ctx(c, 0)
+                sy = max(sy, 960 + sb.LIFT + 20)
+                kk = sb._ctx(out); c = kk.c
                 kit.cut(kk, [(hx + 4 * s_, sy), (hx + 20 * s_, sy), (hx + 7 * s_, hy + 12 * s_), (hx - 7 * s_, hy + 12 * s_)],
                         (0.66, 0.80, 0.93), shadow=False, lw=2.2)
                 kit.ellipse(kk, hx, hy + 9 * s_, 8 * s_, 7 * s_, d.SKIN, 871, shadow=False, lw=2.2)
                 kit.cut(kk, [(hx - 2.2 * s_, hy + 5 * s_), (hx + 2.2 * s_, hy + 5 * s_), (hx + 2.2 * s_, hy - 1 * s_),
                              (hx - 2.2 * s_, hy - 1 * s_)], d.SKIN, shadow=False, lw=2.0)
             if self.open:                                            # v9: the noir cat's twin, asleep on his chest
-                kc = Ctx(cairo.Context(out), 0)
+                kc = sb._ctx(out)
                 if beat == 3 and u >= 0.76:                          # v9b: it leaps out to the right; frame 0 it walks in
                     pl = min(1.0, (u - 0.76) / 0.24)                 # from the right: the move carries over the cut
                     ct.black_cat(kc, 236 + 430 * pl, 942 - 150 * math.sin(math.pi * pl), 1.45, "fall", flip=False)
@@ -612,7 +655,11 @@ def render(mode="preview"):
     audio = "on_mix.wav"
     if mode != "preview":
         hi_on()
-        audio, I0, g = master()
+        v10 = T.get("v10", False)
+        audio, I0, g = master(target=-14.5 if v10 else -15.0, limit=0.45 if v10 else 0.60)              # v10: his recorded thunder peaks harder
+        if v10:                                                         # v10: 0.1 s of the loop's own head appended, so
+            a_, sr_ = sf.read(audio)                                    # AAC's priming never drops the last frame
+            sf.write(audio, np.concatenate([a_, a_[:int(0.1 * sr_)]]), sr_)
         print(f"  master: {I0:.1f} LUFS stereo, gain {g:+.1f} dB")
     try:
         F = Film(T)

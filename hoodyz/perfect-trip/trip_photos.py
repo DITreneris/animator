@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import photo as PH                     # shared helpers (ledge, backpack) and Perfect Date's characters through it
 import places as P
 from photo import R, K, Sh, E, A
-from kit import INK, WHITE, NAVY, rr, fs, ell, limb, hx, txt, lerp
+from kit import INK, WHITE, NAVY, rr, fs, ell, limb, hx, txt, lerp, ss, cl
 W, H = 1080, 1920
 CAMEL, CAMEL_D = hx('c8955a'), hx('a8763f')
 K.FACES['bored'] = ('half', ('flat', 'flat'), 'meh')
@@ -98,16 +98,48 @@ def tele_arm(c, rx, gy, rs, q, target, tip='finger', grip=1.0):
 
 # ---------------- the four photos
 PISA_AI = (935, 1580, .8)
+# v4 (opt-in, v=True; v1-v3 draw exactly as before): MY AI's long arm read as a pole in every form (telescope, spring), and a
+# perspective try failed in stills (the rig's hand only reaches its head). Now it holds a grabber: a red handle in its fist, a trigger,
+# a metal shaft and jaws that close on the tower. A pole that is a real object, held, reads as a gadget.
+def up_pose(k, start='down'):
+    a, b = A.POSES[start], A.POSES['up']; return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+def grabber(c, hand, tip, s=1.0, grip=1.0):
+    """hand: the fist (the handle's middle); tip: where the jaws are. grip 0 open, 1 closed."""
+    dx, dy = tip[0] - hand[0], tip[1] - hand[1]; L = math.hypot(dx, dy); ang = math.atan2(dy, dx)
+    c.save(); c.translate(*hand); c.rotate(ang)
+    rr(c, -30 * s, -12 * s, L + 10 * s, 24 * s, 12 * s)                                   # the shaft, behind the fist
+    c.set_source_rgb(*INK); c.fill(); rr(c, -26 * s, -7 * s, L + 4 * s, 14 * s, 7 * s); c.set_source_rgb(*hx('b8c2cf')); c.fill()
+    rr(c, -70 * s, -20 * s, 80 * s, 40 * s, 14 * s); fs(c, hx('e2553f'), 6)              # the red handle, out past the fist on both sides
+    c.move_to(-10 * s, 18 * s); c.line_to(-2 * s, 44 * s); c.line_to(12 * s, 40 * s); c.line_to(10 * s, 18 * s); c.close_path(); fs(c, hx('2a3142'), 4)   # the trigger
+    g = lerp(26, 6, grip)
+    for sg in (-1, 1):                                                                    # the jaws
+        c.move_to(L - 6 * s, sg * 6 * s); c.line_to(L + 16 * s, sg * (g + 6) * s); c.line_to(L + 40 * s, sg * g * .6 * s)
+        c.set_source_rgb(*INK); c.set_line_width(13 * s); c.set_line_cap(1); c.stroke_preserve(); c.set_source_rgb(*hx('b8c2cf')); c.set_line_width(6 * s); c.stroke()
+    ell(c, L, 0, 11 * s, 11 * s); fs(c, hx('2a3142'), 4)                                  # the jaw hinge
+    c.set_line_cap(0); c.restore()
+    ell(c, hand[0], hand[1], 19 * s, 19 * s); fs(c, WHITE, 6)                              # its fist over the handle
+PISA_HX4 = 380
+PARIS_HX4 = 580
+PARIS_AI4 = (880, 1800, 1.35)                                         # v4: where MY AI ends after stepping forward
 def pisa_overhang(lean):
     """Under the leaning side, near the top: where MY AI's palm holds it up."""
     y = 600; return (640 + math.tan(math.radians(lean)) * (P.GY - 60 - y) + 118, y)
-def pisa(c, f=0, k=1.0, hoody_a=1.0, photo=True):
+def pisa(c, f=0, k=1.0, hoody_a=1.0, photo=True, v4=False):
     """HERO. Hoody, in front, proudly does the classic pose. MY AI, behind him at the right, puts a telescopic palm under
     the overhang and the tower straightens a little: it holds it up better. Eva bored. The cat suspicious.
     k: how far the arm has gone up (the tower straightens with it); hoody_a: how far into his pose he is."""
     lean = 8 - 2 * k
     P.pisa(c, f, lean=lean)
     rx, rgy, rs = PISA_AI
+    if v4:                                                                 # v4: the grabber up to the overhang; he leans in and pushes with both palms
+        A.myai(c, rx, rgy, rs, eye='happy' if k >= 1 else 'focus', arms=('up', 'hip'), tilt=-8)
+        hand = A.hand_at(rx, rgy, rs, -1, 'up'); tgt = pisa_overhang(lean)
+        grabber(c, hand, (lerp(hand[0] - 60, tgt[0], k), lerp(hand[1] - 420, tgt[1] + 16, k)), rs * 1.2, grip=ss(cl((k - .8) / .2)))
+        E.eva(c, 150, 1880, .92, 'bored', sip=.5, gaze=-14)
+        R.hoody(c, PISA_HX4, 1830, 1.05, expr='happy', arms=('push', 'push') if hoody_a > .5 else ('rest', 'rest'), rot=.16 * hoody_a, f=f)
+        backpack_cat(c, 210, 1720, .9, 'suspicious')
+        if photo: frame(c, 'pisa')
+        return
     A.myai(c, rx, rgy, rs, eye='happy' if k >= 1 else 'focus', arms=(None if k > 0 else 'down', 'hip'), tilt=-8)
     if k > 0:
         sh = (rx - 72 * rs, rgy - 280 * rs + 112 * rs); tgt = pisa_overhang(lean)
@@ -117,20 +149,25 @@ def pisa(c, f=0, k=1.0, hoody_a=1.0, photo=True):
     backpack_cat(c, 210, 1720, .9, 'suspicious')
     if photo: frame(c, 'pisa')
 
-def paris(c, f=0):
+def paris(c, f=0, v4=False):
     """EXTRA. MY AI in front with the spire on its fingertip; Eva turned to it, surprised. Hoody small at the left, whole and annoyed."""
     rx, rgy, rs, hz = 900, 1760, 1.25, 1640
     tipxy = (500, 760)
     s = ((hz - 10) - tipxy[1]) / 1370
     P.paris(c, f, s=s, cx0=tipxy[0], horizon=hz)
-    R.hoody(c, 200, hz + 40, .5, expr='bored', arms=('rest', 'rest'), gaze=24, f=f)   # an extra in his own trip, glaring at the robot
+    if v4:                                                                 # v4: where the live shot leaves him, feet on the ground for his size
+        ell(c, PARIS_HX4, hz + 124, 35, 6.5); c.set_source_rgba(.25, .3, .2, .25); c.fill()
+        R.hoody(c, PARIS_HX4, hz + 120, .5, expr='bored', arms=('rest', 'rest'), gaze=24, f=f)
+    else: R.hoody(c, 200, hz + 40, .5, expr='bored', arms=('rest', 'rest'), gaze=24, f=f)   # an extra in his own trip, glaring at the robot
     E.eva(c, 400, 1900, .9, 'impressed', sip=.2, gaze=18)
-    A.myai(c, rx, rgy, rs, eye='focus', arms=(None, 'down'), tilt=-4)
-    tele_arm(c, rx, rgy, rs, -1, (tipxy[0], tipxy[1] + 16), tip='claw')
+    if v4: A.myai(c, *PARIS_AI4, eye='happy', arms=('hip', 'up'), tilt=-4)   # v4: no tool; it poses in his place (as in the live shot)
+    else:
+        A.myai(c, rx, rgy, rs, eye='focus', arms=(None, 'down'), tilt=-4)
+        tele_arm(c, rx, rgy, rs, -1, (tipxy[0], tipxy[1] + 16), tip='claw')
     backpack_cat(c, 210, 1720, .9, 'shocked')
     frame(c, 'paris')
 
-def giza(c, f=0):
+def giza(c, f=0, v4=False):
     """ASSISTANT. MY AI and Eva pose together, delighted. Behind them Hoody drags the luggage and the camel won't budge."""
     P.egypt(c, f, s=.72, cx0=600, horizon=1460)
     rope_to = camel(c, 150, 1500, .42, f, pull=38)
@@ -143,9 +180,15 @@ def giza(c, f=0):
     ell(c, hands[0][0], hands[0][1], 17, 14); c.set_source_rgb(*hx('8a5a2e')); c.set_line_width(6); c.stroke(); ell(c, rope_to[0], rope_to[1] + 14, 22, 16); c.stroke()
     limb(c, [(hands[0][0] - 2, hands[0][1] - 8), (hands[0][0] - 17, hands[0][1] - 3)], 9, K.SKIN)          # his thumb over the rope
     for k in range(3): ell(c, 400 + 58 + k * 22, 1526 - (k % 2) * 8, 10 - k, 6); c.set_source_rgba(.92, .82, .62, .7); c.fill()
-    A.myai(c, 700, 1860, 1.3, eye='happy', arms=('wave', 'hold'), tilt=10)
-    hp = A.hand_at(700, 1860, 1.3, 1, 'hold')
-    E.eva(c, 900, 1880, 1.0, 'laugh', sip=.1, tilt=-.2, pose='holdlow', hand_to=hp)
+    if v4:                                                                 # v4: as the live shot ends - her hand on its dome (the stretched hand-hold never read)
+        pat = (630 + 40, 1860 - 368 * 1.3)
+        E.eva(c, 860, 1880, 1.0, 'laugh', sip=.1, tilt=-.2, pose='holdlow', hand_to=pat)
+        A.myai(c, 630, 1860, 1.3, eye='happy', arms=('wave', 'down'), tilt=6)
+        ell(c, *pat, 19, 17); fs(c, E.SKIN_E, 5)
+    else:
+        A.myai(c, 700, 1860, 1.3, eye='happy', arms=('wave', 'hold'), tilt=10)
+        hp = A.hand_at(700, 1860, 1.3, 1, 'hold')
+        E.eva(c, 900, 1880, 1.0, 'laugh', sip=.1, tilt=-.2, pose='holdlow', hand_to=hp)
     backpack_cat(c, 210, 1720, .9, 'disapproving')
     frame(c, 'giza')
 

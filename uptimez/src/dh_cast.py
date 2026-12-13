@@ -33,6 +33,7 @@ BROW_UP = [9]; BROW_DARK = [False]                                  # how far "b
 CHAIN_DX = [0.0]                                          # opt-in (24 Nov, episode 13): the gold chain's swing, px
 COIL_DX = [0.0]                                           # opt-in (24 Nov, episode 13): the earpiece coil trails the head, px
 BLINK = [False]                                           # opt-in (episode 13): his lids shut this drawing
+LOOK_GAIN = [4]                                           # opt-in (Noir 5, 30 Nov): how far the pupils travel sideways
 MOUTH_CODE = [None]                                       # opt-in (episode 13, 23 Nov): a lip-sync mouth (iwry_mouths code) this drawing
 
 
@@ -47,7 +48,7 @@ def _father_face(k, x, y, face, look, glasses=False, seed=0):
         y += 6; ly = -1.0
     for sx in (-17, 17):
         ellipse(k, x + sx, y, 10, 8.5, (1, 1, 1), seed + sx, shadow=False, lw=2)
-        ellipse(k, x + sx + lx * 4, y + 1.5 + ly * 3, 4.3, 4.3, INK, seed + sx + 1, shadow=False, outline=False)
+        ellipse(k, x + sx + lx * LOOK_GAIN[0], y + 1.5 + ly * 3, 4.3, 4.3, INK, seed + sx + 1, shadow=False, outline=False)
         c.set_source_rgb(*SKIN_F)                           # the upper lid, half down
         c.rectangle(x + sx - 12, y - 11, 24, (9.5 if not low else 7.5) if not BLINK[0] else 20.5); c.fill()
         c.set_source_rgb(*INK); c.set_line_width(2.8); c.set_line_cap(1)

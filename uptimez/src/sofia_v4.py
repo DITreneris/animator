@@ -51,6 +51,9 @@ POSES = {   # (left upper, left fore, right upper, right fore): kit.arm angles, 
 }
 
 
+NO_BALL = [False]                                     # opt-in: _arm leaves the wrist bare for a canon hand drawn by the caller
+
+
 def _arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     """Rolled sleeves: ivory upper arm, bare forearm, red nail tip."""
     d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
@@ -64,6 +67,8 @@ def _arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
     nx, ny = -math.sin(ang) * (w / 2 + 2), math.cos(ang) * (w / 2 + 2)
     cx, cy = ex - (ex - sx) * 0.12, ey - (ey - sy) * 0.12
     cut(k, [(cx + nx, cy + ny), (ex + nx, ey + ny), (ex - nx, ey - ny), (cx - nx, cy - ny)], BLOUSE, shadow=False, lw=2)
+    if NO_BALL[0]:                                    # opt-in (Noir 2 v44): the caller draws the canon hand here; no ball, no nail
+        return hx, hy
     ellipse(k, hx, hy, w * 0.6, w * 0.6, SKIN, seed, shadow=False, lw=2)
     fa = math.atan2(hy - ey, hx - ex)
     ellipse(k, hx + math.cos(fa) * 7, hy + math.sin(fa) * 7, 3.2, 3.2, RED, seed + 1, shadow=False, outline=False)
@@ -169,6 +174,7 @@ def lips(k, x, my, w=13):
 
 
 BADGE_HOOK = None   # callable(k, body_top, seed); None = the v2 sheet badge
+HOOP_KICK = [None]  # opt-in: (dx, dy) added to the screen-left hoop; None draws exactly as before
 
 
 def sofia(k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0), lag=(0, 0), seed=7, badge=True,
@@ -254,6 +260,8 @@ def sofia(k, x, feet, s=1.0, pose="tuck", face_kind="neutral", look=(0, 0), lag=
             HAIR, shadow=False, lw=2)                    # fuller locks with a curled end
     for sx in (-1, 1):                                   # gold hoops below the locks, swinging with lag
         hx0, hy0 = sx * 48 + lgx * 0.8, hy + 26 + HOOP_R + abs(lgx) * 0.2
+        if HOOP_KICK[0] is not None and sx < 0:         # opt-in (Day One v4): the screen-left hoop knocked aside
+            hx0, hy0 = hx0 + HOOP_KICK[0][0], hy0 + HOOP_KICK[0][1]
         c.set_source_rgb(*INK); c.set_line_width(8.2); c.arc(hx0, hy0, HOOP_R, 0, 2 * math.pi); c.stroke()
         c.set_source_rgb(*GOLD); c.set_line_width(5.4); c.arc(hx0, hy0, HOOP_R, 0, 2 * math.pi); c.stroke()
         c.set_source_rgb(*GOLD_LIGHT); c.set_line_width(2)

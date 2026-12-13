@@ -266,8 +266,91 @@ def small_table(k, x, y, s=1.0, lamp=True, chair=None):
     c.restore()
 
 
+PATRONS3 = [False]                                          # v3 (Tomas 30 Nov): the patrons as people (Noir 3's crowd)
+PATRON_STATE = ["watch"]                                    # "watch" | "throw" (lean in, frozen) | "catch" (applause)
+
+
+def _person3(c, x, base, h, w, hat, g, col, rim=None, facing=1, seed=0.0, side=None):
+    """One patron as a person, from film_on3_v37._person (Noir 3, cold test 42: "a crowd, heads, hats, raised arms",
+    passed 2/2): a head, a neck, a line of shoulders, a body, arms with an elbow and a fist; a fedora on two in three.
+    A still (no clock). g: "still" | "lean" (in toward the stage, a hand at the mouth) | "clap" | "fist1" | "chin" (an
+    elbow on the table, the chin on the fist). rim: the stage's light along the top edges (the person drawn once in the
+    rim tone a hair higher, then in his own tone)."""
+    r = 0.105 * h
+    ys = -h + 2 * r + 0.04 * h
+    sw = w * 0.5
+    lean = {"lean": 0.16 * facing, "clap": 0.0, "fist1": -0.03 * facing, "chin": 0.06 * facing}.get(g, 0.02 * math.sin(seed * 9))
+    hy = -h + r
+
+    def body(col_, dy=0.0):
+        c.save(); c.translate(x, base + dy); c.rotate(lean)
+        c.set_source_rgb(*col_)
+        c.new_path(); c.move_to(-0.40 * w, 0); c.line_to(-sw, ys + 0.16 * h); c.curve_to(-sw, ys + 0.02 * h, -sw + 0.10 * w, ys, -0.14 * w, ys)
+        c.line_to(-0.10 * w, ys - 0.05 * h); c.line_to(0.10 * w, ys - 0.05 * h); c.line_to(0.14 * w, ys)
+        c.curve_to(sw - 0.10 * w, ys, sw, ys + 0.02 * h, sw, ys + 0.16 * h); c.line_to(0.40 * w, 0); c.close_path(); c.fill()
+        c.save(); c.translate(0, hy); c.scale(r * 0.9, r); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        if hat:
+            c.save(); c.translate(0, hy - 0.55 * r); c.scale(1.55 * r, 0.28 * r); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+            c.new_path(); c.move_to(-0.86 * r, hy - 0.55 * r); c.curve_to(-0.9 * r, hy - 1.7 * r, -0.2 * r, hy - 1.75 * r, 0, hy - 1.45 * r)
+            c.curve_to(0.2 * r, hy - 1.75 * r, 0.9 * r, hy - 1.7 * r, 0.86 * r, hy - 0.55 * r); c.close_path(); c.fill()
+        c.set_line_width(0.15 * w); c.set_line_cap(1); c.set_line_join(1)
+
+        def arm(sd, ex, ey, fx, fy):
+            c.new_path(); c.move_to(sd * (sw - 0.08 * w), ys + 0.07 * h); c.line_to(ex, ey); c.line_to(fx, fy); c.stroke()
+            c.arc(fx, fy, 0.105 * w, 0, 2 * math.pi); c.fill()
+        if g == "clap":
+            for sd in (-1, 1):
+                arm(sd, sd * (sw + 0.06 * w), ys - 0.10 * h, sd * 0.06 * w, ys - 0.36 * h)
+        elif g == "fist1":
+            sd = 1 if seed < 0.5 else -1
+            arm(sd, sd * (sw + 0.10 * w), ys - 0.06 * h, sd * (sw + 0.02 * w), ys - 0.42 * h)
+        elif g == "lean":
+            arm(facing, facing * (sw + 0.02 * w), ys + 0.03 * h, facing * 0.22 * w, hy + 0.55 * r)
+        elif g == "chin":
+            arm(-facing, -facing * (sw - 0.02 * w), ys + 0.26 * h, -facing * 0.05 * w, hy + 0.95 * r)
+        c.set_line_cap(0); c.set_line_join(0)
+        c.restore()
+    if side:                                                    # the table lamp's light on the side toward it
+        c.save(); c.translate(side[0] * max(1.2, 0.025 * h), 0); body(side[1]); c.restore()
+    if rim:
+        body(rim, -max(1.0, 0.018 * h))
+    body(col)
+
+
+def _gesture3(i, state):
+    u = (i * 0.618) % 1.0
+    if state == "throw":                                    # the throw: everyone in toward the stage, frozen
+        return "lean" if u < 0.75 else "still"
+    if state == "catch":                                    # the catch: applause, a fist or two
+        return "clap" if u < 0.6 else "fist1" if u < 0.8 else "still"
+    return "chin" if u < 0.25 else "still"
+
+
+def patrons3(k):
+    """v3 patrons (Tomas 30 Nov: "triangles and balls, not convincing"): Noir 3's people at the tables, three depths
+    (a far row along the stage, the tables' far and near sitters), the farther the paler and smaller, overlapping, a
+    fedora on two in three, the stage's rim on their top edges; their gesture follows the act (PATRON_STATE)."""
+    c = k.c
+    state = PATRON_STATE[0]
+    tables = [(150, 590), (250, 604)] if PANEL[0] else [(150, 590), (270, 604), (390, 588)]
+    n = 0
+    for j, x in enumerate((92, 130, 196, 226, 292, 330, 404)):                       # the far row, by the stage's edge
+        tone = 0.24 + 0.03 * ((j * 0.419) % 1.0)
+        _person3(c, x, 600, 62 * (0.92 + 0.16 * ((j * 0.53) % 1.0)), 24, j % 3 != 1, _gesture3(n, state),
+                 (tone, tone, tone + 0.02), rim=(0.56, 0.55, 0.53), facing=1 if x < 250 else -1, seed=(j * 0.27) % 1.0); n += 1
+    for i, (x, y) in enumerate(tables):
+        for dx, dy, hh, ww, tone in ((-6, -14, 80, 30, 0.14), (-30, 4, 92, 35, 0.06), (28, 2, 90, 34, 0.07)):
+            k_ = i * 3 + int(dx > 0) + (dx == -6) * 2
+            _person3(c, x + dx, y + 40 + dy, hh * (0.94 + 0.1 * ((k_ * 0.53) % 1.0)), ww, k_ % 3 != 1, _gesture3(n, state),
+                     (tone, tone, tone + 0.02), rim=(0.50, 0.49, 0.47), facing=1 if x + dx < 250 else -1, seed=(k_ * 0.27) % 1.0,
+                     side=((1 if dx < 0 else -1), (0.62, 0.58, 0.50)) if dx != -6 else None); n += 1
+        small_table(k, x, y, 0.9, lamp=True)
+
+
 def patrons(k):
     """Zone F: three tables, black silhouettes at them, every head to the stage (the act owns the room)."""
+    if PATRONS3[0] and V2[0]:
+        return patrons3(k)
     c = k.c
     r = random.Random(8)
     tables = ([(150, 590), (250, 604)] if PANEL[0] else [(150, 590), (270, 604), (390, 588)]) if V2[0] else PATRON_TABLES          # v2: on an arc round the stage
@@ -347,10 +430,34 @@ def booth_outer(k):
         lion(k, LION_X[0], top + 22, 1.0)                                                              # on the crest's face, clear of his head
 
 
+LAMP_POOL = [False]                                             # opt-in: the lamp's pool only (the lamp out of shot)
+LAMP_V2 = [False]                                               # opt-in (Noir 5, 30 Nov): the shade the right way up
+
+
 def table_lamp(k, x, y, s=1.0, glow=1.0):
     """v2j: the booth's lamp stands on its table (seen from both sides the same; the arm from the wall read as a hook
     and could not be seen from H1): a dark stem, a pleated shade, warm light on the table and the faces."""
     c = k.c
+    if LAMP_POOL[0]:                                                # Noir 5, 5.8's close (cold: the shade under the Client's
+        c.save(); c.translate(x, y + 2); c.scale(46 * s, 9 * s)       # chin read "a bib, a beard" 2/2): its light only
+        g_ = cairo.RadialGradient(0, 0, 0.05, 0, 0, 1.0); g_.add_color_stop_rgba(0, 1, 0.92, 0.72, 0.42); g_.add_color_stop_rgba(1, 1, 0.92, 0.72, 0)
+        c.arc(0, 0, 1, 0, 2 * math.pi); c.set_source(g_); c.fill(); c.restore()
+        return
+    if LAMP_V2[0]:                                                  # Noir 5 review 30 Nov: the shade read "a cocktail
+        c.save(); c.translate(x, y); c.scale(s, s)                  # glass" (3 cold viewers): narrow on top, wide below,
+        st.poly(k, [(-10, 0), (10, 0), (7, -4), (-7, -4)], (0.10, 0.10, 0.11), 1.2)   # the bulb lit under it, a pool
+        c.set_source_rgb(0.10, 0.10, 0.11); c.set_line_width(3); c.move_to(0, -4); c.line_to(0, -22); c.stroke()
+        c.save(); c.translate(0, 2); c.scale(46, 9)
+        g_ = cairo.RadialGradient(0, 0, 0.05, 0, 0, 1.0); g_.add_color_stop_rgba(0, 1, 0.92, 0.72, 0.42); g_.add_color_stop_rgba(1, 1, 0.92, 0.72, 0)
+        c.arc(0, 0, 1, 0, 2 * math.pi); c.set_source(g_); c.fill(); c.restore()
+        c.new_path(); c.arc(0, -24, 4.2, 0, 2 * math.pi); c.set_source_rgb(1.0, 0.97, 0.86); c.fill()
+        st.poly(k, [(-7, -42), (7, -42), (17, -24), (-17, -24)], (0.88, 0.82, 0.66), 1.4)
+        c.set_source_rgba(0.70, 0.62, 0.46, 0.8); c.set_line_width(1)
+        for dx in (-8, -3, 3, 8):
+            c.move_to(dx * 0.45, -41); c.line_to(dx, -25); c.stroke()
+        c.restore()
+        _glow(c, x, y - 22 * s, 90 * s, WARM, 0.36 * glow)
+        return
     c.save(); c.translate(x, y); c.scale(s, s)
     st.poly(k, [(-9, 0), (9, 0), (6, -4), (-6, -4)], (0.10, 0.10, 0.11), 1.2)
     c.set_source_rgb(0.10, 0.10, 0.11); c.set_line_width(3); c.move_to(0, -4); c.line_to(0, -26); c.stroke()
@@ -362,7 +469,7 @@ def table_lamp(k, x, y, s=1.0, glow=1.0):
     _glow(c, x, y - 30 * s, 90 * s, WARM, 0.32 * glow)
 
 
-def h1_table(k):
+def h1_table(k, lamp_x=None):
     """v2g: the booth's table seen from behind the sofa: beyond the sitters, between them and the stage (its glass top's
     far edge lit by the stage), mostly hidden by their heads."""
     c = k.c
@@ -372,7 +479,7 @@ def h1_table(k):
     c.set_source_rgba(0.85, 0.85, 0.90, 0.6); c.set_line_width(2)
     c.save(); c.translate(cx, cy); c.scale(rx, ry); c.arc(0, 0, 0.95, math.pi * 1.1, math.pi * 1.9); c.restore(); c.stroke()
     _glow(c, cx, cy - 20, 120, WARM, 0.18, sy=0.4)
-    table_lamp(k, cx, cy - 2, 1.0)                                                          # v2j: the booth's lamp ON its table
+    table_lamp(k, cx if lamp_x is None else lamp_x, cy - 2, 1.0)                           # v2j: the booth's lamp ON its table
                                                                                             # (the glasses and keys are behind the heads here)
 
 
@@ -510,6 +617,7 @@ PANEL = [False]                                              # v2g (the second r
                                                              # wall (the lion, the lamp's arm); the sofa's back is low from both
                                                              # sides (the seated heads over it), as in H1
 R_SOFA_CREST = 480
+REV_GLASSES = [True]                                            # off: the shot draws its own glasses (5.2 v6)
 R_BOOTH = dict(x0=118, x1=422, crest=338, seat=520, table=(270, 566, 132, 26))
 R_MOM = (46, 556)
 R_LAMP = (250, 404)
@@ -647,7 +755,7 @@ def rev_front(k):
     c.save(); c.translate(cx, cy); c.scale(rx, ry); c.arc(0, 0, 0.96, math.pi * 1.05, math.pi * 1.95); c.restore(); c.stroke()
     if PANEL[0]:
         table_lamp(k, cx, cy - 2, 1.0)
-    for gx in (cx - 56, cx + 64):
+    for gx in ((cx - 56, cx + 64) if REV_GLASSES[0] else ()):
         st.poly(k, [(gx - 8, cy - 30), (gx + 8, cy - 30), (gx + 3, cy - 12), (gx - 3, cy - 12)], (0.85, 0.88, 0.92), 1.2)
         c.set_source_rgb(0.85, 0.88, 0.92); c.set_line_width(2); c.move_to(gx, cy - 12); c.line_to(gx, cy - 4); c.stroke()
         c.move_to(gx - 6, cy - 3); c.line_to(gx + 6, cy - 3); c.stroke()
@@ -729,7 +837,11 @@ def draw(c, t=0.0, chair_=False, layer="all"):
     k = Ctx(c, 0)
     if V2[0]:                                                  # v2: H1 sees the booth from behind (its people face the stage)
         if layer in ("all", "back"):
-            shell(k); stage(k); pilasters(k); doors(k); mist(c); patrons(k); mom_table(k)
+            shell(k); stage(k); pilasters(k); doors(k); mist(c)
+            if PATRONS3[0]:                                    # v3: Mom's table and chair are nearer the stage: under the patrons
+                mom_table(k); patrons(k)
+            else:
+                patrons(k); mom_table(k)
             if PANEL[0]:
                 h1_table(k)
             if chair_:

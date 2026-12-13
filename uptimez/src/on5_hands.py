@@ -59,7 +59,7 @@ def begin():
     hands_lr.frame(cut=True)
 
 
-def check(label, jobs, figures=None):
+def check(label, jobs, figures=None, exact=False):
     """jobs: the hands this shot draws through the canon (count). figures: hands per figure in drawing order (e.g.
     [2, 2]): the canon's check pairs hands by distance, and two people seated shoulder to shoulder pair one's right
     hand with the other's left (a false "thumb turned away"); each figure is then checked on its own. Raises on a
@@ -78,6 +78,8 @@ def check(label, jobs, figures=None):
         faults = ["%s: %s" % (label, f[2]) for f in hands_lr.check(log)]
     if len(log) < jobs:
         faults.append("%s: %d canon hands drawn, the job list has %d (a hand drawn by something else)" % (label, len(log), jobs))
+    if exact and len(log) > jobs:                # opt-in (5.3 audit, 30 Nov): a canon hand with no job, e.g. the robot's
+        faults.append("%s: %d canon hands drawn, the job list has %d (a hand nobody owns: a rig with its own hands?)" % (label, len(log), jobs))
     print("hand gate %s: %d drawn, %s" % (label, len(log), "PASS" if not faults else "FAIL"))
     for f in faults:
         print("    " + f)

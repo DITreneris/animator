@@ -53,7 +53,7 @@ def ai_state(f):
         t = seg(f, 345, 360); x = lerp(478, AX, t); y = lerp(DECK, GL, t) - 430 * math.sin(math.pi * t)   # head stays under the title bar
         return x, y, s, dict(eye='happy', arms=('up', 'up'))
     if f < 420: return AX, GL, s, dict(eye='happy')
-    if f < 434: b = ss(seg(f, 420, 426)) * (1 - ss(seg(f, 428, 434))); return AX, GL, s, dict(eye='happy', rot=-.35 * b)   # bends to the pile
+    if f < 434: b = ss(seg(f, 420, 426)) * (1 - ss(seg(f, 428, 434))); return AX + 90 * b, GL, s, dict(eye='happy', rot=-.35 * b)   # bends to the pile; steps in as it leans so its head stays in frame
     return AX, GL, s, dict(eye='happy', arms=('up', 'up') if f >= 470 else ('down', 'down'), talk=.6 if 440 <= f < 454 else 0)   # "More?"
 
 def stone_at(name, f):
@@ -217,7 +217,7 @@ def draw_old(f, with_bubbles=True):
     if with_bubbles: bubbles(c, f)
     if 360 <= f < 420:                                                                    # medium shot: his face and the foot over the void
         big = S; S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); cc = cairo.Context(S)
-        cc.translate(540, 1000); cc.scale(1.25, 1.25); cc.translate(-415, -(GL - 360)); cc.set_source_surface(big, 0, 0); cc.paint(); c = cc; c.identity_matrix()   # Eva (x 975) out of frame, the robot in
+        cc.translate(540, 1000); cc.scale(1.25, 1.25); cc.translate(-415, -(GL - 360)); cc.set_source_surface(big, 0, 0); cc.get_source().set_extend(cairo.EXTEND_PAD); cc.paint(); c = cc; c.identity_matrix()   # Eva (x 975) out of frame, the robot in
     lab = label(f)
     pop = 1.0
     F.topbar(c, lab) if not (500 <= f < 510) else capsule_pop(c, lab, 1.0)

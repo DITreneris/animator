@@ -9,6 +9,7 @@ Version 2 writes bp_rough_v2.mp4 and the no-night cut. It does not rewrite the s
 Version 3 adds the Client's two walks. It does not rewrite version 1 or version 2.
 Version 4 adds the word crops. It does not rewrite version 1, version 2, or version 3.
 Version 5 adds the cannon, the one star, and the mute week. It does not rewrite versions 1 to 4.
+Version 5 is the last silent rough. The rough with sound is bp_sound.py, on its own budget of 5.
 """
 import json
 import math
@@ -23,7 +24,7 @@ import kit
 
 FPS = 30
 ROUGH_BUDGET = 5
-VERSION = 1
+VERSION = 5
 # x264 does not write these into the file from -color_primaries alone. The checker reads them.
 _BSF = ["-bsf:v", "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1"]
 
@@ -277,8 +278,19 @@ def _star(c, x, y, r, fill):
     c.stroke()
 
 
+# Set only while bp_picture.grips paints. Off, star_overlay's pixels are unchanged.
+GRIP_WATCH = [False]
+DRAW_LOG = []
+
+
+def grip_mark(kind):
+    if GRIP_WATCH[0]:
+        DRAW_LOG.append(kind)
+
+
 def star_overlay(c):
     """Sofía's phone, in front of her body. Her head stays above it. The poster is not in this drawing."""
+    grip_mark("slide")
     # Between the robot and Don. Top is below her head (feet 458, head about 388).
     x, y, w, h = 360, 470, 108, 120
     c.save()
@@ -637,10 +649,18 @@ def _encode(path, draw_frame, nframes):
     return path
 
 
-# Door opening to the home, then a short step back toward the opening. Pose stays stand.
+# Door opening to the home, then a short step back toward the opening.
+# The pose stays stand unless WALK_LEG is on.
 ARRIVE = (48, 132)
 STEP_BACK = (132, 80)
+# Extra rise, in hip lengths, on the step back. The signed pass is already -0.10.
+# It rises across the first half of pass, holds through the end of pass, and eases off across up
+# so the landing is the signed sole. Arrival does not use this. The signed cycle is not changed.
+BACK_PASS_LIFT = 0.15
 WALK_N = 90
+# Off, every picture through v5 draws stand. The picture PAST names turns this on.
+WALK_LEG = [False]
+WALK_POSES = ("contact", "down", "pass", "up")
 CROP_N = 90
 # Shot 08 is 30 s. Four reads fill it. 225 frames is 7.5 s.
 WEEK_N = 225
@@ -651,13 +671,107 @@ WEEK_AT = (700, 196)
 CROPS = {"zero": "ZERO", "stampword": "STAMP", "strips": "PLAN"}
 
 
-def _place_client(c, x):
-    """The room Client, at a path x. Same scale, same face, same stand pose."""
+def _walk_step():
+    """One signed front step, in world px. 0.42 of the Client hip, at his home scale."""
+    import bp_leg_side as side
+    import bp_set
+    return 0.42 * side.COSTUME["client"]["hip"] * bp_set.CLIENT[2]
+
+
+def _back_swing_lift(pose, frac):
+    """Hip lengths of extra rise. Zero at the down edge, full from mid-pass through the start of up."""
+    if pose == "pass":
+        t = (frac - 0.5) / 0.125
+        if t < 0.0:
+            t = 0.0
+        if t > 1.0:
+            t = 1.0
+        return BACK_PASS_LIFT * t
+    if pose == "up":
+        t = (frac - 0.75) / 0.25
+        if t < 0.0:
+            t = 0.0
+        if t > 1.0:
+            t = 1.0
+        return BACK_PASS_LIFT * (1.0 - t)
+    return 0.0
+
+
+def _on_path(v, x0, x1):
+    lo, hi = (x0, x1) if x0 <= x1 else (x1, x0)
+    return min(hi, max(lo, v))
+
+
+def _walk_phase(x, x0, sign, x1=None):
+    """Mid-step plant, pose, fraction, and step index. The plant holds for the step."""
+    step = _walk_step()
+    traveled = abs(x - x0)
+    n = int(traveled / step) if step else 0
+    frac = 0.0 if not step else (traveled - n * step) / step
+    if frac < 0.0:
+        frac = 0.0
+    if frac >= 1.0:
+        frac = 0.999
+    pose = WALK_POSES[min(3, int(frac * 4))]
+    raw = x0 + (n + 0.5) * step * sign
+    plant = raw if x1 is None else _on_path(raw, x0, x1)
+    return plant, pose, frac, n
+
+
+def _swing_world(x0, sign, x1, n, frac):
+    """The swing ankle moves from the previous plant to the next across the step."""
+    step = _walk_step()
+
+    def at(k):
+        raw = x0 + (k + 0.5) * step * sign
+        return raw if x1 is None else _on_path(raw, x0, x1)
+
+    prev, nxt = at(n - 1), at(n + 1)
+    return prev + frac * (nxt - prev)
+
+
+def _drawn_x(x, x0, sign, x1):
+    """Leg origin, pose, drawn body x, and the swing ankle's world x.
+
+    The body is the eased x. The stance ankle stays on the mid-step plant.
+    """
+    import bp_leg_side as side
+    import bp_set
+    plant, pose_name, frac, n = _walk_phase(x, x0, sign, x1)
+    scale = bp_set.CLIENT[2]
+    spec = side.COSTUME["client"]
+    gap = side._gap(spec["hip"])
+    shift = side._shift(pose_name, gap)
+    origin = plant - side.stance_local("client", pose_name, sign) * scale
+    return origin, pose_name, x + shift * scale, _swing_world(x0, sign, x1, n, frac)
+
+
+def _place_client(c, x, x0=None, sign=1, x1=None):
+    """The room Client, at a path x. Same scale, same face.
+
+    Stand, unless WALK_LEG is on and this call names the walk's start and end.
+    The hold does not pass a start, so he is standing at home once the hold begins.
+    """
     import fs_storyboard_v17 as sb
     import bp_set
     k = kit.Ctx(c, 0)
-    bp_set._contact(k, x, bp_set.CLIENT[1], 36)
-    sb.client(k, x, bp_set.CLIENT[1], bp_set.CLIENT[2], "stand", "confident", (0.9, 0))
+    feet, scale = bp_set.CLIENT[1], bp_set.CLIENT[2]
+    if not WALK_LEG[0] or x0 is None:
+        bp_set._contact(k, x, feet, 36)
+        sb.client(k, x, feet, scale, "stand", "confident", (0.9, 0))
+        return
+    import bp_leg_side as side
+    origin, pose, body_x, swing = _drawn_x(x, x0, sign, x1)
+    _plant, _pose, frac, _n = _walk_phase(x, x0, sign, x1)
+    bp_set._contact(k, body_x, feet, 36)
+
+    def body(bk, bx, bfeet, s):
+        with bp_set.look():
+            sb.client(bk, bx, bfeet, s, "stand", "confident", (0.9, 0))
+
+    lift = _back_swing_lift(pose, frac) * side.COSTUME["client"]["hip"] if sign < 0 else 0.0
+    side.front(k, origin, feet, scale, "client", pose, body, root=x, forward=sign, swing=swing,
+               swing_lift=lift)
 
 
 def _walk_x(ends, i, n):
@@ -665,21 +779,33 @@ def _walk_x(ends, i, n):
     return ends[0] + (ends[1] - ends[0]) * t
 
 
-def _static(shot, overlay):
+def _join(overlay, extra):
+    """extra is a world-space drawing on top of the insert. None leaves the frame as it was."""
+    if extra is None:
+        return overlay
+
+    def both(c, overlay=overlay, extra=extra):
+        if overlay is not None:
+            overlay(c)
+        extra(c)
+    return both
+
+
+def _static(shot, overlay, extra=None):
     """One painted frame, repeated. The insert does not move the room."""
-    base = fr.paint(CAM[shot["cam"]], overlay=overlay, hide_plan=shot["hide"], grade=shot["grade"])
+    base = fr.paint(CAM[shot["cam"]], overlay=_join(overlay, extra), hide_plan=shot["hide"], grade=shot["grade"])
 
     def draw(i, n, base=base):
         return base
     return draw
 
 
-def _motion_draw(kind, n_base_shot):
+def _motion_draw(kind, n_base_shot, extra=None, after=None):
     shot = n_base_shot
     if kind == "cannon":
-        return _static(shot, cannon_overlay)
+        return _static(shot, cannon_overlay, extra)
     if kind == "star":
-        return _static(shot, star_overlay)
+        return _static(shot, star_overlay, extra)
     week = {
         "retry": retry_overlay,
         "lipstick": lipstick_overlay,
@@ -687,11 +813,11 @@ def _motion_draw(kind, n_base_shot):
         "deleted": deleted_overlay,
     }
     if kind in week:
-        return _static(shot, week[kind])
+        return _static(shot, week[kind], extra)
     if kind in CROPS:
         hide = False if kind == "strips" else shot["hide"]
         over = overlay_still("stamp") if kind == "stampword" else None
-        base = fr.paint(CAM[CROPS[kind]], overlay=over, hide_plan=hide, grade=shot["grade"])
+        base = fr.paint(CAM[CROPS[kind]], overlay=_join(over, extra), hide_plan=hide, grade=shot["grade"])
 
         def draw(i, n, base=base):
             return base
@@ -701,7 +827,7 @@ def _motion_draw(kind, n_base_shot):
     if walking:
         bp_set.SKIP_CLIENT[0] = True
     try:
-        base = fr.paint(CAM[shot["cam"]], hide_plan=shot["hide"], grade=shot["grade"])
+        base = fr.paint(CAM[shot["cam"]], overlay=extra, hide_plan=shot["hide"], grade=shot["grade"])
     finally:
         if walking:
             bp_set.SKIP_CLIENT[0] = False
@@ -718,12 +844,14 @@ def _motion_draw(kind, n_base_shot):
         c.clip()
         fr.view(c, *CAM[shot["cam"]])
         if kind == "arrive":
-            _place_client(c, _walk_x(ARRIVE, i, n))
+            _place_client(c, _walk_x(ARRIVE, i, n), ARRIVE[0], 1, ARRIVE[1])
             frame_fall(c, min(1.0, i / 59.0))
         elif kind == "back":
-            _place_client(c, _walk_x(STEP_BACK, i, n))
+            _place_client(c, _walk_x(STEP_BACK, i, n), STEP_BACK[0], -1, STEP_BACK[1])
         else:
             fn(c, i / max(1, n - 1))
+        if after is not None:
+            after(c, i, n)
         c.restore()
         return surf
     return draw
@@ -867,6 +995,132 @@ def _motions(version):
     return motions
 
 
+# Inserts no line may play over: the crops have no heads in them, and the shred and the stamp land silent.
+SILENT = ("frame", "shred", "finger", "pocket", "stamp") + tuple(CROPS)
+
+
+def segments(shot, version=VERSION):
+    """(t0, t1, kind, camera) for each insert, in the order _assemble lays them, then the hold."""
+    out, t = [], 0.0
+    for kind, n in _motions(version).get(shot["id"], []):
+        out.append((t, t + n / float(FPS), kind, CROPS.get(kind, shot["cam"])))
+        t += n / float(FPS)
+    out.append((t, float(shot["dur"]), "hold", shot["cam"]))
+    return out
+
+
+def segment_at(shot, t, version=VERSION):
+    for seg in segments(shot, version):
+        if seg[0] <= t < seg[1]:
+            return seg
+    return segments(shot, version)[-1]
+
+
+def client_x(shot, t, version=VERSION):
+    """The Client's path x at shot time t. Off the walks he is on his home mark."""
+    import bp_set
+    t0, t1, kind, _ = segment_at(shot, t, version)
+    ends = {"arrive": ARRIVE, "back": STEP_BACK}.get(kind)
+    if not ends:
+        return bp_set.CLIENT[0]
+    n = int(round((t1 - t0) * FPS))
+    return _walk_x(ends, min(n - 1, int((t - t0) * FPS)), n)
+
+
+# The rough with sound. Ledger order inside each shot; the take keys are src/bp_voices/.
+LINES = [
+    ("02", "ob_3.1", "CLIENT"), ("02", "ob_3.2", "SOFIA"), ("02", "ob_3.3", "CLIENT"), ("02", "ob_3.7", "SOFIA"),
+    ("02", "ob_3.12", "CLIENT"),
+    ("03", "ob_4.1", "DON"), ("03", "ob_4.3", "DON"), ("03", "ob_5.4", "CLIENT"), ("03", "ob_5.5", "DON"),
+    ("04", "ob_8.1", "ROBOT"), ("04", "ob_8.3", "DON"), ("04", "ob_9.1", "PAM"), ("04", "ob_10.4", "ROBOT"),
+    ("05", "n1", "SOFIA"), ("05", "n2", "PAM"), ("05", "n3", "SOFIA"), ("05", "n4", "PAM"), ("05", "n5", "SOFIA"),
+    ("05", "n6", "PAM"),
+    ("06", "fs_1.2", "CLIENT"), ("06", "fs_2.2", "DON"), ("06", "fs_t1", "CLIENT"),
+    ("07", "fs_3.3", "SOFIA"), ("07", "fs_4.1", "DON"), ("07", "fs_4.2", "ROBOT"), ("07", "fs_4.3", "DON"),
+    ("09", "fs_5.2", "CLIENT"), ("09", "fs_x1", "DON"), ("09", "fs_x2", "SOFIA"), ("09", "fs_x3", "ROBOT"),
+    ("09", "fs_7.1", "MOM"), ("09", "fs_t2", "CLIENT"),
+    ("10", "cs_1.2", "CLIENT"), ("10", "cs_1.4r", "ROBOT"), ("10", "cs_1.4d", "DON"), ("10", "cs_1.4b", "DON"),
+    ("11", "cs_3.5", "CLIENT"), ("11", "cs_4.2p", "PAM"), ("11", "cs_4.4", "ROBOT"),
+    ("12", "cs_5.1", "CLIENT"), ("12", "cs_5.4d", "DON"), ("12", "cs_6.3p", "PAM"), ("12", "cs_6.5", "SOFIA"),
+]
+EDGE = 0.5          # nothing in a shot's first or last 0.5 s
+LEAD = 1.0          # a breath after the cut or the last silent insert
+TAIL = 2.0          # the hold keeps at least this much after the last line, for the reaction
+MIN_GAP = 0.25      # between two lines
+NIGHT_GAP = 0.6     # the night lines have no source film
+STRETCH = 1.5       # gaps grow at most this much over the source film's
+MAX_SRC_GAP = 3.0   # a longer gap in the source film held lines this cut drops
+
+
+def _source_starts():
+    """Each take key's start in the film it shipped in."""
+    starts = {}
+    ob = json.load(open(os.path.join(SRC, "ob_anim_timing_v19.json"), encoding="utf-8"))
+    for s in ob["shots"]:
+        if "line" in s:
+            starts.setdefault("ob_" + s["shot"], s["line"]["t0"])
+    fs = json.load(open(os.path.join(ROOT, "first-search", "fs_timing_film35.json"), encoding="utf-8"))
+    for e in fs:
+        if e.get("take"):
+            starts.setdefault("fs_" + e["take"], e["start"])
+    cs = json.load(open(os.path.join(SRC, "one_star_rough_v18_timing.json"), encoding="utf-8"))
+    for s in cs["shots"]:
+        if s.get("line"):
+            starts.setdefault("cs_" + s["line"]["key"], s["line"]["t0"])
+    return starts
+
+
+def timeline(version=VERSION, lines=None):
+    """Shot-relative times for every line. Deterministic: lengths from bp_voices/takes.json, gaps from the films."""
+    takes = json.load(open(os.path.join(SRC, "bp_voices", "takes.json"), encoding="utf-8"))
+    src = _source_starts()
+    by = {s["id"]: s for s in SHOTS}
+    rows = []
+    for sid in [s["id"] for s in SHOTS]:
+        mine = [r for r in (lines or LINES) if r[0] == sid]
+        if not mine:
+            continue
+        shot = by[sid]
+        lens = [takes[k]["len"] for _, k, _ in mine]
+        gaps = []
+        for i in range(1, len(mine)):
+            a, b = mine[i - 1][1], mine[i][1]
+            g = src[b] - src[a] - lens[i - 1] if a in src and b in src else NIGHT_GAP
+            gaps.append(min(MAX_SRC_GAP, max(MIN_GAP, g)))
+        quiet = [seg[1] for seg in segments(shot, version) if seg[2] in SILENT]
+        start = max([EDGE] + quiet) + LEAD
+        room = shot["dur"] - EDGE - TAIL - start - sum(lens)
+        k = min(STRETCH, room / sum(gaps)) if gaps else 1.0
+        if gaps and room < MIN_GAP * len(gaps):
+            raise RuntimeError("shot %s: %d lines do not fit after %.2f s" % (sid, len(mine), start))
+        t = start
+        for i, (_, key, who) in enumerate(mine):
+            if i:
+                t += max(MIN_GAP, gaps[i - 1] * k)
+            rows.append(dict(shot=sid, key=key, who=who, text=takes[key]["text"], t0=round(t, 3),
+                             t1=round(t + lens[i], 3)))
+            t += lens[i]
+    return rows
+
+
+def write_timing(path=None, version=VERSION):
+    """Create the v1 timing file once. An existing file stays byte-stable."""
+    path = path or os.path.join(EP, "bp_sound_v1_timing.json")
+    if os.path.isfile(path):
+        raise SystemExit("refusing to overwrite %s" % os.path.basename(path))
+    rows = timeline(version)
+    for cut, shots in (("full", SHOTS), ("nonight", without_night())):
+        at, t = {}, 0
+        for s in shots:
+            at[s["id"]] = t
+            t += s["dur"]
+        for r in rows:
+            r[cut] = round(at[r["shot"]] + r["t0"], 3) if r["shot"] in at else None
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"picture": "bp_rough_v%d" % version, "fps": FPS, "lines": rows}, f, indent=1, ensure_ascii=False)
+    return path
+
+
 def _assemble(shots, out, work, version=2):
     _refuse(out, _older(version))
     os.makedirs(work, exist_ok=True)
@@ -913,6 +1167,12 @@ if __name__ == "__main__":
         print("takes", "ok" if not faults else faults)
     elif cmd == "script":
         print(write_script())
+    elif cmd == "timing":
+        path = write_timing()
+        for r in json.load(open(path, encoding="utf-8"))["lines"]:
+            print("%s %-8s %-6s %6.2f-%6.2f  full %6.2f  %s" % (r["shot"], r["key"], r["who"], r["t0"], r["t1"],
+                                                               r["full"], r["text"]))
+        print(path)
     elif cmd == "stills":
         for p in stills():
             print(p)
@@ -939,7 +1199,11 @@ if __name__ == "__main__":
             raise SystemExit("rough 2  — version 1 is the old room and is not rewritten")
         print(rough(int(sys.argv[2])))
     elif cmd == "check":
-        print(check(os.path.join(EP, "bp_rough_v1.mp4"), 400 * FPS))
-        print(check(os.path.join(EP, "bp_rough_v1_nonight.mp4"), 360 * FPS))
+        # check [path ...]. Default: the newest silent rough and its no-night cut.
+        paths = sys.argv[2:] or [os.path.join(EP, "bp_rough_v%d.mp4" % VERSION),
+                                 os.path.join(EP, "bp_rough_v%d_nonight.mp4" % VERSION)]
+        for path in paths:
+            frames = 360 * FPS if path.endswith("_nonight.mp4") else 400 * FPS
+            print(path, check(path, frames))
     else:
-        raise SystemExit("takes | script | stills | inserts | layouts | motion | motionframes | holds | rough 2 | check")
+        raise SystemExit("takes | script | timing | stills | inserts | layouts | motion | motionframes | holds | rough 2 | check")

@@ -222,7 +222,7 @@ def _rim(c, room):
     mc.clip()
     sb.DON_STATE[0] = ("up", "up")
     try:
-        sb.don(k, *room.DON, "stand", "neutral", (-1, 0))
+        sb.don(k, *room.DON, "stand", "neutral", (-1, 0), legs=room.don_legs())
     finally:
         sb.DON_STATE[0] = None
     mc.restore()
@@ -279,7 +279,6 @@ def _night_layers(room):
     """Back to front, same order as the day room. Each shape is restored from the day frame."""
     import fs_set as fs
     import fs_storyboard_v17 as sb
-    import mom_fs as mfs
     import sofia_fs as sfs
 
     wide = (-200, -40, 1600, 820)
@@ -296,7 +295,7 @@ def _night_layers(room):
 
     def mom(k):
         room._contact(k, room.MOM[0], room.MOM[1], 28)
-        mfs.mom(k, *room.MOM, "fists", "unimpressed", look=(-0.9, 0.3), chin=True)
+        room.mom(k, *room.MOM)
 
     def desk(k):
         room._counter(k)
@@ -319,7 +318,7 @@ def _night_layers(room):
         room._contact(k, room.DON[0], room.DON[1], 34)
         sb.DON_STATE[0] = ("up", "up")
         try:
-            sb.don(k, *room.DON, "stand", "neutral", (-1, 0))
+            sb.don(k, *room.DON, "stand", "neutral", (-1, 0), legs=room.don_legs())
         finally:
             sb.DON_STATE[0] = None
 
@@ -417,12 +416,13 @@ def paint(cam, overlay=None, hide_plan=False, grade=1.0, bubble=None, scale=SCAL
     saved_door, door = _fit_door_label(fs_set4)
     fs_set4.office_door = door
     try:
-        k = kit.Ctx(c, 0)
-        bp_set.draw(k, hide_plan=hide_plan)
-        if overlay is not None:
-            overlay(c)
-        if grade < 1.0:
-            _night(c, bp_set)
+        with bp_set.look():
+            k = kit.Ctx(c, 0)
+            bp_set.draw(k, hide_plan=hide_plan)
+            if overlay is not None:
+                overlay(c)
+            if grade < 1.0:
+                _night(c, bp_set)
     finally:
         fs_set4.office_door = saved_door
         c.restore()

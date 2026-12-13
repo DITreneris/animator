@@ -67,15 +67,26 @@ def surf():
     return cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
 
 
+LIFT = 0.0                 # v10 (13 Dec, his pick 1): the camera rises by this many px (540 frame) so the heart
+                           # clears the TikTok/Shorts bottom zone (y > 720); captions are drawn after, in screen space
+
+
+def _ctx(sf):
+    c = cairo.Context(sf)
+    if LIFT:
+        c.translate(0, -LIFT)
+    return Ctx(c, 0)
+
+
 def noir(draw, light=None):
-    sf = surf(); draw(Ctx(cairo.Context(sf), 0)); eng.accent_pass(sf, ACC)
+    sf = surf(); draw(_ctx(sf)); eng.accent_pass(sf, ACC)
     if light:
-        light(cairo.Context(sf))
+        light(_ctx(sf).c)
     return sf
 
 
 def colour(draw):
-    sf = surf(); draw(Ctx(cairo.Context(sf), 0)); return sf
+    sf = surf(); draw(_ctx(sf)); return sf
 
 
 def vo(sf, text, size=30):
@@ -133,7 +144,7 @@ def l1(c):
 
 # ---- 10B: the last frame, the heart on his pocket at HEART0 --------------------------------------------------
 
-def k10b(kk, beat=1, slide=1.0, sweat=True):
+def k10b(kk, beat=1, slide=1.0, sweat=True, pose=None, fold_hand=True):
     """The last frame: the heart on his pocket at HEART0. v2: the bed reads (headboard, pillow, blanket); the
     fedora stays on. beat 1 the stare; beat 2 the glance down; beat 3 he slides the pink toy magnifier under the
     blanket."""
@@ -151,7 +162,8 @@ def k10b(kk, beat=1, slide=1.0, sweat=True):
     if beat == 1:
         d.don_pj(kk, x, feet, s, face="frozen", lift=6, bunny=False)
     else:
-        d.don_pj(kk, x, feet, s, face="deflated", look=(-0.6, 0.95), lift=6, bunny=False)
+        d.don_pj(kk, x, feet, s, face="deflated", look=(-0.6, 0.95), lift=6, bunny=False,
+                 **({"pose": pose} if pose else {}))                 # v10: his right arm raised by the rig itself
     if sweat:
         st.sweat_drop(c, x + 46 * s, feet + (d.HY - 20) * s, 0.9 * s / 2)
     baby_monitor(kk, 455, 62, 1.5)                                   # v4: the partner's twin, watching
@@ -159,12 +171,13 @@ def k10b(kk, beat=1, slide=1.0, sweat=True):
     if beat == 3:                                                                    # the toy magnifier going under
         dy = -80 * (1 - slide)                                                       # film: it slides down and under
         pr.magnifier(c, 420, bl + 10 + dy, 34, rot=-2.4, toy=True)
-        kit.ellipse(kk, 380, bl - 14 + dy, 26, 20, d.SKIN, 852, shadow=False, lw=2.4)
+        if fold_hand:                                                                # v10: off once the hand rises
+            kit.ellipse(kk, 380, bl - 14 + dy, 26, 20, d.SKIN, 852, shadow=False, lw=2.4)
     rect(kk, -20, bl, 600, 300, (0.70, 0.84, 0.94), 811)
     c.set_source_rgb(0.98, 0.95, 0.88); c.rectangle(-20, bl, 600, 20); c.fill()                  # the sheet's fold
     pr.bunny(kk, 100, bl + 46, 1.9, mode="pink")                    # v3: the informant, whole, on the blanket
     pr.milk(kk, 486, bl + 34, 2.0)                                   # v3: the drink, whole, straw and all
-    if beat == 3:
+    if beat == 3 and fold_hand:
         kit.ellipse(kk, 380, bl + 4, 24, 14, d.SKIN, 853, shadow=False, lw=2.4)                    # fingers on the fold
 
 
@@ -184,6 +197,9 @@ def l8(c):
 
 # ---- v3 montage: the props bigger; the flask has a bendy straw (the milk carton's twin) ------------------------
 
+V10_DRINK = False          # v10 (13 Dec, his pick B): the tumbler with the milk straw in place of the gloved flask
+
+
 def k_drink(kk, open_=True, lift=0.0):
     c = kk.c
     c.set_source_rgb(0.05, 0.05, 0.06); c.rectangle(0, 0, 540, 960); c.fill()
@@ -192,6 +208,10 @@ def k_drink(kk, open_=True, lift=0.0):
     c.set_source(g); c.rectangle(0, 0, 540, 960); c.fill()
     rect(kk, -20, 700, 580, 400, (0.20, 0.17, 0.15), 901)
     s = 4.6
+    if V10_DRINK:                                                     # v10: the glass settles onto the bar
+        pr.tumbler(kk, 270, 720 - lift, 4.4)
+        psh.caption(c, "ONE DRINK.", 24, 40)
+        return
     if not open_:                                                     # film: before the cap flips
         pr.flask(kk, 270, 560 - lift, s, open_=False, glove=True)
         psh.caption(c, "ONE DRINK.", 24, 40)
@@ -420,7 +440,9 @@ def k9(kk, grow, rain_t=1.2):
     st.office_back(kk, t=rain_t, door_x=700, window_x=24)
     sc = 1.5 + 1.1 * grow
     st.mom_shadow(kk, 430 - 60 * grow, 700 + 330 * grow, sc, skew=0.10, alpha=0.92, head=1.5, big=True)
-    o = d.don_noir(kk, 175, 1320, 2.6, pose=setsh.POSE_POCKET, face="cynic", brim=1.0, outline=True)
+    o = d.don_noir(kk, 175, 1320, 2.6, pose=setsh.POSE_POCKET, face="cynic", brim=1.0, outline=not V10_DRINK,
+                   heart_on=V10_DRINK)                                 # v10: Pam gave it back, so the heart is on
+
     s = 2.6
     hx, hy = o["hands"][0]
     kit.ellipse(kk, hx + 2 * s, hy + 2 * s, 15 * s, 11 * s, d.TRENCH_SHADE, 331, shadow=False, lw=1.6 * s)

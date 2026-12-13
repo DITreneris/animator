@@ -63,7 +63,7 @@ def _phone_a(k, x, y, w, skin, arm):
     )
 
 
-def _phone_b(k, x, y, w, skin, arm):
+def _phone_b(k, x, y, w, skin, arm, screen=None):
     """Phone, attempt b, the last one. Forearm, palm, the side of the hand and the
     thumb are one silhouette with one outline. Three fingers of unequal length
     wrap the far edge, tips bent toward the palm; the fourth is behind the phone."""
@@ -74,7 +74,7 @@ def _phone_b(k, x, y, w, skin, arm):
     c = k.c
     c.new_path()
     py = y - 22.0 * s
-    oc.phone(k, x, py, s, v2._screen)
+    oc.phone(k, x, py, s, v2._screen if screen is None else screen)
     edge = 22.0 * s
     lw = hands_ps.LW
     bend = math.radians(12.0)

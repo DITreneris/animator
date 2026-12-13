@@ -561,6 +561,8 @@ def _granny(k, x, feet, s, pose, face, look, brolly, knit, rows, seed, lean, til
 # ---- the board: the inside of her umbrella (Tomas, 29 Nov: shown three times, growing; every thread leads to Don) ---------
 PHOTO = (0.95, 0.94, 0.90)
 PIN = (0.86, 0.86, 0.88)
+BOARD_HI = [None]                                          # opt-in: the slot whose thread to Don is drawn thick
+DON_ICON_V4 = [False]                                      # opt-in: Don's photo on the board as Santa Don (cap, beard)
 STAGES = {1: ("sofia", "don"),
           2: ("sofia", "don", "father", "glass", "keys", "client", "pam", "club"),
           3: ("sofia", "don", "father", "glass", "keys", "client", "pam", "club", "office", "robot")}
@@ -572,7 +574,18 @@ SLOTS = {"don": (0.0, 0.0), "sofia": (-0.55, -0.42), "father": (0.55, -0.42), "g
 def _icon(c, who, r):
     """A tiny drawing inside a photo of half-width r: one shape each, readable as a silhouette."""
     c.set_source_rgb(*INK); c.set_line_width(max(1.0, r * 0.12)); c.set_line_cap(1)
-    if who == "don":                                       # v3: Don at a glance: the bald head, the one curl, the headset, his vest
+    if who == "don" and DON_ICON_V4[0]:                    # v4 (Noir 5, 30 Nov; cold: the v3 head read "a woman with a bun"):
+        c.new_path(); c.move_to(-r * 0.50, -r * 0.30); c.curve_to(-r * 0.30, -r * 0.95, r * 0.30, -r * 1.00, r * 0.62, -r * 0.62)
+        c.line_to(r * 0.50, -r * 0.30); c.close_path(); c.fill()                                                        # Santa's cap
+        c.new_path(); c.arc(r * 0.66, -r * 0.62, r * 0.13, 0, 2 * math.pi); c.stroke()                                  # its bobble
+        c.new_path(); c.move_to(-r * 0.56, -r * 0.30); c.line_to(r * 0.56, -r * 0.30); c.stroke()                      # the fur brim
+        for sx in (-1, 1):
+            c.new_path(); c.arc(sx * r * 0.18, -r * 0.14, r * 0.07, 0, 2 * math.pi); c.fill()                          # eyes
+        c.new_path(); c.move_to(-r * 0.46, -r * 0.08)                                                                   # the beard,
+        c.curve_to(-r * 0.56, r * 0.50, -r * 0.20, r * 0.86, 0, r * 0.88)                                               # big and round
+        c.curve_to(r * 0.20, r * 0.86, r * 0.56, r * 0.50, r * 0.46, -r * 0.08); c.stroke()
+        c.new_path(); c.move_to(-r * 0.20, r * 0.10); c.curve_to(-r * 0.08, r * 0.02, r * 0.08, r * 0.02, r * 0.20, r * 0.10); c.stroke()   # moustache
+    elif who == "don":                                     # v3: Don at a glance: the bald head, the one curl, the headset, his vest
         c.new_path(); c.arc(0, -r * 0.12, r * 0.42, 0, 2 * math.pi); c.stroke()
         c.set_line_width(max(1.4, r * 0.16))
         c.new_path(); c.move_to(0, -r * 0.54); c.curve_to(-r * 0.04, -r * 0.82, r * 0.26, -r * 0.92, r * 0.24, -r * 0.70)
@@ -646,7 +659,8 @@ def brolly_board(k, cx, cy, r, stage=3, seed=0):
             continue
         u, v = SLOTS[w]
         dx, dy = cx, cy - DON_UP[0] * r                        # every thread ends at Don's photo
-        yarn(k, [(cx + u * r, cy + v * r), ((cx + u * r + dx) / 2, (cy + v * r + dy) / 2 + r * 0.04), (dx, dy)], max(1.6, r * 0.022))
+        yarn(k, [(cx + u * r, cy + v * r), ((cx + u * r + dx) / 2, (cy + v * r + dy) / 2 + r * 0.04), (dx, dy)],
+             max(1.6, r * 0.022) * (2.4 if BOARD_HI[0] == w else 1.0))        # (opt-in: one thread thick, the one followed)
     for w in who:
         u, v = SLOTS[w]
         if w == "don":

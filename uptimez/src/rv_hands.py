@@ -109,7 +109,8 @@ def func_faults():
             for h in g.HANDS if h.get("lib") and h["g"] not in g.PENDING]
 
 
-CANON_FUNC = {"clutch": "of_cast.clutch", "board_two": "hands_v4.board_two", "grab": "hands_ps", "pinch": "hands_ps",
+CANON_FUNC = {"clutch": "canon_hands.clutch (of_cast.clutch with a side, 30 Nov)", "wrap_palm": "canon_hands.wrap_palm",
+              "board_two": "hands_v4.board_two", "grab": "hands_ps", "pinch": "hands_ps",
               "palm": "hands_ps", "fist": "hands_ps", "quiet": "hands_ps", "point": "hands_ps"}
 
 
@@ -277,11 +278,6 @@ def _dedupe():
     hands_lr.LOG[:] = keep
 
 
-if __name__ == "__main__":
-    import sys
-    sys.exit(0 if selftest() else 1)
-
-
 # ---- GESTURE (28 Nov, Tomas after M4 v2: "rankos vis dar nesilaiko kanono"): the gate counted jobs by name and never
 # read the gesture. Two canon rules it now reads on the drawn hands (device units, after the camera):
 #   POINT  "Fingertip, level" (rules: pointing level reads; up beside the face reads as a phone call or counting): a
@@ -438,3 +434,8 @@ def client_hand(k, hx, hy, w, skin, seed, d, side):
 
 ARM_SIGN = [1]
 MIRROR_FIX = [False]   # a mirrored Client keeps the rig side: hands_ps reads the forearm in the rig's own (mirrored) units
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(0 if selftest() else 1)

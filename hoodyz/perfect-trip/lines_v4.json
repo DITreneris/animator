@@ -1,0 +1,50 @@
+[
+ {
+  "name": "h_invite",
+  "start": 0.07,
+  "dur": 1.79,
+  "text": "Do you want to go on a trip?"
+ },
+ {
+  "name": "ai_plan",
+  "start": 2.75,
+  "dur": 0.805,
+  "text": "I'll plan everything!"
+ },
+ {
+  "name": "h_selfie",
+  "start": 5.1,
+  "dur": 1.3,
+  "text": "One selfie?"
+ },
+ {
+  "name": "ai_stepback",
+  "start": 9.85,
+  "dur": 0.69,
+  "text": "Step back!"
+ },
+ {
+  "name": "ai_more_v4",
+  "start": 13.4,
+  "dur": 0.48,
+  "text": "More!"
+ },
+ {
+  "name": "h_howtrip",
+  "start": 20.3,
+  "dur": 1.67,
+  "text": "How did you like our trip?"
+ },
+ {
+  "name": "ai_thanks",
+  "start": 23.0,
+  "dur": 0.877,
+  "text": "Thanks for the photos!"
+ },
+ {
+  "name": "h_another",
+  "start": 25.55,
+  "dur": 1.2,
+  "text": "Another trip?"
+ }
+]

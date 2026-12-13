@@ -652,7 +652,7 @@ def plan_insert(k):
 
 
 def render(fn, lit, scale=2):
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540 * scale, 960 * scale); s.set_device_scale(scale, scale)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540 * scale, 960 * scale); s.set_device_scale(scale * s.get_device_scale()[0], scale * s.get_device_scale()[1])   # (8 Dec) times any scale the surface already has: the 1080 master
     c = cairo.Context(s); fn(Ctx(c, 0))
     eng.TONE = "v3"; eng.accent_pass(s, [(NEON, 1.0), (GOLD, 0.35)])
     lit(cairo.Context(s))

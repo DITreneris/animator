@@ -18,4 +18,10 @@ Same dry takes as v1–v3. Same line times as picture v2–v5. Room tone ×0.3. 
 
 ## Watch
 
-Open `bp_sound_v4.mp4` (and `_nonight` if useful). Picture is the clutch v5 cut. Sound budget: four of five spent.
+The cut stays 400 s. The five reads are already on record. `bp_sound_v5` stays unspent.
+
+- The Client lost the garages blueprint. Silent rough v5, both viewers.
+- Don shreds it. Picture v2, both viewers. Clutch on v5 is signed.
+- The search stays at 0. Silent rough v5, both viewers.
+- The woman at the desk finds it, from the pocket. Picture v2, both. On v3 one viewer gave it to the older woman.
+- The robot stamps CUSTOMER SUCCESS. Missed on v2. Read by both on v3. Stop 4 leaves the words.

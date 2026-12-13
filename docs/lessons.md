@@ -1152,6 +1152,7 @@ The drawing was wrong and every check that was asked said it was fine. Three dif
 - **The cold watch asks the plot.** Viewers on the Blueprint picture were asked what Don does with the page. Both said he shreds it. The sheet moved, and a hand-shaped mark sat on it. They were not asked whether the mark was his hand. A story pass is not a hand pass. The hand passes when the still shows the job's shape, from `docs/rules-hands-and-phones.md`, on the hand the pose returns.
 
 The page's section 0 already said a check that measures its own boxes does not count. The audit skill's limb row was still "more than two arms", so an agent following the skill could mark the hand ok. The skill, the command, and this lesson now say the same thing.
+
 ## 250. *Approved.* hands: the gate counted names, not functions (28 Nov)
 
 The audit took the episode's hand gate from 178 faults to 0, and a cold review and an outside review still found the held hands "pasted", "a sticker", "no fingers round it". The cause was not the drawing. It was which code drew it.
@@ -1161,6 +1162,7 @@ The audit took the episode's hand gate from 178 faults to 0, and a cold review a
 - **A sheet hanging below one hand's top-edge clutch reads as glued in this style.** That came up in four rounds, with the library hand and with `of_cast.clutch` alike. The same hand on a chair's top bar, with its forearm visible from above, read 2/2, and so did a pinched tag corner. What the viewer needs is the forearm going into the hand. When the forearm is behind the sheet and no wrist shows, the hand reads as a stamp. `board_two` with a wide report hid both forearms: "stickers, no wrists" 2/2. This is rule 7: change the gesture, not the grip.
 - **The camera search knows signs, not props.** It kept a plaque whole and cut the held card and report in half. A shot about a held prop is framed by hand (`search=False`) with the prop listed.
 - **What I should have done at the first "pasted":** checked which function drew the hand before moving it. Instead it took two rounds of elbows, corners and sleeves (G6, rule 7).
+
 ## 251. *Approved.* props: the previous episode as built, not as imported (28 Nov)
 
 Tomas: "kodėl tu nupaišei tokią naują? mes gi jau turėjome kanonus šitiems dalykams?" The $49,999 tag in every frame was episode 14's white arrow card. The night office had been built on episode 14's set (`ps_set.room`), and that set draws its own tag. Episode 15 ends on `dh_props`' swing ticket v2, and on 28 Nov it changed its REVIEW card to the same kind of ticket. Episode 16 had both old drawings.
@@ -1236,3 +1238,454 @@ A music-box ballerina swallowed by a devil, rebuilt as a 6 s 9:16 loop from 82 A
 268. **A corridor, not a floor: an arm can be wrong on both sides.** The 60 % rule (no elbow under ~74°) made "poles": hands pushed out to a dead-straight arm. The fix was the other bound (hand pulled in to 1.85 of a bone, STRAIGHT gate over 145° unless the arm hangs), and three cold viewers still called arms at 135–145° poles where the upper arm lay on the same-coloured body: the elbow's side matters as much as its angle. `ELBOW_OUT` (the elbow away from the body, the upper arm against the room) fixed Pam's mugs and Mom's akimbo, but in scenes 1 and 7 it moved hands off what they held (AIR): a solver rule goes on scene by scene, with a sweep.
 269. **When the place the person picked doesn't exist in the frame, say so; don't substitute.** "Her left hand on the desk" at 1:05: the desk beside the plan is under the Client's arm. Four tries put the hand nowhere or floating; the frame went back to v14 and the choice went back to Tomas.
 270. **A hand-off insert reads both ways unless the object leaves the frame to its new owner.** Ep15 7.3: her fist on the mug, his hand opening, the mug sliding 150 px: three rounds of cold viewers asked "taking or serving?". Carried out of frame on her side, his open hand reaching after it, it read 3/3 as hers. The face before it (her eyes cut to it) turned the take into her decision for 2 of 3; the end image with the mug in her hands gave ownership 3/3. A wide shot where the object sits before the old owner outweighs any insert, so the wide shots after it must show the new owner holding it.
+
+## 271. A green walk passed the wrong still (29 Nov)
+
+`bp_picture.py walk` drew the lifted sole and measured that surface. `_keep_png` then left `rough_work/pic_v6/bp_walk_back_mid.png` on disk. That file is the v6 fail, md5 `4f4dca3a`: both boots on the beige, detector gap 19. The surface and `bp_walk_back_pass.png` are gap 47. A green walk was the file nobody had opened.
+
+- **The lift is the pass still.** `walk` exits 1 when `bp_walk_back_pass.png` does not match the surface it just drew. The mid file stays the old fail.
+- **The plant is the old gap.** `walk --plant` exits 1 because 19 and 47 disagree. A check that exits 0 on the mid file has missed.
+- **A green walk does not pass the mid file.** The pass is the PNG against `docs/rules-legs.md`, and the stance foot at 0 px of slide.
+
+The skill, the command, `uptimez/CLAUDE.md` and the production process say the same thing.
+
+271. **Secret Santa v6 (30 Nov): a cold open is read only when its object never leaves the hand.** v5's first second (a hand, a lipstick, a small head from the side, a stamp) was "noise" to 2 of 2, and its loop "a mistake?". Four boards, each with two cold viewers, before any render: (1) frames lifted from the film's middle: the idea read, the tag was in three places; (2) a match cut from her lips to the print: "the kiss is inferred, who stamps?" 2/2; (3) the tag's back to us: "another card" 2/2; (4) one camera, the signed tag in her hand from frame 0 to the stare, the robot's arm stamping it there: the story, three feelings and the loop told back 2/2 with no captions. What decided it: the words are on screen from frame 0 (a second to read, not 0.4 s); the prop is drawn in one place; the last frame is frame 0 with a NEW signed tag, so nothing has to un-bar itself. A kiss drawn as the print's own outline read as lips (a round pucker: "a snout, a button"; a narrow bow: "a beak"). A test strip with captions under the frames is not a cold test: viewers quoted them back; strips now come straight from the stills. Code: `ss_anim6.py` over v5, `ss6_props.py`, `ss6_board.py`, `ss_sound_v6.py`.
+
+272. **Secret Santa v6.1–v6.2 (30 Nov): fix the gesture, not the hand, and check props in pairs across the cut.** The canon hands put into the whole film read 4/10 cold: the glasses hand apart from its sleeve, Don's palm on his dome a knob, two fists holding nothing, a thumb over FROM. v6.1 fixed positions and an outside audit still read the dome hand as a fist (third time) and the arm rise as a pop (its 9 in-betweens were behind his head). v6.2 changed what the shots do: a polishing rag on the dome from the shot's first frame, the glasses smaller so the hand holds the temple inside the frame, the tag held from below, the fists cut, bubble tails capped at 95 px, the soft foreground moved off Don's face. A second audit of the props sheet found two claims the drawings did not keep: "the lips and the print are one outline" (pressed lips were tall and level, the print low and tilted) and a second stamp bar that cut the string hole ("a black corner"). The pressed lips now become the print (`lips6` press 1 = `print6`), the hole moved up, the kiss bar fitted to the print. Check a match cut and a pair of hits side by side at 135 px, no captions, not each frame alone. Code: `ss_hands6.py`, `ss_anim6.py`, `ss6_props.py`; sheet `secret-santa/ss_v6_props_sheet_v3.png`.
+
+273. **Secret Santa v6.2b–e (30 Nov–1 Dec): audit the whole film frame by frame, not the shots you touched.** v6.2 was checked on its four changed shots; Tomas found four "WTF"s elsewhere in minutes (an elbow over Pam's shoulder, a rag spinning round a still arm, a hand poking her chin, a pencil writing alone). A 10 fps contact sheet of the whole encoded film found 16 faults, most of them v5's: objects with no owner (pencil, both stamps), straight arms, a tag mid-film that contradicted the new opening, bubbles at four sizes drawn under the push and zoom (so their lines and type differed), a bubble the safe area pushed onto the robot's face. What could not be fixed by placement three times (the glasses hand, Don's hand on his dome) was cut: the insert is the glasses alone, Don keeps his arms down and the flash carries the joke. Cold test 5/5 beats, 2/2. Code: `ss_mid62.py` (the middle, per frame, no import side effects), `ss_hands6.py`.
+
+## 274. Tiger & Dragon: a loop from one emblem (29 Nov–1 Dec)
+
+A white tiger and a red dragon in a gold-rimmed yin-yang, one full turn in 6 s ([tiger-dragon-loop](https://github.com/DITreneris/incrediblez/tree/main/tiger-dragon-loop),
+branch of the same name). The first film run through `tools/loop_gate.py`. Rules in
+[`rules-loops.md`](rules-loops.md) §7.
+
+- **Pick the variant by a measurement at feed size.** Thirty generated emblems; two-tone separation
+  (redness of the upper half against the lower) was 26.3 for the pick, 23.9 for the runner-up, 7 at
+  the median. The failures had made both halves the same tiger-dragon hybrid.
+- **The disc was an ellipse.** 882 × 903 px. Squared before turning, or it wobbles once a revolution.
+- **"The two beasts change places" was false, and Tomas caught it.** A turn of 180° puts each where
+  the other was, upside down; at 90° they lie on their sides. The claim was written from the idea,
+  not from the stills. A true swap with both upright cannot be built from one flat emblem: the
+  halves interlock.
+- **The gate found a pop its author put in.** The half that glows switched at the bar line, exactly
+  where the pulse peaks: seam 6.0 against a typical step of 1.0. Cross-faded on a two-bar cosine it
+  measured 1.6.
+- **AAC overshoot decides the mix.** A WAV at −2.4 dBFS encoded at −0.7; a harder saturator came out
+  at +0.2. The loudness had to come from the sustained drone, not the struck sounds.
+- **The gate's subject check cannot judge a rotating picture.** Its automatic box reports a size
+  change a rigid disc does not have. L2 fails only with a box you give it.
+- Open: the motion is not chosen (one turn, three turns, a ±22° rock, or the emblem still and the
+  light turning).
+
+## 275. *The Heart That Operates Itself*: a puppet from four stills (1 Dec)
+
+An oak cabinet, a mechanical hand pressing a heart, a rope to a crank on a paddle wheel
+([heart-loop](https://github.com/DITreneris/incrediblez/tree/main/heart-loop)). v04 with a waltz. Rules in [`rules-loops.md`](rules-loops.md) §7–§9.
+
+- **Sixteen "frames" were sixteen renders.** The join closed (3.94 against a median step of 5.98),
+  which looked like good news. The static cabinet changed by 5.0 a step against 8.3 for the whole
+  frame, every heart had its own veins, and the hand squeezed four times per wheel turn.
+- **The first plan failed its own grilling in five places:** morphing 16 different hearts (swims),
+  flow-morphing a thin rope across 150 px (doubles), cause and effect not shown, a retime table
+  computed from the boil, and the first beat at 2.2 s. The measurements were right and the plan
+  built on them was not: measure what moves, not the frame.
+- **Four stills, three generations.** A master and three edits of it, each checked against the master
+  before the next (0.982, 0.980, 0.985). The request shrank as the stills arrived: with the hand open
+  and closed on the same cabinet, the "empty stage" became "remove only the rope and the crank", and
+  "tubes full" was done in code.
+- **The third generation was chosen by a test, not a list.** A film built from three stills showed
+  ghost fingers in the cross-fade; the last generation went to the half-closed hand.
+- **The generator refused "human heart" and "blood".** A wax anatomical model and crimson liquid drew
+  the same picture.
+- **The edit that came back narrower.** 1438 px against 1449: stretched to size it sat 5 px off at
+  the edges and correlated 0.73. Aligned (affine ECC, hand masked out): 0.985.
+- **What made it a film was not polish.** v02 was a correct mechanism and a diagram. v03: the heart
+  pressed and springing back, the crank slowing under load, a surge along the glass, and one jam on
+  the fourth turn.
+- **The credit became the maker's plate.** Tomas: the brand as a physical object, the signature of
+  the fictional inventor; Prompt Anatomy is the manufacturer of every machine in the series. The
+  first plate looked stuck on (bright yellow brass); the second took its metal from the scene's own
+  brass in shade.
+- **The gate was wrong twice on this film.** It measured the audio join at the end of AAC's padding
+  and reported a click; and its own planted freeze-frame walked through, because on a seamless loop
+  the last frame always matches frame 0. Both fixed; run `--validate` on every film.
+- **PR #169 merged v02.** v03 and v04 were pushed to the branch after the merge and need their own
+  pull request.
+- Open: the heart's springback (possibly rubbery); nobody but Tomas has heard it.
+
+## 276. *SELF-MADE MAN*: sixteen frames that were one cycle (1 Dec)
+
+A seated anatomical Shakespeare fed a small Shakespeare by a brass arm; he goes down a glass tube into
+the boiler, the big man wakes while it burns, and the next one is in the bowl ([shakespeare-loop](https://github.com/DITreneris/incrediblez/tree/main/shakespeare-loop),
+v03). Rules in [`rules-loops.md`](rules-loops.md) §0, §7, §8, §10.
+
+- **The brief called them 16 assets; measured, they were one closed cycle.** Join 2.33 against a
+  median step of 2.41. The plan asked for clusters, morphs or a collage; none was needed. The same
+  three numbers that sent the heart loop to a puppet sent this one to cut-outs on a plate.
+- **The work was the boil, not the seam.** Robe, face and chair changed 2.5–3.5 a step, frame 05 was
+  8 % brighter. A median plate of the four empty frames and difference-alphas in zones brought the
+  still areas to 0.000.
+- **The gears and crank could not come from the frames** (redrawn each time). On the clock; and the
+  crank's full turn swept over the boiler, so it rocks.
+- **Two morphs were mush and became cuts; one effect was invisible and became another.** Pose
+  changes in one frame. The throat lump did not show under the beard; the head dips instead.
+- **One new image carried the fourth bar.** The machine ate him and nothing came of it; "he wakes"
+  (eyes open, boiler glowing), asked for as an edit of frame 10, registered on the plate with no shift.
+  Only the head and chest are taken from it.
+- **Sharpness was not in a bigger file.** 16 % more detail in the 1438-px image. Tomas's pick: B as
+  master, by zone (small man 75, mechanism 65, glass 60, face 40, clothes 35, wall 10).
+- **Tomas's fear about the title was right, about a different object.** Not the small man: the empty
+  bowl slid under MAN during the camera push, 5,000 letter pixels. Found only by measuring all 225
+  frames; the camera now holds its height. The first atlas title was "very faint": gold on the
+  lightest wall.
+- **A light on the downbeat failed the gate at the join** (L2 ×1.67) until it rose over four frames.
+- **The saturator the heart loop used broke here**: pushed to reach −14.5 LUFS it made square lows,
+  +7 dBFS after AAC. A limiter over three cycles, the middle kept: −14.5 LUFS, −2.3 dBFS, wrap 0.015.
+- **A killed worker left four old frames in the folder,** and the gate's L2 went from pass to ×1.67
+  and back. Five parallel builds ran out of memory; three are safe here.
+- **`--validate` on this film: 3 of 5.** The freeze is caught since the fix. "A jump at the seam"
+  walks through L1 (the camera push makes the film's own largest step 12.9, and L1 fails only a
+  join above it); "a fade into the seam" walks through L5. The join was measured on the frames
+  instead: 224→0 0.69, 0→1 1.41, brightness 68.54 and 68.56. Both holes are open in `tools/loop_gate.py`.
+- **I said the plate's wording matched the series without opening the series.** The heart loop's
+  plate and §9 say `PROMPTANATOMY.APP`; this film's says PROMPT ANATOMY, my pick. Open for Tomas.
+- **PR #167 merged the branch at the v02 strips.** The title v3, the plate and the v03 render were
+  pushed after it and need their own pull request.
+- Open: the big gear's doubled spokes; nobody has heard the waltz, including its maker.
+
+## 277. *blackout*: rigging what sixteen frames could not hold (1 Dec)
+
+A brain and an eye on an iron-and-brass machine: the flywheel's arm trips a shutter paddle between
+the lamp and the eye; the eye goes dark; the light comes back ([blackout-loop](https://github.com/DITreneris/incrediblez/tree/main/blackout-loop)). Rules in
+[`rules-loops.md`](rules-loops.md) §7, §8, §9.
+
+- **Sixteen frames plus seven made in Gemini from neighbour pairs** gave 22 keys, registered to frame 1
+  (camera drift up to 1.8 % zoom, 10 px). The morph between them was fine for the pupil and the
+  light and wrong for everything rigid: the shutter ghosted, then stepped.
+- **Tomas found the tube jumping at 0:02 frame by frame.** The keys drew it two ways; only the brain
+  was locked. Lesson in §7: map where the keys differ before locking.
+- **The essence was the chain, and it came last.** Tomas asked why the arm did not move with the
+  wheel. In the grill he chose: the arm drives the shutter, the disc turns in place, the snap stays,
+  the motion goes up to the shutter and no further. The disc only sways (24 px circle): the rod
+  was too short for it to spin. Said so with the stills.
+- **The wave was reversed on request (eye → brain), then the brain was put on the wave's beat.**
+- **I repeated a solved sound mistake.** §8 already said a hard saturator goes square and AAC
+  overshoots; I drove one to 4–5 and got +1.7 dBFS after AAC from a −1.5 dBFS WAV. The look-ahead
+  limiter over three cycles fixed it (−1.3 dBFS, −14.0 LUFS). Read §8 before writing a mix.
+- **I waited on a 15-minute render with `sleep` and Tomas asked why.** Review at 540, re-render only
+  what changed, reply while it runs.
+- **Gate:** PASS on the posted cut, `--validate` 5 of 5 planted faults caught (the open L1/L5 holes of
+  276 did not bite here: no camera move, sound continuous across the seam).
+- Open: nobody has heard the cello (synthesised); faint streaks remain behind the spokes; the plate
+  reads only full screen.
+
+## 278. *ECHO CHAMBER*: a loop that closed and did not read (1 Dec)
+
+An ear, two bones, a brain on a balance pan, a rope over a pulley, a bell: the bell rings, the sound
+reaches the ear, the ear tips the pan, the rope rings the bell ([ear-loop](https://github.com/DITreneris/incrediblez/tree/main/ear-loop)). Rules in
+[`rules-loops.md`](rules-loops.md) §6, §7, §8.
+
+- **Sixteen renders, not sixteen frames:** join 14.04 against a median step of 8.42, the cabinet moving
+  up to 35 px, no cause and effect between frames. A puppet from one master and two edits (a third
+  rejected for reframing).
+- **A mechanical audit Tomas pasted was right twice and unreachable once.** My force direction was
+  wrong (the strike comes on the rebound) and my rope changed length. Its ±15-20° lever is not in
+  the painting: the rope's ratio is 0.57. Check an audit against the rig's numbers, then say which.
+- **v3 was correct and dull.** One strike per bar, constant rope, a clean join, and a bell that moved
+  6 px on a phone. Tomas asked for a deep audit; the numbers that mattered had not been printed until
+  then. Audit in phone pixels before showing motion (§8).
+- **The grill closed five decisions in five answers,** all the recommended ones: free bell, the echo
+  builds, the brain jolts and swells, thick rings and a hit, the loudest strike on frame 0.
+- **I promised ±11° both ways and the rope allows one.** Said so with the strips. Check a promise
+  against the rig before putting it in an option.
+- **I tuned a simulated clapper over six search runs** (key shifts, a gain window) and replaced it
+  with six lines of kinematics when the bell changed. Place what must land on the beat.
+- **A variable named L** (the strike's level) overwrote the loop length in the music script: two of
+  three cycles silent, the loudness 2.5 dB off, and the gate's L5 caught the dead tail. The gate earned
+  its keep on my own bug.
+- **Gate:** v01 failed L2 at the join because the join is the hit; v02 (dim lifted over four frames)
+  passes all six, `--validate` 5 of 5.
+- **I rendered v02 after saying I would show stills first.** Tomas had said "proceed"; the board went
+  out with the film. Keep the order or say that it changed, which I did only afterwards.
+- **Tomas found two bones inside the ear on a monitor; I had only looked at phone size.** A cross-fade
+  to the "pressed" edit brought that edit's own bone with it, and the underlay kept the bone's shadow
+  as red hairs. One membrane warped to follow the rig's bone replaced the cross-fade. Look at every
+  moving joint at 100 % as well as at 270 px; a cross-fade to an edit brings everything in the edit.
+- Open: nobody has heard the bell (synthesised); the plate reads only full screen; the bones barely
+  move by design; 41 frames are still nearly static.
+
+## 279. *FULL DISCLOSURE* (confessional): sixteen edits of one picture (1 Dec)
+
+A wall cabinet: kidneys fill a glass bladder, it pushes a brass rod, a brass finger points at a brain behind a
+sliding lattice; the lattice opens, the brain confesses, a fist wrings the crank, the tap runs into a bowl
+([confessional-loop](https://github.com/DITreneris/incrediblez/tree/main/confessional-loop)). Rules in [`rules-loops.md`](rules-loops.md) §7, §8.
+
+- **A third kind of set.** Everything outside four zones was pixel-identical in all 16 frames (0.0), and two
+  frames were the same picture: one master with local edits. Plate = one frame, every zone a rig.
+- **Four edits asked, one used, and only inside the window.** All four were full redraws (static parts 0.80-0.95
+  against the master); the brain was a new drawing in each, so the old brain could not show between the bars:
+  one brain from the edit for the whole film, the lattice cut from the master over it.
+- **The wall's grain runs one way: copy it, don't inpaint it.** The fist's area and its cast shadow, inpainted,
+  left a dark ghost; the same columns 190 px higher, toned by the wall around (blur of the wall without the
+  fist), are clean. The base plate under the arm is brass, rebuilt from brass.
+- **I repeated the quiet first pass** (ECHO CHAMBER v3): 208 of 225 frames near-still, a 7 px rattle is 1.4 px on
+  a phone. Sized in phone pixels the second time.
+- **A part at rest can sit under the title.** The tap's arm ended under the "D" and left it as the tap turned; the
+  per-frame overlap check found it, the word was tightened.
+- **Tomas changed the music mid-render:** "turi būti kaip upelis čiurlena". A brook: bubbles as rising chirps over
+  band noise, events placed per cycle, noise tiled. Placing events at `int((t+k*L)*SR)` jittered by one sample
+  between cycles; `round(t*SR)+k*n` makes them identical.
+- **The gate caught the slam:** join 1.78 against 1.13 inside. Spread over the last four frames, L1 passes. L2
+  fails at the join (x0.98 / x1.06) and harder at the three other hits; reported, not called a pass.
+- **v01 rendered with the payoff invisible.** Tomas asked for a deep audit: the stream 1.3 px wide on a phone, the
+  bowl changing on 13 frames, 146 of 225 near-still, no liquid in the glass, the release under a second. I had
+  written "the stream is tiny" in my own report and rendered anyway. If the report says the payoff does not read,
+  that is the next question, not a footnote.
+- **Three grills, eleven picks, all the recommended ones.** Two-bar release, a liquid level with slosh, the bowl
+  filling and seeping away, the brain flushed then pale, the room reacting; then the spout cut short so the stream
+  falls in the open, three last spurts with a wring each, the jolt halved. Near-still 146 → 76 → 63.
+- **A jolt on frame 1, not frame 0.** The cabinet's shake starts one frame after the slam: the join shrank (0.83 →
+  0.54) and the gate's L2 passed (x0.98 / x0.99) where it had failed on v01.
+- **A promise checked late again.** "A stream four times longer" holds only while the bowl is empty; it shortens
+  as the bowl fills. Said with the strips. The bowl's level turned out to carry the pour.
+- **`--validate` 4 of 5 on v02:** the planted fade walked through L5 (the hole of 276); the sound's join was
+  measured directly (last 0.3 s at -0.9 dB) and reported.
+- Open: nobody has heard it; the stream is still the smallest actor; bar 3 is the quietest.
+
+## 280. *ECHO CHAMBER* at 60 fps, a bigger title and a cover for the grid (2 Dec)
+
+- **The revision audit found one fail and two borderlines.** FAIL: the title sat at y 198-308, outside both
+  profile-grid crops (TikTok 3:4 y 240-1680, Instagram 4:5 y 285-1635). Borderline: the title at 78/44 px read
+  at 270 wide only just; 30 fps against the 60 fps *SELF-MADE MAN*.
+- **Title:** ECHO 78 → 92 px, CHAMBER 44 → 56 px, box x 690-1013, y 196-328. Nothing moves under it beyond
+  the whole-frame light and grain (blurred max change in the box 47.9, the same as an empty wall corner, 48.5).
+- **Cover** ([ear-loop/echo_chamber_cover.png](https://github.com/DITreneris/incrediblez/blob/main/ear-loop/echo_chamber_cover.png), `src/cover.py`): frame 0 scaled ×0.88 and lowered so the ear
+  starts at y 360 and the title at 365; the 237 rows above filled with the carved base panel, flipped. The
+  first try mirrored the picture's top and hung a blurred upside-down ear over the arch.
+- **60 fps** (`--half`: frame k is clock time k/2, same sound). Three whole-frame spots: the bar index (`int`),
+  the clapper table `CL[c%N]` (now `clap(c)`) and the rim flash `u==0/1/2` (now interpolated).
+- **The gate caught what 30 fps hid.** L1 failed at 60 fps: join 7.3 against 5.5 worst inside. At 30 fps every
+  strike was as big as the join, so it passed. Two faults in the frame-0 strike: the shake was at full offset on
+  frame 0 (`cos(u*2.2)`; rule: a shake starts on frame 1) and the stall dim was released only to 40 % by the
+  bar line (brightness 60.3 → 64.2 at the join, ~1 at the other strikes). Both fixed; join 2.55 (60 fps) and
+  3.64 (30 fps), L1 passes on both.
+- **L2 fails on every strike, not the seam:** with the join moved to strike 180 or 360 it fails the same way.
+  It picks the bell's rim flash on frame 0 and the ear on the last frame.
+- `--validate` on 60 fps: 4 of 5; the frozen card walks through (seam 2.55 < 2×p80 3.4, the known hole). The
+  join measured on the PNGs: 2.06 against 0.8-1.4 on the other strikes (frame 0 is the full-level strike).
+- Not checked: the sound is measured, not heard (-14.1 LUFS, -3.0 dBFS, unchanged).
+
+## 281. *FULL DISCLOSURE*: final polish, 60 fps and a gate that assumed 30 (2 Dec)
+
+- **Audit of v02:** the cover failed the grid crop (brain box and candle flame across the 4:5 top edge at y
+  285); DISCLOSURE at 38 px was about 10 px tall at phone width; the film was the last of the recent loops at
+  30 fps.
+- **Title:** DISCLOSURE 38 → 46 px, tracking 0.10 → 0.05; the block moved right 18 px, between the tap column
+  (it moves up to x 501) and the ajar door. The first try at +30 put FULL's L against the door's edge.
+- **Cover** ([confessional-loop/full_disclosure_cover.png](https://github.com/DITreneris/incrediblez/blob/main/confessional-loop/full_disclosure_cover.png), `src/cover.py`): frame 0 with the picture at
+  0.92 and its top at y 290. The title scales and moves with the picture, so its gaps to the stream and the
+  door stay the same. Candle, brain, bladder, bowl and title are inside both crops.
+- **60 fps** (`--half`): the clock was already continuous except the cabinet jolt, a table by whole frame
+  that would have been zero on every half frame; now interpolated. Values at half frames were checked
+  against their neighbours: only oscillation peaks fall between frames, which is real motion.
+- **Join at 60 fps:** 0.29 on the PNGs; the largest steps are the jolt on frames 2-5, as designed.
+- **The gate was wrong, not the film:** L4 had an absolute floor of 0.3 per step. At 60 fps every step halves,
+  so a moving tail (0.25 against the film's 0.28) read as frozen. The floor now scales with 30 / fps, and
+  `--validate` still catches the appended frozen card. Both files pass; the planted fade still walks
+  through L5 (the known hole, lesson 276), and the sound is v02's, measured then: no fade at the wrap.
+- Not checked: nobody has heard it.
+
+## 282. *SWEET TOOTH*: eight pictures played twice, three reviews, a crown with weight (2 Dec)
+
+- **Measure first caught a palindrome.** The 16 "frames" were 8 pictures played forward and back (frame k equals
+  frame 17-k pixel for pixel): the join was 0.0 only because 16 *is* 1, and the film undid itself (the crown rose
+  again, the sugar never left the spoon). A join of exactly zero is a reason to look, not a pass.
+- **Ask for the picture the motion needs, then use only its zone.** Three Gemini edits were needed: the curled tongue
+  (later dropped), the sugar bowl (the spoon's reach measured against it, 345 px from the hinge to 321-333 to the
+  openings) and the plate with the tongue removed. Each came back a full redraw (correlation 0.89-0.95); only the
+  zone was used. The plate edit gave more than asked: the plate's lever continued under the tongue to its hinge,
+  which became the lever's pivot. Rebuilding the hidden plate from the visible rim failed three ways (streaks,
+  pink, an outline).
+- **Generated pictures move parts between frames.** Picture 8's rod hung at x 502, picture 1's at x 566: a zone swap
+  from picture 8 hung the crown from the wrong place. The crown is now two layers round picture 1's own brain (it
+  hangs above eye level, so the ring under the jewelled band is the band's inside, seen from below, and goes
+  behind the brain).
+- **Three outside reviews (ChatGPT), checked against measurements, not taken whole.** Right: the arm must visibly
+  tip; the sugar must be its own sprites; the lick squashed the tongue into a cushion; the crown had no weight (the
+  brain swelled *taller* under it); the crown needed contact and press phases. Wrong: a diagram pulling the arm's
+  left end down while the rod also went down (impossible with the pivot between); 24 fps timings; "the spoon cannot
+  reach the bowl" (it can, measured); a 25-40 deg pour (at 25 deg the bowl hits the tongue's bracket); a 3-5 deg tongue
+  (invisible on a phone).
+- **A crown with weight:** free fall, contact at 219 with a sudden slowing, pressed hardest on 0 (the thumbnail),
+  held, lifted, the tissue back 3 frames later; the brain warped about its seat (height x0.86, width up to x1.09,
+  a dent under the band, a contact shadow), the cushion giving 9 px. With the contact before the seam the press runs
+  through it: steps fall to 0.03 into frame 0 and rise after (join 0.07, was 0.46).
+- **A tongue bends, it does not crush.** Foreshortening the lower half read as a square cushion (both reviews); a
+  bend about the fixed root (up to 17 deg toward the sugar, the tip seen 12 % shorter) keeps length, width and groove.
+- **A spring on an axle is a torsion spring.** Compressing it toward one post pulled its end off the bracket; a drawn
+  axle and collar looked pasted on; winding the coils in place (a shift that is zero at both ends) needs nothing new.
+- **Grains, not a lump, and sized in phone pixels.** 8 grains at 0.45-0.85 of the crystal read as a white patch; at
+  1.3x (9-12 px on a phone, 18 for the big two) they read as crystals. Wet edges from the moment they land.
+- **AAC peaks are not monotonic in the limiter.** Sharp-attack ticks pushed the AAC peak to -1.9 dBFS at any limit;
+  1-3 ms attacks fixed it. A *lower* limit then made it worse (-0.4: the limiter squares the slurp's waveform);
+  a little less gain at the old limit gave -14.5 LUFS at -3.8 dBFS. Measure each setting after AAC.
+- Final: `sweet_tooth_60fps_final_1080.mp4` and `sweet_tooth_final_1080.mp4`, gate PASS, `--validate` 5 of 5,
+  -14.6 LUFS, -3.8 dBFS. The sound was heard by Tomas ("sound is good").
+
+
+## UptimeZ: Secret Santa v13c–v13d and the cover (7 Dec)
+
+- **Check every font the film draws, not one.** `fc-match "Lilita One"` passed, and v13c still shipped the SECRET SANTA
+  sign and Don's TO: SOFÍA card in a fallback face: Permanent Marker was missing from the container. Before a render,
+  grep the film's modules for `select_font_face` / `font=` and `fc-match` each family (here Lilita One, Permanent
+  Marker, Inter). Install from `@fontsource/<font>`, woff2 → TTF into `~/.fonts`.
+- **An arm the rig draws before the hair stays behind the hair.** Sofía's raised mirror arm went "through her hair and
+  hoop": her rig draws arms, then locks and hoops. Recording the `_arm` call and drawing it again after them (nearer is
+  drawn later) fixed it without moving the pose.
+- **A bubble over a face: move the camera, not the box.** Lifting the shot ~30 px left a wall over every head; the boxes
+  then sat 18 px over their speakers with short tails.
+- **A cover sells one joke, not the film.** v2 (a film frame with seven labels and a black band) passed the crop and
+  120 px checks and still had no hook. What worked: one emotion (Pam aghast), one conflict (HR robot vs her present),
+  one object (a crossed-out heart on the robot's screen), one headline of 2–3 words (LOVE DENIED.), no wall signs or
+  printed tags, the camera cut at the waist. Words on the robot's screen competed with the headline at 120 px.
+
+## 283. *The Onboarding* v20 went to main with the gate failing, and the gate had been blind since v12 (7 Dec)
+
+Audit of main @ 37a4307 (PR #202): v20 was not closed. The live `ob_anim.py` went back to v19 (922 drawings and the cover md5-identical, the rebuilt film frame-identical to the release, 21/21 lines heard, −14.0 LUFS, −1.4 dBTP). The v20 attempt is commit `c7c673e`. Its opt-in arguments in `acts_ob.py` (`face=`, `tablet=`, `upright=`) and `hands_ob.edge` stay: defaults draw as before, and the functions other films call (`arms`, `shredder`, `_bays`, `plan_open`) are unchanged.
+
+- **A module that patches shared modules on import is loaded once.** `python3 ob_anim.py qa` imported the film twice (as `__main__`, and again as `ob_anim` inside `qa_ob`), so `_hook_badges()` moved the VISITOR sticker a second time (−17, 2). The checker read a picture the render never draws and called v19 clean; run alone, `qa_ob.py` found VISITOR under the frame in 1.3 and 1.5 since v12. `qa_ob.once()` now refuses a second copy, and `ob_anim_v19.py qa` (the old entry) is the plant that must exit 1. Any other film whose `qa` command imports a checker that imports the film again has the same hole.
+- **A known miss is written down, not hidden by a blind gate.** `qa_ob.KNOWN` lists the approved film's misses by shot and name with the reason. They print, they do not count; anything else fails. The self-test plants a covered VISITOR in a shot not in the list. Fixing one means deleting its entry.
+- **Run the gate that fails the build, and look at the frames.** The v20 session looked at the stills it meant to change and did not run the gate. The fixed gate fails v20 at 2.2: the bubble moved off OUR FIRST CLIENT landed on the robot's screen and the STOP sign, which is the joke. A bubble move is tested on the joke, not on the plate.
+- **The gate does not see staging.** 3.1 at scale 0.84 puts the Client over Sofía's eye; 5.1's tablet goes on, off and on again in one shot; `pam_floor(upright=True)` reads as standing on short legs at wide sizes. The gate passed all three. Measure the person a change overlaps, follow every prop through the shot, and give a new pose a row and two cold viewers.
+- **Name the row before a new hand, leg or tail.** `hands_ob.edge` is a new hand (the table has `clutch` and `board_two`); 4.5 was a hand in mid-frame with no arm; `speak(..., outside=True)` is a new tail of about 150 px against the 10–20 px rule.
+- **The version names the files.** `build.sh ob` wrote the live module into `uptimez_ob_anim_v19*.mp4` and muxed `ob_anim_mix_v19.wav`; with `V = "v20"` a v20 picture would have worn the v19 name. Every name in `build_ob` now comes from `ob_anim.V`.
+- **A note to the next agent is not a close.** An `alwaysApply` rule for the whole repo and a count of "five frames" that listed six did not hold the faults. Shot 1.5's four hands are the v16 picture, the same in v19; they stay open until Tomas picks a fix.
+
+## 284. Covers: a frame of the film is not a cover; the brand goes last (7–9 Dec)
+
+Secret Santa v2 (a film frame, seven labels, a black band), the Meet the staff trailer cover v1 (two logos, a
+tagline strip, small neutral faces at the bottom) and the banner v1 all passed the crop and 120 px checks and still had
+no hook. What passed: one emotion, one conflict, one object, 2–4 words; faces about a quarter of the width; the cast
+as one group with contrasting reactions; icons instead of words on props and screens; the brand once and small; drawn
+with the rigs, not cropped from the film. A face's name is not its reading ("confused" read as angry at 120 px). The
+rules are now [`rules-covers.md`](rules-covers.md).
+
+## 285. *Prompt Telephone* loop v3: every gate green, the film dead and the sound "a mistake" (9 Dec)
+
+Tomas on the v3 render: "skamba kaip klaida, atrodo klaikiai, animacija bloga". The hands gate, the arms gate, the dead-zone audit, the loop gate and loudness all passed. Measured on the file: mouths never move (the faces are presets; `kit.MOUTH` was not used); 59 % of frames repeat an earlier frame, the longest frozen pose 40 frames; every move is one eased lerp from pose A to pose B; 37 of 335 100 ms windows are digital silence after the punchline (the bed was gated in 30 ms and stayed out for 5.6 s). The rules that came out of it are in [`rules-motion.md`](rules-motion.md), [`rules-lipsync.md`](rules-lipsync.md) and [`rules-sound.md`](rules-sound.md); the gate is `tools/motion_gate.py`.
+
+- **A board of stills cannot approve motion.** Twelve boards were shown and fixed that day; none could show a frozen hold, a missing mouth or a lerp. After the board and before the full render: a motion test of the hardest bar at 540 px, on the word "render".
+- **Static gates green does not mean alive.** Run `tools/motion_gate.py` next to `loop_gate.py` on every render: holds (M1), silence (M2), mouths (M3). It was validated on v3, which fails M1 and M2.
+- **Line boil is not life.** The engine's outline wobble (3 seeds at 12 fps) made a naive frame-difference call a frozen pose "moving every 2 frames". M1 counts a frame as still when it repeats one of the 8 frames before it.
+- **A speaking face with a still mouth is a fault, not a style, and the repo had the cure.** Lip sync was solved in *Day One* and reused four times (lessons 256, 272, 273: `iwry_mouths.py`, `tg_visemes.py`); the loop was built without looking, and the first plan for fixing it proposed a new mouth. Grep the lessons for the thing (mouth, lip, viseme) before designing it.
+- **Music never cuts to zero.** A stop on the punchline is the chord ringing out; room tone runs under the whole film.
+- **A loop is a whole number of frames and of bars.** 9 bars at 128 BPM are 506.25 frames: the picture had 506 and the sound ran 8 ms long every pass. A bar is now 56 frames.
+- **No canon row for a gesture: do not assemble it from other rows.** The spray hold was built from `wrap_palm`, then `point`, `point_t` and `thumb`, then a `tap_insert` from the top edge (an arm "from the sky"); five sheets, all refused. Section 0 of the hands rules already said it: three silhouettes, two cold viewers, the pick, then the shot. Or drop the gag, which is what happened.
+- **The film's arm model must be the rig's.** Pam's marker missed the word for a whole afternoon because the solver put the fist 41 px from where `grip()` draws it; each miss was "fixed" by changing the arm. Measure the model against the rig once (hand point, direction, the held thing's centre) before solving anything with it.
+- **`wrap_palm` holds point-down.** Its thumb is toward the handle's bottom. A thing held to write or aim with (a marker, a bottle) needs the axis turned and the side swapped, so the thumb and index are toward the working end ("jei laiko kaire, nykštys turi būti viršuje").
+- **A cold-tested canon row is not re-tuned inside a film.** The chest palm (`palm`, bt+44, 14 units) was changed to `salute` at bt+54 to quiet a gate, and had to be put back.
+
+## 286. *Prompt Telephone* loop v4–v5: the seam, a block for a man, and a mix nobody heard the music in (9 Dec)
+
+- **A match cut matches the shot, not a point.** For the loop point I matched only the palm and the sheet (place, size, direction) inside the laptop's close-up, and drew Don's vest as a flat block with a new arm to carry it: "kvadratas už žmogų". If frame 0 is a figure from the front, the last frames are the same figure in the same shot (the repo's rig, the same camera), and the loop point sits inside one shot. Numbers that match are not a frame that reads: look at the whole frame before sending it.
+- **Never stand in for a figure.** A vest, a sleeve or a back drawn by hand where the repo has the person breaks the reuse rule the same way a new hand does.
+- **A straight `git revert` first.** After a rejected commit, revert to the state the person saw, then propose; check the log after an amend (a failed revert let the amend rename the bad commit).
+- **Check the music as a map** (lesson 202, again): the bed sat 17 dB under the voices, heard by nobody. Per bar: voice, effects, music, room in dB RMS, printed by the mix script.
+- **Effects on the contact frame, measured from the code:** both CLUNKs were 0.2 s before the tile landed (u 0.95), the POP 1.4 frames early.
+- **`alimiter` raises the level unless told not to:** `level=disabled`, or the master comes out 3 dB hot and over 0 dBFS after AAC.
+- **The hands log is not reset per frame:** a fault on one frame repeats on every later frame of a whole-film run. Call `hands_lr.reset_log()` per frame to see which frames are at fault.
+
+## 287. *Downloads Expedition* loop: the bubbles were never checked, and a gate that measured nothing (9 Dec)
+
+Remade as a loop from the canon (rigs, room, hands, the series' front walk, `speech.draw`). Every hand and motion check was green on the first draft; Tomas asked "do the bubbles meet the standard?" and one of five did.
+
+- **A bubble has its own rules page and its own gate; hands and motion gates say nothing about it.** Read `docs/rules-bubbles.md` before the first `speech.draw`, name each line's place (`side`, `overhead`, `card`, `reframe`), and run `speech_gate.check` on the pixels of every frame that has a bubble (`dlx_bubble_audit.py`). Found: a card on the blinds and against a sign, a box over a held sheet, a tip on hair by an earring, a tip on Don's headset with the box on the other face, a box walking with its speaker.
+- **Call the drawer with what the page asks for:** `pin` (the box of the line's first drawing), `avoid` (signs, story props, hands, the rail), `above` for Don's scalp, `aim` for a tip measured on skin. The drawer's face box is 0.8 r: an `aim` nearer than that plus the tail puts the box on the speaker's own face.
+- **A speaker does not walk under a held box:** he goes on his last word.
+- **"Not in the gap between two faces" is about a gap that cannot hold the line** (lesson 253, the 91 px squeeze). A shot each for the two speakers was refused: "jie turi būti viename kadre". With 190 px of wall between cheek and hat the two-shot stands.
+- **`tools/motion_gate.py` M3 padded every line with copies of its first frame** (`trim` without `setpts`), so every line after a film's first read 0–4 % and the first film it was written for happened to start at 0 s. Fixed. A gate is tested on a known pass and a known fail before its number is believed.
+- **A two-syllable line needs more than shapes:** a 1.6-unit dip of the body and a little more jaw on the stress took "Got it." from 54 % to 100 %.
+- **Stand a walker on the walk's own legs:** Don's block trousers popped into the leg canon's legs on his first step; standing on `bp_leg_side.front(..., "contact")` from the cut removed it.
+- **A beard goes into a shredder attached:** sliding it off his chin read as an apron. The machine takes him down to the slot, and he stands up without it.
+
+## 289. *Every Failure* premise v3, board to animatic p8 (28–29 Nov)
+
+Tomas on v2: "man buvo liudna ir sunku po šito filmuko". Premise v3 gave Hoody a flaw (he poses for Eva's phone) and made the robot naive. Then ten rounds of stills and three silent cuts.
+
+- **The fault misread three times, and only changing the gesture fixed it.** Cold viewers named the robot "sneaky" or "mostly at fault" for the collapse in key poses v9, v10 and v11 and in animatic p6, wherever the robot handed BROKE back. Moving the hand-over did nothing. In p7 the robot never touches BROKE: Hoody grabs it himself to win back Eva's camera, and both viewers said "his fault". The motive ("for her camera") still does not read without the bubble, so ask the viewers WHY, not only whose fault.
+- **"It looks slow" is measurable.** Per half second, the share of pixels that change between frames (270 px, threshold 12): the p6 montage moved about 1 %, and four holds sat at 0 % (hero pose, after WE DID IT, the hand-over, the deadpan). A contact sheet cannot show this. 16 s became 10 s with the same story: accelerating throws with a shake on each landing, a trotting robot, and only three deliberate holds.
+- **A load over a big head cannot be held with bent arms.** Measured elbows under the FAIL stone: 180° with the stone at its size and still 180° at −20 %. Lowering the stone 65 px bent them to ~140° but covered the face, and a shoulder carry bent them (105°) but read as a box and lost the weight. Tomas kept the overhead stone (−20 %), straight arms tested in motion: under a stone, straight arms read as strain. The viewers' "stick arms" were the waving arm and a T-pose waiting to catch, not the brace.
+- **Throws from over the head break the hand rule.** Small stones are held at the chest in both hands and thrown underhand. Only the hook's FAIL stays overhead.
+- **Frame 0 as a close-up, the loop as her photo.** The close-up (Hoody, the stone, the chasm's edge, 2.3×, drawn at that scale) pulls back over the first line. The end is her flash, then a tilted photo card with a white border straightening into frame 0 exactly (seam 0/255). Without the card the white frame read as a dropped frame.
+- **Shared misreads after the beats passed** (the skill's "list them anyway"): an object rising out of a chasm on its own (the robot's haul was not visible), a medal that "teleports" in 0.2 s, a lowered lit phone read as a cup, a robot passing behind the hero hidden by his legs, a robot standing in front of Eva. Each one was a cheap staging fix.
+- **The continuity gate flags every camera move.** The pull-back, the push-ins and the photo straightening are undeclared spikes by design. Declare them as cuts, or the gate's output hides a real snap among them.
+- **Four of five speech tails pointed at the wrong thing, and the rule was already written.** In p9 "WE DID IT!" ended on the robot's antenna, "TA-DA!" on the BROKE stone (covering its B), "SUCCESS!" on his hair, and the motto bubbles sat at chest height with a tail twice their own height. The animatic placed each bubble by guessed coordinates. Now the tip is computed from the speaker (Hoody: beside an ear at mouth height; the robot: beside its face screen), passed through the camera's transform, and it follows a moving head (the lean in the hero pose, the jump). A crop of every bubble at full size, before and after, is the check until a tail gate measures tip-to-face distance per frame.
+- **Three of four composition faults came from camera pushes.** The set was composed for the wide shot; under a push the sign slid onto the title bar, a bubble covered a prop and a label left the dead zone. Check every push at its peak frame, at full size.
+- **Real takes set the timeline, again.** Tomas's guru motto runs to 3.5 s and his "Success!" is 1.8 s: the hero pose grew from 0.3 s to 1.6 s and the film from 10 s to 11.3 s. The bubble says the word he says (MAKES in the first takes, BUILDS after he re-recorded).
+- **Speech recognition in the mix is fragile; sweep it and lock the middle.** "Ta-da" was heard as "Da-da" in all five first takes and in an ear-fix; a re-record with a hard T passed. One "Success!" take passed alone and failed after the motto's "success" until the line started 0.15 s later, and 0.1 s more broke "builds". A setting that passes at one value only is not a pass: test three neighbouring values and take the middle one.
+- **A synthetic layer costs short words first.** The voice effect Tomas picked (his voice plus a zero-phase "robotised" copy, `afftfilt` with the phase set to 0) kept the long words but turned "builds" into "in" at a 38 % layer. At 22 % on that word it passed at three levels. The effect is on the performance lines only (the motto, "Success!"); "Ta-da!", "Whoa!" and "Oof" stay human, which is the joke.
+- **Music on a frame grid.** 340 frames = 20 beats of 17 frames (106 BPM), so the bed loops with the picture. It stops dead for the push-in hold and the freeze. Run the speech check again after adding it.
+
+## 290. *Comfort Zone*: eight animatics on a patch chain, frozen after a FAIL (29–30 Nov)
+
+From the concept to animatic v8 in about a day. Cold viewers rose from 3/5 to 5/5, and the outside V8 audit still failed it for scene construction: "the characters, the furniture, the medal, the phone and the set are animated as independent pictures, not as objects in one space". Tomas: "blogai, labai blogai", then froze it.
+
+- **A version that imports the one before and rewrites it is not a version.** From v4 on, each animatic was built by importing the previous one and replacing source text inside `animatic_v3.py` at import (`exec`). It kept "old files untouched" to the letter. It also meant no file held the scene: by v8 a prop's position was decided by up to five layers of replacements, plus per-shot hand-placed coordinates. A structural change (a new opener, a new medal) needs a new, whole file with one scene model. Every prop gets an anchor, a parent, a scale, a z-order, a contact point and a shadow, and the camera moves only through the scene.
+- **Cold tests passing is not the scene passing.** 5/5 beats on v4, v7 and v8-era cuts, while the hands were three rounded rectangles, the TV appeared from nowhere and the medal crossed the hero's head. The mute test asks about the story. It never asks whether things touch, hold, rest or exist before they are used. Gates for that come before animation: a static scene with no people, a contact sheet (seated, held, worn, on the knees), an object-transfer test, a camera test with still props, a loop test of every prop's state.
+- **The same misread six times, and the gesture was never changed.** The medal's flight to the robot was retimed or rerouted in v2, v3, v5, v6, v7 and v8. Every round of viewers called it fast, a teleport, or unclear. Rule 7 of the hands page (and lesson 289) says change the gesture after three. The fix proposed at the end (Eva hangs the medal on the robot herself) was available at round three.
+- **Structure churn on top of repairs.** In one day the opener went from a close-up to a TV prologue with a rewind, then a TV with the room, then a clean opener with the room at the end. Tomas said "too fast, I can't follow". The answer was a longer timeline, not a slower process. One structural change per round, and none while a repair is open.
+- **An element added for one idea outlives the idea.** The silver medal No. 1 came from *Every Failure* as continuity. Four test rounds asked where it came from before Tomas cut it: "why two medals, I don't understand, that was our mistake". Each prop needs a reason inside this episode.
+- **A prop that exists only in the shot that needs it reads as a materialisation.** The end's TV stood where the lamp is and existed in no other shot. A prop used at the end is in the room from the first wide.
+
+Numbering: lessons 289 and 290 were 252 and 272 on their branch (`every-failure`); 252 was taken on main, 272 is cited by `rules-lipsync.md` for another lesson. Renumbered at the merge, 12 Dec.
+
+## 291. *Comfort Zone* V9: from a blocking to the film in a day, one move at a time (12 Dec)
+
+After the freeze (lesson 290) V9 was rebuilt as one master scene, passed its gates G1–G5, and was animated on 12 Dec: `hoodyz/comfort-zone/cz9_v9.mp4`, 18 s, QA gate green, the loop seam exact, Tomas: "tinka". What held, with the measurements:
+
+- **Test the hardest moves one by one before any full animation.** Five tests, each its own file and clip, each shown to two cold viewers and then to Tomas (`walk_v9`, `robot_v9`, `medal_v9`, `pickup_v9`, `phone_v9`). The film (`motion_v9.py`) only calls them on their frames. None had to be redone after the assembly; everything that failed later was between them.
+- **Three identical misreads: change the gesture, and it works the first time.** The exit read "he sneaks" as a walk, twice; as a leap it read at once. The robot's hop off the sofa read "it floats" three times with three arcs; slipping off the cushion's edge and dropping from rest read as a fall.
+- **Compute the physics, do not key it.** The medal is a projectile under one gravity constant, bounces once (restitution 0.25), rolls with spin = distance / radius, and hangs from the fist as a simulated pendulum (rope length = where it was gripped). "It floats" and "it slides" stopped when the numbers were real: a fall from rest, not an even drift.
+- **A prop that changes owner needs contrast and a silhouette on the surface it lies on.** Peach slippers on an orange rug, ~16 px wide on a phone: four cold reads never saw the robot take them. A prop sheet (the current pair and three designs in the film's own frames, also at 270 px) took ten minutes; Tomas picked white bunny slippers, and the next viewer traced "on the boy → left on the rug → on the robot" unprompted. One design, one size everywhere: the pair on the floor had been 9 % smaller than on the feet.
+- **A cause nobody reads silent needs a shape, a duration and a trace.** The bolt was 50 px long (the cloud sat on the sign) and 3–6 frames: nine silent reads said "the rain" or "nothing". A long forked bolt from the sky, flickering for 10 frames, the plate flashing white and its corner left burnt and smoking: 2 of 2.
+- **Audit motion by half second and by screen region.** `motion.py` per half second found 11 stretches under 0.8; the share of changed pixels per region said why: Eva's region moved 0.7–3 %, the sign and medal 0.0 %. One character moved at a time and nobody reacted to anyone. Two agreed polish rounds (reactions, a living set, the motto acted in three poses) left 1 stretch.
+- **A rumble under a one-word line changes what speech recognition hears.** "…magic." came back as "Imagine" with the thunder's tail still under it at 14.6 s; with the tail ended before the line it passed at ±0.1 s and ±1 dB. Test a line in the mix by leaving one layer out at a time.
+- **Pop the label's capsule, never the whole title bar.** Scaling the bar 1.32 ran it off the left edge and cut the brand; the series' own capsule pop (`every-failure` `capsule_pop`) keeps the bar inside x 71–948.
+- **A recorded word that sounds wrong has a shape you can measure.** "your" in the motto was 0.39 s, longer than "Leave", with a dip in the middle and a gap after it. Four listening candidates as 4 s clips of the real mix; Tomas took the one with "your" 30 % shorter. The mouth then reads the exact clip the mix plays.
+- **A review's fix that undoes one of his picks is shown as a choice.** "Trim the opening card" would have broken the loop he chose; "enlarge the medal 20 %" contradicted his +12 %. Both went back to him as options with the cost named.
+
+Left open on purpose (README): the robot stands up from the seat across a cut; in the wide shot Hoody's dark sleeve melts into the night; Eva's body barely moves.
+
+## 292. *Photo Booth*: a safe gate that saw 37 frames, a shout that could not speak, and a cover that dropped the series bar (13 Dec)
+
+Hoodyz *Photo Booth* (`hoodyz/photo-booth/`, branch `photo-booth`): from the v6 package to the released loop
+`photo_booth.mp4` (16.6 s, 498 frames) in two days, with 25 locked keys (`regress.py`, `film.py --keys`) held exact
+through every polish round. What the last day taught:
+
+- **A safe-zone gate covers the whole film, not the shot it was written for.** `safe.py` was built for shot 1 and
+  passed for days while it measured 37 of 498 frames. `deadzones.py` measures every frame's text boxes (caption and
+  both label pops) against the combined box and against TikTok's and Shorts' own UI boxes, and draws both apps'
+  zones on one frame per shot. It found 4 frames (the popped label shrinking back into the bar, 42 px past x 960)
+  and the exterior shots' feet, dog and robot legs under TikTok's caption band: inside the series rule, covered by a
+  long caption.
+- **A custom face ignores the spoken mouth.** Lip sync came from the repo's way (each take's per-frame loudness
+  drives `op`, Perfect Date `render.py`); it moved the mouth in shot 9 and did nothing in shot 5, where his shout
+  face (`chars.face` 'blown') draws a fixed mouth. Fixed in the film only (`life.py` wraps `face` in every kit copy,
+  the mouth's height follows `op` while he speaks, never on a key); `chars.py` untouched. Test every face a speaker
+  uses (as `rules-lipsync.md` says, and as lesson 285 found with "smug").
+- **Moving a sound effect onto its action can mask the line after it.** The snatch whoosh moved 2 frames to the new
+  yank; at 0.28 s long it now ended 0.08 s into "Where am I?", and speech recognition heard "I'm afraid of you"
+  (0 %). Shortened to 0.18 s: 100 %. `qa.py` after every mix change caught it; a timing fix is a mix change.
+- **Read the series' own covers before the cover rules.** The first cover followed `rules-covers.md` §1.7–8 ("no
+  bands", "the brand once, small") and dropped the ME + MY AI bar for a small pill at the bottom, then used ITS
+  PHOTO as the headline. Side by side with all eleven Hoodyz covers on main (`stills/series_covers.png`) it was the
+  only one without the bar: the series bar IS the one small brand, and the headline must not repeat its label.
+  v2: the bar with ITS PHOTO, ONE PHOTO TOGETHER., the camera pulled back until his hair fits.
+- **A cover from the film's shot functions, as vectors, through its own camera.** `cover_lib.py` runs a shot
+  function with its 1080x1920 surfaces made `cairo.RecordingSurface`s (the bar, the caption and the booth's sign
+  word switched off), then paints the recording scaled about any point: the film's own drawing and state, crisp at
+  any zoom, not a cropped frame. Code that captures device points (`user_to_device`) still works, because inside the
+  recording the transform is the identity.
+

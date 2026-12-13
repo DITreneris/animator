@@ -267,7 +267,12 @@ HAND = [None]                                              # opt-in hand drawer:
 ARM_RIM = [None]                                           # opt-in: (r, g, b) of a rim drawn along dark sleeves
 
 
+ARM_FN = [None]                                            # opt-in: another arm drawer, same arguments (Noir 2 v44)
+
+
 def arm(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
+    if ARM_FN[0]:
+        return ARM_FN[0](k, sx, sy, a1, a2, col, skin, seed, ln, w)
     c = k.c
     d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
     ex, ey = sx + d(a1)[0] * ln, sy + d(a1)[1] * ln

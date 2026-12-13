@@ -215,6 +215,66 @@ def _fingers(k, hx, hy, tips, seed, flat=False, roots=None):
         c.arc(hx + 3.0, hy + 3.0, 3.2, 0.2, 2.4); c.stroke()
 
 
+CANON = [False]               # opt-in (The Onboarding v21, Tomas 7 Dec): her hands by the canon through ob_hands
+ELBOW_DOWN = [False]          # opt-in (v22): "show" and "trophy" with the elbow below the hand
+PHONE_GRIP = [False]          # opt-in (The Onboarding v21, Tomas 7 Dec: "the phone hold is our canon"): "show" and
+#                               "trophy" hold the tablet in hands_v4.phone_grip v4c (canon DITreneris/uptimez), not a ball
+GRIP_LIFT = [8]               # v-ob21: "show" held this much higher with the grip, the palm clear of his VISITOR
+GRIP_S = [1.05]               # the grip's scale: its phone is 44 x 76 at 1.0, the tablet 46 x 62
+
+
+def _canon_pearl(k, pose, arm, rise, seed):
+    """v-ob21 canon: one pearl held by row pinch v9.1 (its grip pose; "reach" on the way up), the pearl first."""
+    import canon_hands
+    _, _, rx, ry = arm
+    if pose == "lapel":
+        return
+    lift = {"necklace": True, "pearl": 4, "roll": 3, "pinch": 2}[pose]
+    idx = LIFT if pose in ("necklace", "pinch") else ROLL
+    qx, qy = strand_pts(lift=lift)[idx]
+    if pose == "pearl" and rise:
+        qy += 40 * rise
+    dd = math.hypot(qx - rx, qy - ry) or 1.0
+    d = ((qx - rx) / dd, (qy - ry) / dd)
+    import ob_hands as oh_
+    w = oh_.w_here(k, "sofia")                                          # her one hand size (hands plan v2)
+    if pose != "necklace":
+        pearl(k, qx, qy, 4.8, seed + 60 + idx)
+    import hands_v9_pinch as h9
+    roll_ = ROLLING[0] if (pose in ("pearl", "necklace") and not rise) else 0.0     # 7 Dec (Tomas: "nebera perlo ciupinejimo"): v19 turned
+    if roll_:                                                           # the wrist with the pearl (+-0.13 rad) and the pearl
+        a_ = -abs(roll_) * 0.13                                         # between the tips (x1.1); the canon pinch covered it. Turned away from her badge only
+        d = (d[0] * math.cos(a_) - d[1] * math.sin(a_), d[0] * math.sin(a_) + d[1] * math.cos(a_))
+    hx, hy = qx - d[0] * h9.RIM_X * w, qy - d[1] * h9.RIM_X * w
+    canon_hands.pinch(k, hx, hy, w, SKIN, d, 1, pose="reach" if (pose == "pearl" and rise) else
+                      "hold" if roll_ > 0.33 else "grip")               # the canon's hold: the same contact, the wrist turned
+    if True:                                                            # the pearl between the pads, seen (v19 showed it)
+        c = k.c
+        c.save(); c.translate(qx, qy); c.rotate(roll_ * 1.1); pearl(k, 0, 0, 4.8, seed + 60 + idx); c.restore()
+
+
+def _grip_tablet(k, hx, hy, ang, kind, seed, skin=None, body_x=0.0):
+    """The tablet held in one hand the canon's way: the palm behind its lower half (part "back"), the tablet standing on
+    the palm, then the thumb up the near edge and three fingertips on the far bezel (part "front"). body_x 0: her middle."""
+    import hands_v4 as hv
+    old = hv.ALL_V4C[0]
+    hv.ALL_V4C[0] = True
+    try:
+        skin = SKIN if skin is None else skin
+        s_ = GRIP_S[0]
+        if CANON[0]:                                                    # hands plan v2: the canon's phone_grip at the
+            import ob_hands as oh_                                      # holder's one hand size (s = w / 17 x 0.62)
+            who = oh_.who_of(skin)
+            if who:
+                s_ = oh_.w_here(k, who) / 17.0 * 0.62
+        hv.phone_grip(k, hx, hy, s_, None, ang=ang, skin=skin, body_x=body_x, part="back")
+        cx, cy = hx + 22.0 * s_ * math.sin(ang), hy - 22.0 * s_ * math.cos(ang)
+        tablet(k, cx, cy, ang, kind, seed + 80)
+        hv.phone_grip(k, hx, hy, s_, None, ang=ang, skin=skin, body_x=body_x, part="front")
+    finally:
+        hv.ALL_V4C[0] = old
+
+
 def tablet(k, x, y, ang, kind, seed=0):
     """kind "back": HER CLIPBOARD, the CV on it; "form": Pam's tablet, the screen to us, one green button with a ring;
     "print": the same tablet after the tap: a tick, and his thumbprint on it."""
@@ -340,7 +400,20 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
     if rise:
         _lift[0] = False                                                # she has not touched it yet
     old_arm = sf._arm
-    if pose in ("roll", "pearl"):                                       # that arm without the kit's ball hand
+    if CANON[0]:
+        import ob_hands as oh
+        oh.SIDE_ROW.clear()
+        if tk in ("hold", "low"):
+            oh.SIDE_ROW[-1] = "none"                                    # her hand is the pinch on the clipboard's corner
+        elif PHONE_GRIP[0] and tk in ("show", "trophy"):
+            oh.SIDE_ROW[-1] = "none"                                    # her hand is the phone grip, below
+        if tk == "show":
+            oh.SIDE_ROW[1] = "none"                                     # that arm is drawn again over the clipboard, below
+        if pose in ("necklace", "pearl", "roll", "pinch"):
+            oh.SIDE_ROW[1] = "none"                                     # the pinch on the pearl, below
+        elif pose == "lapel":
+            oh.SIDE_ROW[1] = "palm"
+    if pose in ("roll", "pearl") and not CANON[0]:                                       # that arm without the kit's ball hand
         def _bare(k_, sx, sy, a1, a2, seed_, ln=48, w=17):
             if sx < 0:
                 return old_arm(k_, sx, sy, a1, a2, seed_, ln=ln, w=w)
@@ -362,6 +435,16 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
     poses = dict(sbc.POSES); poses.update(POSES)
     if rise:
         poses["pearl"] = LOW + _ik(1, 12.75 + 15, BODY_TOP + 9 + 14 * 0.75 - 8.5 + 26 + 40 * rise)
+    if CANON[0] and tk in ("hold", "low"):                 # canon: a sheet below a top-edge clutch reads as glued: the
+        poses[pose] = _ik(-1, -22, BODY_TOP + 112) + poses[pose][2:]  # 7 Dec review ("glued to her", "out of her jacket"):
+        #                                                    the clipboard stands on her open palm at her hip, the forearm
+        #                                                    seen below it (canon: hold a sheet so the wrist shows)
+    if PHONE_GRIP[0] and GRIP_LIFT[0]:                     # the canon grip's palm is bigger than the ball: lift "show"
+        poses["show"] = _ik(-1, -104, BODY_TOP + 52 - GRIP_LIFT[0]) + REST
+    if ELBOW_DOWN[0] and pose in ("show", "trophy"):       # v22, hands plan v3 step 5: with the elbow up, her forearm ran
+        u_, f_ = poses[pose][:2]                           # BEHIND the tablet to the palm under it, so the hand read as
+        poses[pose] = (u_ + f_, -f_) + poses[pose][2:]     # nobody's ("no wrist", hand check). The same hand point, the
+        #                                                    elbow below: the forearm comes up to the palm and is seen
     sbc.POSES, sbc.fringe, sbc._face, sbc._hook = poses, drop, _face(old[2], special), _hook(old[3])
     try:
         out = sbc.sofia(k, x, feet, s, pose, kind, look, lag, seed, badge, lean, mouth, sparkle)
@@ -369,6 +452,9 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
         sbc.POSES, sbc.fringe, sbc._face, sbc._hook = old
         _lift[0] = False
         sf._arm = old_arm
+        if CANON[0]:
+            import ob_hands as oh
+            oh.SIDE_ROW.clear()
     a = poses[pose]
     d = lambda g: (math.sin(math.radians(g)), math.cos(math.radians(g)))
     arms = []
@@ -381,10 +467,14 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
     c.save(); c.translate(x, feet); c.rotate(math.radians(lean)); c.scale(s, s)
     ex, ey, hx, hy = arms[0]
     ux, uy = (hx - ex) / LN, (hy - ey) / LN
-    if tk == "low":                                                     # hanging at her side, the sheet toward us
+    if CANON[0] and tk in ("hold", "low"):                              # canon: on her palm, its bottom edge over her
+        pass                                                            # fingertips: drawn after her bracelet (below)
+    elif tk == "low":                                                   # hanging at her side, the sheet toward us
         tablet(k, hx - 3, hy + 24, 0.06, "back", seed + 80)
-    if tk == "hold":                                                    # against her, the sheet toward us
+    elif tk == "hold":                                                  # against her, the sheet toward us
         tablet(k, hx + 20, hy - 12, -0.10, "back", seed + 80)
+    elif tk in ("show", "trophy") and PHONE_GRIP[0]:                    # v-ob21 (opt-in): the canon's phone_grip v4c,
+        _grip_tablet(k, hx, hy, -0.14 if tk == "show" else -0.10, "form" if tk == "show" else "print", seed)   # the
     elif tk == "show":                                                  # turned to him, at arm's length
         tablet(k, hx - 14, hy - 34, -0.14, "form", seed + 80)
     elif tk == "trophy":                                                # held up beside her, the print to us
@@ -396,15 +486,32 @@ def sofia(k, x, feet, s=1.0, pose="hold", face_kind="smile", look=(0, 0), lag=(0
             sf._arm(k, SH[1][0], SH[1][1], a[2], a[3], seed + 11, w=15)   # that arm again, over it
         finally:
             sf.BLOUSE = old_b
-    if tk in ("hold", "show", "trophy", "low"):                                          # her hand again, over the tablet
+    if CANON[0]:
+        pass
+    elif tk in ("hold", "show", "trophy", "low") and not (PHONE_GRIP[0] and tk in ("show", "trophy")):   # her hand again
         ellipse(k, hx, hy, 9, 9, SKIN, seed + 81, shadow=False, lw=2)
         ellipse(k, hx + ux * 7, hy + uy * 7, 3.2, 3.2, RED, seed + 82, shadow=False, outline=False)
     px, py = -uy, ux                                                    # the bracelet, across her screen-left wrist
     wx, wy = hx - ux * 12.5, hy - uy * 12.5
-    c.set_source_rgb(*INK); c.set_line_width(1.2); c.move_to(wx + px * 8, wy + py * 8); c.line_to(wx - px * 8, wy - py * 8); c.stroke()
-    for i, t in enumerate((-6.6, -2.2, 2.2, 6.6)):
-        pearl(k, wx + px * t, wy + py * t, 3.3, seed + 90 + i, lw=1.3)
-    if pose == "necklace":                                              # two fingers, apart, under one pearl
+    on_phone = CANON[0] and PHONE_GRIP[0] and tk in ("show", "trophy")   # 7 Dec (hand check): the grip is drawn at her
+    if not on_phone:                                                    # hand point, so the bracelet lay ON the phone's screen
+        c.set_source_rgb(*INK); c.set_line_width(1.2); c.move_to(wx + px * 8, wy + py * 8); c.line_to(wx - px * 8, wy - py * 8); c.stroke()
+        for i, t in enumerate((-6.6, -2.2, 2.2, 6.6)):
+            pearl(k, wx + px * t, wy + py * t, 3.3, seed + 90 + i, lw=1.3)
+    if CANON[0] and tk in ("hold", "low"):                              # canon pinch (a card's corner read 2/2): the
+        import canon_hands, hands_v9_pinch as h9                        # clipboard by its lower corner, the forearm in
+        ang = -0.16                                                     # from below, the board leaning away from her
+        import ob_hands as oh_
+        w_ = oh_.w_here(k, "sofia")                                     # her one hand size (hands plan v2)
+        cx_, cy_ = hx + ux * h9.RIM_X * w_, hy + uy * h9.RIM_X * w_     # the contact, along her forearm past the hand
+        bx, by = -23, 31                                                # the board's lower screen-left corner
+        tx = cx_ - (bx * math.cos(ang) - by * math.sin(ang))
+        ty = cy_ - (bx * math.sin(ang) + by * math.cos(ang))
+        tablet(k, tx + 3, ty - 3, ang, "back", seed + 84)
+        canon_hands.pinch(k, hx, hy, w_, SKIN, (ux, uy), -1, pose="grip")
+    if CANON[0] and pose in ("necklace", "pearl", "roll", "pinch", "lapel"):
+        _canon_pearl(k, pose, arms[1], rise, seed)
+    elif pose == "necklace":                                              # two fingers, apart, under one pearl
         _, _, rx, ry = arms[1]
         qx, qy = strand_pts(lift=True)[LIFT]
         dd = math.hypot(qx - rx, qy - ry)

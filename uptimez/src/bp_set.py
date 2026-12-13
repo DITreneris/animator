@@ -8,6 +8,7 @@ import math
 
 import cairo
 
+import blinds
 import brand
 import fs_set as fs
 import fs_set3 as s3
@@ -46,6 +47,7 @@ TOP = (0.93, 0.89, 0.80)
 # The front was the same sand as the wall. Darker, and a step cooler, so the top stays the light plane.
 FRONT = (0.50, 0.44, 0.38)
 FRONT_DARK = (0.38, 0.33, 0.29)
+FRONT_V3, FRONT_DARK_V3 = (0.55, 0.44, 0.34), (0.42, 0.32, 0.25)   # lock v3: the counter's wood warm, not grey
 # CEO leaf, about 13% lighter than the last pass. The opening stays dark.
 WOOD = (0.67, 0.51, 0.37)
 WOOD_DARK = (0.62, 0.47, 0.34)
@@ -64,19 +66,32 @@ OCHRE = (0.769, 0.545, 0.271)         # #C48B45
 TERRA = (0.608, 0.349, 0.271)         # #9B5945
 # CEO door, on the back wall. Bottom flush with F. Not fs_set3's 330px door.
 DOOR = (888, F - 196, 44, 196)   # 16px right of the last place, clear of the desk
+# Don's office front, behind Pam and Mom, below the wall items, the sill behind the desk top (lock v2).
+OFFICE_GLASS = (650, 166, 206, 148)
+BLINDS = ["closed"]      # The Blueprint. Episodes 2 and 3 set tilted, raised or peek
+INSIDE = [None]          # callable(k) for the room behind the glass. None: office_inside
+PEEK = [None]            # (x, y) of the parted slats, for peek
+# The front door's blind, on the frame's head so the door slides under it (Pick a Side's door, episode 2).
+POLISH = [True]          # Lock v3, 10 Dec 2026 (Tomas: "reikia tobulinti kanoną"): the same room, nothing moved. Ground
+                         # contact, one baseboard and band across the room, straight furniture, the window's light read
+                         # on the objects rather than as stripes on the wall. False draws lock v2 exactly.
+DOOR_BLINDS = ["raised"]  # The Blueprint: up, both cords. None: no blind
 
 
 def _contact(k, x, y, w):
-    """Down and to the right. One brown, one weight, under every foot."""
+    """Down and to the right. One brown, one weight, under every foot. v3: a soft spread and a tight core where the
+    object meets the floor, so it stands on it."""
     c = k.c
-    c.save()
-    c.translate(x + 8, y + 3)
     ww = max(18, w)
-    c.scale(ww * 0.46, ww * 0.10)
-    c.set_source_rgba(*SHADE, 0.18)
-    c.arc(0, 0, 1, 0, 2 * math.pi)
-    c.fill()
-    c.restore()
+    layers = ((0.46, 0.10, 0.18, 8, 3),) if not POLISH[0] else ((0.56, 0.13, 0.14, 9, 3), (0.40, 0.065, 0.26, 4, 1.5))
+    for sx, sy, a, dx, dy in layers:
+        c.save()
+        c.translate(x + dx, y + dy)
+        c.scale(ww * sx, ww * sy)
+        c.set_source_rgba(*SHADE, a)
+        c.arc(0, 0, 1, 0, 2 * math.pi)
+        c.fill()
+        c.restore()
 
 
 def _fit(c, text, x, y, w, size, col):
@@ -96,7 +111,8 @@ def _baseboard(k):
     """Meets both door frames and runs past the close-up edges."""
     dx, _, dw, _ = DOOR
     # Entrance frame starts near x=10. CEO frame ends near x=940. Close-ups look past 0 and 960.
-    runs = ((-80, 90), (138, dx - 8 - 138), (dx + dw + 8, 1100 - (dx + dw + 8)))
+    end = (_span()[0] + _span()[1]) if POLISH[0] else 1100              # v3: to the room's edge, no stub
+    runs = ((-80, 90), (138, dx - 8 - 138), (dx + dw + 8, end - (dx + dw + 8)))
     y, h = F - 9, 9
     for i, (x, w) in enumerate(runs):
         if w < 8:
@@ -111,13 +127,14 @@ def _baseboard(k):
 def _wall_band(k):
     """A rail and a slightly darker lower wall. One seam. Not five new posters."""
     c = k.c
-    c.set_source_rgba(0.42, 0.34, 0.26, 0.04)
-    c.rectangle(0, F - 72, 960, 72)
+    x0, x1 = (0, 960) if not POLISH[0] else (0, _span()[0] + _span()[1])   # v3: the band runs on past 960 (it ended
+    c.set_source_rgba(0.42, 0.34, 0.26, 0.04)                                  # in a step on the wall beside Don's door)
+    c.rectangle(x0, F - 72, x1 - x0, 72)
     c.fill()
     c.set_source_rgba(0.35, 0.28, 0.22, 0.16)
     c.set_line_width(1.1)
-    c.move_to(0, F - 72)
-    c.line_to(960, F - 72)
+    c.move_to(x0, F - 72)
+    c.line_to(x1, F - 72)
     c.stroke()
 
 
@@ -140,7 +157,8 @@ def _floor(k):
     c.set_source_rgba(*SHADE, 0.42)
     c.set_line_width(1.15)
     c.set_line_cap(1)
-    for i, xf in enumerate((150, 370, 610, 870)):
+    boards = (150, 370, 610, 870) + ((-90, 1110) if POLISH[0] else ())       # v3: the same spacing past both ends
+    for i, xf in enumerate(boards):
         xw = 480 + (xf - 480) * 0.58
         r = k.rng(70 + i)
         c.move_to(xw + r.uniform(-1.2, 1.2), F + 3)
@@ -189,7 +207,8 @@ def _ambience(k):
         drop = (x1 - x0) * slope
         for thick, a_l, a_r in ((16, 0.045, 0.016), (8, 0.09, 0.034)):
             pad = (16 - thick) / 2.0
-            for clip_y, clip_h, scale in ((0, F, 1.0), (F, 360, 0.72)):
+            wall = 0.40 if POLISH[0] else 1.0                     # v3: on the wall a trace; the floor carries the window
+            for clip_y, clip_h, scale in ((0, F, wall), (F, 360, 0.72)):
                 c.save()
                 c.rectangle(x0, clip_y, w, clip_h)
                 c.clip()
@@ -210,6 +229,11 @@ def _ambience(k):
 
 def _mat(k):
     """Wider than the opening, darker, so the entrance is its own zone."""
+    if POLISH[0]:                                                     # v3: it lies on the floor: a thin shade at its right and front
+        c0 = k.c
+        c0.set_source_rgba(*SHADE, 0.30)
+        c0.move_to(168, F + 6); c0.line_to(173, F + 9); c0.line_to(173, F + 52); c0.line_to(10, F + 52); c0.line_to(6, F + 48)
+        c0.line_to(168, F + 48); c0.close_path(); c0.fill()
     rect(k, 4, F + 2, 164, 46, (0.34, 0.24, 0.20), 21, shadow=False, lw=1.6)
     c = k.c
     c.set_source_rgba(*GLASS_BLUE, 0.45)
@@ -248,6 +272,8 @@ def _ficus(k):
     c.save()
     c.translate(x, F)
     cut(k, [(-20, -34), (20, -34), (14, 0), (-14, 0)], TERRA, shadow=False, lw=1.5)
+    if POLISH[0]:                                                     # v3: the pot's right side away from the window
+        cut(k, [(6, -34), (20, -34), (14, 0), (3, 0)], (0.50, 0.28, 0.22), shadow=False, outline=False)
     rect(k, -24, -40, 48, 8, OCHRE, 441, shadow=False, lw=1.2)
     c.set_source_rgb(0.34, 0.24, 0.16)
     c.set_line_width(3.4)
@@ -383,6 +409,50 @@ def _certificate(k, x, y):
     ellipse(k, x + 44, y + 32, 5, 5, (0.85, 0.70, 0.30), 102, shadow=False, lw=1)
 
 
+def _day_tone(col):
+    """Blinds in the room's warm light, a step under the wall."""
+    return tuple(v * 0.80 + wv * 0.12 for v, wv in zip(col, WALL))
+
+
+def office_inside(k):
+    """Don's office through the glass: a darker wall and his tall chair, in a gap between Pam's and Mom's heads."""
+    x, y, w, h = OFFICE_GLASS
+    c = k.c
+    c.set_source_rgb(*[v * 0.70 for v in WALL])                 # the office lights are off by day
+    c.rectangle(x, y, w, h)
+    c.fill()
+    rect(k, x + 6, y + 58, 50, 6, WOOD_DARK, 821, shadow=False, lw=1.2)
+    cut(k, [(722, y + h), (724, y + 74), (731, y + 64), (747, y + 64), (754, y + 74), (756, y + h)],
+        (0.16, 0.15, 0.15), shadow=False, lw=1.6)
+
+
+def _office_glass(k, tone=None, leak=None):
+    """Don's office front, left of his door, behind Pam and Mom. Lock v2 (26 Nov): closed in The Blueprint."""
+    x, y, w, h = OFFICE_GLASS
+    day = tone is None
+    tone = tone or _day_tone
+    c = k.c
+    rect(k, x - 4, y - 4, w + 8, h + 8, tone(FRAME), 820, shadow=False, lw=2)
+
+    def inside(kk):
+        (INSIDE[0] or office_inside)(kk)
+        c.set_source_rgba(*COOL, 0.16)                          # the pane, and 14% less contrast
+        c.rectangle(x, y, w, h)
+        c.fill()
+        c.set_source_rgba(*WALL, 0.14)
+        c.rectangle(x, y, w, h)
+        c.fill()
+
+    blinds.draw(k, OFFICE_GLASS, BLINDS[0], inside=inside, peek=PEEK[0], leak=leak, tone=tone, seed=830, cord=-1)
+    if day:                                                       # the window's bars fall on the slats too
+        c.save()
+        c.rectangle(x - 6, y - 6, w + 12, h + 12)
+        c.clip()
+        _ambience(k)
+        c.restore()
+    rect(k, x - 6, y + h, w + 12, 5, tone(BASE), 822, shadow=False, lw=1.4)
+
+
 def _ceo_door(k):
     """One leaf, ajar, hinged on the right. The old 330px door hung a panel below the floor."""
     x, y, w, h = DOOR
@@ -445,6 +515,8 @@ def _leg(k, x, lip_b):
 
 def _counter(k):
     """One top, one front, two legs clear of the people, a rail under the top."""
+    if POLISH[0]:
+        return _counter_v3(k)
     top = TOP_FRONT
     back = top - TOP_D
     lip_b = top + LIP
@@ -459,6 +531,32 @@ def _counter(k):
     c.fill()
     _leg(k, CX0 + 4, lip_b)
     _leg(k, CX1 - 24, lip_b)
+
+
+def _counter_v3(k):
+    """Lock v3: the same counter built square. A flat top (no sag), one lip, a rail, two legs of one width that end
+    in the rail with a block, feet, shadows under the top and on the floor. Light from the left: the front is a step
+    darker than the top, each leg's right edge a step darker again. Straight edges; only the outline is hand-drawn."""
+    c = k.c
+    top = TOP_FRONT
+    back = top - TOP_D
+    lip_b = top + LIP
+    x0, x1 = CX0 + 8, CX1 - 2
+
+    def poly(pts, fill, lw):
+        cut(k, pts, fill, shadow=False, lw=lw)
+
+    poly([(CX0 + 10, top), (CX1 - 2, top), (CX1 - 8, back), (CX0 + 18, back)], TOP, 1.6)
+    poly([(x0, top), (x1, top), (x1, lip_b), (x0, lip_b)], FRONT_V3, 1.6)
+    c.set_source_rgb(*FRONT_DARK_V3); c.rectangle(x0 + 1, lip_b - 5, x1 - x0 - 2, 4); c.fill()
+    c.set_source_rgba(*SHADE, 0.26); c.rectangle(x0 + 6, lip_b, x1 - x0 - 12, 9); c.fill()     # under the top
+    poly([(x0 + 14, lip_b), (x1 - 14, lip_b), (x1 - 14, lip_b + 5), (x0 + 14, lip_b + 5)], FRONT_DARK_V3, 1.0)
+    for lx in (CX0 + 4, CX1 - 24):
+        _contact(k, lx + 4, DESK_FEET, 22)
+        poly([(lx, lip_b), (lx + 9, lip_b), (lx + 9, DESK_FEET - 5), (lx, DESK_FEET - 5)], FRONT_V3, 1.3)
+        c.set_source_rgb(*FRONT_DARK_V3); c.rectangle(lx + 6, lip_b + 1, 2.5, DESK_FEET - 6 - lip_b); c.fill()
+        poly([(lx - 2, lip_b), (lx + 11, lip_b), (lx + 11, lip_b + 7), (lx - 2, lip_b + 7)], FRONT_DARK_V3, 1.0)  # the block
+        poly([(lx - 3, DESK_FEET - 5), (lx + 12, DESK_FEET - 5), (lx + 12, DESK_FEET), (lx - 3, DESK_FEET)], FRONT_DARK_V3, 1.0)
 
 
 def _nameplate(k, x, y):
@@ -530,14 +628,67 @@ def _shredder(k):
     _contact(k, x + 6, floor, 56)
 
 
+# Off, the locked room. On, only while a new Blueprint frame is painted.
+SHEET = [False]
+# The sheet's Mom is one sleeve. The room's is two segments. use() sets this after it measures them.
+MOM_ARMS = [False]
+
+
+def don_legs():
+    """Cuffs only while SHEET is on. Every other call keeps the block."""
+    return "cuffs" if SHEET[0] else "block"
+
+
+class look:
+    """Sofia's nose and heel, Pam's nose, the Client's elbow. Off, this changes nothing."""
+
+    def __enter__(self):
+        self.on = bool(SHEET[0])
+        if not self.on:
+            return self
+        import client_ob as co
+        import pam_mf as pm
+        self.saved = (sfs.NOSE[0], sfs.HEEL[0], pm.NOSE[0], co.ELBOW[0])
+        sfs.NOSE[0] = True
+        sfs.HEEL[0] = True
+        pm.NOSE[0] = True
+        co.ELBOW[0] = True
+        return self
+
+    def __exit__(self, *exc):
+        if not self.on:
+            return False
+        import client_ob as co
+        import pam_mf as pm
+        sfs.NOSE[0], sfs.HEEL[0], pm.NOSE[0], co.ELBOW[0] = self.saved
+        return False
+
+
+def mom(k, x, feet, s):
+    """The room Mom. SHEET and MOM_ARMS use the sheet's one sleeve through the elbow."""
+    if SHEET[0] and MOM_ARMS[0]:
+        import acts_ob as ac
+        with ac.arms():
+            mfs.mom(k, x, feet, s, "fists", "unimpressed", look=(-0.9, 0.3), chin=True)
+    else:
+        mfs.mom(k, x, feet, s, "fists", "unimpressed", look=(-0.9, 0.3), chin=True)
+
+
 def _people(k):
     import fs_storyboard_v17 as sb
+    job = HAND_JOB[0] or {}
     _chair(k, PAM[0] - 36, BACK)
     _chair(k, MOM[0] + 30, BACK)
     _contact(k, PAM[0], PAM[1], 28)
-    sb.pam_taping(k, *PAM)
+    before_pam = job.get("before_pam")
+    if before_pam:
+        before_pam(k.c)
+    sb.pam_taping(k, *PAM, hands=job.get("pam_hands"), strip=job.get("pam_strip", True))
+    after_pam = job.get("after_pam")
+    if after_pam:
+        after_pam(k)
     _contact(k, MOM[0], MOM[1], 28)
-    mfs.mom(k, *MOM, "fists", "unimpressed", look=(-0.9, 0.3), chin=True)
+    mom(k, *MOM)
     _counter(k)
     _desk_things(k, _people.hide_plan)
     _cabinet(k, 540, CAB)
@@ -547,12 +698,19 @@ def _people(k):
     _contact(k, ROBOT[0], ROBOT[1], 24)
     fs.robot_finger(k, *ROBOT)
     _contact(k, SOFIA[0], SOFIA[1], 26)
-    sfs.sofia(k, *SOFIA, "hold", "charm", look=(0.6, -0.2))
+    if "sofia_pose" in job:
+        sfs.sofia(k, *SOFIA, job["sofia_pose"], "charm", look=(0.6, -0.2),
+                  tablet_kind=job.get("tablet", "auto"))
+    else:
+        sfs.sofia(k, *SOFIA, "hold", "charm", look=(0.6, -0.2))
     _shredder(k)
     _contact(k, DON[0], DON[1], 34)
+    before_don = job.get("before_don")
+    if before_don:
+        before_don(k.c)
     sb.DON_STATE[0] = ("up", "up")
     try:
-        sb.don(k, *DON, "stand", "neutral", (-1, 0))
+        sb.don(k, *DON, job.get("don", "stand"), "neutral", (-1, 0), legs=don_legs())
     finally:
         sb.DON_STATE[0] = None
 
@@ -560,6 +718,10 @@ def _people(k):
 _people.hide_plan = False
 # Walk frames set this. Off, the home Client is drawn and the locked stills do not change.
 SKIP_CLIENT = [False]
+# None on the locked room. A dict only while a hand still paints, then cleared.
+HAND_JOB = [None]
+# Picture frames set this for a shot that hides the wall portrait. Off, the portrait stays.
+SKIP_PORTRAIT = [False]
 
 
 def draw(k, hide_plan=False):
@@ -577,16 +739,20 @@ def draw(k, hide_plan=False):
         _ambience(k)
         st.door(k, 0.85)
         _glass_cool(k)
+        if DOOR_BLINDS[0]:
+            blinds.draw(k, st.DOOR, DOOR_BLINDS[0], tone=_day_tone, seed=4900, cord=2)
         _mat(k)
         _ficus(k)
         fs.screen(k, "query", 148, 48, 136, 72)
         _logo(k)
         _poster(k, 300, 78)
-        fs.portrait(k, 508, 128, 0.72)
+        if not SKIP_PORTRAIT[0]:
+            fs.portrait(k, 508, 128, 0.72)
         _clock(k, 612, 118)
         _board(k, 668, 88)
         _cctv(k, 756, 100)
         _certificate(k, 796, 96)
+        _office_glass(k)
         _ceo_door(k)
         _people(k)
     finally:

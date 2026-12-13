@@ -127,8 +127,8 @@ def _build():
         # the arms: a short white sleeve, a bare forearm
         ("limb(k, sx_, sy_, u, f_, LN1, LN2, 47, 39, J, J, SKIN, hr, seed + 10 + side)",
          "limb(k, sx_, sy_, u, f_, LN1, LN2, 47, 37, TEE, SKIN, SKIN, hr, seed + 10 + side)"),
-        ("        ellipse(k, side * (SH[0] - 1), sy_ - 1, 23, 20, J, seed + 14 + side, shadow=False, lw=2)   # the shoulder\n        c.set_source_rgb(*J); c.rectangle(min(side * 60, side * 86), sy_ - 12, 26, 32); c.fill()\n",
-         "        ellipse(k, side * (SH[0] - 1), sy_ - 1, 23, 20, TEE, seed + 14 + side, shadow=False, lw=2)   # the shoulder\n        c.set_source_rgb(*TEE); c.rectangle(min(side * 60, side * 86), sy_ - 12, 26, 32); c.fill()\n        _sleeve(k, sx_, sy_, u, seed + 15 + side)\n"),
+        ("            ellipse(k, side * (SH[0] - 1), sy_ - 1, 23, 20, J, seed + 14 + side, shadow=False, lw=2)   # the shoulder\n            c.set_source_rgb(*J); c.rectangle(min(side * 60, side * 86), sy_ - 12, 26, 32); c.fill()\n",
+         "            ellipse(k, side * (SH[0] - 1), sy_ - 1, 23, 20, TEE, seed + 14 + side, shadow=False, lw=2)   # the shoulder\n            c.set_source_rgb(*TEE); c.rectangle(min(side * 60, side * 86), sy_ - 12, 26, 32); c.fill()\n            _sleeve(k, sx_, sy_, u, seed + 15 + side)\n"),
         ("(wx - px * 19 - ux * 7, wy - py * 19 - uy * 7)], SHIRT, shadow=False, lw=1.8)",
          "(wx - px * 19 - ux * 7, wy - py * 19 - uy * 7)], SKIN, shadow=False, lw=0.01, outline=False)"),
         # the head turns with the body
