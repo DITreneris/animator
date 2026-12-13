@@ -7,13 +7,14 @@ beside the hand. This gate reads the arms the rigs actually solve and the props 
          (two equal bones: inner elbow angle 74..145 deg); above 1.0 the hand never arrives (a pole, the prop left behind)
   ROBOT  every MY AI arm drawn: the elbow bent at least 30 deg (inner angle <= 150)
   HOLD   a held prop (the shot's HELD list) within reach of a solved wrist: cup 55 px x zoom, shades 45 px x zoom
+  THUMB  no open hand (palm, fan) with its thumb side pointing down (more than 30 deg below level): a thumb under the hand reads broken
   FACE   no wrist or claw within 70 px x zoom of a face centre (a hand at the ear reads as a call; a claw over the eyes)
 
 Nothing is drawn differently: it wraps the solvers and the prop functions, renders every G4 shot, and prints a table.
   python3 arm_gate.py        exit 1 if any shot fails"""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import g4, g3, props as P, bling as BL
+import g4, g3, g2, props as P, bling as BL
 CV = g4.CV if hasattr(g4, 'CV') else g3.CV
 
 HELD = {'5': ['cup'], '8': ['cup'], '9': ['cup'], '12': ['shades'], '13': ['cup', 'shades'], '14': ['cup', 'shades']}
@@ -81,13 +82,27 @@ def _wire():
             try:
                 if getattr(m, name, None) is o: setattr(m, name, w)
             except Exception: pass
-    wrap(P, 'cup', 'cup'); wrap(P, 'claw', 'claw'); wrap(BL, 'shades_local', 'shades')
+    wrap(P, 'cup', 'cup'); wrap(P, 'claw', 'claw'); wrap(P, 'pincer', 'claw'); wrap(BL, 'shades_local', 'shades')   # stage 6 C: the short pincer is MY AI's holding hand too
+    o_rav = g2.robot_arm_v2                                    # stage 6 C: the reaching arm drawn on its own (not inside myai()): the ROBOT rule still sees it
+
+    def rav(*a, **k):
+        STATE['robot'] += 1
+        try: return o_rav(*a, **k)
+        finally: STATE['robot'] -= 1
+    g2.robot_arm_v2 = rav
+    o_mitt = CV.mitt
     for name in ('mitt', 'under_grip'):                       # every human hand drawn, in drawing order
         o = getattr(CV, name)
 
         def hw(c, shape, wr, *a, _o=o, **k):
             w_ = (a[1] if len(a) > 1 else 40) * math.hypot(c.get_matrix().xx, c.get_matrix().yx)
-            LOG.append(('hand', _dev(c, wr), w_)); return _o(c, shape, wr, *a, **k)
+            LOG.append(('hand', _dev(c, wr), w_))
+            if _o is o_mitt and len(a) >= 1:                   # THUMB: which way the thumb's side points on screen (mitt's ts across d)
+                d = a[0]; ts = a[3] if len(a) > 3 else k.get('ts', 1); n = math.hypot(*d) or 1
+                p0 = _dev(c, wr); p1 = _dev(c, (wr[0] - d[1] / n * ts * 10, wr[1] + d[0] / n * ts * 10))
+                vx, vy = p1[0] - p0[0], p1[1] - p0[1]; m = math.hypot(vx, vy) or 1
+                LOG.append(('thumb', p0, shape, vy / m))
+            return _o(c, shape, wr, *a, **k)
         setattr(CV, name, hw)
 
 
@@ -151,7 +166,7 @@ def run():
             log = mlog.get(k, []); tr = lambda p, z=z, cx=cx, cy=cy: g4.cam(p, z, cx, cy)
         fpos = {n: g4.cam(v, z, cx, cy) for n, v in faces.items() if n not in ('palm', 'women')}
         inf = lambda p: -40 <= p[0] <= 1120 and 200 <= p[1] <= 1960
-        arms, robots, props, claws, hands, tubes = [], [], [], [], [], []
+        arms, robots, props, claws, hands, tubes, thumbs = [], [], [], [], [], [], []
         order = {}
         seen = set()
         for e in log:
@@ -164,6 +179,7 @@ def run():
             elif e[0] == 'prop': props.append((e[1], tr(e[2]), len(hands) + len(props) + len(arms)))
             elif e[0] == 'claw': claws.append((tr(e[1]), e[2] * (1 if callable(M) else z)))
             elif e[0] == 'tube': tubes.append(tr(e[1]))
+            elif e[0] == 'thumb': thumbs.append((tr(e[1]), e[2], e[3]))
             elif e[0] == 'hand': hands.append((len(hands) + len(props) + len(arms), tr(e[1]), e[2] * (1 if callable(M) else z)))
         f_arm = ['%.2f/%d°' % (a[3], a[4]) for a in arms if not (0.60 <= a[3] <= 0.95)]
         for i, a in enumerate(arms):                           # ELBOW IN: the elbow on the body's side of the shoulder->wrist line
@@ -187,6 +203,7 @@ def run():
             if any(abs(h[0] - ex_) < 6 and abs(h[1] - ey_) < 6 for ex_, ey_ in EDGE_HANDS.get(k, [])): continue
             ends = [a[2] for a in arms] + tubes
             if inf(h) and ends and min(math.hypot(h[0] - e_[0], h[1] - e_[1]) for e_ in ends) > max(12 * z, .45 * hw_): f_hold.append('loose hand (%d,%d)' % h)
+        f_hold += ['THUMB DOWN %s (%d,%d)' % (sh_, p[0], p[1]) for p, sh_, dy in thumbs if inf(p) and dy > .5 and sh_ in ('palm', 'fan')]   # the thumb's side more than 30 deg below level
         f_face = []
         for n, fp in fpos.items():
             for a in arms:

@@ -22,7 +22,12 @@ def _m(c):
 
 
 def _wire():
-    o_claw, o_bill, o_cup = P.claw, P.bill, P.cup
+    o_claw, o_bill, o_cup, o_pin = P.claw, P.bill, P.cup, P.pincer
+
+    def pincer(c, x, y, s, ang=math.pi / 2, layer='front'):
+        if layer == 'front':
+            sc, rot = _m(c); LOG.append(('pincer', c.user_to_device(x, y), s * sc, math.degrees(ang) + rot))
+        return o_pin(c, x, y, s, ang, layer)
 
     def claw(c, x, y, s, ang=0.0, state='open', holding=None):
         sc, rot = _m(c); LOG.append(('claw', c.user_to_device(x, y), s * sc, math.degrees(ang) + rot))
@@ -41,7 +46,7 @@ def _wire():
             sc, r0 = _m(c); LOG.append(('bill', c.user_to_device(0, -6), 100 * sc, (r0 + 90) % 180, 'folded')); c.restore()
         return o_cup(c, x, y, k, state)
     for m in list(sys.modules.values()):
-        for name, o, w in (('claw', o_claw, claw), ('bill', o_bill, bill), ('cup', o_cup, cup)):
+        for name, o, w in (('claw', o_claw, claw), ('bill', o_bill, bill), ('cup', o_cup, cup), ('pincer', o_pin, pincer)):
             try:
                 if getattr(m, name, None) is o: setattr(m, name, w)
             except Exception: pass
@@ -64,13 +69,14 @@ def run():
     built = list(LOG)
     s1, s14 = shots['1'], shots['14e']
     z1, cx1, cy1 = g4.clamp_cam(*s1[3])
-    first = [e for e in built if e[0] in ('claw', 'bill')]
+    first = [e for e in built if e[0] in ('claw', 'bill', 'pincer')]
+    HOLD = 'pincer' if any(e[0] == 'pincer' for e in first) else 'claw'               # stage 6 C: the short pincer holds the note
     # shots() builds several masters; frame 0's are the first claw and bill (g2.panel_A('slot'))
-    claw0 = next(e for e in first if e[0] == 'claw'); bill0 = next(e for e in first if e[0] == 'bill')
+    claw0 = next(e for e in first if e[0] == HOLD); bill0 = next(e for e in first if e[0] == 'bill')
     f0 = {'claw': (g4.cam(claw0[1], z1, cx1, cy1), claw0[2] * z1, claw0[3]), 'bill': (g4.cam(bill0[1], z1, cx1, cy1), bill0[2] * z1, bill0[3], bill0[4])}
     S0 = g4.render(s1)[0]
     S14, log = measure(s14)
-    claw1 = [e for e in log if e[0] == 'claw'][-1]; bill1 = [e for e in log if e[0] == 'bill'][-1]
+    claw1 = [e for e in log if e[0] == HOLD][-1]; bill1 = [e for e in log if e[0] == 'bill'][-1]
     f1 = {'claw': (claw1[1], claw1[2], claw1[3]), 'bill': (bill1[1], bill1[2], bill1[3], bill1[4])}
     fails = []
     print('claw: scale and angle; bill: the visible length (px) and its long axis')

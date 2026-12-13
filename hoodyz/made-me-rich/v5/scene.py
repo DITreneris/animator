@@ -59,7 +59,7 @@ def skyline(c, x0, x1, base, seed=1, k=1.0, col='9fb3cc'):
 
 # ====================================================================== HOME
 FLOOR_Y = MIB.FLOOR_Y                                                   # 1560, the canon floor line
-DESK = dict(x0=70, x1=690, top=1236, front=1610)
+DESK = dict(x0=70, x1=770, top=1236, front=1610)                       # stage 6 C (Tomas 13 Dec): 80 px wider (was 690), so MY AI stands beside the pig, its shoulder clear of the ears
 CHAIR_X = 330
 SOFA_K = .74
 WIN = (680, 560, 360, 470)                                              # the window above the sofa: x, y, w, h

@@ -60,7 +60,7 @@ def coin(c, x, y, k=1.0):
 
 
 # ---------------------------------------------------------------- the steps
-SEAM_BILL_K = .32                                                                                     # the $100 at the seam: frame 0's note scale (g2.panel_A kb), on screen the same in the cup
+SEAM_BILL_K = .45                                                                                     # the $100 at the seam: frame 0's note scale (g2.panel_A kb), on screen the same in the cup
 CUP_BILL_DX = 6                                                                                       # its x in the cup (cup units)
 
 
@@ -288,6 +288,25 @@ def claw(c, x, y, s, ang=0.0, state='open', holding=None):
         c.restore()
     ell(c, 0, 0, AI.HAND_R + 4, AI.HAND_R + 4); fs(c, hx('ffffff'), 6)
     ell(c, 0, 0, 7, 7); fs(c, hx('c9d3e0'), 3)                                                          # the hinge cap
+    c.restore()
+
+
+PINCER_L = 44                    # local units: hand centre to the fingertips
+
+
+def pincer(c, x, y, s, ang=math.pi / 2, layer='front'):
+    """Stage 6 v2 (Tomas 13 Dec): MY AI's SHORT pincer on its round hand at (x, y), pointing along ang: two thick, short
+    fingers whose tips close on one point PINCER_L out (the grip). layer 'back': the finger behind the held thing (drawn
+    before it, grey); 'front': the finger over it (drawn after it, white). The long two-jaw claw read as a tool fixed to
+    its face; at feed size a finger must be ~5 px wide (16 units)."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    q = 1 if layer == 'back' else -1
+    r0 = AI.HAND_R - 4
+    c.move_to(r0, q * 2); c.line_to(r0, q * 19)                                    # the root on the hand's rim
+    c.curve_to(r0 + 14, q * 20, PINCER_L - 6, q * 14, PINCER_L + 2, q * 3)        # the outer edge curls in to the tip
+    c.curve_to(PINCER_L + 3, q * 0, PINCER_L, -q * 2, PINCER_L - 4, -q * 2)       # the tip, just past the centre line
+    c.curve_to(PINCER_L - 12, -q * 1, r0 + 8, q * 2, r0, q * 2); c.close_path()
+    fs(c, hx('c9d3e0') if layer == 'back' else hx('ffffff'), 5)
     c.restore()
 
 

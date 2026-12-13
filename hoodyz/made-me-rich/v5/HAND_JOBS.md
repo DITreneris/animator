@@ -88,3 +88,15 @@
 **Shot 11, 13 Dec (Tomas: "taisom"):** the swing row kept; women.py `_ik` takes the elbow away from the body; woman A's glass hand at 0.62 of her reach (was 0.36, folded); MY AI's raised arms bent 36 deg, elbows out and down (`POSE4[3] = (132, 36)`); Eva's free arm down at her side (out to the side it hit woman A's face). `arm_gate.py`: 0 of 15 shots fail.
 **Shot 11 layout, 13 Dec (Tomas: "netelpa" → B, "good"):** the lifted swing alone at the casino door (women 390/360 from MY AI, its feet off the ground); Eva is not in shot 11, she comes in shot 12 at the door alone. Packing all four in (C) put MY AI on the ground in front of them and lost the swing.
 **Eva's hands in 13, 14, 14e (13 Dec, Tomas: "kas ten per kringeliai?" → "tvarkom klaidas"):** three faults, all from this round: (1) with the phone hidden (2B) the rig still drew the phone grip — a palm, three fingers and a thumb round nothing; fixed by the kit's opt-in `cast_cz2.PHONE_REST` (that hand rests, `mitt`), off by default (Comfort Zone byte-identical); (2) a ring on the wrist: Eva has no cuff and the rig draws the forearm's round end over the fist; the shades pass and the rest hand now draw the forearm tube ending inside the hand, then the hand over it; (3) both hands met in her lap as one knot: the rest hand on her lap (0.70), the shades hand down at her side (0.90), clear of Hoody's sleeve. `arm_gate.py` now sees forearm tubes and a hand's width (planted stray fist in 13: FAIL).
+
+## Thumbs (13 Dec, Tomas: "negali būti žemyn nykštys")
+
+- `CV.mitt` puts the thumb on side `ts` across the hand's direction `d`. A palm laid on along the forearm took the forearm's direction, and `-q` then put the thumb **under** the hand (frame 0's hug palm, and the passer-by's palm in shot 5).
+- Rule: an open hand (palm, fan) has its thumb on its upper side, `ts = -1 if d[0] >= 0 else 1`; a hand laid on a round thing lies along its surface (fingers down its curve), so the thumb lies forward and does not stand up as a 👍.
+- `arm_gate.py` THUMB: fails any open hand whose thumb side points more than 30° below level. Planted: the old hug palm failed shots 1 and 1b. Closed hands (mitt, fist) are not checked: their thumb hardly shows, and checking them flagged the knee hands in shots 5, 11, 13, 14 with no visible fault.
+
+## MY AI's holding hand (13 Dec): the short pincer
+
+- A robot hand reads as a hand when the arm shows shoulder -> elbow -> forearm -> hand with the shoulder at the body below the head, a visible gap between hand and face screen, and a short grip touching the thing at one point. Test: cover the held thing; the arm must still read.
+- `props.pincer(c, x, y, s, ang, layer)`: 'back' before the thing, 'front' after it. The long `props.claw` stays for the other shots until Tomas says otherwise.
+- `arm_gate.py` logs the pincer as a claw (FACE, HOLD) and the separately drawn arm (`g2.robot_arm_v2`) under ROBOT.
