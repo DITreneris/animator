@@ -49,6 +49,8 @@ The weak spots are the ones to test first:
 | 10 | Reactions | Beats merged to free three reaction shots: Eva sees Hoody, Hoody watches the jackpot, Eva sits beside him. The casino stands across the street from the church |
 | 11 | The pronoun line (13 Dec, from the outside G1 audit) | **In:** Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." The AI took "me" literally, as itself: the series' HIS → ITS joke, said out loud. **At the end (B):** shot 13–14, as the robot's hand reaches for the $100 in his cup; "make me rich" runs straight into frame 0's "MAKE ME RICH!" |
 | 13 | WE TAKE (13 Dec, second audit, cold view) | A lit **WE TAKE** under the casino's CASINO sign, against GOD SAVES on the church (one cold viewer said "God saves, the casino takes" unprompted) |
+| 14 | The women (13 Dec) | v5 showgirl/hostess costumes retired after the second cast audit; v6 as in the cast row: luxury through the car, the drinks and the robot, not costumes |
+| 15 | Eva's phone (13 Dec) | **Stays:** `eva2` keeps its phone; Eva films (in the car, at the casino, on the steps). No change to the shared rig |
 | 12 | Audit items that broke these picks (13 Dec) | **Rejected:** the graph crashing to $0 (breaks 2), the two women in the car (breaks 4), a deadpan robot (breaks 5), the robot offering a bill and taking it back (breaks 5 and 7) |
 
 ## 3. Protect list
@@ -71,7 +73,7 @@ Each figure is drawn from the repo; nothing is redrawn per shot. The size rule i
 | MY AI | `myai` (`perfect-date/characters/myai.py`, `hand_at`) | costume flag: gold shades and chain, a gold bracelet on the right wrist (shot 6 on); at the wheel; the two-finger coin pick (the series claw you asked for in Photo Booth) |
 | Eva | `eva2` (`comfort-zone/cast_cz2.py`) | in the passenger seat; holding the shades; sitting on the steps |
 | The cat | `perfect-date/kit.py` | sitting by the cup, looking into it |
-| Two women | **new extras** | cartoon, in the series style, not sexualised; money and glasses; at the casino door from shot 5 so they are planted, not conjured |
+| Two women | `women.py` (v6, film-local, from Eva's construction; `eva2` untouched) | Tomas 13 Dec, after the cast audit ("luxury lifestyle, not a costume party"): **A** glamorous: long wavy blonde hair (side part), a fitted red dress to the knee with thin straps, gold drop earrings, a thin bracelet, a cocktail glass, weight on the other leg from Eva. **B** (v6.1, Tomas's second note) Latina, confident and stylish: warm caramel skin, a full wavy dark-brown ponytail falling to one side, big bold gold hoops (Eva's are mini hoops; these read in the silhouette), a sleeveless emerald sheath with a waist and a modest hip line, a small black handbag, standing straight. Both women: the upper arm fuller than the forearm, the forearm narrowing to the wrist, elbows measured inside the canon's corridor. No feathers, no bunny ears, no bow tie. Earrings differ from Eva's hoops. At the casino door from shot 5, planted |
 | Passer-by | **proposal:** only a hand and sleeve from the top frame edge | drops the coin in shot 5; no new character needed |
 
 ## 5. Sets and cameras
