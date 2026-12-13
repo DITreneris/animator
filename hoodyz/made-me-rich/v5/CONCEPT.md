@@ -47,6 +47,9 @@ The weak spots are the ones to test first:
 | 8 | Length | About 24 s, 14 shots, none under 0.8 s |
 | 9 | Seam | Measured match cut: the hand and the bill have the same position, size and angle on both sides of the seam, checked by a gate. A written exception to the exact-seam rule |
 | 10 | Reactions | Beats merged to free three reaction shots: Eva sees Hoody, Hoody watches the jackpot, Eva sits beside him. The casino stands across the street from the church |
+| 11 | The pronoun line (13 Dec, from the outside G1 audit) | **In:** Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." The AI took "me" literally, as itself: the series' HIS → ITS joke, said out loud. **At the end (B):** shot 13–14, as the robot's hand reaches for the $100 in his cup; "make me rich" runs straight into frame 0's "MAKE ME RICH!" |
+| 13 | WE TAKE (13 Dec, second audit, cold view) | A lit **WE TAKE** under the casino's CASINO sign, against GOD SAVES on the church (one cold viewer said "God saves, the casino takes" unprompted) |
+| 12 | Audit items that broke these picks (13 Dec) | **Rejected:** the graph crashing to $0 (breaks 2), the two women in the car (breaks 4), a deadpan robot (breaks 5), the robot offering a bill and taking it back (breaks 5 and 7) |
 
 ## 3. Protect list
 
@@ -135,6 +138,7 @@ Re-derive this whenever the order or the loop changes.
 
 - **Hoody:** your recording of "Make me rich!", plus reactions for the tug effort, the gasp at shot 4, the jaw drop at shot 11 and lighting up at shot 14. Which reactions to record is decided after the shot list is OK'd.
 - **MY AI:** its locked voice (`perfect-trip/vo/voices.py`): "Trust me." and "Reinvesting."
+- **The pronoun line (pick 11):** Hoody "I said make ME rich!" (your recording), MY AI "You said 'make me rich'." About 2.5 s for both, at the end (shots 13–14), right before the cut to frame 0
 - **Mix:** voices dry, no gag resting on sound. The v4 cue sheet (engine, clinks, reels, cup taps) is re-timed to this shot list.
 - **Fit risk:** two lines in shot 1 within 2.0 s is tight. If your take is longer, shot 1 grows, and I will tell you what it costs the first second.
 
@@ -150,6 +154,8 @@ Two fresh viewers, each must retell at least 4 of 5:
 Ask **why** he is poor and **whose** money it is, not only what happened, and list misreads even when the beats pass.
 
 ## 10. Left open (proposals for your OK)
+
+- **The pronoun line costs time at the end (pick 11, B).** Shots 13–14 need about 2.5 s more for the two lines (the film ~26.5 s), or the time comes out of earlier shots. Re-timed in the shot list at G4 with your takes. Shot 14 must show enough of the robot for its line (its face screen for the bubble's tail), not only its hand.
 
 - **Eva on the steps (proposed, to keep her canon "sharp and amused"):** she puts the robot's gold shades on herself and sits beside him, amused rather than sad.
 - **The passer-by in shot 5:** a hand from the frame edge (proposed), or a walking extra.
