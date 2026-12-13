@@ -51,7 +51,8 @@ def arm_pixels(x, gy, s, expr, free):
 
 
 # =========================================================================== A: HOME, frame 0
-def panel_A():
+def panel_A(bill_state='slot', expr=None):
+    """bill_state: 'slot' = frame 0 (the claw pulls it half out); 'up' = shot 1 F40 on, held up high ('Trust me')."""
     S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(S)
     D = SC.DESK; seat_y = 1250; x = SC.CHAIR_X; s = HS; gy = seat_y + 300 * s
     neck = gy - 476 * s; px, py = x + 158 * s, D['top'] + 26 - 74 * PIG_K         # the pig's feet on the desk top's middle
@@ -62,7 +63,7 @@ def panel_A():
     SC.home(c)
     P.laptop(c, 600, D['top'] + 24, .5, 'open_back')                                    # behind the pig, Hoody and the robot (G1 had it at 505, where the pig now sits)
     P.piggy_bank(c, px, py, PIG_K)                                                      # the pig first: his torso tucks its rear, his arms lie over it
-    CV.FREE.clear(); CV.FREE.update(free); CV.hoody2(c, x, gy, s, EXPR_A, 'light', arms=('free', 'free')); CV.FREE.clear()
+    CV.FREE.clear(); CV.FREE.update(free); CV.hoody2(c, x, gy, s, expr or EXPR_A, 'light', arms=('free', 'free')); CV.FREE.clear()
     c.save(); c.rectangle(0, D['top'] + 2, D['x1'] + 20, H); c.clip(); SC.home(c); c.restore()   # the desk in front of his lower body
     c.save(); c.rectangle(px - 140, D['top'] + 2, 280, 40); c.clip(); P.piggy_bank(c, px, py, PIG_K); c.restore()   # the pig's feet stand ON the desk top
     for q, sh in ((1, shR), (-1, shL)):
@@ -70,21 +71,32 @@ def panel_A():
         REPORT[('A', 'hoody arm', q)] = round(math.hypot(wr[0] - tg[0], wr[1] - tg[1]), 1)
         a1_ = math.atan2(sh[1] - el[1], sh[0] - el[0]); a2_ = math.atan2(wr[1] - el[1], wr[0] - el[0])
         REPORT[('A', 'hoody elbow', q)] = round(abs(math.degrees((a1_ - a2_ + math.pi) % (2 * math.pi) - math.pi)))
-    # MY AI standing on the desk; its screen-left claw grips the $100 half out of the slot
-    slot = (px - 16 * PIG_K, py - 70 * PIG_K)
-    kb = .32; out = 110 * kb * .5                                                       # the bill, vertical, half out
-    c.save(); c.rectangle(0, 0, W, slot[1]); c.clip(); P.bill(c, slot[0], slot[1], kb, math.pi / 2); c.restore()
-    grip = (slot[0], slot[1] - 110 * kb + 6)                                            # the bill's top edge
-    hand_t = (grip[0], grip[1] - 66 * AS)                                               # the claw points down: OBJ 66 below the hand
-    best = None
-    for rx in range(int(slot[0]) + 80, int(slot[0]) + 190, 4):
+    if bill_state == 'up':                                                              # shot 1, F40 on: the bill out, held high by its corner ("Trust me.")
+        rx = px + 150; best = None
+        hand_t = (rx - 40, D['top'] + 14 - 470 * AS)
         for a1 in range(40, 166, 3):
             for a2 in range(-60, 61, 4):
                 hp = AI.hand_at(rx, D['top'] + 14, AS, -1, (a1, a2)); d = math.hypot(hp[0] - hand_t[0], hp[1] - hand_t[1])
-                if best is None or d < best[0]: best = (d, rx, (a1, a2), hp)
-    d, rx, pose, hp = best; REPORT[('A', 'claw to bill', 'px')] = round(d, 1)
-    AI.myai(c, rx, D['top'] + 14, AS, eye='happy', arms=(pose, 'down'), look=(-14, 4))
-    P.claw(c, hp[0], hp[1], AS, math.pi / 2, 'grip', None)
+                if best is None or d < best[0]: best = (d, (a1, a2), hp)
+        AI.myai(c, rx, D['top'] + 14, AS, eye='happy', arms=(best[1], 'down'), look=(-14, 4))
+        P.claw(c, best[2][0], best[2][1], AS, 0.0, 'grip', 'bill')
+        REPORT[('A2', 'bill held up, hand y', 'px')] = round(best[2][1])
+    else:
+        # MY AI standing on the desk; its screen-left claw grips the $100 half out of the slot
+        slot = (px - 16 * PIG_K, py - 70 * PIG_K)
+        kb = .32; out = 110 * kb * .5                                                       # the bill, vertical, half out
+        c.save(); c.rectangle(0, 0, W, slot[1]); c.clip(); P.bill(c, slot[0], slot[1], kb, math.pi / 2); c.restore()
+        grip = (slot[0], slot[1] - 110 * kb + 6)                                            # the bill's top edge
+        hand_t = (grip[0], grip[1] - 66 * AS)                                               # the claw points down: OBJ 66 below the hand
+        best = None
+        for rx in range(int(slot[0]) + 80, int(slot[0]) + 190, 4):
+            for a1 in range(40, 166, 3):
+                for a2 in range(-60, 61, 4):
+                    hp = AI.hand_at(rx, D['top'] + 14, AS, -1, (a1, a2)); d = math.hypot(hp[0] - hand_t[0], hp[1] - hand_t[1])
+                    if best is None or d < best[0]: best = (d, rx, (a1, a2), hp)
+        d, rx, pose, hp = best; REPORT[('A', 'claw to bill', 'px')] = round(d, 1)
+        AI.myai(c, rx, D['top'] + 14, AS, eye='happy', arms=(pose, 'down'), look=(-14, 4))
+        P.claw(c, hp[0], hp[1], AS, math.pi / 2, 'grip', None)
     REPORT[('A', 'robot feet on desk', 'y')] = D['top'] + 14
     F_topbar(c, 'OUR MONEY')
     return S

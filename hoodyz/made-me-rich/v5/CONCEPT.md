@@ -56,6 +56,7 @@ The weak spots are the ones to test first:
 | 18 | Bling (3A) | `bling.py`, a film layer over myai: gold shades, chain, bracelet on the right wrist (not in frame 0). The shared rig untouched |
 | 19 | The car (4A) | v4 convertible ported, its rear half new (`props.car`); MY AI sits on a banded stack of Hoody's money on the driver seat |
 | 20 | Props (5A) | One sheet plus the registry (`props.py`, `props/`): 14 props, each with shots, parent, anchor, z and states |
+| 21 | G3 staging (13 Dec) | **Shot 8:** the car mounts the pavement at the foot of the steps, side-on, facing right; Hoody gets up, walks to it and holds the cup up to the driver's door; the claw takes the coin (CLICK), MY AI holds it at its chest with a thumbs-up, the cup empty. G1's road recedes into depth, so a car on it has its driver off frame (measured). The car faces right in shots 6-13. **Shot 2:** a bill slot (INSERT BILL) under the reels on the laptop's screen. **Shot 5:** the passer-by's hand flicks the coin in from the right edge |
 | 12 | Audit items that broke these picks (13 Dec) | **Rejected:** the graph crashing to $0 (breaks 2), the two women in the car (breaks 4), a deadpan robot (breaks 5), the robot offering a bill and taking it back (breaks 5 and 7) |
 
 ## 3. Protect list
