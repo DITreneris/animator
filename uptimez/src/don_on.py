@@ -68,8 +68,18 @@ def heart(c, x, y, s, curl=True):
         c.stroke()
 
 
+OUTLINE_STYLE = None     # v10 (Office Noir, audit tier 1): "red" or "white" draws the empty sticker readable at 270 px;
+                         # None keeps the faint plant of every earlier film
+
+
 def outline_mark(c, x, y, s):
     """The faint sticker outline: a slightly darker heart shape on the lapel, where the sticker used to sit."""
+    if OUTLINE_STYLE:
+        heart_path(c, x, y, s)
+        c.set_source_rgba(0, 0, 0, 0.30); c.fill_preserve()
+        col = HEART if OUTLINE_STYLE == "red" else (0.97, 0.97, 0.95)
+        c.set_source_rgb(*col); c.set_line_width(2.6); c.set_dash([4.0, 2.6]); c.stroke(); c.set_dash([])
+        return
     heart_path(c, x, y, s)
     c.set_source_rgba(0, 0, 0, 0.12); c.fill_preserve()
     c.set_source_rgba(0, 0, 0, 0.35); c.set_line_width(1.0); c.set_dash([2.5, 2.0]); c.stroke(); c.set_dash([])

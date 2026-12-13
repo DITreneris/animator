@@ -175,8 +175,12 @@ def bedroom(k, stars=True):
 
 # ---- light (after the accent pass) ------------------------------------------------------------------------------
 
+BLINDS_SCALE = 1.0          # v10 (13 Dec, his note): 0.82 = the slats 18 % softer on Don's face
+
+
 def blinds(c, x, y, w, h, angle=-0.35, gap=26, band=12, amount=0.5):
     """The slatted shadow of venetian blinds thrown across a region (diagonal dark bands)."""
+    amount *= BLINDS_SCALE
     c.save(); c.rectangle(x, y, w, h); c.clip()
     c.translate(x + w / 2, y + h / 2); c.rotate(angle)
     c.set_source_rgba(0, 0, 0, amount)
