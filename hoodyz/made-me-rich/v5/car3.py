@@ -16,7 +16,7 @@ BELT = GROUND - .56 * E; WS_TOP = GROUND - .78 * E; NOSE = GROUND - .20 * L
 ARCH = R + 7                                  # V2 had R + 12 and showed the background: the gap smaller, the well dark
 COGNAC, COGNAC_D, WELL = hx('b8703a'), hx('8a4f26'), hx('1b1d2a')
 CAR3 = dict(front_wheel=(FW, GROUND - R), rear_wheel=(RW, GROUND - R), rim=(FW + 166, BELT - 16), rim_r=21,
-            stack=(FW + 232, BELT + 22, .46, 5), seat=FW + 262, mid=(X0 + X1) / 2)
+            stack=(FW + 232, BELT + 4, .46, 5), seat=FW + 262, mid=(X0 + X1) / 2)
 STACK_TOP = CAR3['stack'][1] - (CAR3['stack'][3] * 13 + 44) * CAR3['stack'][2]
 RATIOS = dict(wheelbase=(RW - FW) / L, front_overhang=(FW - X0) / L, rear_overhang=(X1 - RW) / L, beltline=(GROUND - BELT) / L,
               windscreen_top=(GROUND - WS_TOP) / L, wheel=2 * R / L, length_in_eva=L / E)
@@ -38,7 +38,9 @@ def back(c, x, y, k=1.0, stack=True):
     rr(c, FW + 120, BELT - 8, CAR3['seat'] - FW - 50, 40, 8); fs(c, WELL, 0)                     # the dark cabin floor behind the door top
     seat(c, CAR3['seat'] + 26, COGNAC_D, hx('6f3d1c'))                                           # the far seat (Eva's)
     seat(c, CAR3['seat'], COGNAC, COGNAC_D)                                                      # the near seat (the driver's)
-    if stack: cash_stack(c, *CAR3['stack'])
+    if stack:                                                                                    # G3 audit: the stack sits on a visible cushion edge
+        sx = CAR3['stack'][0]; rr(c, sx - 62, BELT - 8, 124, 16, 7); fs(c, COGNAC, 3)
+        cash_stack(c, *CAR3['stack'])
     c.restore()
 
 def body_path(c):
