@@ -39,3 +39,51 @@
 **The two new jobs were tested on 13 Dec (`silh/RESULTS.md`):** the hug and the swing passed in round 2. Both are rows for this film; adding them to the uptimez canon is Tomas's call.
 
 **Eva's phone (Tomas 13 Dec):** it stays. `eva2` is not changed; Eva films in every shot she is in.
+
+---
+
+# v2: the hands round (H1, 13 Dec, after G4.1)
+
+**Why v2.** The G4 stills failed hands in 11 of 15 shots (Tomas, 13 Dec: "kodėl taip blogai?"). The table above named the canon rows, but the code drew every human hand with `cast_cz2.mitt` (a second hand system), the cup sat on an open palm, the shades on a fist, and nothing bounded the elbows. **H0 retracted (13 Dec, Tomas: "nematau jokio pagerėjimo").** Routing the rig's hands to `canon_hands` was a wrong diagnosis and a regression: `cast_cz2.mitt` already draws the canon's shapes in the series' line weight; the UptimeZ canon hands came out thin-lined and pale beside 6 px sleeves (`hands_round/audit_hands_1to1.png`). Retired to `hands_round/retired/`. The cause is arm geometry and prop parenting, measured by `arm_gate.py` (13 of 15 shots fail): targets beyond reach (ratio 1.06–1.30: the arm goes straight and the prop is left behind), targets too close (0.36–0.57: folded arms), the raised arm at the limit (0.98–1.0), robot arms 150–180°, props drawn over the hand instead of under the fingers.
+
+**Picks (13 Dec):** 1A canon wired per film; 2A the claw only takes things (bill, coin), every other robot gesture is its own rig hand (`myai`); 3B the high five is left hanging (the robot walks past with the laptop); 4 G4 stays uncommitted until H6.
+
+**Rules for every row below:**
+- **the elbow always away from the body** (Tomas 13 Dec: "kaip gali žmogus būti su alkūnėmis, kurios išlenktos į vidų"): of the two IK solutions, the elbow on the outer side of the shoulder->wrist line; `silh_test._lowbend` picked the LOWER elbow and bent the hanging arms of shot 8 into his belly. The film's `g2._lowbend(..., q)` and the kit flag `cast_cz2.ELBOW_OUT` (Eva's two arms; off by default, Comfort Zone byte-identical) do it; `arm_gate.py` fails `ELBOW IN` (planted: the old rule fails shots 8 and 12);
+- elbow inner angle 74–145° (people), ≥ 30° off straight (robot): move the body, the seat or the prop, never the arm;
+- a held thing is drawn first, the fingers over its front (cup: `wrap_palm` back, cup, front; shades: `pinch` grip, the frame starts at the pads and runs away from the hand);
+- no hand at an ear or cheek (reads as a phone call), no hand or claw over an eye;
+- a close-up keeps both elbows in frame or cuts at the frame edge with a stub; a CU is staged for its camera, not zoomed from the medium;
+- Hoody's navy sleeve on his navy hoodie: the arm crosses skin, a prop or the background, or gets the rig's edge light.
+
+| Shot | Who | Hand | Job | Row (function) | Elbow / owner | Status |
+|---|---|---|---|---|---|---|
+| 1 | Hoody | both | hugs the pig on his hip | film row (silh 2/2): `palm` over its back, `under` beneath; two passes | low, by his side; the arms must cross pink, not navy | fix: contrast |
+| 1, 14 | MY AI | R | pinches the $100 | claw `pinch` (props.claw grip) | ≥ 30°; claw below its face screen | ok in 14, 1 seam |
+| 1b | MY AI | R | holds the bill up, "Trust me." | claw `pinch` hold | the claw beside the face, never over it | fix |
+| 2 | MY AI | R | feeds the bill (insert) | claw `pinch`, forearm + wrist stub from the edge | forearm short, bent wrist | fix: pole |
+| 3 | Hoody | R | high five, left hanging | `palm`, elbow low, thumb toward the head | 100–130° | **new gesture: silh test (3B)** |
+| 3 | MY AI | L | laptop under the arm, walks past | rig arm, `myai` hand round the laptop's edge | ≥ 30° | fix |
+| 4 | Hoody | R | the palm still up | `palm` hold | from the shoulder, not the chest | fix |
+| 5, 13 | Hoody | L | the cup on the steps | `wrap_palm` round the cup | low, the forearm on his knee | fix |
+| 5, 13 | Hoody | R | on his knee | `quiet` | low | ok |
+| 5 | passer-by | 1 | flicks the coin | `pinch` → `palm`, sleeve from the edge | in frame to the elbow | ok |
+| 6, 7 | MY AI | both | on the wheel | `myai` hand on the rim, measured | ≥ 30°, seat moved to reach | fix: straight |
+| 6, 7 | Eva | phone | films Hoody | `phone_grip` (eva2) | both elbows in 7's frame | fix: 7 framing |
+| 6, 7 | Eva | free | in her lap | `quiet` | low; never across her chest | fix |
+| 8, 9 | Hoody | L | holds the cup up, then lowers it empty | `wrap_palm` | 90–130° up, low after | fix: on palm |
+| 8 | MY AI | L | approves ("Reinvesting.") | `myai` hand, thumbs-up | ≥ 30°, beside the body | **new gesture: silh test** |
+| 8, 9 | MY AI | R | holds the coin | claw `pinch` hold, below its face | | fix: 9 over the eye |
+| 10 | MY AI | L | pulls the lever | `myai` hand round the ball | | ok (not in frame) |
+| 11 | women | 1 each | swing the robot | film row (silh 2/2) | 155/142/133 | ok |
+| 12 | Eva | free | holds the robot's shades | `pinch` hold at chest/waist height, the frame away from the hand | low, below the shoulder | **new staging: silh test** |
+| 12 | Eva | phone | still filming | `phone_grip` | low | ok |
+| 13, 14 | Eva | near | her arm on Hoody's shoulder | `quiet` on the shoulder | 100–140°; not a pole | fix |
+| 13, 14 | Eva | far | the shades | `pinch` hold, in her lap | low | fix |
+| 14 | MY AI | L | free | `myai` rest | | ok |
+
+**Three silhouette tests (H2), 3 variants each, 270 px, two cold viewers:** the high five left hanging (3), the robot's approval with the coin (8), Eva holding the shades (12). The rest are canon rows: staged by measurement (H3), CUs re-staged (H4), fixed in the order cup → Eva's free arm → robot arms → Hoody (H5), then checked at full size and at 270 px with cold viewers (H6).
+
+**Shots 3-4, decided 13 Dec (Tomas):** the high five is option B (the palm out toward MY AI, left hanging); MY AI walks off onto the sofa's seat with the laptop (on the desk it stood past the desk's edge, in the air); the pig sits on the windowsill, left end, 0.75 of its desk size (on the desk his raised arm crossed its back: "kodėl Hoody užlipęs ant paršiuko?"); the UNPAID stamp is whole. The audit's IT'S MONEY was rejected: ITS is the series label.
+**Shot 11, 13 Dec (Tomas: "taisom"):** the swing row kept; women.py `_ik` takes the elbow away from the body; woman A's glass hand at 0.62 of her reach (was 0.36, folded); MY AI's raised arms bent 36 deg, elbows out and down (`POSE4[3] = (132, 36)`); Eva's free arm down at her side (out to the side it hit woman A's face). `arm_gate.py`: 0 of 15 shots fail.
+**Shot 11 layout, 13 Dec (Tomas: "netelpa" → B, "good"):** the lifted swing alone at the casino door (women 390/360 from MY AI, its feet off the ground); Eva is not in shot 11, she comes in shot 12 at the door alone. Packing all four in (C) put MY AI on the ground in front of them and lost the swing.

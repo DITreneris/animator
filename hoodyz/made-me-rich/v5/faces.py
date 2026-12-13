@@ -31,7 +31,7 @@ ARC = [
     ('8', 'aghast', 'Make It Original', 'the coin taken'),
     ('11', 'resent', 'Comfort Zone (cold 2/2)', 'it goes off with the women'),
     ('13', 'happy', 'kit', 'the $100 lands'),
-    ('14', 'bitter', 'faces_lib', 'the pinch: a bitter, crooked smile'),
+    ('14', 'deflated', 'faces_lib', 'the pinch: deflated (G4.1, was bitter)'),
 ]
 
 def sheet():
