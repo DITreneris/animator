@@ -31,7 +31,8 @@ GAP_OK = 0.6                     # a skin shape within 0.6 hand widths of a flag
 FLAGGED_HANDS = [("hands_ps", "draw", 5), ("of_cast", "clutch", 4), ("of_cast", "handle_grip", 5),
                  ("of_cast", "phone_grip", 6), ("hands_v6", "wrap_palm", 5), ("hands_v6", "clutch", 4),
                  ("hands_v4", "handle_grip_v5b", 5), ("hands_v10_insert", "tap_insert_v10", 5),
-                 ("hands_v10_insert", "phone_v5", 5), ("hands_v9_pinch", "draw", 4)]
+                 ("hands_v10_insert", "phone_v5", 5), ("hands_v9_pinch", "draw", 4),
+                 ("hands_v13_handle", "handle_grip_v6", 5)]
 
 
 @contextlib.contextmanager

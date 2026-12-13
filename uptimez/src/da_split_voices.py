@@ -40,6 +40,9 @@ LINES = [
     ("c2", "15a", "1.1", "ROBOT", "It's racism!", None, 1.0),
     ("c3", "15b", "7.4", "DON", "I will kill you!", "I will KILL you!", 1.0),   # (in place of "NOT THE CHAIR!")
     ("c4", "15b", "7.4", "ROBOT", "Threat logged.", None, 1.0),
+    # 13 Dec (Tomas /grill-me, pick A): the silent Don-and-Mom shot gets an exchange
+    ("d1", "15b", "5.4", "DON", "Pam is my double agent.", None, 1.0),
+    ("d2", "15b", "5.4", "MOM", "Double means two, sweetheart.", None, 1.0),
 ]
 SPEEDS = dv.SPEEDS
 

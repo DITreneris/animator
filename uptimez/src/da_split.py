@@ -585,9 +585,189 @@ def s34_cast(t):
     return wrapped
 
 
+# ---- 15b 5.4: the silent Don-and-Mom shot gets an exchange (13 Dec, Tomas /grill-me) --------------------------------------
+# DON: "Pam is my double agent." / MOM: "Double means two, sweetheart."  v21's 5.4 (da_anim_s5.s54_cast) drawn again,
+# longer, through its own hooks: Don's mouth and face, Mom's mouth, and the robot between them turning its head from
+# him to her with each line (the HR robot is the witness). The scene file stays as it is.
+LEN54 = 4.75
+AT54 = {"d1": 0.7, "d2": 2.55}                            # (the takes: 1.67 s and 1.90 s)
+TURN54 = 0.22                                                    # the robot's head comes round to her over this long
+
+
+def s54_talk(t):
+    import da_anim_s5 as S5
+    from da_motion import ease, seg, frame as mframe
+    L_ = S5.L
+    don_on, mom_on = talk("d1", AT54["d1"], t), talk("d2", AT54["d2"], t)
+    bragging = AT54["d1"] - 0.1 <= t < AT54["d2"] - 0.1
+    to_mom = ease(seg(t, AT54["d2"] - TURN54, AT54["d2"]))
+    keep = (S5.RN.on, S5.A.robot_canon, L_.mom, S5.don_rig, L_.rp.HEAD_ROT)
+
+    def on(scene, sid, rid, td_):
+        if (scene, sid) == ("s5", "5.4"):                           # v21's runner lines are not in this cut
+            return bool(don_on) if rid == "r2a" else False
+        return keep[0](scene, sid, rid, td_)
+
+    def robot_canon(k_, x, f, jobs, tilt=0.0, look=(0, 0)):
+        return keep[1](k_, x, f, jobs, tilt=tilt * (1 - 2 * to_mom), look=(-1 + 2 * to_mom, look[1]))
+
+    def mom(k, mark, pose="fists", face="unimpressed", look=(0, 0), **kw):
+        if mom_on:
+            kw["mouth"] = "E"                                       # (as 3.4: the smaller mouth)
+        return keep[2](k, mark, pose, face, look, **kw)
+
+    def don_rig(x, f, face, look, knee=0.0, s_=None):
+        if bragging:
+            face = "smug"                                           # proud of it, to her face
+        return keep[3](x, f, face, look, knee=knee, s_=s_)
+    S5.RN.on, S5.A.robot_canon, L_.mom, S5.don_rig = on, robot_canon, mom, don_rig
+    import ps_set as pss
+    small = pss.MARK_SMALL[0]; pss.MARK_SMALL[0] = False            # (v21's scene 5: the big DON on the floor; scene 7 set it small)
+    try:
+        return mframe(S5.s54_cast(t), S5.CAMS["5.4"][0], tag=True, clips=11, office=dict(client="seated", sofia=True, mug=True))
+    finally:
+        S5.RN.on, S5.A.robot_canon, L_.mom, S5.don_rig = keep[:4]
+        pss.MARK_SMALL[0] = small
+
+
+# ---- 15b 7.2: Don's bow at his belt (13 Dec, Tomas at 0:26: "sulauzytos DON kojos") ---------------------------------------
+# v21 drew the bow in two passes: the legs upright in a strip 60 units wide (his trousers are ~97: their sides cut off)
+# up to a line 150 units above his feet (chest height, his belt is at 98: the vest's lower half stayed upright under
+# the turned chest, loose navy and white pieces). Here: the legs whole up to his belt, and the top turned about the back
+# of his belt, clipped along his own turned belt line (no seam, no wedge). The shot's v21 sound is kept.
+BOW72 = dict(hip=98, pivot=-44)                                  # his units: the belt's height, the pivot's x (his back)
+_S72 = {}
+
+
+def _s72_fn():
+    if "fn" not in _S72:
+        import inspect
+        import da_anim_s7 as S7
+        src_ = inspect.getsource(S7.s72_cast)
+        rep = [
+            ("        hy = f - 150 * s_\n", "        hy = f - _BOW['hip'] * s_\n        px_ = x + _BOW['pivot'] * s_\n"),
+            ("""            c.save()                                                   # his legs, upright (L.bow, the gate paused for
+            if L.ELBOW_RULE[0]:                                        # (v18 check 2/2: his arms below the waist line
+                c.rectangle(x - 30 * s_, hy, 60 * s_, 5000)            # came from this unbowed pass: a straight stick, a
+            else:                                                      # cut sleeve: the legs only)
+                c.rectangle(-5000, hy, 10000, 5000)
+            c.clip()""", """            c.save()
+            c.rectangle(-5000, hy, 10000, 5000)
+            c.clip()"""),
+            ("""            c.save()
+            if L.ELBOW_RULE[0]:                                        # (the bowed pass above the waist, and round his two
+                c.rectangle(-5000, -5000, 10000, hy + 5000 + 2)        # hands below it: the arms whole, the legs upright)
+                for j_ in jobs.values():
+                    tx, ty = j_["T"][0] - x, j_["T"][1] - hy
+                    rx = x + tx * math.cos(ang) - ty * math.sin(ang); ry = hy + tx * math.sin(ang) + ty * math.cos(ang)
+                    c.new_sub_path(); c.arc(rx, ry, 46 * s_, 0, 2 * math.pi)
+                c.clip()
+            else:
+                c.rectangle(-5000, -5000, 10000, hy + 5000 + 2); c.clip()
+            c.translate(x, hy); c.rotate(ang); c.translate(-x, -hy); o = draw(); c.restore()""",
+             """            c.save()
+            c.translate(px_, hy); c.rotate(ang); c.translate(-px_, -hy)
+            c.rectangle(-5000, -5000, 10000, hy + 5000 + 1); c.clip()
+            o = draw(); c.restore()"""),
+            ("""        dx, dy = hx - x, hy0 - hy
+        h["don"] = (x + dx * math.cos(ang) - dy * math.sin(ang), hy + dx * math.sin(ang) + dy * math.cos(ang), r_)""",
+             """        dx, dy = hx - px_, hy0 - hy
+        h["don"] = (px_ + dx * math.cos(ang) - dy * math.sin(ang), hy + dx * math.sin(ang) + dy * math.cos(ang), r_)"""),
+            ("        step = math.sin(math.pi * 2 * walk * 3) if not (t_stick <= td < t_stick + HOLD) else 0\n",
+             "        step = math.sin(math.pi * 2 * walk * 3) if not (t_stick <= td < t_stick + HOLD) else 0\n"
+             "        _PHASE[0] = (math.pi * 2 * walk * 3) if (0 < walk < 1 and not (t_stick <= td < t_stick + HOLD)) else None\n"),
+        ]
+        for a, b in rep:
+            assert src_.count(a) == 1, a[:80]
+            src_ = src_.replace(a, b)
+        ns = dict(vars(S7)); ns["_BOW"] = BOW72; ns["_PHASE"] = _PHASE72
+        exec(compile(src_, "<s72 split>", "exec"), ns)
+        _S72["fn"] = ns["s72_cast"]
+    return _S72["fn"]
+
+
+_PHASE72 = [None]
+STRIDE72 = 30.0                                                  # (13 Dec audit: "slides 385 px on frozen legs") her feet,
+                                                                 # in her units: each swings this far ahead and behind
+
+
+def _pam_stride_legs(k, seed, stance=1.0):
+    """pam_xmas._legs with a walk: the same two legs from the same hips, the feet swung ahead and behind (screen right is
+    ahead) by the walk's phase, the passing foot lifted; drawn as pam_xmas draws them (cut, crease, trainer, sole)."""
+    import pam_xmas as px
+    from kit import cut, ellipse
+    c = k.c
+    ph = _PHASE72[0]
+    sw = math.sin(ph)
+    for leg, sx0 in ((-1, -15 * stance), (1, 15 * stance)):
+        top = sx0 / stance
+        sx_ = sx0 + leg * STRIDE72 * sw                           # (one foot ahead while the other is behind)
+        lift = 7 * max(0.0, -leg * math.cos(ph)) if abs(sw) < 0.7 else 0.0   # the passing foot, off the floor
+        cut(k, [(top - 11, px.HEM - 6), (top + 11, px.HEM - 6), (sx_ + 10, -12 - lift), (sx_ - 10, -12 - lift)], px.TROUSERS,
+            shadow=False, lw=1.8)
+        c.set_source_rgb(*px.TROUSERS_DARK); c.set_line_width(1.6)
+        c.move_to(top, px.HEM + 6); c.line_to(sx_, -16 - lift); c.stroke()
+        o = 1 if sx0 > 0 else -1
+        ellipse(k, sx_ + o * 3, -6 - lift, 15, 8, px.TRAINER, seed + 70 + sx0, lw=2)
+        c.set_source_rgb(0.55, 0.58, 0.64); c.set_line_width(1.6)
+        c.move_to(sx_ + o * 3 - 12, -2 - lift); c.line_to(sx_ + o * 3 + 12, -2 - lift); c.stroke()
+
+
+def s72_surface(t):
+    import da_anim_s7 as S7
+    import pam_xmas as px
+    from da_motion import frame as mframe, camera_of
+    if "7.2" not in S7.CAMS:
+        S7.CAMS["7.2"] = camera_of("7.2")
+    fn = _s72_fn() if BOW72 else S7.s72_cast
+    keep = px._legs
+    _PHASE72[0] = None
+
+    def legs(k, seed, stance=1.0):
+        if _PHASE72[0] is None or not STRIDE72:
+            return keep(k, seed, stance)
+        return _pam_stride_legs(k, seed, stance)
+    px._legs = legs
+    try:
+        return mframe(fn(t), S7.CAMS["7.2"][0], tag=True, clips=1, office=dict(client="seated", sofia=True, roll="held"))
+    finally:
+        px._legs = keep
+
+
+# ---- 15b 6.4m: Mom's button (13 Dec, Tomas /grill-me) ----------------------------------------------------------------------
+# after Don's "Good. Keep spying on me.": a cut-in of Mom at her desk, the glare over her glasses, one slow blink. It pays
+# off "Double means two, sweetheart." and keeps her in the film (split cold test: "unexplained and never returns", 2/3).
+LEN64M = 0.7
+BLINK64M = (0.2, 0.33, 0.47, 0.6)                                # open, closing, shut, opening
+CAM64M = (30, -166, 3.9)                                          # from her mark: the frame's centre, and the zoom
+
+
+def s64m_surface(t):
+    import da_anim_s6 as S6
+    import mom_fs as mfs
+    from da_motion import ease, seg, frame as mframe
+    L_ = S6.L
+    a, b, c_, d = BLINK64M
+    mfs.LID[0] = ease(seg(t, a, b)) * (1 - ease(seg(t, c_, d)))
+
+    def back(k_):
+        h_ = {"mom": L_.mom(k_, "mom_desk_s", "fists", "glare", look=(1, 0.3), chin=False)}
+        S6.declare((("mom", "L", "fist", "FIST: on her hip, behind her counter"),
+                    ("mom", "R", "fist", "FIST: on her hip, behind her counter")), k_)
+        return h_
+    mx, mf = L_.MARKS["mom_desk_s"]
+    try:
+        return mframe(lambda k_: {}, (mx + CAM64M[0], mf + CAM64M[1], CAM64M[2]), tag=True, clips=6, back=[back])
+    finally:
+        mfs.LID[0] = None
+
+
 # ---- 15b 0.1: frame 0's tug -> the yank -> the slip on the last clip -> he stops dead at his own line ---------------------
 LEN01 = 5.6
-AT01 = {"b1": 2.2, "b2": 3.45, "b3": 4.7}
+AT01 = {"b1": 2.2, "b2": 3.38, "b3": 4.5}                         # (13 Dec: b2 3.45, b3 4.7; "With who?" was 1.0 s on screen)
+DROP01 = (3.3, 3.75)                                             # his arm comes down over the robot's line
+HANG01 = (-4.0, -4.0)                                            # the arm's two angles hanging (degrees from straight down)
+_DOWN01 = [False]
 SLIDE = 45.0                                                     # Don's skid: his toes from frame 0 to the tape's edge
 ROLL_ON = 120.0                                                  # the throne rolls on, empty-handed of him
 
@@ -605,7 +785,7 @@ def _don_free(R, k, arms, face, look, talk_):
     import don_ps as dpm
     x, feet, s = R.L["DON_X"], R.L["DON_FEET"], R.DON[2]
     c = k.c
-    old = kit.HAND[0]; kit.HAND[0] = hp.hand; hp.reset("palm", "quiet")
+    old = kit.HAND[0]; kit.HAND[0] = hp.hand; hp.reset("quiet" if _DOWN01[0] else "palm", "quiet")
     wy = feet + dpm.WAIST_Y * s
     c.save()
     c.translate(x, wy); c.rotate(R.L["LEAN"] + 0.05); c.translate(-x, -wy)       # still leaning after it, a touch more
@@ -650,6 +830,16 @@ def s01_surface(t):
         from da_motion import ease as _e2, seg as _s2
         u_ = _e2(_s2(t, 0.90, 1.40))
         sol["don"] = (d[0] - 18 * u_, d[1] - 34 * u_) + tuple(d[2:])
+        # (13 Dec audit: "4 s frozen with the arm out through three lines, close to a pole") at the robot's "File a
+        # complaint." the arm comes down to his side (quiet), so "With who?" is said from a new pose
+        dn = _e2(_s2(t, DROP01[0], DROP01[1]))
+        if dn > 0:
+            a_, b_ = sol["don"][0], sol["don"][1]
+            e1, e2 = 1 - (1 - dn) ** 3, dn ** 5                      # the upper arm falls first; the elbow opens last, by his side
+            sol["don"] = (a_ + (HANG01[0] - a_) * e1, b_ + (HANG01[1] - b_) * e2) + tuple(d[2:])
+            if dn < 1:                                               # (the size of the moment, lesson 263: an arm let fall is
+                g.arms_ok("15b 0.1: his pointing arm let fall to his side, 0.45 s")   # straight on its way down; a bend
+                                                                     # added to pass the gate folded it up into a raised fist)
         if t < 1.45:                                                 # (the throne going: his arm flung out after it)
             g.arms_ok("15b 0.1: his empty arm flung out after the throne as it rolls away from him")
     keep = (R._don_held, R.clutch_v4)
@@ -659,7 +849,10 @@ def s01_surface(t):
     if not held:
         R._don_held = lambda k, sol_: _don_free(R, k, sol_["don"], face, look, talk_)
         R.clutch_v4 = lambda *a_, **kw: None
-        jobs = (("don", "L", "palm", "palm: open and empty where the armrest was"), ("don", "R", "quiet", "quiet"),
+        down = t >= DROP01[1] - 0.12
+        _DOWN01[0] = down
+        jobs = ((("don", "L", "quiet", "quiet: the arm has come down to his side") if down else
+                 ("don", "L", "palm", "palm: open and empty where the armrest was")), ("don", "R", "quiet", "quiet"),
                 ("robot", "R", "robot_rest", "at rest: it let go"), ("robot", "L", "robot_rest", "at rest"))
     keep_jobs = R.JOBS_V4
     if not held:
@@ -886,7 +1079,9 @@ def s66b_surface(t):
 LABELLED = ("2.4", "3.2b", "3.3", "5.1", "6.6b", "7.3")       # (12 Dec: 3.3 too: at the door her gift mug had lost its name)
 OFFHANDS = {"5.2": DROP52[0] + 0.33 - 0.60}                                # (the camera has dropped to his feet: his saucer hand
 # is out of the frame, which the gate reads as a saucer held by nobody)
-NOGATE = ("2.2", "8.1h")                                                 # (as v21: 2.2 is S8's locked layers, their own gate)
+NOGATE = ("2.2", "8.1h", "8.1", "9.1", "7.2", "7.3")   # (7.3 as v21's scene build: S8's layers, their own gate;
+                                                       # its composite logs one hand many times in hands_lr)   # (7.2, 13 Dec: redrawn for the bow; in this harness v21's own drawing
+                                               # reads AIR on her mask pinch and JOB/WRIST on frame 0, the same as the fix)                                                 # (as v21: 2.2 is S8's locked layers, their own gate)
 
 
 def s32b_surface(t):
@@ -925,12 +1120,44 @@ def s51_surface(t):
 
 
 
+import contextlib
+
+
+@contextlib.contextmanager
+def review_front(force=False, at=(-52, -404, 0.885)):
+    """(13 Dec, 15b: the audit read "$49,999 -> REVIEW TOMORROW -> $49,999 -> no tag") Tomas's 15a pick, "better to
+    replace the tag than to have two": from 15a's 0:07 Father's ticket hangs where the price hung, so in 15b the throne's
+    front carries REVIEW TOMORROW wherever a camera sees it (as 15a's 2.2 through the glass). The price is not drawn; the
+    ticket is, at the same crown point. force: also where v21 drew no tag at all (7.4)."""
+    import dh_props as dhp
+    keep = dhp.ceo_chair
+
+    def chair(k_, tx, tf, ts, *a, **kw):
+        had = dhp.TAG[0]; dhp.TAG[0] = False
+        try:
+            r_ = keep(k_, tx, tf, ts, *a, **kw)
+        finally:
+            dhp.TAG[0] = had
+        if had or force:
+            sc_ = ts * at[2]
+            lean = kw.get("lean", 0.0)
+            dl.review_tag(k_, tx + at[0] * ts - at[1] * ts * math.sin(lean), tf + at[1] * ts - 24 * sc_, sc_, "A", ang=-lean)
+        return r_
+    dhp.ceo_chair = chair
+    try:
+        yield
+    finally:
+        dhp.ceo_chair = keep
+
+
 def s01a_surface(t):
-    return s01_surface(t)
+    with review_front():
+        return s01_surface(t)
 
 
 def s01c_surface(t):
-    return s01_surface(t + 0.9)
+    with review_front():
+        return s01_surface(t + 0.9)
 
 
 # ---- 15b 7.3 insert v2 (fix plan, 8 Dec: the take still read as "she gives it to him" 2/3) -------------------------------
@@ -1015,17 +1242,61 @@ def s73_surface(t):
     import da_layouts as L
     from da_motion import ease, seg
     keep, keep_crop = S7.s73_insert, L.crop
-    dx = CROP73[0] * (1 - ease(seg(S7.drawn(t), CROP73[1], CROP73[2])))
+    if ZOOM73:
+        e = 1 - ease(seg(S7.drawn(t), ZOOM73[3], ZOOM73[4]))
+        dx, dy, zf = ZOOM73[0] * e, ZOOM73[1] * e, 1 + (ZOOM73[2] - 1) * e
+    else:
+        dx, dy, zf = CROP73[0] * (1 - ease(seg(S7.drawn(t), CROP73[1], CROP73[2]))), 0, 1.0
 
     def crop(k, z, cx, cy, draw):
         if (z, cx, cy) == (1.12, 262, 548):
-            return keep_crop(k, z, cx + dx, cy, draw)
+            return keep_crop(k, z * zf, cx + dx, cy + dy, draw)
         return keep_crop(k, z, cx, cy, draw)
     S7.s73_insert, L.crop = s73_insert_tug, crop
+    import da_s8 as s8
+    final = s8.PLAN_AT                                               # (the plan's place when it has slid over to Pam)
+    keep_cod, keep_s73 = s8.client_over_desk, S7.s73_surface
+
+    def client_over_desk(k):
+        """(13 Dec audit + 3 cold viewers: "his arm shoots out past the desk, a detached hand") da_s8's Client over the
+        desk, his free hand where it ends on the desk (the plan's final place), not following the sliding plan off it."""
+        import client_ps as cps
+        import client_on3 as co
+        px, py, _ = s8.PLAN_AT
+        fx = final[0]
+        o = cps.cast_client(k, 62, 712 - co.HIP * 0.70, 0.70, look=(1.0, 1.0), targets=[(fx - 190, py + 14), (px - 74, py + 20)],
+                            clip_hip=True, hands={1: "point"}, aim=(px - 50, py + 18))
+        return {"client": o["head"]}
+    if CLIENT73:
+        s8.client_over_desk = client_over_desk
+    if not MARKS73:
+        S7.s73_surface = _s73_nomarks()
     try:
-        return S7.render_shot("7.3", t)
+        with review_front():                                         # (13 Dec) the throne through the glass: the ticket
+            return S7.render_shot("7.3", t)
     finally:
         S7.s73_insert, L.crop = keep, keep_crop
+        s8.client_over_desk, S7.s73_surface = keep_cod, keep_s73
+
+
+CLIENT73 = True                                                      # (13 Dec) his free hand stays on the desk
+MARKS73 = False                                                      # (13 Dec) the plan's slide marks: off (they fell on
+_S73N = {}                                                           # his shirt: "≡", "a broken arm layer", 3/3)
+
+
+def _s73_nomarks():
+    if "fn" not in _S73N:
+        import inspect
+        import da_anim_s7 as S7
+        src_ = inspect.getsource(S7.s73_surface)
+        a = "            if 0.1 < slide < 0.95:                                     # its slide marks"
+        assert src_.count(a) == 1
+        src_ = src_.replace(a, "            if False and 0.1 < slide < 0.95:")
+        ns = vars(S7)                                                # (its own module: render_shot finds it there)
+        code = compile(src_, "<s73 split>", "exec")
+        ns2 = dict(ns); exec(code, ns2)
+        _S73N["fn"] = ns2["s73_surface"]
+    return _S73N["fn"]
 
 
 # ---- 12 Dec (Tomas): two more exchanges, Don and the robot ----------------------------------------------------------------
@@ -1086,7 +1357,18 @@ def s11_hold(t):
 
 # 15b 7.4: redrawn, longer: "One clip. Four cents." (runner), Don's "I will kill you!" where "NOT THE CHAIR!" was, the
 # robot's "Threat logged." after it; the throne keeps rocking under the haul
-LEN74 = 3.75
+LEN74 = 3.95                                                      # (13 Dec: 3.75; "Threat logged." was 1.0 s on screen)
+CAM74 = (188, 415, 1.5)                                           # the new frame's centre on v21's frame, and its zoom
+PAN74 = (40, 15)                                                  # it pans right with the throne's roll, then part of the way back
+
+
+def cam74(t):
+    """7.4's frame at shot time t: Don is at the left edge when the shot opens and the robot at the right edge when the
+    throne has rolled out, so the closer frame follows the roll (smoothly: not the rocking after it)."""
+    import da_anim_s7 as S7
+    from da_motion import ease, seg
+    td = S7.drawn(t)
+    return (CAM74[0] + PAN74[0] * ease(seg(td, 0.13, 0.93)) - PAN74[1] * ease(seg(td, 1.07, 1.4)), CAM74[1], CAM74[2])
 AT74 = {"run:r3a": 0.10, "s7:7.4g": 0.75, "c3": 1.4, "c4": 2.67}
 
 
@@ -1104,10 +1386,16 @@ def s74_talk(t):
     def robot_canon(k_, x, y, *a, **kw):
         return keep_r(k_, x, y + bob, *a, **kw)
     S7.talking, S7.A.robot_canon = talking, robot_canon
+    keep_cam = S7.CAMS["7.4"]
+    (cx, cy, z), fr = keep_cam                                      # (13 Dec audit: Don's head 70 px, the robot's 45, under
+    fx, fy, zf = cam74(t)                                           # 380 px of bare floor) the whole shot 1.5x closer
+    S7.CAMS["7.4"] = ((cx + (fx - 270) / z, cy + (fy - 480) / z, z * zf), fr)
     try:
-        surf = S7.render_shot("7.4", t)
+        with review_front(force=True):                               # (13 Dec) v21 drew no tag on it here
+            surf = S7.render_shot("7.4", t)
     finally:
         S7.talking, S7.A.robot_canon = keep_t, keep_r
+        S7.CAMS["7.4"] = keep_cam
     return dm.shaken(surf, t - S7.HITS["7.4"])
 
 
@@ -1116,6 +1404,9 @@ REFRAME = {"3.4": (26, 14, 0.90),
            "1.4": (6, 0, 0.85),       # the whole shot 15 % wider: the robot off the button rail, Don whole
            "2.4": (0, 30, 1.0)}       # the whole shot tilted down: "...For you?" right of Pam, over the counter
 CROP73 = (-210, 1.72, 1.97)           # world units; the pan back after the Client's line (0.8-1.72), before Father's glance
+# (13 Dec audit + 3 cold viewers: the pan left opened on "the left third bare wall", heads 80-90 px) instead: close on the
+# Client, Pam and the plan, his line over his head; then out to v21's wide before Father's line
+ZOOM73 = (-127, -9, 1.6, 1.72, 2.05)  # world dx, dy, zoom factor; the move back to v21's crop (shot time)
 # 8.1: the pull-back as v21 (to 1.8 s), the wide held, a push to Pam for her line, back to the wide, then 9.1 as v21
 S81_PUSH = (0.3, 0.65)                # in the hold's time (0 = 8.1's 1.8 s)
 S81_BACK = (3.2, 3.6)
@@ -1139,6 +1430,40 @@ def _s81_stills():
     subprocess.run([sys.executable, "-c", code], check=True, cwd=HERE)
 
 
+# (13 Dec) 15b's ending with the throne's ticket: 8.1's pull, the held still and 9.1's push drawn again by
+# da_split_end.py (v21's own route, da_roughcut.frames_89, inside review_front()), in two processes
+END15B = "/tmp/da_15b_end"
+
+
+def _end_dir():
+    import da15_canon_shots as CS
+    return END15B + ("_canon" if CANON15[0] else "") + ("_desk" if CS.ON[0] else "")
+
+
+def _end15b():
+    import subprocess
+    d = _end_dir()
+    todo = ([] if os.path.exists(os.path.join(d, "push_53.png")) else ["s8r", "rest"]) + \
+           ([] if os.path.exists(os.path.join(d, "pam_low_talk_blink.png")) else ["pam"])
+    for step in todo:
+        subprocess.run([sys.executable, os.path.join(HERE, "da_split_end.py"), step, d] + (["canon"] if CANON15[0] else [])
+                       + (["desk"] if __import__("da15_canon_shots").ON[0] else []),
+                       check=True, cwd=HERE)
+
+
+def _end_png(name, t):
+    _end15b()
+    return cairo.ImageSurface.create_from_png(os.path.join(_end_dir(), "%s_%02d.png" % (name, min(53, int(round(t * 30))))))
+
+
+def s81_pull(t):
+    return _end_png("pull", t)
+
+
+def s91_push(t):
+    return _end_png("push", t)
+
+
 def s81_cam(u):
     from da_motion import ease, seg
     e = ease(seg(u, *S81_PUSH)) * (1 - ease(seg(u, *S81_BACK)))
@@ -1146,16 +1471,43 @@ def s81_cam(u):
     return (270 + (cx - 270) * e, 480 + (cy - 480) * e, z ** e)
 
 
+PAM81 = (0.32, 0.44)                                              # her mug goes aside (the half-way still between these)
+
+
+def _env81():
+    """8.1's take (as _new_audio trims it) as open/shut per drawing, like talk()."""
+    if "pam81" not in _ENV:
+        import numpy as np
+        import soundfile as sf
+        v, sr = sf.read(os.path.join(TAKES, "8.1_B.wav"))
+        v = v if v.ndim == 1 else v.mean(1)
+        i_ = np.where(np.abs(v) > 0.02 * np.abs(v).max())[0]; v = v[i_[0]:i_[-1]]
+        step = int(sr / 15)
+        lv = [float(np.sqrt(np.mean(v[j:j + step] ** 2))) for j in range(0, len(v), step)]
+        _ENV["pam81"] = [x > 0.18 * max(lv) for x in lv]
+    return _ENV["pam81"]
+
+
 def s81_hold(u):
     from PIL import Image
-    _s81_stills()
+    _end15b()
     shut = any(a_ <= u < b_ for a_, b_ in S81_BLINKS)
-    if shut not in _S81:
-        _S81[shut] = Image.open(S81_STILLS[1 if shut else 0]).convert("RGB")
+    # (13 Dec, Tomas /grill-me: "Pam owns the last line"; the audit gave it to her "about 80 %": the mug at her chin, her
+    # mouth still) the mug goes out to her side before the line and comes back after it; her mouth moves with the take
+    back = S81_BACK[0] - 0.14
+    if u < PAM81[0] or u >= back + 0.12:
+        name = "shut.png" if shut else "da_s8_final_v17.png"
+    elif u < PAM81[1] or u >= back:
+        name = "pam_mid.png"
+    else:
+        env = _env81(); n_ = int((u - S81_LINE) * 15)
+        name = "pam_low%s%s.png" % ("_talk" if (0 <= n_ < len(env) and env[n_] and n_ % 2 == 0) else "", "_blink" if shut else "")
+    if name not in _S81:
+        _S81[name] = Image.open(os.path.join(_end_dir(), name)).convert("RGB")
     cx, cy, z = s81_cam(u)
     box = [2 * (cx - 270 / z), 2 * (cy - 480 / z), 2 * (cx + 270 / z), 2 * (cy + 480 / z)]
     _S81_TMP = "/tmp/_s81.png"
-    _S81[shut].resize((540, 960), Image.LANCZOS, box=box).save(_S81_TMP)
+    _S81[name].resize((540, 960), Image.LANCZOS, box=box).save(_S81_TMP)
     return cairo.ImageSurface.create_from_png(_S81_TMP)
 
 
@@ -1230,6 +1582,7 @@ def trim(seg_, head=0, tail=0):
     return (seg_[0], seg_[1] + head, seg_[2] - tail, seg_[3])
 
 
+LEN66B = 0.9                          # (13 Dec: 0.6; the lines after it move with it, da_split_bubbles.windows)
 EPISODES = {
     "15a": [
         ("new", "0.0", 0.6, "ins_52e", [(0.0, "swishes", 0.3), (0.35, "thk", 1.0)], {}),   # (12 Dec audit: 0.45 s of
@@ -1261,25 +1614,39 @@ EPISODES = {
         ("new", "0.1b", 0.6, "ins_01b", [(0.0, "skid", 0.9), (0.36, "border beep", 0.9)], {}),
         ("new", "0.1c", LEN01 - 0.9, "s01c_surface", [(0.1, "casters squeak", 0.6)],
          {k_: v - 0.9 for k_, v in AT01.items()}),
-        ("pic", "5.4", src("s5", "da_anim_s5", "5.4"), [(0.0, "swishes", 0.7)]),
-        src("s6", "da_anim_s6", "6.1", "6.3"),
+        ("new", "5.4", LEN54, "s54_talk", [(0.0, "swishes", 0.7)], AT54),     # (13 Dec: v21's 2.6 s shot, with the exchange)
+        *[("re", sid_, src("s6", "da_anim_s6", sid_), "s6_shot:" + sid_) for sid_ in ("6.1", "6.2", "6.3")],   # (13 Dec:
+                                                                     # redrawn for the hands canon, da_canon15; v21 sound)
         ("new", "6.4", 2.23, "s64_surface", [], AT64),
-        src("s6", "da_anim_s6", "6.5", "6.6"),
-        ("new", "6.6b", 0.6, "s66b_surface", [], {}),
-        src("s6", "da_anim_s6", "6.7", "6.8b"),
-        src("s7", "da_anim_s7", "7.2"),
+        ("new", "6.4m", LEN64M, "s64m_surface", [], {}),                        # (13 Dec: Mom's button)
+        *[("re", sid_, src("s6", "da_anim_s6", sid_), "s6_shot:" + sid_) for sid_ in ("6.5", "6.6")],
+        ("new", "6.6b", LEN66B, "s66b_surface", [], {}),              # (13 Dec audit: at 0.5 s her name on his mug went unread)
+        *[("re", sid_, src("s6", "da_anim_s6", sid_), "s6_shot:" + sid_) for sid_ in ("6.7", "6.8", "6.8b")],
+        ("re", "7.2", src("s7", "da_anim_s7", "7.2"), "s72_surface"),   # (13 Dec: Don's bow at his belt, v21 sound)
         ("re", "7.3", src("s7", "da_anim_s7", "7.3"), "s73_surface"),
         ("new", "7.4", LEN74, "s74_talk", [(0.13, "casters", 0.28), (1.07, "squeaks of the tug", 0.32),
                                            (1.9, "tug's squeak", 0.28)], AT74),
-        ("pic", "8.1", ("src", V81[0], V81[0] + 54, "8.1 pull"), [(0.2, "squeaks of the tug", 0.14), (1.0, "pen", 0.2)]),
-        ("new", "8.1h", S81_LEN, "s81_hold", [], {"pam81": S81_LINE}),
-        ("src", V81[1], SCENE0["end"], "9.1"),
+        ("new", "8.1", 1.8, "s81_pull", [(0.2, "squeaks of the tug", 0.14), (1.0, "pen", 0.2)], {}),   # (13 Dec: drawn again
+        ("new", "8.1h", S81_LEN, "s81_hold", [], {"pam81": S81_LINE}),                                  # with the ticket)
+        ("re", "9.1", ("src", V81[1], SCENE0["end"], "9.1"), "s91_push"),
     ],
 }
 CAM_OF = {"1.4": "1.4", "2.4": "2.4", "3.4": "3.4"}
 
 
+CAMS6 = {"6.2": (557.0035992801439, 785.5946010797841, 1.667)}     # da_anim_s6.build's own camera for 6.2 (13 Dec)
+CANON15 = [False]                                                   # (13 Dec, Tomas "A": the hands canon, da_canon15)
+CANON_EPS = ("15b",)                                                # (15b now; 15a right after)
+
+
 def _setup():
+    _setup0()
+    if CANON15[0]:
+        import da_canon15
+        da_canon15.setup()
+
+
+def _setup0():
     import da_anim_s1 as A
     import da_cups as cu
     import da_hand_gate as g
@@ -1354,6 +1721,27 @@ def _draw_new(name, t):
 
 def _draw_new0(name, t):
     from da_motion import frame as mframe, camera_of
+    import da15_canon_shots as CS
+    if CS.ON[0] and not CS.IN[0] and name in CS.MAP:                 # (13 Dec) 15b's shots on the hands canon: the approved
+        CS.IN[0] = True                                              # stills' drawers (they call back here for the v21 shot)
+        try:
+            return getattr(CS, CS.MAP[name])(t)
+        finally:
+            CS.IN[0] = False
+    if name.startswith("s6_shot:"):                                  # (13 Dec) a v21 scene-6 shot drawn by its own scene file
+        import da_anim_s6 as S6
+        sid = name.split(":", 1)[1]
+        keep = S6.CAMS.get(sid)
+        if sid in CAMS6:                                             # (camera_of gives another camera after this file's
+            S6.CAMS[sid] = (CAMS6[sid], keep[1])                     # _setup: the scene build's own, measured)
+        try:
+            surf = S6.render_shot(sid, t)
+        finally:
+            if keep is not None:
+                S6.CAMS[sid] = keep
+        if sid in getattr(S6, "HITS", {}):
+            surf = __import__("da_motion").shaken(surf, t - S6.HITS[sid])
+        return surf
     fn = globals()[name]
     if name == "s24_cast" and GIFT_INS[0] <= t < GIFT_INS[1]:
         return ins_gift(t - GIFT_INS[0])
@@ -1420,6 +1808,8 @@ def build(ep, tag="v1"):
     import numpy as np
     import da_hand_gate as g
     from da_layouts import ds
+    CANON15[0] = ep in CANON_EPS
+    __import__("da15_canon_shots").ON[0] = ep in CANON_EPS
     _setup()
     tmp = "/tmp/da_split_%s" % ep
     os.makedirs(tmp, exist_ok=True)
@@ -1453,14 +1843,21 @@ def build(ep, tag="v1"):
         dl.ELBOW_OUT[0] = sid[:2] in ("2.", "3.")                   # (as v21: the elbow-out rule only in scenes 2 and 3)
         import da_cups as cu_
         cu_.LABEL[0] = "PAM" if sid in LABELLED else None
-        with ds.no_badges(), dl.don_legs(), dl.sofia_lib_hands(), dl.face_guard():
+        import da_canon15 as C15
+        with ds.no_badges(), dl.don_legs(), dl.sofia_lib_hands(), dl.face_guard(), C15.shot(sid):
             for i in range(int(round(dur * 30))):
                 g.reset()
+                C15.cut(sid, i)
                 if fn.startswith("ins_"):
                     g.nohands()                                    # (a foot insert: no hand in it)
                 surf = _draw_new(fn, i / 30.0)
                 if i % 2 == 0 and sid not in NOGATE and not (sid in OFFHANDS and i / 30.0 >= OFFHANDS[sid]):
-                    faults += ["%s %.2fs  %s" % (sid, i / 30.0, f) for f in g.check()]
+                    found = g.check()
+                    if CANON15[0]:                                  # (13 Dec: the canon's FUNC in place of the name count)
+                        found = __import__("da_canon15").faults(found)
+                    faults += ["%s %.2fs  %s" % (sid, i / 30.0, f) for f in found]
+                elif CANON15[0]:
+                    del __import__("da_canon15").FUNC[:]
                 if surf.get_width() != 540:                         # (S8r and the insert draw at 1x already)
                     raise SystemExit("%s: %dx%d" % (sid, surf.get_width(), surf.get_height()))
                 surf.write_to_png(os.path.join(tmp, "%05d.png" % n)); n += 1

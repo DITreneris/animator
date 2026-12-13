@@ -23,6 +23,8 @@ What setup() does, in the order the rules page asks for it (docs/rules-hands-and
                      canon_hands.clutch(k, x, y, w, skin, arm) and canon_hands.wrap_palm(...) (a hold from the palm
                      side: use it where the hold must read; a side-on `grab` did not, in three versions)
   7 quiet v8 (11 Dec, hands_v8_quiet.py): the resting hand, a relaxed curl, one outline with the wrist
+  8 handle_grip at film size (13 Dec, edition 2026-12-13, hands_v13_handle.py): a grip narrower than HANDLE_SMALL_PX on
+                     the device is drawn by v6 (one outline, the fingers one shape); v5b above it
   6 pinch v9.1 (1 Dec, hands_v9_pinch.py): hands_ps.draw(k, "pinch", ...) draws its grip; canon_hands.pinch(...,
                      pose="reach"|"grip"|"hold") draws the three poses of the job
 
@@ -55,8 +57,21 @@ EDITIONS = {
     "2026-12-10": {"quiet": "v6", "taper": False},   # every script that called setup() before 11 Dec
     "2026-12-11": {"quiet": "v8", "taper": False},   # quiet v8 (blind test 4/4); the taper waits for its own pick
     "2026-12-11b": {"quiet": "v8", "taper": True},   # + arm_taper (Tomas 11 Dec: "įeina"; sheet arm_taper_v1)
-}
-CURRENT = "2026-12-11b"
+    "2026-12-13": {"quiet": "v8", "taper": True, "handle_small": True},   # + handle_grip v6 at film size (Tomas 13 Dec:
+}                                                    # "A"; blind test 2/2, docs/hands-handle-grip-test-v6.md)
+CURRENT = "2026-12-13"
+HANDLE_SMALL_PX = 20.0   # a handle grip narrower than this, in px of a 540-wide frame, is drawn by v6 (hands_v13_handle)
+
+
+def _frame_px(c, w):
+    """the grip's width as the viewer sees it: device px scaled to a 540-wide frame (a film drawn at 2x for 1080, or a
+    still drawn at 1080 and cropped, counts as 540); a surface narrower than 300 px (a sheet tile, a scratch) as is"""
+    px = abs(c.user_to_device_distance(w, 0)[0])
+    try:
+        sw = c.get_group_target().get_width()
+    except Exception:
+        sw = 0
+    return px * 540.0 / sw if sw >= 300 else px
 
 
 def setup(phone=PHONE, handle=HANDLE, edition=None):
@@ -93,7 +108,16 @@ def setup(phone=PHONE, handle=HANDLE, edition=None):
         hv.DRAW["quiet"] = q8.quiet_v8
     hp._wrist = h6.wrist
     hv.board_two = h6.board_two
-    _SET[0] = (hp, keep, hv, all_v4c, rows, edition)
+    v5b = hv.handle_grip_v5b
+    if ed.get("handle_small"):                          # 13 Dec (Tomas "A"): v6 for a grip at film size, v5b above it
+        import hands_v13_handle as h13
+
+        def handle_grip(c, x, y, w, ang, skin, arm=1, handle=None, part="all", ink=None):
+            if _frame_px(c, w) < HANDLE_SMALL_PX:
+                return h13.handle_grip_v6(c, x, y, w, ang, skin, arm, handle, part, ink)
+            return v5b(c, x, y, w, ang, skin, arm, handle, part, ink)
+        hv.handle_grip_v5b = handle_grip
+    _SET[0] = (hp, keep, hv, all_v4c, rows + (v5b,), edition)
 
 
 def teardown():
@@ -103,6 +127,7 @@ def teardown():
     hp, keep, hv, all_v4c, rows, _ed = _SET[0]
     hv.DRAW.clear(); hv.DRAW.update(rows[0])
     hp._wrist, hv.board_two = rows[1], rows[2]
+    hv.handle_grip_v5b = rows[3]
     hp.reset = keep
     hv.ALL_V4C[0] = all_v4c
     hv.disable()

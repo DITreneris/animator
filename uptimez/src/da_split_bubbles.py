@@ -40,12 +40,15 @@ LINES = [
     # (12 Dec, MUST 1: 3.4 restaged: in the old camera's frame Don 37 left, Mom 96 right; da_split.REFRAME moves them on)
     ("L14", "15a", 42.78, "5.2", "DON", "I'm fine.", (300, 330, 62), (300, 372), (300, 268), [], False),
     ("L15", "15b", 2.97, "0.1", "DON", "I'm not fine.", (398, 355, 50), (402, 392), (395, 305), [(35, 460, 38)], False),
-    ("L16", "15b", 4.22, "0.1", "ROBOT", "File a complaint.", (35, 460, 38), None, (35, 420), [(398, 355, 50)], True),
-    ("L17", "15b", 5.32, "0.1", "DON", "With who?", (398, 355, 50), (402, 392), (395, 305), [(35, 460, 38)], False),
+    ("L16", "15b", 4.15, "0.1", "ROBOT", "File a complaint.", (35, 460, 38), None, (35, 420), [(398, 355, 50)], True),
+    ("L17", "15b", 5.12, "0.1", "DON", "With who?", (398, 355, 50), (402, 392), (395, 305), [(35, 460, 38)], False),
+    # 5.4 (13 Dec, Tomas /grill-me): the exchange; heads measured on the redrawn shot's stills (1.3 s and 3.2 s)
+    ("L29", "15b", 7.40, "5.4", "DON", "Pam is my double agent.", (232, 398, 52), (238, 428), (232, 336), [(405, 358, 50), (322, 392, 30)], False),
+    ("L30", "15b", 9.37, "5.4", "MOM", "Double means two, sweetheart.", (405, 358, 50), (405, 388), (405, 298), [(232, 398, 52), (322, 392, 30)], False),
     ("L18", "15b", 11.07, "6.2", "PAM", "I took notes.", None, None, None, [], False),
     ("L19", "15b", 13.47, "6.4", "DON", "Good. Keep spying on me.", (245, 440, 66), (240, 482), (245, 374), [(425, 440, 50)], False),
-    ("L20", "15b", 22.70, "7.2", "DON", "Approved.", (315, 520, 58), (300, 548), None, [(280, 640, 40)], False),
-    ("L21", "15b", 25.38, "7.3", "CLIENT", "Don't lose it.", (38, 495, 45), (45, 525), None, [(195, 510, 35), (320, 395, 40), (450, 490, 38)], False),
+    ("L20", "15b", 22.70, "7.2", "DON", "Approved.", (315, 520, 58), (300, 548), (315, 452), [(280, 640, 40)], False),
+    ("L21", "15b", 25.38, "7.3", "CLIENT", "Don't lose it.", (38, 495, 45), (45, 525), (38, 448), [(195, 510, 35), (320, 395, 40), (450, 490, 38)], False),
     ("L22", "15b", 26.55, "7.3", "FATHER", "Let him play.", None, None, None, [], False),   # (8 Dec build: his line runs
     # over the wide, Pam's face and the tug insert; he is in only the first two: a named card, as an off-frame voice)
     # 7.4 redrawn 12 Dec: heads measured on it (the robot at 0.55 s, Don at 1.9 s); MOVE follows the throne's roll
@@ -56,13 +59,16 @@ LINES = [
     ("L26", "15a", 1.495, "1.1h", "DON", "Robots are not allowed.", (395, 375, 57), (395, 409), (395, 314), [(55, 495, 47)],
      False),
     ("L27", "15a", 2.895, "1.1h", "ROBOT", "It's racism!", (55, 495, 47), None, (44, 425), [(395, 375, 57)], True),
-    ("L25", "15b", 33.90, "8.1", "PAM", "Some take sides. Others take notes.", (211, 578, 36), (211, 604), None,
+    ("L25", "15b", 33.90, "8.1", "PAM", "Some take sides. Others take notes.", (211, 578, 36), (211, 604), (211, 536),
      [(55, 575, 48), (330, 468, 40), (447, 568, 36)], False),           # (re-measured on the 2x still, 8 Dec)
 ]
 NAMES = {"SOFIA": "SOFÍA", "CLIENT": "CLIENT", "PAM": "PAM", "FATHER": "FATHER", "ROBOT": "ROBOT"}
-HOLD_MIN = {"L2": 1.2, "L3": 1.15, "L5": 1.2, "L14": 1.3}                                  # seconds on screen at least (12 Dec cold test)
+HOLD_MIN = {"L2": 1.2, "L3": 1.15, "L5": 1.2, "L14": 1.3, "L17": 1.2, "L20": 1.2, "L28": 1.2}   # (13 Dec: 15b's at 1.0 s)
+STEADY = {"L23", "L24", "L28"}                                   # riding lines that may hold the last frame's box
+EARLY = {"L21": 0.25}                                             # on before the voice: its end is fixed by the next line (0.87 s on screen)                                  # seconds on screen at least (12 Dec cold test)
 # the drawer's first pick put the tip on Don's headset (his right cheek) or the box over the face beside him: overhead
-TOP = {"L7", "L3", "L9", "L12", "L23", "L26", "L28"}
+TOP = {"L7", "L3", "L9", "L12", "L23", "L26", "L28",
+       "L15", "L17", "L20", "L24", "L25", "L29", "L30", "L21"}   # (13 Dec audit: boxes on Don's headset and eye; Pam's line read as Father's, over his hands)
 # the wall on the other side, not the button rail: the tip measured on that cheek (speech.draw's aim)
 AIM = {"L6": (210, 380)}
 
@@ -93,8 +99,10 @@ def cams():
     for sid, (dx, dy, zf) in D.REFRAME.items():
         new = (S1.CAMS if sid == "1.4" else D._CAM)[sid][0]
         out[sid] = ((new[0] - dx, new[1] - dy, new[2] / zf), new)
-    out["7.3"] = ((262, 548, 1.12), (262 + D.CROP73[0], 548, 1.12))
+    out["7.3"] = ((262, 548, 1.12), (262 + D.ZOOM73[0], 548 + D.ZOOM73[1], 1.12 * D.ZOOM73[2]) if D.ZOOM73 else
+                  (262 + D.CROP73[0], 548, 1.12))
     out["8.1"] = ((270, 480, 1.0), D.S81_CAM)
+    out["7.4"] = ((270, 480, 1.0), D.CAM74)                         # (13 Dec: 7.4 closer)
     return out
 
 
@@ -110,7 +118,7 @@ def moved(row, cam):
 
 # the tip on cheek skin in the reframed shots (full-size crops, 8 Dec: the drawer's cheek fell on Pam's hair and earring
 # line, on the Client's temple)
-AIM_FRAMED = {"L21": (243, 524), "L25": (183, 560)}
+AIM_FRAMED = {"L25": (183, 560)}      # (13 Dec: L21 "L21": (243, 524) in the old pan; now over his head in the close frame)
 # the tip on cheek skin in a pushed shot: (the point on a built frame, that frame's time in its shot); it rides the push
 # (12 Dec audit at full size: L8's tip sat on her hair's edge, L13's on Mom's glasses chain; speech_gate's circle saw neither)
 AIM_PUSHED = {"L8": ((400, 366), 2.4), "L13": ((350, 390), 4.73 - 1.74)}   # (the time: seconds into its shot)
@@ -150,7 +158,8 @@ def reframed():
 TAKE_OF = {"L1": "r1a_DON", "L2": "r1b_ROBOT", "L3": "a1", "L4": "a2", "L5": "a3", "L6": "a4", "L7": "a5", "L8": "a6",
            "L9": "a7", "L10": "3.1_B", "L11": "3.3_B", "L12": "a8", "L13": "3.4_B", "L14": "a9", "L15": "b1", "L16": "b2",
            "L17": "b3", "L18": "6.2_B", "L19": "b4", "L20": "7.2_B", "L21": "7.3a_B", "L22": "7.3b_B", "L23": "r3a_ROBOT",
-           "L24": "c3", "L25": "8.1_B", "L26": "c1", "L27": "c2", "L28": "c4"}
+           "L24": "c3", "L25": "8.1_B", "L26": "c1", "L27": "c2", "L28": "c4",
+           "L29": "d1", "L30": "d2"}
 # 15a's lines measured before the 1.1 hold went in (12 Dec): after 0.6 s they are LEN11H later
 SHIFT_15A = ["L%d" % i for i in range(1, 15)]
 # a speaker carried by 7.4's rolling throne: (who rides it, the time its head was measured in 7.4); the box stays where the
@@ -167,7 +176,7 @@ def take_len(lid):
     import soundfile as sf
     import da_split as D
     k = TAKE_OF[lid]
-    p = D.take_path(k) if k[0] in "abc" and "_" not in k else os.path.join(D.TAKES, k + ".wav")
+    p = D.take_path(k) if k[0] in "abcd" and "_" not in k else os.path.join(D.TAKES, k + ".wav")
     a, sr = sf.read(p)
     a = a if a.ndim == 1 else a.mean(1)
     i = np.where(np.abs(a) > 0.03 * np.abs(a).max())[0]
@@ -191,8 +200,12 @@ def windows(ep, marks):
             cut_ = ((D.TRIM21 / 30.0 if 5 <= n_ <= 14 else 0) + (D.TRIM22 if 7 <= n_ <= 14 else 0) +
                     (D.CUT34[1] if 12 <= n_ <= 14 else 0) + ((D.TRIM42 + D.TRIM43) / 30.0 + D.CUT52 if n_ == 14 else 0))
             r = r[:2] + (r[2] - cut_ + LATER.get(r[0], 0),) + r[3:]
+        if ep == "15b" and r[0] in ("L20", "L21", "L22", "L23", "L24", "L28"):   # (13 Dec) measured before 6.6b grew
+            r = r[:2] + (r[2] + D.LEN66B - 0.6 + D.LEN64M,) + r[3:]              # and before Mom's button after 6.4
+        if ep == "15b" and r[0] in ("L18", "L19", "L20", "L21", "L22", "L23", "L24", "L28"):   # and before 5.4 had lines
+            r = r[:2] + (r[2] + D.LEN54 - 2.6,) + r[3:]
         d = take_len(r[0])
-        a, b = r[2] - d / 2 - 0.03, r[2] + max(d / 2 + LINGER, 1.0 - d / 2)   # (at least 1 s to read)
+        a, b = r[2] - d / 2 - 0.03 - EARLY.get(r[0], 0), r[2] + max(d / 2 + LINGER, 1.0 - d / 2)   # (at least 1 s to read)
         b = max(b, a + HOLD_MIN.get(r[0], 0))
         if r[0] == "L14":                                           # off before the whip down to the seam
             f52 = [f for f, lab in marks if lab == "5.2"][0] / 30.0
@@ -244,7 +257,10 @@ def overlay(ep, marks, n):
         f_sid = [g for g, lab in marks if lab == sid][0] if (pushed or lid in MOVE) else None
 
         def dx_at(f):
-            return (_dx74((f - f_sid) / 30.0) - _dx74(MOVE[lid])) if lid in MOVE else 0.0
+            if lid not in MOVE:
+                return 0.0
+            t_ = (f - f_sid) / 30.0                                  # (13 Dec) the throne's roll less the frame's own pan
+            return ((_dx74(t_) - _dx74(MOVE[lid])) * 1.029 - (D.cam74(t_)[0] - D.CAM74[0])) * D.CAM74[2]
 
         def row_at(f):
             r_ = list(row)
@@ -272,10 +288,15 @@ def overlay(ep, marks, n):
                 rf = row_at(f)
                 im, r = place(rf, p)
                 b_, hx_ = r["box"], rf[6][0]
-                if prev and (abs(b_[0] - prev[0][0]) > abs(hx_ - prev[1]) + 3 or abs(b_[1] - prev[0][1]) > 3
-                             or abs(b_[3] - prev[0][3]) > 3):
+                hop = prev and (abs(b_[0] - prev[0][0]) > abs(hx_ - prev[1]) + 3 or abs(b_[1] - prev[0][1]) > 3
+                                or abs(b_[3] - prev[0][3]) > 3)
+                if hop and lid in STEADY:                           # (13 Dec, 7.4 closer: the rocking throne is 1.5x wider
+                    im, r = place(prev[2], p)                       # on screen and the drawer picked the other side for one
+                    b_, hx_, rf = r["box"], prev[1], prev[2]        # frame) the box as on the frame before, a frame late
+                    hop = abs(b_[0] - prev[0][0]) > 3 or abs(b_[1] - prev[0][1]) > 3
+                if hop:
                     faults.append("%s frame %d: the riding box jumped %s -> %s" % (lid, f, prev[0], b_))
-                prev = (b_, hx_)
+                prev = (b_, hx_, rf)
             if r["verdict"] != "ok":
                 faults.append("%s frame %d: %s %s" % (lid, f, r["verdict"], "; ".join(r["faults"])))
             im.write_to_png(p)

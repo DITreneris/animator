@@ -907,5 +907,109 @@
     ]
    }
   }
+ },
+ "d1": {
+  "ep": "15b",
+  "shot": "5.4",
+  "who": "DON",
+  "line": "Pam is my double agent.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.67,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.7,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Pam is my double agent.",
+     "Pam is my double agent.",
+     "Pam is my double agent."
+    ]
+   },
+   "B": {
+    "len": 1.67,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Pam is my double agent.",
+     "Pam is my double agent.",
+     "Pam is my double agent."
+    ]
+   },
+   "C": {
+    "len": 1.62,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Pam is my double agent.",
+     "Pam is my double agent.",
+     "Pam is my double agent."
+    ]
+   },
+   "D": {
+    "len": 1.62,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Pam is my double agent.",
+     "Pam is my double agent.",
+     "Pam is my double agent."
+    ]
+   }
+  }
+ },
+ "d2": {
+  "ep": "15b",
+  "shot": "5.4",
+  "who": "MOM",
+  "line": "Double means two, sweetheart.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.9,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 2.12,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Double means too sweetheart.",
+     "Double means too sweetheart.",
+     "Double means too sweetheart."
+    ]
+   },
+   "B": {
+    "len": 1.9,
+    "ok": 3,
+    "exact": 2,
+    "asr": [
+     "Double means too sweetheart.",
+     "Double means two sweetheart",
+     "Double means two sweetheart."
+    ]
+   },
+   "C": {
+    "len": 1.86,
+    "ok": 3,
+    "exact": 1,
+    "asr": [
+     "Double means to sweetheart.",
+     "Double means two sweetheart.",
+     "Double means too sweetheart."
+    ]
+   },
+   "D": {
+    "len": 1.79,
+    "ok": 3,
+    "exact": 1,
+    "asr": [
+     "Double means to sweetheart.",
+     "Double means two sweetheart",
+     "Double means to sweetheart."
+    ]
+   }
+  }
  }
 }
