@@ -21,7 +21,7 @@ import bling as BL
 import car3 as C3
 sys.path.insert(0, os.path.join(HERE, '..', '..')); import faces_lib       # the series faces (G4 V2: Hoody's arc)
 from silh_test import _lowbend as _lowbend_old
-CV.ELBOW_OUT[0] = True                                                                      # this film: Eva's elbows away from her body (kit flag, Tomas pick A 13 Dec)
+CV.ELBOW_OUT[0] = True; CV.PHONE_REST.add('steps_shades')                                                                     # this film: Eva's elbows away from her body (kit flag, Tomas pick A 13 Dec)
 
 
 def _lowbend(sh, tg, UP, FO, q=None):
@@ -59,6 +59,9 @@ def arm_pixels(x, gy, s, expr, free):
 
 
 # =========================================================================== A: HOME, frame 0
+CLAW0 = [None]
+
+
 def panel_A(bill_state='slot', expr=None):
     """bill_state: 'slot' = frame 0 (the claw pulls it half out); 'up' = shot 1 F40 on, held up high ('Trust me')."""
     S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(S)
@@ -93,7 +96,7 @@ def panel_A(bill_state='slot', expr=None):
     else:
         # MY AI standing on the desk; its screen-left claw grips the $100 half out of the slot
         slot = (px - 16 * PIG_K, py - 70 * PIG_K)
-        kb = .32; out = 110 * kb * .5                                                       # the bill, vertical, half out
+        kb = P.SEAM_BILL_K; out = 110 * kb * .5                                             # the bill, vertical, half out (the seam's note: props.SEAM_BILL_K)
         c.save(); c.rectangle(0, 0, W, slot[1]); c.clip(); P.bill(c, slot[0], slot[1], kb, math.pi / 2); c.restore()
         grip = (slot[0], slot[1] - 110 * kb + 6)                                            # the bill's top edge
         hand_t = (grip[0], grip[1] - 66 * AS)                                               # the claw points down: OBJ 66 below the hand
@@ -106,7 +109,7 @@ def panel_A(bill_state='slot', expr=None):
                     if best is None or d < best[0]: best = (d, rx, (a1, a2), hp)
         d, rx, pose, hp = best; REPORT[('A', 'claw to bill', 'px')] = round(d, 1)
         AI.myai(c, rx, D['top'] + 14, AS, eye='happy', arms=(pose, ROBOT_REST), look=(-14, 4))
-        P.claw(c, hp[0], hp[1], AS, math.pi / 2, 'grip', None)
+        P.claw(c, hp[0], hp[1], AS, math.pi / 2, 'grip', None); CLAW0[0] = hp              # G5: frame 0's claw (master), the seam's anchor
     REPORT[('A', 'robot feet on desk', 'y')] = D['top'] + 14
     F_topbar(c, 'OUR MONEY')
     return S
@@ -227,12 +230,12 @@ def eva_shades_hand(c, x, gy, s, pose, k=.5):
     n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1; d = ((wr[0] - el[0]) / n, (wr[1] - el[1]) / n)
     fc = (wr[0] + d[0] * .56 * HW, wr[1] + d[1] * .56 * HW)
     c.save(); c.translate(*fc); c.rotate(-1.346); c.translate(-96 * k, 22 * k); BL.shades_local(c, k); c.restore()   # by the temple's tip, hanging
-    CV.mitt(c, 'fist', wr, d, HW, CV.SKIN_E, ts, lw=5)
-    CV.arm2(c, shr, tg, UP, FO, bd, EVA_AW(s), CV.SKIN_E, lw=5)
+    CV.taper(c, [shr, el, (wr[0] + d[0] * .35 * HW, wr[1] + d[1] * .35 * HW)], EVA_AW(s), CV.SKIN_E, lw=5, cap0=False)   # the forearm's round end inside the fist
+    CV.mitt(c, 'fist', wr, d, HW, CV.SKIN_E, ts, lw=5)                                      # the fist over the forearm's end (Eva has no cuff: the other order left a ring on her wrist)
     return fc
 
 
-STEPS_EVA = eva_ph((.45, 1), .80, .3, free_dir=(-.05, 1), free_ratio=.80)                  # 13-14: phone away, that hand in her lap; the shades in the other
+STEPS_EVA = eva_ph((.35, 1), .70, .3, free_dir=(-.1, 1), free_ratio=.90)                # Tomas 13 Dec: hands apart (they met in her lap as a knot); the rest hand on her lap, the shades hand down at her side, clear of Hoody's sleeve                  # 13-14: phone away, that hand in her lap; the shades in the other
 
 
 def eva_steps(c, ex, seat_y, feet_y, expr='amused', shades=True):

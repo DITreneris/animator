@@ -60,6 +60,10 @@ def coin(c, x, y, k=1.0):
 
 
 # ---------------------------------------------------------------- the steps
+SEAM_BILL_K = .32                                                                                     # the $100 at the seam: frame 0's note scale (g2.panel_A kb), on screen the same in the cup
+CUP_BILL_DX = 6                                                                                       # its x in the cup (cup units)
+
+
 def cup(c, x, y, k=1.0, state='empty'):
     """A worn paper cup, no logo (G2 audit: Hoody's world poor and used): a dented rim, a crease, a coffee ring.
     (x, y) = the bottom middle. state: empty / coin (tilted in the mouth) / bill (folded, standing out of it)."""
@@ -69,9 +73,11 @@ def cup(c, x, y, k=1.0, state='empty'):
     ell(c, 0, -150, 58, 13); fs(c, hx('3b3330'), 5)                                                       # the dark mouth (behind)
     if state == 'coin':
         c.save(); c.translate(10, -150); c.rotate(-.5); ell(c, 0, 0, 20, 8); fs(c, hx('e8a63a'), 3); ell(c, 0, 0, 13, 5); c.set_source_rgb(*GOLD); c.fill(); c.restore()
-    if state == 'bill':
-        c.save(); c.translate(10, -176); c.rotate(-.3); rr(c, -26, -56, 52, 100, 4); fs(c, NOTE, 4)        # folded lengthwise, standing in it
+    if state == 'bill_folded':                                                                            # G2's folded note (kept for the record)
+        c.save(); c.translate(10, -176); c.rotate(-.3); rr(c, -26, -56, 52, 100, 4); fs(c, NOTE, 4)
         c.move_to(0, -50); c.line_to(0, 40); c.set_source_rgb(*NOTE_D); c.set_line_width(2); c.stroke(); txt(c, '100', 0, -30, 14, NOTE_D); c.restore()
+    if state == 'bill':                                                                                   # G5 (Tomas 13 Dec, A): frame 0's note, flat and upright, half out
+        c.save(); c.rectangle(-400, -900, 800, 750 + 4); c.clip(); bill(c, CUP_BILL_DX, -150, SEAM_BILL_K / k, math.pi / 2); c.restore()
     body(); fs(c, hx('ece4d4'), 6)
     c.move_to(-52, -106); c.line_to(52, -106); c.line_to(48, -62); c.line_to(-48, -62); c.close_path(); fs(c, hx('a9794c'), 4)   # the sleeve
     c.move_to(-18, -140); c.line_to(-22, -112); c.set_source_rgb(*hx('b8ad98')); c.set_line_width(3); c.stroke()                 # the dent's crease

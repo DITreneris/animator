@@ -143,20 +143,30 @@ def m_shot12(c):
     g2.eva_shades_hand(c, ex, gy, ES, 'hold_shades', .7)
     c.restore()
 
+CLAW14 = [None]
+SEAM_Z, SEAM_PT = 1.6, (540, 1012)                                                       # 1012: the lowest the claw sits in 14e without the camera leaving the set                                                        # G5 (Tomas 13 Dec, A): both ends of the loop at 1.6, the claw at this screen point
+
+
+def seam_cam(claw):
+    return (SEAM_Z, claw[0] - (SEAM_PT[0] - W / 2) / SEAM_Z, claw[1] - (SEAM_PT[1] - H / 2) / SEAM_Z)
+
+
 def m_shot14(c):
     """MED: Hoody on the steps, the $100 in his cup (bitter); Eva beside him with the shades; MY AI stands on the step, whole,
     its claw (gold bracelet on that wrist) pinching the bill's top. Camera 1.1, as frame 0: the claw and bill at frame 0's size."""
     bg(c, 'street'); eva_on_steps(c, 'amused')
     mouth = g3.hoody_on_steps(c, 'bill', 'deflated')
     step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4; seat_y = SC.STEPS_TOP + step
-    bt = g3.LAST_CUP[0]; top = (bt[0] - 3, bt[1] - 229 * g2.CUP_K_HELD)                       # the bill's top (props.cup 'bill'), from the cup in his fist
+    bt = g3.LAST_CUP[0]; k_ = g2.CUP_K_HELD
+    top = (bt[0] + P.CUP_BILL_DX * k_, bt[1] - 150 * k_ - 110 * P.SEAM_BILL_K + 6)            # G5: the note's top edge, as frame 0's grip (slot - 110 kb + 6)
     rgy = seat_y + 2; hand_t = (top[0], top[1] - 66 * AS)
     rx, b = min(((x_, g3.solve_arm(x_, rgy, AS, -1, hand_t, -.06, bend=30)) for x_ in range(560, 700, 10)), key=lambda t: t[1][0])   # hands round: it steps to where the bent arm reaches
+    rx, b = min(((x_, g3.solve_arm(x_, rgy, AS, -1, hand_t, -.06, bend=30)) for x_ in range(rx - 8, rx + 9, 1)), key=lambda t: t[1][0])   # G5: to the pixel (the seam)
     ell(c, rx, rgy + 2, 70, 11); c.set_source_rgba(.1, .12, .2, .28); c.fill()                     # its contact shadow on the step
     AI.myai(c, rx, rgy, AS, eye='happy', arms=(b[1], g2.ROBOT_REST), rot=-.06, look=(-16, 6))
     BL.bling(c, rx, rgy, AS, arms=(b[1], g2.ROBOT_REST), rot=-.06, shades=False, bracelet=False)
     c.save(); BL._frame(c, rx, rgy, AS, -.06, None, 0); BL.bracelet_local(c, b[1], -1); c.restore()        # the loop's sign: the bracelet on the pinching wrist
-    P.claw(c, b[2][0], b[2][1], AS, math.pi / 2, 'grip', None)
+    P.claw(c, b[2][0], b[2][1], AS, math.pi / 2, 'grip', None); CLAW14[0] = b[2]
     C.ST.cat(c, SC.STREET_MARKS['cat'][0] + 40, SC.STEPS_TOP + 3 * step + 26 - 70, CS, 'awake', look=1)     # the cat in front of its legs, looking at the bill
     REPORT[('14', 'claw to bill top', 'px')] = round(b[0], 1)
 
@@ -178,7 +188,8 @@ def bubble(c, text, size, tip, cx, cy):
 # ------------------------------------------------------------------ the shots
 def shots():
     """(no, name, master surface, camera (zoom, cx, cy), label, faces {name: master pt}, bubbles [(text, speaker, (cx, cy) screen)], placeholder)"""
-    home_slot = master(lambda: g2.panel_A('slot')); home_up = master(lambda: g2.panel_A('up', expr='hopeful'))
+    home_slot = master(lambda: g2.panel_A('slot')); cam0 = seam_cam(g2.CLAW0[0]); home_up = master(lambda: g2.panel_A('up', expr='hopeful'))
+    _s = cairo.ImageSurface(cairo.FORMAT_RGB24, 8, 8); vector(m_shot14)(cairo.Context(_s)); cam14e = seam_cam(CLAW14[0])   # where the claw ends in shot 14
     ins2 = g3.T1_insert(); casino = SC.draw('casino', bar=False)[0]
     s5 = master(lambda: g3.T2()[1][1])
     s13 = master(g2.panel_B); s11 = m_shot11()
@@ -188,7 +199,7 @@ def shots():
     HO_13, EV_13 = (360, 1150), (110, 1140)
     drive = vector(lambda c: g3.T3_frame('drive', hoody='seated', hoody_expr='disbelief', car_dx=0))
     return [
-        (1, 'HOME MED: frame 0', home_slot, (1.1, 470, 1060), 'OUR MONEY', {'Hoody': HO_A, 'MY AI': RO_A}, [('MAKE ME RICH!', 'Hoody', (470, 600))], False),
+        (1, 'HOME MED: frame 0', home_slot, cam0, 'OUR MONEY', {'Hoody': HO_A, 'MY AI': RO_A}, [('MAKE ME RICH!', 'Hoody', (330, 560))], False),
         ('1b', 'HOME MED: "Trust me."', home_up, (1.1, 470, 1060), 'OUR MONEY', {'Hoody': HO_A, 'MY AI': RO_A}, [('Trust me.', 'MY AI', (760, 700))], False),
         (2, 'insert: bill slot', ins2, (1.0, 540, 960), 'OUR MONEY', {}, [], False),
         (3, 'HOME MED: high five, shut (greedy)', vector(lambda c: m_home_highfive(c, True, 'greedy')), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_H, 'MY AI': RO_H}, [], False),
@@ -203,6 +214,7 @@ def shots():
         (12, 'Eva CU at the door: the shades', vector(m_shot12), (5.0, 650, 880), 'ITS MONEY', {'Eva': (638, 853)}, [], False),
         (13, 'STREET MED: Eva sits', s13, (1.0, 540, 960), 'OUR MONEY', {'Hoody': HO_13, 'Eva': EV_13}, [], False),
         (14, 'MED: the cup, the loop (bitter)', vector(m_shot14), (1.1, 491, 1047), 'OUR MONEY', {'Hoody': HO_13, 'MY AI': (610, 1190)}, [('I said make ME rich!', 'Hoody', (300, 790)), ("You said 'make me rich'.", 'MY AI', (700, 890))], False),
+        ('14e', 'END of 14: pushed in on the claw (G5 seam)', vector(m_shot14), cam14e, 'OUR MONEY', {'Hoody': HO_13, 'MY AI': (610, 1190)}, [], False),
     ]
 
 

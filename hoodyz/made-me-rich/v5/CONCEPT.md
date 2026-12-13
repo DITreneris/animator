@@ -122,6 +122,7 @@ Total: 720 frames, 24.0 s. The shortest shots are 1.0 s, so none is under the 0.
 - Frame 0 and frame 719 are composed together.
 - The robot's hand and the $100 have the same centre, size and angle on both sides.
 - The rest of each frame differs: home against the steps, no bracelet against the bracelet. That is the declared exception; the gate measures only the hand and the bill.
+- **G5 picks (13 Dec, Tomas: A):** both ends pushed in to 1.6 on the claw, the claw at screen (540, 1012) in both (frame 0's camera and shot 14's end camera are computed from where the claw is drawn); the $100 in the cup is frame 0's note, flat and upright, half out (the folded note retired). `g5.py`: claw 0.7 px, bill 0.9 px, size and angle 0 — PASS. Shot 14 holds at 1.1 for the two lines, then pushes in to 1.6 (`14e`).
 
 ## 7. Prop timeline
 
