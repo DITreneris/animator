@@ -51,6 +51,20 @@ These rules apply to the episodes in this folder only, not to the rest of the re
 - **A prop used at the end is in the shot from the first wide;** one that only appears when needed reads as conjured. Each prop needs a reason inside this episode (no continuity props that the viewer must explain).
 - **Freeze the structure during a repair.** Changing the opener while fixing staging doubles both.
 
+## Animation process (Comfort Zone V9, lesson 291)
+After the scene gates pass, animate in this order, with a still or a clip to Tomas after each step:
+1. **Timing sheet** (`timing_v9.py`): one file owns every frame. Voice takes measured first; 120 BPM, a beat = 15 frames; shots, lines, sfx, the label switch.
+2. **Blocking animatic:** the key poses held on their frames, hard cuts, no in-betweens. Tomas must be able to tell every action back.
+3. **The hardest moves, one test each** (`motion-test-one-move` skill): its own file, the clip looped 2–3 times, a frame strip, two cold viewers asked what floats, slides or snaps. Physics is computed (gravity, bounce, rolling, a pendulum), not keyed. Three identical misreads: change the gesture.
+4. **Full motion:** the film calls the tests on their frames and fills between them; then secondary motion on everyone (breath, blinks, the mouth from the mixed voice clip).
+5. **Motion audit** (`motion-polish-round` skill): `motion.py` per half second and the share of moving pixels per screen region. A character or a prop near 0 % is a statue: give it a reaction, never noise.
+6. **Sound,** then `qa.py`; every line also at start ±0.1 s and voice ±1 dB. A line that fails: leave one layer out at a time to find what masks it.
+7. **At most two polish rounds,** agreed up front; then stop and hand over.
+
+Props that change owner get a **prop sheet** first (`prop-sheet` skill): contrast against the surface they lie on, a silhouette that reads at 270 px, one design and one size in every shot.
+
+A review that asks to undo one of Tomas's picks (the loop, a prop's size, a camera) is answered with the cost and shown to him as a choice; it is never applied.
+
 ## Continuity gate (Perfect Date v2.4)
 - "QA passes" was claimed while the finale jumped: no gate measured camera scale, character position or arm pose between neighbouring frames, and the cold-viewer test at 4 fps cannot see a 1-frame snap.
 - Run `perfect-date/v2/continuity.py video.mp4 --cuts <shot starts>`: per-frame change vs the median. Every spike must be a declared cut or impact; anything else (zoom snap, x snap, arm pose snap, overlay drawn over a character) fails.
