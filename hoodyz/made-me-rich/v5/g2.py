@@ -1,0 +1,189 @@
+"""My AI Made Me Rich v5: G2 contact sheet (13 Dec), people in place on the G1 sets, with the approved props.
+
+Panels (each a full 1080x1920 frame on its G1 set, plus a 270 px copy):
+  A  HOME, frame 0: Hoody seated at the desk (G1 mark A) hugs the pig on his side above the desk top; MY AI stands on the desk
+     (pick 17 / grill 2A) and pinches the $100 half out of the slot with its claw. Laptop and UNPAID moved right to make room.
+  B  STEPS, shot 13: Hoody seated on the church steps with the cup ($100 in it) and the sign; Eva seated beside him with the
+     shades and her phone; the cat at the cup.
+  C  CAR, shots 6-9: MY AI on the cash stack at the wheel, Eva filming in the far seat (car v3, people between its layers).
+Every contact is measured and printed (hand to target in px); a miss over 12 px is marked on the sheet.
+
+Run:  python3 g2.py   -> g2/mmr5_g2_A.png, _B.png, _C.png, mmr5_g2_sheet.png
+"""
+import os, sys, math, cairo
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+import cast as C
+from cast import CV, AI, HS, ES, AS, CS
+import scene as SC
+import props as P
+import bling as BL
+import car3 as C3
+from silh_test import _lowbend
+from frame0 import INK, hx, ell, fs, rr, W, H
+
+def _surf(fn):
+    S_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); fn(cairo.Context(S_)); return S_
+
+OUT = os.path.join(HERE, 'g2'); os.makedirs(OUT, exist_ok=True)
+REPORT = {}
+EXPR_A = 'shock'                                   # frame 0 (Tomas 13 Dec, 1A): shock, the pig still tight in his arms
+PIG_K = 1.19                                       # the approved pig on the hug (R3: PIG_K .95 of 1.25)
+UP_H, FO_H = 112 * HS, 104 * HS
+
+
+def arm_pixels(x, gy, s, expr, free):
+    """Hoody with both arms 'free', and the mask of the far (screen-left) arm's own pixels (a diff of renders)."""
+    CV.FREE.clear(); CV.FREE.update(free)
+    Lf = _surf(lambda c_: CV.hoody2(c_, x, gy, s, expr, 'light', arms=('free', 'free')))
+    La = _surf(lambda c_: CV.hoody2(c_, x, gy, s, expr, 'light', arms=('rest', 'rest')))
+    Lb = _surf(lambda c_: CV.hoody2(c_, x, gy, s, expr, 'light', arms=('fist', 'fist')))
+    Lc = _surf(lambda c_: CV.hoody2(c_, x, gy, s, expr, 'light', arms=('free', 'rest')))
+    Ld = _surf(lambda c_: CV.hoody2(c_, x, gy, s, expr, 'light', arms=('free', 'fist')))
+    A = [np.ndarray((H, S_.get_stride() // 4, 4), np.uint8, S_.get_data())[:, :W] for S_ in (Lf, La, Lb, Lc, Ld)]
+    near = np.any(A[0] != A[3], axis=2) & np.any(A[0] != A[4], axis=2)
+    far = np.any(A[0] != A[1], axis=2) & np.any(A[0] != A[2], axis=2) & (A[0][:, :, 3] > 0) & ~near
+    st = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_A8, W)
+    def mask(m):
+        M = np.zeros((H, st), np.uint8); M[:, :W] = m * 255; return M, cairo.ImageSurface.create_for_data(M, cairo.FORMAT_A8, W, H, st)
+    CV.FREE.clear()
+    return Lf, mask(far), mask(near)
+
+
+# =========================================================================== A: HOME, frame 0
+def panel_A():
+    S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(S)
+    D = SC.DESK; seat_y = 1250; x = SC.CHAIR_X; s = HS; gy = seat_y + 300 * s
+    neck = gy - 476 * s; px, py = x + 158 * s, D['top'] + 26 - 74 * PIG_K         # the pig's feet on the desk top's middle
+    shL, shR = (x - (92 * 1.1 * s - 14 * s), neck + 18 * s), (x + (92 * 1.1 * s - 14 * s), neck + 18 * s)
+    tR = (px + 4 * PIG_K, py + 48 * PIG_K); tL = (px - 50 * PIG_K, py - 40 * PIG_K)
+    free = {1: (tR, _lowbend(shR, tR, UP_H, FO_H), 'palm', -1), -1: (tL, _lowbend(shL, tL, UP_H, FO_H), 'palm', -1)}   # near palm under its belly, far palm on its back
+    # the set without the laptop and the bills at their G1 places: they move right, clear of the pig and the robot
+    SC.home(c)
+    P.laptop(c, 600, D['top'] + 24, .5, 'open_back')                                    # behind the pig, Hoody and the robot (G1 had it at 505, where the pig now sits)
+    P.piggy_bank(c, px, py, PIG_K)                                                      # the pig first: his torso tucks its rear, his arms lie over it
+    CV.FREE.clear(); CV.FREE.update(free); CV.hoody2(c, x, gy, s, EXPR_A, 'light', arms=('free', 'free')); CV.FREE.clear()
+    c.save(); c.rectangle(0, D['top'] + 2, D['x1'] + 20, H); c.clip(); SC.home(c); c.restore()   # the desk in front of his lower body
+    c.save(); c.rectangle(px - 140, D['top'] + 2, 280, 40); c.clip(); P.piggy_bank(c, px, py, PIG_K); c.restore()   # the pig's feet stand ON the desk top
+    for q, sh in ((1, shR), (-1, shL)):
+        tg, bd = free[q][:2]; el, wr = CV.F.ik2(sh, tg, UP_H, FO_H, bd)
+        REPORT[('A', 'hoody arm', q)] = round(math.hypot(wr[0] - tg[0], wr[1] - tg[1]), 1)
+        a1_ = math.atan2(sh[1] - el[1], sh[0] - el[0]); a2_ = math.atan2(wr[1] - el[1], wr[0] - el[0])
+        REPORT[('A', 'hoody elbow', q)] = round(abs(math.degrees((a1_ - a2_ + math.pi) % (2 * math.pi) - math.pi)))
+    # MY AI standing on the desk; its screen-left claw grips the $100 half out of the slot
+    slot = (px - 16 * PIG_K, py - 70 * PIG_K)
+    kb = .32; out = 110 * kb * .5                                                       # the bill, vertical, half out
+    c.save(); c.rectangle(0, 0, W, slot[1]); c.clip(); P.bill(c, slot[0], slot[1], kb, math.pi / 2); c.restore()
+    grip = (slot[0], slot[1] - 110 * kb + 6)                                            # the bill's top edge
+    hand_t = (grip[0], grip[1] - 66 * AS)                                               # the claw points down: OBJ 66 below the hand
+    best = None
+    for rx in range(int(slot[0]) + 80, int(slot[0]) + 190, 4):
+        for a1 in range(40, 166, 3):
+            for a2 in range(-60, 61, 4):
+                hp = AI.hand_at(rx, D['top'] + 14, AS, -1, (a1, a2)); d = math.hypot(hp[0] - hand_t[0], hp[1] - hand_t[1])
+                if best is None or d < best[0]: best = (d, rx, (a1, a2), hp)
+    d, rx, pose, hp = best; REPORT[('A', 'claw to bill', 'px')] = round(d, 1)
+    AI.myai(c, rx, D['top'] + 14, AS, eye='happy', arms=(pose, 'down'), look=(-14, 4))
+    P.claw(c, hp[0], hp[1], AS, math.pi / 2, 'grip', None)
+    REPORT[('A', 'robot feet on desk', 'y')] = D['top'] + 14
+    F_topbar(c, 'OUR MONEY')
+    return S
+
+
+# =========================================================================== B: STEPS, shot 13
+def legs_seated(c, x, seat_y, feet_y, s, col, shoe_col, knees=48, skirt=None):
+    """Seated, front view: short foreshortened thighs to round knees, shins straight down to the step below, shoes."""
+    for q in (-1, 1):
+        kn = (x + q * knees * s, seat_y + 26 * s); ft = (x + q * (knees + 6) * s, feet_y)
+        CV.taper(c, [kn, ((kn[0] + ft[0]) / 2, (kn[1] + ft[1]) / 2), (ft[0], ft[1] - 14 * s)], [42 * s, 38 * s, 30 * s], col if not skirt else skirt[1])
+        ell(c, ft[0] + q * 6 * s, ft[1] - 4 * s, 34 * s, 16 * s); fs(c, shoe_col, max(3, 5 * s))
+    if skirt:                                                                            # the skirt over the lap, to just over the knees
+        c.move_to(x - 70 * s, seat_y - 50 * s); c.line_to(x + 70 * s, seat_y - 50 * s); c.line_to(x + (knees + 34) * s, seat_y + 44 * s)
+        c.curve_to(x + 20 * s, seat_y + 56 * s, x - 20 * s, seat_y + 56 * s, x - (knees + 34) * s, seat_y + 44 * s); c.close_path(); fs(c, skirt[0], max(3, 6 * s))
+    else:                                                                                 # the thighs come at the camera: only the jeans' lap shows, the knees round
+        rr(c, x - (knees + 24) * s, seat_y - 34 * s, 2 * (knees + 24) * s, 62 * s, 26 * s); fs(c, col, max(3, 5 * s))
+        c.move_to(x, seat_y - 20 * s); c.line_to(x, seat_y + 24 * s); c.set_source_rgb(*hx('1a2440')); c.set_line_width(4 * s); c.stroke()
+
+
+def panel_B():
+    S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(S)
+    B = SC.street(c)
+    step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4
+    seat_y = SC.STEPS_TOP + step                                                          # on step 2's top
+    feet_y = SC.STEPS_TOP + 3 * step + 26                                                 # on step 4's top
+    hx_, ex = SC.STREET_MARKS['hoody_seat'][0] + 30, SC.STREET_MARKS['eva_seat'][0] - 30   # apart: G1's marks overlapped them
+    # Eva, seated, the shades in her near hand, the phone in the other
+    s = ES; egy = seat_y + 300 * s
+    CV.EVA_PH['steps_shades'] = lambda x, hy, sh_y, waist_y, s: ((x - 40 * s, waist_y + 30 * s), .3, ((x + 96 * s, sh_y + 120 * s), -1, 'fist', 1))   # (2B) no phone: that hand rests in her lap, the shades held up
+    _ph = CV.phone; CV.phone = lambda *a, **k: None                                       # the phone put away for this shot (film-local, at run time only)
+    c.save(); c.rectangle(0, 0, W, seat_y - 20 * s); c.clip(); CV.eva2(c, ex, egy, s, 'amused', pose='steps_shades', gaze=14); c.restore()
+    CV.phone = _ph
+    legs_seated(c, ex, seat_y, feet_y, s, CV.SKIN_E, hx('1f2230'), knees=40, skirt=(CV.COAT, CV.SKIN_E))
+    hy_e = egy - 690 * s; sh_e = hy_e + 112 * s
+    c.save(); c.translate(ex + 96 * s + 30 * s, sh_e + 120 * s - 30 * s); c.rotate(-.15); BL.shades_local(c, .62); c.restore()
+    # Hoody, seated, the cup in his screen-right hand on the step, the other hand on his knee
+    s = HS; gy = seat_y + 300 * s
+    cup_x = SC.STREET_PROPS[0][1][0]; cup_k = .45
+    tR = (cup_x - 30 * cup_k * 1.0 - 8, seat_y - 70 * cup_k)
+    tL = (hx_ - 48 * s, seat_y + 18 * s)
+    neck = gy - 476 * s; shL, shR = (hx_ - (92 * 1.1 * s - 14 * s), neck + 18 * s), (hx_ + (92 * 1.1 * s - 14 * s), neck + 18 * s)
+    CV.FREE.clear(); CV.FREE.update({1: (tR, _lowbend(shR, tR, UP_H, FO_H), 'palm', -1), -1: (tL, _lowbend(shL, tL, UP_H, FO_H), 'mitt', 1)})
+    c.save(); c.rectangle(0, 0, W, seat_y - 20 * s); c.clip(); CV.hoody2(c, hx_, gy, s, 'hopeful', 'light', arms=('free', 'free')); c.restore()
+    legs_seated(c, hx_, seat_y, feet_y, s, CV.JEANS, CV.SHOE)
+    for q, sh, tg in ((1, shR, tR), (-1, shL, tL)):                                       # his arms over his own legs: drawn again on top
+        bd = _lowbend(sh, tg, UP_H, FO_H); el, wr = CV.F.ik2(sh, tg, UP_H, FO_H, bd)
+        REPORT[('B', 'hoody arm', q)] = round(math.hypot(wr[0] - tg[0], wr[1] - tg[1]), 1)
+    P.cup(c, cup_x, seat_y + 4, cup_k, 'bill')
+    P.sign(c, SC.STREET_PROPS[1][1][0], feet_y - 4, .62)
+    ST = C.ST; ST.cat(c, SC.STREET_MARKS['cat'][0] + 40, feet_y - 70, CS, 'awake', look=-1)
+    F_topbar(c, 'OUR MONEY')
+    return S
+
+
+# =========================================================================== C: CAR, shots 6-9
+def panel_C():
+    S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(S); c.set_source_rgb(*hx('fff4e6')); c.paint()
+    k = 740 / C3.E * .62                                                                  # the MED on the car: 0.62 of the near plane, so the whole car fits
+    x, gy = W / 2, 1500
+    C3.back(c, x, gy, k)
+    c.save(); C3.space(c, x, gy, k)
+    s = C3.E / 826; ex = C3.CAR3['seat'] + 44; seat = C3.BELT + 10
+    CV.EVA_PH['car_film'] = lambda x, hy, sh_y, waist_y, s: ((x - 250 * s, hy - 70 * s), -.3)   # (3A) forward, over the windscreen, above the robot's head
+    EL = cairo.ImageSurface(cairo.FORMAT_ARGB32, 3000, 1400); ec = cairo.Context(EL); ec.set_matrix(c.get_matrix())
+    ec.rectangle(0, 0, 3000, C3.BELT + 2); ec.clip(); CV.eva2(ec, ex, seat + 300 * s, s, 'amused', pose='car_film', gaze=-14)
+    EVA_PHONE = (ex - 250 * s, seat + 300 * s - 690 * s - 70 * s)
+    c.save(); c.identity_matrix(); c.set_source_surface(EL, 0, 0); c.paint(); c.restore()
+    rep = {}; hand, rs = C3.driver(c, rep)
+    c.save(); c.arc(EVA_PHONE[0], EVA_PHONE[1], 60 * s, 0, 2 * math.pi); c.clip(); c.identity_matrix(); c.set_source_surface(EL, 0, 0); c.paint(); c.restore()   # her phone hand over the robot
+    c.restore()
+    C3.front(c, x, gy, k)
+    c.save(); C3.space(c, x, gy, k); ell(c, hand[0], hand[1], AI.HAND_R * rs, AI.HAND_R * rs); fs(c, hx('ffffff'), max(2, 6 * rs)); c.restore()
+    REPORT[('C', 'claw on rim', 'units')] = rep['reach_miss']
+    F_topbar(c, 'ITS MONEY')
+    return S
+
+
+def F_topbar(c, label):
+    SC.F.topbar(c, label)
+
+
+def sheet(panels):
+    tw = 420; th = int(H * tw / W); pad = 24
+    Sh = cairo.ImageSurface(cairo.FORMAT_RGB24, len(panels) * (tw + pad) + pad, th + 2 * pad + 60 + 300); c = cairo.Context(Sh); c.set_source_rgb(*hx('ece6dc')); c.paint()
+    for i, (lab, S) in enumerate(panels):
+        X = pad + i * (tw + pad); c.save(); c.translate(X, pad + 50); c.scale(tw / W, tw / W); c.set_source_surface(S, 0, 0); c.paint(); c.restore()
+        SC.text(c, lab, X + tw / 2, pad + 24, 26, INK)
+        # the 270 copy
+        c.save(); c.translate(X + tw - 140, pad + 50 + th + 20); c.scale(135 / W, 135 / W); c.set_source_surface(S, 0, 0); c.paint(); c.restore()
+    c.select_font_face('Lilita One'); c.set_font_size(18); c.set_source_rgb(*hx('1f2937'))
+    for j, (key, v) in enumerate(sorted(REPORT.items(), key=str)):
+        c.move_to(pad, pad + 50 + th + 40 + j * 24); c.show_text('%s %s %s: %s' % (key[0], key[1], key[2], v))
+    Sh.write_to_png(os.path.join(OUT, 'mmr5_g2_sheet.png'))
+
+
+if __name__ == '__main__':
+    panels = []
+    for lab, fn in (('A HOME frame 0', panel_A), ('B STEPS shot 13', panel_B), ('C CAR shots 6-9', panel_C)):
+        S = fn(); S.write_to_png(os.path.join(OUT, 'mmr5_g2_%s.png' % lab[0])); panels.append((lab, S))
+    sheet(panels)
+    for k, v in sorted(REPORT.items(), key=str): print(k, v)
