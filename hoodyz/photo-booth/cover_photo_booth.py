@@ -3,7 +3,7 @@ and a 2-4 word headline, drawn as vectors from the film's own shot renderers thr
 series bar and the caption off, the brand once and small.
   A  ONE PHOTO TOGETHER.  ensemble of reactions after the take-back (s7b): Hoody deadpan to us, Eva laughing, MY AI beaming
   B  WHERE AM I?!         outrage (s5b): Hoody snatches the strip up, every photo is the robot
-  C  ITS PHOTO.           the shove (shot 1, f12): MY AI's elbow pushes Hoody out of his own photo; plain curtain behind
+  C  ONE PHOTO TOGETHER. (v2; v1 ITS PHOTO.) the shove (shot 1, f12): MY AI's elbow pushes Hoody out of his own photo; plain curtain behind
 python3 cover_photo_booth.py [--face EXPR] -> cover_A.png, cover_B.png, cover_C.png, cover.png (the pick), stills/cover_checks.png"""
 import os, sys, cairo
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -11,6 +11,7 @@ import cover_lib as L
 from kit import txt, WHITE, YEL, INK, NAVY, rr, fs
 X, F, W, H = L.X, L.F, L.W, L.H
 PICK = 'C'
+CAM_C = (500, 790, 1.22)                      # v2: pulled back, his hair inside the frame, faces nearer a quarter of the width
 FACE_C = ['blown']                            # picked from the 120 px face strip (shock, panic, blown, confused, dawning): outrage reads
 
 def title(c, lines, y0, size=150):
@@ -44,8 +45,10 @@ def cover(v):
         if FACE_C[0]: F.hoody = lambda c_, f, pop=0.0, expr='happy', back_drop=0.0: oh(c_, f, pop, FACE_C[0], back_drop)
         try: r = L.rec(lambda: F.booth(12))
         finally: F.hoody = oh
-        L.shoot(c, r, 520, 890, 1.55)
-        title(c, [('ITS', WHITE, 150), ('PHOTO.', YEL, 190)], 330)
+        L.shoot(c, r, CAM_C[0], CAM_C[1], CAM_C[2])
+        title(c, [('ONE PHOTO', WHITE, 130), ('TOGETHER.', YEL, 150)], 430)
+        F.topbar(c, 'ITS PHOTO')                                # v2 (Tomas A, 13 Dec): the series' bar, as on every Hoodyz cover
+        return s
     brand(c)
     return s
 
