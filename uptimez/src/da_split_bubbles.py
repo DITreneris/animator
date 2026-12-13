@@ -30,9 +30,9 @@ LINES = [
     ("L5", "15a", 12.36, "2.2", "SOFIA", "Who's this?", None, None, None, [(255, 355, 55), (430, 505, 38)], False),   # (12 Dec
     # audit: her head was typed 15 px low and the tip landed on her shoulder: re-measured on the frame)
     ("L6", "15a", 13.70, "2.2", "FATHER", "An expense.", (255, 355, 55), (255, 380), None, [(430, 520, 40)], False),
-    ("L7", "15a", 16.30, "2.4", "DON", "I want you to spy on me.", (186, 405, 60), (193, 440), (181, 345), [(355, 385, 52)], False),
-    ("L8", "15a", 18.07, "2.4", "PAM", "...For you?", (355, 385, 52), (355, 425), None, [(186, 405, 60)], False),
-    ("L9", "15a", 19.27, "2.4", "DON", "That's what I said.", (186, 405, 60), (176, 445), (181, 345), [(355, 385, 52)], False),
+    ("L7", "15a", 16.30, "2.4", "DON", "I want you to spy on me.", (157, 405, 60), (164, 440), (152, 345), [(355, 385, 52)], False),
+    ("L8", "15a", 18.07, "2.4", "PAM", "...For you?", (355, 385, 52), (355, 425), None, [(157, 405, 60)], False),
+    ("L9", "15a", 19.27, "2.4", "DON", "That's what I said.", (157, 405, 60), (147, 445), (152, 345), [(355, 385, 52)], False),
     ("L10", "15a", 21.07, "3.1", "DON", "Pam! Coffee.", (355, 455, 58), (360, 508), (345, 398), [], False),
     ("L11", "15a", 25.07, "3.3", "CLIENT", "Pam. We need you.", None, None, None, [(95, 385, 50)], False),
     ("L12", "15a", 29.94, "3.4", "DON", "Mom! That's for THEM!", (127, 250, 56), (127, 282), (122, 195), [(451, 365, 55)], False),
@@ -62,7 +62,7 @@ LINES = [
 NAMES = {"SOFIA": "SOFÍA", "CLIENT": "CLIENT", "PAM": "PAM", "FATHER": "FATHER", "ROBOT": "ROBOT"}
 HOLD_MIN = {"L2": 1.2, "L3": 1.15, "L5": 1.2, "L14": 1.3}                                  # seconds on screen at least (12 Dec cold test)
 # the drawer's first pick put the tip on Don's headset (his right cheek) or the box over the face beside him: overhead
-TOP = {"L3", "L9", "L12", "L23", "L26", "L28"}
+TOP = {"L7", "L3", "L9", "L12", "L23", "L26", "L28"}
 # the wall on the other side, not the button rail: the tip measured on that cheek (speech.draw's aim)
 AIM = {"L6": (210, 380)}
 

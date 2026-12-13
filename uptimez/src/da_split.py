@@ -128,6 +128,7 @@ AT24 = {"a5": 0.25, "a6": 2.55, "a7": 3.6}                        # Don's offer;
 W24 = [(0.0, 0.0), (0.5, 0.40), (1.4, 0.80), (1.87, 1.27), (2.4, 1.80)]   # her clock: raise, wait, slip, take, home
 
 
+DON24DX = -14                                                       # (13 Dec, Tomas at 0:18: "the elbow's angle is bad")
 STEP24 = 0                                                          # (12 Dec audit) v21: 26, his step in to her. Their shoulders
 # were then 26 apart: his giving forearm came back across his own body, the palm pointing back along it, its wrist a stub on
 # his shirt. He stays on his mark and offers the mug out to her: the wrist right of his shoulder, the mug in the gap.
@@ -183,7 +184,7 @@ def s24_cast(t):
     def cast(k_):
         h = {}
         px, pf = MARKS["pam_counter"]
-        x, f = MARKS["don_gift"]; dl.DON_FEET[0] = (x, f)
+        x, f = MARKS["don_gift"]; x += DON24DX; dl.DON_FEET[0] = (x, f)
         s_ = SC["don"]; sp = SC["pam"]
         ms = cu.MUG_FLOOR * sp / 0.54
         raise_ = ease(seg(td, 0.0, 0.40))
