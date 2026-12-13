@@ -1,0 +1,7 @@
+node_modules/
+out/
+art/
+film.cjs
+full.wav
+speech.wav
+effects.wav
