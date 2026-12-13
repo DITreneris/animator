@@ -21,7 +21,7 @@ These rules apply to the episodes in this folder only, not to the rest of the re
    - **Held props sit in the hands:** compute the hand positions (`hand_at`) and put the handle, guitar or rose there. If the pose can't reach, change the pose.
    - **No floating limbs:** a hand comes out of a sleeve, and the sleeve out of the body or the frame edge. A close-up holding a guitar shows the arms.
    - **Props measured on every frame, not looked at:** wrap the prop's draw call, render the whole film and print its position per shot; compare with the prop timeline. A shot that draws its own copy of a prop is how they drift.
-   - **The apps' dead zones** (Reels, TikTok and Shorts combined, at 1080×1920): every text box inside **x 60-960, y 210-1600**, measured on every frame including a bubble's pop and anything drawn under the camera's push; keep the story above ~1700 px and anchor a push-in at the ground line. Each episode registers its text boxes and runs a safe-zone gate (see `thank-you/v2/safe.py`).
+   - **The apps' dead zones** (Reels, TikTok and Shorts combined, at 1080×1920): every text box inside **x 60-960, y 210-1600**, measured on every frame including a bubble's pop and anything drawn under the camera's push; keep the story above ~1700 px and anchor a push-in at the ground line. Each episode registers its text boxes and runs a safe-zone gate (see `thank-you/v2/safe.py`). **The gate covers every frame of the film,** not the shot it was written for, and draws TikTok's and Shorts' own UI boxes on one frame per shot (`photo-booth/deadzones.py`; its `safe.py` saw 37 of 498 frames, lesson 292).
    - **Speech tails:** one style per film; the speaker is named in the shot list, never picked by the builder; a tail ends beside the speaker's face (Hoody: 20 px beside the ear at mouth height; robots: from the side to the face screen, never via the antenna), measured per frame; a robot's antenna glows while it talks. Compute the tip from the speaker's rig and pass it through the camera's transform (a push or a pull-back moves the face); crop every bubble at full size and look where the tail ends before any render (Every Failure p9: four of five tails ended on an antenna, a prop or hair, lesson 289).
    - **Text is fitted by measuring** it against its card or plate, with 30 px margins; crop every label at full size to check nothing covers it.
 5. **Motion check** (`python3 hoodyz/motion.py film.mp4 cuts.json`): no shot under ~0.8 unless it is a deliberate hold (a deadpan, a reaction held after the gag). A reaction is a take, not a face swap. Everyone breathes. Also measure the share of pixels that change per half second: a stretch near 0 % that is not one of the film's named holds is dead time, and a montage near 1 % reads as slow (Every Failure, lesson 289).
@@ -64,6 +64,10 @@ After the scene gates pass, animate in this order, with a still or a clip to Tom
 Props that change owner get a **prop sheet** first (`prop-sheet` skill): contrast against the surface they lie on, a silhouette that reads at 270 px, one design and one size in every shot.
 
 A review that asks to undo one of Tomas's picks (the loop, a prop's size, a camera) is answered with the cost and shown to him as a choice; it is never applied.
+
+## Covers (Photo Booth, lesson 292)
+- Every Hoodyz cover keeps the series bar (HOODYZ badge, ME + MY AI, the episode's label); the headline never repeats the label. Put the earlier covers side by side before the first sketch; the rest is `docs/rules-covers.md` and the `cover` skill.
+- Lip sync reaches only faces that use `op`: test every face a speaker uses while talking (Photo Booth's 'blown' drew a fixed mouth; wrapped in the film, `life.py`).
 
 ## Continuity gate (Perfect Date v2.4)
 - "QA passes" was claimed while the finale jumped: no gate measured camera scale, character position or arm pose between neighbouring frames, and the cold-viewer test at 4 fps cannot see a 1-frame snap.
