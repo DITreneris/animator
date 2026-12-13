@@ -83,6 +83,9 @@ def _ik(sh, tg, UP, FO):
     sols = [F.ik2(sh, tg, UP, FO, b) for b in (-1, 1)]
     return max(sols, key=lambda e: e[0][1]), (-1, 1)[max(range(2), key=lambda i: sols[i][0][1])]
 
+GLASS_K = 1.0                                                            # R3 (13 Dec): a pose may draw the glass bigger
+HANDS = {}                                                               # R3: (key, 'L'|'R') -> (wrist, dir, HW, skin, ts, shape): a hand drawn again over a contact
+
 def glass(c, x, y, s):
     """A cocktail glass, the stem's middle at (x, y): bowl, stem, foot, an olive."""
     c.move_to(x - 44 * s, y - 92 * s); c.line_to(x + 44 * s, y - 92 * s); c.line_to(x, y - 34 * s); c.close_path(); fs(c, hx('e9f6ff'), max(3, 5 * s))
@@ -94,13 +97,14 @@ def glass(c, x, y, s):
 
 def handbag(c, x, y, s, col):
     """A small handbag hanging from a short strap; (x, y) = where the strap is gripped."""
-    c.move_to(x - 16 * s, y + 46 * s); c.curve_to(x - 14 * s, y - 4 * s, x + 14 * s, y - 4 * s, x + 16 * s, y + 46 * s)
+    c.move_to(x - 16 * s, y + 46 * s); c.curve_to(x - 18 * s, y - 62 * s, x + 18 * s, y - 62 * s, x + 16 * s, y + 46 * s)   # R3: the strap's loop shows above the fist
     c.set_source_rgb(*INK); c.set_line_width(9 * s); c.stroke_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(4 * s); c.stroke()
     rr(c, x - 44 * s, y + 44 * s, 88 * s, 58 * s, 14 * s); fs(c, col, max(3, 5 * s))
     c.move_to(x - 44 * s, y + 66 * s); c.line_to(x + 44 * s, y + 66 * s); c.set_source_rgb(*INK); c.set_line_width(4 * s); c.stroke()
     ell(c, x, y + 68 * s, 7 * s, 7 * s); fs(c, GOLD, max(2, 3 * s))
 
-def woman(c, x, gy, s, key, expr='evacalm', gaze=0):
+def woman(c, x, gy, s, key, expr='evacalm', gaze=0, arms=None):
+    """arms (opt-in, silhouette tests and poses): {'L'|'R': (target, shape, prop)} replaces that arm's job; None = the sheet pose."""
     L = LOOKS[key]; SK = L['skin']
     hy = gy - 690 * s; hipy = gy - 300 * s; waist_y = hy + 300 * s; sh_y = hy + 112 * s
     # legs: A carries her weight on the other leg from Eva (mirrored); B stands straight, feet together
@@ -125,11 +129,14 @@ def woman(c, x, gy, s, key, expr='evacalm', gaze=0):
     else:
         jobs = [(shl, (shl[0] - 34 * s, shl[1] + 196 * s), 'mitt', -1, None),                     # a little out from the body, the elbow eased
                 (shr, (shr[0] + 30 * s, shr[1] + 196 * s), 'fist', 1, 'bag')]                         # the bag hanging from her hand
-    for sh, tg, shape, ts, prop in jobs:
+    if arms:
+        jobs = [(sh, *(arms.get(k, (tg, shape, prop))[:1]), arms.get(k, (tg, shape, prop))[1], ts, arms.get(k, (tg, shape, prop))[2]) for k, (sh, tg, shape, ts, prop) in zip('LR', jobs)]
+    for side, (sh, tg, shape, ts, prop) in zip('LR', jobs):
         (el, wr), bd = _ik(sh, tg, UP, FO)
         n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1; d = ((wr[0] - el[0]) / n, (wr[1] - el[1]) / n)
         hc = (wr[0] + d[0] * .55 * HW, wr[1] + d[1] * .55 * HW)                                       # the fist's middle
-        if prop == 'glass': glass(c, hc[0], hc[1] - 6 * s, s)                                       # the object first, the fingers over its stem
+        HANDS[(key, side)] = (wr, d, HW, SK, ts, shape)
+        if prop == 'glass': glass(c, hc[0], hc[1] - 6 * s * GLASS_K, s * GLASS_K)                                       # the object first, the fingers over its stem
         if prop == 'bag': handbag(c, hc[0], hc[1] - 4 * s, s, hx('1d1a24'))
         CV.mitt(c, shape, wr, d, HW, SK, ts, lw=5)
         CV.arm2(c, sh, tg, UP, FO, bd, AW, SK, lw=5)
@@ -159,9 +166,9 @@ def woman(c, x, gy, s, key, expr='evacalm', gaze=0):
     else:                                                    # a straight column dress: a wide boat neck, below the knee, no waist seam
         hem_y, top = gy - 168 * s, sh_y + 8 * s                                                     # v6.1: sleeveless, a high round neck; the shoulders show
         c.move_to(x - sw * .62, top + 6 * s); c.curve_to(x - sw * .7, top + 60 * s, x - sw * .76, top + 100 * s, x - ww * .92, waist_y)
-        c.curve_to(x - ww * 1.38, waist_y + 70 * s, x - ww * 1.3, hem_y - 80 * s, x - ww * 1.12, hem_y)          # v6.1: the waist in, a hip line, then straight down
+        c.curve_to(x - ww * 1.28, waist_y + 56 * s, x - ww * 1.24, hem_y - 100 * s, x - ww * 1.12, hem_y)          # v6.1 the waist in, a hip line; R3 the curve softer
         c.line_to(x + ww * 1.12, hem_y)
-        c.curve_to(x + ww * 1.3, hem_y - 80 * s, x + ww * 1.38, waist_y + 70 * s, x + ww * .92, waist_y)
+        c.curve_to(x + ww * 1.24, hem_y - 100 * s, x + ww * 1.28, waist_y + 56 * s, x + ww * .92, waist_y)
         c.curve_to(x + sw * .76, top + 100 * s, x + sw * .7, top + 60 * s, x + sw * .62, top + 6 * s)
         c.curve_to(x + 30 * s, top + 30 * s, x - 30 * s, top + 30 * s, x - sw * .62, top + 6 * s); c.close_path(); fs(c, L['dress'], max(3, 7 * s))
         c.move_to(x - 10 * s, waist_y + 60 * s); c.line_to(x - 12 * s, hem_y - 6 * s); c.set_source_rgb(*L['dress_d']); c.set_line_width(5 * s); c.stroke()
