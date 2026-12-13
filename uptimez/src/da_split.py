@@ -894,6 +894,30 @@ def s32b_surface(t):
     return S3.render_shot("3.2b", t)
 
 
+# ---- 15a 4.1: Don's elbow when he draws the cup in (13 Dec, Tomas at 0:34) ------------------------------------------------
+CAM41 = (522.0089982003599, 746.0, 1.667)   # the scene build's own camera for 4.1 (camera_of gives another one after this
+                                            # file's _setup: measured, the redraw then matches v21's frames to 1 %)
+HOME41 = (64, 100)                          # v21: (40, 116): the saucer came in to his belly and the arm folded to a "<";
+                                            # held out beside him at his waist the elbow hangs and the forearm is level
+_S41 = {}
+
+
+def s41_surface(t):
+    import inspect
+    import da_anim_s4 as S4
+    if "fn" not in _S41:
+        src_ = inspect.getsource(S4.s41_parts)
+        for a, b in (("(dx + 40 - B0[0])", "(dx + _HOME[0] - B0[0])"),
+                     ("(df - 116 * sd / 0.6 - B0[1])", "(df - _HOME[1] * sd / 0.6 - B0[1])")):
+            assert src_.count(a) == 1, a
+            src_ = src_.replace(a, b)
+        ns = dict(vars(S4)); ns["_HOME"] = HOME41; ns["_MEM"] = {}
+        exec(compile(src_, "<s41 split>", "exec"), ns)
+        _S41["fn"] = ns["s41_parts"]
+    cast, back = _S41["fn"](t)
+    return S4.frame(cast, CAM41, tag=True, clips=18, office=dict(client="seated", sofia=True, mug=True), back=[back])
+
+
 def s51_surface(t):
     import da_anim_s5 as S5
     return S5.s51_surface(t)
@@ -1225,7 +1249,7 @@ EPISODES = {
         src("s3", "da_anim_s3", "3.3r"),
         ("new", "3.4", LEN34C, "s34_cast", [(0.12, "quiet steps", 0.6), (0.3, "skid", 0.5), (2.3 + 0.27 - CUT34[1], "skid", 0.6),
                                             (4.25 - CUT34[1], "needles", 0.4)], {"a8": AT34["a8"] - CUT34[1], "mom": 3.9 - CUT34[1]}),
-        src("s4", "da_anim_s4", "4.1"),
+        ("re", "4.1", src("s4", "da_anim_s4", "4.1"), "s41_surface"),      # (13 Dec: redrawn for his elbow)
         ("re", "5.1", src("s4", "da_anim_s4", "5.1"), "s51_surface"),
         trim(src("s4", "da_anim_s4", "4.2"), tail=TRIM42), trim(src("s4", "da_anim_s4", "4.3"), head=TRIM43),
         ("new", "5.2", LEN52 - CUT52, "s52_surface", [(0.05, "cup clink", 0.5), (1.35 - CUT52, "slurp", 0.6), (2.0 - CUT52, "cup clink", 0.5),
