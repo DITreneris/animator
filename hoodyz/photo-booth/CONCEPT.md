@@ -125,9 +125,13 @@ EXT wide: Hoody and Eva the same height, MY AI 0.6.
 ## Cover (13 Dec, /cover, rules-covers.md, lessons 45-48 and 284)
 cover_photo_booth.py draws three covers as vectors from the film's own shot functions through a cover camera
 (cover_lib.py: their surfaces made RecordingSurfaces, the bar and caption off, the booth's sign word off), not cropped frames:
-A ONE PHOTO TOGETHER. (s7b ensemble), B WHERE AM I?! (s5b outrage), C ITS PHOTO. (the shove, the pick: outrage vs a
+A ONE PHOTO TOGETHER. (s7b ensemble), B WHERE AM I?! (s5b outrage), C ITS PHOTO. (v1; the shove, the pick: outrage vs a
 beaming robot, its elbow in his side, a plain curtain under the title). Hoody's face in C picked at 120 px (blown).
 cover.png = C; stills/cover_checks.png (full, 120 px, grid crop), stills/cover_faces.png.
+v2 (Tomas A, 13 Dec): side by side with every Hoodyz cover (stills/series_covers.png) C was the only one without the
+series bar, and its headline repeated the label. Now: the bar with ITS PHOTO, the headline ONE PHOTO TOGETHER., the
+camera pulled back (1.55 -> 1.22) so his hair fits, the bottom pill gone (stills/cover_v1_v2.png). The bar's top sits
+18 px above the grid crop, as on every series cover; his raised thumb is cut at the left edge.
 
 ## Release
 photo_booth.mp4: v13 with sound, 1080x1920, 30 fps, 498 frames (16.6 s loop).

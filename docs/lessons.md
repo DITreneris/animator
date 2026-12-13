@@ -1657,3 +1657,35 @@ After the freeze (lesson 290) V9 was rebuilt as one master scene, passed its gat
 - **A review's fix that undoes one of his picks is shown as a choice.** "Trim the opening card" would have broken the loop he chose; "enlarge the medal 20 %" contradicted his +12 %. Both went back to him as options with the cost named.
 
 Left open on purpose (README): the robot stands up from the seat across a cut; in the wide shot Hoody's dark sleeve melts into the night; Eva's body barely moves.
+
+## 292. *Photo Booth*: a safe gate that saw 37 frames, a shout that could not speak, and a cover that dropped the series bar (13 Dec)
+
+Hoodyz *Photo Booth* (`hoodyz/photo-booth/`, branch `photo-booth`): from the v6 package to the released loop
+`photo_booth.mp4` (16.6 s, 498 frames) in two days, with 25 locked keys (`regress.py`, `film.py --keys`) held exact
+through every polish round. What the last day taught:
+
+- **A safe-zone gate covers the whole film, not the shot it was written for.** `safe.py` was built for shot 1 and
+  passed for days while it measured 37 of 498 frames. `deadzones.py` measures every frame's text boxes (caption and
+  both label pops) against the combined box and against TikTok's and Shorts' own UI boxes, and draws both apps'
+  zones on one frame per shot. It found 4 frames (the popped label shrinking back into the bar, 42 px past x 960)
+  and the exterior shots' feet, dog and robot legs under TikTok's caption band: inside the series rule, covered by a
+  long caption.
+- **A custom face ignores the spoken mouth.** Lip sync came from the repo's way (each take's per-frame loudness
+  drives `op`, Perfect Date `render.py`); it moved the mouth in shot 9 and did nothing in shot 5, where his shout
+  face (`chars.face` 'blown') draws a fixed mouth. Fixed in the film only (`life.py` wraps `face` in every kit copy,
+  the mouth's height follows `op` while he speaks, never on a key); `chars.py` untouched. Test every face a speaker
+  uses (as `rules-lipsync.md` says, and as lesson 285 found with "smug").
+- **Moving a sound effect onto its action can mask the line after it.** The snatch whoosh moved 2 frames to the new
+  yank; at 0.28 s long it now ended 0.08 s into "Where am I?", and speech recognition heard "I'm afraid of you"
+  (0 %). Shortened to 0.18 s: 100 %. `qa.py` after every mix change caught it; a timing fix is a mix change.
+- **Read the series' own covers before the cover rules.** The first cover followed `rules-covers.md` §1.7–8 ("no
+  bands", "the brand once, small") and dropped the ME + MY AI bar for a small pill at the bottom, then used ITS
+  PHOTO as the headline. Side by side with all eleven Hoodyz covers on main (`stills/series_covers.png`) it was the
+  only one without the bar: the series bar IS the one small brand, and the headline must not repeat its label.
+  v2: the bar with ITS PHOTO, ONE PHOTO TOGETHER., the camera pulled back until his hair fits.
+- **A cover from the film's shot functions, as vectors, through its own camera.** `cover_lib.py` runs a shot
+  function with its 1080x1920 surfaces made `cairo.RecordingSurface`s (the bar, the caption and the booth's sign
+  word switched off), then paints the recording scaled about any point: the film's own drawing and state, crisp at
+  any zoom, not a cropped frame. Code that captures device points (`user_to_device`) still works, because inside the
+  recording the transform is the identity.
+

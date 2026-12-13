@@ -41,9 +41,13 @@ The test before anything is drawn, in one line each:
    set's own signs for the cover if needed.
 7. **No bands.** No black strip, no company-name card, no empty third. If there is space left, the faces are too small.
 8. **The brand once, small.** One lockup at most, never twice; the series is said by the characters and the style.
+   **A series that has its own lockup keeps it:** before the first sketch, put the series' earlier covers side by
+   side. Hoodyz covers all carry the ME + MY AI bar with the episode's label; that bar is the one brand, not a band,
+   and the headline never repeats its label (lesson 292: *Photo Booth* v1 dropped it, v2 put it back).
 9. **Draw it with the film's rigs and canon looks** (characters/README in DITreneris/uptimez: office looks unless
    the cover is for an episode with its costume), and the film's own title type (the trailer's slam, Lilita One for
-   the jokes). A cropped film frame keeps the film's clutter.
+   the jokes). A cropped film frame keeps the film's clutter. A shot function can be drawn as vectors through a cover camera
+   (`hoodyz/photo-booth/cover_lib.py`: its surfaces as RecordingSurfaces, then painted scaled; lesson 292).
 
 ## 2. Measure before showing
 
