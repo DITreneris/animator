@@ -1,0 +1,64 @@
+{
+ "commit": "b20fc2d4f76fe06dd0828001556a9b7ffc8ad87b",
+ "known_canon": [
+  "canon_sync:     docs/rules-hands-and-phones.md: differs from uptimez 35776b6 (edit it in uptimez, then --pull)"
+ ],
+ "films": {
+  "tg_anim4": {
+   "0": "21d9072daa6bd5e6a37da7d3ed2e88e2",
+   "19": "91935baa4fc12109991a63399e82987b",
+   "58": "f6f9a532873f4d8f8c7cd3f21a2deaed",
+   "98": "6328e2030abdc8ccf63051c9083cbc36",
+   "164": "0a7c6275680b4f7dc042e529b774b156",
+   "237": "ccf2f0c7f073d4392625233d4c93dfd9",
+   "276": "f789cfcca93eabdd64575c6a625900c2",
+   "312": "54af52409cdd527224424e106f679385",
+   "351": "9d4ee23ca85b75265f9d51eb46e84907",
+   "438": "f5a32a6862f06e37ee142a787356b25f",
+   "534": "cec226c2be7abe14eaac314ae84d08c3",
+   "586": "eb4333c61cc528dbff4f0c182325c709",
+   "640": "ac4d3a2ca2c4ffee59d2de1068a7eec1",
+   "680": "55675291e5c742dccdbb13dc44c03335",
+   "749": "d0796ee72ed79b11422d300016bc81e7",
+   "828": "61a336b462f6400cfa73d55ae332a697",
+   "882": "3a3ea20a31fbe3a51f87222128116ef9",
+   "921": "11a3fbd86356cb8f9745ef4908b28d5c",
+   "983": "a9161f5bcd1559dbcb4b16008b3db9aa",
+   "1068": "b0784fcc6324f80984e73373571281ba",
+   "1108": "69efa5d5c7dcf255d552c6a3f1a50498",
+   "1117": "8b9202ce57ec9c0a7a5e53f7d2c37583"
+  },
+  "mf_anim6": {
+   "0": "1a0b203c871e70cfbeb43a36ef68a007",
+   "244": "1461f5230679d1e37538f8c83266fa5b",
+   "488": "5635eeb4ef7171f30f2935df3e1c2e7c",
+   "731": "4728f2553ef1f587d61a2fd965364d73",
+   "975": "9e98affc93e4b4e289f7b78cb1111aa6",
+   "1219": "2feb165dbfe4c131eddaeb07f9577922"
+  },
+  "ss_anim6": {
+   "0": "1d696b0609c97f8400e61ae063f5ff19",
+   "257": "e814ac46bce419d58fda55e2e675292b",
+   "514": "c413906f036f5ac14997e9a444993a57",
+   "770": "eef70bf160f8a11525314ef87392886f",
+   "1027": "c2012caa868876d7732c659fa3465ba6",
+   "1284": "1d696b0609c97f8400e61ae063f5ff19"
+  },
+  "xmas_anim11": {
+   "0": "c6b4d2030936f7a58ccfdc7f7a72262e",
+   "197": "3ad55f87481c420db6a4b02c364516a8",
+   "394": "eb95667a1ee39fc559dc99e6b8082d53",
+   "592": "13a4c3ac74fd2d968ed8f2b7b57b44cf",
+   "789": "33b6236f5c75ef16e45af87684f130e5",
+   "986": "f352a399261cc3ecd4069047628c2719"
+  },
+  "iwry_v3": {
+   "0": "70fcef50360ea5542c21111d3d18d823",
+   "150": "f58f9926ae1b9c0124e806e8479e6ff6",
+   "300": "355729c59403c4c9a6b1f58349917f9e",
+   "449": "0f0717f433a80a857b90fee21f17c383",
+   "599": "650213dc4fd06da2f67375a3c84d3bcb",
+   "749": "dbe85d531c4cf8e32a54c3213913276e"
+  }
+ }
+}
