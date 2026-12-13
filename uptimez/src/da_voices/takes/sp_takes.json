@@ -1,0 +1,911 @@
+{
+ "a1": {
+  "ep": "15a",
+  "shot": "1.5",
+  "who": "DON",
+  "line": "Forget them.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 0.81,
+  "exact": 3,
+  "asr": [
+   "Forget them.",
+   "Forget them.",
+   "forget them."
+  ]
+ },
+ "a2": {
+  "ep": "15a",
+  "shot": "1.5",
+  "who": "ROBOT",
+  "line": "Four cents each.",
+  "gain": 1.0,
+  "pick": "R",
+  "len": 0.96,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.98,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "more sense each.",
+     "more sense each",
+     "more sense each.",
+     "[with the line before] Lie gave them four cents each",
+     "[with the line before] Lighave them. Four cents each.",
+     "[with the line before] Lie gave them four cents each"
+    ]
+   },
+   "B": {
+    "len": 0.98,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "more sense each.",
+     "more sense each",
+     "more sense each.",
+     "[with the line before] Lie gave them four cents each",
+     "[with the line before] Lighave them. Four cents each.",
+     "[with the line before] Lie gave them four cents each"
+    ]
+   },
+   "C": {
+    "len": 0.96,
+    "ok": 2,
+    "exact": 0,
+    "asr": [
+     "4 cents each",
+     "4 cents each",
+     "for a sense each.",
+     "[with the line before] Lie gave them four cents each",
+     "[with the line before] Liave them. 4 cents each.",
+     "[with the line before] Lie gave them four cents each"
+    ]
+   },
+   "D": {
+    "len": 0.91,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "for a sense eat.",
+     "4 cents each",
+     "more sense each.",
+     "[with the line before] Lighave them. Four cents each.",
+     "[with the line before] Lie gave them four cents each.",
+     "[with the line before] Lie gave them four cents each"
+    ]
+   }
+  },
+  "give": "Four cents each.",
+  "retake_speed": "A",
+  "exact": 2,
+  "asr_R": [
+   "more sense each.",
+   "more sense each",
+   "more sense each.",
+   "Live them. More sense eat.",
+   "Live them. Four cents each.",
+   "Live them. More sense eat."
+  ],
+  "robot_cfg": [
+   0.98,
+   4,
+   0.18,
+   0.35
+  ],
+  "note": "heard '4 cents each' 2/3 (the series robot settings)"
+ },
+ "a3": {
+  "ep": "15a",
+  "shot": "2.2",
+  "who": "SOFIA",
+  "line": "Who's this?",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 0.72,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.74,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Who's this?",
+     "Who's this?",
+     "Who's this?"
+    ]
+   },
+   "B": {
+    "len": 0.72,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Who's this?",
+     "Who's this?",
+     "Who's this?"
+    ]
+   },
+   "C": {
+    "len": 0.68,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Who's this?",
+     "Who's this?",
+     "Who's this?"
+    ]
+   },
+   "D": {
+    "len": 0.6,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Who's this",
+     "Who's this?",
+     "Who's this?"
+    ]
+   }
+  }
+ },
+ "a4": {
+  "ep": "15a",
+  "shot": "2.2",
+  "who": "FATHER",
+  "line": "An expense.",
+  "gain": 1.0,
+  "pick": "R",
+  "len": 1.52,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.52,
+    "ok": 0,
+    "exact": 0,
+    "asr": [
+     "on exp",
+     "on",
+     "on ex"
+    ]
+   },
+   "B": {
+    "len": 1.42,
+    "ok": 1,
+    "exact": 0,
+    "asr": [
+     "on Expense.",
+     "on",
+     "on"
+    ]
+   },
+   "C": {
+    "len": 1.33,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "on Expense.",
+     "on",
+     "on",
+     "[with the line before] Who's this? On Expense.",
+     "[with the line before] Who's this? On Expense.",
+     "[with the line before] Who's this? On Expense."
+    ]
+   },
+   "D": {
+    "len": 1.33,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "on Expense.",
+     "on",
+     "on",
+     "[with the line before] Who's this? On Expense.",
+     "[with the line before] Who's this? On Expense.",
+     "[with the line before] Who's this? On Expense."
+    ]
+   }
+  },
+  "give": "An expense.",
+  "retake_speed": "A",
+  "exact": 0,
+  "asr_R": [
+   "on exp",
+   "on",
+   "on ex",
+   "Who's this? On X-Men's.",
+   "Who's this? On X-Men's.",
+   "Who's this? On X-Men's."
+  ]
+ },
+ "a5": {
+  "ep": "15a",
+  "shot": "2.4",
+  "who": "DON",
+  "line": "I want you to spy on me.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.53,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.74,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I want you to spy on me.",
+     "I want you to spy on me.",
+     "I want you to spy on me."
+    ]
+   },
+   "B": {
+    "len": 1.53,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I want you to spy on me.",
+     "I want you to spy on me.",
+     "I want you to spy on me."
+    ]
+   },
+   "C": {
+    "len": 1.53,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I want you to spy on me.",
+     "I want you to spy on me.",
+     "I want you to spy on me."
+    ]
+   },
+   "D": {
+    "len": 1.42,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I want you to spy on me.",
+     "I want you to spy on me.",
+     "I want you to spy on me."
+    ]
+   }
+  }
+ },
+ "a6": {
+  "ep": "15a",
+  "shot": "2.4",
+  "who": "PAM",
+  "line": "For you?",
+  "gain": 0.85,
+  "pick": "R",
+  "len": 0.7,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.93,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "and for you",
+     "and for you",
+     "and for you",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you."
+    ]
+   },
+   "B": {
+    "len": 0.87,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "and for you",
+     "And for you",
+     "and for you.",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you."
+    ]
+   },
+   "C": {
+    "len": 0.87,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "and for you",
+     "And for you",
+     "and for you.",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you."
+    ]
+   },
+   "D": {
+    "len": 0.76,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "and for you",
+     "And for you",
+     "and for you.",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you.",
+     "[with the line before] I want you to spy on me. And for you."
+    ]
+   }
+  },
+  "give": "For you?",
+  "retake_speed": "B",
+  "exact": 3,
+  "asr_R": [
+   "for you",
+   "for you",
+   "for you."
+  ]
+ },
+ "a7": {
+  "ep": "15a",
+  "shot": "2.4",
+  "who": "DON",
+  "line": "That's what I said.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.19,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.2,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "That's what I said.",
+     "That's what I said",
+     "That's what I said."
+    ]
+   },
+   "B": {
+    "len": 1.19,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "That's what I said.",
+     "That's what I said.",
+     "That's what I said."
+    ]
+   },
+   "C": {
+    "len": 1.15,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "That's what I said.",
+     "That's what I said",
+     "That's what I said."
+    ]
+   },
+   "D": {
+    "len": 1.09,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "That's what I said.",
+     "That's what I said.",
+     "That's what I said."
+    ]
+   }
+  }
+ },
+ "a8": {
+  "ep": "15a",
+  "shot": "3.4",
+  "who": "DON",
+  "line": "Mom! That's for them!",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.32,
+  "exact": 3,
+  "asr": [
+   "Mom, that's for them.",
+   "Mom, that's for them.",
+   "Mom, that's for them."
+  ]
+ },
+ "a9": {
+  "ep": "15a",
+  "shot": "5.2",
+  "who": "DON",
+  "line": "I'm fine.",
+  "gain": 0.9,
+  "pick": "B",
+  "len": 0.86,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.89,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm fine.",
+     "I'm fine.",
+     "I'm fine."
+    ]
+   },
+   "B": {
+    "len": 0.86,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm fine.",
+     "I'm fine.",
+     "I'm fine."
+    ]
+   },
+   "C": {
+    "len": 0.82,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm fine.",
+     "I'm fine.",
+     "I'm fine."
+    ]
+   },
+   "D": {
+    "len": 0.81,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm fine.",
+     "I'm fine.",
+     "I'm fine."
+    ]
+   }
+  }
+ },
+ "b1": {
+  "ep": "15b",
+  "shot": "0.2",
+  "who": "DON",
+  "line": "I'm not fine.",
+  "gain": 0.9,
+  "pick": "B",
+  "len": 1.02,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.17,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm not fine.",
+     "I'm not fine.",
+     "I'm not fine."
+    ]
+   },
+   "B": {
+    "len": 1.02,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm not fine.",
+     "I'm not fine.",
+     "I'm not fine."
+    ]
+   },
+   "C": {
+    "len": 1.02,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm not fine.",
+     "I'm not fine.",
+     "I'm not fine."
+    ]
+   },
+   "D": {
+    "len": 0.98,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I'm not fine.",
+     "I'm not fine",
+     "I'm not fine."
+    ]
+   }
+  }
+ },
+ "b2": {
+  "ep": "15b",
+  "shot": "0.2",
+  "who": "ROBOT",
+  "line": "File a complaint.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.05,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.05,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "file a complaint",
+     "File a complaint",
+     "file a complaint."
+    ]
+   },
+   "B": {
+    "len": 1.05,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "file a complaint",
+     "File a complaint",
+     "file a complaint."
+    ]
+   },
+   "C": {
+    "len": 1.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "File a complaint.",
+     "File a complaint",
+     "File a complaint."
+    ]
+   },
+   "D": {
+    "len": 0.94,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "File a complaint.",
+     "File a complaint",
+     "file a complaint"
+    ]
+   }
+  }
+ },
+ "b3": {
+  "ep": "15b",
+  "shot": "0.2",
+  "who": "DON",
+  "line": "With who?",
+  "gain": 1.0,
+  "pick": "R",
+  "len": 0.84,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.73,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "with hope.",
+     "with hope",
+     "with hope.",
+     "[with the line before] file a complaint with ho",
+     "[with the line before] file a complaint with ho",
+     "[with the line before] file a complaint with ho"
+    ]
+   },
+   "B": {
+    "len": 0.73,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "with hope.",
+     "with hope",
+     "with hope.",
+     "[with the line before] file a complaint with ho",
+     "[with the line before] file a complaint with ho",
+     "[with the line before] file a complaint with ho"
+    ]
+   },
+   "C": {
+    "len": 0.66,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "with Hode",
+     "With hope",
+     "with hope.",
+     "[with the line before] file a complaint with ho",
+     "[with the line before] file a complaint with ho",
+     "[with the line before] file a complaint with ho"
+    ]
+   },
+   "D": {
+    "len": 0.65,
+    "ok": 2,
+    "exact": 0,
+    "asr": [
+     "with home.",
+     "with home",
+     "with home.",
+     "[with the line before] file a complaint with ho",
+     "[with the line before] file a complaint with Hogue.",
+     "[with the line before] file a"
+    ]
+   }
+  },
+  "give": "With... who?",
+  "retake_speed": "B",
+  "exact": 3,
+  "asr_R": [
+   "with who",
+   "With who?",
+   "with who."
+  ]
+ },
+ "b4": {
+  "ep": "15b",
+  "shot": "6.4",
+  "who": "DON",
+  "line": "Good. Keep spying on me.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.63,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.68,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Good keep spying on me.",
+     "Good keep spying on me.",
+     "Good keep spying on me."
+    ]
+   },
+   "B": {
+    "len": 1.63,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Good keep spying on me.",
+     "Good keep spying on me",
+     "Good keep spying on me."
+    ]
+   },
+   "C": {
+    "len": 1.49,
+    "ok": 3,
+    "exact": 1,
+    "asr": [
+     "Good keeps spying on me.",
+     "Good keep spying on me.",
+     "Good keeps spying on me."
+    ]
+   },
+   "D": {
+    "len": 1.48,
+    "ok": 3,
+    "exact": 2,
+    "asr": [
+     "Good keep spying on me.",
+     "Good keep spying on me.",
+     "Good keeps spying on me."
+    ]
+   }
+  }
+ },
+ "c1": {
+  "ep": "15a",
+  "shot": "1.1",
+  "who": "DON",
+  "line": "Robots are not allowed.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.49,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.74,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Robots are not allowed.",
+     "Robots are not allowed.",
+     "Robots are not allowed."
+    ]
+   },
+   "B": {
+    "len": 1.49,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Robots are not allowed.",
+     "Robots are not allowed.",
+     "Robots are not allowed."
+    ]
+   },
+   "C": {
+    "len": 1.49,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Robots are not allowed.",
+     "Robots are not allowed.",
+     "Robots are not allowed."
+    ]
+   },
+   "D": {
+    "len": 1.38,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Robots are not allowed.",
+     "Robots are not allowed.",
+     "Robots are not allowed."
+    ]
+   }
+  }
+ },
+ "c2": {
+  "ep": "15a",
+  "shot": "1.1",
+  "who": "ROBOT",
+  "line": "It's racism!",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 0.89,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.89,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "It's racism.",
+     "It's racism.",
+     "It's racism."
+    ]
+   },
+   "B": {
+    "len": 0.89,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "It's racism.",
+     "It's racism.",
+     "It's racism."
+    ]
+   },
+   "C": {
+    "len": 0.86,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "It's racism.",
+     "It's racism.",
+     "It's racism."
+    ]
+   },
+   "D": {
+    "len": 0.78,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "It's racism.",
+     "It's racism.",
+     "It's racism."
+    ]
+   }
+  }
+ },
+ "c3": {
+  "ep": "15b",
+  "shot": "7.4",
+  "who": "DON",
+  "line": "I will kill you!",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 1.07,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 1.15,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I will kill you.",
+     "I will kill you.",
+     "I will kill you."
+    ]
+   },
+   "B": {
+    "len": 1.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I will kill you.",
+     "I will kill you.",
+     "I will kill you."
+    ]
+   },
+   "C": {
+    "len": 1.02,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I will kill you.",
+     "I will kill you.",
+     "I will kill you."
+    ]
+   },
+   "D": {
+    "len": 0.99,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I will kill you.",
+     "I will kill you.",
+     "I will kill you."
+    ]
+   }
+  }
+ },
+ "c4": {
+  "ep": "15b",
+  "shot": "7.4",
+  "who": "ROBOT",
+  "line": "Threat logged.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 0.75,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.72,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Threat log",
+     "threat log",
+     "threat log",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat log."
+    ]
+   },
+   "B": {
+    "len": 0.75,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Threat log",
+     "threat log",
+     "threat log",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat log."
+    ]
+   },
+   "C": {
+    "len": 0.64,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Threat long.",
+     "Threat long",
+     "Threat log.",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat long."
+    ]
+   },
+   "D": {
+    "len": 0.64,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Threat long.",
+     "Threat long",
+     "Threat log.",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat log.",
+     "[with the line before] I will kill you. Threat long."
+    ]
+   }
+  }
+ }
+}
