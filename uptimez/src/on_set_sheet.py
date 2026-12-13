@@ -100,16 +100,26 @@ def l9(c):
     st.key_light(c, 190, 1320 + d.HY * 2.6, 190, 0.28)
 
 
+BLANKET_EXTRA = 0.0        # v10: the blanket in 10A runs this much further down (the camera lift exposes it)
+V10_BOSS = False           # v10 (13 Dec, his pick): the lamp lights the wall so the curlers read; Don unchanged
+
+
 def kboss(kk):
     st.street(kk)
-    st.mom_shadow(kk, 350, 860, 1.65, skew=-0.10, alpha=0.9, head=1.5, big=True)
+    if V10_BOSS:
+        c = kk.c
+        g = cairo.RadialGradient(330, 330, 30, 330, 330, 330)
+        g.add_color_stop_rgba(0, 0.92, 0.90, 0.85, 0.75); g.add_color_stop_rgba(1, 0.92, 0.90, 0.85, 0)
+        c.set_source(g); c.rectangle(0, 0, 540, 960); c.fill()
+    st.mom_shadow(kk, 350, 860, 1.65, skew=-0.10, alpha=0.95 if V10_BOSS else 0.9, head=1.5, big=True)
     d.don_noir(kk, 260, 1020, 1.45, brim=1.0)
     rect(kk, 92, 40, 16, 740, (0.10, 0.10, 0.11), 320, shadow=False)
 
 
 def lboss(c):
-    g = cairo.RadialGradient(260, 380, 60, 260, 380, 640)                 # the streetlamp lights the wall
-    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.70)
+    g = (cairo.RadialGradient(300, 380, 120, 300, 380, 700) if V10_BOSS else
+         cairo.RadialGradient(260, 380, 60, 260, 380, 640))               # the streetlamp lights the wall
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.55 if V10_BOSS else 0.70)
     c.set_source(g); c.rectangle(0, 0, 540, 960); c.fill()
     import props_sheet_on as ps2
     ps2.caption(c, "ONE BOSS.", 24, 40)
@@ -125,7 +135,7 @@ def k10a(kk):
     dx = tip[0] - 25 * s + 2
     feet = tip[1] + 14 + 0.75 * 13 * s - (d.BT + 48) * s
     d.don_pj(kk, dx, feet, s, face="frozen", bunny=True)
-    rect(kk, -20, 880, 600, 200, (0.70, 0.84, 0.94), 811)
+    rect(kk, -20, 880, 600, 200 + BLANKET_EXTRA, (0.70, 0.84, 0.94), 811)   # v10: down past the lifted frame's edge
     mo.mom(kk, 575, 1010, 2.4, pose="loom", face="shout", lean=-12, look=(-0.9, 0.8), thrust=1.0)
 
 
