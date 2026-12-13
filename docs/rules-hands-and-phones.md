@@ -124,6 +124,7 @@ A review or a cold test that names a hand is not a request to patch that hand. I
 - **Out of reach: a tool, not a lifted elbow.** Move the target, shorten the travel, or give the hand a long tool (row above). A giant prop is fine; a giant prop on a chicken-wing arm is the fault.
 - **The gate checks arms, not only hands.** `hands_lr.setup()` hooks `kit.arm`; `hands_lr.check_arms()` returns ELBOW and FOLD faults per frame, next to `hands_lr.check()`. Run both over every frame of a shot. A gate at 0 on hands alone passed a day of bad elbows (9 Dec).
 - **Two bones, fixed length.** Out of reach, the arm goes straight and reads as a pole from the neck. Shorten the travel.
+- **A load over a big head leaves the arms straight.** Two-bone arms of a big-headed rig cannot bend under a stone above the head, and a smaller stone does not change it (Every Failure, measured 180° at both sizes). Lower the load and it covers the face; carry it on a shoulder and it reads as a box. Keep the overhead load for the strain beat only, with the body rocking, and hold every other carried thing at the chest (252).
 - **A target near the shoulder folds the arm** into a V, or lays it across the head, and the drawing jumps. Catch the arm already up, and drop it straight down out of the frame.
 - **The wrist is narrower than the forearm. The upper arm is wider. The elbow is a real joint.** Equal widths read as a rubber tube.
 - **A sleeve is no wider than the arm in it.**

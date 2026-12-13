@@ -1,0 +1,32 @@
+[
+ {
+  "name": "h_every",
+  "start": 0.05,
+  "dur": 1.6,
+  "text": "Every failure"
+ },
+ {
+  "name": "h_builds",
+  "start": 1.45,
+  "dur": 2.15,
+  "text": "builds success"
+ },
+ {
+  "name": "h_success",
+  "start": 3.75,
+  "dur": 1.9,
+  "text": "Success"
+ },
+ {
+  "name": "ai_wedidit",
+  "start": 5.7,
+  "dur": 0.9,
+  "text": "We did it"
+ },
+ {
+  "name": "h_tada",
+  "start": 7.4,
+  "dur": 1.1,
+  "text": "Ta-da"
+ }
+]

@@ -18,6 +18,10 @@ VO_LEAD = 0.05
 OPEN = 1.47                             # v9 (18 Nov): the cold open, the black cat, before "Monday."
 CAT_HISS = 0.58
 LOOP = 1.0                              # v9d: he falls back asleep: bedroom -> grey -> the office of frame 0
+V10 = True                              # v10 (13 Dec, audit tier 1): tighter cut, no smirk, faster cold open
+COLD_SHIFT = 0.28 if V10 else 0.0       # v10: the cold open starts 0.28 s in (the cat already walking at frame 0)
+if V10:
+    OPEN = round(OPEN - COLD_SHIFT, 2)
 TRIM = {6: 0.8, 10: 0.8}               # silent beats tightened for the measured cut: the eye, CCTV wide                         # a montage line starts this much before its cut (a small J-cut)
 
 
@@ -38,6 +42,9 @@ def retime(P, tk, mom, open_=0.0):
     d = [round(t1 - t0, 3) for t0, t1, *_ in P]
     for i, x in TRIM.items():
         d[i] = x
+    if V10:                                  # v10: shorter silent holds; beat 25 (Don's smirk) cut to 0 s
+        for i, x in {5: 0.5, 6: 0.65, 10: 0.6, 14: 0.7, 15: 0.5, 22: 0.6, 25: 0.0, 31: 0.9}.items():
+            d[i] = x
     d[0] = round(d[0] + open_, 3)
     V1 = "vo1p" if open_ else "vo1"                # v9c: a 0.4 s pause before "Unsigned." (vo1p.wav)
 
@@ -52,12 +59,12 @@ def retime(P, tk, mom, open_=0.0):
     need(14, 0.1 + tk["robot"] * 0.6)                        # the robot finishes over the exit wide
     d[16] = round(0.15 + tk["robot_you"] + 0.3, 2)           # v4: "You."
     need(21, 0.3 + tk["pam"] + 0.4)
-    d[26] = round(0.2 + tk["don_framed"] + 0.45 + 0.15, 2)    # "I was framed!" then 0.45 s of silence (Pam smiles)
+    d[26] = round(0.2 + tk["don_framed"] + (0.25 if V10 else 0.45) + 0.15, 2)    # "I was framed!" then 0.45 s of silence (Pam smiles)
     d[27] = round(0.1 + tk["vo6_split"], 2)                  # "Nobody tells me what to do."
     d[28] = round(tk["vo6_end"] - tk["vo6_split"], 2)        # "Whiskey. Cards. Money.": DONNIE! on the end
     d[29] = round(tk[f"mom_{mom}_donnie"] + 0.25, 2)
     need(30, 0.15 + tk[f"mom_{mom}_up"] + 0.35)
-    d[33] = 1.8                                                     # v5: the slide, then the brim down
+    d[33] = 1.5 if V10 else 1.8                                     # v5: the slide, then the brim down (v10: 1.5)
     loop = LOOP if open_ else 0.0
     d[33] = round(d[33] + loop, 3)
     st = [round(float(x), 3) for x in np.concatenate([[0], np.cumsum(d)[:-1]])]
@@ -88,9 +95,10 @@ def retime(P, tk, mom, open_=0.0):
     if loop:                                                           # v9d: the rain comes back with the dream
         cues += [("sfx:rain_in", round(total - loop + 0.05, 3), 1.0)]
     if open_:                                                          # v9: the cat's hiss, Don's hat
-        cues += [("sfx:paws", 0.22, 0.8), ("sfx:hiss", CAT_HISS, 1.0), ("sfx:swish", CAT_HISS + 0.05, 0.7),
-                 ("sfx:thump", 0.92, 0.6)]
-    return {"open": open_, "loop": loop, "mom": mom, "durations": d, "starts": st, "total": total, "cues": cues,
+        cs = COLD_SHIFT
+        cues += [("sfx:paws", 0.22 - cs, 0.8), ("sfx:hiss", CAT_HISS - cs, 1.0),
+                 ("sfx:swish", CAT_HISS + 0.05 - cs, 0.7), ("sfx:thump", 0.92 - cs, 0.6)]
+    return {"open": open_, "cold_shift": COLD_SHIFT if open_ else 0.0, "v10": V10, "loop": loop, "mom": mom, "durations": d, "starts": st, "total": total, "cues": cues,
             "labels": [p[3] for p in P]}
 
 
