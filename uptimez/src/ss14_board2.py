@@ -96,6 +96,9 @@ def line_box(k, text, head, mouth, scalp, hs, avoid, mono, shout):
     gx = (bw / 2) * (q - 1) * (1 if cx0 > head[0] else -1) if abs(cx0 - head[0]) > bw / 2 else 0.0
     gy = (bh / 2) * (q - 1) * (1 if cy0 > head[1] else -1) if abs(cy0 - head[1]) > bh / 2 else 0.0
     cx0, cy0 = cx0 - gx, cy0 - gy
+    sx0, sy0, sx1, sy1 = gate.SAFE                            # 14 Dec (Lilita One installed: the boxes widened): a ride
+    cx0 = min(max(cx0, sx0 + bw / 2 + 1), sx1 - bw / 2 - 1)   # never carries the box out of the safe area; the tail
+    cy0 = min(max(cy0, sy0 + bh / 2 + 1), sy1 - bh / 2 - 1)   # reaches the head from where it stays
     box = (cx0 - bw / 2, cy0 - bh / 2, cx0 + bw / 2, cy0 + bh / 2)
     hx, hy, r = head
     if scalp is not None and box[3] <= scalp[1]:

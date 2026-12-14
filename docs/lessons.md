@@ -1759,3 +1759,7 @@ review of 2/10. What went wrong, in the order it cost time:
 - **Tool gaps found, not fixed:** `loop_gate --validate` does not catch a 1 s linear fade (L5's −18 dB threshold); `hc_regress` LEAK assumed an engine_v module (now draws `hc_scenes` shots).
 - **Merging into a main that moved:** take main's canon files when its pin contains yours (`ca166db` ⊃ `09218a9`), run `canon_sync`, re-render and compare every frame (0 of 965 differed).
 - **Covers:** a reviewer at grid size read the bauble on Don's head as a hat; look at full size before changing anything. Canon details (hands, rig mouths, costume prints) are not redrawn for a cover. A seasonal accent that is enough: a gold title and fir branches in the top corners, outside the grid crop.
+
+## 295.
+
+**Secret Santa v14 (14 Dec): the series font was missing, and every gate passed without it.** The workspace had no Lilita One. Cairo fell back to a sans quietly, and the whole v14 film (540, 1080, merged in #243 and #246) was rendered and gated with the wrong bubble type (`speech.series_look`: Lilita 30). The bubble gate measures only the boxes it is given, so it passed. Tomas would have been the one to see it. After the fonts were installed from `fonts/` (`cp fonts/*.ttf ~/.fonts && fc-cache -f`), the wider boxes showed a new fault: a box riding with Don's nod left the safe area for three frames. The ride now clamps the box inside `speech_gate.SAFE`. **Before the first render of a session, check `fc-list | grep -i lilita`.** A missing font is a stop, not a fallback.
