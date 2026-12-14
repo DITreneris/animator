@@ -2,7 +2,7 @@
 D see them), on the canon wall and floor, with its states in a row, contact crops at 4x, and the review's ten-point
 gate measured where it can be.
 
-  python3 rv_props_sheet2.py  ->  ../the-review/rv_props_v2.png
+  python3 rv_props_sheet2.py  ->  ../the-review/rv_props_sheet_v2.png
 """
 import os, math
 import cairo
@@ -181,4 +181,4 @@ def sheet(out):
 
 
 if __name__ == "__main__":
-    sheet(os.path.join(EP, "rv_props_v2.png"))
+    sheet(os.path.join(EP, "rv_props_sheet_v2.png"))
