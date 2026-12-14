@@ -210,7 +210,7 @@ def shots():
     s13 = master(g2.panel_B); s11 = m_shot11()
     HO_A, RO_A = (330, 960), (600, 985)                                                 # faces in the home master (approx.)
     HO_H, RO_H = (330, 905), (700, 982)                                                 # shots 3-4: standing behind the desk
-    HO_8, RO_8 = (440, 1215), (712, 966)                                               # hands round: measured on the still (its visor), was a guess 100 px low
+    HO_8, RO_8 = (370, 1215), (655, 1010)                                              # stage 9 (14 Dec): Hoody 70 px left (HX9), MY AI 42 px lower on its cushion (measured drop); was (440, 1215), (712, 966)
     HO_13, EV_13 = (360, 1150), (110, 1140)
     drive = vector(lambda c: g3.T3_frame('drive', hoody='seated', hoody_expr='disbelief', car_dx=0))
     return [

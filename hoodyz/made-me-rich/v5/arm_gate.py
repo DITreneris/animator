@@ -20,6 +20,7 @@ CV = g4.CV if hasattr(g4, 'CV') else g3.CV
 HELD = {'5': ['cup'], '8': ['cup'], '9': ['cup'], '12': ['shades'], '13': ['cup', 'shades'], '14': ['cup', 'shades']}
 R_HOLD = {'cup': 55, 'shades': 45}
 EDGE_HANDS = {'5': [(890, 1193)]}       # declared: the passer-by's hand, its sleeve out of the right frame edge (HAND_JOBS row 5)
+ELBOW_LOW_OK = {'8': "Hoody's free arm, 'Seriously?' (Tomas 14 Dec): the elbow low and OUTSIDE his torso, the forearm rising out to the palm; the shoulder->wrist line test reads it as in"}
 LOG = []                       # per shot: ('arm', sh, el, wr, ratio, inner) | ('robot', inner) | ('prop', kind, pt) | ('claw', pt)
 STATE = {'draw': 0, 'robot': 0}
 
@@ -189,7 +190,9 @@ def run():
             cxb = (a[0][0] + mates[0][0][0]) / 2; sh, el, wr = a[0], a[1], a[2]
             vx, vy = wr[0] - sh[0], wr[1] - sh[1]; n = math.hypot(vx, vy) or 1; nx, ny = -vy / n, vx / n
             if nx * (sh[0] - cxb) < 0: nx, ny = -nx, -ny
-            if (el[0] - sh[0]) * nx + (el[1] - sh[1]) * ny < -4: f_arm.append('ELBOW IN (%d,%d)' % el)
+            if (el[0] - sh[0]) * nx + (el[1] - sh[1]) * ny < -4:
+                if k in ELBOW_LOW_OK and wr[1] < el[1] and (el[0] - sh[0]) * (sh[0] - cxb) > 0: continue   # written exception, see ELBOW_LOW_OK
+                f_arm.append('ELBOW IN (%d,%d)' % el)
         f_rob = sorted({('%d°' % round(r)) + ('' if okp else ' elbow-in') for r, okp in robots if r > 150 or not okp})
         f_hold = []
         for kind in HELD.get(k, []):                           # a hand within reach of it, drawn AFTER it (fingers over its front)

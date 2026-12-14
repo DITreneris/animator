@@ -120,17 +120,20 @@ def _rw(rx, rgy, rot, lx, ly):
     return (rx + math.cos(rot) * X - math.sin(rot) * Y, rgy + math.sin(rot) * X + math.cos(rot) * Y)
 
 
-def robot_arm_v2(c, rx, rgy, pose, rot=0.0, q=-1):
-    """The reaching arm drawn again WHOLE (shoulder -> elbow -> hand) over the pig and his sleeve: the shoulder must show."""
+def robot_arm_v2(c, rx, rgy, pose, rot=0.0, q=-1, s=None):
+    """The reaching arm drawn again WHOLE (shoulder -> elbow -> hand) over the pig and his sleeve: the shoulder must show.
+    s: the robot's scale (default the home shots' AS; shot 8 passes its own)."""
+    sc_ = s or AS
     (sx, sy), (ex, ey), (hx_, hy), _ = AI.arm_points(q, pose)
-    pts = [_rw(rx, rgy, rot, sx, sy), _rw(rx, rgy, rot, ex, ey), _rw(rx, rgy, rot, hx_, hy)]; r = (AI.ARM_W / 2 + 7) * AS
+    W_ = lambda lx, ly: (rx + math.cos(rot) * lx * sc_ - math.sin(rot) * (-280 * sc_ + ly * sc_), rgy + math.sin(rot) * lx * sc_ + math.cos(rot) * (-280 * sc_ + ly * sc_))
+    pts = [W_(sx, sy), W_(ex, ey), W_(hx_, hy)]; r = (AI.ARM_W / 2 + 7) * sc_
     c.save(); c.new_path()
     for a, b in zip(pts, pts[1:]):
         dx, dy = b[0] - a[0], b[1] - a[1]; n = math.hypot(dx, dy) or 1; nx, ny = -dy / n * r, dx / n * r
         c.move_to(a[0] + nx, a[1] + ny); c.line_to(b[0] + nx, b[1] + ny); c.line_to(b[0] - nx, b[1] - ny); c.line_to(a[0] - nx, a[1] - ny); c.close_path()
     for p_ in pts: c.new_sub_path(); c.arc(p_[0], p_[1], r, 0, 2 * math.pi)
     c.restore()                                                                          # (no clip: the clip's edges left grey hairlines inside the arm)
-    c.save(); c.translate(rx, rgy); c.rotate(rot); c.translate(0, -280 * AS); c.scale(AS, AS); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.save(); c.translate(rx, rgy); c.rotate(rot); c.translate(0, -280 * sc_); c.scale(sc_, sc_); c.set_line_cap(cairo.LINE_CAP_ROUND)
     s_, e_, h_, t2 = AI.arm_points(q, pose)
     AI.limb(c, [s_, e_, h_], AI.ARM_W, AI.WHITE); AI.hand(c, *h_, t2, q)                # the rig's arm with ONE outline (its own extra ink halo, ARM_W + 16, read as a black blob off the body); its hand
     c.restore()
@@ -407,12 +410,12 @@ def reach(sh, toward, ratio, L):
     return (sh[0] + dx / n * ratio * L, sh[1] + dy / n * ratio * L)
 
 
-def hoody_arm(c, sh, tgt, s, shape='mitt', ts=1, cup=None, q=None, hk=1.0):
+def hoody_arm(c, sh, tgt, s, shape='mitt', ts=1, cup=None, q=None, hk=1.0, bd=None):
     """One of Hoody's arms drawn whole (sleeve, hand, cuff), the rig's own parts and sizes. cup=(k, state): the cup is
     drawn between the sleeve and the fist, its body centred on the fist, so the fingers are over its front.
     Returns (wrist, d, cup bottom or None)."""
     UP, FO, HW = 112 * s, 104 * s, 60 * s * hk; ws = [52 * s, 45 * s, 35 * s]
-    bd = _lowbend(sh, tgt, UP, FO, q); el, wr = CV.F.ik2(sh, tgt, UP, FO, bd)
+    bd = _lowbend(sh, tgt, UP, FO, q) if bd is None else bd; el, wr = CV.F.ik2(sh, tgt, UP, FO, bd)   # bd: stage 9, a forced elbow side (pole)
     n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1; d = ((wr[0] - el[0]) / n, (wr[1] - el[1]) / n)
     CV.arm2(c, sh, tgt, UP, FO, bd, ws, CV.NAVY, edge=hx('33457a'))
     bottom = None
