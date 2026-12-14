@@ -186,7 +186,7 @@ TAKE_V14 = {8: "ss_takes_v14/08_don_sofia.npy"}
 SOFIA_LEN = 0.56
 
 BED_UNDER = 12.0          # dB under the voices while they speak (rules-sound 4: 10-14; at 17 nobody hears it)
-TARGET_LUFS, CEIL_DB = -15.0, -2.2      # the AAC encode overshoots by ~0.7 dB (v14k 540: -0.9 dBTP)
+TARGET_LUFS, CEIL_DB = -16.0, -2.2      # the AAC encode overshoots by ~0.7 dB (v14k 540: -0.9 dBTP)
 
 
 def mix():
@@ -268,9 +268,29 @@ def mix():
         return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
     m0 = music * duck
     gm = 10 ** ((rms(voice[on]) - BED_UNDER - rms(m0[on])) / 20)
-    out = voice + fx * duck + m0 * gm + room
-    out = np.tanh(out * 1.6) / 1.6
-    v_db, m_db = rms(np.tanh(voice[on] * 1.6) / 1.6), rms(m0[on] * gm)
+    # Tomas 14 Dec ("pam balsas girdisi su fonu, kaip roboto, ypatingai pradzioje"): BED_UNDER held on average let the
+    # bed's sleigh-bell blips (5-6 kHz) sit only ~7 dB under Pam's whispered first line. Each line now gets its own
+    # duck, so the bed is at least BED_UNDER + 1 dB under THAT line (rules-sound 4), 80 ms ramps.
+    m1 = m0 * gm
+    env = np.ones(L14)
+    for who, txt, t0, a in lines:
+        if t0 is None:
+            continue
+        i0, i1 = int((t0 - 0.10) * SR), int((t0 + len(a) / SR + 0.10) * SR)
+        v_db, b_db = rms(voice[i0:i1]), rms(m1[i0:i1])
+        need = (v_db - BED_UNDER - 1.0) - b_db
+        if need < 0:
+            env[i0:i1] = np.minimum(env[i0:i1], 10 ** (need / 20))
+    env = lp(env, int(0.08 * SR))
+    m1 = m1 * env
+    for who, txt, t0, a in lines:
+        if t0 is not None:
+            i0, i1 = int(t0 * SR), int((t0 + len(a) / SR) * SR)
+            print("  %-4s %-42s bed %.1f dB under" % (who, txt[:42], rms(voice[i0:i1]) - rms(m1[i0:i1])))
+    out = voice + fx * duck + m1 + room
+    # 14 Dec: no bus soft-clip (v13's tanh 1.6x): with the release gain it ground the voices into the limiter
+    # (Pam's line limited 7.4 dB, "kaip roboto"); the peaks are handled by master() alone
+    v_db, m_db = rms(voice[on]), rms(m1[on])
     print("bed under the voices: %.1f dB (voice %.1f, bed %.1f)" % (v_db - m_db, v_db, m_db))
     sf.write("/tmp/ss14_pre.wav", np.stack([out, out], 1), SR)
     master("/tmp/ss14_pre.wav", "ss_mix_v14.wav")
@@ -288,10 +308,11 @@ def master(src, dst):
                            capture_output=True, text=True).stderr
         return (float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1]))
     I0 = meas(src)[0]
-    g, lim = TARGET_LUFS - I0, CEIL_DB - 1.0
+    g, lim = TARGET_LUFS - I0, CEIL_DB - 0.3
     for _ in range(8):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af",
-                        "volume=%.2fdB,alimiter=limit=%.4f:level=disabled:attack=0.5:release=40:asc=1" % (g, 10 ** (lim / 20)),
+                        "volume=%.2fdB,aresample=192000,alimiter=limit=%.4f:level=disabled:attack=1:release=60:asc=1,"
+                        "aresample=%d" % (g, 10 ** (lim / 20), SR),     # limited at 4x: true peaks, not samples
                         "-ar", str(SR), "-c:a", "pcm_s24le", dst], check=True)
         I, tp = meas(dst)
         if tp <= CEIL_DB and abs(I - TARGET_LUFS) <= 0.6:
