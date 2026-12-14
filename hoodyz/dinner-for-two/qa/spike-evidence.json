@@ -33,12 +33,12 @@
     ]
   },
   "threshold": {
-    "main": 11.000679012345678,
-    "clean": 10.98253086419753
+    "main": 11.07787037037037,
+    "clean": 10.9970987654321
   },
   "zero_motion_test_view": "270, fixed M, no overlays, same rig and exposure",
-  "max_fixed_view_motion": 2.7832252979278564,
-  "reveal_change_in_crop": 0.9973154434090531,
+  "max_fixed_view_motion": 2.787708282470703,
+  "reveal_change_in_crop": 0.9973823982501656,
   "normal_eye_pixels_visible_338": 0,
   "normal_eye_pixels_visible_339": 4551,
   "audience_lead_frames": 45,

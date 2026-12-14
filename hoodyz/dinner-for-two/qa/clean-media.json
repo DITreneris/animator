@@ -1,6 +1,6 @@
 {
   "file": "review/Dinner_for_Two_G4_1_clean.mp4",
-  "sha256": "b45c5305609c483e63b75f47312a68c4d0b1692b934e69243ba582589f2cd00b",
+  "sha256": "58731b21074047015c76c73436204eec3304c49eb861b726566de248f947fc55",
   "streams": [
     {
       "index": 0,
@@ -36,7 +36,7 @@
       "start_time": "0.000000",
       "duration_ts": 258048,
       "duration": "16.800000",
-      "bit_rate": "4587933",
+      "bit_rate": "4586103",
       "bits_per_raw_sample": "8",
       "nb_frames": "504",
       "nb_read_frames": "504",

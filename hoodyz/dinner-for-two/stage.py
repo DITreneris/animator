@@ -79,10 +79,27 @@ def new_canvas(w,h):
     sf=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h);ctx=cairo.Context(sf)
     ctx.set_line_join(cairo.LINE_JOIN_ROUND);ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     return sf
+PICTURE=(18.5,628.5,85,744.5)
+def wall_picture():
+    # Plate pixels. Paints over the canvas inside the gold frame on the left wall; the frame stays from the plate.
+    x0,y0,x1,y1=PICTURE
+    rr(x0,y0,x1-x0,y1-y0,0,vert(y0,y1,'#d6e6d6','#bcd4c4'),INK,2)
+    rr(x0+1,712,x1-x0-2,y1-713,0,'#e2b26f')
+    ln([(x0+1,712),(x1-1,712)],'#9a6232',1.6)
+    oval(52,722,24,4,(.36,.18,.07,.22))
+    path([(46,684),(42,672,47,664,52,663),(58,664,62,672,58,684),(64,694,60,704,52,704),(44,704,40,694,46,684)],'#b2c86b',INK,1.8)
+    ln([(52,664),(53,657)],'#5b3a1e',1.8)
+    path([(53,660),(57,654,63,655,64,657),(61,661,56,662,53,660)],'#6f9a46',INK,1.2)
+    for x,y,t in ((41,700,-14),(63,699,12)):
+        with local(x,y,t):
+            oval(0,0,10,7.5,'#f6cd45',INK,1.8);oval(-3,-3,3.2,1.8,'#fff0a8')
+    path([(32,703),(34,722,70,722,72,703)],vert(703,720,'#fbf6ea','#e3d6bf'),INK,2)
+    ln([(36,707),(50,711,64,710,68,707)],'#ffffff',1.6)
 def room():
     # Static background plate on a 1080-wide image plane. A separate floor plane projects from the kickboard.
     with local(sx=W/WALL.get_width()):
         ctx.set_source_surface(WALL,0,0);ctx.get_source().set_extend(cairo.EXTEND_PAD);ctx.paint()
+        wall_picture()
     rr(0,1186,1080,H-1186,0,vert(1186,1920,'#c38b53','#F7BD7C','#f0b37b','#e19b65'))
     for i,(y,x) in enumerate([(1219,50),(1280,720),(1355,301),(1445,914),(1548,130),(1662,625),(1794,304)]):
         end=[1280,1355,1445,1548,1662,1794,1939][i]
