@@ -69,7 +69,7 @@ E16 was set to finish under process v1 (29 Nov). The audit shows v1's prose budg
 | R1 | Why Don holds back (6.4–6.7), protect-list 1 | Act VI round 2 | "Why doesn't Don press it?" → *to keep his chair* | options to him (new staging / line) |
 | R2 | Don's face on APPROVER: CEO at 270 | Act VI | "Whose face is on the screen?" | larger insert / hold |
 | R3 | The robot's pull causes the fall (1.1) | board v2 0/3 | "Why is Don on the floor?" | options |
-| R4 | Father's approval of the Client (4.2) reads contempt | Act IV, 3 rounds | "What does Father think of the Client?" | sandbox face (eyes open, nod) |
+| R4 | Father's approval of the Client (4.2) reads contempt; **board v4 (14 Dec): Father standing at the Client's side, board v3's smile kept ("tinka")**, still a P2 question | Act IV, 3 rounds | "What does Father think of the Client?" | sandbox face (eyes open, nod) |
 | R5 | Don looks at his own hands (4.2b, after "Thank you, Dad."; 4.3 folded in, v7) | Act IV | "What does Don realise?" | insert or cut |
 | R6 | ~~The Client's catch is skill, not luck (3.6–3.7)~~ **closed 14 Dec: no dive (Tomas, catch A); the catch is a standing one-handed grab without looking**; its read joins R16 | Act III | — | — |
 | R7 | The folded paper under the short leg reads (1.5; was the washer, props v2 14 Dec) | Act I, 3 rounds | "What does the Client fix?" | accept/cut |
@@ -81,6 +81,7 @@ E16 was set to finish under process v1 (29 Nov). The audit shows v1's prose budg
 | R13 | The climax: Don withholds approval to keep the chair (not "the CEO approves his own review") | comedy audit 14 Dec | "Why does Don say \"Tomorrow?\" at the end?" | options to Tomas |
 | R14 | It is night | night sheet 14 Dec (the old set needed two cold rounds) | "What time of day is it?" | the night cues (door, monitor) stronger |
 | R16 | Who the Client is (his portrait look in 1.6 went with catch A; 2 of 3 could not place him, 28 Nov) | 14 Dec | "Who is the man at the desk?" | a look at OUR FIRST CLIENT in a shot where the portrait is in frame (W or L) |
+| R17 | 6.3 as two cuts (Tomas A, 14 Dec): everyone turns to Don across a and b | board v4 act VI | "Who is everyone looking at?" | one wide with fewer people |
 | R15 | The chair wobbles (6.8°, the geometry locked) | night review 14 Dec | "What is wrong with Father's chair?" | insert 1.5 longer |
 
 ## 5. Decisions (S0, answered 14 Dec: "all a")
@@ -149,13 +150,52 @@ Left open on purpose: Don's faces (fewer open-mouth "panic", deadpan) on the v7 
 
 Blocker unchanged: animation waits for E15b's master (E15b still in work on 14 Dec).
 
+### Board v4 status (14 Dec, evening; updated at Tomas's "update musu plana, procesa")
+
+| Act | Module | Stills | State |
+|---|---|---|---|
+| Father's stills | `rv_board4.py` | 1.4a, 1.6, 4.2, 5.9 | "tinka" (frames); hands → H1, done |
+| I | `rv_board4_act1.py` | 1.1a (gripper on the lever, robot hidden), 1.1c (push-in: the robot peeks), 1.1b1/b2 (L: the fall), 1.2 (Don's fist round the mug: kept, Tomas), 1.3, 1.4b, 1.5a/b, 1.7h (the hop), 1.7a/b | Tomas "proceed" after the outside review |
+| II | `rv_board4_act2.py` | 2.1, 2.3 (L), 2.4, 2.5, 2.5i (Sofía's pearl bracelet, ponytail tip), 2.6a/b | Tomas "proceed" |
+| III | `rv_board4_act3.py` | 3.1 (shoes over the tape), 3.2, 3.3, 3.4a/b, 3.5, 3.6, 3.7a/b/c/i (the standing catch on the Gemini hook), 3.8, 3.9 | Tomas "proceed"; 3.7 hands as below |
+| IV | `rv_board4_act4.py` | 4.2b a/b (Father **stands** at the Client's left; board v3's smile), 4.4a/b | **"stovi, tinka"** |
+| V | `rv_board4_act5.py` | 5.1–5.11b (5.10 Tomas A: Don's palm on the throne's left gold edge) | **"proceed, sutinku"** |
+| VI | `rv_board4_act6.py` | 6.1, 6.2 (= K2 v7, locked), 6.3a/b (Tomas A: two cuts), 6.4–6.7, 6.8, 6.7b, 6.9, 6.9b, 6.10a/b | built, 14 clear; **waits for Tomas** |
+| VII | — | 7.1 (two keys), 7.2 (= K1, the seam) | **to build** |
+
+Decisions taken in board v4 that script v7 does not have yet (go into script v8 at the next `rv_scenes7` run, never by hand): the lever gag and the push-in (1.1a/c/b), the ticket on the crown, 1.7 B with the hop, 3.1 insert, 3.4 a/b, 3.7 the standing catch on the hook, the needle ladder (yellow 3.5 → 3.7 → IV, orange 5.11b, red 6.9b), 4.2b Father standing, 5.10 from the throne's left, 6.3 as two cuts, 6.3 Father standing (K2 wins over the script's "in his chair"), the Client keeps the mug through 6.3.
+
+**The Client's hands (canon, merged):** where he holds the mug, both hands are Gemini's painted cut-outs (the hook + the hanging hand), `rv_board4_hold.py` (`MUG_HOLD = "traced"`, `CLIENT_LEFT = "gemini"`). Canon row "Mug on a finger" in DITreneris/uptimez PR #53 (merged a90928b); animator synced (`canon_sync`, pass). A new pose of these hands = a new Gemini paint with the same prompt.
+
+### What is left (in order)
+
+| # | Step | Out | Stop |
+|---|---|---|---|
+| 1 | **Act VI "tinka"** | Tomas looks at `rv_board4_act6_v1.png` | Tomas |
+| 2 | **Act VII** | 7.1 a/b (the tag under the front-left caster; across the throne with the report's tail as the blanket), 7.2 = K1 (the seam, one drawing with 1.1a) | Tomas "tinka" |
+| 3 | **Board v4 whole-film pass** | all acts at 270 px in one sheet: continuity (who stands where across cuts, Father's walks, Don's 730 → 806 walk at 3.6/3.7, the needle, the mug), set gate with E16's marks | — |
+| 4 | **Script v8** | `rv_scenes7` (delta) with the decisions above; retime; the four checks | Tomas reads |
+| 5 | **Talking board v2** | board v4 cut to the takes, bubbles by the series canon; the people test with the register §4 | **S2**: 3 people, sound on |
+| 6 | **Length** | decided on step 5 (target ~50 s, D1) | Tomas |
+| 7 | **Survivors only: B or C** | per surviving hand shot | Tomas per sheet |
+| 8 | Animation, rough cut, polish, master | §2 P5–P8; blocked by E15b's master | S4, S5 |
+
 ### Work list (open items, added as they come)
 
 | # | Item | From | Before |
 |---|---|---|---|
 | **H1** | **The hands in board v4 are not on the canon** (Tomas, 14 Dec, on Father's stills v7: "kadrai tinka, rankas dar reikės sutvarkyti, nes dabar ne pagal kanoną"). The gates passed them; that is not the canon. For every hand in every board v4 still: read `docs/rules-hands-and-phones.md` in **DITreneris/uptimez** (it wins over animator's copy) and HANDS.md, name the row, compare the drawn hand with the row's picture and function (`canon_picture.check` on the still), list the misses per shot, fix through the canon's functions only. Known suspects to check first: Father's held folded chair (1.4a, `held_sheet` CLUTCH), the insert's arms (4.2: sleeves drawn by hand, not the canon's `tap_insert` / arm), Father's seated hands (`father_folding`), the Client's fist round the mug (4.2). | Father stills v7 | talking board v2 (step 2) |
 | H2 | Pam's mug leaves the desk from 3.7 (`PROPS_STATE["mug"] = "none"`): the set gate does not know prop states yet | 4.2 insert | board v4 Act III |
-| H3 | The tested-by-plant `VESSEL_FIST` rule in `da_hand_gate` (E16 opt-in): goes to the canon repo's gate only if Tomas wants it there | 4.2 catch A | — |
+| H3 | The tested-by-plant `VESSEL_FIST` rule in `da_hand_gate` (E16 opt-in): goes to the canon repo's gate only if Tomas wants it there. Since 14 Dec also `VESSEL_HANDLE` (a vessel held by its handle: the hook's contact, plant-tested) | 4.2 catch A | — |
+| H1 status | **Done for the built acts** (14 Dec): canon functions per row (clutch, pinch v9, tap_insert v10, arm_taper, sheet_hold, palm, point, fist), `hands_lr.figure()` per person, the Client at his one hand size; the Client with the mug on the Gemini pair (canon row merged) | — | — |
+| H4 | `qa_ob_hand_size.py` has no E16 mode (only ob/ps/da): add one so the one-size rule is checked on the board, not by eye | the Client's "female hands" | talking board v2 |
+| H5 | Legs row `hop` (1.7h) is in `docs/rules-legs.md` on this branch; it waits for Tomas's approval | 1.7h | talking board v2 |
+| H6 | 1.3: Pam's eyes not yet on her notebook | act I | talking board v2 |
+| H7 | Gold specks in Father's trousers: a `dh_cast` rig fault, not touched (frozen films use it) | Father's stills | report only |
+| H8 | 1.7h: its length after the talking board | act I | step 6 |
+| H9 | 5.4: no hand in the insert (the script: his fingers fold it into the pocket); a canon pinch can be added if Tomas wants it | act V | Tomas |
+| H10 | Don's legs end in a square khaki base (`dv.don`'s own look; no shoes in stand): seen in IV–VI, not changed | act V | report only |
+| H11 | Animator branch `uptimez-the-review`: local commits only (acts IV–VI, the canon sync); pushed when Tomas says | — | — |
 
 ### The superseded order (14 Dec morning, kept as the record)
 
