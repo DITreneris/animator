@@ -95,6 +95,8 @@ def props(k):
             dhp.coffee_machine(k_, x, y, s, state="ok")
 
     def mug(k_):
+        if PROPS_V2[0] and PROPS_STATE.get("mug") == "none":   # board v4: after 3.7 the mug is in the Client's fist
+            return
         cups.install()
         cups.mug(k_, MARKS["mug"][0], MARKS["mug"][1], cups.MUG_FLOOR * 0.8, handle=-1, kind="mustard", state="rest")
 

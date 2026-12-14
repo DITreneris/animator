@@ -43,8 +43,8 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 3.8 | I | the cup | one tar glug, the spoon stands | — | — | — | — |
 | 3.9 | L | Don (carrying the cup), Father seated, the throne at the left edge | Don crosses back and sets the cup on the throne's armrest | — | fixed | TODAY | — |
 | ~~4.1~~ | — | — | **cut** (the name card is gone, D "Dad bigger" A) | — | — | — | — |
-| 4.2 | E | Father (leaning, the largest), the Client standing with the caught mug | the barely visible smile, for the Client; his finger toward the mug (14 Dec, catch A) | FATHER "Good hands." | — | — | — |
-| 4.2b | E | Don, Father | Don thinks it is about him; Father doesn't look at him; Don looks at his own hands (4.3 folded in) | DON "Thank you, Dad." | — | — | — |
+| 4.2 | **I** | the Client's fist round the mug, Father's fingertip | **insert (Tomas 14 Dec, A):** the finger stops just apart from the mug | — (moved to 4.2b, lesson 266) | — | — | — |
+| 4.2b | E | Don, Father, the Client | Father says it with the barely visible smile; Don thinks it was about him; Father doesn't look at him; Don looks at his own hands | FATHER "Good hands." / DON "Thank you, Dad." | — | — | — |
 | 4.4 | D | Pam | her eyes from Father to the robot (both off, her look aimed) | PAM "Did anyone review the business?" | — | — | — |
 | 5.1 | R | the robot at its station | head up | ROBOT "Yes." | — | — | — |
 | 5.2 | L | the robot, Father seated, Don | it rolls to Father; the report unfurls over Don's shoes; Don steps back | — | fixed | — | report u 0.25 → 0.8 |
@@ -74,7 +74,7 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 7.1 | W | Don | unhooks the tag, folds it, wedges it under the caster; picks up the tail, lies across the throne | — | — | TOMORROW → wedged | the tail, folded |
 | 7.2 | T | Don asleep, the robot behind (UPTIME 100%) | = 1.1 → frame 0 | — | — | wedged | — |
 
-**Count:** W 7 · R 3 · T 12 · L 10 · LL 1 · E 7 · D 2 · I 10 = 52 shots (LL added 14 Dec: Tomas, the low camera for 1.4a) (v6: 47; +7 new, −1 cut, 4.3 folded into 4.2b).
+**Count:** W 7 · R 3 · T 12 · L 10 · LL 1 · E 6 · D 2 · I 11 = 52 shots (4.2 an insert from 14 Dec; LL added 14 Dec: Tomas, the low camera for 1.4a) (v6: 47; +7 new, −1 cut, 4.3 folded into 4.2b).
 14 lines (as process §7): Don 8, Father 3, Pam 1, the robot 1, the panel 1. Every two-speaker line sits in a frame with both.
 
 ## What this table decides that nothing before it did (for Tomas)

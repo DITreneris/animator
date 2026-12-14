@@ -7,7 +7,7 @@ Reused, not drawn again: board v3's 1.4 held chair (rv_layouts.held_sheet, the C
 don_on_back, rv_client_flat. Every still runs the hand gate (rv_hands.check against the declared rows), COVER (the
 REVIEW ticket whole or out), the zones (story props out of the dead zones) and an edge / headroom measure.
 
-  python3 rv_board4.py father   ->  ../the-review/rv_board4_father_v3.png (+ the stills in /tmp/rv_b4_*.png)
+  python3 rv_board4.py father   ->  ../the-review/rv_board4_father_v7.png (+ the stills in /tmp/rv_b4_*.png)
 """
 import os
 import sys
@@ -25,6 +25,8 @@ import rv_poses as rpo
 import rv_scenes as v5
 import dh_cast as dc
 import kit
+import da_hand_gate as _g
+_g.VESSEL_FIST[0] = True          # E16 board v4: the canon fist round a mug counts as holding it (validated on a plant)
 
 EP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "the-review")
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
@@ -75,19 +77,56 @@ def _father_seated(k, lean_side, look, state):
                               chair_fn=lambda k_, x, f: p2.chair(k_, x, f, CS, state))
 
 
+def fist_mug(k, held, s_mug):
+    """the canon's row "a bottle (or glass) whose long axis runs along the forearm": the mug drawn first, upright, its
+    body where the fist closes; then hands_ps' fist over it at the freed wrist (rv_hands.without_hands)."""
+    import hands_ps as hp
+    import da_cups as cups
+    import client_ob as co
+    x, y, d, w = rh._local(k, held)
+    fx, fy = x + d[0] * 0.55 * w, y + d[1] * 0.55 * w          # the fist's middle
+    cups.install()
+    cups.mug(k, fx, fy + 16 * s_mug, s_mug, handle=1, kind="mustard", state="held")
+    hp.draw(k, "fist", x, y, w, co.SKIN, d, held["arm"])
+    return (fx, fy)
+
+
+def client_with_mug(k, x, f, s, pose, look, mug_side=1):
+    """the Client's screen-right hand is the canon fist round the caught mug (the mug first, the fist over its body).
+    His hands go through rv_hands.client_hand (hands_ps); for this call that hook, on the screen-right arm, draws the
+    mug and then hands_ps' fist at the same wrist: one hand per wrist, the canon's function."""
+    import client_ps as cp
+    import hands_ps as hp
+    import da_cups as cups
+    cups.install()
+    orig = cp.hand
+
+    def hand(k_, hx, hy, w, skin, seed, d, side):
+        if (hx > 0) != (mug_side > 0):
+            return orig(k_, hx, hy, w, skin, seed, d, side)
+        import math
+        n = math.hypot(*d) or 1.0
+        ux, uy = d[0] / n, d[1] / n
+        fx, fy = hx + ux * 0.45 * w, hy + uy * 0.45 * w          # the fist's middle, along the forearm
+        cups.mug(k_, fx, fy + 15 * 0.9 / s * s, 0.9 / s * 0.9, handle=1, kind="mustard", state="held")
+        return hp.draw(k_, "fist", hx, hy, w, skin, d, mug_side)
+    cp.hand = hand
+    try:
+        return cp.client(k, x, f, s, pose=pose, look=look)
+    finally:
+        cp.hand = orig
+
+
 def s16():
     def draw(k):
         h = {}
-        cx_, cf_ = S.MARKS["chair"][0], S.MARKS["chair"][1]                         # try 3 (Tomas, A): the Client is
-        leg = (cx_ + p2.FOOT_R[0] * CS, cf_ - 4)                                    # still kneeling at the short leg
-        contact(k, 668, cf_ + 6, 30)                                                # after 1.5, below seated Father
-        h["client"] = rpo.client_fix(k, 668, cf_ + 6, 0.52, leg, "A")["head"]
         h["father"] = _father_seated(k, 0.10, (-0.8, -0.2), "fixed")["head"]       # leans hard; eyes to the throne
         h["don"] = rpo.don_on_back(k, *DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, 8, 0))["head"]
         return h
     return dict(cam=CAM_L, state=dict(tag="TOMORROW", chair="none"), behind=[], draw=draw,
-                hands=CLIENT_FIX + "; father: quiet, quiet; don: quiet, quiet; " + PAM,
-                note="Father sits, leans hard: the chair holds; the Client looks up at OUR FIRST CLIENT")
+                hands="father: quiet, quiet; don: quiet, quiet; " + PAM,
+                note="Father sits alone, leans hard: the chair holds; Don, still flat, watches (catch A: the Client is at "
+                "the desk)")
 
 
 def s59():
@@ -104,25 +143,49 @@ def s59():
 
 
 def s42():
-    def draw(k):
-        import rv_client_flat as cf
-        import da_layouts as dl
-        h = {}
-        import da_cups as cups
-        cf.client_flat(k, 860, 452, mug_hand=False)                     # try 2: under the desk, an open palm (canon);
-        cups.install()                                                  # the caught mug stands by it on the floor
-        cups.mug(k, 740, 452, cups.MUG_FLOOR * 0.8, handle=1, kind="mustard", state="rest")
-        contact(k, 630, 484, 34)
+    """4.2, an insert (Tomas 14 Dec, A): the Client's fist round the caught mug (canon: a glass along the forearm,
+    `fist`, the mug first), his forearm and rolled white sleeve from the frame's bottom-right edge; Father's fingertip
+    from the left edge (canon: "Fingertip, down or in an insert", `point_t`), his velvet sleeve and white cuff, stopped
+    just apart from the mug. No line here: "Good hands." opens 4.2b (lesson 266)."""
+    import math
+    import hands_ps as hp
+    import da_cups as cups
+    import client_ob as co
+    cam = (598, 366, 5.0)                    # v3 (Tomas "taip"): x 544..652, Pam out of it; y 270..462
 
-        def fa():
-            o_ = rh.father(k, 630, 482, F_S, hands=("quiet", "point"), pose=(-8, 0, 50, 30), look=(1, 1.0))
-            RL.father_smile(k, o_, F_S)
-            return o_
-        h["father"] = dl.tilted(k, 630, 482, 0.24, fa)["head"]
-        return h
-    return dict(cam=S.CAMS_V3["E"][0], state=dict(tag="TODAY", chair="fixed"), behind=[], draw=draw,
-                hands="father: quiet, point; client: -, palm; pam: quiet, quiet",
-                note="Father leans to the Client under the desk, a barely visible smile; his finger toward the mug")
+    def sleeve(k, a, b, w0, w1, col, cuff=None, seed=0):
+        (ax, ay), (bx, by) = a, b
+        n = math.hypot(bx - ax, by - ay); nx, ny = -(by - ay) / n, (bx - ax) / n
+        kit.cut(k, [(ax + nx * w0, ay + ny * w0), (bx + nx * w1, by + ny * w1), (bx - nx * w1, by - ny * w1),
+                    (ax - nx * w0, ay - ny * w0)], col, shadow=False, lw=1.4)
+        if cuff:
+            ux, uy = (bx - ax) / n, (by - ay) / n
+            cx, cy = bx - ux * 2.2, by - uy * 2.2
+            kit.cut(k, [(cx + nx * (w1 + 0.6), cy + ny * (w1 + 0.6)), (bx + nx * (w1 + 0.6), by + ny * (w1 + 0.6)),
+                        (bx - nx * (w1 + 0.6), by - ny * (w1 + 0.6)), (cx - nx * (w1 + 0.6), cy - ny * (w1 + 0.6))],
+                    cuff, shadow=False, lw=1.0)
+
+    def draw(k):
+        cups.install()
+        w = cups.hand_w(0.52)                                    # the canon's hand width at the cast's scale
+        # the Client: forearm from the bottom-right edge up to his wrist, the mug, then the fist over its body
+        wx, wy = 618, 392
+        sleeve(k, (666, 480), (646, 436), 7.5, 7.0, co.SHIRT, seed=1)         # the rolled white sleeve
+        sleeve(k, (646, 436), (wx, wy), 6.0, 4.6, co.SKIN, seed=2)            # the forearm
+        d = (wx - 646, wy - 436); n = math.hypot(*d); d = (d[0] / n, d[1] / n)
+        fx, fy = wx + d[0] * 0.55 * w, wy + d[1] * 0.55 * w
+        cups.mug(k, fx, fy + 15 * 0.85, 0.85, handle=-1, kind="mustard", state="held")   # rim and base clear of the fist
+        hp.draw(k, "fist", wx, wy, w, co.SKIN, d, 1)
+        # Father: the velvet sleeve and the white cuff from the left edge, the fingertip just short of the mug
+        tx, ty = 582, 330                                       # the fingertip above the rim, clearly apart
+        sleeve(k, (538, 318), (tx - 2, ty - 1), 6.6, 5.6, dc.VELVET, cuff=(0.97, 0.96, 0.93), seed=3)
+        d2 = (tx - 538, ty - 318); n2 = math.hypot(*d2); d2 = (d2[0] / n2, d2[1] / n2)
+        hp.draw(k, "point_t", tx, ty, w, dc.SKIN_F, d2, -1)
+        return {}
+    return dict(cam=cam, state=dict(tag="TODAY", chair="fixed", mug="none"), behind=[], draw=draw,
+                hands="client: -, fist; father: point_t, -", insert=True,
+                note="insert (Tomas A): the Client's fist round the caught mug; Father's fingertip in from the left, "
+                "stopped just apart; the line opens 4.2b (lesson 266)")
 
 
 SHOTS = {"1.4a": s14a, "1.6": s16, "4.2": s42, "5.9": s59}
@@ -139,6 +202,7 @@ def still(sid):
     def cast(k):
         heads.update(spec["draw"](k) or {})
     S.PROPS_V2[0] = True; N.V2[0] = True; N.RIM_LOOK[0] = True
+    RL.INSERT[0] = bool(spec.get("insert"))                   # an insert is the prop itself: the zones exempt it (G3)
     pr.begin_frame()
     rh.begin()
     try:
@@ -159,11 +223,12 @@ def still(sid):
     k.c.restore(); one.flush()
     a = np.ndarray((960, one.get_stride() // 4, 4), np.uint8, one.get_data())[:, :540, 3] > 20
     ys, xs = np.nonzero(a)
-    if len(xs):
+    if len(xs) and not spec.get("insert"):                    # an insert's arms come in from the edges by design
         if xs.min() <= 1 or xs.max() >= 538:
             faults.append("CAST cut at the %s edge" % ("left" if xs.min() <= 1 else "right"))
         if ys.min() < 0.05 * 960:
             faults.append("CAST headroom %d px" % ys.min())
+    RL.INSERT[0] = False
     for who, hd in heads.items():                       # no face in the bottom dead zone
         hy = 480 + (hd[1] - cam[1]) * cam[2]
         if hy > 720:
@@ -182,13 +247,13 @@ def sheet_father(out):
     Sh = Image.new("RGB", (20 + 4 * (tw + 20), 60 + th + 140), (246, 244, 238))
     d = ImageDraw.Draw(Sh)
     fb = ImageFont.truetype("DejaVuSans-Bold.ttf", 18); f = ImageFont.truetype("DejaVuSans.ttf", 13)
-    d.text((20, 18), "APPROVED. (E16) board v4 · Father's shots v3 (try 3) · night, canon room, real cast, canon hands",
+    d.text((20, 18), "APPROVED. (E16) board v4 · Father's shots v5 (4.2 insert) · night, canon room, real cast, canon hands",
            fill=(0, 0, 0), font=fb)
     import textwrap
     for i, (sid, im, fl, note) in enumerate(tiles):
         x0 = 20 + i * (tw + 20)
         Sh.paste(im.resize((tw, th), Image.LANCZOS), (x0, 56))
-        cam = {"1.4a": "LL", "1.6": "L", "4.2": "E", "5.9": "L"}[sid]
+        cam = {"1.4a": "LL", "1.6": "L", "4.2": "I", "5.9": "L"}[sid]
         d.text((x0, 56 + th + 8), "%s · %s" % (sid, cam), fill=(0, 0, 0), font=fb)
         for j, ln in enumerate(textwrap.wrap(note, 52)[:3]):
             d.text((x0, 56 + th + 32 + 17 * j), ln, fill=(60, 60, 60), font=f)
@@ -200,4 +265,4 @@ def sheet_father(out):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["father"]:
-        sheet_father(os.path.join(EP, "rv_board4_father_v3.png"))
+        sheet_father(os.path.join(EP, "rv_board4_father_v7.png"))

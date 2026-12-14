@@ -1,5 +1,5 @@
 {
- "total": 69.41,
+ "total": 69.91,
  "from_v2": 61.84,
  "shots": [
   {
@@ -375,18 +375,12 @@
    "shot": "4.2",
    "script": 1.6,
    "picture": "Father leans to the Client, flat under the counter, the mug still in his hand. **A barely visible smile, for the Client only**",
-   "line": "**FATHER: \"Good hands.\"**",
+   "line": null,
    "start": 29.14,
-   "len": 2.37,
-   "takes": [
-    "4.2"
-   ],
-   "picks": [
-    "B"
-   ],
-   "take_at": [
-    0.6
-   ],
+   "len": 1.2,
+   "takes": [],
+   "picks": [],
+   "take_at": [],
    "run_on": null,
    "duck": {},
    "longer": 0.77
@@ -398,20 +392,23 @@
    "picture": "",
    "line": null,
    "takes": [
+    "4.2",
     "4.2b_don"
    ],
    "picks": [
+    "B",
     "A"
    ],
    "take_at": [
-    0.15
+    0.15,
+    1.82
    ],
    "run_on": null,
    "duck": {},
    "longer": 0,
    "est": false,
-   "len": 1.51,
-   "start": 31.51
+   "len": 3.18,
+   "start": 30.34
   },
   {
    "scene": "Act IV \u00b7 almost decided",
@@ -419,7 +416,7 @@
    "script": 1.6,
    "picture": "Pam, **her eyes going from Father to the robot in the corner**, the refused report in its gripper",
    "line": "**PAM: \"Did anyone review the business?\"**",
-   "start": 33.02,
+   "start": 33.52,
    "len": 2.72,
    "takes": [
     "4.4"
@@ -440,7 +437,7 @@
    "script": 1.0,
    "picture": "The robot at its station, head up",
    "line": "**ROBOT: \"Yes.\"**",
-   "start": 35.74,
+   "start": 36.24,
    "len": 1.07,
    "takes": [
     "5.1"
@@ -461,7 +458,7 @@
    "script": 1.6,
    "picture": "It rolls to Father. **The report unfurls from its chest, accordion-folding over Don's shoes**; Don steps back; the paper follows; another step, more paper",
    "line": null,
-   "start": 36.81,
+   "start": 37.31,
    "len": 1.6,
    "takes": [],
    "picks": [],
@@ -476,7 +473,7 @@
    "script": 1.6,
    "picture": "**The gripper tears off one sheet and holds it out to Father across a clear gap; Father takes it in his fingertips**",
    "line": null,
-   "start": 38.41,
+   "start": 38.91,
    "len": 1.6,
    "takes": [],
    "picks": [],
@@ -491,7 +488,7 @@
    "script": 1.0,
    "picture": "The sheet: **COFFEE MACHINE REPAIR \u00b7 $80 \u00b7 UNPAID** (a red stamp)",
    "line": null,
-   "start": 40.01,
+   "start": 40.51,
    "len": 1.0,
    "takes": [],
    "picks": [],
@@ -506,7 +503,7 @@
    "script": 1.0,
    "picture": "The robot's screen: **UPTIME 100%**",
    "line": null,
-   "start": 41.01,
+   "start": 41.51,
    "len": 1.0,
    "takes": [],
    "picks": [],
@@ -521,7 +518,7 @@
    "script": 1.4,
    "picture": "Don: **his eyes close mid-yawn, his head nods, he jerks awake**",
    "line": null,
-   "start": 42.01,
+   "start": 42.51,
    "len": 1.4,
    "takes": [],
    "picks": [],
@@ -536,7 +533,7 @@
    "script": 1.0,
    "picture": "The robot's screen: **SALARY $0**",
    "line": null,
-   "start": 43.41,
+   "start": 43.91,
    "len": 1.0,
    "takes": [],
    "picks": [],
@@ -565,7 +562,7 @@
    "longer": 0,
    "est": false,
    "len": 1.82,
-   "start": 44.41
+   "start": 44.91
   },
   {
    "scene": "Act V \u00b7 the robot returns",
@@ -573,7 +570,7 @@
    "script": 1.4,
    "picture": "Father **straightens in his cheap chair**; his eye goes up to the **$49,999 tag on the crown**",
    "line": null,
-   "start": 46.23,
+   "start": 46.73,
    "len": 1.0,
    "takes": [],
    "picks": [],
@@ -588,7 +585,7 @@
    "script": 1.6,
    "picture": "Don, **smiling proudly** at Father: he thinks Father admires the chair. **He tilts the throne's back to show it**",
    "line": "**DON: \"It reclines.\"**",
-   "start": 47.23,
+   "start": 47.73,
    "len": 2.2,
    "takes": [
     "5.10_don"
@@ -610,7 +607,7 @@
    "script": 1.4,
    "picture": "Father takes the Client's card off the throne: **the card in one hand, the report in the other.** Doubt. Behind, small on the counter: the needle in the orange",
    "line": null,
-   "start": 49.43,
+   "start": 49.93,
    "len": 1.0,
    "takes": [],
    "picks": [],
@@ -632,7 +629,7 @@
    "duck": {},
    "longer": 0,
    "len": 0.7,
-   "start": 50.43
+   "start": 50.93
   },
   {
    "scene": "Act VI \u00b7 human approval required",
@@ -640,7 +637,7 @@
    "script": 1.4,
    "picture": "**The robot sits in the throne**, formally. Its screen: **HUMAN APPROVAL REQUIRED** (the same drawing as 3.3)",
    "line": null,
-   "start": 51.13,
+   "start": 51.63,
    "len": 1.4,
    "takes": [],
    "picks": [],
@@ -655,7 +652,7 @@
    "script": 1.2,
    "picture": "**Father reaches his finger toward the screen to approve; it changes: APPROVER: CEO with Don's face.** His finger stops, clearly apart",
    "line": null,
-   "start": 52.53,
+   "start": 53.03,
    "len": 1.2,
    "takes": [],
    "picks": [],
@@ -670,7 +667,7 @@
    "script": 1.0,
    "picture": "Father turns to Don. **Everyone turns to Don**: Sof\u00eda, Pam, the robot, the Client's eyes over the counter's edge",
    "line": null,
-   "start": 53.73,
+   "start": 54.23,
    "len": 0.8,
    "takes": [],
    "picks": [],
@@ -685,7 +682,7 @@
    "script": 1.6,
    "picture": "**Push in on Don's eyes: for the first time he reads what he is approving**",
    "line": null,
-   "start": 54.53,
+   "start": 55.03,
    "len": 1.6,
    "takes": [],
    "picks": [],
@@ -700,7 +697,7 @@
    "script": 1.2,
    "picture": "His fingertip rises toward the screen, **the same gesture as 3.4**, and hovers",
    "line": null,
-   "start": 56.13,
+   "start": 56.63,
    "len": 1.2,
    "takes": [],
    "picks": [],
@@ -715,7 +712,7 @@
    "script": 0.8,
    "picture": "His eyes go to the robot in his throne. **The hand freezes**",
    "line": null,
-   "start": 57.33,
+   "start": 57.83,
    "len": 0.8,
    "takes": [],
    "picks": [],
@@ -730,7 +727,7 @@
    "script": 2.0,
    "picture": "**The hand pulls back. Fists on his hips.** Two full seconds of silence",
    "line": null,
-   "start": 58.13,
+   "start": 58.63,
    "len": 1.2,
    "takes": [],
    "picks": [],
@@ -745,7 +742,7 @@
    "script": 0.8,
    "picture": "Sof\u00eda adjusts her new HR card",
    "line": null,
-   "start": 59.33,
+   "start": 59.83,
    "len": 0.8,
    "takes": [],
    "picks": [],
@@ -774,7 +771,7 @@
    "longer": 0,
    "est": false,
    "len": 1.38,
-   "start": 60.13
+   "start": 60.63
   },
   {
    "scene": "Act VI \u00b7 human approval required",
@@ -782,7 +779,7 @@
    "script": 1.6,
    "picture": "The robot sits dead still a beat, then **rises slowly and stiffly out of the throne**, formal to the last, and steps aside",
    "line": null,
-   "start": 61.51,
+   "start": 62.01,
    "len": 1.2,
    "takes": [],
    "picks": [],
@@ -804,7 +801,7 @@
    "duck": {},
    "longer": 0,
    "len": 0.7,
-   "start": 62.71
+   "start": 63.21
   },
   {
    "scene": "",
@@ -819,7 +816,7 @@
    "duck": {},
    "longer": 0,
    "len": 0.9,
-   "start": 63.41
+   "start": 63.91
   },
   {
    "scene": "",
@@ -834,7 +831,7 @@
    "duck": {},
    "longer": 0,
    "len": 1.3,
-   "start": 64.31
+   "start": 64.81
   },
   {
    "scene": "Act VII \u00b7 the loop",
@@ -842,7 +839,7 @@
    "script": 2.4,
    "picture": "The room empties. Don unhooks the tag, **folds it the same way as frame 0, and wedges it under the front caster**. He sits, leans back, his weight on the throne; **left hand on the armrest, right hanging**; eyes close",
    "line": null,
-   "start": 65.61,
+   "start": 66.11,
    "len": 1.8,
    "takes": [],
    "picks": [],
@@ -857,7 +854,7 @@
    "script": 2.0,
    "picture": "**The same close as 1.1 (K1)**: beside him the robot's screen glows **UPTIME 100%**; its gripper reaches for the card \u2192 **frame 0**",
    "line": null,
-   "start": 67.41,
+   "start": 67.91,
    "len": 2.0,
    "takes": [],
    "picks": [],

@@ -31,7 +31,7 @@ PLAN = [
     ("2.1", "W"), ("2.3", "W"), ("2.4", "I"), ("2.5", "R"), ("2.6", "R"),
     ("3.1", "E"), ("3.2", "E"), ("3.3", "I"), ("3.4", "E"), ("3.5", "I"), ("3.6", "E"), ("3.7", "E"), ("3.8", "I"),
     ("3.9", "L"),
-    ("4.2", "E"), ("+4.2b", "E"), ("4.4", "D"),
+    ("4.2", "I"), ("+4.2b", "E"), ("4.4", "D"),
     ("5.1", "R"), ("5.2", "L"), ("5.3", "L"), ("5.4", "I"), ("5.6", "I"), ("5.7", "T"), ("5.8", "I"), ("+5.8b", "T"),
     ("5.9", "L"), ("5.10", "W"), ("5.11", "L"), ("+5.11b", "I"),
     ("6.1", "W"), ("6.2", "T"), ("6.3", "L"), ("6.4", "T"), ("6.5", "T"), ("6.6", "T"), ("6.7", "T"), ("6.8", "W"),
@@ -46,7 +46,7 @@ EST = {"1.4a": 2.6, "1.4b": 2.4, "4.2b": 1.8, "5.8b": 1.4, "5.10": 2.1, "5.11b":
 TAKES7 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rv_voices", "takes7", "takes_v7.json")
 # the takes picked 14 Dec (rv_voices7: Tomas "you choose"), in speaking order per shot; with them the shot's length is
 # the lead (0.15) + the takes + 0.25 between two speakers + the tail (0.35), never shorter than its action needs (EST)
-SHOT_TAKES = {"1.4a": ["1.4a_don", "1.4a_father"], "1.4b": ["1.4b_don", "1.4b_father"], "4.2b": ["4.2b_don"],
+SHOT_TAKES = {"1.4a": ["1.4a_don", "1.4a_father"], "1.4b": ["1.4b_don", "1.4b_father"], "4.2b": ["4.2", "4.2b_don"],
               "5.8b": ["5.8b_don"], "5.10": ["5.10_don"], "6.7b": ["6.7b_don"]}
 PENDING_V1 = {"1.4a": ["DON", "FATHER"], "1.4b": ["DON", "FATHER"], "4.2b": ["DON"], "5.8b": ["DON"], "5.10": ["DON"],
            "6.7b": ["DON"]}
@@ -74,9 +74,10 @@ NEW_TEXT = {
     "1.4b": T("L · M", "**Father unfolds the cheap folding chair on the tape**; it rocks on its short leg. Don, still "
                        "flat, looks up at him",
               line(("DON", "...Tomorrow?"), ("FATHER", "Yesterday too.")), "—", "the chair clacks open, rocks"),
-    "4.2b": T("E · M", "Don, at the desk's left end, **thinks it was about him**: he beams at Father. Father doesn't look "
-                       "at him. **Don looks down at his own hands**",
-              line(("DON", "Thank you, Dad.")), "0.6 s on Don's hands", "—"),
+    "4.2b": T("E · M", "Father, beside the Client, says it with **a barely visible smile, for the Client only**. Don, at "
+                       "the desk's left end, **thinks it was about him**: he beams at Father. Father doesn't look at him. "
+                       "**Don looks down at his own hands**",
+              line(("FATHER", "Good hands."), ("DON", "Thank you, Dad.")), "0.6 s on Don's hands", "—"),
     "5.8b": T("T · MC", "Don, by the throne, nods at the robot's numbers like an investor", line(("DON", "Excellent margins.")),
               "—", "—"),
     "5.11b": T("I", "The machine's dial: **the needle in the orange**, nobody looking", sound="a low gurgle"),
@@ -92,7 +93,7 @@ NEW_TEXT = {
 NEW_STAGE = {
     "1.4a": st("LL", ["father", "don", "robot"], "L"),       # LL: the low camera (Tomas 14 Dec)
     "1.4b": st("L", ["father", "don"], "L"),
-    "4.2b": st("E", ["don", "father"], "L"),
+    "4.2b": st("E", ["don", "father", "client"], "L", client="C"),
     "5.8b": st("T", ["don"], "L"),
     "5.11b": st("I", []),
     "6.7b": st("T", ["don", "father"], "L", peak=True),
@@ -161,9 +162,11 @@ def catch_standing(TEXT, STAGE):
                               "elsewhere. **c:** a jet of steam with a hiss passes an inch from his head as he tips it "
                               "aside; the mug upright in his fist, not a drop spilled. **Cut-in:** his fist round the mug")
     STAGE["3.7"].update(cast=["client", "pam"], client="C")
-    TEXT["4.2"]["picture"] = ("Father leans to the Client, standing at the desk's left front, **the caught mug in his "
-                              "fist**; his finger toward the mug. **A barely visible smile, for the Client only**")
-    STAGE["4.2"].update(client="C")
+    TEXT["4.2"].update(picture=("**Insert (Tomas 14 Dec, A):** the Client's fist round the caught mug, not a drop "
+                                "spilled; **Father's fingertip comes in from the frame's left edge and stops just apart "
+                                "from it** (point_t). The praise is for the hands; the line is in 4.2b (lesson 266)"),
+                       line="—", reaction="—", sound="—")
+    STAGE["4.2"].update(cast=[], client=None, peak=True)
     TEXT["6.3"]["picture"] = TEXT["6.3"]["picture"].replace("the Client's eyes over the counter's edge",
                                                             "the Client at the desk's end")
     TEXT["1.6"]["picture"] = ("Father sits and **leans hard to one side**; the chair doesn't budge. His eyes go to the "
@@ -187,6 +190,9 @@ def timing3(order):
         if sid in PENDING:
             s.update(takes=[], picks=[], take_at=[], line=None, est=True)
             s["len"] = EST.get(sid, s.get("len", 1.0))
+        elif sid == "4.2" and not PENDING:                    # the insert: its line went to 4.2b (lesson 266)
+            s.update(takes=[], picks=[], take_at=[], line=None)
+            s["len"] = 1.2
         elif sid in SHOT_TAKES and not PENDING:
             meta = json.load(open(TAKES7))
             at, cur = [], 0.15

@@ -149,6 +149,14 @@ Left open on purpose: Don's faces (fewer open-mouth "panic", deadpan) on the v7 
 
 Blocker unchanged: animation waits for E15b's master (E15b still in work on 14 Dec).
 
+### Work list (open items, added as they come)
+
+| # | Item | From | Before |
+|---|---|---|---|
+| **H1** | **The hands in board v4 are not on the canon** (Tomas, 14 Dec, on Father's stills v7: "kadrai tinka, rankas dar reikės sutvarkyti, nes dabar ne pagal kanoną"). The gates passed them; that is not the canon. For every hand in every board v4 still: read `docs/rules-hands-and-phones.md` in **DITreneris/uptimez** (it wins over animator's copy) and HANDS.md, name the row, compare the drawn hand with the row's picture and function (`canon_picture.check` on the still), list the misses per shot, fix through the canon's functions only. Known suspects to check first: Father's held folded chair (1.4a, `held_sheet` CLUTCH), the insert's arms (4.2: sleeves drawn by hand, not the canon's `tap_insert` / arm), Father's seated hands (`father_folding`), the Client's fist round the mug (4.2). | Father stills v7 | talking board v2 (step 2) |
+| H2 | Pam's mug leaves the desk from 3.7 (`PROPS_STATE["mug"] = "none"`): the set gate does not know prop states yet | 4.2 insert | board v4 Act III |
+| H3 | The tested-by-plant `VESSEL_FIST` rule in `da_hand_gate` (E16 opt-in): goes to the canon repo's gate only if Tomas wants it there | 4.2 catch A | — |
+
 ### The superseded order (14 Dec morning, kept as the record)
 
 (superseded)

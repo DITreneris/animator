@@ -74,6 +74,9 @@ def _real(c):
 
 # ---- declarations (written before the drawing) ---------------------------------------------------------------------
 
+VESSEL_FIST = [False]   # opt-in (E16 board v4, 14 Dec): a held vessel may also be held by the canon's `fist` round its
+                        # body (the Jobs row for a glass along the forearm), the fist's wrist within 0.8 of its width of
+                        # the vessel; off, the episode-15 rule as it was (CUP_GRIP, SAUCER_SUPPORT, GRAB only)
 VESSELS = []   # 28 Nov (Tomas: "visi puodeliai laikomi bet kaip"): every cup, mug, saucer and jug as its drawer drew it
 
 
@@ -419,6 +422,10 @@ def check(tol=3.0):
                 ok = True; used.add(i)
             if h["lib"] == "GRAB" and _inside(h["contacts"]["object"], v["rect"], 2.0):
                 ok = True; used.add(i)
+        if not ok and VESSEL_FIST[0]:                            # the canon's row (rules-hands, Jobs): "a bottle (or
+            for h in HANDS:                                      # glass) whose long axis runs along the forearm: fist"
+                if h.get("g") == "fist" and not h.get("lib") and _inside(h["at"], v["rect"], max(4.0, h["w"] * 0.8)):
+                    ok = True
         if not ok:
             out.append("VESSEL %s held by no hand: no CUP_GRIP at its handle (%s), no palm under its base, no GRAB on "
                        "its body" % (v["name"], v["handle"]))
