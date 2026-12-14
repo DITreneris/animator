@@ -117,6 +117,9 @@ def sheet(out=EP + "rv_poses_v2.png"):
 
 SPRAWL = {"A": dict(tilt=-0.90, hip=(470, 736), knee=(516, 704), foot=(540, 790), look=(-0.2, 0.4)),
           "B": dict(tilt=-0.60, hip=(466, 738), knee=(516, 704), foot=(546, 786), look=(0.0, -0.8)),
+          # "T" (E16 board v4, 14 Dec, opt-in): B with the shins hanging closer to the throne's side, the shoes inside
+          # camera T (B's shoes were cut by its right edge)
+          "T": dict(tilt=-0.60, hip=(466, 738), knee=(500, 706), foot=(502, 794), look=(0.0, -0.8)),   # shins clear the lever's knob
           "C": dict(tilt=-1.25, hip=(476, 734), knee=(518, 702), foot=(536, 796), look=(-0.4, 0.6))}
 
 
@@ -182,7 +185,7 @@ def sprawl_sheet(out=EP + "rv_poses_v3.png"):
 # before any shot uses them (rules-hands-and-phones §0.2). Jobs (§ Jobs table): Don's cup = Holding a thing (on a palm:
 # episode 15's cups canon, SAUCER_SUPPORT); Father's hands = At rest (quiet); the Client's hands = Holding a thing (grab),
 # at the chair's short leg.
-def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_k=1.0):
+def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_k=1.0, face="squint", look=None, hold=None):
     """1.2: Don flat on his back, head to screen left. The front rig turned a quarter (garage_on3's sofa, Office Noir 3)
     and clipped at the belt (don_seated's method); his legs drawn lying: khaki thighs and shins to screen right, the
     shoes toe-up (episode 15's shoe). The empty cup and saucer stand on his raised palm (episode 15's cups canon, on a
@@ -199,8 +202,8 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
     oy = floor - lift
     c.save(); c.translate(feet_x, oy); c.rotate(a); c.translate(-feet_x, -oy)
     c.save(); c.rectangle(feet_x - 400, oy - 2000, 800, 2000 + w * s + 2); c.clip()
-    o, held = rh.without_hands(k, lambda: dp.don(k, feet_x, oy, s, arm, "squint", (0, 0.4 if var == "C" else 0),
-                                                 hands=False), (1,) if cup else ())
+    o, held = rh.without_hands(k, lambda: dp.don(k, feet_x, oy, s, arm, face, look or (0, 0.4 if var == "C" else 0),
+                                                 hands=False), (1,) if (cup or hold) else ())
     c.restore(); c.restore()
     def r(px, py):
         dx, dy = px - feet_x, py - oy
@@ -220,6 +223,8 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
         kit.cut(k, [(fx - 2 * s, fy - 24 * s), (fx + 12 * s, fy - 22 * s), (fx + 14 * s, fy + 12 * s),
                     (fx - 2 * s, fy + 12 * s)], SHOE, shadow=False, lw=2)          # the shoe, toe up
     hx, hy_ = r(*o["head"][:2])
+    if hold:                                                # opt-in (E16 board v4): hold(k, hand) draws the thing and
+        hold(k, held[1])                                    # the canon hand on it (a glass along the forearm: `fist`)
     if cup:                                                 # the canon (episode 15's cups: "on a palm"): the library's
         h = held[1]                                         # SAUCER_SUPPORT at the wrist the rig freed, the cup and
         P = rh.contact(k, h, "SAUCER_SUPPORT", "saucer", reach=-1)   # saucer standing on it

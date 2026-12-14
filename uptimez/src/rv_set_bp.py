@@ -73,7 +73,7 @@ def props(k):
     def throne(k_):
         x, f, s = MARKS["throne"]
         R.contact(k_, x, f, 60)
-        dhp.ceo_chair(k_, x, f, s)
+        dhp.ceo_chair(k_, x, f, s, lean=PROPS_STATE.get("throne_lean", 0.0))   # opt-in (E16 1.1b): the seat tipped
 
     def chair(k_):
         x, f, s = MARKS["chair"]
