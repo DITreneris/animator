@@ -9,6 +9,7 @@
     "src/hands_v7.py": "ae2074234a69ff6b782c834324c4bb2c8102c005ef846074abd1029e21580144",
     "src/hands_v9_pinch.py": "c25e1d55d8862fcb38bb9482795e6fdb5b48403c9a1c5d54b5555fbeb5f8fe30",
     "src/hands_v10_insert.py": "a97ca3af39ed9dbc76e76c62b53f45c5ff54da426236f66ee6456a26ba165e38",
+    "src/hands_v11_press.py": "a6b426b6543bcb24822525be1c2dc01ebe156b7be9f0effbb8dce8541807e9b1",
     "src/hands_v8_quiet.py": "13ca48da9c0e96793bc50abd8d32d072e568ac91601061311092530ac06f1f6b",
     "src/arm_taper.py": "76bf08e6c73cf19a461d266a06fbc6e91864a8b8add4445ec57796bc7943b2e2",
     "src/hands_cuff.py": "505ac9a77f4a4c59b4f1f0578d9b3a8fade698809471f21b53bb674b98b0ecd7",
