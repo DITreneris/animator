@@ -350,6 +350,8 @@ def client_with_mug(k, pose, look):
 
     def hand(k_, hx, hy, w, skin, seed, d, side):
         if hx <= 0:
+            if hold.CLIENT_LEFT[0] == "gemini":
+                return hold.left_hand_cut(k_, hx, hy, W, d)
             return orig(k_, hx, hy, W, skin, seed, d, side)
         hold.mug_hold(k_, (hx, hy), W, 1 if d[0] >= 0 else -1, 1.6, skin, d=d)
     cp.hand = hand

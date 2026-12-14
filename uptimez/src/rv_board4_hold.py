@@ -209,3 +209,27 @@ def mug_on_finger_traced(k, wrist, w, out, skin, kind="mustard", d=None):
     g.HANDS.append(dict(g="point", at=at, d=d, d_user=d, arm=1 if out > 0 else -1,
                         w=w * c.get_matrix()[0] / g.S[0], contacts={"handle": ring_dev}))
     return ring_dev
+
+
+# ---- 14 Dec (Tomas: "padarom klientui jo ranką"): his other hand, Gemini's, as a cut-out --------------------------
+LEFT_SX = [1.0]
+CLIENT_LEFT = ["gemini"]   # opt-in for the Client with the mug: his hanging hand painted by Gemini beside his hook hand
+                           # (the canon quiet at his size read as a second, cruder hand); None: the canon quiet
+
+
+def left_hand_cut(k, hx, hy, w, d):
+    """Gemini's hanging hand (rv_lefthand_cut.png) at the rig's hand anchor, upright as Gemini drew it (4.2b a)."""
+    import cairo
+    import da_hand_gate as g
+    here = _os.path.dirname(_os.path.abspath(__file__))
+    J = _json.load(open(_os.path.join(here, "rv_lefthand_cut.json")))
+    img = cairo.ImageSurface.create_from_png(_os.path.join(here, "rv_lefthand_cut.png"))
+    c = k.c
+    c.save(); c.translate(hx, hy); c.rotate(-J["rot_cal"])
+    c.translate(*J["tl_rig"]); c.scale(J["px_rig"], J["px_rig"])
+    sx = LEFT_SX[0]                       # Gemini's forearm is ~3 px narrower than the rig's: widened about its right edge
+    c.translate(img.get_width(), 0); c.scale(sx, 1); c.translate(-img.get_width(), 0)
+    c.set_source_surface(img, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint()
+    c.restore()
+    at = g._f(c, hx, hy)
+    g.HANDS.append(dict(g="quiet", at=at, d=d, d_user=d, arm=-1, w=w * c.get_matrix()[0] / g.S[0], contacts={}))
