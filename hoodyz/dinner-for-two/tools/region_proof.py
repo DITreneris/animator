@@ -9,8 +9,10 @@ import region_diff as R
 def main():
     regions=V.get('regions',[])
     if not regions:print('SKIP region proof | data/version.json declares no regions');return 0
-    ref=V['baseline_ref']+':'+subprocess.run(['git','rev-parse','--show-prefix'],cwd=ROOT,capture_output=True,text=True).stdout.strip()
-    tree=subprocess.run(['git','archive','--format=tar',ref],cwd=ROOT,capture_output=True)
+    git=lambda *a:subprocess.run(['git',*a],cwd=ROOT,capture_output=True,text=True).stdout.strip()
+    ref=V['baseline_ref']+':'+git('rev-parse','--show-prefix')
+    # git archive run inside a subdirectory also filters by it, so archive from the top level
+    tree=subprocess.run(['git','archive','--format=tar',ref],cwd=git('rev-parse','--show-toplevel') or ROOT,capture_output=True)
     if tree.returncode:print('SKIP region proof | no git history for',ref,tree.stderr.decode().strip());return 0
     new=Path(os.environ.get('DFT_FRAMES',Path(tempfile.gettempdir())/'d41'))
     work=Path(tempfile.mkdtemp(prefix='dft-baseline-'))
@@ -18,7 +20,7 @@ def main():
         tarfile.open(fileobj=io.BytesIO(tree.stdout)).extractall(work/'src',**({'filter':'data'} if hasattr(tarfile,'data_filter') else {}))
         subprocess.run([sys.executable,'render.py','--jobs',os.environ.get('JOBS','5'),'--no-encode'],cwd=work/'src',
                        env=dict(os.environ,DFT_FRAMES=str(work/'frames')),check=True,stdout=subprocess.DEVNULL)
-        bad=[f for f in range(504) if hashlib.sha256((work/'frames/full/%03d.png'%f).read_bytes()).hexdigest()!=BASELINE[f]]
+        bad=[f for f in range(504) if hashlib.sha256((work/('frames/full/%03d.png'%f)).read_bytes()).hexdigest()!=BASELINE[f]]
         if bad:print(V['baseline_ref'],'does not render',V['baseline_sources'],'| frames',bad[:10]);return 1
         views=R.load_views([work/'src/qa/drawing.jsonl',ROOT/'qa/drawing.jsonl'])
         boxes={}
