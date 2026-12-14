@@ -18,6 +18,7 @@ Everything here is NEW and opt-in: rv_props is not changed except one keyword wi
                                        differing, rising and fading, starting at (x, y).
 """
 import math
+import cairo
 import kit
 import rv_props as rp
 
@@ -200,6 +201,15 @@ NEEDLE = {"green": 0.12, "yellow": 0.40, "orange": 0.64, "red": 0.90}
 STEAM_FROM = (4.0, -168.0)           # the cups on top: where the machine's own steam starts (dh_props)
 
 
+DIAL_V2 = [False]   # opt-in (night sheet review, 14 Dec: "the indicator brighter than the housing; red: a subtle red
+                    # inside"): zones 40 % wider and 15 % more saturated, and in the red a red glow inside the face
+
+
+def _sat(col, f):
+    m = sum(col) / 3.0
+    return tuple(min(1.0, max(0.0, m + (v - m) * f)) for v in col)
+
+
 def machine(k, x, base, s=1.0, needle="green", t=0.0, steam_on=True):
     """The canon machine in its "ok" state, unchanged, with its built-in steam masked off (the steam is ours below);
     then the coloured zones and the needle on its OWN dial. The needle turns about the dial's centre; nothing else
@@ -216,8 +226,14 @@ def machine(k, x, base, s=1.0, needle="green", t=0.0, steam_on=True):
     zones = [((0.20, 0.70, 0.30), 0.0, 0.3), ((0.95, 0.80, 0.15), 0.3, 0.55), ((0.95, 0.50, 0.12), 0.55, 0.78),
              ((0.86, 0.14, 0.14), 0.78, 1.0)]
     a0, a1 = math.pi * 0.85, math.pi * 2.15
+    if DIAL_V2[0] and needle == "red":                       # the red: a glow inside the face, clipped to it
+        g = cairo.RadialGradient(cx, cy, 0, cx, cy, r)
+        g.add_color_stop_rgba(0, 0.95, 0.18, 0.15, 0.0); g.add_color_stop_rgba(1, 0.95, 0.18, 0.15, 0.30)
+        c.save(); c.arc(cx, cy, r - 1.0 * s, 0, 2 * math.pi); c.clip(); c.set_source(g); c.paint(); c.restore()
     for col, u0, u1 in zones:
-        c.set_source_rgb(*col); c.set_line_width(3.2 * s)
+        if DIAL_V2[0]:
+            col = _sat(col, 1.15)
+        c.set_source_rgb(*col); c.set_line_width((4.5 if DIAL_V2[0] else 3.2) * s)
         c.new_path(); c.arc(cx, cy, r * 0.70, a0 + (a1 - a0) * u0, a0 + (a1 - a0) * u1); c.stroke()
     a = a0 + (a1 - a0) * NEEDLE[needle]
     c.set_source_rgb(*INK); c.set_line_width(2.2 * s); c.set_line_cap(1)
