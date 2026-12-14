@@ -109,7 +109,7 @@ A master that passes every gate, read correctly by 3 cold viewers on R1–R3 (pr
 
 | Decision | Pick | What it changes |
 |---|---|---|
-| Opening (1.4) | A | DON (on the floor, cup still up): "Dad. Good evening." / FATHER: "Review." / DON: "...Tomorrow?" / FATHER: "Yesterday too." and flips the ticket to TODAY |
+| Opening (1.4) | A | DON (on the floor, cup still up): "Good evening, Dad." (14 Dec: "Dad. Good evening." heard "That good evening" 0/3 in five givings; Tomas "you choose") / FATHER: "Review." / DON: "...Tomorrow?" / FATHER: "Yesterday too." and flips the ticket to TODAY |
 | Father's lines | A | Three: "Review.", "Yesterday too.", "Good hands." "Executive." is cut; the cheap chair stays as picture |
 | Don, Act V | A | After SALARY $0: "Excellent margins."; 5.10 with the recline: "Executive infrastructure." (replaces "It reclines.") |
 | Climax | A | After the 2 s silence DON (fearful): "...Tomorrow?" Father says nothing, flips the ticket to TOMORROW himself and leaves (the opening's "Tomorrow?" is the punchline) |
