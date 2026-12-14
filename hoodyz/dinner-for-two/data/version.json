@@ -1,8 +1,8 @@
 {
-  "version": "G4.1",
-  "baseline": "G3b",
-  "baseline_sources": "data/G3b-source.sha256",
-  "changed_from_baseline": [[0, 30, "opening redraw"]],
+  "version": "G4.2",
+  "baseline": "G4.1",
+  "baseline_sources": "data/G4.1-source.sha256",
+  "changed_from_baseline": [],
   "s5_matched_from": 459,
   "declared_motion": [
     [121, 128, "continuous I to M pull-back, no cut"],
