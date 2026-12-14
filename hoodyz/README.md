@@ -20,6 +20,7 @@ The series about Hoody, his robot MY AI, Eva, the cat and HARV. Title bar "ME + 
 | [`every-failure/`](every-failure/) | **Every Failure**: he poses for Eva's phone, the robot hauls FAIL out of the chasm; guru takes, 11.3 s (`animatic_p11.py`, QA pass) | 🛠 animatic p11 |
 | [`comfort-zone/`](comfort-zone/) | **Comfort Zone** (`HIS MEDAL → ITS MEDAL`): he leaves his comfort zone for Eva's camera, the robot takes his slippers, the sofa, the cat and the medal; animatic v8 failed the scene-integrity audit | 🧊 frozen 30 Nov (see its README) |
 | [`made-me-rich/`](made-me-rich/) | **My AI Made Me Rich**: Hoody hands over the savings; OUR MONEY → ITS MONEY; empty cup (`v4/` Node-canvas snippet, no-voice master only) | 🛠 snippet, gates open |
+| [`dinner-for-two/`](dinner-for-two/) | **Dinner for Two**: Hoody starts cooking for Eva, MY AI takes the tongs (HIS DINNER → ITS DINNER). G4.1 redraws F000–F030 and keeps F031–F503 from G3b. Both cold viewers 4/5; the count is still missed. Five lines unvoiced. Review MP4s stay local. | 🛠 G4.1 |
 
 ## Working on Hoodyz
 

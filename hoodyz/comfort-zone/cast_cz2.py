@@ -222,6 +222,22 @@ def hoody2(c, x, gy, s, expr='calm', variant='full', gaze=0, arms=('rest', 'rest
 
 ARM_MIX = {}                                                             # opt-in (V9 motion): q -> (pose A, pose B, u) for arms='mix'
 EVA_PH = {}                                                              # opt-in (V9): extra phone poses, name -> fn(x, hy, sh_y, waist_y, s) -> ((px, py), rot[, free]); free = (target, bend, shape, thumb side) for the other arm, else it holds the phone too like 'out2'. Empty = every film as before
+PHONE_REST = set()                                                                   # opt-in (MMR v5): eva2 poses whose phone hand rests empty; empty = as before
+ELBOW_OUT = [False]                                                                  # opt-in (My AI Made Me Rich v5, 13 Dec, Tomas pick A): Eva's elbows always away from her body; off = as before
+
+
+def elbow_out(sh, tg, up, fo, q):
+    """Of the two elbow solutions, the one on the outer side of the shoulder->target line (q: +1 the screen-right arm).
+    When both are outside (or neither), the lower one."""
+    vx, vy = tg[0] - sh[0], tg[1] - sh[1]; n = math.hypot(vx, vy) or 1; nx, ny = -vy / n, vx / n
+    if nx * q < 0: nx, ny = -nx, -ny
+    def out(b):
+        el = F.ik2(sh, tg, up, fo, b)[0]; return (el[0] - sh[0]) * nx + (el[1] - sh[1]) * ny, el[1]
+    a, b_ = out(-1), out(1)
+    if (a[0] > 2) != (b_[0] > 2): return -1 if a[0] > b_[0] else 1
+    return -1 if a[1] >= b_[1] else 1
+
+
 def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, head_tilt=0, flash=0.0, head=None):
     """Eva in the summer dress: shoulders, waist, hips; weight on her right leg (screen-left), the other knee eased forward."""
     hy = gy - 690 * s
@@ -277,25 +293,34 @@ def eva2(c, x, gy, s, expr='evacalm', neck=True, pose='film', cup=True, gaze=0, 
     elif pose == 'yawn': tg, bd, shp, ts = (x + 24 * s, hy + 64 * s), 1, 'mitt', 1         # a hand to the mouth
     elif pose == 'shoot': tg, bd, shp, ts = P(8, 66), 1, None, 1                       # the second hand comes under the phone
     else: tg, bd, shp, ts = (shr[0] + 30 * s, shr[1] + 206 * s), -1, 'mitt', -1
+    if ELBOW_OUT[0]: bd = elbow_out(shr, tg, UP, FO, 1)
     el, wr = F.ik2(shr, tg, UP, FO, bd); n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1; d = ((wr[0] - el[0]) / n, (wr[1] - el[1]) / n)
     if shp: mitt(c, shp, wr, d, HW, SKIN_E, ts, lw=5)
     arm2(c, shr, tg, UP, FO, bd, AW, SKIN_E, lw=5)
     # the phone arm
     shl = (x - sw * .8, sh_y + 30 * s)
-    arm2(c, shl, P(6, 40), UP, FO, 1 if pose in ('scroll', 'low', 'yawn', 'both2') else -1, AW, SKIN_E, lw=5)
-    if LIT:                                                            # the screen is towards her: we see its lit face, her thumb swiping across it
-        c.save(); c.translate(px, py); c.rotate(prot); rr(c, -26 * s, -50 * s, 52 * s, 100 * s, 12 * s); fs(c, hx('2a2f3d'), max(3, 6 * s))
-        rr(c, -20 * s, -42 * s, 40 * s, 80 * s, 6 * s); c.set_source_rgb(*hx('e9f3ff')); c.fill(); c.restore()
-        if pose != 'both': cap(P(30, 44), P(-2, 14), 12 * s)                         # the thumb, across the screen
-        for v in (20, 36): cap(P(-34, v), P(-24, v + 2), 9 * s)                         # two fingertips on the far edge
+    pb = 1 if pose in ('scroll', 'low', 'yawn', 'both2') else -1
+    if ELBOW_OUT[0]: pb = elbow_out(shl, P(6, 40), UP, FO, -1)
+    if pose in PHONE_REST:                                                       # opt-in (MMR v5, 13 Dec, Tomas 1A): no phone, the hand rests (no grip round nothing)
+        el_, wr_ = F.ik2(shl, P(6, 40), UP, FO, pb); n_ = math.hypot(wr_[0] - el_[0], wr_[1] - el_[1]) or 1
+        d_ = ((wr_[0] - el_[0]) / n_, (wr_[1] - el_[1]) / n_)
+        taper(c, [shl, el_, (wr_[0] + d_[0] * .35 * HW, wr_[1] + d_[1] * .35 * HW)], AW, SKIN_E, lw=5, cap0=False)   # the forearm's round end inside the hand
+        mitt(c, 'mitt', wr_, d_, HW, SKIN_E, -1, lw=5)                                   # the hand over it: no ring at the wrist
     else:
-        ell(c, *P(4, 22), 24 * s, 28 * s); fs(c, SKIN_E, max(3, 5 * s))                 # the palm, behind the phone
-        phone(c, px, py, s, prot, flash)
-        for v in (10, 26, 42): cap(P(-34, v), P(-18, v + 2), 9 * s)                     # fingertips round the far edge
-        cap(P(34, 34), P(14, 16), 11 * s)                                               # the thumb over the near edge
-        if pose == 'shoot':                                                             # the second hand: palm under the phone, its thumb up to the shutter
-            c.save(); c.translate(*P(6, 62)); c.rotate(prot); rr(c, -34 * s, -8 * s, 66 * s, 34 * s, 15 * s); c.set_source_rgb(*SKIN_E); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke(); c.restore()
-            cap(P(26, 56), P(20, 30), 11 * s)
+        arm2(c, shl, P(6, 40), UP, FO, pb, AW, SKIN_E, lw=5)
+        if LIT:                                                            # the screen is towards her: we see its lit face, her thumb swiping across it
+            c.save(); c.translate(px, py); c.rotate(prot); rr(c, -26 * s, -50 * s, 52 * s, 100 * s, 12 * s); fs(c, hx('2a2f3d'), max(3, 6 * s))
+            rr(c, -20 * s, -42 * s, 40 * s, 80 * s, 6 * s); c.set_source_rgb(*hx('e9f3ff')); c.fill(); c.restore()
+            if pose != 'both': cap(P(30, 44), P(-2, 14), 12 * s)                         # the thumb, across the screen
+            for v in (20, 36): cap(P(-34, v), P(-24, v + 2), 9 * s)                         # two fingertips on the far edge
+        else:
+            ell(c, *P(4, 22), 24 * s, 28 * s); fs(c, SKIN_E, max(3, 5 * s))                 # the palm, behind the phone
+            phone(c, px, py, s, prot, flash)
+            for v in (10, 26, 42): cap(P(-34, v), P(-18, v + 2), 9 * s)                     # fingertips round the far edge
+            cap(P(34, 34), P(14, 16), 11 * s)                                               # the thumb over the near edge
+            if pose == 'shoot':                                                             # the second hand: palm under the phone, its thumb up to the shutter
+                c.save(); c.translate(*P(6, 62)); c.rotate(prot); rr(c, -34 * s, -8 * s, 66 * s, 34 * s, 15 * s); c.set_source_rgb(*SKIN_E); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke(); c.restore()
+                cap(P(26, 56), P(20, 30), 11 * s)
     EVA.eva_head(c, x, hy, .74 * s, expr, gaze, head_tilt, **(head or {}))                      # head (opt-in, V9): blink, op; None = as before
 
 def hold_stone(c, x, gy, s, word='LATE'):

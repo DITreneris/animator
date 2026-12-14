@@ -78,8 +78,11 @@ def head(c, x, y, s, key, expr='evacalm', gaze=0, tilt=0.0):
         c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
     c.restore()
 
-def _ik(sh, tg, UP, FO):
-    """Both IK solutions; the canon takes the lower elbow (elbow='low')."""
+def _ik(sh, tg, UP, FO, q=None):
+    """Both IK solutions. Hands round (13 Dec, Tomas: no elbows bent into the body): the elbow away from the body
+    (q: -1 her screen-left arm, +1 the other; cast_cz2.elbow_out); q None keeps the old lower-elbow rule."""
+    if q is not None:
+        b = CV.elbow_out(sh, tg, UP, FO, q); return F.ik2(sh, tg, UP, FO, b), b
     sols = [F.ik2(sh, tg, UP, FO, b) for b in (-1, 1)]
     return max(sols, key=lambda e: e[0][1]), (-1, 1)[max(range(2), key=lambda i: sols[i][0][1])]
 
@@ -132,7 +135,7 @@ def woman(c, x, gy, s, key, expr='evacalm', gaze=0, arms=None):
     if arms:
         jobs = [(sh, *(arms.get(k, (tg, shape, prop))[:1]), arms.get(k, (tg, shape, prop))[1], ts, arms.get(k, (tg, shape, prop))[2]) for k, (sh, tg, shape, ts, prop) in zip('LR', jobs)]
     for side, (sh, tg, shape, ts, prop) in zip('LR', jobs):
-        (el, wr), bd = _ik(sh, tg, UP, FO)
+        (el, wr), bd = _ik(sh, tg, UP, FO, -1 if side == 'L' else 1)
         n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1; d = ((wr[0] - el[0]) / n, (wr[1] - el[1]) / n)
         hc = (wr[0] + d[0] * .55 * HW, wr[1] + d[1] * .55 * HW)                                       # the fist's middle
         HANDS[(key, side)] = (wr, d, HW, SK, ts, shape)

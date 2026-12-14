@@ -1,0 +1,19 @@
+{
+  "post_AAC": {
+    "input_i": "-14.99",
+    "input_tp": "-1.67",
+    "input_lra": "4.60",
+    "input_thresh": "-25.79",
+    "output_i": "-14.35",
+    "output_tp": "-1.50",
+    "output_lra": "3.50",
+    "output_thresh": "-25.27",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.65"
+  },
+  "rate": 48000,
+  "frames": 504,
+  "sample_count": 806400,
+  "cues": 34,
+  "voiced_lines": 0
+}

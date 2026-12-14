@@ -1,0 +1,46 @@
+{
+  "repo": "DITreneris/animator",
+  "ref": "a10441bfc8bfd4f57a9093a2b32b2a6c525184bd",
+  "files": [
+    {
+      "path": "hoodyz/CLAUDE.md",
+      "sha": "7c1656d8f3ba4d228f8c84074939ae30eff1783f",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/CLAUDE.md"
+    },
+    {
+      "path": "hoodyz/.claude/skills/animation-episode-gates/SKILL.md",
+      "sha": "929d64c7a6a1445ac288d83289e344ee8941144a",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/.claude/skills/animation-episode-gates/SKILL.md"
+    },
+    {
+      "path": "hoodyz/.claude/skills/cold-viewer-mute-test/SKILL.md",
+      "sha": "57e1aa6cd4f77cc4b69aaf55cb172d222e0596c5",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/.claude/skills/cold-viewer-mute-test/SKILL.md"
+    },
+    {
+      "path": "hoodyz/just-one-line/film/README.md",
+      "sha": "aa856c15e7d9d7485912537a58a6d91cb6bd0298",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/just-one-line/film/README.md"
+    },
+    {
+      "path": "hoodyz/just-one-line/fight.py",
+      "sha": "f355feb78659393b432636d9032abda23bd7278e",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/just-one-line/fight.py"
+    },
+    {
+      "path": "hoodyz/motion.py",
+      "sha": "08e90542dd85929c26cec5f100802dee8032b4d6",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/motion.py"
+    },
+    {
+      "path": "hoodyz/perfect-date/v2/continuity.py",
+      "sha": "9474bf16ef4cffa4b69eef29c3073ae0c145310d",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/perfect-date/v2/continuity.py"
+    },
+    {
+      "path": "hoodyz/qa.py",
+      "sha": "f3f6e8a88647aada5efd738d6fbfa858763e77ea",
+      "url": "https://github.com/DITreneris/animator/blob/a10441bfc8bfd4f57a9093a2b32b2a6c525184bd/hoodyz/qa.py"
+    }
+  ]
+}

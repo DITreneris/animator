@@ -1,0 +1,32 @@
+[
+  {
+    "name": "h_two",
+    "start": 0.06666666666666667,
+    "dur": 1.1666666666666667,
+    "text": "Dinner for two."
+  },
+  {
+    "name": "ai_on",
+    "start": 1.6,
+    "dur": 0.5333333333333333,
+    "text": "On it!"
+  },
+  {
+    "name": "h_that",
+    "start": 4.8,
+    "dur": 1.2,
+    "text": "She can't eat THAT!"
+  },
+  {
+    "name": "ai_know",
+    "start": 10.0,
+    "dur": 0.6333333333333333,
+    "text": "I know."
+  },
+  {
+    "name": "ai_ram",
+    "start": 13.166666666666666,
+    "dur": 1.2,
+    "text": "More RAM, please."
+  }
+]

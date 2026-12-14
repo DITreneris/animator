@@ -600,6 +600,7 @@ def _rows(c, text, width):
     return rows + [cur]
 
 
+BUBMIN23 = [0]                                             # v23: the smallest bubble text (0: off)
 BUB = [30 / 26.0]                                          # v15: bubble text scale (1.0: v14)
 
 
@@ -613,6 +614,8 @@ def speak(k, form, size=26, maxw=300, at=None, side=1, gap=14, dx=0, dy=0, who=N
     a = ANCH.get(who)
     c = k.c
     mono = ln["who"] == "ROBOT"
+    if BUBMIN23[0]:                                        # v23: no line smaller than the usual 26 (30 px on screen)
+        maxw = maxw * max(1.0, BUBMIN23[0] / float(size)); size = max(size, BUBMIN23[0])
     size, maxw = size * BUB[0], maxw * BUB[0]                # v15: bigger on a phone (30 px for the usual 26)
     font = (MONO, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD) if mono else (kit.FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
     c.select_font_face(*font); c.set_font_size(size)
@@ -1065,8 +1068,13 @@ def s3_3(k):
     speak(k, "R", 28, 152)
 
 
+EYES23 = [1.0]                                             # v23: the eyes close-up's zoom (outside audit: too tight)
+
+
 def _eyes_shot(k, face, look):
     """Tight on her eyes: the storyboard's tile, her eyes at its centre."""
+    if EYES23[0] != 1.0:
+        zoom(k, EYES23[0], (86, 118))
     sofia(k, 86, 145 - 12 * 2.3, 2.3, "low", face, look, sway=False)
 
 
@@ -2060,6 +2068,7 @@ if CANON_ALL[0]:
 # the payment is the insert, CONTACT APPROVED and the fist; the ending ~10 s. v22 is an EDIT of v21's drawings: each
 # new shot is a list of (v21 shot, its drawing), drawn on v21's own clock (its lines, mouths, cannon), so nothing drawn
 # for v21 is re-timed by hand. T is the new film; SRC is v21's.
+PUSH23 = [False, 0.25, 0.70, (24, 238, 1.66)]             # v23: on/off, push start and end (s), the end window (x0, y0, z)
 SIL = [False]                                              # the silhouette test: him and the frame only, on white
 CATCH = ["clutch"]                                         # the catch's hand: set by the silhouette test
 
@@ -2076,6 +2085,10 @@ def s1_1_v22(k, d):
         sway = 3.2 * math.sin((tl - 0.25) * 10) * math.exp(-(tl - 0.25) * 2.4) if tl > 0.25 else 0.0
         if SIL[0]:
             c.save(); c.set_source_rgb(1, 1, 1); c.paint()
+        elif PUSH23[0]:                                        # v23: from the wide (the loop's join) in to him and the frame
+            p_ = ease((tl - PUSH23[1]) / (PUSH23[2] - PUSH23[1]))
+            cam = [a_ + (b_ - a_) * p_ for a_, b_ in zip(st.CAM, PUSH23[3])]
+            world(k, cam[0], cam[1], cam[2], open_=op, sway=sway)
         else:
             wide(k, open_=op, sway=sway)
         step = ease((d - 5) / 7.0)
@@ -2247,6 +2260,26 @@ if CANON_ALL[0]:
             kit.grain(k, 0.06)
         c.restore()
     _LAST_SRC = [None]
+
+
+# ================================================================ v23: the outside audit (Tomas, 14 Dec: "darom visus 5")
+# An edit of v22's EDL and two switches; every drawing is still v21's or 1.1's. Pin: ob_anim_v22.py.
+V23 = [CANON_ALL[0]]
+if V23[0]:
+    V = "v23"
+    PUSH23[0] = False                                      # 1: the hook (open: two windows cut someone at the edge; his pick): in to him and the frame before it falls
+    EYES23[0] = 0.78                                       # 4: 3.4's close-up 22 % wider
+    _E = dict(EDL)
+    _E["3.4"] = [("3.4", 1), ("3.4", 3), ("3.4", 6), ("3.6", 1), ("3.6", 2), ("3.6", 4)] + _r("3.6", 6, 8)   # 4: 12 -> 8
+    _E["4.5"] = [("4.5", 0)] * 3 + _r("4.5", 0, 18) + [("4.5", 17)] * 3                                      # 2: a beat before, the full bin after
+    _E["7.2"] = _r("7.2", 0, 12)                                                                             # 4: the green held 2 fewer
+    _E["7.4"] = _r("7.4", 5, 10)                                                                             # 4: no frozen tail
+    _E["8.2"] = _r("8.2", 0, 11)                                                                             # 4: the wide after the boom, 3 fewer
+    _E["10.1"] = _r("10.1", 2, 8) + _r("10.2", 0, 6) + _r("10.2", 3, 6) * 2                                    # 3: the strip held 1.0 s
+    EDL = [(sh_, _E[sh_]) for sh_, _ in EDL]
+    T = _cut()
+    SHOT22 = {s_["shot"]: s_ for s_ in T["shots"]}
+    _EDL = dict(EDL)
 
 
 if __name__ == "__main__":

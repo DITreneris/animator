@@ -47,7 +47,7 @@ The weak spots are the ones to test first:
 | 8 | Length | About 24 s, 14 shots, none under 0.8 s |
 | 9 | Seam | Measured match cut: the hand and the bill have the same position, size and angle on both sides of the seam, checked by a gate. A written exception to the exact-seam rule |
 | 10 | Reactions | Beats merged to free three reaction shots: Eva sees Hoody, Hoody watches the jackpot, Eva sits beside him. The casino stands across the street from the church |
-| 11 | The pronoun line (13 Dec, from the outside G1 audit) | **In:** Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." The AI took "me" literally, as itself: the series' HIS → ITS joke, said out loud. **At the end (B):** shot 13–14, as the robot's hand reaches for the $100 in his cup; "make me rich" runs straight into frame 0's "MAKE ME RICH!" |
+| 11 | The pronoun line (13 Dec, from the outside G1 audit) | **In:** Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." The AI took "me" literally, as itself: the series' HIS → ITS joke, said out loud. **At the end (B):** both lines in shot 14 (G4.1, 13 Dec: moved out of 13), as the robot's hand pinches the $100 in his cup; "make me rich" runs straight into frame 0's "MAKE ME RICH!" |
 | 13 | WE TAKE (13 Dec, second audit, cold view) | A lit **WE TAKE** under the casino's CASINO sign, against GOD SAVES on the church (one cold viewer said "God saves, the casino takes" unprompted) |
 | 14 | The women (13 Dec) | v5 showgirl/hostess costumes retired after the second cast audit; v6 as in the cast row: luxury through the car, the drinks and the robot, not costumes |
 | 15 | Eva's phone (13 Dec) | **Stays:** `eva2` keeps its phone; Eva films (in the car, at the casino, on the steps). No change to the shared rig |
@@ -56,6 +56,7 @@ The weak spots are the ones to test first:
 | 18 | Bling (3A) | `bling.py`, a film layer over myai: gold shades, chain, bracelet on the right wrist (not in frame 0). The shared rig untouched |
 | 19 | The car (4A) | v4 convertible ported, its rear half new (`props.car`); MY AI sits on a banded stack of Hoody's money on the driver seat |
 | 20 | Props (5A) | One sheet plus the registry (`props.py`, `props/`): 14 props, each with shots, parent, anchor, z and states |
+| 21 | G3 staging (13 Dec) | **Shot 8:** the car mounts the pavement at the foot of the steps, side-on, facing right; Hoody gets up, walks to it and holds the cup up to the driver's door; the claw takes the coin (CLICK), MY AI holds it at its chest with a thumbs-up, the cup empty. G1's road recedes into depth, so a car on it has its driver off frame (measured). The car faces right in shots 6-13. **Shot 2:** a bill slot (INSERT BILL) under the reels on the laptop's screen. **Shot 5:** the passer-by's hand flicks the coin in from the right edge |
 | 12 | Audit items that broke these picks (13 Dec) | **Rejected:** the graph crashing to $0 (breaks 2), the two women in the car (breaks 4), a deadpan robot (breaks 5), the robot offering a bill and taking it back (breaks 5 and 7) |
 
 ## 3. Protect list
@@ -107,8 +108,8 @@ Frames are provisional: your takes will set the final timeline. 120 BPM (15 fram
 | 10 | 480–524 | 1.5 | CASINO insert | Match cut: the coin into the slot, 7-7-7 (the same face as shot 2) | — | — |
 | 11 | 525–599 | 2.5 | STREET WIDE from the steps | Foreground: Hoody and the cat. Background: casino lights, bills burst out of the door, the women take the robot inside by the arms; its shades end up in Eva's hand; Eva alone at the door | **Reaction:** Hoody's jaw drops | — |
 | 12 | 600–629 | 1.0 | Eva CU | Eva holds the shades, looks at the door, then across at Hoody | **Reaction** | — |
-| 13 | 630–689 | 2.0 | STREET MED, steps | Eva crosses, sits beside Hoody and the cat; one $100 drifts from the casino door across the road into the cup. **ITS → OUR MONEY** as it lands | **Reaction:** Eva sits beside him; Hoody lights up | — |
-| 14 | 690–719 | 1.0 | CU on the cup | Hoody beaming; the robot's white hand (gold bracelet) reaches in from the right and pinches the bill. The last frame's hand and bill match frame 0 | — | — |
+| 13 | 630–689 | 2.0 | STREET MED, steps | Eva crosses, sits beside Hoody and the cat; one $100 drifts from the casino door across the road into the cup. **ITS → OUR MONEY** as it lands | **Reaction:** Eva sits beside him; Hoody lights up | — (no line since G4.1) |
+| 14 | 690–785 | 3.2 | MED, steps (G4.1; camera 1.1 as frame 0) | The robot, standing on the step, pinches the bill from the cup (gold bracelet). Hoody `deflated`, Eva `amused` with the shades in her fist. The last frame's hand and bill match frame 0 | Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." | — |
 
 Total: 720 frames, 24.0 s. The shortest shots are 1.0 s, so none is under the 0.8 s floor.
 
@@ -121,6 +122,7 @@ Total: 720 frames, 24.0 s. The shortest shots are 1.0 s, so none is under the 0.
 - Frame 0 and frame 719 are composed together.
 - The robot's hand and the $100 have the same centre, size and angle on both sides.
 - The rest of each frame differs: home against the steps, no bracelet against the bracelet. That is the declared exception; the gate measures only the hand and the bill.
+- **G5 picks (13 Dec, Tomas: A):** both ends pushed in to 1.6 on the claw, the claw at screen (540, 1012) in both (frame 0's camera and shot 14's end camera are computed from where the claw is drawn); the $100 in the cup is frame 0's note, flat and upright, half out (the folded note retired). `g5.py`: claw 0.7 px, bill 0.9 px, size and angle 0 — PASS. Shot 14 holds at 1.1 for the two lines, then pushes in to 1.6 (`14e`).
 
 ## 7. Prop timeline
 
@@ -146,7 +148,7 @@ Re-derive this whenever the order or the loop changes.
 
 - **Hoody:** your recording of "Make me rich!", plus reactions for the tug effort, the gasp at shot 4, the jaw drop at shot 11 and lighting up at shot 14. Which reactions to record is decided after the shot list is OK'd.
 - **MY AI:** its locked voice (`perfect-trip/vo/voices.py`): "Trust me." and "Reinvesting."
-- **The pronoun line (pick 11):** Hoody "I said make ME rich!" (your recording), MY AI "You said 'make me rich'." About 2.5 s for both, at the end (shots 13–14), right before the cut to frame 0
+- **The pronoun line (pick 11):** Hoody "I said make ME rich!" (your recording), MY AI "You said 'make me rich'." About 2.5 s for both, in shot 14 (G4.1: shot 14 grows by 1.5 s), right before the cut to frame 0
 - **Mix:** voices dry, no gag resting on sound. The v4 cue sheet (engine, clinks, reels, cup taps) is re-timed to this shot list.
 - **Fit risk:** two lines in shot 1 within 2.0 s is tight. If your take is longer, shot 1 grows, and I will tell you what it costs the first second.
 
@@ -181,3 +183,41 @@ Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs
 1. Pose sheets, drawn as a G2 contact sheet of people in place: Hoody seated with the cup and sign; Hoody hugging the pig (the face carries "won't let go"); MY AI on the desk corner with its claw at the slot (pick 17); MY AI and Eva in the car; Eva with the shades; the women at the door, the glass upright; MY AI's thumbs-up.
 2. G3 transfers ($100 no. 1, the coin, the shades, $100 no. 2), G4 camera test, G5 loop gate.
 3. Frame 0 composed together with shot 14's last frame.
+
+
+## Hands round decisions (13 Dec)
+
+- Shot 3: the high five left hanging (B); MY AI walks off onto the sofa's seat with the laptop; the pig on the windowsill (left end); UNPAID readable.
+- Shot 11: the swing alone at the casino door; Eva enters in shot 12.
+- Every arm in reach (0.60-0.95), elbows away from the body, held props under the fingers: `arm_gate.py` passes all 15 shots.
+
+## Stage 6 decisions (13 Dec)
+
+- **Frame 0 OK** (Tomas, after polish round 2): MY AI behind the pig, its claw on the $100 half out of the slot; Hoody's near arm behind the pig, his far palm along the pig's side with **the thumb on top**; camera at the seam zoom 1.5, the claw at (540, 1070).
+- **Shot 1 camera: A.** Hold the seam camera to F29, ease to 1.1 (470, 1060) over F30-F40; "Trust me." from F40.
+- **The first second, A′ (after the 8/10 audit):** F0-F23 three 30 px yanks toward the robot, the pig and the bill going with the claw; F24-F28 Hoody yanks the pig back, it tips 15° back onto its rear feet into his arms, and the bill slides out along the line from the claw (**the grip, the bill's top edge, never slides**); F28 free: the pig drops back with a bounce, Hoody sways back and settles, the bill swings from the claw and hangs; F29-F40 the claw carries it up. A straight lift was not possible: MY AI's arm is at the top of its reach at frame 0.
+- Faces: shock to F28, 'mmr_dawn' F29-F31 (wide eyes, a small grin), then 'mmr_hopeful' (the hopeful grin 13 % smaller): film-local, the shared face kit is not changed.
+- Camera: the seam camera to F28, ease in-out to 1b's camera as clamped (1.1, 491, 1047) over F28-F38, still after.
+- Bubbles: "MAKE ME RICH!" rides with his head (its offset scaled with the camera) and its tail keeps frame 0's side (an opt-in fourth bubble field in `g4.render`); "Trust me." from F40, its tail on the face screen, not the ear.
+- Checked on all 43 frames (`s6_strip.py 1`): elbows 74-145°, the claw within 2 px of its target, safe zones; frame 0 of the strip is the approved still (max diff 0). Deferred to stage 10: breathing, blinks, antenna sway, the arm's clip seam at the claw; mouth to the take in stage 7.
+
+## Stage 6: MY AI's arm, C (Tomas 13 Dec, after "the arm reads as a gripper fixed to its face")
+
+- Cause, measured: behind the pig its shoulder was hidden by the pig's ears, the long two-jaw claw lifted its round hand to the face screen's height, and the arm solve flipped the elbow (33 -> 104 deg) mid-pull. Standing on the desk, no pose showed the shoulder (3,810 reaching poses, all behind the ears).
+- **C:** the desk 80 px wider (x1 690 -> 770); MY AI stands beside the pig (rx ~712), upright; shoulder at its body's side, upper arm over the ear, a real elbow (~105 deg), forearm up to a **short pincer** (`props.pincer`, 44 units, one finger behind the note, one in front) on the note's **top right corner at 130 deg** (from the side put an ear in the elbow's crook: "a pink bow").
+- The arm is drawn once, whole, with ONE outline (`g2.robot_arm_v2`; the rig's body is drawn without it): the clipped second pass left grey hairlines, the rig's extra ink halo read as a black blob.
+- The pull: one elbow branch (each frame's pose the nearest to the last); the pig drags 20 px to Hoody, no tip; the pincer draws 28 px in and 30 up (the most upright pull its arm reaches); the note leaves the slot at ~30 deg off vertical, then settles hanging from its corner without a whip.
+- Shot 14's end takes the note's corner at the same 130 deg (G5: pincer 0.0 px, note 1.6 px); the seam point moved to (540, 1098): 14e's camera could not reach 1070 with the new hand.
+
+## Stage 7: voices (14 Dec; Tomas: "tu parink geriausius")
+
+- Picked by measurement and speech recognition (`vo/takes.py`, `vo/fit.py`, `vo/voices.py`): H1 "Make me rich!" = take 1 of rec 81, atempo 1.25 (1.06 s); H2 "I said make ME rich!" = take 1 of rec 82, atempo 1.25 (1.84 s; 1.75x would fit 1.3 s but one take was heard as "make me bridge"); gasp = rec 84 t2; sigh (jaw drop) = rec 85 t4; hopeful "Oh" = rec 86 t3. The effort grunt (rec 83) is not used: the yank falls inside "MAKE ME RICH!".
+- MY AI in the series' locked voice (Kokoro am_puck + 1.35x + echo): "Trust me." 0.64 s, "Reinvesting." 0.68 s, "You said, make me rich." 0.85 s. All nine lines recognised.
+- `timing.py` is now the one source of timing. Only shot 14 grew: 2.5 -> 3.2 s (690-785); the film 26.2 s (786 frames); the first second is unchanged. MY AI's last line ends 0.15 s before the loop's "MAKE ME RICH!".
+
+## Stage 8: blocking animatic and mute tests (14 Dec)
+
+- `animatic.py`: key poses on their frames from `timing.py`, hard cuts, voices only; one link per frame (exact cuts). Continuity PASS (only shot 1's tug and camera move between cuts), no face / safe-zone / tail miss.
+- Mute test round 1 (3 cold viewers): FAIL, 3 of 5 beats. Nobody saw the million, the robot walking out, the coin taken or the 777; all three thought Eva gave him the $100; the pig on the sill read as floating away.
+- Round 2 fixes (one change: a key per story action): shot 2 777 + $1,000,000; shot 3 OUR->ITS with the robot walking out at the right edge; a sill board under the pig; shot 5 the coin's three keys; shot 8 open / grip / thumbs-up; shot 10 the coin in, then 777; shot 13 the $100 drifting from the casino door, ITS->OUR as it lands; shot 1 the smile held to F40.
+- Round 2 (3 new viewers): PASS, 4-5 of 5 each. Left for stage 9: the coin taken from the cup in shot 8 (read as "something white, a cup?"), the cup too small in shot 5, the shock-to-smile in shot 1.

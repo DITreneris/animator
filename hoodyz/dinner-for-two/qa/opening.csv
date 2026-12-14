@@ -1,0 +1,32 @@
+﻿frame,seconds,screen_gesture,holder,wrist_HL_x,wrist_HL_y,wrist_AL_x,wrist_AL_y,hinge_x,hinge_y,distance_HL_hinge_px,contact_error_px,H_face,E_face,visor
+0,0.0,count,H.L,294,933,610,1114,294,933,0.0,0.0,hopeful,notices,open
+1,0.0333,count,H.L,293.531,931.594,614.844,1106.344,293.531,931.594,0.0,7e-05,hopeful,notices,open
+2,0.0667,count,H.L,292.5,928.5,625.5,1089.5,292.5,928.5,0.0,0.0,hopeful,notices,open
+3,0.1,count,H.L,291.469,925.406,636.156,1072.656,291.469,925.406,0.0,7e-05,hopeful,notices,open
+4,0.1333,count,H.L,291,924,641,1065,291,924,0.0,0.0,hopeful,notices,open
+5,0.1667,count,H.L,290.688,921.031,651.0,1021.5,290.688,921.031,0.0,5e-05,hopeful,notices,open
+6,0.2,count,H.L,290.0,914.5,661,978,290.0,914.5,0.0,0.0,hopeful,notices,open
+7,0.2333,count,H.L,289.312,907.969,628,966,289.312,907.969,0.0,5e-05,hopeful,notices,open
+8,0.2667,choose,H.L,289,905,565,992,289,905,0.0,0.0,hopeful,charmed,open
+9,0.3,choose,H.L,291.074,904.741,501,996,291.074,904.741,0.0,5e-05,hopeful,charmed,focus
+10,0.3333,choose,H.L,294.926,904.259,437,993,294.926,904.259,0.0,5e-05,hopeful,charmed,focus
+11,0.3667,choose,H.L,297,904,385,981,297,904,0.0,0.0,hopeful,charmed,focus
+12,0.4,choose,H.L + A.L,297,904,358.485,948.672,297,904,0.0,2e-05,hopeful,evacalm,focus
+13,0.4333,choose,H.L + A.L,303,900,366.007,942.499,303,900,0.0,6e-05,hopeful,evacalm,focus
+14,0.4667,choose,H.L + A.L,322,894,387.818,932.0,322,894,0.0,3e-05,hopeful,evacalm,focus
+15,0.5,choose,A.L,325,891,490.716,953.503,423,919,101.922,2e-05,caught,evacalm,happy
+16,0.5333,choose,A.L,329,900,540.256,948.592,478,905,149.084,5e-05,caught,evacalm,happy
+17,0.5667,choose,A.L,351,905,558.794,943.67,506,889,155.824,4e-05,caught,evacalm,happy
+18,0.6,choose,A.L,365,916,544.274,946.452,504,882,143.098,6e-05,caught,evacalm,happy
+19,0.6333,choose,A.L,364,921,519.196,948.958,489.5,879.0,132.341,5e-05,caught,evacalm,happy
+20,0.6667,choose,A.L,358.0,926.5,493.386,949.742,475,876,127.433,4e-05,uncertain,evacalm,happy
+21,0.7,choose,A.L,352,932,478.443,950.171,463.074,875.741,124.509,3e-05,uncertain,notices,happy
+22,0.7333,chest,A.L,336.5,939.0,450.627,950.638,440.926,875.259,122.342,1e-05,uncertain,notices,happy
+23,0.7667,chest,A.L,321,946,435.624,950.711,429,875,129.248,4e-05,hopeful,notices,focus
+24,0.8,chest,A.L,314.259,964.148,422.301,959.815,417,884,130.305,3e-05,hopeful,notices,focus
+25,0.8333,chest,A.L,301.741,997.852,417.301,952.815,412.0,877.0,163.592,3e-05,hopeful,notices,focus
+26,0.8667,chest,A.L,295,1016,412.301,945.815,407,870,184.011,3e-05,hopeful,notices,focus
+27,0.9,chest,A.L,292.656,1021.469,411.833,947.844,406.531,872.029,187.882,1e-05,hopeful,notices,focus
+28,0.9333,chest,A.L,287.5,1033.5,410.801,952.307,405.499,876.493,196.406,6e-05,hopeful,notices,focus
+29,0.9667,chest,A.L,282.344,1045.531,409.769,956.771,404.467,880.956,204.937,3e-05,hopeful,notices,focus
+30,1.0,chest,A.L,280,1051,409.3,958.8,403.999,882.985,208.817,0.0,hopeful,notices,focus

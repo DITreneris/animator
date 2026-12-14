@@ -283,7 +283,7 @@ def _contact(x, gy, wx, side, hand, rot):
     cosv = (UP * UP + FO * FO - d * d) / (2 * UP * FO); return tg, math.degrees(math.acos(max(-1, min(1, cosv))))
 
 D4 = 250
-POSE4 = {1: ((124, 0), -1.2), 2: ((128, -6), -1.2), 3: ((132, -12), -1.2)}
+POSE4 = {1: ((124, 0), -1.2), 2: ((128, -6), -1.2), 3: ((132, 36), -1.2)}   # hands round (13 Dec): phase 3 (shot 11) the robot's raised elbows bent 36 deg, pointing out and down
 TGT4 = {1: 160, 2: 148, 3: 136}                              # lifting = bending the elbows (the audit's phase 2: the contact stays, the elbows fold)
 
 def solve4(x=W / 2, gy=H - 120):
@@ -325,7 +325,9 @@ def lead4(c, x, gy, v):
     hands = [hand_rot(rx, gy - lift, AS, q, pose, ROT, walk) for q in (-1, 1)]
     setup = []
     DA, DB = DAB
-    for wx, key, side, hand, free in ((x - DA, 'A', 'R', hands[0], {'L': ((x - DA - 72 * ES - 46 * ES, gy - 548 * ES + 140 * ES), 'fist', 'glass')}),
+    shA = (x - DA - 72 * ES, gy - 548 * ES)                                                # hands round: her glass hand at 0.62 of her reach, down and out (was 0.36, folded)
+    gA = (shA[0] - .2 * 134 * ES, shA[1] + 134 * ES)
+    for wx, key, side, hand, free in ((x - DA, 'A', 'R', hands[0], {'L': (gA, 'fist', 'glass')}),
                                       (x + DB, 'B', 'L', hands[1], {})):
         tg, e = _contact(x, gy, wx, side, hand, LEAN4); arms = dict(free); arms[side] = (tg, 'fist', None); setup.append((wx, key, side))
         c.save(); c.translate(wx, gy); c.rotate(LEAN4); c.translate(-wx, -gy); WM.woman(c, wx, gy, ES, key, arms=arms); c.restore()

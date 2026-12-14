@@ -1,0 +1,67 @@
+{
+  "actual_camera_cuts": [
+    48,
+    96,
+    144,
+    330,
+    375,
+    474,
+    488
+  ],
+  "flagged": {
+    "main": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      339
+    ],
+    "clean": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      339
+    ]
+  },
+  "threshold": {
+    "main": 11.001512345679012,
+    "clean": 10.936265432098766
+  },
+  "zero_motion_test_view": "270, fixed M, no overlays, same rig and exposure",
+  "max_fixed_view_motion": 2.7832252979278564,
+  "reveal_change_in_crop": 0.997409023987875,
+  "normal_eye_pixels_visible_338": 0,
+  "normal_eye_pixels_visible_339": 4551,
+  "audience_lead_frames": 45,
+  "held_ranges": [
+    [
+      184,
+      185,
+      1
+    ],
+    [
+      371,
+      374,
+      1
+    ],
+    [
+      474,
+      480,
+      7
+    ],
+    [
+      488,
+      503,
+      13
+    ]
+  ]
+}

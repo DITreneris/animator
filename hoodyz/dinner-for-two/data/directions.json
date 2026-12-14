@@ -1,0 +1,1432 @@
+{
+  "shots": [
+    [
+      "A",
+      0,
+      47,
+      "Dinner for two",
+      "Wide • W",
+      "Hoody counts both covers and points to Eva. She nods. MY AI grabs the tongs while he looks away.",
+      "Check open fingers, shared handle, release, empty fist and self-point. No early USB.",
+      "Who starts the transfer? Who did the host count in?"
+    ],
+    [
+      "B",
+      48,
+      95,
+      "A perfect plate",
+      "Medium • M",
+      "A perfect pasta nest wins trust. The napkin gives him a job.",
+      "Follow the same tool from pan to plate. His closed eyes hide the switch of ingredients.",
+      "Can the folded cloth be tracked from ledge to collar?"
+    ],
+    [
+      "C",
+      96,
+      143,
+      "The wrong dinner",
+      "Insert to medium • I to M",
+      "The plug lands in front of Eva. Hoody sees a dinner emergency.",
+      "Match the arc of the golden pasta, then reveal the plug. His first reaction is anger.",
+      "Does the red pile read as cable before the complaint?"
+    ],
+    [
+      "D",
+      144,
+      257,
+      "Keep cooking",
+      "Wide • W",
+      "A miss, a palm block and a cloth yank finish the dish and clear the stool.",
+      "Play the fight low over the island. Let his bent waist solve the reach. Eva starts the next action.",
+      "Do all three gags advance service while the robot looks at dinner?"
+    ],
+    [
+      "E",
+      258,
+      329,
+      "She turns the table",
+      "Wide • W",
+      "Eva rotates the dishes. MY AI sits down before Hoody can see.",
+      "Hold a single geography through the full arc. Lead with the red cable, then the small hop.",
+      "Can a muted viewer tell whose hand turned the tray and which plate went where?"
+    ],
+    [
+      "F",
+      330,
+      374,
+      "The waiter",
+      "Medium left • R",
+      "One big take collapses into professional resignation.",
+      "Keep the stool in view, eyes on the robot first. The same cloth becomes his uniform.",
+      "Is the first unobstructed eye at F339 and the rail change later?"
+    ],
+    [
+      "G",
+      375,
+      503,
+      "More RAM, please",
+      "Wide • W",
+      "A raised finger summons Hoody. He grates a memory stick like Parmesan.",
+      "Keep fork high, grater low. Two strokes, one pause, one final chip. End on three distinct silhouettes.",
+      "Can the audience name the new job with the title hidden?"
+    ]
+  ],
+  "voice": [
+    [
+      "h_two",
+      "Hoody",
+      2,
+      36,
+      "Dinner for two.",
+      "Dinner 2–14 / for 15–21 / two 22–36",
+      "Warm, already imagining the date."
+    ],
+    [
+      "ai_on",
+      "MY AI",
+      48,
+      63,
+      "On it!",
+      "On 48–54 / it 55–63",
+      "Bright, clipped."
+    ],
+    [
+      "h_that",
+      "Hoody",
+      144,
+      179,
+      "She can't eat THAT!",
+      "She 144–148 / can’t 149–158 / eat 159–166 / THAT 167–179",
+      "Concern for Eva, then outrage."
+    ],
+    [
+      "ai_know",
+      "MY AI",
+      300,
+      318,
+      "I know.",
+      "I 300–303 / know 304–318",
+      "Quiet, after the seat squeak."
+    ],
+    [
+      "ai_ram",
+      "MY AI",
+      395,
+      430,
+      "More RAM, please.",
+      "More 395–405 / RAM 406–417 / please 418–430",
+      "Ask like a regular at a favourite restaurant."
+    ]
+  ],
+  "sound": {
+    "0": "Kitchen room tone",
+    "15": "Tongs click 1",
+    "24": "Tongs click 2",
+    "38": "Dinner music in",
+    "60": "Wet twirl",
+    "80": "Cloth snap",
+    "118": "Plug clacks • music out",
+    "155": "Air swish",
+    "157": "Tongs on rest",
+    "184": "Soft palm stop",
+    "194": "Screw 1 ping",
+    "202": "Screw 2 ping",
+    "208": "Small chip tick",
+    "215": "Shaker down",
+    "228": "Tuck pulls free",
+    "236": "Cloth whump",
+    "247": "Heel plant",
+    "260": "Wood roll starts",
+    "286": "Wood roll stops",
+    "294": "Short stool squeak",
+    "300": "Music returns low",
+    "305": "Fork lifts",
+    "330": "Duck bed for reaction",
+    "339": "Dry pause",
+    "350": "Small exhale",
+    "375": "Dinner bed returns",
+    "379": "Fork clink",
+    "406": "Handle lift",
+    "435": "Scrape 1 in",
+    "449": "Scrape 1 out",
+    "459": "Scrape 2 in",
+    "473": "Scrape 2 out • bed ducks",
+    "487": "Single bright tink",
+    "498": "Let tail resolve"
+  },
+  "tracks": {
+    "H_R": [
+      [
+        0,
+        "two fingers"
+      ],
+      [
+        8,
+        "point to Eva"
+      ],
+      [
+        22,
+        "thumb to chest"
+      ],
+      [
+        31,
+        "free"
+      ],
+      [
+        65,
+        "receive cloth"
+      ],
+      [
+        71,
+        "cloth corner A"
+      ],
+      [
+        90,
+        "smooth bib"
+      ],
+      [
+        129,
+        "free"
+      ],
+      [
+        144,
+        "swing"
+      ],
+      [
+        160,
+        "recover"
+      ],
+      [
+        180,
+        "short reach"
+      ],
+      [
+        208,
+        "free"
+      ],
+      [
+        239,
+        "feel side fold"
+      ],
+      [
+        320,
+        "cloth A"
+      ],
+      [
+        368,
+        "free"
+      ],
+      [
+        412,
+        "reach RAM"
+      ],
+      [
+        415,
+        "RAM"
+      ]
+    ],
+    "H_L": [
+      [
+        0,
+        "tongs"
+      ],
+      [
+        15,
+        "open hand"
+      ],
+      [
+        17,
+        "closing"
+      ],
+      [
+        18,
+        "empty fist"
+      ],
+      [
+        22,
+        "free"
+      ],
+      [
+        78,
+        "cloth corner B"
+      ],
+      [
+        90,
+        "smooth bib"
+      ],
+      [
+        129,
+        "free"
+      ],
+      [
+        180,
+        "windmill"
+      ],
+      [
+        211,
+        "reach, miss"
+      ],
+      [
+        219,
+        "free"
+      ],
+      [
+        239,
+        "feel side fold"
+      ],
+      [
+        320,
+        "cloth B"
+      ],
+      [
+        356,
+        "support forearm"
+      ],
+      [
+        368,
+        "free"
+      ],
+      [
+        402,
+        "reach grater"
+      ],
+      [
+        406,
+        "grater"
+      ]
+    ],
+    "AI_R": [
+      [
+        0,
+        "free"
+      ],
+      [
+        65,
+        "napkin"
+      ],
+      [
+        75,
+        "free"
+      ],
+      [
+        175,
+        "open palm"
+      ],
+      [
+        184,
+        "brow contact"
+      ],
+      [
+        208,
+        "free"
+      ],
+      [
+        219,
+        "cloth hem"
+      ],
+      [
+        232,
+        "free"
+      ],
+      [
+        375,
+        "reach fork"
+      ],
+      [
+        379,
+        "cable fork"
+      ]
+    ],
+    "AI_L": [
+      [
+        0,
+        "free"
+      ],
+      [
+        5,
+        "reach tongs"
+      ],
+      [
+        12,
+        "tongs"
+      ],
+      [
+        158,
+        "free"
+      ],
+      [
+        160,
+        "reach shaker"
+      ],
+      [
+        165,
+        "shaker"
+      ],
+      [
+        216,
+        "free"
+      ],
+      [
+        393,
+        "raise index"
+      ],
+      [
+        401,
+        "one finger"
+      ]
+    ],
+    "Eva_R": [
+      [
+        0,
+        "free"
+      ],
+      [
+        248,
+        "reach rim"
+      ],
+      [
+        258,
+        "rim • push"
+      ],
+      [
+        266,
+        "clear rim"
+      ],
+      [
+        280,
+        "rim • brake"
+      ],
+      [
+        287,
+        "free"
+      ],
+      [
+        300,
+        "reach fork"
+      ],
+      [
+        305,
+        "pasta fork"
+      ]
+    ],
+    "Eva_L": [
+      [
+        0,
+        "free"
+      ],
+      [
+        3,
+        "raise hand"
+      ],
+      [
+        8,
+        "hand at scarf"
+      ],
+      [
+        18,
+        "lower hand"
+      ],
+      [
+        26,
+        "free"
+      ],
+      [
+        31,
+        "brace stool"
+      ],
+      [
+        65,
+        "free"
+      ],
+      [
+        144,
+        "lap"
+      ],
+      [
+        330,
+        "rest"
+      ]
+    ],
+    "napkin": [
+      [
+        0,
+        "folded on ledge"
+      ],
+      [
+        65,
+        "AI.R"
+      ],
+      [
+        71,
+        "AI.R + H.R"
+      ],
+      [
+        75,
+        "H.R"
+      ],
+      [
+        78,
+        "both H hands"
+      ],
+      [
+        89,
+        "collar"
+      ],
+      [
+        219,
+        "collar + AI.R"
+      ],
+      [
+        228,
+        "AI.R only"
+      ],
+      [
+        232,
+        "airborne"
+      ],
+      [
+        236,
+        "over eyes"
+      ],
+      [
+        238,
+        "on head"
+      ],
+      [
+        320,
+        "head + hands"
+      ],
+      [
+        330,
+        "pulling down"
+      ],
+      [
+        339,
+        "below eyes"
+      ],
+      [
+        356,
+        "folding"
+      ],
+      [
+        368,
+        "left forearm"
+      ]
+    ],
+    "tongs": [
+      [
+        0,
+        "H.L"
+      ],
+      [
+        12,
+        "H.L + AI.L"
+      ],
+      [
+        15,
+        "AI.L"
+      ],
+      [
+        157,
+        "rest + AI.L"
+      ],
+      [
+        158,
+        "rest"
+      ]
+    ],
+    "shaker": [
+      [
+        0,
+        "centre ledge"
+      ],
+      [
+        165,
+        "AI.L"
+      ],
+      [
+        215,
+        "ledge + AI.L"
+      ],
+      [
+        216,
+        "centre ledge"
+      ]
+    ],
+    "left_stool": [
+      [
+        0,
+        "empty, reserved"
+      ],
+      [
+        247,
+        "clear"
+      ],
+      [
+        286,
+        "incoming"
+      ],
+      [
+        294,
+        "MY AI"
+      ]
+    ],
+    "right_stool": [
+      [
+        0,
+        "empty"
+      ],
+      [
+        31,
+        "braced"
+      ],
+      [
+        58,
+        "Eva"
+      ]
+    ],
+    "H_eyes": [
+      [
+        0,
+        "Eva"
+      ],
+      [
+        15,
+        "empty grip"
+      ],
+      [
+        22,
+        "Eva"
+      ],
+      [
+        31,
+        "tongs"
+      ],
+      [
+        56,
+        "pasta"
+      ],
+      [
+        65,
+        "cloth"
+      ],
+      [
+        82,
+        "closing"
+      ],
+      [
+        89,
+        "shut"
+      ],
+      [
+        132,
+        "cable"
+      ],
+      [
+        137,
+        "angry at AI"
+      ],
+      [
+        219,
+        "down at bib"
+      ],
+      [
+        236,
+        "covered"
+      ],
+      [
+        339,
+        "wide at stool"
+      ],
+      [
+        345,
+        "wide toward Eva"
+      ],
+      [
+        349,
+        "drooping"
+      ],
+      [
+        355,
+        "deadpan"
+      ],
+      [
+        393,
+        "finger"
+      ],
+      [
+        402,
+        "tools"
+      ],
+      [
+        435,
+        "deadpan"
+      ]
+    ],
+    "visor": [
+      [
+        0,
+        "open"
+      ],
+      [
+        9,
+        "focus"
+      ],
+      [
+        15,
+        "happy"
+      ],
+      [
+        23,
+        "focus"
+      ],
+      [
+        31,
+        "cyan arches"
+      ],
+      [
+        40,
+        "focus pan"
+      ],
+      [
+        60,
+        "left dish"
+      ],
+      [
+        71,
+        "cloth"
+      ],
+      [
+        82,
+        "prep bowl"
+      ],
+      [
+        112,
+        "cable dish"
+      ],
+      [
+        157,
+        "shaker"
+      ],
+      [
+        180,
+        "seasoning"
+      ],
+      [
+        219,
+        "blue hem"
+      ],
+      [
+        239,
+        "vacant stool"
+      ],
+      [
+        294,
+        "Eva"
+      ],
+      [
+        375,
+        "fork"
+      ],
+      [
+        393,
+        "Eva"
+      ]
+    ],
+    "Eva_eyes": [
+      [
+        0,
+        "Hoody"
+      ],
+      [
+        8,
+        "closed smile"
+      ],
+      [
+        12,
+        "tongs"
+      ],
+      [
+        21,
+        "Hoody"
+      ],
+      [
+        40,
+        "pasta"
+      ],
+      [
+        82,
+        "empty plate"
+      ],
+      [
+        96,
+        "tongs"
+      ],
+      [
+        113,
+        "plug"
+      ],
+      [
+        144,
+        "Hoody"
+      ],
+      [
+        160,
+        "shaker"
+      ],
+      [
+        219,
+        "cloth"
+      ],
+      [
+        239,
+        "rim"
+      ],
+      [
+        266,
+        "gold plate"
+      ],
+      [
+        286,
+        "MY AI"
+      ],
+      [
+        305,
+        "fork"
+      ],
+      [
+        320,
+        "MY AI"
+      ],
+      [
+        423,
+        "grater"
+      ],
+      [
+        474,
+        "MY AI"
+      ]
+    ],
+    "pasta": [
+      [
+        0,
+        "pan"
+      ],
+      [
+        40,
+        "tongs"
+      ],
+      [
+        60,
+        "P1 + tongs"
+      ],
+      [
+        64,
+        "P1"
+      ],
+      [
+        309,
+        "P1 + fork"
+      ]
+    ],
+    "cable": [
+      [
+        0,
+        "prep bowl"
+      ],
+      [
+        92,
+        "tongs, concealed"
+      ],
+      [
+        96,
+        "tongs"
+      ],
+      [
+        112,
+        "P2 + tongs"
+      ],
+      [
+        113,
+        "P2 coil"
+      ],
+      [
+        118,
+        "P2 plug out"
+      ],
+      [
+        383,
+        "P2 + fork"
+      ]
+    ],
+    "chip": [
+      [
+        0,
+        "four on RAM"
+      ],
+      [
+        471,
+        "three + one caught"
+      ],
+      [
+        481,
+        "three + one falling"
+      ],
+      [
+        487,
+        "three + one on P2"
+      ]
+    ],
+    "season": [
+      [
+        0,
+        "sealed"
+      ],
+      [
+        189,
+        "screw 1 falls"
+      ],
+      [
+        194,
+        "one screw"
+      ],
+      [
+        197,
+        "screw 2 falls"
+      ],
+      [
+        202,
+        "two screws"
+      ],
+      [
+        203,
+        "chip falls"
+      ],
+      [
+        208,
+        "two screws + chip"
+      ]
+    ],
+    "grater": [
+      [
+        0,
+        "left ledge"
+      ],
+      [
+        406,
+        "H.L grip"
+      ],
+      [
+        434,
+        "teeth in contact"
+      ],
+      [
+        450,
+        "clear"
+      ],
+      [
+        459,
+        "teeth in contact"
+      ],
+      [
+        474,
+        "held over P2"
+      ]
+    ],
+    "ram": [
+      [
+        0,
+        "left ledge"
+      ],
+      [
+        415,
+        "H.R grip"
+      ],
+      [
+        434,
+        "stroke one"
+      ],
+      [
+        450,
+        "reset clear"
+      ],
+      [
+        459,
+        "stroke two"
+      ],
+      [
+        474,
+        "still"
+      ]
+    ],
+    "tray_drive": [
+      [
+        0,
+        "parked"
+      ],
+      [
+        258,
+        "fingertip"
+      ],
+      [
+        260,
+        "push"
+      ],
+      [
+        266,
+        "coast"
+      ],
+      [
+        280,
+        "brake"
+      ],
+      [
+        286,
+        "stopped"
+      ]
+    ],
+    "music": [
+      [
+        0,
+        "room"
+      ],
+      [
+        38,
+        "warm plucks"
+      ],
+      [
+        118,
+        "room"
+      ],
+      [
+        300,
+        "low plucks"
+      ],
+      [
+        330,
+        "ducked"
+      ],
+      [
+        339,
+        "dry"
+      ],
+      [
+        375,
+        "plucks"
+      ],
+      [
+        473,
+        "ducked"
+      ]
+    ],
+    "rail": [
+      [
+        0,
+        "HIS DINNER"
+      ],
+      [
+        356,
+        "ITS DINNER"
+      ]
+    ]
+  },
+  "curves": {
+    "napkin_cover_pct": [
+      [
+        0,
+        0
+      ],
+      [
+        231,
+        0
+      ],
+      [
+        235,
+        78
+      ],
+      [
+        236,
+        100
+      ],
+      [
+        330,
+        100
+      ],
+      [
+        338,
+        100
+      ],
+      [
+        339,
+        0
+      ]
+    ],
+    "eye_scale_pct": [
+      [
+        0,
+        100
+      ],
+      [
+        338,
+        100
+      ],
+      [
+        339,
+        183
+      ],
+      [
+        341,
+        163
+      ],
+      [
+        348,
+        163
+      ],
+      [
+        351,
+        114
+      ],
+      [
+        355,
+        100
+      ]
+    ],
+    "pill_scale_pct": [
+      [
+        0,
+        100
+      ],
+      [
+        355,
+        100
+      ],
+      [
+        360,
+        110
+      ],
+      [
+        370,
+        100
+      ]
+    ],
+    "fork_turn_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        383,
+        0
+      ],
+      [
+        392,
+        270
+      ]
+    ],
+    "RAM_slide_pct": [
+      [
+        0,
+        0
+      ],
+      [
+        435,
+        0
+      ],
+      [
+        449,
+        100
+      ],
+      [
+        458,
+        0
+      ],
+      [
+        459,
+        0
+      ],
+      [
+        473,
+        100
+      ]
+    ],
+    "chip_drop_pct": [
+      [
+        0,
+        0
+      ],
+      [
+        481,
+        0
+      ],
+      [
+        487,
+        100
+      ]
+    ],
+    "hop_height_px": [
+      [
+        0,
+        0
+      ],
+      [
+        286,
+        0
+      ],
+      [
+        290,
+        35
+      ],
+      [
+        294,
+        0
+      ]
+    ],
+    "AI_head_tilt_deg": [
+      [
+        0,
+        -8
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        40,
+        5
+      ],
+      [
+        75,
+        0
+      ],
+      [
+        112,
+        9
+      ],
+      [
+        144,
+        0
+      ],
+      [
+        157,
+        -10
+      ],
+      [
+        179,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        208,
+        8
+      ],
+      [
+        219,
+        0
+      ],
+      [
+        238,
+        -5
+      ],
+      [
+        286,
+        0
+      ],
+      [
+        294,
+        3
+      ],
+      [
+        300,
+        0
+      ],
+      [
+        309,
+        -6
+      ],
+      [
+        320,
+        0
+      ],
+      [
+        375,
+        0
+      ],
+      [
+        386,
+        6
+      ],
+      [
+        395,
+        -5
+      ],
+      [
+        435,
+        -5
+      ],
+      [
+        468,
+        4
+      ],
+      [
+        478,
+        0
+      ]
+    ],
+    "Hoody_lean_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        24,
+        -4
+      ],
+      [
+        40,
+        5
+      ],
+      [
+        64,
+        9
+      ],
+      [
+        89,
+        -5
+      ],
+      [
+        128,
+        -5
+      ],
+      [
+        137,
+        6
+      ],
+      [
+        143,
+        -8
+      ],
+      [
+        157,
+        27
+      ],
+      [
+        166,
+        34
+      ],
+      [
+        175,
+        21
+      ],
+      [
+        179,
+        14
+      ],
+      [
+        184,
+        36
+      ],
+      [
+        185,
+        36
+      ],
+      [
+        207,
+        36
+      ],
+      [
+        217,
+        29
+      ],
+      [
+        228,
+        18
+      ],
+      [
+        236,
+        -12
+      ],
+      [
+        247,
+        -16
+      ],
+      [
+        257,
+        -5
+      ],
+      [
+        265,
+        5
+      ],
+      [
+        283,
+        -6
+      ],
+      [
+        299,
+        1
+      ],
+      [
+        319,
+        0
+      ],
+      [
+        338,
+        4
+      ],
+      [
+        341,
+        -6
+      ],
+      [
+        349,
+        0
+      ],
+      [
+        355,
+        6
+      ],
+      [
+        370,
+        2
+      ],
+      [
+        393,
+        2
+      ],
+      [
+        408,
+        11
+      ],
+      [
+        415,
+        13
+      ],
+      [
+        434,
+        7
+      ],
+      [
+        449,
+        10
+      ],
+      [
+        458,
+        7
+      ],
+      [
+        473,
+        10
+      ],
+      [
+        503,
+        10
+      ]
+    ]
+  },
+  "fps": 30,
+  "frames": 504,
+  "restart": "editorial"
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="lt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinner for Two · G4.1 · 504 kadrai</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111a2e;color:#f8f6ef;font:15px/1.45 system-ui,sans-serif}
+header{max-width:1130px;margin:0 auto;padding:18px 24px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #33425f}
+header strong{color:#ffd038;letter-spacing:2px;font-weight:900}header b{margin-left:auto;font-size:12px;background:#ffcf29;color:#131d32;border-radius:20px;padding:6px 12px}
+main{max-width:1130px;margin:auto;padding:21px 24px;display:grid;grid-template-columns:minmax(310px,432px) minmax(0,1fr);gap:clamp(22px,4vw,48px)}
+#screen{aspect-ratio:9/16;display:block;width:100%;height:auto;max-height:calc(100vh - 124px);object-fit:contain;cursor:pointer;border-radius:8px}
+figure{margin:0;text-align:center;position:sticky;top:15px;align-self:start}figcaption,p,small{color:#acbfd9}figcaption,small{font-size:12px;margin:6px 0}
+h1,h2{margin:0;letter-spacing:-.03em;line-height:1.07}h1{font-size:clamp(28px,4vw,44px)}h2{font-size:24px;margin:6px 0 11px}p{margin:6px 0 10px}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.wide{justify-content:space-between}
+code{font:600 16px ui-monospace,monospace;color:#ffd73b}
+button,select{font:600 14px/1.25 system-ui;background:#22324e;color:white;border:1px solid #374966;padding:9px 13px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:#ffe582}button:focus-visible,select:focus-visible{outline:2px solid #ffe582}
+.main,button.on{background:#ffcf29;color:#14203c;border-color:#ffcf29}#play{min-width:106px}
+#rail{width:100%;margin:12px 0;accent-color:#ffc823;cursor:pointer}
+#time{color:#c3d6e7;font:14px ui-monospace,monospace}
+#jump button{font:600 13px system-ui;flex:1;padding:8px 11px;white-space:nowrap}#jump{margin:12px 0 18px}
+section{padding:15px 0;border-top:1px solid #344562}section:first-of-type{padding-top:6px;border:0}
+#beat{max-width:100%;width:100%;margin:4px 0 12px}
+#note{color:#fff3c6;background:#263451;border-radius:7px;padding:11px 14px;font-size:14px}
+#stats{font-size:13px;font-variant-numeric:tabular-nums;color:#91deed}#check{margin-bottom:3px}
+summary{cursor:pointer;color:#d4e1f4;font-weight:600}b#event{font-size:12px;color:#ffda4b;letter-spacing:1.3px}
+#cast{display:grid;grid-template-columns:74px 1fr;gap:8px 10px;color:#d1dff2;font-size:14px;margin:12px 0}
+#cast strong{color:#fff}#verdict{font-size:12px;color:#75dfcc}#marks button{padding:5px 8px;font-size:12px}
+textarea{background:#182640;padding:9px 13px;font:14px system-ui;color:#fff;resize:vertical;border-radius:7px;border:1px solid #42536c;width:100%;margin:8px 0}
+@media(max-width:740px){body{font-size:14px}header{font-size:12px;padding:9px 13px}header b{font-size:11px}main{display:block;padding:13px 15px}figure{position:static}#screen{max-height:52vh}figcaption{display:none}h1{font-size:23px;margin-top:8px}#time{font-size:12px}#jump button{font-size:12px;padding:6px}button,select{font-size:13px;padding:8px}#play{min-width:88px}#jump{margin-bottom:12px}}
+</style>
+<header><strong>HOODYZ</strong><span>ME + MY AI</span><b>G4.1 &nbsp; / &nbsp; 16,8 s</b></header>
+<main><figure><img id="screen" alt="Epizodo kadras" width="432" height="768"><figcaption>432 × 768 &nbsp; · &nbsp; 30 kadrų per sekundę &nbsp; · &nbsp; 16,8 s</figcaption></figure>
+<div>
+<div class="row wide"><h1>Dinner for Two</h1><code id="count"></code></div>
+<div class="row wide" style="padding-top:12px"><div class="row"><button id="now" class="on">G4.1 · Nauja</button><button id="then">G3b · Ankstesnė</button></div><button id="replay">↺ &nbsp; Iki F047</button></div>
+<small id="comparison">Perjunk versiją tame pačiame kadre.</small>
+<input id="rail" type="range" min="0" max="503" value="0" step="1" aria-label="Kadras">
+<div class="row wide"><div class="row">
+<button id="back" aria-label="Ankstesnis kadras">−1</button><button class="main" id="play">Paleisti</button><button id="next" aria-label="Kitas kadras">+1</button>
+<select aria-label="Greitis" id="speed"><option value="1">1 ×</option><option value="0.5">0,5 ×</option><option value="0.25">0,25 ×</option></select>
+<button id="audio">Garsas ✓</button></div><span id="time"></span></div>
+<div class="row" id="jump"></div>
+<section><div class="row wide"><b id="event"></b><span id="verdict"></span></div>
+<h2 id="action"></h2>
+<select id="beat" aria-label="Visos 66 veiksmo dalys"></select>
+<div id="note"></div><p id="stats"></p>
+<details open><summary>Režisūros planas</summary><div id="cast"><strong>Hoody</strong><span id="h"></span><strong>MY AI</strong><span id="a"></span><strong>Eva</strong><span id="e"></span></div>
+<p id="check"></p></details></section>
+<section><details><summary>G4.1 · Ką parodė begarsė peržiūra?</summary>
+<p>Abu nauji DI vertintojai suprato po keturis iš penkių veiksmų. Abu atpažino porą, Evos sprendimą ir ME virsmą padavėju. Nė vienas pirmame pasakojime nepaminėjo skaičiavimo gesto. Vienas aiškiai įvardijo, kad žnyples paėmė robotas. Iš pasakojimų neaišku, ar paėmimas atrodė netikėtas.</p>
+<p>Abiejų versijų pirmas spragtelėjimas sutampa ties F015. Palygink F008, F012, F016 ir F025. Nuo F031 abu variantai naudoja tuos pačius šaltinio piešinius.</p>
+<p>Balsai dar neįrašyti. Palyginimas remiasi dviem pirmaisiais pasakojimais pagal kadrų lapus. Žmonių reakcijos dar neišmatuotos.</p>
+</details></section>
+<section>
+<div class="row wide"><b>Mano pastabos</b><span id="total"></span></div>
+<textarea id="comment" rows="2" placeholder="Ką keisti šiame kadre?" aria-label="Pastaba kadrui"></textarea>
+<div class="row"><button id="ok">OK</button><button id="fail">FAIL</button><button id="clear">Ištrinti</button><button id="save">Atsisiųsti CSV</button></div>
+<p class="row" id="marks"></p>
+<small>Pastabos skirtos naujai G4.1 versijai ir lieka atvertame lange iki jo uždarymo. Eksportuok jas prieš išeidamas. Rodyklės keičia kadrą, Shift ir rodyklė peršoka į kitą veiksmą. Tarpu paleisi ir sustabdysi.</small>
+</section>
+</div></main>
+<script>
+const data=__DATA__, pictures=__IMAGES__, soundtrack=__MP3__, prior=__PRIOR__;
+</script>
+<script id="controls">
+const id=k=>document.getElementById(k), tag=f=>'F'+String(f).padStart(3,'0'), frames=data.frames, beats=data.beats
+const acts=['Vakarienė dviem','Eva įskaičiuota','Dvi rankos ant žnyplių','Robotas perima žnyples','Hoody parodo į save','Galima atsipalaiduoti','Makaronai kyla','Kelias iki lėkštės','Pirma porcija','Robotas siūlo servetėlę','Abu laiko už kraštų','Servetėlė išsiskleidžia','Hoody užsikiša servetėlę','Akys užmerktos','Antra porcija','Raudona ritė','Pasirodo kištukas','Kam skirta antra lėkštė?','Hoody pamato laidą','Užsimojimas','Hoody užprotestuoja','Smūgis pro šalį','Ranka pralekia virš roboto','Hoody atsitiesia','Robotas pakelia delną','Dar vienas bandymas','Delnas į kaktą','Pirmas varžtas','Antras varžtas','Paskutinis prieskonis','Indelis grįžta ant stalo','Suima servetėlę','Traukteli už kampo','Servetėlė uždengia akis','Hoody pasitraukia','Vieta laisva','Eva paliečia kraštą','Eva pasuka padėklą','Padėklas sukasi iš inercijos','Lėkštės keičiasi vietomis','Eva pristabdo padėklą','Robotas atsispiria','Trumpas šuolis','Vieta užimta','Robotas atsako','Vakarienė prasideda','Hoody vis dar nemato','Servetėlė slysta žemyn','Hoody pamato','Žvilgsnis į juos abu','Veidas sustingsta','Naujas vaidmuo','Servetėlė ant dilbio','Pauzė','Robotas paima šakutę','Laidas ant šakutės','Pakeltas pirštas','Trintuvė','RAM plokštelė','Pirmas prisilietimas prie trintuvės','Pirmas brūkštelėjimas','Plokštelė atitraukiama','Antras brūkštelėjimas','Mikroschema pakimba','Mikroschema nukrenta','Padavėjas lieka stovėti']
+const entries=[[0,'Dvi vietos'],[8,'Eva'],[12,'Suima'],[16,'Žnyplės'],[25,'Aš'],[31,'Tęsinys'],[118,'Kištukas'],[184,'Delnas'],[236,'Akys'],[258,'Posūkis'],[294,'Vieta'],[339,'Reakcija'],[356,'Padavėjas'],[434,'RAM'],[474,'Priartinimas'],[487,'Tink!'],[503,'Pabaiga']]
+let old=false,openingOnly=false;
+let f=0,running=false,handle=0,start=0,rate=1,muted=false,lastBeat=-1
+const music=new Audio(soundtrack), marks={}, jump=[]
+function button(parent,label,fn){let n=document.createElement('button');n.textContent=label;n.onclick=fn;id(parent).appendChild(n);return n}
+entries.forEach(([i,title])=>jump.push(button('jump',tag(i)+'  '+title,()=>seek(i))))
+beats.forEach((v,i)=>{const a=document.createElement('option');a.value=i;a.textContent=tag(v.in)+' – '+tag(v.out)+'    ·    '+acts[i];id('beat').appendChild(a)})
+function paint(index){
+ f=Math.min(503,Math.max(0,index));const x=frames[f],b=beats[x.b],gap=Math.max(0,...Object.values(x.c))
+ id('screen').src=(old&&f<31)?prior[f]:pictures[f];
+ id('comparison').textContent=(f<31?(old?'Rodoma G3b pradžia.':'Rodoma G4.1 pradžia.'):'Nuo F031 piešiniai sutampa.')+'  ·  Pastabos ir matavimai skirti G4.1.'
+ id('now').classList.toggle('on',!old);id('then').classList.toggle('on',old);
+ id('rail').value=f;id('count').textContent=tag(f)+' / 503'
+ id('time').textContent=(f/30).toFixed(3).replace('.',',')+' s'
+ id('event').textContent=b.shot+'    /    '+tag(b.in)+'–'+tag(b.out)+'    •    '+x.cam+'    × '+Number(x.z).toFixed(2)
+ id('verdict').textContent=x.warning?(f===339?'AKIŲ REAKCIJA':'KAMEROS ATITRAUKIMAS'):x.cut?'PJŪVIS':x.e?'AKYS UŽDENGTOS':x.seat?'ROBOTAS SĖDI':''
+ id('stats').textContent='G4.1   ·   Padėklas '+Number(x.a).toFixed(1)+'°    ·    Atramos ir suėmimai '+Object.keys(x.c).length+'    ·    Didžiausias nuokrypis '+gap.toFixed(2)+' px'
+ id('note').textContent=[x.t?'“'+x.t+'”':'',x.s].filter(Boolean).join('     /     ')||b.action
+ if(lastBeat!==x.b){
+  lastBeat=x.b;id('action').textContent=acts[x.b];id('beat').value=x.b;
+  id('h').textContent=b.Hoody;id('a').textContent=b.AI;id('e').textContent=b.Eva;id('check').textContent=b.check
+ }
+ jump.forEach((n,j)=>n.classList.toggle('on',entries[j][0]<=f&&(j===jump.length-1||entries[j+1][0]>f)))
+ id('comment').value=marks[f]?.text||'';id('ok').classList.toggle('on',marks[f]?.state==='OK');id('fail').classList.toggle('on',marks[f]?.state==='FAIL')
+}
+function stop(){openingOnly=false;running=false;cancelAnimationFrame(handle);music.pause();id('play').textContent='Paleisti'}
+function seek(i){stop();paint(Number(i))}
+function tick(){if(!running)return;const next=Math.floor((performance.now()-start)*rate*.03);if(openingOnly&&next>=48){paint(47);stop();return}if(next>=504){paint(503);stop();return}if(next!==f)paint(next);handle=requestAnimationFrame(tick)}
+function play(){if(running){stop();return}if(f>=503)paint(0);running=true;start=performance.now()-f*1000/(30*rate)
+ music.muted=muted;music.playbackRate=rate;music.currentTime=f/30;music.play().catch(()=>{id('audio').textContent='Be garso'});id('play').textContent='Pauzė';handle=requestAnimationFrame(tick)}
+id('now').onclick=()=>{stop();old=false;paint(f<31?f:0)}
+id('then').onclick=()=>{stop();old=true;paint(f<31?f:0)}
+id('replay').onclick=()=>{seek(0);openingOnly=true;play()}
+id('play').onclick=id('screen').onclick=play;id('rail').oninput=e=>seek(e.target.value)
+id('speed').onchange=e=>{let resume=running;stop();rate=Number(e.target.value);if(resume)play()}
+id('audio').onclick=()=>{muted=!muted;music.muted=muted;id('audio').textContent=muted?'Be garso':'Garsas ✓'}
+id('beat').onchange=e=>seek(beats[e.target.value].in)
+function step(d,phase=false){seek(phase?+beats[Math.max(0,Math.min(beats.length-1,frames[f].b+d))].in:(f+d+504)%504)}
+id('back').onclick=()=>step(-1);id('next').onclick=()=>step(1)
+document.addEventListener('keydown',e=>{if(['TEXTAREA','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1,e.shiftKey)}
+if(e.code==='Space'){e.preventDefault();play()}})
+function showMarks(){id('marks').replaceChildren();const keys=Object.keys(marks);id('total').textContent='Įrašų '+keys.length;keys.forEach(k=>button('marks',tag(k)+' '+marks[k].state,()=>seek(k)))}
+function setNote(state){stop();marks[f]={state:state||marks[f]?.state||'…',text:id('comment').value};showMarks();if(state)paint(f)}
+id('comment').onfocus=stop;id('comment').oninput=()=>setNote(null)
+id('ok').onclick=()=>setNote('OK');id('fail').onclick=()=>setNote('FAIL');id('clear').onclick=()=>{delete marks[f];showMarks();seek(f)}
+function csvText(){
+ const safe=v=>{let s=String(v);return '"'+(/^[=+@\-\t\r]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'}
+ return '\ufeff'+[['frame','time_s','beat','verdict','comment'],...Object.entries(marks).map(([k,v])=>[tag(k),(k/30).toFixed(3),acts[frames[k].b],v.state,v.text])].map(r=>r.map(safe).join(',')).join('\r\n')
+}
+id('save').onclick=()=>{let link=document.createElement('a');link.download='G4.1_review.csv';link.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)}
+showMarks();paint(0)
+</script></html>
