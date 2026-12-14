@@ -158,7 +158,28 @@ def s11b():
                 "threw him, the report with him")
 
 
-ARM_UP = (100, -45)                  # try 3: the fist below the lever (try 2 sat on its rod)                   # the rig turned a quarter: its right arm out = straight up
+ARM_UP = (100, -45)                  # try 3: the fist below the lever (try 2 sat on its rod); 14 Dec: _fit_up() picks
+                                     # a pose whose forearm is level at the top (the handle grip's wrist anchor is level)
+
+
+def _fit_up():
+    """Don on his back: the raised arm's pose with the hand high and the forearm level (dry draws)."""
+    import cairo
+    best = None
+    for sh in range(70, 150, 8):
+        for el in (-90, -75, -60, 60, 75, 90):
+            k = kit.Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)), 0)
+            got = {}
+
+            def hold(k_, h):
+                got["h"] = rh._local(k_, h)
+            rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, sh, el), hold=hold)
+            x, y, d, w = got["h"]
+            n = math.hypot(*d) or 1.0
+            score = y + 120 * abs(d[1] / n)
+            if x > 470 and (best is None or score < best[0]):           # right of the throne's lever area
+                best = (score, (sh, el))
+    return best[1]                   # the rig turned a quarter: its right arm out = straight up
 
 
 # ---- 1.2: Don on his back, the empty cup straight up (canon: a glass along the forearm, `fist`) ----------------------
@@ -169,15 +190,15 @@ def s12():
         cups.install()
         p2.report(k, B.DON_FLOOR[0] + 70, B.DON_FLOOR[1] + 4, 0.45, u=0.0)
         def hold(k_, h):                                     # the mug first, then the canon fist round its body
-            x, y, d, w = rh._local(k_, h)
-            fx, fy = x + d[0] * 0.55 * w, y + d[1] * 0.55 * w
+            x, y, d, w = rh._local(k_, h)                    # (Tomas 14 Dec: "Don already held it well lying down":
+            fx, fy = x + d[0] * 0.55 * w, y + d[1] * 0.55 * w  # kept, restored after the handle attempt)
             cups.mug(k_, fx, fy + 15 * 0.85, 0.85, handle=1, kind="blue", state="held")   # 4.2's size
             rh.prop(k_, "the empty mug", fx - 14, fy - 8, 28, 28)
             hp.draw(k_, "fist", x, y, w, h["skin"], d, h["arm"])
         o = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, ARM_UP[0], ARM_UP[1]), hold=hold)
         return {"don": o["head"]}
     return dict(cam=B.CAM_L, state=dict(tag="TOMORROW", chair="none"), behind=[], draw=draw,
-                hands="don: quiet, fist; " + B.PAM,                # grill: the seat sprang back, the card on the crown
+                hands="don: quiet, fist; " + B.PAM, vessel_fist=True,   # Tomas 14 Dec: his fist hold stays                # grill: the seat sprang back, the card on the crown
                 note="Don on his back, eyes shut; the empty cup straight up in his fist; the folded report beside him")
 
 
@@ -269,7 +290,8 @@ def _arm_to(k, hand, w, rows, ln=46, a2=8, a1=245.0):
 
 def s15(key):
     import da_cups as cups
-    w = cups.hand_w(0.52) * 0.8
+    import ob_hands as oh
+    w = oh.rig_w("client") * 0.52                          # 14 Dec: the Client's one size (was hand_w(0.52) * 0.8)
 
     def draw(k):
         if key == "a":                                         # the wedge in the pinch, going in under the leg
@@ -426,6 +448,9 @@ def still(sid):
                 fn(k)
         S.pam = pam
     B.SHOTS[sid] = lambda: spec
+    import da_hand_gate as g_
+    keep_vf = g_.VESSEL_FIST[0]
+    g_.VESSEL_FIST[0] = bool(spec.get("vessel_fist", keep_vf))
     import rv_board3 as b3
     import contextlib
     keep_crown = b3.crown
@@ -444,6 +469,7 @@ def still(sid):
         return B.still(sid)
     finally:
         S.MARKS.clear(); S.MARKS.update(keep_marks); S.pam = keep_pam; b3.crown = keep_crown
+        g_.VESSEL_FIST[0] = keep_vf
         B.SHOTS.pop(sid, None)
 
 

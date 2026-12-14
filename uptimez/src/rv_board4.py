@@ -26,7 +26,8 @@ import rv_scenes as v5
 import dh_cast as dc
 import kit
 import da_hand_gate as _g
-_g.VESSEL_FIST[0] = True          # E16 board v4: the canon fist round a mug counts as holding it (validated on a plant)
+# 14 Dec (Tomas "darom ir father, ir client"): VESSEL_FIST no longer set: canon rules-hands 166, a mug is held by its
+# handle; the opt-in stays in da_hand_gate, off
 
 EP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "the-review")
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
@@ -175,28 +176,34 @@ def s42():
         import canon_hands as ch
         import arm_taper
         cups.install()
-        w = cups.hand_w(0.52)                                    # the canon's hand width at the cast's scale
-        # H1: the Client's forearm is the canon's tapered arm from below the frame; its hand (kit.HAND -> hands_ps) a
-        # fist; the mug drawn first where the fist will close
-        sx, sy, a1, a2, ln = 682, 492, 211, -4, 56              # the shoulder off the frame's bottom-right; the hand
-                                                                # at (626, 384), inside, below Father's finger
+        import ob_hands as oh
+        import rv_board4_hold as hold
+        w = oh.rig_w("client") * 0.52                           # 14 Dec: the Client's one size (was hand_w(0.52): thin)
+        # 14 Dec (canon rules-hands 166): the mug by its handle. The canon's tapered arm from off the frame's right edge,
+        # its forearm level into the handle grip's wrist anchor; the arm's own hand off (the grip is the hand)
+        W0 = (640.0, 382.0)
+        a1, a2, ln = 211, 59, 56
         d1 = (math.sin(math.radians(a1)), math.cos(math.radians(a1)))
         d2 = (math.sin(math.radians(a1 + a2)), math.cos(math.radians(a1 + a2)))
-        hx, hy = sx + d1[0] * ln + d2[0] * ln, sy + d1[1] * ln + d2[1] * ln
-        fx, fy = hx + d2[0] * 0.55 * w * 1.15, hy + d2[1] * 0.55 * w * 1.15
-        cups.mug(k, fx, fy + 15 * 0.85, 0.85, handle=-1, kind="mustard", state="held")
-        with ch.people("fist", "fist"):                          # kit.HAND -> hands_ps (logged by the gate)
+        E0 = (W0[0] - 0.7 * w, W0[1])                           # try 2: the arm runs on under the grip's back (it
+        sx, sy = E0[0] - (d1[0] + d2[0]) * ln, E0[1] - (d1[1] + d2[1]) * ln   # stopped short: a thin neck to the hand)
+        keep = kit.HAND[0]; kit.HAND[0] = lambda *a: None
+        try:
             arm_taper.arm(k, sx, sy, a1, a2, co.SKIN, co.SKIN, 5, ln=ln, w=w)
+        finally:
+            kit.HAND[0] = keep
+        hold.mug_hold(k, W0, w, -1, 1.0, co.SKIN)
         # Father: the canon's insert tap (v10): the pad in the air above the rim, the hand's back, his velvet cuff out
         # of the frame's left edge
-        ch.tap_insert(k, 580, 392, "left", w, dc.SKIN_F, cuff=dc.VELVET, arm=-1)   # at the mug, apart, under LOST FILES (not over it)
+        wf = cups.hand_w(0.52)                                  # Father's finger as approved (H1): unchanged
+        ch.tap_insert(k, 572, 392, "left", wf, dc.SKIN_F, cuff=dc.VELVET, arm=-1)   # at the mug, apart, under LOST FILES
         import da_hand_gate as g_                               # tap_insert_v10 draws its own hand (not hands_ps.draw):
         c_ = k.c                                                # logged here as its row, where its pad is
-        g_.HANDS.append(dict(g="tap_insert", at=g_._f(c_, 580, 392), d=(1.0, 0.0), d_user=(1.0, 0.0), arm=-1,
-                             w=w * c_.get_matrix()[0] / g_.S[0]))
+        g_.HANDS.append(dict(g="tap_insert", at=g_._f(c_, 572, 392), d=(1.0, 0.0), d_user=(1.0, 0.0), arm=-1,
+                             w=wf * c_.get_matrix()[0] / g_.S[0]))
         return {}
     return dict(cam=cam, state=dict(tag="TODAY", chair="fixed", mug="none"), behind=[], draw=draw,
-                hands="client: -, fist; father: tap_insert, -", insert=True,
+                hands="client: -, point; father: tap_insert, -", insert=True,
                 note="insert (Tomas A): the Client's fist round the caught mug; Father's fingertip in from the left, "
                 "stopped just apart; the line opens 4.2b (lesson 266)")
 

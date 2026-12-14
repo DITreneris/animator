@@ -75,6 +75,8 @@ def _real(c):
 # ---- declarations (written before the drawing) ---------------------------------------------------------------------
 
 VESSEL_FIST = [False]   # opt-in (E16 board v4, 14 Dec): a held vessel may also be held by the canon's `fist` round its
+VESSEL_HANDLE = [False]   # opt-in (E16 board v4, 14 Dec): a held vessel is held when the canon's handle_grip (not the
+                          # library's CUP_GRIP) closes at its handle; validated on a plant (rv_board4_hold.selftest)
                         # body (the Jobs row for a glass along the forearm), the fist's wrist within 0.8 of its width of
                         # the vessel; off, the episode-15 rule as it was (CUP_GRIP, SAUCER_SUPPORT, GRAB only)
 VESSELS = []   # 28 Nov (Tomas: "visi puodeliai laikomi bet kaip"): every cup, mug, saucer and jug as its drawer drew it
@@ -422,6 +424,17 @@ def check(tol=3.0):
                 ok = True; used.add(i)
             if h["lib"] == "GRAB" and _inside(h["contacts"]["object"], v["rect"], 2.0):
                 ok = True; used.add(i)
+        if not ok and VESSEL_HANDLE[0] and v["handle"]:           # opt-in (E16 board v4, 14 Dec): the canon's own
+            for h in HANDS:                                      # handle_grip (canon rules-hands 166: "a mug is held by
+                cts = h.get("contacts", {}) if not h.get("lib") else {}     # its handle"); a fingertip through the handle
+                p = cts.get("handle") if h.get("g") in ("handle_grip", "point") else None   # (the hook, pending row)
+                if p and math.hypot(p[0] - v["handle"][0], p[1] - v["handle"][1]) <= max(5.0, h["w"] * 0.6):
+                    ok = True
+                r = cts.get("rim") if h.get("g") == "clutch" else None      # clutch on the rim from above (canon clutch)
+                if r and v.get("rect"):
+                    x0, y0, x1, y1 = v["rect"][1:]
+                    if x0 - 3 <= r[0] <= x1 + 3 and abs(r[1] - min(y0, y1)) <= max(5.0, h["w"] * 0.5):
+                        ok = True
         if not ok and VESSEL_FIST[0]:                            # the canon's row (rules-hands, Jobs): "a bottle (or
             for h in HANDS:                                      # glass) whose long axis runs along the forearm: fist"
                 if h.get("g") == "fist" and not h.get("lib") and _inside(h["at"], v["rect"], max(4.0, h["w"] * 0.8)):

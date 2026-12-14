@@ -69,12 +69,19 @@ def don_at(k, x, f, face="smug", look=(-1, -0.2), pose="stand", knee=0.0):
     return dp.don(k, x, f, 0.60, pose, face, look, **kw)
 
 
+import contextlib
+
+
+from rv_board4_hold import client_hand_size   # shared (14 Dec): the canon's one hand size for the Client
+
+
 def client(k, look=(1, 0.2), turn=0.0):
     import client_ps as cp
     import hands_lr
     hands_lr.figure()                  # try 3: THUMB paired his hand with Pam's behind him (one figure's reach)
     B.contact(k, CL[0], CL[1], 30)
-    return cp.client(k, CL[0], CL[1], CL[2], look=look, turn=turn)
+    with client_hand_size():
+        return cp.client(k, CL[0], CL[1], CL[2], look=look, turn=turn)
 
 
 def father_seat(k, look):
@@ -274,6 +281,173 @@ def s34b():
 
 SHOTS = {"3.1": s31, "3.2": s32, "3.3": s33, "3.4a": s34a, "3.4b": s34b, "3.5": s35, "3.6": s36, "3.8": s38, "3.9": s39}
 CAMS = {"3.1": "I", "3.2": "E", "3.3": "I", "3.4a": "C", "3.4b": "I", "3.5": "I", "3.6": "E", "3.8": "I", "3.9": "L"}
+
+# ---- 3.7 (Tomas: the mug walked to the desk's left end): a, b, c and the cut-in ----------------------------------------
+DESK_END = (712, MY)                     # try 2: the mug walked left along the desk to his shoulder (the desk's left end, 658, is
+CATCH = (700, 366)                       # behind his body in E: there it was hidden); his fist in the air just below the top
+DON_37 = (806, S.FRONT)                  # Don has stepped to the machine's front to watch it (at 730 he stood shoulder to
+                                         # shoulder with the Client: no room for the catch)
+
+
+def mug_tipping(k):
+    import da_cups as cups
+    cups.install()
+    c = k.c
+    c.save(); c.translate(DESK_END[0] - 4, DESK_END[1] + 2); c.rotate(-0.7)
+    cups.mug(k, 0, 0, cups.MUG_FLOOR * 0.8, handle=-1, kind="mustard", state="rest")
+    c.restore()
+    c.set_source_rgb(0.98, 0.95, 0.80); c.set_line_width(1.4); c.set_line_cap(1)   # two small marks: it is going over
+    for i in range(2):
+        c.move_to(DESK_END[0] - 18 - i * 6, DESK_END[1] - 16 + i * 6); c.line_to(DESK_END[0] - 24 - i * 6, DESK_END[1] - 10 + i * 6)
+        c.stroke()
+    c.set_line_cap(0)
+
+
+def _fit_catch():
+    """the Client's screen-right arm pose for the traced hook (14 Dec polish, Tomas: "the wrist is still bad"): the
+    forearm LEVEL (Gemini's hand is level: a turned forearm broke at the wrist), the handle's ring on CATCH. The ring
+    sits (34.1 - 16.5) trace units past the rig's wrist along the forearm (rv_board4_hold's traced placement)."""
+    import cairo
+    import client_ps as cp
+    import ob_hands as oh
+    best = None
+    orig = cp.hand
+    W = oh.rig_w("client") * CL[2]
+    for sh in range(0, 100, 4):
+        for el in range(0, 130, 6):
+            out = []
+
+            def spy(k_, hx, hy, w, skin, seed, d, side):
+                m = k_.c.get_matrix()
+                out.append((m.transform_point(hx, hy), m.transform_distance(*d)))
+            cp.hand = spy
+            try:
+                k = kit.Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)), 0)
+                cp.client(k, CL[0], CL[1], CL[2], pose=(-10, 0, sh, el))
+            finally:
+                cp.hand = orig
+            (hx, hy), d = out[1]
+            n = math.hypot(*d) or 1.0
+            if d[0] / n < 0.5:                              # pointing away from him, to his side
+                continue
+            rx, ry = hx + (34.1 - 16.5) * W / 16.8, hy - 1.2 * W / 16.8
+            e = math.hypot(rx - CATCH[0], ry - CATCH[1]) + 300 * abs(d[1] / n)
+            if best is None or e < best[0]:
+                best = (e, (-10, 0, sh, el), abs(d[1] / n))
+    return best[1], best[0]
+
+
+def client_with_mug(k, pose, look):
+    """the Client with the canon's one hand size; his screen-right hand holds the mug as rv_board4_hold.MUG_HOLD says
+    (the traced Gemini hook), the mug first."""
+    import client_ps as cp
+    import da_cups as cups
+    import ob_hands as oh
+    import rv_board4_hold as hold
+    cups.install()
+    orig = cp.hand
+    W = oh.rig_w("client")
+
+    def hand(k_, hx, hy, w, skin, seed, d, side):
+        if hx <= 0:
+            return orig(k_, hx, hy, W, skin, seed, d, side)
+        hold.mug_hold(k_, (hx, hy), W, 1 if d[0] >= 0 else -1, 1.6, skin, d=d)
+    cp.hand = hand
+    try:
+        return cp.client(k, CL[0], CL[1], CL[2], pose=pose, look=look)
+    finally:
+        cp.hand = orig
+
+
+def _client_catch(k, pose, look, lean=0.0):
+    import hands_lr
+    hands_lr.figure()
+    B.contact(k, CL[0], CL[1], 30)
+    if lean:
+        c = k.c
+        c.save(); c.translate(CL[0], CL[1]); c.rotate(lean); c.translate(-CL[0], -CL[1])
+    try:
+        return client_with_mug(k, pose, look)
+    finally:
+        if lean:
+            k.c.restore()
+
+
+def steam_at_him(k):
+    """board v3's steam (ragged wisps that widen and thin), mirrored so the jet runs from the spout toward his head."""
+    c = k.c
+    sx, sy = MX - 20 * MS, MY - 50 * MS
+    c.save(); c.translate(sx, sy); c.rotate(-0.30); c.scale(-1.5, 0.9); c.translate(-sx, -sy)
+    RL.steam(k, sx, sy, seed=4870)
+    c.restore()
+
+
+def s37(key):
+    pose, err = _fit_catch()
+
+    def draw(k):
+        h = {"don": don_at(k, *DON_37, "grin", (-1.6, -0.4))["head"]}
+        if key == "a":
+            mug_tipping(k)
+            h["client"] = client(k, (-1.4, -0.2))["head"]                 # looking away (to Don / Father)
+        else:
+            if key == "c":
+                steam_at_him(k)
+            o = _client_catch(k, pose, (-1.4, -0.2) if key == "b" else (-1.2, 0.2), lean=-0.06 if key == "c" else 0.0)
+            h["client"] = o["head"]
+        return h
+    notes = {"a": "a: the shaking walked Pam's mug to the desk's end: it tips off; the Client looks away",
+             "b": "b: his hand shoots out low and closes round it in the air, his eyes still elsewhere (fit %.0f px)" % err,
+             "c": "c: a jet of steam passes his head as he tips it aside; the mug upright in his fist"}
+    return dict(cam=CAM_E, state=dict(tag="TODAY", chair="none", needle="red" if key != "a" else "yellow", mug="none"),
+                behind=[], draw=draw, hands=("client: quiet, quiet" if key == "a" else "client: quiet, point") +
+                "; don: quiet, quiet; " + PAM_E, note=notes[key])
+
+
+def s37i():
+    """the cut-in: his fist round the mug (rv_board4.s42's insert, the Client's half: the canon tapered arm from the
+    frame's bottom right, the canon fist, the mug first)."""
+    import arm_taper
+    import canon_hands as ch
+    import client_ob as co
+    import da_cups as cups
+
+    def draw(k):
+        cups.install()
+        import ob_hands as oh
+        import rv_board4_hold as hold
+        w = oh.rig_w("client") * CL[2]                      # the canon's one size
+        W0 = (CATCH[0] + 14, CATCH[1])                      # 14 Dec: the mug by its handle; the forearm level from the right
+        a1, a2, ln = 211, 59, 60
+        d1 = (math.sin(math.radians(a1)), math.cos(math.radians(a1)))
+        d2 = (math.sin(math.radians(a1 + a2)), math.cos(math.radians(a1 + a2)))
+        E0 = (W0[0] - 0.7 * w, W0[1])
+        sx, sy = E0[0] - (d1[0] + d2[0]) * ln, E0[1] - (d1[1] + d2[1]) * ln
+        keep = kit.HAND[0]; kit.HAND[0] = lambda *a: None
+        try:
+            arm_taper.arm(k, sx, sy, a1, a2, co.SKIN, co.SKIN, 5, ln=ln, w=w)
+        finally:
+            kit.HAND[0] = keep
+        hx, hy = W0[0] + 0.3 * w, W0[1]                     # (the watch: up the forearm from the wrist)
+        d2 = (-1.0, 0.0)
+        c = k.c                                                  # sleeve is above the frame), his canon gold watch on it
+        wx, wy = hx - d2[0] * 0.95 * w, hy - d2[1] * 0.95 * w
+        ang = math.atan2(d2[1], d2[0])
+        c.save(); c.translate(wx, wy); c.rotate(ang)
+        kit.cut(k, [(-3, -w * 0.62), (3, -w * 0.62), (3, w * 0.62), (-3, w * 0.62)], (0.16, 0.12, 0.10), shadow=False, lw=1.2)
+        c.restore()
+        kit.ellipse(k, wx, wy, w * 0.30, w * 0.30, co.GOLD, 4840, shadow=False, lw=1.4)
+        kit.ellipse(k, wx, wy, w * 0.19, w * 0.19, (0.10, 0.16, 0.14), 4841, shadow=False, lw=0.9)
+        hold.mug_hold(k, W0, w, -1, 1.0, co.SKIN)
+        return {}
+    return dict(cam=(CATCH[0] + 10, CATCH[1] - 6, 5.0), state=dict(tag="TODAY", chair="none", needle="red", mug="none"),
+                behind=[], draw=draw, insert=True, hands="client: -, point; " + PAM_E,
+                note="cut-in: his fist round the mug, not a drop spilled")
+
+
+SHOTS.update({"3.7a": lambda: s37("a"), "3.7b": lambda: s37("b"), "3.7c": lambda: s37("c"), "3.7i": s37i})
+CAMS.update({"3.7a": "E", "3.7b": "E", "3.7c": "E", "3.7i": "I"})
+
 
 if __name__ == "__main__":
     A1.SHOTS.update(SHOTS); A1.CAMS.update(CAMS)
