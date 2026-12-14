@@ -1,0 +1,101 @@
+"""My AI Made Me Rich v5, stage 8: the blocking animatic (silent but for the voices). Key poses on their frames, hard cuts,
+no in-betweens, timed by timing.py.
+  shot 1      the stage 6 first second, every frame (s6_strip.frame), F43-F59 its last state
+  shots 2-13  each shot's G4 key pose held; a bubble shows from its line's start (timing.LINES)
+  shot 14     the G4 key pose with "I said make ME rich!", then "You said 'make me rich'.", then its end pushed in on the
+              pincer (14e, the G5 seam camera) for its last 10 frames, so frame 785 runs into frame 0
+  python3 animatic.py     writes stage8/keys/*.png, stage8/mmr5_animatic.mp4 (1080x1920, 30 fps, voices) and a 540 px copy,
+                          stage8/cuts.json, and prints every key's frames and any gate miss (faces, safe zone, tails)"""
+import os, sys, json, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+sys.argv = sys.argv[:1]
+import g2, g4, timing as T
+import s6_strip as S6
+
+OUT = os.path.join(HERE, 'stage8'); KEYS = os.path.join(OUT, 'keys'); os.makedirs(KEYS, exist_ok=True)
+LINE_AT = {l[4]: l[3] for l in T.LINES if l[4]}                                         # bubble text -> its start frame
+END_PUSH = 10                                                                           # shot 14's last frames on the seam camera
+
+
+def shot_span(n): return [(a, b) for k, a, b in T.SHOTS if k == n][0]
+
+
+def main():
+    shots = {str(s[0]): s for s in g4.shots()}
+    keys = []                                                                           # (first frame, last frame, png)
+    misses = []
+
+    def put(f0, f1, name, surf, fails):
+        p = os.path.join(KEYS, name + '.png'); surf.write_to_png(p); keys.append((f0, f1, p))
+        if fails: misses.append('%s (F%d-%d): %s' % (name, f0, f1, '; '.join(fails)))
+
+    # shot 1: every frame of the first second
+    g2.PREV_POSE[0] = None; g4.master(lambda: g2.panel_A('slot')); cam0 = g4.seam_cam(g2.CLAW0[0])
+    a, b = shot_span('1')
+    for f in range(a, b + 1):
+        surf, fails, _ = S6.frame(min(f, 59), cam0)
+        put(f, f, 's01_f%02d' % f, surf, fails)
+    # stage 8 round 2 (mute test, 14 Dec: no viewer saw the million, the coin taken, the 777, or where the $100 came from):
+    # each story action gets its own key: (first frame, master, label)
+    import g3, scene as SC_
+    def casino(st):
+        SC_.CASINO_STATE[0] = st; S_ = SC_.draw('casino', bar=False)[0]; SC_.CASINO_STATE[0] = 'rest'; return S_
+    EXTRA = {
+        '2': [(60, g4.master(lambda: g3.T1_insert('rest')), None), (90, g4.master(lambda: g3.T1_insert('777')), None)],
+        '3': [(105, g4.vector(lambda c: g4.m_home_highfive(c, True, 'greedy')), 'OUR MONEY'),
+              (135, g4.vector(lambda c: g4.m_home_highfive(c, True, 'doubt', robot_dx=200)), 'ITS MONEY')],
+        '5': [(195, g4.master(lambda: g3.T2()[0][1]), None), (225, g4.master(lambda: g3.T2()[1][1]), None), (240, g4.master(lambda: g3.T2()[2][1]), None)],
+        '8': [(360, g4.vector(lambda c: g3.T3_frame('open')), None), (380, g4.vector(lambda c: g3.T3_frame('grip')), None), (395, g4.vector(lambda c: g3.T3_frame('up')), None)],
+        '10': [(480, casino('coin'), None), (505, casino('777'), None)],
+        '13': [(630, g4.master(lambda: g2.panel_B('drift')), 'ITS MONEY'), (665, g4.master(lambda: g2.panel_B('landed')), 'OUR MONEY')],
+    }
+    # shots 2-13: the key pose(s) held; a bubble from its line's frame
+    for n in [str(i) for i in range(2, 14)]:
+        sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
+        if n in EXTRA:
+            ks = EXTRA[n]
+            for i, (s0, M, lab) in enumerate(ks):
+                e0 = ks[i + 1][0] - 1 if i + 1 < len(ks) else b
+                shown = [t for t in bubbles if LINE_AT.get(t[0], a) <= s0]
+                for j, ls in enumerate(sorted(set([s0] + [LINE_AT[t[0]] for t in bubbles if t[0] in LINE_AT and s0 < LINE_AT[t[0]] <= e0]))):
+                    nxt = [x for x in sorted(set([LINE_AT[t[0]] for t in bubbles if t[0] in LINE_AT])) if x > ls]
+                    le = min([e0] + [x - 1 for x in nxt])
+                    sh_ = (sh[0], sh[1], M, sh[3], lab or sh[4], sh[5], [t for t in bubbles if LINE_AT.get(t[0], a) <= ls], sh[7])
+                    surf, fails = g4.render(sh_); put(ls, le, 's%02d_k%d%s' % (int(n), i, chr(97 + j)), surf, fails)
+            continue
+        starts = sorted(set([a] + [LINE_AT[t[0]] for t in bubbles if t[0] in LINE_AT and a < LINE_AT[t[0]] <= b]))
+        for i, s in enumerate(starts):
+            e = starts[i + 1] - 1 if i + 1 < len(starts) else b
+            shown = [t for t in bubbles if LINE_AT.get(t[0], a) <= s]
+            surf, fails = g4.render(sh[:6] + (shown,) + sh[7:])
+            put(s, e, 's%02d_k%d' % (int(n), i), surf, fails)
+    # shot 14: the two lines, then the push onto the seam
+    sh = shots['14']; she = shots['14e']; a, b = shot_span('14')
+    h_at, ai_at = LINE_AT['I said make ME rich!'], LINE_AT["You said 'make me rich'."]
+    bub_h, bub_ai = [t for t in sh[6] if t[1] == 'Hoody'], [t for t in sh[6] if t[1] == 'MY AI']
+    for name, s, e, bub, base in (('s14_k0', a, h_at - 1, [], sh), ('s14_k1', h_at, ai_at - 1, bub_h, sh),
+                                  ('s14_k2', ai_at, b - END_PUSH, bub_ai, sh), ('s14_k3', b - END_PUSH + 1, b, [], she)):
+        surf, fails = g4.render(base[:6] + (bub,) + base[7:]); put(s, e, name, surf, fails)
+
+    # the film: concat with durations, the voice track under it
+    seq = os.path.join(OUT, 'seq'); os.makedirs(seq, exist_ok=True)                    # one link per frame: exact cuts (the concat demuxer's durations moved five cuts a frame early)
+    for fn in os.listdir(seq): os.remove(os.path.join(seq, fn))
+    for f0, f1, p in keys:
+        for f in range(f0, f1 + 1): os.symlink(p, os.path.join(seq, '%04d.png' % f))
+    assert len(os.listdir(seq)) == T.FRAMES
+    vt = os.path.join(HERE, 'vo', 'final', 'voice_track.wav'); mp4 = os.path.join(OUT, 'mmr5_animatic.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', os.path.join(seq, '%04d.png'), '-i', vt, '-vf', 'format=yuv420p',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+                    '-c:a', 'aac', '-b:a', '192k', '-frames:v', str(T.FRAMES), '-shortest', mp4], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', 'scale=540:960', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'copy',
+                    os.path.join(OUT, 'mmr5_animatic_540.mp4')], check=True)
+    cuts = [x[1] for x in T.SHOTS]
+    json.dump({'cuts': cuts, 'holds': {'4': 'his palm up (a deliberate hold)', '7': 'Eva CU', '12': 'Eva CU', '14': 'the deadpan'},
+               'camera_moves': {'1': [28, 38], '14': [b - END_PUSH + 1, b]}}, open(os.path.join(OUT, 'cuts.json'), 'w'), indent=1)
+    for f0, f1, p in keys[59:]: print('F%03d-%03d  %s' % (f0, f1, os.path.basename(p)))
+    print('keys %d (shot 1: 60 frames), film %d frames' % (len(keys), T.FRAMES))
+    print('\n'.join(misses) if misses else 'GATE: no face / safe-zone / tail miss on any key')
+
+
+if __name__ == '__main__':
+    main()
