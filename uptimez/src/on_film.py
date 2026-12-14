@@ -266,7 +266,7 @@ class Film:
             d.OUTLINE_STYLE = "red"; sb.V10_DRINK = True; setsh.V10_BOSS = True
             st.BLINDS_SCALE = 0.82                                      # v10: the slats 18 % softer (his polish note 01)
             import canon_hands, pam_sheet_on as pms_
-            canon_hands.setup(); pms_.PRESS_V10 = True                  # v10: Pam's two-finger press (his pick 2)
+            canon_hands.setup(edition="2026-12-11b"); pms_.PRESS_V10 = True                  # v10: Pam's two-finger press (his pick 2)
         self.P = sb.build()                                        # the static panels (captions on)
         d.FEDORA_BAND, d.FEDORA_RIM = (0.42, 0.42, 0.44), True
         base = surf(); sb.k2b_base(Ctx(cairo.Context(base), 0)); eng.accent_pass(base, sb.ACC)

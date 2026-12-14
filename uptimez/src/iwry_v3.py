@@ -138,7 +138,7 @@ ic.world = world
 W_T = [0.0]
 
 # ------------------------------------------------------------------ T  the canon thumb
-canon_hands.setup()
+canon_hands.setup(edition="2026-12-11b")   # (13 Dec: pinned when CURRENT moved to 2026-12-13)
 dv.thumbs_up = lambda *a, **kw: None                 # the v2 fist pasted over the rig's hand: gone
 _don = dv.don
 

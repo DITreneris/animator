@@ -10,7 +10,7 @@ Two attempts, both drawn in two parts so that the sheet sits between the parts o
   thumb    part "back": wrist, palm and the four fingers (they go behind the sheet); the caller draws the sheet;
            part "front": the thumb lying on the sheet's front.
   fingers  part "back": wrist, palm and the thumb (behind the sheet); the sheet; part "front": the four fingers as one
-           mitten over the sheet's front edge, their creases only where they can be seen (w >= 14).
+           mitten over the sheet's front edge, their creases from w 10 (the female film hand is 12).
 The frame is hands_ps.draw's: (0, 0) the wrist, +x along the forearm to the fingertips, s_ the thumb's side. The sheet's
 edge crosses the hand at x = EDGE[attempt] * w; the sheet runs on from there along +x (the hold gate's rule: along the forearm).
 The row is the `fingers` attempt (ROW below): Tomas's pick, 14 Dec. The blind test did not settle it
@@ -61,10 +61,10 @@ def fingers_local(c, w, skin, arm, part):
         h6._round_block(c, 0.34 * w, y0, 1.12 * w, y1, 0.20 * w, skin)
         c.set_source_rgb(*skin)                                                           # one piece with the palm
         c.rectangle(0.30 * w, y0 + 0.10 * w, 0.20 * w, (y1 - y0) - 0.20 * w); c.fill()
-        if w >= 14:
-            for q in (1, 2, 3):
-                yy = y0 + (y1 - y0) * q / 4.0
-                hp._crease(c, [(0.72 * w, yy), (1.06 * w, yy)], 1.0)
+        if w >= 10:                                                                      # (14 Dec: from w 10, not 14: Pam's
+            for q in (1, 2, 3):                                                          # film hand is w 12; without the
+                yy = y0 + (y1 - y0) * q / 4.0                                            # lines two cold viewers of two read
+                hp._crease(c, [(0.72 * w, yy), (1.06 * w, yy)], max(0.7, min(1.0, w / 15.0)))   # "a fist at the corner")
 
 
 def fingers2_local(c, w, skin, arm, part):

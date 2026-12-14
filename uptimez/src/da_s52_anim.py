@@ -33,6 +33,8 @@ _out[_i:_i + 5] = [(0.92, -0.44), (0.97, -0.40)]
 hl.POSES.setdefault("CUP_GRIP_TUCK", dict(outline=_out, lines=_cg["lines"], contacts=_cg["contacts"]))
 
 COFFEE = (0.36, 0.22, 0.12)
+END = [None]   # opt-in (12 Dec, the split's loop): dict(rest=0..1 the cup back on its saucer at his belt, knee=his step,
+               # cam=f(cam) the camera's drop to his feet); None draws exactly as before
 
 
 def _lerp(a, b, u):
@@ -76,6 +78,8 @@ def _scene(k, WR, WL, reachL, cup_pose, look, jig=(0, 0), slop=0.0, cup_on_sauce
     ds._floor_on(c)
     ds.room(k, inside=False)
     ds._tape_seam(c)
+    if END[0] and END[0].get("under"):                         # (a floor prop of the loop's seam, behind him)
+        END[0]["under"](k, S.DON)
     lg = r8._arm_log(lambda k_: dp.don(k_, x, f, s, (0, 0, 0, 0), "neutral", look, hands=False))
     (SL, l1, _), (SR, r1, _) = lg[0], lg[1]
     aR = _ik_lowR(SR, WR, r1)
@@ -92,7 +96,13 @@ def _scene(k, WR, WL, reachL, cup_pose, look, jig=(0, 0), slop=0.0, cup_on_sauce
     WR, WL = fk(SR, aR, r1), fk(SL, aL, l1)
     old = kit.HAND[0]; kit.HAND[0] = hp.hand; hp.reset("quiet", "quiet")
     try:
-        o = oc.held(k, lambda: dp.don(k, x, f, s, aL + aR, face, look, hands=False), lambda o_: [WR, WL])
+        kw_ = {"knee": END[0]["knee"]} if END[0] and END[0].get("knee") else {}
+        def don_():
+            r_ = dp.don(k, x, f, s, aL + aR, face, look, hands=False, **kw_)
+            if END[0] and END[0].get("shoes") and not kw_:
+                __import__("da_layouts").don_shoes(k, x, f, s)
+            return r_
+        o = oc.held(k, don_, lambda o_: [WR, WL])
     finally:
         kit.HAND[0] = old
     import hands_lr as lr
@@ -157,6 +167,8 @@ def _frame2(t):
     sol = S.solve()
     hx, hy = sol["head"]
     S.CAM[0] = (hx - 16, hy + 56, 2.5)
+    if END[0] and END[0].get("cam"):
+        S.CAM[0] = END[0]["cam"](S.CAM[0], S.DON)
     c.save(); sbv.view(c, *S.CAM[0])
     x, f, s = S.DON
     HW = S.HW
@@ -195,7 +207,19 @@ def _frame2(t):
     pose = "CUP_GRIP" if td >= 2.0 else "CUP_GRIP_TUCK"
     tip = 0.45 * math.sin(math.pi * _seg(td, 1.27, 1.93))      # the sip: the cup tips up and back down
     face = "smug" if td >= 2.13 else "neutral"
-    _scene(k, WR, WL, reachL, pose, look, jig=jig, slop=slop, cup_on_saucer=lift < 0.5, tip=tip, face=face)   # (the saucer under the cup till it's clear)
+    on_s = lift < 0.5
+    if END[0]:
+        r_ = END[0].get("rest", 0.0)
+        if r_ > 0:
+            WR = _lerp(WR, WR0, _ease(r_)); WL = _lerp(WL, WL0, _ease(r_))
+            WR = (WR[0], WR[1] - 8 * math.sin(math.pi * r_))
+            if r_ > 0.5:
+                reachL = 1
+                pose = "CUP_GRIP_TUCK"                         # (the start's grip: with the open one the cup hung under
+                                                               # the saucer and hid his other hand)
+            on_s = r_ > 0.85
+            slop = 0.0
+    _scene(k, WR, WL, reachL, pose, look, jig=jig, slop=slop, cup_on_saucer=on_s, tip=tip, face=face)   # (the saucer under the cup till it's clear)
     c.restore()
     return surf
 

@@ -188,6 +188,7 @@ OUTS = {"stand": _out_don((-8, 0, 8, 0), "happy"), "up": _out_don((-10, 0, 168, 
 
 PAM_TAKES = [False]          # opt-in (Tomas 28 Nov): Pam takes the big mug in 7.3; the build turns it on
 MUG_FROM, MUG_TO = (360, 662), (334, 662)
+REACH_LIFT = [None]          # opt-in (13 Dec): y of the waypoint above the plan's top edge for Pam's reach
 
 
 FACE = [2.1, 2.5, ("probe_r", (0.9, 0.5)), 2.8, (44, 615)]   # her close: from, to, (face, look), zoom, centre
@@ -278,7 +279,14 @@ def s73_surface(t):
         keep_pam = (s8.PAM_V4[0], s8.PAM_CORNERS[0], s8.PAM_RIGHT[0], s8.PAM_HOLD[0])
         s8.PAM_V4[0] = True; s8.PAM_CORNERS[0] = True
         keep_at = s8.PAM_AT; s8.PAM_AT = (keep_at[0] + lean, keep_at[1], keep_at[2])
-        if td >= 2.2:
+        if td >= 2.2 and REACH_LIFT[0] is not None:                   # (opt-in, 13 Dec, 15b canon: her hand lifts off the
+            wy_ = REACH_LIFT[0]                                        # plan's corner to above its top edge first, then out
+            way = (corner[0], wy_)                                     # to the mug: her arm never lies across the plan)
+            u1, u2 = min(reach_ / 0.45, 1.0), max((reach_ - 0.45) / 0.55, 0.0)
+            pt = ((corner[0] + (way[0] - corner[0]) * u1 + (grip[0] - way[0]) * u2),
+                  (corner[1] + (way[1] - corner[1]) * u1 + (grip[1] - way[1]) * u2))
+            s8.PAM_RIGHT[0] = (pt, "RELAXED" if reach_ < 1 else "CUP_GRIP")
+        elif td >= 2.2:
             s8.PAM_RIGHT[0] = ((corner[0] + (grip[0] - corner[0]) * reach_, corner[1] + (grip[1] - corner[1]) * reach_),
                                "RELAXED" if reach_ < 1 else "CUP_GRIP")
         if td >= INS[1]:                                               # (v14 re-test: after the insert she holds it up

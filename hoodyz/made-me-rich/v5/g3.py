@@ -47,16 +47,18 @@ def hoody_on_steps(c, cup_state, expr='hopeful', x=330):
 
 
 # ------------------------------------------------------------------ T1: $100 no. 1
-def T1_insert():
-    """Shot 2 insert: the laptop screen fills the frame; the claw (its forearm from the right edge) feeds the bill into the slot."""
+def T1_insert(state='rest'):
+    """Shot 2 insert: the laptop screen fills the frame; the claw (its forearm from the right edge) feeds the bill into the slot.
+    state '777' (stage 8, mute test: no viewer saw the million): the reels on 7-7-7, the counter $1,000,000, the bill gone in."""
     S, c = frame('plain')
     c.set_source_rgb(*hx('3a3f4e')); c.paint()                                              # the screen's bezel fills the frame
     rr(c, 70, 330, 940, 1240, 40); fs(c, hx('2a2f3d'), 8)
-    P.slot_state(c, 540, 560, 800, 'rest')
+    P.slot_state(c, 540, 560, 800, state)
     sx, sy, sw = 540, 1380, 300                                                            # the bill slot under the reels (grill pick A)
     rr(c, sx - sw / 2 - 22, sy - 30, sw + 44, 60, 18); fs(c, hx('c9d2de'), 6)
     rr(c, sx - sw / 2, sy - 8, sw, 16, 8); c.set_source_rgb(*hx('0c1020')); c.fill()
     SC.text(c, 'INSERT BILL', sx, sy + 66, 40, hx('53ed92'))
+    if state == '777': return S                                                            # the bill is in; the claw gone
     kb = 1.35; c.save(); c.rectangle(0, 0, W, sy); c.clip(); P.bill(c, sx, sy - 40, kb, 0); c.restore()   # the bill, upright, its bottom half already in
     grip = (sx + 110 * kb - 10, sy - 40 - 50 * kb + 12)                                    # its top-right corner
     sc = 3.0; hand = (grip[0] + 66 * sc * math.cos(-2.3) * -1, grip[1] - 66 * sc * math.sin(2.3))

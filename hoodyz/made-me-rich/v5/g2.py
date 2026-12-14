@@ -509,7 +509,9 @@ def eva_steps(c, ex, seat_y, feet_y, expr='amused', shades=True):
     if shades: eva_shades_hand(c, ex, egy, s, 'steps_shades', .5)
 
 
-def panel_B():
+def panel_B(state='landed'):
+    """state 'drift' (stage 8, mute test: 3 of 3 thought Eva gave him the bill): the cup empty, the $100 in the air between the
+    casino door and the cup, ITS MONEY; 'landed': as before."""
     S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(S)
     B = SC.street(c)
     step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4
@@ -518,10 +520,14 @@ def panel_B():
     hx_, ex = SC.STREET_MARKS['hoody_seat'][0] + 30, SC.STREET_MARKS['eva_seat'][0] - 30   # apart: G1's marks overlapped them
     eva_steps(c, ex, seat_y, feet_y, 'amused')
     # Hoody, seated (hands round: the shared steps staging)
-    hoody_steps(c, hx_, seat_y, feet_y, 'bill', 'hopeful')
+    mouth = hoody_steps(c, hx_, seat_y, feet_y, 'empty' if state == 'drift' else 'bill', 'sheepish' if state == 'drift' else 'hopeful')[0]
     P.sign(c, SC.STREET_PROPS[1][1][0], feet_y - 4, .62)
     ST = C.ST; ST.cat(c, SC.STREET_MARKS['cat'][0] + 40, feet_y - 70, CS, 'awake', look=-1)
-    F_topbar(c, 'OUR MONEY')
+    if state == 'drift':
+        door = SC.STREET_MARKS['casino_door']
+        t = .62; bx = door[0] + (mouth[0] - door[0]) * t; by = door[1] + (mouth[1] - door[1]) * t - 140   # on its way from the casino door, above the road, falling toward the cup
+        P.bill(c, bx, by, P.SEAM_BILL_K * 1.3, -.35)
+    F_topbar(c, 'ITS MONEY' if state == 'drift' else 'OUR MONEY')
     return S
 
 

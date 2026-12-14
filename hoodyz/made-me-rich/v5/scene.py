@@ -281,6 +281,7 @@ def slot_face(c, cx, cy, w, reels=REST, counter='$100', boxes=None):
 
 # ====================================================================== CASINO insert: a real machine on the floor
 MACH = dict(x0=150, x1=850, top=470, bot=1640, side=90)               # the front face; the side panel slants right
+CASINO_STATE = ['rest']                                                   # stage 8: 'rest' | 'coin' (the coin half in the slot) | '777' (the win)
 COIN_SLOT = (650, 1190)                                                 # the coin's match-cut target (shot 9 > 10)
 LEVER = (950, 880)                                                      # the lever's pivot on the side panel
 FLOOR_C = 1600
@@ -325,7 +326,8 @@ def casino_insert(c):
     rr(c, m['x0'] + 90, 372, m['x1'] - m['x0'] - 180, 112, 40); fs(c, hx('4a1238'), LW_FRONT)
     text(c, 'JACKPOT', (m['x0'] + m['x1']) / 2, 428, 74, hx('c9a24a'), stroke=6, scol=hx('2a0a1f'), boxes=B, name='topper_jackpot')
     for i in range(13): ell(c, m['x0'] + 70 + i * (m['x1'] - m['x0'] - 140) / 12, m['top'] + 70, 11, 11); fs(c, GOLD if i % 2 else CREAM, 3)
-    slot_face(c, (m['x0'] + m['x1']) / 2, 600, 640, REST, counter='0', boxes=B)
+    win = CASINO_STATE[0] == '777'
+    slot_face(c, (m['x0'] + m['x1']) / 2, 600, 640, ('7', '7', '7') if win else REST, counter='$1,000,000' if win else '0', boxes=B)
     # the controls shelf: SPIN, and the coin slot marked with a coin and an arrow (the match-cut target)
     rr(c, m['x0'] + 60, 1110, m['x1'] - m['x0'] - 120, 170, 24); fs(c, hx('3a0f2a'), 6)
     ell(c, 330, 1195, 74, 74); fs(c, RED, 7); ell(c, 330, 1185, 60, 56); c.set_source_rgba(1, 1, 1, .18); c.fill()
@@ -333,6 +335,8 @@ def casino_insert(c):
     rr(c, COIN_SLOT[0] - 140, COIN_SLOT[1] - 58, 280, 116, 22); fs(c, GOLD, 7)
     rr(c, COIN_SLOT[0] - 22, COIN_SLOT[1] - 44, 44, 88, 14); fs(c, INK, 5)                         # a vertical coin mouth, coin-shaped
     coin_icon(c, COIN_SLOT[0] - 86, COIN_SLOT[1], 26)
+    if CASINO_STATE[0] == 'coin':                                                                  # the coin half into the slot, on edge
+        c.save(); c.rectangle(0, 0, W, COIN_SLOT[1] - 30); c.clip(); c.translate(COIN_SLOT[0], COIN_SLOT[1] - 70); coin_icon(c, 0, 0, 62); c.restore()   # big enough to read at 270 px, its lower part already in
     c.move_to(COIN_SLOT[0] - 52, COIN_SLOT[1]); c.line_to(COIN_SLOT[0] - 32, COIN_SLOT[1]); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
     c.move_to(COIN_SLOT[0] - 40, COIN_SLOT[1] - 9); c.line_to(COIN_SLOT[0] - 30, COIN_SLOT[1]); c.line_to(COIN_SLOT[0] - 40, COIN_SLOT[1] + 9); c.stroke()
     # the payout tray: a chrome scoop sticking out of the cabinet, open at the top, its lip toward the camera

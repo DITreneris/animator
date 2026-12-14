@@ -18,6 +18,7 @@ Not covered (said, not hidden): the Client's rig has its own hand (client_ps.han
 import kit
 
 _SET = [False]
+CANON = [False]      # opt-in (14 Dec, Tomas "A"): canon_hands.setup() in place of the episode's own wiring (board v3 on)
 
 
 def setup():
@@ -37,8 +38,12 @@ def setup():
     if TAPER[0]:                                                # 4: the canon's arm, tapered, in one cut-out
         import acts_ob as ac
         ac.arm = arm_tapered
-    hands_lr.setup()
-    hv.enable()                                                 # 2
+    if CANON[0]:                                                # 14 Dec (Tomas "A"): the canon's one way in, current
+        import canon_hands                                      # edition (quiet v8, palm/fist v6, pinch v9.1, the wrist,
+        canon_hands.setup()                                     # arm_taper, handle_grip v6 at film size); it runs
+    else:                                                       # hands_lr.setup() and hands_v4.enable() itself
+        hands_lr.setup()
+        hv.enable()                                             # 2
     keep = hp.reset
 
     def reset(left="quiet", right="quiet"):                     # 3

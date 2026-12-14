@@ -46,26 +46,33 @@ def key(f, seq):
 TILT = 0.0                                     # no tip (measured: the most upright pull MY AI's arm can reach is a straight drag; audit: a smaller swing)
 
 
+def _tug(f):
+    """The pincer's sideways yank amount at frame f (24 px peaks at F4, F12, F20; 0 at F0, F8, F16)."""
+    return 24 * (1 - math.cos(2 * math.pi * max(f, 0) / 8)) / 2 if f < 24 else 0.0
+
+
 def motion(f):
-    """C (Tomas 13 Dec): MY AI beside the pig, its short pincer on the bill's top right corner (the grip never slides).
-    F0-F23 three 24 px yanks toward the robot, the pig and the bill going with the pincer; F24-F28 Hoody yanks the pig
-    back 20 px while the pincer draws 28 px in and 30 up toward MY AI's shoulder (the most upright pull its arm reaches): the bill slides out
-    along the slot; F28 free: the pig drops back, the bill swings on its corner and hangs; F29-F40 the pincer carries it
-    up beside MY AI's head. One elbow branch throughout (each frame's arm the nearest to the last)."""
+    """C, stage 9 (the bill tug as a move): MY AI's short pincer on the bill's top right corner (the grip never slides).
+    Nobody starts on the same frame: the pig follows the pincer 1 frame late, Hoody 2 frames late.
+    F0-F21 three 24 px yanks toward the robot; F21-F23 ANTICIPATION: Hoody hunches, the pincer eases back 4 px;
+    F24-F28 ACTION: he yanks the pig 20 px back while the pincer draws 28 in and 30 up; the bill slides out;
+    F28-F30 OVERSHOOT: freed, the pincer springs 4 px past, Hoody sways back 28 px, the pig drops;
+    F30-F34 SETTLE: the pincer back to its place, the pig bounces still, he settles; the bill swings and hangs."""
     if f < 24:
-        a = 24 * (1 - math.cos(2 * math.pi * f / 8)) / 2
-        return dict(grip=(a, 0), pig=(a, 0), lean=.6 * a, rot=0.0, out=False), 'shock'
-    e = ease_io((f - 24) / 4)
+        a = _tug(f); ap = _tug(f - 1); ah = _tug(f - 2)
+        ant = ease_io((f - 21) / 2) if f >= 21 else 0                                    # anticipation
+        return dict(grip=(a - 4 * ant, 2 * ant), pig=(.25 * ap, 0), lean=.6 * ah + 6 * ant, rot=0.0, out=False), 'shock'
+    e = ease_io((f - 24) / 4); ep = ease_io((f - 25) / 4); eh = ease_io((f - 26) / 4)
     if f < 28:
-        return dict(grip=(28 * e, -30 * e), pig=(-20 * e, 0), lean=-24 * e, rot=TILT * e, out=False), 'shock'
+        return dict(grip=(-4 + 32 * e, 2 - 32 * e), pig=(-20 * ep, 0), lean=6 - 30 * eh, rot=0.0, out=False), 'shock'
     t = f - 28
-    b0 = BETA_OUT[0]; beta = g2.BILL_HANG + (b0 - g2.BILL_HANG) * (1 + t / 3.5) * math.exp(-t / 3.5)   # settles onto its hang without a whip (audit: the swing broke)
-    rot = TILT * key(f, [(28, 1), (30, -.25), (32, .08), (34, 0)])
-    pig = (key(f, [(28, -20), (31, -12), (34, -10)]), key(f, [(28, 0), (30, 4), (31, 0)]))
-    lean = key(f, [(28, -28), (30, -14), (32, 4), (34, 0)])
-    mix = ease_out((f - 29) / 11) if f >= 29 else 0
-    ex = 'shock' if f < 29 else ('mmr_dawn' if f < 32 else 'mmr_hopeful')
-    return dict(grip=(28, -30), pig=pig, lean=lean, rot=rot, out=True, beta=beta, mix=mix), ex
+    b0 = BETA_OUT[0]; beta = g2.BILL_HANG + (b0 - g2.BILL_HANG) * (1 + t / 3.5) * math.exp(-t / 3.5)
+    ov = key(f, [(28, 0), (29, 4), (31, 0)])                                              # overshoot, then settle
+    pig = (key(f, [(28, -18), (29, -20), (31, -12), (34, -10)]), key(f, [(28, 0), (29, 2), (30, 5), (31, 0)]))
+    lean = key(f, [(28, -22), (30, -28), (32, -12), (34, 4), (36, 0)])
+    mix = ease_out((f - 30) / 10) if f >= 30 else 0
+    ex = 'shock' if f < 29 else ('mmr_dawn' if f < 40 else 'mmr_hopeful')
+    return dict(grip=(28 + ov, -30 - ov), pig=pig, lean=lean, rot=0.0, out=True, beta=beta, mix=mix), ex
 
 
 BETA_OUT = [None]

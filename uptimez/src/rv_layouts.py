@@ -141,6 +141,8 @@ def held_sheet(k, h, draw_sheet, name, half_w=20, down=40, pose="CLUTCH", corner
               gets the sheet's top-edge middle, as for CLUTCH; corner=False: the thing hangs from the tip (a tag).
     Declared to the gate (its AIR rule). The forearm reaches the hand from behind the thing, or from above it."""
     import hands_ps as hp
+    if SHEET_HOLD[0] and pose == "PINCH" and corner:
+        return _sheet_hold(k, h, draw_sheet, name, half_w, down)
     if pose == "CLUTCH":
         P = rh.clutch(k, h)
     else:
@@ -163,6 +165,44 @@ def held_sheet(k, h, draw_sheet, name, half_w=20, down=40, pose="CLUTCH", corner
         x, y, d, w = rh._local(k, h)
         hp.draw(k, "pinch", x, y, w, h["skin"], d, h["arm"])
     return P
+
+
+SHEET_HOLD = [False]   # opt-in (14 Dec, Tomas "A"): a flat paper held up (the invoice, the report, the Client's card) by
+                       # the canon's sheet_hold, as 15b's minutes (da_minutes): the sheet FOLLOWS the hand
+
+
+def _sheet_hold(k, h, draw_sheet, name, half_w, down):
+    """row sheet_hold (canon_hands.sheet_hold, uptimez PR #49): the hand's back part, then the sheet with its edge where
+    the row says (canon_hands.sheet_edge), running on along the forearm (da_minutes.centre_from_hand's rule, this sheet's
+    half sizes), then the four fingers over its front. Logged to the hand gate as sheet_hold at the wrist."""
+    import math
+    import canon_hands as ch
+    import da_hand_gate as g
+    x, y, d, w = rh._local(k, h)
+    side = h["arm"]
+    pw, ph = float(half_w), down / 2.0
+    a = 0.30 * ph                                               # da_minutes.ANCHOR: the forearm's line below the middle
+    e = ch.sheet_edge(x, y, w, d)
+    ty = 1e9
+    if d[1] > 1e-6:
+        ty = (ph + a) / d[1]
+    elif d[1] < -1e-6:
+        ty = (ph - a) / -d[1]
+    t = min(pw / abs(d[0]) if abs(d[0]) > 1e-6 else 1e9, ty)
+    cx, cy = e[0] + d[0] * t, e[1] + d[1] * t - a
+    if nc._PASS[0] != "mask":
+        ch.sheet_hold(k, x, y, w, h["skin"], d, side, "back")
+        rh.prop(k, name, cx - pw - 4, cy - ph - 4, 2 * pw + 8, 2 * ph + 8)
+        with no_cut_shadow():
+            draw_sheet(k, (cx, cy - ph))                         # draw_sheet takes the sheet's top-edge middle
+        ch.sheet_hold(k, x, y, w, h["skin"], d, side, "front")
+    c = k.c
+    if not g._IN_REDRAW[0] and g._real(c):                     # the gate's record, as its hands_ps wrapper writes one
+        ux, uy = c.user_to_device_distance(*d)
+        n = math.hypot(ux, uy) or 1.0
+        g.HANDS.append(dict(g="sheet_hold", at=g._f(c, x, y), d=(ux / n, uy / n), d_user=tuple(d), arm=side,
+                            w=w * c.get_matrix()[0] / g.S[0]))
+    return (cx, cy - ph)
 
 
 class no_cut_shadow(object):

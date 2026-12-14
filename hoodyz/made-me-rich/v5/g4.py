@@ -101,13 +101,14 @@ HF = [(100, -70), 880, 1402]   # Tomas 13 Dec (B, 1 ok): MY AI walked off onto t
 PIG_SILL_X = [700]               # Tomas 13 Dec: the pig on the windowsill (left part, clear of MY AI's head on the sofa)                                                                    # the high-five palm's direction from his shoulder; MY AI's x on the desk
 
 
-def m_home_highfive(c, robot=True, expr='greedy'):
+def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
     """Shots 3-4: Hoody up behind the desk, his palm up for the high five; (3) MY AI on the desk, the shut laptop under its arm,
     turning away; (4) the room empty, the palm still up. The pig on the windowsill (Tomas 13 Dec)."""
     D = SC.DESK; bg(c, 'home'); x, gy, s = SC.CHAIR_X, SC.FLOOR_Y, HS
     SILL = SC.WIN[1] + SC.WIN[3] + 14                                                    # the sill's top (scene.py: rr at y + h + 14)
     pk = g2.PIG_K * .75; px, py = PIG_SILL_X[0], SILL + 26 - 74 * pk                                   # Tomas 13 Dec: the pig on the windowsill, not in front of his chest
-    ell(c, px, SILL + 2, 56, 6); c.set_source_rgba(.1, .12, .2, .22); c.fill()            # its contact shadow on the sill
+    rr(c, px - 120, SILL - 3, 240, 20, 6); fs(c, hx('d9c2a0'), 5)                          # stage 8 (mute test: 3 of 3 read the pig as floating away): a sill board under it, deep enough to read
+    ell(c, px, SILL + 2, 56, 6); c.set_source_rgba(.1, .12, .2, .32); c.fill()            # its contact shadow on the sill
     P.piggy_bank(c, px, py, pk)                                                            # a little smaller: it is on the far wall, out at the sill's right end
     neck = gy - 476 * s; shL, shR = (x - (92 * 1.1 * s - 14 * s), neck + 18 * s), (x + (92 * 1.1 * s - 14 * s), neck + 18 * s); L = (112 + 104) * s
     tR = g2.reach(shR, (shR[0] + HF[0][0], shR[1] + HF[0][1]), .88, L)                                 # hands round: the palm up for the high five, the elbow bent and out
@@ -119,7 +120,7 @@ def m_home_highfive(c, robot=True, expr='greedy'):
     c.save(); c.rectangle(0, D['top'] + 2, D['x1'] + 20, H); c.clip(); SC.home(c); c.restore()
     if robot:
         carry = (30, -50)                                                               # hands round: the laptop tucked at its hip, elbow out
-        rx = HF[1]; rgy = HF[2] or D['top'] + 14
+        rx = HF[1] + robot_dx; rgy = HF[2] or D['top'] + 14
         if HF[2]: ell(c, rx, rgy + 4, 64, 10); c.set_source_rgba(.1, .12, .2, .25); c.fill()   # its contact shadow on the sofa's seat
         AI.myai(c, rx, rgy, AS, eye='happy', arms=(g2.ROBOT_REST, carry), look=(16, 0), turn=.35)
         hp = AI.hand_at(rx, rgy, AS, 1, carry)
