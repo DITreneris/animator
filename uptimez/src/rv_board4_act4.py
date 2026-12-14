@@ -59,7 +59,7 @@ def s42b(key):
         return h
     notes = {"a": "a: FATHER: \"Good hands.\" a barely visible smile, for the Client only; Don beams at him",
              "b": "b: DON: \"Thank you, Dad.\" Father doesn't look at him; Don looks down at his own hands (0.6 s)"}
-    return dict(cam=CAM_E2, state=dict(tag="TODAY", chair="none", needle="red", mug="none"), behind=[], draw=draw,
+    return dict(cam=CAM_E2, state=dict(tag="TODAY", chair="none", needle="yellow", mug="none"), behind=[], draw=draw,
                 hands="father: quiet, quiet; client: quiet, point; don: %s; " % (
                     "quiet, quiet" if key == "a" else "palm, palm") + A3.PAM_E,
                 note=notes[key])
@@ -67,7 +67,7 @@ def s42b(key):
 
 def s44(key):
     look, face = {"a": ((-1.0, 0.5), "peer"), "b": ((-1.4, -0.1), "doubt")}[key]
-    return dict(cam=A1._cam("D"), state=dict(tag="TODAY", chair="none", needle="red", mug="none"), behind=[],
+    return dict(cam=A1._cam("D"), state=dict(tag="TODAY", chair="none", needle="yellow", mug="none"), behind=[],
                 draw=lambda k: {}, pam_look=look, pam_face=face, hands="pam: quiet, quiet",
                 note={"a": "a: Pam's eyes on Father (left; he is up beside the Client)",
                       "b": "b: then to the corner, the robot with the refused report (off D); PAM: \"Did anyone "

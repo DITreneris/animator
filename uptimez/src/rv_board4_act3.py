@@ -401,7 +401,7 @@ def s37(key):
     notes = {"a": "a: the shaking walked Pam's mug to the desk's end: it tips off; the Client looks away",
              "b": "b: his hand shoots out low and closes round it in the air, his eyes still elsewhere (fit %.0f px)" % err,
              "c": "c: a jet of steam passes his head as he tips it aside; the mug upright in his fist"}
-    return dict(cam=CAM_E, state=dict(tag="TODAY", chair="none", needle="red" if key != "a" else "yellow", mug="none"),
+    return dict(cam=CAM_E, state=dict(tag="TODAY", chair="none", needle="yellow", mug="none"),
                 behind=[], draw=draw, hands=("client: quiet, quiet" if key == "a" else "client: quiet, point") +
                 "; don: quiet, quiet; " + PAM_E, note=notes[key])
 
@@ -442,7 +442,7 @@ def s37i():
         kit.ellipse(k, wx, wy, w * 0.19, w * 0.19, (0.10, 0.16, 0.14), 4841, shadow=False, lw=0.9)
         hold.mug_hold(k, W0, w, -1, 1.0, co.SKIN)
         return {}
-    return dict(cam=(CATCH[0] + 10, CATCH[1] - 6, 5.0), state=dict(tag="TODAY", chair="none", needle="red", mug="none"),
+    return dict(cam=(CATCH[0] + 10, CATCH[1] - 6, 5.0), state=dict(tag="TODAY", chair="none", needle="yellow", mug="none"),
                 behind=[], draw=draw, insert=True, hands="client: -, point; " + PAM_E,
                 note="cut-in: his fist round the mug, not a drop spilled")
 
