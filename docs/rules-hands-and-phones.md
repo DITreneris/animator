@@ -97,6 +97,7 @@ A review or a cold test that names a hand is not a request to patch that hand. I
 
 - **Elbow below the hand (the arm raised) → the thumb is up, toward the head.** A thumb down with the elbow bent down does not exist in anatomy. This is not a question for cold viewers and not a reading test: it is never drawn (Tomas 10 Dec, *Saved to Cloud* bar 4, said twice).
 - **A gate fault is never silenced to keep a wrong thumb.** Keeping a hand's first-frame thumb side (`hands_lr.shot()`) is for a hand whose forearm stays on one side of level; it must not hold a hanging hand's thumb on a hand that rises past level.
+- **An arm that rises past level and falls again changes its thumb with its shape** (*The Double Agent* 15b, 0.1c, 14 Dec). `quiet` while the arm travels, `point` only while the forearm is above level, `quiet` as it falls. The thumb's side has to change at level; it changes in the drawing where the hand changes job (a new shape, `hands_lr.frame(cut=True)`'s "new pose"), never inside one shape. An open `palm` held through the rise and the fall jumped its thumb across the hand twice. A pose kept under level is not the way out: the thumb ends under the pointing hand and the arm straightens into a pole.
 
 ### Gestures
 
@@ -178,6 +179,8 @@ What fails, in the order viewers say it: one stroke from the edge is a pole; an 
 - **A handover is close, both hands in frame:** out, taken, carried, at least 1.0 s. The camera comes close. Slowing the wide shot does not make the pass readable.
 - **A held prop drops over 0.4 s or more.** The body turns back after the drop. A drop and a turn in the same tenth of a second jump.
 - **One prop, one shape, one place.** The same rag, tool or card, drawn the same way, in the hand only. No second copy in a pocket or an insert.
+- **One prop, one hold, in every shot of the film** (*The Double Agent* 15b, 14 Dec, Tomas: "can the same person have different pinches?"). Seven shots held one sheet five ways. Before a hand that holds a prop is changed, every shot with that prop is listed from the film's hand-jobs table; all of them change, through one function, or none. They are shown as one sheet, old row over new.
+- **The prop follows the hand.** It starts at the row's contact (for `sheet_hold`, `canon_hands.sheet_edge`) and runs on along the forearm; the shot says where it wants the prop and the wrist is solved for. A prop placed by a fixed offset beside the hand ends up under a raised forearm: the arm lies across the sheet. Measure it: the angle between the forearm and the line from the pads to the prop's middle (0° is right; from 45° it fails; 90° reads as crossing) and the share of the wrist and palm on the prop (20 % at most). A film gates those two numbers and shows the gate failing on a plant.
 - **A shared rig is patched from the episode**, the way `client_of` patches its source. The shared file stays, because another film's build reads it as text.
 
 ### A phone in a hand
