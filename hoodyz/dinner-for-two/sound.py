@@ -133,7 +133,7 @@ def build():
     # Keep recoverable source stems before the listening-copy saturation.
     for name,b in (('room',room),('score',music),('foley',fx)):write(name,b)
     with (OUT/'cues.csv').open('w',newline='') as stream:
-        w=csv.writer(stream);w.writerow(['frame','sample','sec','cue'])
+        w=csv.writer(stream,lineterminator='\n');w.writerow(['frame','sample','sec','cue'])
         for f,r in ROW.items():
             if r['sound']:w.writerow([f,f*1600,f'{f/30:.6f}',r['sound']])
     target='review/Dinner_for_Two_G4_1.mp4'

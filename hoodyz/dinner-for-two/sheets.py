@@ -38,7 +38,7 @@ def make_board(ims):
     d.line((pad,y,total-pad,y),fill='#3c506f',width=2)
     d.text((pad,y+29),'F294   →   F339      Žiūrovas turi 1,5 s suprasti, kas atsitiko, kol Hoody dar nieko nemato.',font=font(19),anchor='lm',fill=blue)
     d.text((total-pad,y+29),'F503   →   F000',font=font(19,True),anchor='rm',fill=gold)
-    page.save('review/Dinner_for_Two_G4_1.png')
+    page.save('review/Dinner_for_Two_G4_1_board.png')
 def triptych(ims,groups,name):
     n=len(groups);width=265;height=363
     image=Image.new('RGB',(width*6,((n+1)//2)*height),ink);d=ImageDraw.Draw(image)

@@ -26,6 +26,8 @@ def head(path):
     assert not ff.stdout.read() and ff.wait()==0
     return images
 def input_files():
+    if not P('baseline/Dinner_for_Two_G3b_clean.mp4').is_file():
+        raise SystemExit('needs baseline/Dinner_for_Two_G3b_clean.mp4: the G3b master is not in git, copy it from the machine that rendered it')
     return head('baseline/Dinner_for_Two_G3b_clean.mp4'),head('review/Dinner_for_Two_G4_1_clean.mp4')
 def words(f):
     for n,label,desc in [
@@ -74,7 +76,7 @@ def movie(clips):
     proc.stdin.close()
     assert proc.wait()==0 and len(log)==240
     with open('qa/comparison-frames.csv','w',newline='')as f:
-        w=csv.writer(f);w.writerow(['output','source_each_version','speed']);w.writerows(log)
+        w=csv.writer(f,lineterminator='\n');w.writerow(['output','source_each_version','speed']);w.writerows(log)
     v=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',file]))['streams']
     assert len(v)==1 and (v[0]['nb_read_frames'],v[0]['duration'],v[0]['r_frame_rate'])==('240','8.000000','30/1')
     print('Split-screen, both clips are synced, 240 frames at 30 fps')

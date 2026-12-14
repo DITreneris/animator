@@ -1,2 +1,9 @@
 # Rebuilt by pack_inspector.py from monitor.html.
 review/Dinner_for_Two_G4_1.html
+# Rebuilt by sheets.py and run_all.sh on every run.
+review/Dinner_for_Two_G4_1_board.png
+qa/cuts.jpg
+qa/impacts.jpg
+qa/pullback.jpg
+qa/stroke.jpg
+qa/env.log

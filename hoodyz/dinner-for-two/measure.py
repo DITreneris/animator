@@ -33,7 +33,7 @@ def report():
     print({k:v for k,v in stat.items() if k!='failures'})
     (Q/'summary.json').write_text(json.dumps(stat,indent=2))
     with (Q/'contacts.csv').open('w',newline='') as fp:
-        wr=csv.writer(fp);wr.writerow(['frame','camera','contact','error_world_px'])
+        wr=csv.writer(fp,lineterminator='\n');wr.writerow(['frame','camera','contact','error_world_px'])
         for r in rows:
             for k,d in r['errors_px'].items():wr.writerow([r['frame'],r['cam'],k,d])
     if errors:sys.exit(1)

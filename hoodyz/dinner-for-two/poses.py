@@ -5,7 +5,7 @@ from pathlib import Path
 import math,csv
 ROOT=Path(__file__).parent
 KEYS=(58,73,184,236,294,368,444)
-with open(ROOT/'assets/blocking.csv',encoding='utf-8') as fp:
+with open(ROOT/'data/frames.csv',encoding='utf-8') as fp:
     ROW={int(r['frame']):r for r in csv.DictReader(fp)}
 HEIGHT=1210
 ROBOT_SCALE=.60*HEIGHT/461.5

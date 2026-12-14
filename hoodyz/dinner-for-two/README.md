@@ -48,7 +48,7 @@ Toliau rekomenduoju patikrinti esamą G4.1 įprastu greičiu su dviem žmonėmis
 | Planas ir būsena | 66 veiksmai, 504 kadrai. Nepertraukiama laiko juosta. Abiejuose pagrindiniuose MP4 patikrintos 504 laiko žymos. |
 | Kontaktai | 1 778 matavimai, 18 rūšių. Didžiausias nuokrypis 1,07146 px. Rankų ilgio viršijimų nėra. F012–014 du suėmimai, F015 tik roboto suėmimas. |
 | Vaizdo tęstinumas | F031–503 visų 473 PNG šaltinių SHA-256 sutampa su G3b. MP4 suglaudinimas nėra be nuostolių. Pagrindinės kopijos dekoduoto vaizdo skirtumai baigiasi ties F095, švarios kopijos ties F047. Nuo F031 vidutinis skirtumas nė viename kadre neviršijo 0,248 iš 255. |
-| Judesys | Begarsio pirmo plano vidutinis absoliutus šviesumo pokytis pakilo nuo 1,36 iki 3,02. Devyni ankstesni griežtos patikros įspėjimai liko. F121–128 kamera atitraukiama. F339 pakeičiama ME akių išraiška ir nusileidžia servetėlė. Naujo įspėjimo pradžioje nėra. |
+| Judesys | Begarsio pirmo plano vidutinis absoliutus šviesumo pokytis pakilo nuo 1,36 iki 3,02. Griežta patikra randa devynis šuolius be kirpimo. F121–128 kamera atitraukiama. F339 pakeičiama ME akių išraiška ir nusileidžia servetėlė. Abu įrašyti data/version.json kaip numatyti, todėl bet koks kitas šuolis audit.py sustabdo. Naujo įspėjimo pradžioje nėra. |
 | Informacijos persvara | F236–338 akys uždengtos 103 kadrus. Nuo F294 iki F339 žiūrovas turi 45 kadrus, arba 1,50 s, suvokti padėties pasikeitimą. |
 | Garsas | AAC stereo 48 kHz. Takelio kontrolinė suma sutampa su G3b. Integruotas lygis −14,99 LUFS, tikrasis pikas −1,67 dBTP. Balsai ir galutinė G5 garso patikra lieka atviri. |
 | Sąsaja | Programiškai patikrinti visi 504 vaizdai, 31 perjungimas, 66 veiksmų ribos, 48 kadrų pradžios atkūrimas ir CSV logika. Tikrame telefone dar nebandyta. |
@@ -57,24 +57,20 @@ Toliau rekomenduoju patikrinti esamą G4.1 įprastu greičiu su dviem žmonėmis
 
 - data/beats.tsv ir data/frames.csv aprašo dabartinį montažą. data/shot-list-G4-proposed.csv saugo ankstesnį pasiūlymą. Faktinių rankų koordinačių ir žnyplių sąlyčio ieškoti qa/opening.csv.
 - evals/criteria.txt ir evals/silent-key.csv saugo kriterijus. evals/first_C.txt bei evals/first_D.txt saugo pirmus pasakojimus. evals/evidence.csv pateiktos dešimt patikrintų citatų. Dviejų pozicijų skaičiuoklėje evals/results.csv A atitinka C, B atitinka D. evals/people-blank.csv yra tuščias šablonas žmonių porai.
-- baseline aplanke yra palyginimui skirtos G3b kopijos. Tų pačių šaltinių kontrolinės sumos nurodytos data/G3b-source.sha256. S5 patikroje sutampa visi 45 pabaigos piešiniai, 30 ankstesnės pradžios piešinių pakeisti numatytai.
+- data/version.json nurodo versiją, su kuo ji lyginama, kurie kadrai gali skirtis nuo bazinės versijos ir kurie judesio šuoliai numatyti. render.py, audit.py ir tools/grade.py skaito šį failą. Kitam montažui keisti jį, o ne skaičius kode.
+- G3b šaltinių kontrolinės sumos yra data/G3b-source.sha256. S5 patikroje sutampa visi 45 pabaigos piešiniai, 30 ankstesnės pradžios piešinių pakeisti numatytai. Pačių G3b MP4 (baseline aplankas) git saugykloje nėra. Juos reikia nukopijuoti iš mašinos, kurioje jie sugeneruoti. Be jų run_all.sh praleidžia palyginimą ir kadrų inspektorių.
+- SHA256SUMS apima visus git failus šiame aplanke ir atnaujinamas `python3 tools/sums.py`. MEDIA.sha256 saugo originalių vietinių įrašų sumas. Iš naujo sugeneruoti PNG kadrai sutampa baitas į baitą, o MP4 suma priklauso nuo FFmpeg versijos.
 - qa/decoded-main.csv ir qa/decoded-clean.csv leidžia patikrinti MP4 skirtumus po glaudinimo. qa/contacts.csv, qa/summary.json, qa/spikes.csv, qa/source-delta.json ir review/trace.jsonl pateikia matavimus.
 - opening.py valdo naujas pozas. blocking.py ir art.py naudoja jas tik iki F030 imtinai. F031 judesys skaičiuojamas pagal ankstesnę pozą. Garsas sudėtas iš audio aplanke pateiktų atskirų takelių.
 
 Dirbti išpakavus aplanką, jo kopijoje. Python 3.10+, pycairo, NumPy, Pillow su WebP, FFmpeg, ffprobe, fontconfig ir Node.js. Palyginimo titrams tinka Inter ir DM Mono arba DejaVu Sans. Ankstesnis montažas ir siužeto kriterijai pridėti pakartojamumui. G3b ir G4.1 pagrindiniai įrašai jau paruošti, jų generuoti iš naujo nebūtina.
 
 ~~~bash
-python3 render.py --jobs 5
-python3 measure.py
-python3 sound.py
-python3 audit.py
-python3 tools/compare.py
-python3 tools/compare_encoded.py
-python3 pack_inspector.py
-node tools/test_monitor.js
-node tools/test_survey.js
-python3 tools/grade.py
+bash run_all.sh            # visa grandinė, sustoja ties pirma klaida
+bash run_all.sh --release  # dar ir serijos ../qa.py; nepraeis, kol penkios replikos neįgarsintos
 ~~~
+
+run_all.sh pirmiausia patikrina SHA256SUMS visiems failams, išskyrus qa/ (jį perrašo kiekvienas paleidimas), tada paleidžia render.py, measure.py, sound.py, audit.py, sheets.py, palyginimą su G3b (jei yra baseline), test_survey.js ir tools/grade.py. Pabaigoje parodo, kuriuos sekamus qa failus perrašė. MP4 priklausomi failai skirsis kitoje mašinoje. tools/compare.py rašo review/Dinner_for_Two_G4_1.png, sheets.py rašo review/Dinner_for_Two_G4_1_board.png.
 
 Vien tik kadro peržiūrai atkurti užtenka paleisti `python3 pack_inspector.py`. Naujiems vertinimo lapams naudoti `python3 tools/mute_sheets.py review/Dinner_for_Two_G4_1_clean.mp4 testas`. Katalogas testas turi būti naujas. Senieji pasakojimai galioja tik šiam G4.1 montažui.
 
