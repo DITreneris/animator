@@ -66,3 +66,18 @@ All drawn on top of the front desk v4 by `ps_set.room()`; nothing in `fs_set4.py
 ## The set gate (24 Nov)
 
 `src/set_gate.py` checks every drawing against this page: the props on their marks (`PROPS`: the throne 452, F+8, 0.60), depth (two people who overlap on screen stand on different floor lines; the one behind has his feet higher), and continuity across cuts (nobody is somewhere else after a cut unless the episode lists the walk). Its self-test plants the faults that shipped in Daddy's Home v8 scene 3 (the throne at 540, Sofía and Mom on one line, Mom 300 → 446 at a cut). A change here is copied into `PROPS` in the same commit.
+
+## Episode 16 (*Approved.*) is not on this set (14 Dec)
+
+**Reason (Tomas, 14 Dec):** on the front desk v4 Pam read as "sunk into the counter" (her head 53 units above it) and the
+S6 setups at zoom 1.9–2.7 lost the room's space. E16 moved to the canon room, *The Blueprint*
+(`bp_set`, 960×540 world, F 400, planes BACK 418 / MID 458 / FRONT 500) through `pt_room`'s 9:16 view, as *Saved to
+Cloud* did. This page stays the room for episodes 10–15; nothing here changed.
+
+- Marks, cameras and props: `src/rv_set_bp.py` (`MARKS`, `CAMS_V3`: W R T L E D, D = Saved to Cloud's `CAM_DESK`
+  735, 262, 2.0); props v2 `src/rv_props2.py`; the night `src/rv_night_bp.py`. Shot plan:
+  `the-review/the-review-shotplan-v1.md`.
+- **The set gate:** `set_gate.PROPS` holds this page's throne (452). E16's throne is at 430 on the canon room, so E16
+  runs the gate with its own marks (`rv_set_bp.MARKS`) when board v4 is built, and lists Father's two walks to the
+  crown as `SET_WALKS` (1.6 → 1.7 and 6.7b → 6.10a, chair 603 → throne 430). Not wired yet: nothing is drawn on the
+  canon room with the cast so far.
