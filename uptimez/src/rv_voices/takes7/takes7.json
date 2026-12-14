@@ -1,0 +1,366 @@
+{
+ "1.4a_don": {
+  "shot": "1.4a",
+  "who": "DON",
+  "text": "Good evening, Dad.",
+  "note": "from the floor, cup still up: polite, caught",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.25,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Good evening, Dad.",
+     "Good evening, Dad.",
+     "Good evening, Dad."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.18,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Good evening, Dad.",
+     "Good evening, Dad.",
+     "Good evening, Dad."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.13,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Good evening, Dad.",
+     "Good evening, Dad.",
+     "Good evening, Dad."
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "C"
+ },
+ "1.4a_father": {
+  "shot": "1.4a",
+  "who": "FATHER",
+  "text": "Review.",
+  "note": "calm, one word, standing over him",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.13,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "review",
+     "review",
+     "review"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "review",
+     "review",
+     "review"
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.02,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "review",
+     "review",
+     "review"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "C"
+ },
+ "1.4b_don": {
+  "shot": "1.4b",
+  "who": "DON",
+  "text": "...Tomorrow?",
+  "note": "hopeful, a small voice",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 0.84,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "tomorrow",
+     "tomorrow",
+     "tomorrow"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.8,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "tomorrow",
+     "tomorrow",
+     "tomorrow"
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.78,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "tomorrow",
+     "tomorrow",
+     "tomorrow"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "C"
+ },
+ "1.4b_father": {
+  "shot": "1.4b",
+  "who": "FATHER",
+  "text": "Yesterday too.",
+  "note": "flat: no anger, a fact",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 2.05,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Yesterday",
+     "Yesterday",
+     "Yesterday 2",
+     "[with the line before] tomorrow. Yesterday too.",
+     "[with the line before] tomorrow. Yesterday too.",
+     "[with the line before] tomorrow. Yesterday too."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 2.04,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Yesterday 2",
+     "Yesterday",
+     "Yesterday",
+     "[with the line before] tomorrow. Yesterday too.",
+     "[with the line before] tomorrow. Yesterday too.",
+     "[with the line before] tomorrow. Yesterday too."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.66,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Yesterday",
+     "Yesterday Yesterday Yesterday Yesterday Yesterday Yesterday Yesterday Yesterday Yesterday Yesterday Yesterday",
+     "Yesterday",
+     "[with the line before] tomorrow. Yesterday too.",
+     "[with the line before] tomorrow. Yesterday too.",
+     "[with the line before] tomorrow. Yesterday to"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "C"
+ },
+ "4.2b_don": {
+  "shot": "4.2b",
+  "who": "DON",
+  "text": "Thank you, Dad.",
+  "note": "he thinks it was about him: beaming",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.01,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Thank you, Dad.",
+     "Thank you, Dad.",
+     "Thank you, Dad."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.01,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Thank you, Dad.",
+     "Thank you, Dad.",
+     "Thank you, Dad."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.88,
+    "ok": 3,
+    "exact": 1,
+    "asr": [
+     "Thank you, Don.",
+     "Thank you, dad.",
+     "Thank you, Don.",
+     "[with the line before] Yesterday too. Thank you, Dad.",
+     "[with the line before] Yesterday too. Thank you, Dad.",
+     "[with the line before] Yesterday too. Thank you, Dad."
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "A"
+ },
+ "5.8b_don": {
+  "shot": "5.8b",
+  "who": "DON",
+  "text": "Excellent margins.",
+  "note": "an investor's nod at the robot's numbers",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.45,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "excellent margins",
+     "excellent margins",
+     "excellent margins."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.35,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "excellent margins",
+     "Excellent margins.",
+     "excellent margins."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.32,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "excellent margins",
+     "excellent margins",
+     "Excellent margins."
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "C"
+ },
+ "5.10_don": {
+  "shot": "5.10",
+  "who": "DON",
+  "text": "Executive infrastructure.",
+  "note": "sincerely proud, tilting the throne",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.84,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Executive infrastructure.",
+     "Executive infrastructure",
+     "Executive infrastructure."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.79,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Executive infrastructure.",
+     "Executive infrastructure",
+     "executive infrastructure."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.7,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Executive infrastructure.",
+     "Executive infrastructure.",
+     "executive infrastructure"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "C"
+ },
+ "6.7b_don": {
+  "shot": "6.7b",
+  "who": "DON",
+  "text": "...Tomorrow?",
+  "note": "after the silence: fearful (the opening's word)",
+  "takes": {
+   "A": {
+    "speed": 0.84,
+    "len": 0.88,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "tomorrow",
+     "tomorrow",
+     "tomorrow"
+    ]
+   },
+   "B": {
+    "speed": 0.9,
+    "len": 0.84,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "tomorrow",
+     "tomorrow",
+     "tomorrow"
+    ]
+   },
+   "C": {
+    "speed": 0.96,
+    "len": 0.8,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "tomorrow",
+     "tomorrow",
+     "tomorrow"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick_by_asr": "B",
+  "pick": "A"
+ }
+}

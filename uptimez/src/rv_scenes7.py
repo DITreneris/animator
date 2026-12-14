@@ -43,8 +43,14 @@ CUT_V7 = ["1.4", "4.1", "4.3", "6.10"]          # 1.4 and 6.10 split into a/b; 4
 # estimated lengths (no take yet): ~2.6 words/s per line, 0.25 s between two speakers, the action's own hold
 EST = {"1.4a": 2.6, "1.4b": 2.4, "4.2b": 1.8, "5.8b": 1.4, "5.10": 2.1, "5.11b": 0.7, "6.7b": 1.4, "6.9b": 0.7,
        "6.10a": 0.9, "6.10b": 1.3}
-PENDING = {"1.4a": ["DON", "FATHER"], "1.4b": ["DON", "FATHER"], "4.2b": ["DON"], "5.8b": ["DON"], "5.10": ["DON"],
+TAKES7 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rv_voices", "takes7", "takes_v7.json")
+# the takes picked 14 Dec (rv_voices7: Tomas "you choose"), in speaking order per shot; with them the shot's length is
+# the lead (0.15) + the takes + 0.25 between two speakers + the tail (0.35), never shorter than its action needs (EST)
+SHOT_TAKES = {"1.4a": ["1.4a_don", "1.4a_father"], "1.4b": ["1.4b_don", "1.4b_father"], "4.2b": ["4.2b_don"],
+              "5.8b": ["5.8b_don"], "5.10": ["5.10_don"], "6.7b": ["6.7b_don"]}
+PENDING_V1 = {"1.4a": ["DON", "FATHER"], "1.4b": ["DON", "FATHER"], "4.2b": ["DON"], "5.8b": ["DON"], "5.10": ["DON"],
            "6.7b": ["DON"]}
+PENDING = {} if os.path.exists(TAKES7) else PENDING_V1
 
 
 def line(*pairs):
@@ -63,7 +69,7 @@ NEW_TEXT = {
     "1.4a": T("L · M", "Polished shoes and the burgundy hem walk in, mid-step, and **stop over Don** on the floor, his cup "
                        "still up: **Father, standing, the largest thing in the frame**, his folded chair under his arm. "
                        "Behind, at the frame's left edge, the robot hooks the tag (REVIEW · TOMORROW) back on the crown",
-              line(("DON", "Dad. Good evening."), ("FATHER", "Review.")), "Don's cup comes down slowly",
+              line(("DON", "Good evening, Dad."), ("FATHER", "Review.")), "Don's cup comes down slowly",
               "the shoes stop"),
     "1.4b": T("L · M", "**Father unfolds the cheap folding chair on the tape**; it rocks on its short leg. Don, still "
                        "flat, looks up at him",
@@ -153,7 +159,18 @@ def timing3(order):
                                    take_at=[], run_on=None, duck={}, longer=0)))
         if sid in PENDING:
             s.update(takes=[], picks=[], take_at=[], line=None, est=True)
-        s["len"] = EST.get(sid, s.get("len", 1.0)); s["start"] = round(t, 2); t += s["len"]
+            s["len"] = EST.get(sid, s.get("len", 1.0))
+        elif sid in SHOT_TAKES and not PENDING:
+            meta = json.load(open(TAKES7))
+            at, cur = [], 0.15
+            for i, k in enumerate(SHOT_TAKES[sid]):
+                at.append(round(cur, 2)); cur += meta[k]["len"] + (0.25 if i + 1 < len(SHOT_TAKES[sid]) else 0.0)
+            s.update(takes=list(SHOT_TAKES[sid]), picks=[meta[k]["pick"] for k in SHOT_TAKES[sid]], take_at=at,
+                     est=False)
+            s["len"] = round(max(cur + 0.35, 0.8), 2)
+        else:
+            s["len"] = EST.get(sid, s.get("len", 1.0))
+        s["start"] = round(t, 2); t += s["len"]
         shots.append(s)
     return dict(total=round(t, 2), from_v2=tm["total"], shots=shots, estimated=sorted(EST))
 
@@ -164,6 +181,8 @@ def install(TEXT, STAGE, CHANGES, order):
     v5.CHANGES.clear(); v5.CHANGES.update(CHANGES)
     v5.ORDER[:] = order
     v5.TIMING = TIMING3
+    if not PENDING:
+        v5.TAKES = TAKES7
     v5.START.pop("card", None)                                 # the name card is gone (Dad bigger A)
     v5.K1_HIDES.pop("card", None)
 
@@ -194,14 +213,14 @@ def script_v7(tm, order):
                     "|---|---|---|---|---|---|---|---|"]
         t, s = v5.TEXT[sid], times[sid]
         mm, ss = divmod(s["start"], 60)
-        ln = "%.2f%s" % (s["len"], " est." if sid in EST else "")
+        ln = "%.2f%s" % (s["len"], " est." if (sid in EST and s.get("est", sid not in SHOT_TAKES)) else "")
         out.append("| %s | %d:%04.1f | %s | %s | %s | %s | %s | %s |" % (sid, mm, ss, ln, t["setup"], t["picture"],
                    t["reaction"], t["line"], t["sound"]))
     out += ["", "## Lines (%d)" % n_lines, "", "| Shot | Speaker | Line | Take |", "|---|---|---|---|"]
     for sid in order:
         for who, txt in re.findall(r'\*\*([A-ZÁÉÍÓÚ ]+): "([^"]+)"\*\*', v5.TEXT[sid]["line"]):
             out.append("| %s | %s | \"%s\" | %s |" % (sid, who.title(), txt,
-                                                       "**pending**" if sid in PENDING else "kept (v6)"))
+                       "**pending**" if sid in PENDING else ("v7 take" if sid in SHOT_TAKES else "kept (v6)")))
     sts = v5.states()
     props = list(v5.START)
     out += ["", "## The staging and the props (generated)", "",
@@ -246,7 +265,8 @@ def main():
     if sorted(pend) != sorted(PENDING):
         print("    PENDING and the lines check disagree:", sorted(set(pend) ^ set(PENDING))); ok = False
     script_v7(tm, order)
-    print("wrote", OUT, "| %d shots, %.1f s (%d est.)" % (len(order), tm["total"], len(EST)))
+    n_est = sum(1 for s in tm["shots"] if s["shot"] in EST and s.get("est", s["shot"] not in SHOT_TAKES))
+    print("wrote", OUT, "| %d shots, %.1f s (%d lengths still estimated: shots without a line)" % (len(order), tm["total"], n_est))
     return ok
 
 

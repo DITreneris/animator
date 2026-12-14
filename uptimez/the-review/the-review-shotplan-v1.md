@@ -23,7 +23,7 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 1.1 | T | Don asleep across the throne | frame 0 (K1) | — | — | TOMORROW, wedged | tail over his belly, folded |
 | 1.2 | L | Don on his back on the floor | cup straight up | DON "Pam! Coffee." (Pam off, addressed) | — | — | tail beside him |
 | 1.3 | D | Pam | reads MY GARAGES, looks at the cup, turns the page | — | — | — | — |
-| 1.4a | L | Father (standing over Don), Don on the floor | Father walks in (mid-step) and stops over Don; Don, cup still up, opens his eyes | DON "Dad. Good evening." / FATHER "Review." | folded, under his arm | — | — |
+| 1.4a | L | Father (standing over Don), Don on the floor | Father walks in (mid-step) and stops over Don; Don, cup still up, opens his eyes | DON "Good evening, Dad." / FATHER "Review." (was "Dad. Good evening.": the voice says "That", 14 Dec) | folded, under his arm | — | — |
 | 1.4b | L | Father, Don | Father unfolds the chair on the tape | DON "...Tomorrow?" / FATHER "Yesterday too." | neutral | — | — |
 | 1.5 | I | the chair's short leg | the Client's hand slides the folded paper under it | — | neutral → fixed | — | wedge |
 | 1.6 | L | Father seated, the Client (at the desk's left front) | Father sits, leans hard: nothing moves; his eyes to the throne, then the Client; the Client looks up at OUR FIRST CLIENT | — | fixed | — | — |
