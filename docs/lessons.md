@@ -1689,3 +1689,47 @@ through every polish round. What the last day taught:
   any zoom, not a cropped frame. Code that captures device points (`user_to_device`) still works, because inside the
   recording the transform is the identity.
 
+## 293. *The Double Agent* 15b: one sheet held five ways, and a whole day on one hand-over (13–14 Dec)
+
+Tomas rejected v8's hands. The minutes sheet is in a hand in seven shots (6.1, 6.2, 6.3, 6.4, 6.8, 6.8b, 7.2); they
+drew five different holds, and in three the arm lay across the sheet. Shot 6.8 alone took six tries and an outside
+review of 2/10. What went wrong, in the order it cost time:
+
+- **The sheet's side was a constant, not the forearm.** The page was placed "beside the hand" by a fixed offset. With
+  the forearm raised, that put the arm across the page ("why does Pam's hand cross the sheet?"). Measured, not judged:
+  the angle between the forearm and the line from the pads to the page's middle (0° good; 90° and over reads as
+  crossing) and the share of the palm lying on the page. v8 failed both in all seven shots.
+- **I fixed one shot at a time.** The new hand went into 6.8 while Pam's shots kept the old pinch; my own hand-jobs
+  table listed 6.3 and 7.2, which I had missed. Tomas: "can the same person have different pinches? Grep?" The rule
+  was already in the canon (One prop, one shape, one place). Now: list every shot with the prop from the table first,
+  change all or none, show them as one sheet.
+- **One function, the sheet follows the hand** (`uptimez/src/da_minutes.py`): the shot says where it wants the sheet's
+  middle, `solve()` finds the wrist, the sheet starts at the canon row's edge point and runs on along the forearm. One
+  hand per arm for the whole film (the side pinned; `hands_lr` flips it as a forearm passes level and the same hand
+  then read as an open palm).
+- **The gate passed because it saw nothing.** The first hold gate was installed before `da_split._setup()`, which
+  replaces the draw function, so it recorded no hands. A gate is installed after setup and shown failing on a plant
+  (`da_hold_gate.selftest`: good 0° / 0 %, plant 180° / 100 %).
+- **Setup passes were counted as frame hands.** Modules imported lazily inside a frame draw their setup passes there
+  (6.6: "two left hands"); and 38 776 setup hands left in `hands_lr.LOG` were checked with the film's first frame
+  (6.1, 0.1c frame 0). `da15_canon_shots.prepare()` imports first and clears the log.
+- **Minutes per still were setup, not drawing.** A frame draws in 0.05 s; `_setup()` is about a minute and the picked
+  shots' imports four more. A bench that sets up once (`da_bench68.py`) made tries cheap. Build it at the first slow
+  still, not after the tenth.
+- **I recommended without testing** (the sheet held by its bottom edge) and **sent failed tries** for review. A
+  recommendation is drawn and looked at first; a try that fails my own look is not sent.
+- **No row fitted, so the row changed.** A sheet shown from the front in one hand had no canon row; `pinch` hides
+  behind the page. Three attempts, blind test, no stable winner (round 1 `fingers` 2/2, round 2 `pinch` 2/2); Tomas
+  picked the four fingers over the front: `sheet_hold` (uptimez PRs #49, #50). At Pam's film size (w 12) it read as a
+  fist until the creases were drawn from w 10.
+- **A hand-over was the cut, not the drawing.** Six tries to draw the sheet passing between two small hands; the pick
+  (/grill-me) was that Don holds it the whole shot and the hand-over happens in the cut. No regrip, nothing to pop.
+- **0.1c, an arm that rises past level and falls:** `quiet` while it travels, `point` while the forearm is above
+  level, `quiet` as it falls. The thumb's side has to change at level (Anatomy first); it changes in the drawing where
+  the hand changes shape. Keeping the pose under level was tried: thumb under the pointing hand, arm a pole.
+- **A question is not an order.** Asked "why is it like this?", I started fixing and had to revert. Answer first.
+  Decisions already made in the chat are not asked again.
+- **"Merged" was half true.** PR #49 was merged with its first commit; the second (the creases) had never been pushed,
+  while animator's `canon.lock` already pointed at it. Compare the PR's head sha with the local branch before saying
+  merged.
+

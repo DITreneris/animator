@@ -16,6 +16,7 @@ Agents forget the canon when they copy the nearest episode drawer. This card is 
    `setup()` arms **STRICT**. After that, `hands_ps.draw` / grips / `cartoon_hand` / canon drawers (`wrap_palm`, …) refuse work until setup is live again. `teardown()` clears STRICT (V44-off / opt-out still works). Call `setup()` again before more canon draws.
 4. **Still first.** Full size + 270 px crop of the hand. Then a render. Then the picture gate: `canon_picture.check(...)` on every new still (or episode `picture_pass` / 16:9 `--grips`; plant must fail). A green name-gate or `uz_check` limbs is **not** a hand pass.
 5. **Do not** grep `docs/lessons.md` for a hand shape. **Do not** write an episode hands file. **Do not** import `hand_lib_*` or leave `client_ps.hand` / kit balls / `of_cast.cartoon_hand` for a new shot.
+6. **A held prop: every shot or none.** Before changing a hand that holds a prop, list every shot with that prop from the film's hand-jobs table and change all of them through one function (15b: `da_minutes.py`); the prop follows the hand, on along the forearm. Show the set on one sheet. Say first if an approved frame changes (lesson 293).
 
 ## Frozen films
 
