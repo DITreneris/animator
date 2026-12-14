@@ -85,22 +85,29 @@ def s61():
                 "Don at its left")
 
 
-# ---- 6.3: everyone turns to Don ---------------------------------------------------------------------------------------
-def s63():
+# ---- 6.3 (Tomas A): two quick cuts: a: Sofía, the robot, Father (and Don); b: the Client with the mug and Pam ---------
+def s63(key):
     pose, _ = A3._fit_catch()
 
     def draw(k):
-        x, f = A2.SOF_25
-        B.contact(k, x, f, 28)
-        h = {"sofia": pr.sofia_ceo(k, x, f, A2.SOF_S, "stand", "knowing", look=(1, 0.4))["head"]}
-        h["robot"] = robot_throne(k, "APPROVER: CEO", look=(-1, 0.3))
-        h["client"] = A3._client_catch(k, pose, (-1.6, 0.2))["head"]       # still with the mug (Tomas, 14 Dec)
-        h["father"] = father_stand(k, (-1.4, 0.2))
-        h["don"] = don(k, face="panic", look=(0, 0))["head"]
+        h = {}
+        if key == "a":
+            x, f = A2.SOF_25
+            B.contact(k, x, f, 28)
+            h["sofia"] = pr.sofia_ceo(k, x, f, A2.SOF_S, "stand", "knowing", look=(1, 0.4))["head"]
+            h["robot"] = robot_throne(k, "APPROVER: CEO", look=(-1, 0.3))
+            h["father"] = father_stand(k, (-1.4, 0.2))
+            h["don"] = don(k, face="shock", look=(0, 0))["head"]   # panic read angry (as 6.7b)
+        else:                                                    # Father off left (he is in a; with him the mug
+            h["client"] = A3._client_catch(k, pose, (-1.6, 0.2))["head"]   # still with the mug (Tomas, 14 Dec)
         return h
-    return dict(cam=(547, 380, 0.92), state=STATE, behind=[], draw=draw, pam_look=(-1.2, 0.3), pam_face="peer",
-                hands="sofia: quiet, quiet; client: quiet, point; father: quiet, quiet; don: quiet, quiet; pam: quiet, quiet",
-                note="Father turns to Don; every head turns to Don: Sofía, Pam, the robot, the Client with the mug")
+    if key == "a":
+        return dict(cam=(430, 380, 1.5), state=STATE, behind=[], draw=draw,
+                    hands="sofia: quiet, quiet; father: quiet, quiet; don: quiet, quiet",
+                    note="a: Father turns to Don; Sofía and the robot in the throne turn to Don")
+    return dict(cam=(690, 360, 2.0), state=STATE, behind=[], draw=draw, pam_look=(-1.4, 0.3), pam_face="peer",
+                hands="client: quiet, point; pam: quiet, quiet",
+                note="b: the Client with the mug and Pam turn to Don (off left; Father is off left too)")
 
 
 # ---- 6.4-6.7 T: Don and the screen ----------------------------------------------------------------------------------
@@ -245,9 +252,9 @@ def s62():
                 "changes to APPROVER: CEO with Don's face; the finger stops, clearly apart")
 
 
-SHOTS = {"6.1": s61, "6.2": s62, "6.3": s63, "6.4": s64, "6.5": s65, "6.6": s66, "6.7": s67, "6.8": s68,
+SHOTS = {"6.1": s61, "6.2": s62, "6.3a": lambda: s63("a"), "6.3b": lambda: s63("b"), "6.4": s64, "6.5": s65, "6.6": s66, "6.7": s67, "6.8": s68,
          "6.7b": s67b, "6.9": s69, "6.9b": s69b, "6.10a": s610a, "6.10b": s610b}
-CAMS = {"6.1": "W", "6.2": "T (K2)", "6.3": "W wide", "6.4": "T push", "6.5": "T", "6.6": "T", "6.7": "T", "6.8": "S",
+CAMS = {"6.1": "W", "6.2": "T (K2)", "6.3a": "W\u2032", "6.3b": "E\u2032", "6.4": "T push", "6.5": "T", "6.6": "T", "6.7": "T", "6.8": "S",
         "6.7b": "T", "6.9": "W", "6.9b": "I", "6.10a": "T", "6.10b": "L"}
 
 
