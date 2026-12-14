@@ -144,10 +144,37 @@ def build():
     CHANGES.pop("6.10", None)
     CHANGES["6.10a"] = dict(tag="crown TOMORROW")
     CHANGES["6.10b"] = dict(chair="gone", invoice="gone")
+    catch_standing(TEXT, STAGE)
     order = [s.lstrip("+") for s, _ in PLAN]
     TEXT = {k: TEXT[k] for k in order}
     STAGE = {k: STAGE[k] for k in order}
     return TEXT, STAGE, CHANGES, order
+
+
+def catch_standing(TEXT, STAGE):
+    """Tomas, 14 Dec ("o kodėl klientas guli? ... A"): one lying figure per episode (Don's fall is the 0:01 joke); the
+    Client catches the mug STANDING, one-handed, without looking. The dive failed the outside visual audit (3/10), three
+    motion-test versions (M2) and three board v4 tries; R6 ("why does he drop before the steam?") closes with it."""
+    TEXT["3.7"]["picture"] = ("**Three keys, cause then effect in one frame each.** **a:** the machine shakes; Pam's mug "
+                              "tips off the counter's edge; the Client, at the desk's left front, is not looking at it. "
+                              "**b:** his hand shoots out low and **closes round the mug in the air**, his eyes still "
+                              "elsewhere. **c:** a jet of steam with a hiss passes an inch from his head as he tips it "
+                              "aside; the mug upright in his fist, not a drop spilled. **Cut-in:** his fist round the mug")
+    STAGE["3.7"].update(cast=["client", "pam"], client="C")
+    TEXT["4.2"]["picture"] = ("Father leans to the Client, standing at the desk's left front, **the caught mug in his "
+                              "fist**; his finger toward the mug. **A barely visible smile, for the Client only**")
+    STAGE["4.2"].update(client="C")
+    TEXT["6.3"]["picture"] = TEXT["6.3"]["picture"].replace("the Client's eyes over the counter's edge",
+                                                            "the Client at the desk's end")
+    TEXT["1.6"]["picture"] = ("Father sits and **leans hard to one side**; the chair doesn't budge. His eyes go to the "
+                              "gold throne. Don, still flat, watches him (the Client is back at the desk after 1.5)")
+    STAGE["1.6"].update(cast=["father", "don"], don="L", client=None)
+    for key, rows in list(v6.HANDS.items()):                 # the hands table: the catch is a fist (canon row: a glass
+        if key.startswith(("3.7", "4.2")):                   # whose long axis runs along the forearm), not a palm hold
+            v6.HANDS[key] = [(w, sd, "fist" if j == "saucer_hold" else j, "fist" if r == "saucer_hold" else r)
+                             for (w, sd, j, r) in rows]
+        if key == "1.6":
+            v6.HANDS[key] = [r for r in rows if r[0] != "client"]
 
 
 def timing3(order):

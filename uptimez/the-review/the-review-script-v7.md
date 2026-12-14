@@ -15,7 +15,7 @@ Script v6 + the v2 dialogue (process §7) + the shot plan v1 (`the-review-shotpl
 | 1.4a | 0:04.6 | 2.90 | LL · M | Polished shoes and the burgundy hem walk in, mid-step, and **stop over Don** on the floor, his cup still up: **Father, standing, the largest thing in the frame**, his folded chair under his arm. Behind, at the frame's left edge, the robot hooks the tag (REVIEW · TOMORROW) back on the crown | Don's cup comes down slowly | **DON: "Good evening, Dad."** / **FATHER: "Review."** | the shoes stop |
 | 1.4b | 0:07.5 | 3.19 | L · M | **Father unfolds the cheap folding chair on the tape**; it rocks on its short leg. Don, still flat, looks up at him | — | **DON: "...Tomorrow?"** / **FATHER: "Yesterday too."** | the chair clacks open, rocks |
 | 1.5 | 0:10.7 | 0.80 | I | **Insert (Tomas 28 Nov: the reaching arm failed two layout rounds):** the folding chair's short leg, a gap under it. The Client's hand comes in from the edge, a rolled white sleeve, a sheet folded four times between its fingers, and **pushes it under the leg**; the leg settles; the hand withdraws | — | — | a paper crunch |
-| 1.6 | 0:11.4 | 0.80 | L · M | Father sits and **leans hard to one side**; the chair doesn't budge. His eyes go to the gold throne, then to the Client. **The Client looks up at his own portrait, OUR FIRST CLIENT, whole in the frame** (who he is: 2/3 could not place him) | the Client back on his feet behind the counter; 0.5 s | — | a creak that doesn't come |
+| 1.6 | 0:11.4 | 0.80 | L · M | Father sits and **leans hard to one side**; the chair doesn't budge. His eyes go to the gold throne. Don, still flat, watches him (the Client is back at the desk after 1.5) | the Client back on his feet behind the counter; 0.5 s | — | a creak that doesn't come |
 | 1.7 | 0:12.2 | 0.80 | T · MC | The ringed hand turns the tag at the crown: **REVIEW · TOMORROW → REVIEW · TODAY**. **Father himself is in the close, his arm out to the tag** (whose hand: 3/3 unsure) | the tag swings, settles | — | tag flick |
 
 ## Act II · the chair
@@ -38,7 +38,7 @@ Script v6 + the v2 dialogue (process §7) + the shot plan v1 (`the-review-shotpl
 | 3.4 | 0:22.6 | 1.59 | E · M | **Don, eyes on Father, not the panel, jabs the button with a fingertip** (gesture 1) | — | **DON: "Approved."** · **PANEL: "Human approval required."** comes first, under 3.3 | the button's click |
 | 3.5 | 0:24.2 | 0.70 | I | The needle swings into the yellow; **the machine shudders a step toward the counter edge** | — | — | a rising gurgle |
 | 3.6 | 0:24.9 | 0.60 | E · M | A small **tick** from the machine: **only the Client's head turns** | Don hasn't heard | — | tick |
-| 3.7 | 0:25.5 | 1.40 | E · M | **Three keys, cause then effect in one frame each** (the catch read 0/3: 'drank it and passed out'). **a:** the machine shakes; Pam's mug tips off the counter's edge; the Client, on his feet, has his eyes on it. **b:** he is dropping flat, his open palm up; **the mug in the air above it**. **c:** a jet of steam with a hiss where his head was; the mug stands on his palm, caught, his eyes shut. **Cut-in:** his hand alone, the mug on the level palm, not a drop spilled | Pam, behind the counter, looks at the hand holding her mug | — | hiss; a soft catch, no smash |
+| 3.7 | 0:25.5 | 1.40 | E · M | **Three keys, cause then effect in one frame each.** **a:** the machine shakes; Pam's mug tips off the counter's edge; the Client, at the desk's left front, is not looking at it. **b:** his hand shoots out low and **closes round the mug in the air**, his eyes still elsewhere. **c:** a jet of steam with a hiss passes an inch from his head as he tips it aside; the mug upright in his fist, not a drop spilled. **Cut-in:** his fist round the mug | Pam, behind the counter, looks at the hand holding her mug | — | hiss; a soft catch, no smash |
 | 3.8 | 0:26.9 | 1.20 | I | The cup: the coffee drops in **one tar-like glug**; the spoon stands upright in it by itself | — | — | glug |
 | 3.9 | 0:28.1 | 1.00 | L · M | Don carries the cup back over his tape and **sets it on the throne's armrest** beside Father's chair | Father doesn't touch it, his eyes on the cup, then away; 0.6 s | — | a saucerless clack |
 
@@ -46,7 +46,7 @@ Script v6 + the v2 dialogue (process §7) + the shot plan v1 (`the-review-shotpl
 
 | Shot | Start | Len | Camera | Picture | Reaction | Line | Sound |
 |---|---|---|---|---|---|---|---|
-| 4.2 | 0:29.1 | 2.37 | E · M | Father leans to the Client, flat under the counter, the mug still in his hand. **A barely visible smile, for the Client only** | — | **FATHER: "Good hands."** | — |
+| 4.2 | 0:29.1 | 2.37 | E · M | Father leans to the Client, standing at the desk's left front, **the caught mug in his fist**; his finger toward the mug. **A barely visible smile, for the Client only** | — | **FATHER: "Good hands."** | — |
 | 4.2b | 0:31.5 | 1.51 | E · M | Don, at the desk's left end, **thinks it was about him**: he beams at Father. Father doesn't look at him. **Don looks down at his own hands** | 0.6 s on Don's hands | **DON: "Thank you, Dad."** | — |
 | 4.4 | 0:33.0 | 2.72 | D · M | Pam, **her eyes going from Father to the robot in the corner**, the refused report in its gripper | — | **PAM: "Did anyone review the business?"** | — |
 
@@ -73,7 +73,7 @@ Script v6 + the v2 dialogue (process §7) + the shot plan v1 (`the-review-shotpl
 |---|---|---|---|---|---|---|---|
 | 6.1 | 0:51.1 | 1.40 | W · W | **The robot sits in the throne**, formally. Its screen: **HUMAN APPROVAL REQUIRED** (the same drawing as 3.3) | — | — | the same polite chime as 3.3 |
 | 6.2 | 0:52.5 | 1.20 | T · MC | **Father reaches his finger toward the screen to approve; it changes: APPROVER: CEO with Don's face.** His finger stops, clearly apart | — | — | a soft refusal buzz |
-| 6.3 | 0:53.7 | 0.80 | L · M | Father, in his chair, turns to Don. **Everyone turns to Don**: Sofía, Pam, the robot, the Client's eyes over the counter's edge | — | — *(animatic test only: FATHER "Well, Donnie?")* | — |
+| 6.3 | 0:53.7 | 0.80 | L · M | Father, in his chair, turns to Don. **Everyone turns to Don**: Sofía, Pam, the robot, the Client at the desk's end | — | — *(animatic test only: FATHER "Well, Donnie?")* | — |
 | 6.4 | 0:54.5 | 1.60 | T · MC | **Push in on Don's eyes: for the first time he reads what he is approving** | — | — | room tone only |
 | 6.5 | 0:56.1 | 1.20 | T · MC | His fingertip rises toward the screen, **the same gesture as 3.4**, and hovers | — | — | — |
 | 6.6 | 0:57.3 | 0.80 | T · MC | His eyes go to the robot in his throne. **The hand freezes** | — | — | — |
@@ -122,7 +122,7 @@ Script v6 + the v2 dialogue (process §7) + the shot plan v1 (`the-review-shotpl
 | 1.4a | LL · M | father, don, robot | L | — | **crown TOMORROW** | · | · | · | · | · | · | · | · | · | · |
 | 1.4b | L · M | father, don | L | — | · | · | · | · | · | **open, short leg up** | · | · | · | · | · |
 | 1.5 | I · I | — | - | — | · | · | · | · | · | **open, fixed** | · | · | · | · | · |
-| 1.6 | L · M | father, client | - | C | · | · | · | · | · | · | · | · | · | · | · |
+| 1.6 | L · M | father, don | L | — | · | · | · | · | · | · | · | · | · | · | · |
 | 1.7 | T · MC | — | - | — | **crown TODAY** | · | · | · | · | · | · | · | · | · | · |
 | 2.1 | W · W | don, sofia, father | L | — | · | · | · | · | · | · | · | · | · | **standing** | · |
 | 2.3 | W · W | robot, father | - | — | · | · | · | · | · | · | · | · | · | · | · |
@@ -135,10 +135,10 @@ Script v6 + the v2 dialogue (process §7) + the shot plan v1 (`the-review-shotpl
 | 3.4 | E · M | don, father, client | R | C | · | · | · | · | · | · | · | · | · | · | · |
 | 3.5 | I · I | — | - | — | · | · | · | · | · | · | · | **yellow** | · | · | · |
 | 3.6 | E · M | client, don | R | C | · | · | · | · | · | · | · | · | · | · | · |
-| 3.7 | E · M | client, pam | - | under | · | · | · | · | · | · | **the Client's hand** | · | · | · | · |
+| 3.7 | E · M | client, pam | - | C | · | · | · | · | · | · | **the Client's hand** | · | · | · | · |
 | 3.8 | I · I | — | - | — | · | · | · | · | · | · | · | · | · | · | · |
 | 3.9 | L · M | don, father | L | — | · | · | · | · | · | · | · | · | · | · | · |
-| 4.2 | E · M | father, client | - | under | · | · | · | · | · | · | · | · | · | · | · |
+| 4.2 | E · M | father, client | - | C | · | · | · | · | · | · | · | · | · | · | · |
 | 4.2b | E · M | don, father | L | — | · | · | · | · | · | · | · | · | · | · | · |
 | 4.4 | D · M | pam | - | — | · | · | · | · | · | · | · | · | · | · | · |
 | 5.1 | R · M | robot | - | — | · | · | · | · | · | · | · | · | · | · | · |

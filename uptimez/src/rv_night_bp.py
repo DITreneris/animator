@@ -122,6 +122,19 @@ def _face_lift(s, cam):
     return before, lum(out)[sel].mean(), al
 
 
+RIM_LOOK = [False]   # opt-in (board v4): the throne's rim pass drawn with the episode's ticket, as the frame shows it;
+                     # off, the rim pass draws the bare canon throne (its $49,999 card): the alpha is the same, but the
+                     # sign recorder (COVER / EDGE) saw a $49,999 card the frame never shows
+
+
+def _rim(k_):
+    if RIM_LOOK[0]:
+        import rv_board3 as b3
+        with b3.look(S.PROPS_STATE.get("tag", "TODAY")):
+            return __import__("dh_props").ceo_chair(k_, *THRONE)
+    return __import__("dh_props").ceo_chair(k_, *THRONE)
+
+
 def night(cam, before=None, robot=False):
     """The day still under cam (props v2 on), its glass dark, then the locked E16 night grade on it."""
     keep_amb, keep_band = bs._ambience, bs._wall_band
@@ -167,7 +180,7 @@ def night(cam, before=None, robot=False):
     kit.WALL, rn.DAY_FLOOR = rn.NIGHT_WALL, rn.NIGHT_FLOOR              # the masks find them; the remap is identity
     rn.FALLOFF[0], rn.GLASS_HI[0], rn.RIM_SEEN[0], rn.FLOOR_END[0], rn.CAST_LIGHT[0] = 0.32, 0.12, True, False, rnc.LOCK_CAST
     try:
-        rn.grade(s, cam, fy, glows(robot or not V2[0]), rim=lambda k_: __import__("dh_props").ceo_chair(k_, *THRONE),
+        rn.grade(s, cam, fy, glows(robot or not V2[0]), rim=_rim,
                  lights=lights(), after=lambda c_: rn.moon_patch(c_, cam, door=GLASS_DOOR, floor=F))
     finally:
         (kit.WALL, rn.DAY_FLOOR, rn.FALLOFF[0], rn.GLASS_HI[0], rn.RIM_SEEN[0], rn.FLOOR_END[0],

@@ -229,7 +229,7 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
 
 
 def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.5, 0.1), head_level=False,
-                   arms=(-30, 26, 30, -26), hands=("quiet", "quiet"), hold=()):
+                   arms=(-30, 26, 30, -26), hands=("quiet", "quiet"), hold=(), chair_fn=None):
     """1.6: Father on the folding chair. REUSED: da_sheets.feet_up (episode 15, from dh_poses.don_seated): his rig
     clipped at the seat, leaning back, the legs in his black out to screen right with a knee and a shoe. Here the feet
     stay on the floor. A: knees out to screen right, the shins down (sitting, three-quarter); B: the legs crossed at the
@@ -238,7 +238,10 @@ def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.
     import da_sheets as dsh
     c = k.c
     seat_y = floor - 70 * chair_s
-    pr.folding_chair(k, x, floor, chair_s, "open")
+    if chair_fn is not None:                                # opt-in (board v4, 14 Dec): props v2's chair (rv_props2)
+        chair_fn(k, x, floor)
+    else:
+        pr.folding_chair(k, x, floor, chair_s, "open")
     waist = -98 * 1.12
     vfeet = seat_y - waist * s
     lean = -0.06 + lean_side

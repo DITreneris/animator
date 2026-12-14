@@ -26,7 +26,7 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 1.4a | **LL** | Father (standing over Don), Don on the floor | Father walks in (mid-step) and stops over Don; Don, cup still up, opens his eyes | DON "Good evening, Dad." / FATHER "Review." (was "Dad. Good evening.": the voice says "That", 14 Dec) | folded, under his arm | — | — |
 | 1.4b | L | Father, Don | Father unfolds the chair on the tape | DON "...Tomorrow?" / FATHER "Yesterday too." | neutral | — | — |
 | 1.5 | I | the chair's short leg | the Client's hand slides the folded paper under it | — | neutral → fixed | — | wedge |
-| 1.6 | L | Father seated, the Client (at the desk's left front) | Father sits, leans hard: nothing moves; his eyes to the throne, then the Client; the Client looks up at OUR FIRST CLIENT | — | fixed | — | — |
+| 1.6 | L | Father seated, Don on the floor | Father sits, leans hard: nothing moves; his eyes to the throne (**14 Dec, catch A: the Client is back at the desk; his portrait look is gone, R16**) | — | fixed | — | — |
 | 1.7 | T | the throne's crown, Father's arm in from the right | Father flips the ticket | — | — | TOMORROW → TODAY | — |
 | 2.1 | W | Sofía in the throne, Father beside it, Don (scrambling up) | Father's palm: no. Sofía rises, eyes to the robot | — | — | TODAY | — |
 | 2.3 | W | the robot rolling in from the left, Father | Father's palm before it presents the report | — | — | TODAY | report in the gripper, u 0 |
@@ -39,11 +39,11 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 3.4 | E | Don, Father (left), the Client | eyes on Father, Don jabs the button | DON "Approved." | fixed | — | — |
 | 3.5 | I | the dial | **needle Y**; the machine shudders a step | — | — | — | needle Y |
 | 3.6 | E | Don, the Client | a tick: only the Client's head turns | — | — | — | — |
-| 3.7 | E | the Client, Don, Pam | a/b/c: the mug tips, the Client goes flat and catches it | — | — | — | — |
+| 3.7 | E | the Client, Pam | a/b/c: the mug tips, **the Client catches it standing, one-handed, without looking**; the steam passes his head (14 Dec, catch A) | — | — | — | — |
 | 3.8 | I | the cup | one tar glug, the spoon stands | — | — | — | — |
 | 3.9 | L | Don (carrying the cup), Father seated, the throne at the left edge | Don crosses back and sets the cup on the throne's armrest | — | fixed | TODAY | — |
 | ~~4.1~~ | — | — | **cut** (the name card is gone, D "Dad bigger" A) | — | — | — | — |
-| 4.2 | E | Father (leaning, the largest), the Client flat under the desk | the barely visible smile, for the Client | FATHER "Good hands." | — | — | — |
+| 4.2 | E | Father (leaning, the largest), the Client standing with the caught mug | the barely visible smile, for the Client; his finger toward the mug (14 Dec, catch A) | FATHER "Good hands." | — | — | — |
 | 4.2b | E | Don, Father | Don thinks it is about him; Father doesn't look at him; Don looks at his own hands (4.3 folded in) | DON "Thank you, Dad." | — | — | — |
 | 4.4 | D | Pam | her eyes from Father to the robot (both off, her look aimed) | PAM "Did anyone review the business?" | — | — | — |
 | 5.1 | R | the robot at its station | head up | ROBOT "Yes." | — | — | — |
@@ -60,7 +60,7 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 5.11b | I | the dial | **needle O** | — | — | — | needle O |
 | 6.1 | W | the robot in the throne | its screen: HUMAN APPROVAL REQUIRED | — | — | TODAY | — |
 | 6.2 | T | the robot in the throne, Father's finger in from the right | the screen turns to APPROVER: CEO with Don's face; the finger stops | — | — | TODAY | — |
-| 6.3 | L | Father, Don, Sofía, the Client's eyes over the desk | everyone turns to Don | — | fixed | — | — |
+| 6.3 | L | Father, Don, Sofía, the Client at the desk's end | everyone turns to Don | — | fixed | — | — |
 | 6.4 | T | Don | push in on his eyes (inside T: 2.6 → 3.0) | — | — | TODAY | — |
 | 6.5 | T | Don's hand, the screen | the fingertip rises, the same gesture as 3.4 | — | — | TODAY | — |
 | 6.6 | T | Don, the robot in his throne | the hand freezes | — | — | TODAY | — |

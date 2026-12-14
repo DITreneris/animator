@@ -71,7 +71,7 @@ E16 was set to finish under process v1 (29 Nov). The audit shows v1's prose budg
 | R3 | The robot's pull causes the fall (1.1) | board v2 0/3 | "Why is Don on the floor?" | options |
 | R4 | Father's approval of the Client (4.2) reads contempt | Act IV, 3 rounds | "What does Father think of the Client?" | sandbox face (eyes open, nod) |
 | R5 | Don looks at his own hands (4.2b, after "Thank you, Dad."; 4.3 folded in, v7) | Act IV | "What does Don realise?" | insert or cut |
-| R6 | The Client's catch is skill, not luck (3.6–3.7) | Act III | "Why does the Client drop before the steam?" | accept the reading |
+| R6 | ~~The Client's catch is skill, not luck (3.6–3.7)~~ **closed 14 Dec: no dive (Tomas, catch A); the catch is a standing one-handed grab without looking**; its read joins R16 | Act III | — | — |
 | R7 | The folded paper under the short leg reads (1.5; was the washer, props v2 14 Dec) | Act I, 3 rounds | "What does the Client fix?" | accept/cut |
 | R8 | Father's palm at 2.3 = "not now" | Act II | "What does Father do to the robot?" | — |
 | R9 | ~~5.9 "There it is." realisation has no face~~ **closed 14 Dec: the line is cut (S1, D4 A)**; 5.9 stays silent: Father looks up at the throne | Act V | — | — |
@@ -80,6 +80,7 @@ E16 was set to finish under process v1 (29 Nov). The audit shows v1's prose budg
 | R12 | Father reads as Father ("Mom" in the comedy audit and two cold viewers, 28 Nov) | comedy audit 14 Dec | "Who is the old man?" | staging: closer, largest in frame |
 | R13 | The climax: Don withholds approval to keep the chair (not "the CEO approves his own review") | comedy audit 14 Dec | "Why does Don say \"Tomorrow?\" at the end?" | options to Tomas |
 | R14 | It is night | night sheet 14 Dec (the old set needed two cold rounds) | "What time of day is it?" | the night cues (door, monitor) stronger |
+| R16 | Who the Client is (his portrait look in 1.6 went with catch A; 2 of 3 could not place him, 28 Nov) | 14 Dec | "Who is the man at the desk?" | a look at OUR FIRST CLIENT in a shot where the portrait is in frame (W or L) |
 | R15 | The chair wobbles (6.8°, the geometry locked) | night review 14 Dec | "What is wrong with Father's chair?" | insert 1.5 longer |
 
 ## 5. Decisions (S0, answered 14 Dec: "all a")

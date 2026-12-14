@@ -50,7 +50,8 @@ CAMS = {                                  # name: ((cx, cy, z), its job)
 
 
 PROPS_V2 = [False]      # opt-in (14 Dec, props v2): rv_props2's chair and machine on their marks; False draws v1
-PROPS_STATE = {"chair": "neutral", "needle": "green", "t": 0.4}
+PROPS_STATE = {"chair": "neutral", "needle": "green", "t": 0.4, "tag": "TODAY"}   # chair "none": not drawn (someone
+EXTRA_BEHIND = []       # opt-in (board v4): draw(k) callables drawn with Pam, behind the front props (the robot behind the throne)
 
 
 def props(k):
@@ -79,6 +80,8 @@ def props(k):
         R.contact(k_, x, f, 34)
         if PROPS_V2[0]:
             import rv_props2 as p2
+            if PROPS_STATE["chair"] == "none":                  # carries it, or sits on it (drawn by his pose)
+                return
             p2.chair(k_, x, f, s, PROPS_STATE["chair"])
         else:
             pr.folding_chair(k_, x, f, s, "open")
@@ -114,7 +117,7 @@ def scene(k, cam):
     P = props(k)
     c = k.c
     c.save(); R.view(c, *cam)
-    with b3.look("TODAY"):
+    with b3.look(PROPS_STATE.get("tag", "TODAY") if PROPS_V2[0] else "TODAY"):
         keep = bs._ficus
 
         def ficus_then_tape(k_):                                # the tape lies on the floor: after the floor and the mat
@@ -123,7 +126,7 @@ def scene(k, cam):
                 fn(k_)
         bs._ficus = ficus_then_tape
         try:
-            R.room(k, behind=[pam], on_desk=P["on_desk"], front=P["front"], chairs=(True, False))
+            R.room(k, behind=[pam] + list(EXTRA_BEHIND), on_desk=P["on_desk"], front=P["front"], chairs=(True, False))
         finally:
             bs._ficus = keep
     c.restore()
