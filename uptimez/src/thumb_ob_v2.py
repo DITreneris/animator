@@ -128,7 +128,7 @@ def pieces(k, spots, s=1.0):
 SPEC = {
     "A": (2.0, 94, 340, draw_a, {"CLIENT": "shock", "DON": "grin"}, "NEVER LOSE IT."),
     "B": (2.0, 62, 310, draw_b, {"CLIENT": "shock", "DON": "grin"}, "NOT VERIFIED."),
-    "C": (2.0, 62, 310, draw_c, {"CLIENT": "exhausted", "DON": "grin"}, "WELCOME ABOARD."),
+    "C": (2.25, 78, 338, draw_c, {"CLIENT": "exhausted", "DON": "grin"}, "WELCOME ABOARD."),
 }
 COVERS = {k_: (lambda k_=k_: cover(k_)) for k_ in SPEC}
 
