@@ -1811,6 +1811,8 @@ def build(ep, tag="v1"):
     CANON15[0] = ep in CANON_EPS
     __import__("da15_canon_shots").ON[0] = ep in CANON_EPS
     _setup()
+    if ep in CANON_EPS:
+        __import__("da15_canon_shots").prepare()                       # (setup passes before the first frame's gate reset)
     tmp = "/tmp/da_split_%s" % ep
     os.makedirs(tmp, exist_ok=True)
     for f_ in os.listdir(tmp):

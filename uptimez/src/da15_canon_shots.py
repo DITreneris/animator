@@ -1,8 +1,12 @@
 """15b's shots redrawn on the hands canon (13 Dec 2026, Tomas's picks one by one; the hand jobs 15b v2 page):
 
   6.6   s66c   the Client's own arm holds the rolled plan (C2: `fist`, the roll level, the title whole)
+  the minutes (6.1, 6.2, 6.3, 6.4, 6.8, 6.8b, 7.2): ONE hold in every shot, da_minutes (the canon's `sheet_hold`, the
+               sheet on along the forearm; Tomas 14 Dec: "tinka, judam"). 6.8: Don holds them the whole shot (pokes the
+               holes, holds them out, puts the mask on Pam's face); 6.8b: that pose held, her eyes in the holes; 7.2: the
+               mask lowered, hanging from Pam's hand at her side
   7.2   s72c   Pam takes the star off her cardigan (`pinch`), the insert 7.2i presses it onto his bowed head
-               (`press_two`), then her hand hangs; her other hand holds the mask page by its corner (`pinch`)
+               (`press_two`), then her hand hangs
   7.3   s73c   close: the Client sits 40 px further back and points at bay 7 with his own arm (camera 20 px left, 1.5);
                a cut to the wide (no zoom-out: he moves between them); wide: his hands at rest on the desk, Pam's mug
                held out by its handle on her own arm's end (`handle_grip`, the canon's film-size v6)
@@ -14,18 +18,103 @@ Opt-in: da_split.EPISODES uses these names for 15b only while ON[0] (da_split se
 
 ON = [False]
 IN = [False]                  # (re-entry: a drawer here draws the v21 shot through da_split again)
-MAP = {"s6_shot:6.6": "s66c", "s72_surface": "s72c", "s73_surface": "s73c"}
+import contextlib
+import math
+
+MAP = {"s6_shot:6.8": "s68c", "s6_shot:6.8b": "s68bc", "s6_shot:6.1": "s61c", "s6_shot:6.2": "s62c", "s6_shot:6.3": "s63c", "s64_surface": "s64c", "s6_shot:6.6": "s66c", "s72_surface": "s72c", "s73_surface": "s73c"}
 
 # 7.2's moments, in the shot's own time (t as s72_surface gets it; the star goes on at t_stick ~ 1.19)
 T72_PICK = (0.60, 1.10)       # her hand on the star at her cardigan, taking it off
 T72_INS = (1.10, 1.65)        # the insert 7.2i (held on the stuck drawing, the pads pressing)
 T72_INS_AT = 1.36             # the drawing the insert is made from (the star already on his head)
-T73_CUT = 1.72                # 7.3: close until here, then the wide (v21 zoomed out from 1.72 to 2.05)
+T73_CUT = 1.72   # 7.3: close until here, then the wide (v21 zoomed out from 1.72 to 2.05)
+T73_INS_AT = 2.45            # (Tomas 13 Dec /grill-me: the take's insert from 2.45 s, was 2.5)
+
+
+def prepare():
+    """Import the picked shots' modules before the first frame: each one draws its setup passes on import, and a gate
+    reset after that drops them. Imported lazily inside a frame, those passes were counted as hands of the frame (13 Dec:
+    6.6's "two left hands" / "thumb turned away" were da_66_test's import, not the frame)."""
+    import da_66_test, da_72_medium_test, da_72_insert_test, da_73_test, da_81_mug_test   # noqa: F401
+
+
+MINUTES = [True]      # (Tomas 14 Dec) the minutes held ONE way in every shot: da_minutes (the canon's sheet_hold, the sheet
+                      # on along the forearm). False: each shot's own hold, as before 14 Dec.
+WANT = {"6.1": (-15.6, 49.6), "6.2": (3.0, 6.0), "6.4": (3.0, 6.0)}   # the sheet's middle from each shot's own target T
+SIZE = {"6.1": 0.44}                                                   # (6.1's sheet at 6.4's size: Tomas 14 Dec, C)
+ELBOW = {"7.2": "down"}
+WANT72 = [(-30.0, 40.0)]   # 7.2: the mask lowered at her side (from her screen-left shoulder); None: at her face
+SOL = {}
+
+
+@contextlib.contextmanager
+def minutes_s6(sid):
+    """Scene 6's shots give the page to her hand through S6.page_job and draw with S6.rig_hands: inside this, a page job
+    is solved by da_minutes for the rig that draws it."""
+    import da_anim_s6 as S6
+    import da_minutes as M
+    import da_layouts as L
+    import da_hand_gate as g_
+    keep_pj, keep_rh = S6.page_job, S6.rig_hands
+
+    def pj(T, s=0.44, ang=0.05):
+        s2 = SIZE.get(sid, s)
+        return dict(_minutes=dict(want=(T[0] + WANT[sid][0], T[1] + WANT[sid][1]), s=s2, ang=ang))
+
+    def rh(k, draw, scale, jobs, **kw):
+        jobs = dict(jobs)
+        for arm, j in list(jobs.items()):
+            if isinstance(j, dict) and "_minutes" in j:
+                m = j["_minutes"]
+
+                def page(kk, cx, cy, m=m):
+                    L.dpr.minutes(kk, cx, cy, m["s"], m["ang"])
+                    g_.prop(kk, "page", cx - 40 * m["s"] - 4, cy - 60 * m["s"] - 4, 80 * m["s"] + 8, 120 * m["s"] + 8)
+                kw2 = {q: v for q, v in kw.items() if q != "skin"}
+                jobs[arm], sol = M.hold(m["want"], m["s"], draw, scale, arm, kw.get("skin", L.MALE), page,
+                                        out=-1 if arm < 0 else 1, elbow=ELBOW.get(sid), **kw2)
+                SOL[sid] = (tuple(round(q) for q in m["want"]), tuple(round(q) for q in sol["centre"]), round(sol["m"], 1),
+                            round(math.degrees(math.atan2(sol["d"][1], sol["d"][0]))))
+        return keep_rh(k, draw, scale, jobs, **kw)
+    S6.page_job, S6.rig_hands = pj, rh
+    try:
+        yield
+    finally:
+        S6.page_job, S6.rig_hands = keep_pj, keep_rh
+
+
+def s64c(t):
+    import da_split as D
+    with minutes_s6("6.4"):
+        return D.s64_surface(t)
+
+
+def s6_page(sid):
+    def draw(t):
+        import da_split as D
+        with minutes_s6(sid):
+            return D._draw_new0("s6_shot:" + sid, t)                  # (IN is set: the scene file's own shot)
+    return draw
+
+
+s61c = s6_page("6.1")
+s62c = s6_page("6.2")
+
+
+def s63c(t):
+    import da_split as D
+    import da_anim_s6 as S6
+    keep = S6.MIN63[0]
+    S6.MIN63[0] = True
+    try:
+        return D._draw_new0("s6_shot:6.3", t)
+    finally:
+        S6.MIN63[0] = keep
 
 
 def s66c(t):
-    import da_66_test as T
-    return T.still(t, True)
+    import da_66_test as T66
+    return T66.still(t, True)
 
 
 def s72c(t):
@@ -57,9 +146,41 @@ def s73c(t):
     keep_rh = dl.rig_hands; dl.rig_hands = M.rig_hands                # reach the scene draws the mug on the desk itself)
     import da_s8 as s8_
     S7_.REACH_LIFT[0] = s8_.DESK_TOP_Y + M.WRIST_Y[0]                 # her reach goes over the plan's top edge, not across it
+    keep_ins, keep_fn = S7_.INS, S7_.s73_insert                       # (Tomas 13 Dec: the insert from 2.45 s, so the two frames
+    S7_.INS = (T73_INS_AT, keep_ins[1])                               # of the old cup grip at 2.47 are not drawn; the insert's
+    S7_.s73_insert = lambda u: keep_fn(max(0.0, u - (keep_ins[0] - T73_INS_AT)))   # own clock unchanged: its 1st frame held)
     try:
         return T73.still(t, True)
     finally:
         S7_.REACH_LIFT[0] = None
+        S7_.INS, S7_.s73_insert = keep_ins, keep_fn
         D.ZOOM73 = keepz
         dl.rig_hands = keep_rh; M.ON[0] = False
+
+
+def s68c(t):
+    """6.8 (Tomas 14 Dec, /grill-me A A A A and "Tinka"): Don holds the minutes the whole shot (the hand-over is the cut),
+    pokes the holes, holds them out and puts the mask on Pam's face; his holding hand is the canon's sheet_hold."""
+    import da_split as D
+    import da_anim_s6 as S6
+    keep = S6.HANDOVER68[0]
+    S6.HANDOVER68[0] = True
+    try:
+        return D._draw_new0("s6_shot:6.8", t)
+    finally:
+        S6.HANDOVER68[0] = keep
+
+
+T68B = 2.70          # 6.8b: 6.8's last pose held, in 6.8's camera (Tomas: the medium shot), her eyes moving in the holes
+
+
+def s68bc(t):
+    import da_split as D
+    import da_anim_s6 as S6
+    keep, keep_p = S6.HANDOVER68[0], S6.PEEK68[0]
+    S6.HANDOVER68[0] = True
+    S6.PEEK68[0] = (-1, 0.0) if t < 0.2 else ((1, 0.0) if t < 0.4 else (-1, 0.0))
+    try:
+        return D._draw_new0("s6_shot:6.8", T68B)
+    finally:
+        S6.HANDOVER68[0], S6.PEEK68[0] = keep, keep_p

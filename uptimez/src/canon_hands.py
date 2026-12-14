@@ -172,6 +172,20 @@ def pinch(k, x, y, w, skin, d, arm, pose="grip", rim=False):
     return hands_v9_pinch.draw(k.c, x, y, w, skin, d, arm, pose, rim)
 
 
+def sheet_hold(k, x, y, w, skin, d, arm, part="all"):
+    """Row sheet_hold (14 Dec, Tomas): one hand on a sheet's side edge, the sheet seen from the front. (x, y) the
+    wrist, d the forearm's direction, arm the thumb's side (hands_lr.side). Call with part="back", draw the sheet with
+    its edge at sheet_edge(...), running on along d, then call with part="front" (the four fingers over its front)."""
+    import hands_v14_sheet
+    return hands_v14_sheet.sheet_hold(k.c, x, y, w, d, skin, arm, part)
+
+
+def sheet_edge(x, y, w, d):
+    """Where the sheet's edge crosses a sheet_hold hand whose wrist is at (x, y)."""
+    import hands_v14_sheet
+    return hands_v14_sheet.edge_point(x, y, w, d)
+
+
 def wrap_palm(c, x, y, w, ang, skin, arm=1, part="all", handle=None):
     """Row wrap_palm: "back" before the object, "front" after it (hands_v6.wrap_palm)."""
     import hands_v6

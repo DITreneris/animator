@@ -65,10 +65,22 @@ def rig_hands(k, draw, scale, jobs, sex="m", skin=dl.MALE):
     w = 15 * 1.15 * 1.25 * scale
     pc = (phx, phy - S6.HOLE_DY + 1)
     jobs = {}
-    kL = po._reach(SL, l_, l_, (pc[0] + EDGE[0][0], pc[1] + EDGE[0][1]), w, h9.RIM_X)
-    jobs[-1] = dict(T=kL["wrist"], pose="PINCH", out=-1, reach=True, contact="tip", behind=True, near=True,
-                    obj=lambda k_, P, w_: holes0(k_, pc[0], pc[1], 2))
-    INFO["L"] = (round(kL["short"]), round(kL["angle"]))
+    import da15_canon_shots as CS_
+    if CS_.MINUTES[0]:                                           # (14 Dec: the minutes held one way in every shot)
+        import da_minutes as M_
+        if CS_.WANT72[0] is not None:                            # (her own face is too near her own shoulder for the row:
+            pc = (SL[0] + CS_.WANT72[0][0], SL[1] + CS_.WANT72[0][1])   # the mask lowered, hanging from her hand at her side)
+        jobs[-1], sol = M_.hold(pc, S6.PS, draw, scale, -1, skin, lambda k_, cx, cy: holes0(k_, cx, cy, 2),
+                                out=-1, elbow=CS_.ELBOW.get("7.2"), sex=sex)
+        jobs[-1]["near"] = True
+        CS_.SOL["7.2"] = (tuple(round(q) for q in pc), tuple(round(q) for q in sol["centre"]), round(sol["m"], 1),
+                          round(math.degrees(math.atan2(sol["d"][1], sol["d"][0]))))
+        INFO["L"] = (round(sol["m"]), 0)
+    else:
+        kL = po._reach(SL, l_, l_, (pc[0] + EDGE[0][0], pc[1] + EDGE[0][1]), w, h9.RIM_X)
+        jobs[-1] = dict(T=kL["wrist"], pose="PINCH", out=-1, reach=True, contact="tip", behind=True, near=True,
+                        obj=lambda k_, P, w_: holes0(k_, pc[0], pc[1], 2))
+        INFO["L"] = (round(kL["short"]), round(kL["angle"]))
     if MODE[0] == "pick":
         mx, my = S6.medal_at(px, pf)
         kR = po._reach(SR, l_, l_, (mx + 13, my), w, h9.RIM_X)

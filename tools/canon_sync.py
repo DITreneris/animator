@@ -35,6 +35,7 @@ FILES = {                                     # uptimez path -> animator path
     "src/hands_cuff.py": "uptimez/src/hands_cuff.py",
     "src/canon_picture.py": "uptimez/src/canon_picture.py",
     "src/hands_v13_handle.py": "uptimez/src/hands_v13_handle.py",
+    "src/hands_v14_sheet.py": "uptimez/src/hands_v14_sheet.py",
     "docs/rules-hands-and-phones.md": "docs/rules-hands-and-phones.md",
 }
 

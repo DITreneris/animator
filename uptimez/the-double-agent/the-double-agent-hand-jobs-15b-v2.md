@@ -25,26 +25,26 @@ work order's whole-frame checklist at full size and 270 px.
 | 5.4 (0:06-0:10) | Don | both | hanging while he brags | `quiet` x2 | OK at 405 px | full-size still |
 | 5.4 | Mom | both | fists on the hips | `fist` x2, elbows out (v1's pick, 27 Nov) | OK at 405 px | full-size still |
 | 5.4 | robot | front | holds a clip | gripper | ? | still |
-| 6.1 (0:10) | Pam | R | holds the minutes up | `pinch` v9.1 `hold` on the sheet's side edge, the wrist showing (`canon_hands.pinch`) | a hand at the sheet's bottom corner, the sheet above it | redraw: pads on the edge, the sheet runs away from the hand |
+| 6.1 (0:10) | Pam | R | holds the minutes up | `sheet_hold` (`canon_hands.sheet_hold` through `da_minutes`): the four fingers over the sheet's front, the sheet on along the forearm | a hand at the sheet's bottom corner, the sheet above it, drawn over the hand | 14 Dec: the sheet up along her raised forearm, her fingers on its lower corner |
 | 6.1 | Pam | L | hanging | `quiet` | OK at 405 px | still |
 | 6.1 | Mom | - | behind her counter, no hand in frame | - | - | - |
-| 6.2 (0:12) | Pam | R | hands the minutes to Don | `pinch` `hold` | sheet over Don's shoulder, her hand under it | with 6.1 |
+| 6.2 (0:12) | Pam | R | hands the minutes to Don | `sheet_hold` (`canon_hands.sheet_hold` through `da_minutes`): the four fingers over the sheet's front, the sheet on along the forearm | sheet over Don's shoulder, her hand under it | 14 Dec: with 6.1 |
 | 6.2 | Don | both | hanging | `quiet` x2 | ? | still |
-| 6.3 (0:13) insert | Pam | R | the minutes in her hand, close | `pinch` v9.1 `grip`, a cuffed wrist stub out of the nearest frame edge (close-up rule: at the edge, a hand and a short stub) | a fist stuck on the sheet's bottom edge on a long one-width purple band from the corner ("a pole") | redraw as the row says |
-| 6.4 (0:14-0:16) | Don | both | the sheet against his chest | `clutch` on the sheet's top edge with the forearm coming in from above, or the sheet tucked under one arm (the wrist must show) | the sheet hangs on his chest, no hand on it | **pick at the still: A clutch from above, B let go of it (the sheet gone, hands `quiet`)** |
+| 6.3 (0:13) insert | Pam | R | the minutes in her hand, close | `sheet_hold` (`canon_hands.sheet_hold` through `da_minutes`): the four fingers over the sheet's front, the sheet on along the forearm, drawn at 1/2.6 and scaled (the insert's line weight), the sleeve with the wrist | a fist stuck on the sheet's bottom edge | 14 Dec |
+| 6.4 (0:14-0:16) | Pam | R | holds the minutes out to Don while he decorates her | `sheet_hold` (`canon_hands.sheet_hold` through `da_minutes`): the four fingers over the sheet's front, the sheet on along the forearm | the sheet hung on his chest, no hand on it (v1 of this page had it in Don's hands: it is in hers) | 14 Dec |
 | 6.4 | Pam | R | pins the star badge on him | `pinch` `grip` on the badge | ? | still |
 | 6.4 | Pam | L | hanging | `quiet` | OK at 405 px | still |
 | 6.5, 6.7 (0:17, 0:20) | Pam | L / R | hanging, then one hand to her own badge | `quiet` x2 -> `pinch` on the badge's edge | 0:20: a hand covers the badge's end, elbow far out | still; `arm_ik` low elbow (a hand on its own body may fold to 40 deg) |
 | 6.6 (0:18) | Client | R | grips the rolled plan | `wrap_palm` through `canon_hands.grip`: "back" before the roll, "front" after it, the forearm square to the roll, the elbow in frame, the arm out of his sleeve | canon fist over the old forearm and oval (a hand drawn twice), the forearm rises from the desk, the glass shade over the skin | redraw from the shoulder; old arm and oval removed; shade under the hand |
 | 6.6 | Client | L | the roll's other end | out of frame behind the blind cord, or `wrap_palm` if it shows | not visible | decide at the still (the canon: two hands on one stick at the chest read "crowded") |
 | 6.6b (0:19) | Father | - | behind the mug, no hand in frame | - | - | - |
-| 6.8 (0:21-0:23) | Don | R | holds the minutes by the top | `pinch` v9.1 `hold`, top corner | reads; hand OK at 405 px | full-size still |
+| 6.8 (0:21-0:23) | Don | R | holds the minutes the whole shot: low at his front (his other hand pokes the holes, `pinch`, as v21), out to her, onto her face | `sheet_hold` (`canon_hands.sheet_hold` through `da_minutes`): the four fingers over the sheet's front, the sheet on along the forearm | his `pinch` on the top corner, then Pam's hand 30 px from the sheet at her face | 14 Dec (Tomas /grill-me: Don holds, the hand-over is the cut; Pam's hands hang) |
 | 6.8 | Don | L | hanging | `quiet` | ? | still |
 | 6.8 | Pam | both | hanging | `quiet` x2 | OK at 405 px | still |
-| 6.8b (0:24) | Pam | R | the minutes held up over her own face | `pinch` `hold` on the side edge, the wrist showing | the sheet covers her face with no hand on it; her arm is up beside it with an open hand | redraw: the hand that is up holds the sheet |
+| 6.8b (0:24) | Don | R | the mask held on Pam's face, 6.8's last pose in 6.8's camera; her eyes move in the holes | `sheet_hold` (`canon_hands.sheet_hold` through `da_minutes`): the four fingers over the sheet's front, the sheet on along the forearm | the sheet covered her face with no hand on it | 14 Dec |
 | 7.2 (0:24-0:27) | Pam | R | hanging before and after the insert (the star is put on in 7.2i) | `quiet` | a fist at his cheek; 43 hand drawings in one frame (each hand about ten times, cause not found) | the hand comes off his head; the ten-times drawing found and reported first |
 | 7.2i (new, about 0.5 s; Tomas 13 Dec: "A") | Pam | R | two fingertips press the star onto his bowed head, close; Pam out of frame | `press_two` (`hands_v11_press.press_from_left`; animator's copy `on10_press`), the hand from the left edge, drawn after the star, both pads on its near third, in the shot's own scale | new | still `da_15b_7_2i_press_still_v1.png`; a full put-on in the medium shot is out of her reach (uptimez `hands_v12_put_on.keys`: 41 px short, elbow 152 deg) |
-| 7.2 | Pam | L | the minutes | `pinch` `hold` | the sheet has no hand | with 6.8b |
+| 7.2 | Pam | L | the mask lowered, hanging from her hand at her side (her own face is too near her own shoulder for the row) | `sheet_hold` (`canon_hands.sheet_hold` through `da_minutes`): the four fingers over the sheet's front, the sheet on along the forearm | the sheet had no hand | 14 Dec |
 | 7.2 | Don | both | bowing | `quiet` x2, apart (two hands near each other read as a handshake) | 0:26: both hands together in front of him | still |
 | 7.3 (0:27-0:31) | Client | R | fingertip on garage 7 | `point` level, the tip on the plan, his own arm from the shoulder, the watch on that wrist | a separate insert hand on a flat wrist block; with the rig's two hands he has three | insert hand removed; the rig's arm does the job |
 | 7.3 | Client | L | resting on the desk | `quiet` | drawn, plus a third hand at the plan's corner | one hand per wrist |
@@ -69,7 +69,7 @@ None: 7.2's put-on is the canon's `press_two` in an insert (13 Dec).
 2. the desk pose for 7.3 / 8.1 / 8.1h / 9.1: the plan flat, the Client's two hands (0:29, 0:31, 0:37)
 3. Pam at the desk, then her mug (0:29, 0:37, 0:38)
 4. 7.2: the cause of the ten-times drawing, reported first
-5. the minutes: 6.1, 6.2, 6.3, 6.4, 6.8b (one hold, `pinch` v9.1)
+5. the minutes: 6.1, 6.2, 6.3, 6.4, 6.8, 6.8b, 7.2: ONE hold, `sheet_hold` through `src/da_minutes.py` (14 Dec, Tomas: "ar gali būti pas tą patį žmogų skirtingi pinch?"; approved as a set: `da_15b_minutes_one_hold_v2.png`). The sheet follows the hand; `da_hold_gate` checks it (v8 failed it in all seven)
 6. 0.1c the pointing arm
 7. full-size stills of the rows marked "?"
 
