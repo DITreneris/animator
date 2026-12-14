@@ -31,6 +31,13 @@ def series_look():
     MONO_BOLD[0] = ROBOT[0] = True
 
 
+SHOUT = [False]          # set by draw(shout=True) for one call (row `shout`, 14 Dec, Tomas: "geltona sauksma ... nauja eilute")
+SHOUT_FILL = (1.0, 0.93, 0.45)   # xmas_bubbles.shout's yellow: the shout the series already had, now in the one drawer
+SHOUT_PAD = (30, 26)             # (unused since 14 Dec: the box is sized from the inner ring, SHOUT_IN / SHOUT_M)
+SHOUT_IN = 0.86                  # the inner points of the spikes, as a share of the box's half sizes
+SHOUT_M = 10                     # clear space between the text and the inner ring, px
+
+
 TOP_FIRST = [False]                                     # opt-in (The Offer v47): with `above`, the box over the head wins when it fits
 
 
@@ -79,6 +86,10 @@ def _metrics(k, text, mono, max_w=None):
         c.select_font_face(font, cairo.FONT_SLANT_NORMAL, _weight(font))
         c.set_font_size(size)
         width = max(width, c.text_extents(row).x_advance)
+    if SHOUT[0]:                     # the text block (plus SHOUT_M) sits inside the spikes' inner ring (0.86 of the
+        g = math.sqrt(2) / SHOUT_IN      # box's ellipse), corners included: the box grows, the type never shrinks
+        return (rows, size, font, 2 * (width / 2 + SHOUT_M) * g,
+                2 * (lead * len(rows) / 2 + SHOUT_M) * g)
     return rows, size, font, width + 28, lead * len(rows) + 18
 
 
@@ -135,8 +146,37 @@ def _gap(tip, box):
     return math.hypot(dx, dy)
 
 
+def _shout_outline(box, tip):
+    """One closed path: the spikes inside the box, and the spike nearest the tip drawn out to the tip as the tail
+    (xmas_bubbles.shout drew the tail as a second wedge cut across the spikes: a notch in the outline)."""
+    x0, y0, x1, y1 = box
+    cx, cy, rw, rh = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    n = 22
+    pts = [(cx + math.cos(2 * math.pi * i / n) * rw * (1.0 if i % 2 == 0 else SHOUT_IN),
+            cy + math.sin(2 * math.pi * i / n) * rh * (1.0 if i % 2 == 0 else SHOUT_IN)) for i in range(n)]
+    if tip is None:
+        return pts
+    ang = math.atan2((tip[1] - cy) / rh, (tip[0] - cx) / rw) % (2 * math.pi)
+    i = int(round(ang / (2 * math.pi / n))) % n
+    if i % 2:                                              # the tail leaves from an outer point
+        i = (i + 1) % n
+    for j in ((i - 1) % n, (i + 1) % n):                   # its base on the outer ring: a blunt spike, so the outline
+        a = 2 * math.pi * j / n                            # does not eat its yellow (the gate reads the fill)
+        pts[j] = (cx + math.cos(a) * rw, cy + math.sin(a) * rh)
+    pts[i] = tip
+    return pts
+
+
 def _paint(k, box, tip, rows, size, font, mono=False):
     x0, y0, x1, y1 = box
+    if SHOUT[0]:
+        cut(k, _shout_outline(box, tip), SHOUT_FILL, shadow=True, lw=2.4)
+        lead = size * 1.15
+        cx = (x0 + x1) / 2
+        top = y0 + (y1 - y0 - lead * len(rows)) / 2 + lead * 0.55
+        for i, row in enumerate(rows):
+            kit.text(k, row, cx, top + i * lead, size, font=font, center=True)
+        return
     if tip is not None:
         if tip[1] >= y1 - 1:
             mid = min(max(tip[0], x0 + 18), x1 - 18)
@@ -159,7 +199,18 @@ def _paint(k, box, tip, rows, size, font, mono=False):
         kit.text(k, row, cx, top + i * lead, size, font=font, center=True, bold=_weight(font) == cairo.FONT_WEIGHT_BOLD)
 
 
-def draw(k, text, head, mouth=None, above=None, aim=None, mono=False, name=None, others=(), avoid=(), pin=None, safe=None):
+def draw(k, text, head, mouth=None, above=None, aim=None, mono=False, name=None, others=(), avoid=(), pin=None, safe=None,
+         shout=False):
+    """shout=True: row `shout` (rules-bubbles.md, 14 Dec): the same places and tail as a line, drawn as the yellow
+    spiked box with the tail as one of its spikes. Off: every earlier render is unchanged."""
+    SHOUT[0] = bool(shout)
+    try:
+        return _draw(k, text, head, mouth, above, aim, mono, name, others, avoid, pin, safe)
+    finally:
+        SHOUT[0] = False
+
+
+def _draw(k, text, head, mouth=None, above=None, aim=None, mono=False, name=None, others=(), avoid=(), pin=None, safe=None):
     """head is (x, y, r) in 540 space, or None for a speaker who is off the frame.
     mouth is the mouth drawn in this frame. above is a bare scalp or an antenna; without it the tail stays beside the face.
     aim is a tip measured on this frame (a visor rim, a profile mouth, a voice in the dark). The box sits beside it.
