@@ -21,7 +21,7 @@ IN = [False]                  # (re-entry: a drawer here draws the v21 shot thro
 import contextlib
 import math
 
-MAP = {"s6_shot:6.8": "s68c", "s6_shot:6.8b": "s68bc", "s6_shot:6.1": "s61c", "s6_shot:6.2": "s62c", "s6_shot:6.3": "s63c", "s64_surface": "s64c", "s6_shot:6.6": "s66c", "s72_surface": "s72c", "s73_surface": "s73c"}
+MAP = {"s6_shot:6.8": "s68c", "s6_shot:6.8b": "s68bc", "s6_shot:6.1": "s61c", "s6_shot:6.2": "s62c", "s6_shot:6.3": "s63c", "s64_surface": "s64c", "s6_shot:6.6": "s66c", "s01c_surface": "s01cc", "s72_surface": "s72c", "s73_surface": "s73c"}
 
 # 7.2's moments, in the shot's own time (t as s72_surface gets it; the star goes on at t_stick ~ 1.19)
 T72_PICK = (0.60, 1.10)       # her hand on the star at her cardigan, taking it off
@@ -36,6 +36,10 @@ def prepare():
     reset after that drops them. Imported lazily inside a frame, those passes were counted as hands of the frame (13 Dec:
     6.6's "two left hands" / "thumb turned away" were da_66_test's import, not the frame)."""
     import da_66_test, da_72_medium_test, da_72_insert_test, da_73_test, da_81_mug_test   # noqa: F401
+    import da_minutes, da_hold_gate   # noqa: F401
+    import hands_lr as lr
+    del lr.LOG[:], lr.ARMS[:]         # (14 Dec) the setup passes' own hands (38 776 of them) stayed in the log and were
+    lr.CUTS.clear()                   # checked with the film's first frame: "two left hands (with hand 7134)" on 0.1c, 6.1
 
 
 MINUTES = [True]      # (Tomas 14 Dec) the minutes held ONE way in every shot: da_minutes (the canon's sheet_hold, the sheet
@@ -129,6 +133,37 @@ def s72c(t):
         finally:
             I.TIP[0] = keep
     return M.still(t, "pick" if T72_PICK[0] <= t < T72_PICK[1] else "after")
+
+
+T01_POINT = (1.30, 3.39)     # 0.1 (drawn time): the drawings where his forearm is above level (measured: it rises past
+                             # level at 1.33 and falls past it at 3.40)
+_JOB01 = [None]
+
+
+def s01cc(t):
+    """0.1c on the canon's order (hand jobs 15b v2, row 0.1c): `quiet` while the arm travels, `point` while the forearm
+    is above level, `quiet` again as it falls. v8 held an open `palm` the whole time and its thumb jumped across the hand
+    as the forearm crossed level, twice.
+    The thumb is right in every drawing (Anatomy first: raised, toward the head; hanging, toward the body), so its side
+    HAS to change at level. It changes in the drawing where the hand changes job (a new shape, hands_lr's "new pose"),
+    never inside one shape. A pose kept under level was tried and dropped: the thumb ends under the pointing hand and
+    the arm goes straight (STRAIGHT 149 deg). The first drawing after the seam is a new pose too: there his other hand
+    takes the place in the drawing order (measured: hand 0 at (408, 550), then at (287, 530))."""
+    import da_split as D
+    import hands_lr as lr
+    from da_anim_s1 import drawn
+    td = drawn(t + 0.9)
+    job = "held" if td < 0.90 else ("point" if T01_POINT[0] <= td < T01_POINT[1] else "quiet")
+    if t < 1e-6:
+        _JOB01[0] = None
+    if _JOB01[0] is not None and job != _JOB01[0]:
+        lr.CUTS.add(lr._FRAME[0])
+    _JOB01[0] = job
+    D.POSE01[0] = None if job == "held" else job
+    try:
+        return D.s01c_surface(t)
+    finally:
+        D.POSE01[0] = None
 
 
 def s73c(t):

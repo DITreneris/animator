@@ -779,13 +779,18 @@ def _shift01(t):
     return a, b
 
 
+END01 = (18, 34)               # how far his freed arm swings out after the throne (upper arm, forearm; degrees)
+POSE01 = [None]                # opt-in (15b canon build): the left hand's canon pose by time, see da15_canon_shots.s01cc
+
+
 def _don_free(R, k, arms, face, look, talk_):
     """da_s8r.don_tug with this drawing's face and an open, empty hand where the armrest was."""
     import hands_ps as hp
     import don_ps as dpm
     x, feet, s = R.L["DON_X"], R.L["DON_FEET"], R.DON[2]
     c = k.c
-    old = kit.HAND[0]; kit.HAND[0] = hp.hand; hp.reset("quiet" if _DOWN01[0] else "palm", "quiet")
+    old = kit.HAND[0]; kit.HAND[0] = hp.hand
+    hp.reset(POSE01[0] or ("quiet" if _DOWN01[0] else "palm"), "quiet")
     wy = feet + dpm.WAIST_Y * s
     c.save()
     c.translate(x, wy); c.rotate(R.L["LEAN"] + 0.05); c.translate(-x, -wy)       # still leaning after it, a touch more
@@ -829,7 +834,7 @@ def s01_surface(t):
         d = sol["don"]                                              # his empty hand drops a little, the elbow bends
         from da_motion import ease as _e2, seg as _s2
         u_ = _e2(_s2(t, 0.90, 1.40))
-        sol["don"] = (d[0] - 18 * u_, d[1] - 34 * u_) + tuple(d[2:])
+        sol["don"] = (d[0] - END01[0] * u_, d[1] - END01[1] * u_) + tuple(d[2:])
         # (13 Dec audit: "4 s frozen with the arm out through three lines, close to a pole") at the robot's "File a
         # complaint." the arm comes down to his side (quiet), so "With who?" is said from a new pose
         dn = _e2(_s2(t, DROP01[0], DROP01[1]))
@@ -852,6 +857,7 @@ def s01_surface(t):
         down = t >= DROP01[1] - 0.12
         _DOWN01[0] = down
         jobs = ((("don", "L", "quiet", "quiet: the arm has come down to his side") if down else
+                 ("don", "L", POSE01[0], POSE01[0] + ": the canon's order, quiet while the arm travels") if POSE01[0] else
                  ("don", "L", "palm", "palm: open and empty where the armrest was")), ("don", "R", "quiet", "quiet"),
                 ("robot", "R", "robot_rest", "at rest: it let go"), ("robot", "L", "robot_rest", "at rest"))
     keep_jobs = R.JOBS_V4

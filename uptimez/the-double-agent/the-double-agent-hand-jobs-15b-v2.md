@@ -70,7 +70,7 @@ None: 7.2's put-on is the canon's `press_two` in an insert (13 Dec).
 3. Pam at the desk, then her mug (0:29, 0:37, 0:38)
 4. 7.2: the cause of the ten-times drawing, reported first
 5. the minutes: 6.1, 6.2, 6.3, 6.4, 6.8, 6.8b, 7.2: ONE hold, `sheet_hold` through `src/da_minutes.py` (14 Dec, Tomas: "ar gali būti pas tą patį žmogų skirtingi pinch?"; approved as a set: `da_15b_minutes_one_hold_v2.png`). The sheet follows the hand; `da_hold_gate` checks it (v8 failed it in all seven)
-6. 0.1c the pointing arm
+6. 0.1c the pointing arm: done 14 Dec (`da15_canon_shots.s01cc`): `quiet` while the arm travels, `point` while the forearm is above level, `quiet` as it falls; the thumb's side changes only in the drawing where the hand changes job. 141 frames, gate pass, no exception. Still: `da_15b_0_1c_point_still_v1.png`, strip: `da_15b_strip_0_1c_10fps.png`. Sofía's notes (8.1, 8.1h): looked at full size, a `clutch` over the page's top edge, the wrist showing; nothing to change (9.1: she is not in the frame)
 7. full-size stills of the rows marked "?"
 
 Two failed tries at one spot: stop, options with pictures.
