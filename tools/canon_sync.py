@@ -35,6 +35,8 @@ FILES = {                                     # uptimez path -> animator path
     "src/arm_taper.py": "uptimez/src/arm_taper.py",
     "src/hands_cuff.py": "uptimez/src/hands_cuff.py",
     "src/canon_picture.py": "uptimez/src/canon_picture.py",
+    "src/hands_v13_handle.py": "uptimez/src/hands_v13_handle.py",     # handle_grip v6 at film size (edition 2026-12-13)
+    "src/hands_v14_sheet.py": "uptimez/src/hands_v14_sheet.py",       # sheet_hold (14 Dec); canon_hands imports both
     "docs/rules-hands-and-phones.md": "docs/rules-hands-and-phones.md",
 }
 
