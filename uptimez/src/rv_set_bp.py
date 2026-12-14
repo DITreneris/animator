@@ -49,6 +49,10 @@ CAMS = {                                  # name: ((cx, cy, z), its job)
 }
 
 
+PROPS_V2 = [False]      # opt-in (14 Dec, props v2): rv_props2's chair and machine on their marks; False draws v1
+PROPS_STATE = {"chair": "neutral", "needle": "green", "t": 0.4}
+
+
 def props(k):
     """the episode's props on the canon plan, in the room's planes."""
     import dh_props as dhp
@@ -73,11 +77,19 @@ def props(k):
     def chair(k_):
         x, f, s = MARKS["chair"]
         R.contact(k_, x, f, 34)
-        pr.folding_chair(k_, x, f, s, "open")
+        if PROPS_V2[0]:
+            import rv_props2 as p2
+            p2.chair(k_, x, f, s, PROPS_STATE["chair"])
+        else:
+            pr.folding_chair(k_, x, f, s, "open")
 
     def machine(k_):
         x, y, s = MARKS["machine"]
-        dhp.coffee_machine(k_, x, y, s, state="ok")
+        if PROPS_V2[0]:
+            import rv_props2 as p2
+            p2.machine(k_, x, y, s, PROPS_STATE["needle"], t=PROPS_STATE["t"])
+        else:
+            dhp.coffee_machine(k_, x, y, s, state="ok")
 
     def mug(k_):
         cups.install()
@@ -366,3 +378,109 @@ if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sy
     import rv_board3 as b3
     b3.install()
     sheet_v3(os.path.join(EP, "rv_cams_v3.png"))
+
+
+def sheet_props_v2(out):
+    """cameras v3 as approved, the cast as silhouettes, with props v2 on their marks; then the prop beats: the chair
+    neutral / tilt / fixed in E (Father's chair on the tape) and the needle green -> red in D."""
+    from PIL import Image, ImageDraw, ImageFont
+    PROPS_V2[0] = True
+    tiles = []
+    keep = dict(CAMS_V2), dict(CAST_V2)
+    CAMS_V2.clear(); CAMS_V2.update(CAMS_V3); CAST_V2.clear(); CAST_V2.update(CAST_V3)
+    try:
+        for name in CAMS_V3:
+            p = "/tmp/rv_pv2_%s.png" % name
+            _, faults = still_v2(name, p)
+            tiles.append((name + " " + str(CAMS_V3[name][0]), p, faults))
+        CAST_V2["E"] = []
+        for st in ("neutral", "tilt", "fixed"):
+            PROPS_STATE["chair"] = st
+            p = "/tmp/rv_pv2_E_%s.png" % st
+            still_v2("E", p)
+            tiles.append(("E · chair " + st, p, []))
+        PROPS_STATE["chair"] = "neutral"
+        for n in ("green", "red"):
+            PROPS_STATE["needle"] = n
+            p = "/tmp/rv_pv2_D_%s.png" % n
+            still_v2("D", p)
+            tiles.append(("D · needle " + n, p, []))
+        PROPS_STATE["needle"] = "green"
+    finally:
+        CAMS_V2.clear(); CAMS_V2.update(keep[0]); CAST_V2.clear(); CAST_V2.update(keep[1])
+        PROPS_V2[0] = False
+    tw, th = 270, 480
+    per = 6
+    rows = (len(tiles) + per - 1) // per
+    S = Image.new("RGB", (20 + per * (tw + 16), 60 + rows * (th + 70)), (246, 244, 238))
+    d = ImageDraw.Draw(S)
+    fb = ImageFont.truetype("DejaVuSans-Bold.ttf", 18); f = ImageFont.truetype("DejaVuSans.ttf", 13)
+    d.text((20, 18), "APPROVED. (E16) cameras v3 with props v2 on their marks (cast as silhouettes) · the prop beats",
+           fill=(0, 0, 0), font=fb)
+    for i, (lab, p, faults) in enumerate(tiles):
+        x0, y0 = 20 + (i % per) * (tw + 16), 56 + (i // per) * (th + 70)
+        S.paste(Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS), (x0, y0))
+        d.text((x0, y0 + th + 6), lab, fill=(0, 0, 0), font=f)
+        d.text((x0, y0 + th + 24), "; ".join(faults)[:40] or "clean edges, headroom, zones",
+               fill=(170, 30, 30) if faults else (20, 110, 40), font=f)
+    S.save(out)
+    print("wrote", out)
+
+
+if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sys").argv[1] == "props2":
+    import rv_board3 as b3
+    b3.install()
+    sheet_props_v2(os.path.join(EP, "rv_cams_props_v2.png"))
+
+
+SHOTS_V1 = {   # the shot plan v1 (14 Dec): camera -> shots (the-review-shotplan-v1.md); I = inserts, no room camera
+    "W": "2.1 2.3 5.10 6.1 6.8 6.9 7.1",
+    "R": "2.5 2.6 5.1",
+    "T": "1.1 1.7 5.7 5.8b 6.2 6.4 6.5 6.6 6.7 6.7b 6.10a 7.2",
+    "L": "1.2 1.4a 1.4b 1.6 3.9 5.2 5.3 5.9 5.11 6.3 6.10b",
+    "E": "3.1 3.2 3.4 3.6 3.7 4.2 4.2b",
+    "D": "1.3 4.4",
+}
+
+
+def plan_v3(out):
+    """the whole room with cameras v3's frames and the shots each one carries (shot plan v1)."""
+    PROPS_V2[0] = True
+    W, H = 1440, 1090
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    c = cairo.Context(s); k = Ctx(c, 0)
+    c.set_source_rgb(1, 1, 1); c.paint()
+    z = 1.4
+    c.save(); c.translate(W / 2, 330); c.scale(z, z); c.translate(-480, -270)
+    P = props(k)
+    import rv_board3 as b3
+    with b3.look("TODAY"):
+        R.room(k, behind=[pam], on_desk=P["on_desk"], front=P["front"] + P["floor"], chairs=(True, False))
+    cols = {"W": (0.85, 0.10, 0.10), "R": (0.10, 0.45, 0.85), "T": (0.85, 0.50, 0.05), "L": (0.55, 0.10, 0.65),
+            "E": (0.05, 0.55, 0.25), "D": (0.10, 0.10, 0.10)}
+    c.select_font_face(kit.FONT, 0, 1); c.set_font_size(13)
+    for i, (name, ((cx, cy, zz), _)) in enumerate(CAMS_V3.items()):
+        w, h = 540 / zz, 960 / zz
+        c.set_source_rgb(*cols[name]); c.set_line_width(2.2)
+        c.rectangle(cx - w / 2, cy - h / 2, w, h); c.stroke()
+        ly = max(cy - h / 2 + 16 + 15 * (i % 2), (60 - 330) / z + 270)   # under the title band (screen y 60)
+        c.move_to(cx - w / 2 + 4, ly); c.show_text("%s (%d)" % (name, len(SHOTS_V1[name].split())))
+    c.restore()
+    c.set_source_rgb(1, 1, 1); c.rectangle(0, 900, W, H - 900); c.fill(); c.rectangle(0, 0, W, 44); c.fill()
+    c.set_source_rgb(0, 0, 0); c.set_font_size(16)
+    c.move_to(30, 30); c.show_text("APPROVED. (E16) shot plan v1 on cameras v3: the room, each camera's 9:16 frame, its shot count")
+    c.set_font_size(13); c.select_font_face(kit.FONT, 0, 0)
+    y = 930
+    for name, shots in SHOTS_V1.items():
+        c.set_source_rgb(*cols[name]); c.move_to(30, y); c.show_text("%s  %s" % (name, shots)); y += 22
+    c.set_source_rgb(0, 0, 0)
+    c.move_to(30, y); c.show_text("I  1.5 chair leg (paper) · 2.4 POSITION VACANT · 3.3 panel, needle GREEN · 3.5 needle YELLOW · "
+                                  "3.8 glug · 5.4 invoice · 5.6 UPTIME · 5.8 SALARY $0 · 5.11b needle ORANGE · 6.9b needle RED")
+    s.write_to_png(out)
+    PROPS_V2[0] = False
+
+
+if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sys").argv[1] == "plan3":
+    import rv_board3 as b3
+    b3.install()
+    plan_v3(os.path.join(EP, "rv_shotplan_v1.png"))
