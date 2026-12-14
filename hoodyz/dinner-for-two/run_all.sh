@@ -29,6 +29,7 @@ else
 fi
 step node tools/test_survey.js
 step "$PY" tools/grade.py
+step "$PY" tools/region_proof.py
 if [[ "${1:-}" == --release ]]; then
   step "$PY" ../qa.py review/Dinner_for_Two_G4_1.mp4 504 data/lines.json
 else

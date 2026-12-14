@@ -2,6 +2,11 @@
   "version": "G4.2",
   "baseline": "G4.1",
   "baseline_sources": "data/G4.1-source.sha256",
+  "baseline_ref": "da6266d8",
+  "regions": [
+    [0, 503, "stage", [18, 643, 88, 764], "wall picture frame"],
+    [478, 486, "pixels", [774, 650, 998, 1047], "chip path in the insert"]
+  ],
   "changed_from_baseline": [
     [0, 95, "wall picture"],
     [127, 176, "wall picture"],

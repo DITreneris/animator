@@ -14,7 +14,7 @@ ME ketina vakarieniauti su Eva ir pats pradeda gaminti. Robotui perėmus žnyple
 | F012–014 | Žnyples laiko abu. Robotas pradeda traukti savo pusėn. | 0,10 s ir 76 px tarp rankų atramos taškų. |
 | F015–021 | Robotas paima žnyples. F015 ME išskleidžia delną, F018 sugniaužia orą. | F015–017 atstumas nuo ME suėmimo centro iki lanksto padidėja nuo 102 iki 156 px. |
 | F022–030 | ME nykščiu parodo į save. F024 žnyplės spragteli antrąkart. | Gestas grįžta prie ankstesnės pozos. |
-| F031–503 | Toliau išlieka tie patys veiksmai, tekstas, montažas ir garsas. | F060 pirma porcija, F118 USB, F233 servetėlė, F294 nauja pora, F339 reakcija, F474–487 lustas. |
+| F031–503 | G4.1 čia išlaikė G3b veiksmus, tekstą, montažą ir garsą. G4.2 keičia tik du dalykus: lustas nusileidžia F484, sienos paveiksle natiurmortas. | F060 pirma porcija, F118 USB, F233 servetėlė, F294 nauja pora, F339 reakcija, F474–487 lustas. |
 
 ## Peržiūra
 
@@ -47,7 +47,7 @@ Toliau rekomenduoju patikrinti esamą G4.1 įprastu greičiu su dviem žmonėmis
 |---|---|
 | Planas ir būsena | 66 veiksmai, 504 kadrai. Nepertraukiama laiko juosta. Abiejuose pagrindiniuose MP4 patikrintos 504 laiko žymos. |
 | Kontaktai | 1 778 matavimai, 18 rūšių. Didžiausias nuokrypis 1,07146 px. Rankų ilgio viršijimų nėra. F012–014 du suėmimai, F015 tik roboto suėmimas. |
-| Vaizdo tęstinumas | F031–503 visų 473 PNG šaltinių SHA-256 sutampa su G3b. MP4 suglaudinimas nėra be nuostolių. Pagrindinės kopijos dekoduoto vaizdo skirtumai baigiasi ties F095, švarios kopijos ties F047. Nuo F031 vidutinis skirtumas nė viename kadre neviršijo 0,248 iš 255. |
+| Vaizdo tęstinumas | G4.2 nuo G4.1 skiriasi 416 PNG šaltinių (sąrašas data/version.json). tools/region_proof.py atkuria G4.1 iš git ir parodo, kad visi pakeisti taškai yra paveikslo rėmelyje arba lusto kelyje F478–486. Žemiau G4.1 duomenys: F031–503 visų 473 PNG šaltinių SHA-256 sutapo su G3b. MP4 suglaudinimas nėra be nuostolių. Pagrindinės kopijos dekoduoto vaizdo skirtumai baigiasi ties F095, švarios kopijos ties F047. Nuo F031 vidutinis skirtumas nė viename kadre neviršijo 0,248 iš 255. |
 | Judesys | Begarsio pirmo plano vidutinis absoliutus šviesumo pokytis pakilo nuo 1,36 iki 3,02. Griežta patikra randa devynis šuolius be kirpimo. F121–128 kamera atitraukiama. F339 pakeičiama ME akių išraiška ir nusileidžia servetėlė. Abu įrašyti data/version.json kaip numatyti, todėl bet koks kitas šuolis audit.py sustabdo. Naujo įspėjimo pradžioje nėra. |
 | Informacijos persvara | F236–338 akys uždengtos 103 kadrus. Nuo F294 iki F339 žiūrovas turi 45 kadrus, arba 1,50 s, suvokti padėties pasikeitimą. |
 | Garsas | AAC stereo 48 kHz. Takelio kontrolinė suma sutampa su G3b. Integruotas lygis −14,99 LUFS, tikrasis pikas −1,67 dBTP. Balsai ir galutinė G5 garso patikra lieka atviri. |
@@ -59,7 +59,7 @@ Toliau rekomenduoju patikrinti esamą G4.1 įprastu greičiu su dviem žmonėmis
 - evals/criteria.txt ir evals/silent-key.csv saugo kriterijus. evals/first_C.txt bei evals/first_D.txt saugo pirmus pasakojimus. evals/evidence.csv pateiktos dešimt patikrintų citatų. Dviejų pozicijų skaičiuoklėje evals/results.csv A atitinka C, B atitinka D. evals/people-blank.csv yra tuščias šablonas žmonių porai.
 - data/version.json nurodo versiją, su kuo ji lyginama, kurie kadrai gali skirtis nuo bazinės versijos ir kurie judesio šuoliai numatyti. render.py, audit.py ir tools/grade.py skaito šį failą. Kitam montažui keisti jį, o ne skaičius kode.
 - G4.2 pakeitimai: paskutinis lustas kabo F474–477, krenta F478–483 ir nusileidžia su skambtelėjimu F484. Auksiniame rėmelyje ant kairės sienos vietoj portreto dabar natiurmortas (dubuo, dvi citrinos, kriaušė), jį piešia stage.wall_picture() virš fono plokštės. assets/kitchen_wall.png nepakeistas, todėl jame portretas vis dar matosi. Magnetas su JAV vėliava ant šaldytuvo lieka.
-- G4.2 lyginama su G4.1: data/G4.1-source.sha256 yra visų 504 G4.1 PNG kontrolinės sumos (iš qa/drawing.jsonl). tools/region_diff.py palygina du kadrų aplankus ir sustoja, jei pasikeitė bent vienas taškas už nurodytų sričių. Taip įrodoma, kad pakeitimas liko savo vietoje.
+- G4.2 lyginama su G4.1: data/G4.1-source.sha256 yra visų 504 G4.1 PNG kontrolinės sumos (iš qa/drawing.jsonl). tools/region_diff.py palygina du kadrų aplankus ir sustoja, jei pasikeitė bent vienas taškas už nurodytų sričių. tools/region_proof.py sugeneruoja baseline_ref versiją iš git, patikrina jos sumas ir su region_diff.py patikrina version.json nurodytas sritis. Be git istorijos šis žingsnis praleidžiamas.
 - G3b šaltinių kontrolinės sumos yra data/G3b-source.sha256. S5 patikroje sutampa visi 45 pabaigos piešiniai, 30 ankstesnės pradžios piešinių pakeisti numatytai. G3b MP4 (baseline aplankas) niekada nebuvo išsaugoti, todėl run_all.sh praleidžia palyginimą su G3b ir kadrų inspektorių.
 - SHA256SUMS apima visus git failus šiame aplanke ir atnaujinamas `python3 tools/sums.py`. MEDIA.sha256 saugo originalių vietinių įrašų sumas. Iš naujo sugeneruoti PNG kadrai sutampa baitas į baitą, o MP4 suma priklauso nuo FFmpeg versijos.
 - qa/decoded-main.csv ir qa/decoded-clean.csv leidžia patikrinti MP4 skirtumus po glaudinimo. qa/contacts.csv, qa/summary.json, qa/spikes.csv, qa/source-delta.json ir review/trace.jsonl pateikia matavimus.
@@ -72,7 +72,7 @@ bash run_all.sh            # visa grandinė, sustoja ties pirma klaida
 bash run_all.sh --release  # dar ir serijos ../qa.py; nepraeis, kol penkios replikos neįgarsintos
 ~~~
 
-run_all.sh pirmiausia patikrina SHA256SUMS visiems failams, išskyrus qa/ (jį perrašo kiekvienas paleidimas), tada paleidžia render.py, measure.py, sound.py, audit.py, sheets.py, palyginimą su G3b (jei yra baseline), test_survey.js ir tools/grade.py. Pabaigoje parodo, kuriuos sekamus qa failus perrašė. MP4 priklausomi failai skirsis kitoje mašinoje. tools/compare.py rašo review/Dinner_for_Two_G4_1.png, sheets.py rašo review/Dinner_for_Two_G4_1_board.png.
+run_all.sh pirmiausia patikrina SHA256SUMS visiems failams, išskyrus qa/ (jį perrašo kiekvienas paleidimas), tada paleidžia render.py, measure.py, sound.py, audit.py, sheets.py, palyginimą su G3b (jei yra baseline), test_survey.js, tools/grade.py ir tools/region_proof.py. Pabaigoje parodo, kuriuos sekamus qa failus perrašė. MP4 priklausomi failai skirsis kitoje mašinoje. tools/compare.py rašo review/Dinner_for_Two_G4_1.png, sheets.py rašo review/Dinner_for_Two_G4_1_board.png.
 
 Vien tik kadro peržiūrai atkurti užtenka paleisti `python3 pack_inspector.py`. Naujiems vertinimo lapams naudoti `python3 tools/mute_sheets.py review/Dinner_for_Two_G4_1_clean.mp4 testas`. Katalogas testas turi būti naujas. Senieji pasakojimai galioja tik šiam G4.1 montažui.
 
