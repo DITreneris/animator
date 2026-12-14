@@ -44,6 +44,10 @@ The test before anything is drawn, in one line each:
    **A series that has its own lockup keeps it:** before the first sketch, put the series' earlier covers side by
    side. Hoodyz covers all carry the ME + MY AI bar with the episode's label; that bar is the one brand, not a band,
    and the headline never repeats its label (lesson 292: *Photo Booth* v1 dropped it, v2 put it back).
+   **A season's covers share one dressing:** a Christmas cover takes Happy Compliance v12's (a fir branch in each
+   top corner with a red and a gold bauble, the title in gold) by importing `cover_hc_v12.branch(calm=True)` and
+   `headline_gold(soft=True, lw=18)`, never a redrawn copy; render the old cover after the import to prove the rigs
+   did not change (lesson 297: Secret Santa v14b).
 9. **Draw it with the film's rigs and canon looks** (characters/README in DITreneris/uptimez: office looks unless
    the cover is for an episode with its costume), and the film's own title type (the trailer's slam, Lilita One for
    the jokes). A cropped film frame keeps the film's clutter. A shot function can be drawn as vectors through a cover camera
