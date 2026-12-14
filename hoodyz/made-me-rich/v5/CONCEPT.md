@@ -109,7 +109,7 @@ Frames are provisional: your takes will set the final timeline. 120 BPM (15 fram
 | 11 | 525–599 | 2.5 | STREET WIDE from the steps | Foreground: Hoody and the cat. Background: casino lights, bills burst out of the door, the women take the robot inside by the arms; its shades end up in Eva's hand; Eva alone at the door | **Reaction:** Hoody's jaw drops | — |
 | 12 | 600–629 | 1.0 | Eva CU | Eva holds the shades, looks at the door, then across at Hoody | **Reaction** | — |
 | 13 | 630–689 | 2.0 | STREET MED, steps | Eva crosses, sits beside Hoody and the cat; one $100 drifts from the casino door across the road into the cup. **ITS → OUR MONEY** as it lands | **Reaction:** Eva sits beside him; Hoody lights up | — (no line since G4.1) |
-| 14 | 690–764 | 2.5 | MED, steps (G4.1; camera 1.1 as frame 0) | The robot, standing on the step, pinches the bill from the cup (gold bracelet). Hoody `deflated`, Eva `amused` with the shades in her fist. The last frame's hand and bill match frame 0 | Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." | — |
+| 14 | 690–785 | 3.2 | MED, steps (G4.1; camera 1.1 as frame 0) | The robot, standing on the step, pinches the bill from the cup (gold bracelet). Hoody `deflated`, Eva `amused` with the shades in her fist. The last frame's hand and bill match frame 0 | Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." | — |
 
 Total: 720 frames, 24.0 s. The shortest shots are 1.0 s, so none is under the 0.8 s floor.
 
@@ -208,3 +208,9 @@ Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs
 - The arm is drawn once, whole, with ONE outline (`g2.robot_arm_v2`; the rig's body is drawn without it): the clipped second pass left grey hairlines, the rig's extra ink halo read as a black blob.
 - The pull: one elbow branch (each frame's pose the nearest to the last); the pig drags 20 px to Hoody, no tip; the pincer draws 28 px in and 30 up (the most upright pull its arm reaches); the note leaves the slot at ~30 deg off vertical, then settles hanging from its corner without a whip.
 - Shot 14's end takes the note's corner at the same 130 deg (G5: pincer 0.0 px, note 1.6 px); the seam point moved to (540, 1098): 14e's camera could not reach 1070 with the new hand.
+
+## Stage 7: voices (14 Dec; Tomas: "tu parink geriausius")
+
+- Picked by measurement and speech recognition (`vo/takes.py`, `vo/fit.py`, `vo/voices.py`): H1 "Make me rich!" = take 1 of rec 81, atempo 1.25 (1.06 s); H2 "I said make ME rich!" = take 1 of rec 82, atempo 1.25 (1.84 s; 1.75x would fit 1.3 s but one take was heard as "make me bridge"); gasp = rec 84 t2; sigh (jaw drop) = rec 85 t4; hopeful "Oh" = rec 86 t3. The effort grunt (rec 83) is not used: the yank falls inside "MAKE ME RICH!".
+- MY AI in the series' locked voice (Kokoro am_puck + 1.35x + echo): "Trust me." 0.64 s, "Reinvesting." 0.68 s, "You said, make me rich." 0.85 s. All nine lines recognised.
+- `timing.py` is now the one source of timing. Only shot 14 grew: 2.5 -> 3.2 s (690-785); the film 26.2 s (786 frames); the first second is unchanged. MY AI's last line ends 0.15 s before the loop's "MAKE ME RICH!".

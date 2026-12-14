@@ -1,0 +1,56 @@
+{
+ "ai_trust": {
+  "text": "Trust me.",
+  "dur": 0.64,
+  "heard": "Trust me",
+  "ok": true
+ },
+ "ai_reinvest": {
+  "text": "Reinvesting.",
+  "dur": 0.68,
+  "heard": "reinvesting",
+  "ok": true
+ },
+ "ai_yousaid": {
+  "text": "You said, make me rich.",
+  "dur": 0.85,
+  "heard": "You said make me rich.",
+  "ok": true
+ },
+ "h_makemerich": {
+  "src": "fit/H1_rec81_t1_x1.25.wav",
+  "dur": 1.06,
+  "heard": "Make me rich",
+  "ok": true
+ },
+ "h_isaid": {
+  "src": "fit/H2_rec82_t1_x1.25.wav",
+  "dur": 1.84,
+  "heard": "I said, \"Make me rich.\"",
+  "ok": true
+ },
+ "h_effort": {
+  "src": "takes/rec83_t3.wav",
+  "dur": 0.5,
+  "heard": "(sigh)",
+  "ok": null
+ },
+ "h_oh_gasp": {
+  "src": "takes/rec84_t2.wav",
+  "dur": 0.6,
+  "heard": "Oh",
+  "ok": null
+ },
+ "h_sigh": {
+  "src": "takes/rec85_t4.wav",
+  "dur": 0.86,
+  "heard": "*sigh*",
+  "ok": null
+ },
+ "h_oh_hope": {
+  "src": "takes/rec86_t3.wav",
+  "dur": 0.4,
+  "heard": "Oh",
+  "ok": null
+ }
+}
