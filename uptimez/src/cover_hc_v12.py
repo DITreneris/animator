@@ -31,7 +31,7 @@ W2, H2 = 1080, 1920
 GOLD = ((1.00, 0.89, 0.52), (0.96, 0.72, 0.20), (0.78, 0.50, 0.08))     # light, mid, deep
 
 
-def headline_gold(c, txt, y, size=150, max_w=920):
+def headline_gold(c, txt, y, size=150, max_w=920, lw=22, soft=False):
     """A2 (Tomas, 14 Dec /grill-me: the whole title gold): thumb_ss3's headline (Lilita One, dark outline, soft
     shadow) filled with a vertical gold gradient, a thin light line on the top edge; 920 px wide at most."""
     c.select_font_face("Lilita One"); c.set_font_size(size)
@@ -41,17 +41,18 @@ def headline_gold(c, txt, y, size=150, max_w=920):
     x = 540 - e.x_advance / 2
     c.move_to(x + 8, y + 10); c.text_path(txt); c.set_source_rgba(0, 0, 0, 0.35); c.fill()
     c.move_to(x, y); c.text_path(txt)
-    c.set_source_rgb(*INK); c.set_line_width(22); c.set_line_join(1); c.stroke_preserve()
+    c.set_source_rgb(*INK); c.set_line_width(lw); c.set_line_join(1); c.stroke_preserve()
     top, bot = y + e.y_bearing, y + e.y_bearing + e.height
     g = cairo.LinearGradient(0, top, 0, bot)
-    g.add_color_stop_rgb(0.0, *GOLD[0]); g.add_color_stop_rgb(0.45, *GOLD[1]); g.add_color_stop_rgb(1.0, *GOLD[2])
+    stops = GOLD if not soft else ((0.99, 0.86, 0.50), (0.96, 0.74, 0.26), (0.86, 0.60, 0.16))   # A3: softer
+    g.add_color_stop_rgb(0.0, *stops[0]); g.add_color_stop_rgb(0.45, *stops[1]); g.add_color_stop_rgb(1.0, *stops[2])
     c.set_source(g); c.fill()
     c.save(); c.move_to(x, y); c.text_path(txt); c.clip()                   # a light rim on the letters' top
     c.set_source_rgba(1, 0.97, 0.85, 0.55); c.rectangle(x - 10, top - 4, e.x_advance + 20, e.height * 0.16); c.fill()
     c.restore()
 
 
-def branch(c, corner, seed=0):
+def branch(c, corner, seed=0, calm=False):
     """A fir branch from a top corner of the cover (1080 px space), drooping inward: the room's garland2 needles
     (two greens, varied sprigs) along a curve, with a red and a gold bauble hanging from it. corner: -1 left, 1 right"""
     import random
@@ -66,7 +67,8 @@ def branch(c, corner, seed=0):
         for j, (x, y) in enumerate(pts):
             k_ = 1.0 - 0.55 * j / len(pts)                  # the sprigs shorter toward the tip
             for a in (-1.4, -0.9, -0.4, 0.1, 0.6, 1.1, 1.6, 2.1, 2.6):
-                aa = a * spread + 0.4 * math.sin(j * 1.7 + layer * 2.1) + rnd.uniform(-0.15, 0.15)
+                aa = a * spread + (0.18 if calm else 0.4) * math.sin(j * 1.7 + layer * 2.1) + \
+                    (0.0 if calm else rnd.uniform(-0.15, 0.15))
                 ll = ln * k_ * (0.75 + 0.25 * math.sin(j * 2.9 + a * 3.0))
                 c.save(); c.translate(x, y + layer * 4); c.rotate(aa)
                 c.move_to(0, -7); c.line_to(ll, -2.5); c.line_to(ll, 2.5); c.line_to(0, 7); c.close_path()
@@ -104,7 +106,7 @@ class Fr:
         self.heads[who] = out["head"]
 
 
-def stage(cam, draw, title, ty=400, tcol=(1, 1, 1), gold=False):
+def stage(cam, draw, title, ty=400, tcol=(1, 1, 1), gold=False, a3=False):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W2, H2)
     surf.set_device_scale(2, 2)
     c = cairo.Context(surf); c.set_source_rgb(1, 1, 1); c.paint()
@@ -121,8 +123,8 @@ def stage(cam, draw, title, ty=400, tcol=(1, 1, 1), gold=False):
         HR.lights, HR.bs._fit = keep
     c.save(); c.scale(0.5, 0.5)                             # the title in 1080 px
     if gold:
-        branch(c, -1, 0); branch(c, 1, 1)
-        headline_gold(c, title, ty)
+        branch(c, -1, 0, calm=a3); branch(c, 1, 1, calm=a3)
+        headline_gold(c, title, ty, lw=18 if a3 else 22, soft=a3)
     else:
         headline(c, title, ty)
     c.restore()
@@ -187,6 +189,38 @@ def cover_a2():
     return stage((563, 344, 2.9), draw, "HAPPY COMPLIANCE.", ty=372, gold=True)
 
 
+def cover_a3():
+    """A3 (the second review, 14 Dec, Tomas: "tvarkom tai su kuo sutinkam"): Sofía 25 px further from Don (the razor
+    off her eye, his elbow off her badge); the robot in its stand pose (the wheel as in the film) with a contact
+    shadow, shadows under Don's slippers; the bar 12 % lower and centred on him, plain white word; the title's outline
+    18 % thinner, its gold softer, 25 px lower; the camera a little wider so his slippers sit 35 px above the edge;
+    the cabinet at the right dimmed; the branches' needles calmer. The rigs and the canon hands are not redrawn."""
+    import pam_mf as pm
+    import don_xmas as dx
+
+    def draw(k, fr):
+        c = k.c
+        c.save()                                            # the cabinet at the right edge, dimmed into the wall
+        g = cairo.LinearGradient(640, 0, 668, 0)
+        g.add_color_stop_rgba(0, 0.93, 0.89, 0.80, 0.0); g.add_color_stop_rgba(1, 0.93, 0.89, 0.80, 0.55)
+        c.set_source(g); c.rectangle(640, 200, 60, 270); c.fill(); c.restore()
+        for (sx, sy, rx, ry) in ((568, 512, 22, 3.2), (628, 466, 14, 2.4)):   # contact shadows: his slippers, the wheel
+            c.save(); c.translate(sx, sy); c.scale(rx, ry); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+            c.set_source_rgba(0.25, 0.18, 0.12, 0.28); c.fill()
+        H.figure(fr, "SOFIA", mark("cSOF", 497, 466), dict(face="furious", look=(1, 0.3)), None, ())
+        H.figure(fr, "ROBOT", mark("cROB", 628, 466), dict(pose="stand", face="eager", side=-1), None, ())
+        bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+        left = pm.ik(-1, -66, bt + 18)
+        kit.MOUTH[0] = 0.45
+        try:
+            out, sc = don_open(k, 568, 512, "shock", (0, 1), pose=(left[0], left[1], dx.POSE_JAW[2], dx.POSE_JAW[3]))
+        finally:
+            kit.MOUTH[0] = None
+        by = 512 - 92 * sc
+        HR.bar(k, 568, by, HR.BAR_HERO[0] * sc * 1.45, HR.BAR_HERO[1] * sc * 1.45 * 0.88, rot=0.0, seed=1431)
+    return stage((566, 344, 2.7), draw, "HAPPY COMPLIANCE.", ty=397, gold=True, a3=True)
+
+
 def cover_b():
     def draw(k, fr):
         import hc_robot_arm as ra
@@ -240,8 +274,9 @@ def main(out):
     os.makedirs(out, exist_ok=True)
     S._measure(); speech.series_look(); hc.enable(); H._poses()
     try:
-        for name, fn in (("A2", cover_a2),) if os.environ.get("ONLY_A2") else (("A", cover_a), ("B", cover_b),
-                                                                                    ("C", cover_c), ("A2", cover_a2)):
+        only = os.environ.get("ONLY")
+        allc = (("A", cover_a), ("B", cover_b), ("C", cover_c), ("A2", cover_a2), ("A3", cover_a3))
+        for name, fn in [x for x in allc if not only or x[0] == only]:
             fn().write_to_png(os.path.join(out, "hc_cover_v12_%s.png" % name))
     finally:
         hc.disable()
