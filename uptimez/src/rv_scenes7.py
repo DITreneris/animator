@@ -2,7 +2,7 @@
 
 Sources, in this order: script v6 (rv_scenes6: the S1 picks), the v2 dialogue (Tomas's /grill-me picks, process §7:
 opening A, Father's lines A, Don Act V A, climax A, "Good hands." A, Dad bigger A: no name card), and the shot plan v1
-(`the-review-shotplan-v1.md`, Tomas "1 gerai 2 gerai 3 gerai 4 gerai"): every shot on one of the six cameras v3
+(`the-review-shotplan-v1.md`; 1.4a on the low camera LL, Tomas 14 Dec, Tomas "1 gerai 2 gerai 3 gerai 4 gerai"): every shot on one of the six cameras v3
 (W R T L E D) or an insert (I); the chair gag in L; the needle's walk in inserts, red at 6.9b.
 
 The new lines have no takes yet (the takes are the next step): their shots carry an ESTIMATED length (EST, below),
@@ -23,11 +23,11 @@ EP = v5.EP
 TIMING3 = os.path.join(EP, "rv_timing_v3.json")
 OUT = os.path.join(EP, "the-review-script-v7.md")
 
-SIZE = {"W": "W", "R": "M", "T": "MC", "L": "M", "E": "M", "D": "M", "I": "I"}
+SIZE = {"LL": "M", "W": "W", "R": "M", "T": "MC", "L": "M", "E": "M", "D": "M", "I": "I"}
 
 # the shot plan v1's order and cameras (the-review-shotplan-v1.md); "+" marks a shot new in v7
 PLAN = [
-    ("1.1", "T"), ("1.2", "L"), ("1.3", "D"), ("+1.4a", "L"), ("+1.4b", "L"), ("1.5", "I"), ("1.6", "L"), ("1.7", "T"),
+    ("1.1", "T"), ("1.2", "L"), ("1.3", "D"), ("+1.4a", "LL"), ("+1.4b", "L"), ("1.5", "I"), ("1.6", "L"), ("1.7", "T"),
     ("2.1", "W"), ("2.3", "W"), ("2.4", "I"), ("2.5", "R"), ("2.6", "R"),
     ("3.1", "E"), ("3.2", "E"), ("3.3", "I"), ("3.4", "E"), ("3.5", "I"), ("3.6", "E"), ("3.7", "E"), ("3.8", "I"),
     ("3.9", "L"),
@@ -66,7 +66,7 @@ def st(cam, cast, don="-", client=None, peak=False, cross=None):
 
 
 NEW_TEXT = {
-    "1.4a": T("L · M", "Polished shoes and the burgundy hem walk in, mid-step, and **stop over Don** on the floor, his cup "
+    "1.4a": T("LL · M", "Polished shoes and the burgundy hem walk in, mid-step, and **stop over Don** on the floor, his cup "
                        "still up: **Father, standing, the largest thing in the frame**, his folded chair under his arm. "
                        "Behind, at the frame's left edge, the robot hooks the tag (REVIEW · TOMORROW) back on the crown",
               line(("DON", "Good evening, Dad."), ("FATHER", "Review.")), "Don's cup comes down slowly",
@@ -90,7 +90,7 @@ NEW_TEXT = {
                         "the report stays on the floor**", reaction="Don watches him go", sound="chair clack; steps"),
 }
 NEW_STAGE = {
-    "1.4a": st("L", ["father", "don", "robot"], "L"),
+    "1.4a": st("LL", ["father", "don", "robot"], "L"),       # LL: the low camera (Tomas 14 Dec)
     "1.4b": st("L", ["father", "don"], "L"),
     "4.2b": st("E", ["don", "father"], "L"),
     "5.8b": st("T", ["don"], "L"),

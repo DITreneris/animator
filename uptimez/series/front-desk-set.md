@@ -74,7 +74,7 @@ S6 setups at zoom 1.9–2.7 lost the room's space. E16 moved to the canon room, 
 (`bp_set`, 960×540 world, F 400, planes BACK 418 / MID 458 / FRONT 500) through `pt_room`'s 9:16 view, as *Saved to
 Cloud* did. This page stays the room for episodes 10–15; nothing here changed.
 
-- Marks, cameras and props: `src/rv_set_bp.py` (`MARKS`, `CAMS_V3`: W R T L E D, D = Saved to Cloud's `CAM_DESK`
+- Marks, cameras and props: `src/rv_set_bp.py` (`MARKS`, `CAMS_V3`: W R T L E D, plus `CAM_LL` for 1.4a only (14 Dec); D = Saved to Cloud's `CAM_DESK`
   735, 262, 2.0); props v2 `src/rv_props2.py`; the night `src/rv_night_bp.py`. Shot plan:
   `the-review/the-review-shotplan-v1.md`.
 - **The set gate:** `set_gate.PROPS` holds this page's throne (452). E16's throne is at 430 on the canon room, so E16

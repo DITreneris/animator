@@ -484,3 +484,9 @@ if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sy
     import rv_board3 as b3
     b3.install()
     plan_v3(os.path.join(EP, "rv_shotplan_v1.png"))
+
+
+# camera LL (14 Dec, Tomas "daryk mažesnę kamerą žemą", then "įrašyk" on LL-b): the low camera for 1.4a only, Father's
+# entrance over Don on the floor (lesson 6, docs/lessons.md 491); rv_cam_low.py drew the choice (rv_cam_LL_v1.png)
+CAM_LL = ((520, 415, 1.85), "1.4a only: Father's entrance, low, over Don on the floor")
+CAST_LL = [("Father", _father(470, 480, look=(0.6, 1.0))), ("Don", _don_floor(560, 528))]

@@ -23,7 +23,7 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 1.1 | T | Don asleep across the throne | frame 0 (K1) | — | — | TOMORROW, wedged | tail over his belly, folded |
 | 1.2 | L | Don on his back on the floor | cup straight up | DON "Pam! Coffee." (Pam off, addressed) | — | — | tail beside him |
 | 1.3 | D | Pam | reads MY GARAGES, looks at the cup, turns the page | — | — | — | — |
-| 1.4a | L | Father (standing over Don), Don on the floor | Father walks in (mid-step) and stops over Don; Don, cup still up, opens his eyes | DON "Good evening, Dad." / FATHER "Review." (was "Dad. Good evening.": the voice says "That", 14 Dec) | folded, under his arm | — | — |
+| 1.4a | **LL** | Father (standing over Don), Don on the floor | Father walks in (mid-step) and stops over Don; Don, cup still up, opens his eyes | DON "Good evening, Dad." / FATHER "Review." (was "Dad. Good evening.": the voice says "That", 14 Dec) | folded, under his arm | — | — |
 | 1.4b | L | Father, Don | Father unfolds the chair on the tape | DON "...Tomorrow?" / FATHER "Yesterday too." | neutral | — | — |
 | 1.5 | I | the chair's short leg | the Client's hand slides the folded paper under it | — | neutral → fixed | — | wedge |
 | 1.6 | L | Father seated, the Client (at the desk's left front) | Father sits, leans hard: nothing moves; his eyes to the throne, then the Client; the Client looks up at OUR FIRST CLIENT | — | fixed | — | — |
@@ -74,7 +74,7 @@ crown TOMORROW / TODAY; needle G Y O R (in the inserts only); report u (0 folded
 | 7.1 | W | Don | unhooks the tag, folds it, wedges it under the caster; picks up the tail, lies across the throne | — | — | TOMORROW → wedged | the tail, folded |
 | 7.2 | T | Don asleep, the robot behind (UPTIME 100%) | = 1.1 → frame 0 | — | — | wedged | — |
 
-**Count:** W 7 · R 3 · T 12 · L 11 · E 7 · D 2 · I 10 = 52 shots (v6: 47; +7 new, −1 cut, 4.3 folded into 4.2b).
+**Count:** W 7 · R 3 · T 12 · L 10 · LL 1 · E 7 · D 2 · I 10 = 52 shots (LL added 14 Dec: Tomas, the low camera for 1.4a) (v6: 47; +7 new, −1 cut, 4.3 folded into 4.2b).
 14 lines (as process §7): Don 8, Father 3, Pam 1, the robot 1, the panel 1. Every two-speaker line sits in a frame with both.
 
 ## What this table decides that nothing before it did (for Tomas)
