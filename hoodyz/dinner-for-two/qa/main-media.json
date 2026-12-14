@@ -1,6 +1,6 @@
 {
   "file": "review/Dinner_for_Two_G4_1.mp4",
-  "sha256": "b68e6cdd35ea973b139a68b7df9397795b98d00fb283d5f74e95cdb24f636b4e",
+  "sha256": "d8ce4df8fc615b635892f998de0c6a36ceb8df79b2d0638e02c0d8bfed884b3c",
   "streams": [
     {
       "index": 0,
@@ -14,8 +14,6 @@
       "height": 1920,
       "coded_width": 1088,
       "coded_height": 1920,
-      "closed_captions": 0,
-      "film_grain": 0,
       "has_b_frames": 2,
       "sample_aspect_ratio": "1:1",
       "display_aspect_ratio": "9:16",
@@ -38,7 +36,7 @@
       "start_time": "0.000000",
       "duration_ts": 258048,
       "duration": "16.800000",
-      "bit_rate": "4674520",
+      "bit_rate": "4674864",
       "bits_per_raw_sample": "8",
       "nb_frames": "504",
       "nb_read_frames": "504",
@@ -68,7 +66,7 @@
         "language": "und",
         "handler_name": "VideoHandler",
         "vendor_id": "[0][0][0][0]",
-        "encoder": "Lavc61.19.101 libx264"
+        "encoder": "Lavc62.11.100 libx264"
       }
     },
     {
@@ -93,7 +91,7 @@
       "start_time": "0.000000",
       "duration_ts": 806400,
       "duration": "16.800000",
-      "bit_rate": "200456",
+      "bit_rate": "200425",
       "nb_frames": "789",
       "nb_read_frames": "788",
       "extradata_size": 5,

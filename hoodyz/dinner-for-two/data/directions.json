@@ -151,7 +151,7 @@
     "449": "Scrape 1 out",
     "459": "Scrape 2 in",
     "473": "Scrape 2 out • bed ducks",
-    "487": "Single bright tink",
+    "484": "Single bright tink",
     "498": "Let tail resolve"
   },
   "tracks": {
@@ -869,11 +869,11 @@
         "three + one caught"
       ],
       [
-        481,
+        478,
         "three + one falling"
       ],
       [
-        487,
+        484,
         "three + one on P2"
       ]
     ],
@@ -1155,11 +1155,11 @@
         0
       ],
       [
-        481,
+        478,
         0
       ],
       [
-        487,
+        484,
         100
       ]
     ],

@@ -7,7 +7,7 @@ import json,csv,subprocess,sys,hashlib
 import art
 from poses import ROW,CHIP_FALL,CHIP_LAND
 from render import BASE
-from version import V,CHANGED,DECLARED
+from version import CHANGED,DECLARED,S5_CHANGED
 Q=Path('qa')
 full='review/Dinner_for_Two_G4_1.mp4'
 clean='review/Dinner_for_Two_G4_1_clean.mp4'
@@ -84,7 +84,7 @@ def main():
     assert all(paths[f]['props']['chip'][1]<paths[f+1]['props']['chip'][1] for f in range(CHIP_FALL,CHIP_LAND))
     assert paths[CHIP_FALL]['props']['chip'][0]>paths[CHIP_FALL-1]['props']['chip'][0]
     prior=json.loads((Q/'s5-match.json').read_text())
-    assert len(prior)==75 and all(matched==(int(num)>=V['s5_matched_from']) for num,matched in prior.items())
+    assert len(prior)==75 and all(matched==(int(num) not in S5_CHANGED) for num,matched in prior.items())
     assert json.loads((Q/'source-delta.json').read_text())['changed']==CHANGED
     remarks={15:'tongs shut',118:'plug',184:'palm',185:'hold',236:'cloth over eyes',258:'drive starts, no cut',286:'tray stopped',294:'seat',339:'eyes and towel',356:'title changes',446:'shaving',471:'chip',CHIP_LAND:'landing'}
     with (Q/'spikes.csv').open('w',newline='') as file:

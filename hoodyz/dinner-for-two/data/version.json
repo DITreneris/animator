@@ -2,8 +2,13 @@
   "version": "G4.2",
   "baseline": "G4.1",
   "baseline_sources": "data/G4.1-source.sha256",
-  "changed_from_baseline": [],
-  "s5_matched_from": 459,
+  "changed_from_baseline": [
+    [478, 486, "chip retime: hang F474-477, fall F478-483, land F484"]
+  ],
+  "s5_changed": [
+    [0, 458, "G4.1 opening and frames before the S5 ending"],
+    [478, 486, "chip retime"]
+  ],
   "declared_motion": [
     [121, 128, "continuous I to M pull-back, no cut"],
     [339, 339, "eye reveal and towel drop"]
