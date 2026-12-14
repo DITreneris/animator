@@ -447,7 +447,7 @@ def still(sid):
         B.SHOTS.pop(sid, None)
 
 
-def sheet(out, sids):
+def sheet(out, sids, title="act I v1"):
     tiles = []
     for sid in sids:
         im, faults, note = still(sid)
@@ -459,7 +459,7 @@ def sheet(out, sids):
     Sh = Image.new("RGB", (20 + n * (tw + 16), 56 + th + 150), (246, 244, 238))
     d = ImageDraw.Draw(Sh)
     fb = ImageFont.truetype("DejaVuSans-Bold.ttf", 16); f = ImageFont.truetype("DejaVuSans.ttf", 11)
-    d.text((20, 16), "APPROVED. (E16) board v4 · act I v1 · night, canon room, real cast, canon hands", fill=(0, 0, 0), font=fb)
+    d.text((20, 16), "APPROVED. (E16) board v4 · %s · night" % title + " canon room, real cast, canon hands", fill=(0, 0, 0), font=fb)
     for i, (sid, im, fl, note) in enumerate(tiles):
         x0 = 20 + i * (tw + 16)
         Sh.paste(im.resize((tw, th), Image.LANCZOS), (x0, 50))
