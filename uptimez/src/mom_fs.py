@@ -64,6 +64,9 @@ def _hair_nohat(curler):
     return draw
 
 
+LID = [None]   # opt-in: the glare's upper lids lowered, 0..1 (None draws as before)
+
+
 def _faces(inner_eyes, inner_brows, inner_mouth):
     """mom_bc's sweet, plus the glare."""
     sweet_eyes, sweet_brows, sweet_mouth = mb._sweet(inner_eyes, inner_brows, inner_mouth)
@@ -80,6 +83,8 @@ def _faces(inner_eyes, inner_brows, inner_mouth):
             mo._fill_stroke(c, (1, 1, 1), 2.4)
             c.new_path(); c.arc(x + look[0] * 4.5, ey + 3.4, 3.4, 0, 2 * math.pi); c.set_source_rgb(*INK); c.fill()
             lid = -2.5 if sx < 0 else -4.5                                                       # a third of the eye lidded
+            if LID[0] is not None:                                      # opt-in (13 Dec, ep15b): a blink, 0 open .. 1 shut
+                lid = lid + (9.5 - lid) * LID[0]
             c.save(); c.new_path(); c.save(); c.translate(x, ey); c.scale(11.5, 9.5); c.arc(0, 0, 1, 0, 2 * math.pi)
             c.restore(); c.clip()
             c.new_path(); c.rectangle(x - 14, ey - 14, 28, 14 + lid); c.set_source_rgb(*mo.SKIN_SHADE); c.fill(); c.restore()

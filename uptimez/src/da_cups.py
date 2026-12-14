@@ -26,6 +26,8 @@ BLUE = dpr.BLUE_MUG
 CERAMIC = [True]                  # mug v3 (the review: v2's dark top oval and hard shine read as a metal tankard): matt
                                   # glaze, a light rim, coffee inside, a wider handle ring. False: ds.pam_mug v2 (S8's)
 _IN = [0]
+LABEL = [None]                    # opt-in (split plan, Tomas 8 Dec): her name on the gift mug's front, e.g. "PAM"; None = as v21
+LABEL_KINDS = ("gift", "mustard")
 HC = 22.5                         # the handle's grip point: its ring's outer middle, x from the base's middle (x s)
 
 
@@ -65,11 +67,28 @@ def mug(k, x, y, s, handle=1, kind="mustard", state="rest", name=None):
         c.restore()
         if kind == "gift":                                     # the bow on its body's front, clear of the handle
             dpr.bow_v2(k, x - handle * 3 * s, y - 13 * s, 0.7 * s)
+        if LABEL[0] and kind in LABEL_KINDS and CERAMIC[0]:
+            _label(k, x - handle * 0.5 * s, y - (20.8 if kind == "gift" else 11.5) * s, s * (0.76 if kind == "gift" else 0.86),
+                   LABEL[0])
     finally:
         ds.MUG_V2[0], ds.MUG = keep_v2, keep_col
         _IN[0] -= 1
     g.vessel(k, name or kind, state, handle=(x + handle * HC * s, y - 15 * s), base=(x, y),
              rect=(x - 14 * s - (12 * s if handle < 0 else 0), y - 34 * s, 40 * s, 36 * s))
+
+
+def _label(k, cx, base, s, text):
+    """the name painted on the mug's front, never mirrored with the handle: bold, dark brown, centred."""
+    import cairo as _c
+    c = k.c
+    c.save()
+    c.select_font_face("DejaVu Sans", _c.FONT_SLANT_NORMAL, _c.FONT_WEIGHT_BOLD)
+    c.set_font_size(9.6 * s)
+    e = c.text_extents(text)
+    c.move_to(cx - e.x_advance / 2.0, base)
+    c.set_source_rgb(0.30, 0.17, 0.06)
+    c.show_text(text)
+    c.restore()
 
 
 def thumb_on_handle(k, x, y, s, handle, w, skin):
@@ -162,11 +181,13 @@ def _away(info):
     return (1 if dx > 0 else -1) if abs(dx) > 0.35 else info["arm"]
 
 
-def by_handle(T, s, kind="mustard", out=None, name=None, tilt_jug=None, got=None):
+def by_handle(T, s, kind="mustard", out=None, name=None, tilt_jug=None, got=None, side=None):
     """CUP_GRIP: the vessel first, the fist closed on its handle. got: a dict that receives the vessel's base (x, y)
     and its lip (the jug)."""
+    side_ = side                                                # opt-in (12 Dec): the vessel's side of the hand, fixed for
+                                                                # a carry (the forearm's turn flipped the mug mid-move)
     def obj(k, P, w, info):
-        side = _away(info)                                      # the vessel beyond the hand; its handle toward the hand
+        side = side_ or _away(info)                             # the vessel beyond the hand; its handle toward the hand
         if kind == "jug":
             lip = jug(k, P[0], P[1], s, tilt_jug or 0.0, handle=-side)
             if got is not None:
@@ -186,7 +207,7 @@ def by_handle(T, s, kind="mustard", out=None, name=None, tilt_jug=None, got=None
 
     def front(k, P, w, info):
         if kind not in ("jug", "cup"):
-            side = _away(info)
+            side = side_ or _away(info)
             thumb_on_handle(k, P[0] + side * HC * s, P[1] + 15 * s, s, -side, w, info["skin"])
     j = dict(T=T, pose="CUP_GRIP", obj=obj, front=front, contact="handle", behind=True, reach=True, obj_info=True)
     if out is not None:
