@@ -117,10 +117,11 @@ DON_L9 = (18.95, 21.34, [(18.95, None), (19.45, None), (19.65, (88, 72)), (19.95
 # Robot head tilt (robot_mf head_rot, radians): L10 on "Anonymizing.", L12 on "He won't."
 ROB_TILT = [((26.94, 30.14), [(26.94, 0.0), (27.50, 0.0), (27.72, 1.4), (27.95, 1.0), (28.70, 1.0), (28.95, 2.0),
                               (29.80, 1.5)]),        # 14 Dec: a nod on "Personal" too (the gate: 36 frames still)      # + : -2 took its box out of the safe area     # degrees, rigid about
-            ((37.65, 39.10), [(37.65, 0.0), (37.85, 2.0), (38.30, 1.5)])]                     # the wheel (head_rot's
+            ((37.65, 39.10), [(37.65, 0.0), (37.85, 2.0), (38.30, 1.5)]),
+            ((41.10, 41.85), [(41.10, 0.0), (41.42, 0.0), (41.50, -0.4), (41.62, 2.4), (41.74, 1.8)])]   # its nod at her glance                     # the wheel (head_rot's
 #   screen point is not turned with it: the tail missed the screen)
 # The two slow pushes (grill Q3 "A"): +6 % over the line, toward the speaker's face
-PUSH = {"L11": (36.34, 37.55)}   # L5 dropped: its frame has no room (the DON.CEO plate is cut from x1.02, a hand at x1.01)
+PUSH = {}   # 14 Dec: L11's push broke the frame with her point (gate); the gesture carries the line   # L5 dropped: its frame has no room (the DON.CEO plate is cut from x1.02, a hand at x1.01)
 
 
 # rules-motion 2 "no hold is frozen": breath, torso scale Y 1-2 % on a 90-120 frame sine, a phase per character
@@ -251,6 +252,77 @@ def _proud_talks():
     rs._talk14 = True
 
 
+# ---------------------------------------------------------------- grill 14 Dec (B: the canon minimum + the missing gestures)
+# Each gesture is an amount u (0 rest .. 1 the gesture) on four phases (rules-motion 1): anticipation 12 % the other
+# way, action, overshoot 10 %, settle; and back. Times in v13 seconds (the lines' own windows).
+def _phases(a, b, out_at, back_at, back_end):
+    """keys for u: anticipate at a, reach (1.10) at b, settle 1.0, hold, back from back_at to 0 at back_end"""
+    return [(a - 0.20, 0.0), (a, -0.12), (b, 1.10), (b + 0.18, 0.97), (b + 0.30, 1.0), (back_at, 1.0),
+            (back_end, 0.0)]
+
+
+# the robot (Tomas A): L10 "Personal data detected." its front arm up, the STOP palm (lesson 172); L12 "He won't." its
+# near arm out to screen-left, toward Pam, and down. Arm angles in waiter_kit's convention (0 down, + toward +x).
+ROB_STOP = ((26.94, 30.14), _phases(27.60, 27.90, None, 29.55, 29.95), (20, 0), (70, 95))      # upper arm out, forearm up     # far arm: up, palm out
+ROB_PUMP = ((28.55, 29.30), [(28.55, 0.0), (28.70, -0.15), (28.84, 1.1), (28.98, 0.9), (29.12, 0.15), (29.30, 0.0)],
+            (82, 68))      # 14 Dec: on "Anonymizing." the STOP palm pushes out once (the held arm read as still)
+ROB_POINT = ((37.65, 39.10), _phases(37.78, 38.02, None, 38.55, 38.90), (-20, 0), (-78, -8))   # near arm: out left
+# Pam (Tomas A): L7 a hopeful rise onto her toes (rigid, as Don's L5 lift); L11 "Will Don get it?" her right index
+# to her gift on the counter behind her (canon `point`, the hand `quiet` while the arm rises, rules-hands row 32)
+PAM_RISE = ((15.15, 17.70), [(15.15, 0.0), (15.90, 0.0), (16.02, 3.0), (16.22, -20.0), (16.40, -16.0), (17.20, -16.0),
+                             (17.55, 0.0)])     # 1080 px, - up
+PAM_POINT = ((35.34, 37.65), _phases(36.45, 36.72, None, 37.30, 37.62), (84, -36))   # out from her head (row 32)           # right hand target (body)
+
+
+# rules-lipsync 2: "the loudest syllable of a phrase: a head nod of 2-4 degrees", eased over 3-4 frames. Measured on
+# each line's own loudness (ss_lips_v6.json, v13 frames); the nod is rigid about the feet, on top of the lean.
+def _nods():
+    d = json.load(open(os.path.join(HERE, "ss_lips_v6.json")))
+    who_of = {"PAM": "PAM", "SOF": "SOFIA", "DON": "DON"}
+    out = {"PAM": [], "SOFIA": [], "DON": []}
+    for who, txt, t0, t1 in d["lines"]:
+        if who not in who_of:
+            continue
+        env = d[who][int(t0 * 30):int(t1 * 30) + 1]
+        if not env:
+            continue
+        pk = t0 + (max(range(len(env)), key=env.__getitem__)) / 30.0
+        out[who_of[who]].append(pk - 2 / 30.0)                   # with the mouth: two frames before the sound
+    return out
+
+
+NODS = _nods()
+NOD_DEG = {"PAM": 3.0, "SOFIA": -2.5, "DON": -2.5}                # sign: toward the one they talk to
+
+
+def nod_of(who):
+    if TIME[0] is None:
+        return 0.0
+    t = drawn_time()
+    for pk in NODS.get(who, ()):
+        if pk - 0.25 <= t < pk + 0.45:
+            a = NOD_DEG[who]
+            return _track(t, [(pk - 0.25, 0.0), (pk - 0.12, -0.15 * a), (pk, a), (pk + 0.14, 0.2 * a),
+                              (pk + 0.28, 0.05 * a), (pk + 0.45, 0.0)])
+    return 0.0
+
+
+# the last wide (41.10-41.85, 96 % still in v14l): Pam's eyes go from the floor to the robot (rules-motion 2: a gaze
+# change in 3-4 frames)
+PAM_END_LOOK = ((41.10, 41.85), [(41.10, (0.2, 1.0)), (41.38, (0.2, 1.0)), (41.50, (1.0, 0.1)), (41.85, (1.0, 0.1))])
+
+
+def gest_u(win_keys):
+    (a, b), ks = win_keys[0], win_keys[1]
+    if TIME[0] is None or not (a <= TIME[0] < b):
+        return None
+    return _track(drawn_time(), ks)
+
+
+def _mix(p0, p1, u):
+    return tuple(x + (y - x) * u for x, y in zip(p0, p1))
+
+
 def install():
     """Wrap ss14_board's rig helpers so that, while TIME is set, they draw through ss_anim's live versions."""
     import ss14_board as B
@@ -292,13 +364,38 @@ def install():
             return o_pam(k, mark, pose, face, **kw)
         x, f = S.MARK[mark]
         kw.pop("mouth", None)
+        if _within(PAM_END_LOOK[0]):                           # the last wide: from the floor to the robot (a reaction)
+            ks = PAM_END_LOOK[1]
+            kw["look"] = (_track(drawn_time(), [(t, v[0]) for t, v in ks]),
+                          _track(drawn_time(), [(t, v[1]) for t, v in ks]))
         if _within(PAM_L1):
             ks = PAM_L1[2]
             kw["look"] = (_track(drawn_time(), [(t, v[0]) for t, v in ks]),
                           _track(drawn_time(), [(t, v[1]) for t, v in ks]))
-        ln = lean_of("PAM") or 0.0
-        go = lambda: live(lambda: SA._pam(k, x, f, B.SC["PAM"], pose, face, **kw))
-        return about_feet(k, x, f, breath("PAM"), math.radians(ln), go)
+        ln = (lean_of("PAM") or 0.0) + nod_of("PAM")
+        import pam_mf as pm_
+        import pam_ss as ps_
+        gest = None
+        u = gest_u(PAM_POINT)
+        if u is not None and pose == ps_.POSE_SHY:
+            pose = _mix(ps_.POSE_SHY, ps_.POSE_SHY[:2] + pm_.ik(1, PAM_POINT[2][0], pm_.BT + PAM_POINT[2][1]), u)
+            gest = "point" if u > 0.6 else None
+
+        def go():
+            import hands_ps as hp_
+            o = hp_.GEST[0]
+            if gest:
+                hp_.GEST[0] = (o[0], gest)
+            try:
+                return live(lambda: SA._pam(k, x, f, B.SC["PAM"], pose, face, **kw))
+            finally:
+                hp_.GEST[0] = o
+        sy = breath("PAM")
+        if _within(PAM_RISE[0]):
+            lift = _track(drawn_time(), PAM_RISE[1]) * PX
+            z = k.c.get_matrix()[3] or 1.0
+            sy *= 1.0 - (lift / z) / (300 * B.SC["PAM"])
+        return about_feet(k, x, f, sy, math.radians(ln), go)
 
     def sofia(k, pose="stand", face="neutral", **kw):
         if TIME[0] is None:
@@ -308,7 +405,7 @@ def install():
         if TIME[0] is not None and SOF_L2[0] <= TIME[0] < SOF_L2[1]:
             t = drawn_time()
             kw["look"] = (_track(t, [(a, v[0]) for a, v in SOF_L2_LOOK]), _track(t, [(a, v[1]) for a, v in SOF_L2_LOOK]))
-        ln = lean_of("SOFIA") or 0.0
+        ln = (lean_of("SOFIA") or 0.0) + nod_of("SOFIA")
         go = lambda: live(lambda: SA._sofia(k, x, f, B.SC["SOFIA"], pose, face, seed=95, **kw))
         return about_feet(k, x, f, breath("SOFIA"), math.radians(ln), go)
 
@@ -352,7 +449,7 @@ def install():
             z = k.c.get_matrix()[3] or 1.0                        # the camera's zoom (room -> 540)
             tall = 302 * B.SC["DON"]
             sy *= 1.0 - (lift / z) / tall
-        return about_feet(k, x, f, sy, math.radians(ln or 0.0), draw)
+        return about_feet(k, x, f, sy, math.radians((ln or 0.0) + nod_of("DON")), draw)
 
     def robot(k, mark="ROBOT", pose="stand", face="eager", **kw):
         if TIME[0] is None:
@@ -361,6 +458,20 @@ def install():
         for (a, b), ks in ROB_TILT:
             if TIME[0] is not None and a <= TIME[0] < b:
                 tilt = _track(drawn_time(), _anticipate(ks))
+
+        for spec in (ROB_STOP, ROB_POINT):
+            u = gest_u(spec)
+            if u is not None and pose == "stand":
+                import waiter_kit as w_
+                t0, cr, dr, near, far = w_.POSES["stand"]
+                if spec is ROB_STOP:
+                    far = _mix(spec[2], spec[3], u)
+                    p = gest_u(ROB_PUMP)
+                    if p:
+                        far = _mix(far, ROB_PUMP[2], p)
+                else:
+                    near = _mix(spec[2], spec[3], u)
+                pose = (t0, cr, dr, near, far)
 
         def go():
             keep = SA.CUR[0]                                  # rules-lipsync 2: the mouth leads the sound by 2 frames
