@@ -28,6 +28,60 @@ INK = (0.13, 0.11, 0.10)
 W2, H2 = 1080, 1920
 
 
+GOLD = ((1.00, 0.89, 0.52), (0.96, 0.72, 0.20), (0.78, 0.50, 0.08))     # light, mid, deep
+
+
+def headline_gold(c, txt, y, size=150, max_w=920):
+    """A2 (Tomas, 14 Dec /grill-me: the whole title gold): thumb_ss3's headline (Lilita One, dark outline, soft
+    shadow) filled with a vertical gold gradient, a thin light line on the top edge; 920 px wide at most."""
+    c.select_font_face("Lilita One"); c.set_font_size(size)
+    e = c.text_extents(txt)
+    while e.x_advance > max_w:
+        size -= 4; c.set_font_size(size); e = c.text_extents(txt)
+    x = 540 - e.x_advance / 2
+    c.move_to(x + 8, y + 10); c.text_path(txt); c.set_source_rgba(0, 0, 0, 0.35); c.fill()
+    c.move_to(x, y); c.text_path(txt)
+    c.set_source_rgb(*INK); c.set_line_width(22); c.set_line_join(1); c.stroke_preserve()
+    top, bot = y + e.y_bearing, y + e.y_bearing + e.height
+    g = cairo.LinearGradient(0, top, 0, bot)
+    g.add_color_stop_rgb(0.0, *GOLD[0]); g.add_color_stop_rgb(0.45, *GOLD[1]); g.add_color_stop_rgb(1.0, *GOLD[2])
+    c.set_source(g); c.fill()
+    c.save(); c.move_to(x, y); c.text_path(txt); c.clip()                   # a light rim on the letters' top
+    c.set_source_rgba(1, 0.97, 0.85, 0.55); c.rectangle(x - 10, top - 4, e.x_advance + 20, e.height * 0.16); c.fill()
+    c.restore()
+
+
+def branch(c, corner, seed=0):
+    """A fir branch from a top corner of the cover (1080 px space), drooping inward: the room's garland2 needles
+    (two greens, varied sprigs) along a curve, with a red and a gold bauble hanging from it. corner: -1 left, 1 right"""
+    import random
+    rnd = random.Random(1600 + seed)
+    GRN_D, GRN = HR.GRN_D, HR.GRN
+    x0 = 0 if corner < 0 else W2
+    pts = []
+    for i in range(26):                                     # the stem: in from the corner, sagging
+        u = i / 25.0
+        pts.append((x0 - corner * (-40 + 360 * u), -20 + 190 * u - 110 * u * u))
+    for layer, (col, ln, spread) in enumerate(((GRN_D, 110, 1.25), (GRN_D, 90, 1.05), (GRN, 70, 0.95))):
+        for j, (x, y) in enumerate(pts):
+            k_ = 1.0 - 0.55 * j / len(pts)                  # the sprigs shorter toward the tip
+            for a in (-1.4, -0.9, -0.4, 0.1, 0.6, 1.1, 1.6, 2.1, 2.6):
+                aa = a * spread + 0.4 * math.sin(j * 1.7 + layer * 2.1) + rnd.uniform(-0.15, 0.15)
+                ll = ln * k_ * (0.75 + 0.25 * math.sin(j * 2.9 + a * 3.0))
+                c.save(); c.translate(x, y + layer * 4); c.rotate(aa)
+                c.move_to(0, -7); c.line_to(ll, -2.5); c.line_to(ll, 2.5); c.line_to(0, 7); c.close_path()
+                c.set_source_rgb(*col); c.fill(); c.restore()
+    c.set_source_rgb(*INK); c.set_line_width(5); c.set_line_cap(1)
+    for (bx, by), r, col in (((pts[8][0], pts[8][1] + 96), 40, (0.80, 0.14, 0.16)),
+                             ((pts[16][0], pts[16][1] + 70), 32, GOLD[1])):
+        c.move_to(bx, by - r - 50); c.line_to(bx, by - r); c.stroke()                        # the string
+        c.arc(bx, by, r, 0, 2 * math.pi); c.set_source_rgb(*col); c.fill_preserve()
+        c.set_source_rgb(*INK); c.set_line_width(4.5); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.55); c.arc(bx - r * 0.35, by - r * 0.35, r * 0.22, 0, 2 * math.pi); c.fill()
+        c.rectangle(bx - r * 0.3, by - r - 9, r * 0.6, 11); c.set_source_rgb(*GOLD[2]); c.fill_preserve()
+        c.set_source_rgb(*INK); c.set_line_width(3); c.stroke()
+
+
 def headline(c, txt, y, size=150, col=(1, 1, 1)):
     """thumb_ss3.headline: Lilita One, a dark outline and a soft drop shadow, centred, inside 980 px"""
     c.select_font_face("Lilita One"); c.set_font_size(size)
@@ -50,7 +104,7 @@ class Fr:
         self.heads[who] = out["head"]
 
 
-def stage(cam, draw, title, ty=400, tcol=(1, 1, 1)):
+def stage(cam, draw, title, ty=400, tcol=(1, 1, 1), gold=False):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W2, H2)
     surf.set_device_scale(2, 2)
     c = cairo.Context(surf); c.set_source_rgb(1, 1, 1); c.paint()
@@ -66,7 +120,11 @@ def stage(cam, draw, title, ty=400, tcol=(1, 1, 1)):
     finally:
         HR.lights, HR.bs._fit = keep
     c.save(); c.scale(0.5, 0.5)                             # the title in 1080 px
-    headline(c, title, ty)
+    if gold:
+        branch(c, -1, 0); branch(c, 1, 1)
+        headline_gold(c, title, ty)
+    else:
+        headline(c, title, ty)
     c.restore()
     return surf
 
@@ -105,6 +163,28 @@ def cover_a():
         blank_bar(k, bx + 6 * sc, by - 6 * sc, sc * 1.25, -0.22)
         speed(k.c, bx + 46 * sc, by - 22 * sc, -0.9, ln=34 * sc)
     return stage((554, 338, 2.9), draw, "HAPPY COMPLIANCE.")
+
+
+def cover_a2():
+    """A2 (the review of 14 Dec, Tomas's /grill-me): the title gold and 7 % smaller, fir branches in the top corners;
+    Don's shock mouth smaller (kit.MOUTH 0.45, as the 0:01 joke) and the razor off his cheek; Sofía angry, not
+    horrified; the robot inside the frame; the bar straight, bigger, with its word, no streaks; the cast 40 px up."""
+    import pam_mf as pm
+    import don_xmas as dx
+
+    def draw(k, fr):
+        H.figure(fr, "SOFIA", mark("cSOF", 500, 466), dict(face="furious", look=(1, 0.3)), None, ())
+        H.figure(fr, "ROBOT", mark("cROB", 622, 466), dict(pose="lock", face="eager", side=-1), None, ())
+        bt = -300 * kit.PEOPLE["DON"]["h"] + 78
+        left = pm.ik(-1, -66, bt + 18)                      # the razor held off the cheek
+        kit.MOUTH[0] = 0.45
+        try:
+            out, sc = don_open(k, 560, 512, "shock", (0, 1), pose=(left[0], left[1], dx.POSE_JAW[2], dx.POSE_JAW[3]))
+        finally:
+            kit.MOUTH[0] = None
+        bx, by = 560 - 4 * sc, 512 - 92 * sc
+        HR.bar(k, bx + 4 * sc, by, HR.BAR_HERO[0] * sc * 1.45, HR.BAR_HERO[1] * sc * 1.45, rot=0.0, seed=1431)
+    return stage((563, 344, 2.9), draw, "HAPPY COMPLIANCE.", ty=372, gold=True)
 
 
 def cover_b():
@@ -160,7 +240,8 @@ def main(out):
     os.makedirs(out, exist_ok=True)
     S._measure(); speech.series_look(); hc.enable(); H._poses()
     try:
-        for name, fn in (("A", cover_a), ("B", cover_b), ("C", cover_c)):
+        for name, fn in (("A2", cover_a2),) if os.environ.get("ONLY_A2") else (("A", cover_a), ("B", cover_b),
+                                                                                    ("C", cover_c), ("A2", cover_a2)):
             fn().write_to_png(os.path.join(out, "hc_cover_v12_%s.png" % name))
     finally:
         hc.disable()
