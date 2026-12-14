@@ -368,7 +368,7 @@ SCREENS = {"POSITION VACANT": ["POSITION", "VACANT"], "NOTED.": ["NOTED."], "UPT
            "APPROVER: CEO": ["APPROVER:", "CEO"]}
 
 
-def screen(k, x, y, r, kind, shape="round", face_fn=None):
+def screen(k, x, y, r, kind, shape="round", face_fn=None, pad=1.55):
     """Every screen of the episode in one drawing: the robot's face (round) and the machine's panel (rect). The type
     fills the screen so it reads at 270 px (cold round 4: "unreadable", "covers its face")."""
     c = k.c
@@ -394,7 +394,7 @@ def screen(k, x, y, r, kind, shape="round", face_fn=None):
         c.restore(); return
     ty = y - (r * 0.30 if face else 0)
     c.select_font_face("Inter", 0, 1); c.set_source_rgb(*SCREEN_INK)
-    width = (1.55 if shape == "round" else 2.2) * r
+    width = (pad if shape == "round" else 2.2) * r          # pad: opt-in (props v2, 14 Dec: 1.40, wider margins)
     size = r * (0.58 if len(lines) == 1 else 0.40 if len(lines) == 2 else 0.31)
     c.set_font_size(size)
     wmax = max(c.text_extents(t).width for t in lines)
