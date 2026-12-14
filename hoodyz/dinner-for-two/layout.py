@@ -4,7 +4,7 @@ from math import sin,cos,pi,radians,dist,hypot
 import poses as P
 import stage as S
 from actors import fromlocal
-CENTRES=(12,15,71,75,184,228,258,286,406,415,487)
+CENTRES=(12,15,71,75,184,228,258,286,406,415,P.CHIP_LAND)
 CORE=tuple(n+i for n in CENTRES for i in (-1,0,1))
 ALL=tuple(sorted(P.ROW))
 RANGES=((11,16),(70,76),(183,208),(227,236),(257,294),(405,416),(444,450),(470,488))

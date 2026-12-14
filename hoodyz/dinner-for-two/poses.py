@@ -7,6 +7,14 @@ ROOT=Path(__file__).parent
 KEYS=(58,73,184,236,294,368,444)
 with open(ROOT/'data/frames.csv',encoding='utf-8') as fp:
     ROW={int(r['frame']):r for r in csv.DictReader(fp)}
+def span(column,value):
+    found=[f for f,r in ROW.items() if r[column]==value]
+    assert found and found==list(range(found[0],found[-1]+1)),(column,value)
+    return found[0],found[-1]
+# The last chip: caught on the grater, breaks free, lands on P2. Retime it in data/frames.csv only.
+CHIP_CAUGHT=span('chip','three + one caught')[0]
+CHIP_FALL=span('chip','three + one falling')[0]
+CHIP_LAND=span('chip','three + one on P2')[0]
 HEIGHT=1210
 ROBOT_SCALE=.60*HEIGHT/461.5
 LENGTHS={'H':(179,184),'E':(192,190),'A':(76*ROBOT_SCALE,76*ROBOT_SCALE)}

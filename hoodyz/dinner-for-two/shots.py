@@ -2,13 +2,14 @@
 import csv,math
 from pathlib import Path
 from layout import *
-from poses import ROW,ROOT
+from poses import ROW,ROOT,CHIP_FALL,CHIP_LAND
 with (ROOT/'assets/review-frames.csv').open(encoding='utf-8',newline='') as fh:
     CHAPTERS={r['section']:tuple(int(r[k]) for k in ('first','middle','last')) for r in csv.DictReader(fh)}
 CORE=tuple(k for group in CHAPTERS.values() for k in group)
-EXTRA=(4,11,15,58,112,118,120,124,128,184,236,273,286,294,300,318,338,339,348,355,356,360,368,395,406,415,430,444,470,471,474,480,481,484,487,488)
+CHIP=(CHIP_FALL-1,CHIP_FALL,484,CHIP_LAND)
+EXTRA=(4,11,15,58,112,118,120,124,128,184,236,273,286,294,300,318,338,339,348,355,356,360,368,395,406,415,430,444,470,471,474)+CHIP+(488,)
 SAMPLES=sorted(set(CORE)|set(EXTRA))
-REPEAT=(11,15,71,184,200,236,257,258,273,286,293,294,406,415,444,470,471,474,480,481,484,487,488)
+REPEAT=(11,15,71,184,200,236,257,258,273,286,293,294,406,415,444,470,471,474)+CHIP+(488,)
 # x, y and magnification of source on the master. Never reposition the island.
 CAM={'W':(0,0,1.0),'M':(58,118,1.225),'I':(328,335,1.74),'R':(0,210,1.717)}
 INSERT=(99,900,2.78)
