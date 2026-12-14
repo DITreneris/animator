@@ -25,6 +25,7 @@ OUT = os.path.join(EP, "the-review-script-v6.md")
 
 TEXT = copy.deepcopy(v5.TEXT)
 STAGE = copy.deepcopy(v5.STAGE)
+v5_STAGE = copy.deepcopy(v5.STAGE)                             # v5's staging, kept for board keys of folded shots
 CHANGES = copy.deepcopy(v5.CHANGES)
 HANDS = copy.deepcopy(v5.HANDS)
 START = dict(v5.START)

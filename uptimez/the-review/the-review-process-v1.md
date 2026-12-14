@@ -92,3 +92,42 @@ Original options:
 ## 6. Done means
 
 A master that passes every gate, read correctly by 3 cold viewers on R1–R3 (protect list), judged funny at the end by the P2/P6 people, with the ledger showing every over-budget version's reason, and nothing approved broken on the way.
+
+## 7. Status and the revised order (14 Dec, after two outside audits)
+
+| Phase | State |
+|---|---|
+| P0 Restart | **Done.** Branch `uptimez-the-review` (local), ledger, INDEX row 16 |
+| P1 Paper pass | **Done.** `the-review-chain-v1.md`; S1: D4–D7 = A |
+| P3a Script v6 | **Done.** `src/rv_scenes6.py` → `the-review-script-v6.md`, `rv_timing_v2.json` (47 shots, 61.8 s, 8 lines) |
+| P2a Board v3 | **Done, not approved.** `src/rv_board3.py`: REVIEW at the crown, name badges off, `canon_hands.setup()`, papers by `sheet_hold`, the lying Client by the rig's own arm (`src/rv_client_flat.py`) |
+| Outside audit 1 (visual) | **FAIL 3/10** (hands, holds, body physics). Triage: right on hands and holds. `saucer_hold` and card-nudge canon rows **withdrawn** (animator lock back on uptimez ca166db; the uptimez branch `rows-saucer-hold-card-nudge` stays local). Tomas: "darom kombinacija": talking board first, then B (construction sheets to 8/10) or C (simplify) **only for the shots that survive** |
+| P2b Talking board v1 | **Done.** `src/rv_talkboard.py` → `rv_talkboard_v1.mp4` (sketch, "hands not final"), `the-review-talkboard-questions-v1.md` |
+| Outside audit 2 (comedy, on the talking board) | 5.5/10, concept 9/10. Triage: the reviewer read Father as "Mom" (as two cold viewers did on 28 Nov) and read the climax as "the CEO approves his own review", not "Don withholds approval to keep the chair"; too few words, too much silence. Tomas: **variant A** (keep the premise, fix what reads) |
+
+### v2 dialogue (Tomas, /grill-me, 14 Dec)
+
+| Decision | Pick | What it changes |
+|---|---|---|
+| Opening (1.4) | A | DON (on the floor, cup still up): "Dad. Good evening." / FATHER: "Review." / DON: "...Tomorrow?" / FATHER: "Yesterday too." and flips the ticket to TODAY |
+| Father's lines | A | Three: "Review.", "Yesterday too.", "Good hands." "Executive." is cut; the cheap chair stays as picture |
+| Don, Act V | A | After SALARY $0: "Excellent margins."; 5.10 with the recline: "Executive infrastructure." (replaces "It reclines.") |
+| Climax | A | After the 2 s silence DON (fearful): "...Tomorrow?" Father says nothing, flips the ticket to TOMORROW himself and leaves (the opening's "Tomorrow?" is the punchline) |
+| "Good hands." | A | DON (thinks it is about him): "Thank you, Dad." Father does not look at him; Don looks at his own hands |
+| Dad bigger | A | No name card. The rig stays canon (no rescale, GP 6, lesson 604); bigger IN FRAME: the entrance from a low angle at Don's place, closer shots when he speaks, the largest figure in frame |
+
+14 lines (Don 8, Father 3, Pam 1, the robot "Yes.", the panel). Closed and kept: the robot says only "Yes." (D3), Mom is not in the episode, every joke reads in the picture, Pam's line.
+Left open on purpose: Don's faces (fewer open-mouth "panic", deadpan) on the v7 stills; sound (dry, restrained) at the rough cut; length (42–50 s) after talking board v2.
+
+### The order from here
+
+| # | Step | Out | Stop |
+|---|---|---|---|
+| 1 | **Script v7** | `src/rv_scenes7.py` (delta on v6) → `the-review-script-v7.md`, new shots and lines, timing | Tomas reads it |
+| 2 | **Takes** | the 7 new lines (Don 5, Father 2), 3 variants each, dry, Whisper-checked; Tomas picks by ear | picks |
+| 3 | **Father's shots, stills** | 1.4 entrance (low angle), 1.6, 4.2, 5.x closer; Don's faces reviewed | Tomas "tinka" per still |
+| 4 | **Talking board v2** | the v1 cut with the new lines and stills; the people test (questions sheet v2, plus "who is the old man?") | **S2**: people, sound on |
+| 5 | **Survivors only: B or C** | per surviving hand shot: construction sheet → silhouettes → colour pose sheet → contact close-ups → 6-frame motion (audit 1's sequence, 8/10), or a simpler staging | Tomas per sheet |
+| 6 | Animation, rough cut, polish, master | as §2 P5–P8 | S4, S5 |
+
+Blocker unchanged: animation waits for E15b's master.
