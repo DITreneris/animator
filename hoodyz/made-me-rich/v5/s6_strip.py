@@ -64,7 +64,7 @@ def motion(f):
     pig = (key(f, [(28, -20), (31, -12), (34, -10)]), key(f, [(28, 0), (30, 4), (31, 0)]))
     lean = key(f, [(28, -28), (30, -14), (32, 4), (34, 0)])
     mix = ease_out((f - 29) / 11) if f >= 29 else 0
-    ex = 'shock' if f < 29 else ('mmr_dawn' if f < 32 else 'mmr_hopeful')
+    ex = 'shock' if f < 29 else ('mmr_dawn' if f < 40 else 'mmr_hopeful')   # stage 8 (mute test: the smile came too soon, 'putting it in?'): wide eyes to F39, the smile on 'Trust me.'
     return dict(grip=(28, -30), pig=pig, lean=lean, rot=rot, out=True, beta=beta, mix=mix), ex
 
 

@@ -214,3 +214,10 @@ Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs
 - Picked by measurement and speech recognition (`vo/takes.py`, `vo/fit.py`, `vo/voices.py`): H1 "Make me rich!" = take 1 of rec 81, atempo 1.25 (1.06 s); H2 "I said make ME rich!" = take 1 of rec 82, atempo 1.25 (1.84 s; 1.75x would fit 1.3 s but one take was heard as "make me bridge"); gasp = rec 84 t2; sigh (jaw drop) = rec 85 t4; hopeful "Oh" = rec 86 t3. The effort grunt (rec 83) is not used: the yank falls inside "MAKE ME RICH!".
 - MY AI in the series' locked voice (Kokoro am_puck + 1.35x + echo): "Trust me." 0.64 s, "Reinvesting." 0.68 s, "You said, make me rich." 0.85 s. All nine lines recognised.
 - `timing.py` is now the one source of timing. Only shot 14 grew: 2.5 -> 3.2 s (690-785); the film 26.2 s (786 frames); the first second is unchanged. MY AI's last line ends 0.15 s before the loop's "MAKE ME RICH!".
+
+## Stage 8: blocking animatic and mute tests (14 Dec)
+
+- `animatic.py`: key poses on their frames from `timing.py`, hard cuts, voices only; one link per frame (exact cuts). Continuity PASS (only shot 1's tug and camera move between cuts), no face / safe-zone / tail miss.
+- Mute test round 1 (3 cold viewers): FAIL, 3 of 5 beats. Nobody saw the million, the robot walking out, the coin taken or the 777; all three thought Eva gave him the $100; the pig on the sill read as floating away.
+- Round 2 fixes (one change: a key per story action): shot 2 777 + $1,000,000; shot 3 OUR->ITS with the robot walking out at the right edge; a sill board under the pig; shot 5 the coin's three keys; shot 8 open / grip / thumbs-up; shot 10 the coin in, then 777; shot 13 the $100 drifting from the casino door, ITS->OUR as it lands; shot 1 the smile held to F40.
+- Round 2 (3 new viewers): PASS, 4-5 of 5 each. Left for stage 9: the coin taken from the cup in shot 8 (read as "something white, a cup?"), the cup too small in shot 5, the shock-to-smile in shot 1.
