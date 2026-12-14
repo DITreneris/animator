@@ -7,7 +7,7 @@ Reused, not drawn again: board v3's 1.4 held chair (rv_layouts.held_sheet, the C
 don_on_back, rv_client_flat. Every still runs the hand gate (rv_hands.check against the declared rows), COVER (the
 REVIEW ticket whole or out), the zones (story props out of the dead zones) and an edge / headroom measure.
 
-  python3 rv_board4.py father   ->  ../the-review/rv_board4_father_v7.png (+ the stills in /tmp/rv_b4_*.png)
+  python3 rv_board4.py father   ->  ../the-review/rv_board4_father_v8.png (+ the stills in /tmp/rv_b4_*.png)
 """
 import os
 import sys
@@ -57,8 +57,14 @@ def s14a():
                                          (0,))
         finally:
             dc.FATHER_STEP[0] = None
-        RL.held_sheet(k, held[0], lambda k_, P: pr.folding_chair(k_, P[0], P[1] + 150 * CS - 2, CS, "folded"),
-                      "the folded chair", 14, 130)
+        h0 = held[0]                                          # H1: the canon's clutch (v6, with a side), not
+        P = rh.clutch(k, h0)                                   # board v3's held_sheet (of_cast.clutch, v1)
+        pr.folding_chair(k, P[0], P[1] + 150 * CS - 2, CS, "folded")          # the thing first
+        x_, y_, d_, w_ = rh._local(k, h0)
+        import canon_hands as ch
+        ch.clutch(k, P[0], P[1], w_, h0["skin"], h0["arm"])                    # then the fingers over its edge
+        import da_hand_gate as g_
+        g_.prop(k, "the folded chair", P[0] - 14, P[1], 28, 150 * CS) if hasattr(g_, "prop") else None
         dc.FATHER_HEM[0] = False
         h["father"] = o_f["head"]
         o_d = rpo.don_on_back(k, *DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, 8, 0))   # try 2: no cup on a palm
@@ -166,24 +172,31 @@ def s42():
                     cuff, shadow=False, lw=1.0)
 
     def draw(k):
+        import canon_hands as ch
+        import arm_taper
         cups.install()
         w = cups.hand_w(0.52)                                    # the canon's hand width at the cast's scale
-        # the Client: forearm from the bottom-right edge up to his wrist, the mug, then the fist over its body
-        wx, wy = 618, 392
-        sleeve(k, (666, 480), (646, 436), 7.5, 7.0, co.SHIRT, seed=1)         # the rolled white sleeve
-        sleeve(k, (646, 436), (wx, wy), 6.0, 4.6, co.SKIN, seed=2)            # the forearm
-        d = (wx - 646, wy - 436); n = math.hypot(*d); d = (d[0] / n, d[1] / n)
-        fx, fy = wx + d[0] * 0.55 * w, wy + d[1] * 0.55 * w
-        cups.mug(k, fx, fy + 15 * 0.85, 0.85, handle=-1, kind="mustard", state="held")   # rim and base clear of the fist
-        hp.draw(k, "fist", wx, wy, w, co.SKIN, d, 1)
-        # Father: the velvet sleeve and the white cuff from the left edge, the fingertip just short of the mug
-        tx, ty = 582, 330                                       # the fingertip above the rim, clearly apart
-        sleeve(k, (538, 318), (tx - 2, ty - 1), 6.6, 5.6, dc.VELVET, cuff=(0.97, 0.96, 0.93), seed=3)
-        d2 = (tx - 538, ty - 318); n2 = math.hypot(*d2); d2 = (d2[0] / n2, d2[1] / n2)
-        hp.draw(k, "point_t", tx, ty, w, dc.SKIN_F, d2, -1)
+        # H1: the Client's forearm is the canon's tapered arm from below the frame; its hand (kit.HAND -> hands_ps) a
+        # fist; the mug drawn first where the fist will close
+        sx, sy, a1, a2, ln = 682, 492, 211, -4, 56              # the shoulder off the frame's bottom-right; the hand
+                                                                # at (626, 384), inside, below Father's finger
+        d1 = (math.sin(math.radians(a1)), math.cos(math.radians(a1)))
+        d2 = (math.sin(math.radians(a1 + a2)), math.cos(math.radians(a1 + a2)))
+        hx, hy = sx + d1[0] * ln + d2[0] * ln, sy + d1[1] * ln + d2[1] * ln
+        fx, fy = hx + d2[0] * 0.55 * w * 1.15, hy + d2[1] * 0.55 * w * 1.15
+        cups.mug(k, fx, fy + 15 * 0.85, 0.85, handle=-1, kind="mustard", state="held")
+        with ch.people("fist", "fist"):                          # kit.HAND -> hands_ps (logged by the gate)
+            arm_taper.arm(k, sx, sy, a1, a2, co.SKIN, co.SKIN, 5, ln=ln, w=w)
+        # Father: the canon's insert tap (v10): the pad in the air above the rim, the hand's back, his velvet cuff out
+        # of the frame's left edge
+        ch.tap_insert(k, 580, 392, "left", w, dc.SKIN_F, cuff=dc.VELVET, arm=-1)   # at the mug, apart, under LOST FILES (not over it)
+        import da_hand_gate as g_                               # tap_insert_v10 draws its own hand (not hands_ps.draw):
+        c_ = k.c                                                # logged here as its row, where its pad is
+        g_.HANDS.append(dict(g="tap_insert", at=g_._f(c_, 580, 392), d=(1.0, 0.0), d_user=(1.0, 0.0), arm=-1,
+                             w=w * c_.get_matrix()[0] / g_.S[0]))
         return {}
     return dict(cam=cam, state=dict(tag="TODAY", chair="fixed", mug="none"), behind=[], draw=draw,
-                hands="client: -, fist; father: point_t, -", insert=True,
+                hands="client: -, fist; father: tap_insert, -", insert=True,
                 note="insert (Tomas A): the Client's fist round the caught mug; Father's fingertip in from the left, "
                 "stopped just apart; the line opens 4.2b (lesson 266)")
 
@@ -247,7 +260,7 @@ def sheet_father(out):
     Sh = Image.new("RGB", (20 + 4 * (tw + 20), 60 + th + 140), (246, 244, 238))
     d = ImageDraw.Draw(Sh)
     fb = ImageFont.truetype("DejaVuSans-Bold.ttf", 18); f = ImageFont.truetype("DejaVuSans.ttf", 13)
-    d.text((20, 18), "APPROVED. (E16) board v4 · Father's shots v5 (4.2 insert) · night, canon room, real cast, canon hands",
+    d.text((20, 18), "APPROVED. (E16) board v4 · Father's shots v8 (H1: canon hands) · night, canon room, real cast, canon hands",
            fill=(0, 0, 0), font=fb)
     import textwrap
     for i, (sid, im, fl, note) in enumerate(tiles):
@@ -265,4 +278,4 @@ def sheet_father(out):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["father"]:
-        sheet_father(os.path.join(EP, "rv_board4_father_v7.png"))
+        sheet_father(os.path.join(EP, "rv_board4_father_v8.png"))
