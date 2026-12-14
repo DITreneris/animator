@@ -80,7 +80,7 @@ def passer_hand(c, y, coin_at=None):
     sk = hx('e8b892'); x0, x1 = W + 30, W - 170
     for st, col in ((76, INK), (64, hx('7d8696'))):
         c.move_to(x0, y + 40); c.line_to(x1, y); c.set_source_rgb(*col); c.set_line_width(st); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
-    CV.mitt(c, 'palm', (x1 - 20, y - 4), (-.98, -.2), 50, sk, -1, lw=5)
+    CV.mitt(c, 'palm', (x1 - 20, y - 4), (-.80, .60), 50, sk, 1, lw=5)                  # the thumb on top (was under the hand)
     if coin_at: P.coin(c, *coin_at, .9)
 
 

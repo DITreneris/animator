@@ -122,6 +122,7 @@ Total: 720 frames, 24.0 s. The shortest shots are 1.0 s, so none is under the 0.
 - Frame 0 and frame 719 are composed together.
 - The robot's hand and the $100 have the same centre, size and angle on both sides.
 - The rest of each frame differs: home against the steps, no bracelet against the bracelet. That is the declared exception; the gate measures only the hand and the bill.
+- **G5 picks (13 Dec, Tomas: A):** both ends pushed in to 1.6 on the claw, the claw at screen (540, 1012) in both (frame 0's camera and shot 14's end camera are computed from where the claw is drawn); the $100 in the cup is frame 0's note, flat and upright, half out (the folded note retired). `g5.py`: claw 0.7 px, bill 0.9 px, size and angle 0 — PASS. Shot 14 holds at 1.1 for the two lines, then pushes in to 1.6 (`14e`).
 
 ## 7. Prop timeline
 
@@ -189,3 +190,21 @@ Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs
 - Shot 3: the high five left hanging (B); MY AI walks off onto the sofa's seat with the laptop; the pig on the windowsill (left end); UNPAID readable.
 - Shot 11: the swing alone at the casino door; Eva enters in shot 12.
 - Every arm in reach (0.60-0.95), elbows away from the body, held props under the fingers: `arm_gate.py` passes all 15 shots.
+
+## Stage 6 decisions (13 Dec)
+
+- **Frame 0 OK** (Tomas, after polish round 2): MY AI behind the pig, its claw on the $100 half out of the slot; Hoody's near arm behind the pig, his far palm along the pig's side with **the thumb on top**; camera at the seam zoom 1.5, the claw at (540, 1070).
+- **Shot 1 camera: A.** Hold the seam camera to F29, ease to 1.1 (470, 1060) over F30-F40; "Trust me." from F40.
+- **The first second, A′ (after the 8/10 audit):** F0-F23 three 30 px yanks toward the robot, the pig and the bill going with the claw; F24-F28 Hoody yanks the pig back, it tips 15° back onto its rear feet into his arms, and the bill slides out along the line from the claw (**the grip, the bill's top edge, never slides**); F28 free: the pig drops back with a bounce, Hoody sways back and settles, the bill swings from the claw and hangs; F29-F40 the claw carries it up. A straight lift was not possible: MY AI's arm is at the top of its reach at frame 0.
+- Faces: shock to F28, 'mmr_dawn' F29-F31 (wide eyes, a small grin), then 'mmr_hopeful' (the hopeful grin 13 % smaller): film-local, the shared face kit is not changed.
+- Camera: the seam camera to F28, ease in-out to 1b's camera as clamped (1.1, 491, 1047) over F28-F38, still after.
+- Bubbles: "MAKE ME RICH!" rides with his head (its offset scaled with the camera) and its tail keeps frame 0's side (an opt-in fourth bubble field in `g4.render`); "Trust me." from F40, its tail on the face screen, not the ear.
+- Checked on all 43 frames (`s6_strip.py 1`): elbows 74-145°, the claw within 2 px of its target, safe zones; frame 0 of the strip is the approved still (max diff 0). Deferred to stage 10: breathing, blinks, antenna sway, the arm's clip seam at the claw; mouth to the take in stage 7.
+
+## Stage 6: MY AI's arm, C (Tomas 13 Dec, after "the arm reads as a gripper fixed to its face")
+
+- Cause, measured: behind the pig its shoulder was hidden by the pig's ears, the long two-jaw claw lifted its round hand to the face screen's height, and the arm solve flipped the elbow (33 -> 104 deg) mid-pull. Standing on the desk, no pose showed the shoulder (3,810 reaching poses, all behind the ears).
+- **C:** the desk 80 px wider (x1 690 -> 770); MY AI stands beside the pig (rx ~712), upright; shoulder at its body's side, upper arm over the ear, a real elbow (~105 deg), forearm up to a **short pincer** (`props.pincer`, 44 units, one finger behind the note, one in front) on the note's **top right corner at 130 deg** (from the side put an ear in the elbow's crook: "a pink bow").
+- The arm is drawn once, whole, with ONE outline (`g2.robot_arm_v2`; the rig's body is drawn without it): the clipped second pass left grey hairlines, the rig's extra ink halo read as a black blob.
+- The pull: one elbow branch (each frame's pose the nearest to the last); the pig drags 20 px to Hoody, no tip; the pincer draws 28 px in and 30 up (the most upright pull its arm reaches); the note leaves the slot at ~30 deg off vertical, then settles hanging from its corner without a whip.
+- Shot 14's end takes the note's corner at the same 130 deg (G5: pincer 0.0 px, note 1.6 px); the seam point moved to (540, 1098): 14e's camera could not reach 1070 with the new hand.

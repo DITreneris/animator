@@ -143,20 +143,44 @@ def m_shot12(c):
     g2.eva_shades_hand(c, ex, gy, ES, 'hold_shades', .7)
     c.restore()
 
+CLAW14 = [None]
+SEAM_Z, SEAM_PT = 1.5, (540, 1098)                                                       # 1012: the lowest the claw sits in 14e without the camera leaving the set                                                        # G5 (Tomas 13 Dec, A): both ends of the loop at 1.6, the claw at this screen point
+
+
+def seam_cam(claw):
+    return (SEAM_Z, claw[0] - (SEAM_PT[0] - W / 2) / SEAM_Z, claw[1] - (SEAM_PT[1] - H / 2) / SEAM_Z)
+
+
 def m_shot14(c):
     """MED: Hoody on the steps, the $100 in his cup (bitter); Eva beside him with the shades; MY AI stands on the step, whole,
     its claw (gold bracelet on that wrist) pinching the bill's top. Camera 1.1, as frame 0: the claw and bill at frame 0's size."""
     bg(c, 'street'); eva_on_steps(c, 'amused')
     mouth = g3.hoody_on_steps(c, 'bill', 'deflated')
     step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4; seat_y = SC.STEPS_TOP + step
-    bt = g3.LAST_CUP[0]; top = (bt[0] - 3, bt[1] - 229 * g2.CUP_K_HELD)                       # the bill's top (props.cup 'bill'), from the cup in his fist
-    rgy = seat_y + 2; hand_t = (top[0], top[1] - 66 * AS)
-    rx, b = min(((x_, g3.solve_arm(x_, rgy, AS, -1, hand_t, -.06, bend=30)) for x_ in range(560, 700, 10)), key=lambda t: t[1][0])   # hands round: it steps to where the bent arm reaches
+    bt = g3.LAST_CUP[0]; k_ = g2.CUP_K_HELD
+    top = (bt[0] + P.CUP_BILL_DX * k_, bt[1] - 150 * k_ - 110 * P.SEAM_BILL_K + 6)            # G5: the note's top edge, as frame 0's grip (slot - 110 kb + 6)
+    rgy = seat_y + 2
+    if g2.V2_ANG[0] is None: master(lambda: g2.panel_A('slot'))                         # frame 0's pincer angle
+    ang = g2.V2_ANG[0]; PL = P.PINCER_L * AS
+    contact = (top[0] + 16, top[1] + 2)                                                  # stage 6 C: the pincer on the note's top right corner, as frame 0 (slot - 110 kb + 8, slot x + 16)
+    hand_t = (contact[0] - math.cos(ang) * PL, contact[1] - math.sin(ang) * PL)
+    rx, b = min(((x_, g3.solve_arm(x_, rgy, AS, -1, hand_t, -.06, bend=30)) for x_ in range(560, 760, 10)), key=lambda t: t[1][0])   # it steps to where the bent arm reaches
+    rx, b = min(((x_, g3.solve_arm(x_, rgy, AS, -1, hand_t, -.06, bend=30)) for x_ in range(rx - 8, rx + 9, 1)), key=lambda t: t[1][0])   # G5: to the pixel (the seam)
+    c1, c2 = b[1]; fine = b                                                              # then to a quarter degree
+    for a1 in [c1 + i * .25 for i in range(-8, 9)]:
+        for a2 in [c2 + i * .25 for i in range(-16, 17)]:
+            hp = g3.ST_.hand_rot(rx, rgy, AS, -1, (a1, a2), -.06, None); d = math.hypot(hp[0] - hand_t[0], hp[1] - hand_t[1])
+            if d < fine[0]: fine = (d, (a1, a2), hp)
+    b = fine
     ell(c, rx, rgy + 2, 70, 11); c.set_source_rgba(.1, .12, .2, .28); c.fill()                     # its contact shadow on the step
-    AI.myai(c, rx, rgy, AS, eye='happy', arms=(b[1], g2.ROBOT_REST), rot=-.06, look=(-16, 6))
+    AI.myai(c, rx, rgy, AS, eye='happy', arms=(None, g2.ROBOT_REST), rot=-.06, look=(-16, 6))      # C: the reaching arm drawn once, below, as frame 0's
     BL.bling(c, rx, rgy, AS, arms=(b[1], g2.ROBOT_REST), rot=-.06, shades=False, bracelet=False)
+    hd = b[2]
+    P.pincer(c, hd[0], hd[1], AS, ang, 'back')                                           # the back finger, then the note again over it (the cup's own pass, same place), the arm, the front finger
+    c.save(); c.translate(*bt); c.scale(k_, k_); c.rectangle(-400, -900, 800, 750 + 4); c.clip(); P.bill(c, P.CUP_BILL_DX, -150, P.SEAM_BILL_K / k_, math.pi / 2); c.restore()
+    g2.robot_arm_v2(c, rx, rgy, b[1], -.06)
     c.save(); BL._frame(c, rx, rgy, AS, -.06, None, 0); BL.bracelet_local(c, b[1], -1); c.restore()        # the loop's sign: the bracelet on the pinching wrist
-    P.claw(c, b[2][0], b[2][1], AS, math.pi / 2, 'grip', None)
+    P.pincer(c, hd[0], hd[1], AS, ang, 'front'); CLAW14[0] = hd
     C.ST.cat(c, SC.STREET_MARKS['cat'][0] + 40, SC.STEPS_TOP + 3 * step + 26 - 70, CS, 'awake', look=1)     # the cat in front of its legs, looking at the bill
     REPORT[('14', 'claw to bill top', 'px')] = round(b[0], 1)
 
@@ -178,7 +202,8 @@ def bubble(c, text, size, tip, cx, cy):
 # ------------------------------------------------------------------ the shots
 def shots():
     """(no, name, master surface, camera (zoom, cx, cy), label, faces {name: master pt}, bubbles [(text, speaker, (cx, cy) screen)], placeholder)"""
-    home_slot = master(lambda: g2.panel_A('slot')); home_up = master(lambda: g2.panel_A('up', expr='hopeful'))
+    home_slot = master(lambda: g2.panel_A('slot')); cam0 = seam_cam(g2.CLAW0[0]); RF_0 = g2.ROBOT_FACE[0]; home_up = master(lambda: g2.panel_A('up', expr='hopeful')); RF_1b = g2.ROBOT_FACE[0]
+    _s = cairo.ImageSurface(cairo.FORMAT_RGB24, 8, 8); vector(m_shot14)(cairo.Context(_s)); cam14e = seam_cam(CLAW14[0])   # where the claw ends in shot 14
     ins2 = g3.T1_insert(); casino = SC.draw('casino', bar=False)[0]
     s5 = master(lambda: g3.T2()[1][1])
     s13 = master(g2.panel_B); s11 = m_shot11()
@@ -188,8 +213,8 @@ def shots():
     HO_13, EV_13 = (360, 1150), (110, 1140)
     drive = vector(lambda c: g3.T3_frame('drive', hoody='seated', hoody_expr='disbelief', car_dx=0))
     return [
-        (1, 'HOME MED: frame 0', home_slot, (1.1, 470, 1060), 'OUR MONEY', {'Hoody': HO_A, 'MY AI': RO_A}, [('MAKE ME RICH!', 'Hoody', (470, 600))], False),
-        ('1b', 'HOME MED: "Trust me."', home_up, (1.1, 470, 1060), 'OUR MONEY', {'Hoody': HO_A, 'MY AI': RO_A}, [('Trust me.', 'MY AI', (760, 700))], False),
+        (1, 'HOME MED: frame 0', home_slot, cam0, 'OUR MONEY', {'Hoody': HO_A, 'MY AI': RF_0}, [('MAKE ME RICH!', 'Hoody', (300, 640))], False),
+        ('1b', 'HOME MED: "Trust me."', home_up, (1.1, 470, 1060), 'OUR MONEY', {'Hoody': HO_A, 'MY AI': RF_1b}, [('Trust me.', 'MY AI', (760, 700))], False),
         (2, 'insert: bill slot', ins2, (1.0, 540, 960), 'OUR MONEY', {}, [], False),
         (3, 'HOME MED: high five, shut (greedy)', vector(lambda c: m_home_highfive(c, True, 'greedy')), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_H, 'MY AI': RO_H}, [], False),
         (4, 'HOME CU: his palm (doubt)', vector(lambda c: m_home_highfive(c, False, 'doubt')), (2.0, 500, 1000), 'ITS MONEY', {'Hoody': HO_H, 'palm': (557, 986)}, [], False),
@@ -203,6 +228,7 @@ def shots():
         (12, 'Eva CU at the door: the shades', vector(m_shot12), (5.0, 650, 880), 'ITS MONEY', {'Eva': (638, 853)}, [], False),
         (13, 'STREET MED: Eva sits', s13, (1.0, 540, 960), 'OUR MONEY', {'Hoody': HO_13, 'Eva': EV_13}, [], False),
         (14, 'MED: the cup, the loop (bitter)', vector(m_shot14), (1.1, 491, 1047), 'OUR MONEY', {'Hoody': HO_13, 'MY AI': (610, 1190)}, [('I said make ME rich!', 'Hoody', (300, 790)), ("You said 'make me rich'.", 'MY AI', (700, 890))], False),
+        ('14e', 'END of 14: pushed in on the claw (G5 seam)', vector(m_shot14), cam14e, 'OUR MONEY', {'Hoody': HO_13, 'MY AI': (610, 1190)}, [], False),
     ]
 
 
@@ -229,10 +255,12 @@ def render(shot):
     fpos = {k: cam(v, z, cx, cy) for k, v in faces.items()}
     for k, (x, y) in fpos.items():
         if not (0 <= x <= W and 218 <= y <= 1700): fails.append('FACE %s out (%d, %d)' % (k, x, y))
-    for text, who, (bx, by) in bubbles:
+    for b_ in bubbles:
+        text, who, (bx, by) = b_[:3]; side = b_[3] if len(b_) > 3 else None             # stage 6: an optional locked side (+1 right, -1 left): the tail no longer flips while the camera moves
         tip = fpos.get(who) or fpos.get(who + ' (its line)') or (W / 2, H / 2)
-        if who.startswith('MY AI'): tip_c = (tip[0] + (115 if bx > tip[0] else -115) * z, tip[1] + 10 * z)   # robots: from the side to the face screen, never the antenna
-        else: tip_c = (tip[0] + 100 * z, tip[1] + 30 * z)                                                       # Hoody: beside his ear at mouth height
+        sd = side if side else (1 if bx > tip[0] else -1)
+        if who.startswith('MY AI'): tip_c = (tip[0] + sd * 115 * z, tip[1] + 10 * z)   # robots: from the side to the face screen, never the antenna
+        else: tip_c = (tip[0] + sd * 100 * z, tip[1] + 30 * z)                             # Hoody: beside the ear on the bubble's side, at mouth height (a tail across his hair read as a stick)
         tip_c = (min(max(tip_c[0], 20), W - 20), min(max(tip_c[1], 20), H - 20))
         box = bubble(c, text, 38 if no == 14 else 52, tip_c, bx, by)
         if box[0] < SAFE['x0'] or box[2] > SAFE['x1'] or box[1] < SAFE['y0'] or box[3] > SAFE['y1']: fails.append('SAFE "%s" box %s' % (text, tuple(int(v) for v in box)))

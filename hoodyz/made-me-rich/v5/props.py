@@ -60,6 +60,10 @@ def coin(c, x, y, k=1.0):
 
 
 # ---------------------------------------------------------------- the steps
+SEAM_BILL_K = .45                                                                                     # the $100 at the seam: frame 0's note scale (g2.panel_A kb), on screen the same in the cup
+CUP_BILL_DX = 6                                                                                       # its x in the cup (cup units)
+
+
 def cup(c, x, y, k=1.0, state='empty'):
     """A worn paper cup, no logo (G2 audit: Hoody's world poor and used): a dented rim, a crease, a coffee ring.
     (x, y) = the bottom middle. state: empty / coin (tilted in the mouth) / bill (folded, standing out of it)."""
@@ -69,9 +73,11 @@ def cup(c, x, y, k=1.0, state='empty'):
     ell(c, 0, -150, 58, 13); fs(c, hx('3b3330'), 5)                                                       # the dark mouth (behind)
     if state == 'coin':
         c.save(); c.translate(10, -150); c.rotate(-.5); ell(c, 0, 0, 20, 8); fs(c, hx('e8a63a'), 3); ell(c, 0, 0, 13, 5); c.set_source_rgb(*GOLD); c.fill(); c.restore()
-    if state == 'bill':
-        c.save(); c.translate(10, -176); c.rotate(-.3); rr(c, -26, -56, 52, 100, 4); fs(c, NOTE, 4)        # folded lengthwise, standing in it
+    if state == 'bill_folded':                                                                            # G2's folded note (kept for the record)
+        c.save(); c.translate(10, -176); c.rotate(-.3); rr(c, -26, -56, 52, 100, 4); fs(c, NOTE, 4)
         c.move_to(0, -50); c.line_to(0, 40); c.set_source_rgb(*NOTE_D); c.set_line_width(2); c.stroke(); txt(c, '100', 0, -30, 14, NOTE_D); c.restore()
+    if state == 'bill':                                                                                   # G5 (Tomas 13 Dec, A): frame 0's note, flat and upright, half out
+        c.save(); c.rectangle(-400, -900, 800, 750 + 4); c.clip(); bill(c, CUP_BILL_DX, -150, SEAM_BILL_K / k, math.pi / 2); c.restore()
     body(); fs(c, hx('ece4d4'), 6)
     c.move_to(-52, -106); c.line_to(52, -106); c.line_to(48, -62); c.line_to(-48, -62); c.close_path(); fs(c, hx('a9794c'), 4)   # the sleeve
     c.move_to(-18, -140); c.line_to(-22, -112); c.set_source_rgb(*hx('b8ad98')); c.set_line_width(3); c.stroke()                 # the dent's crease
@@ -282,6 +288,25 @@ def claw(c, x, y, s, ang=0.0, state='open', holding=None):
         c.restore()
     ell(c, 0, 0, AI.HAND_R + 4, AI.HAND_R + 4); fs(c, hx('ffffff'), 6)
     ell(c, 0, 0, 7, 7); fs(c, hx('c9d3e0'), 3)                                                          # the hinge cap
+    c.restore()
+
+
+PINCER_L = 44                    # local units: hand centre to the fingertips
+
+
+def pincer(c, x, y, s, ang=math.pi / 2, layer='front'):
+    """Stage 6 v2 (Tomas 13 Dec): MY AI's SHORT pincer on its round hand at (x, y), pointing along ang: two thick, short
+    fingers whose tips close on one point PINCER_L out (the grip). layer 'back': the finger behind the held thing (drawn
+    before it, grey); 'front': the finger over it (drawn after it, white). The long two-jaw claw read as a tool fixed to
+    its face; at feed size a finger must be ~5 px wide (16 units)."""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    q = 1 if layer == 'back' else -1
+    r0 = AI.HAND_R - 4
+    c.move_to(r0, q * 2); c.line_to(r0, q * 19)                                    # the root on the hand's rim
+    c.curve_to(r0 + 14, q * 20, PINCER_L - 6, q * 14, PINCER_L + 2, q * 3)        # the outer edge curls in to the tip
+    c.curve_to(PINCER_L + 3, q * 0, PINCER_L, -q * 2, PINCER_L - 4, -q * 2)       # the tip, just past the centre line
+    c.curve_to(PINCER_L - 12, -q * 1, r0 + 8, q * 2, r0, q * 2); c.close_path()
+    fs(c, hx('c9d3e0') if layer == 'back' else hx('ffffff'), 5)
     c.restore()
 
 
