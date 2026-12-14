@@ -1733,3 +1733,13 @@ review of 2/10. What went wrong, in the order it cost time:
   while animator's `canon.lock` already pointed at it. Compare the PR's head sha with the local branch before saying
   merged.
 
+
+## 294.
+
+**Secret Santa v14 (14 Dec): the canon room, then the canon rules, then the gates that were never run.**
+- **An arm in the middle of the frame needs its owner, and the robot keeps its own hands.** v13's three stamps hung on an arm from the corner (two of them) and on a second, different arm (the third). One function for all three (`ss14_stamp_owner`): the robot itself behind the tag, its rig arm and round hand on the knob, the elbow kept at 80–140° by shortening the stamp's lift, not by stretching bones (lessons 186, 221, 268, 926). Where the robot cannot fit (the APPROVED insert's stamp is wider than half the frame), no arm at all: a bigger stamp lifts off by itself (lesson 1060).
+- **Run `tools/motion_gate.py` and `tools/loop_gate.py` before calling a render finished.** v14c passed every board gate and failed the motion gate (42 frozen frames, digital zero under the hold). Each fix uncovered the next frozen stretch (the glasses insert held 34 frames while Don spoke; the robot's line). Add `--voice` boxes: M3 needs the mouth to move, and the robot's screen mouth had to be driven from its own visemes.
+- **A bed nobody hears is no bed.** It sat 23 dB under the voices. At 11.5 dB, with a ring-out on the stamp and the theme back under the last lines, the film sounds festive with no new music. Place every sound through the picture's own time map (`ss14_timemap`), and master with the true peak 0.7 dB lower than the target, because the AAC encode overshoots.
+- **Cold viewers found the ending (2 of 2): a tag that falls in two drawings is not seen.** It now falls for 0.4 s while her eyes follow it. Three new viewers read it. Their shared note was left on purpose: the new tag appears already written.
+- **Before generating a voice, search the repo for the word.** Don's "Sofía." was heard as "Soviet" even alone. The same word cut from `on_voices/don_sofia.wav` is heard as "Sofia".
+- Release mode at 1080 (`ss14_hi`): surfaces made at 2x with a device scale. Code that reads pixels on a 540 grid gets the logical grid. The bubble gate already reads the device scale.
