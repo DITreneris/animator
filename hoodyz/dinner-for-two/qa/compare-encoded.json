@@ -1,0 +1,17 @@
+{
+  "main": {
+    "same_frames_from_31": 414,
+    "same_frames_from_48": 414,
+    "last_nonidentical": 95,
+    "largest_MAE_from_31": 0.247007,
+    "lowest_PSNR_from_31": 47.69
+  },
+  "AAC_SHA256_same": "41927e684b76d63f1ca320dd40314c09facecf81e90d6b02516129e20f122b3e",
+  "clean": {
+    "same_frames_from_31": 456,
+    "same_frames_from_48": 456,
+    "last_nonidentical": 47,
+    "largest_MAE_from_31": 0.2377,
+    "lowest_PSNR_from_31": 48.49
+  }
+}

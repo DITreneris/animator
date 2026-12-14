@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Peržiūra 02</title>
+<style>
+*{box-sizing:border-box}body{background:#101929;color:#faf8ee;font:17px/1.5 system-ui,sans-serif;margin:0}main{width:min(570px,92%);margin:0 auto;padding:24px 0 42px}header{font-weight:750;font-size:13px;color:#ffce42;letter-spacing:2px;display:flex;justify-content:space-between;border-bottom:1px solid #3b485b;padding:0 0 12px}section{margin-top:24px}h1{font-size:clamp(28px,6.6vw,43px);line-height:1.13;letter-spacing:-.03em}p{color:#c6d3e2}button,a{font:inherit;font-weight:720;color:#162037;background:#ffcd37;padding:13px 20px;min-height:48px;display:inline-block;border:0;border-radius:8px;cursor:pointer;text-decoration:none}button:disabled{opacity:.42;cursor:default}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #5cccf5;outline-offset:3px}label{display:block;font-weight:660;margin:20px auto 16px}textarea{width:100%;font:400 16px/1.42 system-ui,sans-serif;resize:vertical;min-height:70px;color:#f9fbff;background:#1a293f;padding:12px;border-radius:8px;border:1px solid #55667c;display:block;margin:7px 0 0}small{display:block;color:#9daec2;margin-top:22px;font-size:14px}#screen{margin:0;text-align:center}body.watch main{padding:0}body.watch header{display:none}video{display:block;max-height:88vh;max-height:88dvh;width:min(100%, 42vh, 354px);aspect-ratio:9/16;margin:1vh auto;object-fit:contain;background:#0a101a;pointer-events:none}#cont{font-size:15px;margin-top:5px}#err{color:#ffb894}#out{font:400 15px/1.5 system-ui,sans-serif;background:#1c2a3e;border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}#copy{color:#fff8df;background:#293b52;margin-top:10px}#actions{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}[hidden]{display:none!important}</style>
+</head><body><main>
+<header>PERŽIŪRA &nbsp; 02 <span id="step">1 / 3</span></header>
+<noscript>Atverk failą naršyklėje, kurioje leidžiama vykdyti „JavaScript“.</noscript>
+<section id="before">
+<h1>Ką pamatei?</h1>
+<p>Pažiūrėk vieną trumpą filmuką be garso. Jis truks apie 17 sekundžių. Po peržiūros papasakosi, kas įvyko.</p>
+<p>Žiūrėk kaip įprastai. Filmukas bus parodytas vieną kartą.</p>
+<button id="go">Žiūrėti</button>
+<small>Vardo ir el. pašto nereikia. Atsakymai lieka šiame lange, kol pats juos išsisaugosi. Perkrovus puslapį jie išnyks.</small>
+</section>
+<section id="screen" hidden>
+<video id="film" playsinline muted preload="metadata" disablepictureinpicture aria-label="Trumpa begarsė animacija" src="data:video/mp4;base64,%%VIDEO%%"></video>
+<button id="cont" hidden>Tęsti peržiūrą</button>
+</section>
+<div id="err" role="status"></div>
+<section id="first" hidden>
+<h1>Kas nutiko?</h1>
+<label for="story">Papasakok draugui nuo pradžios iki pabaigos savais žodžiais.</label>
+<textarea id="story" rows="7" placeholder="Įstrigo tik dalis? Užrašyk, ką atsimeni."></textarea>
+<p>Perėjus toliau šis pirmas įspūdis liks užfiksuotas.</p>
+<button id="lock" disabled>Toliau</button>
+</section>
+<section id="more" hidden>
+<h1>Dar keli klausimai</h1>
+<p>Klausimą gali praleisti, jei atsakymo neprisimeni.</p>
+<label>Kas ko norėjo pačioje pradžioje? Iš ko tai supratai?<textarea id="q1" rows="2"></textarea></label>
+<label>Kas pakeitė įvykių eigą? Ką konkrečiai matei?<textarea id="q2" rows="2"></textarea></label>
+<label>Kuo viskas baigėsi ir kuris vaizdas labiausiai įstrigo?<textarea id="q3" rows="2"></textarea></label>
+<label>Kur buvo juokinga, neaišku ar per lėta? Jei niekur, taip ir parašyk.<textarea id="q4" rows="2"></textarea></label>
+<label>Ar po dviejų sekundžių būtum žiūrėjęs toliau? Kodėl?<textarea id="q5" rows="2"></textarea></label>
+<button id="finish">Parengti atsakymus</button>
+</section>
+<section id="last" hidden>
+<h1>Ačiū!</h1>
+<p>Nukopijuok atsakymus arba išsaugok CSV. Perduok juos žmogui, kuris parodė filmuką.</p>
+<div id="actions"><a id="download" download="02_atsakymai.csv">Išsaugoti CSV</a><button id="copy">Kopijuoti tekstą</button></div>
+<p role="status" id="status"></p><pre id="out" tabindex="0"></pre>
+</section>
+</main><script>
+'use strict';
+const by=id=>document.getElementById(id);
+const film=by('film');
+const pages=['before','screen','first','more','last'];
+let phase='before',firstAnswer='',started=false;
+function page(n){
+ phase=n;
+ for(const id of pages) by(id).hidden=(id!==n);
+ document.body.classList.toggle('watch',n==='screen');
+ by('step').textContent=({before:'1 / 3',first:'2 / 3',more:'3 / 3',last:'✓'})[n]||'';
+ window.scrollTo(0,0);
+}
+function fail(){
+ if(phase!=='screen')return;
+ by('cont').hidden=false;
+ by('err').textContent='Jei atkūrimas nepasileidžia, atverk atsisiųstą HTML failą tiesiogiai naršyklėje su MP4 palaikymu.';
+}
+function play(){
+ by('cont').hidden=true;by('err').textContent='';film.muted=true;
+ const p=film.play();if(p&&p.catch)p.catch(fail);
+}
+by('go').onclick=()=>{if(phase!=='before')return;page('screen');play();};
+by('cont').onclick=()=>{if(phase==='screen'&&!film.ended)play();};
+film.onplaying=()=>{started=true;by('cont').hidden=true;by('err').textContent='';};
+film.onerror=fail;
+film.onpause=()=>{if(phase==='screen'&&!film.ended)by('cont').hidden=false;};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='screen'&&!film.ended)film.pause();});
+film.onended=()=>{if(phase==='screen'&&started){by('err').textContent='';page('first');}};
+by('story').oninput=()=>{by('lock').disabled=!by('story').value.trim();};
+by('lock').onclick=()=>{
+ if(phase!=='first'||!by('story').value.trim())return;
+ firstAnswer=by('story').value.trim();by('story').readOnly=true;page('more');
+};
+function safeCell(s){
+ let val=s.replace(/\r\n?/g,'\n');if(/^\s*[=+\-@]/.test(val))val="'"+val;
+ return '"'+val.replace(/"/g,'""')+'"';
+}
+by('finish').onclick=()=>{
+ if(phase!=='more')return;
+ const labels=['Pirmas pasakojimas','Pradžia ir tikslai','Kas pakeitė eigą','Pabaiga ir įstrigęs vaizdas','Juokas, neaiškumai, tempas','Ar po 2 s žiūrėtų toliau'];
+ const answers=[firstAnswer,...[1,2,3,4,5].map(i=>by('q'+i).value.trim())];
+ const pairs=labels.map((a,i)=>[a,answers[i]]);
+ const csv='\ufeff'+[['klausimas','atsakymas'],...pairs].map(r=>r.map(safeCell).join(',')).join('\r\n')+'\r\n';
+ by('download').href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ by('out').textContent=pairs.map(r=>r[0]+'\n'+(r[1]||'—')).join('\n\n');
+ page('last');
+};
+by('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(by('out').textContent);by('status').textContent='Nukopijuota.';}
+ catch(e){const r=document.createRange();r.selectNodeContents(by('out'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);by('status').textContent='Tekstas pažymėtas. Pasirink „Kopijuoti“.';}
+};
+</script></body></html>

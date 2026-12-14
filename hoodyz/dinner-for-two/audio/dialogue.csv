@@ -1,0 +1,6 @@
+speaker,line,in_frame,last_frame,in_sample,out_sample_exclusive,copy,voice
+Hoody,h_two,2,36,3200,59200,Dinner for two.,pending
+MY AI,ai_on,48,63,76800,102400,On it!,pending
+Hoody,h_that,144,179,230400,288000,She can't eat THAT!,pending
+MY AI,ai_know,300,318,480000,510400,I know.,pending
+MY AI,ai_ram,395,430,632000,689600,"More RAM, please.",pending

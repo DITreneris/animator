@@ -1,0 +1,12 @@
+{
+  "repo": "DITreneris/animator",
+  "base": "hoodyz",
+  "files": {
+    "perfect-date/kit.py": "d64e6599115c4e6a04c430e4635ea72a3d56988b",
+    "perfect-date/characters/eva.py": "0afd5e7ba5c69f1def71158b14e3acd2868e25df",
+    "perfect-date/characters/myai.py": "83c7778b61a61a01204fc2c346ab36fa1921d228",
+    "just-one-line/fight.py": "f355feb78659393b432636d9032abda23bd7278e",
+    "just-one-line/kp.py": "7b1af181d311e81dbb043c73d3003023f9d8d1a3",
+    "CLAUDE.md": "7c1656d8f3ba4d228f8c84074939ae30eff1783f"
+  }
+}

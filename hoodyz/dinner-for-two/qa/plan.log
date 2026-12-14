@@ -1,0 +1,26 @@
+PASS | 24 schedule checks | 24 injected faults caught
+PASS coverage
+PASS clock
+PASS seven cuts
+PASS shot frames
+PASS beat coverage
+PASS line windows
+PASS bubbles
+PASS tongs handoff
+PASS bib handoff
+PASS free hand
+PASS two frame hold
+PASS cloth transfer
+PASS blindfold
+PASS tray contact
+PASS half turn
+PASS drive curve
+PASS plate paths
+PASS meal continuity
+PASS reveal
+PASS rail after recognition
+PASS fork and tools
+PASS two strokes
+PASS chip landing
+PASS editorial restart
+504 frames | 16.8 s | F294 to F339 = 45 frames | planning data only

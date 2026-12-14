@@ -1,0 +1,35 @@
+frame,sample,sec,cue
+0,0,0.000000,Kitchen room tone
+15,24000,0.500000,Tongs click 1
+24,38400,0.800000,Tongs click 2
+38,60800,1.266667,Dinner music in
+60,96000,2.000000,Wet twirl
+80,128000,2.666667,Cloth snap
+118,188800,3.933333,Plug clacks • music out
+155,248000,5.166667,Air swish
+157,251200,5.233333,Tongs on rest
+184,294400,6.133333,Soft palm stop
+194,310400,6.466667,Screw 1 ping
+202,323200,6.733333,Screw 2 ping
+208,332800,6.933333,Small chip tick
+215,344000,7.166667,Shaker down
+228,364800,7.600000,Tuck pulls free
+236,377600,7.866667,Cloth whump
+247,395200,8.233333,Heel plant
+260,416000,8.666667,Wood roll starts
+286,457600,9.533333,Wood roll stops
+294,470400,9.800000,Short stool squeak
+300,480000,10.000000,Music returns low
+305,488000,10.166667,Fork lifts
+330,528000,11.000000,Duck bed for reaction
+339,542400,11.300000,Dry pause
+350,560000,11.666667,Small exhale
+375,600000,12.500000,Dinner bed returns
+379,606400,12.633333,Fork clink
+406,649600,13.533333,Handle lift
+435,696000,14.500000,Scrape 1 in
+449,718400,14.966667,Scrape 1 out
+459,734400,15.300000,Scrape 2 in
+473,756800,15.766667,Scrape 2 out • bed ducks
+487,779200,16.233333,Single bright tink
+498,796800,16.600000,Let tail resolve

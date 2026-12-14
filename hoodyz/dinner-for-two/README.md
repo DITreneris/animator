@@ -1,0 +1,83 @@
+# Dinner for Two · G4.1
+
+**HOODYZ / ME + MY AI**  
+Darbinis B montažas. Vertikalus 1080 × 1920 vaizdas, 30 kadrų per sekundę, 16,80 s. 504 kadrai nuo F000 iki F503.
+
+## Kas pasikeitė
+
+ME ketina vakarieniauti su Eva ir pats pradeda gaminti. Robotui perėmus žnyples, ME trumpam sugniaužia orą. Pakeisti 31 pirmosios sekundės piešiniai. Nuo F031 išlaikyti ankstesni 473 piešiniai. B montažo stambus lusto planas ir matomas grįžimas į pradžią lieka.
+
+| Kadrai | Kas matyti | Ką stebėti |
+|---|---|---|
+| F000–007 | ME laiko žnyples virš keptuvės, du kitos rankos pirštai pasisuka į vietas prie stalo. | Ar šis gestas reiškia du žmones? |
+| F008–011 | ME rodo į Evą. Robotas pasilenkia. Eva linkteli ir paliečia krūtinę. | Ar aišku, į ką žiūri ME? |
+| F012–014 | Žnyples laiko abu. Robotas pradeda traukti savo pusėn. | 0,10 s ir 76 px tarp rankų atramos taškų. |
+| F015–021 | Robotas paima žnyples. F015 ME išskleidžia delną, F018 sugniaužia orą. | F015–017 atstumas nuo ME suėmimo centro iki lanksto padidėja nuo 102 iki 156 px. |
+| F022–030 | ME nykščiu parodo į save. F024 žnyplės spragteli antrąkart. | Gestas grįžta prie ankstesnės pozos. |
+| F031–503 | Toliau išlieka tie patys veiksmai, tekstas, montažas ir garsas. | F060 pirma porcija, F118 USB, F233 servetėlė, F294 nauja pora, F339 reakcija, F474–487 lustas. |
+
+## Peržiūra
+
+- **review/Dinner_for_Two_G4_1.mp4** yra pagrindinis failas su angliškais dialogo burbulais, laikina muzika ir efektais. Penkių įgarsintų replikų dar nėra.
+- **review/Dinner_for_Two_G4_1_clean.mp4** skirta peržiūrai be teksto ir garso.
+- **review/Dinner_for_Two_G4_1_AB.mp4** abiejų pradžių palyginimas. Viršuje G3b, apačioje G4.1. Vienodo mastelio iškarpos iš abiejų filmų. Pirmas rodymas trunka 1,6 s įprastu greičiu. Antrasis rodo F000–035 keturis kartus lėčiau. Pabaigoje pakartojami F000–047 įprastu greičiu. Iš viso 8 s.
+- **review/Dinner_for_Two_G4_1.png** yra trijų pozų palyginimas.
+- **review/02_Perziura.html** yra neutrali vienkartinė peržiūra žmonėms. Atverti atskirai naršyklėje. Po filmo užfiksuojamas pirmas pasakojimas, paskui atsidaro klausimai. Atsakymai išsaugomi vietoje kaip CSV arba kopijuojami. Niekas automatiškai neišsiunčiama. Jei naršyklė neleidžia atverti vietinio HTML, naudoti švarią MP4 kopiją.
+- **Dinner_for_Two_G4_1.html** pateikta atskirai. Mygtukai G3b ir G4.1 perjungia F000–030 versijas tuo pačiu laiku. Mygtukas „Iki F047“ paleidžia pirmą planą. F031–503 rodomi bendri piešiniai. Galima lėtinti filmą, naršyti visus 504 kadrus ir eksportuoti OK / FAIL pastabas. Kad sutaupytume vietos, šią peržiūrą archyve atstoja atkuriamas šaltinis monitor.html ir pack_inspector.py.
+
+## G4 pakartotinis bandymas
+
+Abiem naujiems DI vertintojams prieš peržiūrą pateikta tik anoniminė vaizdų seka. Pirmus pasakojimus jie pateikė atskirai iš lapų su keturiais kadrais per sekundę. Ankstesnė versija, scenarijus ir vertinimo kriterijai jiems nebuvo rodomi. Vertinant prieinami tik abu pirmieji pasakojimai. Papildomas šios poros vertinimas 8 kadrų per sekundę, 270 px, pradžios bei sandūros lapuose neužbaigtas. Išvados apie tempą ir žiūrovų išlaikymą lieka atviros.
+
+| Veiksmas | C | D | Sprendimas |
+|---|---|---|---|
+| ME įskaičiuoja save ir Evą | Praleido gestą | Praleido gestą | Abu atpažino porą, nė vienas nepaminėjo skaičiavimo pirštais. |
+| Robotas patiekia Evai laidą | Suprato | Suprato | C matė aptarnavimą. D pasakė, kad robotas paima žnyples, tačiau veiksmą palaikė pamokymu. |
+| ME mėgina sutrukdyti. Robotas barsto ir užmeta servetėlę | Suprato | Suprato | Abu atpažino ir peštynes, ir tęsiamą aptarnavimą. |
+| Eva apsuka padėklą, robotas perima ME vietą | Suprato | Suprato | Abu susiejo Evos veiksmą su uždengtomis ME akimis ir nauja pora. Tikslios nusileidimo ant kėdės akimirkos neįvardijo. |
+| ME tampa padavėju ir tarkuoja RAM | Suprato | Suprato | C išskyrė sustingusį veidą. D paminėjo tarkuojamos RAM ir parmezano pokštą. |
+
+**Skaitinė riba pasiekta.** C surinko 4/5, D surinko 4/5. Ankstesnė pora taip pat surinko po 4/5. **Papildomas pradžios kriterijus neįvykdytas.** Abiejų naujų pasakojimų nepakanka tvirtinti, kad skaičiavimas ir netikėtas žnyplių pačiupimas tapo akivaizdūs. Daugiau judesio dar neįrodo, kad ketinimas aiškesnis.
+
+Toliau rekomenduoju patikrinti esamą G4.1 įprastu greičiu su dviem žmonėmis, kurie nematė šios istorijos. Pirmiausia duoti tik neutralią peržiūrą. Po laisvo pasakojimo pasiteirauti, ką veikėjai ketino daryti pradžioje, kas pradėjo veiksmą ir iš ko tai buvo aišku. Po dviejų DI bandymų ratų naujų gestų nepridėčiau, kol nepamatysime žmonių reakcijų.
+
+## Techninė patikra
+
+| Patikra | Išvada |
+|---|---|
+| Planas ir būsena | 66 veiksmai, 504 kadrai. Nepertraukiama laiko juosta. Abiejuose pagrindiniuose MP4 patikrintos 504 laiko žymos. |
+| Kontaktai | 1 778 matavimai, 18 rūšių. Didžiausias nuokrypis 1,07146 px. Rankų ilgio viršijimų nėra. F012–014 du suėmimai, F015 tik roboto suėmimas. |
+| Vaizdo tęstinumas | F031–503 visų 473 PNG šaltinių SHA-256 sutampa su G3b. MP4 suglaudinimas nėra be nuostolių. Pagrindinės kopijos dekoduoto vaizdo skirtumai baigiasi ties F095, švarios kopijos ties F047. Nuo F031 vidutinis skirtumas nė viename kadre neviršijo 0,248 iš 255. |
+| Judesys | Begarsio pirmo plano vidutinis absoliutus šviesumo pokytis pakilo nuo 1,36 iki 3,02. Devyni ankstesni griežtos patikros įspėjimai liko. F121–128 kamera atitraukiama. F339 pakeičiama ME akių išraiška ir nusileidžia servetėlė. Naujo įspėjimo pradžioje nėra. |
+| Informacijos persvara | F236–338 akys uždengtos 103 kadrus. Nuo F294 iki F339 žiūrovas turi 45 kadrus, arba 1,50 s, suvokti padėties pasikeitimą. |
+| Garsas | AAC stereo 48 kHz. Takelio kontrolinė suma sutampa su G3b. Integruotas lygis −14,99 LUFS, tikrasis pikas −1,67 dBTP. Balsai ir galutinė G5 garso patikra lieka atviri. |
+| Sąsaja | Programiškai patikrinti visi 504 vaizdai, 31 perjungimas, 66 veiksmų ribos, 48 kadrų pradžios atkūrimas ir CSV logika. Tikrame telefone dar nebandyta. |
+
+## Failai ir atkūrimas
+
+- data/beats.tsv ir data/frames.csv aprašo dabartinį montažą. data/shot-list-G4-proposed.csv saugo ankstesnį pasiūlymą. Faktinių rankų koordinačių ir žnyplių sąlyčio ieškoti qa/opening.csv.
+- evals/criteria.txt ir evals/silent-key.csv saugo kriterijus. evals/first_C.txt bei evals/first_D.txt saugo pirmus pasakojimus. evals/evidence.csv pateiktos dešimt patikrintų citatų. Dviejų pozicijų skaičiuoklėje evals/results.csv A atitinka C, B atitinka D. evals/people-blank.csv yra tuščias šablonas žmonių porai.
+- baseline aplanke yra palyginimui skirtos G3b kopijos. Tų pačių šaltinių kontrolinės sumos nurodytos data/G3b-source.sha256. S5 patikroje sutampa visi 45 pabaigos piešiniai, 30 ankstesnės pradžios piešinių pakeisti numatytai.
+- qa/decoded-main.csv ir qa/decoded-clean.csv leidžia patikrinti MP4 skirtumus po glaudinimo. qa/contacts.csv, qa/summary.json, qa/spikes.csv, qa/source-delta.json ir review/trace.jsonl pateikia matavimus.
+- opening.py valdo naujas pozas. blocking.py ir art.py naudoja jas tik iki F030 imtinai. F031 judesys skaičiuojamas pagal ankstesnę pozą. Garsas sudėtas iš audio aplanke pateiktų atskirų takelių.
+
+Dirbti išpakavus aplanką, jo kopijoje. Python 3.10+, pycairo, NumPy, Pillow su WebP, FFmpeg, ffprobe, fontconfig ir Node.js. Palyginimo titrams tinka Inter ir DM Mono arba DejaVu Sans. Ankstesnis montažas ir siužeto kriterijai pridėti pakartojamumui. G3b ir G4.1 pagrindiniai įrašai jau paruošti, jų generuoti iš naujo nebūtina.
+
+~~~bash
+python3 render.py --jobs 5
+python3 measure.py
+python3 sound.py
+python3 audit.py
+python3 tools/compare.py
+python3 tools/compare_encoded.py
+python3 pack_inspector.py
+node tools/test_monitor.js
+node tools/test_survey.js
+python3 tools/grade.py
+~~~
+
+Vien tik kadro peržiūrai atkurti užtenka paleisti `python3 pack_inspector.py`. Naujiems vertinimo lapams naudoti `python3 tools/mute_sheets.py review/Dinner_for_Two_G4_1_clean.mp4 testas`. Katalogas testas turi būti naujas. Senieji pasakojimai galioja tik šiam G4.1 montažui.
+
+## Saugykla
+
+Aplankas repozitorijoje yra `hoodyz/dinner-for-two`. Nuo 2026-11-24 šakninis `.gitignore` naujų `*.mp4` ir `mix.wav` į git neima. Peržiūros įrašai ir `audio/mix.wav` lieka šalia šaltinio toje mašinoje, kurioje jie sugeneruoti. `review/Dinner_for_Two_G4_1.html` atkuria `pack_inspector.py`, todėl jis irgi nekeliamas. Priklausomybės yra šaknies `requirements.txt` (Pillow, NumPy, pycairo). Dar reikia FFmpeg, ffprobe, fontconfig ir Node.js.

@@ -1,0 +1,21 @@
+{
+  "min_text_margin": 31.996,
+  "story_bottom": 1691,
+  "tail_error": 0.00268,
+  "max_overreach_px": 0,
+  "plate_max_error_px": 0.00064,
+  "contact_max_px": 1.07146,
+  "observed_contacts": 1778,
+  "unique_contact_checks": 18,
+  "max_story_y_by_view": {
+    "B": 1047,
+    "I": 1691,
+    "I \u2192 M": 1677,
+    "M": 1457,
+    "R": 1580,
+    "W": 1665
+  },
+  "cloth_covers_both_eyes": 103,
+  "pop_frames": 10,
+  "failures": {}
+}

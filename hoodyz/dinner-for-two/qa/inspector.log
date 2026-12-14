@@ -1,0 +1,2 @@
+PASS | 504 WebP slots, 66 ranges, 504 playback steps, final stop, step and jump, note recall, CSV escaping. Logic harness only.
+PASS | 31 same-frame G3b / G4.1 comparisons. Opening playback stops at F047.
