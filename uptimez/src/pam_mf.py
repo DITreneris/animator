@@ -255,8 +255,28 @@ def finger_up(k, hx, hy, s, seed=0):
     c.restore()
 
 
+HAND_SCALE = [1.0]   # opt-in (episode 16, 15 Dec, H12): her hands at the canon's female size (15/17 of the rig's), set by
+_SCALED = [False]    # the film; 1.0 draws every other film as before
+
+
 def pam(k, x, feet, s=1.0, pose="stand", face="neutral", look=(0, 0), seed=40, badge=True, glasses="low",
         cuff=None, finger=False, mouth=None, lean=0.0, cuff_open=0.0, thumb=False):
+    if HAND_SCALE[0] != 1.0 and not _SCALED[0] and kit.HAND[0] is not None:
+        hand0 = kit.HAND[0]
+        f = HAND_SCALE[0]
+
+        def scaled(k_, hx, hy, w, *a, **kw):
+            return hand0(k_, hx, hy, w * f, *a, **kw)
+        kit.HAND[0] = scaled; _SCALED[0] = True
+        try:
+            return _pam(k, x, feet, s, pose, face, look, seed, badge, glasses, cuff, finger, mouth, lean, cuff_open, thumb)
+        finally:
+            kit.HAND[0] = hand0; _SCALED[0] = False
+    return _pam(k, x, feet, s, pose, face, look, seed, badge, glasses, cuff, finger, mouth, lean, cuff_open, thumb)
+
+
+def _pam(k, x, feet, s=1.0, pose="stand", face="neutral", look=(0, 0), seed=40, badge=True, glasses="low",
+         cuff=None, finger=False, mouth=None, lean=0.0, cuff_open=0.0, thumb=False):
     c = k.c
     if lean:                                              # tip the whole figure about her feet (degrees, - = screen left)
         c.save(); c.translate(x, feet); c.rotate(math.radians(lean)); c.translate(-x, -feet)

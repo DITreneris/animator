@@ -55,6 +55,7 @@ V2 = [False]   # opt-in (night sheet v1 review 7.5/10, Tomas "darom, ka reikia")
                # fall off like the room, Pam's face gets her monitor's light, contact shadows deeper, the dial stronger,
                # the robot's glow only where the robot is. The people's lock (LOCK_CAST) is not touched.
 PAM_FACE = (694, 267, 26, 30)                      # world: the middle of Pam's face and its half-size (at her mark)
+GLASS_SPARES_PAM = [False]   # opt-in (15 Dec, review 3 "Pam see-through"): the office glass's dark not on Pam
 FACE_LIFT = 0.15                                   # +15 % face luminance (the review's figure)
 TOP_DARK = 0.86                                    # the desk top: colour x0.86 = about -10 % luminance in frame (0.90 gave -7 %)
 TAPE_V = 0.82                                      # the tape -18 % value
@@ -122,6 +123,19 @@ def _face_lift(s, cam):
     return before, lum(out)[sel].mean(), al
 
 
+RIM_LOOK = [False]   # opt-in (board v4): the throne's rim pass drawn with the episode's ticket, as the frame shows it;
+                     # off, the rim pass draws the bare canon throne (its $49,999 card): the alpha is the same, but the
+                     # sign recorder (COVER / EDGE) saw a $49,999 card the frame never shows
+
+
+def _rim(k_):
+    if RIM_LOOK[0]:
+        import rv_board3 as b3
+        with b3.look(S.PROPS_STATE.get("tag", "TODAY")):
+            return __import__("dh_props").ceo_chair(k_, *THRONE)
+    return __import__("dh_props").ceo_chair(k_, *THRONE)
+
+
 def night(cam, before=None, robot=False):
     """The day still under cam (props v2 on), its glass dark, then the locked E16 night grade on it."""
     keep_amb, keep_band = bs._ambience, bs._wall_band
@@ -158,7 +172,17 @@ def night(cam, before=None, robot=False):
     k.c.save(); S.R.view(k.c, *cam)
     gx, gy, gw, gh = GLASS_DOOR
     _darken(k, (gx + 8, gy + 8, gw - 16, gh - 14), 0.72)                # the street at night, through the door
+    if GLASS_SPARES_PAM[0]:                                              # opt-in (E16 board v4, 15 Dec): Pam sits in
+        s.flush()                                                        # front of the glass: keep her own pixels out
+        keep_px = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :].copy()   # of its dark
     _darken(k, bs.OFFICE_GLASS, 0.55)                                    # Don's office, lights off
+    if GLASS_SPARES_PAM[0]:
+        s.flush()
+        pm = _pam_mask(cam)[..., None]
+        if pm.max() > 0:
+            cur = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :]
+            cur[:] = (cur * (1 - pm) + keep_px * pm).round().astype(np.uint8)
+            s.mark_dirty()
     if before:
         before(k)
     k.c.restore()
@@ -167,7 +191,7 @@ def night(cam, before=None, robot=False):
     kit.WALL, rn.DAY_FLOOR = rn.NIGHT_WALL, rn.NIGHT_FLOOR              # the masks find them; the remap is identity
     rn.FALLOFF[0], rn.GLASS_HI[0], rn.RIM_SEEN[0], rn.FLOOR_END[0], rn.CAST_LIGHT[0] = 0.32, 0.12, True, False, rnc.LOCK_CAST
     try:
-        rn.grade(s, cam, fy, glows(robot or not V2[0]), rim=lambda k_: __import__("dh_props").ceo_chair(k_, *THRONE),
+        rn.grade(s, cam, fy, glows(robot or not V2[0]), rim=_rim,
                  lights=lights(), after=lambda c_: rn.moon_patch(c_, cam, door=GLASS_DOOR, floor=F))
     finally:
         (kit.WALL, rn.DAY_FLOOR, rn.FALLOFF[0], rn.GLASS_HI[0], rn.RIM_SEEN[0], rn.FLOOR_END[0],

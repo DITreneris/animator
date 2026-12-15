@@ -50,7 +50,8 @@ CAMS = {                                  # name: ((cx, cy, z), its job)
 
 
 PROPS_V2 = [False]      # opt-in (14 Dec, props v2): rv_props2's chair and machine on their marks; False draws v1
-PROPS_STATE = {"chair": "neutral", "needle": "green", "t": 0.4}
+PROPS_STATE = {"chair": "neutral", "needle": "green", "t": 0.4, "tag": "TODAY"}   # chair "none": not drawn (someone
+EXTRA_BEHIND = []       # opt-in (board v4): draw(k) callables drawn with Pam, behind the front props (the robot behind the throne)
 
 
 def props(k):
@@ -72,13 +73,15 @@ def props(k):
     def throne(k_):
         x, f, s = MARKS["throne"]
         R.contact(k_, x, f, 60)
-        dhp.ceo_chair(k_, x, f, s)
+        dhp.ceo_chair(k_, x, f, s, lean=PROPS_STATE.get("throne_lean", 0.0))   # opt-in (E16 1.1b): the seat tipped
 
     def chair(k_):
         x, f, s = MARKS["chair"]
         R.contact(k_, x, f, 34)
         if PROPS_V2[0]:
             import rv_props2 as p2
+            if PROPS_STATE["chair"] == "none":                  # carries it, or sits on it (drawn by his pose)
+                return
             p2.chair(k_, x, f, s, PROPS_STATE["chair"])
         else:
             pr.folding_chair(k_, x, f, s, "open")
@@ -92,6 +95,8 @@ def props(k):
             dhp.coffee_machine(k_, x, y, s, state="ok")
 
     def mug(k_):
+        if PROPS_V2[0] and PROPS_STATE.get("mug") == "none":   # board v4: after 3.7 the mug is in the Client's fist
+            return
         cups.install()
         cups.mug(k_, MARKS["mug"][0], MARKS["mug"][1], cups.MUG_FLOOR * 0.8, handle=-1, kind="mustard", state="rest")
 
@@ -114,7 +119,7 @@ def scene(k, cam):
     P = props(k)
     c = k.c
     c.save(); R.view(c, *cam)
-    with b3.look("TODAY"):
+    with b3.look(PROPS_STATE.get("tag", "TODAY") if PROPS_V2[0] else "TODAY"):
         keep = bs._ficus
 
         def ficus_then_tape(k_):                                # the tape lies on the floor: after the floor and the mat
@@ -123,7 +128,7 @@ def scene(k, cam):
                 fn(k_)
         bs._ficus = ficus_then_tape
         try:
-            R.room(k, behind=[pam], on_desk=P["on_desk"], front=P["front"], chairs=(True, False))
+            R.room(k, behind=[pam] + list(EXTRA_BEHIND), on_desk=P["on_desk"], front=P["front"], chairs=(True, False))
         finally:
             bs._ficus = keep
     c.restore()
@@ -484,3 +489,9 @@ if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sy
     import rv_board3 as b3
     b3.install()
     plan_v3(os.path.join(EP, "rv_shotplan_v1.png"))
+
+
+# camera LL (14 Dec, Tomas "daryk mažesnę kamerą žemą", then "įrašyk" on LL-b): the low camera for 1.4a only, Father's
+# entrance over Don on the floor (lesson 6, docs/lessons.md 491); rv_cam_low.py drew the choice (rv_cam_LL_v1.png)
+CAM_LL = ((520, 415, 1.85), "1.4a only: Father's entrance, low, over Don on the floor")
+CAST_LL = [("Father", _father(470, 480, look=(0.6, 1.0))), ("Don", _don_floor(560, 528))]

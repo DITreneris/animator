@@ -24,6 +24,8 @@ Name the job, then draw that row. If the job is not here, stop and add the row b
 | `onto a mark` | A few steps that land on a place | The plant in `ps_motion.k_gait`: each foot holds world x between swings, the body sits midway and rises while a foot is in the air. Draw the legs with the `side` row. Leave `sofia_ss.LEGS` at `None` |
 | `under` | Only the legs show, as under the car | `of_set.legs`. The hips go into the dark. One leg straight, boot turned out. The other knee up, sole flat |
 | `off the frame` | A shoe or a hem in a cutaway | The limb comes out of a doorway or the frame edge. One leg |
+| `hop` | A small jump in place, deadpan (added 14 Dec 2026, E16 1.7: Father hops for the ticket) | The `stand` legs, unchanged, the whole figure lifted off the floor by the hop's height; the contact shadow stays on the floor, narrower (0.7 of its width). No crouch or tucked knees drawn on a board key. Both soles leave the floor together and land together on the same x |
+| `heel` | A lying figure works a low lever or knob with a shoe (added 15 Dec 2026, E16 7.1b: Don, across the throne, presses its red lever with his heel; his hand cannot reach it) | The lying figure's own legs (`rv_poses.don_sprawl`, opt-in `foot`): the near leg only, the shin bent from the knee so the shoe's heel lands on the knob from above; the far leg as drawn. When the thing moves (the throne tipping), the whole figure moves with it about the same pivot. No new leg drawing |
 
 ## The picture
 

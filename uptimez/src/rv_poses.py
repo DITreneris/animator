@@ -117,10 +117,13 @@ def sheet(out=EP + "rv_poses_v2.png"):
 
 SPRAWL = {"A": dict(tilt=-0.90, hip=(470, 736), knee=(516, 704), foot=(540, 790), look=(-0.2, 0.4)),
           "B": dict(tilt=-0.60, hip=(466, 738), knee=(516, 704), foot=(546, 786), look=(0.0, -0.8)),
+          # "T" (E16 board v4, 14 Dec, opt-in): B with the shins hanging closer to the throne's side, the shoes inside
+          # camera T (B's shoes were cut by its right edge)
+          "T": dict(tilt=-0.60, hip=(466, 738), knee=(500, 706), foot=(502, 794), look=(0.0, -0.8)),   # shins clear the lever's knob
           "C": dict(tilt=-1.25, hip=(476, 734), knee=(518, 702), foot=(536, 796), look=(-0.4, 0.6))}
 
 
-def don_sprawl(k, var="A", s=0.60, face="squint", report=False):
+def don_sprawl(k, var="A", s=0.60, face="squint", report=False, arms=None, hands=None, foot=None):
     """v3 premise (Tomas 28 Nov, after four rounds of the front-on seated pose read as "standing in front of the
     chair"): Don asleep ACROSS the throne, his back against its screen-left armrest, his legs over the screen-right
     one, the shins hanging outside it. don_ps's rig clipped above the belt and tilted about the hip; new legs. Hands:
@@ -134,12 +137,17 @@ def don_sprawl(k, var="A", s=0.60, face="squint", report=False):
         off = 0 if d > 0 else -9                             # drawn FIRST so the hip and the report cover their root
         col = dv.KHAKI if d > 0 else (0.62, 0.55, 0.40)
         _cap(c, [(hx - 14, hy - 4 + off * 0.3), (kx, ky + off)], 36 * s, col)
-        _cap(c, [(kx, ky + off), (fx + off * 0.6, fy + off)], 31 * s, col)
-        ax, ay = fx + off * 0.6, fy + off
+        if d > 0 and foot:                                   # opt-in (legs row `heel`, E16 7.1b): the near shin bent
+            ax, ay = foot                                    # so the heel lands on a knob; the far leg as before
+            _cap(c, [(kx, ky), (ax, ay)], 31 * s, col)
+        else:
+            _cap(c, [(kx, ky + off), (fx + off * 0.6, fy + off)], 31 * s, col)
+            ax, ay = fx + off * 0.6, fy + off
         kit.cut(k, [(ax - 6, ay - 4), (ax + 20, ay - 2), (ax + 22, ay + 8), (ax - 8, ay + 7)], SHOE, shadow=False, lw=2)
     c.save(); c.translate(hx, hy); c.rotate(v["tilt"]); c.translate(-hx, -hy)
     c.save(); c.rectangle(hx - 400, hy - 2000, 800, 2000 + 4 * s); c.clip()
-    o = dp.don(k, hx, hy - w * s, s, (-18, -6, 10, 2), face, v["look"], hands=("quiet", "quiet"))
+    o = dp.don(k, hx, hy - w * s, s, arms or (-18, -6, 10, 2), face, v["look"],   # opt-in (E16 7.1b): his arm
+               hands=("quiet", "quiet") if hands is None else hands)                # to the lever; default as before
     c.restore()
     if report:
         c.save(); c.translate(hx + 6, hy - 40 * s); c.rotate(-0.1); c.scale(1.0, 0.7)
@@ -182,7 +190,7 @@ def sprawl_sheet(out=EP + "rv_poses_v3.png"):
 # before any shot uses them (rules-hands-and-phones §0.2). Jobs (§ Jobs table): Don's cup = Holding a thing (on a palm:
 # episode 15's cups canon, SAUCER_SUPPORT); Father's hands = At rest (quiet); the Client's hands = Holding a thing (grab),
 # at the chair's short leg.
-def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_k=1.0):
+def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_k=1.0, face="squint", look=None, hold=None):
     """1.2: Don flat on his back, head to screen left. The front rig turned a quarter (garage_on3's sofa, Office Noir 3)
     and clipped at the belt (don_seated's method); his legs drawn lying: khaki thighs and shins to screen right, the
     shoes toe-up (episode 15's shoe). The empty cup and saucer stand on his raised palm (episode 15's cups canon, on a
@@ -199,8 +207,8 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
     oy = floor - lift
     c.save(); c.translate(feet_x, oy); c.rotate(a); c.translate(-feet_x, -oy)
     c.save(); c.rectangle(feet_x - 400, oy - 2000, 800, 2000 + w * s + 2); c.clip()
-    o, held = rh.without_hands(k, lambda: dp.don(k, feet_x, oy, s, arm, "squint", (0, 0.4 if var == "C" else 0),
-                                                 hands=False), (1,) if cup else ())
+    o, held = rh.without_hands(k, lambda: dp.don(k, feet_x, oy, s, arm, face, look or (0, 0.4 if var == "C" else 0),
+                                                 hands=False), (1,) if (cup or hold) else ())
     c.restore(); c.restore()
     def r(px, py):
         dx, dy = px - feet_x, py - oy
@@ -220,6 +228,8 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
         kit.cut(k, [(fx - 2 * s, fy - 24 * s), (fx + 12 * s, fy - 22 * s), (fx + 14 * s, fy + 12 * s),
                     (fx - 2 * s, fy + 12 * s)], SHOE, shadow=False, lw=2)          # the shoe, toe up
     hx, hy_ = r(*o["head"][:2])
+    if hold:                                                # opt-in (E16 board v4): hold(k, hand) draws the thing and
+        hold(k, held[1])                                    # the canon hand on it (a glass along the forearm: `fist`)
     if cup:                                                 # the canon (episode 15's cups: "on a palm"): the library's
         h = held[1]                                         # SAUCER_SUPPORT at the wrist the rig freed, the cup and
         P = rh.contact(k, h, "SAUCER_SUPPORT", "saucer", reach=-1)   # saucer standing on it
@@ -229,7 +239,7 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
 
 
 def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.5, 0.1), head_level=False,
-                   arms=(-30, 26, 30, -26), hands=("quiet", "quiet"), hold=()):
+                   arms=(-30, 26, 30, -26), hands=("quiet", "quiet"), hold=(), chair_fn=None):
     """1.6: Father on the folding chair. REUSED: da_sheets.feet_up (episode 15, from dh_poses.don_seated): his rig
     clipped at the seat, leaning back, the legs in his black out to screen right with a knee and a shoe. Here the feet
     stay on the floor. A: knees out to screen right, the shins down (sitting, three-quarter); B: the legs crossed at the
@@ -238,7 +248,10 @@ def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.
     import da_sheets as dsh
     c = k.c
     seat_y = floor - 70 * chair_s
-    pr.folding_chair(k, x, floor, chair_s, "open")
+    if chair_fn is not None:                                # opt-in (board v4, 14 Dec): props v2's chair (rv_props2)
+        chair_fn(k, x, floor)
+    else:
+        pr.folding_chair(k, x, floor, chair_s, "open")
     waist = -98 * 1.12
     vfeet = seat_y - waist * s
     lean = -0.06 + lean_side
