@@ -23,6 +23,8 @@ V = "v2"
 STYLE = [True]          # v2: the canon's look (contact and cast shadows, light pools, grain, rough ink). False = v1
 LW_V2 = 2.2
 SHADE = (0.10, 0.08, 0.12)
+STREET_OPEN = [False]   # opt-in: the street doors' right leaf is open (drawn by street_leaf), its pane gone
+LIFT_LIT = [None]       # opt-in: the floor the lobby's display shows (None = 1, as v2)
 LAYERS = set()          # opt-in set gags (building-set.md G1): "directory", "portrait", "ribbon". Empty = v2 exactly   # night shadow: the canon's SHADE taken to the blue night
 
 C = dict(
@@ -726,7 +728,7 @@ def lobby(c, cam, open_frac=0.0, outside=True):
     # the back wall: the lift, its display, the call button
     lift_doors(c, cam, "y", L["y1"], L["lift"], -1, open_frac,
                car=car_inside(axis="y", const=L["y1"], mid=L["lift"], inward=-1))
-    floor_display(c, cam, "y", L["y1"], L["lift"], 2.5, -1, lit=1)
+    floor_display(c, cam, "y", L["y1"], L["lift"], 2.5, -1, lit=LIFT_LIT[0] or 1)
     call_button(c, cam, "y", L["y1"], L["lift"] + 0.95, 1.15, -1)
     if "directory" in LAYERS:
         directory(c, cam)
@@ -739,7 +741,26 @@ def lobby(c, cam, open_frac=0.0, outside=True):
         fn()
 
 
+def street_leaf(c, cam, ang_deg=95.0, x1=4.4, w=0.9, h=2.5):
+    """the right leaf of the street doors swung out onto the pavement about its hinge at x1 (opt-in, the blocking)."""
+    a = math.radians(ang_deg)
+    hx, hy = x1, 0.0
+    ex, ey = hx - w * math.cos(a), hy - w * math.sin(a)
+    pts = [(hx, hy, 0), (ex, ey, 0), (ex, ey, h), (hx, hy, h)]
+    quad(c, cam, pts, C["glass"], ink=False, alpha=0.38)
+    glass_streak(c, cam, pts)
+    fw = 0.08
+    for t0, t1, z0, z1 in ((0, 1, 0, fw), (0, 1, h - fw, h), (0, fw / w, 0, h), (1 - fw / w, 1, 0, h)):
+        p0 = (hx + (ex - hx) * t0, hy + (ey - hy) * t0); p1 = (hx + (ex - hx) * t1, hy + (ey - hy) * t1)
+        quad(c, cam, [(p0[0], p0[1], z0), (p1[0], p1[1], z0), (p1[0], p1[1], z1), (p0[0], p0[1], z1)], C["metal"],
+             lw=1.2)
+    hp = (hx + (ex - hx) * 0.85, hy + (ey - hy) * 0.85)
+    rod(c, cam, (hp[0], hp[1], 0.85), (hp[0], hp[1], 1.45), 0.02, C["frame"])
+
+
 def street_doors(c, cam, y, inward, x0=2.6, x1=4.4, h=2.5):
+    if STREET_OPEN[0]:
+        x1 = (x0 + x1) / 2 + 0.04          # only the left leaf stays in the frame
     off = 0.02 * inward
     quad(c, cam, wall_rect("y", y, x0, x1, 0, h, off), C["glass"], ink=False, alpha=0.28)
     glass_streak(c, cam, wall_rect("y", y, x0, x1, 0, h, off))

@@ -25,15 +25,17 @@ DON_M, DON_PX1 = 1.75, 355.0       # Don's height in metres; his rig's height in
 PX_PER_M1 = DON_PX1 / DON_M        # the canon's px per metre at s = 1
 
 DRAW = {
-    "don": lambda k, x, y, s: acts_ob.don(k, x, y, s),
-    "father": lambda k, x, y, s: dh_cast.father(k, x, y, s),
-    "guard": lambda k, x, y, s: dh_cast.guard(k, x, y, s),
-    "guard_f": lambda k, x, y, s: dh_cast.guard(k, x, y, s, flip=True, seed=1610),
-    "sofia": lambda k, x, y, s: sofia_da.sofia(k, x, y, s),
-    "pam": lambda k, x, y, s: pam_mf.pam(k, x, y, s),
-    "client": lambda k, x, y, s: client_ob.client(k, x, y, s),
+    "don": lambda k, x, y, s, look=(0, 0): acts_ob.don(k, x, y, s, look=look),
+    "father": lambda k, x, y, s, look=(0, 0): dh_cast.father(k, x, y, s, look=look),
+    "guard": lambda k, x, y, s, look=(0, 0): dh_cast.guard(k, x, y, s, flip=look[0] > 0.3),
+    "guard_f": lambda k, x, y, s, look=(0, 0): dh_cast.guard(k, x, y, s, flip=not look[0] < -0.3, seed=1610),
+    "sofia": lambda k, x, y, s, look=(0, 0): sofia_da.sofia(k, x, y, s, look=look),
+    "pam": lambda k, x, y, s, look=(0, 0): pam_mf.pam(k, x, y, s, look=look),
+    "client": lambda k, x, y, s, look=(0, 0): client_ob.client(k, x, y, s, look=look),
 }
-WIDE_M = {"don": 0.62, "father": 0.62, "guard": 1.08, "guard_f": 1.08, "sofia": 0.62, "pam": 0.62, "client": 1.0}
+WIDE_M = {"don": 0.63, "father": 0.63, "guard": 1.07, "guard_f": 1.06, "sofia": 0.72, "pam": 0.63, "client": 1.30}
+TALL_M = {"don": 1.75, "father": 1.77, "guard": 2.20, "guard_f": 2.20, "sofia": 1.72, "pam": 1.61, "client": 2.22}
+# measured 15 Dec from each rig's drawn pixels at s = 1 (blocking v2); v1 had guessed the widths
 
 
 def person_shadow(c, cam, x, y):
@@ -42,7 +44,7 @@ def person_shadow(c, cam, x, y):
     R.floor_ring_fill(c, cam, x + 0.02, y, 0.26, 0.18, R.SHADE, 0.18)
 
 
-def stand(c, cam, who, x, y, clip=None):
+def stand(c, cam, who, x, y, clip=None, look=None):
     """clip: a world polygon (a doorway) that a person beyond a wall is seen through."""
     v = cam.depth((x, y, 0.0))
     X, Y = cam.scr((x, y, 0.0))
@@ -52,7 +54,10 @@ def stand(c, cam, who, x, y, clip=None):
         sp = R._clip(cam, clip)
         c.new_path(); R._path(c, sp); c.clip()
     person_shadow(c, cam, x, y)
-    DRAW[who](kit.Ctx(c, 0), X, Y, s)
+    if look is None:
+        DRAW[who](kit.Ctx(c, 0), X, Y, s)
+    else:
+        DRAW[who](kit.Ctx(c, 0), X, Y, s, look=look)
     c.restore()
     return s
 
@@ -85,17 +90,19 @@ FRAMES = [
 
 
 def measure():
-    """what the set allows: door clearances and the car's width against who must ride."""
+    """what the set allows: door clearances and the car's width against who must ride (measured rigs)."""
     lift_w, door_h, car_w = 1.1, 2.2, R.CAR["x1"] - R.CAR["x0"]
     rows = [f"lift door {lift_w} m wide, {door_h} m high; car {car_w} x {R.CAR['y1'] - R.CAR['y0']} m"]
-    for who in ("guard", "father", "sofia", "client", "pam", "don"):
-        rows.append(f"  {who}: {WIDE_M[who]:.2f} m wide -> through the lift door: "
-                    f"{'yes' if WIDE_M[who] < lift_w else 'NO'} ({lift_w - WIDE_M[who]:+.2f} m)")
+    for who in ("guard", "client", "father", "sofia", "pam", "don"):
+        rows.append(f"  {who}: {WIDE_M[who]:.2f} m wide, {TALL_M[who]:.2f} m tall -> the lift door: "
+                    f"width {lift_w - WIDE_M[who]:+.2f} m, head {door_h - TALL_M[who]:+.2f} m")
     ride = WIDE_M["guard"] * 2 + WIDE_M["father"]
     rows.append(f"  Father + two guards side by side: {ride:.2f} m in a {car_w} m car -> "
-                f"{'fits' if ride <= car_w else 'does NOT fit side by side: one behind, or the car is full'}")
+                f"{'fits' if ride <= car_w else 'does NOT fit side by side: the car is full'}")
     two = WIDE_M["sofia"] + WIDE_M["client"]
-    rows.append(f"  Sofía + the Client: {two:.2f} m in {car_w} m -> {'fits' if two <= car_w else 'tight'}")
+    rows.append(f"  Sofía + the Client side by side: {two:.2f} m in {car_w} m -> "
+                f"{'fits' if two <= car_w else 'does NOT fit abreast: one a step ahead'}; through the door together: "
+                f"{'yes' if two <= lift_w else 'no (the jam)'}")
     return rows
 
 
