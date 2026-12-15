@@ -48,7 +48,11 @@ No real brands or logos (series rule): the name plate reads UPTIMEZ (the company
 Code: one module, `src/bld_set.py` (new), drawn with the series kit (`kit.cut`, the paper cut-out style), the canon
 room's palette where the building is the same building (the office's glass and wall colours).
 
-## 4. Open (Tomas)
+## 4. Decided and open (Tomas, 15 Dec)
+
+**Decided:** S1 A (UptimeZ on the top floor; the office's glass door opens onto the lift landing; what reads as the street at night in E16 is the city through the landing's tall window: E16 unchanged), S2 A (a modest 5–6 storey office block on a street corner), S3 A (the name on a plate by the street door only). **S4** (the neighbours): from Tomas's Gemini pictures, prompts in [`building-gemini-prompts.md`](building-gemini-prompts.md).
+
+### The questions as asked
 
 | # | Question | Why it matters |
 |---|---|---|
