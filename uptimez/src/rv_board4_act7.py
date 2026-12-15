@@ -29,7 +29,7 @@ EP = B.EP
 STATE = dict(tag="TOMORROW", chair="none", needle="red", mug="none")
 
 
-def s71a():
+def s71a(key="2"):
     def draw(k):
         import don_ps as dp
         import hands_lr
@@ -37,16 +37,18 @@ def s71a():
         hands_lr.figure()
         x, f = A6.DON_6R
         B.contact(k, x, f, 34)
-        o, held = rh.without_hands(k, lambda: dp.don(k, x, f, 0.60, (-8, 0, 60, -100), "neutral", (1, -0.3),
+        face, look = {"1": ("neutral", (0.3, 1.0)), "2": ("grin", (0.6, -1.0))}[key]   # review 15 Dec: the decision (pleased shut his eyes: the look was lost)
+        o, held = rh.without_hands(k, lambda: dp.don(k, x, f, 0.60, (-8, 0, 60, -100), face, look,
                                                      hands=False), (1,))
         RL.held_sheet(k, held[1], lambda k_, P: p2.report(k_, P[0], P[1] + 20 * 1.3, 1.3, u=0.0),
                       "the report's tail", 40, 50, pose="PINCH")
         return {"don": o["head"]}
     return dict(cam=A1._cam("W"), state=STATE, behind=[], draw=draw, hands="don: quiet, sheet_hold",
-                note="a: the room empty; Don has picked up the report's spilled tail, folded once; his eyes on the "
-                "throne (the TOMORROW ticket on the crown, as Father left it)")
+                note={"1": "a1: the room empty; the report's spilled tail picked up, folded once: his eyes down on it",
+                      "2": "a2: his eyes up to REVIEW TOMORROW on the crown; pleased: the work or the chair? the chair"}[key])
 
 
+HEEL_SHORT = (536, 744)       # b0 (review 15 Dec): the heel a finger short of the knob, up and right of it
 HEEL_FOOT = (527, 752)        # old (sprawl) units: the heel's corner on the knob's top (world (503, 430))
 TIP = 0.14                    # a proper recline (Tomas: "turi sujudėti normaliai, bet nenukristi"), as 5.10
 PIVOT = (430, 478)            # the throne's own pivot (dh_props.ceo_chair rotates about its floor point)
@@ -63,16 +65,19 @@ def s71b(key):
             c = k.c
             c.save(); c.translate(*PIVOT); c.rotate(TIP); c.translate(-PIVOT[0], -PIVOT[1])
             try:
-                hd = _sprawl(k, HEEL_FOOT, "smug")
+                hd = _sprawl(k, HEEL_FOOT, "pleased")              # review 15 Dec: a smaller satisfaction than smug
             finally:
                 c.restore()
             hx, hy = hd[0] - PIVOT[0], hd[1] - PIVOT[1]       # the head point turned with him (for the face zone)
             hd = (PIVOT[0] + hx * math.cos(TIP) - hy * math.sin(TIP), PIVOT[1] + hx * math.sin(TIP) + hy * math.cos(TIP))
             return {"don": hd}
+        if key == "0":
+            return {"don": _sprawl(k, HEEL_SHORT, "neutral")}
         return {"don": _sprawl(k)}
     st = dict(STATE, throne_lean=TIP) if key == "1" else STATE
-    notes = {"1": "b1: too lazy to sit up, he presses the red lever down with his heel: the throne tips back properly, "
-                  "he rides it, pleased (legs row `heel`)",
+    notes = {"0": "b0: without moving his upper body he feels for the lever with his heel: a finger short",
+             "1": "b1: too lazy to sit up, he presses the red lever down with his heel: the throne tips back properly, "
+                  "he rides it, quietly pleased (legs row `heel`)",
              "2": "b2: it springs up; he stays on, the paper over his belly, chin down, eyes shut (1.1a's drawing, the "
                   "robot not yet there)"}
     return dict(cam=A1._cam("T"), state=st, behind=[], draw=draw, hands="don: quiet, quiet", note=notes[key])
@@ -84,8 +89,8 @@ def s72():
     return sp
 
 
-SHOTS = {"7.1a": s71a, "7.1b1": lambda: s71b("1"), "7.1b2": lambda: s71b("2"), "7.2": s72}
-CAMS = {"7.1a": "W", "7.1b1": "T", "7.1b2": "T", "7.2": "T (= 1.1a)"}
+SHOTS = {"7.1a1": lambda: s71a("1"), "7.1a2": lambda: s71a("2"), "7.1b0": lambda: s71b("0"), "7.1b1": lambda: s71b("1"), "7.1b2": lambda: s71b("2"), "7.2": s72}
+CAMS = {"7.1a1": "W", "7.1a2": "W", "7.1b0": "T", "7.1b1": "T", "7.1b2": "T", "7.2": "T (= 1.1a)"}
 
 
 if __name__ == "__main__":
