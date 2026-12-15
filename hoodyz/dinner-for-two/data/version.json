@@ -1,28 +1,22 @@
 {
-  "version": "G4.2",
-  "baseline": "G4.1",
-  "baseline_sources": "data/G4.1-source.sha256",
-  "baseline_ref": "da6266d8",
+  "version": "G4.3",
+  "baseline": "G4.2",
+  "baseline_sources": "data/G4.2-source.sha256",
+  "baseline_ref": "c9faaafe",
   "regions": [
-    [0, 503, "stage", [18, 643, 88, 764], "wall picture frame"],
-    [478, 486, "pixels", [774, 650, 998, 1047], "chip path in the insert"]
+    [0, 503, "stage", [712, 698, 978, 1306], "Eva: dress and pendant instead of coat and scarf"],
+    [0, 503, "stage", [700, 1240, 966, 1670], "Eva: bare shins instead of trousers"]
   ],
   "changed_from_baseline": [
-    [0, 95, "wall picture"],
-    [127, 176, "wall picture"],
-    [180, 254, "wall picture"],
-    [257, 265, "wall picture"],
-    [281, 288, "wall picture"],
-    [298, 302, "wall picture"],
-    [326, 473, "wall picture"],
-    [478, 486, "chip retime: hang F474-477, fall F478-483, land F484; wall picture"],
-    [488, 503, "wall picture"]
+    [0, 329, "Eva's dress"],
+    [375, 473, "Eva's dress"],
+    [488, 503, "Eva's dress"]
   ],
   "s5_changed": [
     [0, 458, "G4.1 opening and frames before the S5 ending"],
-    [459, 473, "wall picture"],
+    [459, 473, "wall picture; Eva's dress"],
     [478, 486, "chip retime"],
-    [488, 503, "wall picture"]
+    [488, 503, "wall picture; Eva's dress"]
   ],
   "declared_motion": [
     [121, 128, "continuous I to M pull-back, no cut"],

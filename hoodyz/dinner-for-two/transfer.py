@@ -10,7 +10,7 @@ def legs_e(p):
     for q in (-1,1):
         x=846+q*47;u=ease((p['frame']-40)/18)
         pts=[between((x,1265),(845+q*35,1270),u),between((x,1436),(782+q*51,1341),u),between((x,1628),(841+q*36,1505),u)]
-        S.shadow(x,1660,57,9,.15);C.limb(pts,C.E.TROUS,46,7)
+        S.shadow(x,1660,57,9,.15);C.limb(pts,C.E.LEG if q<0 else C.E.LEG_FAR,46,7)
         rr(pts[2][0]-48+5*u,1614-122*u,83-7*u,42-8*u,18,C.E.SHOE,INK,7-u)
         legs.append(pts+[(x,1660)])
     return legs

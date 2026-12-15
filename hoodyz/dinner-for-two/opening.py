@@ -30,7 +30,7 @@ def pose(f,at,align):
              op=xy({0:0,2:0,5:.3,7:.1,9:0,12:0,14:.10,15:0,21:0,23:.28,26:.50,30:.42}))
     # Eva's small nod and return. Feet share their existing anchors for the full exposure.
     arm(p,'E.R',(688,986),(768,1124),(747,821))
-    # A quiet acknowledgement with her nearer hand against the scarf.
+    # A quiet acknowledgement with her nearer hand at the pendant.
     p['j']['E.L'][0]=(925,819)
     align(p,'E.L',xy({0:(962,1134),3:(977,1122),6:(955,964),8:(890,867),10:(864,853),15:(863,855),
                    18:(862,873),21:(914,968),26:(968,1108),30:(962,1134)}),

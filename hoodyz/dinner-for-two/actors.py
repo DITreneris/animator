@@ -62,7 +62,7 @@ def eva_legs(p):
     for q in (-1,1):
         hip=(x+q*35,y-30)
         knee=(x-63+q*51,y+41);ankle=(x-4+q*36,1505)
-        limb([hip,knee,ankle],E.TROUS if q<0 else '#778aa8',45,7)
+        limb([hip,knee,ankle],E.LEG if q<0 else E.LEG_FAR,45,7)
         rr(ankle[0]-43,1492,76,34,16,E.SHOE,INK,6)
         ln([(ankle[0]-28,1502),(ankle[0]-8,1502)],'#485572',4)
         legs.append([hip,knee,ankle,(ankle[0],1529)])
@@ -70,15 +70,20 @@ def eva_legs(p):
 def eva_torso(p):
     x,y,a=p['e'];(lx,ly),(rx,ry)=torso_points(p,'E')
     mid=(lx+rx)*.5;my=(ly+ry)*.5
-    rr(763,1180,161,116,43,E.TROUS,INK,8)
+    with local(mid,my-46,a*.5):
+        rr(-40,-62,80,96,30,E.SKIN_E,INK,7)
+    rr(763,1180,161,116,43,E.DRESS,INK,8)
     path([(lx-10,ly+15),(lx-8,ly-72,rx+10,ry-72,rx+10,ry+14),
           (rx+10,ry+93,962,1102,955,1231),(924,1263,759,1262,732,1235),
-          (725,1096,lx-11,ly+71,lx-10,ly+15)],E.COAT,INK,8)
-    for i in range(3):oval(mid-5,my+45+i*77,9,9,INK)
+          (725,1096,lx-11,ly+71,lx-10,ly+15)],E.DRESS,INK,8)
     with local(mid,my-46,a*.5):
-        rr(-103,-31,206,64,30,E.SCARF,INK,8)
-        rr(39,12,39,100,14,E.SCARF,INK,7)
-        ln([(46,91),(70,91)],'#9ce5ff',4)
+        scoop=[(-64,4),(-58,74,58,74,64,4)]
+        path(scoop+[(64,-30),(-64,-30)],E.SKIN_E)
+        ln(scoop,INK,7)
+        for q in (-1,1):ln([(q*40,-50),(q*40,-14),(q*40,-2,q*52,4,q*64,4)],INK,7)
+        ln([(-46,26),(-24,56,24,56,46,26)],GOLD,4)
+        path([(0,44),(19,64,16,88,0,98),(-16,88,-19,64,0,44)],E.PENDANT,INK,6)
+        oval(-5,66,5,8,'#bdf0ff')
 def eva_head(p):
     f=p['f'];x,y,a=p['e']
     e={58:'notices',73:'evacalm',184:'flinch',236:'impressed',294:'notices',368:'evacalm',444:'notices'}[f]
