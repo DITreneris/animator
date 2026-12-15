@@ -158,7 +158,7 @@ People who are exceptionally good at one thing, disastrously bad at another, and
 
 **Season 2 opens (decided 15 Dec, not drawn):** the Client runs the office. The system needs a human approver, so the robot restores the only one who signs anything unread **from backup** (*Saved to Cloud*): Don comes back at the bottom. Sofía and the Client are rivals with respect, not romance.
 
-**Prequel to 16:** *Coming to the Meeting* (`coming-to-the-meeting/`, concept v1): the lift, Father's men in first, Sofía left outside ("See you soon."), Sofía and the Client ride up together, the bodyguards check the coffee machine; it ends on 16's frame 0.
+**Prequel to 16:** *Coming to the Meeting* (`coming-to-the-meeting/`, blocking done 15 Dec, status in `coming-to-the-meeting-status.md`): it opens on Pam polishing the sleeping Don's dome; the lift, Father's men in first, Sofía left outside ("See you soon."); the bodyguards open the office door with a forehead, bow over the coffee machine and nod (the false lead); Pam wipes the machine and the print off the glass in silence; Sofía and the Client ride up together; it ends on 16's frame 0.
 
 ## Rules every episode keeps
 

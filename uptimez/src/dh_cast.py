@@ -310,6 +310,8 @@ NOSE_PINCH = [False]                                         # opt-in (Pick a Si
                                                              # lower half a quarter narrower, a crease each side above (a face state)
 GUARD_TURN = [(0.0, 0.0)]                                    # opt-in (Pick a Side 4.3b, 26 Nov): (dx, tilt): the face slid dx rig units
                                                              # inside the head's outline (a 3/4 cheat) and the head tilted (radians) at the neck
+GUARD_FACE_DY = [0.0]                                        # opt-in (15 Dec, rig_nod): the face slid this many rig units DOWN
+                                                             # inside the head's outline, under the hair (the face of a nod: more crown)
 BACK_HAND = [None]                                           # opt-in (audit 26 Nov): a hands_ps shape for the other arm's hand while
                                                              # ARM_FRONT is set (alone, the rig's ball read as "an extra fist" 2/2)
 FRONT_HAND = [None]                                          # opt-in: a hands_ps shape for the ARM_FRONT arm's hand
@@ -416,11 +418,12 @@ def _heavy(k, x, feet, s, kind, pose, look, seed, flip, mouth, case):
     cut(k, [(-47, hy - 4), (-49, hy - 30), (-38, hy - 52), (-10, hy - 62), (22, hy - 60), (44, hy - 46), (49, hy - 26),
             (47, hy - 4), (42, hy - 24), (26, hy - 38), (0, hy - 41), (-26, hy - 38), (-42, hy - 24)], hair, shadow=False, lw=2)
     if kind == "guard":
-        if tdx:                                              # GUARD_TURN: the face slides inside the head (hair redrawn over)
+        tdy = GUARD_FACE_DY[0]
+        if tdx or tdy:                                       # GUARD_TURN: the face slides inside the head (hair redrawn over)
             c.save(); c.new_path(); c.move_to(*pts[0])
             for p_ in pts[1:]:
                 c.line_to(*p_)
-            c.close_path(); c.clip(); c.translate(tdx, 0)
+            c.close_path(); c.clip(); c.translate(tdx, tdy)
         co._face(k, hy + 4, "plain", (0, 0), mouth, seed + 30, "none")
         for sx in (-1, 1):                                                                   # the sunglasses
             cut(k, [(sx * 4, hy - 12), (sx * 38, hy - 13), (sx * 36, hy + 8), (sx * 20, hy + 13), (sx * 6, hy + 8)],
@@ -430,10 +433,12 @@ def _heavy(k, x, feet, s, kind, pose, look, seed, flip, mouth, case):
         c.set_source_rgb(0.03, 0.03, 0.04); c.set_line_width(4)
         c.move_to(-6, hy - 9); c.line_to(6, hy - 9); c.stroke()
         c.move_to(-37, hy - 9); c.line_to(-49, hy - 6); c.stroke(); c.move_to(37, hy - 9); c.line_to(49, hy - 6); c.stroke()
-        if tdx:
+        if tdx or tdy:
             c.restore()
+            hd = tdy * 0.8                                   # the nod: the hairline comes down with the face (more crown)
             cut(k, [(-47, hy - 4), (-49, hy - 30), (-38, hy - 52), (-10, hy - 62), (22, hy - 60), (44, hy - 46), (49, hy - 26),
-                    (47, hy - 4), (42, hy - 24), (26, hy - 38), (0, hy - 41), (-26, hy - 38), (-42, hy - 24)], hair, shadow=False, lw=2)
+                    (47, hy - 4), (42, hy - 24 + hd), (26, hy - 38 + hd), (0, hy - 41 + hd), (-26, hy - 38 + hd),
+                    (-42, hy - 24 + hd)], hair, shadow=False, lw=2)
         if NOSE_PINCH[0]:                                    # the nose below the glasses redrawn narrow (client_ob draws it 22 wide)
             y_ = hy + 4
             c.set_source_rgb(*co.SKIN); c.rectangle(-15, y_ + 10, 30, 15); c.fill()
