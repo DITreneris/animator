@@ -52,6 +52,8 @@ room's palette where the building is the same building (the office's glass and w
 
 **Decided:** S1 A (UptimeZ on the top floor; the office's glass door opens onto the lift landing; what reads as the street at night in E16 is the city through the landing's tall window: E16 unchanged), S2 A (a modest 5–6 storey office block on a street corner), S3 A (the name on a plate by the street door only). **S4** (the neighbours): from Tomas's Gemini pictures, prompts in [`building-gemini-prompts.md`](building-gemini-prompts.md).
 
+**The base frame (Tomas, 15 Dec):** v1's composition and look (`building-gemini-birdseye-night-v1.png`: flat, the lit top floor one band, 6 storeys, the building big in frame) with v2's details (`building-gemini-birdseye-night-v2.jpg`: glass double doors and a lit plate, the car with its lights on at the door, the café across the corner, the crossings), **plus a roof terrace** (Tomas: "kad ateityje ten galėtų žmonės bendrauti"): a deck, a railing, tables and chairs, planters, string lights, the lift's machine box with the stair door. Drawn by `src/bld_set.py` (day and night); Tomas generates the other shots in Gemini from it.
+
 ### The questions as asked
 
 | # | Question | Why it matters |
