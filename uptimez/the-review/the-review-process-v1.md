@@ -169,18 +169,31 @@ Decisions taken in board v4 that script v7 does not have yet (go into script v8 
 
 **Closed for E16 (15 Dec, Tomas): NIGHT v6, locked.** Day / morning was tested (`rv_daynight_v1.png`) and turned down; it is not raised again in this episode. Open, not built: the visibility polish from the outside note (FACE_LIFT +~6 % on board v4, the robot's screen glow in act VI).
 
-### What is left (in order)
+### What is left (in order; updated 15 Dec, Tomas: "įtrauk į darbų planą ir procesą")
 
 | # | Step | Out | Stop |
 |---|---|---|---|
-| 1 | **Act VI "tinka"** | Tomas looks at `rv_board4_act6_v1.png` | Tomas |
-| 2 | **Act VII** | 7.1 a/b (the tag under the front-left caster; across the throne with the report's tail as the blanket), 7.2 = K1 (the seam, one drawing with 1.1a) | Tomas "tinka" |
-| 3 | **Board v4 whole-film pass** | all acts at 270 px in one sheet: continuity (who stands where across cuts, Father's walks, Don's 730 → 806 walk at 3.6/3.7, the needle, the mug), set gate with E16's marks | — |
-| 4 | **Script v8** | `rv_scenes7` (delta) with the decisions above; retime; the four checks | Tomas reads |
-| 5 | **Talking board v2** | board v4 cut to the takes, bubbles by the series canon; the people test with the register §4 | **S2**: 3 people, sound on |
+| 1–4 | Acts VI–VII, whole-film pass, script v8 → v9 | **done 15 Dec** (script v9: 45 shots, 55.8 s, checks 4/4) | — |
+| 5 | **Talking board** | v3 (55.8 s) and **v3b** (15 Dec: the new hands: 5.4 and Sofía from Gemini, Pam's size, Sofía on `hands_ps`), questions v3 | **S2**: 3 people, sound on (Tomas runs it with `rv_talkboard_v3b.mp4`) |
+| 5a | **Entrances and exits** (Tomas, 15 Dec: "peržiūrėčiau, kada kas iš kurios pusės įeina") | open: one door in and out (the glass door, left: Father leaves right in 6.10b now); Sofía's and the Client's arrival before 2.1 / 3.2 (answered by the prequel, A1 below); the room emptying before 7.1a | Tomas, after the prequel's grill |
 | 6 | **Length** | decided on step 5 (target ~50 s, D1) | Tomas |
 | 7 | **Survivors only: B or C** | per surviving hand shot | Tomas per sheet |
 | 8 | Animation, rough cut, polish, master | §2 P5–P8; blocked by E15b's master | S4, S5 |
+| 9 | **Sound: the machine's signs** (A2 below) | puffs, hisses, a cough of smoke as sound cues on the needle's ladder; no locked picture changes unless Tomas asks | S3 (sound) |
+
+### The arc (15 Dec, Tomas's idea; in the plan, not yet canon)
+
+Tomas, 15 Dec: the entrances are answered by a prequel, and the machine becomes the Civil War's bomb. **Decided by Tomas** (his words), **open** where marked. Nothing is built before a /grill-me on it.
+
+| # | Piece | What (Tomas) | Open | Where it lands |
+|---|---|---|---|---|
+| A1 | **Prequel "Coming to the Meeting"** (three scenes, before E16) | 1. Outside the UptimeZ office: Father with his bodyguards and Sofía gather; Father says something to her but does not let her into the lift ("See you soon.": no room with the bodyguards). 2. Sofía and the Client ride up together: rivals who feel sympathy. 3. They come in. Sofía comes because she has an invitation, the Client because he was invited; Don sleeps; Pam stayed after work tidying (a line can say so). **The bodyguards go in first and check the rooms, the coffee machine too, so it looks as if they mined it** | its own short or inside E16 (my proposal: its own short, E16 stays 55.8 s); the lift and the building's outside are new sets (the lobby: front desk v4?); Father's line to Sofía; Pam's line; is the Sofía–Client sympathy respect between rivals or a romance hint (a series decision, it touches E17 and season 2) | a new folder `uptimez/coming-to-the-meeting/`, canon room + a lift set |
+| A2 | **E16: the machine's signs** | from the bodyguards' check on, the machine puffs, makes sounds and smoke | sound only (my proposal, locked picture kept) or also picture (smoke in the stills) | E16 step 9 |
+| A3 | **E17 "The Big Bang": the machine explodes; Don dies, not the Client** | the explosion ends the Civil War | the real cause: the unpaid $80 COFFEE MACHINE REPAIR invoice (5.4, in Father's pocket) and Don's approving without reading (E17 concept v2), the bodyguards a false lead (my proposal); the death stays a cartoon (soot, smoking shoes, an "Out of Office" reply) | E17 concept v3 |
+| A4 | **Season 2 opens: the Client runs the office; Don comes back from the dead and is hired again** | Tomas | how he comes back: "restored from backup" (the *Saved to Cloud* prequel) or the robot needs a human approver and Don is the only one who signs anything (E16's premise) (my two proposals); the Client's weakness as boss; Father's and Sofía's new wants | season 2's first concept |
+| A5 | **Canon** | — | death, season 2 and the comeback are series decisions: STORYLINE.md gets them only after Tomas's word | STORYLINE.md |
+
+Order (my proposal, Tomas to confirm): E16's S2 test as planned → /grill-me on A1 (the prequel) → its script and board → E16 sound (A2) → E17 concept v3 with A3 → season 2 later.
 
 ### Work list (open items, added as they come)
 
@@ -195,12 +208,12 @@ Decisions taken in board v4 that script v7 does not have yet (go into script v8 
 | H6 | 1.3: Pam's eyes not yet on her notebook | act I | talking board v2 |
 | H7 | Gold specks in Father's trousers: a `dh_cast` rig fault, not touched (frozen films use it) | Father's stills | report only |
 | H8 | 1.7h: its length after the talking board | act I | step 6 |
-| H9 | **Done 15 Dec** (`sheet_hold`, as 5.3; `rv_b4_54_hand_v1.png`). Was: 5.4: no hand in the insert (the script: his fingers fold it into the pocket); a canon pinch can be added if Tomas wants it | act V | Tomas |
+| H9 | **Done 15 Dec: Gemini** (Father's hand and the paper as one cut-out, `rv_b4_54_hand_gemini_v2.png`; canon row, uptimez PR #54); the coded `sheet_hold` try failed (4/10). Was: 5.4: no hand in the insert (the script: his fingers fold it into the pocket); a canon pinch can be added if Tomas wants it | act V | Tomas |
 | H10 | Don's legs end in a square khaki base (`dv.don`'s own look; no shoes in stand): seen in IV–VI, not changed | act V | report only |
-| H11 | Animator branch `uptimez-the-review`: local commits only (acts IV–VI, the canon sync); pushed when Tomas says | — | — |
+| H11 | Animator branch `uptimez-the-review`: local commits only (to 15 Dec: the hands, v3b, the canon sync of PR #54) (acts IV–VI, the canon sync); pushed when Tomas says | — | — |
 | H12 | **Done 15 Dec** (`pam_mf.HAND_SCALE`, `rv_b4_pam_sofia_hands_v1.png`). Was: Pam's hands at Don's size in every still (ratio 0.241; the canon's female 15 vs male 17 → 0.215). Changes ~40 approved stills | H4 gate | Tomas |
 | H13 | The Client's head is not logged by the size gate (UNMEASURED): his hand size is not checked | H4 gate | before animation |
-| H14 | **Done 15 Dec** (`sofia_da.CANON_HANDS_V5`). Was: Sofía's hands in 2.1, 2.3, 2.5, 5.1, 6.3a, 6.8 by episode 15's `hand_lib_v4` (`sofia_da.LOOK_V5`), not the canon's `hands_ps` (rule 2b). Changes 6 approved stills | H4 gate | Tomas |
+| H14 | **Done 15 Dec** (`sofia_da.CANON_HANDS_V5`; 2.5 and 6.8 from Gemini, one hold: `rv_b4_sofia_hands_gemini_v2.png`; canon row, PR #54). Was: Sofía's hands in 2.1, 2.3, 2.5, 5.1, 6.3a, 6.8 by episode 15's `hand_lib_v4` (`sofia_da.LOOK_V5`), not the canon's `hands_ps` (rule 2b). Changes 6 approved stills | H4 gate | Tomas |
 
 ### The superseded order (14 Dec morning, kept as the record)
 
