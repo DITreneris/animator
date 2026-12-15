@@ -6,6 +6,7 @@ Frame 0 in board v4 has the TOMORROW ticket on the crown (Tomas's grill pick A),
 
   python3 rv_board4_act7.py   ->  ../the-review/rv_board4_act7_v1.png (+ /tmp/rv_b4_<sid>.png)
 """
+import math
 import os
 import sys
 
@@ -46,13 +47,35 @@ def s71a():
                 "throne (the TOMORROW ticket on the crown, as Father left it)")
 
 
-def s71b():
+HEEL_FOOT = (527, 752)        # old (sprawl) units: the heel's corner on the knob's top (world (503, 430))
+TIP = 0.14                    # a proper recline (Tomas: "turi sujudėti normaliai, bet nenukristi"), as 5.10
+PIVOT = (430, 478)            # the throne's own pivot (dh_props.ceo_chair rotates about its floor point)
+
+
+def _sprawl(k, foot=None, face="squint"):
+    o = A1.moved(k, A1.OLD2NEW[0], A1.DY_SEAT, lambda: rpo.don_sprawl(k, "T", report=True, foot=foot, face=face))
+    return (o["head"][0] + A1.OLD2NEW[0], o["head"][1] + A1.DY_SEAT)
+
+
+def s71b(key):
     def draw(k):
-        o = A1.moved(k, A1.OLD2NEW[0], A1.DY_SEAT, lambda: rpo.don_sprawl(k, "T", report=True))
-        return {"don": (o["head"][0] + A1.OLD2NEW[0], o["head"][1] + A1.DY_SEAT)}
-    return dict(cam=A1._cam("T"), state=STATE, behind=[], draw=draw, hands="don: quiet, quiet",
-                note="b: across the throne, legs over the right armrest, the paper over his belly, chin down, eyes "
-                "shut (1.1a's drawing, the robot not yet there)")
+        if key == "1":                                       # he and the throne tip together about its pivot
+            c = k.c
+            c.save(); c.translate(*PIVOT); c.rotate(TIP); c.translate(-PIVOT[0], -PIVOT[1])
+            try:
+                hd = _sprawl(k, HEEL_FOOT, "smug")
+            finally:
+                c.restore()
+            hx, hy = hd[0] - PIVOT[0], hd[1] - PIVOT[1]       # the head point turned with him (for the face zone)
+            hd = (PIVOT[0] + hx * math.cos(TIP) - hy * math.sin(TIP), PIVOT[1] + hx * math.sin(TIP) + hy * math.cos(TIP))
+            return {"don": hd}
+        return {"don": _sprawl(k)}
+    st = dict(STATE, throne_lean=TIP) if key == "1" else STATE
+    notes = {"1": "b1: too lazy to sit up, he presses the red lever down with his heel: the throne tips back properly, "
+                  "he rides it, pleased (legs row `heel`)",
+             "2": "b2: it springs up; he stays on, the paper over his belly, chin down, eyes shut (1.1a's drawing, the "
+                  "robot not yet there)"}
+    return dict(cam=A1._cam("T"), state=st, behind=[], draw=draw, hands="don: quiet, quiet", note=notes[key])
 
 
 def s72():
@@ -61,8 +84,8 @@ def s72():
     return sp
 
 
-SHOTS = {"7.1a": s71a, "7.1b": s71b, "7.2": s72}
-CAMS = {"7.1a": "W", "7.1b": "T", "7.2": "T (= 1.1a)"}
+SHOTS = {"7.1a": s71a, "7.1b1": lambda: s71b("1"), "7.1b2": lambda: s71b("2"), "7.2": s72}
+CAMS = {"7.1a": "W", "7.1b1": "T", "7.1b2": "T", "7.2": "T (= 1.1a)"}
 
 
 if __name__ == "__main__":

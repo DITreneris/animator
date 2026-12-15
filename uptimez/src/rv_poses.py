@@ -123,7 +123,7 @@ SPRAWL = {"A": dict(tilt=-0.90, hip=(470, 736), knee=(516, 704), foot=(540, 790)
           "C": dict(tilt=-1.25, hip=(476, 734), knee=(518, 702), foot=(536, 796), look=(-0.4, 0.6))}
 
 
-def don_sprawl(k, var="A", s=0.60, face="squint", report=False):
+def don_sprawl(k, var="A", s=0.60, face="squint", report=False, arms=None, hands=None, foot=None):
     """v3 premise (Tomas 28 Nov, after four rounds of the front-on seated pose read as "standing in front of the
     chair"): Don asleep ACROSS the throne, his back against its screen-left armrest, his legs over the screen-right
     one, the shins hanging outside it. don_ps's rig clipped above the belt and tilted about the hip; new legs. Hands:
@@ -137,12 +137,17 @@ def don_sprawl(k, var="A", s=0.60, face="squint", report=False):
         off = 0 if d > 0 else -9                             # drawn FIRST so the hip and the report cover their root
         col = dv.KHAKI if d > 0 else (0.62, 0.55, 0.40)
         _cap(c, [(hx - 14, hy - 4 + off * 0.3), (kx, ky + off)], 36 * s, col)
-        _cap(c, [(kx, ky + off), (fx + off * 0.6, fy + off)], 31 * s, col)
-        ax, ay = fx + off * 0.6, fy + off
+        if d > 0 and foot:                                   # opt-in (legs row `heel`, E16 7.1b): the near shin bent
+            ax, ay = foot                                    # so the heel lands on a knob; the far leg as before
+            _cap(c, [(kx, ky), (ax, ay)], 31 * s, col)
+        else:
+            _cap(c, [(kx, ky + off), (fx + off * 0.6, fy + off)], 31 * s, col)
+            ax, ay = fx + off * 0.6, fy + off
         kit.cut(k, [(ax - 6, ay - 4), (ax + 20, ay - 2), (ax + 22, ay + 8), (ax - 8, ay + 7)], SHOE, shadow=False, lw=2)
     c.save(); c.translate(hx, hy); c.rotate(v["tilt"]); c.translate(-hx, -hy)
     c.save(); c.rectangle(hx - 400, hy - 2000, 800, 2000 + 4 * s); c.clip()
-    o = dp.don(k, hx, hy - w * s, s, (-18, -6, 10, 2), face, v["look"], hands=("quiet", "quiet"))
+    o = dp.don(k, hx, hy - w * s, s, arms or (-18, -6, 10, 2), face, v["look"],   # opt-in (E16 7.1b): his arm
+               hands=("quiet", "quiet") if hands is None else hands)                # to the lever; default as before
     c.restore()
     if report:
         c.save(); c.translate(hx + 6, hy - 40 * s); c.rotate(-0.1); c.scale(1.0, 0.7)
