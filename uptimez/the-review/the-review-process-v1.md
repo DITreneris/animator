@@ -175,25 +175,25 @@ Decisions taken in board v4 that script v7 does not have yet (go into script v8 
 |---|---|---|---|
 | 1–4 | Acts VI–VII, whole-film pass, script v8 → v9 | **done 15 Dec** (script v9: 45 shots, 55.8 s, checks 4/4) | — |
 | 5 | **Talking board** | v3 (55.8 s) and **v3b** (15 Dec: the new hands: 5.4 and Sofía from Gemini, Pam's size, Sofía on `hands_ps`), questions v3 | **S2**: 3 people, sound on (Tomas runs it with `rv_talkboard_v3b.mp4`) |
-| 5a | **Entrances and exits** (Tomas, 15 Dec: "peržiūrėčiau, kada kas iš kurios pusės įeina") | open: one door in and out (the glass door, left: Father leaves right in 6.10b now); Sofía's and the Client's arrival before 2.1 / 3.2 (answered by the prequel, A1 below); the room emptying before 7.1a | Tomas, after the prequel's grill |
+| 5a | **Entrances and exits** (Tomas, 15 Dec: "peržiūrėčiau, kada kas iš kurios pusės įeina") | **answered by the prequel (A1)**; left in E16: one door in and out (the glass door, left: Father leaves right in 6.10b now); Sofía's and the Client's arrival before 2.1 / 3.2 (answered by the prequel, A1 below); the room emptying before 7.1a | Tomas, after the prequel's grill |
 | 6 | **Length** | decided on step 5 (target ~50 s, D1) | Tomas |
 | 7 | **Survivors only: B or C** | per surviving hand shot | Tomas per sheet |
 | 8 | Animation, rough cut, polish, master | §2 P5–P8; blocked by E15b's master | S4, S5 |
 | 9 | **Sound: the machine's signs** (A2 below) | puffs, hisses, a cough of smoke as sound cues on the needle's ladder; no locked picture changes unless Tomas asks | S3 (sound) |
 
-### The arc (15 Dec, Tomas's idea; in the plan, not yet canon)
+### The arc (15 Dec, Tomas's idea; closed by /grill-me the same day, written into canon)
 
-Tomas, 15 Dec: the entrances are answered by a prequel, and the machine becomes the Civil War's bomb. **Decided by Tomas** (his words), **open** where marked. Nothing is built before a /grill-me on it.
+Decided (Tomas, /grill-me 15 Dec): **Don dies in E17, not the Client** ("čia būtų geras finalas, ir jo epopėjos pabaiga"). Written on branch `uptimez-arc-v3` (pushed): `the-big-bang/the-big-bang-concept-v3.md`, `coming-to-the-meeting/coming-to-the-meeting-concept-v1.md`, STORYLINE row 17 and season 2.
 
-| # | Piece | What (Tomas) | Open | Where it lands |
-|---|---|---|---|---|
-| A1 | **Prequel "Coming to the Meeting"** (three scenes, before E16) | 1. Outside the UptimeZ office: Father with his bodyguards and Sofía gather; Father says something to her but does not let her into the lift ("See you soon.": no room with the bodyguards). 2. Sofía and the Client ride up together: rivals who feel sympathy. 3. They come in. Sofía comes because she has an invitation, the Client because he was invited; Don sleeps; Pam stayed after work tidying (a line can say so). **The bodyguards go in first and check the rooms, the coffee machine too, so it looks as if they mined it** | its own short or inside E16 (my proposal: its own short, E16 stays 55.8 s); the lift and the building's outside are new sets (the lobby: front desk v4?); Father's line to Sofía; Pam's line; is the Sofía–Client sympathy respect between rivals or a romance hint (a series decision, it touches E17 and season 2) | a new folder `uptimez/coming-to-the-meeting/`, canon room + a lift set |
-| A2 | **E16: the machine's signs** | from the bodyguards' check on, the machine puffs, makes sounds and smoke | sound only (my proposal, locked picture kept) or also picture (smoke in the stills) | E16 step 9 |
-| A3 | **E17 "The Big Bang": the machine explodes; Don dies, not the Client** | the explosion ends the Civil War | the real cause: the unpaid $80 COFFEE MACHINE REPAIR invoice (5.4, in Father's pocket) and Don's approving without reading (E17 concept v2), the bodyguards a false lead (my proposal); the death stays a cartoon (soot, smoking shoes, an "Out of Office" reply) | E17 concept v3 |
-| A4 | **Season 2 opens: the Client runs the office; Don comes back from the dead and is hired again** | Tomas | how he comes back: "restored from backup" (the *Saved to Cloud* prequel) or the robot needs a human approver and Don is the only one who signs anything (E16's premise) (my two proposals); the Client's weakness as boss; Father's and Sofía's new wants | season 2's first concept |
-| A5 | **Canon** | — | death, season 2 and the comeback are series decisions: STORYLINE.md gets them only after Tomas's word | STORYLINE.md |
+| # | Piece | Pick | Where it lands |
+|---|---|---|---|
+| A1 | **Prequel *Coming to the Meeting*** | **before E16** (1 A), a separate short, **E16 not shortened**: the lift outside (Father's men first, Sofía left outside, "See you soon."), Sofía and the Client ride up (rivals with respect, 5 A), the bodyguards check the office and the coffee machine (the false lead), Pam stayed tidying, it ends on E16's frame 0 | `coming-to-the-meeting/` concept v1; open C1–C5 (Father's line, Pam's line, the lobby set, loop or hand-off, title) |
+| A2 | **E16: the machine's signs** | open: sound only (my proposal) or picture | E16 step 9 |
+| A3 | **E17: Don dies** | the Client survives by his reflex and Pam crossing for him (2 A); "I've finished.", the blast, the empty sooty throne, the APPROVED page on the seat, the robot: "Human approval required." (3 A) | E17 concept v3 (budget 3 of 3: next is its script) |
+| A4 | **Season 2** | the robot restores Don from backup because the system needs a human approver (4 A); the Client runs the office | STORYLINE (season 2 opening) |
+| A5 | **Canon** | STORYLINE row 17, *Decided*, *Open* and the season 2 opening updated on `uptimez-arc-v3` | merged when Tomas says |
 
-Order (my proposal, Tomas to confirm): E16's S2 test as planned → /grill-me on A1 (the prequel) → its script and board → E16 sound (A2) → E17 concept v3 with A3 → season 2 later.
+**What it changes in E16** (step 5a): the entrances are answered by the prequel. In E16 only the order and the door: Sofía and the Client come in from the lift just after Father; everyone uses the one door, and Father leaves by it (6.10b leaves right now). Built only on Tomas's word, after S2.
 
 ### Work list (open items, added as they come)
 
