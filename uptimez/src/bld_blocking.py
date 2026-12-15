@@ -657,7 +657,7 @@ SHOTS3 = [
               ("father", (3.2, -1.6), (3.5, 3.0, 1.6))],
          gag="J1", what="0:00 her finger on the intercom; 0:01 the guard flings the glass leaf open for Father and "
                          "pins her behind it. Father walks in, eyes front", door="street: right leaf shut → 150° open"),
-    dict(id="1.2", cam="A1", t=2.0, street_open=True,
+    dict(id="1.2", cam="A1", t=1.6, street_open=True,
          who=[("guard", (4.9, 1.2), (1.0, 4.0, 1.6)), ("father", (3.75, 2.5), (3.5, 8.0, 1.6)),
               ("sofia", (2.8, -0.6), (3.75, 2.5, 1.6)), ("guard_f", (2.35, 1.4), (3.4, 8.0, 1.6))],
          what="Father strides in toward the lift; the guard ahead sweeps the empty lobby as if it were a bank vault; "
@@ -677,11 +677,13 @@ SHOTS3 = [
               ("father", (3.5, 8.08), (4.6, 6.8, 1.6))],
          gag="J2", what="Closer on Father between the guards: he turns his eyes to Sofía (off, right). [C1, Tomas] … \"See you soon.\" "
                          "The doors close on his face", door="lift: 1 → 0 on the line"),
-    dict(id="1.5", cam="A4", t=2.0, open=0.0, lit=3, patch_v4="hands_1_5_final.png",
+    dict(id="1.5", cam="A4", t=2.0, open=0.0, lit=5, patch_v4="hands_1_5_final.png",
          who=[("sofia", (3.85, 7.35), DISP)],
-         gag="J3", what="Alone: she jabs the call button, again, again; the display climbs on, unhurried, 3 … 6",
-         door="lift: shut; display 1 → 6"),
-    dict(id="1.6", cam="C1", t=2.0, open=1.0,
+         gag="J3", what="Alone: she jabs the call button: click, click, CLICK (the third held a beat longer), her "
+                         "professional smile on (`tight`); the display climbs, stalls on 5, and only after the third "
+                         "press goes on to 6 (lines v3: the stall, not a reversal: 1.6 arrives on 6)",
+         door="lift: shut; display 1 → 5 (stalls) → 6 after the third press"),
+    dict(id="1.6", cam="C1", t=1.7, open=1.0,
          who=[("guard", (1.3, 2.05), (2.0, 0.3, 1.6)), ("guard_f", (1.3, 3.75), (2.0, 6.5, 1.6)),
               ("father", (0.45, 2.9), (3.0, 4.5, 1.6))],
          gag="J5 (first)", what="Floor 6: the guards come out first and sweep the landing, one each way, as if under "
@@ -696,19 +698,22 @@ SHOTS3 = [
     dict(id="2.2", cam="A2", t=1.5, open=1.0,
          who=[("sofia", (3.0, 7.15), (3.95, 7.25, 1.9)), ("client", (3.95, 7.25), (3.0, 7.15, 1.6))],
          what="The lift opens; both step for it at the same moment and stop, eyes on each other", door="lift: open"),
-    dict(id="2.3a", cam="B1", t=1.5,
+    dict(id="2.3a", cam="B1", t=1.2,
          who=[("sofia", (0.5, 0.95), CAR_DISP), ("client", (1.3, 1.25), CAR_DISP)],
          what="In the car (she a step ahead: 2.02 m of them for 1.8): the awkward silence, both watching the display"),
     dict(id="2.3b", cam="B4", t=1.5, who=[], lit_floor=6, patch="j4_final_v2.png",
          gag="J4", what="Insert over her back: her arm from her shoulder, his green sleeve from the right: they meet on 6. 0.7 s of nobody "
                          "withdrawing, then both pull back at once"),
-    dict(id="2.3c", cam="B3", t=1.5, lit_floor=3,
+    dict(id="2.3c", cam="B3", t=2.2, lit_floor=3,
          who=[("sofia", (0.5, 0.95), (0.24, 0.0, 1.5)), ("client", (1.3, 1.25), (0.5, 0.95, 1.6))],
-         gag="J4", what="Closer: he gives the smallest nod, after you; she presses. Respect, no words"),
-    dict(id="2.4", cam="C1", t=2.0, open=1.0,
+         gag="J4", what="Closer: he gives the smallest nod. CLIENT: \"After you.\" SOFÍA: \"I know.\" She presses on "
+                         "the word, without breaking his look (lines v3)"),
+    dict(id="2.4", cam="C1", t=2.8, open=1.0,
          who=[("sofia", (0.32, 2.5), (0.42, 3.4, 1.9)), ("client", (0.42, 3.4), (0.32, 2.5, 1.6), 0.97)],
-         gag="J5 (second)", what="The same camera as 1.6: no sweep, no formation; both try to step out first and jam "
-                                 "the 1.1 m doorway (the Client ducks too)", door="lift: open"),
+         gag="J5 (second)", what="The same camera as 1.6: no sweep, no formation; both step out at once and jam the "
+                                 "1.1 m doorway (the Client ducks too); both stop, both make room, both step again and jam "
+                                 "again. CLIENT: \"After you.\" SOFÍA: \"I know.\" (the rule of three: now neither "
+                                 "yields; lines v3)", door="lift: open"),
     dict(id="2.5", cam="C2", t=2.0, layers={"portrait"},
          who=[("client", PM, (4.0, 5.2, 2.3)), ("sofia", (3.0, 6.15), OFFICE)],
          gag="J5", what="The Client stops on the same mark, and he is tall enough to cover Don's painted face "

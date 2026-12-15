@@ -156,26 +156,31 @@ def s33v2():
                 "its top, as if reading it (I3); Pam, in her own place, looks up at him without a word")
 
 
-def unlit(sid, spec_fn):
+def unlit(sid, spec_fn, glows_off=False):
     """people out of the moon patch: rv_night.moon_patch (the street light through the glass door on the floor) is drawn
     after the grade, over everything; a guard standing in it went pale below the knee ("half transparent legs",
     outside review 15 Dec). Three renders: the shot as is; with the patch off, with and without its people. Where its
     people are (they differ), the patch-off pixels; elsewhere the shot as is."""
     import numpy as np
     import rv_night as RNI
+    import rv_night_bp as RNB
     base = spec_fn()
     base.pop("unlit", None)
     keep = RNI.moon_patch
+    keep_g = RNB.glows
     out = {}
     try:
         for key, sp, patch in (("A", dict(base), True), ("N", dict(base), False),
                                ("C", dict(base, draw=lambda k: {}), False)):
             RNI.moon_patch = keep if patch else (lambda *a_, **k_: None)
+            if glows_off:                                      # opt-in (board v6): the glows too are drawn over
+                RNB.glows = keep_g if patch else (lambda *a_, **k_: [])   # everything (the monitor's on a guard's chest)
             A.SHOTS[sid + key] = (lambda sp_: (lambda: dict(sp_)))(sp)
             A.CAMS[sid + key] = A.CAMS.get(sid, "")
             out[key] = A.still(sid + key)
     finally:
         RNI.moon_patch = keep
+        RNB.glows = keep_g
     a, n, c = (np.asarray(out[x][0]).astype(np.int16) for x in "ANC")
     vis = np.abs(n - c).sum(axis=2) > 6
     img = a.copy(); img[vis] = n[vis]
@@ -191,13 +196,15 @@ def composite(sid, spec_fn):
     import numpy as np
     base = spec_fn()
     back = base.pop("back")
+    lift = base.pop("lift_glows", False)                      # board v6: the front cast out of the glows (unlit)
     specs = {"A": dict(base, behind=list(base["behind"]) + [back]), "C": dict(base),
              "B": dict(base, draw=lambda k: (back(k), base["draw"](k))[1])}
     out = {}
     for key, sp in specs.items():
         A.SHOTS[sid + key] = (lambda sp_: (lambda: dict(sp_)))(sp)
         A.CAMS[sid + key] = A.CAMS.get(sid, "")
-        out[key] = A.still(sid + key)
+        out[key] = unlit(sid + key, (lambda sp_: (lambda: dict(sp_)))(sp), glows_off=True) if lift \
+            else A.still(sid + key)
     a, c, b = (np.asarray(out[x][0]).astype(np.int16) for x in "ACB")
     vis = np.abs(a - c).sum(axis=2) > 6
     img = a.copy(); img[vis] = b[vis]
@@ -205,6 +212,7 @@ def composite(sid, spec_fn):
     return _I.fromarray(img.astype(np.uint8)), out["B"][1], out["B"][2]
 
 
+LIFT_GLOWS = [False]   # opt-in (board v6, 15 Dec): 3.4a/b's front guard out of the monitor's glow
 CAM_34 = (815, 300, 1.82)
 CAM_34_V3 = (774, 300, 1.80)
 BACK_X = [(906, 896)]                        # the back guard's marks in 3.4a / 3.4b (v3: 864 / 858, inside CAM_34_V3)
@@ -221,7 +229,7 @@ def s34a():
     def draw(k):
         guard(k, BLOCK_X[0], FRONT + 4, seed=1600)             # square in front of Pam: the block is the point
         return {}
-    return dict(cam=CAM_34_V3 if V3[0] else CAM_34, state=K1_STATE, behind=[], draw=draw, back=back, hands=PAM2,
+    return dict(cam=CAM_34_V3 if V3[0] else CAM_34, state=K1_STATE, behind=[], draw=draw, back=back, hands=PAM2, lift_glows=LIFT_GLOWS[0],
                 note="key a: the second guard plants himself square in front of Pam, hands folded (only her eyes "
                 "show over his crown: the block is the joke; she is back in 3.5); behind the desk the first one's hand goes behind the machine (RC) and stays a beat")
 
@@ -236,7 +244,7 @@ def s34b():
         B.contact(k, BLOCK_X[0], FRONT + 4, 46)
         SIL.guard_lean(k, BLOCK_X[0], FRONT + 4, False, 0, seed=1600, nod=1.0)
         return {}
-    return dict(cam=CAM_34_V3 if V3[0] else CAM_34, state=K1_STATE, behind=[], draw=draw, back=back, hands=PAM2,
+    return dict(cam=CAM_34_V3 if V3[0] else CAM_34, state=K1_STATE, behind=[], draw=draw, back=back, hands=PAM2, lift_glows=LIFT_GLOWS[0],
                 note="key b: the hand comes back empty, folded again; both nod once (rig_nod, depth Y: the head "
                 "drops at the neck, the face slides down under the hair; 0.5 s), nothing else moves")
 
@@ -364,8 +372,8 @@ def s01v2():
                 patch=None if OPEN_RAG[0] else "hands_0_1_patch.png",
                 hands="don: quiet, quiet; pam: quiet, fist",
                 note="0:00 the open: Don asleep across the throne; Pam, after hours, polishes his bald dome with the "
-                "checked rag, the same strokes as the throne's armrest (like furniture); the rag is 3.5's, in the "
-                "same hand")
+                "checked rag (it squeaks, like furniture). DON, asleep: \"Mm… approved.\" Pam stops for half a "
+                "second, then polishes on (lines v3)")
 
 
 # ---- v5 (15 Dec, Tomas "darom durų gagą su kaktos atspaudu ant stiklo"): the forehead print. The second guard opens
@@ -374,6 +382,8 @@ def s01v2():
 GLASS_IN = (26, 194, 100, 200)               # the door's glass inside its frame (rv_night_bp.GLASS_DOOR less the frame)
 PRINT = (78, 214)                            # the print's middle, world: where his ducked forehead met the glass
 CAM_DOOR5 = (122, 350, 2.0)
+DOOR_SHIFT = [0]   # board v6 (opt-in): the door camera this many units left (3.6 and 3.6b); 3.6b's paint moves with it
+DOOR_ZOOM = [None]   # board v6 (opt-in): the door camera's zoom (3.6 and 3.6b); 3.6b's paint scaled with it about the frame's middle
 STOOL_H = 160                                # pm_ps.stool's h: the top 93 units up at 0.62 (the print within her reach)
 DOOR_PAM = (14, MID + 14)                    # left of the print: at 58 the print was at her own face (the rag at her cheek)
 DOOR_POSE = []
@@ -448,15 +458,23 @@ def s31a():
                 "forehead (it leaves a print); inside, the first parts the blind's slats")
 
 
+DOOR_BACK_X = [198]   # board v6 (opt-in): 190, the back guard's elbow inside the frame (CAST, 3.6 and 3.6b alike)
+
+
+def door_cam():
+    return (CAM_DOOR5[0] - DOOR_SHIFT[0], CAM_DOOR5[1], DOOR_ZOOM[0] or CAM_DOOR5[2])
+
+
 def s36v5():
     def draw(k):
         forehead_print(k)
-        guard(k, 198, BACK + 4, flip=True, seed=1610)
+        guard(k, DOOR_BACK_X[0], BACK + 4, flip=True, seed=1610)
         guard(k, 166, MID + 10, seed=1600)
         return {}
-    return dict(cam=CAM_DOOR5, state=K1_STATE, behind=[], draw=draw, unlit=True, hands=NOPAM,
+    return dict(cam=door_cam(), state=K1_STATE, behind=[], draw=draw, unlit=True, hands=NOPAM,
                 note="the guards stand beside the glass door, hands folded, the room 'clear'; on the glass, at exactly "
-                "their head height, the print of a forehead and two lenses")
+                "their head height, the print of a face and two lenses. Their earpieces crackle; neither moves "
+                "(lines v3: sound only)")
 
 
 def s36b():
@@ -466,7 +484,7 @@ def s36b():
         import pm_ps
         if not DOOR_BASE[0]:
             forehead_print(k, 0.45)                               # half wiped (Gemini's G3 paints it on the base)
-        guard(k, 198, BACK + 4, flip=True, seed=1610)
+        guard(k, DOOR_BACK_X[0], BACK + 4, flip=True, seed=1610)
         guard(k, 166, MID + 10, seed=1600)
         pose, hand, feet = DOOR_POSE
         S.R.contact(k, DOOR_PAM[0], DOOR_PAM[1], 40)
@@ -477,10 +495,13 @@ def s36b():
             W.rag_press(k, hand, 0.25, s=0.9)
             hp_.redraw_at(k, *hand)
         return {}
-    return dict(cam=CAM_DOOR5, state=K1_STATE, behind=[], draw=draw, unlit=True, hands="pam: quiet, fist",
+    return dict(cam=door_cam(), patch_dx=DOOR_SHIFT[0] * CAM_DOOR5[2],
+                patch_k=(DOOR_ZOOM[0] or CAM_DOOR5[2]) / CAM_DOOR5[2],
+                state=K1_STATE, behind=[], draw=draw, unlit=True, hands="pam: quiet, fist",
                 patch="hands_3_6b_patch.png" if DOOR_BASE[0] else None,
-                note="Pam, on her step stool between the door and the two motionless guards, wipes the print off the "
-                "glass with the same rag; nobody looks at anybody (E16 opens with the glass clean)")
+                note="Pam, on her step stool between the door and the two motionless guards, looks at the print for "
+                "half a second, no surprise, and wipes it off the glass with the same rag; nobody looks at anybody "
+                "(E16 opens with the glass clean)")
 
 
 SHOTS_V2 = {"0.1": s01, "3.1": s31, "3.2": s32, "3.3": s33v2, "3.4a": s34a, "3.4b": s34b, "3.5": s35v2, "3.6": s36,
@@ -521,6 +542,15 @@ def board(out, shots=None, cams=None, order=None, title="blocking v1"):
             pth = os.path.join(CTM, "gemini", sp_["patch"])
             if os.path.exists(pth):
                 pa = Image.open(pth).convert("RGBA").resize(im.size, Image.LANCZOS)
+                dx = int(round(sp_.get("patch_dx", 0)))           # the camera moved: the paint moves with it
+                kz = sp_.get("patch_k", 1.0)
+                if abs(kz - 1.0) > 1e-6:                          # the camera zoomed: the paint scales about (270, 480)
+                    W_, H_ = im.size
+                    big = pa.resize((int(round(W_ * kz)), int(round(H_ * kz))), Image.LANCZOS)
+                    sh_ = Image.new("RGBA", im.size, (0, 0, 0, 0))
+                    sh_.paste(big, (int(round(270 - 270 * kz)), int(round(480 - 480 * kz)))); pa = sh_
+                if dx:
+                    sh_ = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh_.paste(pa, (dx, 0)); pa = sh_
                 base = im.convert("RGBA"); base.alpha_composite(pa); im = base.convert("RGB")
         im.save("/tmp/ctm_office_%s.png" % sid)
         tiles.append((sid, im, faults, note))
@@ -616,10 +646,11 @@ def main(v1=False, v3=False):
             shots5[sid] = fn
     order5 = []
     for sid, dur, where in ORDER_V2:
-        if sid == "3.1":
+        dur = {"3.2": 1.2, "1.1-1.7": 15.3, "2.1-2.5": 13.2}.get(sid, dur)   # lines v3: the building's new timings;
+        if sid == "3.1":                                                       # 3.2 funds 3.6b's look
             order5 += [("3.1a", 0.6, where), ("3.1b", 0.9, where)]
         elif sid == "3.6":
-            order5 += [("3.6", 1.0, where), ("3.6b", 1.0, where)]
+            order5 += [("3.6", 1.0, where), ("3.6b", 1.4, where)]    # lines v3: her half-second look at the print
         else:
             order5.append((sid, dur, where))
     cams5 = dict(CAMS_V2, **{"3.1a": "R'", "3.1b": "R'", "3.6": "R''", "3.6b": "R''"})

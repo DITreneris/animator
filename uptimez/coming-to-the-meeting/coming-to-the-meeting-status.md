@@ -1,65 +1,88 @@
-# Coming to the Meeting: where we are (temporary status, 15 Dec)
+# Coming to the Meeting: where we are (temporary status, 15 Dec, evening)
 
 A working page, replaced at each stop. The record of every step is the ledger
-(`coming-to-the-meeting-ledger.md`); the decisions are Tomas's picks recorded there. This page says what exists, what
-is open and what comes next.
+(`coming-to-the-meeting-ledger.md`, rows 1–33); the decisions are Tomas's picks recorded there. This page says what
+exists, what is open and what comes next.
 
-**Stage:** blocking done for the whole film; hands done for the three wipes (Gemini paints); **no animation** (the
-animatic was stopped by Tomas, "stop animacija": not restarted without his word). Nothing rendered as film.
+**Stage:** board v6.1 is done and checked: 29 shots, 44.0 s, all clear (`series/ctm_board_v6.png`, from
+`src/ctm_scenes.py`). The silent-motion **animatic v2** of the whole film is made (`animatic/ctm_animatic_v2.mp4`:
+the stills cut at the timing, the bubbles on at their lines, the picked takes dry; no motion, no sound effects).
+Two outside audits are triaged (below). **Not committed yet.**
 
-## The film, in order (39 s)
+## The film, in order (44.0 s, board v6.1)
 
-| # | Where | Shots | Time | Board | Hands |
-|---|---|---|---|---|---|
-| 0 | office | 0.1 Don asleep across the throne; Pam polishes his bald dome with the checked rag (the 0:01 joke) | 0.0–2.0 | office v5 | Gemini (G4), cut onto a clean base |
-| 1 | building | 1.1–1.7 street door, lobby, the lift, Sofía left outside ("See you soon."), the guards and Father arrive on 6 | 2.0–16.0 | building v5 (`bld_blocking`) | canon rest; 1.1 and 1.5 Gemini; the invitation one cut-out everywhere |
-| 3 | office | 3.1a forehead opens the glass door · 3.1b the duck · 3.2 the sweep over Don · 3.3 the bow over the machine · 3.4a the block + the hand behind the machine · 3.4b the double nod · 3.5 Pam wipes the machine · 3.6 the print on the glass at their head height · 3.6b Pam on the stool wipes it | 16.0–26.0 | office v5 | 3.5 Gemini (G6b, the thumb under); 3.6b Gemini (G3); 3.4b `rig_nod` |
-| 2 | building | 2.1–2.5 Sofía and the Client ride up, J4 the fingers meet on 6 (Z), both arrive under Don's portrait | 26.0–38.0 | building v5 | J4 Gemini insert |
-| K1 | office | E16's frame 0, unchanged | 38.0–39.0 | — | — |
-
-The concept's budget was ~30 s; the office adds 11 s. Cuts if needed: 3.2 into 3.6, or a shorter 1.2.
+| # | Where | Shots | Time |
+|---|---|---|---|
+| 0 | office | 0.1 Don asleep on the throne, "Mm… approved."; Pam polishes his dome (the 0:01 joke) | 0.0–2.0 |
+| 1 | building | 1.1pre "Hi, I'm on the li—" · 1.1 the door pins her · 1.2–1.4b the guards, Father, "My men go in first.", "See you soon." · 1.5 she presses (stalls on 5) · 1.6–1.7 Father arrives on 6 under Don's portrait | 2.0–18.2 |
+| 3 | office | 3.1a forehead opens the door · 3.1b the duck · 3.2 the sweep over Don · 3.3–3.4b the machine check, the block, the double nod · 3.5 Pam wipes the machine · 3.6–3.6b the print, Pam on the stool wipes it | 18.2–28.3 |
+| 2 | building | 2.1a Sofía powders, the Client in the door · 2.1–2.3a the lobby, the lift · 2.3b–2.3c the fingers meet on 6, "After you." / "I know." · 2.4–2.4b the doorway jam, the same two lines · 2.5 the Client's head on Don's portrait (J5) | 28.3–42.0 |
+| K1 | office | E16's frame 0, held 2.0 s | 42.0–44.0 |
 
 ## Done today (15 Dec)
 
-- **The building's continuity:** check v2, 0 faults; board v5 committed and pushed (`1b852582`).
-- **The office's blocking** v1 → v5 on E16's canon room (`src/bld_office.py`): the machine beat by bodies, not eyes
-  (the guards' glasses carry no gaze), the full block on Pam, the threshold, the moon patch kept off people.
-- **`rig_nod`** (`src/rig_nod.py`): a nod for any rig, Father's E15 method made general (the head drops at the neck, the
-  face slides down under the hair, no tilt); depth as a share of the head (`micro`, `standard`; no `deep`: it read
-  "shrinking / dozing"); md5 identical by default. Sheet `series/bld_nod_v1_sheet.png`.
-- **The wipe** (one prop, one hold: the same checked rag in the same hand in 0.1, 3.5, 3.6b): coded attempts stopped
-  after three rounds and six cold viewers (the staging, not the rag); the hand and rag are Gemini paints on work frames
-  I prepare, cut out as one piece (`src/bld_hands_patch_tool.py`).
-- **The door gag:** the forehead opens the door, the print at a giant's head height, Pam on the canon step stool.
+- **Board v6 → v6.1**, built scene by scene with every check (hands, faces, cast and props, lines, bubbles).
+- **Big hands** for the guards and the Client, and **Sofía's hands** with the red manicure, all Gemini cut-outs on the
+  rig's coordinates (`src/ctm_big_hands.py`); canon rows in DITreneris/uptimez **PR #55 (open)**. Sofía's pose
+  library (48) recorded there.
+- **The handbag** replaces the invitation in every shot (cut-out on the coded shots; Gemini re-paints of 1.1pre, 1.1,
+  1.5; only the hand-and-bag box laid on the approved frames).
+- **2.1a** (Tomas "A", the front): Sofía powders while the Client waits in the door.
+- **The animatic v2** of the whole film (`src/ctm_animatic.py`).
+- **Audit fixes:** Sofía wears one jewelry set everywhere (1.5 and 2.3b were pearls); 3.4a's back guard has the big
+  hand; 2.3b's pearl halo cleaned.
+
+## The two audits (triaged; tables in the ledger, rows 28 and 31)
+
+| | Board v6 audit (8.2) | Animatic v2 audit (7.4) | Taken |
+|---|---|---|---|
+| Sound | snore, radio, silence at K1 | FAIL: 23 s with no sound (12.2–35.3 s, measured) | the sound pass (below) |
+| Motion | micro-reactions | 97 % of frames still, hook 5.8 | the motion pass: the 0:01 wipe, the jam and the nods only read moving |
+| Finale | K1 longer (done: 2.0 s) | K1 shorter, "Next." after a knock | not taken: a gag on sound, a new line on E16's frame 0 |
+| Second "I know" | play it colder | cut it | not taken (lines v3, the jam); judged again in motion |
+| Length | 40–42 s | 34–37 s | not trimmed yet (Tomas): decided after motion and sound |
+| Real faults | — | jewelry, 3.4a hand | fixed; 2.5's portrait is J5, not a fault |
+
+What correlates: most points come from three causes: no motion, no sound effects, and paints and rig drawings that
+did not match (the jewelry, the guard's hand). The first two are the next two passes, not redraws.
 
 ## Open (for Tomas)
 
 | | |
 |---|---|
-| Pam's line in scene 3 | none (his pick: she wipes in silence); the concept's "Tomas writes it" is closed |
-| Father's line to Sofía (1.4) | still Tomas's |
-| Motion | the wipe's stroke (the cut-out moves with the wrist), the nod's timing, the duck: only a 30 fps test shows them; waits for his word |
-| The guards' clasp | no canon row; Noir 5's `guard_clasp` is the candidate |
-| Frame edges | 3.6 the back guard's elbow, 3.6b Pam's far shoulder touch the edge (CAST) |
-| Sharper Gemini sources | G1/G4/G5/G6 (0.1, 3.5) came shrunk to 941 px: the originals would make the hands sharper |
-| Canon | `rig_nod` lives in animator only: a canon row in DITreneris/uptimez is his call; a "wipe with a cloth" row (Gemini insert, like `sheet_hold`'s) likewise |
-| Not committed | the office work, `rig_nod`, `dh_cast`'s opt-in face slide, the Gemini kits and cut-outs (the boards and sheets are ignored by git) |
+| Commit | everything since board v5 is uncommitted (scene file, big hands, bag, bubbles, office v6, animatic, Gemini kits, ledger rows 13–33); mp4 and board PNGs stay ignored |
+| Canon PR #55 | the big men's and Sofía's hands; after the merge: `python3 tools/canon_sync.py --pull` |
+| `rig_nod`, the wipe | live in animator only; canon rows in uptimez are his call |
+| Length | 44.0 s; trim only after the motion and sound passes |
+| Sharper sources | some Gemini sources came shrunk (941 px): the originals would sharpen the hands at 1080 |
 
 ## Next, in order (each on his word)
 
-1. Commit and push the office work on `uptimez-coming-to-the-meeting`.
-2. The frame-edge fixes (3.6, 3.6b).
-3. A 30 fps test of the office beats (3.3–3.6b) at 540, no sound, to judge the wipe, the nod and the duck in motion.
-4. Cold viewers on the whole board (G4: four of five beats told back).
-5. The animatic of the whole film, when he restarts it.
+1. **Commit and push** on `uptimez-coming-to-the-meeting` (never main).
+2. **Motion pass, 30 fps, 540**, the beats that only read moving: 0.1 the wipe (the 0:01 joke), 1.1 the door leaf,
+   the lift doors and the display (1.3–1.6, 2.2, 2.4), 3.1a/3.1b the forehead and the duck, 3.4b the double nod
+   (`rig_nod`), 2.1a the compact snaps shut into the bag, 2.4 the jam, 2.5 the Client's head tilt. Gemini paints move
+   as cut-outs on their wrists; no walk cycles in this pass. A 10 fps strip of every changed shot.
+3. **Sound pass** (the series rule: sound supports, no gag rests on it; voices dry): 0.1 a snore before and after
+   "approved"; 1.1pre a beat's freeze after the slam; the lift ding and the doors; 3.1a–3.6b the guards' earpiece
+   click, the machine's hiss; 3.6b the stool's creak; 2.1a the compact's "klak"; 2.3b one button beep; K1 silence and
+   one snore; a quiet room tone under all.
+4. **Cold viewers (G4)** on the motion animatic, mute: four of five beats told back.
+5. **Length**: trim where the cold viewers and Tomas see dead air (the audits point at 12–35 s).
+6. **G3** under the app overlay, **G7** on a phone (bubble size).
+7. **Final render** 1080×1920, 30 fps, and **G5 QA** (loudness −14…−16 LUFS, Whisper on every line, frame 0 seam).
 
 ## Where things are
 
 | What | File |
 |---|---|
-| Office shots, order, boards | `src/bld_office.py` → `series/bld_office_v5_board.png`, `coming-to-the-meeting-office-v5.md` |
-| Building shots | `src/bld_blocking.py` → `series/bld_blocking_v5_board.png` |
-| Silhouette tests | `src/bld_office_sil.py`, `src/bld_wipe.py`, `src/bld_nod_sheet.py` |
-| The nod | `src/rig_nod.py` (+ `dh_cast.GUARD_FACE_DY`, opt-in) |
-| Gemini work frames, picks, cut-outs | `gemini/wipe_*_work.png`, `gemini/hands_<shot>_{gemini_v*,patch,final}.png` |
+| The film: shots, timing, checks, boards | `src/ctm_scenes.py` → `src/ctm_timing.json`, `series/ctm_board_v6*.png` |
+| The animatic | `src/ctm_animatic.py` → `animatic/ctm_animatic_v2.mp4`, `series/ctm_animatic_v2_strip.png` |
+| Bubbles, the 1.1pre key | `src/bld_talk.py` |
+| Big hands, Sofía's hands, the bag | `src/ctm_big_hands.py`, `gemini/*_cut.png` |
+| Office stills (v6 options) | `src/ctm_office_v6.py` over `src/bld_office.py` (v5 md5-unchanged) |
+| Building shots | `src/bld_blocking.py` |
+| Voices (picked takes) | `src/ctm_voices.py`, `src/ctm_voices/` |
+| Gemini work frames, paints, finals | `gemini/` (`*_work.png`, `*_gemini_*`, `*_final.png`, `hands_<shot>_bag.png`, `jewel_*`, `guard_3_4a_final.png`) |
+| Lines | `coming-to-the-meeting-lines-v3.md` |
 | Decisions and every step | `coming-to-the-meeting-ledger.md` |
