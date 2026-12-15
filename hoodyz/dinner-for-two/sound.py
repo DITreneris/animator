@@ -3,7 +3,7 @@ The two + three speech cues stay unvoiced for the cast. This module needs no ext
 from pathlib import Path
 import math,wave,subprocess,csv,json,re
 import numpy as np
-from poses import ROW
+from poses import ROW,CHIP_LAND
 from math import pi
 SR=48000; N=504*1600
 gen=np.random.default_rng(12807)
@@ -113,7 +113,7 @@ def compose():
             frame=f+14*u
             dust(frame,.039,1400,5951,.079*k,-.24,.001,.013)
             bend(frame,534+130*u,231,.039,.096*k,-.24,.015)
-    ping(487,1567.98,.275,-.19,.175);ping(487.06,2349.32,.11,-.19,.116)
+    ping(CHIP_LAND,1567.98,.275,-.19,.175);ping(CHIP_LAND+.06,2349.32,.11,-.19,.116)
     # A short early reflection in the room. Keep the two pauses dry.
     for b in (fx,music):
         for delay,amp in ((1021,.10),(1743,.066),(3011,.041)):
@@ -133,7 +133,7 @@ def build():
     # Keep recoverable source stems before the listening-copy saturation.
     for name,b in (('room',room),('score',music),('foley',fx)):write(name,b)
     with (OUT/'cues.csv').open('w',newline='') as stream:
-        w=csv.writer(stream);w.writerow(['frame','sample','sec','cue'])
+        w=csv.writer(stream,lineterminator='\n');w.writerow(['frame','sample','sec','cue'])
         for f,r in ROW.items():
             if r['sound']:w.writerow([f,f*1600,f'{f/30:.6f}',r['sound']])
     target='review/Dinner_for_Two_G4_1.mp4'

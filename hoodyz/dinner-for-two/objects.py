@@ -1,5 +1,5 @@
 """One parent per prop and explicit separate paths for the two transfers."""
-import stage as S,actors as C,business as B
+import stage as S,actors as C,business as B,poses as P
 from stage import local,ln,rr,oval,tube,path,INK,hor,NAVY
 from actors import grip_back, grip_front,fromlocal
 from business import track,HEM,LINEN,COOL
@@ -143,18 +143,18 @@ def raised_board(p):
     grip_front(p,'H.R',angle,.98,True)
 def final_chip(p):
     f=p['frame']
-    if f<471:return
+    if f<P.CHIP_CAUGHT:return
     frac=float(p['row']['chip_drop_pct'])/100
-    # The square slides to the lower lip and waits there for seven exposures.
-    x,y=between((305,1163),(401,1158),ease((f-471)/3))
+    # The square slides to the lower lip and waits there until it breaks free.
+    x,y=between((305,1163),(401,1158),ease((f-P.CHIP_CAUGHT)/3))
     # Slide off the corner, then drift horizontally with a quadratic vertical fall.
-    if f>=481:x=mix(412,429,sat((f-481)/6))
+    if f>=P.CHIP_FALL:x=mix(412,429,sat((f-P.CHIP_FALL)/(P.CHIP_LAND-P.CHIP_FALL)))
     y=mix(y,1253,frac)
     p['props']['chip']=[x,y,frac]
-    owner='grater' if f<=480 else ('air' if f<487 else 'P2')
+    owner='grater' if f<P.CHIP_FALL else ('air' if f<P.CHIP_LAND else 'P2')
     track(p,'RAM4',owner,(x,y))
-    with local(x,y,mix(17 if f<=480 else 11,-13,frac)):
-        if f>=487:oval(1,10,26,10,(.13,.09,.07,.29))
+    with local(x,y,mix(17 if f<P.CHIP_FALL else 11,-13,frac)):
+        if f>=P.CHIP_LAND:oval(1,10,26,10,(.13,.09,.07,.29))
         for q in (-1,1):
             for b in (-11,0,11):
                 rr(b-3,15*q-5,6,10,1,'#ffc251',INK,2.3)

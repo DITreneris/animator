@@ -4,7 +4,7 @@ def load(path,sep=','):
     with open(path,encoding='utf-8-sig',newline='')as f:return list(csv.DictReader(f,delimiter=sep))
 def save(path,items,sep=','):
     with open(path,'w',encoding='utf8',newline='')as f:
-        wr=csv.DictWriter(f,fieldnames=list(items[0]),delimiter=sep);wr.writeheader();wr.writerows(items)
+        wr=csv.DictWriter(f,fieldnames=list(items[0]),delimiter=sep,lineterminator='\n');wr.writeheader();wr.writerows(items)
 beats=load('data/beats.tsv','\t')
 poses=[
 ('Count both places','Two close fingers move down toward the two empty plates. The other hand lifts the tongs out of the pan.','Look at the handle. Start the reach on the near side of the bowl.','Meet his eyes. Lift the left hand toward the scarf.','Two distinct fingertips below his face. No offering of the tool.'),
@@ -15,18 +15,17 @@ poses=[
 for b,vals in zip(beats,poses):
     for k,v in zip(('action','Hoody','AI','Eva','check'),vals):b[k]=v
 save('data/beats.tsv',beats,'\t')
-for path in ('data/frames.csv','assets/blocking.csv'):
-    frames=load(path)
-    for i,r in enumerate(frames[:31]):
-        b=beats[int(r['beat'])-1]
-        for k in ('action','Hoody','AI','Eva','check'):r[k]=b[k]
-        r['Eva_L']='hand at scarf' if 8<=i<=17 else 'raise hand' if 3<=i<=7 else 'lower hand' if 18<=i<=25 else 'free'
-        r['Eva_eyes']='closed smile' if 8<=i<=11 else 'tongs' if 12<=i<=20 else 'Hoody'
-        r['H_eyes']='empty grip' if 15<=i<=21 else 'Eva'
-        r['visor']='open' if i<9 else 'focus' if i<15 else 'happy' if i<23 else 'focus'
-        if 5<=i<=11:r['AI_L']='reach tongs'
-        if 15<=i<=21:r['H_L']='open hand' if i<=16 else 'closing' if i==17 else 'empty fist'
-    save(path,frames)
+frames=load('data/frames.csv')
+for i,r in enumerate(frames[:31]):
+    b=beats[int(r['beat'])-1]
+    for k in ('action','Hoody','AI','Eva','check'):r[k]=b[k]
+    r['Eva_L']='hand at scarf' if 8<=i<=17 else 'raise hand' if 3<=i<=7 else 'lower hand' if 18<=i<=25 else 'free'
+    r['Eva_eyes']='closed smile' if 8<=i<=11 else 'tongs' if 12<=i<=20 else 'Hoody'
+    r['H_eyes']='empty grip' if 15<=i<=21 else 'Eva'
+    r['visor']='open' if i<9 else 'focus' if i<15 else 'happy' if i<23 else 'focus'
+    if 5<=i<=11:r['AI_L']='reach tongs'
+    if 15<=i<=21:r['H_L']='open hand' if i<=16 else 'closing' if i==17 else 'empty fist'
+save('data/frames.csv',frames)
 d=json.loads(P('data/directions.json').read_text(encoding='utf-8'));d['shots'][0][5:]=['Hoody counts both covers and points to Eva. She nods. MY AI grabs the tongs while he looks away.','Check open fingers, shared handle, release, empty fist and self-point. No early USB.','Who starts the transfer? Who did the host count in?']
 P('data/directions.json').write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8')
 

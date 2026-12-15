@@ -3,6 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import json,subprocess
 from blocking import CUTS
+from poses import CHIP_LAND
 W,H=432,768
 def decoded(filename,width=432):
     h=width*16//9
@@ -38,7 +39,7 @@ def make_board(ims):
     d.line((pad,y,total-pad,y),fill='#3c506f',width=2)
     d.text((pad,y+29),'F294   →   F339      Žiūrovas turi 1,5 s suprasti, kas atsitiko, kol Hoody dar nieko nemato.',font=font(19),anchor='lm',fill=blue)
     d.text((total-pad,y+29),'F503   →   F000',font=font(19,True),anchor='rm',fill=gold)
-    page.save('review/Dinner_for_Two_G4_1.png')
+    page.save('review/Dinner_for_Two_G4_1_board.png')
 def triptych(ims,groups,name):
     n=len(groups);width=265;height=363
     image=Image.new('RGB',(width*6,((n+1)//2)*height),ink);d=ImageDraw.Draw(image)
@@ -51,7 +52,7 @@ def triptych(ims,groups,name):
     image.save(f'qa/{name}.jpg',quality=93,subsampling=0)
 def main():
     cc=[(k,[k-1,k,k+1]) for k in CUTS]+[(0,[502,503,0])]
-    gg=[(k,[k-1,k,k+1]) for k in [15,118,184,236,258,294,339,487]]
+    gg=[(k,[k-1,k,k+1]) for k in [15,118,184,236,258,294,339,CHIP_LAND]]
     rr=[(None,[120,121,122]),(None,[123,124,125]),(None,[126,127,128]),(339,[338,339,340])]
     ss=[(None,[432,433,434]),(None,[439,446,449]),(None,[450,454,458]),(None,[459,471,473])]
     ids={i for i,_ in PICKS}|{f for _,ks in cc+gg+rr+ss for f in ks}

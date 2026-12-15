@@ -5,8 +5,9 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 import json,csv,subprocess,sys,hashlib
 import art
-from poses import ROW
+from poses import ROW,CHIP_FALL,CHIP_LAND
 from render import BASE
+from version import CHANGED,DECLARED,S5_CHANGED
 Q=Path('qa')
 full='review/Dinner_for_Two_G4_1.mp4'
 clean='review/Dinner_for_Two_G4_1_clean.mp4'
@@ -61,8 +62,8 @@ def main():
     for name,file in [('main',full),('clean',clean)]:
         call(name+'-shots','motion',file,'data/cuts.json')
         call(name+'-windows','motion',file)
-        r=call(name+'-strict','continuity',file,'--cuts',','.join(map(str,art.CUTS)),allow=True)
-        assert not r.stderr and 'frames 504' in r.stdout
+        r=call(name+'-strict','continuity',file,'--cuts',','.join(map(str,art.CUTS)),'--declared',','.join(map(str,DECLARED)))
+        assert not r.stderr and 'frames 504' in r.stdout and 'UNDECLARED: []' in r.stdout
         m=scan(file);monos[name]=m
         scans[name]=delta(m)
         assert str(scans[name][2]) in r.stdout
@@ -80,14 +81,14 @@ def main():
     assert tr[338]['eyes_hidden'] and tr[339]['eye_pop'] and paths[338]['view']==paths[339]['view']
     assert all(r['rail']==('HIS DINNER' if r['frame']<356 else 'ITS DINNER') for r in tr)
     assert sum(x['bubble']!=y['bubble'] for x,y in zip(tr,tr[1:]))==10
-    assert all(paths[f]['props']['chip'][1]<paths[f+1]['props']['chip'][1] for f in range(481,487))
-    assert paths[481]['props']['chip'][0]>paths[480]['props']['chip'][0]
+    assert all(paths[f]['props']['chip'][1]<paths[f+1]['props']['chip'][1] for f in range(CHIP_FALL,CHIP_LAND))
+    assert paths[CHIP_FALL]['props']['chip'][0]>paths[CHIP_FALL-1]['props']['chip'][0]
     prior=json.loads((Q/'s5-match.json').read_text())
-    assert len(prior)==75 and all(matched==(int(num)>=459) for num,matched in prior.items())
-    assert json.loads((Q/'source-delta.json').read_text())['changed']==list(range(31))
-    remarks={15:'tongs shut',118:'plug',184:'palm',185:'hold',236:'cloth over eyes',258:'drive starts, no cut',286:'tray stopped',294:'seat',339:'eyes and towel',356:'title changes',446:'shaving',471:'chip',487:'landing'}
+    assert len(prior)==75 and all(matched==(int(num) not in S5_CHANGED) for num,matched in prior.items())
+    assert json.loads((Q/'source-delta.json').read_text())['changed']==CHANGED
+    remarks={15:'tongs shut',118:'plug',184:'palm',185:'hold',236:'cloth over eyes',258:'drive starts, no cut',286:'tray stopped',294:'seat',339:'eyes and towel',356:'title changes',446:'shaving',471:'chip',CHIP_LAND:'landing'}
     with (Q/'spikes.csv').open('w',newline='') as file:
-        w=csv.writer(file)
+        w=csv.writer(file,lineterminator='\n')
         w.writerow(['frame','main_delta','clean_delta','view','scale','cut','strict_main_flag','strict_clean_flag','fixed_M_actor_delta','action'])
         for i,k in enumerate(paths):
             w.writerow([i,round(scans['main'][0][i],4),round(scans['clean'][0][i],4),k['cam'],round(k['view'][2],7),int(i in art.CUTS),
@@ -97,10 +98,10 @@ def main():
         zero_motion_test_view='270, fixed M, no overlays, same rig and exposure',max_fixed_view_motion=float(zoom.max()),
         reveal_change_in_crop=frac,normal_eye_pixels_visible_338=tr[338]['eye_zone_visible_pixels'],normal_eye_pixels_visible_339=tr[339]['eye_zone_visible_pixels'],
         audience_lead_frames=next(r['frame'] for r in tr if r['eye_pop'])-next(r['frame'] for r in tr if r['seated']),
-        held_ranges=[[a,b,len(set(paths[i]['sha256'] for i in range(a,b+1)))] for a,b in [(184,185),(371,374),(474,480),(488,503)]])
+        held_ranges=[[a,b,len(set(paths[i]['sha256'] for i in range(a,b+1)))] for a,b in [(184,185),(371,374),(474,CHIP_FALL-1),(CHIP_LAND,487),(488,503)]])
     (Q/'spike-evidence.json').write_text(json.dumps(result,indent=2))
     print(result)
     if max(zoom)>=scans['clean'][1] or frac<.94:raise ValueError('Investigate camera and reaction')
-    if any(v[2]!=list(range(121,129))+[339] for v in scans.values()):raise ValueError('Unexpected change')
+    if any(v[2]!=DECLARED for v in scans.values()):raise ValueError('Spikes differ from declared_motion in data/version.json')
 if __name__=='__main__':main()
 

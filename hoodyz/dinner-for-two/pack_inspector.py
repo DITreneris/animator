@@ -28,6 +28,8 @@ def info():
     return dict(beats=windows,frames=[dict(s=r['sound'],t=r['dialogue'],a=r['tray_deg'],cam=v['cam'],b=next(j for j,k in enumerate(windows) if int(k['in'])<=i<=int(k['out'])),c=v['errors_px'],z=d['scale'],change=d['main_delta'],e=v['eyes_hidden'],seat=v['seated'],warning=d['strict_main_flag']=='1',cut=d['cut']=='1') for i,(r,v,d) in enumerate(zip(data,tr,meas))])
 if __name__=='__main__':
     import sys
+    if not Path('baseline/Dinner_for_Two_G3b.mp4').is_file():
+        sys.exit('needs baseline/Dinner_for_Two_G3b.mp4: the G3b master is not in git, copy it from the machine that rendered it')
     if '--reuse' in sys.argv:imgs,mp3=json.loads(CACHE.read_text(encoding='utf-8'))
     else:
         imgs,mp3=media()

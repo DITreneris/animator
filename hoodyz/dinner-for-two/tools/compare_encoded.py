@@ -4,6 +4,8 @@ from pathlib import Path as P
 import numpy as np
 from math import log10
 root=P('baseline')
+missing=[p.name for p in (root/'Dinner_for_Two_G3b.mp4',root/'Dinner_for_Two_G3b_clean.mp4') if not p.is_file()]
+if missing:raise SystemExit(f'needs baseline/{missing[0]}: the G3b masters are not in git, copy them from the machine that rendered them')
 def pop(mp4):
     return subprocess.Popen(['ffmpeg','-loglevel','error','-threads','2','-i',str(mp4),'-an','-f','rawvideo','-pix_fmt','yuv420p','-'],stdout=subprocess.PIPE)
 def audio(mp4):
@@ -27,7 +29,7 @@ for version in ('','_clean'):
     for p in (aa,bb): assert not p.stdout.read(1) and p.wait()==0
     key=version.strip('_') or 'main'
     with open('qa/decoded-'+key+'.csv','w',newline='')as f:
-        w=csv.writer(f);w.writerow(['frame','YUV420_exact','mean_absolute_change_255','PSNR_dB','max_abs']);w.writerows(rows)
+        w=csv.writer(f,lineterminator='\n');w.writerow(['frame','YUV420_exact','mean_absolute_change_255','PSNR_dB','max_abs']);w.writerows(rows)
     diff=[x[0]for x in rows if not x[1]]
     info[key]={'same_frames_from_31':sum(x[1] for x in rows[31:]),'same_frames_from_48':sum(x[1] for x in rows[48:]),'last_nonidentical':max(diff),'largest_MAE_from_31':max(x[2]for x in rows[31:]),'lowest_PSNR_from_31':min((x[3]for x in rows[31:] if x[3]!=None),default=None)}
     if not version:

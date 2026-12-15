@@ -3,6 +3,7 @@ from pathlib import Path
 import sys,hashlib,subprocess,os,json,time,argparse,tempfile
 from multiprocessing import Pool
 from art import draw,G,CUTS,ROOT
+from version import CHANGED,BASELINE
 from PIL import Image
 BASE=Path(os.environ.get('DFT_FRAMES', Path(tempfile.gettempdir())/'d41'))
 def go(f):
@@ -32,12 +33,11 @@ def assemble():
     result={str(k):v==observed[k] for k,v in sorted(a.items())}
     (ROOT/'qa/s5-match.json').write_text(json.dumps(result,indent=2))
     print(sum(result.values()),'of',len(result),'prior S5 PNG hashes, take B')
-    reference=(ROOT/'data/G3b-source.sha256').read_text().splitlines()
-    assert len(reference)==504
-    changed=[i for i,line in enumerate(reference) if observed[i]!=line.split()[0]]
+    assert len(BASELINE)==504
+    changed=[i for i,sha in enumerate(BASELINE) if observed[i]!=sha]
     (ROOT/'qa/source-delta.json').write_text(json.dumps(dict(changed=changed,unchanged_count=504-len(changed)),indent=2))
     print('Changed source frames:',changed)
-    assert changed==list(range(31)),changed
+    assert changed==CHANGED,changed
 def encode(name):
     target=ROOT/'review'/('Dinner_for_Two_G4_1_clean.mp4' if name=='clean' else 'lettered_silent.mp4')
     vf='scale=iw:ih:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p,setsar=1,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'

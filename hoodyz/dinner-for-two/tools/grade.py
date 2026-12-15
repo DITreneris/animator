@@ -2,8 +2,10 @@ from pathlib import Path as P
 from math import dist
 import csv, subprocess, hashlib, io, json,sys,base64,re
 from score import score
+sys.path.insert(0,str(P(__file__).resolve().parent.parent))
+from version import V,CHANGED,BASELINE
 def write(name,table):
-    with open(name,'w',encoding='utf-8-sig',newline='')as f:csv.writer(f).writerows(table)
+    with open(name,'w',encoding='utf-8-sig',newline='')as f:csv.writer(f,lineterminator='\n').writerows(table)
 def rows(name):return list(csv.DictReader(open(name,encoding='utf-8-sig')))
 A=P('evals/first_C.txt').read_text(encoding='utf-8');B=P('evals/first_D.txt').read_text(encoding='utf-8')
 # These are pre-detail spontaneous accounts. Reader slots A,B denote the two NEW reports, C,D.
@@ -36,9 +38,8 @@ P('qa/score.log').write_text(subprocess.check_output([sys.executable,'tools/scor
 print(P('qa/score.log').read_text(encoding='utf-8'))
 D=[json.loads(line) for line in open('qa/drawing.jsonl',encoding='utf-8')]
 T=[json.loads(line)for line in open('review/trace.jsonl',encoding='utf-8')]
-expected=[line.split(' ')[0]for line in open('data/G3b-source.sha256',encoding='utf-8')]
-assert len(D)==len(T)==len(expected)==504
-assert [i for i in range(504) if expected[i]!=D[i]['sha256']]==list(range(31))
+assert len(D)==len(T)==len(BASELINE)==504
+assert [i for i in range(504) if BASELINE[i]!=D[i]['sha256']]==CHANGED
 assert [i for i in range(504)if D[i]['sha256']!=T[i]['hash']]==[]
 assert all(p['max_overreach_px']<=.001 and p['tail_error']<.01 and p['min_text_margin']>30 for p in T)
 assert [i for i,t in enumerate(T) if t['eyes_hidden']]==list(range(236,339))
@@ -54,15 +55,22 @@ for i,p in enumerate(D[:31]):
     controls.append([i,round(i/30,4),p['gesture'], p['owners']['tongs'],*[round(z,3)for z in (*hand,*grip,*hinge)],round(dist(hand,hinge),3),max(T[i]['errors_px'].values()),p['hexpr'],p['eexpr'],p['mode']])
 write('qa/opening.csv',controls)
 assert max(r[10]for r in controls[1:16])<.001 and min(r[10]for r in controls[16:19])>90
-split=rows('qa/comparison-frames.csv')
-assert [int(r['source_each_version'])for r in split]==list(range(48))+[n for n in range(36)for _ in range(4)]+list(range(48))
+# The comparison and decoded-difference files come from tools/compare*.py, which need the G3b masters.
+G3B=P('baseline/Dinner_for_Two_G3b.mp4').is_file() and P('baseline/Dinner_for_Two_G3b_clean.mp4').is_file()
+if G3B:
+    split=rows('qa/comparison-frames.csv')
+    assert [int(r['source_each_version'])for r in split]==list(range(48))+[n for n in range(36)for _ in range(4)]+list(range(48))
+else:print('SKIP qa/comparison-frames.csv and qa/decoded-*.csv | made by tools/compare*.py, which need the G3b masters in baseline/')
 assert len(rows('qa/contacts.csv'))==1778
 for name in ['main','clean']:
     media=json.loads(P('qa/'+name+'-media.json').read_text(encoding='utf-8'))
     assert hashlib.sha256(P(media['file']).read_bytes()).hexdigest()==media['sha256']
     assert media['cfr_pts_checked']==504
-    assert len(rows('qa/decoded-'+name+'.csv'))==504
+    if G3B:assert len(rows('qa/decoded-'+name+'.csv'))==504
+inspected=[]
 for file in ('review/02_Perziura.html','review/Dinner_for_Two_G4_1.html'):
+    if not P(file).is_file():
+        print('SKIP',file,'| pack_inspector.py needs baseline/Dinner_for_Two_G3b.mp4');continue
     code=P(file).read_text(encoding='utf-8')
     ids=re.findall(' id="([^"]+)"',code)
     assert len(ids)==len(set(ids))
@@ -74,5 +82,7 @@ for file in ('review/02_Perziura.html','review/Dinner_for_Two_G4_1.html'):
     else:
         assert code.count('data:image/webp;base64,')==535
         assert code.count('data:audio/mpeg;base64,')==1
-print('Validated both MP4s, thumbnail inspector and survey, all 31 edited poses, 1778 contacts, 473 retained sources and 240 sync pairs.')
+    inspected.append(P(file).stem)
+print('Validated both MP4s,',' and '.join(inspected) or 'no HTML pages','| all 31 edited opening poses | 1778 contacts |',
+      504-len(CHANGED),'frames unchanged from',V['baseline'],'|','240 G3b sync pairs' if G3B else 'G3b comparison skipped')
 print('F015–017 distances from empty grip to hinge in master pixels:',[r[10] for r in controls[16:19]])

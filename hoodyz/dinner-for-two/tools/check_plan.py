@@ -47,7 +47,10 @@ def check(rows,cuts,lines):
     test('rail after recognition',spans('rail','HIS DINNER')==rng(0,355) and spans('rail','ITS DINNER')==rng(356,503))
     test('fork and tools',spans('Eva_R','pasta fork')==rng(305,503) and spans('AI_R','cable fork')==rng(379,503) and spans('H_L','grater')==rng(406,503) and spans('H_R','RAM')==rng(415,503))
     test('two strokes',spans('grater','teeth in contact')==rng(434,449)+rng(459,473) and all(float(rows[i]['RAM_slide_pct'])==j for i,j in [(435,0),(449,100),(458,0),(459,0),(473,100)]))
-    test('chip landing',spans('chip','three + one caught')==rng(471,480) and spans('chip','three + one falling')==rng(481,486) and spans('chip','three + one on P2')==rng(487,503) and 'tink' in rows[487]['sound'])
+    caught,fall,land=(spans('chip','three + one '+s) for s in ('caught','falling','on P2'))
+    test('chip landing',caught[:1]==[471] and caught+fall+land==rng(471,503) and caught[-1]>=477 and len(fall)==6 and land[0]<488
+         and all(abs(float(rows[f]['chip_drop_pct'])-100*((f-fall[0])/6)**2)<.001 for f in fall+land[:1])
+         and [f for f,r in enumerate(rows) if 'tink' in r['sound']]==land[:1])
     test('editorial restart',rows[503]['AI_L']=='one finger' and rows[0]['H_R']=='two fingers' and rows[503]['rail']!=rows[0]['rail'])
     return verdict
 def selftest(vals):
@@ -74,7 +77,7 @@ def selftest(vals):
     ('rail after recognition',lambda r,c,v:r[330].update(rail='ITS DINNER')),
     ('fork and tools',lambda r,c,v:r[475].update(H_L='RAM')),
     ('two strokes',lambda r,c,v:r[454].update(grater='teeth in contact')),
-    ('chip landing',lambda r,c,v:r[487].update(sound='')),
+    ('chip landing',lambda r,c,v:next(x for x in r if x['chip']=='three + one on P2').update(sound='')),
     ('editorial restart',lambda r,c,v:r[503].update(AI_L='free'))]
     for name,change in cases:
         args=deepcopy(vals); change(*args)
