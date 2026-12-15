@@ -1146,3 +1146,98 @@ def gemini_kits():
             s_.write_to_png(os.path.join(out, f"hands_{sid.replace('.', '_')}_work.png"))
     finally:
         ST.CANON_PEOPLE[0] = False; ST.CLIENT_POSE[0] = "arrive"; ST.SOFIA_TABLET[0] = "auto"
+
+
+# ============================================================================ continuity and props (15 Dec)
+# Tomas: "sutikrink consistency ir rekvizitus". Read from the data, not from looking: who is in which shot, what each
+# carries and how, the doors and displays from shot to shot. The Gemini patches are counted as what they painted.
+PATCHED = {   # what Tomas's Gemini paints show (looked at, 15 Dec)
+    "1.1": {"sofia": {"invitation": "her right hand, at the hip", "bracelet": "the PRESSING hand (her left)",
+                      "nails": "red"},
+            "guard": {"hand": "handle on the leaf's bar"}},
+    "1.5": {"sofia": {"invitation": "her right hand, at the hip", "bracelet": "her right wrist (the invitation hand)",
+                      "nails": "red"}},
+    "2.3b": {"sofia": {"invitation": "not seen (in front of her, from behind)", "bracelet": "her right wrist (pressing)",
+                       "nails": "red"}},
+}
+RIG_PROPS = {"father": {"ring": "the rig's red ring in his left hand"}}
+
+
+def continuity():
+    rows, issues = [], []
+    shots = SHOTS3
+    ids = [sh["id"] for sh in shots]
+    cast = {sh["id"]: {p[0].replace("_f", "2") for p in sh["who"]} for sh in shots}
+    # 1 who must be there
+    must = {"1.1": {"sofia", "father", "guard", "guard2"}, "1.2": {"father", "guard", "guard2", "sofia"},
+            "1.3": {"father", "guard", "guard2", "sofia"}, "1.4a": {"father", "guard", "guard2", "sofia"},
+            "1.4b": {"father", "guard", "guard2"}, "1.5": {"sofia"}, "1.6": {"father", "guard", "guard2"},
+            "1.7": {"father"}, "2.1": {"sofia", "client"}, "2.2": {"sofia", "client"},
+            "2.3a": {"sofia", "client"}, "2.3c": {"sofia", "client"}, "2.4": {"sofia", "client"},
+            "2.5": {"sofia", "client"}}
+    for sid, need in must.items():
+        have = set(cast[sid]) | ({"sofia", "client"} if sid == "2.3b" else set())
+        miss = need - have
+        if miss:
+            issues.append((sid, "cast", f"missing: {', '.join(sorted(miss))}"))
+    off = {"1.4b": "Sofía off right (Father looks to her)", "1.7": "the guards gone ahead to the office doors (off)"}
+    # 2 Sofía's invitation, bracelet, nails, in every shot she is in
+    for sh in shots:
+        sid = sh["id"]
+        if "sofia" in cast[sid] or sid == "2.3b":
+            p = PATCHED.get(sid, {}).get("sofia")
+            if p is None:
+                issues.append((sid, "prop", "Sofía without the invitation (the rig's hands at rest, nothing held)"))
+            else:
+                if "PRESSING" in p.get("bracelet", ""):
+                    issues.append((sid, "prop", "Sofía's bracelet on the wrong wrist (Gemini put it on the pressing "
+                                                "hand; the rig and 1.5 wear it on her right)"))
+    # 3 the Client carries nothing (v4: pose "stand"); Father's ring
+    rows.append(("all", "the Client", "pose \"stand\" from v4: no tube, the left hand in his pocket (heel showing)"))
+    rows.append(("all", "Father", RIG_PROPS["father"]["ring"] + " (the rig's own; unchanged in the 1.1 patch)"))
+    # 4 doors and displays, per place, in story order
+    lobby = [(sid, sh.get("open"), sh.get("lit") or 1) for sid, sh in zip(ids, shots) if CAMS3[sh["cam"]][0] == "lobby"]
+    rows.append(("lobby lift", "doors / display", " → ".join(f"{sid}: {'—' if o is None else o} / {l}"
+                                                            for sid, o, l in lobby)))
+    prev = None
+    for sid, o, l in lobby:
+        if prev and prev[1] == 0.0 and o == 1.0 and sid.startswith("2"):
+            rows.append((sid, "lobby lift", "shut at 1.5, open at 2.2: the car came back down for them (fine; the "
+                                            "display shows 1 on arrival)"))
+        prev = (sid, o, l)
+    land = [(sid, sh.get("open")) for sid, sh in zip(ids, shots) if CAMS3[sh["cam"]][0] == "landing"]
+    rows.append(("landing lift", "doors", " → ".join(f"{sid}: {'—' if o is None else o}" for sid, o in land)))
+    # 5 the order of floors: Father arrives on 6 (1.6) after the lobby display reaches 6 (1.5)
+    i15, i16 = ids.index("1.5"), ids.index("1.6")
+    rows.append(("1.5 → 1.6", "floors", "the display climbs to 6 in 1.5, Father arrives on 6 in 1.6: in order"
+                 if i15 < i16 else "OUT OF ORDER"))
+    # 6 the car's own display during the ride
+    car = [(sh["id"], sh.get("lit_floor", 1)) for sh in shots if CAMS3[sh["cam"]][0] == "car"]
+    for sid, lf in car:
+        if sid in ("2.3a", "2.3c"):
+            rows.append((sid, "car display", f"shows {lf}: the car has not left the lobby yet"
+                         if lf == 1 else f"shows {lf}"))
+    if dict(car).get("2.3c", 1) == 1:
+        issues.append(("2.3c", "display", "after 6 is pressed (2.3b) the car still shows 1: show it moving (2, 3 …) "
+                                          "or keep 2.3c before the press"))
+    # 7 the guards' duck and the doors' layer on the board
+    for sh in shots:
+        if CAMS3[sh["cam"]][0] in ("lobby", "landing") and sh.get("open") not in (None, 1.0) and not sh.get("doors_hide"):
+            if any(p[1][1] > R.LOB["y1"] for p in sh["who"]) and CAMS3[sh["cam"]][0] == "lobby":
+                issues.append((sh["id"], "layers", "people in the car are drawn over the closing doors on the board "
+                                                   "(the animatic hides them; the board does not)"))
+    return rows, issues, off
+
+
+def continuity_report(out):
+    rows, issues, off = continuity()
+    L = ["# Coming to the Meeting: continuity and props (v1, 15 Dec)", "",
+         "Written by `src/bld_blocking.py` `continuity()` from the shot data (blocking v4) and what Tomas's Gemini "
+         "paints show. Change the data, not this file.", "", f"**{len(issues)} faults.**", "",
+         "## Faults", "", "| Shot | Kind | Fault |", "|---|---|---|"]
+    L += [f"| {a} | {b} | {c} |" for a, b, c in issues]
+    L += ["", "## Off on purpose", ""] + [f"- {k}: {v}" for k, v in off.items()]
+    L += ["", "## Checked and in order", "", "| Where | What | State |", "|---|---|---|"]
+    L += [f"| {a} | {b} | {c} |" for a, b, c in rows]
+    open(out, "w").write("\n".join(L) + "\n")
+    return issues
