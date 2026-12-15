@@ -24,14 +24,16 @@ import bld_rooms as R
 DON_M, DON_PX1 = 1.75, 355.0       # Don's height in metres; his rig's height in px at s = 1 (measured: feet 650, top 295)
 PX_PER_M1 = DON_PX1 / DON_M        # the canon's px per metre at s = 1
 
+SOFIA_TABLET = ["auto"]   # v1-v3: her clipboard; the prequel from v4: "none" (she holds the invitation: Gemini, E16's row)
+CLIENT_POSE = ["arrive"]  # v1-v3 boards: "arrive" (the blueprint tube); the prequel from v4: "stand" (nothing carried)
 DRAW = {
     "don": lambda k, x, y, s, look=(0, 0): acts_ob.don(k, x, y, s, look=look),
     "father": lambda k, x, y, s, look=(0, 0): dh_cast.father(k, x, y, s, look=look),
     "guard": lambda k, x, y, s, look=(0, 0): dh_cast.guard(k, x, y, s, flip=look[0] > 0.3),
     "guard_f": lambda k, x, y, s, look=(0, 0): dh_cast.guard(k, x, y, s, flip=not look[0] < -0.3, seed=1610),
-    "sofia": lambda k, x, y, s, look=(0, 0): sofia_da.sofia(k, x, y, s, look=look),
+    "sofia": lambda k, x, y, s, look=(0, 0): sofia_da.sofia(k, x, y, s, look=look, tablet_kind=SOFIA_TABLET[0]),
     "pam": lambda k, x, y, s, look=(0, 0): pam_mf.pam(k, x, y, s, look=look),
-    "client": lambda k, x, y, s, look=(0, 0): client_ob.client(k, x, y, s, look=look),
+    "client": lambda k, x, y, s, look=(0, 0): client_ob.client(k, x, y, s, pose=CLIENT_POSE[0], look=look),
 }
 WIDE_M = {"don": 0.63, "father": 0.63, "guard": 1.07, "guard_f": 1.06, "sofia": 0.72, "pam": 0.63, "client": 1.30}
 TALL_M = {"don": 1.75, "father": 1.77, "guard": 2.20, "guard_f": 2.20, "sofia": 1.72, "pam": 1.61, "client": 2.22}
@@ -51,6 +53,25 @@ def person_shadow(c, cam, x, y, w=0.6):
     R.floor_ring_fill(c, cam, x + 0.02, y, 0.26, 0.18, R.SHADE, 0.18)
 
 
+CANON_PEOPLE = [False]   # opt-in (15 Dec): every rig inside canon_hands.people() with E16's switches (rest = quiet v8)
+
+
+def _canon_draw(fn):
+    import contextlib
+    import canon_hands as chh
+    import sofia_da as sd_
+    import pam_mf as pm_
+    sv = (sd_.CANON_HANDS_V5[0], pm_.HAND_SCALE[0], client_ob.CANON_HANDS[0])
+    sd_.CANON_HANDS_V5[0] = True
+    pm_.HAND_SCALE[0] = 15.0 / 17.0
+    client_ob.CANON_HANDS[0] = ("quiet", "quiet")
+    try:
+        with chh.people():
+            fn()
+    finally:
+        sd_.CANON_HANDS_V5[0], pm_.HAND_SCALE[0], client_ob.CANON_HANDS[0] = sv
+
+
 def stand(c, cam, who, x, y, clip=None, look=None, duck=1.0):
     """clip: a world polygon (a doorway) that a person beyond a wall is seen through."""
     v = cam.depth((x, y, 0.0))
@@ -65,9 +86,13 @@ def stand(c, cam, who, x, y, clip=None, look=None, duck=1.0):
         # the giants duck under the lift door (Tomas, 15 Dec): a stoop drawn as a vertical squash about the feet
         c.translate(X, Y); c.scale(1.0, duck); c.translate(-X, -Y)
     if look is None:
-        DRAW[who](kit.Ctx(c, 0), X, Y, s)
+        f = lambda: DRAW[who](kit.Ctx(c, 0), X, Y, s)
     else:
-        DRAW[who](kit.Ctx(c, 0), X, Y, s, look=look)
+        f = lambda: DRAW[who](kit.Ctx(c, 0), X, Y, s, look=look)
+    if CANON_PEOPLE[0]:
+        _canon_draw(f)
+    else:
+        f()
     c.restore()
     return s
 

@@ -880,7 +880,7 @@ def plan_tiles(out):
     sh_.write_to_png(out)
 
 
-def board3(out):
+def board3(out, title="blocking v3"):
     tiles, t0, rows = [], 0.0, []
     for sh in SHOTS3:
         place = CAMS3[sh["cam"]][0]
@@ -902,7 +902,7 @@ def board3(out):
         tiles.append((f"{sh['id']} {sh['cam']} {sh.get('gag', '')}", s_))
         rows.append((sh, t0, audit3(sh)))
         t0 += sh["t"]
-    R._sheet(tiles, f"Coming to the Meeting: blocking v3, the building ({t0:.1f} s)", out, cols=5)
+    R._sheet(tiles, f"Coming to the Meeting: {title}, the building ({t0:.1f} s)", out, cols=5)
     return t0, rows, tiles
 
 
@@ -992,6 +992,9 @@ def main():
     ax = axis_check()
     table3(os.path.join(HERE, "..", "coming-to-the-meeting", "coming-to-the-meeting-blocking-v3.md"), t3, rows3, ax)
     print(f"v3 total {t3:.1f} s")
+    ST.CANON_PEOPLE[0] = True; ST.CLIENT_POSE[0] = "stand"; ST.SOFIA_TABLET[0] = "none"
+    board3(os.path.join(series, "bld_blocking_v4_board.png"), title="blocking v4 (v3 + the canon's hands at rest)")
+    ST.CANON_PEOPLE[0] = False; ST.CLIENT_POSE[0] = "arrive"; ST.SOFIA_TABLET[0] = "auto"
     for sh, _, a in rows3:
         print("V3", sh["id"], "; ".join(a))
     print("AXIS", ax)
@@ -1122,3 +1125,21 @@ def j4_back_sheet(out):
     R._sheet(tiles, "J4 insert v2: Sofía's back presses 6 (arm from her shoulder), the Client = the green sleeve",
              out, cols=2)
     return info
+
+
+def gemini_kits():
+    """work frames at 1080 for the shots whose working hands are painted by Gemini (the J4 method): 1.1 and 1.5."""
+    import kit
+    out = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    ST.CANON_PEOPLE[0] = True; ST.CLIENT_POSE[0] = "stand"; ST.SOFIA_TABLET[0] = "none"
+    try:
+        for sid in ("1.1", "1.5"):
+            sh = [x for x in SHOTS3 if x["id"] == sid][0]
+            place = CAMS3[sh["cam"]][0]
+            s_ = cairo.ImageSurface(cairo.FORMAT_RGB24, 1080, 1920); c = cairo.Context(s_); c.scale(2, 2)
+            c.set_source_rgb(*R.C["sky"]); c.paint()
+            shot3_fn(sh)(c)
+            R.mood(c, *MOOD[place]); kit.grain(R._K(c), 0.06)
+            s_.write_to_png(os.path.join(out, f"hands_{sid.replace('.', '_')}_work.png"))
+    finally:
+        ST.CANON_PEOPLE[0] = False; ST.CLIENT_POSE[0] = "arrive"; ST.SOFIA_TABLET[0] = "auto"
