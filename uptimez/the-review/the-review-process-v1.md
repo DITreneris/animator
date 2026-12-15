@@ -79,7 +79,7 @@ E16 was set to finish under process v1 (29 Nov). The audit shows v1's prose budg
 | R11 | Silent stretches (v5: 9.9 / 9.9 / 10.0 s and 20.5 s at the end); **length 69.4 s in v7, decided after talking board v2 (Tomas 14 Dec)** | audit 14 Dec | "Where did it get slow?" | trim (script v8) |
 | R12 | Father reads as Father ("Mom" in the comedy audit and two cold viewers, 28 Nov) | comedy audit 14 Dec | "Who is the old man?" | staging: closer, largest in frame |
 | R13 | The climax: Don withholds approval to keep the chair (not "the CEO approves his own review") | comedy audit 14 Dec | "Why does Don say \"Tomorrow?\" at the end?" | options to Tomas |
-| R14 | It is night | night sheet 14 Dec (the old set needed two cold rounds) | "What time of day is it?" | the night cues (door, monitor) stronger |
+| R14 | It is night (**the night itself is LOCKED, 15 Dec: Tomas "nebegrįžtame"; only whether it reads is asked**) | night sheet 14 Dec (the old set needed two cold rounds) | "What time of day is it?" | the night cues (door, monitor) stronger |
 | R16 | Who the Client is (his portrait look in 1.6 went with catch A; 2 of 3 could not place him, 28 Nov) | 14 Dec | "Who is the man at the desk?" | a look at OUR FIRST CLIENT in a shot where the portrait is in frame (W or L) |
 | R17 | 6.3 as two cuts (Tomas A, 14 Dec): everyone turns to Don across a and b | board v4 act VI | "Who is everyone looking at?" | one wide with fewer people |
 | R15 | The chair wobbles (6.8°, the geometry locked) | night review 14 Dec | "What is wrong with Father's chair?" | insert 1.5 longer |
@@ -166,6 +166,8 @@ Blocker unchanged: animation waits for E15b's master (E15b still in work on 14 D
 Decisions taken in board v4 that script v7 does not have yet (go into script v8 at the next `rv_scenes7` run, never by hand): the lever gag and the push-in (1.1a/c/b), the ticket on the crown, 1.7 B with the hop, 3.1 insert, 3.4 a/b, 3.7 the standing catch on the hook, the needle ladder (yellow 3.5 → 3.7 → IV, orange 5.11b, red 6.9b), 4.2b Father standing, 5.10 from the throne's left, 6.3 as two cuts, 6.3 Father standing (K2 wins over the script's "in his chair"), the Client keeps the mug through 6.3.
 
 **The Client's hands (canon, merged):** where he holds the mug, both hands are Gemini's painted cut-outs (the hook + the hanging hand), `rv_board4_hold.py` (`MUG_HOLD = "traced"`, `CLIENT_LEFT = "gemini"`). Canon row "Mug on a finger" in DITreneris/uptimez PR #53 (merged a90928b); animator synced (`canon_sync`, pass). A new pose of these hands = a new Gemini paint with the same prompt.
+
+**Closed for E16 (15 Dec, Tomas): NIGHT v6, locked.** Day / morning was tested (`rv_daynight_v1.png`) and turned down; it is not raised again in this episode. Open, not built: the visibility polish from the outside note (FACE_LIFT +~6 % on board v4, the robot's screen glow in act VI).
 
 ### What is left (in order)
 
