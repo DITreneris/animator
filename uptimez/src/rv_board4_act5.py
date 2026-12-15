@@ -157,11 +157,42 @@ def _hand_54(k, x, y):
                             w=W54 * c.get_matrix()[0] / g.S[0]))
 
 
+HAND_54_GEMINI = [True]                       # 15 Dec (Tomas: "Gemini ranka"): the cut-out from rv_invoicehand_cutout_tool
+
+
+def _gemini_54(k):
+    """Gemini's hand holding the invoice (rv_invoicehand_cut.png): its thumb on the front, the fingers behind, the velvet
+    sleeve out of the frame's corner. Placed in 5.4's user units as the work frame was drawn. Logged as sheet_hold."""
+    import cairo
+    import json
+    import da_hand_gate as g
+    here = os.path.dirname(os.path.abspath(__file__))
+    J = json.load(open(os.path.join(here, "rv_invoicehand_cut.json")))
+    img = cairo.ImageSurface.create_from_png(os.path.join(here, "rv_invoicehand_cut.png"))
+    c = k.c
+    c.save(); c.translate(*J["tl_user"]); c.scale(J["px_user"], J["px_user"])
+    c.set_source_surface(img, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint()
+    c.restore()
+    wx, wy = J["tl_user"][0] + 470 * J["px_user"], J["tl_user"][1] + 560 * J["px_user"]   # its wrist, at the cuff
+    d = (-0.62, -0.78)
+    if not g._IN_REDRAW[0] and g._real(c):
+        ux, uy = c.user_to_device_distance(*d); n = math.hypot(ux, uy) or 1.0
+        g.HANDS.append(dict(g="sheet_hold", at=g._f(c, wx, wy), d=(ux / n, uy / n), d_user=d, arm=1,
+                            w=34.0 * c.get_matrix()[0] / g.S[0]))
+
+
 def s54():
     def draw(k):
         x, y = INS
         kit.cut(k, [(x - 90, y - 130), (x + 90, y - 130), (x + 90, y + 130), (x - 90, y + 130)], (0.31, 0.04, 0.10),
                 shadow=False, lw=0)                                         # Father's velvet behind the sheet
+        if HAND_54_GEMINI[0]:                                               # 15 Dec: Gemini's hand (Tomas's pick), the
+            kit.cut(k, [(x - 90, y + 86), (x + 90, y + 80), (x + 90, y + 130), (x - 90, y + 130)], (0.27, 0.03, 0.09),
+                    shadow=True, lw=2.0)                                    # pocket's lip lowered below the hand (the
+            with RL.no_cut_shadow():                                        # work frame), the invoice where it was
+                p2.invoice(k, x - 4, y - 8, 1.0, ang=-0.04)
+            _gemini_54(k)
+            return {}
         if not HAND_54[0]:
             p2.invoice(k, x - 4, y - 8, 1.0, ang=-0.04)
         else:

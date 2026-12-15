@@ -154,11 +154,19 @@ def _canon_arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
         cut(k, [(ax + nx, ay + ny), (bx + nx, by + ny), (bx - nx, by - ny), (ax - nx, ay - ny)], col, shadow=False, lw=2)
     side = 0 if sx < 0 else 1
     g = HANDS[0][side]
+    if CANON_HANDS_V5[0] and g is not None:                   # E16 (15 Dec): one hand per wrist: sofia_ob draws the canon
+        import ob_hands as oh_                                 # pinch at a wrist it marks "none"; the rig's hand under it
+        row_ = oh_.SIDE_ROW.get(-1 if side == 0 else 1)        # read as a hollow ring, a claw
+        if row_ == "none":
+            g = None
+        elif row_ == "palm":
+            g = "palm"
+            HANDS_ROW = list(HANDS[0]); HANDS_ROW[side] = "palm"
     if g is not None and LOOK_V5[0] and not CANON_HANDS_V5[0]:   # v5: the hand library (the episode's one-outline style)
         import hand_lib_v4 as hl
         hl.draw_lr(k, LIB_POSE.get(g, "RELAXED"), hx, hy, d(a1 + a2), w * 1.15 * 1.25, sf.SKIN, -1 if side == 0 else 1)
     elif g is not None:
-        hp.GEST[0] = HANDS[0]; hp._N[0] = side
+        hp.GEST[0] = (tuple(HANDS_ROW) if CANON_HANDS_V5[0] and g == "palm" and "HANDS_ROW" in dir() else HANDS[0]); hp._N[0] = side
         hp.hand(k, hx, hy, w * 1.15, sf.SKIN, seed, d(a1 + a2), 1 if a2 >= 0 else -1)
     return hx, hy
 
