@@ -32,6 +32,10 @@ import da_hand_gate as _g
 EP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "the-review")
 N.GLASS_SPARES_PAM[0] = True   # 15 Dec (review 3): the office glass's dark kept off Pam (she sits in front)
 PEOPLE_LIFT = [0.07]   # opt-in (15 Dec, Tomas A): the cast's pixels x(1 + this) after the night grade; 0 = off
+import pam_mf as _pm                                     # H12 (15 Dec, Tomas "taip, tvarkom"): Pam's hands at the
+_pm.HAND_SCALE[0] = 15.0 / 17.0                         # canon's female size (the gate measured Don's size on her)
+import sofia_da as _sd                                  # H14: Sofía v5's look with the canon's hands_ps hands
+_sd.CANON_HANDS_V5[0] = True
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
 CS = S.MARKS["chair"][2]                 # the chair's scale on the set (0.60)
 MID, BACK = S.MID, S.BACK

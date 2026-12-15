@@ -198,9 +198,9 @@ Decisions taken in board v4 that script v7 does not have yet (go into script v8 
 | H9 | **Done 15 Dec** (`sheet_hold`, as 5.3; `rv_b4_54_hand_v1.png`). Was: 5.4: no hand in the insert (the script: his fingers fold it into the pocket); a canon pinch can be added if Tomas wants it | act V | Tomas |
 | H10 | Don's legs end in a square khaki base (`dv.don`'s own look; no shoes in stand): seen in IV–VI, not changed | act V | report only |
 | H11 | Animator branch `uptimez-the-review`: local commits only (acts IV–VI, the canon sync); pushed when Tomas says | — | — |
-| H12 | Pam's hands at Don's size in every still (ratio 0.241; the canon's female 15 vs male 17 → 0.215). Changes ~40 approved stills | H4 gate | Tomas |
+| H12 | **Done 15 Dec** (`pam_mf.HAND_SCALE`, `rv_b4_pam_sofia_hands_v1.png`). Was: Pam's hands at Don's size in every still (ratio 0.241; the canon's female 15 vs male 17 → 0.215). Changes ~40 approved stills | H4 gate | Tomas |
 | H13 | The Client's head is not logged by the size gate (UNMEASURED): his hand size is not checked | H4 gate | before animation |
-| H14 | Sofía's hands in 2.1, 2.3, 2.5, 5.1, 6.3a, 6.8 by episode 15's `hand_lib_v4` (`sofia_da.LOOK_V5`), not the canon's `hands_ps` (rule 2b). Changes 6 approved stills | H4 gate | Tomas |
+| H14 | **Done 15 Dec** (`sofia_da.CANON_HANDS_V5`). Was: Sofía's hands in 2.1, 2.3, 2.5, 5.1, 6.3a, 6.8 by episode 15's `hand_lib_v4` (`sofia_da.LOOK_V5`), not the canon's `hands_ps` (rule 2b). Changes 6 approved stills | H4 gate | Tomas |
 
 ### The superseded order (14 Dec morning, kept as the record)
 
