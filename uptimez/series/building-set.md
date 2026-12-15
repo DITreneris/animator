@@ -64,3 +64,8 @@ room's palette where the building is the same building (the office's glass and w
 | S2 | The building's character: a modest 5–6 storey office block on a street corner (proposal), a glass tower, or an old brick building | the series' tone: a small company pretending to be big |
 | S3 | The name on the building: a plate by the street door only (proposal), or a sign on the roof | lesson 162; Don's vanity could want a roof sign the size of a billboard |
 | S4 | The neighbours: what stands left and right | lesson 244: their own colours; a coffee shop opposite could serve later episodes |
+
+**The inside places and the rules for every shot (Tomas, 15 Dec: "tvarkom"; his Gemini pictures in `building-gemini-*-v1.png`):**
+6 storeys everywhere (the lift reads 1–6; UptimeZ on 6). At night only the top floor, the lobby and the plate are lit; the ground-floor windows are dark. The plate lights up by itself (no lamp over it). The lobby: grey-blue walls, wood slats on its east wall, an orange-brown bench, a plant, a framed picture, two round ceiling lamps, a doormat; no reception desk, no sofa. Through the street doors: what really stands across the street (the dark block, the kerb, the car, the lamp), not the brick shop. No landmark (no TV tower, no spire) in any window: a plain city. The landing: the lift on its west wall, the office's glass double doors on its east wall, the tall window at its north end, a bench by the office doors, plants. The car: the button panel beside the doors (inside, on the doors' right), the mirror on the side wall to the doors' left. Drawn by `src/bld_rooms.py`.
+
+**Later:** a bagel kiosk beside DOWNTIME (Tomas: "beigelių kioską nusimatom ateičiai"; `building-gemini-bagels-v1.png`), not drawn yet.
