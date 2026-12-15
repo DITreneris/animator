@@ -30,6 +30,7 @@ import da_hand_gate as _g
 # handle; the opt-in stays in da_hand_gate, off
 
 EP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "the-review")
+PEOPLE_LIFT = [0.07]   # opt-in (15 Dec, Tomas A): the cast's pixels x(1 + this) after the night grade; 0 = off
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
 CS = S.MARKS["chair"][2]                 # the chair's scale on the set (0.60)
 MID, BACK = S.MID, S.BACK
@@ -241,7 +242,19 @@ def still(sid):
     finally:
         S.PROPS_STATE.clear(); S.PROPS_STATE.update(keep[0])
     k.c.restore(); one.flush()
-    a = np.ndarray((960, one.get_stride() // 4, 4), np.uint8, one.get_data())[:, :540, 3] > 20
+    alpha = np.ndarray((960, one.get_stride() // 4, 4), np.uint8, one.get_data())[:, :540, 3]
+    a = alpha > 20
+    if PEOPLE_LIFT[0]:                                        # 15 Dec (Tomas A): the people lighter at night, evenly
+        s.flush()
+        px = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :3]
+        mk = alpha.astype(np.float32) / 255.0
+        try:                                                  # Pam is the set's (S.pam), not the cast's: her own mask
+            mk = np.maximum(mk, N._pam_mask(cam).astype(np.float32))
+        except Exception:
+            pass
+        m = mk[..., None] * PEOPLE_LIFT[0]
+        px[:] = np.clip(px.astype(np.float32) * (1 + m), 0, 255).astype(np.uint8)
+        s.mark_dirty()
     ys, xs = np.nonzero(a)
     if len(xs) and not spec.get("insert"):                    # an insert's arms come in from the edges by design
         if xs.min() <= 1 or xs.max() >= 538:

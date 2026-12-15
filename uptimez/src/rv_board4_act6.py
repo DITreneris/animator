@@ -256,6 +256,16 @@ def s62():
 
 SHOTS = {"6.1": s61, "6.2": s62, "6.3a": lambda: s63("a"), "6.3b": lambda: s63("b"), "6.4": s64, "6.5": s65, "6.6": s66, "6.7": s67, "6.8": s68,
          "6.7b": s67b, "6.9": s69, "6.9b": s69b, "6.10a": s610a, "6.10b": s610b}
+def _with_glow(fn):                         # 15 Dec: the robot in the throne lights it (its screen's glow)
+    def spec():
+        sp = fn()
+        sp["robot_glow"] = screen_pt()
+        return sp
+    return spec
+
+
+for _sid in ("6.1", "6.3a", "6.4", "6.5", "6.6", "6.7", "6.7b"):
+    SHOTS[_sid] = _with_glow(SHOTS[_sid])
 CAMS = {"6.1": "W", "6.2": "T (K2)", "6.3a": "W\u2032", "6.3b": "E\u2032", "6.4": "T push", "6.5": "T", "6.6": "T", "6.7": "T", "6.8": "S",
         "6.7b": "T", "6.9": "W", "6.9b": "I", "6.10a": "T", "6.10b": "L"}
 
@@ -264,6 +274,15 @@ def still(sid, _orig=A1.still):
     sp = A1.SHOTS[sid]()
     if "file" in sp:                                          # a locked key frame: shown as it is
         return Image.open(sp["file"]).convert("RGB"), [], sp["note"]
+    if sp.get("robot_glow"):                                  # 15 Dec: the robot's screen lights the throne (glows and
+        import rv_night_bp as N                               # lights at its screen, this still only)
+        keep_face, keep_night = N.ROBOT_FACE, N.night
+        N.ROBOT_FACE = sp["robot_glow"]
+        N.night = lambda cam, before=None, robot=False: keep_night(cam, before, robot=True)
+        try:
+            return _orig(sid)
+        finally:
+            N.ROBOT_FACE, N.night = keep_face, keep_night
     return _orig(sid)
 
 
