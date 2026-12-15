@@ -659,7 +659,7 @@ SHOTS3 = [
                          "pins her behind it. Father walks in, eyes front", door="street: right leaf shut → 150° open"),
     dict(id="1.2", cam="A1", t=2.0, street_open=True,
          who=[("guard", (4.9, 1.2), (1.0, 4.0, 1.6)), ("father", (3.75, 2.5), (3.5, 8.0, 1.6)),
-              ("sofia", (2.8, -0.6), (3.75, 2.5, 1.6))],
+              ("sofia", (2.8, -0.6), (3.75, 2.5, 1.6)), ("guard_f", (2.35, 1.4), (3.4, 8.0, 1.6))],
          what="Father strides in toward the lift; the guard ahead sweeps the empty lobby as if it were a bank vault; "
               "Sofía still behind the glass", door="street: open"),
     dict(id="1.3", cam="A2", t=2.0, open=1.0,
@@ -667,12 +667,12 @@ SHOTS3 = [
               ("father", (2.7, 7.0), DISP), ("sofia", (4.05, 6.3), (2.7, 7.0, 1.7))],
          gag="J2 set-up", what="The guards duck under the 2.2 m door into the car and fill it; Father waits, eyes on "
                                "the display; Sofía right behind him", door="lift: open"),
-    dict(id="1.4a", cam="A2", t=2.0, open=0.3,
+    dict(id="1.4a", cam="A2", t=2.0, open=0.3, doors_hide=True,
          who=[("guard", (3.12, 8.75), "cam", 0.96), ("guard_f", (3.9, 8.75), "cam", 0.96),
               ("father", (3.5, 8.08), "cam"), ("sofia", (4.15, 7.0), (3.5, 8.08, 1.7))],
          gag="J2", what="Father squeezes onto the sill; the doors close, hit a guard's shoulder, bounce open. Nobody "
                          "moves: three faces to the lens", door="lift: 1 → 0.3 (the shoulder) → 1"),
-    dict(id="1.4b", cam="A3", t=2.5, open=0.18,
+    dict(id="1.4b", cam="A3", t=2.5, open=0.55, doors_hide=True,
          who=[("guard", (3.12, 8.75), "cam", 0.96), ("guard_f", (3.9, 8.75), "cam", 0.96),
               ("father", (3.5, 8.08), (4.6, 6.8, 1.6))],
          gag="J2", what="Closer on Father between the guards: he turns his eyes to Sofía (off, right). [C1, Tomas] … \"See you soon.\" "
@@ -702,7 +702,7 @@ SHOTS3 = [
     dict(id="2.3b", cam="B4", t=1.5, who=[], lit_floor=6, patch="j4_final_v2.png",
          gag="J4", what="Insert over her back: her arm from her shoulder, his green sleeve from the right: they meet on 6. 0.7 s of nobody "
                          "withdrawing, then both pull back at once"),
-    dict(id="2.3c", cam="B3", t=1.5,
+    dict(id="2.3c", cam="B3", t=1.5, lit_floor=3,
          who=[("sofia", (0.5, 0.95), (0.24, 0.0, 1.5)), ("client", (1.3, 1.25), (0.5, 0.95, 1.6))],
          gag="J4", what="Closer: he gives the smallest nod, after you; she presses. Respect, no words"),
     dict(id="2.4", cam="C1", t=2.0, open=1.0,
@@ -997,6 +997,12 @@ def main():
     print(f"v3 total {t3:.1f} s")
     ST.CANON_PEOPLE[0] = True; ST.CLIENT_POSE[0] = "stand"; ST.SOFIA_TABLET[0] = "none"
     board3(os.path.join(series, "bld_blocking_v4_board.png"), title="blocking v4 (v3 + the canon's hands at rest)")
+    ST.SOFIA_POSE[0] = "stand"; ST.SOFIA_INVITE[0] = True
+    board3(os.path.join(series, "bld_blocking_v5_board.png"), title="blocking v5 (continuity: the invitation, the "
+                                                                    "second guard, the doors' layer)")
+    print("CONTINUITY v5", continuity_report(os.path.join(HERE, "..", "coming-to-the-meeting",
+                                                            "coming-to-the-meeting-continuity-v2.md")))
+    ST.SOFIA_POSE[0] = "hold"; ST.SOFIA_INVITE[0] = False
     ST.CANON_PEOPLE[0] = False; ST.CLIENT_POSE[0] = "arrive"; ST.SOFIA_TABLET[0] = "auto"
     for sh, _, a in rows3:
         print("V3", sh["id"], "; ".join(a))
@@ -1005,8 +1011,6 @@ def main():
         print(sh["id"], "; ".join(a))
 
 
-if __name__ == "__main__":
-    main()
 
 
 # ============================================================================== J4 insert v2: Sofía's back (15 Dec)
@@ -1152,7 +1156,8 @@ def gemini_kits():
 # Tomas: "sutikrink consistency ir rekvizitus". Read from the data, not from looking: who is in which shot, what each
 # carries and how, the doors and displays from shot to shot. The Gemini patches are counted as what they painted.
 PATCHED = {   # what Tomas's Gemini paints show (looked at, 15 Dec)
-    "1.1": {"sofia": {"invitation": "her right hand, at the hip", "bracelet": "the PRESSING hand (her left)",
+    "1.1": {"sofia": {"invitation": "her right hand, at the hip", "bracelet": "her right wrist (moved there, "
+                                                                             "bld_hands_patch_tool.fix_1_1_bracelet)",
                       "nails": "red"},
             "guard": {"hand": "handle on the leaf's bar"}},
     "1.5": {"sofia": {"invitation": "her right hand, at the hip", "bracelet": "her right wrist (the invitation hand)",
@@ -1169,7 +1174,7 @@ def continuity():
     ids = [sh["id"] for sh in shots]
     cast = {sh["id"]: {p[0].replace("_f", "2") for p in sh["who"]} for sh in shots}
     # 1 who must be there
-    must = {"1.1": {"sofia", "father", "guard", "guard2"}, "1.2": {"father", "guard", "guard2", "sofia"},
+    must = {"1.1": {"sofia", "father", "guard"}, "1.2": {"father", "guard", "guard2", "sofia"},
             "1.3": {"father", "guard", "guard2", "sofia"}, "1.4a": {"father", "guard", "guard2", "sofia"},
             "1.4b": {"father", "guard", "guard2"}, "1.5": {"sofia"}, "1.6": {"father", "guard", "guard2"},
             "1.7": {"father"}, "2.1": {"sofia", "client"}, "2.2": {"sofia", "client"},
@@ -1180,12 +1185,17 @@ def continuity():
         miss = need - have
         if miss:
             issues.append((sid, "cast", f"missing: {', '.join(sorted(miss))}"))
-    off = {"1.4b": "Sofía off right (Father looks to her)", "1.7": "the guards gone ahead to the office doors (off)"}
+    off = {"1.1": "the second guard still at the car (off left); he comes in behind Father in 1.2",
+           "1.4b": "Sofía off right (Father looks to her)", "1.7": "the guards gone ahead to the office doors (off)"}
     # 2 Sofía's invitation, bracelet, nails, in every shot she is in
     for sh in shots:
         sid = sh["id"]
         if "sofia" in cast[sid] or sid == "2.3b":
             p = PATCHED.get(sid, {}).get("sofia")
+            if p is None and ST.SOFIA_INVITE[0]:
+                rows.append((sid, "Sofía's invitation", "the one cut-out at her right wrist (from 1.5's paint), "
+                                                        "bracelet and red nail in it"))
+                continue
             if p is None:
                 issues.append((sid, "prop", "Sofía without the invitation (the rig's hands at rest, nothing held)"))
             else:
@@ -1222,7 +1232,8 @@ def continuity():
                                           "or keep 2.3c before the press"))
     # 7 the guards' duck and the doors' layer on the board
     for sh in shots:
-        if CAMS3[sh["cam"]][0] in ("lobby", "landing") and sh.get("open") not in (None, 1.0) and not sh.get("doors_hide"):
+        if CAMS3[sh["cam"]][0] in ("lobby", "landing") and sh.get("open") not in (None, 1.0) \
+                and not sh.get("doors_hide"):
             if any(p[1][1] > R.LOB["y1"] for p in sh["who"]) and CAMS3[sh["cam"]][0] == "lobby":
                 issues.append((sh["id"], "layers", "people in the car are drawn over the closing doors on the board "
                                                    "(the animatic hides them; the board does not)"))
@@ -1241,3 +1252,7 @@ def continuity_report(out):
     L += [f"| {a} | {b} | {c} |" for a, b, c in rows]
     open(out, "w").write("\n".join(L) + "\n")
     return issues
+
+
+if __name__ == "__main__":
+    main()

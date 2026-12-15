@@ -14,7 +14,7 @@ Total **28.0 s**. Tomas's picks after three audits (15 Dec): a lens per camera; 
 | Shot | Cam | Lens | Time | Gag | Who (mark → eye target) | Doors | What happens |
 |---|---|---|---|---|---|---|---|
 | 1.1 | D1 | 64° | 0.0-1.5 s | J1 | sofia (4.85, -0.14) → (4.9, 0.0, 1.2); guard (3.60, -1.20) → (4.9, -0.4, 1.2); father (3.20, -1.60) → (3.5, 3.0, 1.6) | street: right leaf shut → 150° open | 0:00 her finger on the intercom; 0:01 the guard flings the glass leaf open for Father and pins her behind it. Father walks in, eyes front |
-| 1.2 | A1 | 48° | 1.5-3.5 s |  | guard (4.90, 1.20) → (1.0, 4.0, 1.6); father (3.75, 2.50) → (3.5, 8.0, 1.6); sofia (2.80, -0.60) → (3.8, 2.5, 1.6) | street: open | Father strides in toward the lift; the guard ahead sweeps the empty lobby as if it were a bank vault; Sofía still behind the glass |
+| 1.2 | A1 | 48° | 1.5-3.5 s |  | guard (4.90, 1.20) → (1.0, 4.0, 1.6); father (3.75, 2.50) → (3.5, 8.0, 1.6); sofia (2.80, -0.60) → (3.8, 2.5, 1.6); guard (2.35, 1.40) → (3.4, 8.0, 1.6) | street: open | Father strides in toward the lift; the guard ahead sweeps the empty lobby as if it were a bank vault; Sofía still behind the glass |
 | 1.3 | A2 | 48° | 3.5-5.5 s | J2 set-up | guard (3.05, 8.85) ducks 0.96 → (3.5, 9.6, 1.6); guard (3.75, 8.05) ducks 0.92 → (3.8, 9.0, 1.6); father (2.70, 7.00) → (3.5, 8.0, 2.6); sofia (4.05, 6.30) → (2.7, 7.0, 1.7) | lift: open | The guards duck under the 2.2 m door into the car and fill it; Father waits, eyes on the display; Sofía right behind him |
 | 1.4a | A2 | 48° | 5.5-7.5 s | J2 | guard (3.12, 8.75) ducks 0.96 → lens; guard (3.90, 8.75) ducks 0.96 → lens; father (3.50, 8.08) → lens; sofia (4.15, 7.00) → (3.5, 8.1, 1.7) | lift: 1 → 0.3 (the shoulder) → 1 | Father squeezes onto the sill; the doors close, hit a guard's shoulder, bounce open. Nobody moves: three faces to the lens |
 | 1.4b | A3 | 48° | 7.5-10.0 s | J2 | guard (3.12, 8.75) ducks 0.96 → lens; guard (3.90, 8.75) ducks 0.96 → lens; father (3.50, 8.08) → (4.6, 6.8, 1.6) | lift: 1 → 0 on the line | Closer on Father between the guards: he turns his eyes to Sofía (off, right). [C1, Tomas] … "See you soon." The doors close on his face |
@@ -51,7 +51,7 @@ Total **28.0 s**. Tomas's picks after three audits (15 Dec): a lens per camera; 
 **Faces (hidden, size, the G3 zones), from the projection:**
 
 - **1.1**: sofia 22%; guard 41%; father 39%
-- **1.2**: guard 29%; father 32%; sofia 16%
+- **1.2**: guard 29%; father 32%; sofia 16%; guard 30%
 - **1.3**: guard 26%; guard 31%; father 33%; sofia 41%
 - **1.4a**: guard 27%; guard 27%; father 25%; sofia 32%
 - **1.4b**: guard 48% · FACE 42% HIDDEN; guard 48%; father 51%

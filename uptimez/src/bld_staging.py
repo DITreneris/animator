@@ -24,6 +24,8 @@ import bld_rooms as R
 DON_M, DON_PX1 = 1.75, 355.0       # Don's height in metres; his rig's height in px at s = 1 (measured: feet 650, top 295)
 PX_PER_M1 = DON_PX1 / DON_M        # the canon's px per metre at s = 1
 
+SOFIA_POSE = ["hold"]     # the rig's default; the prequel from v5: "stand" (both arms down, for the invitation hand)
+SOFIA_INVITE = [False]    # v5 (Tomas "B"): her right hand holding the invitation, one Gemini cut-out at her wrist
 SOFIA_TABLET = ["auto"]   # v1-v3: her clipboard; the prequel from v4: "none" (she holds the invitation: Gemini, E16's row)
 CLIENT_POSE = ["arrive"]  # v1-v3 boards: "arrive" (the blueprint tube); the prequel from v4: "stand" (nothing carried)
 DRAW = {
@@ -31,7 +33,8 @@ DRAW = {
     "father": lambda k, x, y, s, look=(0, 0): dh_cast.father(k, x, y, s, look=look),
     "guard": lambda k, x, y, s, look=(0, 0): dh_cast.guard(k, x, y, s, flip=look[0] > 0.3),
     "guard_f": lambda k, x, y, s, look=(0, 0): dh_cast.guard(k, x, y, s, flip=not look[0] < -0.3, seed=1610),
-    "sofia": lambda k, x, y, s, look=(0, 0): sofia_da.sofia(k, x, y, s, look=look, tablet_kind=SOFIA_TABLET[0]),
+    "sofia": lambda k, x, y, s, look=(0, 0): sofia_da.sofia(k, x, y, s, pose=SOFIA_POSE[0], look=look,
+                                                             tablet_kind=SOFIA_TABLET[0]),
     "pam": lambda k, x, y, s, look=(0, 0): pam_mf.pam(k, x, y, s, look=look),
     "client": lambda k, x, y, s, look=(0, 0): client_ob.client(k, x, y, s, pose=CLIENT_POSE[0], look=look),
 }
@@ -72,6 +75,64 @@ def _canon_draw(fn):
         sd_.CANON_HANDS_V5[0], pm_.HAND_SCALE[0], client_ob.CANON_HANDS[0] = sv
 
 
+_INV = {}
+
+
+def _invite_cut():
+    if not _INV:
+        import json
+        import numpy as np
+        from PIL import Image
+        g = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "coming-to-the-meeting", "gemini")
+        im = np.asarray(Image.open(os.path.join(g, "invite_cut.png")).convert("RGBA")).astype(np.float32)
+        im[..., :3] *= im[..., 3:4] / 255.0
+        bgra = im[..., [2, 1, 0, 3]].astype(np.uint8).copy()
+        h, w = bgra.shape[:2]
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        np.ndarray((h, surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :w] = bgra
+        surf.mark_dirty()
+        _INV.update(json.load(open(os.path.join(g, "invite_cut.json"))), surf=surf)
+    return _INV
+
+
+def _with_invite(c, fn):
+    """draw Sofía with her right (screen-left) hand left out and the invitation cut-out laid at that wrist, turned
+    with her forearm and sized by the rig's own hand width (one hand per wrist)."""
+    import math
+    import ob_hands as oh
+    got = {}
+    orig = sofia_da._canon_arm
+
+    def arm(k, sx, sy, a1, a2, seed, ln=48, w=17):
+        hx, hy = orig(k, sx, sy, a1, a2, seed, ln, w)
+        if sx < 0:
+            d = (math.sin(math.radians(a1 + a2)), math.cos(math.radians(a1 + a2)))
+            got["wrist"] = k.c.user_to_device(hx, hy)
+            got["dir"] = k.c.user_to_device_distance(*d)
+            got["w"] = math.hypot(*k.c.user_to_device_distance(sofia_da.F_W * 1.15, 0))
+        return hx, hy
+    old_row = oh.SIDE_ROW.get(-1)
+    oh.SIDE_ROW[-1] = "none"
+    sofia_da._canon_arm = arm
+    try:
+        fn()
+    finally:
+        sofia_da._canon_arm = orig
+        if old_row is None:
+            oh.SIDE_ROW.pop(-1, None)
+        else:
+            oh.SIDE_ROW[-1] = old_row
+    if "wrist" in got:
+        cut = _invite_cut()
+        (wx, wy), (dx, dy) = got["wrist"], got["dir"]
+        ang = math.atan2(dy, dx) - math.atan2(cut["forearm"][1], cut["forearm"][0])
+        k_ = got["w"] / cut["hand_w"]
+        c.save(); c.identity_matrix(); c.translate(wx, wy); c.rotate(ang); c.scale(k_, k_)
+        c.translate(-cut["wrist"][0], -cut["wrist"][1])
+        c.set_source_surface(cut["surf"], 0, 0); c.paint(); c.restore()
+    return got
+
+
 def stand(c, cam, who, x, y, clip=None, look=None, duck=1.0):
     """clip: a world polygon (a doorway) that a person beyond a wall is seen through."""
     v = cam.depth((x, y, 0.0))
@@ -89,7 +150,11 @@ def stand(c, cam, who, x, y, clip=None, look=None, duck=1.0):
         f = lambda: DRAW[who](kit.Ctx(c, 0), X, Y, s)
     else:
         f = lambda: DRAW[who](kit.Ctx(c, 0), X, Y, s, look=look)
-    if CANON_PEOPLE[0]:
+    if who == "sofia" and SOFIA_INVITE[0]:
+        g = f
+        f = lambda: _with_invite(c, (lambda: _canon_draw(g)) if CANON_PEOPLE[0] else g)
+        f()
+    elif CANON_PEOPLE[0]:
         _canon_draw(f)
     else:
         f()
