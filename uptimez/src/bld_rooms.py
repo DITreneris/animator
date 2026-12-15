@@ -11,6 +11,7 @@ import os
 
 import cairo
 
+import kit
 from bld_set import INK, glow
 
 WF, HF = 540, 960
@@ -18,6 +19,10 @@ F = 430.0              # focal length in px: one for every place
 HZ = 470.0             # the horizon (eye height) on screen
 EYE = 1.6
 NEAR = 0.12
+V = "v2"
+STYLE = [True]          # v2: the canon's look (contact and cast shadows, light pools, grain, rough ink). False = v1
+LW_V2 = 2.2
+SHADE = (0.10, 0.08, 0.12)   # night shadow: the canon's SHADE taken to the blue night
 
 C = dict(
     wall=(0.50, 0.54, 0.63), wall_s=(0.44, 0.48, 0.57), ceil=(0.40, 0.43, 0.52), floor=(0.60, 0.62, 0.67),
@@ -76,10 +81,31 @@ def _path(c, sp):
     c.close_path()
 
 
-def quad(c, cam, pts, col, ink=True, lw=1.8, alpha=1.0):
+def _rough(sp):
+    """the paper cut's slightly uneven edge: a fixed, tiny wobble per corner (seeded by the corner itself)."""
+    if not STYLE[0]:
+        return sp
+    out = []
+    for x, y in sp:
+        h = math.sin(x * 12.9898 + y * 78.233) * 43758.5453
+        h2 = math.sin(x * 39.346 + y * 11.135) * 24634.6345
+        out.append((x + (h - math.floor(h) - 0.5) * 1.2, y + (h2 - math.floor(h2) - 0.5) * 1.2))
+    return out
+
+
+def quad(c, cam, pts, col, ink=True, lw=1.8, alpha=1.0, shadow=False):
     sp = _clip(cam, pts)
     if len(sp) < 3:
         return []
+    sp = _rough(sp)
+    if STYLE[0]:
+        lw = lw * LW_V2 / 1.8
+        if shadow:
+            # the canon's cast: down and to the right, a thin thing close to its wall
+            v = max(NEAR, sum(cam.depth(p) for p in pts) / len(pts))
+            d = min(5.0, 0.06 * F / v)
+            c.new_path(); _path(c, [(x + d, y + d * 1.15) for x, y in sp])
+            c.set_source_rgba(*SHADE, 0.30); c.fill()
     c.new_path(); _path(c, sp)
     c.set_source_rgba(*col, alpha)
     if ink:
@@ -156,6 +182,73 @@ def ring(cx, cy, z, r, n=28):
     return [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n), z) for i in range(n)]
 
 
+def floor_ring_fill(c, cam, x, y, rx, ry, col, a):
+    sp = _clip(cam, [(x + rx * math.cos(2 * math.pi * i / 32), y + ry * math.sin(2 * math.pi * i / 32), 0.005)
+                     for i in range(32)])
+    if len(sp) >= 3:
+        c.new_path(); _path(c, sp); c.set_source_rgba(*col, a); c.fill()
+
+
+def contact(c, cam, x, y, w):
+    """the canon's contact shadow: a soft spread and a tight core where a thing meets the floor."""
+    if not STYLE[0]:
+        return
+    floor_ring_fill(c, cam, x + 0.06 * w, y - 0.04 * w, 0.62 * w, 0.5 * w, SHADE, 0.22)
+    floor_ring_fill(c, cam, x + 0.03 * w, y, 0.46 * w, 0.36 * w, SHADE, 0.30)
+
+
+def light_pool(c, cam, x, y, r, col=None, a=0.07):
+    """warm light on the floor under a lamp: a few soft rings."""
+    if not STYLE[0]:
+        return
+    col = col or C["warm"]
+    if cam.depth((x, y, 0)) - r < 0.6:      # a pool under the camera's own feet: no lamp is drawn there either
+        return
+    sp = _clip(cam, [(x + r * math.cos(2 * math.pi * i / 32), y + r * math.sin(2 * math.pi * i / 32), 0.005)
+                     for i in range(32)])
+    if len(sp) < 3:
+        return
+    xs = [p[0] for p in sp]; ys = [p[1] for p in sp]
+    X, Y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    c.save(); c.new_path(); _path(c, sp); c.clip()
+    glow(c, X, Y, (max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2, col, a * 3.2)
+    c.restore()
+
+
+def mood(c, col, a):
+    if STYLE[0]:
+        c.set_source_rgba(*col, a); c.rectangle(0, 0, WF, HF); c.fill()
+
+
+def depth_shade(c):
+    """the ceiling darker as it goes up, the floor darker toward the camera: the room's depth."""
+    if not STYLE[0]:
+        return
+    g = cairo.LinearGradient(0, 0, 0, HZ - 60)
+    g.add_color_stop_rgba(0, *SHADE, 0.30); g.add_color_stop_rgba(1, *SHADE, 0.0)
+    c.set_source(g); c.rectangle(0, 0, WF, HZ - 60); c.fill()
+    g = cairo.LinearGradient(0, HZ + 200, 0, HF)
+    g.add_color_stop_rgba(0, *SHADE, 0.0); g.add_color_stop_rgba(1, *SHADE, 0.22)
+    c.set_source(g); c.rectangle(0, HZ + 200, WF, HF - HZ - 200); c.fill()
+
+
+def glass_streak(c, cam, pts):
+    """the canon's pane: one pale diagonal reflection inside the glass."""
+    if not STYLE[0]:
+        return
+    sp = _clip(cam, pts)
+    if len(sp) < 3:
+        return
+    xs = [p[0] for p in sp]; ys = [p[1] for p in sp]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    c.save(); c.new_path(); _path(c, sp); c.clip()
+    w = x1 - x0
+    for off, lw, a in ((0.15, 0.16, 0.16), (0.42, 0.06, 0.12)):
+        c.new_path(); c.move_to(x0 + w * off, y1); c.line_to(x0 + w * (off + 0.55), y0)
+        c.set_source_rgba(0.90, 0.95, 0.97, a); c.set_line_width(max(2, w * lw)); c.stroke()
+    c.restore()
+
+
 def ceiling_lamp(c, cam, x, y, h, r=0.32, drop=0.35):
     if cam.depth((x, y, h)) < 2.2:      # a lamp right over the camera fills the frame: leave it out
         return
@@ -194,6 +287,18 @@ def room(c, cam, x0, x1, y0, y1, h, holes=None, skip=(), wall=None):
             continue
         col = wall if k == facing else C["wall_s"]
         holed(c, cam, walls[k], holes.get(k, []), col)
+    # the floor darker along every wall (the canon's three bands at the wall line)
+    if STYLE[0]:
+        for k, band in (("N", lambda d: [(x0, y1 - d, .004), (x1, y1 - d, .004), (x1, y1, .004), (x0, y1, .004)]),
+                        ("S", lambda d: [(x0, y0, .004), (x1, y0, .004), (x1, y0 + d, .004), (x0, y0 + d, .004)]),
+                        ("W", lambda d: [(x0, y0, .004), (x0 + d, y0, .004), (x0 + d, y1, .004), (x0, y1, .004)]),
+                        ("E", lambda d: [(x1 - d, y0, .004), (x1, y0, .004), (x1, y1, .004), (x1 - d, y1, .004)])):
+            if k in skip:
+                continue
+            for d, a in ((0.9, 0.06), (0.45, 0.08), (0.18, 0.10)):
+                sp = _clip(cam, band(d))
+                if len(sp) >= 3:
+                    c.new_path(); _path(c, sp); c.set_source_rgba(*SHADE, a); c.fill()
     # skirting along the floor
     for k, (a, b) in {"N": ((x0, y1), (x1, y1)), "S": ((x0, y0), (x1, y0)),
                       "W": ((x0, y0), (x0, y1)), "E": ((x1, y0), (x1, y1))}.items():
@@ -203,6 +308,7 @@ def room(c, cam, x0, x1, y0, y1, h, holes=None, skip=(), wall=None):
 
 # ------------------------------------------------------------------------------------------------- props
 def plant(c, cam, x, y, pot_w=0.45, pot_h=0.6, size=1.0):
+    contact(c, cam, x, y, pot_w * 1.3)
     box(c, cam, x - pot_w / 2, x + pot_w / 2, y - pot_w / 2, y + pot_w / 2, 0, pot_h, C["pot_d"], C["pot"])
     v = cam.depth((x, y, pot_h))
     if v < NEAR:
@@ -220,11 +326,18 @@ def plant(c, cam, x, y, pot_w=0.45, pot_h=0.6, size=1.0):
         c.curve_to(mx + nx, my + ny, tx + nx * 0.3, ty + ny * 0.3, tx, ty)
         c.curve_to(tx - nx * 0.3, ty - ny * 0.3, mx - nx, my - ny, bx, by)
         c.set_source_rgb(*(C["leaf"] if i % 2 else C["leaf_d"])); c.fill_preserve()
-        c.set_source_rgb(*INK); c.set_line_width(1.5); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(1.8 if STYLE[0] else 1.5); c.stroke()
+        if STYLE[0]:
+            # the midrib and a lit edge on the side toward the light (the canon's ficus)
+            c.new_path(); c.move_to(bx, by); c.line_to(mx * 0.3 + tx * 0.7, my * 0.3 + ty * 0.7)
+            c.set_source_rgba(0.12, 0.22, 0.14, 0.8); c.set_line_width(0.9); c.stroke()
+            c.new_path(); c.move_to(mx + nx * 0.6, my + ny * 0.6); c.line_to(tx + nx * 0.2, ty + ny * 0.2)
+            c.set_source_rgba(0.62, 0.78, 0.48, 0.55); c.set_line_width(1.4); c.stroke()
 
 
 def bench(c, cam, x0, x1, y0, y1):
     """seat 0.45 high on two metal frames."""
+    contact(c, cam, (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) * 0.9)
     for xl in (x0 + 0.08, x1 - 0.12):
         box(c, cam, xl, xl + 0.04, y0 + 0.05, y1 - 0.05, 0, 0.36, C["metal"], C["metal"], lw=1.2)
     box(c, cam, x0, x1, y0, y1, 0.36, 0.48, C["bench"], C["bench_d"])
@@ -232,7 +345,7 @@ def bench(c, cam, x0, x1, y0, y1):
 
 def picture(c, cam, axis, const, a0, a1, z0, z1, inward):
     off = 0.02 * inward
-    quad(c, cam, wall_rect(axis, const, a0, a1, z0, z1, off), C["metal"])
+    quad(c, cam, wall_rect(axis, const, a0, a1, z0, z1, off), C["metal"], shadow=True)
     m = 0.06
     quad(c, cam, wall_rect(axis, const, a0 + m, a1 - m, z0 + m, z1 - m, off * 1.5), C["pic"], lw=1.2)
     w = a1 - a0 - 4 * m
@@ -267,7 +380,7 @@ def text_on(c, cam, p, s_m, txt, col, bold=True):
 
 def floor_display(c, cam, axis, const, mid, z, inward, lit, w=0.9, h=0.2):
     off = 0.03 * inward
-    quad(c, cam, wall_rect(axis, const, mid - w / 2, mid + w / 2, z, z + h, off), C["disp"])
+    quad(c, cam, wall_rect(axis, const, mid - w / 2, mid + w / 2, z, z + h, off), C["disp"], shadow=True)
     sgn = 1
     if axis == "y":
         sgn = 1 if cam.rx > 0 else -1
@@ -287,7 +400,8 @@ def floor_display(c, cam, axis, const, mid, z, inward, lit, w=0.9, h=0.2):
 
 def call_button(c, cam, axis, const, a, z, inward):
     off = 0.02 * inward
-    quad(c, cam, wall_rect(axis, const, a - 0.06, a + 0.06, z - 0.12, z + 0.12, off), C["steel_d"], lw=1.2)
+    quad(c, cam, wall_rect(axis, const, a - 0.06, a + 0.06, z - 0.12, z + 0.12, off), C["steel_d"], lw=1.2,
+         shadow=True)
     p = (const + off * 2, a, z + 0.04) if axis == "x" else (a, const + off * 2, z + 0.04)
     v = cam.depth(p)
     if v > NEAR:
@@ -304,7 +418,19 @@ def lift_doors(c, cam, axis, const, mid, inward, open_frac, w=1.1, h=2.2, car=No
         c.save(); sp = _clip(cam, hole)
         if len(sp) >= 3:
             c.new_path(); _path(c, sp); c.clip(); car(c, cam)
-            c.new_path(); _path(c, sp); c.set_source_rgba(*C["warm"], 0.22); c.fill()
+            c.new_path(); _path(c, sp); c.set_source_rgba(*C["warm"], 0.10 if STYLE[0] else 0.22); c.fill()
+            if STYLE[0]:
+                # the car's own side walls in shade at both edges of the opening, a dark line at the sill: depth
+                xs = [p[0] for p in sp]; ys = [p[1] for p in sp]
+                x0_, x1_, y0_, y1_ = min(xs), max(xs), min(ys), max(ys)
+                ww = x1_ - x0_
+                for gx0, gx1 in ((x0_, x0_ + ww * 0.22), (x1_, x1_ - ww * 0.22)):
+                    g = cairo.LinearGradient(gx0, 0, gx1, 0)
+                    g.add_color_stop_rgba(0, *SHADE, 0.45); g.add_color_stop_rgba(1, *SHADE, 0.0)
+                    c.set_source(g); c.rectangle(min(gx0, gx1), y0_, abs(gx1 - gx0), y1_ - y0_); c.fill()
+                g = cairo.LinearGradient(0, y0_, 0, y0_ + (y1_ - y0_) * 0.25)
+                g.add_color_stop_rgba(0, *SHADE, 0.30); g.add_color_stop_rgba(1, *SHADE, 0.0)
+                c.set_source(g); c.rectangle(x0_, y0_, ww, (y1_ - y0_) * 0.25); c.fill()
         c.restore()
     elif open_frac > 0:
         quad(c, cam, hole, C["lamp"])
@@ -337,9 +463,27 @@ def car_inside(depth=1.6, w=1.8, h=2.4, axis="y", const=0.0, mid=0.0, inward=1):
             y0, y1 = mid - w / 2, mid + w / 2
             x0, x1 = (const - depth, const) if inward > 0 else (const, const + depth)
         old = dict(C)
-        C["wall"], C["wall_s"], C["ceil"], C["floor"] = C["steel"], C["steel_d"], (0.85, 0.74, 0.52), (0.62, 0.60, 0.58)
+        if STYLE[0]:
+            # v2: a lit warm box (the audit: "it resembles a cupboard")
+            C["wall"], C["wall_s"], C["ceil"], C["floor"], C["tile"] = (0.80, 0.72, 0.58), (0.68, 0.60, 0.48), \
+                (0.88, 0.80, 0.62), (0.60, 0.55, 0.50), (0.52, 0.47, 0.43)
+        else:
+            C["wall"], C["wall_s"], C["ceil"], C["floor"] = C["steel"], C["steel_d"], (0.85, 0.74, 0.52), \
+                (0.62, 0.60, 0.58)
         room(c, cam, x0, x1, y0, y1, h)
         C.update(old)
+        if STYLE[0]:
+            cx_, cy_ = (x0 + x1) / 2, (y0 + y1) / 2
+            quad(c, cam, [(cx_ - 0.5, cy_ - 0.4, h - 0.01), (cx_ + 0.5, cy_ - 0.4, h - 0.01),
+                          (cx_ + 0.5, cy_ + 0.4, h - 0.01), (cx_ - 0.5, cy_ + 0.4, h - 0.01)], C["lamp"], lw=1.2)
+            light_pool(c, cam, cx_, cy_, 0.7, a=0.08)
+            # the sill: a steel strip across the doorway
+            if axis == "y":
+                quad(c, cam, [(mid - 0.55, const - 0.06, 0.01), (mid + 0.55, const - 0.06, 0.01),
+                              (mid + 0.55, const + 0.06, 0.01), (mid - 0.55, const + 0.06, 0.01)], C["frame"], lw=1.2)
+            else:
+                quad(c, cam, [(const - 0.06, mid - 0.55, 0.01), (const + 0.06, mid - 0.55, 0.01),
+                              (const + 0.06, mid + 0.55, 0.01), (const - 0.06, mid + 0.55, 0.01)], C["frame"], lw=1.2)
         if axis == "y":
             far = y0 if inward > 0 else y1
             rod(c, cam, (x0 + 0.1, far + 0.04 * inward, 0.95), (x1 - 0.1, far + 0.04 * inward, 0.95), 0.025,
@@ -461,6 +605,8 @@ def lobby(c, cam, open_frac=0.0, outside=True):
     if outside and cam.y > 0:
         street_out(c, cam, _lob_x)
     room(c, cam, L["x0"], L["x1"], L["y0"], L["y1"], L["h"], holes={"S": [wall_rect("y", 0, d0, d1, 0, dh)]})
+    depth_shade(c)
+    light_pool(c, cam, 3.5, 2.6, 1.5); light_pool(c, cam, 3.5, 5.6, 1.5)
     # the street doors (inside face): frame, glass tint, handles
     if cam.y > 0:
         street_doors(c, cam, 0.0, +1)
@@ -486,6 +632,7 @@ def lobby(c, cam, open_frac=0.0, outside=True):
 def street_doors(c, cam, y, inward, x0=2.6, x1=4.4, h=2.5):
     off = 0.02 * inward
     quad(c, cam, wall_rect("y", y, x0, x1, 0, h, off), C["glass"], ink=False, alpha=0.28)
+    glass_streak(c, cam, wall_rect("y", y, x0, x1, 0, h, off))
     fw = 0.08
     for a0, a1, z0, z1 in [(x0, x0 + fw, 0, h), (x1 - fw, x1, 0, h), ((x0 + x1) / 2 - fw / 2, (x0 + x1) / 2 + fw / 2, 0, h),
                            (x0, x1, h - fw, h), (x0, x1, 0, fw)]:
@@ -510,10 +657,12 @@ def car(c, cam, lit_floor=1, back=False):
     else:
         room(c, cam, K["x0"], K["x1"], K["y0"], max(K["y1"], cam.y + 0.6), K["h"], skip=("N",))
     C.update(old)
+    depth_shade(c)
+    light_pool(c, cam, 0.9, 0.8, 0.9, a=0.08)
     # the light panel in the ceiling
     quad(c, cam, [(0.35, 0.35, 2.39), (1.45, 0.35, 2.39), (1.45, 1.25, 2.39), (0.35, 1.25, 2.39)], C["lamp"])
     # vertical panel seams on the walls
-    for xs in (0.6, 1.2):
+    for xs in ((0.6, 1.2) if back else ()):          # the back wall's seams only where the back wall is drawn
         line(c, cam, (xs, 1.59, 0.1), (xs, 1.59, 2.38), C["steel_d"], 1.2)
     for ys in (0.55, 1.05):
         line(c, cam, (0.01, ys, 0.1), (0.01, ys, 2.38), C["steel_d"], 1.2)
@@ -521,7 +670,10 @@ def car(c, cam, lit_floor=1, back=False):
     # the mirror on the east side wall
     quad(c, cam, wall_rect("x", 1.8, 0.3, 1.3, 1.05, 2.05, -0.02), C["frame"])
     quad(c, cam, wall_rect("x", 1.8, 0.36, 1.24, 1.11, 1.99, -0.03), C["mirror"], lw=1.2)
-    line(c, cam, (1.765, 0.5, 1.95), (1.765, 0.9, 1.2), (0.80, 0.86, 0.92), 3.0)
+    if STYLE[0]:
+        glass_streak(c, cam, wall_rect("x", 1.8, 0.36, 1.24, 1.11, 1.99, -0.03))
+    else:
+        line(c, cam, (1.765, 0.5, 1.95), (1.765, 0.9, 1.2), (0.80, 0.86, 0.92), 3.0)
     # handrails: both side walls and the back wall
     rod(c, cam, (0.05, 0.15, 0.95), (0.05, 1.45, 0.95), 0.025, C["frame"])
     rod(c, cam, (1.75, 0.15, 0.95), (1.75, 1.45, 0.95), 0.025, C["frame"])
@@ -588,11 +740,19 @@ def landing(c, cam, open_frac=0.0):
         c.restore()
     room(c, cam, L["x0"], L["x1"], L["y0"], L["y1"], L["h"],
          holes={"N": [wall_rect("y", 7.0, w0, w1, wz0, wz1)], "E": [wall_rect("x", 4.0, o0, o1, 0, 2.6)]})
+    depth_shade(c)
+    light_pool(c, cam, 2.0, 1.6, 1.2); light_pool(c, cam, 2.0, 4.6, 1.2)
+    if STYLE[0]:
+        # the window's cool moonlight laid on the floor in front of it
+        sp = _clip(cam, [(w0, 7.0, .006), (w1, 7.0, .006), (w1 + 0.3, 5.2, .006), (w0 - 0.3, 5.2, .006)])
+        if len(sp) >= 3:
+            c.new_path(); _path(c, sp); c.set_source_rgba(0.55, 0.67, 0.73, 0.12); c.fill()
     # window frame and mullion; office door frames, glass, handles
     for a0, a1, z0, z1 in [(w0, w1, wz0, wz0 + 0.08), (w0, w1, wz1 - 0.08, wz1), (w0, w0 + 0.08, wz0, wz1),
                            (w1 - 0.08, w1, wz0, wz1), ((w0 + w1) / 2 - 0.04, (w0 + w1) / 2 + 0.04, wz0, wz1)]:
         quad(c, cam, wall_rect("y", 7.0, a0, a1, z0, z1, -0.02), C["metal"], lw=1.0)
     quad(c, cam, wall_rect("x", 4.0, o0, o1, 0, 2.6, -0.02), C["glass"], ink=False, alpha=0.3)
+    glass_streak(c, cam, wall_rect("x", 4.0, o0, o1, 0, 2.6, -0.02))
     for a0, a1, z0, z1 in [(o0, o0 + 0.08, 0, 2.6), (o1 - 0.08, o1, 0, 2.6), ((o0 + o1) / 2 - 0.04, (o0 + o1) / 2 + 0.04, 0, 2.6),
                            (o0, o1, 2.52, 2.6), (o0, o1, 2.1, 2.16)]:
         quad(c, cam, wall_rect("x", 4.0, a0, a1, z0, z1, -0.03), C["metal"], lw=1.0)
@@ -665,46 +825,73 @@ def entrance(c, cam):
 
 
 # ------------------------------------------------------------------------------------------------ shots
+WARM_M, COOL_M, BLUE_M = ((1.0, 0.82, 0.50), 0.04), ((0.55, 0.67, 0.73), 0.07), ((0.13, 0.18, 0.31), 0.06)
+CAR_M = ((1.0, 0.82, 0.50), 0.08)
+
 SHOTS = [
-    ("lobby_lift", "lobby → the lift", lambda c: lobby(c, Cam(3.5, 0.9, (0, 1)))),
-    ("lobby_street", "lobby → the street", lambda c: lobby(c, Cam(3.5, 7.3, (0, -1)))),
-    ("lift_lobby_open", "the lift doors, lobby, open", lambda c: lobby(c, Cam(3.5, 4.6, (0, 1)), open_frac=1.0)),
-    ("car_doors", "the car → its doors", lambda c: car(c, Cam(0.9, 2.5, (0, -1)), lit_floor=1)),
-    ("car_back", "the car → its back wall", lambda c: car(c, Cam(0.9, -0.9, (0, 1)), back=True)),
-    ("landing_along", "landing (6) along", lambda c: landing(c, Cam(2.0, 0.2, (0, 1)))),
-    ("landing_lift", "landing: the lift opens on 6", lambda c: landing(c, Cam(3.8, 2.9, (-1, 0)), open_frac=0.55)),
-    ("landing_office", "landing → the office doors", lambda c: landing(c, Cam(0.25, 3.4, (1, 0)))),
-    ("entrance", "the entrance from the street", lambda c: entrance(c, Cam(3.5, -4.0, (0, 1)))),
+    ("lobby_lift", "lobby → the lift (wide)", WARM_M, lambda c: lobby(c, Cam(3.5, 0.9, (0, 1)))),
+    ("lobby_lift_med", "lobby → the lift (medium)", WARM_M, lambda c: lobby(c, Cam(3.4, 4.8, (0, 1)))),
+    ("lift_lobby_open", "the lift open, lobby", WARM_M, lambda c: lobby(c, Cam(3.5, 4.6, (0, 1)), open_frac=1.0)),
+    ("lobby_street", "lobby → the street (wide)", WARM_M, lambda c: lobby(c, Cam(3.5, 7.3, (0, -1)))),
+    ("lobby_street_med", "lobby → the street (medium)", WARM_M, lambda c: lobby(c, Cam(3.5, 3.6, (0, -1)))),
+    ("car_doors", "the car → its doors", CAR_M, lambda c: car(c, Cam(0.9, 2.5, (0, -1)), lit_floor=1)),
+    ("car_back", "the car → its back wall (two-shot)", CAR_M, lambda c: car(c, Cam(0.9, -0.9, (0, 1)), back=True)),
+    ("landing_along", "landing (6) along", COOL_M, lambda c: landing(c, Cam(2.0, 0.2, (0, 1)))),
+    ("landing_lift", "landing: the lift opens on 6", COOL_M,
+     lambda c: landing(c, Cam(3.8, 2.9, (-1, 0)), open_frac=0.55)),
+    ("landing_office", "landing → the office doors (wide)", COOL_M, lambda c: landing(c, Cam(0.25, 3.4, (1, 0)))),
+    ("landing_office_med", "landing → the office doors (medium)", COOL_M,
+     lambda c: landing(c, Cam(1.7, 3.4, (1, 0)))),
+    ("entrance", "the entrance from the street", BLUE_M, lambda c: entrance(c, Cam(3.5, -4.0, (0, 1)))),
 ]
+DOOR_STATES = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 
-def render(fn):
+class _K:
+    def __init__(self, c):
+        self.c, self.boil = c, 0
+
+
+def render(fn, m=None):
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, WF, HF)
     c = cairo.Context(s)
     c.set_source_rgb(*C["sky"]); c.paint()
     fn(c)
+    if STYLE[0]:
+        if m:
+            mood(c, *m)
+        kit.grain(_K(c), 0.06)
     return s
 
 
-def main(out=None):
-    out = out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "series")
-    surfs = []
-    for name, label, fn in SHOTS:
-        s = render(fn)
-        s.write_to_png(os.path.join(out, f"bld_rooms_v1_{name}.png"))
-        surfs.append((label, s))
-    cols, tw, th, pad, lab = 3, 270, 480, 10, 22
-    rows = (len(surfs) + cols - 1) // cols
+def _sheet(tiles, title, path, cols=3):
+    tw, th, pad, lab = 270, 480, 10, 22
+    rows = (len(tiles) + cols - 1) // cols
     sh = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * (tw + pad) + pad, rows * (th + lab + pad) + pad + 30)
     c = cairo.Context(sh)
     c.set_source_rgb(0.95, 0.94, 0.91); c.paint()
     c.select_font_face("DejaVu Sans", 0, 1); c.set_font_size(15); c.set_source_rgb(*INK)
-    c.move_to(pad, 22); c.show_text("UptimeZ building: inside places v1 (270 px tiles, one camera scale)")
-    for i, (label, s) in enumerate(surfs):
+    c.move_to(pad, 22); c.show_text(title)
+    for i, (label, s) in enumerate(tiles):
         x = pad + (i % cols) * (tw + pad); y = 30 + pad + (i // cols) * (th + lab + pad)
         c.save(); c.translate(x, y + lab); c.scale(0.5, 0.5); c.set_source_surface(s, 0, 0); c.paint(); c.restore()
         c.set_source_rgb(*INK); c.set_font_size(13); c.move_to(x, y + 15); c.show_text(label)
-    sh.write_to_png(os.path.join(out, "bld_rooms_v1_sheet.png"))
+    sh.write_to_png(path)
+
+
+def main(out=None):
+    out = out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "series")
+    tiles = []
+    for name, label, m, fn in SHOTS:
+        s = render(fn, m)
+        s.write_to_png(os.path.join(out, f"bld_rooms_{V}_{name}.png"))
+        tiles.append((label, s))
+    _sheet(tiles, f"UptimeZ building: inside places {V} (270 px tiles, one camera scale)",
+           os.path.join(out, f"bld_rooms_{V}_sheet.png"))
+    doors = [(f"lift doors {int(f * 100)}%", render(lambda c, f=f: lobby(c, Cam(3.5, 4.6, (0, 1)), open_frac=f), WARM_M))
+             for f in DOOR_STATES]
+    _sheet(doors, f"The lift doors, lobby side ({V}): one layer, any opening 0..1", 
+           os.path.join(out, f"bld_rooms_{V}_lift_states.png"), cols=5)
 
 
 if __name__ == "__main__":
