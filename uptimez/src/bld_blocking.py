@@ -16,6 +16,7 @@ import math
 import os
 
 import cairo
+import numpy as np
 
 import bld_rooms as R
 import bld_staging as ST
@@ -643,6 +644,8 @@ CAMS3 = {
     "B1": ("car", R.Cam(0.9, -1.7, (0, 1), f=MED), "the car, its back wall (two-shot)"),
     "B2": ("car", R.Cam(0.3, 0.45, (0, -1), eye=1.3, f=WIDE), "insert: the panel, button 6 (J4)"),
     "B3": ("car", R.Cam(0.9, -0.55, (0, 1), f=MED), "the car, closer: the faces"),
+    "B4": ("car", R.Cam(0.75, 1.6, (0, -1), eye=1.5, f=WIDE), "J4 insert v2: over Sofía's back to the panel (the "
+                                                               "Gemini work frame's camera)"),
     "C1": ("landing", R.Cam(3.95, 2.9, (-1, 0), f=MED), "landing → the lift (J5, both arrivals)"),
     "C2": ("landing", R.Cam(0.05, PM[1], (1, 0), f=MED), "landing → Don's portrait and the office doors (J5)"),
 }
@@ -695,8 +698,8 @@ SHOTS3 = [
     dict(id="2.3a", cam="B1", t=1.5,
          who=[("sofia", (0.5, 0.95), CAR_DISP), ("client", (1.3, 1.25), CAR_DISP)],
          what="In the car (she a step ahead: 2.02 m of them for 1.8): the awkward silence, both watching the display"),
-    dict(id="2.3b", cam="B2", t=1.5, who=[], hands_z=True, lit_floor=6,
-         gag="J4", what="Insert: her finger from below, his from the side: they meet on 6. 0.7 s of nobody "
+    dict(id="2.3b", cam="B4", t=1.5, who=[], lit_floor=6, patch="j4_final_v2.png",
+         gag="J4", what="Insert over her back: her arm from her shoulder, his green sleeve from the right: they meet on 6. 0.7 s of nobody "
                          "withdrawing, then both pull back at once"),
     dict(id="2.3c", cam="B3", t=1.5,
          who=[("sofia", (0.5, 0.95), (0.24, 0.0, 1.5)), ("client", (1.3, 1.25), (0.5, 0.95, 1.6))],
@@ -881,7 +884,17 @@ def board3(out):
     tiles, t0, rows = [], 0.0, []
     for sh in SHOTS3:
         place = CAMS3[sh["cam"]][0]
-        s_ = R.render(shot3_fn(sh), MOOD[place])
+        if sh.get("patch"):
+            # the Gemini-painted frame (Tomas's pick, patched on our work frame by bld_j4_patch_tool.py)
+            from PIL import Image
+            im = Image.open(os.path.join(HERE, "..", "coming-to-the-meeting", "gemini", sh["patch"])).convert("RGB")
+            im = im.resize((540, 960), Image.LANCZOS)
+            a = np.dstack([np.asarray(im)[..., ::-1], np.full((960, 540), 255, np.uint8)]).copy()
+            s_ = cairo.ImageSurface(cairo.FORMAT_RGB24, 540, 960)
+            np.ndarray((960, s_.get_stride() // 4, 4), np.uint8, s_.get_data())[:, :540] = a
+            s_.mark_dirty()
+        else:
+            s_ = R.render(shot3_fn(sh), MOOD[place])
         c = cairo.Context(s_)
         c.set_source_rgba(0, 0, 0, 0.55); c.rectangle(0, 0, 540, 40); c.fill()
         c.select_font_face("DejaVu Sans", 0, 1); c.set_font_size(20); c.set_source_rgb(1, 1, 1)
@@ -988,3 +1001,124 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ============================================================================== J4 insert v2: Sofía's back (15 Dec)
+# Tomas: "Sofía's arm at the button is too long; make her back pressing it so she reaches; the Client we know by his
+# green sleeve." The rules' close-up row: mid-frame the owner is in the shot (from behind is fine), arms from the
+# shoulders, both elbows in frame. Sofía's colours sampled from her rig (sofia_da at s 1.6).
+SOF_HAIR, SOF_HAIR_D = (0.98, 0.87, 0.56), (0.86, 0.72, 0.40)
+SOF_JACKET, SOF_JACKET_D, SOF_SKIN = (0.30, 0.31, 0.35), (0.22, 0.23, 0.27), (0.87, 0.67, 0.52)
+GOLD = (0.85, 0.64, 0.22)
+CLIENT_SKIN, CLIENT_CUFF = (0.85, 0.66, 0.52), (0.32, 0.45, 0.24)
+SOF_AT = (0.6, 0.45)                          # where she stands in the car, her back to us, facing the doors (-y)
+
+
+def _poly(c, pts, col, lw=2.2):
+    c.new_path(); c.move_to(*pts[0])
+    for q in pts[1:]:
+        c.line_to(*q)
+    c.close_path(); c.set_source_rgb(*col); c.fill_preserve()
+    c.set_source_rgb(*R.INK); c.set_line_width(lw); c.set_line_join(1); c.stroke()
+
+
+def _limb(c, a, b, wa, wb, col):
+    """a tapered limb segment from a to b, half widths wa, wb (screen px), with round ends."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy) or 1
+    nx, ny = -dy / n, dx / n
+    _poly(c, [(a[0] + nx * wa, a[1] + ny * wa), (b[0] + nx * wb, b[1] + ny * wb),
+              (b[0] - nx * wb, b[1] - ny * wb), (a[0] - nx * wa, a[1] - ny * wa)], col)
+    for p, w in ((a, wa), (b, wb)):
+        c.new_path(); c.arc(p[0], p[1], w, 0, 2 * math.pi); c.set_source_rgb(*col); c.fill()
+
+
+def sofia_back_press(c, cam, at=SOF_AT, reach=BTN6):
+    """Sofía from behind, her right arm to the button (her right is the camera's right: she faces -y)."""
+    import hands_v10_insert as h10
+    x0, y0 = at
+    P = lambda x, y, z: cam.scr((x, y, z))
+    v = cam.depth((x0, y0, 1.4)); k = cam.f / v
+    # the jacket's back: shoulders at 1.42 m, down past the frame
+    shl, shr = P(x0 + 0.19, y0, 1.42), P(x0 - 0.19, y0, 1.42)
+    hipl, hipr = P(x0 + 0.17, y0, 0.70), P(x0 - 0.17, y0, 0.70)
+    # her left arm hangs (screen left), the elbow in frame
+    el_l = P(x0 + 0.24, y0 + 0.02, 1.12); wr_l = P(x0 + 0.25, y0 - 0.02, 0.86)
+    _limb(c, shl, el_l, 0.055 * k, 0.047 * k, SOF_JACKET)
+    _limb(c, el_l, wr_l, 0.038 * k, 0.03 * k, SOF_SKIN)
+    _poly(c, [shl, (shl[0] + 0.03 * k, shl[1] - 0.04 * k), (shr[0] - 0.03 * k, shr[1] - 0.04 * k), shr, hipr, hipl],
+          SOF_JACKET)
+    c.set_source_rgb(*SOF_JACKET_D); c.set_line_width(max(1.5, 0.012 * k))                     # the back seam
+    mid_top, mid_bot = P(x0, y0, 1.40), P(x0, y0, 0.72)
+    c.move_to(*mid_top); c.line_to(*mid_bot); c.stroke()
+    # the neck and the head from behind: all hair, the high ponytail falling to her left (screen left)
+    nk = P(x0, y0, 1.47); hd = P(x0, y0, 1.6); hr = 0.105 * cam.f / cam.depth((x0, y0, 1.6))
+    _poly(c, [(nk[0] - 0.045 * k, nk[1] + 0.03 * k), (nk[0] + 0.045 * k, nk[1] + 0.03 * k),
+              (nk[0] + 0.04 * k, nk[1] - 0.08 * k), (nk[0] - 0.04 * k, nk[1] - 0.08 * k)], SOF_SKIN)
+    for sx in (-1, 1):                                                       # the gold hoops' outer edges
+        c.new_path(); c.arc(hd[0] + sx * hr * 1.02, hd[1] + hr * 0.55, hr * 0.28, 0, 2 * math.pi)
+        c.set_source_rgb(*R.INK); c.set_line_width(max(3, hr * 0.12)); c.stroke()
+        c.new_path(); c.arc(hd[0] + sx * hr * 1.02, hd[1] + hr * 0.55, hr * 0.28, 0, 2 * math.pi)
+        c.set_source_rgb(*GOLD); c.set_line_width(max(2, hr * 0.08)); c.stroke()
+    c.new_path(); c.arc(hd[0], hd[1], hr, 0, 2 * math.pi)
+    c.set_source_rgb(*SOF_HAIR); c.fill_preserve(); c.set_source_rgb(*R.INK); c.set_line_width(2.4); c.stroke()
+    c.set_source_rgba(*SOF_HAIR_D, 0.9); c.set_line_width(max(1.2, hr * 0.04))                  # combed back
+    for t in (-0.55, -0.2, 0.2, 0.55):
+        c.move_to(hd[0] + t * hr, hd[1] - hr * 0.9); c.curve_to(hd[0] + t * hr * 1.1, hd[1], hd[0] + t * hr * 0.6,
+                                                                 hd[1] + hr * 0.6, hd[0], hd[1] - hr * 0.55)
+    c.stroke()
+    tie = (hd[0], hd[1] - hr * 0.55)
+    pony = [(tie[0] - hr * 0.18, tie[1]), (tie[0] - hr * 0.55, tie[1] + hr * 0.6), (tie[0] - hr * 0.95, tie[1] + hr * 1.9),
+            (tie[0] - hr * 0.75, tie[1] + hr * 2.3), (tie[0] - hr * 0.35, tie[1] + hr * 1.5), (tie[0] + hr * 0.12, tie[1] + hr * 0.2)]
+    _poly(c, pony, SOF_HAIR)
+    c.new_path(); c.arc(tie[0], tie[1], hr * 0.16, 0, 2 * math.pi); c.set_source_rgb(*GOLD); c.fill_preserve()
+    c.set_source_rgb(*R.INK); c.set_line_width(1.6); c.stroke()
+    # her right arm: two bones of fixed length from the shoulder to the pad on 6 (canon_hands.arm_ik)
+    import canon_hands as chh
+    vb = cam.depth(reach); kb = cam.f / vb
+    w = 0.095 * kb
+    X6, Y6 = cam.scr(reach)
+    dirx, diry = X6 - shr[0], Y6 - shr[1]
+    n = math.hypot(dirx, diry) or 1
+    d = (dirx / n, diry / n)
+    hx, hy = h10.tap_hand_point(X6, Y6, d, w, 1)
+    km = (k + kb) / 2
+    elbow, hand = chh.arm_ik(shr, (hx - d[0] * 0.55 * w, hy - d[1] * 0.55 * w), 0.30 * km, 0.27 * km, "low", 1)
+    _limb(c, shr, elbow, 0.055 * k, 0.046 * km, SOF_JACKET)
+    _limb(c, elbow, hand, 0.034 * km, 0.026 * kb, SOF_SKIN)
+    h10.tap_draw(kit_ctx(c), hx, hy, w, SOF_SKIN, d, 1)
+    return dict(shoulder=shr, elbow=elbow, wrist=hand, pad=(X6, Y6), w=w,
+                inner=chh.inner_angle(shr, elbow, hand), reached=math.hypot(hand[0] - hx + d[0] * 0.55 * w,
+                                                                           hand[1] - hy + d[1] * 0.55 * w) < 2)
+
+
+def kit_ctx(c):
+    import kit
+    return kit.Ctx(c, 0)
+
+
+def client_sleeve_press(c, cam, reach=BTN6):
+    """the Client: only his green sleeve and hand, from the right edge, the pad meeting hers on 6 (J4 = Z)."""
+    import canon_hands as chh
+    X, Y = cam.scr(reach)
+    w = 0.11 * cam.f / cam.depth(reach)
+    chh.tap_insert(kit_ctx(c), X + 0.22 * w, Y - 0.06 * w, "right", w, CLIENT_SKIN, CLIENT_CUFF, 1)
+
+
+J4_CAMS = {"A": R.Cam(0.78, 1.25, (0, -1), eye=1.55, f=MED), "B": R.Cam(0.75, 1.6, (0, -1), eye=1.5, f=WIDE)}
+
+
+def j4_back_sheet(out):
+    tiles, info = [], []
+    for name, cam in J4_CAMS.items():
+        def fn(c, cam=cam):
+            R.car(c, cam, lit_floor=6)
+            m = sofia_back_press(c, cam)
+            client_sleeve_press(c, cam)
+            info.append((name, m))
+        s_ = R.render(fn, R.CAR_M)
+        s_.write_to_png(out.replace(".png", f"_{name}.png"))
+        tiles.append((f"J4 {name}: " + ("medium lens, over her shoulder" if name == "A" else "wide, both elbows"), s_))
+    R._sheet(tiles, "J4 insert v2: Sofía's back presses 6 (arm from her shoulder), the Client = the green sleeve",
+             out, cols=2)
+    return info

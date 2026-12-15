@@ -24,7 +24,7 @@ Total **28.0 s**. Tomas's picks after three audits (15 Dec): a lens per camera; 
 | 2.1 | A5 | 64° | 16.0-18.0 s |  | client (3.50, 1.90) → (5.3, 3.6, 1.6); sofia (5.30, 3.60) → (3.5, 1.9, 1.9) | street: shut | Three-quarter: the Client walks in out of the night; Sofía, waiting, turns to him |
 | 2.2 | A2 | 48° | 18.0-19.5 s |  | sofia (3.00, 7.15) → (4.0, 7.2, 1.9); client (3.95, 7.25) → (3.0, 7.2, 1.6) | lift: open | The lift opens; both step for it at the same moment and stop, eyes on each other |
 | 2.3a | B1 | 48° | 19.5-21.0 s |  | sofia (0.50, 0.95) → (0.9, -0.1, 2.2); client (1.30, 1.25) → (0.9, -0.1, 2.2) | — | In the car (she a step ahead: 2.02 m of them for 1.8): the awkward silence, both watching the display |
-| 2.3b | B2 | 64° | 21.0-22.5 s | J4 |  | — | Insert: her finger from below, his from the side: they meet on 6. 0.7 s of nobody withdrawing, then both pull back at once |
+| 2.3b | B4 | 64° | 21.0-22.5 s | J4 |  | — | Insert over her back: her arm from her shoulder, his green sleeve from the right: they meet on 6. 0.7 s of nobody withdrawing, then both pull back at once |
 | 2.3c | B3 | 48° | 22.5-24.0 s | J4 | sofia (0.50, 0.95) → (0.2, 0.0, 1.5); client (1.30, 1.25) → (0.5, 0.9, 1.6) | — | Closer: he gives the smallest nod, after you; she presses. Respect, no words |
 | 2.4 | C1 | 48° | 24.0-26.0 s | J5 (second) | sofia (0.32, 2.50) → (0.4, 3.4, 1.9); client (0.42, 3.40) ducks 0.97 → (0.3, 2.5, 1.6) | lift: open | The same camera as 1.6: no sweep, no formation; both try to step out first and jam the 1.1 m doorway (the Client ducks too) |
 | 2.5 | C2 | 48° | 26.0-28.0 s | J5 | client (3.35, 5.20) → (4.0, 5.2, 2.3); sofia (3.00, 6.15) → (5.0, 3.4, 1.5) | — | The Client stops on the same mark, and he is tall enough to cover Don's painted face entirely: a new head on the old boss (season 2). He tilts his head. Hold |
@@ -42,6 +42,7 @@ Total **28.0 s**. Tomas's picks after three audits (15 Dec): a lens per camera; 
 | B1 | car | (0.90, -1.70), eye 1.60 m, toward (0.00, 1.00) | the car, its back wall (two-shot) |
 | B2 | car | (0.30, 0.45), eye 1.30 m, toward (0.00, -1.00) | insert: the panel, button 6 (J4) |
 | B3 | car | (0.90, -0.55), eye 1.60 m, toward (0.00, 1.00) | the car, closer: the faces |
+| B4 | car | (0.75, 1.60), eye 1.50 m, toward (0.00, -1.00) | J4 insert v2: over Sofía's back to the panel (the Gemini work frame's camera) |
 | C1 | landing | (3.95, 2.90), eye 1.60 m, toward (-1.00, 0.00) | landing → the lift (J5, both arrivals) |
 | C2 | landing | (0.05, 5.20), eye 1.60 m, toward (1.00, 0.00) | landing → Don's portrait and the office doors (J5) |
 
