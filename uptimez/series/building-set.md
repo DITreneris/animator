@@ -69,3 +69,16 @@ room's palette where the building is the same building (the office's glass and w
 6 storeys everywhere (the lift reads 1–6; UptimeZ on 6). At night only the top floor, the lobby and the plate are lit; the ground-floor windows are dark. The plate lights up by itself (no lamp over it). The lobby: grey-blue walls, wood slats on its east wall, an orange-brown bench, a plant, a framed picture, two round ceiling lamps, a doormat; no reception desk, no sofa. Through the street doors: what really stands across the street (the dark block, the kerb, the car, the lamp), not the brick shop. No landmark (no TV tower, no spire) in any window: a plain city. The landing: the lift on its west wall, the office's glass double doors on its east wall, the tall window at its north end, a bench by the office doors, plants. The car: the button panel beside the doors (inside, on the doors' right), the mirror on the side wall to the doors' left. Drawn by `src/bld_rooms.py`.
 
 **Later:** a bagel kiosk beside DOWNTIME (Tomas: "beigelių kioską nusimatom ateičiai"; `building-gemini-bagels-v1.png`), not drawn yet.
+
+**Set gags (Tomas's /grill-me on an outside list of ten, 15 Dec; all six picks A):**
+
+| # | Decision | Pick |
+|---|---|---|
+| G1 | How a gag gets into the building | an **opt-in layer with a job**: the backgrounds stay clean; an episode switches a layer on only where the story uses it, and it reads at 270 px (lesson 59: no plants, clocks or posters without a job; storyline v3.4: corporate words do not read on mute) |
+| G2 | The directory in the lobby | **floors 1–5 ordinary tenants, 6 UPTIMEZ GLOBAL HEADQUARTERS** in gold, twice the size: a small company pretending to be big (S1/S2), read by its shape, not its words |
+| G3 | A "smart" lift or door | **no**: the display shows floor numbers only; the lift's comedy is physical (late, doors closing on someone, the ding at the wrong moment). The robot stays the only talking AI |
+| G4 | A plant with a name (BEN) | **no**: the plant gag stays the canon's office ficus (the leaf that gave up), which can grow physically (more leaves giving up) |
+| G5 | Don's portrait | **one big portrait in a gold frame by the office doors** on the landing; after E17 a black ribbon across its corner; in season 2 the ribbon comes off |
+| G6 | The rest | **the idea bank** below, drawn only when an episode gives one a job |
+
+**The idea bank (not drawn):** motivational posters that say the opposite of what happens under them; an awards cabinet of awards UptimeZ gave itself; a CLIENT EXPERIENCE CENTRE plaque over the hard bench; a camera watching another camera while the door goes unwatched; DOWNTIME's one barista who remembers everyone's order (season 2: the café as UptimeZ's opposite, never explained).

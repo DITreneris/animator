@@ -22,7 +22,8 @@ NEAR = 0.12
 V = "v2"
 STYLE = [True]          # v2: the canon's look (contact and cast shadows, light pools, grain, rough ink). False = v1
 LW_V2 = 2.2
-SHADE = (0.10, 0.08, 0.12)   # night shadow: the canon's SHADE taken to the blue night
+SHADE = (0.10, 0.08, 0.12)
+LAYERS = set()          # opt-in set gags (building-set.md G1): "directory", "portrait", "ribbon". Empty = v2 exactly   # night shadow: the canon's SHADE taken to the blue night
 
 C = dict(
     wall=(0.50, 0.54, 0.63), wall_s=(0.44, 0.48, 0.57), ceil=(0.40, 0.43, 0.52), floor=(0.60, 0.62, 0.67),
@@ -247,6 +248,113 @@ def glass_streak(c, cam, pts):
         c.new_path(); c.move_to(x0 + w * off, y1); c.line_to(x0 + w * (off + 0.55), y0)
         c.set_source_rgba(0.90, 0.95, 0.97, a); c.set_line_width(max(2, w * lw)); c.stroke()
     c.restore()
+
+
+def paste(c, cam, img, corners, n=10):
+    """an image laid on a wall rectangle in perspective, piecewise affine (n x n cells).
+    corners: world points top-left, top-right, bottom-right, bottom-left."""
+    tl, tr, br, bl = corners
+    W_, H_ = img.get_width(), img.get_height()
+
+    def wpt(u, v):
+        top = [tl[k] + (tr[k] - tl[k]) * u for k in range(3)]
+        bot = [bl[k] + (br[k] - bl[k]) * u for k in range(3)]
+        return tuple(top[k] + (bot[k] - top[k]) * v for k in range(3))
+    for i in range(n):
+        for j in range(n):
+            u0, u1, v0, v1 = i / n, (i + 1) / n, j / n, (j + 1) / n
+            P = [wpt(u0, v0), wpt(u1, v0), wpt(u1, v1), wpt(u0, v1)]
+            if min(cam.depth(p) for p in P) < NEAR:
+                continue
+            S = [cam.scr(p) for p in P]
+            (x0, y0), (x1, y1), (x3, y3) = S[0], S[1], S[3]
+            sx0, sy0, sw, sh = u0 * W_, v0 * H_, (u1 - u0) * W_, (v1 - v0) * H_
+            m = cairo.Matrix((x1 - x0) / sw, (y1 - y0) / sw, (x3 - x0) / sh, (y3 - y0) / sh, x0, y0)
+            mx_, my_ = sum(p[0] for p in S) / 4, sum(p[1] for p in S) / 4
+            G = [(x + (0.8 if x > mx_ else -0.8), y + (0.8 if y > my_ else -0.8)) for x, y in S]
+            c.save(); c.set_antialias(cairo.ANTIALIAS_NONE); c.new_path(); _path(c, G); c.clip()
+            c.set_antialias(cairo.ANTIALIAS_DEFAULT)
+            # grow the clip a hair so cells do not leave seams
+            c.transform(m); c.translate(-sx0, -sy0)
+            c.set_source_surface(img, 0, 0)
+            c.rectangle(sx0 - 1, sy0 - 1, sw + 2, sh + 2); c.fill()
+            c.restore()
+
+
+_IMG = {}
+
+
+def directory_img():
+    """the building's directory board: five small grey tenants, UptimeZ on 6 in gold and twice the size."""
+    if "dir" in _IMG:
+        return _IMG["dir"]
+    w, h = 260, 340
+    s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s_)
+    c.set_source_rgb(0.20, 0.21, 0.25); c.paint()
+    c.select_font_face("DejaVu Sans", 0, 1)
+
+    def row(y, hh, num, name, bg, fg, size):
+        c.rectangle(14, y, w - 28, hh); c.set_source_rgb(*bg); c.fill()
+        c.set_font_size(size); c.set_source_rgb(*fg)
+        e = c.text_extents(num); c.move_to(26, y + hh / 2 + e.height / 2); c.show_text(num)
+        size2 = size
+        while size2 > 8:
+            c.set_font_size(size2)
+            if c.text_extents(name).width < w - 90:
+                break
+            size2 -= 1
+        e = c.text_extents(name); c.move_to(62, y + hh / 2 + e.height / 2); c.show_text(name)
+    row(14, 104, "6", "UPTIMEZ", (0.96, 0.80, 0.42), (0.16, 0.11, 0.09), 40)
+    c.set_font_size(13); c.set_source_rgb(0.16, 0.11, 0.09)
+    e = c.text_extents("GLOBAL HEADQUARTERS"); c.move_to(w / 2 - e.width / 2 + 16, 108); c.show_text("GLOBAL HEADQUARTERS")
+    for i, (num, name) in enumerate([("5", "DENTIST"), ("4", "NOTARY"), ("3", "TAX ADVISOR"), ("2", "YOGA"),
+                                     ("1", "LOBBY")]):
+        row(132 + i * 40, 32, num, name, (0.30, 0.31, 0.36), (0.80, 0.80, 0.78), 17)
+    _IMG["dir"] = s_
+    return s_
+
+
+def portrait_img():
+    if "don" not in _IMG:
+        _IMG["don"] = cairo.ImageSurface.create_from_png(
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "series", "bld_asset_don_portrait.png"))
+    return _IMG["don"]
+
+
+def directory(c, cam):
+    """G2: on the lobby's back wall, right of the lift and its call button."""
+    a0, a1, z0, z1 = 4.85, 6.15, 1.0, 2.7
+    quad(c, cam, wall_rect("y", LOB["y1"], a0 - 0.06, a1 + 0.06, z0 - 0.06, z1 + 0.06, -0.02), C["metal"],
+         shadow=True)
+    sgn = 1 if cam.rx > 0 else -1
+    ya = LOB["y1"] - 0.03
+    pts = [(a0, ya, z1), (a1, ya, z1), (a1, ya, z0), (a0, ya, z0)] if sgn > 0 else \
+        [(a1, ya, z1), (a0, ya, z1), (a0, ya, z0), (a1, ya, z0)]
+    paste(c, cam, directory_img(), pts)
+
+
+def portrait(c, cam, ribbon=False):
+    """G5: Don in a gold frame on the landing's east wall beside the office doors, over the bench (whoever waits,
+    waits under him); seen from the corridor and from the lift's side."""
+    a0, a1, z0, z1 = 4.55, 5.85, 1.05, 2.75          # y along the east wall (x = 4)
+    xw = LAND["x1"]
+    quad(c, cam, wall_rect("x", xw, a0 - 0.12, a1 + 0.12, z0 - 0.12, z1 + 0.12, -0.02), (0.85, 0.66, 0.28),
+         shadow=True)
+    quad(c, cam, wall_rect("x", xw, a0 - 0.05, a1 + 0.05, z0 - 0.05, z1 + 0.05, -0.025), (0.62, 0.45, 0.18), lw=1.2)
+    xa = xw - 0.03
+    # the image's left edge is the frame's edge on the camera's left
+    pts = [(xa, a1, z1), (xa, a0, z1), (xa, a0, z0), (xa, a1, z0)] if cam.ry < 0 else \
+        [(xa, a0, z1), (xa, a1, z1), (xa, a1, z0), (xa, a0, z0)]
+    paste(c, cam, portrait_img(), pts)
+    # a small brass plate under it: DON, no title (shape reads, words don't need to)
+    quad(c, cam, wall_rect("x", xw, 4.95, 5.45, z0 - 0.32, z0 - 0.18, -0.03), C["plate"], lw=1.0)
+    if ribbon:
+        # the black ribbon across the frame's upper corner (after E17)
+        tl = (xw - 0.04, a1 + 0.12 if cam.ry < 0 else a0 - 0.12, z1 + 0.12)
+        d = -1 if cam.ry < 0 else 1
+        r = [(xw - 0.045, tl[1] + d * 0.0, z1 - 0.30), (xw - 0.045, tl[1] + d * 0.0, z1 - 0.10),
+             (xw - 0.045, tl[1] + d * 0.42, z1 + 0.12), (xw - 0.045, tl[1] + d * 0.62, z1 + 0.12)]
+        quad(c, cam, r, (0.08, 0.08, 0.09), lw=1.4, shadow=True)
 
 
 def ceiling_lamp(c, cam, x, y, h, r=0.32, drop=0.35):
@@ -620,6 +728,8 @@ def lobby(c, cam, open_frac=0.0, outside=True):
                car=car_inside(axis="y", const=L["y1"], mid=L["lift"], inward=-1))
     floor_display(c, cam, "y", L["y1"], L["lift"], 2.5, -1, lit=1)
     call_button(c, cam, "y", L["y1"], L["lift"] + 0.95, 1.15, -1)
+    if "directory" in LAYERS:
+        directory(c, cam)
     ceiling_lamp(c, cam, 3.5, 2.6, L["h"]); ceiling_lamp(c, cam, 3.5, 5.6, L["h"])
     # free things, far to near
     things = [(8.0 - 0.5, lambda: plant(c, cam, 1.9, 7.4)),
@@ -766,7 +876,10 @@ def landing(c, cam, open_frac=0.0):
     call_button(c, cam, "x", 0.0, L["lift"] + 0.95, 1.15, +1)
     picture(c, cam, "x", 0.0, 4.6, 5.6, 1.3, 2.2, +1)
     picture(c, cam, "x", 4.0, 1.0, 1.9, 1.3, 2.2, -1)
-    picture(c, cam, "x", 4.0, 5.0, 5.9, 1.3, 2.2, -1)
+    if "portrait" in LAYERS:
+        portrait(c, cam, ribbon="ribbon" in LAYERS)
+    else:
+        picture(c, cam, "x", 4.0, 5.0, 5.9, 1.3, 2.2, -1)
     ceiling_lamp(c, cam, 2.0, 1.6, L["h"]); ceiling_lamp(c, cam, 2.0, 4.6, L["h"])
     things = [((0.55, 1.6), lambda: plant(c, cam, 0.55, 1.6)),
               ((3.45, 6.4), lambda: plant(c, cam, 3.45, 6.4)),
@@ -890,6 +1003,22 @@ def main(out=None):
            os.path.join(out, f"bld_rooms_{V}_sheet.png"))
     doors = [(f"lift doors {int(f * 100)}%", render(lambda c, f=f: lobby(c, Cam(3.5, 4.6, (0, 1)), open_frac=f), WARM_M))
              for f in DOOR_STATES]
+    lay = []
+    for label, layers, fn in [
+        ("directory: lobby wide", {"directory"}, lambda c: lobby(c, Cam(3.5, 0.9, (0, 1)))),
+        ("directory: lobby medium", {"directory"}, lambda c: lobby(c, Cam(4.6, 4.8, (0, 1)))),
+        ("portrait: landing along", {"portrait"}, lambda c: landing(c, Cam(2.0, 0.2, (0, 1)))),
+        ("portrait: office doors (wide)", {"portrait"}, lambda c: landing(c, Cam(0.25, 4.1, (1, 0)))),
+        ("portrait + ribbon (after E17)", {"portrait", "ribbon"}, lambda c: landing(c, Cam(0.25, 4.1, (1, 0)))),
+        ("portrait: office doors (medium)", {"portrait"}, lambda c: landing(c, Cam(1.7, 4.3, (1, 0))))]:
+        LAYERS.clear(); LAYERS.update(layers)
+        s = render(fn, WARM_M if "lobby" in label else COOL_M)
+        s.write_to_png(os.path.join(out, "bld_layers_v1_" + label.split(":")[0].split(" ")[0] + "_" +
+                                    str(len(lay)) + ".png"))
+        lay.append((label, s))
+    LAYERS.clear()
+    _sheet(lay, "Set gags as layers v1 (off by default): the directory, Don's portrait",
+           os.path.join(out, "bld_layers_v1_sheet.png"))
     _sheet(doors, f"The lift doors, lobby side ({V}): one layer, any opening 0..1", 
            os.path.join(out, f"bld_rooms_{V}_lift_states.png"), cols=5)
 
