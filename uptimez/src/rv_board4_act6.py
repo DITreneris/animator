@@ -277,6 +277,12 @@ CAMS = {"6.1": "W", "6.2": "T (K2)", "6.3a": "W\u2032", "6.3b": "E\u2032", "6.4"
 
 
 def still(sid, _orig=A1.still):
+    im, f, n = _still(sid, _orig)
+    import rv_board4_patch as P                               # 15 Dec: per-shot patches on the finished still (opt-in)
+    return P.apply(sid, im), f, n
+
+
+def _still(sid, _orig):
     sp = A1.SHOTS[sid]()
     if "file" in sp:                                          # a locked key frame: shown as it is
         return Image.open(sp["file"]).convert("RGB"), [], sp["note"]
