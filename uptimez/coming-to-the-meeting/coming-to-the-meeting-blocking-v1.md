@@ -62,14 +62,14 @@ Total: **26.5 s** for scenes 1–2 and the arrival of 3 (the office part is the 
 ## What the set measured (bld_staging.measure)
 
 - lift door 1.1 m wide, 2.2 m high; car 1.8 x 1.6 m
-- guard: 1.08 m wide -> through the lift door: yes (+0.02 m)
-- father: 0.62 m wide -> through the lift door: yes (+0.48 m)
-- sofia: 0.62 m wide -> through the lift door: yes (+0.48 m)
-- client: 1.00 m wide -> through the lift door: yes (+0.10 m)
-- pam: 0.62 m wide -> through the lift door: yes (+0.48 m)
-- don: 0.62 m wide -> through the lift door: yes (+0.48 m)
-- Father + two guards side by side: 2.78 m in a 1.8 m car -> does NOT fit side by side: one behind, or the car is full
-- Sofía + the Client: 1.62 m in 1.8 m -> fits
+- guard: 1.07 m wide, 2.20 m tall -> the lift door: width +0.03 m, head +0.00 m
+- client: 1.30 m wide, 2.22 m tall -> the lift door: width -0.20 m, head -0.02 m
+- father: 0.63 m wide, 1.77 m tall -> the lift door: width +0.47 m, head +0.43 m
+- sofia: 0.72 m wide, 1.72 m tall -> the lift door: width +0.38 m, head +0.48 m
+- pam: 0.63 m wide, 1.61 m tall -> the lift door: width +0.47 m, head +0.59 m
+- don: 0.63 m wide, 1.75 m tall -> the lift door: width +0.47 m, head +0.45 m
+- Father + two guards side by side: 2.77 m in a 1.8 m car -> does NOT fit side by side: the car is full
+- Sofía + the Client side by side: 2.02 m in 1.8 m -> does NOT fit abreast: one a step ahead; through the door together: no (the jam)
 
 ## Open
 
