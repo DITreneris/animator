@@ -651,7 +651,7 @@ CAMS3 = {
 }
 
 SHOTS3 = [
-    dict(id="1.1", cam="D1", t=1.5, street_open=True, leaf=150,
+    dict(id="1.1", cam="D1", t=1.5, street_open=True, leaf=150, patch_v4="hands_1_1_final.png",
          who=[("sofia", (4.85, -0.14), (4.9, 0.0, 1.2)), ("guard", (3.6, -1.2), (4.9, -0.4, 1.2)),
               ("father", (3.2, -1.6), (3.5, 3.0, 1.6))],
          gag="J1", what="0:00 her finger on the intercom; 0:01 the guard flings the glass leaf open for Father and "
@@ -676,7 +676,7 @@ SHOTS3 = [
               ("father", (3.5, 8.08), (4.6, 6.8, 1.6))],
          gag="J2", what="Closer on Father between the guards: he turns his eyes to Sofía (off, right). [C1, Tomas] … \"See you soon.\" "
                          "The doors close on his face", door="lift: 1 → 0 on the line"),
-    dict(id="1.5", cam="A4", t=2.0, open=0.0, lit=3,
+    dict(id="1.5", cam="A4", t=2.0, open=0.0, lit=3, patch_v4="hands_1_5_final.png",
          who=[("sofia", (3.85, 7.35), DISP)],
          gag="J3", what="Alone: she jabs the call button, again, again; the display climbs on, unhurried, 3 … 6",
          door="lift: shut; display 1 → 6"),
@@ -884,10 +884,11 @@ def board3(out, title="blocking v3"):
     tiles, t0, rows = [], 0.0, []
     for sh in SHOTS3:
         place = CAMS3[sh["cam"]][0]
-        if sh.get("patch"):
+        pfile = sh.get("patch") or (sh.get("patch_v4") if ST.CANON_PEOPLE[0] else None)
+        if pfile:
             # the Gemini-painted frame (Tomas's pick, patched on our work frame by bld_j4_patch_tool.py)
             from PIL import Image
-            im = Image.open(os.path.join(HERE, "..", "coming-to-the-meeting", "gemini", sh["patch"])).convert("RGB")
+            im = Image.open(os.path.join(HERE, "..", "coming-to-the-meeting", "gemini", pfile)).convert("RGB")
             im = im.resize((540, 960), Image.LANCZOS)
             a = np.dstack([np.asarray(im)[..., ::-1], np.full((960, 540), 255, np.uint8)]).copy()
             s_ = cairo.ImageSurface(cairo.FORMAT_RGB24, 540, 960)
