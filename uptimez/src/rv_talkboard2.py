@@ -27,6 +27,9 @@ import speech_gate
 
 EP = B.EP
 OUT = os.path.join(EP, "rv_talkboard_v2.mp4")
+TIMING = [os.path.join(EP, "rv_timing_v4.json")]    # v3 (rv_talkboard3) passes its own
+TAG = ["BOARD v4 · stills"]
+OUT_ = [OUT]                          # None: no tag (v3: review 3 "a debug watermark")
 WORK = "/tmp/rv_talkboard2"
 VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rv_voices")
 FPS, SR = 30, 48000
@@ -34,10 +37,10 @@ FPS, SR = 30, 48000
 KEYS = {"1.1b": ["1.1b1", "1.1b2"], "1.5": ["1.5a", "1.5b"], "1.7": ["1.7h", "1.7a", "1.7b"], "2.6": ["2.6a", "2.6b"],
         "3.7": ["3.7a", "3.7b", "3.7c", "3.7i"], "4.2b": ["4.2b a", "4.2b b"], "4.4": ["4.4a", "4.4b"],
         "7.1a": ["7.1a1", "7.1a2"], "7.1b": ["7.1b0", "7.1b1", "7.1b2"]}
-WHO = {"1.2": "don", "1.4a_don": "don", "1.4a_father": "father", "1.4b_don": "don", "1.4b_father": "father",
+WHO = {"2.5": "sofia", "1.2": "don", "1.4a_don": "don", "1.4a_father": "father", "1.4b_don": "don", "1.4b_father": "father",
        "3.3": None, "3.4": "don", "4.2": "father", "4.2b_don": "don", "4.4": "pam", "5.1": "robot", "5.8b_don": "don",
        "5.10_don": "don", "6.7b_don": "don"}
-NAMES = {"don": "DON", "father": "FATHER", "pam": "PAM", "robot": "ROBOT"}
+NAMES = {"don": "DON", "father": "FATHER", "pam": "PAM", "robot": "ROBOT", "sofia": "SOFÍA"}
 RAD = {"don": 30.0, "father": 50 * B.F_S, "pam": 28.0, "robot": 50 * 0.48 * 1.16, "sofia": 26.0, "client": 28.0}
 
 
@@ -112,8 +115,10 @@ def _bubble(src, out, text, who, heads, above, top_only=False):
 
 
 def tag(path):
+    if not TAG[0]:
+        return
     im = Image.open(path).convert("RGB"); d = ImageDraw.Draw(im)
-    d.text((14, 12), "BOARD v4 · stills", fill=(200, 200, 200), font=ImageFont.truetype("DejaVuSans.ttf", 13))
+    d.text((14, 12), TAG[0], fill=(200, 200, 200), font=ImageFont.truetype("DejaVuSans.ttf", 13))
     im.save(path)
 
 
@@ -121,7 +126,7 @@ def main():
     speech.series_look()
     os.makedirs(WORK, exist_ok=True)
     A1.SHOTS["6.2"] = A6.SHOTS["6.2"]
-    tm = json.load(open(os.path.join(EP, "rv_timing_v4.json")))
+    tm = json.load(open(TIMING[0]))
     m = meta()
     segs, faults, audio, table = [], [], [], []
     for s in tm["shots"]:
@@ -183,8 +188,8 @@ def main():
         f.write("file '%s'\n" % segs[-1][0])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav,
                     "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                    "-c:a", "aac", "-b:a", "160k", "-shortest", OUT], check=True)
-    print("wrote", OUT, "| %d segments, %.1f s" % (len(segs), total))
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", OUT_[0]], check=True)
+    print("wrote", OUT_[0], "| %d segments, %.1f s" % (len(segs), total))
     return True
 
 

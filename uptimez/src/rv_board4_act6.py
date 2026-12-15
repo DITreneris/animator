@@ -160,12 +160,12 @@ def s65():
 
 def s66():
     pose, gap = _fit_tip()
-    return close("shock", (0.6, -1.0), pose, ("relax", "point"), xy=DON_65, hands_spec="don: quiet, point",
+    return close("hard", (0.6, -1.0), pose, ("relax", "point"), xy=DON_65, hands_spec="don: quiet, point",   # 15 Dec: computes
                  note="his eyes go to the robot in his throne, up to the crown: the hand freezes")
 
 
 def s67():
-    return close("neutral", (1, -0.2), RL.HIPS2, ("fist", "fist"), cam=(DON_6[0] + 40, 380, 2.0), xy=DON_6R,
+    return close("hard", (1, -0.2), RL.HIPS2, ("fist", "fist"), cam=(DON_6[0] + 40, 380, 2.0), xy=DON_6R,
                  hands_spec="don: fist, fist", note="the hand pulls back: fists on his hips. The silence starts (2.0 s)")
 
 
@@ -191,11 +191,11 @@ def s67b():
     def draw(k):
         h = {"robot": robot_throne(k, "APPROVER: CEO", arms=RL.ROBOT_ARMS_6)}
         h["father"] = father_stand(k, (-1.2, 0.4))
-        h["don"] = don(k, DON_6R, RL.HIPS2, "shock", (1.4, -0.7), ("fist", "fist"))["head"]   # try 2: panic read angry
+        h["don"] = don(k, DON_6R, RL.HIPS2, "hard", (1.4, -0.7), ("fist", "fist"))["head"]   # 15 Dec reviews: calculating, not fear
         return h
     return dict(cam=(452, 360, 1.8), state=STATE, behind=[], draw=draw,
                 hands="father: quiet, quiet; don: fist, fist",
-                note="fearful, Don's eyes up to Father (his shoulder at the right edge): DON: \"...Tomorrow?\"")
+                note="calculating, not scared: Don's eyes up to Father (his shoulder at the right edge): DON, dry: \"...Tomorrow?\"")
 
 
 # ---- 6.9 W: the robot rises stiffly out of the throne and steps aside -------------------------------------------------

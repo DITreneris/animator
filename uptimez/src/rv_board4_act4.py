@@ -47,7 +47,7 @@ def s42b(key):
             hands_lr.figure()
             B.contact(k, FATHER_STAND[0], FATHER_STAND[1], 34)
             o_f = rh.father(k, FATHER_STAND[0], FATHER_STAND[1], B.F_S, hands=("quiet", "quiet"), pose=(-20, 6, 20, -6),
-                            look=(1, 0.3))
+                            look=(1.3, 1.0))                     # 15 Dec reviews: his eyes on the Client's hand (the mug)
         RL.father_smile(k, o_f, B.F_S)
         h = {"father": o_f["head"]}
         h["client"] = A3._client_catch(k, pose, (-1.2, 0.3))["head"]   # the mug still on his finger, eyes to Father

@@ -30,6 +30,7 @@ import da_hand_gate as _g
 # handle; the opt-in stays in da_hand_gate, off
 
 EP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "the-review")
+N.GLASS_SPARES_PAM[0] = True   # 15 Dec (review 3): the office glass's dark kept off Pam (she sits in front)
 PEOPLE_LIFT = [0.07]   # opt-in (15 Dec, Tomas A): the cast's pixels x(1 + this) after the night grade; 0 = off
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
 CS = S.MARKS["chair"][2]                 # the chair's scale on the set (0.60)

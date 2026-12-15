@@ -55,6 +55,7 @@ V2 = [False]   # opt-in (night sheet v1 review 7.5/10, Tomas "darom, ka reikia")
                # fall off like the room, Pam's face gets her monitor's light, contact shadows deeper, the dial stronger,
                # the robot's glow only where the robot is. The people's lock (LOCK_CAST) is not touched.
 PAM_FACE = (694, 267, 26, 30)                      # world: the middle of Pam's face and its half-size (at her mark)
+GLASS_SPARES_PAM = [False]   # opt-in (15 Dec, review 3 "Pam see-through"): the office glass's dark not on Pam
 FACE_LIFT = 0.15                                   # +15 % face luminance (the review's figure)
 TOP_DARK = 0.86                                    # the desk top: colour x0.86 = about -10 % luminance in frame (0.90 gave -7 %)
 TAPE_V = 0.82                                      # the tape -18 % value
@@ -171,7 +172,17 @@ def night(cam, before=None, robot=False):
     k.c.save(); S.R.view(k.c, *cam)
     gx, gy, gw, gh = GLASS_DOOR
     _darken(k, (gx + 8, gy + 8, gw - 16, gh - 14), 0.72)                # the street at night, through the door
+    if GLASS_SPARES_PAM[0]:                                              # opt-in (E16 board v4, 15 Dec): Pam sits in
+        s.flush()                                                        # front of the glass: keep her own pixels out
+        keep_px = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :].copy()   # of its dark
     _darken(k, bs.OFFICE_GLASS, 0.55)                                    # Don's office, lights off
+    if GLASS_SPARES_PAM[0]:
+        s.flush()
+        pm = _pam_mask(cam)[..., None]
+        if pm.max() > 0:
+            cur = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :]
+            cur[:] = (cur * (1 - pm) + keep_px * pm).round().astype(np.uint8)
+            s.mark_dirty()
     if before:
         before(k)
     k.c.restore()
