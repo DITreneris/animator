@@ -105,17 +105,72 @@ def s53():
 INS = (170, 130)                              # on the empty wall (at his chest a rig hand behind was logged)
 
 
+HAND_54 = [True]                              # H9 (15 Dec): Father's hand on the invoice, row sheet_hold as in 5.3
+W54 = 20.0                                    # the hand's width in the insert: 5.3's hand to sheet ratio (try 2)
+
+
+def _sleeve(c, hand, d, w, sleeve, cuff, stub):
+    """of_scenes.insert_cuff's sleeve stub and cuff, copied: importing of_scenes changes later stills (md5, 15 Dec)."""
+    def limb(p, q, w0, w1, col, e):
+        dx, dy = q[0] - p[0], q[1] - p[1]; L = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / L, dx / L
+        c.set_source_rgb(*col); c.new_path()
+        c.move_to(p[0] + nx * (w0 / 2 + e), p[1] + ny * (w0 / 2 + e)); c.line_to(q[0] + nx * (w1 / 2 + e), q[1] + ny * (w1 / 2 + e))
+        c.line_to(q[0] - nx * (w1 / 2 + e), q[1] - ny * (w1 / 2 + e)); c.line_to(p[0] - nx * (w0 / 2 + e), p[1] - ny * (w0 / 2 + e))
+        c.close_path(); c.fill()
+        for (x, y), ww in ((p, w0), (q, w1)):
+            c.new_path(); c.arc(x, y, ww / 2 + e, 0, 2 * math.pi); c.fill()
+    back = (hand[0] - d[0] * (stub + 14), hand[1] - d[1] * (stub + 14))
+    cx_, cy_ = hand[0] - d[0] * 14, hand[1] - d[1] * 14
+    parts = [(back, (cx_, cy_), w * 0.98, w * 0.92, sleeve),
+             ((cx_ - d[0] * 6, cy_ - d[1] * 6), (cx_ + d[0] * 6, cy_ + d[1] * 6), w * 0.84, w * 0.84, cuff)]
+    for e, ink in ((3.5, True), (0.0, False)):
+        for p0, p1, w0, w1, col in parts:
+            limb(p0, p1, w0, w1, kit.INK if ink else col, e)
+
+
+def _hand_54(k, x, y):
+    """the invoice in Father's hand by the canon's sheet_hold (one prop, one hold: 5.3 holds it the same way): the hand
+    on its right edge, the forearm and a velvet sleeve stub out of the frame's right edge, the four fingers over the
+    paper's right margin between REPAIR and the $80 (off the words). The sheet stays where it was (x - 4). Logged to the
+    hand gate as sheet_hold."""
+    import canon_hands as ch
+    import da_hand_gate as g
+    import dh_cast as dc
+    ang = -0.04
+    d = (-math.cos(ang), -math.sin(ang))                        # the forearm points left, into the sheet
+    sx, sy = x - 4, y - 8                                       # the invoice's centre, as before
+    mx, my = sx + 44 * math.cos(ang) + 9 * math.sin(ang), sy - 9 + 44 * math.sin(ang)   # its right edge at local y -9
+    e0 = ch.sheet_edge(0.0, 0.0, W54, d)
+    wx, wy = mx - e0[0], my - e0[1]                             # the wrist, so the row's edge lands on the sheet's edge
+    ch.sheet_hold(k, wx, wy, W54, dc.SKIN_F, d, 1, "back")
+    hx, hy = wx + d[0] * 6, wy + d[1] * 6                       # the sleeve over the row's forearm, from just behind the
+    _sleeve(k.c, (hx, hy), d, W54 * 0.80, dc.VELVET, dc.VELVET_L, 70)   # out of the frame's right edge (no wider than the arm)
+    with RL.no_cut_shadow():
+        p2.invoice(k, sx, sy, 1.0, ang=ang)
+    ch.sheet_hold(k, wx, wy, W54, dc.SKIN_F, d, 1, "front")
+    c = k.c
+    if not g._IN_REDRAW[0] and g._real(c):
+        ux, uy = c.user_to_device_distance(*d)
+        n = math.hypot(ux, uy) or 1.0
+        g.HANDS.append(dict(g="sheet_hold", at=g._f(c, wx, wy), d=(ux / n, uy / n), d_user=tuple(d), arm=1,
+                            w=W54 * c.get_matrix()[0] / g.S[0]))
+
+
 def s54():
     def draw(k):
         x, y = INS
         kit.cut(k, [(x - 90, y - 130), (x + 90, y - 130), (x + 90, y + 130), (x - 90, y + 130)], (0.31, 0.04, 0.10),
                 shadow=False, lw=0)                                         # Father's velvet behind the sheet
-        p2.invoice(k, x - 4, y - 8, 1.0, ang=-0.04)
+        if not HAND_54[0]:
+            p2.invoice(k, x - 4, y - 8, 1.0, ang=-0.04)
+        else:
+            _hand_54(k, x, y)
         kit.cut(k, [(x - 90, y + 50), (x + 90, y + 44), (x + 90, y + 130), (x - 90, y + 130)], (0.27, 0.03, 0.09),
                 shadow=True, lw=2.0)                                        # the pocket's edge over its bottom
         return {}
     return dict(cam=(INS[0], INS[1], 4.2), state=dict(tag="TODAY", chair="none", needle="orange"), behind=[],
-                draw=draw, insert=True, hands="pam: -, -",
+                draw=draw, insert=True, hands=("father: -, sheet_hold; pam: -, -" if HAND_54[0] else "pam: -, -"),
                 note="insert: COFFEE MACHINE REPAIR · $80 · UNPAID, going into his inside pocket")
 
 

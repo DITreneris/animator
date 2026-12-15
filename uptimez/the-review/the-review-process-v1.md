@@ -190,14 +190,17 @@ Decisions taken in board v4 that script v7 does not have yet (go into script v8 
 | H2 | Pam's mug leaves the desk from 3.7 (`PROPS_STATE["mug"] = "none"`): the set gate does not know prop states yet | 4.2 insert | board v4 Act III |
 | H3 | The tested-by-plant `VESSEL_FIST` rule in `da_hand_gate` (E16 opt-in): goes to the canon repo's gate only if Tomas wants it there. Since 14 Dec also `VESSEL_HANDLE` (a vessel held by its handle: the hook's contact, plant-tested) | 4.2 catch A | — |
 | H1 status | **Done for the built acts** (14 Dec): canon functions per row (clutch, pinch v9, tap_insert v10, arm_taper, sheet_hold, palm, point, fist), `hands_lr.figure()` per person, the Client at his one hand size; the Client with the mug on the Gemini pair (canon row merged) | — | — |
-| H4 | `qa_ob_hand_size.py` has no E16 mode (only ob/ps/da): add one so the one-size rule is checked on the board, not by eye | the Client's "female hands" | talking board v2 |
+| H4 | **Done 15 Dec** (`qa_ob_hand_size.py rv`; results → H12–H14). Was: `qa_ob_hand_size.py` has no E16 mode (only ob/ps/da): add one so the one-size rule is checked on the board, not by eye | the Client's "female hands" | talking board v2 |
 | H5 | Legs row `hop` (1.7h) is in `docs/rules-legs.md` on this branch; it waits for Tomas's approval | 1.7h | talking board v2 |
 | H6 | 1.3: Pam's eyes not yet on her notebook | act I | talking board v2 |
 | H7 | Gold specks in Father's trousers: a `dh_cast` rig fault, not touched (frozen films use it) | Father's stills | report only |
 | H8 | 1.7h: its length after the talking board | act I | step 6 |
-| H9 | 5.4: no hand in the insert (the script: his fingers fold it into the pocket); a canon pinch can be added if Tomas wants it | act V | Tomas |
+| H9 | **Done 15 Dec** (`sheet_hold`, as 5.3; `rv_b4_54_hand_v1.png`). Was: 5.4: no hand in the insert (the script: his fingers fold it into the pocket); a canon pinch can be added if Tomas wants it | act V | Tomas |
 | H10 | Don's legs end in a square khaki base (`dv.don`'s own look; no shoes in stand): seen in IV–VI, not changed | act V | report only |
 | H11 | Animator branch `uptimez-the-review`: local commits only (acts IV–VI, the canon sync); pushed when Tomas says | — | — |
+| H12 | Pam's hands at Don's size in every still (ratio 0.241; the canon's female 15 vs male 17 → 0.215). Changes ~40 approved stills | H4 gate | Tomas |
+| H13 | The Client's head is not logged by the size gate (UNMEASURED): his hand size is not checked | H4 gate | before animation |
+| H14 | Sofía's hands in 2.1, 2.3, 2.5, 5.1, 6.3a, 6.8 by episode 15's `hand_lib_v4` (`sofia_da.LOOK_V5`), not the canon's `hands_ps` (rule 2b). Changes 6 approved stills | H4 gate | Tomas |
 
 ### The superseded order (14 Dec morning, kept as the record)
 

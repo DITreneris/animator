@@ -12,6 +12,8 @@ hands_ps.draw; tap_insert draws a finger with it).
   python3 qa_ob_hand_size.py ob      every drawing of The Onboarding (ob_anim)       -> /tmp/hs/ob.json
   python3 qa_ob_hand_size.py ps      Pick a Side, every shot at 3 times                -> /tmp/hs/ps.json
   python3 qa_ob_hand_size.py da      The Double Agent, scenes 1-7, every shot, 3 times -> /tmp/hs/da.json
+  python3 qa_ob_hand_size.py rv      Approved. (E16), every board v4 still in film order -> /tmp/hs/rv.json + the gate
+                                     (H4, 15 Dec: one size per person, Father included; inserts not measured)
 """
 import importlib
 import json
@@ -32,6 +34,7 @@ HAND_FNS = [
     ("hands_v4", "phone_grip", "s", 17 / 0.62), ("of_cast", "phone_grip", "s", 17 / 0.62),
     ("hand_lib_v4", "draw", "w", 1.0), ("hand_lib_v4", "draw_lr", "w", 1.0),
     ("hand_lib_v3", "draw", "w", 1.0), ("hand_lib_v3", "draw_lr", "w", 1.0),
+    ("hands_v14_sheet", "sheet_hold", "w", 1.0), ("hands_v10_insert", "tap_insert_v10", "w", 1.0),
     ("of_cast", "cartoon_hand", "w", 1.0), ("client_ps", "hand", "w", 1.0), ("of_cast", "quiet_hand", "w", 1.25),
 ]
 REC = []            # this drawing: dicts
@@ -75,6 +78,15 @@ def _who(skin):
         return None
 
 
+def _surf(c):
+    """the target surface's size (E16, 15 Dec: fits and masks draw hands on scratch surfaces the frame never shows)"""
+    try:
+        t = c.get_target()
+        return (t.get_width(), t.get_height())
+    except Exception:
+        return None
+
+
 def _hand_wrap(name, f, param, factor):
     import inspect
     sig = inspect.signature(f)
@@ -97,7 +109,7 @@ def _hand_wrap(name, f, param, factor):
                                         arm=b.arguments.get("arm", b.arguments.get("side")), edge=b.arguments.get("edge"),
                                         body_x=(c.user_to_device(b.arguments["body_x"], 0)[0] if b.arguments.get("body_x") is not None else None),
                                         d=(list(c.user_to_device_distance(*b.arguments["d"])) if b.arguments.get("d") is not None else None),
-                                        mirror=c.get_matrix()[0] < 0,
+                                        mirror=c.get_matrix()[0] < 0, surf=_surf(c),
                                         caller=_caller()))
                 except Exception as e:                                           # never break the drawing
                     REC.append(dict(kind="err", fn=name, err=str(e)))
@@ -131,7 +143,8 @@ def _heads():
         if fill is not None and len(fill) == 3 and rx >= 38 and 0.85 < rx / max(ry, 1e-6) < 1.18 and _DEPTH[0] == 0:
             c = k.c
             x, y = c.user_to_device(cx, cy)
-            REC.append(dict(kind="head", skin=_who(fill), w=round(2 * rx * _scale(c), 2), at=(round(x), round(y))))
+            REC.append(dict(kind="head", skin=_who(fill), w=round(2 * rx * _scale(c), 2), at=(round(x), round(y)),
+                            surf=_surf(c)))
         return oe(k, cx, cy, rx, ry, fill, seed, **kw)
 
     def cut(k, pts, fill, *a, **kw):
@@ -142,7 +155,8 @@ def _heads():
                 if 70 <= bw <= 130 and 0.8 < bh / bw < 1.4:
                     c = k.c
                     x, y = c.user_to_device((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2)
-                    REC.append(dict(kind="head", skin=_who(fill), w=round(bw * _scale(c), 2), at=(round(x), round(y))))
+                    REC.append(dict(kind="head", skin=_who(fill), w=round(bw * _scale(c), 2), at=(round(x), round(y)),
+                                    surf=_surf(c)))
         except Exception:
             pass
         return oc(k, pts, fill, *a, **kw)
@@ -245,12 +259,44 @@ def run_da():
     return res
 
 
+FRAME_RV = (540, 960)
+
+
+def run_rv():
+    """E16 board v4: every still of rv_board4_all.ORDER, drawn once by its own still()."""
+    AL = importlib.import_module("rv_board4_all")
+    A6 = importlib.import_module("rv_board4_act6")
+    install()
+    import rv_props as RP                                       # the robot's screen draws Don's whole rig as its picture:
+    o_screen = RP.screen                                        # nothing inside it is a person in the room
+    if not hasattr(o_screen, "__wrapped_hs__"):
+        def screen(*a, **kw):
+            _DEPTH[0] += 1
+            try:
+                return o_screen(*a, **kw)
+            finally:
+                _DEPTH[0] -= 1
+        screen.__wrapped_hs__ = o_screen
+        _replace(o_screen, screen)
+    res = []
+    for row in AL.ORDER:
+        for sid in row:
+            REC.clear()
+            A6.still(sid)
+            rec = [r for r in drawing() if r.get("surf") in (None, FRAME_RV)]   # the frame's own surface only
+            res.append(dict(shot=sid, rec=rec))
+    return res
+
+
 # ---------------------------------------------------------------- the gate (Tomas 7 Dec 17:41: one size per person)
-WHO = {(0.96, 0.78, 0.66): "don", (1.0, 0.86, 0.67): "pam", (0.9, 0.69, 0.55): "client", (0.87, 0.67, 0.52): "sofia"}
-TARGET = {"don": 0.244, "client": 0.303, "pam": 0.215, "sofia": 0.215}     # hand w (canon units) / head width (the Client: v21's, 18:40)
+WHO = {(0.93, 0.76, 0.65): "father", (0.96, 0.78, 0.66): "don", (1.0, 0.86, 0.67): "pam", (0.9, 0.69, 0.55): "client", (0.87, 0.67, 0.52): "sofia"}
+TARGET = {"father": 0.244, "don": 0.244, "client": 0.303, "pam": 0.215, "sofia": 0.215}     # hand w (canon units) / head width (the Client: v21's, 18:40)
 TOL, JUMP = 0.08, 0.05
-HEAD_LOCAL = {"don": 100.0, "pam": 100.0, "sofia": 100.0, "client": 97.0 * 1.10}   # head width in each rig's own units
+HEAD_LOCAL = {"father": 100.0, "don": 100.0, "pam": 100.0, "sofia": 100.0, "client": 97.0 * 1.10}   # head width in each rig's own units
 NOT_LR = ("hands_v9_pinch.draw", "hands_v6.clutch")                         # hands_lr does not see these: side checked here
+
+
+PAIR_BY_HEAD_W = [False]     # opt-in (rv mode): the other films' gates unchanged
 
 
 def _pairs(res):
@@ -267,7 +313,11 @@ def _pairs(res):
             best = None
             for h in heads.get(who, []):
                 dd = math.hypot(h["at"][0] - r["at"][0], h["at"][1] - r["at"][1])
-                if dd < 4.5 * h["w"] and (best is None or dd < best[0]):
+                if PAIR_BY_HEAD_W[0]:                                     # E16: the robot's screen shows Don's small
+                    dd = dd / h["w"]                                      # face; the nearest head in head widths, not px
+                    if dd < 4.5 and (best is None or dd < best[0]):
+                        best = (dd, h)
+                elif dd < 4.5 * h["w"] and (best is None or dd < best[0]):
                     best = (dd, h)
             out.append((d, r, who, best[1] if best else None))
     return out
@@ -371,6 +421,13 @@ if __name__ == "__main__":
         f = check(run_ob(every=12), quiet=True)
         print("plant (v21 sizes): %d faults" % len(f))
         sys.exit(0 if f else 1)
+    if film == "rv":                                      # E16 (H4): the gate on every board v4 still
+        PAIR_BY_HEAD_W[0] = True
+        res = run_rv()
+        json.dump(res, open(os.path.join(OUT, "rv.json"), "w"))
+        f = check(res)
+        print("hand size gate (E16): %d faults" % len(f))
+        sys.exit(1 if f else 0)
     res = {"ob": run_ob, "ps": run_ps, "da": run_da}[film]()
     json.dump(res, open(os.path.join(OUT, film + ".json"), "w"))
     nh = sum(1 for d in res for r in d["rec"] if r["kind"] == "hand")
