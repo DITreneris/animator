@@ -40,6 +40,31 @@ def patch(sid, box):
     return out, int((filled > 0).sum())
 
 
+SPLIT = {"2.5": 1300, "6.8": 1190}           # the y (1080 x 1920) between her chest hand and her hip hand
+WRIST = {"2.5": (804.0, 1364.0, 22.0), "6.8": (680.0, 1266.0, 24.0)}   # the rig's hip-hand point and hand width (2 x 540)
+TRANSPLANT = {"2.5": "6.8"}                     # 15 Dec (Tomas "1"): one prop, one hold: 2.5 takes 6.8's hip hand
+
+
+def transplant(dst, src):
+    """dst's patch = its own chest hand + src's hip hand with the sheet, scaled about the rig's wrist point."""
+    a = cv2.imread(os.path.join(HERE, "rv_patch_%s.png" % dst), cv2.IMREAD_UNCHANGED)
+    b = cv2.imread(os.path.join(HERE, "rv_patch_%s.png" % src), cv2.IMREAD_UNCHANGED)
+    a[SPLIT[dst]:, :, 3] = 0                                            # drop dst's own hip hand
+    b = b.copy(); b[:SPLIT[src], :, 3] = 0                              # keep src's hip hand only
+    sx, sy, sw = WRIST[src]; dx, dy, dw = WRIST[dst]
+    k = dw / sw
+    M = np.float32([[k, 0, dx - k * sx], [0, k, dy - k * sy]])
+    bw = cv2.warpAffine(b, M, (a.shape[1], a.shape[0]), flags=cv2.INTER_LANCZOS4, borderValue=(0, 0, 0, 0))
+    al = bw[:, :, 3:4].astype(float) / 255.0
+    out = a.astype(float)
+    out[:, :, :3] = bw[:, :, :3] * al + out[:, :, :3] * (1 - al) * (out[:, :, 3:4] / 255.0 > 0) + \
+        out[:, :, :3] * (1 - al) * (out[:, :, 3:4] / 255.0 == 0)
+    out[:, :, 3:4] = np.maximum(out[:, :, 3:4], bw[:, :, 3:4])
+    cv2.imwrite(os.path.join(HERE, "rv_patch_%s.png" % dst), out.clip(0, 255).astype(np.uint8))
+
+
 if __name__ == "__main__":
     for sid, box in JOBS.items():
         print(sid, patch(sid, box))
+    for dst, src in TRANSPLANT.items():
+        transplant(dst, src); print("transplant", src, "->", dst)
