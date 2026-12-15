@@ -100,14 +100,15 @@ def where(place, m):
     return MARKS[place][m][0] if isinstance(m, str) else m
 
 
-def beyond(place, cam, x, y):
-    """the opening a person beyond a wall is seen through, or None."""
+def beyond(place, cam, x, y, gap=1.0):
+    """the opening a person beyond a wall is seen through, or None. gap: the lift doors' opening (0..1; the
+    animatic passes the doors' state so they hide whoever is in the car as they close)."""
     if place == "lobby" and y > R.LOB["y1"]:
-        return R.wall_rect("y", R.LOB["y1"], R.LOB["lift"] - 0.55, R.LOB["lift"] + 0.55, 0, 2.2)
+        return R.wall_rect("y", R.LOB["y1"], R.LOB["lift"] - 0.55 * gap, R.LOB["lift"] + 0.55 * gap, 0, 2.2)
     if place == "lobby" and y < 0 and cam.y > 0:
         return R.wall_rect("y", 0, 2.6, 4.4, 0, 2.5)
     if place == "landing" and x < 0:
-        return R.wall_rect("x", 0, R.LAND["lift"] - 0.55, R.LAND["lift"] + 0.55, 0, 2.2)
+        return R.wall_rect("x", 0, R.LAND["lift"] - 0.55 * gap, R.LAND["lift"] + 0.55 * gap, 0, 2.2)
     return None
 
 
@@ -745,7 +746,8 @@ def shot3_fn(sh):
                 R.street_leaf(c, cam, sh.get("leaf", 95)); leaf_done = True
             if cam.depth((x, y, 0)) < 0.6:
                 continue
-            ST.stand(c, cam, w, x, y, clip=beyond(place, cam, x, y), look=look_at(cam, x, y, w, tgt), duck=duck)
+            gap = max(0.001, sh.get("open", 1.0)) if sh.get("doors_hide") else 1.0
+            ST.stand(c, cam, w, x, y, clip=beyond(place, cam, x, y, gap), look=look_at(cam, x, y, w, tgt), duck=duck)
         if not leaf_done:
             R.street_leaf(c, cam, sh.get("leaf", 95))
         if sh.get("hands_z"):
