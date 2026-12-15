@@ -38,22 +38,32 @@ TALL_M = {"don": 1.75, "father": 1.77, "guard": 2.20, "guard_f": 2.20, "sofia": 
 # measured 15 Dec from each rig's drawn pixels at s = 1 (blocking v2); v1 had guessed the widths
 
 
-def person_shadow(c, cam, x, y):
+SMALL_SHADOW = [False]   # v3 blocking: the shadow only under the shoes (audits: "the ovals read as platforms")
+
+
+def person_shadow(c, cam, x, y, w=0.6):
     """lighter than a prop's: the canon's contact under a foot is a soft brown, not a hole."""
+    if SMALL_SHADOW[0]:
+        R.floor_ring_fill(c, cam, x + 0.03, y + 0.02, 0.42 * w, 0.12, R.SHADE, 0.14)
+        R.floor_ring_fill(c, cam, x + 0.02, y + 0.01, 0.30 * w, 0.06, R.SHADE, 0.20)
+        return
     R.floor_ring_fill(c, cam, x + 0.05, y, 0.36, 0.26, R.SHADE, 0.16)
     R.floor_ring_fill(c, cam, x + 0.02, y, 0.26, 0.18, R.SHADE, 0.18)
 
 
-def stand(c, cam, who, x, y, clip=None, look=None):
+def stand(c, cam, who, x, y, clip=None, look=None, duck=1.0):
     """clip: a world polygon (a doorway) that a person beyond a wall is seen through."""
     v = cam.depth((x, y, 0.0))
     X, Y = cam.scr((x, y, 0.0))
-    s = R.F / v / PX_PER_M1
+    s = getattr(cam, "f", R.F) / v / PX_PER_M1
     c.save()
     if clip is not None:
         sp = R._clip(cam, clip)
         c.new_path(); R._path(c, sp); c.clip()
-    person_shadow(c, cam, x, y)
+    person_shadow(c, cam, x, y, WIDE_M.get(who, 0.6))
+    if duck != 1.0:
+        # the giants duck under the lift door (Tomas, 15 Dec): a stoop drawn as a vertical squash about the feet
+        c.translate(X, Y); c.scale(1.0, duck); c.translate(-X, -Y)
     if look is None:
         DRAW[who](kit.Ctx(c, 0), X, Y, s)
     else:

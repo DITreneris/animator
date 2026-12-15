@@ -207,7 +207,7 @@ def _plan_place(c, ox, oy, place, title):
 def _cam_icon(c, P, cam, label, col=(0.75, 0.12, 0.12)):
     x, y = P(cam.x, cam.y)
     ang = math.atan2(-cam.dy, cam.dx)
-    half = math.atan(270.0 / R.F)
+    half = math.atan(270.0 / getattr(cam, "f", R.F))
     L = 1.3 * PX
     c.move_to(x, y)
     c.line_to(x + L * math.cos(ang - half), y + L * math.sin(ang - half))
@@ -626,6 +626,341 @@ def table2(out, total, rows):
     open(out, "w").write("\n".join(L) + "\n")
 
 
+# ================================================================================================ blocking v3
+# Tomas, 15 Dec, after three audits: a lens per camera (yes), the portrait gag on purpose (align the heads), the lift
+# door stays 2.2 m and the giants duck, J4 = Z. WIDE = the old 64°; MED = 48° horizontal (77° vertical, not 96°).
+WIDE, MED = R.F, 270.0 / math.tan(math.radians(24.0))
+PM = (3.35, 5.2)                             # the portrait's mark: under the frame's centre (y 4.55-5.85)
+CAR_DISP = (0.9, -0.05, 2.25)
+
+CAMS3 = {
+    "D1": ("street", R.Cam(3.9, -3.6, (0, 1), f=WIDE), "the street door and the intercom (J1)"),
+    "A1": ("lobby", R.Cam(3.4, 5.9, (0, -1), f=MED), "lobby → the street door, medium"),
+    "A2": ("lobby", R.Cam(3.4, 3.7, (0, 1), f=MED), "lobby → the lift, medium"),
+    "A3": ("lobby", R.Cam(3.55, 5.9, (0, 1), f=MED), "the lift doors, close two-shot over Sofía's shoulder"),
+    "A4": ("lobby", R.Cam(3.95, 5.5, (0, 1), f=MED), "the call button and the display (J3)"),
+    "A5": ("lobby", R.Cam(6.0, 6.4, (-0.55, -0.835), f=WIDE), "three-quarter: the lobby from its lift corner"),
+    "B1": ("car", R.Cam(0.9, -1.7, (0, 1), f=MED), "the car, its back wall (two-shot)"),
+    "B2": ("car", R.Cam(0.3, 0.45, (0, -1), eye=1.3, f=WIDE), "insert: the panel, button 6 (J4)"),
+    "B3": ("car", R.Cam(0.9, -0.55, (0, 1), f=MED), "the car, closer: the faces"),
+    "C1": ("landing", R.Cam(3.95, 2.9, (-1, 0), f=MED), "landing → the lift (J5, both arrivals)"),
+    "C2": ("landing", R.Cam(0.05, PM[1], (1, 0), f=MED), "landing → Don's portrait and the office doors (J5)"),
+}
+
+SHOTS3 = [
+    dict(id="1.1", cam="D1", t=1.5, street_open=True, leaf=150,
+         who=[("sofia", (4.85, -0.14), (4.9, 0.0, 1.2)), ("guard", (3.6, -1.2), (4.9, -0.4, 1.2)),
+              ("father", (3.2, -1.6), (3.5, 3.0, 1.6))],
+         gag="J1", what="0:00 her finger on the intercom; 0:01 the guard flings the glass leaf open for Father and "
+                         "pins her behind it. Father walks in, eyes front", door="street: right leaf shut → 150° open"),
+    dict(id="1.2", cam="A1", t=2.0, street_open=True,
+         who=[("guard", (4.9, 1.2), (1.0, 4.0, 1.6)), ("father", (3.75, 2.5), (3.5, 8.0, 1.6)),
+              ("sofia", (2.8, -0.6), (3.75, 2.5, 1.6))],
+         what="Father strides in toward the lift; the guard ahead sweeps the empty lobby as if it were a bank vault; "
+              "Sofía still behind the glass", door="street: open"),
+    dict(id="1.3", cam="A2", t=2.0, open=1.0,
+         who=[("guard_f", (3.05, 8.85), (3.5, 9.6, 1.6), 0.96), ("guard", (3.75, 8.05), (3.8, 9.0, 1.6), 0.92),
+              ("father", (2.7, 7.0), DISP), ("sofia", (4.05, 6.3), (2.7, 7.0, 1.7))],
+         gag="J2 set-up", what="The guards duck under the 2.2 m door into the car and fill it; Father waits, eyes on "
+                               "the display; Sofía right behind him", door="lift: open"),
+    dict(id="1.4a", cam="A2", t=2.0, open=0.3,
+         who=[("guard", (3.12, 8.75), "cam", 0.96), ("guard_f", (3.9, 8.75), "cam", 0.96),
+              ("father", (3.5, 8.08), "cam"), ("sofia", (4.15, 7.0), (3.5, 8.08, 1.7))],
+         gag="J2", what="Father squeezes onto the sill; the doors close, hit a guard's shoulder, bounce open. Nobody "
+                         "moves: three faces to the lens", door="lift: 1 → 0.3 (the shoulder) → 1"),
+    dict(id="1.4b", cam="A3", t=2.5, open=0.18,
+         who=[("guard", (3.12, 8.75), "cam", 0.96), ("guard_f", (3.9, 8.75), "cam", 0.96),
+              ("father", (3.5, 8.08), (4.6, 6.8, 1.6))],
+         gag="J2", what="Closer on Father between the guards: he turns his eyes to Sofía (off, right). [C1, Tomas] … \"See you soon.\" "
+                         "The doors close on his face", door="lift: 1 → 0 on the line"),
+    dict(id="1.5", cam="A4", t=2.0, open=0.0, lit=3,
+         who=[("sofia", (3.85, 7.35), DISP)],
+         gag="J3", what="Alone: she jabs the call button, again, again; the display climbs on, unhurried, 3 … 6",
+         door="lift: shut; display 1 → 6"),
+    dict(id="1.6", cam="C1", t=2.0, open=1.0,
+         who=[("guard", (1.3, 2.05), (2.0, 0.3, 1.6)), ("guard_f", (1.3, 3.75), (2.0, 6.5, 1.6)),
+              ("father", (0.45, 2.9), (3.0, 4.5, 1.6))],
+         gag="J5 (first)", what="Floor 6: the guards come out first and sweep the landing, one each way, as if under "
+                                "fire; Father steps out between them", door="lift: open"),
+    dict(id="1.7", cam="C2", t=2.0, layers={"portrait"},
+         who=[("father", PM, (4.0, 5.2, 2.3))],
+         gag="J5", what="Father stops on the portrait's mark: Don's painted face sits right above his head, two "
+                         "bosses stacked. Half a second, unimpressed."),
+    dict(id="2.1", cam="A5", t=2.0,
+         who=[("client", (3.5, 1.9), (5.3, 3.6, 1.6)), ("sofia", (5.3, 3.6), (3.5, 1.9, 1.9))],
+         what="Three-quarter: the Client walks in out of the night; Sofía, waiting, turns to him", door="street: shut"),
+    dict(id="2.2", cam="A2", t=1.5, open=1.0,
+         who=[("sofia", (3.0, 7.15), (3.95, 7.25, 1.9)), ("client", (3.95, 7.25), (3.0, 7.15, 1.6))],
+         what="The lift opens; both step for it at the same moment and stop, eyes on each other", door="lift: open"),
+    dict(id="2.3a", cam="B1", t=1.5,
+         who=[("sofia", (0.5, 0.95), CAR_DISP), ("client", (1.3, 1.25), CAR_DISP)],
+         what="In the car (she a step ahead: 2.02 m of them for 1.8): the awkward silence, both watching the display"),
+    dict(id="2.3b", cam="B2", t=1.5, who=[], hands_z=True, lit_floor=6,
+         gag="J4", what="Insert: her finger from below, his from the side: they meet on 6. 0.7 s of nobody "
+                         "withdrawing, then both pull back at once"),
+    dict(id="2.3c", cam="B3", t=1.5,
+         who=[("sofia", (0.5, 0.95), (0.24, 0.0, 1.5)), ("client", (1.3, 1.25), (0.5, 0.95, 1.6))],
+         gag="J4", what="Closer: he gives the smallest nod, after you; she presses. Respect, no words"),
+    dict(id="2.4", cam="C1", t=2.0, open=1.0,
+         who=[("sofia", (0.32, 2.5), (0.42, 3.4, 1.9)), ("client", (0.42, 3.4), (0.32, 2.5, 1.6), 0.97)],
+         gag="J5 (second)", what="The same camera as 1.6: no sweep, no formation; both try to step out first and jam "
+                                 "the 1.1 m doorway (the Client ducks too)", door="lift: open"),
+    dict(id="2.5", cam="C2", t=2.0, layers={"portrait"},
+         who=[("client", PM, (4.0, 5.2, 2.3)), ("sofia", (3.0, 6.15), OFFICE)],
+         gag="J5", what="The Client stops on the same mark, and he is tall enough to cover Don's painted face "
+                         "entirely: a new head on the old boss (season 2). He tilts his head. Hold"),
+]
+AXIS_PAIRS = {"1": ("sofia", "father"), "2": ("sofia", "client")}
+
+
+def _who3(p):
+    w, xy, tgt = p[0], p[1], p[2]
+    duck = p[3] if len(p) > 3 else 1.0
+    return w, xy, tgt, duck
+
+
+def shot3_fn(sh):
+    place, cam, _ = CAMS3[sh["cam"]]
+    kw = {}
+    if place in ("lobby", "landing"):
+        kw["open_frac"] = sh.get("open", 0.0)
+    if place == "car":
+        kw["back"] = cam.dy > 0
+        if sh.get("lit_floor"):
+            kw["lit_floor"] = sh["lit_floor"]
+
+    def fn(c):
+        R.LAYERS.clear(); R.LAYERS.update(sh.get("layers", ()))
+        R.STREET_OPEN[0] = bool(sh.get("street_open"))
+        R.LIFT_LIT[0] = sh.get("lit")
+        ST.SMALL_SHADOW[0] = True
+        PLACE_FN[place](c, cam, **kw)
+        ppl = sorted((_who3(p) for p in sh["who"]), key=lambda p: -cam.depth((p[1][0], p[1][1], 0)))
+        leaf_done = not (sh.get("street_open") and place == "street")
+        for w, (x, y), tgt, duck in ppl:
+            if not leaf_done and cam.depth((x, y, 0)) < cam.depth((4.0, -0.45, 0)):
+                R.street_leaf(c, cam, sh.get("leaf", 95)); leaf_done = True
+            if cam.depth((x, y, 0)) < 0.6:
+                continue
+            ST.stand(c, cam, w, x, y, clip=beyond(place, cam, x, y), look=look_at(cam, x, y, w, tgt), duck=duck)
+        if not leaf_done:
+            R.street_leaf(c, cam, sh.get("leaf", 95))
+        if sh.get("hands_z"):
+            _j4_z(c, cam)
+        R.LAYERS.clear(); R.STREET_OPEN[0] = False; R.LIFT_LIT[0] = None; ST.SMALL_SHADOW[0] = False
+    return fn
+
+
+def _j4_z(c, cam):
+    """J4 = Z (Tomas): her hand from the bottom edge, his from the right, the pads meeting on button 6
+    (canon tap_insert v10 for each; the row's own shape, only placed)."""
+    import kit
+    import canon_hands as chh
+    X, Y = cam.scr(BTN6)
+    v = cam.depth(BTN6)
+    ws, wc = 0.085 * cam.f / v, 0.105 * cam.f / v
+    k = kit.Ctx(c, 0)
+    chh.tap_insert(k, X - 0.08 * ws, Y, "bottom", ws, (0.93, 0.76, 0.65), (0.10, 0.13, 0.22), -1)
+    chh.tap_insert(k, X + 0.20 * wc, Y - 0.045 * wc, "right", wc, (0.85, 0.66, 0.52), (0.32, 0.45, 0.24), 1)
+
+
+def axis_check():
+    """consecutive shots of one scene: does the pair keep its screen order? (the 180° line)"""
+    out, prev = [], {}
+    for sh in SHOTS3:
+        sc = sh["id"][0]
+        a, b = AXIS_PAIRS[sc]
+        _, cam, _ = CAMS3[sh["cam"]]
+        pos = {p[0]: p[1] for p in sh["who"]}
+        if a in pos and b in pos:
+            xa = cam.scr((pos[a][0], pos[a][1], 1.5))[0]; xb = cam.scr((pos[b][0], pos[b][1], 1.5))[0]
+            order = "left" if xa < xb else "right"
+            if sc in prev and prev[sc][1] != order:
+                out.append(f"{sh['id']}: {a} on the {order} of {b}, was {prev[sc][1]} in {prev[sc][0]} (crosses the line)")
+            prev[sc] = (sh["id"], order)
+    return out
+
+
+def audit3(sh):
+    place, cam, _ = CAMS3[sh["cam"]]
+    rows, heads = [], []
+    for p in sh["who"]:
+        w, (x, y), _, duck = _who3(p)
+        v = cam.depth((x, y, 0))
+        if v < 0.6:
+            continue
+        X, Yf = cam.scr((x, y, 0)); Xh, Yh = cam.scr((x, y, ST.TALL_M[w] * 0.84 * duck))
+        r = 0.16 * cam.f / v
+        half = ST.WIDE_M[w] / 2 * cam.f / v
+        heads.append((w, v, Xh, Yh, r, (X - half, cam.scr((x, y, ST.TALL_M[w] * duck))[1], X + half, Yf)))
+    for w, v, Xh, Yh, r, _ in heads:
+        cover = 0.0
+        for w2, v2, _, _, _, (x0, y0, x1, y1) in heads:
+            if v2 < v - 0.05:
+                ox = max(0.0, min(Xh + r, x1) - max(Xh - r, x0)); oy = max(0.0, min(Yh + r, y1) - max(Yh - r, y0))
+                cover = max(cover, ox * oy / (4 * r * r))
+        size = ST.TALL_M[w] * cam.f / v / 960
+        tag = []
+        if cover > 0.35:
+            tag.append(f"FACE {int(cover * 100)}% HIDDEN")
+        if Yh - r < 96:
+            tag.append("face under the title bar")
+        if Yh > 720 or (Xh > 470 and 380 < Yh < 860):
+            tag.append("face in a dead zone")
+        if Xh < 0 or Xh > 540:
+            tag.append("face out of frame")
+        rows.append(f"{w.replace('_f', '')} {int(size * 100)}%" + (" · " + ", ".join(tag) if tag else ""))
+    if sh.get("open") is not None and place == "lobby":
+        for p in sh["who"]:
+            w, (x, y), _, duck = _who3(p)
+            if y > R.LOB["y1"] - 0.1 and ST.TALL_M[w] * duck > 2.2:
+                rows.append(f"{w.replace('_f', '')} {ST.TALL_M[w] * duck:.2f} m under a 2.2 m door: DUCK MORE")
+    return rows
+
+
+def plan_tiles(out):
+    """one small top-down plan per shot: the camera and its real field, everyone with a facing arrow, a path from
+    where they stood in the shot before (same place), and the action axis (the pair, dashed green)."""
+    global PX
+    old_px = PX
+    last = {}
+    tiles = []
+    for sh in SHOTS3:
+        place, cam, cdesc = CAMS3[sh["cam"]]
+        pl = "lobby" if place == "street" else place
+        PX = {"lobby": 24.0, "car": 80.0, "landing": 36.0}[pl]
+        s_ = cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 330)
+        c = cairo.Context(s_)
+        c.set_source_rgb(0.97, 0.96, 0.93); c.paint()
+        o = {"lobby": (60, 262), "car": (90, 220), "landing": (110, 300)}[pl]
+        P = _plan_place(c, *o, pl, "")
+        _cam_icon(c, P, cam, sh["cam"])
+        pos = {}
+        for p in sh["who"]:
+            w, (x, y), tgt, _ = _who3(p)
+            key = (pl, w)
+            X, Y = P(x, y)
+            if key in last and last[key] != (x, y):
+                X0, Y0 = P(*last[key])
+                c.set_source_rgba(*COLS[w], 0.55); c.set_line_width(2.0); c.set_dash([5, 3])
+                c.move_to(X0, Y0); c.line_to(X, Y); c.stroke(); c.set_dash([])
+            if tgt not in ("cam", None):
+                tx, ty = P(tgt[0], tgt[1]); d = math.hypot(tx - X, ty - Y) or 1
+            else:
+                tx, ty = P(cam.x, cam.y); d = math.hypot(tx - X, ty - Y) or 1
+            L = 22.0
+            c.set_source_rgb(*COLS[w]); c.set_line_width(2.0)
+            ax, ay = X + (tx - X) / d * L, Y + (ty - Y) / d * L
+            c.move_to(X, Y); c.line_to(ax, ay); c.stroke()
+            _person(c, P, w, x, y, "")
+            last[key] = (x, y); pos[w] = (X, Y)
+        a, b = AXIS_PAIRS[sh["id"][0]]
+        if a in pos and b in pos:
+            (x1, y1), (x2, y2) = pos[a], pos[b]
+            dx, dy = x2 - x1, y2 - y1
+            c.set_source_rgba(0.15, 0.55, 0.25, 0.9); c.set_line_width(1.5); c.set_dash([3, 3])
+            c.move_to(x1 - dx * 1.5, y1 - dy * 1.5); c.line_to(x2 + dx * 1.5, y2 + dy * 1.5); c.stroke(); c.set_dash([])
+        c.set_source_rgb(*R.INK); c.select_font_face("DejaVu Sans", 0, 1); c.set_font_size(13)
+        c.move_to(8, 18); c.show_text(f"{sh['id']}  {sh['cam']}  {int(round(2 * math.degrees(math.atan(270 / cam.f))))}°")
+        c.set_font_size(10); c.move_to(8, 322); c.show_text(sh.get("gag", ""))
+        tiles.append(s_)
+    PX = old_px
+    cols = 5
+    rows_ = (len(tiles) + cols - 1) // cols
+    sh_ = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * 280 + 10, rows_ * 340 + 50)
+    c = cairo.Context(sh_); c.set_source_rgb(0.92, 0.91, 0.88); c.paint()
+    c.select_font_face("DejaVu Sans", 0, 1); c.set_font_size(15); c.set_source_rgb(*R.INK)
+    c.move_to(10, 24); c.show_text("Blocking v3, one plan per shot: camera (red, its real field), facing (short line), "
+                                   "path from the shot before (dashed), the action axis (green)")
+    for i, t in enumerate(tiles):
+        c.set_source_surface(t, 10 + (i % cols) * 280, 40 + (i // cols) * 340); c.paint()
+    sh_.write_to_png(out)
+
+
+def board3(out):
+    tiles, t0, rows = [], 0.0, []
+    for sh in SHOTS3:
+        place = CAMS3[sh["cam"]][0]
+        s_ = R.render(shot3_fn(sh), MOOD[place])
+        c = cairo.Context(s_)
+        c.set_source_rgba(0, 0, 0, 0.55); c.rectangle(0, 0, 540, 40); c.fill()
+        c.select_font_face("DejaVu Sans", 0, 1); c.set_font_size(20); c.set_source_rgb(1, 1, 1)
+        c.move_to(12, 28); c.show_text(f"{sh['id']}  {sh['cam']}  {t0:.1f}-{t0 + sh['t']:.1f} s  {sh.get('gag', '')}")
+        tiles.append((f"{sh['id']} {sh['cam']} {sh.get('gag', '')}", s_))
+        rows.append((sh, t0, audit3(sh)))
+        t0 += sh["t"]
+    R._sheet(tiles, f"Coming to the Meeting: blocking v3, the building ({t0:.1f} s)", out, cols=5)
+    return t0, rows, tiles
+
+
+def compare23(out, tiles3):
+    v2 = {sh["id"]: R.render(shot2_fn(sh), MOOD[CAMS2[sh["cam"]][0]]) for sh in SHOTS2}
+    pairs = [(label.split(" ")[0], v2.get(label.split(" ")[0]), s3) for label, s3 in tiles3]
+    cols, tw, th, pad, lab = 5, 135, 240, 8, 18
+    rows_ = (len(pairs) + cols - 1) // cols
+    sh_ = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * (2 * tw + 3 * pad), rows_ * (th + lab + pad) + 40)
+    c = cairo.Context(sh_); c.set_source_rgb(0.95, 0.94, 0.91); c.paint()
+    c.select_font_face("DejaVu Sans", 0, 1); c.set_font_size(14); c.set_source_rgb(*R.INK)
+    c.move_to(8, 22); c.show_text("v2 (left) / v3 (right)")
+    for i, (sid, s2, s3) in enumerate(pairs):
+        x = 8 + (i % cols) * (2 * tw + 3 * pad); y = 34 + (i // cols) * (th + lab + pad)
+        c.set_source_rgb(*R.INK); c.set_font_size(12); c.move_to(x, y + 13); c.show_text(sid)
+        for j, s_ in enumerate((s2, s3)):
+            if s_ is None:
+                continue
+            c.save(); c.translate(x + j * (tw + pad), y + lab); c.scale(0.25, 0.25)
+            c.set_source_surface(s_, 0, 0); c.paint(); c.restore()
+    sh_.write_to_png(out)
+
+
+def table3(out, total, rows, axis):
+    L = ["# Coming to the Meeting: blocking v3 (the building)", "",
+         "Written by `src/bld_blocking.py` (SHOTS3) with the board, the per-shot plans and the v2/v3 comparison "
+         "(`../series/bld_blocking_v3_*.png`). Change the data, not this file.", "",
+         f"Total **{total:.1f} s**. Tomas's picks after three audits (15 Dec): a lens per camera; the portrait gag "
+         "on purpose (the heads aligned under Don's painted face); the lift door stays 2.2 m, the giants duck; J4 = Z.",
+         "", "## Lenses", "",
+         f"- WIDE: 64° horizontal (F {WIDE:.0f} px on 540): the street, the three-quarter lobby, the panel insert.",
+         f"- MED: 48° horizontal (F {MED:.0f} px), 77° vertical: every medium and close shot. (v2's one lens was 96° "
+         "vertical in 9:16: the empty ceiling and floor the audits saw.)", "",
+         "## Shots", "", "| Shot | Cam | Lens | Time | Gag | Who (mark → eye target) | Doors | What happens |",
+         "|---|---|---|---|---|---|---|---|"]
+    for sh, t0, _ in rows:
+        _, cam, _ = CAMS3[sh["cam"]]
+        who = "; ".join(f"{_who3(p)[0].replace('_f', '')} ({_who3(p)[1][0]:.2f}, {_who3(p)[1][1]:.2f})" +
+                        (f" ducks {_who3(p)[3]:.2f}" if _who3(p)[3] != 1.0 else "") + " → " +
+                        ("lens" if _who3(p)[2] == "cam" else "({:.1f}, {:.1f}, {:.1f})".format(*_who3(p)[2]))
+                        for p in sh["who"])
+        lens = f"{int(round(2 * math.degrees(math.atan(270 / cam.f))))}°"
+        L.append(f"| {sh['id']} | {sh['cam']} | {lens} | {t0:.1f}-{t0 + sh['t']:.1f} s | {sh.get('gag', '')} | {who} | "
+                 f"{sh.get('door', '—')} | {sh['what']} |")
+    L += ["", "## Cameras", "", "| Cam | Place | Position, direction | What it sees |", "|---|---|---|---|"]
+    for k, (place, cam, d) in CAMS3.items():
+        L.append(f"| {k} | {place} | ({cam.x:.2f}, {cam.y:.2f}), eye {cam.eye:.2f} m, toward ({cam.dx:.2f}, "
+                 f"{cam.dy:.2f}) | {d} |")
+    L += ["", "## Audits", "", "**Faces (hidden, size, the G3 zones), from the projection:**", ""]
+    for sh, _, a in rows:
+        L.append(f"- **{sh['id']}**: " + ("; ".join(a) if a else "no people"))
+    L += ["", "**The action axis (who stays on which side, consecutive shots of a scene):**", ""]
+    L += [f"- {r}" for r in axis] if axis else ["- no crossing: Sofía keeps her side of Father (scene 1) and of the "
+                                                 "Client (scene 2) in every cut"]
+    L += ["", "## Hand jobs", "",
+          "| Shot | Who | Job | Canon row |", "|---|---|---|---|",
+          "| 1.1 | Sofía, the intercom | finger on the button | `point`, level |",
+          "| 1.1 | the guard, the door leaf | pulls the bar | `handle_grip` |",
+          "| 1.5 | Sofía, the call button | jabs, repeated | `point`, level |",
+          "| 2.3b | Sofía (from below) + the Client (from the right) on 6 | J4 = Z | `tap_insert` v10, each (placed, "
+          "not reshaped: the row is a canon file; a shorter finger would be a canon change in uptimez) |",
+          "", "Every other hand: the rig's own `quiet`. Drawn on the board only in 2.3b (the insert); the others are "
+          "posed when the shots are built.", "",
+          "## What the set measured", ""] + [f"- {r.strip()}" for r in ST.measure()]
+    L += ["", "## Open", "", "- C1 (Father's line), C2 (Pam's line): Tomas.",
+          "- The bodies face the lens; direction is carried by the eyes (no canon side views for everyone).",
+          "- Motion: the door bounce, the J4 freeze (0.7 s), the ducking and the timing are judged in the animatic, "
+          "not on stills."]
+    open(out, "w").write("\n".join(L) + "\n")
+
+
 def main():
     series = os.path.join(HERE, "..", "series")
     total = board(os.path.join(series, "bld_blocking_v1_board.png"))
@@ -638,6 +973,15 @@ def main():
     j4_silhouettes(os.path.join(series, "bld_blocking_v2_j4_silhouettes.png"))
     table2(os.path.join(HERE, "..", "coming-to-the-meeting", "coming-to-the-meeting-blocking-v2.md"), t2, rows)
     print(f"v2 total {t2:.1f} s")
+    t3, rows3, tiles3 = board3(os.path.join(series, "bld_blocking_v3_board.png"))
+    plan_tiles(os.path.join(series, "bld_blocking_v3_plans.png"))
+    compare23(os.path.join(series, "bld_blocking_v3_compare.png"), tiles3)
+    ax = axis_check()
+    table3(os.path.join(HERE, "..", "coming-to-the-meeting", "coming-to-the-meeting-blocking-v3.md"), t3, rows3, ax)
+    print(f"v3 total {t3:.1f} s")
+    for sh, _, a in rows3:
+        print("V3", sh["id"], "; ".join(a))
+    print("AXIS", ax)
     for sh, _, a in rows:
         print(sh["id"], "; ".join(a))
 

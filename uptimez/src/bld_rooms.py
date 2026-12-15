@@ -45,8 +45,9 @@ C = dict(
 
 
 class Cam:
-    def __init__(self, x, y, d, eye=EYE):
+    def __init__(self, x, y, d, eye=EYE, f=None):
         self.x, self.y, self.eye = x, y, eye
+        self.f = F if f is None else f          # v3: a lens per camera (default: the one lens of v1/v2)
         self.dx, self.dy = d
         self.rx, self.ry = d[1], -d[0]      # facing +y: right is +x
 
@@ -56,7 +57,7 @@ class Cam:
 
     def scr(self, p):
         u, v = self.uv(p)
-        return WF / 2 + F * u / v, HZ - F * (p[2] - self.eye) / v
+        return WF / 2 + self.f * u / v, HZ - self.f * (p[2] - self.eye) / v
 
     def depth(self, p):
         return self.uv(p)[1]
@@ -106,7 +107,7 @@ def quad(c, cam, pts, col, ink=True, lw=1.8, alpha=1.0, shadow=False):
         if shadow:
             # the canon's cast: down and to the right, a thin thing close to its wall
             v = max(NEAR, sum(cam.depth(p) for p in pts) / len(pts))
-            d = min(5.0, 0.06 * F / v)
+            d = min(5.0, 0.06 * cam.f / v)
             c.new_path(); _path(c, [(x + d, y + d * 1.15) for x, y in sp])
             c.set_source_rgba(*SHADE, 0.30); c.fill()
     c.new_path(); _path(c, sp)
@@ -149,7 +150,7 @@ def line(c, cam, a, b, col, lw=1.4):
 def rod(c, cam, a, b, r_m, col):
     """a round bar (handrail): an inked thick line whose width follows depth."""
     v = max(NEAR, (cam.depth(a) + cam.depth(b)) / 2)
-    w = max(2.0, 2 * r_m * F / v)
+    w = max(2.0, 2 * r_m * cam.f / v)
     line(c, cam, a, b, INK, w + 2.6)
     line(c, cam, a, b, col, w)
 
@@ -368,7 +369,7 @@ def ceiling_lamp(c, cam, x, y, h, r=0.32, drop=0.35):
     sp = quad(c, cam, ring(x, y, h - drop, r), C["lamp"])
     if sp:
         X = sum(p[0] for p in sp) / len(sp); Y = sum(p[1] for p in sp) / len(sp)
-        s = F / cam.depth((x, y, h))
+        s = cam.f / cam.depth((x, y, h))
         glow(c, X, Y + 0.6 * s, 1.6 * s, 1.0 * s, C["warm"], 0.16)
 
 
@@ -391,7 +392,10 @@ def room(c, cam, x0, x1, y0, y1, h, holes=None, skip=(), wall=None):
     walls = {"N": wall_rect("y", y1, x0, x1, 0, h), "S": wall_rect("y", y0, x0, x1, 0, h),
              "W": wall_rect("x", x0, y0, y1, 0, h), "E": wall_rect("x", x1, y0, y1, 0, h)}
     # side walls a shade darker than the wall the camera faces
-    facing = {(0, 1): "N", (0, -1): "S", (1, 0): "E", (-1, 0): "W"}[(cam.dx, cam.dy)]
+    if abs(cam.dy) >= abs(cam.dx):                  # v3: any direction (a three-quarter camera); the wall it
+        facing = "N" if cam.dy > 0 else "S"          # faces most is the lit one
+    else:
+        facing = "E" if cam.dx > 0 else "W"
     for k in ("W", "E", "S", "N"):
         if k in skip:
             continue
@@ -424,7 +428,7 @@ def plant(c, cam, x, y, pot_w=0.45, pot_h=0.6, size=1.0):
     if v < NEAR:
         return
     X, Y = cam.scr((x, y, pot_h))
-    s = F / v * size
+    s = cam.f / v * size
     leaves = [(-60, 0.95), (-35, 1.15), (-12, 1.25), (12, 1.2), (36, 1.1), (62, 0.9), (-80, 0.7), (82, 0.7)]
     for i, (ang, ln) in enumerate(leaves):
         a = math.radians(ang - 90)
@@ -482,7 +486,7 @@ def text_on(c, cam, p, s_m, txt, col, bold=True):
         return
     X, Y = cam.scr(p)
     c.select_font_face("DejaVu Sans", 0, 1 if bold else 0)
-    c.set_font_size(max(4.0, s_m * F / v))
+    c.set_font_size(max(4.0, s_m * cam.f / v))
     e = c.text_extents(txt)
     c.move_to(X - e.width / 2 - e.x_bearing, Y + e.height / 2)
     c.set_source_rgb(*col); c.show_text(txt)
@@ -515,7 +519,7 @@ def call_button(c, cam, axis, const, a, z, inward):
     p = (const + off * 2, a, z + 0.04) if axis == "x" else (a, const + off * 2, z + 0.04)
     v = cam.depth(p)
     if v > NEAR:
-        X, Y = cam.scr(p); r = 0.035 * F / v
+        X, Y = cam.scr(p); r = 0.035 * cam.f / v
         c.new_path(); c.arc(X, Y, r, 0, 2 * math.pi); c.set_source_rgb(*C["lamp"]); c.fill_preserve()
         c.set_source_rgb(*INK); c.set_line_width(1.0); c.stroke()
 
@@ -559,7 +563,7 @@ def lift_doors(c, cam, axis, const, mid, inward, open_frac, w=1.1, h=2.2, car=No
         p = (mid, const + inward * 0.9, 0.0) if axis == "y" else (const + inward * 0.9, mid, 0.0)
         v = cam.depth(p)
         if v > NEAR:
-            X, Y = cam.scr(p); s = F / v
+            X, Y = cam.scr(p); s = cam.f / v
             glow(c, X, Y, 0.9 * s * open_frac + 0.2 * s, 0.35 * s, C["warm"], 0.35)
 
 
@@ -643,7 +647,7 @@ def street_lamp(c, cam, x, y, h=5.0):
     if v < NEAR:
         return
     rod(c, cam, (x, y, 0), (x, y, h), 0.07, C["metal"])
-    X, Y = cam.scr((x, y, h)); s = F / v
+    X, Y = cam.scr((x, y, h)); s = cam.f / v
     c.new_path(); c.arc(X, Y, 0.35 * s, math.pi, 2 * math.pi); c.close_path()
     c.set_source_rgb(*C["metal"]); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.5); c.stroke()
     c.new_path(); c.arc(X, Y, 0.22 * s, 0, math.pi); c.set_source_rgb(*C["lamp"]); c.fill()
@@ -664,13 +668,13 @@ def car_side(c, cam, x0, x1, y, lights_toward=+1):
     for wx in (x0 + 0.2 * L, x0 + 0.8 * L):
         v = cam.depth((wx, y, 0.3))
         if v > NEAR:
-            X, Y = cam.scr((wx, y - 0.02, 0.3)); r = 0.3 * F / v
+            X, Y = cam.scr((wx, y - 0.02, 0.3)); r = 0.3 * cam.f / v
             c.new_path(); c.arc(X, Y, r, 0, 2 * math.pi); c.set_source_rgb(*INK); c.fill()
             c.new_path(); c.arc(X, Y, r * 0.45, 0, 2 * math.pi); c.set_source_rgb(0.5, 0.52, 0.56); c.fill()
     hx = x1 if lights_toward > 0 else x0
     v = cam.depth((hx, y, 0.6))
     if v > NEAR:
-        X, Y = cam.scr((hx, y - 0.02, 0.62)); s = F / v
+        X, Y = cam.scr((hx, y - 0.02, 0.62)); s = cam.f / v
         c.new_path(); c.rectangle(X - 0.08 * s, Y - 0.07 * s, 0.16 * s, 0.14 * s)
         c.set_source_rgb(*C["lamp"]); c.fill()
         glow(c, X + lights_toward * 0.8 * s, Y, 1.2 * s, 0.5 * s, C["warm"], 0.3)
@@ -819,7 +823,7 @@ def car(c, cam, lit_floor=1, back=False):
         for i in range(6):
             p = (0.24, 0.035, 1.0 + i * 0.1)
             v = cam.depth(p)
-            X, Y = cam.scr(p); r = 0.035 * F / v
+            X, Y = cam.scr(p); r = 0.035 * cam.f / v
             c.new_path(); c.arc(X, Y, r, 0, 2 * math.pi)
             c.set_source_rgb(*(C["lamp"] if i + 1 == lit_floor else C["disp"])); c.fill_preserve()
             c.set_source_rgb(*INK); c.set_line_width(1.0); c.stroke()
@@ -847,7 +851,7 @@ def office_beyond(c, cam):
         box(c, cam, x - 1.0, x - 0.55, y0 + 0.6, y0 + 1.0, 0.0, 1.0, C["metal"], C["metal"], lw=1.0)
         box(c, cam, x - 0.1, x + 0.05, y0 + 0.5, y0 + 1.1, 0.75, 1.15, C["metal"], (0.30, 0.34, 0.44), lw=1.0)
     p = (7.0, 5.6, 1.1)
-    X, Y = cam.scr(p); s = F / cam.depth(p)
+    X, Y = cam.scr(p); s = cam.f / cam.depth(p)
     glow(c, X, Y + 0.2 * s, 1.0 * s, 0.6 * s, C["warm"], 0.5)
     c.new_path(); c.arc(X, Y, 0.1 * s, math.pi, 2 * math.pi); c.close_path()
     c.set_source_rgb(*C["metal"]); c.fill()
@@ -938,18 +942,18 @@ def entrance(c, cam):
     # canopy with two downlights, the step
     box(c, cam, 2.2, 4.8, -1.2, 0.0, 2.75, 2.95, C["front"], (0.40, 0.44, 0.52))
     for dx in (2.9, 4.1):
-        p = (dx, -0.6, 2.74); X, Y = cam.scr(p); s = F / cam.depth(p)
+        p = (dx, -0.6, 2.74); X, Y = cam.scr(p); s = cam.f / cam.depth(p)
         c.new_path(); c.save(); c.translate(X, Y); c.scale(1, 0.35); c.arc(0, 0, 0.14 * s, 0, 2 * math.pi); c.restore()
         c.set_source_rgb(*C["lamp"]); c.fill()
         glow(c, X, Y + 0.5 * s, 0.4 * s, 0.6 * s, C["warm"], 0.12)
     box(c, cam, 2.4, 4.6, -0.5, 0.0, 0.0, 0.15, (0.62, 0.64, 0.68), (0.50, 0.53, 0.59))
     # the plate (lit by itself), the intercom under it
     quad(c, cam, wall_rect("y", 0, 4.8, 5.85, 1.55, 1.95, -0.03), C["plate"])
-    p = (5.325, -0.04, 1.75); X, Y = cam.scr(p); s = F / cam.depth(p)
+    p = (5.325, -0.04, 1.75); X, Y = cam.scr(p); s = cam.f / cam.depth(p)
     glow(c, X, Y, 0.9 * s, 0.6 * s, C["warm"], 0.25)
     text_on(c, cam, p, 0.2, "UPTIMEZ", INK)
     quad(c, cam, wall_rect("y", 0, 5.15, 5.5, 0.95, 1.4, -0.03), C["steel_d"])
-    q = (5.325, -0.05, 1.05); X, Y = cam.scr(q); r = 0.04 * F / cam.depth(q)
+    q = (5.325, -0.05, 1.05); X, Y = cam.scr(q); r = 0.04 * cam.f / cam.depth(q)
     c.new_path(); c.arc(X, Y, r, 0, 2 * math.pi); c.set_source_rgb(*C["lamp"]); c.fill()
     # pavement, kerb, road
     quad(c, cam, [(xs0, -3.0, 0), (xs1, -3.0, 0), (xs1, 0, 0), (xs0, 0, 0)], C["walk"], lw=1.2)
