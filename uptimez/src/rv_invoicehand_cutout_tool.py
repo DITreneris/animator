@@ -14,11 +14,12 @@ import cv2
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-X0, X1, Y0, Y1 = 900, None, 1480, 2380          # the hand and the sleeve, in Gemini's pixels
+X0, X1, Y0, Y1 = 0, None, 0, 2380              # v2: the whole paper with the hand (one piece), in Gemini's pixels
 SLEEVE_SEED = (1435, 2200)                      # a point inside the sleeve (Gemini's pixels)
 CAM = (170.0, 130.0, 4.2)                       # rv_board4_act5.INS and the insert's zoom
 SKIN_TO = (0.93, 0.76, 0.65)                    # dh_cast.SKIN_F
-SHADOW = [False]                                # the thumb's grey shadow on Gemini's paper: off (white specks at the seam)
+SHADOW = [False]
+PAPER = [True]                                  # v2: Gemini's paper and hand as one piece                                # the thumb's grey shadow on Gemini's paper: off (white specks at the seam)
 
 
 def cut(src):
@@ -47,6 +48,17 @@ def cut(src):
     sleeve = (fill == 2).astype(np.uint8) * 255
     sleeve_ink = cv2.bitwise_and(cv2.dilate(sleeve, k3, iterations=10), ink)
     alpha = cv2.bitwise_or(cv2.bitwise_or(body, sleeve), sleeve_ink)
+    if PAPER[0]:                                   # v2 (Tomas: a gap between the palm and our own invoice): Gemini's paper
+        white = ((s < 40) & (v > 200)).astype(np.uint8) * 255          # its largest white area's hull, grown over its outline
+        n_, lab_, st_, _ = cv2.connectedComponentsWithStats(white)
+        big = 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))
+        ys_, xs_ = np.nonzero(lab_ == big)
+        hull = cv2.convexHull(np.stack([xs_, ys_], 1).astype(np.int32))
+        paper = np.zeros_like(alpha); cv2.fillConvexPoly(paper, hull, 255)
+        paper = cv2.dilate(paper, k3, iterations=12)                   # its dark outline, ~20 px here
+        paper = cv2.bitwise_and(paper, cv2.bitwise_not(cv2.bitwise_and(cv2.bitwise_not(ink), cv2.bitwise_not(white)) &
+                                                          (cv2.dilate(paper, k3, 0) - cv2.erode(paper, k3, iterations=12))))
+        alpha = cv2.bitwise_or(alpha, paper)
     alpha = cv2.morphologyEx(alpha, cv2.MORPH_CLOSE, k3, iterations=2)
     n, lab, st, _ = cv2.connectedComponentsWithStats(alpha)
     keep = np.zeros_like(alpha)

@@ -189,9 +189,8 @@ def s54():
         if HAND_54_GEMINI[0]:                                               # 15 Dec: Gemini's hand (Tomas's pick), the
             kit.cut(k, [(x - 90, y + 86), (x + 90, y + 80), (x + 90, y + 130), (x - 90, y + 130)], (0.27, 0.03, 0.09),
                     shadow=True, lw=2.0)                                    # pocket's lip lowered below the hand (the
-            with RL.no_cut_shadow():                                        # work frame), the invoice where it was
-                p2.invoice(k, x - 4, y - 8, 1.0, ang=-0.04)
-            _gemini_54(k)
+            _gemini_54(k)                                                   # work frame); v2: Gemini's paper and hand as
+                                                                            # one piece (Tomas: a gap palm / our invoice)
             return {}
         if not HAND_54[0]:
             p2.invoice(k, x - 4, y - 8, 1.0, ang=-0.04)
