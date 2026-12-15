@@ -96,13 +96,14 @@ def robot_with_report(k, x, f, look=(1, -0.3), badge=True, out=True):
 
 def s23():
     def draw(k):
-        h = {"father": father_palm(k, (-1, 0))}            # v2: Father first: the robot is in front of him (FRONT plane;
+        h = {"sofia": sofia_throne(k, (1, 0.2))}           # 15 Dec (continuity): still in the throne she took in 2.1
+        h["father"] = father_palm(k, (-1, 0))              # v2: Father first: the robot is in front of him (FRONT plane;
         o_r = robot_with_report(k, *ROBOT_AT)              # drawn first, his leg covered the report)
         h["robot"] = o_r["head"]
         return h
     return dict(cam=CAM_21, state=dict(tag="TODAY", chair="none"), behind=[], draw=draw,
-                hands="father: palm, quiet; " + B.PAM,
-                note="the robot rolls up holding out a report; Father's palm up before it can present it")
+                hands="sofia: quiet, quiet; father: palm, quiet; " + B.PAM,
+                note="Sofía still in the throne; the robot rolls up holding out a report; Father's palm up before it can present it")
 
 
 def robot_close(x, f, kind=None, badge=True, drop=False, flat=False, report=False):

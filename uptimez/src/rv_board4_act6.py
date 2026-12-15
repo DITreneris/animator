@@ -37,7 +37,7 @@ DON_6 = (372 + A1.OLD2NEW[0], 800 + 58 + DYF)      # K2 v7's Don (350, 528)
 DON_6R = (DON_6[0] + RL.DX_6, DON_6[1])            # 6.5-6.7: board v3's 18 nearer the throne (the finger's reach)
 CAM_6W = (462, 380, 1.75)                          # W widened to hold Don and the standing Father
 ROBOT_ASIDE = (498, S.FRONT)                       # 6.9: it stepped aside, between the throne and Father
-STATE = dict(tag="TODAY", chair="none", needle="orange", mug="none")
+STATE = dict(tag="TODAY", chair="fixed", needle="orange", mug="none")   # 15 Dec: his empty chair on its mark until 6.10b
 
 
 def robot_throne(k, kind, look=(1, 0), arms=None):
@@ -224,7 +224,7 @@ def s610a():
 
 
 # ---- 6.10b L: he leaves with his folded chair; the report's tail stays on the floor; Don watches ----------------------
-FATHER_OUT = (648, S.FRONT)
+FATHER_OUT = (628, S.FRONT)
 
 
 def s610b():
@@ -234,16 +234,18 @@ def s610b():
         c.save(); c.rectangle(0, S.FRONT + 4, 2000, 200); c.clip()     # try 2: the floor run only (its hanging
         c.translate(468, S.FRONT + 18); p2.report(k, 0, -60, 0.6, u=1.0); c.restore()   # column stood up on its own)
         B.contact(k, FATHER_OUT[0], FATHER_OUT[1], 30)
-        o, held = rh.without_hands(k, lambda: dc.father(k, FATHER_OUT[0], FATHER_OUT[1], B.F_S, pose=(-30, 20, 6, 0),
-                                                        look=(1, 0)), (0,))
+        o, held = rh.without_hands(k, lambda: dc.father(k, FATHER_OUT[0], FATHER_OUT[1], B.F_S, pose=(-30, 20, 30, -40),
+                                                        look=(1, 0)), (0, 1))
+        RL.held_sheet(k, held[1], lambda k_, P: p2.report(k_, P[0], P[1] + 20 * 0.7, 0.7, u=0.0),
+                      "the report", 22, 32, pose="PINCH")          # 15 Dec: he leaves with it (script 6.10b)
         RL.held_sheet(k, held[0], lambda k_, P: p2.chair(k_, P[0], P[1] + 150 * B.CS * 0.9 - 2, B.CS * 0.9, "folded"),
                       "the folded chair", 14, 130)
         h = {"father": o["head"]}
         h["don"] = don(k, DON_6R, RL.HIPS2, "neutral", (1, 0), ("fist", "fist"))["head"]
         return h
-    return dict(cam=(523, 400, 1.22), state=dict(STATE, needle="red", tag="TOMORROW"), behind=[], draw=draw,
-                hands="father: clutch, quiet; don: fist, fist; pam: quiet, quiet",
-                note="he leaves with his chair folded, the invoice in his pocket; the report's tail stays on the floor; "
+    return dict(cam=(520, 374, 1.26), state=dict(STATE, needle="red", tag="TOMORROW", chair="none"), behind=[], draw=draw,
+                hands="father: clutch, sheet_hold; don: fist, fist; pam: quiet, quiet",
+                note="he leaves with his chair folded and the report, the invoice in his pocket; the report's tail stays on the floor; "
                 "Don watches him go")
 
 
