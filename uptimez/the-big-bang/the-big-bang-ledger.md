@@ -1,0 +1,38 @@
+# The Big Bang (E17): ledger
+
+One row per version of anything, written **before** the build (process v2, rule 5). A version over
+its budget is not built until the "why" column is filled. Gates are named with their evidence; gate
+counts are never the argument that a frame is good.
+
+| Date | Phase | Item | Ver | Change (one line) | Asked by | Gates | Budget | Why (if over) |
+|---|---|---|---|---|---|---|---|---|
+| 15 Dec | P0 | folder | — | `uptimez/the-big-bang/` created; canon note inside concept v1 §1 (rule 9 order); E16 **as built** still pending its master, so the read is re-run at that point | Tomas | — | — | — |
+| 15 Dec | 0.5 | concept | v1 | paper only: governing idea (Don reads), seven beats, one image, protect list P1–P5, D1–D7, costs | Tomas ("A" on the E16 plant decision) | — | 3 | — |
+| 15 Dec | — | outside coverage 1 | — | script-doctor coverage, 6.8/10, CONSIDER. Triaged: causality defect **accepted** (reading coincided with the catastrophe, it did not cause it); $49,999 vs $80 in frame **rejected** (closed 13 Dec); survival confirmed on screen **rejected** (row 17); Pam's runner cut **rejected** (series runner, Tomas's to write) | Tomas (pasted) | — | 2 rounds | round 1 of 2 |
+| 15 Dec | — | outside coverage 2 | — | revised direction after Tomas: the throne, the $49,999 and the Don-seated opening are spent. Triaged: 7 of 10 gags OK; openings B (robot polices the tape, contra E14 "Both.") and C (NORMAL label, contra the robot's hard lock and episode 10's green zero) **rejected**; off-screen cough **rejected** (28 Nov sound rule) | Tomas (pasted) | — | 2 rounds | round 2 of 2, coverage budget spent |
+| 15 Dec | 0.5 | concept | **v2** | v1 kept. Causality fix (one approval covers the offer **and** the shutdown); throne gags retired; new engine (everyone solves the wrong problem); 7-gag set; eleven turns in ~65 s; lines 14 → 8; no cough; D1/D4/D7/D9/D5/D6 open | Tomas ("improve our concept v02") | — | 2 of 3 | — |
+
+## Open against this episode
+
+| # | Item | State |
+|---|---|---|
+| 1 | D1 opening (E steam dodge · A escaping mug · A→E) | Tomas |
+| 2 | D4 last frame (throne over nothing · the last drop · both) | Tomas |
+| 3 | D7 arc ending (the Client leaves with Pam · leaves alone · open until the talking board) | Tomas |
+| 4 | D9 Don's glance, D5 Mom, D6 length | Tomas |
+| 5 | `the-review/e17-parked-gags.md` rows 1–2 move from *parked* to **retired** | awaiting his word |
+| 6 | `the-review-concept-v7.1.md` §5 and `STORYLINE.md` *Open*: the drop moves to E17, the hearing stays in E16 | awaiting his word |
+| 7 | `INDEX.md` and `STORYLINE.md` row 17 updated from the bible's draft to this concept | at close (stage 12), or on his word |
+| 8 | E16's master | **blocker** for any drawing here |
+| 9 | E16 script v9 keep-list: `6.9b` (needle red) and `3.6` (the tick) | confirm when v9 is generated. With opening E, 3.6 stops being load-bearing |
+
+## Budgets for this episode
+
+| Item | Budget | Used |
+|---|---|---|
+| Concept | 3 | 2 |
+| Outside coverage | 2 rounds | 2 |
+| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 0 |
+| Board | 3 | 0 |
+| Motion tests | 3 each | 0 |
+| Polish | 5 | 0 |
