@@ -44,9 +44,10 @@ prompt below **as the building's reference** (the same block, colours, windows, 
 Use the first attached picture as THE BUILDING (same 6-storey corner office block, its colours, its window grid, the
 lit glass band of the top floor, the roof terrace with deck, railing, planters, tables and string lights, the lift's
 machine box, the glass double street doors with the small lit name plate, the red-brick shop with the striped awning
-on its left, the tall grey block behind with narrow vertical window strips, the teal café across the corner). Use the
+on its left, the tall grey block behind with narrow vertical window strips, the teal café DOWNTIME across the corner with its cream
+cup sign, big lit window, two pendant lamps and a door at its right end). Use the
 second attached picture only as the STYLE (flat paper cut-out cartoon, thick dark-brown outlines, flat colours, cool
-blue night palette). Vertical 9:16. No people. No text except UPTIMEZ on the plate by the door.
+blue night palette). Vertical 9:16. No people. No text except UPTIMEZ on the plate by the door and DOWNTIME on the café.
 ```
 
 Then one of these:
@@ -61,4 +62,5 @@ Then one of these:
 | **Lift doors** | `The lift doors front-on in the lobby, four states in a 2x2 sheet: shut, half open, open (the lit empty car inside), closing; the floor display over them.` |
 | **Lift car** | `Inside the lift car, the camera at the back wall looking at the closed doors: the button panel at the right, the floor display over the doors, a handrail, a mirror on the side wall; room for three people.` |
 | **Top-floor landing** | `The top-floor landing: the lift doors on the left, the office's glass door on the right (dark glass, the office beyond), a tall window at the end with the city at night through it.` |
+| **DOWNTIME** (the café) | `The café DOWNTIME front-on from across the street at eye level, night: its teal front, the cream cup and DOWNTIME on the fascia, the big lit window with two pendant lamps and a small round table with two chairs, the door at the right with a lit glass panel; the UptimeZ building across the street behind it with its lit top floor.` |
 | **Roof terrace** | `The roof terrace at night from the stair door: the wooden deck, the railing, the planters, the two round tables with folded umbrellas, the string lights on, the city's roofs around.` |

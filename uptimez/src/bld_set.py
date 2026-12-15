@@ -349,22 +349,47 @@ def car(c, pal, night):
         glow(c, gx, gy, 34, 14, pal["light"], 0.30)
 
 
+def face_text(c, txt, a, y_face, z, size_m, col, bold=True):
+    """text painted on a front face (y = y_face), its baseline at height z, starting at a (metres)."""
+    x0, y0 = P(a, y_face, z)
+    c.save()
+    c.transform(cairo.Matrix(UX[0], UX[1], -UZ[0], -UZ[1], x0, y0))
+    c.select_font_face("DejaVu Sans", 0, 1 if bold else 0); c.set_font_size(size_m)
+    c.move_to(0, 0); c.set_source_rgb(*col); c.show_text(txt)
+    c.restore()
+
+
 def cafe_corner(c, pal, night):
-    """the café across the corner: a one-storey shop whose lit window and awning face the crossing."""
+    """DOWNTIME, the café across the corner (Tomas, 15 Dec: "adopt cafeteria near"; Gemini picture
+    ../series/building-gemini-cafe-downtime-v1.png): a one-storey teal shop, a fascia with a cup and DOWNTIME in cream,
+    a big lit window with two pendant lamps and a table, the door at its right end with a lit glass panel."""
     x0, y0, x1, y1, h = 29.0, -19.6, 41, -14.8, 5.0
     box(c, x0, y0, x1, y1, h, pal["cafe"], pal["cafe_s"], pal["cafe_r"])
-    # the shop front is its left wall (x0), toward the corner: seen edge-on from here, so the window and the awning go
-    # on its roof edge and its front face's left end, where the camera sees them
-    win = face_rect("f", x0 + 0.8, x0 + 7.0, 0.5, 3.0, y0)
+    poly(c, face_rect("f", x0, x1, 3.4, 4.7, y0), pal["cafe_s"], lw=1.3)                    # the fascia
+    poly(c, face_rect("f", x0, x1, 3.25, 3.45, y0), (0.80, 0.72, 0.55), lw=0.9)            # its cream sill
+    face_text(c, "DOWNTIME", x0 + 2.6, y0, 3.65, 0.95, (0.95, 0.88, 0.70))
+    cx, cz = x0 + 1.5, 3.95                                                                # the cup
+    poly(c, face_rect("f", cx - 0.45, cx + 0.35, cz - 0.40, cz + 0.30, y0), (0.95, 0.88, 0.70), lw=0.8)
+    hx, hy = P(cx + 0.52, y0, cz - 0.02)
+    c.new_path(); c.arc(hx, hy, 2.4, -math.pi / 2, math.pi / 2); c.set_source_rgb(0.95, 0.88, 0.70)
+    c.set_line_width(1.4); c.stroke()                                                     # its handle
+    win = face_rect("f", x0 + 0.7, x0 + 7.6, 0.5, 3.0, y0)
     poly(c, win, pal["lit"] if night else pal["win"], lw=1.4)
-    for i in range(5):
-        a0 = x0 + 0.6 + 6.6 * i / 5
-        a1 = x0 + 0.6 + 6.6 * (i + 1) / 5
-        poly(c, [P(a0, y0, 4.0), P(a1, y0, 4.0), P(a1, y0 - 1.4, 3.2), P(a0, y0 - 1.4, 3.2)],
-             pal["awning_a"] if i % 2 == 0 else pal["awning_b"], lw=1.1)
+    for la in (x0 + 2.6, x0 + 5.4):                                                        # pendant lamps
+        tx, ty = P(la, y0, 3.0); bx, by = P(la, y0, 2.3)
+        c.set_source_rgb(*INK); c.set_line_width(0.8); c.move_to(tx, ty); c.line_to(bx, by); c.stroke()
+        c.new_path(); c.arc(bx, by + 1.2, 2.2, math.pi, 2 * math.pi); c.close_path(); c.fill()
+    tx, ty = P(x0 + 4.0, y0, 1.1)                                                          # the table and two chairs
+    c.set_source_rgb(*INK); c.rectangle(tx - 5, ty - 1, 10, 1.6); c.fill(); c.rectangle(tx - 0.6, ty, 1.2, 5); c.fill()
+    for dx in (-8, 8):
+        c.rectangle(tx + dx - 1.4, ty - 3, 2.8, 8); c.fill()
+    door = face_rect("f", x0 + 8.6, x0 + 10.4, 0.0, 3.0, y0)
+    poly(c, door, pal["cafe_s"], lw=1.3)
+    poly(c, face_rect("f", x0 + 8.9, x0 + 10.1, 1.6, 2.7, y0), pal["lit"] if night else pal["win"], lw=0.9)
+    poly(c, face_rect("r", y0 + 0.8, y1 - 0.8, 0.8, 3.0, x1), pal["lit"] if night else pal["win"], lw=1.2)  # side window
     if night:
-        gx, gy = P(x0 + 3.4, y0 - 2.2)
-        glow(c, gx, gy, 48, 18, pal["light"], 0.32)
+        gx, gy = P(x0 + 4.0, y0 - 2.2)
+        glow(c, gx, gy, 56, 20, pal["light"], 0.32)
 
 
 def scene(c, look="night"):
@@ -380,7 +405,7 @@ def scene(c, look="night"):
     car(c, pal, night)
     block_front(c, pal, night)
     cafe_corner(c, pal, night)
-    lamp(c, pal, night, 28.4, -13.4, -1)
+    lamp(c, pal, night, 18.2, -2.4, 1)
 
 
 def render(look="night", scale=2):

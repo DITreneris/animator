@@ -54,6 +54,8 @@ room's palette where the building is the same building (the office's glass and w
 
 **The base frame (Tomas, 15 Dec):** v1's composition and look (`building-gemini-birdseye-night-v1.png`: flat, the lit top floor one band, 6 storeys, the building big in frame) with v2's details (`building-gemini-birdseye-night-v2.jpg`: glass double doors and a lit plate, the car with its lights on at the door, the café across the corner, the crossings), **plus a roof terrace** (Tomas: "kad ateityje ten galėtų žmonės bendrauti"): a deck, a railing, tables and chairs, planters, string lights, the lift's machine box with the stair door. Drawn by `src/bld_set.py` (day and night); Tomas generates the other shots in Gemini from it.
 
+**The café across the corner is DOWNTIME** (Tomas, 15 Dec: "adopt cafeteria near"; `building-gemini-cafe-downtime-v1.png`): a one-storey teal shop, a fascia with a cream cup and DOWNTIME (the series' pun on UptimeZ; not a real brand), a big lit window with two pendant lamps and a table, the door with a lit glass panel at its right end. A place for later episodes (Pam's coffee, a meeting off the books).
+
 ### The questions as asked
 
 | # | Question | Why it matters |
