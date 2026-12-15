@@ -17,6 +17,17 @@ def patch(sid, gemini, exclude=(), thresh=40, min_px=2500, grow=3, close=0, regi
     W, H = work_im.size
     work = np.asarray(work_im).astype(np.int16)
     gem = np.asarray(Image.open(os.path.join(G, gemini)).convert("RGB").resize((W, H), Image.LANCZOS))
+    if regions:
+        # Gemini's repaint drifts the tones a little: match its background to ours (per channel, on the pixels that
+        # are background in both), or the region shows as a lighter box
+        d0 = np.abs(gem.astype(np.int16) - work).max(axis=2)
+        bg = d0 < 30
+        g = gem.astype(np.float32)
+        for ch in range(3):
+            gs, ws = g[..., ch][bg], work[..., ch][bg].astype(np.float32)
+            a_ = ws.std() / max(1e-3, gs.std()); b_ = ws.mean() - a_ * gs.mean()
+            g[..., ch] = np.clip(a_ * g[..., ch] + b_, 0, 255)
+        gem = g.astype(np.uint8)
     d = np.abs(gem.astype(np.int16) - work).max(axis=2)
     m = ndimage.binary_opening(d > thresh, iterations=2)
     for x0, y0, x1, y1 in exclude:
@@ -37,7 +48,7 @@ def patch(sid, gemini, exclude=(), thresh=40, min_px=2500, grow=3, close=0, regi
     for x0, y0, x1, y1 in exclude:
         keep[y0:y1, x0:x1] = False
     keep = ndimage.binary_dilation(keep, iterations=grow)
-    alpha = np.asarray(Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3.0 if regions
+    alpha = np.asarray(Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14.0 if regions
                                                                                                   else 1.6)))
     rgba = np.dstack([gem, alpha])
     Image.fromarray(rgba, "RGBA").save(os.path.join(G, f"hands_{sid}_patch.png"))
