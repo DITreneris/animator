@@ -40,6 +40,22 @@ def bracelet(c, sc):
         c.set_source_rgb(1, 1, 1); c.fill()
 
 
+NAIL = (701.5, 832.5)             # the pressing index's nail, Gemini's pixels (the back of her hand is toward us)
+NAIL_DIR = (0.62, -0.78)          # along the finger, knuckle to tip
+
+
+def nail(c, sc):
+    """her red polish on the pressing index (the front rig paints her nails red: one look, everywhere)."""
+    x, y = NAIL[0] * sc, NAIL[1] * sc
+    c.save(); c.translate(x, y); c.rotate(math.atan2(NAIL_DIR[1], NAIL_DIR[0]))
+    c.new_path(); c.save(); c.scale(5.6 * sc, 3.7 * sc); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(0.84, 0.07, 0.10); c.fill_preserve()
+    c.set_source_rgb(0.16, 0.11, 0.09); c.set_line_width(1.6); c.stroke()
+    c.new_path(); c.save(); c.translate(1.2 * sc, -1.2 * sc); c.scale(1.8 * sc, 0.9 * sc); c.arc(0, 0, 1, 0, 2 * math.pi)
+    c.restore(); c.set_source_rgba(1, 1, 1, 0.75); c.fill()
+    c.restore()
+
+
 def main():
     work = np.asarray(Image.open(os.path.join(G, "j4_work_clean.png")).convert("RGB")).astype(np.int16)
     H, W = work.shape[:2]
@@ -51,6 +67,7 @@ def main():
     bgra = arr[..., [2, 1, 0, 3]].copy()
     surf = cairo.ImageSurface.create_for_data(memoryview(bgra), cairo.FORMAT_ARGB32, W, H)
     bracelet(cairo.Context(surf), sc)
+    nail(cairo.Context(surf), sc)
     surf.flush()
     out = np.ndarray((H, W, 4), np.uint8, surf.get_data())[..., [2, 1, 0, 3]].copy()
     g = out[..., :3].astype(np.int16)
