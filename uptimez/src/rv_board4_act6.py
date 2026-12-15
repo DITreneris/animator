@@ -111,8 +111,12 @@ def s63(key):
 
 
 # ---- 6.4-6.7 T: Don and the screen ----------------------------------------------------------------------------------
+DON_65 = DON_6                                     # 15 Dec: 6.5/6.6 at K2's place (at DON_6R his head hid the hand)
+
+
 def _fit_tip():
-    """Don's screen-right arm (from RAISED) whose fingertip stops a finger short of the screen's edge."""
+    """Don's screen-right arm (from RAISED) whose fingertip stops a finger short of the screen's edge, the hand clear
+    of his own head (15 Dec: at DON_6R the best fit sat behind it)."""
     import cairo
     import don_ps as dp
     sx, sy = screen_pt()
@@ -122,12 +126,14 @@ def _fit_tip():
         for el in range(20, 70, 5):
             k = kit.Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)), 0)
             pose = (-8, 0, sh, el)
-            o, held = rh.without_hands(k, lambda: dp.don(k, DON_6R[0], DON_6R[1], 0.60, pose, "neutral", (1, -0.5),
+            o, held = rh.without_hands(k, lambda: dp.don(k, DON_65[0], DON_65[1], 0.60, pose, "neutral", (1, -0.5),
                                                          hands=False), (1,))
             hx, hy = held[1]["dev"]; d = held[1]["d"]; n = math.hypot(*d); w = held[1]["w"]
             tx, ty = hx + d[0] / n * 1.0 * w, hy + d[1] / n * 1.0 * w
             gap = math.hypot(tx - sx, ty - sy) - r
-            e = abs(gap - 8)                                 # a finger short of the edge (K2's rule: >= 8 at feed)
+            hdx, hdy = o["head"][0], o["head"][1]
+            clear = (hx - 0.6 * w) - (hdx + 50 * 0.60)          # the hand's near edge past the head's right edge
+            e = abs(gap - 8) + (0 if clear > 2 else 1000 + abs(clear))                                 # a finger short of the edge (K2's rule: >= 8 at feed)
             if best is None or e < best[0]:
                 best = (e, pose, gap)
     return best[1], best[2]
@@ -148,13 +154,13 @@ def s64():
 
 def s65():
     pose, gap = _fit_tip()
-    return close("neutral", (1, -0.5), pose, ("relax", "point"), xy=DON_6R, hands_spec="don: quiet, point",
+    return close("neutral", (1, -0.5), pose, ("relax", "point"), xy=DON_65, hands_spec="don: quiet, point",
                  note="his fingertip rises toward the screen, the same gesture as 3.4, and hovers (%.0f short)" % gap)
 
 
 def s66():
     pose, gap = _fit_tip()
-    return close("shock", (0.6, -1.0), pose, ("relax", "point"), xy=DON_6R, hands_spec="don: quiet, point",
+    return close("shock", (0.6, -1.0), pose, ("relax", "point"), xy=DON_65, hands_spec="don: quiet, point",
                  note="his eyes go to the robot in his throne, up to the crown: the hand freezes")
 
 

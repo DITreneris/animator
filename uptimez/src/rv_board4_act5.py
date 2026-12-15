@@ -74,11 +74,11 @@ def s52():
         p2.report(k, 0, 0, 0.6, u=1.0)
         c.restore()
         B.contact(k, DON_52[0], DON_52[1], 34)
-        h["don"] = dp.don(k, DON_52[0], DON_52[1], 0.60, (-24, -22, 24, 22), "shock", (1, 0.9),
-                          hands=("palm", "palm"), lean=-0.05)["head"]   # try 2: no raised knee (it drew a sack)
+        h["don"] = dp.don(k, DON_52[0], DON_52[1], 0.60, (-24, -22, 8, 0), "shock", (1, 0.9),
+                          hands=("palm", "quiet"), lean=-0.05)["head"]   # 15 Dec (Tomas C): one palm up, the right off the robot
         return h
     return dict(cam=B.CAM_L, state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw,
-                hands="father: quiet, quiet; don: palm, palm; " + B.PAM,
+                hands="father: quiet, quiet; don: palm, quiet; " + B.PAM,
                 note="it rolls to Father; the report unfurls from its chest over Don's shoes; Don leans back from it (the step: legs "
                 "`front` in the animation)")
 
