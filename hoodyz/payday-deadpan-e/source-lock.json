@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/DITreneris/animator",
+  "ref": "a497fc09ae996cd94677011fb675754e6fa5ce45",
+  "files": {
+    "fonts/LilitaOne-Regular.ttf": "ac3faff1fbfd7adcec9f2370681b33e6bf1eea13",
+    "hoodyz/just-one-line/kp.py": "7b1af181d311e81dbb043c73d3003023f9d8d1a3",
+    "hoodyz/perfect-date/kit.py": "d64e6599115c4e6a04c430e4635ea72a3d56988b",
+    "hoodyz/perfect-date/chars.py": "601288babdc3a25c9ed1c5043cc4b81cfdeac654",
+    "hoodyz/perfect-date/characters/eva.py": "0afd5e7ba5c69f1def71158b14e3acd2868e25df",
+    "hoodyz/perfect-date/characters/myai.py": "83c7778b61a61a01204fc2c346ab36fa1921d228",
+    "hoodyz/qa.py": "f3f6e8a88647aada5efd738d6fbfa858763e77ea"
+  }
+}

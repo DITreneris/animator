@@ -1,0 +1,5 @@
+pycairo>=1.25
+numpy>=1.26
+Pillow>=10
+soundfile>=0.12
+

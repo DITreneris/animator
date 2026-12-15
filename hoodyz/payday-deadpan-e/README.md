@@ -1,0 +1,52 @@
+# PAYDAY • Deadpan E
+
+A 16-second continuous shot for ME + MY AI. The film has 480 frames at 30 fps, 1080 × 1920 pixels, BT.709 video and 48 kHz stereo effects. The board in this archive uses frames from that same cut.
+
+## What to watch
+
+- Hoody works the crank one-handed. As the resistance increases he plants his other hand on the bench. Only the final jam makes him grab the wheel with both hands. The boss closes his eyes for a sip at the peak of that effort.
+- Each order starts with the boss's finger. MY AI looks down and heads for the press. The rider and platform cross in front of the belt.
+- The loads contain 3, 6 and 12 coins. The boss takes 14 in total and makes room for his own leaning stack. The manager recounts the first coin and eventually wraps both arms around all seven. MY AI keeps the twenty-second coin. Hoody earns zero.
+- The last coin is 18% larger than in D. MY AI closes its grip at frame 385 and secures the coin at frame 399. Hoody holds his smile for another 12 frames, eight more than before. He looks at his palm, looks at MY AI and goes back to work under the raised thumb.
+- On replay the crank, die and incoming coin continue across the cut. The lift and the stacks on the upper floors reset visibly.
+
+## Build on Linux or WSL
+
+Use a local checkout of [DITreneris/animator](https://github.com/DITreneris/animator/tree/a497fc09ae996cd94677011fb675754e6fa5ce45) matching the seven files in `source-lock.json`. This episode reads the original cast, drawing kit, font and technical checks from that checkout. Those files are excluded from the archive. The setup script leaves the checkout unchanged.
+
+Install Python 3.11–3.13, venv, Python and Cairo development headers, pkg-config, Fontconfig, libsndfile and FFmpeg with libx264 and AAC. In the extracted episode directory run the following command. It creates or reuses the environment, installs the dependencies, runs the checks and renders the film.
+
+```bash
+bash setup.sh /absolute/path/to/animator
+```
+
+With a prepared environment the equivalent commands and final checks are below.
+
+```bash
+export ANIMATOR_ROOT=/absolute/path/to/animator
+export FONTCONFIG_FILE="$PWD/out/fontconfig.xml"
+python check.py
+python render.py
+python "$ANIMATOR_ROOT/hoodyz/qa.py" renders/Payday-Deadpan-E.mp4 480
+```
+
+Keep assertions enabled. Use `python render.py --board-only` for the board and review frames, `--silent` for the picture pass, `--remix` for a new effects mix over the current silent cut or `--no-rail` for a version without the header. Each render replaces that cut's outputs.
+
+## Optional comparison
+
+After rendering E run `python compare.py /path/to/Payday-Deadpan-D.mp4` to create `Payday-D-E.mp4`. Supply the 17.6-second D master (528 frames) and FFmpeg with drawtext. The default typeface is DejaVu Sans Bold. Pass `--font` to set its path.
+
+The five excerpts show D above E at their original speeds. Each pair lines up on its main action. Several events happen at once, so the review revisits the same seconds on different floors. Only E is audible.
+
+## Source map
+
+| File | Purpose |
+| --- | --- |
+| edit.py | Maps performance cues to film frames. |
+| motion.py | Defines the drive, resistance, hand positions, payloads, counts and gaze. |
+| antique.py and mint.py | Draw the pressure gauge, steam, belt, die, lift and payouts. |
+| cast.py and rig.py | Pose the four characters using the original Hoodyz drawings. |
+| draw.py and episode.py | Draw the room and composite the shot. |
+| sound.py | Synthesize contacts, steam, lift, coffee and confirmation tone. |
+| export.py and render.py | Encode the film, generate review images and verify streams. |
+| check.py and tests/ | Verify the dependencies, rig, mechanism, contacts and timing. |
