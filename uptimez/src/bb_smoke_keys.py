@@ -147,3 +147,47 @@ if __name__ == "__main__":
     import tempfile
     keys_sheet(os.path.join(GEM, "smoke_keys_sheet.png"))
     print("frames:", preview(tempfile.mkdtemp()), "(encode with ffmpeg -framerate 24)")
+
+
+def gif_shot(out_dir, fps=24, scale=0.5, src="window_smoke_src.gif"):
+    """v3 (16 Dec, Tomas: "taip, dūmai iš šio GIF"): the smoke from his Window_smoke.gif (on our own frame, 80 frames
+    over 6 s), cut out per frame and laid on our frame. Only the blob through the blown pane, never right of x 600:
+    the men stay ours and clean (the GIF greys and soots them; the closing T0 has them clean)."""
+    cap = cv2.VideoCapture(os.path.join(GEM, src))
+    frames = []
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        frames.append(f)
+    n_src, dur = len(frames), 6.0
+    n = int(dur * fps)
+    close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
+    for i in range(n):
+        f = frames[min(int(i / fps * n_src / dur), n_src - 1)]
+        d = np.abs(f.astype(np.int16) - REF.astype(np.int16)).max(2)
+        b = (d > 26).astype(np.uint8)
+        b[:, 600:] = 0
+        b = cv2.morphologyEx(cv2.morphologyEx(b, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), cv2.MORPH_CLOSE, close)
+        _, lab = cv2.connectedComponents(b)
+        keep = np.unique(lab[(SEED > 0) & (lab > 0)])
+        g = np.isin(lab, keep).astype(np.uint8)
+        cs, _ = cv2.findContours(g, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        h = np.zeros_like(g)
+        cv2.drawContours(h, cs, -1, 1, -1)
+        A = cv2.GaussianBlur(cv2.dilate(h, np.ones((3, 3), np.uint8)).astype(np.float32), (5, 5), 0)
+        img = (REF * (1 - A[..., None]) + f * A[..., None]).astype(np.uint8)
+        img = cv2.resize(img, (int(W * scale), int(H * scale)), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(os.path.join(out_dir, "p_%03d.png" % i), img)
+    return n
+
+
+def t0_closing(out_dir, fps=24, scale=0.5, hold=4, tail=2.0):
+    """the closing T0 (16 Dec): his 8 smoke frames painted on our t0_work.png (only the smoke differs from it: the
+    men are untouched), as held keys every `hold` frames, then the last one held `tail` s for "Rest in peace."."""
+    keys = [cv2.imread(os.path.join(GEM, "t0_smoke_%02d.png" % k)) for k in range(1, 9)]
+    seq = [k for k in keys for _ in range(hold)] + [keys[-1]] * int(tail * fps)
+    for i, img in enumerate(seq):
+        img = cv2.resize(img, (int(img.shape[1] * scale), int(img.shape[0] * scale)), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(os.path.join(out_dir, "p_%03d.png" % i), img)
+    return len(seq)

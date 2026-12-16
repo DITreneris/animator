@@ -73,3 +73,12 @@ registered once onto `smoke_work_push.png`, and only the smoke blob that passes 
 Timing (~3.5 s): K0 held 0.4 s; the birth from his GIFs 0.5 s; dissolve into K1 0.25 s; then K1/K3/K4 boil every 6 frames while the
 smoke layer grows 5 % from the window. His 16:9 video (the band x 0–1080, y 656–1264) and the mixes tried on it are
 not used: the column was cut at the band's top.
+
+## v3 (16 Dec): the smoke from his own frames
+
+| File | What | Used |
+|---|---|---|
+| `window_smoke_src.gif` | his Window_smoke.gif: 80 frames, 6 s, on our push frame (diff 1.6); one smoke animation from the first puff in the window to the full column | **the exterior smoke shot** (Tomas: "taip, dūmai iš šio GIF"). Only the smoke is cut out (`gif_shot` in `src/bb_smoke_keys.py`): the GIF greys and soots the men, ours stay clean |
+| `t0_smoke_01…08.png` | his 8 frames of the smoke rising behind the two men, painted on our `t0_work.png` (only the smoke differs: the men are untouched, measured) | **the closing T0**, held keys every 4 frames, the last one held for "Rest in peace." (`t0_closing`) |
+
+The keys/GIF-birth mix (v2) stays as the fallback.
