@@ -1,0 +1,726 @@
+{
+  "cafe": {
+    "view": "cafe",
+    "size": [
+      540,
+      960
+    ],
+    "group": "downtime",
+    "title": "DOWNTIME · window",
+    "episodes": "04 05 08 09",
+    "controls": {
+      "panel": 0,
+      "lunch": 0,
+      "day": 0
+    },
+    "order": [
+      "window",
+      "pendants",
+      "presenters",
+      "chairs",
+      "seated",
+      "table",
+      "hands"
+    ],
+    "layers": [
+      "window",
+      "pendants",
+      "chairs",
+      "table"
+    ],
+    "slots": [
+      "presenters",
+      "seated",
+      "hands"
+    ],
+    "marks": {
+      "pam": [
+        91,
+        618
+      ],
+      "host": [
+        188,
+        405
+      ],
+      "don": [
+        343,
+        405
+      ],
+      "mug": [
+        320,
+        535
+      ],
+      "plate": [
+        219,
+        537
+      ],
+      "tabletop": [
+        270,
+        535
+      ],
+      "panel_corner": [
+        563,
+        205
+      ],
+      "caster": [
+        621,
+        679
+      ],
+      "light": [
+        592.0,
+        333
+      ]
+    }
+  },
+  "broadcast": {
+    "view": "broadcast",
+    "size": [
+      460,
+      290
+    ],
+    "group": "downtime",
+    "title": "DOWNTIME · clean TV feed",
+    "episodes": "04 08 09",
+    "controls": {
+      "fry_height": 0
+    },
+    "order": [
+      "sunrise",
+      "presenters",
+      "fry",
+      "hands"
+    ],
+    "layers": [
+      "sunrise",
+      "fry"
+    ],
+    "slots": [
+      "presenters",
+      "hands"
+    ],
+    "marks": {
+      "host": [
+        106,
+        122
+      ],
+      "don": [
+        350,
+        122
+      ],
+      "fry": [
+        230,
+        345
+      ]
+    }
+  },
+  "kiosk": {
+    "view": "kiosk",
+    "size": [
+      540,
+      960
+    ],
+    "group": "bagels",
+    "title": "Bagels · exterior",
+    "episodes": "02",
+    "controls": {},
+    "order": [
+      "kiosk",
+      "badge",
+      "street"
+    ],
+    "layers": [
+      "kiosk",
+      "badge"
+    ],
+    "slots": [
+      "street"
+    ],
+    "marks": {
+      "sill": [
+        270,
+        608
+      ],
+      "sign": [
+        270,
+        254
+      ]
+    }
+  },
+  "bagel_sale": {
+    "view": "bagel_sale",
+    "size": [
+      540,
+      960
+    ],
+    "group": "bagels",
+    "title": "Bagel hatch · sale",
+    "episodes": "02",
+    "controls": {
+      "contract": 0,
+      "unroll": 0,
+      "blind": 0
+    },
+    "order": [
+      "shop",
+      "buyer",
+      "counter",
+      "stock",
+      "seller",
+      "hands"
+    ],
+    "layers": [
+      "shop",
+      "counter",
+      "stock"
+    ],
+    "slots": [
+      "buyer",
+      "seller",
+      "hands"
+    ],
+    "marks": {
+      "don": [
+        140,
+        337
+      ],
+      "buyer": [
+        385,
+        337
+      ],
+      "handshake": [
+        264,
+        475
+      ],
+      "ledge": [
+        270,
+        550
+      ],
+      "signature": [
+        280,
+        530
+      ],
+      "tail": [
+        264,
+        593
+      ]
+    }
+  },
+  "cafe_sale": {
+    "view": "cafe_sale",
+    "size": [
+      540,
+      960
+    ],
+    "group": "downtime",
+    "title": "Café return · sale",
+    "episodes": "05",
+    "controls": {
+      "contract": 0,
+      "unroll": 0,
+      "blind": 0
+    },
+    "order": [
+      "shop",
+      "buyer",
+      "counter",
+      "stock",
+      "seller",
+      "hands"
+    ],
+    "layers": [
+      "shop",
+      "counter",
+      "stock"
+    ],
+    "slots": [
+      "buyer",
+      "seller",
+      "hands"
+    ],
+    "marks": {
+      "don": [
+        140,
+        337
+      ],
+      "buyer": [
+        385,
+        337
+      ],
+      "handshake": [
+        264,
+        475
+      ],
+      "ledge": [
+        270,
+        550
+      ],
+      "signature": [
+        280,
+        530
+      ],
+      "tail": [
+        264,
+        593
+      ]
+    }
+  },
+  "club_sale": {
+    "view": "club_sale",
+    "size": [
+      540,
+      960
+    ],
+    "group": "club",
+    "title": "Club ledge · sale",
+    "episodes": "13",
+    "controls": {
+      "contract": 0,
+      "unroll": 0,
+      "blind": 0
+    },
+    "order": [
+      "shop",
+      "buyer",
+      "counter",
+      "stock",
+      "seller",
+      "hands"
+    ],
+    "layers": [
+      "shop",
+      "counter",
+      "stock"
+    ],
+    "slots": [
+      "buyer",
+      "seller",
+      "hands"
+    ],
+    "marks": {
+      "don": [
+        140,
+        337
+      ],
+      "buyer": [
+        385,
+        337
+      ],
+      "handshake": [
+        264,
+        475
+      ],
+      "ledge": [
+        270,
+        550
+      ],
+      "signature": [
+        280,
+        530
+      ],
+      "tail": [
+        264,
+        593
+      ]
+    }
+  },
+  "club_door": {
+    "view": "club_door",
+    "size": [
+      540,
+      960
+    ],
+    "group": "entrance",
+    "title": "Club · threshold",
+    "episodes": "10 12",
+    "controls": {
+      "door": 0,
+      "release": 0
+    },
+    "order": [
+      "facade",
+      "inside",
+      "leaves",
+      "canopy",
+      "doorway",
+      "posts",
+      "rope",
+      "pavement",
+      "hands"
+    ],
+    "layers": [
+      "facade",
+      "leaves",
+      "canopy",
+      "posts",
+      "rope"
+    ],
+    "slots": [
+      "inside",
+      "doorway",
+      "pavement",
+      "hands"
+    ],
+    "marks": {
+      "hinge_l": [
+        90,
+        676
+      ],
+      "hinge_r": [
+        450,
+        676
+      ],
+      "clasp": [
+        449.0,
+        520.0
+      ],
+      "rope_low": [
+        257.0,
+        590.1301
+      ],
+      "threshold": [
+        270,
+        676
+      ],
+      "manager": [
+        268,
+        710
+      ],
+      "left_post": [
+        56,
+        728
+      ],
+      "right_post": [
+        484,
+        728
+      ]
+    }
+  },
+  "club_room": {
+    "view": "club_room",
+    "size": [
+      540,
+      960
+    ],
+    "group": "club",
+    "title": "The club · floor",
+    "episodes": "10 12 13 14 15 16",
+    "controls": {},
+    "order": [
+      "room",
+      "aisle",
+      "players",
+      "felt",
+      "hands"
+    ],
+    "layers": [
+      "room",
+      "felt"
+    ],
+    "slots": [
+      "aisle",
+      "players",
+      "hands"
+    ],
+    "marks": {
+      "door": [
+        484,
+        481
+      ],
+      "passage": [
+        353,
+        517
+      ],
+      "target": [
+        254,
+        668
+      ],
+      "booth": [
+        112,
+        421
+      ],
+      "don": [
+        165,
+        381
+      ],
+      "pam": [
+        346,
+        381
+      ]
+    }
+  },
+  "booth": {
+    "view": "booth",
+    "size": [
+      540,
+      960
+    ],
+    "group": "club",
+    "title": "Velvet booth · interview",
+    "episodes": "10 11 14 16",
+    "controls": {
+      "print_mark": 0,
+      "interview": 0,
+      "lift": 0,
+      "drop": 0
+    },
+    "order": [
+      "velvet",
+      "seated",
+      "table",
+      "hands"
+    ],
+    "layers": [
+      "velvet",
+      "table"
+    ],
+    "slots": [
+      "seated",
+      "hands"
+    ],
+    "marks": {
+      "father": [
+        110,
+        387
+      ],
+      "guest": [
+        405,
+        387
+      ],
+      "stain": [
+        430,
+        610
+      ],
+      "glass": [
+        233,
+        693
+      ],
+      "cv": [
+        233,
+        693
+      ]
+    }
+  },
+  "game": {
+    "view": "game",
+    "size": [
+      540,
+      960
+    ],
+    "group": "club",
+    "title": "The Coaster · table",
+    "episodes": "12 14 15 16",
+    "controls": {
+      "stake": 0,
+      "play": 0,
+      "blue": 0,
+      "purple": 0,
+      "key_lift": 0
+    },
+    "order": [
+      "velvet",
+      "players",
+      "felt",
+      "forearms",
+      "hands"
+    ],
+    "layers": [
+      "velvet",
+      "felt"
+    ],
+    "slots": [
+      "players",
+      "forearms",
+      "hands"
+    ],
+    "marks": {
+      "blue": [
+        151,
+        459
+      ],
+      "purple": [
+        369,
+        456
+      ],
+      "mug": [
+        369,
+        456
+      ],
+      "don": [
+        122,
+        224
+      ],
+      "pam": [
+        406,
+        224
+      ],
+      "target": [
+        260,
+        609
+      ],
+      "dish": [
+        264,
+        441
+      ],
+      "key": [
+        264,
+        435
+      ]
+    }
+  },
+  "cell": {
+    "view": "cell",
+    "size": [
+      540,
+      960
+    ],
+    "group": "cell",
+    "title": "Cell · the wrong lever",
+    "episodes": "18",
+    "controls": {
+      "slide": 0
+    },
+    "order": [
+      "walls",
+      "bench",
+      "seated",
+      "hand",
+      "bars",
+      "outside"
+    ],
+    "layers": [
+      "walls",
+      "bench",
+      "bars"
+    ],
+    "slots": [
+      "seated",
+      "hand",
+      "outside"
+    ],
+    "marks": {
+      "eyes": [
+        270,
+        350
+      ],
+      "seat": [
+        270,
+        558
+      ],
+      "bolt": [
+        386,
+        642
+      ],
+      "lever_match": [
+        386,
+        642
+      ],
+      "lock": [
+        488,
+        489
+      ]
+    }
+  },
+  "convertible": {
+    "view": "convertible",
+    "size": [
+      540,
+      960
+    ],
+    "group": "convertible",
+    "title": "Courtesy car · hood camera",
+    "episodes": "18",
+    "controls": {
+      "distance": 0,
+      "steer": 0.5,
+      "coffee": 0,
+      "day": 0
+    },
+    "order": [
+      "street",
+      "seats",
+      "passenger",
+      "driver",
+      "console",
+      "holder_lip",
+      "wheel",
+      "hands",
+      "hood"
+    ],
+    "layers": [
+      "street",
+      "seats",
+      "console",
+      "holder_lip",
+      "wheel",
+      "hood"
+    ],
+    "slots": [
+      "passenger",
+      "driver",
+      "hands"
+    ],
+    "marks": {
+      "driver": [
+        352,
+        472
+      ],
+      "eye_line": [
+        352,
+        493
+      ],
+      "rim": [
+        352,
+        610
+      ],
+      "mug": [
+        114,
+        697
+      ],
+      "wheel": [
+        352,
+        719
+      ],
+      "vanishing_point": [
+        270,
+        298
+      ]
+    }
+  },
+  "curb": {
+    "view": "curb",
+    "size": [
+      540,
+      960
+    ],
+    "group": "convertible",
+    "title": "Courtesy car · club kerb",
+    "episodes": "12 15 18",
+    "controls": {
+      "leave": 0
+    },
+    "order": [
+      "kerb",
+      "pavement",
+      "car",
+      "foreground"
+    ],
+    "layers": [
+      "kerb",
+      "car"
+    ],
+    "slots": [
+      "pavement",
+      "foreground"
+    ],
+    "marks": {
+      "car": [
+        266,
+        585
+      ],
+      "axle": [
+        414,
+        655
+      ]
+    }
+  }
+}

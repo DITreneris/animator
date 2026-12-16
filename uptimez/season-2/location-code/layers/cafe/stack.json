@@ -1,0 +1,92 @@
+{
+  "view": "cafe",
+  "size": [
+    540,
+    960
+  ],
+  "group": "downtime",
+  "title": "DOWNTIME · window",
+  "episodes": "04 05 08 09",
+  "controls": {
+    "panel": 1.0,
+    "lunch": 1,
+    "day": 0
+  },
+  "order": [
+    "window",
+    "pendants",
+    "flat",
+    "light",
+    "presenters",
+    "chairs",
+    "seated",
+    "table",
+    "plate",
+    "mug",
+    "hands"
+  ],
+  "layers": [
+    "window",
+    "pendants",
+    "flat",
+    "light",
+    "chairs",
+    "table",
+    "plate",
+    "mug"
+  ],
+  "slots": [
+    "presenters",
+    "seated",
+    "hands"
+  ],
+  "marks": {
+    "pam": [
+      91,
+      618
+    ],
+    "host": [
+      188,
+      405
+    ],
+    "don": [
+      343,
+      405
+    ],
+    "mug": [
+      320,
+      535
+    ],
+    "plate": [
+      219,
+      537
+    ],
+    "tabletop": [
+      270,
+      535
+    ],
+    "panel_corner": [
+      36.0,
+      205
+    ],
+    "caster": [
+      94.0,
+      679
+    ],
+    "light": [
+      499.0,
+      333
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "window": "00_window.png",
+    "pendants": "01_pendants.png",
+    "flat": "02_flat.png",
+    "light": "03_light.png",
+    "chairs": "04_chairs.png",
+    "table": "05_table.png",
+    "plate": "06_plate.png",
+    "mug": "07_mug.png"
+  }
+}

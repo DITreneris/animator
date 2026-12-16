@@ -1,0 +1,80 @@
+{
+  "view": "club_door",
+  "size": [
+    540,
+    960
+  ],
+  "group": "entrance",
+  "title": "Club · threshold",
+  "episodes": "10 12",
+  "controls": {
+    "door": 0.0,
+    "release": 0.0
+  },
+  "order": [
+    "facade",
+    "inside",
+    "leaves",
+    "canopy",
+    "doorway",
+    "posts",
+    "rope",
+    "pavement",
+    "hands"
+  ],
+  "layers": [
+    "facade",
+    "leaves",
+    "canopy",
+    "posts",
+    "rope"
+  ],
+  "slots": [
+    "inside",
+    "doorway",
+    "pavement",
+    "hands"
+  ],
+  "marks": {
+    "hinge_l": [
+      90,
+      676
+    ],
+    "hinge_r": [
+      450,
+      676
+    ],
+    "clasp": [
+      449.0,
+      520.0
+    ],
+    "rope_low": [
+      257.0,
+      590.1301
+    ],
+    "threshold": [
+      270,
+      676
+    ],
+    "manager": [
+      268,
+      710
+    ],
+    "left_post": [
+      56,
+      728
+    ],
+    "right_post": [
+      484,
+      728
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "facade": "00_facade.png",
+    "leaves": "01_leaves.png",
+    "canopy": "02_canopy.png",
+    "posts": "03_posts.png",
+    "rope": "04_rope.png"
+  }
+}

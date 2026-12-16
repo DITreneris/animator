@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><title>Shared Garage 11 and Cell 11 overlay | 540 by 960</title>
+<g id="backing">
+<rect x="154" y="90" width="233" height="106" rx="1" fill="#c2b5a2" stroke="#211d27" stroke-width="3"/>
+<circle cx="166" cy="103" r="4" fill="#887565" stroke="#211d27" stroke-width="1.8"/>
+<path d="M163.2 103 h5.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#211d27" stroke-width="1.5"/>
+<circle cx="166" cy="184" r="4" fill="#887565" stroke="#211d27" stroke-width="1.8"/>
+<path d="M163.2 184 h5.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#211d27" stroke-width="1.5"/>
+<circle cx="375" cy="103" r="4" fill="#887565" stroke="#211d27" stroke-width="1.8"/>
+<path d="M372.2 103 h5.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#211d27" stroke-width="1.5"/>
+<circle cx="375" cy="184" r="4" fill="#887565" stroke="#211d27" stroke-width="1.8"/>
+<path d="M372.2 184 h5.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#211d27" stroke-width="1.5"/>
+</g>
+<g id="digit_1" transform="rotate(0 242 116)">
+<path d="M231 105 h23 v58 h11 v19 h-46 v-19 h12 v-31 l-10 7 -10 -13 Z" stroke-linejoin="round" stroke-linecap="round" fill="#251f20" stroke="#211d27" stroke-width="1"/>
+<circle cx="242" cy="116" r="6" fill="#a6a4a4" stroke="#211d27" stroke-width="1"/>
+<path d="M242 111 v10" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#211d27" stroke-width="1.4"/>
+</g>
+<g id="digit_2" transform="rotate(0 309 116)">
+<path d="M298 105 h23 v58 h11 v19 h-46 v-19 h12 v-31 l-10 7 -10 -13 Z" stroke-linejoin="round" stroke-linecap="round" fill="#251f20" stroke="#211d27" stroke-width="1"/>
+<circle cx="309" cy="116" r="6" fill="#a6a4a4" stroke="#211d27" stroke-width="1"/>
+<path d="M309 111 v10" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#211d27" stroke-width="1.4"/>
+</g>
+</svg>
