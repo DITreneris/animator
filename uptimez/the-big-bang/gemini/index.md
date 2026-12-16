@@ -36,3 +36,22 @@ painted twice; the script decides which of them are used.
 | `blast_seq_order.png` | the sixteen frames in order, labelled |
 
 The white flash is done in code, not painted.
+
+## The establishing shot (16 Dec)
+
+Tomas's picks: the establishing shot goes **only at the start, after the invoice** (T1 hand opens → the push, the
+paper falling past the 6th floor → the wide); the left neighbour is **Father's nightclub** (black facade), DOWNTIME
+stays across the corner. An outside audit (8.4/10, "nothing to redraw") was triaged in the chat: geometry locked, the
+invoice made readable, the smoke left to Gemini. Work frames are drawn by `src/bb_establish.py` (rebuilds them
+byte-identical).
+
+| File | What | State |
+|---|---|---|
+| `est_wide_work.png` | the canon bird's eye (`bld_set`, day) with Father and the Client at their T0 marks on the terrace | work frame for people, the club |
+| `est_push_work.png` / `est_push_invoice_v2.png` | the push on the roof (zoom 3.4), clean / with the crumpled $80 sheet falling past the 6th floor glass | the invoice reads at 270 px as a white crumpled sheet |
+| `smoke_work_push.png` | the push with **one blown pane** of the 6th floor (between two mullions, left of the men, dark, shards in the corners, soot above) | work frame for the smoke, so it has a source |
+| `t0_work.png` | the terrace T0 with both men in colour | work frame for the closing shot's smoke |
+| `club_wide_src_a/b/c.png` | his three paints of the nightclub (martini sign: white frame / lit purple / arched) and people around, DOWNTIME with customers | **pick pending**; the club then goes into `series/building-set.md` (S4) and `bld_set.py` |
+| `bld_zoom_src.png` | his closer view of the building with the club at the left | reference |
+| `smoke_push_src_1…3.png` | his first smoke paints on the push | the smoke comes from the deck behind Father, not from a window (no source); the invoice is still in frame. Redo on `smoke_work_push.png` |
+| `roof_meeting_src.png` | Gemini redrew both men | **off-model** (the Client in a white shirt with a paper, Father changed): reference for the terrace only, never a source |
