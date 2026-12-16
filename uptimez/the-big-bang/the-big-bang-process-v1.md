@@ -54,15 +54,15 @@ and D4′ disappeared with everything that would have been drawn for it.
 
 **From here:** the 3b studies stay as they are — kept, not extended, not polished — until the talking
 board says which shots survive. The two exceptions are the ones the script needs to exist at all: the
-terrace's numbers (D17, a page decision, no drawing) and B1's three stages if the script keeps B1.
+terrace's numbers (D17, **locked 16 Dec**) and B1's three stages if the script keeps B1.
 
 ## 3. Phases and stops (from today)
 
 | # | Phase | Output | Pass | Budget | Stop |
 |---|---|---|---|---|---|
 | **P0** | Tidy | this file; the ledger caught up; `gemini/`, `cameras/`, `src/bb_cams.py` in the repo; concept v5 | `bb_cams.py` rebuilds its plan byte-identical ✓ | — | his word to push |
-| **P1** | Canon catch-up (paper) | his word on: STORYLINE row 17 (now contradicts his picks: soot vs gold, no terrace, no torn tape); `INDEX.md` row 17; `e17-parked-gags.md` rows 1–2 → retired; E16 concept §5 (the drop moves to E17); the terrace page D17 | the two repos' STORYLINE versions named | 1 | **S0** |
-| **P2** | Script | `src/bb_scenes.py` → generated `the-big-bang-script-v1.md`; **with it** (process v2 rule 7): the gag map (no gap over 6 s without a physical joke; the terrace pair counted), the canon check (E16 as built, if mastered; otherwise named as missing), the hand-jobs table (v5 §8). Closes D18, D19, D20, D5, D6 (provisional), D7, D9, D13, D14 | G0 (the 0:01 joke named with its frame), G1 (v5 §5), line budget (10), every turn an action | 4 | **S1** |
+| **P1** | Canon catch-up (paper) | his word on: STORYLINE row 17 (now contradicts his picks: soot vs gold, no terrace, no torn tape); `INDEX.md` row 17; `e17-parked-gags.md` rows 1–2 → retired; E16 concept §5 (the drop moves to E17). D17 locked 16 Dec | the two repos' STORYLINE versions named | 1 | **S0** |
+| **P2** | Script | `src/bb_scenes.py` → generated `the-big-bang-script-v1.md`; **with it** (process v2 rule 7): the gag map (no gap over 6 s without a physical joke; the terrace pair counted), the canon check (E16 as built, if mastered; otherwise named as missing), the hand-jobs table (v5 §8). Closes D5, D6 (provisional), D7, D9, D13, D14 (D17–D20 closed by the 16 Dec grill) | G0 (the 0:01 joke named with its frame), G1 (v5 §5), line budget (10), every turn an action | 4 | **S1** |
 | **P3** | Voices | phoneme check; auditions; dry takes; timing JSON | every take heard in the mix, word by word; the real length | — | **S2** |
 | **P4** | Talking board | board frames at sketch level on the real rigs, cut to the takes; the people test (§4) | 2–3 people, sound on; 3 cold agents on frames | 2 | **S3** |
 | **P5** | Sets and props (3b) | the surviving shots only: terrace lock, the room's post-bang states, props sheets (cup, invoice, torn tape, wad, APPROVED page), B1 stages | earlier work md5-identical; set_gate with E17's marks; silhouettes for pending hand rows | 3 per sheet | per sheet |
@@ -81,7 +81,7 @@ terrace's numbers (D17, a page decision, no drawing) and B1's three stages if th
 | R3 | P4 Pam crosses for the Client | "Why did Pam cross?" | her direction of travel |
 | R4 | P7 the empty throne = Don is gone | "What happened to Don?" | the page landing on the seat, held |
 | R5 | P8 the Client lives | "Did the Client survive?" | the soot cough, in picture |
-| R6 | **P9 the terrace frame** | "What changed between the first and the last shot?" → *Don is gone* | the end held longer |
+| R6 | **P9 the terrace frame** | "What changed between the first and the last shot?" → *the smoke: something happened below — Don is gone* | the smoke denser, the end held longer |
 | R7 | The $80 invoice reads as the cause — on the way out, not the way in | "What did the old man throw off the roof?" | — (it is meant to be missed first) |
 | R8 | Father stays deniable | "Did Father plan it?" → *uncertain* is the pass; *yes* is a fail | the line is changed, not the staging |
 | R9 | Dark comedy, not slapstick | "What was the funniest moment?" — if everyone names the explosion, the film has failed | back to the script |
