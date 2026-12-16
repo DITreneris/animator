@@ -55,3 +55,20 @@ byte-identical).
 | `bld_zoom_src.png` | his closer view of the building with the club at the left | reference |
 | `smoke_push_src_1…3.png` | his first smoke paints on the push | the smoke comes from the deck behind Father, not from a window (no source); the invoice is still in frame. Redo on `smoke_work_push.png` |
 | `roof_meeting_src.png` | Gemini redrew both men | **off-model** (the Client in a white shirt with a paper, Father changed): reference for the terrace only, never a source |
+
+## The exterior smoke shot (16 Dec)
+
+Placed **before the closing T0** (Tomas: "taip, prieš uždarymą"): aftermath → this shot → T0 "Rest in peace.".
+Built as **held keys** from his 9:16 pictures ("darom jau iš to, ką turim") by `src/bb_smoke_keys.py`: each source
+registered once onto `smoke_work_push.png`, and only the smoke blob that passes through the blown pane is cut out
+(the men and the building stay ours; Gemini's dark hole gives way to our window).
+
+| File | What |
+|---|---|
+| `smoke_video9x16_0p5s_src.png` | his 9:16 Gemini video at 0.5 s (key K1). The video's camera drifts and from ~5 s it pushes in and adds a helicopter, fire and off-model men: only this frame is used |
+| `smoke_still_lean_src.png`, `smoke_still_tall_src.jpg` | his 9:16 stills (keys K3, K4) |
+| `smoke_keys_sheet.png` | K0 (clean) and the three keys on our frame |
+
+Timing (~3.5 s): K0 held 0.4 s; K1 rises out of the window over 1 s; then K1/K3/K4 boil every 6 frames while the
+smoke layer grows 5 % from the window. His 16:9 video (the band x 0–1080, y 656–1264) and the mixes tried on it are
+not used: the column was cut at the band's top.

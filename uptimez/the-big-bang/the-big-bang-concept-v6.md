@@ -54,6 +54,7 @@ cycle B, Father beside him in the cut, never animated together).
 | 3 | W | **Pam, through the smoke, with the extinguisher** — the only one moving (D14) |
 | 4 | BD | **The Client walks past her without a look**, takes Father by the arm, leads him out through the blown door, **past the portrait** on the landing (§1, D7, D12). Pam's runner line on his back |
 | 5 | T | The robot, to the empty throne: *"Human approval required."* Hold |
+| 6 | **EXT push** | **The building from outside** (16 Dec, Tomas: "taip, prieš uždarymą"): smoke pours out of one blown pane of the 6th floor and rises past the roof edge, leaning left; the two men stand on the terrace above it, still. Held keys from his 9:16 Gemini pictures, ~3.5 s (`src/bb_smoke_keys.py`) |
 | → | T0 | the terrace, the smoke rising behind them; *"Rest in peace."* (v5) |
 
 Sofía with her card stays in the wide of beat 1 (v3); she does not move.
