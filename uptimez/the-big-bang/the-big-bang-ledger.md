@@ -39,6 +39,10 @@ counts are never the argument that a frame is good.
 | 16 Dec | P2 | outside script coverage of v1 (7.4/10, CONSIDER) | triage | 18 points: OK / partial / fail / disagree in the chat; what correlates: the lines say what the picture shows; the opening built from assets made before the script; the cause (approval = shutdown, why nobody unplugs it) not staged. Four points undid his picks; he confirmed my recommendations | Tomas ("tvirtinu rekomendacijas") | — | — | — |
 | 16 Dec | P2 | script | **v2** | `src/bb_scenes.py` (v1 frozen as `bb_scenes_v1.py`, rebuilds byte-identical) → `the-big-bang-script-v2.md`: 35 shots, **55.9 s**, 9 lines, 4 speakers. **Pam silent** (the runner ends); **"Rest in peace." kept**; 1.5 kept at 0.8 s; the shoes at 1.0 s; the socket on Don's side, the Client stops at the tape (E16's floor rule answers "why not unplug it himself"); the panel SHUTDOWN? HUMAN APPROVAL REQUIRED (E14's "Public post?" form); the Client's head-turn shoes → Father held in 9.4; Father's look-away 1.6 s; cuts 2.5, 4.2, 6.1 | Tomas | 6/6 PASS | **2 of 4** | **S1** |
 | 16 Dec | P2 | **S1** | passed | the cup at the seam **A** (frame 0 adds the cup; the 16 smoke frames stay); REVIEW · TOMORROW **stays** on the throne in 9.1; the needle insert 3.1i **in**. Recorded in `bb_scenes.py` (the loop check now lists the cup with its reason); v2 regenerated | Tomas ("A, 2 paliekam 3 įtraukiam") | 6/6 PASS | — | **S1** ✓ |
+| 16 Dec | P2→P3 | lines plan | v1, v2 | `the-big-bang-lines-plan-v1.md` (every slot, voices, delivery, the paper/radio/people test) → v2 after an outside dialogue audit (triaged in the chat) and **D18 reopened by Tomas: the Client's "I will kill him."** (his v4 §9 original; the frame threat → "Rest in peace." again; the S2 arrest is at the end of S2). Sets V0 (v2 + kill) · V1 + "Watch me, Dad." · V2 + "Almost done." · V3 + "I read these now."; Q1–Q8 | Tomas ("Įtrauk") | — | — | — |
+| 16 Dec | P2→P3 | lines test | v1 | paper test, 12 cold agents (V0–V3) + 3 (V1′ "He's finished."): "Watch me, Dad." fixes who Father is (0/3 → 9/9); P10 0/15 (the roof frame reads as partners, with either first line); "I've finished." marked 11/12; with "He's finished." "He never pays…" marked 3/3 and the chronology blurs. `the-big-bang-lines-test-v1.md`, `lines-test/` | Tomas ("Darom", "Proceed") | — | — | — |
+| 16 Dec | P2 | concept v6 appendix (lines) | v6.1 | rule 17: "I will kill him.", "Watch me, Dad.", "Almost done.", "I've finished." cut; the blast's intent never resolves (Tomas: "niekas gi nežino iš tikro") | Tomas ("Tvirtina") | — | concept 9 of 3 | — |
+| 16 Dec | P2 | script | **v3** | `bb_scenes.py` (v2 frozen as `bb_scenes_v2.py`; v1, v2 rebuild byte-identical) → `the-big-bang-script-v3.md`: 35 shots, **56.3 s**, 9 lines, 4 speakers | Tomas | 6/6 PASS (lines failed first on the Client's longer line: fixed) | **3 of 4** | — |
 
 ## Open against this episode
 
@@ -61,9 +65,9 @@ counts are never the argument that a frame is good.
 
 | Item | Budget | Used |
 |---|---|---|
-| Concept | 3 | **8** (v1–v4, the §8 and §9 appendices, v5, v6) — closed at v5 + v6 |
+| Concept | 3 | **9** (v1–v4, the §8 and §9 appendices, v5, v6, the v6 lines appendix) — closed at v5 + v6 (+ lines) |
 | Outside coverage | 2 rounds | 2 |
-| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 2 (v1, v2) |
+| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 3 (v1, v2, v3) |
 | Board | 3 | 0 |
 | Motion tests | 3 each | 0 |
 | Polish | 5 | 0 |

@@ -1,4 +1,8 @@
-"""THE BIG BANG (episode 17): the scene file, v2 (process v1 P2: one source). v1 frozen as bb_scenes_v1.py.
+"""THE BIG BANG (episode 17): the scene file, v3 (process v1 P2: one source). v1, v2 frozen as bb_scenes_v1.py, _v2.py.
+
+v3 (16 Dec): the lines after the paper test (the-big-bang-lines-test-v1.md), Tomas "Tvirtina": the Client's "I will kill
+him." (D18 reopened, his v4 §9 original), Don's "Watch me, Dad." before the tape, "Almost done." for "I'm reading.",
+"I've finished." cut (marked 11/12; its echo of "He's finished." is gone). "He never pays for anything." stays (D16).
 
 v2 (16 Dec): the outside script coverage triaged in the chat; Tomas confirmed the recommendations ("tvirtinu
 rekomendacijas"): Pam silent, "Rest in peace." kept, 1.5 kept at 0.8 s, the smoking shoes kept at 1.0 s; plus the
@@ -10,7 +14,7 @@ changes live here and only here. Sources: concept v5 (text of record) + concept 
 (D9 Father not looking, the wad at Don's feet, "Unplug it.", Pam's line), the establishing and exterior smoke shots
 (gemini/index.md). Generated from it:
 
-  python3 bb_scenes.py [out_dir]  ->  the-big-bang-script-v2.md   (generated; do not edit by hand)
+  python3 bb_scenes.py [out_dir]  ->  the-big-bang-script-v3.md   (generated; do not edit by hand)
                                      the checks below, printed; exit 1 on a failure
 
 The checks (process v1 P2, process v2 rule 7):
@@ -28,7 +32,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-big-bang")
-OUT = "the-big-bang-script-v2.md"
+OUT = "the-big-bang-script-v3.md"
 
 # --- the props: start state (frame 0) --------------------------------------------------------------------------
 PROPS = ["cup", "invoice", "tape", "wad", "offer", "chair", "card", "page", "extinguisher", "throne", "smoke6"]
@@ -73,9 +77,9 @@ sh("1.2", 1.2, "T1", "Father **takes the crumpled $80 repair invoice from his in
    gag="Father throws the unpaid invoice off the roof",
    hands=[("Father", "the invoice taken from a pocket", "E16 5.3–5.4 (gemini_father_invoice)"),
           ("Father", "released over the rail", "new paint")], props={"invoice": "falling"})
-sh("1.3", 3.6, "T0", "Both men watch the paper go down. The Client speaks; **Father answers without looking at "
+sh("1.3", 4.4, "T0", "Both men watch the paper go down. The Client speaks; **Father answers without looking at "
    "him**, eyes on the paper", reaction="Father does not turn his head",
-   lines=[("CLIENT", "He's finished.", 0.1), ("FATHER", "He never pays for anything.", 1.25)], sound="wind")
+   lines=[("CLIENT", "I will kill him.", 0.1), ("FATHER", "He never pays for anything.", 2.1)], sound="wind")
 sh("1.4", 1.2, "EXT push", "The building's push (zoom 3.4): **the crumpled sheet tumbles past the 6th floor glass**; "
    "the two men small on the roof above", sound="a flutter",
    gag="the invoice falls past the office it was never paid for")
@@ -86,7 +90,7 @@ sh("1.5", 0.8, "EXT wide", "The bird's eye: the UptimeZ building between **Fathe
 act("II · the tape")
 sh("2.1", 2.0, "W", "In the room, Father unfolding his chair at the back: **Don tears up his own stretch of the "
    "yellow tape** for his father to see, balls it and **drops the wad at his feet** on his mark at the machine "
-   "(780, FRONT)", reaction="Don glances to check Father saw it",
+   "(780, FRONT)", reaction="Don glances to check Father saw it", lines=[("DON", "Watch me, Dad.", 0.1)],
    sound="tape ripping; a tiny tick of the wad landing", gag="Don tears up his own line to look like a CEO",
    hands=[("Don", "peeling the tape", "new"), ("Don", "the wad dropped", "new"),
           ("Father", "the chair unfolded", "E16 1.4b (canon)")],
@@ -132,7 +136,7 @@ sh("5.2", 2.2, "E", "**The robot rolls across to the wall socket on Don's side; 
    gag="the robot stops an inch from the plug (D13)",
    hands=[("Robot", "the gripper at the socket", "robot F2 as reference; new paint")])
 sh("5.3", 1.6, "T", "Don, not looking up from the page, **raises one finger: wait**",
-   lines=[("DON", "I'm reading.", 0.4)], sound="the whine",
+   lines=[("DON", "Almost done.", 0.4)], sound="the whine",
    hands=[("Don", "one finger raised, the page in the other hand", "sheet_hold + point")])
 sh("5.4", 2.0, "T", "Don reaches the signature line, **checks Father, and turns back to the beginning**",
    sound="a page turned back", gag="Don goes back to page one at the signature line")
@@ -145,7 +149,7 @@ sh("6.3", 1.2, "I", "Insert: **the robot's visor tilts down to her shoes on the 
    gag="the robot watches her feet, not the machine")
 
 act("VII · signed")
-sh("7.1", 2.0, "B1", "Don, alone at the machine. **He signs.**", lines=[("DON", "I've finished.", 0.2)],
+sh("7.1", 1.6, "B1", "Don, alone at the machine, **signs**, without a word",
    sound="a pen; the whine at its peak", hands=[("Don", "signs (E1)", "canon E1")],
    props={"offer": "signed APPROVED, Don's hands"})
 sh("7.2", 1.0, "B1", "**His eyes come up, looking for Father**", sound="—")
@@ -298,7 +302,7 @@ def mmss(t):
 def build(total, results):
     L = []
     n_lines = sum(len(s["lines"]) for s in S)
-    L += ["# The Big Bang: script v2 (GENERATED by `src/bb_scenes.py`; do not edit by hand)", "",
+    L += ["# The Big Bang: script v3 (GENERATED by `src/bb_scenes.py`; do not edit by hand)", "",
           "UptimeZ Inc. · episode 17 · *Civil War* 5 of 5 (finale) · 16 Dec. **Process v1 P2, stop S1.** Generated from "
           "concept v5 (text of record) + v6 (delta) and the 16 Dec grills. **%d shots · %.1f s (provisional, D6) · "
           "%d lines · %d speakers.** Mom is not in this episode (D5)." % (len(S), total, n_lines, len({sp for s in S for sp, _, _ in s["lines"]})), "",
@@ -336,7 +340,7 @@ def build(total, results):
             L.append('| %s | %s | %s | "%s" | %.2f |' % (s["id"], mmss(s["t"] + at), sp.title(), tx, line_len(tx)))
     L += ["", "**Pam is silent in E17** (v2): her \"Some… Others…\" runner (9, 10, 11, 12, 14) ends in the finale "
           "because she no longer comments, she acts. The robot's \"Human approval required.\" three times, word for "
-          "word and equally polite: the offer (2.3), the plug (5.2), the empty throne (9.5)."]
+          "word and equally polite: the offer (2.3), the plug (5.2), the empty throne (9.5). Don's last words are \"Almost done.\" (5.3); he signs in silence (7.1). The terrace pair: \"I will kill him.\" → \"Rest in peace.\"; whether the blast was planned never resolves (v4 §9; the test's partners reading is allowed)."]
     L += ["", "## The gag map", "", "| From | To | Gap s |", "|---|---|---|"]
     for a, b, g in gag_gaps(total):
         L.append("| %s | %s | %s%.2f |" % (mmss(a), mmss(b % total if b >= total else b), "**" if g > 4.5 else "", g)
@@ -365,6 +369,10 @@ def build(total, results):
           "| Time of day | night, \"REVIEW TOMORROW\" | the next day: terrace day (D17) ✓ |",
           "| \"Human approval required.\" | the panel speaks it (3.4a); the robot's screen shows it (6.1) | the robot says it three times; the panel's screen at 5.1 ✓ |",
           "| Pam's mug | on the Client's finger at the end | not used |", "",
+          "## v3 against v2", "",
+          "Lines: L1 \"He's finished.\" -> **\"I will kill him.\"**; + **\"Watch me, Dad.\"** (2.1); \"I'm reading.\" -> "
+          "**\"Almost done.\"** (5.3); \"I've finished.\" cut (7.1 2.0 -> 1.6 s, a silent signature). Evidence: "
+          "`the-big-bang-lines-test-v1.md` (15 cold agents).", "",
           "## v2 against v1", "",
           "Cut: 2.5 (into 2.4), 4.2 (into 4.1), 6.1. Shortened: 1.2, 1.3, 1.4, 1.5, 3.1, 9.2, 10.1. Longer: 7.3 (Father "
           "looking away), 2.4 (two beats), 9.4 (the head-turn, no line). New staging: the socket on Don's side; the Client "

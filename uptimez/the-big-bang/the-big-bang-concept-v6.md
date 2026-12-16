@@ -72,3 +72,18 @@ not to Don or Pam. If it fails twice: his head-turn from Don's shoes to Father, 
 | D6 | length — the aftermath now carries five beats | after the takes |
 | — | the wad of torn tape in Don's hand | the board |
 | — | Pam's "Some… others…" line | Tomas writes it |
+
+## Appendix (16 Dec, 20:32): the lines after the test
+
+Rule 17: a story change is a concept version, even as an appendix. Tomas, after the paper test
+(`the-big-bang-lines-test-v1.md`, 15 cold agents):
+
+| Was (v5 / script v2) | Now | Why |
+|---|---|---|
+| CLIENT: "He's finished." (D18) | **CLIENT: "I will kill him."** | Tomas's v4 §9 original restored: the frame is threat → "Rest in peace." again. The season 2 arrest is at the end of season 2, not a concern here. The test: it reads as "before" more clearly and gives "He never pays for anything." its motive |
+| — | **DON, to Father, before the tape: "Watch me, Dad."** | who Father is: 0/3 → 9/9 cold viewers |
+| DON: "I'm reading." | **DON: "Almost done."** | a promise the next shot breaks (back to page one); his last words |
+| DON: "I've finished." | **cut**: he signs in silence | marked 11/12; its echo of "He's finished." is gone |
+| — | — | whether the blast was planned **never resolves**: "nobody really knows" (Tomas). The partners reading of the roof is allowed |
+
+"He never pays for anything." (D16) and "Rest in peace." stay. Nine lines.
