@@ -34,6 +34,11 @@ counts are never the argument that a frame is good.
 | 16 Dec | P1 | canon catch-up | — | `STORYLINE.md` v3.6 here and in DITreneris/uptimez (one text again: KEVIN, THE CLOUD and item 4 came back from the canon repo; row 17 = v5 + v6); `INDEX.md` row 17; `e17-parked-gags.md` rows 1–2 retired, 3 absorbed; E16 concept v7.1 §5 note | Tomas ("proceed") | the two STORYLINE copies diffed identical | — | — |
 | 16 Dec | 3b | establishing shot | v1 | the canon bird's eye with the two men on the terrace, the push, the invoice frame v2 (readable at 270 px); his picks: only at the start, after the invoice; the left neighbour is Father's nightclub; outside audit triaged; his Gemini paints (club ×3, smoke ×3, roof) and our work frames kept in `gemini/`; `src/bb_establish.py` | Tomas ("develop establishing shot", "gaudom ką turim") | work frames rebuilt byte-identical; my smoke failed twice → Gemini | 1 of 3 (sheet) | out of process order (3b before the script), at his request |
 | 16 Dec | 3b | exterior smoke shot | v1 | placed before the closing T0; held keys from his 9:16 Gemini pictures (one video frame, two stills) cut onto our push frame, only the blob through the window; 540 preview | Tomas ("darom jau iš to, ką turim", "taip, prieš uždarymą") | my drawn smoke failed twice; his 16:9 video cut the column; his 9:16 video's moving camera left facade ghosts (two tries) → stills route | — | new beat in the aftermath (v6 §3 row 6), a picture placement, no story change |
+| 16 Dec | P2 | /grill-me: the script's open items | — | **D9** Don looks up for Father, Father looks the other way · **the wad** dropped at Don's feet, burnt beside the shoes after the bang · the Client at 0:31: **"Unplug it."** · Pam: **"Some people save lives. Others save investments."** (P10 then also said aloud: tested on mute) | Tomas | — | — | — |
+| 16 Dec | P2 | script | **v1** | `src/bb_scenes.py` → `the-big-bang-script-v1.md` (generated): 38 shots, 65.1 s provisional, 10 lines; the gag map, the hand-jobs table, the props table, the canon check (E16 read from script v9: not mastered); 4 open questions for S1 (the cup at the seam, the TOMORROW tag in 9.1, the needle insert 3.1i, D6) | Tomas ("darom") | G0, lines, gags ≤ 6 s, props, loop, action: 6/6 PASS (lines and action failed first on real faults and were fixed; gags and loop checked on planted faults) | **1 of 4** | **S1** |
+| 16 Dec | P2 | outside script coverage of v1 (7.4/10, CONSIDER) | triage | 18 points: OK / partial / fail / disagree in the chat; what correlates: the lines say what the picture shows; the opening built from assets made before the script; the cause (approval = shutdown, why nobody unplugs it) not staged. Four points undid his picks; he confirmed my recommendations | Tomas ("tvirtinu rekomendacijas") | — | — | — |
+| 16 Dec | P2 | script | **v2** | `src/bb_scenes.py` (v1 frozen as `bb_scenes_v1.py`, rebuilds byte-identical) → `the-big-bang-script-v2.md`: 35 shots, **55.9 s**, 9 lines, 4 speakers. **Pam silent** (the runner ends); **"Rest in peace." kept**; 1.5 kept at 0.8 s; the shoes at 1.0 s; the socket on Don's side, the Client stops at the tape (E16's floor rule answers "why not unplug it himself"); the panel SHUTDOWN? HUMAN APPROVAL REQUIRED (E14's "Public post?" form); the Client's head-turn shoes → Father held in 9.4; Father's look-away 1.6 s; cuts 2.5, 4.2, 6.1 | Tomas | 6/6 PASS | **2 of 4** | **S1** |
+| 16 Dec | P2 | **S1** | passed | the cup at the seam **A** (frame 0 adds the cup; the 16 smoke frames stay); REVIEW · TOMORROW **stays** on the throne in 9.1; the needle insert 3.1i **in**. Recorded in `bb_scenes.py` (the loop check now lists the cup with its reason); v2 regenerated | Tomas ("A, 2 paliekam 3 įtraukiam") | 6/6 PASS | — | **S1** ✓ |
 
 ## Open against this episode
 
@@ -42,7 +47,7 @@ counts are never the argument that a frame is good.
 | 1 | ~~D1 opening (E steam dodge · A escaping mug · A→E)~~ **superseded 16 Dec** — the film opens on the terrace (concept v4 §9) | closed |
 | 2 | ~~D4 last frame~~ **closed 15 Dec**; ~~D4'~~ **superseded 16 Dec** — the loop pair is terrace → terrace, the absence marks move to the middle (v4 §9.4) | closed |
 | 3 | D7 arc ending (the Client leaves with Pam · leaves alone · open until the talking board) | Tomas |
-| 4 | D9 Don's glance, D5 Mom, D6 length | Tomas |
+| 4 | ~~D9~~ closed 16 Dec (Father not looking), ~~D5~~ closed (no Mom), D6 length (after the takes) | Tomas |
 | 5 | ~~`e17-parked-gags.md`~~ rows 1–2 retired, row 3 absorbed — **done 16 Dec** | closed |
 | 6 | ~~E16 concept §5 and STORYLINE *Open*~~ — **done 16 Dec**: the hearing stays in E16, the drop-flat is not used, the reflex lives in E17's tape shot | closed |
 | 7 | ~~`INDEX.md` and `STORYLINE.md` row 17~~ — **done 16 Dec**, STORYLINE v3.6 in both repos | closed |
@@ -58,7 +63,7 @@ counts are never the argument that a frame is good.
 |---|---|---|
 | Concept | 3 | **8** (v1–v4, the §8 and §9 appendices, v5, v6) — closed at v5 + v6 |
 | Outside coverage | 2 rounds | 2 |
-| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 0 |
+| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 2 (v1, v2) |
 | Board | 3 | 0 |
 | Motion tests | 3 each | 0 |
 | Polish | 5 | 0 |
