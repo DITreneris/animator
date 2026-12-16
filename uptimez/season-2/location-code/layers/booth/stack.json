@@ -1,0 +1,66 @@
+{
+  "view": "booth",
+  "size": [
+    540,
+    960
+  ],
+  "group": "club",
+  "title": "Velvet booth · interview",
+  "episodes": "10 11 14 16",
+  "controls": {
+    "print_mark": 1,
+    "interview": 1,
+    "lift": 1.0,
+    "drop": 0.0
+  },
+  "order": [
+    "velvet",
+    "stain",
+    "seated",
+    "table",
+    "cv",
+    "glass",
+    "hands"
+  ],
+  "layers": [
+    "velvet",
+    "stain",
+    "table",
+    "cv",
+    "glass"
+  ],
+  "slots": [
+    "seated",
+    "hands"
+  ],
+  "marks": {
+    "father": [
+      110,
+      387
+    ],
+    "guest": [
+      405,
+      387
+    ],
+    "stain": [
+      430,
+      610
+    ],
+    "glass": [
+      233,
+      539.0
+    ],
+    "cv": [
+      233,
+      539.0
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "velvet": "00_velvet.png",
+    "stain": "01_stain.png",
+    "table": "02_table.png",
+    "cv": "03_cv.png",
+    "glass": "04_glass.png"
+  }
+}

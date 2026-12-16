@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="764" viewBox="0 0 1200 764"><title>Father’s club | proposed floor plan and movement</title>
+<g id="architecture">
+<rect x="0" y="0" width="1200" height="764" rx="0" fill="#F1EEE8" stroke="none" stroke-width="2"/>
+<rect x="165" y="38" width="765" height="570" rx="0" fill="#fffdf9" stroke="#1d2941" stroke-width="8"/>
+<rect x="170" y="43" width="755" height="166" rx="0" fill="#e7d6d6" stroke="none" stroke-width="2"/>
+<rect x="728" y="43" width="197" height="166" rx="0" fill="#dedcea" stroke="none" stroke-width="2"/>
+<path d="M171 212 H926" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<path d="M931 103 V195" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#F1EEE8" stroke-width="16"/>
+<path d="M464 607 H594" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#F1EEE8" stroke-width="18"/>
+<path d="M463 609 L463 562 M594 609 V562" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="5"/>
+<path d="M0 690 H1200" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#CEC8C4" stroke-width="4"/>
+<path d="M959 38 V670" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#cec8c4" stroke-width="3"/>
+<text x="400" y="82" fill="#211d27" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="25" font-weight="700">STAGE</text>
+<text x="828" y="81" fill="#211d27" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="20" font-weight="700">RIGHT WING</text>
+<text x="1103" y="356" fill="#3d5da5" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="21" font-weight="700">Car lane</text>
+<text x="1106" y="382" fill="#3d5da5" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="17" font-weight="400">to shutter</text>
+<text x="1027" y="730" fill="#3d5da5" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="21" font-weight="700">Drop-off</text>
+<text x="263" y="733" fill="#1d2941" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="19" font-weight="700">Public pavement</text>
+<text x="664" y="648" fill="#1d2941" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="20" font-weight="700">Door</text>
+<text x="666" y="671" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="16" font-weight="700">01</text>
+<text x="828" y="188" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="18" font-weight="700">04</text>
+<text x="401" y="187" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="18" font-weight="700">03  /  10</text>
+<text x="552" y="31" fill="#676b74" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="17" font-weight="500">BACK WALL</text>
+<rect x="967" y="122" width="167" height="47" rx="1" fill="#e2e4ec" stroke="none" stroke-width="2"/>
+<rect x="206" y="197" width="43" height="28" rx="0" fill="#781a36" stroke="none" stroke-width="2"/>
+<path d="M214 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<path d="M223 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<path d="M232 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<path d="M241 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<rect x="683" y="197" width="43" height="28" rx="0" fill="#781a36" stroke="none" stroke-width="2"/>
+<path d="M691 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<path d="M700 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<path d="M709 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<path d="M718 199 v24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#521025" stroke-width="3"/>
+<path d="M249 212 H683" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ad2143" stroke-width="3"/>
+<text x="469" y="242" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="17" font-weight="400">Side-draw curtain</text>
+<rect x="173" y="284" width="122" height="137" rx="7" fill="#efd3d6" stroke="#781a36" stroke-width="3"/>
+<rect x="181" y="351" width="106" height="52" rx="8" fill="#781a36" stroke="none" stroke-width="2"/>
+<rect x="182" y="301" width="72" height="29" rx="7" fill="#b57656" stroke="none" stroke-width="2"/>
+<text x="86" y="333" fill="#1d2941" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="21" font-weight="700">VIP booth</text>
+<text x="86" y="361" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="18" font-weight="700">08</text>
+<path d="M132 344 H175" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#781a36" stroke-width="2"/>
+<text x="787" y="462" fill="#1d2941" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="20" font-weight="700">Valet / refunds</text>
+<text x="787" y="487" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="18" font-weight="700">02</text>
+<rect x="679" y="519" width="234" height="80" rx="0" fill="#f1e4c9" stroke="#1d2941" stroke-width="2"/>
+<rect x="670" y="501" width="252" height="22" rx="0" fill="#bb7f50" stroke="#1d2941" stroke-width="3"/>
+<rect x="787" y="495" width="13" height="28" rx="0" fill="#1d2941" stroke="none" stroke-width="2"/>
+<text x="737" y="563" fill="#211d27" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="21" font-weight="700">A</text>
+<text x="861" y="563" fill="#211d27" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="21" font-weight="700">B</text>
+<rect x="349" y="303" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M351 327 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="349" y="351" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M351 375 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="349" y="399" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M351 423 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="404" y="303" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M406 327 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="404" y="351" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M406 375 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="404" y="399" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M406 423 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="607" y="303" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M609 327 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="607" y="351" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M609 375 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="607" y="399" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M609 423 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="662" y="303" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M664 327 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="662" y="351" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M664 375 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<rect x="662" y="399" width="37" height="28" rx="6" fill="#e4ddd4" stroke="#1d2941" stroke-width="2"/>
+<path d="M664 423 h33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#1d2941" stroke-width="4"/>
+<text x="780" y="313" fill="#1d2941" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="19" font-weight="700">Finalists</text>
+<text x="781" y="341" fill="#1d2941" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="17" font-weight="400">at the light</text>
+<circle cx="466" cy="623" r="9" fill="#ddb054" stroke="#1d2941" stroke-width="2"/>
+<circle cx="594" cy="623" r="9" fill="#ddb054" stroke="#1d2941" stroke-width="2"/>
+<path d="M468 624 Q530 647 593 624" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#781a36" stroke-width="5"/>
+</g>
+<g id="routes">
+<path d="M531 728 L531 540 L632 540 L632 485 L697 485" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#027e72" stroke-width="7"/>
+<path d="M682.78 494.32 L697.00 485.00 L682.78 475.68" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#027e72" stroke-width="7"/>
+<path d="M700 456 L532 456 L532 283" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#027e72" stroke-width="7"/>
+<path d="M541.32 297.22 L532.00 283.00 L522.68 297.22" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#027e72" stroke-width="7"/>
+<path d="M1028 651 L1028 414 L1028 146 L477 146" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#3d5da5" stroke-width="8"/>
+<path d="M492.89 135.59 L477.00 146.00 L492.89 156.41" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#3d5da5" stroke-width="8"/>
+<path d="M287 296 L287 255 L248 217" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ad2143" stroke-width="8"/>
+<path d="M263.70 220.06 L248.00 217.00 L251.47 232.62" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ad2143" stroke-width="8"/>
+<circle cx="287" cy="295" r="10" fill="#ad2143" stroke="none" stroke-width="0"/>
+<text x="335" y="277" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="19" font-weight="700">Don</text>
+<text x="1058" y="102" fill="#3d5da5" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="19" font-weight="700">Loading shutter</text>
+<text x="418" y="601" fill="#781a36" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="18" font-weight="700">Rope</text>
+<text x="551" y="370" fill="#027e72" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="start" font-size="17" font-weight="400">Aisle</text>
+<text x="217" y="261" fill="#ad2143" font-family="Inter,DejaVu Sans,sans-serif" text-anchor="middle" font-size="17" font-weight="700">Hook</text>
+</g>
+</svg>

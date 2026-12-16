@@ -1,0 +1,46 @@
+{
+  "view": "broadcast",
+  "size": [
+    460,
+    290
+  ],
+  "group": "downtime",
+  "title": "DOWNTIME · clean TV feed",
+  "episodes": "04 08 09",
+  "controls": {
+    "fry_height": 1.0
+  },
+  "order": [
+    "sunrise",
+    "presenters",
+    "fry",
+    "hands"
+  ],
+  "layers": [
+    "sunrise",
+    "fry"
+  ],
+  "slots": [
+    "presenters",
+    "hands"
+  ],
+  "marks": {
+    "host": [
+      106,
+      122
+    ],
+    "don": [
+      350,
+      122
+    ],
+    "fry": [
+      230,
+      224.0
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "sunrise": "00_sunrise.png",
+    "fry": "01_fry.png"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "view": "kiosk",
+  "size": [
+    540,
+    960
+  ],
+  "group": "bagels",
+  "title": "Bagels · exterior",
+  "episodes": "02",
+  "controls": {},
+  "order": [
+    "kiosk",
+    "badge",
+    "street"
+  ],
+  "layers": [
+    "kiosk",
+    "badge"
+  ],
+  "slots": [
+    "street"
+  ],
+  "marks": {
+    "sill": [
+      270,
+      608
+    ],
+    "sign": [
+      270,
+      254
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "kiosk": "00_kiosk.png",
+    "badge": "01_badge.png"
+  }
+}

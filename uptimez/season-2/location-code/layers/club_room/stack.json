@@ -1,0 +1,58 @@
+{
+  "view": "club_room",
+  "size": [
+    540,
+    960
+  ],
+  "group": "club",
+  "title": "The club · floor",
+  "episodes": "10 12 13 14 15 16",
+  "controls": {},
+  "order": [
+    "room",
+    "aisle",
+    "players",
+    "felt",
+    "hands"
+  ],
+  "layers": [
+    "room",
+    "felt"
+  ],
+  "slots": [
+    "aisle",
+    "players",
+    "hands"
+  ],
+  "marks": {
+    "door": [
+      484,
+      481
+    ],
+    "passage": [
+      353,
+      517
+    ],
+    "target": [
+      254,
+      668
+    ],
+    "booth": [
+      112,
+      421
+    ],
+    "don": [
+      165,
+      381
+    ],
+    "pam": [
+      346,
+      381
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "room": "00_room.png",
+    "felt": "01_felt.png"
+  }
+}

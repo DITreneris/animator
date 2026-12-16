@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><title>Overhead registration | ticket halves only</title>
+<g transform="translate(243 132) scale(1.46)"><g id="rack_0">
+<path d="M-102 0 L0 0 L0 17 L-21 32 L0 39 L0 45 L27 58 L0 73 L0 100 H-102 Z" stroke-linejoin="round" stroke-linecap="round" fill="#f9cd49" stroke="#211d27" stroke-width="3.8"/>
+<circle cx="-77" cy="50" r="10" fill="#fffdf5" stroke="#211d27" stroke-width="3.5"/>
+</g>
+<g id="guard_A" transform="translate(41 0)"><path d="M102 0 L0 0 L0 19 L23 33 L0 45 L0 83 L0 100 H102 Z" stroke-linejoin="round" stroke-linecap="round" fill="#f9cd49" stroke="#211d27" stroke-width="3.8"/>
+<path d="M72 12 V88" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ba8826" stroke-width="3"/>
+</g></g><g transform="translate(243 366) scale(1.46)"><g id="rack_1">
+<path d="M-102 0 L0 0 L0 17 L-21 32 L0 39 L0 45 L27 58 L0 73 L0 100 H-102 Z" stroke-linejoin="round" stroke-linecap="round" fill="#f9cd49" stroke="#211d27" stroke-width="3.8"/>
+<circle cx="-77" cy="50" r="10" fill="#fffdf5" stroke="#211d27" stroke-width="3.5"/>
+</g>
+<g id="guard_B" transform="translate(41 0)"><path d="M102 0 L0 0 L0 23 L0 51 L0 64 L24 77 L0 90 L0 100 H102 Z" stroke-linejoin="round" stroke-linecap="round" fill="#f9cd49" stroke="#211d27" stroke-width="3.8"/>
+<path d="M72 12 V88" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ba8826" stroke-width="3"/>
+</g></g><g transform="translate(243 600) scale(1.46)"><g id="rack_2">
+<path d="M-102 0 L0 0 L0 17 L-21 32 L0 39 L0 45 L27 58 L0 73 L0 100 H-102 Z" stroke-linejoin="round" stroke-linecap="round" fill="#f9cd49" stroke="#211d27" stroke-width="3.8"/>
+<circle cx="-77" cy="50" r="10" fill="#fffdf5" stroke="#211d27" stroke-width="3.5"/>
+</g>
+<g id="owner" transform="translate(0 0)"><path d="M102 0 L0 0 L0 17 L-21 32 L0 39 L0 45 L27 58 L0 73 L0 100 H102 Z" stroke-linejoin="round" stroke-linecap="round" fill="#f9cd49" stroke="#211d27" stroke-width="3.8"/>
+<path d="M72 12 V88" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ba8826" stroke-width="3"/>
+</g></g></svg>

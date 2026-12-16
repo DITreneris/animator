@@ -1,0 +1,78 @@
+{
+  "view": "convertible",
+  "size": [
+    540,
+    960
+  ],
+  "group": "convertible",
+  "title": "Courtesy car · hood camera",
+  "episodes": "18",
+  "controls": {
+    "distance": 0.12,
+    "steer": 0.5821456527114426,
+    "coffee": 1,
+    "day": 0
+  },
+  "order": [
+    "street",
+    "seats",
+    "passenger",
+    "driver",
+    "console",
+    "mug",
+    "holder_lip",
+    "wheel",
+    "hands",
+    "hood"
+  ],
+  "layers": [
+    "street",
+    "seats",
+    "console",
+    "mug",
+    "holder_lip",
+    "wheel",
+    "hood"
+  ],
+  "slots": [
+    "passenger",
+    "driver",
+    "hands"
+  ],
+  "marks": {
+    "driver": [
+      352,
+      472
+    ],
+    "eye_line": [
+      352,
+      493
+    ],
+    "rim": [
+      352,
+      610
+    ],
+    "mug": [
+      114,
+      697
+    ],
+    "wheel": [
+      352,
+      719
+    ],
+    "vanishing_point": [
+      270,
+      298
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "street": "00_street.png",
+    "seats": "01_seats.png",
+    "console": "02_console.png",
+    "mug": "03_mug.png",
+    "holder_lip": "04_holder_lip.png",
+    "wheel": "05_wheel.png",
+    "hood": "06_hood.png"
+  }
+}

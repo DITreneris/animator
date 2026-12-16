@@ -1,0 +1,87 @@
+{
+  "view": "game",
+  "size": [
+    540,
+    960
+  ],
+  "group": "club",
+  "title": "The Coaster · table",
+  "episodes": "12 14 15 16",
+  "controls": {
+    "stake": 1,
+    "play": 1,
+    "blue": 1.0,
+    "purple": 1.0,
+    "key_lift": 0
+  },
+  "order": [
+    "velvet",
+    "players",
+    "felt",
+    "dish",
+    "key",
+    "forearms",
+    "blue",
+    "purple",
+    "mug",
+    "hands"
+  ],
+  "layers": [
+    "velvet",
+    "felt",
+    "dish",
+    "key",
+    "blue",
+    "purple",
+    "mug"
+  ],
+  "slots": [
+    "players",
+    "forearms",
+    "hands"
+  ],
+  "marks": {
+    "blue": [
+      187.0,
+      609.0
+    ],
+    "purple": [
+      260.0,
+      609.0
+    ],
+    "mug": [
+      260.0,
+      609.0
+    ],
+    "don": [
+      122,
+      224
+    ],
+    "pam": [
+      406,
+      224
+    ],
+    "target": [
+      260,
+      609
+    ],
+    "dish": [
+      264,
+      441
+    ],
+    "key": [
+      264,
+      435
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "velvet": "00_velvet.png",
+    "felt": "01_felt.png",
+    "dish": "02_dish.png",
+    "key": "03_key.png",
+    "blue": "04_blue.png",
+    "purple": "05_purple.png",
+    "mug": "06_mug.png"
+  }
+}

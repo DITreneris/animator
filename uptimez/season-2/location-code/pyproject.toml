@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uptimez-s02-locations"
+version = "1.0.0"
+description = "Layered Cairo sets for UptimeZ Inc. — On the House"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pycairo>=1.20"]
+
+[project.scripts]
+uptimez-locations = "s02_locations.__main__:main"
+
+[tool.setuptools]
+packages = ["s02_locations"]
