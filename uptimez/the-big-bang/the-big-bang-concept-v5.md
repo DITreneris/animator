@@ -5,6 +5,8 @@ Civil War 5 of 5, the arc finale. **v5 adds no decision.** It folds v4, its two 
 in the room on D1 and closed on D4′, §9 had moved both to the terrace, and §8 had replaced the beat at
 0:04. The script is generated from one text; this is it.
 
+**Delta: [concept v6](the-big-bang-concept-v6.md)** (16 Dec: the Client saves Father; D5, D7, D12, D13, D14 closed). The script reads v5 + v6.
+
 v1–v4 are kept and are the record of how each pick was made: [v1](the-big-bang-concept-v1.md),
 [v2](the-big-bang-concept-v2.md), [v3](the-big-bang-concept-v3.md), [v4](the-big-bang-concept-v4.md).
 Where a sentence here differs from them, **this one is the later pick** and the source is named.
