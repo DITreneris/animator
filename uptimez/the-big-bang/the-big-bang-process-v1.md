@@ -1,0 +1,102 @@
+# The Big Bang (E17): working process v1 (16 Dec)
+
+This file governs the work on E17 *The Big Bang* from today until the master. It is written on the
+series process ([`../series/production-process-v2.md`](../series/production-process-v2.md)) and on E16's
+working process ([`../the-review/the-review-process-v1.md`](../the-review/the-review-process-v1.md)), which
+it copies where nothing differs. Source of the findings: the process audit of 16 Dec (ledger row "process
+audit"): E17 had no process file, its ledger was nine rows behind, its plates and Gemini kit lived only in
+the workspace, and set work had run ahead of the script.
+
+Ledger: [`the-big-bang-ledger.md`](the-big-bang-ledger.md). Every version of anything gets a row there
+**before** it is built. The text of record is [concept v5](the-big-bang-concept-v5.md).
+
+---
+
+## 0. Standing rules (Tomas's, apply to every step)
+
+E16's fifteen, with this film's names; 16 and 17 are new from the 16 Dec audit.
+
+1. **A question is not a task.** Answer it (cause first), touch nothing.
+2. **Do only what was named.** Before any change, one line: `Keičiu: X. Visa kita lieka.` Report other faults, don't fix them.
+3. **Canon first, every time**, in this order: STORYLINE → `DITreneris/uptimez` CANON.md → the set page (the Blueprint; the terrace) → the props table → the hands page (`docs/rules-hands-and-phones.md` in uptimez, wins over the copy) → **E16 *as built*** (its master's last frames) → `docs/lessons.md` for the topic, listed with numbers in the reply.
+4. **Never invent** a prop, room, size, hold or gesture. A new prop or a known prop in a new state gets a prop sheet and his approval first.
+5. **Hands:** rig hands only, one per wrist, never drawn over a rig's hand; no broken elbow, ever. Hand-jobs table read before every hand change. A new pose is a Gemini paint on that shot's work frame, cut out with the prop it touches (concept v4 §2).
+6. **A gate fault is a stop.** Never send a still or board that fails any gate. Gate counts are not proof that a frame is good.
+7. **Stills (.png) before video.** Look at each still at full size and 270 px with the checklist (every character: head, two arms, two hands; nothing cut at the edge; nothing over a face). **Send and wait: commit only after "tinka".**
+8. **No render after each small fix.** Batch the fixes; render (segment first) when the list is closed or he asks.
+9. **Two failed tries at one spot: stop.** Give options with pictures; no third try on my own.
+10. **Fix the essence before polish.** Don't change design or staging nobody asked for.
+11. **Jokes read in the picture.** No gag built on sound; sound only supports. Voices dry; effect only on the robot.
+12. **Bubbles** only through the series bubble canon (`speech.draw`, `rules-bubbles.md`, `series_look()`).
+13. **Vertical frame:** characters big, out of the bottom dead zone; narration at the top.
+14. **This film only.** E16 is a dependency, not this film's work; season 2 is read, never edited from here.
+15. **Branch:** `uptimez-the-big-bang-<step>` from `main`. **Push only when he says.**
+16. **Everything made for the film lives in the repo** the day it is made: his Gemini sources beside the work frame they were painted on (`gemini/`, as the prequel's), cameras in `src/` and `cameras/`. The workspace is not storage. *(New, 16 Dec: his 28 Gemini pictures, our 26 plates, stills and camera sheets, and the camera plan's code were found only in the workspace.)*
+17. **A change of story is a concept version**, whatever file it lands in. An appendix is counted. *(New, 16 Dec: §8 and §9 changed the opening and the ending as appendices to v4 and were not counted.)*
+
+## 1. Where E17 stands (16 Dec), against process v2
+
+| # | Stage | State |
+|---|---|---|
+| 0 | Start | branch, folder, ledger ✓. Canon read ✓ except **E16 as built** — no master yet (blocker) |
+| 0.5 | Concept | **closed at v5** (7 changes on a budget of 3; each has its why in the ledger). Stop 1 passed on his picks; open items in v5 §7 belong to the script |
+| 1 | Script | not started |
+| 2 · 2.5 | Voices · talking board | not started |
+| 3a | Look (new character looks) | none needed so far (no new costume); re-check at the script |
+| 3b | Sets and props | **studies made ahead of order**: the room after the bang (grill), the CCTV key, the blast cameras, plate B2's stages, the terrace draft. **Frozen** (§2) |
+| 4–12 | Scene file → close | not started |
+
+## 2. What the order slip costs, and the rule from here
+
+Process v2 puts sets and props (3b) after the talking board. On E17 they came before the script, most
+of them at his request. The cost has already shown once: the terrace (§9) moved the opening and the end,
+and D4′ disappeared with everything that would have been drawn for it.
+
+**From here:** the 3b studies stay as they are — kept, not extended, not polished — until the talking
+board says which shots survive. The two exceptions are the ones the script needs to exist at all: the
+terrace's numbers (D17, a page decision, no drawing) and B1's three stages if the script keeps B1.
+
+## 3. Phases and stops (from today)
+
+| # | Phase | Output | Pass | Budget | Stop |
+|---|---|---|---|---|---|
+| **P0** | Tidy | this file; the ledger caught up; `gemini/`, `cameras/`, `src/bb_cams.py` in the repo; concept v5 | `bb_cams.py` rebuilds its plan byte-identical ✓ | — | his word to push |
+| **P1** | Canon catch-up (paper) | his word on: STORYLINE row 17 (now contradicts his picks: soot vs gold, no terrace, no torn tape); `INDEX.md` row 17; `e17-parked-gags.md` rows 1–2 → retired; E16 concept §5 (the drop moves to E17); the terrace page D17 | the two repos' STORYLINE versions named | 1 | **S0** |
+| **P2** | Script | `src/bb_scenes.py` → generated `the-big-bang-script-v1.md`; **with it** (process v2 rule 7): the gag map (no gap over 6 s without a physical joke; the terrace pair counted), the canon check (E16 as built, if mastered; otherwise named as missing), the hand-jobs table (v5 §8). Closes D18, D19, D20, D5, D6 (provisional), D7, D9, D13, D14 | G0 (the 0:01 joke named with its frame), G1 (v5 §5), line budget (10), every turn an action | 4 | **S1** |
+| **P3** | Voices | phoneme check; auditions; dry takes; timing JSON | every take heard in the mix, word by word; the real length | — | **S2** |
+| **P4** | Talking board | board frames at sketch level on the real rigs, cut to the takes; the people test (§4) | 2–3 people, sound on; 3 cold agents on frames | 2 | **S3** |
+| **P5** | Sets and props (3b) | the surviving shots only: terrace lock, the room's post-bang states, props sheets (cup, invoice, torn tape, wad, APPROVED page), B1 stages | earlier work md5-identical; set_gate with E17's marks; silhouettes for pending hand rows | 3 per sheet | per sheet |
+| **P6** | Scene file and board | key frame per shot, generated; the hardest beats alone first: **the seam (terrace → terrace)**, **the bang's three keys**, **Pam's crossing** | G2, G3, `set_gate`, hand gate, prop gate; G4 on the whole board with the loop question | 3 | **S4** |
+| **P7** | Animation, by risk | segment renders: (1) the seam and the 0:01 pair, (2) the bang and the aftermath, (3) Don's reading (held keys), (4) the rest | all gates on every drawing; `motion_gate`, `loop_gate` (lesson 294) | 3 per segment | per segment |
+| **P8** | Rough cut · polish · master · close | as E16's P6–P8: 540 with sound, numbered fix lists, 1080 master, cover, film doc as built, lessons, INDEX / STORYLINE / CANON rows (the terrace as a set), tag `uptimez-the-big-bang-17` | G5 on the final AAC; the series font present (lesson 296); cover at 120 px | 5 polish | **S5**, **S6** |
+
+**Blocker:** P5 onward needs E16's master (the canon read of E16 *as built*). P1–P4 run now.
+
+## 4. Deferred-reads register (closes at the talking board, or is cut / escalated)
+
+| # | Read | Question for the people | If it fails twice |
+|---|---|---|---|
+| R1 | P1 Don reads, not decides, because Father watches | "What was funny about Don?" → *impressing his father instead of doing his job* | options with pictures |
+| R2 | P2 one approval would have stopped the machine | "Could it have been prevented?" → *yes, repeatedly* | the panel insert held longer |
+| R3 | P4 Pam crosses for the Client | "Why did Pam cross?" | her direction of travel |
+| R4 | P7 the empty throne = Don is gone | "What happened to Don?" | the page landing on the seat, held |
+| R5 | P8 the Client lives | "Did the Client survive?" | the soot cough, in picture |
+| R6 | **P9 the terrace frame** | "What changed between the first and the last shot?" → *Don is gone* | the end held longer |
+| R7 | The $80 invoice reads as the cause — on the way out, not the way in | "What did the old man throw off the roof?" | — (it is meant to be missed first) |
+| R8 | Father stays deniable | "Did Father plan it?" → *uncertain* is the pass; *yes* is a fail | the line is changed, not the staging |
+| R9 | Dark comedy, not slapstick | "What was the funniest moment?" — if everyone names the explosion, the film has failed | back to the script |
+| R10 | Pace | "Where did it get slow?" | trim at the script |
+
+## 5. What every stop sends
+
+1. The file and one line on what changed.
+2. Gates with evidence, and what was **not** checked.
+3. The ledger's rows since the last stop, with budget counts.
+4. Open decisions as multiple choice, recommended first.
+5. Risks seen on rereading.
+
+## 6. Done means
+
+A master that passes every gate, read correctly by three cold viewers on the protect list (P1–P9), judged
+funny at the end by the talking-board people, with the ledger showing every over-budget version's reason,
+every picture made for it in the repo, and nothing approved broken on the way.
