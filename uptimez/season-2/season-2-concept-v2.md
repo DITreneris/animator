@@ -124,6 +124,8 @@ Every row needs a physical joke by 0:01 (rule 8). The hooks below are first prop
 
 ## 7. Sets and assets
 
+**What exists and what is missing, in full: [`season-2-assets-v1.md`](season-2-assets-v1.md)** (16 Dec, checked against uptimez `main` `741467b`).
+
 | Place | State |
 |---|---|
 | The office (canon room), front desk | built |
