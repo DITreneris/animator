@@ -109,3 +109,32 @@ NORMAL label, the off-screen cough, the body, and $49,999 against $80 in one fra
 
 Next after the picks: **S1**, then script v1 generated from `src/bb_scenes.py`, with the hand-jobs
 table taken from §4 as it stands.
+
+---
+
+## 8. Priedas (16 Dec): the tape, and Don's mark at the machine
+
+Tomas, 16 Dec: Don must stand closest to the machine, because it kills him. His mark is **(780,
+FRONT)** — between the desk and his own door, the machine (800) at his shoulder. Nobody can stand
+nearer: Pam is behind the desk (694, BACK), the Client at 640.
+
+That puts Don **across his own tape line** (the tape runs at x 603; the floor reads "DON ←", so his
+side is the left). Tomas's pick for how it happens: **Don tears up that stretch of tape himself, to
+be seen doing it by Father** — a CEO does not need lines. He does it for the look, not for peace.
+
+**Only that stretch goes.** The line keeps its run and gains a gap; the rest still burns away in the
+blast, so row 17's end image ("the tape is burnt away, no sides left") survives, and Pam still has a
+line to cross for the Client (P4).
+
+So the finale's deaths are his own twice over: he dies on the far side of a line he drew, in the gap
+he tore open himself, holding the approval that would have stopped the machine.
+
+**What this changes:**
+
+| # | Change |
+|---|---|
+| 1 | §4's line "the Client puts the offer down on Don's side and does not cross" is replaced: Don opens the gap himself before the reading |
+| 2 | New prop state: the tape with a torn gap (its own sheet, 10 Dec rule). Plus the wad of torn tape in Don's hand — where it ends up is open |
+| 3 | One hand job: Don peeling the tape. Don's D sheet or one Gemini paint on that shot's work frame |
+| 4 | D1 (the 0:01 joke) is affected: this beat is a candidate for it, see below |
+| 5 | P4 unchanged; row 17 unchanged; the burnt-tape ending unchanged |
