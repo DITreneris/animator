@@ -28,6 +28,10 @@ counts are never the argument that a frame is good.
 | 16 Dec | 0 | process audit | — | no process document for E17; this ledger nine rows behind; plates, cameras and his Gemini kit only in the workspace; stage 3b done before stage 1; concept budget table stale (said 2 of 3) | Tomas ("analizuok … ar turim proceso dokumenta") | — | — | — |
 | 16 Dec | 0 | tidy | — | `gemini/` (his sources beside the work frames, `index.md`), `cameras/`, `src/bb_cams.py` moved into the repo; this ledger caught up; `the-big-bang-process-v1.md` written | Tomas ("sutvarkom ir paruosiam procesa") | `bb_cams.py` rebuilds the camera plan byte-identical | — | — |
 | 16 Dec | 0.5 | concept | **v5** | one text of record: v4 with §8, §9 and D16 folded in, **no new decision**; v1–v4 kept. After v5 the concept is closed: the next change of story is the script | Tomas (same) | G0, G1 restated | **7th of 3** | why: v4 and its two appendices contradicted each other (D1, D4′, the opening, the end image); the script must be generated from one text |
+| 16 Dec | 0.5 | /grill-me before the script | — | closes v5 §7: **P9** the closing T0 gets a smoke column from the 6th floor, both clean · **D18** the Client: "He's finished." · **D19** his reflex in the tape shot, background, no added time · **D17** the terrace locked as drafted, day, no stair door, the near table cropped · **D20** frame 0 is the cup, the smoke's vanishing is the jump back. Written into v5, `terrace-set.md`, process v1 | Tomas ("įrašyk") | — | — | not a concept version: open items closed, nothing decided changed |
+| 16 Dec | P1 | /grill-me: canon catch-up and the script's open items | — | STORYLINE in **both repos as v3.6**; **D13** the robot at the socket and **D14** Pam's extinguisher (both in; recommended was D13 only); **D7** the Client walks past Pam without a look; **new: the Client saves Father** after the blast, while Pam puts out the fire, out through the blown door; **D12** the portrait clean, no ribbon (read from "matomas pro išmuštas duris"); **D5** no Mom | Tomas | — | — | — |
+| 16 Dec | 0.5 | concept | **v6** | delta on v5: the Client saves Father (new story → a version, process v1 rule 17); D5, D7, D12, D13, D14 closed; the aftermath in five beats; P10 added | Tomas ("proceed") | — | **8th of 3** | why: a new story beat from him, before the script; v5 + v6 are the script's source |
+| 16 Dec | P1 | canon catch-up | — | `STORYLINE.md` v3.6 here and in DITreneris/uptimez (one text again: KEVIN, THE CLOUD and item 4 came back from the canon repo; row 17 = v5 + v6); `INDEX.md` row 17; `e17-parked-gags.md` rows 1–2 retired, 3 absorbed; E16 concept v7.1 §5 note | Tomas ("proceed") | the two STORYLINE copies diffed identical | — | — |
 
 ## Open against this episode
 
@@ -37,12 +41,12 @@ counts are never the argument that a frame is good.
 | 2 | ~~D4 last frame~~ **closed 15 Dec**; ~~D4'~~ **superseded 16 Dec** — the loop pair is terrace → terrace, the absence marks move to the middle (v4 §9.4) | closed |
 | 3 | D7 arc ending (the Client leaves with Pam · leaves alone · open until the talking board) | Tomas |
 | 4 | D9 Don's glance, D5 Mom, D6 length | Tomas |
-| 5 | `the-review/e17-parked-gags.md` rows 1–2 move from *parked* to **retired** | awaiting his word |
-| 6 | `the-review-concept-v7.1.md` §5 and `STORYLINE.md` *Open*: the drop moves to E17, the hearing stays in E16 | awaiting his word |
-| 7 | `INDEX.md` and `STORYLINE.md` row 17 updated from the bible's draft to this concept. **Row 17 now contradicts his picks**: the throne "black with soot" (he picked untouched gold), no terrace, no torn tape | on his word (process v1: before the script) |
+| 5 | ~~`e17-parked-gags.md`~~ rows 1–2 retired, row 3 absorbed — **done 16 Dec** | closed |
+| 6 | ~~E16 concept §5 and STORYLINE *Open*~~ — **done 16 Dec**: the hearing stays in E16, the drop-flat is not used, the reflex lives in E17's tape shot | closed |
+| 7 | ~~`INDEX.md` and `STORYLINE.md` row 17~~ — **done 16 Dec**, STORYLINE v3.6 in both repos | closed |
 | 8 | E16's master | **blocker** for any drawing here — the 3b plates and the terrace draft were made in spite of it, as studies; none is a shot until the script and the board |
-| 10 | ~~**D16** Father's deniable reply~~ **closed 16 Dec** — "He never pays for anything." · **D17** terrace set page + cameras · **D18** the Client's line vs season 2's arrest (v4 §9) | D17, D18 Tomas |
-| 11 | **D19** where the Client's reflex (P8's plant) lives now that opening E is gone · **D20** the seam's place (concept v5 §3) | Tomas, at the script |
+| 10 | ~~D16~~ "He never pays for anything." · ~~D17~~ terrace locked, day · ~~D18~~ "He's finished." — **all closed 16 Dec** | closed |
+| 11 | ~~D19~~ the reflex in the tape shot · ~~D20~~ frame 0 is the cup — **closed 16 Dec** (grill) | closed |
 | 12 | The order from here: [`the-big-bang-process-v1.md`](the-big-bang-process-v1.md) §3 — P1 canon catch-up, then the script; 3b frozen until the talking board | — |
 | 9 | E16 script v9 keep-list: `6.9b` (needle red) and `3.6` (the tick) | confirm when v9 is generated. With opening E, 3.6 stops being load-bearing |
 
@@ -50,7 +54,7 @@ counts are never the argument that a frame is good.
 
 | Item | Budget | Used |
 |---|---|---|
-| Concept | 3 | **7** (v1–v4, the §8 and §9 appendices, v5) — closed at v5 |
+| Concept | 3 | **8** (v1–v4, the §8 and §9 appendices, v5, v6) — closed at v5 + v6 |
 | Outside coverage | 2 rounds | 2 |
 | Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 0 |
 | Board | 3 | 0 |

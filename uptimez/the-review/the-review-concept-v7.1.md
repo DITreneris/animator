@@ -115,7 +115,7 @@ Don folds REVIEW · TOMORROW the same way as in frame 0 and wedges it under the 
 
 - The needle has climbed into the red, and the machine sits at the counter edge.
 - **The $80 repair invoice is in Father's pocket, still unpaid.** The machine was never repaired.
-- The Client hears a machine go wrong before anyone else, and drops flat. That is why he survives the explosion.
+- The Client hears a machine go wrong before anyone else (3.6). *(16 Dec, E17 concept v5 + v6: the drop-flat is not used; in E17 his reflex is leaning out of the machine's line without looking, and Pam crosses the tape for him. That is why he survives.)*
 - Father has two candidates and has taken both proofs with him.
 - The robot is openly after the throne. Don holds it only by withholding "Approved."; the CEO seat can be handed over only by the CEO.
 
