@@ -9,7 +9,7 @@ v1–v4 are kept and are the record of how each pick was made: [v1](the-big-bang
 [v2](the-big-bang-concept-v2.md), [v3](the-big-bang-concept-v3.md), [v4](the-big-bang-concept-v4.md).
 Where a sentence here differs from them, **this one is the later pick** and the source is named.
 
-Budget: concept 3, **this is the 7th change** (ledger, 16 Dec, with its why). **The concept closes
+Budget: concept 3, **this is the 7th change**; the 16 Dec grill's picks close v5 §7 items D17–D20 and change nothing already decided, so they are recorded here without a new version (ledger, 16 Dec, with its why). **The concept closes
 here.** The next change of story is the script (stage 1), generated from `src/bb_scenes.py`.
 
 **Nothing is drawn from this file.** The plates and the terrace draft that exist are studies made out
@@ -65,8 +65,8 @@ until the script is generated.
 |---|---|---|---|
 | **0:00–0:01** | terrace · T0 → T2 | **Frame 0.** The Client's fist closes on a paper DOWNTIME cup. **The 0:01 joke, physical** | v4 §9.1 |
 | 0:01–0:03 | T0 → T1 | Father answers: from his inside pocket the unpaid **$80** repair invoice, crumpled, let go over the rail | v4 §9.1 |
-| 0:03–0:06 | T0 | CLIENT: *"I will kill him."* FATHER, not looking at him, over the paper as it goes: ***"He never pays for anything."*** | v4 §9.3, D16; the Client's line is D18 |
-| 0:06–0:10 | room · W · T | **Don tears up his own stretch of tape**, to be seen doing it by Father — a CEO does not need lines. He takes his mark at the machine (780, FRONT): nobody stands nearer | v4 §8 (replaces v2's "the Client puts the offer down on Don's side") |
+| 0:03–0:06 | T0 | CLIENT: ***"He's finished."*** FATHER, not looking at him, over the paper as it goes: ***"He never pays for anything."*** | v4 §9.3, D16; D18 (grill 16 Dec) |
+| 0:06–0:10 | room · W · T | **Don tears up his own stretch of tape**, to be seen doing it by Father — a CEO does not need lines. He takes his mark at the machine (780, FRONT): nobody stands nearer. **In the background, the machine puffs steam at the Client and he leans out of its line without looking** — as he caught the mug in E16. Nobody sees it | v4 §8 (replaces v2's "the Client puts the offer down on Don's side"); the reflex: D19 (grill 16 Dec) |
 | 0:10–0:17 | T | The Client brings the offer. The robot: *"Human approval required."* Don **begins to read**, checks whether Father is watching; the Client checks his watch; Don reads **slower** | v2 §4 |
 | 0:17–0:24 | E · L | The machine gets louder. **Father moves his folding chair farther away** — seated → cut → seated farther off | v2 §4, v4 §5 |
 | 0:24–0:31 | R | **Sofía holds up the HR card**; the robot examines it and turns back to Don | v2 §4 |
@@ -77,17 +77,18 @@ until the script is generated.
 | 0:52–0:54 | B2 · flash · CCTV | **The bang as three held keys:** the machine bursting (B2), the white flash that takes Don out of frame (code, not paint), the whole room mid-blow on the **CCTV** (16:9 inside the frame). Silence after | grill 16 Dec; wide-shot v1 |
 | 0:54–1:02 | W · BD · T | **The aftermath, four marks over three shots:** the throne **untouched gold** in the blackened room; Don's **smoking shoes** on his mark; **the portrait** through the blown glass door, its blind on one cord; the signed **APPROVED** page drifting onto the empty seat. Beyond the burnt tape, sooty and alive: the Client, Pam beside him; Father's chair still farther off; Sofía with her card. Pam's runner line | v3 §2; grill 16 Dec (gold, not soot) |
 | 1:02–1:05 | T | The robot, to the empty throne: ***"Human approval required."*** Hold | v3 §2 |
-| **1:05–1:09** | terrace · **T0** | **The same camera and the same two men as frame 0.** FATHER: ***"Rest in peace."*** The Client's hand is back in its frame-0 state. Loop | v4 §9.1–9.2 |
+| **1:05–1:09** | terrace · **T0** | **The same camera and the same two men as frame 0, both clean — and behind them, over the rail, a column of smoke rising from the 6th floor below.** FATHER: ***"Rest in peace."*** The Client's hand is back in its frame-0 state. Loop | v4 §9.1–9.2; the smoke: grill 16 Dec |
 
-**The seam.** The last frame is frame 0's camera with one thing changed: Don. Tomas: *"Kerpam prieš
-Client 'I will kill him'"* — read here as the loop's cut landing at frame 0, the two physical actions
-(cup, invoice) between it and the Client's line. To confirm at the script (D20).
+**The seam** (D20, closed by his 0:01 pick): the last frame is T0 with the smoke and "Rest in peace.";
+frame 0 is T0 without it, the fist closing on the cup. The cup and the invoice come before "He's
+finished." **The smoke vanishing across the seam is the jump back to "before"** — the one thing that
+changes, and it reads on mute. Don is never on the terrace; the smoke is what stands for him.
 
 ## 4. Lines — ten
 
 | Who | Line | Where |
 |---|---|---|
-| Client | *"I will kill him."* — **D18 open** (season 2 jails him for signatures; this line can be read as murder) | terrace |
+| Client | *"He's finished."* — business on the way in, death on the way out; rhymes with Don's "I've finished."; cannot read as a plan, so season 2's arrest for signatures stays clean (D18) | terrace |
 | Father | *"He never pays for anything."* | terrace, D16 closed |
 | Robot | *"Human approval required."* | 0:10 |
 | Don | *"I'm reading."* | 0:31 |
@@ -112,10 +113,10 @@ Under process v2's mark (over 20 needs a reason). No gag is built on a line or a
 | P6 | The tape is gone = no sides left | hold the frame |
 | P7 | **The empty throne = Don is gone** — without a body | a held insert of the page landing on the seat |
 | P8 | **The Client is alive** | he coughs out soot on the cut (picture, not sound) |
-| **P9** | **The two terrace shots are one place, one camera, one pair — minus Don** | the same frame, held longer at the end |
+| **P9** | **The two terrace shots are one place, one camera, one pair — and at the end the smoke rises behind them** | the smoke denser, the end held longer |
 
-P8's plant has lost its place: v3 planted the Client's reflex at 0:00 (opening E, the steam dodge),
-and the terrace replaced that opening. **D19.**
+P8's plant: v3 planted the Client's reflex at 0:00 (opening E); the terrace replaced that opening, so
+the reflex moves into the tape shot (0:06–0:10), in the background, at no added time (D19).
 
 ## 6. What is closed (not to be re-proposed)
 
@@ -131,6 +132,11 @@ and the terrace replaced that opening. **D19.**
 | Don tears his own stretch of tape; the rest still burns away | Tomas | 16 Dec |
 | The terrace frames the film; the 0:01 pair (cup, invoice) | Tomas | 16 Dec |
 | Father: *"He never pays for anything."* | Tomas (D16) | 16 Dec |
+| The closing terrace shot: the smoke column from the 6th floor behind them, both clean (P9 reads on mute) | grill | 16 Dec |
+| The Client's line: **"He's finished."** (D18) | grill | 16 Dec |
+| The Client's reflex planted in the tape shot, background, no added time (D19) | grill | 16 Dec |
+| The terrace locked as drafted, **day** (E16 is night, "REVIEW TOMORROW"), no stair door, the near table cropped (D17) | grill | 16 Dec |
+| The seam: frame 0 is the cup; the smoke vanishing is the jump back (D20) | from his 0:01 pick | 16 Dec |
 | Superseded: D1 (the room's openings A, E, A→E), D4′ (the throne or the machine as loop pair), D10 as a pocket shot (the $80 is now on the terrace) | — | 16 Dec |
 
 Every rejection in v2 §5 and v3 §6 stands: the throne and $49,999 gags, the policing robot, the NORMAL
@@ -141,11 +147,7 @@ label, the off-screen cough, the body, "Customer status: terminated.", and Fathe
 
 | # | Item | Blocks |
 |---|---|---|
-| **D17** | the terrace set: lock the draft's numbers, day or dusk, the stair door seen or not, the near table | any terrace drawing |
-| **D18** | the Client's line on the terrace vs season 2's arrest | the script |
-| **D19** | where the Client's reflex (P8's plant) now lives, since opening E is gone | the script |
-| **D20** | the seam: confirm §3's reading of "kerpam prieš 'I will kill him'" | the script |
-| D5 · D6 · D7 · D9 | Mom · length · the arc's ending (the Client leaves with Pam, alone, or open) · Don's glance | the script (D6 after the takes) |
+| D5 · D6 · D7 · D9 | Mom · length · how the Client leaves Pam after the blast (the terrace ending already puts him on the roof with Father) · Don's glance | the script (D6 after the takes) |
 | D11 | the blast's register — smoking shoes picked; the rest stays an absence | the board |
 | D12 | the portrait is in (grill mark); **the ribbon inside E17 or not** (season 2 needs it clean and straight) | the board |
 | D13 · D14 | the robot's gripper at the socket · Pam's extinguisher | the script |

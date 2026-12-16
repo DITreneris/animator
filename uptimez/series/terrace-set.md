@@ -1,6 +1,6 @@
 # The roof terrace set — draft v1 (16 Dec 2026)
 
-**Status: draft, for Tomas's approval. Nothing is drawn for a film until this page is locked (D17).**
+**Status: LOCKED 16 Dec (Tomas, /grill-me, D17): as drafted, day, no stair door, the near table cropped.** The numbers below are the set; a change goes through this page first.
 
 The terrace frames *The Big Bang* (E17): frame 0 and the last frame are here, and the blast sits
 between them. See [`../the-big-bang/the-big-bang-concept-v4.md`](../the-big-bang/the-big-bang-concept-v4.md) §9.
@@ -100,11 +100,12 @@ Three, all Gemini paints on this set's work frames, cut out with the prop (the h
 2. Father taking the sheet from an inside pocket (T0)
 3. Father's hand opening, the crumpled sheet leaving it over the rail (T1)
 
-## Open
+## Decided (16 Dec, /grill-me)
 
-| # | Item |
-|---|---|
-| 1 | **Lock or change the numbers above** (D17). Nothing is drawn until then |
-| 2 | Day or dusk. Drafted as day; dusk would cost a second palette and the string lights would have a job |
-| 3 | Whether the stair door is seen opening (how they got up here) or the scene simply starts with them there |
-| 4 | The near table at (13.0, 4.6): keep it in frame at the right, or crop it out |
+| # | Item | Pick |
+|---|---|---|
+| 1 | The numbers | locked as drafted |
+| 2 | Time of day | **day** — E16 is night and its throne says REVIEW TOMORROW, so E17 is the next day |
+| 3 | The stair door | not seen: the scene starts with them there |
+| 4 | The near table at (13.0, 4.6) | cropped out of T0 |
+| 5 | **The last shot's state** | T0 with **a column of smoke rising from the 6th floor** over the rail behind them; both men clean. Frame 0 has none. One smoke layer, drawn on this set, is the only new piece |
