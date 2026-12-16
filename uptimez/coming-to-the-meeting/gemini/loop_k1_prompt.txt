@@ -1,0 +1,7 @@
+Coming to the Meeting, the last frame leading back to the first. Two files are attached:
+- loop_k1_work.png: the picture to edit (1080 x 1920). An office at night: Don, a bald man asleep, slumped sideways across a big black-and-gold throne with a gold crown on top; a paper tag "REVIEW TOMORROW" hangs from the crown; a report lies on his chest; an arrow and the letters "DON" on the floor. The empty wall is on the left.
+- loop_k1_ref_pam.png: a reference only. It shows Pam, the assistant who will appear: brown bob with a grey hairband, round glasses, purple cardigan with white buttons and a lanyard badge, a red-and-white checked rag in her hand, wiping Don's bald head while he sleeps.
+
+Edit loop_k1_work.png; do not make a new picture. Keep the same camera, framing, crop and size (1080 x 1920), Don, the throne, the crown, the tag, the report and the floor exactly as they are; keep the tag's text exactly "REVIEW TOMORROW". The same flat paper cut-out cartoon style with thick dark-brown outlines and no shading. No other text, no motion lines, no symbols.
+
+The edit: only Pam's arm comes into the picture from the left edge: her purple cardigan sleeve with a white cuff and her hand holding the red-and-white checked rag (as in loop_k1_ref_pam.png), reaching toward Don's bald head, the rag just touching the top of his scalp. We do not see the rest of Pam. Don does not wake.

@@ -1,0 +1,7 @@
+Coming to the Meeting 3.1a, the print on the glass. Two files are attached:
+- print_3_1a_work.png: the picture to edit (900 x 1680). An office at night seen through a tall glass door: a big bodyguard (black suit, white shirt, black tie, short black hair, black sunglasses, a coiled earpiece wire) stands just behind the glass, bowed forward, his forehead and sunglasses pressed against the glass, hands clasped in front. The glass door is slightly open. Behind him: a window blind.
+- print_3_1a_ref.png: a reference only. It shows how the print on the glass looks later in the film: a pale, greasy oval of a forehead and nose with two small rounded marks of sunglass lenses, softly smudged, on the glass at the height of the guard's face.
+
+Edit print_3_1a_work.png; do not make a new picture. Keep the same camera, framing, crop and size (900 x 1680), the glass door in the same place and angle, the blind, the wall and the floor exactly as they are. The same flat paper cut-out cartoon style with thick dark-brown outlines and no shading. No text, no motion lines, no symbols.
+
+The edit: the bodyguard has just pulled his head back from the glass. He stands a little straighter, a hand's width behind the glass, still bowed slightly, face unchanged, hands clasped. On the glass, exactly where his forehead and sunglasses touched it, a print stays: a pale greasy oval of a forehead and nose and two small rounded lens marks, as in print_3_1a_ref.png, clearly visible against the dark room behind.

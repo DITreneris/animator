@@ -1,0 +1,354 @@
+{
+ "1.5_sofia": {
+  "shot": "1.5",
+  "who": "SOFIA",
+  "text": "Charming. In a historical sense.",
+  "given": null,
+  "note": "alone at the call button, to herself; dry, after the doors shut on Father",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 2.24,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "charming in a historical sense.",
+     "Charming in a historical sense.",
+     "charming in a historical sense."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 2.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "charming in a historical sense.",
+     "Charming in a historical sense.",
+     "charming in a historical sense."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 2.0,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "charming in a historical sense.",
+     "Charming in a historical sense.",
+     "charming in a historical sense."
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the rule's pick (3/3 heard, shortest), kept",
+  "pick": "C"
+ },
+ "2.2_client": {
+  "shot": "2.2",
+  "who": "CLIENT",
+  "text": "Going up?",
+  "given": null,
+  "note": "polite, both stopped at the lift door at once",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 0.91,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "going up",
+     "Going up",
+     "going up"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.85,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "going up",
+     "Going up",
+     "Going up."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.79,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Going up.",
+     "Going up",
+     "Going up."
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the rule's pick (3/3 heard, shortest), kept",
+  "pick": "C"
+ },
+ "2.2_sofia": {
+  "shot": "2.2",
+  "who": "SOFIA",
+  "text": "Professionally, yes.",
+  "given": null,
+  "note": "flat, dead serious; no smile in the voice",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.38,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "professionally, yes.",
+     "professionally yes",
+     "professionally, yes."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.31,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "professionally, yes.",
+     "professionally, yes.",
+     "professionally, yes."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.26,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "professionally, yes.",
+     "professionally, yes.",
+     "professionally, yes."
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the rule's pick (3/3 heard, shortest), kept",
+  "pick": "C"
+ },
+ "2.5_sofia": {
+  "shot": "2.5",
+  "who": "SOFIA",
+  "text": "He's expecting you.",
+  "given": null,
+  "note": "the receptionist's line, cool, under Don's portrait",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.14,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "he's expecting you.",
+     "He's expecting you.",
+     "he's expecting you."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.01,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "He's expecting you.",
+     "He's expecting you.",
+     "He's expecting you."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.98,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "He's expecting you.",
+     "He's expecting you.",
+     "He's expecting you."
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the rule's pick (3/3 heard, shortest), kept",
+  "pick": "C"
+ },
+ "2.5_client": {
+  "shot": "2.5",
+  "who": "CLIENT",
+  "text": "Is he awake?",
+  "given": null,
+  "note": "even, a real question; the cut to the sleeping Don answers",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 0.92,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Is he awake?",
+     "Is he awake?",
+     "Is he awake?"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.89,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Is he awake?",
+     "Is he awake?",
+     "Is he awake?"
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.86,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Is he awake?",
+     "Is he awake?",
+     "Is he awake?"
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the rule's pick (3/3 heard, shortest), kept",
+  "pick": "C"
+ },
+ "3.6_guard": {
+  "shot": "3.6",
+  "who": "GUARD",
+  "text": "Clear.",
+  "given": null,
+  "note": "flat, final, eyes front; under his own forehead print | voices: A deep, flat, American; B British, clipped, cold; C the lowest, a wall talking",
+  "takes": {
+   "A": {
+    "speed": 0.88,
+    "len": 0.71,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Clear",
+     "Clear",
+     "Clear."
+    ]
+   },
+   "B": {
+    "speed": 0.9,
+    "len": 0.91,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Clear",
+     "Clear",
+     "Clear."
+    ]
+   },
+   "C": {
+    "speed": 0.86,
+    "len": 0.95,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Clear",
+     "Clear",
+     "Clear"
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the shortest (0.71 s) and the flattest; 3.6 has 1.0 s for it before Pam comes in; B and C carry more air after the word",
+  "pick": "A"
+ },
+ "3.6b_pam": {
+  "shot": "3.6b",
+  "who": "PAM",
+  "text": "Not anymore.",
+  "given": null,
+  "note": "on the stool, rag up; tired, not angry",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.22,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Not anymore",
+     "Not anymore.",
+     "Not anymore"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.05,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Not anymore.",
+     "Not anymore.",
+     "Not anymore."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.04,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Not anymore.",
+     "Not anymore.",
+     "Not anymore."
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the rule's pick (3/3 heard, shortest), kept",
+  "pick": "C"
+ },
+ "K1_don": {
+  "shot": "K1",
+  "who": "DON",
+  "text": "Move tomorrow to Friday.",
+  "given": "Move tomorrow. To Friday.",
+  "note": "asleep under REVIEW TOMORROW; a content mumble, the loop's \"Mm… approved.\" answers it",
+  "takes": {
+   "A": {
+    "speed": 0.76,
+    "len": 2.4,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Move tomorrow to Friday.",
+     "Move tomorrow to Friday.",
+     "Move tomorrow to Friday."
+    ]
+   },
+   "B": {
+    "speed": 0.82,
+    "len": 2.14,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Move tomorrow to Friday.",
+     "Move tomorrow to Friday.",
+     "Move tomorrow to Friday."
+    ]
+   },
+   "C": {
+    "speed": 0.88,
+    "len": 1.9,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Move tomorrow to Friday.",
+     "Move tomorrow to Friday.",
+     "Move tomorrow to Friday."
+    ]
+   }
+  },
+  "pick_by_ear": "Claude, on Tomas's 'You choose' (16 Dec): the rule's pick (3/3 heard, shortest), kept",
+  "pick": "C"
+ }
+}

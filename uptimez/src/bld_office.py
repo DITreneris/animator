@@ -465,9 +465,16 @@ def door_cam():
     return (CAM_DOOR5[0] - DOOR_SHIFT[0], CAM_DOOR5[1], DOOR_ZOOM[0] or CAM_DOOR5[2])
 
 
+STOOL_36 = [False]   # opt-in (CtM ledger 129): the step stool already by the door in 3.6, empty (3.6b: Pam on it)
+
+
 def s36v5():
     def draw(k):
         forehead_print(k)
+        if STOOL_36[0]:
+            import pm_ps
+            S.R.contact(k, DOOR_PAM[0], DOOR_PAM[1], 40)
+            pm_ps.stool(k, DOOR_PAM[0], DOOR_PAM[1], 0.62, h=STOOL_H)
         guard(k, DOOR_BACK_X[0], BACK + 4, flip=True, seed=1610)
         guard(k, 166, MID + 10, seed=1600)
         return {}
@@ -521,8 +528,27 @@ ORDER = [("0.1", 2.0, "office"), ("1.1-1.7", 14.0, "building, scene 1 (bld_block
          ("3.6", 1.0, "office"), ("2.1-2.5", 12.0, "building, scene 2 (bld_blocking v5)"), ("K1", 1.0, "E16's frame 0")]
 
 
+LOGO_CAM = [False]   # opt-in (CtM ledger 130, Tomas 16 Dec: "biure turi būti logotipas kaip pagal kanoną"): the room
+# already has the canon lockup on its wall (bp_set: brand.lockup at (330, 18), height 40, "do not move the logo");
+# E16's W camera frames it out (top y 65). True: a W shot's camera this many units up, so the lockup is whole in frame
+LOGO_UP = 100   # 58 put the lockup whole in frame but under the app title bar (screen y 20-92; safe from 96)
+
+
+def _logo_cam(fn):
+    def f():
+        sp = fn()
+        cx, cy, z = sp["cam"]
+        if abs(z - 1.8) < 1e-6 and 380 < cx < 480:                 # the throne masters (0.1, 3.2); K1 is E16's frame 0
+            sp["cam"] = (cx, cy - LOGO_UP, z)
+            sp["patch_dy"] = LOGO_UP * z                           # its Gemini paint moves with the camera
+        return sp
+    return f
+
+
 def board(out, shots=None, cams=None, order=None, title="blocking v1"):
     shots = shots or SHOTS; order = order or ORDER
+    if LOGO_CAM[0]:
+        shots = {sid: (_logo_cam(fn) if sid in ("0.1", "3.2") else fn) for sid, fn in shots.items()}
     cams = dict(CAMS, **(cams or {}))
     for sid, fn in shots.items():
         A.SHOTS[sid] = fn
@@ -549,8 +575,9 @@ def board(out, shots=None, cams=None, order=None, title="blocking v1"):
                     big = pa.resize((int(round(W_ * kz)), int(round(H_ * kz))), Image.LANCZOS)
                     sh_ = Image.new("RGBA", im.size, (0, 0, 0, 0))
                     sh_.paste(big, (int(round(270 - 270 * kz)), int(round(480 - 480 * kz)))); pa = sh_
-                if dx:
-                    sh_ = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh_.paste(pa, (dx, 0)); pa = sh_
+                dy = int(round(sp_.get("patch_dy", 0)))
+                if dx or dy:
+                    sh_ = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh_.paste(pa, (dx, dy)); pa = sh_
                 base = im.convert("RGBA"); base.alpha_composite(pa); im = base.convert("RGB")
         im.save("/tmp/ctm_office_%s.png" % sid)
         tiles.append((sid, im, faults, note))

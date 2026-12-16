@@ -289,6 +289,7 @@ def paste(c, cam, img, corners, n=10):
 
 
 _IMG = {}
+DIRECTORY_X = [4.85]    # opt-in (CtM ledger 128): 1.55 = left of the lift (at 4.85 the lift cameras cut it at "6 U")
 
 
 def directory_img():
@@ -330,7 +331,7 @@ def portrait_img():
 
 def directory(c, cam):
     """G2: on the lobby's back wall, right of the lift and its call button."""
-    a0, a1, z0, z1 = 4.85, 6.15, 1.0, 2.7
+    a0, a1, z0, z1 = DIRECTORY_X[0], DIRECTORY_X[0] + 1.3, 1.0, 2.7
     quad(c, cam, wall_rect("y", LOB["y1"], a0 - 0.06, a1 + 0.06, z0 - 0.06, z1 + 0.06, -0.02), C["metal"],
          shadow=True)
     sgn = 1 if cam.rx > 0 else -1

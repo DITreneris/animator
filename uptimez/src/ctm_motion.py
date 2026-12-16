@@ -469,6 +469,8 @@ def lift():
     BH.SOFIA[0] = True; BH.BAG[0] = True; T.INVITE[0] = False; BH.install()
     tm = {s["shot"]: s for s in json.load(open(os.path.join(HERE, "ctm_timing.json")))["shots"]}
     fdir = "/tmp/ctm_motion_1_4"
+    import shutil
+    shutil.rmtree(fdir, ignore_errors=True)            # (16 Dec) a shorter retime left the old tail frames to be encoded
     os.makedirs(fdir, exist_ok=True)
     f_all = 0
     audio = []
@@ -893,14 +895,15 @@ WALKS_16B = {"guard": ((-0.15, 2.6), (1.3, 2.05), 0.45, 1.65),
 EXIT_16 = {"father"}                                             # these leave moving: ease in, no slowing
 SHOT_16 = [70 / 30.0]                 # 16 Dec: the cut on f69, Father's foot down
 TILT_DEG = [0.0]   # the ±1° torso turn (the review) staircased the jacket hem against the leg clip: off (15 Dec)
-LEG_WHO = {"guard": "guard", "guard_f": "guard", "father": "father"}
+LEG_WHO = {"guard": "guard", "guard_f": "guard", "father": "father", "client": "client"}
 STEP_K = 0.42                                                   # a step, in hip heights (the shipped walk)
 
 
 ACTIVE_WALKS = [WALKS_16B]
 
 # ---- 1.7 (J5): Father settles onto the portrait's mark: one step forward brings the back foot level, then the hold
-SETTLE_17 = {"father": ((3.47, 5.2), (3.35, 5.2), 0.08, 0.50)}     # body start, end (the mark PM), t0, t1
+SETTLE_17 = {"father": ((3.47, 5.2), (3.35, 5.2), 0.08, 0.50),
+             "client": ((3.47, 5.2), (3.35, 5.2), 0.08, 0.50)}   # 2.5: the same step onto the same mark     # body start, end (the mark PM), t0, t1
 FATHER_BLINK_17 = (1.15, 1.26)
 WEIGHT_17 = 0.02                                                   # m toward the standing foot (16 Dec review)
 SETTLE_SIDE = -1.0                                                  # 16 Dec: the front foot matches 1.6's last frame
@@ -1127,7 +1130,1339 @@ def mark17():
     return encode(fdir, n, "ctm_motion_1_7_mark")
 
 
+# ---- J6 (3.1a-3.1b): the forehead opens the glass door, the duck through it (Tomas "A": the door in code) ---------
+DOOR_KEYS_31 = [(0.0, 0.0), (0.15, 0.0), (0.50, 62.0), (0.60, 66.0)]      # 3.1a: (t, degrees open)
+LEAN_31 = [(0.0, 0.0), (0.15, 1.5), (0.50, 3.5), (0.60, 3.5)]             # 3.1a: his feet forward as he pushes (world)
+GLASS_A = 0.42                                                            # the glass panel's own opacity (the frame 1.0)
+STEP_31B = (0.05, 0.50)                                                   # 3.1b: one step over the threshold
+RISE_31B = (0.50, 0.78)                                                   # 3.1b: up out of the duck, past the lintel
+END_31B = (76.0, 424.0)                                                   # 3.1b: his mark just inside (F + 24)
+
+
+def _w2s(p, cam):
+    cx, cy, z = cam
+    return 270 + (p[0] - cx) * z, 480 + (p[1] - cy) * z
+
+
+def door_panel(cam, inside_draw):
+    """the closed door alone (its frame, the glass, the print), cut from a render with nobody behind it; an alpha
+    that keeps the frame solid and the glass see-through"""
+    import numpy as np
+    import bld_office as O
+    import rv_board4_act1 as A
+    A.SHOTS["3.1p"] = lambda: dict(O.s31a(), behind=[], draw=lambda k: (O.forehead_print(k), {})[1], unlit=None)
+    A.CAMS["3.1p"] = "R'"
+    im = A.still("3.1p")[0].convert("RGB")
+    x0, y0 = _w2s((O.DOOR[0], O.DOOR[1]), cam); x1, y1 = _w2s((O.DOOR[0] + O.DOOR[2], O.DOOR[1] + O.DOOR[3]), cam)
+    g0 = _w2s((O.GLASS_IN[0], O.GLASS_IN[1]), cam); g1 = _w2s((O.GLASS_IN[0] + O.GLASS_IN[2], O.GLASS_IN[1] + O.GLASS_IN[3]), cam)
+    box = tuple(int(round(v)) for v in (x0, y0, x1, y1))
+    rgba = np.zeros((960, 540, 4), np.uint8)
+    rgba[..., :3] = np.asarray(im)
+    a = np.zeros((960, 540), np.float32)
+    a[max(0, box[1]):box[3], max(0, box[0]):box[2]] = 1.0
+    gy0, gy1 = int(round(g0[1])), int(round(g1[1])); gx0, gx1 = int(round(g0[0])), int(round(g1[0]))
+    a[max(0, gy0):gy1, max(0, gx0):gx1] = GLASS_A
+    street = np.median(np.asarray(im)[max(0, gy0) + 20:gy1 - 20, max(0, gx0) + 10:gx1 - 10].reshape(-1, 3), axis=0)
+    rgba[..., 3] = (a * 255).astype(np.uint8)
+    return rgba, box, tuple(int(v) for v in street)
+
+
+def warp_panel(rgba, box, deg):
+    """the door swung `deg` toward the lens about its left (hinge) edge: the free edge comes in and grows"""
+    import numpy as np
+    import cv2
+    x0, y0, x1, y1 = box
+    w = x1 - x0; h = y1 - y0
+    th = math.radians(deg)
+    xf = x0 + w * math.cos(th)
+    grow = 0.30 * math.sin(th) * h                                         # nearer the lens: the free edge taller
+    src = np.float32([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
+    dst = np.float32([[x0, y0], [xf, y0 - grow * 0.45], [xf, y1 + grow * 0.55], [x0, y1]])
+    M = cv2.getPerspectiveTransform(src, dst)
+    return cv2.warpPerspective(rgba, M, (540, 960), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+
+
+def door31(only=None):
+    import numpy as np
+    import bld_office as O
+    import rv_board4_act1 as A
+    import dh_cast as dc
+    import bp_leg_side as BL
+    import ctm_legs
+    import kit
+    cam = O.CAM_DOOR
+    panel, box, street = door_panel(cam, None)
+    fdir = "/tmp/ctm_motion_3_1"
+    os.makedirs(fdir, exist_ok=True)
+    col = tuple(v / 255.0 for v in street)
+
+    def back_guard(k, x, f, duck, clip, legs=None):
+        c = k.c
+        c.save()
+        if clip:
+            c.rectangle(*clip); c.clip()
+        if duck != 1.0:
+            c.translate(x, f); c.scale(1, duck); c.translate(-x, -f)
+        if legs is None:
+            O.guard(k, x, f)
+        else:
+            legs(k)
+        c.restore()
+
+    def opening(k):                                     # the doorway open: the night street where the door was
+        c = k.c
+        c.set_source_rgb(*col); c.rectangle(*O.DOOR); c.fill()
+
+    NIGHT_A = [0.45]
+
+    def night(k):                                       # the street's dark over whoever is still outside
+        c = k.c
+        c.save(); c.rectangle(*O.DOOR_CLIP); c.clip()
+        c.set_source_rgba(col[0] * 0.6, col[1] * 0.6, col[2] * 0.6, NIGHT_A[0]); c.rectangle(*O.DOOR); c.fill()
+        c.restore()
+
+    frames = []
+    for sid, dur in (("3.1a", 0.6), ("3.1b", 0.9)):
+        n = int(round(dur * FPS))
+        for f in range(n):
+            frames.append((sid, f, f / FPS))
+    out_i = 0
+    for sid, f, t in frames:
+        if only is not None and out_i not in only:
+            out_i += 1
+            continue
+        if sid == "3.1a":
+            deg = keys_at(t, DOOR_KEYS_31)
+            NIGHT_A[0] = 0.45
+            fy = O.PRINT[1] + 179 + keys_at(t, LEAN_31)
+            gx, duck, clip, legs = O.PRINT[0], O.DUCK_DOOR, O.DOOR_CLIP, None
+        else:
+            deg = DOOR_KEYS_31[-1][1]
+            u = max(0.0, min(1.0, (t - STEP_31B[0]) / (STEP_31B[1] - STEP_31B[0])))
+            e = 1 - (1 - u) ** 2
+            y0 = O.PRINT[1] + 179 + LEAN_31[-1][1]
+            gx = O.PRINT[0] + (END_31B[0] - O.PRINT[0]) * e
+            fy = y0 + (END_31B[1] - y0) * e
+            r = max(0.0, min(1.0, (t - RISE_31B[0]) / (RISE_31B[1] - RISE_31B[0])))
+            r = r * r * (3 - 2 * r)
+            duck = O.DUCK_DOOR + (1.0 - O.DUCK_DOOR) * r
+            clip = O.DOOR_CLIP if fy < O.F else None
+            NIGHT_A[0] = 0.45 * (1 - e)                  # he steps out of the street's dark as he comes in
+            spec = BL.COSTUME["guard"]
+            side = (BL._gap(spec["hip"]) + spec["splay"]) * O.GS
+            plant = (END_31B[0] + side, END_31B[1])
+            swing = (gx - side, y0 + (END_31B[1] - y0) * e)
+            frac = min(0.999, e) if 0 < u < 1 else 0.0
+            def legs(k, gx=gx, fy=fy, plant=plant, swing=swing, frac=frac, u=u):
+                body = lambda bk, bx, bf, bs_: dc.guard(bk, bx, bf, bs_)
+                origin = plant[0] - ctm_legs.stance_blend("guard", frac, 1) * O.GS
+                ctm_legs.front_walk(k, origin, fy, O.GS, "guard", frac, body, root=gx, forward=1,
+                                    swing=swing[0], swing_lift=(0.5 * spec["hip"] * 0.12 * math.sin(math.pi * frac) if 0 < u < 1 else 0.0),
+                                    dy=(plant[1] - fy, swing[1] - fy), mirror=False, knee_cap=9.0)
+        def compose(clip, gx=gx, fy=fy, duck=duck, legs=legs):
+            behind = [opening, (lambda k, gx=gx, fy=fy, duck=duck, clip=clip, legs=legs: back_guard(k, gx, fy, duck, clip, legs)),
+                      night]
+            inside = lambda k: (O.guard(k, 196, O.MID, flip=True, seed=1610), {})[1]
+            if sid == "3.1b" and clip is None:            # past the threshold: drawn with the room's people, in front
+                behind = [opening]
+                inside = (lambda k, gx=gx, fy=fy, duck=duck, legs=legs: (O.guard(k, 196, O.MID, flip=True, seed=1610),
+                                                                          back_guard(k, gx, fy, duck, None, legs), {})[2])
+            spec_fn = (lambda behind=behind, inside=inside: dict(O.s31a(), behind=behind, draw=inside, unlit=True))
+            import rv_night_bp as RNB
+            keep_dk = RNB._darken
+            gx_, gy_, gw_, gh_ = RNB.GLASS_DOOR
+            RNB._darken = lambda k_, r_, a_: None if (abs(r_[0] - (gx_ + 8)) < 1e-6 and abs(r_[1] - (gy_ + 8)) < 1e-6) else keep_dk(k_, r_, a_)
+            try:
+                im = O.unlit("3.1m", spec_fn)[0].convert("RGBA")
+            finally:
+                RNB._darken = keep_dk
+            pw = warp_panel(panel, box, deg)
+            base = np.asarray(im).copy()
+            a = pw[..., 3:4].astype(np.float32) / 255.0
+            base[..., :3] = (base[..., :3] * (1 - a) + pw[..., :3] * a).round().astype(np.uint8)
+            if sid == "3.1b" and clip is None:            # in front of the door now: redraw him over the panel
+                A.SHOTS["3.1f"] = lambda inside=inside: dict(O.s31a(), behind=[opening], draw=inside, unlit=None)
+                A.CAMS["3.1f"] = "R'"
+                front = np.asarray(O.unlit("3.1f", lambda inside=inside: dict(O.s31a(), behind=[opening], draw=inside, unlit=True))[0].convert("RGB"))
+                A.SHOTS["3.1e"] = lambda: dict(O.s31a(), behind=[opening], draw=lambda k: (O.guard(k, 196, O.MID, flip=True, seed=1610), {})[1], unlit=None)
+                A.CAMS["3.1e"] = "R'"
+                empty = np.asarray(O.unlit("3.1e", lambda: dict(O.s31a(), behind=[opening], draw=lambda k: (O.guard(k, 196, O.MID, flip=True, seed=1610), {})[1], unlit=True))[0].convert("RGB"))
+                him = np.abs(front.astype(np.int16) - empty.astype(np.int16)).sum(axis=2) > 6
+                base[..., :3][him] = front[him]
+            return base
+        if sid == "3.1b" and t - STEP_31B[0] < 0.20:          # the threshold: from behind the door to in front, blended
+            w_ = max(0.0, min(1.0, (t - STEP_31B[0]) / 0.20)); w_ = w_ * w_ * (3 - 2 * w_)
+            NIGHT_A[0] = 0.45 * (1 - w_)
+            b0 = compose(O.DOOR_CLIP).astype(np.float32); b1 = compose(None).astype(np.float32)
+            base = (b0 * (1 - w_) + b1 * w_).round().astype(np.uint8)
+        else:
+            base = compose(clip)
+        Image.fromarray(base[..., :3]).save(os.path.join(fdir, "f%04d.png" % out_i))
+        out_i += 1
+    if only is not None:
+        return None
+    return encode(fdir, out_i, "ctm_motion_3_1_door")
+
+
+
+def j6_keys():
+    """J6 v2 work frames for Gemini: the door in code at each key, the guard drawn where he stands (to be repainted),
+    and the clean plate of each (the same frame without him)."""
+    import numpy as np
+    import bld_office as O
+    import rv_board4_act1 as A
+    import rv_night_bp as RNB
+    cam = O.CAM_DOOR
+    panel, box, street = door_panel(cam, None)
+    col = tuple(v / 255.0 for v in street)
+    KEYS = {"k1": (0.0, (O.PRINT[0], O.PRINT[1] + 179), O.DUCK_DOOR, True),
+            "k2": (35.0, (O.PRINT[0] + 2, O.PRINT[1] + 181), O.DUCK_DOOR, True),
+            "k3": (85.0, (78.0, 410.0), O.DUCK_DOOR, False),
+            "k4": (85.0, END_31B, 1.0, False)}
+
+    def opening(k):
+        k.c.set_source_rgb(*col); k.c.rectangle(*O.DOOR); k.c.fill()
+
+    def night(k):
+        c = k.c
+        c.save(); c.rectangle(*O.DOOR_CLIP); c.clip()
+        c.set_source_rgba(col[0] * 0.6, col[1] * 0.6, col[2] * 0.6, 0.30); c.rectangle(*O.DOOR); c.fill()
+        c.restore()
+
+    def render(deg, guard_at):
+        behind, extra = ([opening] if deg > 0 else []), []
+        first = lambda k: O.guard(k, 196, O.MID, flip=True, seed=1610)
+        if guard_at is None:
+            draw = lambda k: (first(k), {})[1]
+        else:
+            (gx, fy), duck, outside = guard_at
+            if outside:
+                behind += [lambda k: O.guard(k, gx, fy, duck=duck, clip=O.DOOR_CLIP), night]
+                draw = lambda k: (first(k), {})[1]
+            else:
+                draw = lambda k: (first(k), O.guard(k, gx, fy, duck=duck), {})[2]
+        if deg == 0 and guard_at is not None and guard_at[2]:
+            spec = lambda: dict(O.s31a(), unlit=True)                       # the board's own closed door
+            return np.asarray(O.unlit("3.1k", spec)[0].convert("RGB"))
+        spec = lambda: dict(O.s31a(), behind=behind, draw=draw, unlit=True)
+        keep = RNB._darken
+        gx_, gy_, gw_, gh_ = RNB.GLASS_DOOR
+        if deg > 0:
+            RNB._darken = lambda k_, r_, a_: None if (abs(r_[0] - (gx_ + 8)) < 1e-6 and abs(r_[1] - (gy_ + 8)) < 1e-6) else keep(k_, r_, a_)
+        try:
+            im = np.asarray(O.unlit("3.1k", spec)[0].convert("RGB")).copy()
+        finally:
+            RNB._darken = keep
+        if deg > 0:
+            pw = warp_panel(panel, box, deg)
+            a = pw[..., 3:4].astype(np.float32) / 255.0
+            im = (im * (1 - a) + pw[..., :3] * a).round().astype(np.uint8)
+            if guard_at is not None and not guard_at[2]:                    # inside: he is in front of the door
+                (gx, fy), duck, _ = guard_at
+                spec_f = lambda: dict(O.s31a(), behind=[opening], draw=lambda k: (first(k), O.guard(k, gx, fy, duck=duck), {})[2], unlit=True)
+                spec_e = lambda: dict(O.s31a(), behind=[opening], draw=lambda k: (first(k), {})[1], unlit=True)
+                f_ = np.asarray(O.unlit("3.1kf", spec_f)[0].convert("RGB")); e_ = np.asarray(O.unlit("3.1ke", spec_e)[0].convert("RGB"))
+                him = np.abs(f_.astype(np.int16) - e_.astype(np.int16)).sum(axis=2) > 6
+                im[him] = f_[him]
+        return im
+
+    for name, (deg, at, duck, outside) in KEYS.items():
+        Image.fromarray(render(deg, (at, duck, outside))).save(os.path.join(GEM, "j6_%s_work.png" % name))
+        plate = render(deg, None) if deg > 0 else None
+        if plate is None:                                                    # k1's plate: the closed door, nobody behind
+            spec = lambda: dict(O.s31a(), behind=[], draw=lambda k: (O.guard(k, 196, O.MID, flip=True, seed=1610), O.forehead_print(k), {})[2], unlit=True)
+            plate = np.asarray(O.unlit("3.1k", spec)[0].convert("RGB"))
+        Image.fromarray(plate).save(os.path.join(GEM, "j6_%s_plate.png" % name))
+        print("wrote", name)
+
+
+
+J6_KEYS = [("k1", 0.00), ("k2", 0.30), ("k3", 0.60), ("k4", 1.10)]   # J6 v2: painted keys, held and cut
+J6_MASK = (0, 60, 268, 728)                                         # the doorway and the guard in it, screen px
+J6_KEYS_B = [("k1", 0.00), ("k3", 0.60), ("k4", 1.05)]              # option B (Tomas): three clean keys, cut
+
+
+J6_KEYS_V5 = [("k1", 0.00), ("k2", 0.55), ("k3", 1.00), ("k4", 1.45)]   # ledger 129 (audit P0): the forehead on the
+# glass held, then the key where the door moves and the print shows (K2, dropped in B), the bow, upright: 1.9 s
+
+
+def door31v2(key_list=None, out="ctm_motion_3_1_door_v2", dur=1.5):
+    import numpy as np
+    import cv2
+    keys = {}
+    m = np.zeros((960, 540), np.float32)
+    x0, y0, x1, y1 = J6_MASK
+    m[y0:y1, x0:x1] = 1.0
+    m = cv2.GaussianBlur(m, (0, 0), 4)[..., None]
+    key_list = key_list or J6_KEYS
+    right = np.zeros((960, 540), np.float32); right[:, 270:] = 1.0
+    right = cv2.GaussianBlur(right, (0, 0), 1.5)[..., None]
+    for k, _ in key_list:
+        paint = np.asarray(Image.open(os.path.join(GEM, "j6_%s_gemini_src.png" % k)).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+        plate = np.asarray(Image.open(os.path.join(GEM, "j6_%s_plate.png" % k)).convert("RGB")).astype(np.float32)
+        mk = plate * (1 - m) + paint * m
+        keys[k] = (mk * (1 - right) + plate * right).round().astype(np.uint8)
+    fdir = "/tmp/ctm_motion_3_1v2"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(dur * FPS))
+    for f in range(n):
+        t = f / FPS
+        cur = [k for k, t0 in key_list if t0 <= t + 1e-9][-1]
+        Image.fromarray(keys[cur]).save(os.path.join(fdir, "f%04d.png" % f))
+    return encode(fdir, n, out)
+
+
+
+def door31v3():
+    import numpy as np
+    import cv2
+    plate = np.asarray(Image.open(os.path.join(GEM, "j6_k4_plate.png")).convert("RGB")).astype(np.float32)
+    m = np.zeros((960, 540), np.float32); m[:, 270:] = 1.0
+    m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
+    ib = []
+    for i in range(1, 17):
+        g = np.asarray(Image.open(os.path.join(GEM, "j6_inbetween", "door_inbetween_%02d.png" % i)).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+        ib.append((g * (1 - m) + plate * m).round().astype(np.uint8))
+    fdir = "/tmp/ctm_motion_3_1v3"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(1.5 * FPS))
+    for f in range(n):
+        Image.fromarray(ib[min(15, f * 16 // n)]).save(os.path.join(fdir, "f%04d.png" % f))
+    return encode(fdir, n, "ctm_motion_3_1_door_v3")
+
+
+
+NOD_34B = {"back": (0.04, 0.20, 0.40), "front": (0.16, 0.32, 0.52)}      # (start, deepest, back up) s
+
+
+def _nod_at(t, k):
+    a, b, c = k
+    if t <= a or t >= c:
+        return 0.0
+    u = (t - a) / (b - a) if t < b else (c - t) / (c - b)
+    return u * u * (3 - 2 * u)
+
+
+def nod34(only=None):
+    import bld_office as O
+    import bld_office_sil as SIL
+    import rv_board4 as B
+    import ctm_big_hands
+    ctm_big_hands.install()
+    O.LIFT_GLOWS[0] = True
+    O.V3[0] = True; O.BLOCK_X[0] = 694; O.BACK_X[0] = (864, 858)
+    fdir = "/tmp/ctm_motion_3_4b"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(0.8 * FPS))
+    for f in range(n):
+        if only and f not in only:
+            continue
+        t = f / FPS
+        nb, nf = _nod_at(t, NOD_34B["back"]), _nod_at(t, NOD_34B["front"])
+
+        def spec(nb=nb, nf=nf):
+            base = O.s34b()
+            def back(k):
+                bx = O.BACK_X[0][1]
+                B.contact(k, bx, O.BACK + 2, 46)
+                SIL.guard_lean(k, bx, O.BACK + 2, True, -6, nod=nb)
+            def draw(k):
+                B.contact(k, O.BLOCK_X[0], O.FRONT + 4, 46)
+                SIL.guard_lean(k, O.BLOCK_X[0], O.FRONT + 4, False, 0, seed=1600, nod=nf)
+                return {}
+            return dict(base, back=back, draw=draw)
+        im = O.composite("3.4n", spec)[0]
+        im.convert("RGB").save(os.path.join(fdir, "f%04d.png" % f))
+    if only:
+        return None
+    return encode(fdir, n, "ctm_motion_3_4b_nod")
+
+
+
+PIVOT_35 = (268.0, 518.0)            # Pam's shoulder in 3.5, at 540
+RUB_35 = (3.5, 0.025, 0.5)           # degrees, stretch, seconds per rub
+
+
+def wipe35():
+    import numpy as np
+    import cv2
+    work = np.asarray(Image.open(os.path.join(GEM, "clean_3_5_work.png")).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+    plate = np.asarray(Image.open(os.path.join(GEM, "clean_3_5_gemini_src.png")).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+    piece = (np.asarray(Image.open(os.path.join(GEM, "clean_3_5_piece.png")).convert("L")) > 127).astype(np.float32)
+    alpha = cv2.GaussianBlur(piece, (0, 0), 0.8)
+    fdir = "/tmp/ctm_motion_3_5"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(1.5 * FPS))
+    deg, st, per = RUB_35
+    for f in range(n):
+        t = f / FPS
+        ramp = min(1.0, t / 0.15) * min(1.0, (1.5 - t) / 0.15)        # in and out of the rub softly
+        a = deg * math.sin(2 * math.pi * t / per) * ramp
+        s = 1.0 + st * math.cos(2 * math.pi * t / per) * ramp - st * ramp * 0.0
+        M = cv2.getRotationMatrix2D(PIVOT_35, a, s)
+        rp = cv2.warpAffine(work, M, (540, 960), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        ra = cv2.warpAffine(alpha, M, (540, 960), flags=cv2.INTER_LINEAR)[..., None]
+        out = (plate * (1 - ra) + rp * ra).round().astype(np.uint8)
+        Image.fromarray(out).save(os.path.join(fdir, "f%04d.png" % f))
+    return encode(fdir, n, "ctm_motion_3_5_wipe")
+
+
+
+PIVOT_36 = (112.0, 280.0)            # Pam's shoulder in 3.6b, at 540
+RUB_36 = (4.0, 0.03, 0.45, 0.9)      # degrees, stretch, seconds per rub, rubbing until (then held)
+
+
+def wipe36():
+    import numpy as np
+    import cv2
+    work = np.asarray(Image.open(os.path.join(GEM, "clean_3_6b_work.png")).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+    plate = np.asarray(Image.open(os.path.join(GEM, "clean_3_6b_gemini_src.png")).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+    piece = (np.asarray(Image.open(os.path.join(GEM, "clean_3_6b_piece.png")).convert("L")) > 127).astype(np.float32)
+    prt = (np.asarray(Image.open(os.path.join(GEM, "clean_3_6b_print.png")).convert("L")) > 127).astype(np.float32)
+    alpha = cv2.GaussianBlur(piece, (0, 0), 0.8)
+    pa = cv2.GaussianBlur(prt, (0, 0), 1.0)[..., None]
+    base = plate * (1 - pa) + work * pa                                  # the print stays where it is
+    fdir = "/tmp/ctm_motion_3_6b"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(1.4 * FPS))
+    deg, st, per, until = RUB_36
+    for f in range(n):
+        t = f / FPS
+        tt = min(t, until)
+        ramp = min(1.0, tt / 0.12) * min(1.0, max(0.0, until - tt) / 0.12)
+        a = deg * math.sin(2 * math.pi * tt / per) * ramp
+        s = 1.0 + st * math.cos(2 * math.pi * tt / per) * ramp
+        M = cv2.getRotationMatrix2D(PIVOT_36, a, s)
+        rp = cv2.warpAffine(work, M, (540, 960), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        ra = cv2.warpAffine(alpha, M, (540, 960), flags=cv2.INTER_LINEAR)[..., None]
+        out = (base * (1 - ra) + rp * ra).round().astype(np.uint8)
+        Image.fromarray(out).save(os.path.join(fdir, "f%04d.png" % f))
+    return encode(fdir, n, "ctm_motion_3_6b_wipe")
+
+
+
+SNAP_21A = [("work", 0.0), ("E1", 0.75), ("E2", 0.90)]
+HAND_21A = (345, 585, 455, 680)        # her hand and the compact, at 540
+EYES_21A = (300, 525, 445, 600)        # her eyes
+
+
+def snap21a():
+    import numpy as np
+    import cv2
+    rd = lambda f: np.asarray(Image.open(os.path.join(GEM, f)).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+    work = rd("sofia_2_1a_snap_work.png")
+
+    def mask(*boxes):
+        m = np.zeros((960, 540), np.float32)
+        for x0, y0, x1, y1 in boxes:
+            m[y0:y1, x0:x1] = 1.0
+        return cv2.GaussianBlur(m, (0, 0), 3)[..., None]
+    keys = {"work": work.astype(np.uint8),
+            "E1": (work * (1 - mask(HAND_21A)) + rd("sofia_2_1a_snap_E1.png") * mask(HAND_21A)).round().astype(np.uint8),
+            "E2": (work * (1 - mask(HAND_21A, EYES_21A)) + rd("sofia_2_1a_snap_E2.png") * mask(HAND_21A, EYES_21A)).round().astype(np.uint8)}
+    fdir = "/tmp/ctm_motion_2_1a"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(1.2 * FPS))
+    for f in range(n):
+        cur = [k for k, t0 in SNAP_21A if t0 <= f / FPS + 1e-9][-1]
+        Image.fromarray(keys[cur]).save(os.path.join(fdir, "f%04d.png" % f))
+    return encode(fdir, n, "ctm_motion_2_1a_snap")
+
+
+
+JAM_24 = [(0.0, 0.0), (0.15, 0.0), (0.30, 1.0), (0.38, 0.85), (0.55, 0.0), (0.70, 0.0), (0.86, 1.0), (0.94, 0.8), (1.3, 0.7)]
+JAM_DEG = 3.0                                                     # each leans into the other by this much at 1.0
+SOFIA_K = [1.2]
+CLIENT_K = [0.33]                                                  # opt-in: who shoves harder
+
+
+def jam24(only=None):
+    import copy
+    import rv_board4_act1  # noqa: F401
+    import ctm_scenes as CS
+    import bld_blocking as B
+    import bld_rooms as R
+    import bld_talk as T
+    import ctm_big_hands as BH
+    import bld_staging as ST
+    BH.SOFIA[0] = True; BH.BAG[0] = True; T.INVITE[0] = False; BH.install()
+    src = copy.deepcopy(CS.shot_src("2.4"))
+    cam = B.CAMS3[src["cam"]][1]
+    orig = ST.stand
+    LEAN = {}
+
+    def stand(c, cam_, who, x, y, clip=None, look=None, duck=1.0):
+        d = LEAN.get(who, 0.0)
+        if not d:
+            return orig(c, cam_, who, x, y, clip=clip, look=look, duck=duck)
+        X, Y = cam_.scr((x, y, 0.0))
+        c.save(); c.translate(X, Y); c.rotate(math.radians(d)); c.translate(-X, -Y)
+        try:
+            return orig(c, cam_, who, x, y, clip=clip, look=look, duck=duck)
+        finally:
+            c.restore()
+    ST.stand = stand
+    fdir = "/tmp/ctm_motion_2_4"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(1.3 * FPS))
+    try:
+        for f in range(n):
+            if only and f not in only:
+                continue
+            u = keys_at(f / FPS, JAM_24)
+            LEAN["sofia"] = JAM_DEG * SOFIA_K[0] * u                  # her top toward him (screen right)
+            LEAN["client"] = -JAM_DEG * CLIENT_K[0] * u                # his toward her (screen left)
+            T.v5_people(True)
+            try:
+                surf = R.render(B.shot3_fn(copy.deepcopy(src)), B.MOOD[B.CAMS3[src["cam"]][0]])
+            finally:
+                T.v5_people(False)
+            surf.write_to_png(os.path.join(fdir, "f%04d.png" % f))
+    finally:
+        ST.stand = orig
+    if only:
+        return None
+    return encode(fdir, n, "ctm_motion_2_4_jam")
+
+
+
+# J11 v2 (Tomas: the lean "very childish" -> A, acting): Gemini keys on jam_2_4_work.png (figures crop at 3x), held and cut
+JAM_CROP = (110, 330, 470, 790)                       # in the 540 frame; the work frame is this at 3x (1080x1380)
+JAM_MASKS = {"client_face": (590, 210, 830, 450), "sofia_face": (200, 520, 360, 660), "sofia_arm": (320, 690, 480, 1030)}
+JAM_KEYS = [("k1", 0.0), ("k2", 0.55)]                 # stiff smiles | her elbow (grill 16 Dec: K3, his look down, moved into 2.4b)
+JAM_LAYERS = {"k1": [("smile", "client_face"), ("smile", "sofia_face")],
+              "k2": [("smile", "client_face"), ("elbow", "sofia_face"), ("elbow", "sofia_arm")],
+              "k3": [("look", "client_face"), ("elbow", "sofia_face"), ("elbow", "sofia_arm")]}
+
+
+def jam_key(name, base):
+    import numpy as np, cv2
+    from PIL import Image
+    g = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    work = np.asarray(Image.open(os.path.join(g, "jam_2_4_work.png")).convert("RGB")).astype(np.float32)
+    out = work.copy()
+    for src, m in JAM_LAYERS[name]:
+        a = np.asarray(Image.open(os.path.join(g, "jam_2_4_g_%s.png" % src)).convert("RGB")).astype(np.float32)
+        x0, y0, x1, y1 = JAM_MASKS[m]
+        mk = np.zeros(work.shape[:2], np.float32); mk[y0:y1, x0:x1] = 1.0
+        mk = cv2.GaussianBlur(mk, (0, 0), 6)[..., None]
+        out = out * (1 - mk) + a * mk
+    x0, y0, x1, y1 = JAM_CROP
+    small = cv2.resize(out, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    fr = np.asarray(Image.open(base).convert("RGB")).copy()
+    fr[y0:y1, x0:x1] = np.clip(small, 0, 255).astype(np.uint8)
+    return Image.fromarray(fr)
+
+
+def jam24b():
+    base = "/tmp/ctm_motion_2_4/f0000.png"              # the board frame drawn by jam24 at rest
+    fdir = "/tmp/ctm_motion_2_4b"
+    os.makedirs(fdir, exist_ok=True)
+    keys = {k: jam_key(k, base) for k, _ in JAM_KEYS}
+    n = int(round(1.3 * FPS))
+    for f in range(n):
+        k = [k for k, t0 in JAM_KEYS if f / FPS >= t0][-1]
+        keys[k].save(os.path.join(fdir, "f%04d.png" % f))
+    for k in keys:
+        keys[k].save(os.path.join(fdir, "key_%s.png" % k))
+    return encode(fdir, n, "ctm_motion_2_4_jam_v2")
+
+
+# J12 (2.5): the Client's head alone tilts on its neck (grill 16 Dec: code, ~6 deg, 0.4 s, held), the face unchanged
+TILT_25 = (0.75, 1.15, -6.0)                           # (16 Dec: after the step onto the mark, ledger 119; was 0.55-0.95)                           # start s, end s, degrees (negative: toward screen left)
+
+
+def head25(only=None, deg=None):
+    import copy
+    import rv_board4_act1  # noqa: F401
+    import ctm_scenes as CS
+    import bld_blocking as B
+    import bld_rooms as R
+    import bld_talk as T
+    import ctm_big_hands as BH
+    import client_ob as CO
+    BH.SOFIA[0] = True; BH.BAG[0] = True; T.INVITE[0] = False; BH.install()
+    src = copy.deepcopy(CS.shot_src("2.5"))
+    # the head's roll rides on the face's own tilt (client_ob is patched by text elsewhere: client_of; not edited)
+    base_tilt = {k_: v_["tilt"] for k_, v_ in CO.FACES.items()}
+    a, b, d = TILT_25 if deg is None else (TILT_25[0], TILT_25[1], deg)
+    fdir = "/tmp/ctm_motion_2_5"
+    import shutil, json
+    if not only:
+        shutil.rmtree(fdir, ignore_errors=True)
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round({s["shot"]: s for s in json.load(open(os.path.join(HERE, "ctm_timing.json")))["shots"]}["2.5"]["len"] * FPS))
+    try:
+        for f in range(n):
+            if only and f not in only:
+                continue
+            u = min(1.0, max(0.0, (f / FPS - a) / (b - a)))
+            u = u * u * (3 - 2 * u)
+            for k_, v_ in CO.FACES.items():
+                v_["tilt"] = base_tilt[k_] + math.radians(d) * u
+            T.v5_people(True)
+            try:
+                surf = R.render(B.shot3_fn(copy.deepcopy(src)), B.MOOD[B.CAMS3[src["cam"]][0]])
+            finally:
+                T.v5_people(False)
+            surf.write_to_png(os.path.join(fdir, "f%04d.png" % f))
+    finally:
+        for k_, v_ in CO.FACES.items():
+            v_["tilt"] = base_tilt[k_]
+    if only:
+        return None
+    return encode(fdir, n, "ctm_motion_2_5_tilt")
+
+
+# J13 (2.3b): the fingers meet on 6 (grill 16 Dec: code, J3's way). Pieces = the approved paint where it differs from
+# the Gemini clean plate (her forearm and hand, his hand and sleeve); under them the plate.
+PRESS_23B = dict(her_box=(300, 460, 412, 650), his_box=(405, 455, 540, 600),
+                 her_elbow=(345, 640), her_tip=(405, 475), her_back=22.0,
+                 his_dir=(0.81, 0.58), his_back=40.0)
+PRESS_23B_KEYS = [(0.0, 1.0), (0.30, 0.0), (1.00, 0.0), (1.07, 1.0), (1.5, 1.0)]   # 1: pulled back; 0.7 s held
+
+
+def press23b():
+    import numpy as np, cv2
+    from PIL import Image
+    P = PRESS_23B
+    def load(n):
+        return np.asarray(Image.open(os.path.join(GEM, n)).convert("RGB").resize((540, 960), Image.LANCZOS)).astype(np.float32)
+    app, plate = load("jewel_2_3b_final.png"), load("press_2_3b_clean_gemini.jpg")
+    diff = (np.abs(app - plate).sum(2) > 70).astype(np.uint8)
+    def piece(box):
+        m = np.zeros_like(diff); x0, y0, x1, y1 = box; m[y0:y1, x0:x1] = diff[y0:y1, x0:x1]
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+        n, l, st, _ = cv2.connectedComponentsWithStats(m)
+        big = 1 + int(np.argmax(st[1:, 4]))
+        m = (l == big).astype(np.uint8)
+        # no hole filling: a filled outline carried the panel's buttons between the fingers along (ghost buttons)
+        same = (np.abs(app - plate).sum(2) < 40)
+        r, g, b = app[..., 0], app[..., 1], app[..., 2]
+        gold = (r > 170) & (g > 140) & (b < 140) & (r - b > 60)            # the lit 6 and its glow stay on the panel
+        yy_, xx_ = np.mgrid[0:960, 0:540]
+        gold &= ((xx_ - 410) ** 2 + (yy_ - 470) ** 2) < 15 ** 2
+        m = (cv2.dilate(m, np.ones((3, 3), np.uint8)) > 0) & ~same & ~gold
+        return m.astype(np.float32)
+    her, his = piece(P["her_box"]), piece(P["his_box"])
+    # the plate goes in 9 px wide around the pieces (J3's lesson: a tight cut leaves the outline behind as a ghost)
+    both = cv2.dilate(np.clip(her + his, 0, 1).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
+    both[(np.abs(app - plate).sum(2) < 40)] = 0.0
+    static = app * (1 - both[..., None]) + plate * both[..., None]
+    yy, xx = np.mgrid[0:960, 0:540].astype(np.float32)
+    ex, ey = P["her_elbow"]; tx, ty = P["her_tip"]
+    ax, ay = tx - ex, ty - ey
+    w = np.clip(((xx - ex) * ax + (yy - ey) * ay) / (ax * ax + ay * ay), 0, 1); w = w * w * (3 - 2 * w)
+    L = math.hypot(ax, ay); bx, by = -ax / L, -ay / L                       # back: from the tip toward the elbow
+
+    def frame(u):
+        out = static.copy()
+        mx = xx - bx * P["her_back"] * u * w; my = yy - by * P["her_back"] * u * w
+        hp = cv2.remap(app, mx, my, cv2.INTER_LINEAR); hm = cv2.remap(her, mx, my, cv2.INTER_LINEAR)[..., None]
+        out = out * (1 - hm) + hp * hm
+        dx, dy = P["his_dir"][0] * P["his_back"] * u, P["his_dir"][1] * P["his_back"] * u
+        M = np.float32([[1, 0, dx], [0, 1, dy]])
+        gp = cv2.warpAffine(app, M, (540, 960), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        gm = cv2.warpAffine(his, M, (540, 960), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]
+        out = out * (1 - gm) + gp * gm
+        return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+    fdir = "/tmp/ctm_motion_2_3b"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(1.5 * FPS))
+    for f in range(n):
+        frame(keys_at(f / FPS, PRESS_23B_KEYS)).save(os.path.join(fdir, "f%04d.png" % f))
+    return encode(fdir, n, "ctm_motion_2_3b_press")
+
+
+# J14 (2.2): the doors open in code, then two Gemini keys held and cut (both half a step in; eyes on each other)
+STEP22_CROP = (120, 340, 470, 770)                 # the work frame is this at 3x (1050x1290)
+STEP22_MASKS = {"her_leg": (240, 1050, 430, 1262), "his_legs": (540, 800, 760, 1262), "his_boot": (470, 1040, 560, 1262),
+                "her_eyes": (178, 500, 318, 560), "his_eyes": (622, 210, 782, 290)}
+STEP22_KEYS = [("doors", 0.0), ("k1", 0.40), ("k2", 0.80)]
+STEP22_LAYERS = {"k1": [("step", "her_leg"), ("step", "his_legs"), ("step", "his_boot")],
+                 "k2": [("step", "her_leg"), ("step", "his_legs"), ("step", "his_boot"), ("eyes", "her_eyes"), ("eyes", "his_eyes")]}
+STEP22_OPEN = (0.0, 0.40)
+STEP22_SRC = {"his_legs": "step", "his_boot": "step", "her_leg": "step", "her_eyes": "eyes", "his_eyes": "eyes"}
+STEP22_STAGGER = [("his_legs", 0.40), ("his_boot", 0.40), ("her_leg", 0.53),   # he goes first, she 4 frames later
+                  ("her_eyes", 0.83), ("his_eyes", 0.97)]                        # she looks first, he answers                          # the doors: closed -> open over these seconds
+
+
+def _step22_key(name, base):
+    import numpy as np, cv2
+    g = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    work = np.asarray(Image.open(os.path.join(g, "step_2_2_work.png")).convert("RGB")).astype(np.float32)
+    out = work.copy()
+    for src, m in STEP22_LAYERS[name]:
+        a = np.asarray(Image.open(os.path.join(g, "step_2_2_g_%s.png" % src)).convert("RGB")).astype(np.float32)
+        x0, y0, x1, y1 = STEP22_MASKS[m]
+        mk = np.zeros(work.shape[:2], np.float32); mk[y0:y1, x0:x1] = 1.0
+        mk = cv2.GaussianBlur(mk, (0, 0), 5)[..., None]
+        out = out * (1 - mk) + a * mk
+    x0, y0, x1, y1 = STEP22_CROP
+    small = cv2.resize(out, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    fr = np.asarray(Image.open(base).convert("RGB")).copy()
+    fr[y0:y1, x0:x1] = np.clip(small, 0, 255).astype(np.uint8)
+    return Image.fromarray(fr)
+
+
+def step22():
+    import copy
+    import rv_board4_act1  # noqa: F401
+    import ctm_scenes as CS
+    import bld_blocking as B
+    import bld_rooms as R
+    import bld_talk as T
+    import ctm_big_hands as BH
+    BH.SOFIA[0] = True; BH.BAG[0] = True; T.INVITE[0] = False; BH.install()
+    src = CS.shot_src("2.2")
+    fdir = "/tmp/ctm_motion_2_2"
+    import shutil, json
+    shutil.rmtree(fdir, ignore_errors=True); os.makedirs(fdir, exist_ok=True)
+    n = int(round({s["shot"]: s for s in json.load(open(os.path.join(HERE, "ctm_timing.json")))["shots"]}["2.2"]["len"] * FPS))
+    def render(op, out):
+        s2 = copy.deepcopy(src); s2["open"] = op
+        T.v5_people(True)
+        try:
+            R.render(B.shot3_fn(s2), B.MOOD[B.CAMS3[s2["cam"]][0]]).write_to_png(out)
+        finally:
+            T.v5_people(False)
+    base = os.path.join(fdir, "base_open.png"); render(1.0, base)
+    # (Tomas 16 Dec: "a mirror is unnatural" -> "let one lag a little after the other") each layer on its own time
+    lay = {}
+    a, b = STEP22_OPEN
+    for f in range(n):
+        t_ = f / FPS
+        out = os.path.join(fdir, "f%04d.png" % f)
+        if t_ < STEP22_STAGGER[0][1]:
+            render(ease(min(1.0, max(0.0, (t_ - a) / (b - a)))), out)
+            continue
+        on = tuple(m for m, t0 in STEP22_STAGGER if t_ >= t0)
+        if on not in lay:
+            STEP22_LAYERS["_now"] = [(STEP22_SRC[m], m) for m in on]
+            lay[on] = _step22_key("_now", base)
+        lay[on].save(out)
+    keys = {"k1": lay[tuple(m for m, _ in STEP22_STAGGER[:3])], "k2": lay[tuple(m for m, _ in STEP22_STAGGER)]}
+    for k in keys:
+        keys[k].save(os.path.join(fdir, "key_%s.png" % k))
+    return encode(fdir, n, "ctm_motion_2_2_step")
+
+
+def _paste_keys(work, crop, layers, masks, base, feather=6):
+    """a key: the work frame with each (paint, mask) laid in feathered, shrunk back into base's crop"""
+    import numpy as np, cv2
+    g = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    w = np.asarray(Image.open(os.path.join(g, work)).convert("RGB")).astype(np.float32)
+    out = w.copy()
+    for src, m in layers:
+        a = np.asarray(Image.open(os.path.join(g, src)).convert("RGB").resize(w.shape[1::-1], Image.LANCZOS)).astype(np.float32)
+        x0, y0, x1, y1 = masks[m]
+        mk = np.zeros(w.shape[:2], np.float32); mk[y0:y1, x0:x1] = 1.0
+        mk = cv2.GaussianBlur(mk, (0, 0), feather)[..., None]
+        out = out * (1 - mk) + a * mk
+    fr = np.asarray(Image.open(base).convert("RGB").resize((540, 960), Image.LANCZOS)).copy()
+    x0, y0, x1, y1 = crop
+    fr[y0:y1, x0:x1] = np.clip(cv2.resize(out, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA), 0, 255).astype(np.uint8)
+    return Image.fromarray(fr)
+
+
+def _hold_cut(name, keys, dur):
+    fdir = "/tmp/ctm_motion_" + name
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(dur * FPS))
+    for f in range(n):
+        img = [im for im, t0 in keys if f / FPS >= t0][-1]
+        img.save(os.path.join(fdir, "f%04d.png" % f))
+    for i, (im, _) in enumerate(keys):
+        im.save(os.path.join(fdir, "key_%d.png" % i))
+    return encode(fdir, n, "ctm_motion_" + name)
+
+
+# J11b (2.4b): E1 on "After you." (his look down, her elbow, her stiff smile); E2 on "I know." (her eyes up to him)
+JAM_B_CROP = (30, 280, 540, 940)                   # the work frame is this at 2x (1020x1320)
+JAM_B_MASKS = {"his_face": (575, 160, 790, 300), "her_face": (160, 485, 325, 630), "her_arm": (275, 675, 455, 1030)}
+JAM_B_E2 = ["jam_2_4b_E2b.png"]                    # the picked "I know." paint (Tomas sent it again, 16 Dec; E2a spare)
+
+
+def jam24c():
+    base = "/tmp/ctm_scenes/2.4b_plain.png"
+    e1 = [("jam_2_4b_E1.png", "his_face"), ("jam_2_4b_E1.png", "her_face"), ("jam_2_4b_E1.png", "her_arm")]
+    e2 = [("jam_2_4b_E1.png", "his_face"), ("jam_2_4b_E1.png", "her_arm"), (JAM_B_E2[0], "her_face")]
+    k1 = _paste_keys("jam_2_4b_work.png", JAM_B_CROP, e1, JAM_B_MASKS, base)
+    k2 = _paste_keys("jam_2_4b_work.png", JAM_B_CROP, e2, JAM_B_MASKS, base)
+    return _hold_cut("2_4b_lines", [(k1, 0.0), (k2, 1.0)], 1.5)
+
+
+# J13 (2.3b) as keys (Tomas "A"): the approved frame held, cut to both hands pulled back
+PRESS_B_MASKS = {"hands": (500, 870, 1080, 1570), "hair": (280, 650, 1080, 1600)}
+DISP_23B = [(115, 238, 343, 288), 1]               # the display box (the paint's = the coded one) and its floor
+PRESS_B_HAIR = ["press_2_3b_hair_a.png"]            # the third key (b spare: off by 10-23 levels)
+PRESS_B_PAINT = ["press_2_3b_back_a.png"]           # (b spare: her hand flinched up)
+
+
+def press23c():
+    base = os.path.join(GEM, "jewel_2_3b_final.png")
+    k0 = Image.open(base).convert("RGB").resize((540, 960), Image.LANCZOS)
+    k1 = _paste_keys("press_2_3b_work_v2.png", (0, 0, 540, 960), [(PRESS_B_PAINT[0], "hands")], PRESS_B_MASKS, base,
+                     feather=10)
+    if DISP_23B[0]:                                  # (ledger 110) with 2.3a cut they have not ridden yet: the display on 1
+        import copy
+        import rv_board4_act1  # noqa: F401
+        import ctm_scenes as CS
+        import bld_blocking as B
+        import bld_rooms as R
+        import bld_talk as T
+        s = copy.deepcopy(CS.shot_src("2.3b")); s.pop("patch", None); s.pop("patch_v4", None)
+        s["lit_floor"] = s["lit"] = DISP_23B[1]
+        T.v5_people(True)
+        try:
+            R.render(B.shot3_fn(s), B.MOOD[B.CAMS3[s["cam"]][0]]).write_to_png("/tmp/_disp23b.png")
+        finally:
+            T.v5_people(False)
+        box = DISP_23B[0]
+        disp = Image.open("/tmp/_disp23b.png").convert("RGB").crop(box)
+        for im in (k0, k1):
+            im.paste(disp, box[:2])
+        _k2_disp = disp
+    if not PRESS_B_HAIR[0]:
+        return _hold_cut("2_3b_back", [(k0, 0.0), (k1, 1.0)], 1.5)
+    # (16 Dec, Tomas "prailginam vienu kadru" -> A) she smooths her ponytail while he presses 6
+    k2 = _paste_keys("press_2_3b_work_v2.png", (0, 0, 540, 960), [(PRESS_B_PAINT[0], "hands"), (PRESS_B_HAIR[0], "hair")],
+                     PRESS_B_MASKS, base, feather=10)
+    if DISP_23B[0]:
+        k2.paste(_k2_disp, DISP_23B[0][:2])
+    return _hold_cut("2_3b_back", [(k0, 0.0), (k1, 1.0), (k2, 1.5)], 2.1)
+
+
+# 2.5 (ledger 112): the Client takes Father's step onto the mark (1.7's settle), then the head tilt
+TILT_25B = (0.75, 1.15, -6.0)
+
+
+def mark25():
+    import copy
+    import rv_board4_act1  # noqa: F401
+    import ctm_scenes as CS
+    import bld_blocking as B
+    import bld_rooms as R
+    import bld_talk as T
+    import ctm_big_hands as BH
+    import bld_staging as ST
+    import client_ob as CO
+    BH.SOFIA[0] = True; BH.BAG[0] = True; T.INVITE[0] = False; BH.install()
+    src = copy.deepcopy(CS.shot_src("2.5"))
+    cam = B.CAMS3[src["cam"]][1]
+    walks = {"client": SETTLE_17["client"]}
+    ACTIVE_WALKS[0] = walks
+    orig = walk_stand_patch2(cam)
+    base_tilt = {k_: v_["tilt"] for k_, v_ in CO.FACES.items()}
+    fdir = "/tmp/ctm_motion_2_5b"
+    os.makedirs(fdir, exist_ok=True)
+    n = int(round(src.get("t", 2.0) * FPS))
+    only = [int(x) for x in os.environ.get("CTM_FRAMES", "").split(",") if x]
+    try:
+        for f in range(n):
+            if only and f not in only:
+                continue
+            t = f / FPS
+            s2 = copy.deepcopy(src)
+            WALK_NOW.clear()
+            who = []
+            for p in s2["who"]:
+                p = list(p)
+                if p[0] in walks:
+                    st_ = settle_state(p[0], t, cam)
+                    WALK_NOW[p[0]] = st_
+                    p[1] = st_["body"]
+                who.append(tuple(p))
+            s2["who"] = who
+            a, b, d = TILT_25B
+            u = min(1.0, max(0.0, (t - a) / (b - a))); u = u * u * (3 - 2 * u)
+            for k_, v_ in CO.FACES.items():
+                v_["tilt"] = base_tilt[k_] + math.radians(d) * u
+            T.v5_people(True)
+            try:
+                surf = R.render(B.shot3_fn(s2), B.MOOD[B.CAMS3[s2["cam"]][0]])
+            finally:
+                T.v5_people(False)
+            surf.write_to_png(os.path.join(fdir, "f%04d.png" % f))
+    finally:
+        ST.stand = orig
+        WALK_NOW.clear()
+        ACTIVE_WALKS[0] = WALKS_16B
+        for k_, v_ in CO.FACES.items():
+            v_["tilt"] = base_tilt[k_]
+    if only:
+        return None
+    return encode(fdir, n, "ctm_motion_2_5_mark")
+
+
+# 2.5 (ledger 119): his last step onto the mark as one held key (Tomas's paint b: the planted boot on its board place,
+# the other boot behind on its toe), cut to the board frame, then the head tilt (head25's frames)
+MARK25_CROP = (100, 300, 440, 840)                     # the work frame is this at 3x (1020x1620)
+MARK25_BOX = (505, 945, 810, 1425)                     # where the paint changed (his right leg as seen), at 3x
+MARK25_KEY = (0.0, 0.40)
+
+
+def mark25b():
+    import numpy as np, cv2
+    head25()
+    fdir = "/tmp/ctm_motion_2_5"
+    g = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    work = np.asarray(Image.open(os.path.join(g, "mark_2_5_work.png")).convert("RGB")).astype(np.float32)
+    paint = np.asarray(Image.open(os.path.join(g, "mark_2_5_g_b.png")).convert("RGB")).astype(np.float32)
+    x0, y0, x1, y1 = MARK25_BOX
+    mk = np.zeros(work.shape[:2], np.float32); mk[y0:y1, x0:x1] = 1.0
+    mk = cv2.GaussianBlur(mk, (0, 0), 6)[..., None]
+    key = work * (1 - mk) + paint * mk
+    cx0, cy0, cx1, cy1 = MARK25_CROP
+    small = cv2.resize(key, (cx1 - cx0, cy1 - cy0), interpolation=cv2.INTER_AREA)
+    msm = cv2.resize(mk[..., 0], (cx1 - cx0, cy1 - cy0), interpolation=cv2.INTER_AREA)[..., None]
+    n = len([f for f in os.listdir(fdir) if f.startswith("f")])
+    for f in range(n):
+        if not (MARK25_KEY[0] <= f / FPS < MARK25_KEY[1]):
+            continue
+        fp = os.path.join(fdir, "f%04d.png" % f)
+        fr = np.asarray(Image.open(fp).convert("RGB")).astype(np.float32)
+        sub = fr[cy0:cy1, cx0:cx1]
+        fr[cy0:cy1, cx0:cx1] = sub * (1 - msm) + small * msm
+        Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).save(fp)
+    return encode(fdir, n, "ctm_motion_2_5_mark")
+
+
+# (ledger 123) the camera turns: the elbow insert 2.4c (from 2.4's K2 at the work frame's 3x, framing b: her face and
+# his jacket in frame), 1.4b's Dutch angle and 2.5's push are laid on in the animatic (ctm_animatic v4)
+ELBOW_B = (420, 800, 520)                              # centre x, centre y, width in the 3x work frame
+
+
+def elbow_insert(key="k2"):
+    import numpy as np, cv2
+    g = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    work = np.asarray(Image.open(os.path.join(g, "jam_2_4_work.png")).convert("RGB")).astype(np.float32)
+    o = work.copy()
+    for src, m in JAM_LAYERS[key]:
+        a = np.asarray(Image.open(os.path.join(g, "jam_2_4_g_%s.png" % src)).convert("RGB")).astype(np.float32)
+        x0, y0, x1, y1 = JAM_MASKS[m]
+        mk = np.zeros(work.shape[:2], np.float32); mk[y0:y1, x0:x1] = 1
+        mk = cv2.GaussianBlur(mk, (0, 0), 6)[..., None]
+        o = o * (1 - mk) + a * mk
+    cx, cy, w = ELBOW_B
+    h = int(w * 960 / 540)
+    x0 = max(0, min(int(cx - w / 2), o.shape[1] - w)); y0 = max(0, min(int(cy - h / 2), o.shape[0] - h))
+    return Image.fromarray(cv2.resize(o[y0:y0 + h, x0:x0 + w], (540, 960), interpolation=cv2.INTER_CUBIC).clip(0, 255).astype(np.uint8))
+
+
+# 1.3 (ledger 126): Father steps toward the lift, last (Tomas "A"): one key held at the shot's end; only his stepping
+# leg from the paint (Gemini moved his planted foot ~12 px too: that one stays ours)
+STEP13 = dict(crop=(30, 360, 310, 820), masks={"leg": (448, 1240, 760, 1660)}, at=1.0)
+
+
+def step13():
+    import json
+    base = "/tmp/ctm_scenes/1.3_plain.png"
+    k0 = Image.open(base).convert("RGB").resize((540, 960), Image.LANCZOS)
+    k1 = _paste_keys("step_1_3_work.png", STEP13["crop"], [("step_1_3_g.png", "leg")], STEP13["masks"], base, feather=5)
+    ln = {s["shot"]: s for s in json.load(open(os.path.join(HERE, "ctm_timing.json")))["shots"]}["1.3"]["len"]
+    return _hold_cut("1_3_step", [(k0, 0.0), (k1, STEP13["at"])], ln)
+
+
+# 1.4b (ledger 127): Father's pocket watch (Tomas "A"): paints 1 (open) and 3 (lid shut) on the chest crop of 1.4b;
+# laid on the lift test's 1.4b frames only where the doors do not cover him; open on the line, shut just before the
+# doors reach his chest (they cover it from ~1.9 s)
+WATCH = dict(crop=(160, 575, 360, 805), open="watch_hands_g1.png", shut="watch_hands_g3.png", t_open=0.45, t_shut=1.75)
+
+
+def watch14b():
+    """run after lift(): writes ctm_motion_1_4_lift_watch.mp4 (1.4a as it is, 1.4b with the watch)"""
+    import json, shutil
+    import numpy as np, cv2
+    g = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    tm = {s["shot"]: s for s in json.load(open(os.path.join(HERE, "ctm_timing.json")))["shots"]}
+    n_a, n_b = round(tm["1.4a"]["len"] * FPS), round(tm["1.4b"]["len"] * FPS)
+    src, dst = "/tmp/ctm_motion_1_4", "/tmp/ctm_motion_1_4w"
+    shutil.rmtree(dst, ignore_errors=True); shutil.copytree(src, dst)
+    x0, y0, x1, y1 = WATCH["crop"]
+    work = np.asarray(Image.open(os.path.join(g, "watch_1_4b_hands_work.png")).convert("RGB")).astype(np.float32)
+    keys = {}
+    for k in ("open", "shut"):
+        a = np.asarray(Image.open(os.path.join(g, WATCH[k])).convert("RGB").resize(work.shape[1::-1], Image.LANCZOS)).astype(np.float32)
+        m = (np.abs(a - work).sum(2) > 60).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        m = cv2.dilate(m, np.ones((25, 25), np.uint8)).astype(np.float32)
+        m = cv2.GaussianBlur(m, (0, 0), 4)
+        size = (x1 - x0, y1 - y0)
+        keys[k] = (cv2.resize(a, size, interpolation=cv2.INTER_AREA), cv2.resize(m, size, interpolation=cv2.INTER_AREA)[..., None])
+    openref = None
+    for i in range(n_b):
+        tt = i / FPS
+        if tt < WATCH["t_open"]:
+            continue
+        k = "open" if tt < WATCH["t_shut"] else "shut"
+        fp = os.path.join(dst, "f%04d.png" % (n_a + i))
+        fr = np.asarray(Image.open(fp).convert("RGB")).astype(np.float32)
+        if openref is None:
+            openref = fr[y0:y1, x0:x1].copy()                       # the chest before the doors move
+        sub = fr[y0:y1, x0:x1]
+        free = (np.abs(sub - openref).sum(2) < 30).astype(np.float32)[..., None]    # no door over it yet
+        a, m = keys[k]
+        mm = m * free
+        fr[y0:y1, x0:x1] = sub * (1 - mm) + a * mm
+        Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).save(fp)
+    return encode(dst, n_a + n_b, "ctm_motion_1_4_lift_watch")
+
+
+# 3.6 (ledger 129, audit P0 "Pam appears on the ladder"): the step stool is set down by the door inside 3.6, before
+# 3.6b finds her on it. Two keys, held and cut: the shot as it is | the same with the empty stool (bld_office STOOL_36)
+def stool36(at=0.4):
+    import subprocess
+    out = "/tmp/ctm_office_3.6_stool.png"
+    subprocess.run([sys.executable, "ctm_office_one.py", "3.6", "stool", out], cwd=HERE, check=True, capture_output=True)
+    k0 = Image.open("/tmp/ctm_scenes/3.6_plain.png").convert("RGB").resize((540, 960), Image.LANCZOS)
+    k1 = Image.open(out).convert("RGB").resize((540, 960), Image.LANCZOS)
+    return _hold_cut("3_6_stool", [(k0, 0.0), (k1, at)], 1.0)
+
+
+# ledger 137 (Tomas's paints, 16 Dec): J1's contact key (the leaf meets her) and 3.6's stool brought in and stepped on.
+# Each paint aligned to its work frame on the background (ORB, similarity; door bg diff 5-14, stool 3-4) and laid
+# back into the 540 frame inside its crop, edges feathered.
+HIT_11 = dict(crop=(200, 200, 470, 680), at=28, n=2,         # test frames 28-29 (0.93 s, the jolt's frames)
+              only=(336, 290, 470, 530))   # only Sofía from the paint: it redrew the guard ~45 px right (doubled) and
+                                           # left the leaf where it was; the leaf and the guard stay ours
+STOOL_36 = dict(crop=(0, 120, 300, 760), keys=[(None, 0.0), ("stool_3_6_carry_a_g.png", 0.75),
+                                              ("stool_3_6_step_g.png", 1.25)], dur=1.8)
+
+
+def _lay(base, paint, crop, feather=6, left_open=False, only=None):
+    import numpy as np, cv2
+    x0, y0, x1, y1 = crop
+    a = np.asarray(Image.open(os.path.join(GEM, paint)).convert("RGB")).astype(np.float32)
+    small = cv2.resize(a, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    m = np.zeros((y1 - y0, x1 - x0), np.float32); f = feather
+    if only:
+        ox0, oy0, ox1, oy1 = only
+        m[oy0 - y0 + f:oy1 - y0 - f, ox0 - x0 + f:ox1 - x0 - f] = 1
+    else:
+        m[f:-f, (0 if left_open else f):-f] = 1
+    m = cv2.GaussianBlur(m, (0, 0), f / 2.0)[..., None]
+    fr = np.asarray(base.convert("RGB")).astype(np.float32).copy()
+    fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - m) + small * m
+    return Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8))
+
+
+def door11v4():
+    """J1 v3 with the contact key on frames 28-29 (the leaf meets her), then pinned as before"""
+    import shutil, subprocess
+    src = "/tmp/ctm_motion_1_1v3_src"
+    shutil.rmtree(src, ignore_errors=True); os.makedirs(src)
+    subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(OUT, "ctm_motion_1_1_door_v3.mp4"),
+                    os.path.join(src, "f%04d.png")], check=True)
+    fs = sorted(os.listdir(src))
+    fdir = "/tmp/ctm_motion_1_1v4"; shutil.rmtree(fdir, ignore_errors=True); os.makedirs(fdir)
+    for i, fn in enumerate(fs):
+        im = Image.open(os.path.join(src, fn)).convert("RGB")
+        if HIT_11["at"] <= i < HIT_11["at"] + HIT_11["n"]:
+            im = _lay(Image.open(os.path.join(src, fs[HIT_11["at"] - 1])), "door_1_1_hit_g.png", HIT_11["crop"],
+                      only=HIT_11["only"])
+        im.save(os.path.join(fdir, "f%04d.png" % i))
+    return encode(fdir, len(fs), "ctm_motion_1_1_door_v4")
+
+
+def stool36v2():
+    """3.6, 1.8 s: the guards and the print ("Clear."), then Pam carries the stool in, then her foot on its step"""
+    import shutil
+    base = Image.open("/tmp/ctm_scenes/3.6_plain.png").convert("RGB").resize((540, 960), Image.LANCZOS)
+    keys = [(base if p is None else _lay(base, p, STOOL_36["crop"], left_open=True), t0) for p, t0 in STOOL_36["keys"]]
+    shutil.rmtree("/tmp/ctm_motion_3_6_stool_v2", ignore_errors=True)
+    return _hold_cut("3_6_stool_v2", keys, STOOL_36["dur"])
+
+
+# ledger 137: 3.6 v3 with Tomas's own eight Pam frames (pam_01-08: at the stool, knee up, the low step, both feet, the
+# top step, up, reaching; 08 is 3.6b's wipe), aligned to the work frame already (bg diff 1.5-4.7). The carry paint's
+# stool stood 225 px (work) right of where pam_01 has it: only Pam and the stool from it, moved onto the stool's place.
+STOOL_36V3 = dict(crop=(0, 120, 300, 760), carry=("stool_3_6_carry_a_g.png", -225, 0.80),
+                  climb=[("stool_3_6_pam_0%d.png" % i, 1.10 + 0.12 * (i - 1)) for i in range(1, 8)], dur=2.0)
+
+
+def _carry_layer(base, paint, dx, crop):
+    import numpy as np, cv2
+    x0, y0, x1, y1 = crop
+    g = os.path.join(GEM, "stool_3_6_work.png")
+    w = np.asarray(Image.open(g).convert("RGB")).astype(np.float32)
+    a = np.asarray(Image.open(os.path.join(GEM, paint)).convert("RGB")).astype(np.float32)
+    m = (np.abs(a - w).sum(2) > 40).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    m = cv2.dilate(m, np.ones((9, 9), np.uint8)).astype(np.float32)
+    M = np.float32([[1, 0, dx], [0, 1, 0]])
+    a = cv2.warpAffine(a, M, (w.shape[1], w.shape[0]), borderMode=cv2.BORDER_REPLICATE)
+    m = cv2.warpAffine(m, M, (w.shape[1], w.shape[0]))
+    m = cv2.GaussianBlur(m, (0, 0), 2)
+    size = (x1 - x0, y1 - y0)
+    a = cv2.resize(a, size, interpolation=cv2.INTER_AREA); m = cv2.resize(m, size, interpolation=cv2.INTER_AREA)[..., None]
+    fr = np.asarray(base.convert("RGB")).astype(np.float32).copy()
+    fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - m) + a * m
+    return Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8))
+
+
+def stool36v3():
+    import shutil
+    base = Image.open("/tmp/ctm_scenes/3.6_plain.png").convert("RGB").resize((540, 960), Image.LANCZOS)
+    S_ = STOOL_36V3
+    keys = [(base, 0.0), (_carry_layer(base, S_["carry"][0], S_["carry"][1], S_["crop"]), S_["carry"][2])]
+    keys += [(_lay(base, p, S_["crop"], left_open=True), t0) for p, t0 in S_["climb"]]
+    shutil.rmtree("/tmp/ctm_motion_3_6_stool_v3", ignore_errors=True)
+    return _hold_cut("3_6_stool_v3", keys, S_["dur"])
+
+
+# ledger 139: J1 v5 from Tomas's door sequence (eight frames, his numbering 8 -> 1: at the button, the step, the
+# press, the leaf reaches her, pushes her, pins her), the work crop's framing (scale 1.00, shift <= 5 px; frames 2-3
+# by plain resize); each colour-matched on the wall right of the door (offsets 5-10 levels), laid into the crop over
+# the v3 frame before the leaf moves. Test frames 24-31; v3's pinned frames from 32 on.
+SEQ_11 = dict(crop=(200, 200, 470, 680), base=27, at=24, order=[8, 7, 6, 5, 4, 3], wall=(850, 300, 1080, 700))
+# (frames 30+ are shot 1.1, its own camera: 2 and 1 there doubled the plate; v3's pinned frames stay. 3 sits on the
+# hit, frame 29, under the jolt; its guard is redrawn a little right: one frame, a faint ghost at the crop's edge)
+
+
+def _seq_frame(base, n):
+    import numpy as np, cv2
+    x0, y0, x1, y1 = SEQ_11["crop"]
+    w = np.asarray(Image.open(os.path.join(GEM, "door_1_1_hit_work.png")).convert("RGB")).astype(np.float32)
+    a = np.asarray(Image.open(os.path.join(GEM, "door_1_1_seq_%d.png" % n)).convert("RGB").resize(
+        (w.shape[1], w.shape[0]), Image.LANCZOS)).astype(np.float32)
+    bx0, by0, bx1, by1 = SEQ_11["wall"]
+    a += (w[by0:by1, bx0:bx1].reshape(-1, 3).mean(0) - a[by0:by1, bx0:bx1].reshape(-1, 3).mean(0))
+    small = cv2.resize(np.clip(a, 0, 255), (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    m = np.zeros((y1 - y0, x1 - x0), np.float32); f = 6
+    m[f:-f, f:-f] = 1
+    m = cv2.GaussianBlur(m, (0, 0), 3)[..., None]
+    fr = np.asarray(base.convert("RGB")).astype(np.float32).copy()
+    fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - m) + small * m
+    return Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8))
+
+
+def door11v5():
+    import shutil, subprocess
+    src = "/tmp/ctm_motion_1_1v3_src"
+    if not os.path.isdir(src):
+        os.makedirs(src)
+        subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(OUT, "ctm_motion_1_1_door_v3.mp4"),
+                        os.path.join(src, "f%04d.png")], check=True)
+    fs = sorted(os.listdir(src))
+    fdir = "/tmp/ctm_motion_1_1v5"; shutil.rmtree(fdir, ignore_errors=True); os.makedirs(fdir)
+    base = Image.open(os.path.join(src, fs[SEQ_11["base"]])).convert("RGB")
+    base2 = Image.open(os.path.join(src, fs[SEQ_11.get("base2", SEQ_11["base"])])).convert("RGB")
+    for i, fn in enumerate(fs):
+        k = i - SEQ_11["at"]
+        if 0 <= k < len(SEQ_11["order"]):
+            n = SEQ_11["order"][k]
+            im = _seq_frame(base2 if n in SEQ_11.get("late", ()) else base, n)
+        else:
+            im = Image.open(os.path.join(src, fn)).convert("RGB")
+        im.save(os.path.join(fdir, "f%04d.png" % i))
+    return encode(fdir, len(fs), "ctm_motion_1_1_door_v5")
+
+
+# ledger 140 (v7, the second audit's frame budget): the same keys, uneven holds: the carry 9 frames, then Tomas's
+# 01-07 at 5/4/5/4/5/4 and 8 frames standing; the carry from 0.70 s ("Clear." ends 0.81, its bubble off at 0.85)
+STOOL_36V4 = dict(carry_at=0.70, holds=[9, 5, 4, 5, 4, 5, 4, 8])
+
+
+def stool36v4():
+    import shutil
+    base = Image.open("/tmp/ctm_scenes/3.6_plain.png").convert("RGB").resize((540, 960), Image.LANCZOS)
+    S_, S4 = STOOL_36V3, STOOL_36V4
+    imgs = [_carry_layer(base, S_["carry"][0], S_["carry"][1], S_["crop"])] + \
+           [_lay(base, p, S_["crop"], left_open=True) for p, _ in S_["climb"]]
+    keys, t0 = [(base, 0.0)], S4["carry_at"]
+    for im, n in zip(imgs, S4["holds"]):
+        keys.append((im, t0)); t0 += n / FPS
+    shutil.rmtree("/tmp/ctm_motion_3_6_stool_v4", ignore_errors=True)
+    return _hold_cut("3_6_stool_v4", keys, round(t0, 3))
+
+
+# 2.2c (16 Dec, ledger 142): Sofía, her back to us, into the lift first; Tomas's eight Gemini paints, all of one step
+# (the right foot in the cabin, the left trailing), laid on 2.2's camera A2 with the Client only
+# (gemini/enter_2_2c_base540.png). gemini/enter_2_2c_lay.py made enter_2_2c_k1..k8 (nearest first, by the trailing foot).
+ENTER_22C = dict(crop=(30, 300, 450, 800), order=[1, 2, 3, 6, 4, 7, 5, 8], holds=[4, 3, 3, 3, 3, 3, 3, 10])
+
+
+def enter22c():
+    import cv2, numpy as np
+    G = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    x0, y0, x1, y1 = ENTER_22C["crop"]
+    base = cv2.imread(os.path.join(G, "enter_2_2c_base540.png"))
+    work = cv2.imread(os.path.join(G, "enter_2_2c_work.png")).astype(np.float32)
+    keys, t = [], 0.0
+    for k, h in zip(ENTER_22C["order"], ENTER_22C["holds"]):
+        kp = cv2.imread(os.path.join(G, "enter_2_2c_k%d.png" % k)).astype(np.float32)
+        a = (np.abs(kp - work).sum(2) > 6).astype(np.float32)
+        a = cv2.GaussianBlur(a, (5, 5), 0)
+        sz = (x1 - x0, y1 - y0)
+        kd = cv2.resize(kp, sz, interpolation=cv2.INTER_AREA)
+        ad = cv2.resize(a, sz, interpolation=cv2.INTER_AREA)[..., None]
+        out = base.astype(np.float32).copy()
+        out[y0:y1, x0:x1] = kd * ad + out[y0:y1, x0:x1] * (1 - ad)
+        im = Image.fromarray(cv2.cvtColor(out.clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB))
+        keys.append((im, t)); t += h / FPS
+    return _hold_cut("2_2c_enter", keys, t)
+
+
+# 2.2c v2 (16 Dec, ledger 143; Tomas: "artimesnė kamera; dabar stringa ir atrodo eitų du kartus, nors turime pradžios
+# kadrą ir pabaigos viduje"): one step only (k1 trailing foot outside, k4 heel up, k5 passing, k8 inside; k2/k3/k6/k7
+# repeated k1's stance and made the second step), composed at 3x so her paint stays sharp, a 1.5x camera on the door.
+ENTER_22C2 = dict(crop=(30, 300, 450, 800), order=[1, 4, 5, 8], holds=[6, 4, 4, 14], cam=(150, 280, 450, 813))
+
+
+def enter22c2():
+    import cv2, numpy as np
+    G = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    E = ENTER_22C2
+    x0, y0, x1, y1 = E["crop"]
+    cx0, cy0, cx1, cy1 = E["cam"]
+    base = cv2.imread(os.path.join(G, "enter_2_2c_base540.png"))
+    big = cv2.resize(base, (base.shape[1] * 3, base.shape[0] * 3), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    work = cv2.imread(os.path.join(G, "enter_2_2c_work.png")).astype(np.float32)
+    keys, t = [], 0.0
+    for k, h in zip(E["order"], E["holds"]):
+        kp = cv2.imread(os.path.join(G, "enter_2_2c_k%d.png" % k)).astype(np.float32)
+        a = (np.abs(kp - work).sum(2) > 6).astype(np.uint8)
+        dark = cv2.dilate((kp.max(2) < 110).astype(np.uint8), np.ones((5, 5), np.uint8))
+        a[980:] *= dark[980:]                     # below the knees only shoes and tights: drops Gemini's tan smudges
+        a = cv2.GaussianBlur(a.astype(np.float32), (7, 7), 0)[..., None]
+        out = big.copy()
+        out[3 * y0:3 * y1, 3 * x0:3 * x1] = kp * a + out[3 * y0:3 * y1, 3 * x0:3 * x1] * (1 - a)
+        out = out[3 * cy0:3 * cy1, 3 * cx0:3 * cx1]
+        out = cv2.resize(out.clip(0, 255).astype(np.uint8), (540, 960), interpolation=cv2.INTER_AREA)
+        keys.append((Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB)), t)); t += h / FPS
+    return _hold_cut("2_2c_enter_v2", keys, t)
+
+
+# 1.3 (16 Dec, ledger 146): Father walks into the lift; Tomas's paints (guards already in the cabin, they part for him),
+# laid by gemini/enter_1_3_lay.py on 1.3's camera A2 (Sofía always from the render). Ends on his back on the sill;
+# 1.4a cuts to him on the sill facing the lens.
+ENTER_13 = dict(crop=(60, 300, 540, 860), holds=[14, 9, 9, 13])
+
+
+def enter13(holds=None, name="1_3_enter"):
+    import cv2, numpy as np
+    G = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini")
+    x0, y0, x1, y1 = ENTER_13["crop"]
+    base = cv2.imread(os.path.join(G, "enter_1_3_base540_noGuards.png")).astype(np.float32)
+    keys, t = [], 0.0
+    for i, h in enumerate(holds or ENTER_13["holds"]):
+        k = cv2.imread(os.path.join(G, "enter_1_3_k%d.png" % i))
+        out = base.copy()
+        out[y0:y1, x0:x1] = cv2.resize(k, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+        im = Image.fromarray(cv2.cvtColor(out.astype(np.uint8), cv2.COLOR_BGR2RGB))
+        keys.append((im, t)); t += h / FPS
+    return _hold_cut(name, keys, t)
+
+
+# 1.1c (16 Dec, ledger 154): Tomas's Gemini video (gemini/received_16dec/video/buzz_1_1c.mp4, 720x1280, 24 fps, 10 s):
+# closer on the glass door after the hit: Sofía peels off the leaf, rubs her nose, then presses the intercom although
+# the guard holds the door open; the light goes green; she is pleased. Real time for the peel (0-1 s) and the green
+# (4.25-5.6 s), the walk to the button at 3x (1-4.25 s). The video's own sound is not used (voices are dry, ours).
+BUZZ_11C = [(0.0, 1.0, 1.0), (1.0, 4.25, 3.0), (4.25, 5.6, 1.0)]       # video from, to, speed
+
+
+# v2 (ledger 155; Tomas: "per ilgai … gal ten jos frazė Hi, I'm on the list, esą ji kalba į domofoną", A): the peel
+# (0-0.5 s), a cut to her press and the green (4.0-4.8 s), then 4.8-5.6 s at 0.6x under her line into the intercom
+# (her head within 7 px of the bubble still, video 5.0 s)
+BUZZ_11C2 = [(0.0, 0.5, 1.0), (4.0, 4.8, 1.0), (4.8, 5.6, 0.6)]
+
+
+def buzz11c(segs=None, name="ctm_motion_1_1c_buzz"):
+    import cv2
+    src = os.path.join(HERE, "..", "coming-to-the-meeting", "gemini", "received_16dec", "video", "buzz_1_1c.mp4")
+    cap = cv2.VideoCapture(src); vf = []
+    while True:
+        ok, im = cap.read()
+        if not ok:
+            break
+        vf.append(im)
+    vfps = 24.0
+    import shutil
+    fdir = "/tmp/" + name                              # a clean folder: encode() reads every f%04d.png in it
+    shutil.rmtree(fdir, ignore_errors=True)
+    os.makedirs(fdir)
+    n = 0
+    for a, b, sp in (segs or BUZZ_11C):
+        k = int(round((b - a) / sp * FPS))
+        for i in range(k):
+            t = a + i * sp / FPS
+            im = vf[min(len(vf) - 1, int(round(t * vfps)))]
+            im = cv2.resize(im, (540, 960), interpolation=cv2.INTER_AREA)
+            cv2.imwrite(os.path.join(fdir, "f%04d.png" % n), im); n += 1
+    return encode(fdir, n, name)
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in ("jam24c", "press23c", "mark25", "mark25b", "step13", "watch14b", "stool36", "door11v4", "stool36v2", "stool36v3", "door11v5", "stool36v4"):
+        globals()[sys.argv[1]]()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "step22":
+        step22()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "buzz11c2":
+        buzz11c(BUZZ_11C2, "ctm_motion_1_1c_buzz_v2")
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "buzz11c":
+        buzz11c()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "enter13v2":      # v18: 1.2 s, the four keys kept (ledger 160)
+        enter13([8, 8, 8, 12], "1_3_enter_v2")
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "enter13":
+        enter13()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "enter22c2":
+        enter22c2()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "enter22c":
+        enter22c()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "press23b":
+        press23b()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "head25":
+        only = [int(x) for x in os.environ.get("CTM_FRAMES", "").split(",") if x] or None
+        head25(only)
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "jam24b":
+        jam24b()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "jam24":
+        only = [int(x) for x in os.environ.get("CTM_FRAMES", "").split(",") if x] or None
+        jam24(only)
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "snap21a":
+        snap21a()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "wipe36":
+        wipe36()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "wipe35":
+        wipe35()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "nod34":
+        only = [int(x) for x in os.environ.get("CTM_FRAMES", "").split(",") if x] or None
+        nod34(only)
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "door31c":
+        door31v2(J6_KEYS_V5, "ctm_motion_3_1_door_v5", dur=1.9)
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "door31b":
+        door31v2(J6_KEYS_B, "ctm_motion_3_1_door_v4")
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "door31v3":
+        door31v3()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "door31v2":
+        door31v2()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "j6keys":
+        j6_keys()
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == "door31":
+        only = [int(x) for x in os.environ.get("CTM_FRAMES", "").split(",") if x] or None
+        door31(only)
+        sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == "mark17":
         mark17()
         sys.exit()
