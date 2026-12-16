@@ -138,3 +138,87 @@ he tore open himself, holding the approval that would have stopped the machine.
 | 3 | One hand job: Don peeling the tape. Don's D sheet or one Gemini paint on that shot's work frame |
 | 4 | D1 (the 0:01 joke) is affected: this beat is a candidate for it, see below |
 | 5 | P4 unchanged; row 17 unchanged; the burnt-tape ending unchanged |
+
+---
+
+## 9. Priedas (16 Dec): the terrace frames the film
+
+Tomas, 16 Dec: *"00:01 turi sutapti su pabaiga. Gal reiketu pradeti nuo terasos vaizdo, kur baigiasi
+tevo zodziais rest in peace, o pradzia Client kalba su tevu ir sako I will kill him?"*
+
+The film now **opens and closes on the roof terrace**, with Father and the Client alone. Everything
+else — the room, the tape, the machine, the blast, the aftermath — sits between those two terrace
+beats. His picks: **the terrace frames the film** (not only opens it), and the 0:01 action is
+**both, one after the other**.
+
+### 9.1 The frame
+
+| | |
+|---|---|
+| Frame 0 | the terrace. The Client's fist closes on a paper coffee cup |
+| 0:02–0:03 | Father answers: he takes the unpaid **$80** coffee-machine repair invoice from his inside pocket, crumples it, lets it go over the parapet |
+| then | the Client's line — the cut lands **before** it, so the seam is there |
+| last frame | the terrace again, same camera, same two men. Father: *"Rest in peace."* |
+
+Two physical actions inside three seconds, before a word: the Client's anger first, Father's answer
+second. **The answer is the cause.** The $80 that is never paid is what leaves the machine unserviced
+and kills Don, and the film puts it in the viewer's eye in the first seconds, where it cannot be
+read as a cause until the end. That satisfies the 0:01 rule (first joke physical, readable on mute)
+with a terrace opening, which a two-man conversation alone would not.
+
+### 9.2 The loop requirement this creates
+
+The last frame must return to frame 0 (rule 1). So the closing terrace shot is **the same camera and
+the same two positions** as frame 0 — not a new angle. One thing has changed between them, and it is
+the only thing: Don. The seam then reads as a cycle — these two will do this again, over someone
+else.
+
+Practical consequence: the Client's hand must be back in the frame-0 state at the end (a fresh cup,
+or the same fist unclenched on the parapet). This is a staging constraint, not a choice.
+
+### 9.3 The line must stay deniable
+
+STORYLINE's *decided* list says the catastrophe is **not anyone's plan**. The terrace scene is
+allowed to make the viewer suspect one — that is the same device as the prequel's bodyguard check,
+which is written in as the sanctioned false lead. But **"better plan your explosion"** is not a false
+lead, it is a confession: after it the film is a murder, and the whole engine ("everyone solves the
+wrong problem") collapses into intent.
+
+Rule for this scene: **Father's reply is dry, procedural and about money.** It must be readable twice
+— as a brush-off on the way in, as an admission on the way out — and never resolve to either. The
+exact wording is open (D16).
+
+### 9.4 What this supersedes
+
+| # | Was | Now |
+|---|---|---|
+| D1 | the opening in the room: E steam dodge · A escaping mug · A→E | **closed by supersession** — the opening is the terrace. The room's first beat moves behind it |
+| D4' | the loop pair: empty sooty throne → frame 0, or dead machine → frame 0 | **superseded** — the loop pair is terrace → terrace. The four absence marks (throne, shoes, portrait, APPROVED page) now sit in the **middle** of the film, not at its end |
+| D10 | Father pockets the $80 on screen | **answered** — the $80 is not pocketed, it is dropped off a roof at 0:03. The cell that exists is still the right paint |
+| §8 item 4 | Don peeling the tape as a 0:01 candidate | no longer needed for 0:01; it stays where it is, before the reading |
+
+### 9.5 Cost
+
+This is the largest cost increase proposed for E17. Until now the film reused E16's room entirely.
+
+| Item | State |
+|---|---|
+| Terrace set | one Gemini base image only — **no set page, no cameras, no marks**. Needs `the-blueprint/` treatment before anything is drawn (D17) |
+| Cast on the terrace | Father and the Client staged outdoors: 2 new setups |
+| Hands | the crushed cup (Client), the invoice taken / crumpled / released (Father) — 3 hand jobs, Gemini paints on the terrace work frames |
+| Props | paper coffee cup; the $80 invoice as a loose sheet (its own prop sheet) |
+
+### 9.6 Consequence to settle
+
+Season 2 jails the Client **for signatures**, and that is its joke. If E17 has him say *"I will kill
+him"* three seconds before Don dies, the audience may read the arrest as being for the murder, and
+S2's own punchline goes with it. Either the line changes, or S2's first episode has to say out loud
+what he went down for.
+
+### 9.7 New open items
+
+| # | Item |
+|---|---|
+| **D16** | Father's reply on the terrace — must stay deniable (§9.3) |
+| **D17** | the terrace set page + cameras, before any drawing |
+| **D18** | the Client's line: *"I will kill him"* verbatim, or something that cannot be read as a murder plan (§9.6) |

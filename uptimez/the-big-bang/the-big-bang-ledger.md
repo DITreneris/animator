@@ -20,14 +20,15 @@ counts are never the argument that a frame is good.
 
 | # | Item | State |
 |---|---|---|
-| 1 | D1 opening (E steam dodge · A escaping mug · A→E) | Tomas |
-| 2 | ~~D4 last frame~~ **closed 15 Dec (3 A, concept v3)**; D4' the loop pair from the empty throne to frame 0 is open | Tomas |
+| 1 | ~~D1 opening (E steam dodge · A escaping mug · A→E)~~ **superseded 16 Dec** — the film opens on the terrace (concept v4 §9) | closed |
+| 2 | ~~D4 last frame~~ **closed 15 Dec**; ~~D4'~~ **superseded 16 Dec** — the loop pair is terrace → terrace, the absence marks move to the middle (v4 §9.4) | closed |
 | 3 | D7 arc ending (the Client leaves with Pam · leaves alone · open until the talking board) | Tomas |
 | 4 | D9 Don's glance, D5 Mom, D6 length | Tomas |
 | 5 | `the-review/e17-parked-gags.md` rows 1–2 move from *parked* to **retired** | awaiting his word |
 | 6 | `the-review-concept-v7.1.md` §5 and `STORYLINE.md` *Open*: the drop moves to E17, the hearing stays in E16 | awaiting his word |
 | 7 | `INDEX.md` and `STORYLINE.md` row 17 updated from the bible's draft to this concept | at close (stage 12), or on his word |
 | 8 | E16's master | **blocker** for any drawing here |
+| 10 | **D16** Father's deniable reply · **D17** terrace set page + cameras · **D18** the Client's line vs season 2's arrest (v4 §9) | Tomas |
 | 9 | E16 script v9 keep-list: `6.9b` (needle red) and `3.6` (the tick) | confirm when v9 is generated. With opening E, 3.6 stops being load-bearing |
 
 ## Budgets for this episode
