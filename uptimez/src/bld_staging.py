@@ -46,14 +46,18 @@ TALL_M = {"don": 1.75, "father": 1.77, "guard": 2.20, "guard_f": 2.20, "sofia": 
 SMALL_SHADOW = [False]   # v3 blocking: the shadow only under the shoes (audits: "the ovals read as platforms")
 
 
+PERSON_SHADOW_K = [1.0]  # opt-in (16 Dec, CtM 1.7 review): the floor shadow's strength; 1.0 = the drawing before
+
+
 def person_shadow(c, cam, x, y, w=0.6):
     """lighter than a prop's: the canon's contact under a foot is a soft brown, not a hole."""
+    k = PERSON_SHADOW_K[0]
     if SMALL_SHADOW[0]:
-        R.floor_ring_fill(c, cam, x + 0.03, y + 0.02, 0.42 * w, 0.12, R.SHADE, 0.14)
-        R.floor_ring_fill(c, cam, x + 0.02, y + 0.01, 0.30 * w, 0.06, R.SHADE, 0.20)
+        R.floor_ring_fill(c, cam, x + 0.03, y + 0.02, 0.42 * w, 0.12, R.SHADE, 0.14 * k if k != 1.0 else 0.14)
+        R.floor_ring_fill(c, cam, x + 0.02, y + 0.01, 0.30 * w, 0.06, R.SHADE, 0.20 * k if k != 1.0 else 0.20)
         return
-    R.floor_ring_fill(c, cam, x + 0.05, y, 0.36, 0.26, R.SHADE, 0.16)
-    R.floor_ring_fill(c, cam, x + 0.02, y, 0.26, 0.18, R.SHADE, 0.18)
+    R.floor_ring_fill(c, cam, x + 0.05, y, 0.36, 0.26, R.SHADE, 0.16 * k if k != 1.0 else 0.16)
+    R.floor_ring_fill(c, cam, x + 0.02, y, 0.26, 0.18, R.SHADE, 0.18 * k if k != 1.0 else 0.18)
 
 
 CANON_PEOPLE = [False]   # opt-in (15 Dec): every rig inside canon_hands.people() with E16's switches (rest = quiet v8)

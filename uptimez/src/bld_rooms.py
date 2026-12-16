@@ -193,12 +193,16 @@ def floor_ring_fill(c, cam, x, y, rx, ry, col, a):
         c.new_path(); _path(c, sp); c.set_source_rgba(*col, a); c.fill()
 
 
+CONTACT_K = [1.0]       # opt-in (16 Dec, CtM 1.7 review: "the large oval"): props' contact strength; 1.0 = before
+
+
 def contact(c, cam, x, y, w):
     """the canon's contact shadow: a soft spread and a tight core where a thing meets the floor."""
     if not STYLE[0]:
         return
-    floor_ring_fill(c, cam, x + 0.06 * w, y - 0.04 * w, 0.62 * w, 0.5 * w, SHADE, 0.22)
-    floor_ring_fill(c, cam, x + 0.03 * w, y, 0.46 * w, 0.36 * w, SHADE, 0.30)
+    k = CONTACT_K[0]
+    floor_ring_fill(c, cam, x + 0.06 * w, y - 0.04 * w, 0.62 * w, 0.5 * w, SHADE, 0.22 * k if k != 1.0 else 0.22)
+    floor_ring_fill(c, cam, x + 0.03 * w, y, 0.46 * w, 0.36 * w, SHADE, 0.30 * k if k != 1.0 else 0.30)
 
 
 def light_pool(c, cam, x, y, r, col=None, a=0.07):

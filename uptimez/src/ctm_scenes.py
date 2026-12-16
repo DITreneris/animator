@@ -47,10 +47,10 @@ SCENES = [
         dict(id="1.3", src="bld", t=2.0, hands="father: quiet, quiet"),
         # 1.4a 2.0 -> 2.4: Father's line (take C, 2.22 s) has its bubble here only (1.3 has no wall by him)
         dict(id="1.4a", src="bld", t=2.4, hands="father: quiet, quiet", lines=[("1.3_father", "father", 0.1)]),
-        dict(id="1.4b", src="bld", t=2.5, hands="father: quiet, quiet",
+        dict(id="1.4b", src="bld", t=3.1, hands="father: quiet, quiet",
              lines=[("1.4b_father", "father", 0.5)]),
         dict(id="1.5", src="bld", t=2.0, hands="gemini"),
-        dict(id="1.6", src="bld", t=1.7, hands="father: quiet, quiet"),
+        dict(id="1.6", src="bld", t=2.33, hands="father: quiet, quiet"),
         dict(id="1.7", src="bld", t=2.0, hands="father: quiet, quiet"),
     ]),
     ("3", "the office: the guards and the machine, Pam wipes", [
@@ -187,6 +187,9 @@ def shot_src(sid):
     return {s["id"]: s for s in B.SHOTS3}[sid]
 
 
+SOFT_SHADOW = {"1.7": 0.7}     # the 16 Dec 1.7 review: the floor shadows (Father, the bench) 30 % lighter; 2.5 is a paint
+
+
 def plain_bld(sh, out):
     """the shot drawn under E16's hand gate (installed by rv_board4_act1's import); returns the gate's faults."""
     import rv_board4_act1  # noqa: F401  (E16's machine first: canon hands and the gate, skill 5d)
@@ -217,13 +220,16 @@ def plain_bld(sh, out):
                 T.v5_people(False)
         return []
     import ctm_big_hands as BH
+    import bld_staging as ST
     T.v5_people(True)
     rh.begin()
     del BH.PASTED[:]
+    ST.PERSON_SHADOW_K[0] = R.CONTACT_K[0] = SOFT_SHADOW.get(sh["id"], 1.0)
     try:
         s_ = R.render(B.shot3_fn(src), B.MOOD[B.CAMS3[src["cam"]][0]])
     finally:
         T.v5_people(False)
+        ST.PERSON_SHADOW_K[0] = R.CONTACT_K[0] = 1.0
     s_.write_to_png(out)
     if BH.BAG[0] and any(p[0] == "sofia" for p in src["who"]) and "sofia_bag" not in BH.PASTED:
         return ["CAST Sofía without her bag (the bag replaced the invitation, 15 Dec)"] + [
