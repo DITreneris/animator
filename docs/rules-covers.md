@@ -24,6 +24,7 @@ The test before anything is drawn, in one line each:
 | One conflict | person vs thing or person vs person, in the picture | a line-up of the cast (Secret Santa v1, Noir v1) |
 | One main object | the thing the joke turns on: the present, the robot's screen | a gift tag with five words on it |
 | Words | one headline of 2–4 words, nothing else that must be read | seven labels (v2), two logos and a tagline strip (Meet the staff v1) |
+| Colour | warm: a yellow or gold title, red; the biggest mass at 120 px is not green | a green screen as the main object (*The Best Candidate* v3.1: "žalias viršelis nėra einamas YouTube", lesson 299) |
 
 ## 1. Composition
 
@@ -37,6 +38,10 @@ The test before anything is drawn, in one line each:
    as clueless. Draw a face strip at 120 px and choose by eye.
 5. **Words on a prop or screen compete with the headline.** Replace them with an icon: a crossed-out heart instead of
    PERSONAL DATA DETECTED, X eyes instead of ERROR.
+   **The headline does not repeat the icon.** With a ban sign on the screen, a title that names the ban says it
+   twice; a question the picture answers, or a line the picture contradicts, is the joke (*TOO OLD?* over a
+   crossed-out 60+, lesson 299). A screen is about 55 px wide in the feed: one shape; a number goes *over* its
+   slash with a white edge, or it is lost.
 6. **Nothing behind the title.** A plain, lit wall; no wall signs, posters or portraits under the letters. Remove the
    set's own signs for the cover if needed.
 7. **No bands.** No black strip, no company-name card, no empty third. If there is space left, the faces are too small.
@@ -52,6 +57,11 @@ The test before anything is drawn, in one line each:
    the cover is for an episode with its costume), and the film's own title type (the trailer's slam, Lilita One for
    the jokes). A cropped film frame keeps the film's clutter. A shot function can be drawn as vectors through a cover camera
    (`hoodyz/photo-booth/cover_lib.py`: its surfaces as RecordingSurfaces, then painted scaled; lesson 292).
+
+10. **Check a headline against the script, and a prop state against the film's set file,** before saying the film
+    does not have it (lesson 299: "Ageism detected." was beat 3.7, and the red screen was the monitor's own state).
+11. **A cover's colour is its biggest mass.** Before recolouring the title, name the largest colour area at 120 px;
+    a new title colour does not change a green cover.
 
 ## 2. Measure before showing
 
@@ -82,4 +92,5 @@ Every cover ships with a checks sheet next to it:
   face for *System Failure*, the pulse going from green to broken red).
 
 Code: `uptimez/src/yt_banner.py` (`--guides`), `uptimez/src/thumb_ss3.py` (Secret Santa covers),
-`uptimez/remix/cover_staff_v2.py` (Meet the staff, on the remix branch).
+`uptimez/remix/cover_staff_v2.py` (Meet the staff, on the remix branch), `uptimez/src/thumb_bc_v4.py`
+(*The Best Candidate* v4: a title swapped over an unchanged picture, the ban sign).
