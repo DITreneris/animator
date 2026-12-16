@@ -15,6 +15,19 @@ counts are never the argument that a frame is good.
 | 15 Dec | 0.5 | concept | **v3** | v1, v2 kept. Delta on v2 with the grill's picks: Don dies, the Client alive on screen, the bodyguards the false lead, new end beats 0:49–1:05, lines 8 → 7 ("Customer status: terminated." retired), P7 (the empty throne reads as Don gone) and P8 (the Client alive) added; STORYLINE row 17 updated | Tomas ("update and commit … improved concept to align with BIG BANG") | — | **3 of 3** | budget spent: the next change is the script |
 | 16 Dec | 0.5 | concept | **v4** | **over budget, capability delta, no story decision touched.** The cast pose library (uptimez `docs/cast-pose-library-v1.md`, 16 Dec), the big-men hand rows, the Client's walk cycle B, the prequel's held-keys method and the building set all landed after v3, which was written against the old constraint ("zero new hand rows, restage if a row is missing"). v4 respecifies the film by library cell, adds no beat of its own, and raises four picks the libraries make cheap (D10, D12, D13, D14) | Tomas ("improve concept; we have some improvements in our repo about our job") | — | 4th of 3 | **why:** specifying the finale against a constraint the repo no longer has would cost paints and restagings for nothing; the story, causality, engine, gags and protect list are unchanged |
 | 16 Dec | 0.5 | assets | v1 | `the-big-bang-assets-v1.md`: sets, props, rigs, hands by library cell, code, sound, and what blocks the build — same pattern as season 2's assets sheet | Tomas (the repo's own pattern) | — | — | — |
+| 16 Dec | 3b | /grill-me: the office after the bang | — | five picks: the damage is E17 only, repaired before season 2 ("no new set"); all three damages (soot cone, the room blackened, the glass door blown onto the landing, its blind on one cord); the bang as **three held Gemini keys** (reverses the earlier kill of a drawn explosion); all four absence marks (untouched throne, smoking shoes, the portrait through the hole, the APPROVED page) over the aftermath's three shots; **the throne stays untouched gold** — STORYLINE row 17 and concept v3 still say "black with soot" | Tomas | — | — | *(late)* **out of order:** stage 3b before the script (process v2 §3 order note) |
+| 16 Dec | 3b | work frames for Gemini | v1 | W, E, R and the door from E16's canon room, cameras v3, with one prompt each; now `gemini/work_*_work.png` | Tomas ("give a shot and suggest a prompt") | — | — | *(late)* out of order |
+| 16 Dec | 3b | the whole-room wide | v1 | `the-big-bang-wide-shot-v1.md`: no 9:16 wide of the room exists (z 1.15 rendered: white band over the wall, desk cut); the bang's third key goes to the **CCTV** (16:9 in the frame); extending the set is season 2 work | Tomas ("dont we need to make explosion in our big room whole?") | measured: `cameras/bb_wide_z115.png`, `_z145.png` | — | *(late)* |
+| 16 Dec | 3b | blast keys (his) | v1 | 3 wide keys + 16 sequence frames from Tomas; two picks joined; continuity read (door blind and push-bar change per frame, papers vanish 06–05, lamp flicker, tape tail charred already in 15) | Tomas | framing: phase correlation on the bottom third 0.0, 0.0 | — | *(late)*; kept in `gemini/` (moved in 16 Dec) |
+| 16 Dec | 3b | blast cameras | v1 | **Don's mark (780, FRONT)**, closest to the machine (800); B1 (788, 395, 2.60) the kill, B2 (802, 330, 3.40) the burst, BD (150, 330, 1.70) the door, W and E reused; `src/bb_cams.py`, `cameras/` | Tomas ("padeliok kameras … don turi stoveti arciausiai aparato") | B1 framed in three tries (2.30 too much floor, 3.20 cut the head) | — | *(late)* |
+| 16 Dec | 3b | B2 stages | v1 | six of his variants on plate B2: three exact, two normalised, one discarded (machine redrawn 309 px vs 217); S1 calm → S6 split, control panel frozen from the calm frame; `gemini/b2_s1…s6.png` | Tomas | red body box 287, 712, 65 × 216 vs plate 287, 709, 66 × 217 | 1 of 3 (sheet) | *(late)* |
+| 16 Dec | 0.5 | concept v4 §8 (appendix) | v4.1 | **Don tears up his own stretch of tape, to be seen doing it by Father**; only that stretch goes, the burnt-tape ending survives, P4 unchanged | Tomas ("Don, rodydamas Tėvui") | — | **5th of 3** | *(late)* an appendix is a concept version and is counted as one. Why: his mark (780) stands across his own line, the conflict had to be named |
+| 16 Dec | 0.5 | concept v4 §9 (appendix) | v4.2 | **the terrace frames the film**: frame 0 and the last frame on the roof with Father and the Client; 0:01 the crushed cup, then the $80 invoice off the roof; "Rest in peace." closes the loop; D1, D4′ superseded, D10 answered; D16–D18 opened | Tomas ("00:01 turi sutapti su pabaiga…"; "Rėmina", "Abu, vienas po kito") | G0: the 0:01 joke physical, named | **6th of 3** | *(late)* why: a structural change from him; it moved the ending, so any drawing of D4′ would have been lost |
+| 16 Dec | 0.5 | D16 | — | Father's terrace reply: **"He never pays for anything."** (of five); "Do it after he signs." and "better plan your explosion" rejected as confessions | Tomas | — | — | — |
+| 16 Dec | 3b | terrace set | draft v1 | `../series/terrace-set.md`, `src/tr_set.py`: geometry read off the bird's-eye roof (`bld_set.roof()`); Father (440, MID, 0.581672), the Client (575, MID, 0.52); T0 (523, 304, 1.95) = frame 0 and the last frame, T1, T2 | Tomas ("paruosiam") | silhouettes: nobody cut, heads in sky, deck 19 %, read at 270 px | 1 of 3 (sheet) | *(late)* **committed before his "tinka"** (work-order rule 6); stays a draft, D17 open |
+| 16 Dec | 0 | process audit | — | no process document for E17; this ledger nine rows behind; plates, cameras and his Gemini kit only in the workspace; stage 3b done before stage 1; concept budget table stale (said 2 of 3) | Tomas ("analizuok … ar turim proceso dokumenta") | — | — | — |
+| 16 Dec | 0 | tidy | — | `gemini/` (his sources beside the work frames, `index.md`), `cameras/`, `src/bb_cams.py` moved into the repo; this ledger caught up; `the-big-bang-process-v1.md` written | Tomas ("sutvarkom ir paruosiam procesa") | `bb_cams.py` rebuilds the camera plan byte-identical | — | — |
+| 16 Dec | 0.5 | concept | **v5** | one text of record: v4 with §8, §9 and D16 folded in, **no new decision**; v1–v4 kept. After v5 the concept is closed: the next change of story is the script | Tomas (same) | G0, G1 restated | **7th of 3** | why: v4 and its two appendices contradicted each other (D1, D4′, the opening, the end image); the script must be generated from one text |
 
 ## Open against this episode
 
@@ -26,18 +39,21 @@ counts are never the argument that a frame is good.
 | 4 | D9 Don's glance, D5 Mom, D6 length | Tomas |
 | 5 | `the-review/e17-parked-gags.md` rows 1–2 move from *parked* to **retired** | awaiting his word |
 | 6 | `the-review-concept-v7.1.md` §5 and `STORYLINE.md` *Open*: the drop moves to E17, the hearing stays in E16 | awaiting his word |
-| 7 | `INDEX.md` and `STORYLINE.md` row 17 updated from the bible's draft to this concept | at close (stage 12), or on his word |
-| 8 | E16's master | **blocker** for any drawing here |
+| 7 | `INDEX.md` and `STORYLINE.md` row 17 updated from the bible's draft to this concept. **Row 17 now contradicts his picks**: the throne "black with soot" (he picked untouched gold), no terrace, no torn tape | on his word (process v1: before the script) |
+| 8 | E16's master | **blocker** for any drawing here — the 3b plates and the terrace draft were made in spite of it, as studies; none is a shot until the script and the board |
 | 10 | ~~**D16** Father's deniable reply~~ **closed 16 Dec** — "He never pays for anything." · **D17** terrace set page + cameras · **D18** the Client's line vs season 2's arrest (v4 §9) | D17, D18 Tomas |
+| 11 | **D19** where the Client's reflex (P8's plant) lives now that opening E is gone · **D20** the seam's place (concept v5 §3) | Tomas, at the script |
+| 12 | The order from here: [`the-big-bang-process-v1.md`](the-big-bang-process-v1.md) §3 — P1 canon catch-up, then the script; 3b frozen until the talking board | — |
 | 9 | E16 script v9 keep-list: `6.9b` (needle red) and `3.6` (the tick) | confirm when v9 is generated. With opening E, 3.6 stops being load-bearing |
 
 ## Budgets for this episode
 
 | Item | Budget | Used |
 |---|---|---|
-| Concept | 3 | 2 |
+| Concept | 3 | **7** (v1–v4, the §8 and §9 appendices, v5) — closed at v5 |
 | Outside coverage | 2 rounds | 2 |
 | Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 0 |
 | Board | 3 | 0 |
 | Motion tests | 3 each | 0 |
 | Polish | 5 | 0 |
+| Set and plate sheets (stage 3b) | 3 per sheet | terrace 1, B2 stages 1 — **frozen until the talking board** (process v1 §3) |
