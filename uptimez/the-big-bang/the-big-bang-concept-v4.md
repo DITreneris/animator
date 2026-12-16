@@ -185,8 +185,31 @@ lead, it is a confession: after it the film is a murder, and the whole engine ("
 wrong problem") collapses into intent.
 
 Rule for this scene: **Father's reply is dry, procedural and about money.** It must be readable twice
-— as a brush-off on the way in, as an admission on the way out — and never resolve to either. The
-exact wording is open (D16).
+— as a brush-off on the way in, as an admission on the way out — and never resolve to either.
+
+**D16 closed, 16 Dec (Tomas):**
+
+> CLIENT: *I will kill him.*
+> FATHER *(not looking at him, over the released paper)*: **He never pays for anything.**
+
+One sentence carrying both the cause and the epitaph. Going in it is a man answering a death threat
+with his own ledger — he is not listening. Coming out it is the reason the machine was never
+serviced (the $80) **and** a verdict on Don's whole saga: he never paid for anything he did, until
+this. Father stays fully deniable — he said nothing about the machine, the blast or the timing, only
+about money. The line never resolves to brush-off or admission, which is the register the scene
+needs.
+
+Delivery: Father does not look at the Client. The line lands over the invoice as it goes over the
+parapet, not before it — the paper is the subject, and the sentence lets the viewer mis-assign it.
+
+Rejected with it: *"Do it after he signs."* — it reads twice beautifully (Don dies holding the
+signature), but it sanctions the killing. Father becomes an accomplice and the engine ("everyone
+solves the wrong problem") collapses into intent. *"Better plan your explosion"* is rejected for the
+same reason.
+
+Left open: **D18** is **not** closed by this. The line that would have fixed it on its own — *"Then
+you'll own two companies."*, which rereads the Client's threat as acquisition rather than murder — is
+not the pick, so the season-2 reading still has to be settled in its own right (§9.6).
 
 ### 9.4 What this supersedes
 
@@ -219,6 +242,6 @@ what he went down for.
 
 | # | Item |
 |---|---|
-| **D16** | Father's reply on the terrace — must stay deniable (§9.3) |
+| ~~D16~~ | **closed 16 Dec** — *"He never pays for anything."* (§9.3) |
 | **D17** | the terrace set page + cameras, before any drawing |
 | **D18** | the Client's line: *"I will kill him"* verbatim, or something that cannot be read as a murder plan (§9.6) |

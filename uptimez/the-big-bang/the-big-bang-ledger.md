@@ -28,7 +28,7 @@ counts are never the argument that a frame is good.
 | 6 | `the-review-concept-v7.1.md` §5 and `STORYLINE.md` *Open*: the drop moves to E17, the hearing stays in E16 | awaiting his word |
 | 7 | `INDEX.md` and `STORYLINE.md` row 17 updated from the bible's draft to this concept | at close (stage 12), or on his word |
 | 8 | E16's master | **blocker** for any drawing here |
-| 10 | **D16** Father's deniable reply · **D17** terrace set page + cameras · **D18** the Client's line vs season 2's arrest (v4 §9) | Tomas |
+| 10 | ~~**D16** Father's deniable reply~~ **closed 16 Dec** — "He never pays for anything." · **D17** terrace set page + cameras · **D18** the Client's line vs season 2's arrest (v4 §9) | D17, D18 Tomas |
 | 9 | E16 script v9 keep-list: `6.9b` (needle red) and `3.6` (the tick) | confirm when v9 is generated. With opening E, 3.6 stops being load-bearing |
 
 ## Budgets for this episode
