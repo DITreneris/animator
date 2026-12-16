@@ -77,3 +77,32 @@ if __name__ == "__main__":
         render(os.path.join(outdir, "mf_cover_%s.png" % key), cam, dw, pw, faces)
         print("%-7s span %5.1f  cuffs %d / %d above the table" %
               (key, math.hypot(dw[0] - pw[0], dw[1] - pw[1]), ms.TABLE_TOP - dw[1], ms.TABLE_TOP - pw[1]))
+
+
+FINAL = "a_both"        # Tomas, 16 Dec: "A"
+
+
+def final(out):
+    """The picked cover (A), rebuilt byte for byte from the entry above."""
+    key, cam, dw, pw, faces = next(c for c in COVERS if c[0] == FINAL)
+    render(out, cam, dw, pw, faces)
+
+
+def checks(new_png, old_png, out):
+    """rules-covers 2: full size, the 1080x1440 profile grid, the feed tile beside the old cover."""
+    from PIL import Image, ImageDraw
+    new, old = Image.open(new_png).convert("RGB"), Image.open(old_png).convert("RGB")
+    pad, lab = 24, 40
+    full = new.resize((324, 576), Image.LANCZOS)
+    grid = new.crop((0, 240, 1080, 1680)).resize((324, 432), Image.LANCZOS)
+    sh = Image.new("RGB", (324 * 2 + pad * 4 + 120 * 2, 576 + lab * 2 + pad * 2), (240, 240, 242))
+    d = ImageDraw.Draw(sh)
+    x = pad
+    for im, cap in ((full, "full 1080x1920"), (grid, "profile grid (y 240-1680)")):
+        sh.paste(im, (x, pad + lab)); d.text((x, pad + lab - 18), cap, fill=(20, 20, 20)); x += im.width + pad
+    d.text((x, pad + lab - 18), "feed 120x213: new / old (v4)", fill=(20, 20, 20))
+    sh.paste(new.resize((120, 213), Image.LANCZOS), (x, pad + lab))
+    sh.paste(old.resize((120, 213), Image.LANCZOS), (x + 130, pad + lab))
+    d.text((x, pad + lab + 220), "v7  TEAM BUILDING.", fill=(20, 20, 20))
+    d.text((x + 130, pad + lab + 220), "v4  MANDATORY FUN.", fill=(20, 20, 20))
+    sh.save(out)
