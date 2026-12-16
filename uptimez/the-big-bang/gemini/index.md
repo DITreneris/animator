@@ -68,7 +68,8 @@ registered once onto `smoke_work_push.png`, and only the smoke blob that passes 
 | `smoke_video9x16_0p5s_src.png` | his 9:16 Gemini video at 0.5 s (key K1). The video's camera drifts and from ~5 s it pushes in and adds a helicopter, fire and off-model men: only this frame is used |
 | `smoke_still_lean_src.png`, `smoke_still_tall_src.jpg` | his 9:16 stills (keys K3, K4) |
 | `smoke_keys_sheet.png` | K0 (clean) and the three keys on our frame |
+| `smoke_motion_preview_src.gif`, `smoke_dense_preview_src.gif` | his two code-drawn puff GIFs on our frame (16 frames, 10 fps, 405x720). Used for the **birth only** (Tomas: "A"): motion frames 1–2, then dense frames 2–4, then a 0.25 s dissolve into K1 |
 
-Timing (~3.5 s): K0 held 0.4 s; K1 rises out of the window over 1 s; then K1/K3/K4 boil every 6 frames while the
+Timing (~3.5 s): K0 held 0.4 s; the birth from his GIFs 0.5 s; dissolve into K1 0.25 s; then K1/K3/K4 boil every 6 frames while the
 smoke layer grows 5 % from the window. His 16:9 video (the band x 0–1080, y 656–1264) and the mixes tried on it are
 not used: the column was cut at the band's top.

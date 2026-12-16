@@ -78,11 +78,36 @@ def keys_sheet(path):
     cv2.imwrite(path, np.hstack([cv2.resize(t, (288, 512), interpolation=cv2.INTER_AREA) for t in tiles]))
 
 
+BIRTH = [("smoke_motion_preview_src.gif", 0), ("smoke_motion_preview_src.gif", 1),
+         ("smoke_dense_preview_src.gif", 1), ("smoke_dense_preview_src.gif", 2), ("smoke_dense_preview_src.gif", 3)]
+
+
+def gif_frame(name, n):
+    cap = cv2.VideoCapture(os.path.join(GEM, name))
+    cap.set(cv2.CAP_PROP_POS_FRAMES, n)
+    ok, f = cap.read()
+    return f
+
+
+def birth_layer(name, n):
+    """the smoke's birth from his GIFs (code-drawn puffs on our own frame, 405x720, diff 1.7 from it): the puffs
+    cut out against our frame at their size, then scaled up to ours."""
+    small = gif_frame(name, n)
+    ref_s = cv2.resize(REF, (small.shape[1], small.shape[0]), interpolation=cv2.INTER_AREA)
+    d = np.abs(small.astype(np.int16) - ref_s.astype(np.int16)).max(2)
+    a = cv2.morphologyEx((d > 18).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)).astype(np.float32)
+    a = cv2.GaussianBlur(a, (3, 3), 0)
+    V = cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC)
+    A = cv2.resize(a, (W, H), interpolation=cv2.INTER_LINEAR)
+    return V, A
+
+
 def preview(out_dir, fps=24, scale=0.5):
     """the held-key smoke shot, ~3.5 s: K0 hold, K1 rising out of the window, then K1/K3/K4 boiling every 6 frames,
     the smoke layer growing slowly from the window (anchored there, so it never leaves the window)."""
     import os
     keys = {k: key(k) for k in ("K1", "K3", "K4")}
+    births = [birth_layer(n_, i_) for n_, i_ in BIRTH]
     ys = np.arange(H, dtype=np.float32)[:, None]
     wy = float(np.where(SEED.any(1))[0].min())                       # the window's top on screen
     wx = float(np.where(SEED.any(0))[0].mean())
@@ -92,24 +117,27 @@ def preview(out_dir, fps=24, scale=0.5):
         t = i / fps
         if t < 0.4:
             img = REF.copy()
+        elif t < 0.9:                                                    # the birth: his GIF puffs, 10 fps
+            V, A = births[min(int((t - 0.4) * 10), len(births) - 1)]
+            img = (REF * (1 - A[..., None]) + V * A[..., None]).astype(np.uint8)
         else:
-            if t < 1.4:
-                name = "K1"
-                u = (t - 0.4) / 1.0
-                u = 1 - (1 - u) ** 2
-                front = wy + 40 - (wy + 120) * u
-                wipe = np.clip((ys - front) / 50.0, 0, 1)
+            if t < 1.15:
+                name, mix = "K1", (t - 0.9) / 0.25                       # dissolve the last puffs into K1
             else:
-                name = cycle[int((t - 1.4) * fps // 6) % len(cycle)]
-                wipe = 1.0
+                name, mix = cycle[int((t - 1.15) * fps // 6) % len(cycle)], 1.0
             V, A, _ = keys[name]
-            g = 1.0 + 0.05 * max(0.0, t - 0.4) / 3.1                  # slow growth from the window
+            g = 1.0 + 0.05 * max(0.0, t - 0.9) / 2.6                  # slow growth from the window
             M = np.float32([[g, 0, wx * (1 - g)], [0, g, wy * (1 - g)]])
             Vg = cv2.warpAffine(V, M, (W, H))
-            Ag = cv2.warpAffine(A, M, (W, H)) * wipe
+            Ag = cv2.warpAffine(A, M, (W, H))
             dark = (Vg.max(2) < 90).astype(np.float32)                    # Gemini's own hole and frame lines
             Ag = Ag * (1 - cv2.dilate(PANE, np.ones((9, 9), np.uint8)) * dark)   # -> our window shows; smoke stays
-            img = (REF * (1 - Ag[..., None]) + Vg * Ag[..., None]).astype(np.uint8)
+            img = (REF * (1 - Ag[..., None]) + Vg * Ag[..., None])
+            if mix < 1.0:
+                Vb, Ab = births[-1]
+                prev = REF * (1 - Ab[..., None]) + Vb * Ab[..., None]
+                img = prev * (1 - mix) + img * mix
+            img = img.astype(np.uint8)
         img = cv2.resize(img, (int(W * scale), int(H * scale)), interpolation=cv2.INTER_AREA)
         cv2.imwrite(os.path.join(out_dir, "p_%03d.png" % i), img)
     return n
