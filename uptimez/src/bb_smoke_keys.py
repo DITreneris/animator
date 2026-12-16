@@ -182,6 +182,21 @@ def gif_shot(out_dir, fps=24, scale=0.5, src="window_smoke_src.gif"):
     return n
 
 
+def t0_loop(out_dir, fps=24, scale=0.5, hold=3, secs=6.0):
+    """the closing T0 (picked 16 Dec): his 16 smoke frames t0_smoke16_00..15 on our t0_work.png form a seamless
+    cycle (15->00 is a normal step), so they loop under the lines as long as needed; men untouched."""
+    keys = [cv2.imread(os.path.join(GEM, "t0_smoke16_%02d.png" % k)) for k in range(16)]
+    h, w = keys[0].shape[:2]
+    size = (int(w * scale), int(h * scale))
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "t0_loop16_preview_%d.mp4" % size[0])
+    vw = cv2.VideoWriter(out, cv2.VideoWriter_fourcc(*"mp4v"), fps, size)
+    for i in range(int(secs * fps)):
+        vw.write(cv2.resize(keys[(i // hold) % 16], size, interpolation=cv2.INTER_AREA))
+    vw.release()
+    return out
+
+
 def t0_closing(out_dir, fps=24, scale=0.5, hold=4, tail=2.0):
     """the closing T0 (16 Dec): his 8 smoke frames painted on our t0_work.png (only the smoke differs from it: the
     men are untouched), as held keys every `hold` frames, then the last one held `tail` s for "Rest in peace."."""

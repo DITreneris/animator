@@ -79,6 +79,7 @@ not used: the column was cut at the band's top.
 | File | What | Used |
 |---|---|---|
 | `window_smoke_src.gif` | his Window_smoke.gif: 80 frames, 6 s, on our push frame (diff 1.6); one smoke animation from the first puff in the window to the full column | **the exterior smoke shot** (Tomas: "taip, dūmai iš šio GIF"). Only the smoke is cut out (`gif_shot` in `src/bb_smoke_keys.py`): the GIF greys and soots the men, ours stay clean |
-| `t0_smoke_01…08.png` | his 8 frames of the smoke rising behind the two men, painted on our `t0_work.png` (only the smoke differs: the men are untouched, measured) | **the closing T0**, held keys every 4 frames, the last one held for "Rest in peace." (`t0_closing`) |
+| `t0_smoke_01…08.png` | his 8 frames of the smoke rising behind the two men, painted on our `t0_work.png` (only the smoke differs: the men are untouched, measured) | fallback for the closing T0 (`t0_closing`: held keys, last one held) |
+| `t0_smoke16_00…15.png` | his 16 frames of the same smoke as a **seamless cycle** (15→00 step = any neighbour step, measured; men untouched vs `t0_work.png`) | **the closing T0** (picked 16 Dec): each frame held 3 (~8 fps, 2 s cycle), looped as long as the lines need (`t0_loop`) |
 
 The keys/GIF-birth mix (v2) stays as the fallback.
