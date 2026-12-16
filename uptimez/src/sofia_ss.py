@@ -29,6 +29,10 @@ STILETTO = [None]                                          # v5, opt-in (Pick a 
 SLEEK = [False]                                            # v5, opt-in (Pick a Side): pulled-back hair with one long shine, not three strokes
 LEGS = [None]                                              # v6, opt-in (Pick a Side, motion test K): ((dx, lift), (dx, lift)) per leg,
                                                            # screen-left leg first, set by the caller (a planted-foot gait); None as before
+GLOSS = [True]                                             # opt-in off (season 2, the TV host): no white gloss stroke on the lips;
+                                                           # True draws exactly as before
+NECK = [0.0]                                               # opt-in (season 2, the TV host): the head this much higher (a longer
+                                                           # neck, drawn by the caller); 0 draws exactly as before
 SWEPT = [False]                                            # v2, opt-in: all her hair swept over her right shoulder (screen-left)
                                                            # in Hollywood waves; her left ear (screen-right) shows
 NOTE_COVER = sm.NOTE_COVER
@@ -92,7 +96,7 @@ def sofia(k, x, feet, s=1.0, pose="stand", face_kind="neutral", look=(0, 0), lag
     bob = -4 * abs(math.sin(math.pi * 2 * ph)) if step is not None else 0.0
     c.save(); c.translate(x, feet + bob); c.rotate(math.radians(lean)); c.scale(s, s)
     body_top = -300 * H + 78
-    hy = body_top - 44
+    hy = body_top - 44 - NECK[0]
     lgx, lgy = lag
     # long hair, back layer, and the darker under-layer (office v4 exactly)
     back = [(-52 + lgx, hy - 30), (-72 + lgx * 1.4, body_top + 30), (-66 + lgx * 1.8, body_top + 96 + lgy),
@@ -217,7 +221,7 @@ def sofia(k, x, feet, s=1.0, pose="stand", face_kind="neutral", look=(0, 0), lag
     for sx_ in (-1, 1):                                   # the crystal teardrops, swinging with lag
         teardrop(k, sx_ * 53 + lgx * 0.6, hy + 22, lgx, sparkle if sx_ > 0 else sparkle * 0.55, seed + 30 + sx_)
     face(k, 0, hy + 4, face_kind, look, seed + 60)
-    if not mouth and face_kind not in ("horrified", "curious", "surprised"):   # the classic red, a touch of gloss
+    if GLOSS[0] and not mouth and face_kind not in ("horrified", "curious", "surprised"):   # the classic red, a touch of gloss
         c.set_source_rgba(1, 1, 1, 0.75); c.set_line_width(2.0); c.set_line_cap(1)
         c.move_to(-4, hy + 4 + 31); c.line_to(2, hy + 4 + 31); c.stroke()
     if mouth:                                             # v2: 20 % smaller: she barely moves her lips

@@ -1,0 +1,7 @@
+# rebuilt by src/host_s2.py (work, gags, s2poses): not committed, as the repo's rule for boards and frames
+ruby_work/
+ruby_work_s2/
+# rejected (blurry crops of a board) and superseded (library v1 replaces the first composites)
+ruby_gemini/board_crops_v1/
+ruby_gemini/paints_v1/ruby_*.png
+ruby_gemini/paints_v1/

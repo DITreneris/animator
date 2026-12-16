@@ -1,0 +1,1 @@
+A = v6, B = v7, C = v5 (shuffled so the newest is not last)
