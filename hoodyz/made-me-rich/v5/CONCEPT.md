@@ -104,7 +104,7 @@ Frames are provisional: your takes will set the final timeline. 120 BPM (15 fram
 | 6 | 270–329 | 2.0 | STREET MED | The red car pulls up with a bounce: MY AI driving in gold shades and chain, Eva in the passenger seat | Robot: Recognition, delighted | — |
 | 7 | 330–359 | 1.0 | Eva CU | — | **Reaction:** Eva sees Hoody, then looks at the robot | — |
 | 8 | 360–434 | 2.5 | STREET MED two-shot | The robot leans out beaming, waves at the car and Eva ("portfolio"), picks the coin from the cup, thumbs up | Hoody: Hopeful → stunned | "Reinvesting." (MY AI) |
-| 9 | 435–479 | 1.5 | STREET MED | The car pulls across the road to the casino; the robot holds the coin up. The shot ends on the coin | Hoody follows the car with his eyes | — |
+| 9 | 435–479 | 1.5 | STREET MED | The car pulls across the road to the casino; the robot holds the coin at its chest over the door (M2's end pose, Tomas 14 Dec), its other hand on the wheel. The shot ends on the coin | Hoody follows the car with his eyes | — |
 | 10 | 480–524 | 1.5 | CASINO insert | Match cut: the coin into the slot, 7-7-7 (the same face as shot 2) | — | — |
 | 11 | 525–599 | 2.5 | STREET WIDE from the steps | Foreground: Hoody and the cat. Background: casino lights, bills burst out of the door, the women take the robot inside by the arms; its shades end up in Eva's hand; Eva alone at the door | **Reaction:** Hoody's jaw drops | — |
 | 12 | 600–629 | 1.0 | Eva CU | Eva holds the shades, looks at the door, then across at Hoody | **Reaction** | — |
@@ -221,3 +221,9 @@ Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs
 - Mute test round 1 (3 cold viewers): FAIL, 3 of 5 beats. Nobody saw the million, the robot walking out, the coin taken or the 777; all three thought Eva gave him the $100; the pig on the sill read as floating away.
 - Round 2 fixes (one change: a key per story action): shot 2 777 + $1,000,000; shot 3 OUR->ITS with the robot walking out at the right edge; a sill board under the pig; shot 5 the coin's three keys; shot 8 open / grip / thumbs-up; shot 10 the coin in, then 777; shot 13 the $100 drifting from the casino door, ITS->OUR as it lands; shot 1 the smile held to F40.
 - Round 2 (3 new viewers): PASS, 4-5 of 5 each. Left for stage 9: the coin taken from the cup in shot 8 (read as "something white, a cup?"), the cup too small in shot 5, the shock-to-smile in shot 1.
+
+## Stage 9: car interior and coin pick (14 Dec, Tomas)
+- Car interior "po 3": MY AI sits low on a cognac cushion (pelvis B, grey waist joint), seat back shown behind it; three fingers over the wheel rim's front, thumb behind (A); a visible cash stack beside its hip with its free hand flat on it; Eva up in her seat (EVA_DY 40, seat +50), her phone at her own chest. Flags: SEATED_LEGS, SEAT2, LAP_STYLE='cushion', GRIP_STYLE='wrap', CASH_SIDE, CUSHIONS, FAR_SEAT_DX=50, STACK_LAYERS=3, P4, props.CUP_P4.
+- Audit triage kept: series pincer (no thumb/index pinch), ITS MONEY label, Hoody seated on the steps in shot 6, set colours and camera.
+- Coin pick M2 (not M1: the seated arm can only reach the chest by swinging over Hoody's face): open pincer 8-16 shuts on the coin's top edge, straight up out of the cup 16-20, back to its own chest over the door 20-28, settle 28-32. Its other hand stays down on the door (no thumbs-up). Cup (620, 1380), 10 % wider, dark inside, coin +15 %.
+- Hoody: the cup in one fist; the free arm by approved keys 0/32/36/44 (elbow 170/150/128/104, always outside the torso, one bend side), fold at the elbow, thumb on top; eyes on the coin 22-36, blink 38-39, then on his own palm. Test: stage9/coin_m2.py -> stage9/mmr5_s9_coin_M2d_540.mp4.
