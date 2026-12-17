@@ -1,4 +1,8 @@
-"""THE BIG BANG (episode 17): the scene file, v3 (process v1 P2: one source). v1, v2 frozen as bb_scenes_v1.py, _v2.py.
+"""THE BIG BANG (episode 17): the scene file, v4 (process v1 P2: one source). v1-v3 frozen as bb_scenes_v1/_v2/_v3.py.
+
+v4 (17 Dec, Tomas after the shot-plan audit): the cup is cut ("nejuokinga"); the 0:01 joke is Father lighting his
+cigar from the burning unpaid $80 invoice, then dropping it, burning, over the rail; the establishing shots leave the
+opening (1.4, 1.5 cut) and come only at the end: the wide building with the smoke (10.1); both dial inserts stay.
 
 v3 (16 Dec): the lines after the paper test (the-big-bang-lines-test-v1.md), Tomas "Tvirtina": the Client's "I will kill
 him." (D18 reopened, his v4 §9 original), Don's "Watch me, Dad." before the tape, "Almost done." for "I'm reading.",
@@ -14,7 +18,7 @@ changes live here and only here. Sources: concept v5 (text of record) + concept 
 (D9 Father not looking, the wad at Don's feet, "Unplug it.", Pam's line), the establishing and exterior smoke shots
 (gemini/index.md). Generated from it:
 
-  python3 bb_scenes.py [out_dir]  ->  the-big-bang-script-v3.md   (generated; do not edit by hand)
+  python3 bb_scenes.py [out_dir]  ->  the-big-bang-script-v4.md   (generated; do not edit by hand)
                                      the checks below, printed; exit 1 on a failure
 
 The checks (process v1 P2, process v2 rule 7):
@@ -32,16 +36,15 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-big-bang")
-OUT = "the-big-bang-script-v3.md"
+OUT = "the-big-bang-script-v4.md"
 
 # --- the props: start state (frame 0) --------------------------------------------------------------------------
-PROPS = ["cup", "invoice", "tape", "wad", "offer", "chair", "card", "page", "extinguisher", "throne", "smoke6"]
-START = {"cup": "whole, in the Client's fist", "invoice": "Father's inside pocket", "tape": "whole, on the floor",
+PROPS = ["cigar", "invoice", "tape", "wad", "offer", "chair", "card", "page", "extinguisher", "throne", "smoke6"]
+START = {"cigar": "none (hands empty, as his smoke frames)", "invoice": "Father's inside pocket", "tape": "whole, on the floor",
          "wad": "none", "offer": "the Client's hand", "chair": "folded, Father's hand", "card": "Sofía's chest",
          "page": "none", "extinguisher": "on its wall", "throne": "gold, empty", "smoke6": "none"}
 # what the last frame may show differently from frame 0, and why (the seam)
 LOOP_DIFFERS = {"smoke6": "the seam itself (D20): the smoke vanishing is the jump back to before",
-                "cup": "S1 pick A: his painted smoke frames show the hands empty; frame 0 adds the cup in the fist (one painted change)",
                 "invoice": "off frame in both: in the pocket at frame 0, gone at the end; T0 shows neither",
                 "tape": "not on the terrace", "wad": "not on the terrace", "offer": "not on the terrace",
                 "chair": "not on the terrace", "card": "not on the terrace", "page": "not on the terrace",
@@ -67,25 +70,19 @@ def act(name):
 
 act("I · the terrace (before)")
 sh("1.1a", 0.35, "T0", "**Frame 0.** The terrace, day: Father (440) and the Client (575) at the rail, both clean, "
-   "no smoke. **The Client's fist begins to close** on a paper DOWNTIME cup",
+   "no smoke, hands empty. **Father's hand goes to his inside pocket**",
    sound="wind; a far city hum (the same bed as the last shot)")
-sh("1.1b", 0.65, "T2", "**The fist crushes the cup flat**, coffee-less; he does not look at it",
-   sound="a paper crunch", gag="the Client crushes the DOWNTIME cup without looking (the 0:01 joke)",
-   hands=[("Client", "the cup crushed", "client_hands, big hands; new paint")], props={"cup": "crushed, in his fist"})
-sh("1.2", 1.2, "T1", "Father **takes the crumpled $80 repair invoice from his inside pocket**, holds it out over "
-   "the rail and **opens his hand**", sound="paper; the wind takes it",
-   gag="Father throws the unpaid invoice off the roof",
-   hands=[("Father", "the invoice taken from a pocket", "E16 5.3–5.4 (gemini_father_invoice)"),
-          ("Father", "released over the rail", "new paint")], props={"invoice": "falling"})
-sh("1.3", 4.4, "T0", "Both men watch the paper go down. The Client speaks; **Father answers without looking at "
-   "him**, eyes on the paper", reaction="Father does not turn his head",
+sh("1.1b", 0.65, "T1", "Insert: **the $80 UNPAID invoice burning in Father's fingers; he lights his cigar from it**",
+   sound="a lighter's click, paper catching, one puff",
+   gag="Father lights his cigar with the bill he never paid (the 0:01 joke)",
+   hands=[("Father", "the burning invoice held to the cigar, the cigar in the other hand", "new paint (two hands)")],
+   props={"cigar": "lit", "invoice": "burning, in his fingers"})
+sh("1.2", 1.2, "T1", "**He holds the burning invoice out over the rail and opens his hand**", sound="the wind takes it",
+   gag="the burning bill goes over the rail",
+   hands=[("Father", "the burning invoice released over the rail", "new paint")], props={"invoice": "falling, burning"})
+sh("1.3", 4.4, "T0", "Both men watch the burning paper go down. The Client speaks; **Father, cigar in his mouth, "
+   "answers without looking at him**, eyes on the paper", reaction="Father does not turn his head",
    lines=[("CLIENT", "I will kill him.", 0.1), ("FATHER", "He never pays for anything.", 2.1)], sound="wind")
-sh("1.4", 1.2, "EXT push", "The building's push (zoom 3.4): **the crumpled sheet tumbles past the 6th floor glass**; "
-   "the two men small on the roof above", sound="a flutter",
-   gag="the invoice falls past the office it was never paid for")
-sh("1.5", 0.8, "EXT wide", "The bird's eye: the UptimeZ building between **Father's nightclub** (black facade, left) "
-   "and DOWNTIME across the corner; the sheet gone into the street; **the camera tilts down toward the 6th floor**",
-   sound="traffic, far")
 
 act("II · the tape")
 sh("2.1", 2.0, "W", "In the room, Father unfolding his chair at the back: **Don tears up his own stretch of the "
@@ -184,13 +181,14 @@ sh("9.5", 2.0, "T", "**The robot turns to the empty throne.** Hold", lines=[("RO
    sound="the polite chime, alone", gag="the robot asks the empty throne for approval")
 
 act("X · the terrace (after)")
-sh("10.1", 2.0, "EXT push", "The push again: **smoke pours from one blown pane of the 6th floor**; on the roof above, "
-   "the two men stand at the rail (Window_smoke.gif, the men ours)", sound="the wind; a far siren",
+sh("10.1", 2.0, "EXT wide", "The establishing shot, the film's only one: **the building from above; smoke pours from "
+   "one blown pane of the 6th floor**; the club left, DOWNTIME across; on the roof two small men at the rail",
+   sound="the wind; a far siren",
    props={"smoke6": "the column"})
 sh("10.2", 2.6, "T0", "**T0 as frame 0, both clean — and behind them the column of smoke rising from below** "
    "(the 16-frame cycle). Father, not looking at it", lines=[("FATHER", "Rest in peace.", 1.0)],
    sound="wind; the far city hum (= frame 0's bed)", gag="the terrace pair: the same two men, now with the smoke",
-   props={"cup": "none (hands empty, as painted)"})
+   props={"cigar": "none (hands empty, as his smoke frames)"})
 
 WPS = 2.6   # words per second for the estimate (E16's takes ran 2.4–2.9)
 
@@ -302,7 +300,7 @@ def mmss(t):
 def build(total, results):
     L = []
     n_lines = sum(len(s["lines"]) for s in S)
-    L += ["# The Big Bang: script v3 (GENERATED by `src/bb_scenes.py`; do not edit by hand)", "",
+    L += ["# The Big Bang: script v4 (GENERATED by `src/bb_scenes.py`; do not edit by hand)", "",
           "UptimeZ Inc. · episode 17 · *Civil War* 5 of 5 (finale) · 16 Dec. **Process v1 P2, stop S1.** Generated from "
           "concept v5 (text of record) + v6 (delta) and the 16 Dec grills. **%d shots · %.1f s (provisional, D6) · "
           "%d lines · %d speakers.** Mom is not in this episode (D5)." % (len(S), total, n_lines, len({sp for s in S for sp, _, _ in s["lines"]})), "",
@@ -316,7 +314,7 @@ def build(total, results):
           "| One iconic image | **9.1: the untouched gold throne in the blackened room, the APPROVED page landing on its seat** |",
           "| The image loops, the story advances | T0 → T0: the same two men at the rail; at the end the smoke rises behind them, at frame 0 it is gone (the jump back) |",
           "| Status moves | Don falls out of the story; the Client rises (he saves the money); Pam acts; Sofía's card is worth nothing; the robot stays procedure |",
-          "| **The 0:01 joke, physical** | **1.1b, 0:00.35–0:01.0: the Client crushes the DOWNTIME cup without looking** |",
+          "| **The 0:01 joke, physical** | **1.1b, 0:00.35–0:01.0: Father lights his cigar with the burning unpaid $80 invoice** |",
           "| Works on mute | every beat is an action, a screen text or an insert; the ten lines add to the picture |",
           "", "## G1 · Protect list (concept v5 §5 + v6 P10)", "",
           "P1 Don reads, not decides, because Father watches (2.4, 5.4, 7.2–7.3) · P2 the same approval would have stopped the "
@@ -356,7 +354,7 @@ def build(total, results):
         L.append("| %s | " % s["id"] + " | ".join("**%s**" % s["props"][p] if p in s["props"] else "·" for p in PROPS)
                  + " |")
     L += ["", "Bold: the shot where the state changes; · as before. At the seam: " +
-          "; ".join("%s (%s)" % (p, LOOP_DIFFERS[p]) for p in ("smoke6", "cup", "invoice"))]
+          "; ".join("%s (%s)" % (p, LOOP_DIFFERS[p]) for p in ("smoke6", "invoice"))]
     L += ["", "## Canon check: E16 as built", "",
           "**E16 is not mastered** (no tag `uptimez-the-review-16`): read from its script v9 on main (`src/rv_scenes9.py`).",
           "", "| Item | E16 as built (v9) | E17 here |", "|---|---|---|",
@@ -369,6 +367,11 @@ def build(total, results):
           "| Time of day | night, \"REVIEW TOMORROW\" | the next day: terrace day (D17) ✓ |",
           "| \"Human approval required.\" | the panel speaks it (3.4a); the robot's screen shows it (6.1) | the robot says it three times; the panel's screen at 5.1 ✓ |",
           "| Pam's mug | on the Client's finger at the end | not used |", "",
+          "## v4 against v3", "",
+          "The opening: the DOWNTIME cup cut (Tomas: not funny); 0:01 = Father lights his cigar from the burning $80 invoice "
+          "(1.1b, T1 insert) and drops it, burning, over the rail (1.2). The establishing shots 1.4 and 1.5 cut: the only "
+          "exterior is 10.1, the wide building with the smoke, before the last T0. The dial inserts 3.1i and 5.5 stay. "
+          "Lines unchanged.", "",
           "## v3 against v2", "",
           "Lines: L1 \"He's finished.\" -> **\"I will kill him.\"**; + **\"Watch me, Dad.\"** (2.1); \"I'm reading.\" -> "
           "**\"Almost done.\"** (5.3); \"I've finished.\" cut (7.1 2.0 -> 1.6 s, a silent signature). Evidence: "
@@ -379,8 +382,8 @@ def build(total, results):
           "stops at the tape (5.1). New screen text: SHUTDOWN? HUMAN APPROVAL REQUIRED. Lines 10 → 9 (Pam silent); "
           "speakers 4 (the Client, Father, the robot, Don). Kept on Tomas's word: \"Rest in peace.\", 1.5, the smoking shoes.", "",
           "## Closed at S1 (Tomas, 16 Dec)", "",
-          "1. **The cup at the seam: A.** The last frame keeps the hands as painted (empty); frame 0 is the same T0 "
-          "without smoke, the cup already in the fist. One painted change (the cup); the 16 smoke frames stay.",
+          "1. ~~The cup at the seam: A.~~ **Superseded in v4: the cup is cut.** Frame 0 = the last frame without smoke, "
+          "both men's hands empty, as his 16 smoke frames: no painted change at the seam.",
           "2. **E16's REVIEW · TOMORROW tag stays on the gold throne in 9.1** (canon state).",
           "3. **The needle's climb is in:** 3.1i amber, 5.5 red.",
           "4. **D6 length:** %.1f s by estimate (E16 v9: 55.8 s after the reviews asked for ~50). The longest stretches "

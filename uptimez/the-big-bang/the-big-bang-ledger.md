@@ -45,6 +45,9 @@ counts are never the argument that a frame is good.
 | 16 Dec | P2 | script | **v3** | `bb_scenes.py` (v2 frozen as `bb_scenes_v2.py`; v1, v2 rebuild byte-identical) → `the-big-bang-script-v3.md`: 35 shots, **56.3 s**, 9 lines, 4 speakers | Tomas | 6/6 PASS (lines failed first on the Client's longer line: fixed) | **3 of 4** | — |
 | 17 Dec | P3 | voices | v1 | `src/bb_voices.py`: Kokoro + sherpa Whisper fetched (GitHub releases); 3 takes per line (0.90/0.96/1.02), the series' voices (Don am_onyx, Father voice B, the Client am_fenrir −4); **the robot is E16's take 3.3 B for all three lines** (word for word). All 9 heard 2/3+ alone; "kill" never heard as "kiss". Picks by the E16 rule (Tomas: "you choose best variant"): B B B · B · C C. `bb_timing_v1.json`: **57.98 s** (script v3 56.30): 1.3 +0.44, 2.3 +0.17, 5.2 +0.27, 9.5 +0.27, 10.2 +0.49. In the mix 9/9 at 2/3, but Whisper loops on the trailing silence for 5.1 ("un un un…") and 10.2 ("rest rest…"): an ear check, not a fail | Tomas | — | — | **S2** |
 | 17 Dec | P3→P4 | shot plan | v1 | `src/bb_shots.py` → `the-big-bang-shots-v1.md`, `shots/bb_shots_plan_v1.png`, `shots/bb_shots_sheet_v1.png` (Tomas: "padarom aiškią kadruotę ir kameras išdėliojam"): **16 setups for 35 shots** (terrace 3, exterior 2, room 11: E16's W E R T, E17's B1 B2 BD, NEW M2 C P, CCTV); marks: the socket (proposal), chair 1–2 at the back (E16's on the tape hid Don's tear), Pam starts on Don's side (proposal), the robot at its station until 5.2. Three sheet passes: overlaps, a doubled Pam, a crowded 4.1, draw order, all fixed | Tomas | — | — | open: socket, Pam's start, robot staying |
+| 17 Dec | P3→P4 | outside audit of shot plan v1 (7.2/10) | triage | 15 points (OK/partial/fail/disagree, in the chat); what correlates: the machine planned as a prop, not a character (no states, a repeated B1, no destroyed machine, no cable); the plan made of places, not of reactions (our own G2 column missing); the opening made of Tomas's picks. Rejected: a gauge-first opening, a human hand at the plug, "Approved." at the end | Tomas | — | — | — |
+| 17 Dec | P2 | concept v6 appendix (opening) | v6.2 | the cup cut ("nejuokinga"; 0/15 in the test); 0:01 = Father lights his cigar from the burning unpaid $80 invoice and drops it over the rail; establishing only at the end (10.1 wide with the smoke; 1.4, 1.5 cut); both dial inserts stay | Tomas (picks: 1 cigar, "Tik pabaigoje", "Palikti abu") | — | concept 10 of 3 | — |
+| 17 Dec | P2 | script | **v4** | `bb_scenes.py` (v3 frozen as `bb_scenes_v3.py`; v1–v3 rebuild byte-identical) → `the-big-bang-script-v4.md`: 33 shots, 54.3 s by estimate; `bb_timing_v2.json` with the takes: **55.98 s**, the office at 0:07.0 (was 0:09.0) | Tomas | 6/6 PASS (loop and action failed first: fixed) | **4 of 4 (budget spent)** | — |
 
 ## Open against this episode
 
@@ -67,9 +70,9 @@ counts are never the argument that a frame is good.
 
 | Item | Budget | Used |
 |---|---|---|
-| Concept | 3 | **9** (v1–v4, the §8 and §9 appendices, v5, v6, the v6 lines appendix) — closed at v5 + v6 (+ lines) |
+| Concept | 3 | **10** (v1–v4, the §8 and §9 appendices, v5, v6, the v6 lines and opening appendices) — closed at v5 + v6 (+ 2 appendices) |
 | Outside coverage | 2 rounds | 2 |
-| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | 3 (v1, v2, v3) |
+| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | **4 (v1–v4): spent** |
 | Board | 3 | 0 |
 | Motion tests | 3 each | 0 |
 | Polish | 5 | 0 |

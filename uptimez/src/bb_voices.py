@@ -11,7 +11,7 @@ callback, like E15→E16's "Approved.".
   KOKORO_DIR=/home/claude/models/kokoro python3 bb_voices.py takes     -> bb_voices/takes/<id>_<A-C>.wav, takes.json
   python3 bb_voices.py audition                                         -> /tmp/bb_voices_audition_v1.mp4 (not committed)
   python3 bb_voices.py timing      -> ../the-big-bang/bb_timing_v1.json (real lengths; every pick heard again in the mix)
-  python3 bb_voices.py radio       -> /tmp/bb_radio_v1.mp4 (the radio test: shot cards at real length, the picks)
+  python3 bb_voices.py radio       -> /tmp/bb_radio_v2.mp4 (the radio test: shot cards at real length, the picks)
 """
 import os
 import sys
@@ -137,7 +137,7 @@ def audition(out="/tmp/bb_voices_audition_v1.mp4"):
 
 TAIL = 0.35         # a line leaves 0.35 s of its shot after it (E16)
 PAUSE = 0.5         # the second line in one shot starts 0.5 s after the first ends (the Client's pause, E13 v4)
-TIMING = "../the-big-bang/bb_timing_v1.json"
+TIMING = "../the-big-bang/bb_timing_v2.json"   # v2 = script v4 (v1 = script v3, kept)
 
 
 def timing():
@@ -169,7 +169,7 @@ def timing():
         for ln in r["lines"]:
             w, _ = sf.read("%s/%s_%s.wav" % (OUT, ln["id"], ln["take"]))
             i0 = int((r["t"] + ln["at"]) * SR); mix[i0:i0 + len(w)] += w
-    sf.write("/tmp/bb_radio_v1.wav", mix.astype(np.float32), SR)
+    sf.write("/tmp/bb_radio_v2.wav", mix.astype(np.float32), SR)
     rec = rv.recognizer(); prev = None; bad = []
     for r in rows:
         for ln in r["lines"]:
@@ -182,16 +182,16 @@ def timing():
             print("%-5s %-12s at %6.2f  %d/3  %-28s | %s" % (r["shot"], ln["id"], a0, good, ln["text"], " / ".join(heard[:3])))
             prev = (seg, ln["text"])
     grown = [(r["shot"], r["script_len"], r["len"]) for r in rows if r["len"] != r["script_len"]]
-    json.dump(dict(script="the-big-bang-script-v3.md", takes=OUT + "/takes.json", total=total, grown=grown, shots=rows),
+    json.dump(dict(script="the-big-bang-script-v4.md", takes=OUT + "/takes.json", total=total, grown=grown, shots=rows),
               open(TIMING, "w"), indent=1)
-    print("total %.2f s (script v3 %.2f s); shots grown: %s" % (total, sum(x["len"] for x in b.S),
+    print("total %.2f s (script v4 %.2f s); shots grown: %s" % (total, sum(x["len"] for x in b.S),
           ", ".join("%s %.2f->%.2f" % g for g in grown) or "none"))
     print("heard in the mix 2/3 or better: %d of %d%s" % (sum(len(r["lines"]) for r in rows) - len(bad),
           sum(len(r["lines"]) for r in rows), ("  FAILED: " + ", ".join(bad)) if bad else ""))
     return rows, total, not bad
 
 
-def radio(out="/tmp/bb_radio_v1.mp4"):
+def radio(out="/tmp/bb_radio_v2.mp4"):
     """the radio test: every shot as a card (shot, camera, what is seen) for its real length, the picks under it."""
     from PIL import Image, ImageDraw, ImageFont
     import re
@@ -214,7 +214,7 @@ def radio(out="/tmp/bb_radio_v1.mp4"):
     lst.append("file '%s'\n" % png)
     open(tmp + "/list.txt", "w").write("".join(lst))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", tmp + "/list.txt",
-                    "-i", "/tmp/bb_radio_v1.wav", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+                    "-i", "/tmp/bb_radio_v2.wav", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "22", "-c:a", "aac", "-b:a", "160k", "-t", "%.2f" % d_["total"], out], check=True)
     print("wrote", out)
 

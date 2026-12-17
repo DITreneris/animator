@@ -87,3 +87,17 @@ Rule 17: a story change is a concept version, even as an appendix. Tomas, after 
 | — | — | whether the blast was planned **never resolves**: "nobody really knows" (Tomas). The partners reading of the roof is allowed |
 
 "He never pays for anything." (D16) and "Rest in peace." stay. Nine lines.
+
+## Appendix (17 Dec): the opening after the shot-plan audit
+
+Rule 17. Tomas, 17 Dec, after an outside audit of shot plan v1:
+
+| Was | Now | Why |
+|---|---|---|
+| 0:01: the Client crushes a DOWNTIME cup (D20) | **cut** | Tomas: "nejuokinga". The paper test agreed: 0 of 15 cold viewers named it; the chair cut was everyone's first laugh |
+| 0:01–0:03: Father drops the unpaid $80 invoice off the roof | **0:00–0:01 Father lights his cigar from the burning unpaid $80 invoice, then drops it, burning, over the rail** | the bill he never paid becomes his light: one picture says "he never pays"; fire before the blast. Father stays serious (canon: never funny on purpose) |
+| establishing at the start, after the invoice (1.4 push, 1.5 bird's eye) | **cut from the opening; the only exterior is the wide building with the smoke, before the last T0** | Tomas: they talk on the terrace with no smoke behind them; the wide shot belongs to the end |
+| the dial inserts 3.1i, 5.5 | **stay** | the machine has to be seen heating |
+
+The seam stays clean without a painted change: frame 0 is the last frame without the smoke, both men's hands empty
+(as his 16 smoke frames); the cigar comes after frame 0. Lines unchanged.
