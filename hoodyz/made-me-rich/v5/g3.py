@@ -46,6 +46,32 @@ def hoody_on_steps(c, cup_state, expr='hopeful', x=330):
     return mouth
 
 
+P4_PANG = [math.pi / 2 - .75]                                                            # 16 Dec: M2's end and shot 9: the pincer points down and out, the coin held to its side
+ACT_DX = [140]                                                                            # see _T3_frame
+HOODY6 = [dict(t=0.0, step=0.0)]                                                          # shot 6 (15 Dec): t 0 = up from the seat .. 1 = standing on the step; step 0..1 = his first step down-right, toward the car's tail
+
+
+def hoody_rise(c, p, expr, x=330):
+    """Shot 6's end (Tomas 15 Dec, our call): the car has stopped, Hoody gets up from the steps with the cup and takes
+    the first step toward the car's tail (the cut on that action; shot 7 covers the rest of the way round to its door).
+    Fixed bones: the standing rig with its crouch eased from seated depth to 0, the feet on the lower step."""
+    s = HS; t, st = p['t'], p['step']
+    gy = FEET_Y + 10 - 4 * st * s                                                         # standing on the step his feet were on
+    crouch = 150 * (1 - t) ** 1.4                                                         # the hips drop to near the seat, eased out as he rises
+    dr = p.get('dir', 1); x_ = x + p.get('wx', 0.0) + dr * 46 * st * s; lean = 0       # wx: he walks off along the steps (16 Dec: round the car's tail, never through it)
+    neck = gy - 476 * s + crouch * s; shL, shR = (x_ - (92 * 1.1 * s - 14 * s), neck + 18 * s), (x_ + (92 * 1.1 * s - 14 * s), neck + 18 * s)
+    L = (112 + 104) * s
+    tR = g2.reach(shR, (x_ + 70 * s, neck + 200 * s), .80, L)                              # the cup held out a little, at his waist
+    tL = g2.reach(shL, (x_ - 40 * s, neck + 300 * s), .88, L)                             # the other arm down
+    stp = (x_ + dr * 120 * s * st + 52 * s, gy - 22 * s + 30 * s * st) if st > 0 else None
+    CV.FREE.clear(); CV.FREE.update({1: (tR, g2._lowbend(shR, tR, 112 * s, 104 * s, 1), None, -1), -1: (tL, g2._lowbend(shL, tL, 112 * s, 104 * s, -1), None, 1)})
+    CV.hoody2(c, x_, gy, s, expr, 'light', arms=('free', 'free'), gaze=p.get('gz', 8 * t), crouch=crouch, step=p.get('stepR', stp), step_l=p.get('stepL')); CV.FREE.clear()
+    g2.hoody_arm(c, shL, tL, s, 'mitt', 1, q=-1)
+    g2.hoody_arm(c, shR, tR, s, ts=-1, cup=(g2.CUP_K_HELD, 'coin'), q=1)
+    P.sign(c, SC.STREET_PROPS[1][1][0], FEET_Y - 4, .62)
+    C.ST.cat(c, SC.STREET_MARKS['cat'][0] + 40, FEET_Y - 70, CS, 'awake', look=1)
+
+
 # ------------------------------------------------------------------ T1: $100 no. 1
 def T1_insert(state='rest'):
     """Shot 2 insert: the laptop screen fills the frame; the claw (its forearm from the right edge) feeds the bill into the slot.
@@ -152,7 +178,8 @@ GRIP_STYLE = ['ball']                                                           
 GREY_J = (0.42, 0.45, 0.52)
 P4 = [False]                                                                              # stage 9 audit 4 (car sequence deep audit, Tomas 'tesiam' 14 Dec)
 P4_CUP = [(620, 1380)]                                                                   # the cup nearer MY AI (was 600, 1320)
-HX9 = [-70]                                                                               # stage 9 (Tomas 14 Dec): Hoody 70 px left in the car shots, his cup arm out of the 43 deg fold (arm gate 0.37 -> 0.62)
+HX9 = [-130]                                                                               # stage 9 (Tomas 14 Dec): Hoody 70 px left in the car shots, his cup arm out of the 43 deg fold (arm gate 0.37 -> 0.62)
+CUP_SIDE = [True]                                                                          # see the one-hand branch (17 Dec)
 P4_PHONE = [[(1.2, .5), .62]]                                                           # audit 4: her phone at her own chest, off Hoody's face
 P4_UP = [(690, 1070)]
 P4_UP_ROT = [None]
@@ -243,6 +270,8 @@ def robot_seated_legs(c, mx, rgy, RS, rot):
     c.restore()
 
 
+CAR_DY = [0.0]                                                                            # stage 9 car moves: the body's spring offset (px, + down)
+WHEEL_T = [0.0]                                                                           # the wheels' turn (radians)
 CAR9 = [True]                                                                             # stage 9 (Tomas 14 Dec): the approved car staging ("po 3" + M2) in every T3 frame; False = the stage 8 car
 M2_KEY = {'open': 12, 'grip': 17, 'up': 64}                                               # the still keys are frames of the approved M2 test (stage9/coin_m2.py)
 _M2 = []
@@ -278,16 +307,19 @@ def T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
 def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
     """state: open / grip / up (shot 8), drive (6: arriving, Hoody seated behind), leave (9: pulling away right, the coin up)."""
     S, c = frame('street')
+    if P4[0] and state != 'drive': c.translate(ACT_DX[0], 0)                               # stage 9 (15 Dec, B): the car stops 140 px further right (Hoody shows left of it in shot 6); shots 8-9: car, Hoody, cup all with it
     if hoody == 'seated': hoody_on_steps(c, 'coin', hoody_expr or 'disbelief')
+    elif hoody == 'rise': hoody_rise(c, HOODY6[0], hoody_expr or 'hopeful')
     NO_HOODY = hoody == 'none'
     cg = 1770; kd = (cg - SC.VP[1]) / (SC.NEAR_Y - SC.VP[1]); k = 740 / C3.E * kd          # the car on the pavement, in front of the steps
     hgy = 1900; hk = (hgy - SC.VP[1]) / (SC.NEAR_Y - SC.VP[1])                              # Hoody nearer still
     hx_ = 440 + (HX9[0] if P4[0] else 0)
-    mx = hx_ + 300                                                                         # the driver's seat, just right of him
+    mx = hx_ - (HX9[0] if P4[0] else 0) + 300                                                                         # the driver's seat, just right of him
     mx += car_dx
     cx = mx - (C3.CAR3['stack'][0] - C3.CAR3['mid']) * k
     def mirrored(fn):
         c.save(); c.translate(mx, 0); c.scale(-1, 1); c.translate(-mx, 0); fn(c, cx, cg, k); c.restore()
+    c.save(); c.translate(0, CAR_DY[0]); C3.WHEEL_DY[0] = CAR_DY[0] / k                    # stage 9: the body (and everyone in it) bounces on its springs; the wheels stay on the road
     mirrored(C3.back)
     EL = None
     CAR_PHONE[:] = (P4_PHONE[0] if P4[0] else [(.1, 1), .62]) if state == 'drive' else [(-.7, -.55), .68]               # 6-7 (CU): at her chest, in frame; 8-9 (wide): up, over Hoody's head, filming the theft
@@ -347,24 +379,31 @@ def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
     REPORT[('T3', 'claw miss (%s)' % state, 'px')] = round(bL[0], 1); REPORT[('T3', 'right hand miss (%s)' % state, 'px')] = round(bR[0], 1)
     if EL is not None:                                                                   # Eva's phone hand over the robot
         c.save(); c.arc(ephone[0], ephone[1], er, 0, 2 * math.pi); c.clip(); c.set_source_surface(EL, 0, 0); c.paint(); c.restore()
-    mirrored(C3.front)
+    mirrored(lambda c_, x_, y_, k_: C3.front(c_, x_, y_, k_, WHEEL_T[0]))
     if state in ('open', 'grip') or (OVR and not OVR.get('thumb')) and state == 'up': ell(c, bR[2][0], bR[2][1], AI.HAND_R * RS, AI.HAND_R * RS); fs(c, hx('ffffff'), 6)   # its hand on the door top, over the door
     if state == 'drive' and SEAT2[0]: robot_arm_whole(c, mx, rgy, bR[1], rot, 1, RS); wheel_grip(c, bR[2], RS, rim, rim_r)   # audit 2: the arm over the dash, the hand over the rim
-    if state == 'drive': SC.F.topbar(c, 'ITS MONEY'); return S
+    if state == 'drive': c.restore(); SC.F.topbar(c, 'ITS MONEY'); return S
     if state == 'leave' and P4[0]:                                                        # audit 4: the same pincer and coin as grip/up, the coin face on
-        hd = bL[2]; tip = (hd[0], hd[1] + P.PINCER_L * RS)
-        P.pincer(c, hd[0], hd[1], RS, math.pi / 2, 'back'); P.coin(c, tip[0], tip[1] + .30 * 26 * COIN_K[0] * RS, COIN_K[0] * RS);   # hung by its top edge, as in M2 robot_arm_whole(c, mx, rgy, bL[1], rot, -1, RS, hand=True); P.pincer(c, hd[0], hd[1], RS, math.pi / 2, 'front')
+        hd = bL[2]; pa = P4_PANG[0]; tip = (hd[0] + math.cos(pa) * P.PINCER_L * RS, hd[1] + math.sin(pa) * P.PINCER_L * RS); cd = .30 * 26 * COIN_K[0] * RS
+        P.pincer(c, hd[0], hd[1], RS, pa, 'back'); P.coin(c, tip[0] + math.cos(pa) * cd, tip[1] + math.sin(pa) * cd, COIN_K[0] * RS)   # as M2 ends: held off to the side
+        robot_arm_whole(c, mx, rgy, bL[1], rot, -1, RS, hand=True); P.pincer(c, hd[0], hd[1], RS, pa, 'front')
     elif state == 'leave':
         P.claw(c, bL[2][0], bL[2][1], RS, -math.pi / 2, 'grip', 'coin')
     if state == 'up' and (not OVR or OVR.get('thumb')): thumbs_up(c, bR[2][0], bR[2][1], RS)
+    c.restore()                                                                          # the car's bounce ends here: Hoody stands on the pavement
     face = OVR.get('face') if OVR.get('face') else hoody_expr or {'open': 'hopeful', 'grip': 'hopeful', 'up': 'aghast', 'leave': 'aghast'}[state]; gz = OVR['gz'] if 'gz' in OVR else (18 if state == 'leave' else 6 if state == 'up' else 0)
     if state in ('up', 'leave') and not (state == 'up' and UP_OPT[0] == 'C'):           # hands round: the empty cup hangs in his right fist, the left arm down
         L = (112 + 104) * s
         tR = g2.reach(shR, (shR[0] + 90 * s, shR[1] + 300 * s), .86, L); tL = g2.reach(shL, (shL[0] - 40 * s, shL[1] + 300 * s), .88, L)
         CV.FREE.clear(); CV.FREE.update({1: (tR, _lowbend(shR, tR, 112 * s, 104 * s, 1), None, -1), -1: (tL, _lowbend(shL, tL, 112 * s, 104 * s, -1), None, 1)})
-        CV.hoody2(c, hx_, hgy, s, face, 'light', arms=('free', 'free'), gaze=gz, **({'head': OVR['head']} if 'head' in OVR else {})); CV.FREE.clear()
+        CV.hoody2(c, hx_, hgy, s, face, 'light', arms=('free', 'free'), gaze=gz, step=OVR.get('stepR'), step_l=OVR.get('stepL'), **({'head': OVR['head']} if 'head' in OVR else {})); CV.FREE.clear()
         g2.hoody_arm(c, shL, tL, s, 'mitt', 1, q=-1); g2.hoody_arm(c, shR, tR, s, ts=-1, cup=(g2.CUP_K_HELD * hk, 'empty'), q=1)
     elif P4[0] and OVR.get('one_hand'):                                                  # M2 polish (Tomas 14 Dec): the cup in ONE fist (his screen-right), fingers over its front; the other arm free
+        wdx = OVR.get('hoody_dx', 0.0)                                                     # shot 8's start (15 Dec): he walks in from the car's tail, cup and all
+        if wdx:
+            hx_ += wdx; cup_c = (cup_c[0] + wdx, cup_c[1]); mouth = (mouth[0] + wdx, mouth[1])
+            shL, shR = (shL[0] + wdx, shL[1]), (shR[0] + wdx, shR[1])
+            if OVR.get('freeL') and OVR['freeL'][0]: OVR['freeL'] = ((OVR['freeL'][0][0] + wdx, OVR['freeL'][0][1]), OVR['freeL'][1])
         L = (112 + 104) * s; anchor = (cup_c[0] + 8, cup_c[1] + 40)
         tR = (anchor[0] - 10 * s, anchor[1] - 80 * CK - 30 * s)
         for _ in range(6):                                                                 # the fist's target, solved so the cup's band lands on its anchor
@@ -373,11 +412,17 @@ def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
             n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1; d = ((wr[0] - el[0]) / n, (wr[1] - el[1]) / n)
             bot = (wr[0] + d[0] * .56 * HW, wr[1] + d[1] * .56 * HW + 80 * CK)
             tR = (tR[0] + anchor[0] - bot[0], tR[1] + anchor[1] - bot[1])
+        if CUP_SIDE[0]:                                                                   # 17 Dec (Tomas: 'the elbow and the cup hold match no good practice'): the cup is held from its side, low,
+            tR = (anchor[0] - 58 * CK * 1.1 + 10 * s, anchor[1] - .36 * 150 * CK)           # the fist over its lower front (canon: the object first, the fingers on its front); the arm reaches to it, never folds up to its rim
+            bd_ = max((-1, 1), key=lambda b_: CV.F.ik2(shR, tR, 112 * s, 104 * s, b_)[0][1])   # the elbow down at his side, outside the torso
+            el_ = CV.F.ik2(shR, tR, 112 * s, 104 * s, bd_)[0]; bot = anchor
+            v1 = (shR[0] - el_[0], shR[1] - el_[1]); v2 = (tR[0] - el_[0], tR[1] - el_[1])
+            REPORT[('T3', 'cup arm elbow (%s)' % state, 'deg')] = round(math.degrees(math.acos(max(-1, min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / ((math.hypot(*v1) * math.hypot(*v2)) or 1))))))
         REPORT[('T3', 'cup fist miss (%s)' % state, 'px')] = round(math.hypot(anchor[0] - bot[0], anchor[1] - bot[1]), 1)
         REPORT[('T3', 'cup arm reach (%s)' % state, 'ratio')] = round(math.hypot(tR[0] - shR[0], tR[1] - shR[1]) / L, 2)
         tL, shapeL = OVR.get('freeL') or (g2.reach(shL, (shL[0] - 40 * s, shL[1] + 300 * s), .88, L), None)
-        CV.FREE.clear(); CV.FREE.update({1: (tR, _lowbend(shR, tR, 112 * s, 104 * s, 1), None, -1), -1: (tL, OVR['freeBd'] if 'freeBd' in OVR else _lowbend(shL, tL, 112 * s, 104 * s, OVR.get('freeQ', -1)), shapeL, OVR.get('freeTs', 1))})   # the rig's hand and the overlay share one thumb side (two thumbs, 14 Dec)
-        CV.hoody2(c, hx_, hgy, s, face, 'light', arms=('free', 'free'), gaze=gz, **({'head': OVR['head']} if 'head' in OVR else {})); CV.FREE.clear()
+        CV.FREE.clear(); CV.FREE.update({1: (tR, bd_ if CUP_SIDE[0] else _lowbend(shR, tR, 112 * s, 104 * s, 1), None, -1), -1: (tL, OVR['freeBd'] if 'freeBd' in OVR else _lowbend(shL, tL, 112 * s, 104 * s, OVR.get('freeQ', -1)), shapeL, OVR.get('freeTs', 1))})   # the rig's hand and the overlay share one thumb side (two thumbs, 14 Dec)
+        CV.hoody2(c, hx_, hgy, s, face, 'light', arms=('free', 'free'), gaze=gz, step=OVR.get('stepR'), step_l=OVR.get('stepL'), **({'head': OVR['head']} if 'head' in OVR else {})); CV.FREE.clear()
         g2.hoody_arm(c, shL, tL, s, shapeL or 'mitt', OVR.get('freeTs', 1), q=OVR.get('freeQ', -1), bd=OVR.get('freeBd'))
         if 'freeBd' in OVR:                                                                # the hoodie's fold on the inner side of the bent elbow (only when bent past ~150 deg)
             el_, wr_ = CV.F.ik2(shL, tL, 112 * s, 104 * s, OVR['freeBd'])
@@ -389,9 +434,10 @@ def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
                 for a_, b_ in ((u1, 1), (u2, 1)):
                     c.move_to(p0[0], p0[1]); c.line_to(p0[0] + a_[0] * 16 * s - bis[0] * 4 * s, p0[1] + a_[1] * 16 * s - bis[1] * 4 * s)
                 c.set_source_rgb(*hx('0d1428')); c.set_line_width(3.2 * s); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
-        g2.hoody_arm(c, shR, tR, s, ts=-1, cup=(CK, 'empty'), q=1)
+        if CUP_SIDE[0]: P.cup(c, anchor[0], anchor[1], CK, 'empty'); g2.hoody_arm(c, shR, tR, s, 'fist', -1, q=1, bd=bd_)   # the cup, then the arm and the fist over its front
+        else: g2.hoody_arm(c, shR, tR, s, ts=-1, cup=(CK, 'empty'), q=1)
         if OVR.get('coin_in_cup'):                                                         # the coin standing in the cup: only its top above the rim
-            c.save(); c.rectangle(0, 0, W, mouth[1] + 1); c.clip(); P.coin(c, *OVR['coin_in_cup'], COIN_K[0] * RS); c.restore()
+            c.save(); c.rectangle(-W, 0, 3 * W, mouth[1] + 1); c.clip(); P.coin(c, OVR['coin_in_cup'][0] + OVR.get('hoody_dx', 0.0), OVR['coin_in_cup'][1], COIN_K[0] * RS); c.restore()
     else:                                                                                # the cup up in both hands, toward the door (T3 sheet only; its turn comes with shot 8's in-betweens)
         tR = (cup_c[0] + 36 * hk, cup_c[1] - 10); tL = (cup_c[0] - 36 * hk, cup_c[1] + 10)
         CV.FREE.clear(); CV.FREE.update({1: (tR, _lowbend(shR, tR, 112 * s, 104 * s, 1), 'palm', -1), -1: (tL, _lowbend(shL, tL, 112 * s, 104 * s, -1), 'palm', 1)})
@@ -399,11 +445,14 @@ def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
         P.cup(c, cup_c[0] + 8, cup_c[1] + 40, CK, 'coin' if state == 'open' else 'empty')
     if state == 'leave': SC.F.topbar(c, 'ITS MONEY'); return S
     ang = math.pi / 2 if (state != 'up' or UP_OPT[0] in ('B', 'C')) else -math.pi / 2
+    ang = OVR.get('pang', ang)                                                           # 16 Dec: the pincer turned to show the coin off to the side (not a pendant under the chain)
     hd = bL[2]; tip = (hd[0] + math.cos(ang) * PL, hd[1] + math.sin(ang) * PL)
     if state == 'open': tip = (hd[0], hd[1] + PL)
     P.pincer(c, hd[0], hd[1], RS, ang, 'back', OVR.get('opn', 0.0))
-    if OVR.get('clip_y'): c.save(); c.rectangle(0, 0, W, OVR['clip_y']); c.clip()          # the coin still in the cup: only its part above the rim
-    if state in ('grip', 'up') and not OVR.get('no_tip_coin'): P.coin(c, tip[0], tip[1] + OVR.get('coin_dy', 0), (COIN_K[0] if P4[0] else 1.5) * RS)   # 1.5x: it must read at 270 px (mute test: 'something white'); audit 4 +15 %
+    if OVR.get('clip_y'): c.save(); c.rectangle(-W, 0, 3 * W, OVR['clip_y']); c.clip()          # the coin still in the cup: only its part above the rim
+    if state in ('grip', 'up') and not OVR.get('no_tip_coin'):
+        cd = OVR.get('coin_dy', 0); ctr = (tip[0] + math.cos(ang) * cd, tip[1] + math.sin(ang) * cd)   # hung by its edge along the pincer
+        c.save(); c.translate(*ctr); c.scale(OVR.get('coin_sx', 1.0), 1.0); P.coin(c, 0, 0, (COIN_K[0] if P4[0] else 1.5) * RS); c.restore()   # coin_sx: its turn as MY AI looks it over   # 1.5x: it must read at 270 px (mute test: 'something white'); audit 4 +15 %
     if OVR.get('clip_y'): c.restore()
     if P4[0]: robot_arm_whole(c, mx, rgy, bL[1], rot, -1, RS, hand=True)                 # audit 4: one outline (g2's leftover path was filled black)
     else: g2.robot_arm_v2(c, mx, rgy, bL[1], rot, s=RS)

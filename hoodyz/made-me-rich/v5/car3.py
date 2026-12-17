@@ -35,6 +35,7 @@ def seat(c, x, col, dark):
 
 FAR_SEAT_DX = [26]                               # stage 9 (the car audit: Eva and MY AI read as one body): the passenger seat behind the driver's, in car units
 CUSHIONS = [False]                               # stage 9: the seats' cushions and their backs outlined
+WHEEL_DY = [0.0]                                 # stage 9: the body's bounce, undone for the wheels (car units)
 STACK_LAYERS = [None]                            # stage 9 car audit 2: the cash as a thin cushion on its seat (None: the tuple's 5)
 
 
@@ -103,7 +104,7 @@ def front(c, x, y, k=1.0, t=0.0):
     rr(c, X1 - 46, BELT + 34, 44, 10, 5); fs(c, hx('ff5a4a'), 3)                                                              # a slim horizontal tail lamp
     c.move_to(wx0 + 8, BELT + 12); c.line_to(wx0 + 8, BELT - 2); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke()     # the mirror
     rr(c, wx0 - 14, BELT - 16, 34, 17, 8); fs(c, hx('e23b3b'), 2.5)
-    for wx in (FW, RW): c.save(); c.translate(wx, GROUND - R); c.scale(R / 48, R / 48); wheel(c, 0, 0, t); c.restore()
+    for wx in (FW, RW): c.save(); c.translate(wx, GROUND - R - WHEEL_DY[0]); c.scale(R / 48, R / 48); wheel(c, 0, 0, t); c.restore()   # WHEEL_DY: the body bounced, the tyres stay down
     c.restore()
 
 def driver(c, report=None):

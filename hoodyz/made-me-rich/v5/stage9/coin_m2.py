@@ -41,6 +41,9 @@ for f in range(65):
     elif f < 32: ph, hand, opn = 'up', lerp(OVS, UP, ease((f - 27) / 4)), 0
     else: ph, hand, opn = 'up', UP, 0
     if f < 16: o['coin_in_cup'] = C0; o['no_tip_coin'] = True
+    if f >= 26:                                                                            # 16 Dec: it looks the coin over (a turn, 28-36) and holds it out to its side, away from the chain
+        u = min(1, (f - 26) / 8); o['pang'] = math.pi / 2 - .75 * ease(u)
+        if 28 <= f <= 36: o['coin_sx'] = max(.12, abs(math.cos(math.pi * (f - 28) / 8)))
     o['opn'] = opn
     # Hoody: eyes on the coin from 22, smile off 24, brows 26 (+2/+4/+6 after it clears the rim at ~20)
     o['gz'] = 0 if f < 22 else min(18, 4.5 * (f - 21))

@@ -210,7 +210,7 @@ def shots():
     s13 = master(g2.panel_B); s11 = m_shot11()
     HO_A, RO_A = (330, 960), (600, 985)                                                 # faces in the home master (approx.)
     HO_H, RO_H = (330, 905), (700, 982)                                                 # shots 3-4: standing behind the desk
-    HO_8, RO_8 = (370, 1215), (655, 1010)                                              # stage 9 (14 Dec): Hoody 70 px left (HX9), MY AI 42 px lower on its cushion (measured drop); was (440, 1215), (712, 966)
+    HO_8, RO_8 = (450, 1215), (865, 1010)                                              # stage 9 B (15 Dec): car, Hoody and cup 140 px right (g3.ACT_DX); MY AI no longer moves with Hoody's HX9 (fix)
     HO_13, EV_13 = (360, 1150), (110, 1140)
     drive = vector(lambda c: g3.T3_frame('drive', hoody='seated', hoody_expr='disbelief', car_dx=0))
     return [
@@ -221,9 +221,9 @@ def shots():
         (4, 'HOME CU: his palm (doubt)', vector(lambda c: m_home_highfive(c, False, 'doubt')), (2.0, 500, 1000), 'ITS MONEY', {'Hoody': HO_H, 'palm': (557, 986)}, [], False),
         (5, 'STREET WIDE: the coin', s5, (1.0, 540, 960), 'ITS MONEY', {'Hoody': (360, 1150)}, [], False),
         (6, 'STREET MED: car pulls up (disbelief)', drive, (1.7, 762, 1150), 'ITS MONEY', {'MY AI': (740, 1065), 'Eva': (555, 1044)}, [], False),
-        (7, 'Eva CU in the car', drive, (2.4, 660, 1060), 'ITS MONEY', {'Eva': (555, 1044)}, [], False),
+        (7, 'Eva CU in the car', vector(lambda c: g3.T3_frame('drive', car_dx=g3.ACT_DX[0])), (2.4, 800, 1060), 'ITS MONEY', {'Eva': (695, 1044)}, [], False),   # 17 Dec: the car stopped 140 px right (shots 6-9)
         (8, 'STREET MED: the theft (aghast)', vector(lambda c: g3.T3_frame('up')), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_8, 'MY AI': RO_8}, [('Reinvesting.', 'MY AI', (760, 760))], False),
-        (9, 'STREET MED: car pulls away right', vector(lambda c: g3.T3_frame('leave', car_dx=170)), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_8, 'MY AI': (965, 966)}, [], False),
+        (9, 'STREET MED: car pulls away right', vector(lambda c: g3.T3_frame('leave', car_dx=40)), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_8, 'MY AI': (905, 1010)}, [], False),
         (10, 'CASINO insert: coin in', casino, (1.0, 540, 960), 'ITS MONEY', {}, [], False),
         (11, 'STREET WIDE: the women (resent)', s11, (1.0, 540, 960), 'ITS MONEY', {'Hoody': (360, 1150), 'women': SC.STREET_MARKS['casino_door']}, [], False),
         (12, 'Eva CU at the door: the shades', vector(m_shot12), (5.0, 650, 880), 'ITS MONEY', {'Eva': (638, 853)}, [], False),
