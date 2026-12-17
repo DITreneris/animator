@@ -1,0 +1,338 @@
+{
+ "1.3_client": {
+  "shot": "1.3",
+  "who": "CLIENT",
+  "text": "I will kill him.",
+  "note": "flat, almost bored: a man stating a plan; the full \"I will\"",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I will kill him.",
+     "I will kill him",
+     "I will kill him."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.02,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I will kill him.",
+     "I will kill him.",
+     "i will kill him"
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.02,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I will kill him.",
+     "I will kill him.",
+     "i will kill him"
+    ]
+   }
+  },
+  "pick": "B",
+  "by_ear": true,
+  "len": 1.02
+ },
+ "1.3_father": {
+  "shot": "1.3",
+  "who": "FATHER",
+  "text": "He never pays for anything.",
+  "note": "not looking at him; level, no weight on any word",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 3.11,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "Oh he never pays for anything.",
+     "Oh he never pays for anything.",
+     "Oh he never pays for anything."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 2.87,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "He never pays for anything.",
+     "He never pays for anything.",
+     "He never pays for anything."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 2.7,
+    "ok": 2,
+    "exact": 2,
+    "asr": [
+     "",
+     "He never pays for anything.",
+     "He never pays for anything."
+    ]
+   }
+  },
+  "pick": "B",
+  "by_ear": true,
+  "len": 2.87
+ },
+ "2.1_don": {
+  "shot": "2.1",
+  "who": "DON",
+  "text": "Watch me, Dad.",
+  "note": "eager, a boy showing his father",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Watch me, Dad.",
+     "Watch me dad.",
+     "Watch me dad."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.03,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Watch me, Dad.",
+     "Watch me dad",
+     "Watch me, Dad."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.03,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Watch me, Dad.",
+     "Watch me dad",
+     "Watch me, Dad."
+    ]
+   }
+  },
+  "pick": "B",
+  "by_ear": true,
+  "len": 1.03
+ },
+ "2.3_robot": {
+  "shot": "2.3",
+  "who": "ROBOT",
+  "text": "Human approval required.",
+  "note": "E16's take, reused",
+  "takes": {
+   "E16": {
+    "speed": 1.0,
+    "len": 1.42,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Human approval required.",
+     "Human approval required.",
+     "Human approval required."
+    ]
+   }
+  },
+  "pick": "E16",
+  "by_ear": false,
+  "len": 1.42
+ },
+ "5.1_client": {
+  "shot": "5.1",
+  "who": "CLIENT",
+  "text": "Unplug it.",
+  "note": "a flat order, not a shout; used to being obeyed",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 0.96,
+    "ok": 2,
+    "exact": 2,
+    "asr": [
+     "un",
+     "unplug it",
+     "unplug it"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.88,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "unplug it.",
+     "unplug it",
+     "unplug it."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.88,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "unplug it.",
+     "unplug it",
+     "unplug it."
+    ]
+   }
+  },
+  "pick": "B",
+  "by_ear": true,
+  "len": 0.88
+ },
+ "5.2_robot": {
+  "shot": "5.2",
+  "who": "ROBOT",
+  "text": "Human approval required.",
+  "note": "E16's take, reused",
+  "takes": {
+   "E16": {
+    "speed": 1.0,
+    "len": 1.42,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Human approval required.",
+     "Human approval required.",
+     "Human approval required."
+    ]
+   }
+  },
+  "pick": "E16",
+  "by_ear": false,
+  "len": 1.42
+ },
+ "5.3_don": {
+  "shot": "5.3",
+  "who": "DON",
+  "text": "Almost done.",
+  "note": "not looking up, one finger raised; mild, sure of himself",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.06,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "almost done.",
+     "Almost done.",
+     "Almost done."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.96,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "almost done.",
+     "Almost done.",
+     "almost done."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.89,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "almost done.",
+     "Almost done.",
+     "Almost done."
+    ]
+   }
+  },
+  "pick": "C",
+  "by_ear": true,
+  "len": 0.89
+ },
+ "9.5_robot": {
+  "shot": "9.5",
+  "who": "ROBOT",
+  "text": "Human approval required.",
+  "note": "E16's take, reused",
+  "takes": {
+   "E16": {
+    "speed": 1.0,
+    "len": 1.42,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Human approval required.",
+     "Human approval required.",
+     "Human approval required."
+    ]
+   }
+  },
+  "pick": "E16",
+  "by_ear": false,
+  "len": 1.42
+ },
+ "10.2_father": {
+  "shot": "10.2",
+  "who": "FATHER",
+  "text": "Rest in peace.",
+  "note": "not looking at the smoke; no sadness, no irony",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 2.1,
+    "ok": 3,
+    "exact": 1,
+    "asr": [
+     "Rest in peace.",
+     "Rest",
+     "rest",
+     "[with the line before] Human approval required. Rest in peace.",
+     "[with the line before] Human approval required. Rest in peace.",
+     "[with the line before] Human approval required. Rest in peace."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.79,
+    "ok": 3,
+    "exact": 1,
+    "asr": [
+     "rest",
+     "Rest in peace.",
+     "rest",
+     "[with the line before] Human approval required. Rest in peace.",
+     "[with the line before] Human approval required. Rest in peace.",
+     "[with the line before] Human approval required. Rest in peace."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.74,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Rest in peace.",
+     "Rest in peace.",
+     "Rest in peace."
+    ]
+   }
+  },
+  "pick": "C",
+  "by_ear": true,
+  "len": 1.74
+ }
+}
