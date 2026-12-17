@@ -27,6 +27,14 @@ FACES = {
             "client": dict(mouth=(268, 455), w=11, erase=(28, 9), lip=None, eyes=[(241, 422, 9, 8), (275, 421, 9, 8)])},
     # 2.5 pushed in on the Client (ledger 167; stills/ctm_still_2_5_push.py, WINDOW (125, 216, 365, 643), zoom 2.25)
     "2.5p": {"client": dict(mouth=(322, 538), w=25, erase=(63, 20), lip=None, eyes=[(261, 464, 20, 18), (337, 461, 20, 18)])},
+    # 17 Dec (ledger 170): the motion-test shots, measured on the test's frame at the line's start (stills/ctm_track_*),
+    # followed frame by frame (TRACK): the face found again by template match; lost (a door, the rag) = no mouth
+    "0.1": {"don": dict(mouth=(233, 477), w=9, erase=(15, 9), lip=None, eyes=[], ang=-27)},             # asleep
+    "1.1c": {"sofia": dict(mouth=(372, 569), w=14, erase=(28, 18), lip=RED, eyes=[(353, 530, 20, 19), (398, 530, 20, 19)], lid=1.5, lash=True)},
+    "1.4a": {"father": dict(mouth=(283, 506), w=5, erase=(9, 4), lip=None, eyes=[(272, 490, 6, 4), (296, 490, 6, 4)], blink=False)},
+    "1.4b": {"father": dict(mouth=(257, 545), w=12, erase=(20, 8), lip=None, eyes=[(231, 510, 12, 8), (275, 510, 12, 8)], blink=False)},
+    "3.6": {"guard": dict(mouth=(350, 341), w=12, erase=(20, 8), lip=None, eyes=[])},                    # sunglasses
+    "2.1a": {"sofia": dict(mouth=(377, 607), w=11, erase=(14, 9), lip=RED, eyes=[])},    # ledger 173; her eyes are animated
     "K1a": {"don": dict(mouth=(257, 325), w=13, erase=(22, 12), lip=None, eyes=[], ang=-27)},          # asleep: no blink
     "1.7": {"father": dict(mouth=(270, 519), w=8, erase=(16, 7), lip=None, eyes=[(255, 495, 8, 6), (290, 494, 8, 6)], blink=False)},
     "3.2b": {"don": dict(mouth=(244, 565), w=9, erase=(15, 9), lip=None, eyes=[], ang=-27)},
@@ -34,6 +42,41 @@ FACES = {
     "2.3c": {"client": dict(mouth=(410, 455), w=16, erase=(38, 12), lip=None, eyes=[(377, 397, 14, 12), (427, 397, 14, 12)]),
              "sofia": dict(mouth=(192, 604), w=16, erase=(30, 14), lip=RED, eyes=[(164, 557, 20, 19), (217, 557, 20, 19)], lid=1.5, lash=True)},
 }
+import os
+TRACK = {sid: os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "coming-to-the-meeting", "stills",
+                           "ctm_track_%s.png" % sid) for sid in ("0.1", "1.1c", "1.4a", "1.4b", "3.6", "2.1a")}
+TRACK_MIN = [0.6]          # match score under this: the face is covered, no mouth that frame
+_ref = {}
+
+
+def _box(f):
+    xs = [f["mouth"][0] - f["erase"][0], f["mouth"][0] + f["erase"][0]] + [e[0] - e[2] for e in f["eyes"]] + [e[0] + e[2] for e in f["eyes"]]
+    ys = [f["mouth"][1] - f["erase"][1] - 6, f["mouth"][1] + f["erase"][1] + 6] + [e[1] - e[3] for e in f["eyes"]] + [e[1] + e[3] for e in f["eyes"]]
+    return int(min(xs)) - 10, int(min(ys)) - 10, int(max(xs)) + 10, int(max(ys)) + 10
+
+
+def track(arr, sid, who, f, search=40):
+    """(dx, dy) of this face against the reference frame, or None when it is covered"""
+    import cv2
+    from PIL import Image
+    key = (sid, who)
+    if key not in _ref:
+        ref = np.asarray(Image.open(TRACK[sid]).convert("RGB").resize((arr.shape[1], arr.shape[0]), Image.LANCZOS))
+        x0, y0, x1, y1 = _box(f)
+        _ref[key] = (ref[y0:y1, x0:x1].copy(), (x0, y0))
+    pat, (x0, y0) = _ref[key]
+    h, w = pat.shape[:2]
+    X0, Y0 = max(0, x0 - search), max(0, y0 - search)
+    X1, Y1 = min(arr.shape[1], x0 + w + search), min(arr.shape[0], y0 + h + search)
+    if X1 - X0 < w or Y1 - Y0 < h:
+        return None
+    r = cv2.matchTemplate(arr[Y0:Y1, X0:X1], pat, cv2.TM_CCOEFF_NORMED)
+    _, sc, _, (bx, by) = cv2.minMaxLoc(r)
+    if sc < TRACK_MIN[0]:
+        return None
+    return X0 + bx - x0, Y0 + by - y0
+
+
 SIZES = {"A": (0.75, 0.9), "E": (1.0, 0.45), "O": (0.62, 0.7), "U": (0.4, 0.45), "F": (0.85, 0.33), "C": (0.75, 0.45)}
 _cache = {}
 
@@ -80,7 +123,8 @@ def draw_mouth(c, f, code, skin):
 def _draw_mouth(c, f, code, skin):
     x, y = f["mouth"]; ex, ey = f["erase"]; w = f["w"]
     INK = (0.16, 0.11, 0.09)
-    c.set_source_rgb(*skin); _ellipse(c, x, y, ex, ey); c.fill()
+    if not f.get("inpaint"):                                   # opt-in: the old mouth already inpainted (shaded faces)
+        c.set_source_rgb(*skin); _ellipse(c, x, y, ex, ey); c.fill()
     lip = f.get("lip")
     if code in ("", "M"):
         if lip:
@@ -136,6 +180,13 @@ def apply(arr, sid, t_in, lines):
     surf.mark_dirty()
     c = cairo.Context(surf)
     for who, f in FACES[sid].items():
+        if sid in TRACK:
+            d = track(arr, sid, who, f)
+            if d is None:
+                continue
+            dx, dy = d
+            f = dict(f, mouth=(f["mouth"][0] + dx, f["mouth"][1] + dy),
+                     eyes=[(x + dx, y + dy, rx, ry) for x, y, rx, ry in f["eyes"]])
         skin = f.get("skin") or _skin(arr, *f["mouth"], *f["erase"])
         code = None
         for l in lines:
@@ -145,6 +196,24 @@ def apply(arr, sid, t_in, lines):
                 if 0 <= i < len(seq):
                     code = seq[i] or "M"
         if code and code != "M":
+            if f.get("inpaint"):                                   # 17 Dec (CtM v40): the old mouth's dark line
+                import cv2                                         # inpainted from its own face, not a flat skin oval
+                mx, my = int(round(f["mouth"][0])), int(round(f["mouth"][1])); ex_, ey_ = f["erase"]
+                x0, y0 = max(0, mx - ex_ - 6), max(0, my - ey_ - 6)
+                sub = np.ascontiguousarray(buf[y0:my + ey_ + 6, x0:mx + ex_ + 6, :3])
+                g = sub.astype(int).sum(2)
+                ell = np.zeros(sub.shape[:2], np.uint8)
+                cv2.ellipse(ell, (mx - x0, my - y0), (ex_, ey_), f.get("ang", 0), 0, 360, 1, -1)   # along a tilted mouth
+                dark = (g < f.get("inpaint_dark", 330)).astype(np.uint8)          # every dark line near the mouth
+                n_, lab_ = cv2.connectedComponents(dark)
+                for k_ in range(1, n_):                            # a line that runs on out of the oval (the face's
+                    cmp_ = lab_ == k_                              # edge, the collar) is not the old mouth: kept
+                    if (cmp_ & (ell == 0)).sum() > 3 or not (cmp_ & (ell > 0)).any():
+                        dark[cmp_] = 0
+                dark = cv2.dilate(dark, np.ones((5, 5), np.uint8))
+                surf.flush()
+                buf[y0:y0 + sub.shape[0], x0:x0 + sub.shape[1], :3] = cv2.inpaint(sub, dark, 4, cv2.INPAINT_TELEA)
+                surf.mark_dirty()
             draw_mouth(c, f, code, skin)
         if f["eyes"] and f.get("blink", True) and blinking(sid, who, t_in):   # 1.7: the motion test has his own blink
             eskin = f.get("eskin") or _skin(arr, f["eyes"][0][0], f["eyes"][0][1] + f["eyes"][0][3] * 1.6,

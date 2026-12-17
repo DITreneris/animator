@@ -120,6 +120,13 @@ LINES4 = [
 ]
 
 
+# 17 Dec (ledger 173, grill after G4 on v21): Sofía names the Client as she snaps her compact shut (2.1a)
+LINES5 = [
+    ("2.1a_sofia", "2.1a", "SOFIA", "The Client. Of course.", None, "dry, to herself as the compact snaps shut and "
+     "she sees him come in: a rival noted, not a crush", "N"),
+]
+
+
 def takes2(lines=LINES2, name="takes2.json"):
     import dh_voices as dv
     os.makedirs(OUT, exist_ok=True)
@@ -171,6 +178,10 @@ if __name__ == "__main__":
         audition()
     if sys.argv[1:] == ["takes2"]:
         sys.exit(0 if takes2() else 1)
+    if sys.argv[1:] == ["takes5"]:
+        sys.exit(0 if takes2(LINES5, "takes5.json") else 1)
+    if sys.argv[1:] == ["audition5"]:
+        audition(EP + "ctm_voices_audition_v5.mp4", "takes5.json")
     if sys.argv[1:] == ["takes4"]:
         sys.exit(0 if takes2(LINES4, "takes4.json") else 1)
     if sys.argv[1:] == ["takes3"]:

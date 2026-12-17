@@ -86,10 +86,18 @@ def s31():
                 "the second ducks under the lintel, deep (264 under 214)")
 
 
+GUARD32_X = [526]   # opt-in (CtM 3.2b, the review 17 Dec): the guard a step off the throne
+GUARD32_LEAN = [0.0, 0.0]   # opt-in (CtM v42): the guard bows over Don (degrees at the hip, head nod)
+
+
 def s32():
     def draw(k):
         h = sprawl(k)
-        guard(k, 526, FRONT + 6, flip=True, seed=1610)
+        if GUARD32_LEAN[0] or GUARD32_LEAN[1]:
+            B.contact(k, GUARD32_X[0], FRONT + 6, 46)
+            SIL.guard_lean(k, GUARD32_X[0], FRONT + 6, True, GUARD32_LEAN[0], seed=1610, nod=GUARD32_LEAN[1])
+        else:
+            guard(k, GUARD32_X[0], FRONT + 6, flip=True, seed=1610)
         return h
     return dict(cam=S.CAMS_V3["W"][0], state=K1_STATE, behind=[], draw=draw,
                 hands="don: quiet, quiet; " + NOPAM,
@@ -146,10 +154,13 @@ import bld_office_sil as SIL
 MACH_X = S.MARKS["machine"][0]
 
 
+NOD33 = [0.0]   # opt-in (CtM v43): the bowed guard's nod at the machine
+
+
 def s33v2():
     def back(k):
         B.contact(k, 866, BACK + 2, 46)
-        SIL.guard_lean(k, 866, BACK + 2, True, -32)            # I3: bowed over it, face at its top
+        SIL.guard_lean(k, 866, BACK + 2, True, -32, nod=NOD33[0])   # I3: bowed over it, face at its top
     return dict(cam=(772, 330, 1.82), state=K1_STATE, behind=[], draw=lambda k: {}, back=back,
                 pam_look=(0.9, -0.6), pam_face="stare", hands=PAM2,
                 note="the first guard walks round into Pam's side of the desk and bows over the coffee machine, face to "
