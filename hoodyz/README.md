@@ -24,6 +24,7 @@ The series about Hoody, his robot MY AI, Eva, the cat and HARV. Title bar "ME + 
 | [`payday-deadpan-e/`](payday-deadpan-e/) | **Payday • Deadpan E**: one 16 s shot. Hoody works the crank; the boss, the manager and MY AI take the coins and Hoody earns zero. The film and the board stay local. | ✅ source |
 | [`token-limit/`](token-limit/) | **My AI Gave Me One Square**: 17 s token-limit cut. The meet shot holds the rig until the zoom, one lean drives the body and the head, every sheet is headed TERMS, Lilita One from the episode `fonts/`. Masters stay local. | 🛠 source |
 | [`deleted-my-secret/`](deleted-my-secret/) | **My AI Deleted My Secret**: Scene 08, the second cuddle, F366–404 from Eva's viewfinder. The photo stays in the visor. Source only; `v2/` rebuilds the insert. | 🛠 source |
+| [`gave-my-ai-my-phone-at-2-am/`](gave-my-ai-my-phone-at-2-am/) | **I Gave My AI My Phone at 2 AM**: Hoody asks the AI to stop a 2 AM text, loses four pencils to the safe, then chooses ending A's spare-pencil courier reveal or ending B's courier surrender. `v6/` is the animation source pass. | 🛠 v6 source |
 
 ## Working on Hoodyz
 
