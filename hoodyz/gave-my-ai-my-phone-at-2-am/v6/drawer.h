@@ -115,8 +115,9 @@ void drawer(int f){
  double pressure=arc(f,469,473);
  V wrist=contact+V{-6-4*pressure,0};
  V shoulder={-94,218};
- V elbow={-50+219*slide,273-25*slide};
- wrist=armIK(shoulder,wrist,108,96,53,light,5.6);
+ wrist=reachPoint(shoulder,wrist,108,96);
+ V elbow=ik2(shoulder,wrist,108,96);
+ arm(shoulder,elbow,wrist,53,light,5.6);
  // A fixed hinge and a small sliding sleeve keep the arm attached to the lid.
  {
   V d=wrist-elbow;
