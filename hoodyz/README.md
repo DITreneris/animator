@@ -23,6 +23,7 @@ The series about Hoody, his robot MY AI, Eva, the cat and HARV. Title bar "ME + 
 | [`dinner-for-two/`](dinner-for-two/) | **Dinner for Two**: Hoody starts cooking for Eva, MY AI takes the tongs (HIS DINNER → ITS DINNER). G4.1 redraws F000–F030 and keeps F031–F503 from G3b. Both cold viewers 4/5; the count is still missed. Five lines unvoiced. Review MP4s stay local. | 🛠 G4.1 |
 | [`payday-deadpan-e/`](payday-deadpan-e/) | **Payday • Deadpan E**: one 16 s shot. Hoody works the crank; the boss, the manager and MY AI take the coins and Hoody earns zero. The film and the board stay local. | ✅ source |
 | [`token-limit/`](token-limit/) | **My AI Gave Me One Square**: 17 s token-limit cut. The meet shot holds the rig until the zoom, one lean drives the body and the head, every sheet is headed TERMS, Lilita One from the episode `fonts/`. Masters stay local. | 🛠 source |
+| [`deleted-my-secret/`](deleted-my-secret/) | **My AI Deleted My Secret**: Scene 08, the second cuddle, F366–404 from Eva's viewfinder. The photo stays in the visor. Source only; `v2/` rebuilds the insert. | 🛠 source |
 
 ## Working on Hoodyz
 
