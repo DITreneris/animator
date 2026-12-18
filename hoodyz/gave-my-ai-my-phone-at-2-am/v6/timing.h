@@ -1,5 +1,5 @@
-// Named frame constants for the v6 pass. Values match v5 until a round
-// deliberately changes the drawing that uses them.
+// Named frame constants for the v6 pass. Scene boundaries still match v5;
+// individual drawing clocks can diverge inside those scenes.
 constexpr int HOODY_LINE = 1;
 constexpr int AI_LINE = 64;
 constexpr int LIGHTS = 396;

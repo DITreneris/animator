@@ -1,6 +1,6 @@
 # My AI Made Me Rich: v5 concept
 
-13 Dec 2026. Stage 1 of [`../PROCESS.md`](../PROCESS.md). Text only: nothing drawn, rendered or committed. `v4/` stays untouched as the moving board and acting brief; v5 does not import it.
+13 Dec 2026. Stage 1 of [`../PROCESS.md`](../PROCESS.md), now with gates and animatic source in this folder. `v4/` stays untouched as the moving board and acting brief; v5 does not import it.
 
 **The idea in one line:** Hoody begs MY AI to make him rich. The robot turns his $100 into a million and keeps it. When Hoody is begging on the church steps, it drives up with Eva and "reinvests" his last coin. Then it hits the jackpot across the street and goes off with two women, leaving Eva with its shades. The first $100 that drifts back into Hoody's cup, its hand reaches for again.
 
