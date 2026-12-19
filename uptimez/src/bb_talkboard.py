@@ -8,7 +8,7 @@ the cord); timing: the-big-bang/bb_timing_v2.json (script v4 with the takes).
 Sketch level, tagged "SKETCH · hands not final": the props are drawn as plain shapes at the rigs' hand points (the
 cigar, the burning invoice, the offer page, the card, the extinguisher's spray, the shoes and the wad, the flash, the
 burst, the smoke). No hand is drawn holding anything: the hands-and-props work is P5/P6 (rule 18).
-Temp sound under the voices: the machine's whine (3.1 -> stops dead at 7.3), the bang (8.1), a ring after it.
+Temp sound under the voices: the match and the burning paper (1.1b to the stamp in 1.2, nothing else), the machine's whine (3.1 -> stops dead at 7.3), the bang (8.1), a ring after it.
 
   python3 bb_talkboard.py   ->  ../the-big-bang/bb_talkboard_v1.mp4 (540, not committed) + keys in /tmp/bb_talkboard
 """
@@ -274,6 +274,21 @@ def sound(tm, total):
             assert sr == SR, (ln["id"], sr)       # never mix a take at the wrong rate again
             i = int((s["t"] + ln["at"]) * SR); mix[i:i + len(w)] += w.astype(np.float32)[:max(0, len(mix) - i)]
     st = {s["shot"]: s for s in tm["shots"]}
+    # the opening (Tomas, 19 Dec): only the match and the burning paper. A strike + flare at 1.1b; the paper crackles
+    # from 1.1b to 1.2's stamp (its second key) and is cut dead there: no whoomp, no stamp, no hiss
+    rng = np.random.default_rng(5)
+    m0 = int(st["1.1b"]["t"] * SR); nm = int(0.35 * SR); tt = np.arange(nm) / SR
+    scr = rng.normal(0, 1, nm) * np.where(tt < 0.06, 0.5, 0.18 * np.exp(-(tt - 0.06) / 0.08))
+    scr = np.convolve(scr, [1, -0.9], "same")                     # bright: a match head, not a thud
+    mix[m0:m0 + nm] += scr.astype(np.float32) * 0.5
+    c0 = int((st["1.1b"]["t"] + 0.12) * SR)
+    c1 = int((st["1.2"]["t"] + st["1.2"]["len"] / 2) * SR)        # the stamp = 1.2's second key
+    nc = c1 - c0
+    crack = np.zeros(nc)
+    for i in rng.integers(0, nc - 200, int(nc / SR * 55)):        # ~55 tiny pops a second
+        k = rng.integers(40, 160); crack[i:i + k] += rng.normal(0, 1, k) * np.exp(-np.arange(k) / (k / 4)) * rng.uniform(0.2, 1)
+    crack += np.convolve(rng.normal(0, 0.06, nc), np.ones(30) / 30, "same")   # the soft burn under the pops
+    mix[c0:c1] += (crack * 0.45).astype(np.float32)
     t0, t1 = st["3.1"]["t"], st["7.3"]["t"]
     n = int((t1 - t0) * SR); tt = np.arange(n) / SR
     f = 180 + 260 * (tt / (t1 - t0)) ** 1.5
