@@ -59,7 +59,7 @@ def _paper(c, x, y, w=16, h=20, ang=0.0, text=None, burning=False):
 
 
 PHASE = ["fire"]
-SPLIT = {"1.2": ["fire", "out"]}                  # 1.2's two keys: the hem on fire, then stamped out
+SPLIT = {"1.2": ["drop", "fire", "out"]}          # 1.2's three keys: the bill falls from his hand, the hem on fire, stamped out (review 19 Dec: show the cause)
 
 
 def _flame(c, x, y, h):
@@ -200,7 +200,14 @@ def terrace_key(sid):
             ch = heads.get("Client", {})
             if ch.get("hands"):
                 cx_ = ch["head"][0]
-                if PHASE[0] == "fire":                       # the hem catches: flames at his shoe
+                if PHASE[0] == "drop":                       # the cause first: the burning bill leaves Father's hand
+                    tx, ty = cx_ - 16, 452
+                    mx, my = rx + (tx - rx) * 0.55, ry + (ty - ry) * 0.55
+                    c.set_source_rgba(0.35, 0.35, 0.35, 0.8); c.set_line_width(1.6); c.set_dash([5, 4])
+                    c.move_to(rx + 4, ry + 4); c.curve_to(rx + 30, ry + 30, mx - 10, my - 30, mx, my - 12); c.stroke()
+                    c.set_dash([])
+                    _paper(c, mx, my, 18, 22, 0.6, text="$80\nUNPAID", burning=True)
+                elif PHASE[0] == "fire":                     # the hem catches: flames at his shoe
                     _paper(c, cx_ - 16, 452, 16, 10, 0.1, text=None, burning=True)
                     for dx in (-24, -12):
                         _flame(c, cx_ + dx, 430, 22)
@@ -282,7 +289,7 @@ def sound(tm, total):
     scr = np.convolve(scr, [1, -0.9], "same")                     # bright: a match head, not a thud
     mix[m0:m0 + nm] += scr.astype(np.float32) * 0.5
     c0 = int((st["1.1b"]["t"] + 0.12) * SR)
-    c1 = int((st["1.2"]["t"] + st["1.2"]["len"] / 2) * SR)        # the stamp = 1.2's second key
+    c1 = int((st["1.2"]["t"] + st["1.2"]["len"] * 2 / 3) * SR)    # the stamp = 1.2's third key
     nc = c1 - c0
     crack = np.zeros(nc)
     for i in rng.integers(0, nc - 200, int(nc / SR * 55)):        # ~55 tiny pops a second
