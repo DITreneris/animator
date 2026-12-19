@@ -17,4 +17,5 @@ stays still.
 
 No explosion, no big smoke cloud, no fire on the body above the knee, no screaming, no open mouths, no surprise
 faces. Keep both outfits exactly (plain white T-shirt with oil stains and a red rag on the shoulder, not a kimono;
-red coat, black shirt). No new objects, no text other than the bill. Background, railing and light do not change.
+red coat, black shirt). Keep every hand exactly as drawn in the first frame: same shape, size and colour (no balls, no rings, no extra
+fingers); the old man's hand only opens. No new objects, no text other than the bill. Background, railing and light do not change.
