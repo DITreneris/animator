@@ -72,3 +72,32 @@ not to Don or Pam. If it fails twice: his head-turn from Don's shoes to Father, 
 | D6 | length — the aftermath now carries five beats | after the takes |
 | — | the wad of torn tape in Don's hand | the board |
 | — | Pam's "Some… others…" line | Tomas writes it |
+
+## Appendix (16 Dec, 20:32): the lines after the test
+
+Rule 17: a story change is a concept version, even as an appendix. Tomas, after the paper test
+(`the-big-bang-lines-test-v1.md`, 15 cold agents):
+
+| Was (v5 / script v2) | Now | Why |
+|---|---|---|
+| CLIENT: "He's finished." (D18) | **CLIENT: "I will kill him."** | Tomas's v4 §9 original restored: the frame is threat → "Rest in peace." again. The season 2 arrest is at the end of season 2, not a concern here. The test: it reads as "before" more clearly and gives "He never pays for anything." its motive |
+| — | **DON, to Father, before the tape: "Watch me, Dad."** | who Father is: 0/3 → 9/9 cold viewers |
+| DON: "I'm reading." | **DON: "Almost done."** | a promise the next shot breaks (back to page one); his last words |
+| DON: "I've finished." | **cut**: he signs in silence | marked 11/12; its echo of "He's finished." is gone |
+| — | — | whether the blast was planned **never resolves**: "nobody really knows" (Tomas). The partners reading of the roof is allowed |
+
+"He never pays for anything." (D16) and "Rest in peace." stay. Nine lines.
+
+## Appendix (17 Dec): the opening after the shot-plan audit
+
+Rule 17. Tomas, 17 Dec, after an outside audit of shot plan v1:
+
+| Was | Now | Why |
+|---|---|---|
+| 0:01: the Client crushes a DOWNTIME cup (D20) | **cut** | Tomas: "nejuokinga". The paper test agreed: 0 of 15 cold viewers named it; the chair cut was everyone's first laugh |
+| 0:01–0:03: Father drops the unpaid $80 invoice off the roof | **0:00–0:01 Father lights his cigar from the burning unpaid $80 invoice, then drops it, burning, over the rail** | the bill he never paid becomes his light: one picture says "he never pays"; fire before the blast. Father stays serious (canon: never funny on purpose) |
+| establishing at the start, after the invoice (1.4 push, 1.5 bird's eye) | **cut from the opening; the only exterior is the wide building with the smoke, before the last T0** | Tomas: they talk on the terrace with no smoke behind them; the wide shot belongs to the end |
+| the dial inserts 3.1i, 5.5 | **stay** | the machine has to be seen heating |
+
+The seam stays clean without a painted change: frame 0 is the last frame without the smoke, both men's hands empty
+(as his 16 smoke frames); the cigar comes after frame 0. Lines unchanged.
