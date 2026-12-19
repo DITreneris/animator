@@ -58,10 +58,13 @@ def _paper(c, x, y, w=16, h=20, ang=0.0, text=None, burning=False):
     c.restore()
 
 
-RUNWAY = {"1.2": (os.path.join(EP, "runway", "takes", "rw_v3_seedance_8s.mp4"), 1.0, 6.9, 4.75)}
+RUNWAY = {"1.1a": (os.path.join(EP, "runway", "takes", "rw_light_v1_seedance_4s.mp4"), 0.0, 2.4, None),
+          "1.2": (os.path.join(EP, "runway", "takes", "rw_v3_seedance_8s.mp4"), 1.1, 6.9, 4.75)}
+DROP = ["1.1b"]   # Tomas 19 Dec: the opening is one action (light the cigar from the bill, lower it, let it go): the light
+                  # take (key_0_light -> key_1_start) plays as 1.1, the sketch keys 1.1a/1.1b go; 1.2's take from 1.1 s
 # Tomas's Runway take v3 (19 Dec; Seedance 2.6 from runway/v3 key_1 and key_3): 1.0-6.9 s of it is 1.2 (the bill let go
 # at 1.25, on the shoe 2.25, the first stamp 4.75, the second 5.75, the puff to 6.9). (clip, in, out, first stamp)
-RW_FRAMES = []
+RW_FRAMES = {}
 STAMP_AT = [None]
 PHASE = ["fire"]
 SPLIT = {"1.2": ["drop", "fire", "out"]}          # 1.2's three keys: the bill falls from his hand, the hem on fire, stamped out (review 19 Dec: show the cause)
@@ -290,10 +293,13 @@ def sound(tm, total):
     # from 1.1b to 1.2's stamp (its second key) and is cut dead there: no whoomp, no stamp, no hiss
     rng = np.random.default_rng(5)
     m0 = int(st["1.1b"]["t"] * SR); nm = int(0.35 * SR); tt = np.arange(nm) / SR
-    scr = rng.normal(0, 1, nm) * np.where(tt < 0.06, 0.5, 0.18 * np.exp(-(tt - 0.06) / 0.08))
-    scr = np.convolve(scr, [1, -0.9], "same")                     # bright: a match head, not a thud
-    mix[m0:m0 + nm] += scr.astype(np.float32) * 0.5
-    c0 = int((st["1.1b"]["t"] + 0.12) * SR)
+    if "1.1b" in DROP:                                       # the bill is already burning at frame 0: no match
+        nm = 0; tt = np.arange(0) / SR
+    if nm:
+        scr = rng.normal(0, 1, nm) * np.where(tt < 0.06, 0.5, 0.18 * np.exp(-(tt - 0.06) / 0.08))
+        scr = np.convolve(scr, [1, -0.9], "same")                 # bright: a match head, not a thud
+        mix[m0:m0 + nm] += scr.astype(np.float32) * 0.5
+    c0 = int((0.05 if "1.1b" in DROP else st["1.1b"]["t"] + 0.12) * SR)
     c1 = int((STAMP_AT[0] if STAMP_AT[0] is not None else st["1.2"]["t"] + st["1.2"]["len"] * 2 / 3) * SR)   # the stamp
     nc = c1 - c0
     crack = np.zeros(nc)
@@ -335,28 +341,39 @@ def main():
     for sid in ("1.1a", "1.1b", "1.2", "1.3", "10.1", "10.2"):
         MACHINE_STATE[sid] = "—"; P.MACHINE[sid] = "—"
     segs, faults, report = [], [], []
-    if RUNWAY.get("1.2"):                                    # Tomas's Runway take replaces 1.2's keys (19 Dec): its length
-        clip, a_, b_, stamp = RUNWAY["1.2"]                  # moves every later shot; the timing file is not edited
-        old = next(x for x in tm["shots"] if x["shot"] == "1.2")
-        delta = (b_ - a_) - old["len"]
+    def _take(sid, clip, a_, b_):                            # a Runway take plays as this shot; later shots move by
+        sh = next(x for x in tm["shots"] if x["shot"] == sid)    # the change (the timing file is not edited)
+        delta = (b_ - a_) - sh["len"]
         for x in tm["shots"]:
-            if x["t"] > old["t"] + 1e-6:
+            if x["t"] > sh["t"] + 1e-6:
                 x["t"] += delta
-        old["len"] = b_ - a_
+        sh["len"] = b_ - a_
         tm["total"] += delta
-        STAMP_AT[0] = old["t"] + (stamp - a_)
-        fr = os.path.join(WORK, "rw12"); os.makedirs(fr, exist_ok=True)
+        fr = os.path.join(WORK, "rw_" + sid); os.makedirs(fr, exist_ok=True)
         for f_ in os.listdir(fr):
             os.remove(os.path.join(fr, f_))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a_), "-t", str(b_ - a_), "-i", clip,
                         "-vf", "fps=%d,scale=540:960" % FPS, os.path.join(fr, "%04d.png")], check=True)
-        RW_FRAMES[:] = sorted(os.path.join(fr, f_) for f_ in os.listdir(fr))
+        RW_FRAMES[sid] = sorted(os.path.join(fr, f_) for f_ in os.listdir(fr))
+        return sh
+    for sid in DROP:                                         # a shot the takes replace: no time, no frames
+        sh = next(x for x in tm["shots"] if x["shot"] == sid)
+        for x in tm["shots"]:
+            if x["t"] > sh["t"] + 1e-6:
+                x["t"] -= sh["len"]
+        tm["total"] -= sh["len"]; sh["len"] = 0.0
+    for sid, (clip, a_, b_, stamp) in RUNWAY.items():
+        sh = _take(sid, clip, a_, b_)
+        if stamp is not None:
+            STAMP_AT[0] = sh["t"] + (stamp - a_)
     for s in tm["shots"]:
         sid, t0, ln = s["shot"], s["t"], s["len"]
-        if sid == "1.2" and RW_FRAMES:                       # the take's own frames, one per board frame
-            for p_ in RW_FRAMES:
+        if sid in RW_FRAMES:                                 # the take's own frames, one per board frame
+            for p_ in RW_FRAMES[sid]:
                 segs.append((p_, 1.0 / FPS))
-            report.append((sid, "-", "(Runway take)", "%d frames, %.2f s" % (len(RW_FRAMES), ln)))
+            report.append((sid, "-", "(Runway take)", "%d frames, %.2f s" % (len(RW_FRAMES[sid]), ln)))
+            continue
+        if sid in DROP:
             continue
         phases = SPLIT.get(sid, [None])
         plains = []
