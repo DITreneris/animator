@@ -1,7 +1,8 @@
 # The Big Bang 1.2: Runway prompt (the ignition)
 
-Keys (1080x1920, 9:16, `src/bb_runway.py`): first frame `bb_runway_1_start.png`, middle `bb_runway_2_fire.png`,
-last frame `bb_runway_3_out.png`. Length 5 s.
+Keys v2 (19 Dec, canon hands; `src/bb_runway.py`): first `bb_runway_v2_1_start.png`, middle `bb_runway_v2_2_fire.png`,
+last `bb_runway_v2_3_out.png`. Length 8 s (Tomas's best take, `ec683c81`, ran 8 s: picks in `picks/`).
+v1 keys (`bb_runway_1_*.png`) had non-canon hands and Runway copied them into every frame.
 
 ## Prompt
 
