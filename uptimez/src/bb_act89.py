@@ -6,7 +6,7 @@
   9.2 Don's smoking shoes and the wad (board key, a sketch)              1.0 s
   9.3 Pam sprays (Runway take, 0.3-2.3 s)                                2.0 s
   the exit scene (bb_exit.py: the pause, the cloud, the dutch run)       4.3 s
-Two versions: A with the pause at the shoes as it is (1.8 s), B with it cut to 0.6 s.
+Versions: A with the pause at the shoes as it is (1.8 s), B with it cut to 0.6 s (Tomas: B), C = B with 9.1's Runway take.
 
   python3 bb_act89.py   ->  ../the-big-bang/runway/act89/bb_act89_A.mp4, bb_act89_B.mp4 (+ strips)
 """
@@ -49,10 +49,15 @@ def build():
     ex = os.path.join(RW, "exit", "bb_exit_scene_v1.mp4")
     clip(ex, 0, 4.34, p("exitA.mp4"))
     clip(ex, 1.2, 4.34, p("exitB.mp4"))                       # B: the pause from 1.8 s to 0.6 s
-    for v in ("A", "B"):
+    # C = B with 9.1 from its Runway take (19 Dec): 0.8-3.5 s (the page enters, rocks down, lands) at 1.5x = 1.8 s
+    run("-ss", "0.8", "-t", "2.7", "-i", os.path.join(RW, "takes", "rw_9_1_v1.mp4"), "-f", "lavfi", "-t", "1.8",
+        "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a",
+        "-vf", "setpts=PTS/1.5,scale=540:960,fps=30", "-t", "1.8", *ENC, p("91rw.mp4"))
+    for v in ("A", "B", "C"):
         lst = p("list_%s.txt" % v)
         with open(lst, "w") as f:
-            f.writelines("file '%s'\n" % p(n) for n in ("burst.mp4", "91.mp4", "92.mp4", "93.mp4", "exit%s.mp4" % v))
+            f.writelines("file '%s'\n" % p(n) for n in ("burst.mp4", "91rw.mp4" if v == "C" else "91.mp4", "92.mp4", "93.mp4",
+                                                         "exit%s.mp4" % ("B" if v == "C" else v)))
         out = os.path.join(OUT, "bb_act89_%s.mp4" % v)
         run("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out)
         run("-i", out, "-vf", "fps=3,scale=135:240,tile=40x1", "-frames:v", "1", os.path.join(OUT, "bb_act89_%s_strip.png" % v))
