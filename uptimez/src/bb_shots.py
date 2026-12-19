@@ -1,4 +1,4 @@
-"""THE BIG BANG (episode 17): the shot plan v1 (17 Dec, Tomas: "padarom aiškią kadruotę ir kameras išdėliojam, kiek
+"""THE BIG BANG (episode 17): the shot plan v2 (19 Dec; v1 frozen as bb_shots_v1.py). v1 began 17 Dec ( Tomas: "padarom aiškią kadruotę ir kameras išdėliojam, kiek
 filmui reikės, geriausios praktikos"). A planning module, between P3 (the takes) and P4 (the talking board).
 
 Best practice, from CLAUDE.md "The set" and the gates:
@@ -11,10 +11,14 @@ Best practice, from CLAUDE.md "The set" and the gates:
   * the same cast on both sides of a cut; a person off their mark only where a walk or a move is written (set_gate);
   * cast drawn as silhouettes here, on E16's canon room (rv_set_bp) and the locked terrace (tr_set): no hand is drawn.
 
-  python3 bb_shots.py   -> ../the-big-bang/shots/bb_shots_plan_v1.png      the room, every room camera, every mark
-                           ../the-big-bang/shots/bb_shots_sheet_v1.png     all 35 shots at their camera, cast placed
-                           ../the-big-bang/the-big-bang-shots-v1.md        the table (generated)
-Timing from bb_timing_v1.json (the takes). The script's camera names (T, L, R, I) are remapped here: §MAP in the table.
+  python3 bb_shots.py   -> ../the-big-bang/shots/bb_shots_plan_v2.png      the room, every room camera, every mark, the cord
+                           ../the-big-bang/shots/bb_shots_sheet_v2.png     all 33 shots at their camera, cast placed
+                           ../the-big-bang/the-big-bang-shots-v2.md        the table (generated)
+Timing from bb_timing_v2.json (script v4 with the takes). v2 (19 Dec): aligned to script v4 (the cigar insert, no 1.4/1.5,
+the wide exterior with the smoke at the end); the three staging picks (Tomas "taip": the socket left of the tape, Pam
+starts on Don's side, the robot at its station until 5.2); the machine's state per shot, the destroyed machine after the
+bang; the cord drawn from the machine to the socket in every room frame that sees the back wall; the G2 reaction column;
+M2 and E closer; CCTV as two feeds over the full frame. The script's camera names (T, L, R, I) are remapped here: §MAP in the table.
 """
 import os
 import json
@@ -38,8 +42,9 @@ M = {
     "tear": (618, FRONT),                 # NEW 2.1: Don tears the FRONT stretch of the tape (his end); the back end stays
     "don": (780, FRONT),                  # E17 (16 Dec): his mark at the machine, closest to it
     "machine": (800, None),               # canon: on Pam's desk
-    "socket": (575, BACK),                # NEW (proposal): the machine's wall socket, LEFT of the tape at the back wall;
+    "socket": (522, BACK),                # NEW (proposal): the machine's wall socket, LEFT of the tape at the back wall;
                                           # its cord runs along the wall across the line: the one thing joining both sides
+                                          # (Tomas, 19 Dec: "taip")
     "chair1": (548, BACK),                # E17 (v1 sheet: E16's place ON the tape put Don's tear in front of him): at the back,
                                           # Don's side, by the tape: Father watches from behind his son's line
     "chair2": (462, BACK),                # NEW 3.3: "a metre farther" from the machine, same pose
@@ -47,7 +52,7 @@ M = {
     "client_tape": (628, BACK),           # NEW 5.1: he walks to the back end of the tape and stops at it
     "robot": (248, MID),                  # canon: its station by the glass door; it stays there until 5.2 (v1 sheet: five
                                           # people at the machine end in 4.1); its 2.3 line comes from its screen, off frame
-    "robot_socket": (548, BACK),          # NEW 5.2: at the socket, gripper an inch from the plug
+    "robot_socket": (492, BACK),          # NEW 5.2: at the socket, gripper an inch from the plug
     "robot_throne": (500, MID),           # NEW 9.5: turned to the empty throne
     "pam_start": (395, MID),              # NEW (proposal): Pam starts on DON's side (beside his throne): her crossing (6.2)
                                           # needs a side to leave. Her canon desk (694, BACK) is on the Client's side
@@ -60,34 +65,30 @@ M = {
 CAMS = {
     # terrace (tr_set, locked 16 Dec)
     "T0": ("terrace", "the two-shot at the rail: frame 0 and the last frame"),
-    "T1": ("terrace", "insert: Father's hand and the invoice over the rail"),
-    "T2": ("terrace", "insert: the Client's fist and the cup"),
+    "T1": ("terrace", "insert: the cigar lit from the burning invoice; the burning invoice over the rail"),
     # exterior (bb_establish)
-    "EXT_P": ("ext", "the push on the 6th floor: the falling invoice / the smoke from the pane"),
-    "EXT_W": ("ext", "the bird's eye: the club, UptimeZ, DOWNTIME"),
+    "EXT_W": ("ext", "the film's only exterior, at the end: the building from above, the smoke from the 6th floor"),
     # the room (rv_set_bp)
     "W": ((450, 332, 1.80), "throne master (E16 CAMS_V3): the throne, the tape, the chair; the aftermath's icon"),
-    "E": ((705, 330, 1.82), "desk end (E16 CAMS_V3): the tape, the Client, the machine, Pam's desk"),
-    "M2": ((722, 392, 2.15), "NEW: the two-shot at the machine: the Client and Don; the offer"),
+    "E": ((700, 345, 2.10), "desk end (E16 CAMS_V3's place, v2 closer: 1.82 -> 2.10): the tape's back end, the Client, the machine"),
+    "M2": ((712, 400, 2.50), "NEW: the two-shot at the machine (v2 closer: 2.15 -> 2.50): the Client and Don; the offer"),
     "B1": ((788, 395, 2.60), "E17 blast: Don at the machine, the dial over his shoulder; later his shoes"),
     "B2": ((802, 330, 3.40), "E17 blast: the machine alone: the dial (amber, red) and the burst"),
     "R": ((218, 350, 2.15), "the robot's corner (E16 CAMS_V3, its 5.1 with Sofía approved): the robot at its station"),
     "C": ((540, 360, 2.10), "NEW (replaces E16's L): Father's chair, both chair marks in one frame: the move is a cut"),
-    "P": ((578, 432, 3.00), "NEW insert: the socket, the tape's back end, the robot's gripper, Pam's shoes"),
+    "P": ((548, 432, 3.00), "NEW insert: the socket, the tape's back end, the robot's gripper, Pam's shoes"),
     "T": ((436, 398, 2.60), "throne close (E16 CAMS_V3): the robot and the empty throne"),
-    "CCTV": ((480, 270, 1.00), "the whole room, 16:9 inside the frame (work_cctv_16x9)"),
+    "CCTV": ((480, 270, 1.00), "two feeds over the full frame: CAM 1 the room mid-blow, CAM 2 the gold throne untouched"),
     "BD": ((150, 330, 1.70), "E17 blast: the blown glass door, the landing, the portrait"),
 }
 
 # ---- the shots: cam, size, cast [(who, mark, look)], eyeline / note -------------------------------------------
 # size: XW extreme wide · W wide · MW medium wide · M medium · MC medium close · CU close · INS insert
 SH = {
-    "1.1a": ("T0", "MW", [("Father", "t_f", 0), ("Client", "t_c", 0)], "frame 0: both to camera, no smoke"),
-    "1.1b": ("T2", "INS", [], "the fist and the cup; he does not look down"),
-    "1.2":  ("T1", "INS", [], "Father's hand opens over the rail"),
-    "1.3":  ("T0", "MW", [("Father", "t_f", 0), ("Client", "t_c", 0)], "both look DOWN after the paper; Father never turns to him"),
-    "1.4":  ("EXT_P", "XW", [], "the paper past the 6th floor; the men small on the roof"),
-    "1.5":  ("EXT_W", "XW", [], "the club, UptimeZ, DOWNTIME; tilt toward the 6th floor"),
+    "1.1a": ("T0", "MW", [("Father", "t_f", 0), ("Client", "t_c", 0)], "frame 0: both to camera, hands empty, no smoke"),
+    "1.1b": ("T1", "INS", [], "the cigar lit from the burning $80 UNPAID invoice; Father's face out of frame"),
+    "1.2":  ("T1", "INS", [], "the hand with the burning invoice opens over the rail"),
+    "1.3":  ("T0", "MW", [("Father", "t_f", 0), ("Client", "t_c", 0)], "both look DOWN after the burning paper; Father, cigar in, never turns to him"),
     "2.1":  ("C", "MW", [("Don", "tear", (-1, 0)), ("Father", "chair1", (1, 0))],
              "Father's camera: Don tears the front stretch, looks LEFT-back to Father ('Watch me, Dad.'), exits RIGHT to his "
              "mark with the wad (dropped at 780 off frame; seen in 9.2)"),
@@ -125,11 +126,31 @@ SH = {
     "9.4":  ("BD", "W", [("Client", "bd_c", (-1, 0)), ("Father", "bd_f", (-1, 0))],
              "the Client looks at the shoes (RIGHT, off frame), turns his head to Father, leads him out LEFT through the door"),
     "9.5":  ("T", "M", [("robot", "robot_throne", None)], "the robot turns LEFT to the empty throne"),
-    "10.1": ("EXT_P", "XW", [], "smoke from the blown pane; the men small on the roof"),
+    "10.1": ("EXT_W", "XW", [], "the only exterior: the building from above, the smoke from one blown 6th-floor pane; the men small on the roof"),
     "10.2": ("T0", "MW", [("Father", "t_f", 0), ("Client", "t_c", 0)], "T0 = frame 0 + the smoke behind; neither turns"),
 }
 # extra marks used only inside one shot's frame (the aftermath and the door)
 M.update({"sofia_w": (560, FRONT), "pam_w": (560, MID), "bd_c": (205, MID), "bd_f": (165, MID)})
+# G2: who reacts to each beat, and where we see it (same shot / the next shot / off frame). v2 (the audit: "reaction
+# coverage insufficient"): every beat names its reaction; the ones only heard or off frame are the board's candidates.
+REACT = {
+    "1.1b": "the Client watches the cigar lit: 1.3 (same two-shot)", "1.2": "both watch the paper go: 1.3",
+    "1.3": "Father does not turn to the Client (the reaction is the not-reacting): same shot",
+    "2.1": "Father watches Don tear the tape: same shot (C, both in frame)",
+    "2.2": "nobody sees the dodge (the joke): none, on purpose",
+    "2.3": "**candidate: the robot's screen insert** (its line is off frame)",
+    "2.4": "the Client checks his watch: same shot", "3.1": "Don reads on: same shot (no reaction is the joke)",
+    "3.1i": "nobody looks at the dial: none, on purpose", "3.2": "Father's move: 3.3 (the cut)",
+    "4.1": "the robot turns away from her card: same shot; Sofía alone: same shot",
+    "5.1": "Don raises one finger: 5.3; the robot rolls: 5.2", "5.2": "the Client waits at the tape: same shot",
+    "5.3": "**candidate: the Client looks at Don, then at Father** (not in v4)", "5.4": "Father looks away: 7.3",
+    "6.2": "Don does not look up: same shot; the robot looks at her shoes: 6.3",
+    "7.2": "Father is looking away: 7.3", "8.3": "everyone mid-blow: same shot",
+    "9.1": "Sofía still holds her card up: same shot", "9.2": "the Client sees the shoes: 9.4",
+    "9.3": "Pam alone moves: same shot", "9.4": "Pam watches them go: same shot",
+    "9.5": "the throne does not answer: same shot", "10.2": "Father does not look at the smoke: same shot",
+}
+MACHINE = {}               # per shot: ok / amber / red / destroyed (filled in main from the shot order)
 SCRIPT_CAM = {}            # filled from bb_scenes: the script's camera name per shot
 
 
@@ -168,18 +189,39 @@ SIL = {"Don": (150, 40, 40), "Father": (110, 30, 50), "Client": (40, 70, 110), "
        "Pam": (60, 110, 60), "Sofía": (150, 90, 20)}
 
 
+def _still_with_cord(cam, sid):
+    """S.still with the cord drawn between the set and the cast: from the machine down the desk leg, along the back wall's
+    floor line, across the tape, to the socket (a plate on the wall). Burnt away after the bang."""
+    keep = R.room
+
+    def room_cord(k, *a, **kw):
+        keep(k, *a, **kw)
+        c = k.c; sx, _ = M["socket"]
+        c.save(); c.set_line_width(2.2); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_source_rgb(0.12, 0.12, 0.13) if MACHINE[sid] != "destroyed" else c.set_source_rgb(0.25, 0.22, 0.2)
+        c.move_to(782, 372); c.curve_to(778, 386, 776, 398, 770, 401); c.line_to(sx + 10, 401); c.stroke()
+        c.set_source_rgb(0.95, 0.95, 0.93); c.rectangle(sx - 8, 388, 16, 12); c.fill()
+        c.set_source_rgb(0.3, 0.3, 0.3); c.set_line_width(1); c.rectangle(sx - 8, 388, 16, 12); c.stroke()
+        c.set_source_rgb(0.1, 0.1, 0.1); c.rectangle(sx + 2, 392, 8, 6); c.fill()      # the plug in the socket
+        c.restore()
+    R.room = room_cord
+    try:
+        return S.still(cam)
+    finally:
+        R.room = keep
+
+
 def room_still(sid, w=540, h=960):
     cam_name, _, cast, _ = SH[sid]
     cam = CAMS[cam_name][0]
     keep, kv2, kst = S.pam, S.PROPS_V2[0], dict(S.PROPS_STATE)
     S.pam = lambda k: None                       # E17's Pam is not at her desk: she has her own marks (pam_start, pam_cross)
     order = list(SH)
-    needle = "green" if order.index(sid) < order.index("3.1i") else ("orange" if order.index(sid) < order.index("5.5")
-                                                                       else "red")
+    needle = {"ok": "green", "amber": "orange", "red": "red", "destroyed": "red"}[MACHINE[sid]]
     S.PROPS_V2[0] = True                         # E16's final props: the tag TOMORROW (as E16 left it), the needle per shot,
     S.PROPS_STATE.update(chair="none", tag="TOMORROW", needle=needle)   # Father's chair drawn with him, on its E17 mark
     try:
-        base = S.still(cam)
+        base = _still_with_cord(cam, sid)
     finally:
         S.pam, S.PROPS_V2[0] = keep, kv2
         S.PROPS_STATE.clear(); S.PROPS_STATE.update(kst)
@@ -197,6 +239,12 @@ def room_still(sid, w=540, h=960):
         b, g, r = SIL[who][2], SIL[who][1], SIL[who][0]
         img[m, 0], img[m, 1], img[m, 2] = b, g, r
     base.mark_dirty()
+    c = cairo.Context(base); c.save(); R.view(c, *cam)
+    if MACHINE[sid] == "destroyed":              # sketch only: the destroyed machine is an asset after the board
+        c.set_source_rgba(0.08, 0.07, 0.07, 0.92); c.rectangle(752, 300, 100, 80); c.fill()
+        c.select_font_face(kit.FONT, 0, 1); c.set_font_size(9); c.set_source_rgb(1, 0.6, 0.2)
+        c.move_to(756, 345); c.show_text("DESTROYED")
+    c.restore()
     return base
 
 
@@ -212,7 +260,7 @@ def _from_png(path):
 
 def shot_still(sid):
     cam_name = SH[sid][0]
-    if cam_name in ("T0", "T1", "T2"):
+    if cam_name in ("T0", "T1"):
         import tr_set
         p = "/tmp/bb_tr_%s.png" % cam_name
         if not os.path.exists(p):
@@ -220,13 +268,38 @@ def shot_still(sid):
         if sid == "10.2":
             return _from_png(os.path.join(GEM, "t0_smoke16_00.png"))
         return _from_png(p)
-    if cam_name == "EXT_P":
-        return _from_png(os.path.join(GEM, "smoke_work_push.png" if sid == "10.1" else "est_push_work.png"))
     if cam_name == "EXT_W":
-        return _from_png(os.path.join(GEM, "est_wide_work.png"))
+        out = _from_png(os.path.join(GEM, "est_wide_work.png"))          # the smoke is an asset after the board
+        c = cairo.Context(out); c.select_font_face(kit.FONT, 0, 1); c.set_font_size(26); c.set_source_rgb(0.85, 0.1, 0.1)
+        c.move_to(30, 60); c.show_text("+ SMOKE from the 6th floor (asset)"); return out
     if cam_name == "CCTV":
-        return _from_png(os.path.join(GEM, "work_cctv_16x9_work.png"))
+        return cctv_still()
     return room_still(sid)
+
+
+def cctv_still():
+    """two feeds stacked over the full 9:16 frame: CAM 1 the room mid-blow (the work frame), CAM 2 the gold throne
+    untouched (T camera, greyed). The audit: the single 16:9 feed left two thirds of the frame black."""
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, 540, 960); c = cairo.Context(out)
+    c.set_source_rgb(0.05, 0.05, 0.06); c.paint()
+    w = cairo.ImageSurface.create_from_png(os.path.join(GEM, "work_cctv_16x9_work.png"))
+    sc = 540.0 / w.get_width(); h1 = int(w.get_height() * sc)
+    feed1 = 380
+    c.save(); c.translate(0, 60); c.scale(sc * feed1 / 304.0, sc * feed1 / 304.0); c.translate(-(w.get_width() * (feed1 / 304.0 - 1) / 2) / (feed1 / 304.0), 0)
+    c.set_source_surface(w, 0, 0); c.paint(); c.restore()
+    keep_v2, keep_st = S.PROPS_V2[0], dict(S.PROPS_STATE)
+    S.PROPS_V2[0] = True; S.PROPS_STATE.update(chair="none", tag="TOMORROW", needle="red")
+    try:
+        t = S.still((436, 360, 1.7))
+    finally:
+        S.PROPS_V2[0] = keep_v2; S.PROPS_STATE.clear(); S.PROPS_STATE.update(keep_st)
+    c.save(); c.rectangle(0, 500, 540, 380); c.clip(); c.translate(0, 500 - 290); c.set_source_surface(t, 0, 0); c.paint(); c.restore()
+    c.set_source_rgba(0.3, 0.35, 0.3, 0.35); c.rectangle(0, 500, 540, 380); c.fill()
+    c.select_font_face("monospace", 0, 1); c.set_font_size(20); c.set_source_rgb(0.9, 0.9, 0.9)
+    for y, lab in ((84, "CAM 1  ROOM"), (524, "CAM 2  THRONE")):
+        c.move_to(16, y); c.show_text(lab)
+    c.set_source_rgb(0.9, 0.1, 0.1); c.arc(510, 78, 7, 0, 6.3); c.fill(); c.arc(510, 518, 7, 0, 6.3); c.fill()
+    return out
 
 
 def sheet(out, timing):
@@ -237,8 +310,8 @@ def sheet(out, timing):
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
     c.set_source_rgb(0.96, 0.95, 0.92); c.paint()
     c.select_font_face(kit.FONT, 0, 1); c.set_font_size(22); c.set_source_rgb(0.1, 0.1, 0.1)
-    c.move_to(10, 36); c.show_text("THE BIG BANG · shot plan v1 · 35 shots · %d setups · %.1f s (takes)" %
-                                   (len({SH[i][0] for i in ids}), timing["total"]))
+    c.move_to(10, 36); c.show_text("THE BIG BANG · shot plan v2 · %d shots · %d setups · %.1f s (takes)" % (len(ids),
+                                   len({SH[i][0] for i in ids}), timing["total"]))
     tl = {r["shot"]: r for r in timing["shots"]}
     for n, sid in enumerate(ids):
         x0 = 10 + (n % cols) * (tw + 10); y0 = 60 + (n // cols) * (th + 62)
@@ -248,7 +321,7 @@ def sheet(out, timing):
         cam, size, _, _ = SH[sid]
         r = tl[sid]
         c.select_font_face(kit.FONT, 0, 1); c.set_font_size(15); c.set_source_rgb(0.1, 0.1, 0.1)
-        c.move_to(x0, y0 + th + 18); c.show_text("%s  %s  %s" % (sid, cam, size))
+        c.move_to(x0, y0 + th + 18); c.show_text("%s  %s  %s  · %s" % (sid, cam, size, MACHINE[sid]))
         c.select_font_face(kit.FONT, 0, 0); c.set_font_size(12); c.set_source_rgb(0.3, 0.3, 0.3)
         c.move_to(x0, y0 + th + 34); c.show_text("%.1f s%s" % (r["len"], ("  · " + r["lines"][0]["text"][:20]) if r["lines"] else ""))
         if SCRIPT_CAM.get(sid) and SCRIPT_CAM[sid] != cam and not cam.startswith("EXT"):
@@ -292,8 +365,8 @@ def plan(out):
     sx, sf_ = M["socket"]; c.move_to(800, 330); c.line_to(800, 395); c.line_to(sx, 395); c.line_to(sx, sf_ - 12); c.stroke()
     c.restore()
     c.select_font_face(kit.FONT, 0, 1); c.set_font_size(20); c.set_source_rgb(0.1, 0.1, 0.1)
-    c.move_to(20, H - 40); c.show_text("E17 shot plan v1 · the room: 11 setups (W E M2 B1 B2 C P R T CCTV BD) · red = NEW mark · "
-                                       "red line = the proposed cord to the socket (across the tape)")
+    c.move_to(20, H - 40); c.show_text("E17 shot plan v2 · the room: 11 setups (W E M2 B1 B2 C P R T CCTV BD) · red = NEW mark · "
+                                       "red line = the cord to the socket, across the tape (picked 19 Dec)")
     s.write_to_png(out)
 
 
@@ -302,10 +375,15 @@ def table(out, timing):
     used = {}
     for sid, (cam, *_r) in SH.items():
         used.setdefault(cam, []).append(sid)
-    L = ["# The Big Bang: shot plan v1 (GENERATED by `src/bb_shots.py`; do not edit by hand)", "",
-         "17 Dec · between P3 (the takes, `bb_timing_v1.json`, **%.2f s**) and P4 (the talking board). Sheets: "
-         "`shots/bb_shots_plan_v1.png` (the room, every room camera and mark), `shots/bb_shots_sheet_v1.png` (all 35 "
-         "shots, cast as silhouettes)." % timing["total"], "",
+    L = ["# The Big Bang: shot plan v2 (GENERATED by `src/bb_shots.py`; do not edit by hand)", "",
+         "19 Dec · script v4, the takes (`bb_timing_v2.json`, **%.2f s**) · before P4 (the talking board). Sheets: "
+         "`shots/bb_shots_plan_v2.png` (the room, every room camera and mark, the cord), `shots/bb_shots_sheet_v2.png` "
+         "(all %d shots, cast as silhouettes, the machine's state under each). v1 is frozen (`bb_shots_v1.py`, script v3)." %
+         (timing["total"], len(SH)), "",
+         "**v2 against v1:** aligned to script v4 (T1 cigar insert; 1.4, 1.5 cut; 10.1 the wide exterior with the smoke); "
+         "the three staging picks closed (Tomas, 19 Dec: \"taip\"); the machine's state per shot (ok → amber → red → "
+         "destroyed); the cord in every room frame that sees the back wall; a G2 reaction column; M2 ×2.15 → 2.50 and E "
+         "×1.82 → 2.10; CCTV as two feeds over the full frame. Assets marked \"(asset)\" come after the board (rule 18).", "",
          "**Rules followed:** the fewest setups, each with one job; the same camera before and after carries an absence "
          "(B1: Don → his shoes; C: the chair → the chair moved; T0: no smoke → smoke); tighter as the tension rises "
          "(M2 → B1 → B2); every reaction faces its target; the same cast on both sides of a cut.", "",
@@ -314,32 +392,33 @@ def table(out, timing):
         where = "(%d, %d) ×%.2f" % cam if isinstance(cam, tuple) else cam
         L.append("| **%s** | %s | %s | %s | %d |" % (name, where, job, ", ".join(used.get(name, [])), len(used.get(name, []))))
     L += ["", "## The marks", "", "| Mark | (x, plane) | Note |", "|---|---|---|"]
-    notes = {"tear": "NEW 2.1", "socket": "**NEW, proposal**: left of the tape at the back wall; the cord crosses the line",
+    notes = {"tear": "NEW 2.1", "socket": "**picked 19 Dec**: left of the tape, on the back wall left of the file cabinet (v2: at 575 the cabinet hid it); the cord crosses the line",
              "chair1": "E17: at the back, Don's side (E16's was on the tape)", "chair2": "NEW 3.3: a metre farther", "client_tape": "NEW 5.1", "robot": "canon station; stays until 5.2",
              "robot_socket": "NEW 5.2", "robot_throne": "NEW 9.5", "pam_start": "**NEW, proposal**: Pam starts on Don's side",
              "pam_cross": "NEW 6.2", "sofia": "NEW 4.1", "sofia_w": "9.1 only", "pam_w": "9.3 only",
              "bd_c": "9.4 only", "bd_f": "9.4 only", "client": "E17: 652 (E16 640)", "don": "E17 (16 Dec)"}
     for name, (x, f) in M.items():
         L.append("| %s | (%s, %s) | %s |" % (name, x, f if f is not None else "—", notes.get(name, "canon")))
-    L += ["", "## The shots", "", "| Shot | Start | Len | Cam | Size | In frame | Eyeline / action | Script cam |",
-          "|---|---|---|---|---|---|---|---|"]
+    L += ["", "## The shots", "", "| Shot | Start | Len | Cam | Size | Machine | In frame | Eyeline / action | Reaction (G2) | Script cam |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for sid, (cam, size, cast, note) in SH.items():
         r = tl[sid]
         who = ", ".join(w for w, _, _ in cast) or "—"
         sc = SCRIPT_CAM.get(sid, "")
-        L.append("| %s | %d:%04.1f | %.2f | **%s** | %s | %s | %s | %s |" % (sid, r["t"] // 60, r["t"] % 60, r["len"], cam,
-                 size, who, note, ("~~%s~~ → %s" % (sc, cam)) if sc and sc != cam and not cam.startswith("EXT") else sc))
-    L += ["", "## Open for Tomas (the blocking)", "",
-          "1. **The socket** (5.1–5.2): left of the tape at the back wall, the cord running across the line along the wall. "
-          "It answers the test's \"why doesn't the Client unplug it\": the plug is on Don's side. Alternative: on the "
-          "machine's side (then the Client could reach it, and only the robot's rule stops him).",
-          "2. **Pam's start** (6.2): her crossing needs a side to leave. Proposal: she starts on Don's side, beside the "
-          "throne (pam_start), and crosses to the Client. Her canon desk is on the Client's side already.",
-          "3. **The robot stays at its station** (by the glass door) until 5.2: in 2.3 its \"Human approval required.\" "
-          "comes from there, off frame (a quoted card, no tail); 4.1 is E16's approved R shot with Sofía. In 5.2 it rolls "
-          "to the socket, in 9.5 to the throne. (Script v3 said \"at Don's shoulder\": five people crowded the machine end.)",
-          "4. **The script's camera names** change at P4 (the scene file takes these): T → M2/B1 for Don at the machine "
-          "(E16's T frames the throne, x 436, not his mark 780), L → C (Father seated, two chair marks), R → E, I → B2/P."]
+        L.append("| %s | %d:%04.1f | %.2f | **%s** | %s | %s | %s | %s | %s | %s |" % (sid, r["t"] // 60, r["t"] % 60, r["len"],
+                 cam, size, MACHINE[sid], who, note, REACT.get(sid, "—"),
+                 ("~~%s~~ → %s" % (sc, cam)) if sc and sc != cam and not cam.startswith("EXT") else sc))
+    L += ["", "## Closed (Tomas, 19 Dec: \"taip\")", "",
+          "1. **The socket** left of the tape at the back wall; the cord runs along the wall across the line (drawn in "
+          "every room frame that sees the back wall).",
+          "2. **Pam starts on Don's side** (pam_start, by the throne) and crosses to the Client (6.2).",
+          "3. **The robot stays at its station** until 5.2; its 2.3 line is off frame (the board tries a screen insert).",
+          "", "## For the board (P4), not decided here", "",
+          "- **Two reaction candidates** (REACT, bold): the robot's screen insert at 2.3; the Client looking at Don, then "
+          "at Father, at 5.3. The board shows them; S3 decides. The script stays frozen unless the board fails.",
+          "- **The script's camera names** are read from this file at P4 (rule 20): T → M2/B1, L → C, R → E, I → B2/P.",
+          "- **Assets after the board** (rule 18): the cigar insert, the wide exterior with the smoke (a Gemini brief), the "
+          "destroyed machine, CCTV's two feeds as drawn."]
     open(out, "w").write("\n".join(L) + "\n")
 
 
@@ -348,11 +427,18 @@ def main():
     b.times()
     SCRIPT_CAM.update({s["id"]: s["cam"].replace("EXT push", "EXT_P").replace("EXT wide", "EXT_W") for s in b.S})
     assert set(SH) == set(SCRIPT_CAM), set(SH) ^ set(SCRIPT_CAM)
-    timing = json.load(open(os.path.join(EP, "bb_timing_v1.json")))
+    timing = json.load(open(os.path.join(EP, "bb_timing_v2.json")))
+    order = list(SH)
+    for sid in order:
+        k = order.index(sid)
+        MACHINE[sid] = ("ok" if k < order.index("3.1i") else "amber" if k < order.index("5.5")
+                        else "red" if k < order.index("8.1") else "destroyed")
+    for sid in ("1.1a", "1.1b", "1.2", "1.3", "10.1", "10.2"):
+        MACHINE[sid] = "—"
     os.makedirs(OUT, exist_ok=True)
-    plan(os.path.join(OUT, "bb_shots_plan_v1.png"))
-    sheet(os.path.join(OUT, "bb_shots_sheet_v1.png"), timing)
-    table(os.path.join(EP, "the-big-bang-shots-v1.md"), timing)
+    plan(os.path.join(OUT, "bb_shots_plan_v2.png"))
+    sheet(os.path.join(OUT, "bb_shots_sheet_v2.png"), timing)
+    table(os.path.join(EP, "the-big-bang-shots-v2.md"), timing)
     print("setups:", len({v[0] for v in SH.values()}), "shots:", len(SH))
 
 
