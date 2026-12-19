@@ -29,7 +29,7 @@ def HKpose(f):
     for (f0, a0), (f1, a1) in zip(ks, ks[1:]):
         if f0 <= f <= f1:
             t = ease((f - f0) / (f1 - f0)) if f1 > f0 else 0
-            return a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t
+            return a0[0] + (a1[0] - a0[0]) * t, HK.no_gap(a0[1] + (a1[1] - a0[1]) * t)
     return HK.KEYS[64]
 seq = []
 for f in range(65):

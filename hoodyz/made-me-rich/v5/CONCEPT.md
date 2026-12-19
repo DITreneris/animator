@@ -7,7 +7,7 @@
 - **Working title:** My AI Made Me Rich
 - **Bar label:** OUR MONEY → ITS MONEY (switch at the left-hanging high five, shot 3)
 - **YouTube title (proposed, yours to pick):** "I Asked My AI to Make Me Rich."
-- **Format:** 1080×1920, 30 fps, about 24 s (720 frames), 14 shots, a loop closed by a measured match cut
+- **Format:** 1080×1920, 30 fps, 26.2 s (786 frames, `timing.py`), 14 shots, a loop closed by a measured match cut
 
 ## 1. Series check
 
@@ -109,9 +109,9 @@ Frames are provisional: your takes will set the final timeline. 120 BPM (15 fram
 | 11 | 525–599 | 2.5 | STREET WIDE from the steps | Foreground: Hoody and the cat. Background: casino lights, bills burst out of the door, the women take the robot inside by the arms; its shades end up in Eva's hand; Eva alone at the door | **Reaction:** Hoody's jaw drops | — |
 | 12 | 600–629 | 1.0 | Eva CU | Eva holds the shades, looks at the door, then across at Hoody | **Reaction** | — |
 | 13 | 630–689 | 2.0 | STREET MED, steps | Eva crosses, sits beside Hoody and the cat; one $100 drifts from the casino door across the road into the cup. **ITS → OUR MONEY** as it lands | **Reaction:** Eva sits beside him; Hoody lights up | — (no line since G4.1) |
-| 14 | 690–785 | 3.2 | MED, steps (G4.1; camera 1.1 as frame 0) | The robot, standing on the step, pinches the bill from the cup (gold bracelet). Hoody `deflated`, Eva `amused` with the shades in her fist. The last frame's hand and bill match frame 0 | Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." | — |
+| 14 | 690–785 | 3.2 | MED, steps (G4.1; camera 1.1 as frame 0) | The robot, standing on the step, pinches the bill from the cup (gold bracelet). Hoody `deflated`, Eva `amused` wearing the robot's shades (D6a, 19 Dec). The last frame's hand and bill match frame 0 | Hoody deflated; Eva amused | "I said make ME rich!" (Hoody, F696); "You said 'make me rich'." (MY AI, F756) |
 
-Total: 720 frames, 24.0 s. The shortest shots are 1.0 s, so none is under the 0.8 s floor.
+Total: 786 frames, 26.2 s (`timing.py`, stage 7). The shortest shots are 1.0 s, so none is under the 0.8 s floor.
 
 **The bar label:**
 - OUR MONEY in frames 0–134.
@@ -137,7 +137,7 @@ Re-derive this whenever the order or the loop changes.
 | ANYTHING HELPS sign | 5–13 | against his knee |
 | Coin | 5 → 8 → 9 → 10 | passer-by → cup → the robot's pinch → slot |
 | Red car | 6–9; parked at the casino 11–13 | MY AI driving, Eva beside |
-| Gold shades and chain | 6–11 on the robot; shades in Eva's hand 11–13 | |
+| Gold shades and chain | 6–11 on the robot; shades in Eva's hand 11–12, then on her face (13–14, D6a 19 Dec; the frame she puts them on is set in test T8) | |
 | Cash stack | 6–9 in the car; parked 11–13 | on the driver seat, MY AI sits on it |
 | Gold bracelet | robot's right wrist, 6–14 (not in frame 0) | |
 | Casino front, neon, door, women | 5, 9, 11–13 (background across the street) | women at the door from 5, inside with the robot from 11 |
@@ -163,27 +163,16 @@ Two fresh viewers, each must retell at least 4 of 5:
 
 Ask **why** he is poor and **whose** money it is, not only what happened, and list misreads even when the beats pass.
 
-## 10. Left open (proposals for your OK)
+## 10. Left open, and next steps
 
-- **The pronoun line costs time at the end (pick 11, B).** Shots 13–14 need about 2.5 s more for the two lines (the film ~26.5 s), or the time comes out of earlier shots. Re-timed in the shot list at G4 with your takes. Shot 14 must show enough of the robot for its line (its face screen for the bubble's tail), not only its hand.
+Both moved to [`FINISH.md`](FINISH.md), the one open list (19 Dec). Closed there on 19 Dec:
+- D1: no mp4 in git.
+- D2/D4: stage 9 tests T6-T10, riskiest first.
+- D3: shot 9's 110 px pull-away accepted.
+- D5: a hold-angle gate.
+- D6: Eva puts the shades on; the gold bracelet stays; a taller cash stack.
 
-- **Eva on the steps (proposed, to keep her canon "sharp and amused"):** she puts the robot's gold shades on herself and sits beside him, amused rather than sad.
-- **The passer-by in shot 5:** a hand from the frame edge (proposed), or a walking extra.
-- **The two women:** done (v6.1, `cast/`).
-- **Bracelet or a chunky gold watch** as the loop sign (props audit): yours to pick.
-- **A taller cash stack** in the car (a louder gag): yours to pick.
-- **The swing as an uptimez canon row,** or film-only: yours to pick.
-- **Polish rounds:** two (default).
-- **Stepped or smooth animation:** decided on the first motion test.
-- **YouTube title:** to pick.
-
-## 11. Next steps (13 Dec)
-
-Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs (`silh/RESULTS.md`), the prop sheet and registry with car v3 (`props/`).
-1. Pose sheets, drawn as a G2 contact sheet of people in place: Hoody seated with the cup and sign; Hoody hugging the pig (the face carries "won't let go"); MY AI on the desk corner with its claw at the slot (pick 17); MY AI and Eva in the car; Eva with the shades; the women at the door, the glass upright; MY AI's thumbs-up.
-2. G3 transfers ($100 no. 1, the coin, the shades, $100 no. 2), G4 camera test, G5 loop gate.
-3. Frame 0 composed together with shot 14's last frame.
-
+Still open: the swing as an uptimez canon row, and the YouTube title.
 
 ## Hands round decisions (13 Dec)
 

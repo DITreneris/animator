@@ -177,18 +177,28 @@ Lighter moves (shots 4, 5, 7, 12) go straight to stage 10: one take each, no cli
 
 ---
 
-## 4. Decisions for Tomas (open)
+## 4. Decisions (Tomas, 19 Dec)
 
-| # | Decision | Options | What the canon / record says |
+| # | Decision | Pick | What it changes |
 |---|---|---|---|
-| D1 | Repo clean-up (rows 28-29) | A: untrack the 4 mp4s (`git rm --cached`) and delete the scratch PNGs not tied to a decision. B: leave as is | rule since 24 Nov: no mp4 in git, `.gitignore` never bypassed |
-| D2 | PROCESS stage 9 list | A: replace "shades lowered" and "cup turned over" with T6-T10. B: keep them as optional extras | v5 shot list has neither move; the loop replaced the deadpan cup |
-| D3 | Shot 9: the car leaves only 110 px | A: accept (the coin stays in frame for the match cut). B: the camera pans right with the car (needs the set wider on the right, a G1 change) | his "set is enforced by a gate" rule; G1 change = new stills |
-| D4 | Order of the T-tests | A: story order (T6 → T10). B: riskiest first (T7 swing, then T9 seam) | "fix the essence before polish"; the seam is protect 5 |
-| D5 | Hold-angle gate | A: add `HOLD` 74-145° to `arm_gate.py` for every held-prop arm before stage 10. B: check by eye on strips | the cup fold passed the reach gate (17 Dec); "gate counts are not proof" |
-| D6 | Still-open items from CONCEPT §10 | Eva puts the shades on (sharp and amused) or holds them; bracelet or chunky watch; taller cash stack; the swing as an uptimez canon row; YouTube title | yours; unanswered since 13 Dec |
+| D1 | Repo clean-up | **A** | 4 mp4 untracked (`git rm --cached`, kept on disk); 74 unreferenced scratch PNGs deleted |
+| D2 | PROCESS stage 9 list | **A** | T6-T10 replace "shades lowered" and "cup turned over" |
+| D3 | Shot 9's 110 px pull-away | **A, accepted** | no set change |
+| D4 | Test order | **B, riskiest first** | T7 swing → T9 seam → T6 high five → T8 Eva sits → T10 slot |
+| D5 | Hold-angle gate | **A** | `arm_gate.py` gets HOLD 74-145° for every arm holding a prop, before stage 10 |
+| D5 result | Gate on motion frames (19 Dec) | **A, then A** | `arm_gate.py` now gates every frame of shots 6, 8 and 9 (it only saw G4 keys before, the cup fold's cause). A hanging arm at rest (wrist < elbow < shoulder, nothing held, ≥ 150°) is a rest pose. The low-elbow exception for shots 8-9 reads "elbow below the shoulder, not over the torso". Two in-between frames (8 F51, 9 F6) bend to 143° via `hoody_arm_keys.no_gap` (keys unchanged). **0 of 196 fail** |
+| D6a | Eva and the shades on the steps | **she puts them on** | shots 13-14 redrawn: shades on Eva's face (prop timeline); tested in T8; frame 0 is unaffected (Eva is not in it) |
+| D6b | The loop's wrist sign | **gold bracelet stays** | — |
+| D6c | The cash stack in the car | **taller** | car shots 6-9 (approved staging) change. A still of the new stack first (6, 8 and the M2 pick); MY AI's seat height, wheel grip, coin reach and the cup position re-checked by the gates |
 
----
+Still open: the swing as an uptimez canon row; the YouTube title.
+
+## 4b. Order of work from here
+
+1. ~~D5: the HOLD gate~~ done, 0 of 196.
+2. D6c: the taller stack, as stills of shots 6, 8 and 9 before and after, at full size and 270 px.
+3. T7, then T9, T6, T8 (with D6a), T10. Each test starts as a key strip PNG and is rendered only after "tinka".
+4. Stage 10, then 11, then 12, as in section 3.
 
 ## 5. Doc fixes to make together with the next commit
 
