@@ -179,7 +179,11 @@ def install():
     """opt-in for this film: every guard in GUARD_POSE and every Client in "stand" draws the Gemini hands"""
     import dh_cast as dc
     import client_ob as co
-    if _ORIG:
+    if os.environ.get("CTM_NOBADGE") and "badge" not in _ORIG:      # 17 Dec (Tomas): no name card on Don anywhere
+        import don_v4 as dv
+        _ORIG["badge"] = dv.staff_badge
+        dv.staff_badge = lambda k_, name, *a, **kw: None          # every name card (Don, Pam): Tomas 17 Dec
+    if "guard" in _ORIG:
         return
     _ORIG["guard"], _ORIG["client"] = dc.guard, co.client
 

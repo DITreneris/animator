@@ -667,13 +667,13 @@ SHOTS3 = [
               ("father", (2.7, 7.0), DISP), ("sofia", (4.05, 6.3), (2.7, 7.0, 1.7))],
          gag="J2 set-up", what="The guards duck under the 2.2 m door into the car and fill it; Father waits, eyes on "
                                "the display; Sofía right behind him", door="lift: open"),
-    dict(id="1.4a", cam="A2", t=2.0, open=0.3, doors_hide=True,
-         who=[("guard", (3.12, 8.75), "cam", 0.96), ("guard_f", (3.9, 8.75), "cam", 0.96),
+    dict(id="1.4a", cam="A2", t=2.0, open=0.3, doors_hide=True,      # guards 3.12/3.9 -> 2.98/4.04 (16 Dec, ledger 124:
+         who=[("guard", (2.98, 8.75), "cam", 0.96), ("guard_f", (4.04, 8.75), "cam", 0.96),  # their hands read as on his shoulders)
               ("father", (3.5, 8.08), "cam"), ("sofia", (4.15, 7.0), (3.5, 8.08, 1.7))],
          gag="J2", what="Father squeezes onto the sill; the doors close, hit a guard's shoulder, bounce open. Nobody "
                          "moves: three faces to the lens", door="lift: 1 → 0.3 (the shoulder) → 1"),
     dict(id="1.4b", cam="A3", t=2.5, open=0.55, doors_hide=True,
-         who=[("guard", (3.12, 8.75), "cam", 0.96), ("guard_f", (3.9, 8.75), "cam", 0.96),
+         who=[("guard", (2.98, 8.75), "cam", 0.96), ("guard_f", (4.04, 8.75), "cam", 0.96),
               ("father", (3.5, 8.08), (4.6, 6.8, 1.6))],
          gag="J2", what="Closer on Father between the guards: he turns his eyes to Sofía (off, right). [C1, Tomas] … \"See you soon.\" "
                          "The doors close on his face", door="lift: 1 → 0 on the line"),
