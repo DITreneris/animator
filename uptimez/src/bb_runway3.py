@@ -26,6 +26,7 @@ import bb_talkboard as B
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "v3")
 SC = 2
+CIGAR = (5.0, 17.5)   # v3.1 (19 Dec): was (6, 14), on the cheek over the mouth line
 W, H = 540 * SC, 960 * SC
 
 
@@ -60,7 +61,7 @@ def draw(k, phase, father_hands=True, bill=True):
             with bh.no_hands():
                 fo = dc.father(k, fx, tr_set.MID, 0.581672, "stand", "hard", (-0.8, 0.0))
     hx, hy = fo["head"][:2]
-    B._cigar(c, hx + 6, hy + 14, lit=True)
+    B._cigar(c, hx + CIGAR[0], hy + CIGAR[1], lit=True)   # in the mouth's corner (Tomas 19 Dec: it sat above the lips)
     ccx = co["head"][0]
     if phase == "start" and bill:                           # the bill where his screen-right hand is (Gemini wraps it)
         (lx, ly), (rx, ry) = fo["hands"]
@@ -136,15 +137,21 @@ def cut(name):
     return rgba
 
 
+ONLY = []
+SUFFIX = [""]
+
+
 def keys():
     from PIL import Image
     for i, (ph, w) in enumerate((("start", "W1"), ("fire", "W2"), ("out", "W2")), 1):
+        if ONLY and ph not in ONLY:
+            continue
         s, _ = render(ph, father_hands=False, bill=False)
         p = os.path.join(OUT, "_base.png"); s.write_to_png(p)
         base = Image.open(p).convert("RGBA")
         hands = Image.open(os.path.join(OUT, "hands_%s_cut.png" % w))
         base.alpha_composite(hands)
-        base.convert("RGB").save(os.path.join(OUT, "key_%d_%s.png" % (i, ph)))
+        base.convert("RGB").save(os.path.join(OUT, "key_%d_%s%s.png" % (i, ph, SUFFIX[0])))
         print("key", i, ph, "hands from", w)
     os.remove(os.path.join(OUT, "_base.png"))
 
@@ -153,5 +160,7 @@ if __name__ == "__main__":
     _setup()
     if sys.argv[1:] == ["work"]:
         work()
+    if sys.argv[1:] == ["key1_lips"]:                      # only key 1, the cigar on the lips, as key_1_start_v31.png
+        ONLY[:] = ["start"]; SUFFIX[0] = "_v31"; keys()
     if sys.argv[1:] == ["keys"]:
         cut("W1"); cut("W2"); keys()
