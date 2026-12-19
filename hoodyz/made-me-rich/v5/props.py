@@ -64,15 +64,18 @@ SEAM_BILL_K = .45                                                               
 CUP_BILL_DX = 6                                                                                       # its x in the cup (cup units)
 
 
+CUP_P4 = [False]                                                                                      # stage 9 audit 4: 10 % wider, a dark inner rim, the coin 15 % bigger
+
 def cup(c, x, y, k=1.0, state='empty'):
     """A worn paper cup, no logo (G2 audit: Hoody's world poor and used): a dented rim, a crease, a coffee ring.
     (x, y) = the bottom middle. state: empty / coin (tilted in the mouth) / bill (folded, standing out of it)."""
-    c.save(); c.translate(x, y); c.scale(k, k)
+    c.save(); c.translate(x, y); c.scale(k * (1.1 if CUP_P4[0] else 1), k)
     body = lambda: (c.move_to(-56, -150), c.line_to(-30, -147), c.line_to(-18, -140), c.line_to(-4, -148), c.line_to(56, -150),
                     c.line_to(42, 0), c.line_to(-42, 0), c.close_path())
-    ell(c, 0, -150, 58, 13); fs(c, hx('3b3330'), 5)                                                       # the dark mouth (behind)
+    ell(c, 0, -150, 58, 13 * (1.35 if CUP_P4[0] else 1)); fs(c, hx('3b3330'), 5)                         # the dark mouth (behind); audit 4: its ellipse more open
+    if CUP_P4[0]: ell(c, 0, -150 + 2, 50, 10); c.set_source_rgb(*hx('1e1917')); c.fill()                  # audit 4: the darker inside
     if state == 'coin':
-        c.save(); c.translate(10, -150); c.rotate(-.5); ell(c, 0, 0, 20, 8); fs(c, hx('e8a63a'), 3); ell(c, 0, 0, 13, 5); c.set_source_rgb(*GOLD); c.fill(); c.restore()
+        c.save(); c.translate(10, -150); c.rotate(-.5); (c.scale(1.15, 1.15) if CUP_P4[0] else None); ell(c, 0, 0, 20, 8); fs(c, hx('e8a63a'), 3); ell(c, 0, 0, 13, 5); c.set_source_rgb(*GOLD); c.fill(); c.restore()
     if state == 'bill_folded':                                                                            # G2's folded note (kept for the record)
         c.save(); c.translate(10, -176); c.rotate(-.3); rr(c, -26, -56, 52, 100, 4); fs(c, NOTE, 4)
         c.move_to(0, -50); c.line_to(0, 40); c.set_source_rgb(*NOTE_D); c.set_line_width(2); c.stroke(); txt(c, '100', 0, -30, 14, NOTE_D); c.restore()
@@ -294,13 +297,14 @@ def claw(c, x, y, s, ang=0.0, state='open', holding=None):
 PINCER_L = 44                    # local units: hand centre to the fingertips
 
 
-def pincer(c, x, y, s, ang=math.pi / 2, layer='front'):
+def pincer(c, x, y, s, ang=math.pi / 2, layer='front', opn=0.0):
     """Stage 6 v2 (Tomas 13 Dec): MY AI's SHORT pincer on its round hand at (x, y), pointing along ang: two thick, short
     fingers whose tips close on one point PINCER_L out (the grip). layer 'back': the finger behind the held thing (drawn
     before it, grey); 'front': the finger over it (drawn after it, white). The long two-jaw claw read as a tool fixed to
     its face; at feed size a finger must be ~5 px wide (16 units)."""
     c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
     q = 1 if layer == 'back' else -1
+    if opn: c.translate(AI.HAND_R - 4, 0); c.rotate(q * opn); c.translate(-(AI.HAND_R - 4), 0)   # stage 9 M2: the finger swung open about its root (0 = shut, as before)
     r0 = AI.HAND_R - 4
     c.move_to(r0, q * 2); c.line_to(r0, q * 19)                                    # the root on the hand's rim
     c.curve_to(r0 + 14, q * 20, PINCER_L - 6, q * 14, PINCER_L + 2, q * 3)        # the outer edge curls in to the tip

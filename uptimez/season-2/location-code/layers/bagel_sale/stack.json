@@ -1,0 +1,71 @@
+{
+  "view": "bagel_sale",
+  "size": [
+    540,
+    960
+  ],
+  "group": "bagels",
+  "title": "Bagel hatch · sale",
+  "episodes": "02",
+  "controls": {
+    "contract": 1,
+    "unroll": 1.0,
+    "blind": 0
+  },
+  "order": [
+    "shop",
+    "buyer",
+    "counter",
+    "stock",
+    "paper",
+    "pen",
+    "seller",
+    "hands"
+  ],
+  "layers": [
+    "shop",
+    "counter",
+    "stock",
+    "paper",
+    "pen"
+  ],
+  "slots": [
+    "buyer",
+    "seller",
+    "hands"
+  ],
+  "marks": {
+    "don": [
+      140,
+      337
+    ],
+    "buyer": [
+      385,
+      337
+    ],
+    "handshake": [
+      264,
+      475
+    ],
+    "ledge": [
+      270,
+      550
+    ],
+    "signature": [
+      280,
+      530
+    ],
+    "tail": [
+      264,
+      830.0
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "shop": "00_shop.png",
+    "counter": "01_counter.png",
+    "stock": "02_stock.png",
+    "paper": "03_paper.png",
+    "pen": "04_pen.png"
+  }
+}

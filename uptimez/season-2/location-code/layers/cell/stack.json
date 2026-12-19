@@ -1,0 +1,59 @@
+{
+  "view": "cell",
+  "size": [
+    540,
+    960
+  ],
+  "group": "cell",
+  "title": "Cell · the wrong lever",
+  "episodes": "18",
+  "controls": {
+    "slide": 0.0
+  },
+  "order": [
+    "walls",
+    "bench",
+    "seated",
+    "hand",
+    "bars",
+    "outside"
+  ],
+  "layers": [
+    "walls",
+    "bench",
+    "bars"
+  ],
+  "slots": [
+    "seated",
+    "hand",
+    "outside"
+  ],
+  "marks": {
+    "eyes": [
+      270,
+      350
+    ],
+    "seat": [
+      270,
+      558
+    ],
+    "bolt": [
+      386,
+      642
+    ],
+    "lever_match": [
+      386,
+      642
+    ],
+    "lock": [
+      488.0,
+      489
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "walls": "00_walls.png",
+    "bench": "01_bench.png",
+    "bars": "02_bars.png"
+  }
+}

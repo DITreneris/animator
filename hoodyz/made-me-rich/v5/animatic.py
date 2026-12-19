@@ -49,8 +49,17 @@ def main():
         '10': [(480, casino('coin'), None), (505, casino('777'), None)],
         '13': [(630, g4.master(lambda: g2.panel_B('drift')), 'ITS MONEY'), (665, g4.master(lambda: g2.panel_B('landed')), 'OUR MONEY')],
     }
+    # stage 9 (17 Dec): shots 6, 8 and 9 are their approved motion (stage9/street_b.py), frame by frame
+    sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
+    MOTION = {'6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {})}
+    for n, (fn, faces) in MOTION.items():
+        sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
+        for f in range(a, b + 1):
+            M, z = fn(f - a); shown = [t for t in bubbles if LINE_AT.get(t[0], a) <= f]
+            surf, fails = g4.render((sh[0], sh[1], M, z, sh[4], faces(f - a), shown, sh[7])); put(f, f, 's%02d_m%02d' % (int(n), f - a), surf, fails)
     # shots 2-13: the key pose(s) held; a bubble from its line's frame
     for n in [str(i) for i in range(2, 14)]:
+        if n in MOTION: continue
         sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
         if n in EXTRA:
             ks = EXTRA[n]
@@ -80,6 +89,7 @@ def main():
     # the film: concat with durations, the voice track under it
     seq = os.path.join(OUT, 'seq'); os.makedirs(seq, exist_ok=True)                    # one link per frame: exact cuts (the concat demuxer's durations moved five cuts a frame early)
     for fn in os.listdir(seq): os.remove(os.path.join(seq, fn))
+    keys.sort(key=lambda k_: k_[0])
     for f0, f1, p in keys:
         for f in range(f0, f1 + 1): os.symlink(p, os.path.join(seq, '%04d.png' % f))
     assert len(os.listdir(seq)) == T.FRAMES
@@ -91,7 +101,7 @@ def main():
                     os.path.join(OUT, 'mmr5_animatic_540.mp4')], check=True)
     cuts = [x[1] for x in T.SHOTS]
     json.dump({'cuts': cuts, 'holds': {'4': 'his palm up (a deliberate hold)', '7': 'Eva CU', '12': 'Eva CU', '14': 'the deadpan'},
-               'camera_moves': {'1': [28, 38], '14': [b - END_PUSH + 1, b]}}, open(os.path.join(OUT, 'cuts.json'), 'w'), indent=1)
+               'camera_moves': {'1': [28, 38], '14': [b - END_PUSH + 1, b]}, 'motion': {n: list(shot_span(n)) for n in MOTION}}, open(os.path.join(OUT, 'cuts.json'), 'w'), indent=1)
     for f0, f1, p in keys[59:]: print('F%03d-%03d  %s' % (f0, f1, os.path.basename(p)))
     print('keys %d (shot 1: 60 frames), film %d frames' % (len(keys), T.FRAMES))
     print('\n'.join(misses) if misses else 'GATE: no face / safe-zone / tail miss on any key')

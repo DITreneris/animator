@@ -18,6 +18,7 @@ COGNAC, COGNAC_D, WELL = hx('b8703a'), hx('8a4f26'), hx('1b1d2a')
 CAR3 = dict(front_wheel=(FW, GROUND - R), rear_wheel=(RW, GROUND - R), rim=(FW + 166, BELT - 16), rim_r=21,
             stack=(FW + 232, BELT + 4, .46, 5), seat=FW + 262, mid=(X0 + X1) / 2)
 STACK_TOP = CAR3['stack'][1] - (CAR3['stack'][3] * 13 + 44) * CAR3['stack'][2]
+def stack_top(): n = STACK_LAYERS[0] if 'STACK_LAYERS' in globals() and STACK_LAYERS[0] else CAR3['stack'][3]; return CAR3['stack'][1] - (n * 13 + 44) * CAR3['stack'][2]
 RATIOS = dict(wheelbase=(RW - FW) / L, front_overhang=(FW - X0) / L, rear_overhang=(X1 - RW) / L, beltline=(GROUND - BELT) / L,
               windscreen_top=(GROUND - WS_TOP) / L, wheel=2 * R / L, length_in_eva=L / E)
 
@@ -32,15 +33,24 @@ def seat(c, x, col, dark):
     c.move_to(8, -84); c.line_to(28, -84); c.set_source_rgb(*dark); c.set_line_width(3); c.stroke()                                                  # the headrest seam
     c.restore()
 
+FAR_SEAT_DX = [26]                               # stage 9 (the car audit: Eva and MY AI read as one body): the passenger seat behind the driver's, in car units
+CUSHIONS = [False]                               # stage 9: the seats' cushions and their backs outlined
+WHEEL_DY = [0.0]                                 # stage 9: the body's bounce, undone for the wheels (car units)
+STACK_LAYERS = [None]                            # stage 9 car audit 2: the cash as a thin cushion on its seat (None: the tuple's 5)
+
+
 def back(c, x, y, k=1.0, stack=True):
     c.save(); space(c, x, y, k)
     ell(c, CAR3['mid'], GROUND - 4, L * .52, 12); c.set_source_rgba(.1, .13, .22, .35); c.fill()
     rr(c, FW + 120, BELT - 8, CAR3['seat'] - FW - 50, 40, 8); fs(c, WELL, 0)                     # the dark cabin floor behind the door top
-    seat(c, CAR3['seat'] + 26, COGNAC_D, hx('6f3d1c'))                                           # the far seat (Eva's)
+    if CUSHIONS[0]:                                                                              # stage 9: the cushions (their front edges show over the door top)
+        for sx_, col in ((CAR3['seat'] + FAR_SEAT_DX[0], COGNAC_D), (CAR3['seat'], COGNAC)):
+            rr(c, sx_ - 74, BELT - 6, 80, 18, 8); fs(c, col, 3.5)
+    seat(c, CAR3['seat'] + FAR_SEAT_DX[0], COGNAC_D, hx('6f3d1c'))                               # the far seat (Eva's)
     seat(c, CAR3['seat'], COGNAC, COGNAC_D)                                                      # the near seat (the driver's)
     if stack:                                                                                    # G3 audit: the stack sits on a visible cushion edge
         sx = CAR3['stack'][0]; rr(c, sx - 62, BELT - 8, 124, 16, 7); fs(c, COGNAC, 3)
-        cash_stack(c, *CAR3['stack'])
+        st_ = CAR3['stack']; cash_stack(c, *(st_[:3] + (STACK_LAYERS[0] or st_[3],)))
     c.restore()
 
 def body_path(c):
@@ -94,7 +104,7 @@ def front(c, x, y, k=1.0, t=0.0):
     rr(c, X1 - 46, BELT + 34, 44, 10, 5); fs(c, hx('ff5a4a'), 3)                                                              # a slim horizontal tail lamp
     c.move_to(wx0 + 8, BELT + 12); c.line_to(wx0 + 8, BELT - 2); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke()     # the mirror
     rr(c, wx0 - 14, BELT - 16, 34, 17, 8); fs(c, hx('e23b3b'), 2.5)
-    for wx in (FW, RW): c.save(); c.translate(wx, GROUND - R); c.scale(R / 48, R / 48); wheel(c, 0, 0, t); c.restore()
+    for wx in (FW, RW): c.save(); c.translate(wx, GROUND - R - WHEEL_DY[0]); c.scale(R / 48, R / 48); wheel(c, 0, 0, t); c.restore()   # WHEEL_DY: the body bounced, the tyres stay down
     c.restore()
 
 def driver(c, report=None):

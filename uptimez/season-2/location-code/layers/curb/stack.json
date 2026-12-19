@@ -1,0 +1,42 @@
+{
+  "view": "curb",
+  "size": [
+    540,
+    960
+  ],
+  "group": "convertible",
+  "title": "Courtesy car · club kerb",
+  "episodes": "12 15 18",
+  "controls": {
+    "leave": 0.0
+  },
+  "order": [
+    "kerb",
+    "pavement",
+    "car",
+    "foreground"
+  ],
+  "layers": [
+    "kerb",
+    "car"
+  ],
+  "slots": [
+    "pavement",
+    "foreground"
+  ],
+  "marks": {
+    "car": [
+      266.0,
+      585
+    ],
+    "axle": [
+      414.0,
+      655
+    ]
+  },
+  "scale": 2,
+  "files": {
+    "kerb": "00_kerb.png",
+    "car": "01_car.png"
+  }
+}
