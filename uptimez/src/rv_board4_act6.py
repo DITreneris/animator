@@ -182,7 +182,8 @@ def s68():
         rt.tg_badge(k, -29, -20, 5010)
         c.restore()
         return {"sofia": o_s["head"]}
-    return dict(cam=(250, 380, 2.4), state=STATE, behind=[], draw=draw, hands="sofia: quiet, quiet",
+    return dict(cam=(250, 380, 2.4), state=STATE, behind=[], draw=draw, hands="sofia: -, -",   # 19 Dec: both hands the Gemini patch (rv_board4_patch)
+               
                 note="Sofía adjusts her new HR card (her canon pinch on it); the silence ends")
 
 

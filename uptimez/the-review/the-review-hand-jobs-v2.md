@@ -27,7 +27,7 @@ Generated from the job lists the board v4 shots declare to the hand gate (`spec[
 
 Count: 173 hands. Gemini today: 16. To do with Gemini: 53 (Father 40, the Client 4, Sofía 9). Coded canon that stays (Don, Pam): 104.
 
-Also seen (report only): 5.10 Don's `palm` on the throne's edge reads as a fist; 2.1, 2.3 Sofía lists two hands, one is not drawn (gate fault, step 3).
+Also seen (report only): 5.10 Don's `palm` on the throne's edge reads as a fist; 2.1, 2.3: both of Sofía's hands are under the throne's seat cut and the clipboard rests on her forearm (G6); the job list now says `sofia: -, quiet` (step 3). 6.2 = K2 v7, unlocked for G4 (Tomas 19 Dec).
 
 ## Every hand
 
