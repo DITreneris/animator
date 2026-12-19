@@ -1,0 +1,198 @@
+# My AI Made Me Rich v5: working document to finish and polish
+
+19 Dec 2026. The working list from today to release. Read with [`CONCEPT.md`](CONCEPT.md) (decisions, shot list) and [`../PROCESS.md`](../PROCESS.md) (stages 0-12).
+
+Branch `made-me-rich-v5`, last commit `c8787875`. Nothing in this document is built yet. Each item is done only on Tomas's word.
+
+**Working rules (Tomas):**
+- A still before any render, at full size and 270 px, with the viewer's checklist.
+- Before a change: "Keičiu: X. Visa kita lieka."
+- A question is not a task.
+- Two failed tries at one spot: stop, show options with pictures.
+- Hands: the uptimez canon first, at every change.
+- Elbows never broken.
+- A gate fault is a stop.
+- Two polish rounds per gate.
+- Commit on "tinka" / "commit and push".
+- No mp4 in git.
+- Shared kits only through opt-in flags.
+- His picks outrank any audit.
+
+---
+
+## 1. Where the film is
+
+| Stage | State |
+|---|---|
+| 0-5 decisions, concept, shot list, cast, props, G1-G5 | done, committed |
+| 6 frame 0 and the first second | done (approved 13 Dec) |
+| 7 voices | done: 8 lines, `timing.py` is the one source; film 786 frames = 26.2 s |
+| 8 blocking animatic | done; mute test round 2 PASS (4-5 of 5, three viewers) |
+| 9 hardest-move tests | **in progress:** bill tug ✓, car interior ✓, coin pick M2 ✓, street staging 6/8/9 ✓ |
+| 10 full motion and polish | not started |
+| 11 sound | not started (voices only) |
+| 12 QA, cover, release | not started |
+
+**Per shot, what moves today** (`animatic.py`):
+
+| Shot | s | In the animatic | Motion still to do |
+|---|---|---|---|
+| 1 | 2.0 | full motion (stage 6) | breathing, blinks, antenna (stage 10) |
+| 2 | 1.5 | key held | bill into the slot, reels spin, counter $100 → $1,000,000 |
+| 3 | 2.0 | key held | high five missed, laptop shut, carried, jump off the desk, walk out right; OUR→ITS pop at ~F135 |
+| 4 | 1.0 | key held (named hold) | his palm settles, the face turns ecstatic → confused, gasp |
+| 5 | 2.5 | key held | the passer-by's coin falls into the cup, the cat peers in |
+| 6 | 2.0 | **motion ✓** | — |
+| 7 | 1.0 | key held (named hold) | Eva's look Hoody → robot, the bounce settling |
+| 8 | 2.5 | **motion ✓** | — |
+| 9 | 1.5 | **motion ✓** | — |
+| 10 | 1.5 | key held | coin into the slot, 777 (the same face as shot 2) |
+| 11 | 2.5 | key held | bill burst, the swing in 3 phases, shades to Eva, the jaw drop |
+| 12 | 1.0 | key held (named hold) | Eva: door → Hoody |
+| 13 | 2.0 | key held | Eva crosses and sits, the $100 drifts into the cup, ITS→OUR on landing, he lights up |
+| 14 | 3.2 | keys + end push | the robot's step and pinch, the two lines, the push to the seam |
+
+Three of 14 shots are in motion (~4.8 s of 26.2 s). Most of the remaining work is stages 9-10 for the other eleven.
+
+---
+
+## 2. Deep audit (OK / FAIL, with evidence)
+
+### Story and the protect list
+
+| # | Point | Verdict | Evidence |
+|---|---|---|---|
+| 1 | Protect 1: OUR→ITS on the left-hanging high five | partial | label is ITS in shot 3's key from F105; the switch at the shut (~F135) and its 0.5 s pop are not animated yet |
+| 2 | Protect 2: frame 0 tug | OK | stage 6 approved, `s6_strip`, G5 seam PASS |
+| 3 | Protect 3: MY AI naive | OK | M2 has no thumbs-up gloat; "Reinvesting." sincere; audit "greed" motive rejected (16-17 Dec) |
+| 4 | Protect 4: last coin → slot match cut | partial | the coin stays in frame at the end of shot 9 (110 px pull-away); shot 10 is a held key. Not measured as a match cut yet (position/size across 479→480) |
+| 5 | Protect 5: the loop | OK as keys | G5: claw 0.7 px, bill 0.9 px. Shot 14's motion is not built, so the seam must be re-run after it |
+| 6 | First joke by 0:01, physical | OK | the yank and the bill sliding out by F28 |
+| 7 | Every turn a physical action | partial | the action exists in keys (shots 3, 8, 11, 13); only 8 moves. The mute test passed on keys, so motion must not blur them |
+
+### Staging and continuity
+
+| # | Point | Verdict | Evidence |
+|---|---|---|---|
+| 8 | Hoody never passes through the car | OK | shot 6 walk-off behind the tail, shot 8 walk-in from the left (Tomas "1") |
+| 9 | Shot 6 F33-59: the door hides him to the chest | accepted | Tomas picked "1". Keep it out of new audits |
+| 10 | Shot 7 follows the car's new stop | OK | camera (2.4, 800, 1060), Eva (695, 1044). Key held, so Eva's look is not animated yet |
+| 11 | 8→9 cut | OK | shot 9 starts on M2's last pose; continuity gate: no snap (max 14.80 vs 14.59 neighbours) |
+| 12 | Shot 9 pull-away only 110 px | limit, told | the camera cannot follow past the set's edge. The car "leaving" reads small. Section 4, decision D3 |
+| 13 | Shot 9 robot's other hand stays on the door | OK (M2 pick) | — |
+| 14 | "Seriously?" hand ~40 px from the left frame edge (shot 8 at 1.15) | WARN | not text, so the safe-zone gate passes. The composition rule says nothing cut at the edge; it is not cut, but tight at 270 px. Check on the still |
+| 15 | Shot 11 → 13: the car parked at the casino | to check | the prop timeline says parked 11-13; shot 9 now ends at +140+110. Compare the parked car's x in 11/13 with shot 9's last x on one sheet |
+| 16 | Shot 5 cup size (round-2 note "cup too small") | open | `props.CUP_P4` (10 % wider, darker inside) is a car-staging flag; shot 5's cup is not checked against it. The cup must be one size in 5, 8, 13 and 14 (prop timeline) |
+| 17 | Shot 13 label | partial | the key shows OUR MONEY from F630; the shot list says ITS until the bill lands. A cause per switch, never a flash, so it must switch on the landing frame |
+
+### Hands and arms (canon first: `rules-hands-and-phones.md` §0, the lessons on elbows/thumbs)
+
+| # | Point | Verdict | Evidence |
+|---|---|---|---|
+| 18 | arm_gate | OK | 0 of 16 shots fail (19 Dec) |
+| 19 | Shot 8 cup held from its side | OK | elbow 107°, fist over the lower front (Tomas "tinka") |
+| 20 | The free hand: one thumb, on top | OK | fixed 15 Dec |
+| 21 | Gate passes are not proof | rule | the cup fold (~45°) passed the reach-ratio gate. **The gate measures distance, not the inner angle of a held-prop arm.** Add `HOLD` angle 74-145° for every cup/shades/glass arm before stage 10 (D5) |
+| 22 | Arms not yet drawn in motion | risk | shot 3 (laptop under the arm, at 0.6 reach), shot 11 (swing R3-A), shot 13 (Eva sits with phone + shades), shot 14 (pinch from the cup). Each gets a strip at 10 fps |
+
+### Timing, sound, QA
+
+| # | Point | Verdict | Evidence |
+|---|---|---|---|
+| 23 | No shot under 0.8 s | OK | shortest 1.0 s (4, 7, 12) |
+| 24 | Lines inside their shots | OK | `timing.py` flags none |
+| 25 | Music, effects | not started | v4 cue sheet to re-time to `timing.py`; 120 BPM grid (15 frames per beat) |
+| 26 | `qa.py` with `lines.json` | not run | stage 12 |
+| 27 | Motion gate on the animatic | not run since stage 9 | named holds: 4, 7, 12, 14 deadpan. Shots 2, 3, 5, 10, 11, 13 are frozen keys, so they fail until stage 10 |
+
+### Documents and repo
+
+| # | Point | Verdict | Evidence |
+|---|---|---|---|
+| 28 | **mp4 files in git** | **FAIL** | 4 tracked test clips despite `.gitignore` `*.mp4` (they had to be forced in): `stage8/mmr5_animatic_540.mp4` (246c434d), `stage9/mmr5_s9_shots6-8-9_540.mp4` (246c434d), `stage9/mmr5_s9_coin_M2d_540.mp4` (6cc62fb6), `stage9/mmr5_s9_tug_540.mp4` (49bab315). Fix: `git rm --cached` them, files kept on disk (D1) |
+| 29 | Untracked scratch PNGs | partial | about 30 in `g5/` and `hands_round/` (`el_now_*`, `el_out_*`, `cup_s*`, `car_6_*`). Keep the ones that document a decision, delete the rest from disk (D1) |
+| 30 | CONCEPT.md stale lines | FAIL | "Total: 720 frames, 24.0 s" (it is 786 / 26.2 s); the format line "about 24 s (720 frames)"; shot 14's lines sit in the reaction column, not "Line"; §10 "Left open" still lists the women (done) and the pronoun-line cost (settled in stage 7); §11 "Next steps (13 Dec)" is long past |
+| 31 | PROCESS stage 9 list | FAIL | it still names "the shades lowered" and "the cup turned over and shaken". Neither is in the v5 shot list (the deadpan cup was v4's ending; v5 ends on the loop). The real hardest moves left are in §3.1 below |
+| 32 | g4 key names | to check | shot 3 key is called "(greedy)", 11 "(resent)", 14 "(bitter)": these must be Hoody's faces, never MY AI's (protect 3). Shot 14 in CONCEPT says Hoody `deflated`: one name for one face |
+
+### What correlates
+
+1. **Keys pass, motion is untested.** Rows 1, 4, 5, 7, 17, 22 and 27 have one cause: eleven shots are held keys. The mute test read the keys, so stage 10 must keep each key's action as clear as the still (the action on its frame, the reaction after it).
+2. **Gates that measure the wrong quantity.** Row 21 here, and lessons 249-254 (hand gates that counted names). The cup fold passed. Every held-prop arm needs an angle gate, not only a reach gate.
+3. **Car staging moved, its neighbours did not.** Rows 12, 15 and 16: the car, cup and Hoody moved for shots 6-9 (ACT_DX, HX9, CUP_P4), while shots 5, 11, 13 and 14 still use the earlier marks. One prop timeline, measured per frame, closes it.
+4. **Docs lag the work.** Rows 28-31: commits were made per test, the doc's summary lines were not.
+
+---
+
+## 3. The plan to finish
+
+### 3.1 Stage 9, the hardest-move tests left (540 px clip each, 4 phases, staggered starts, approved one by one)
+
+In story order. Each starts with a key-strip PNG; the render follows only after "tinka".
+
+| # | Shot | Move | Risk to test | Canon / lessons |
+|---|---|---|---|---|
+| T6 | 3 | the high five missed, the laptop shut and tucked, the jump off the desk, the walk out right; the OUR→ITS pop | the robot carrying the laptop at 0.6 reach; the hop with fixed bones; the pop as a cause (the shut) | rules-hands "a hand that changes job"; small cast reaches less; label pop 0.5 s |
+| T7 | 11 | the swing: the women lift MY AI in 3 phases (elbows 155/142/133), the bills burst, the shades pass to Eva | three people's hands held; fist over its hand within 9 px; the shades' pinch | HAND_JOBS film row R3-A; `pinch` v9.1 for the shades |
+| T8 | 13 | Eva crosses and sits; the $100 drifts from the casino door into the cup; ITS→OUR on landing | sitting on steps (rules-legs); the bill's path readable at 270 px; a label switch on one cause | rules-legs; prop timeline |
+| T9 | 14 | the robot on the step pinches the $100 from the cup; the two lines; the push into the seam | the claw onto the bill's corner at 130°; G5 re-run on the moving frames | G5; seam point (540, 1098) |
+| T10 | 2 + 10 | slot reels and counter; the coin into the slot (match cut from shot 9) | one slot face for both; match cut measured | lesson on match cuts (v4 coin F461→462) |
+
+Lighter moves (shots 4, 5, 7, 12) go straight to stage 10: one take each, no clip of their own.
+
+### 3.2 Stage 10, full motion and polish
+
+1. Put T6-T10 and the light moves on their frames in `animatic.py` (MOTION dict).
+2. Every hold breathes and blinks. MY AI's antenna sways, and glows while it talks.
+3. Secondary motion: the cat in 5, 11, 13 and 14 (turns its head, its tail); Eva's phone in the car.
+4. Gates on every frame:
+   - continuity;
+   - motion (the named holds only);
+   - arm_gate with the new HOLD angle;
+   - safe zones;
+   - G5;
+   - the prop timeline measured per frame (cup, coin, car, shades, bills).
+5. Show changed frames as stills, not a render per fix.
+6. **Polish: two rounds, then stop.**
+7. A cold mute test on the motion cut (3 viewers). Add the questions on "where did the robot's money come from" and "whose coin is it in shot 10".
+
+### 3.3 Stage 11, sound
+
+1. Re-time v4's cue sheet to `timing.py`: the pig clink, the reels, the engine, the coin tick, the casino burst. Each cue on a frame.
+2. Music on the 120 BPM grid. Same money sound and 777 motif in shots 2 and 10, no cartoon boings.
+3. Voices dry. MY AI's locked voice keeps its one effect.
+4. Takes are never spliced or cut, only end silence trimmed.
+5. `qa.py` with `lines.json` after every mix change. Sweep each line ±0.1 s and ±1 dB, and lock the middle of the passing range.
+
+### 3.4 Stage 12, QA and release
+
+1. `qa.py` GATE PASS: 1080×1920, 30 fps, BT.709, −14 to −16 LUFS, ≤ −1 dBTP, all 8 lines recognised. Also the safe-zone, continuity and loop gates.
+2. Timing trims if needed: holds only, never cutting work already made.
+3. An outside audit: triage table, protect list, two rounds at most.
+4. Tomas watches with sound. Then:
+   - README and CONCEPT updated;
+   - commit (code, not renders);
+   - `/cover`, then `POST.md`;
+   - merge on his word.
+
+---
+
+## 4. Decisions for Tomas (open)
+
+| # | Decision | Options | What the canon / record says |
+|---|---|---|---|
+| D1 | Repo clean-up (rows 28-29) | A: untrack the 4 mp4s (`git rm --cached`) and delete the scratch PNGs not tied to a decision. B: leave as is | rule since 24 Nov: no mp4 in git, `.gitignore` never bypassed |
+| D2 | PROCESS stage 9 list | A: replace "shades lowered" and "cup turned over" with T6-T10. B: keep them as optional extras | v5 shot list has neither move; the loop replaced the deadpan cup |
+| D3 | Shot 9: the car leaves only 110 px | A: accept (the coin stays in frame for the match cut). B: the camera pans right with the car (needs the set wider on the right, a G1 change) | his "set is enforced by a gate" rule; G1 change = new stills |
+| D4 | Order of the T-tests | A: story order (T6 → T10). B: riskiest first (T7 swing, then T9 seam) | "fix the essence before polish"; the seam is protect 5 |
+| D5 | Hold-angle gate | A: add `HOLD` 74-145° to `arm_gate.py` for every held-prop arm before stage 10. B: check by eye on strips | the cup fold passed the reach gate (17 Dec); "gate counts are not proof" |
+| D6 | Still-open items from CONCEPT §10 | Eva puts the shades on (sharp and amused) or holds them; bracelet or chunky watch; taller cash stack; the swing as an uptimez canon row; YouTube title | yours; unanswered since 13 Dec |
+
+---
+
+## 5. Doc fixes to make together with the next commit
+
+- CONCEPT.md: total 786 frames / 26.2 s (format line and under the shot list). Move shot 14's lines into the Line column. §10 and §11 rewritten as pointers to this file.
+- PROCESS.md stage 9: the move list per D2.
+- HAND_JOBS.md: shot 8 rows (the cup from its side, the free hand's keys; no thumbs-up), shot 6-9 Eva and car rows as built.
+- This file: tick items as they close; it is the one open list.
