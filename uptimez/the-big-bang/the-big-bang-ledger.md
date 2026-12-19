@@ -53,6 +53,7 @@ counts are never the argument that a frame is good.
 | 19 Dec | P3→P4 | shot plan | v2 | `src/bb_shots.py` (v1 frozen as `bb_shots_v1.py` on script v3, rebuilds byte-identical) → `the-big-bang-shots-v2.md`, `shots/bb_shots_plan_v2.png`, `shots/bb_shots_sheet_v2.png`: script v4 (33 shots, **14 setups**: T2 and EXT_P gone), the machine's state per shot (ok → amber → red → destroyed), the cord in every room frame, a G2 reaction column (2 candidates for the board), M2 ×2.50, E ×2.10, CCTV as two feeds. Sheet passes: the socket hidden by the cabinet (moved) | Tomas | — | — | Tomas looks |
 | 19 Dec | P4 | talking board | v1 | `src/bb_talkboard.py` (E16's rv_talkboard2 method): one key per shot from shot plan v2 on the real rigs, the cord, the machine's state, sketch props (cigar, burning invoice, offer, card, extinguisher, shoes and wad, burst, flash, smoke) tagged "SKETCH · hands not final"; 8 bubbles, speech_gate 8/8 (2.3 off frame, no bubble); temp sound (whine 3.1→7.3, bang, ring); 56.0 s; `bb_talkboard_v1.mp4` (not committed) + `the-big-bang-talkboard-questions-v1.md`. Look passes: M2 cut the Client and Don (×2.50 → 2.35, centre 708), Pam's spray out of frame in 9.3 (mark 560 → 515) | Tomas ("Proceed") | speech_gate 8/8 | 1 of 2 | **S3** |
 | 19 Dec | P4 | talking board | v1 fix | **FAIL by Tomas ("labai blogas garsas, super lėtai, nieko nesuprantu")**: the board mixed the 48 kHz takes as 24 kHz: every line at half speed, an octave low. Claude's bug (SR typed, not read). Fixed: SR 48000 and an assert on each take's rate; rebuilt; every line heard again in the board's own soundtrack: 9/9 present (the kill line sample-exact, corr 1.0; Whisper loops on its trailing silence, as in P3) | Tomas | 9/9 in the board's audio | (same version) | **S3** |
+| 19 Dec | P2/P4 | script, board | v5, v2 | **Tomas's first gag** ("klientas užsiliepsnotų, tačiau ramiai užmindytų ugnį"; confirmed "tvirtinu"): 1.2 = T0 two-shot, the burning invoice drops on the Client's shoe, his hem catches, he stamps it out without looking, a puff. Script v5 (54.9 s, 6/6 PASS; over the budget by rule 19), concept v6 appendix (19 Dec), timing v3 (56.58 s, 9/9 heard), shot plan v3 (v2 frozen as `bb_shots_v2.py`, rebuilds identical), `bb_talkboard_v2.mp4` (1.2 in two keys: fire, then out; audio 48 kHz) | Tomas | 6/6, 9/9 | 2 of 3 | **S3** |
 
 ## Open against this episode
 
@@ -77,8 +78,8 @@ counts are never the argument that a frame is good.
 |---|---|---|
 | Concept | 3 | **10** (v1–v4, the §8 and §9 appendices, v5, v6, the v6 lines and opening appendices) — closed at v5 + v6 (+ 2 appendices) |
 | Outside coverage | 2 rounds | 2 |
-| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | **4 (v1–v4): spent** |
-| Board | 3 | 0 |
+| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | **5 (v1–v5): over by 1**, v5 = Tomas's gag (rule 19) |
+| Board | 3 | 2 (talking board v1, v2) |
 | Motion tests | 3 each | 0 |
 | Polish | 5 | 0 |
 | Set and plate sheets (stage 3b) | 3 per sheet | terrace 1, B2 stages 1 — **frozen until the talking board** (process v1 §3) |

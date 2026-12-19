@@ -29,8 +29,8 @@ import rv_set_bp as S
 import bb_shots as P
 
 EP = P.EP
-TIMING = os.path.join(EP, "bb_timing_v2.json")
-OUT = os.path.join(EP, "bb_talkboard_v1.mp4")
+TIMING = os.path.join(EP, "bb_timing_v3.json")    # v2 board: script v5 (v1 board: script v4, timing v2)
+OUT = os.path.join(EP, "bb_talkboard_v2.mp4")
 WORK = "/tmp/bb_talkboard"
 VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bb_voices", "takes")
 SR, FPS = 48000, 30          # the takes are 48 kHz (sound_bc.SR); v1 mixed them as 24 kHz: half speed (Tomas: "super lėtai")
@@ -56,6 +56,16 @@ def _paper(c, x, y, w=16, h=20, ang=0.0, text=None, burning=False):
                                                                                  dx, -h / 2 - hh * 0.6, dx, -h / 2 - hh)
             c.curve_to(dx + w * 0.05, -h / 2 - hh * 0.5, dx + w * 0.2, -h / 2 - hh * 0.4, dx + w * 0.18, -h / 2); c.fill()
     c.restore()
+
+
+PHASE = ["fire"]
+SPLIT = {"1.2": ["fire", "out"]}                  # 1.2's two keys: the hem on fire, then stamped out
+
+
+def _flame(c, x, y, h):
+    for dx, hh, col in ((-4, h, (1, 0.55, 0.1)), (3, h * 1.2, (1, 0.8, 0.2))):
+        c.set_source_rgb(*col); c.move_to(x + dx - 5, y); c.curve_to(x + dx - 6, y - hh * 0.5, x + dx, y - hh * 0.7, x + dx, y - hh)
+        c.curve_to(x + dx + 2, y - hh * 0.5, x + dx + 6, y - hh * 0.4, x + dx + 5, y); c.fill()
 
 
 def _cigar(c, x, y, lit=True):
@@ -187,7 +197,18 @@ def terrace_key(sid):
             _paper(c, rx + 4, ry - 22, 18, 22, 0.3, text="$80\nUNPAID", burning=True)
         if sid == "1.2":
             _cigar(c, hx + 6, hy + 14, lit=True)
-            _paper(c, rx + 30, ry - 10, 18, 22, 0.8, text="$80\nUNPAID", burning=True)
+            ch = heads.get("Client", {})
+            if ch.get("hands"):
+                cx_ = ch["head"][0]
+                if PHASE[0] == "fire":                       # the hem catches: flames at his shoe
+                    _paper(c, cx_ - 16, 452, 16, 10, 0.1, text=None, burning=True)
+                    for dx in (-24, -12):
+                        _flame(c, cx_ + dx, 430, 22)
+                else:                                         # stamped out: the flat paper, a puff
+                    c.set_source_rgb(0.15, 0.13, 0.12); c.rectangle(cx_ - 26, 452, 22, 6); c.fill()
+                    c.set_source_rgba(0.6, 0.6, 0.6, 0.7)
+                    for i, (dx, dy, rr) in enumerate(((-18, 420, 9), (-10, 404, 12), (-20, 386, 10))):
+                        c.arc(cx_ + dx, dy, rr, 0, 6.3); c.fill()
     c.restore()
     return base, heads, cam
 
@@ -289,10 +310,16 @@ def main():
     segs, faults, report = [], [], []
     for s in tm["shots"]:
         sid, t0, ln = s["shot"], s["t"], s["len"]
-        img, heads, cam = key_image(sid)
-        tag(img)
-        plain = os.path.join(WORK, "%s.png" % sid); img.write_to_png(plain)
-        cuts = [(t0, plain)]
+        phases = SPLIT.get(sid, [None])
+        plains = []
+        for ph in phases:
+            PHASE[0] = ph or "fire"
+            img, heads, cam = key_image(sid)
+            tag(img)
+            plains.append(os.path.join(WORK, "%s%s.png" % (sid, "_" + ph if ph else "")))
+            img.write_to_png(plains[-1])
+        plain = plains[0]
+        cuts = [(t0 + i * ln / len(plains), p_) for i, p_ in enumerate(plains)]
         for line in s["lines"]:
             who = WHO[line["who"]]
             on = t0 + line["at"]; off = min(t0 + ln, on + max(line["len"] + 0.4, 1.0))
@@ -304,6 +331,7 @@ def main():
                 faults += [(sid, x) for x in fb]; continue
             hb = os.path.join(WORK, "%s_%s.png" % (sid, line["id"])); im.write_to_png(hb)
             cuts = [c_ for c_ in cuts if c_[0] < on] + [(on, hb)] + ([(off, plain)] if off < t0 + ln - 1e-3 else [])
+            # (a shot split into phases carries no line: 1.2 is silent)
         for i, (ta, p_) in enumerate(cuts):
             tb = cuts[i + 1][0] if i + 1 < len(cuts) else t0 + ln
             if tb - ta > 1e-3:

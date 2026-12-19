@@ -101,3 +101,12 @@ Rule 17. Tomas, 17 Dec, after an outside audit of shot plan v1:
 
 The seam stays clean without a painted change: frame 0 is the last frame without the smoke, both men's hands empty
 (as his 16 smoke frames); the cigar comes after frame 0. Lines unchanged.
+
+## Appendix (19 Dec): the first gag, after talking board v1
+
+Tomas's gag (rule 19: in by his word). Father lights his cigar from the burning $80 invoice (kept), then **lets it drop: it
+lands on the Client's shoe and his oily trouser hem catches fire. The Client, not looking down, stamps it out**: a puff of
+smoke, the flame gone. Then "I will kill him." / "He never pays for anything." The invoice no longer goes over the rail; it
+ends stamped out on the deck. The small puff is the first smoke of the film; the big smoke closes it. The threat now has
+two reasons: the bill and the trousers. Script v5 (over the budget of 4, logged).
+
