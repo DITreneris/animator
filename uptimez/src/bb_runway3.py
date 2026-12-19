@@ -96,7 +96,62 @@ def work():
         print("work", name, "Father's hands at", [(int(x), int(y)) for x, y in fh], "| Client's Gemini hands pasted:", pasted)
 
 
+BOXES = {   # where the four hands are, in 1080x1920 (Father's two, the Client's two; W1's bill hand reaches lower)
+    "W1": [(40, 1120, 200, 1330), (260, 1120, 420, 1420), (450, 1170, 640, 1360), (860, 1170, 1030, 1360)],
+    "W2": [(40, 1120, 200, 1330), (260, 1120, 420, 1330), (450, 1170, 640, 1360), (860, 1170, 1030, 1360)],
+}
+
+
+def gemini_full(name):
+    """Gemini's paint in work-frame coordinates: the bottom tile captured from the page (zoom, 1.25 px per CSS px),
+    the top from the work frame itself (nothing above y 870 is cut)."""
+    from PIL import Image
+    t = Image.open(os.path.join(OUT, "gemini_%s_bottom_tile.png" % name)).convert("RGB")
+    t = t.resize((1080, round(t.size[1] * 1080 / t.size[0])), Image.LANCZOS)
+    g = np.asarray(Image.open(os.path.join(OUT, "work_%s.png" % name)).convert("RGB")).copy()
+    y0 = round(612 * 1080 / 756)
+    h = min(t.size[1], H - y0)
+    g[y0:y0 + h] = np.asarray(t)[:h]
+    return g
+
+
+def cut(name):
+    """ctm_big_hands' method: what the paint has that the frame drawn without the hands has not, inside the hand boxes."""
+    from PIL import Image
+    from scipy import ndimage
+    g = gemini_full(name).astype(np.int16)
+    n = np.asarray(Image.open(os.path.join(OUT, "work_%s_nohands.png" % name)).convert("RGB")).astype(np.int16)
+    m = np.zeros((H, W), bool)
+    box = np.zeros((H, W), bool)
+    for x0, y0, x1, y1 in BOXES[name]:
+        box[y0:y1, x0:x1] = True
+    m = (np.abs(g - n).max(2) > 40) & box
+    m = ndimage.binary_opening(m, iterations=1)
+    m = ndimage.binary_closing(m, iterations=4)
+    m = ndimage.binary_fill_holes(m)
+    m = ndimage.binary_dilation(m, iterations=3) & box
+    a = ndimage.gaussian_filter(m.astype(float), 1.2)
+    rgba = np.dstack([g.astype(np.uint8), (a * 255).astype(np.uint8)])
+    Image.fromarray(rgba, "RGBA").save(os.path.join(OUT, "hands_%s_cut.png" % name))
+    return rgba
+
+
+def keys():
+    from PIL import Image
+    for i, (ph, w) in enumerate((("start", "W1"), ("fire", "W2"), ("out", "W2")), 1):
+        s, _ = render(ph, father_hands=False, bill=False)
+        p = os.path.join(OUT, "_base.png"); s.write_to_png(p)
+        base = Image.open(p).convert("RGBA")
+        hands = Image.open(os.path.join(OUT, "hands_%s_cut.png" % w))
+        base.alpha_composite(hands)
+        base.convert("RGB").save(os.path.join(OUT, "key_%d_%s.png" % (i, ph)))
+        print("key", i, ph, "hands from", w)
+    os.remove(os.path.join(OUT, "_base.png"))
+
+
 if __name__ == "__main__":
     _setup()
     if sys.argv[1:] == ["work"]:
         work()
+    if sys.argv[1:] == ["keys"]:
+        cut("W1"); cut("W2"); keys()
