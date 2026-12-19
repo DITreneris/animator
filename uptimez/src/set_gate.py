@@ -129,6 +129,35 @@ def cut_faults(seq=None, walks=()):
     return out
 
 
+# ---- 5. a body against a prop (19 Dec, E17 5.2: the robot drawn over the throne it stood behind; an outside review:
+# "every scene is a physical environment, not a background image; every prop occupies space"). Opt-in: a scene passes
+# its props' floor footprints and its bodies per frame; nothing above changes.
+#   footprints: {name: (x, feet, half_w, depth)}  the prop stands on the floor from feet - depth to feet, x +- half_w
+#   bodies: [(name, x, feet, half_w, base_half, drawn)]  half_w: the body's widest half on screen (arms); base_half: its
+#           contact with the floor (wheel, soles); drawn: "over" the room's props, or "behind" them (occluded)
+def body_faults(sid, footprints, bodies):
+    out = []
+    for name, x, feet, hw, base, drawn in bodies:
+        for prop, (px, pf, phw, depth) in footprints.items():
+            if pf - depth - 1 <= feet <= pf + 1 and abs(x - px) < phw + base:
+                out.append("COLLIDE %s's contact (%d, %d) inside %s's footprint (%d +- %d, %d..%d)"
+                           % (name, x, feet, prop, px, phw, pf - depth, pf))
+            elif feet < pf - depth and abs(x - px) < phw + hw and drawn != "behind":
+                out.append("OCCLUDE %s stands behind %s (feet %d < %d) but is drawn over it" % (name, prop, feet, pf - depth))
+    return list(dict.fromkeys(out))
+
+
+def body_selftest():
+    fp = {"throne": (430, 478, 58, 40)}
+    v1 = [("robot", 462, 418, 32, 13, "over")]              # E17 5.2 v1, the frame the review failed
+    assert any(f.startswith("OCCLUDE") for f in body_faults("5.2", fp, v1)), body_faults("5.2", fp, v1)
+    on_seat = [("robot", 462, 470, 32, 13, "over")]         # its wheel on the throne's floor
+    assert any(f.startswith("COLLIDE") for f in body_faults("5.2", fp, on_seat))
+    assert not body_faults("5.2", fp, [("robot", 470, 418, 32, 13, "behind")])     # behind it, occluded: fine
+    assert not body_faults("5.2", fp, [("robot", 560, 418, 32, 13, "over")])       # clear of it
+    return True
+
+
 def selftest():
     """Each planted fault must fail; the set as written must pass."""
     ok = [("prop", "throne", 452, 808, 0.60), ("person", "mom", 300, 808, 0.54), ("person", "sofia", 400, 804, 0.56)]
@@ -153,3 +182,4 @@ def selftest():
 
 if __name__ == "__main__":
     print("set_gate selftest ok" if selftest() else "FAIL")
+    print("set_gate body selftest ok" if body_selftest() else "FAIL")
