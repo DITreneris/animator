@@ -58,6 +58,11 @@ def _paper(c, x, y, w=16, h=20, ang=0.0, text=None, burning=False):
     c.restore()
 
 
+RUNWAY = {"1.2": (os.path.join(EP, "runway", "takes", "rw_v3_seedance_8s.mp4"), 1.0, 6.9, 4.75)}
+# Tomas's Runway take v3 (19 Dec; Seedance 2.6 from runway/v3 key_1 and key_3): 1.0-6.9 s of it is 1.2 (the bill let go
+# at 1.25, on the shoe 2.25, the first stamp 4.75, the second 5.75, the puff to 6.9). (clip, in, out, first stamp)
+RW_FRAMES = []
+STAMP_AT = [None]
 PHASE = ["fire"]
 SPLIT = {"1.2": ["drop", "fire", "out"]}          # 1.2's three keys: the bill falls from his hand, the hem on fire, stamped out (review 19 Dec: show the cause)
 
@@ -289,7 +294,7 @@ def sound(tm, total):
     scr = np.convolve(scr, [1, -0.9], "same")                     # bright: a match head, not a thud
     mix[m0:m0 + nm] += scr.astype(np.float32) * 0.5
     c0 = int((st["1.1b"]["t"] + 0.12) * SR)
-    c1 = int((st["1.2"]["t"] + st["1.2"]["len"] * 2 / 3) * SR)    # the stamp = 1.2's third key
+    c1 = int((STAMP_AT[0] if STAMP_AT[0] is not None else st["1.2"]["t"] + st["1.2"]["len"] * 2 / 3) * SR)   # the stamp
     nc = c1 - c0
     crack = np.zeros(nc)
     for i in rng.integers(0, nc - 200, int(nc / SR * 55)):        # ~55 tiny pops a second
@@ -330,8 +335,29 @@ def main():
     for sid in ("1.1a", "1.1b", "1.2", "1.3", "10.1", "10.2"):
         MACHINE_STATE[sid] = "—"; P.MACHINE[sid] = "—"
     segs, faults, report = [], [], []
+    if RUNWAY.get("1.2"):                                    # Tomas's Runway take replaces 1.2's keys (19 Dec): its length
+        clip, a_, b_, stamp = RUNWAY["1.2"]                  # moves every later shot; the timing file is not edited
+        old = next(x for x in tm["shots"] if x["shot"] == "1.2")
+        delta = (b_ - a_) - old["len"]
+        for x in tm["shots"]:
+            if x["t"] > old["t"] + 1e-6:
+                x["t"] += delta
+        old["len"] = b_ - a_
+        tm["total"] += delta
+        STAMP_AT[0] = old["t"] + (stamp - a_)
+        fr = os.path.join(WORK, "rw12"); os.makedirs(fr, exist_ok=True)
+        for f_ in os.listdir(fr):
+            os.remove(os.path.join(fr, f_))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a_), "-t", str(b_ - a_), "-i", clip,
+                        "-vf", "fps=%d,scale=540:960" % FPS, os.path.join(fr, "%04d.png")], check=True)
+        RW_FRAMES[:] = sorted(os.path.join(fr, f_) for f_ in os.listdir(fr))
     for s in tm["shots"]:
         sid, t0, ln = s["shot"], s["t"], s["len"]
+        if sid == "1.2" and RW_FRAMES:                       # the take's own frames, one per board frame
+            for p_ in RW_FRAMES:
+                segs.append((p_, 1.0 / FPS))
+            report.append((sid, "-", "(Runway take)", "%d frames, %.2f s" % (len(RW_FRAMES), ln)))
+            continue
         phases = SPLIT.get(sid, [None])
         plains = []
         for ph in phases:
