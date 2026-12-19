@@ -37,8 +37,8 @@ P1 Don reads, not decides, because Father watches (2.4, 5.4, 7.2–7.3) · P2 th
 | Shot | Start | Len | Cam | Picture | Reaction | Line | Sound | Gag |
 |---|---|---|---|---|---|---|---|---|
 | 1.1a | 0:00.0 | 0.35 | T0 | **Frame 0.** The terrace, day: Father (440) and the Client (575) at the rail, both clean, no smoke, hands empty. **Father's hand goes to his inside pocket** | — | — | wind; a far city hum (the same bed as the last shot) | — |
-| 1.1b | 0:00.3 | 0.65 | T1 | Insert: **the $80 UNPAID invoice burning in Father's fingers; he lights his cigar from it** | — | — | a lighter's click, paper catching, one puff | Father lights his cigar with the bill he never paid (the 0:01 joke) |
-| 1.2 | 0:01.0 | 1.80 | T0 | Father **lets the burning invoice drop**: it lands on the Client's shoe and **his trouser hem catches fire**. The Client, **not looking down, stamps it out**: a puff of smoke, the flame gone | neither man looks at the other | — | paper falling; a whoomp; two flat stamps; a hiss | the Client catches fire and stamps it out without looking (Tomas's gag) |
+| 1.1b | 0:00.3 | 0.65 | T1 | Insert: **the $80 UNPAID invoice burning in Father's fingers; he lights his cigar from it** | — | — | a match struck; the paper catching (Tomas: only the match and the burning paper) | Father lights his cigar with the bill he never paid (the 0:01 joke) |
+| 1.2 | 0:01.0 | 1.80 | T0 | Father **lets the burning invoice drop**: it lands on the Client's shoe and **his trouser hem catches fire**. The Client, **not looking down, stamps it out**: a puff of smoke, the flame gone | neither man looks at the other | — | only the burning paper crackling, cut dead by the stamp (Tomas: no whoomp, no stamp sound, no hiss) | the Client catches fire and stamps it out without looking (Tomas's gag) |
 | 1.3 | 0:02.8 | 4.40 | T0 | The Client looks out over the rail. He speaks; **Father, cigar in his mouth, answers without looking at him**, eyes on the city | Father does not turn his head | **CLIENT: "I will kill him."**<br>**FATHER: "He never pays for anything."** | wind | — |
 
 ### Act II · the tape
