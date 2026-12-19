@@ -68,6 +68,7 @@ def nocard(im, box, cloth="purple"):
 
 
 ONE44 = [False]     # v44: one music and a room tone
+SOUND49 = [False]   # v49: 1.3 back (Father into the lift), its steps (ctm_sound.EVENTS49, DROP49, DUCK49)
 SOUND48 = [False]   # v48: rec97's slam on the hit, rec96 her press on the glass (ctm_sound.EVENTS48)
 SOUND47 = [False]   # v47: the door from Tomas's own recordings (ctm_sound.EVENTS47)
 SOUND46 = [False]   # v46: the v45 effects louder, the music ducked under them (ctm_sound.EVENTS46, DUCK46)
@@ -856,6 +857,19 @@ def v43_setup():
     OUTNAME[0] = "v43"
 
 
+def v49_setup():
+    """v49 (17 Dec, Tomas: "there is a shot where Dad goes into the lift"): 1.3 (ctm_motion_1_3_enter_v2, his five
+    Gemini paints, 1.2 s) back after 1.2n, in place of the 0.5 s still 1.4a (1.3 ends on 1.4a's picture). v42 had cut
+    it on a wrong reason. Picture changes: render from 1.2n on (CTM_UPTO for a preview)."""
+    v48_setup()
+    DROP26.remove("1.3"); ORDER23.insert(ORDER23.index("1.4a"), "1.3")
+    DROP26.append("1.4a"); ORDER23.remove("1.4a")
+    MOTION6["1.3"] = ("ctm_motion_1_3_enter_v2", ["1.3"]); LEN6["1.3"] = 1.2
+    LINES6["1.3"] = []
+    SOUND49[0] = True
+    SFX18[0] = os.path.join(OUT, "ctm_sound_v49.wav"); OUTNAME[0] = "v49"
+
+
 def v48_setup():
     """v48 (17 Dec, Tomas names the takes): the door's hit = rec97's slam, then rec96 (her press on the glass) in 1.1
     (ctm_sound.EVENTS48). Sound only: run with CTM_REMUX=<v44 mp4>."""
@@ -1170,7 +1184,7 @@ def main():
                 off = VER[0] == "v6" and sid in BUBOFF6 and t - sh["start"] >= BUBOFF6[sid]
                 if t_on is not None and t >= t_on and not off:
                     bk = sid
-                    if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
+                    if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
                         bk = sid + "#1"
                     if bk not in bub:
                         bub[bk] = bubble(sid, first=(bk != sid))
@@ -1195,7 +1209,7 @@ def main():
                 frame(tmp, sid, t).save(os.path.join(fdir, "f%05d.png" % f))
             else:
                 src = talk if (t_on is not None and t >= t_on) else plain
-                if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
+                if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
                     src = TALK7[sid] if src == talk else src
                 pushed = push20(sid, t - sh["start"], sh["lines"], plain) if sid in PUSH20 else None
                 if sid in GEN22:
@@ -1227,11 +1241,11 @@ def main():
             if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11") and l["key"] in CUT7 else ""
         flt.append("[%d:a]aresample=48000%s,adelay=%d|%d[a%d]" % (i + 1, cut, ms, ms, i))
     nin = len(lines)
-    if OUTNAME[0] in ("v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48") and SFX18[0]:
+    if OUTNAME[0] in ("v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") and SFX18[0]:
         import ctm_sound
-        ctm_sound.build(tm, SFX18[0], SPANS23 or None, (list(ctm_sound.EVENTS25) + (ctm_sound.EVENTS48 if SOUND48[0] else ctm_sound.EVENTS47 if SOUND47[0] else ctm_sound.EVENTS46 if SOUND46[0] else ctm_sound.EVENTS45 if SOUND45[0] else [])) if OUTNAME[0] in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48") else (), one=ONE44[0],
-                         drop=ctm_sound.DROP45 if SOUND45[0] else (),
-                         fxduck=ctm_sound.DUCK46 if SOUND46[0] else ())
+        ctm_sound.build(tm, SFX18[0], SPANS23 or None, (list(ctm_sound.EVENTS25) + (ctm_sound.EVENTS49 if SOUND49[0] else ctm_sound.EVENTS48 if SOUND48[0] else ctm_sound.EVENTS47 if SOUND47[0] else ctm_sound.EVENTS46 if SOUND46[0] else ctm_sound.EVENTS45 if SOUND45[0] else [])) if OUTNAME[0] in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") else (), one=ONE44[0],
+                         drop=ctm_sound.DROP49 if SOUND49[0] else ctm_sound.DROP45 if SOUND45[0] else (),
+                         fxduck=ctm_sound.DUCK49 if SOUND49[0] else ctm_sound.DUCK46 if SOUND46[0] else ())
         ins += ["-i", SFX18[0]]
         flt.append("[%d:a]aresample=48000[a%d]" % (nin + 1, nin)); nin += 1
     mix = "".join("[a%d]" % i for i in range(nin)) + "amix=inputs=%d:normalize=0,apad,atrim=0:%.3f[aout]" % (
@@ -1266,6 +1280,8 @@ if __name__ == "__main__":
         VER[0] = sys.argv[1]
     if len(sys.argv) > 1 and sys.argv[1] == "v7":
         VER[0] = "v6"; v7_setup()
+    if len(sys.argv) > 1 and sys.argv[1] == "v49":
+        VER[0] = "v6"; v49_setup()
     if len(sys.argv) > 1 and sys.argv[1] == "v48":
         VER[0] = "v6"; v48_setup()
     if len(sys.argv) > 1 and sys.argv[1] == "v47":

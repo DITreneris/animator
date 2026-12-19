@@ -65,6 +65,13 @@ The full gate list for UptimeZ is below. The skill copies in `../hoodyz/.claude/
 - New renders get new names; the release a README calls current is replaced only when it's approved.
 - **A drawing map's later entry wins.** After replacing a shot's drawing, check that the map points at the new function (print it, or assert it) and look at that shot in the render: two fixes in First Search were overwritten for ten versions (lesson 109).
 
+## Review rounds: versions and renders (lesson 299, 17 Dec; Tomas's rules of 24–25 Nov)
+
+- One working version per round. Tomas's notes go on one list and are fixed together; a new version number only on his "tinka". The opt-in rule protects approved versions; it does not ask for a number per fix.
+- A picture change: the changed stills (.png) first, then wait. Video only on his word, rendering only the span the change touches; a full render only when he asks or a batch of changes needs it.
+- A sound-only change reuses the last picture (Coming to the Meeting: `CTM_REMUX=<mp4>`); no frames are rendered.
+- Before saying a shot, take or asset does not exist, read the drop lists and the ledger.
+
 ## Render and QA standard (G5)
 
 | Check | Pass |

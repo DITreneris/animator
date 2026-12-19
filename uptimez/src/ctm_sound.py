@@ -230,6 +230,12 @@ EVENTS48 = [e for e in EVENTS47 if not (e[0] == "1.1pre" and abs(e[1] - (2.55 - 
     ("1.1pre", 2.55 - (4.856 - 4.30), lambda: take("rec97", 4.30, 5.90, 0.55, 0.3)),
     ("1.1", 0.10 - (0.678 - 0.50), lambda: take("rec96", 0.50, 1.80, 0.42, 0.3))]
 
+# v49 (Tomas 17 Dec: 1.3, Father walking into the lift, back in place of the still 1.4a): his steps at the v46 level,
+# the old quiet "1.3" steps dropped.
+EVENTS49 = EVENTS48 + [("1.3", 0.15, lambda: norm(heavy_steps(3, 0.3), 0.32))]
+DROP49 = DROP45 + [("1.3", 0.15)]
+DUCK49 = DUCK46 + [("1.3", 0.1, 1.0, 0.6)]
+
 EVENTS25 = [("3.4a", 0.55, lambda: norm(d5.click(900), 0.12)), ("3.4a", 1.62, glass_thump)]   # the plant: box in, lid shut
 
 
