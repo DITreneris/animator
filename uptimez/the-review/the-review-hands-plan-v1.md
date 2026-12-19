@@ -1,0 +1,65 @@
+# Approved. (E16): the hands plan v1, step by step (19 Dec)
+
+Tomas: "peržiūrėk ir tvarkom žingsnis po žingsnio, paruošk planą .md, kad galėtume žiūrėti".
+Source: `the-review-audit-v1.md` (19 Dec) + what *Coming to the Meeting* (ledger rows 19–256) and *The Big Bang*
+(ledger rows 16–82, lesson 300) taught about Gemini hands. One step at a time; each step ends on Tomas's word.
+Status marks: `[ ]` open · `[~]` in work · `[x]` done (with the date and his word).
+
+---
+
+## Rules this plan keeps (from the two films, with their source)
+
+1. **The canon first, the current one.** animator's `canon.lock` must be on uptimez main before any hand work
+   (Big Bang ledger 61: the Gemini rows had not reached animator, the keys came out "ne pagal kanoną").
+2. **Two ways in:**
+   - **Rest hands = one cut-out per rig pose**, laid in the rig's own coordinates (`ctm_big_hands`): cut against the
+     same work frame drawn **without** the rig's hands (`no_hands()`), so no old hand shows. Valid only for the pose
+     it was painted on (CTM ledger 44).
+   - **Action hands = a Gemini paint on that shot's own work frame**: aligned (ORB, ≤ 0.3 px), only the box Gemini
+     changed is taken, **with the prop the hand touches** (5.4 lesson); the head stays from our render (faces, lips);
+     anything Gemini moved or added is put back (the ring, the earpiece, an extra arm: CTM 205, 246; BB 61).
+3. **Work frames are drawn through the canon** (`canon_enforce.setup()`), never silhouette rigs (BB 60).
+4. **Old hands out before new hands in** (CTM 213: "palms doubled").
+5. **One prop, one hold, all shots or none** (lesson 293). A library cell is a reference, the paint is on our frame
+   (rules page, "Look before you draw").
+6. **Night**: E16's paints go on the night-graded still, pasted after the grade, so nothing is graded twice
+   (E16 2.5/6.8 method, `rv_board4_patch.py`). Cut-outs laid in the rig must get the same night grade: tested once
+   first (step 4).
+7. **Motion** (decided per shot later, step 10): a clean plate and a small turn (CTM 0.1, 3.5); held Gemini keys cut
+   between (CTM J1, J6, 3.1); Runway from our first and last frame with the painted hands (BB v3); reflex and timing
+   gags in code (lesson 300). No turning of a cut arm about the elbow (CTM J3: "išsukta ranka").
+8. **Gates know the pasted hands** (CTM 44: the job lists drop them); a gate fault is a stop.
+9. Prompts for Gemini are self-contained, one named file attached, never "the first image".
+10. Before every change: `Keičiu: X. Visa kita lieka.` Ledger row first. Two failed tries: stop, options with
+    pictures. Stills before video. Commit after "tinka"; push when Tomas says.
+
+---
+
+## The steps
+
+| # | Status | Step | What exactly | Reuses | Pass | Stop |
+|---|---|---|---|---|---|---|
+| 0 | `[x]` 19 Dec | **Canon up to date** | merge animator branch `uptimez-hands-canon-visible` (cd4e11f: rules page with the Gemini rows, `canon_sync --behind`, HANDS.md step 0, lock to uptimez main); then `canon_sync` = pass and `--behind` = 0 | that branch, `tools/canon_sync.py` | board v4 stills rebuild md5-identical (no drawing changes) | **"suliek"** |
+| 1 | `[~]` | **Branch** | `uptimez-the-review` recreated from main; `the-review-audit-v1.md` and this plan committed; ledger rows for 19 Dec | — | — | "commit" |
+| 2 | `[ ]` | **Hand-jobs table v2** | `the-review-hand-jobs-v2.md`: every hand of script v9: shot, who, side, rig pose, job / canon row, source now (coded / Gemini), target source (cut-out / paint / coded canon), hold group, motion (to fill at step 10) | hand-jobs v1, `qa_ob_hand_size.py rv` | every hand in the 45 shots listed once | Tomas reads |
+| 3 | `[ ]` | **Gate faults** | 2.1, 2.3: Sofía's clipboard hand missing (`sofia_da.CANON_HANDS_V5` skip); 2.5, 6.8: the job list told about the Gemini patch | `rv_board4_patch.py`, CTM's job-list drop | hand gate 0 on all 71 stills; stills at full size and 270 | "tinka" |
+| 4 | `[ ]` | **Night test of a cut-out** | one still: the Client in 3.2 with `client_hands` (pose `stand`) through `ctm_big_hands` (opt-in for E16), under the E16 night grade; before/after | `ctm_big_hands.install()` | the cut-out's skin and outline match the night cast at 540 and 270 | "tinka" or the fix |
+| 5 | `[ ]` | **Existing cut-outs where they fit** | the Client 3.2, 3.7a (`client_hands`); Sofía 5.1, 6.3a (`sofia_hands`, red manicure; the jewelry one set) | step 4's method | gates 0; sheet before/after | "tinka" |
+| 6 | `[ ]` | **S2 and the length** | Tomas runs talking board v3b with 2–3 people (questions v3); the cut list; script v10 if cut. From here only surviving shots get hands | `rv_talkboard2.py`, `rv_scenes9.py` | answers written to the register | **S2** |
+| 7 | `[ ]` | **Father at rest, per pose** | list his rig poses in the surviving shots (standing `quiet`; seated on the folding chair); per pose: a night work frame without hands + a guide frame with canon hands, a prompt from his library D cell, his ring on the left hand → Tomas paints → cut-out → `ctm_big_hands`-style opt-in `FATHER` | `ctm_big_hands`, `father_gemini/library_v1` D, `father_hands_prompt.txt` | gates 0; every shot of that pose at once | per pose "tinka" |
+| 8 | `[ ]` | **Action holds, per group** | a paint on the first shot's frame, the prop with the hand, then every shot of the group: **G1** the ticket cord pinch (1.7h, 1.7a, 1.7b, 6.10a) · **G2** the palm "no" (2.1, 2.3) · **G3** the invoice taken in the fingertips (5.3) · **G4** the point that stops apart (6.2, library D6) · **G5** the folded chair carried, and the report (1.4a, 1.4b, 6.10b) · **G6** Sofía seated with the clipboard (2.1, 2.3) · **G7** Sofía's insert, the HR card unclipped (2.5i, card and hand one piece) | CTM/BB patch tools, `rv_board4_patch.py`, the libraries | gates 0; seams at 3x; full size and 270 | per group "tinka" |
+| 9 | `[ ]` | **Gates and canon rows** | the hand gate knows every cut-out and paint; the size gate measures the Client (H13); a row per new hold in uptimez (as PR #54), then `canon_sync --pull` | `da_hand_gate`, `qa_ob_hand_size.py` | gate 0 on all surviving stills; uptimez PR | "suliek" |
+| 10 | `[ ]` | **Motion per moving hand** | a table: shot → clean plate + small turn / held Gemini keys / Runway (first + last frame) / code; then animation by risk (process §2 P5) | CTM `ctm_motion.py`, BB `bb_runway3.py`, skill `runway-shot-from-canon` | Tomas picks per shot | table "tinka" |
+
+Open alongside (report only, not in these steps unless Tomas says): 5.10 Don's palm on the edge reads as a fist;
+Don and Pam stay on coded canon hands; the E15 blocker on animation; INDEX row 16 out of date.
+
+---
+
+## Log
+
+| Date | Step | What happened | Tomas |
+|---|---|---|---|
+| 19 Dec | — | audit v1; this plan v1 | "tvarkom žingsnis po žingsnio" |
+| 19 Dec | 0 | `uptimez-hands-canon-visible` (cd4e11f) cherry-picked onto `uptimez-the-review` (new from main f26abf0): canon.lock e9640da → da929a9 (uptimez main); `canon_sync` pass, `--behind` up to date; the hand code byte-equal (only the rules page +4 lines); 71 board v4 stills rebuilt: **71/71 md5 identical**; gate faults unchanged (2.1, 2.3, 2.5, 6.8: step 3). Local, not pushed | "proceed lapas po lapo" |
+| 19 Dec | 1 | branch `uptimez-the-review` (local); audit v1 + this plan + ledger rows committed | "proceed lapas po lapo" |
