@@ -36,6 +36,9 @@ import pam_mf as _pm                                     # H12 (15 Dec, Tomas "t
 _pm.HAND_SCALE[0] = 15.0 / 17.0                         # canon's female size (the gate measured Don's size on her)
 import sofia_da as _sd                                  # H14: Sofía v5's look with the canon's hands_ps hands
 _sd.CANON_HANDS_V5[0] = True
+import rv_gemini_hands as _gh                           # 19 Dec (hands plan step 5, Tomas "tinka"): Sofía's
+_gh.SOFIA_STAND[0] = True                               # rest hands in pose "stand" = the Gemini cut-out (5.1, 6.3a)
+_gh.install()
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
 CS = S.MARKS["chair"][2]                 # the chair's scale on the set (0.60)
 MID, BACK = S.MID, S.BACK

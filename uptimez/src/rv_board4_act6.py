@@ -103,7 +103,7 @@ def s63(key):
         return h
     if key == "a":
         return dict(cam=(430, 380, 1.5), state=STATE, behind=[], draw=draw,
-                    hands="sofia: quiet, quiet; father: quiet, quiet; don: quiet, quiet",
+                    hands="sofia: -, -; father: quiet, quiet; don: quiet, quiet",   # 19 Dec: Sofía's Gemini cut-out (rv_gemini_hands)
                     note="a: Father turns to Don; Sofía and the robot in the throne turn to Don")
     return dict(cam=(690, 360, 2.0), state=STATE, behind=[], draw=draw, pam_look=(-1.4, 0.3), pam_face="peer",
                 hands="client: quiet, point; pam: quiet, quiet",
