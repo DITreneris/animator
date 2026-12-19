@@ -33,7 +33,7 @@ TIMING = os.path.join(EP, "bb_timing_v2.json")
 OUT = os.path.join(EP, "bb_talkboard_v1.mp4")
 WORK = "/tmp/bb_talkboard"
 VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bb_voices", "takes")
-SR, FPS = 24000, 30
+SR, FPS = 48000, 30          # the takes are 48 kHz (sound_bc.SR); v1 mixed them as 24 kHz: half speed (Tomas: "super lėtai")
 TAG = "SKETCH · hands not final"
 NAMES = {"Don": "DON", "Father": "FATHER", "Client": "CLIENT", "robot": "ROBOT"}
 RAD = {"Don": 30.0, "Father": 50 * 0.581672, "Client": 28.0, "robot": 50 * 0.48 * 1.16}
@@ -250,6 +250,7 @@ def sound(tm, total):
     for s in tm["shots"]:
         for ln in s["lines"]:
             w, sr = sf.read(os.path.join(VOX, "%s_%s.wav" % (ln["id"], ln["take"])))
+            assert sr == SR, (ln["id"], sr)       # never mix a take at the wrong rate again
             i = int((s["t"] + ln["at"]) * SR); mix[i:i + len(w)] += w.astype(np.float32)[:max(0, len(mix) - i)]
     st = {s["shot"]: s for s in tm["shots"]}
     t0, t1 = st["3.1"]["t"], st["7.3"]["t"]
