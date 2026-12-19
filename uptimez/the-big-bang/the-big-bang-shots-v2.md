@@ -2,7 +2,7 @@
 
 19 Dec · script v4, the takes (`bb_timing_v2.json`, **55.98 s**) · before P4 (the talking board). Sheets: `shots/bb_shots_plan_v2.png` (the room, every room camera and mark, the cord), `shots/bb_shots_sheet_v2.png` (all 33 shots, cast as silhouettes, the machine's state under each). v1 is frozen (`bb_shots_v1.py`, script v3).
 
-**v2 against v1:** aligned to script v4 (T1 cigar insert; 1.4, 1.5 cut; 10.1 the wide exterior with the smoke); the three staging picks closed (Tomas, 19 Dec: "taip"); the machine's state per shot (ok → amber → red → destroyed); the cord in every room frame that sees the back wall; a G2 reaction column; M2 ×2.15 → 2.50 and E ×1.82 → 2.10; CCTV as two feeds over the full frame. Assets marked "(asset)" come after the board (rule 18).
+**v2 against v1:** aligned to script v4 (T1 cigar insert; 1.4, 1.5 cut; 10.1 the wide exterior with the smoke); the three staging picks closed (Tomas, 19 Dec: "taip"); the machine's state per shot (ok → amber → red → destroyed); the cord in every room frame that sees the back wall; a G2 reaction column; M2 ×2.15 → 2.35 and E ×1.82 → 2.10; CCTV as two feeds over the full frame. Assets marked "(asset)" come after the board (rule 18).
 
 **Rules followed:** the fewest setups, each with one job; the same camera before and after carries an absence (B1: Don → his shoes; C: the chair → the chair moved; T0: no smoke → smoke); tighter as the tension rises (M2 → B1 → B2); every reaction faces its target; the same cast on both sides of a cut.
 
@@ -15,7 +15,7 @@
 | **EXT_W** | ext | the film's only exterior, at the end: the building from above, the smoke from the 6th floor | 10.1 | 1 |
 | **W** | (450, 332) ×1.80 | throne master (E16 CAMS_V3): the throne, the tape, the chair; the aftermath's icon | 9.1, 9.3 | 2 |
 | **E** | (700, 345) ×2.10 | desk end (E16 CAMS_V3's place, v2 closer: 1.82 -> 2.10): the tape's back end, the Client, the machine | 3.1, 5.1, 6.2 | 3 |
-| **M2** | (712, 400) ×2.50 | NEW: the two-shot at the machine (v2 closer: 2.15 -> 2.50): the Client and Don; the offer | 2.2, 2.3, 2.4 | 3 |
+| **M2** | (708, 392) ×2.35 | NEW: the two-shot at the machine (v2 closer: 2.15 -> 2.35): the Client and Don; the offer | 2.2, 2.3, 2.4 | 3 |
 | **B1** | (788, 395) ×2.60 | E17 blast: Don at the machine, the dial over his shoulder; later his shoes | 5.3, 5.4, 7.1, 7.2, 8.2, 9.2 | 6 |
 | **B2** | (802, 330) ×3.40 | E17 blast: the machine alone: the dial (amber, red) and the burst | 3.1i, 5.5, 8.1 | 3 |
 | **R** | (218, 350) ×2.15 | the robot's corner (E16 CAMS_V3, its 5.1 with Sofía approved): the robot at its station | 4.1 | 1 |
@@ -47,7 +47,7 @@
 | sofia | (290, 500) | NEW 4.1 |
 | door | (150, —) | canon |
 | sofia_w | (560, 500) | 9.1 only |
-| pam_w | (560, 458) | 9.3 only |
+| pam_w | (515, 458) | 9.3 only |
 | bd_c | (205, 458) | 9.4 only |
 | bd_f | (165, 458) | 9.4 only |
 

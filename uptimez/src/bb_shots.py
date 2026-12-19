@@ -71,7 +71,7 @@ CAMS = {
     # the room (rv_set_bp)
     "W": ((450, 332, 1.80), "throne master (E16 CAMS_V3): the throne, the tape, the chair; the aftermath's icon"),
     "E": ((700, 345, 2.10), "desk end (E16 CAMS_V3's place, v2 closer: 1.82 -> 2.10): the tape's back end, the Client, the machine"),
-    "M2": ((712, 400, 2.50), "NEW: the two-shot at the machine (v2 closer: 2.15 -> 2.50): the Client and Don; the offer"),
+    "M2": ((708, 392, 2.35), "NEW: the two-shot at the machine (v2 closer: 2.15 -> 2.35): the Client and Don; the offer"),
     "B1": ((788, 395, 2.60), "E17 blast: Don at the machine, the dial over his shoulder; later his shoes"),
     "B2": ((802, 330, 3.40), "E17 blast: the machine alone: the dial (amber, red) and the burst"),
     "R": ((218, 350, 2.15), "the robot's corner (E16 CAMS_V3, its 5.1 with Sofía approved): the robot at its station"),
@@ -130,7 +130,7 @@ SH = {
     "10.2": ("T0", "MW", [("Father", "t_f", 0), ("Client", "t_c", 0)], "T0 = frame 0 + the smoke behind; neither turns"),
 }
 # extra marks used only inside one shot's frame (the aftermath and the door)
-M.update({"sofia_w": (560, FRONT), "pam_w": (560, MID), "bd_c": (205, MID), "bd_f": (165, MID)})
+M.update({"sofia_w": (560, FRONT), "pam_w": (515, MID), "bd_c": (205, MID), "bd_f": (165, MID)})
 # G2: who reacts to each beat, and where we see it (same shot / the next shot / off frame). v2 (the audit: "reaction
 # coverage insufficient"): every beat names its reaction; the ones only heard or off frame are the board's candidates.
 REACT = {
@@ -382,7 +382,7 @@ def table(out, timing):
          (timing["total"], len(SH)), "",
          "**v2 against v1:** aligned to script v4 (T1 cigar insert; 1.4, 1.5 cut; 10.1 the wide exterior with the smoke); "
          "the three staging picks closed (Tomas, 19 Dec: \"taip\"); the machine's state per shot (ok → amber → red → "
-         "destroyed); the cord in every room frame that sees the back wall; a G2 reaction column; M2 ×2.15 → 2.50 and E "
+         "destroyed); the cord in every room frame that sees the back wall; a G2 reaction column; M2 ×2.15 → 2.35 and E "
          "×1.82 → 2.10; CCTV as two feeds over the full frame. Assets marked \"(asset)\" come after the board (rule 18).", "",
          "**Rules followed:** the fewest setups, each with one job; the same camera before and after carries an absence "
          "(B1: Don → his shoes; C: the chair → the chair moved; T0: no smoke → smoke); tighter as the tension rises "
