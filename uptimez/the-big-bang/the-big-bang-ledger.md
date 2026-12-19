@@ -68,6 +68,7 @@ counts are never the argument that a frame is good.
 | 19 Dec | P4 | Runway take | burst 8.1 v1 | Plan v1, priority 1, step 1 (Tomas: "darom pirmą prioritetą iš eilės, žingsnis po žingsnio"). Key `runway/burst/key_8_1.png` (`src/bb_burst.py`: B2, the machine alone, our set at 2x, the needle red; no person, no hand). Seedance 2.6, 4 s, 720p, 128 credits (approved and downloaded by Tomas). Read: the shudder and the steam 0–2.2 s, the star burst at 2.25 s (the cup, the dial, a spring fly), dark smoke fills the frame 2.5–4.0 s (a clean cut to 8.2/8.3). Take `runway/takes/rw_burst_8_1_v1.mp4` (not committed: .mp4); grid `runway/burst/rw_burst_8_1_v1_grid.png` | Tomas | grid | — | **S3** |
 | 19 Dec | P4 | Runway take | burst 8.3 v1 | Step 2 (Tomas: "next"). Key `runway/burst/key_8_3_cam1.png` (the CCTV 16:9 work frame). Seedance 2.6, 4 s, 1280x720, 128 credits (approved by Claude on "next" after the price was stated). Read: still 0–0.5 s; at ~1.0 s the shockwave (the blind flaps up, papers fly off the filing cabinet, the mug flies, the portrait tilts) and the machine is gone, no star blast drawn (8.1 carries the burst); smoke rolls in from the right 1.8 s and covers the room to the throne by 3.0 s; the throne stays upright. For CAM 1: 0.5–2.6 s. Grid `runway/burst/rw_burst_8_3_v1_grid.png`; the file waits for Tomas | Tomas | grid | — | **S3** |
 | 19 Dec | P4 | burst scene | v1 | Tomas sent the 8.3 take (`runway/takes/rw_burst_8_3_v1.mp4`; it does draw a star blast at ~1.0 s). `src/bb_burst.py scene` builds the burst alone (3.9 s): 8.1 the shudder at 2x (0.6 s) and the burst (0.9 s), 8.2 a white flash over the burst's peak (0.3 s, code), 8.3 the CCTV layout with the take as CAM 1 (0.5–2.6 s; CAM 2 the throne, ours); a bang at the burst, the ring under the CCTV. Planned 2.1 s for 8.1–8.3: +1.8 s | Tomas | strip | — | **S3** |
+| 19 Dec | P2 | script | v6 | Tomas's gag ("mes galėsime daryti, kad klientas ir dady pabėga nuo debesies ... prie durų"; then "pauzė prie batų ir tada bėgimas"): 9.4 ends on the hand on Father's arm; 9.4b (BD, 2.0 s) the cloud rolls back, they run out through the glass door. v5 frozen (`bb_scenes_v5.py`, rebuilds identical); script v6 56.9 s, 6/6 PASS; concept appendix. Over the script budget by rule 19. 9.4 + 9.4b are one Runway take (priority 1) | Tomas | 6/6 | — | **S3** |
 
 ## Open against this episode
 
@@ -92,7 +93,7 @@ counts are never the argument that a frame is good.
 |---|---|---|
 | Concept | 3 | **10** (v1–v4, the §8 and §9 appendices, v5, v6, the v6 lines and opening appendices) — closed at v5 + v6 (+ 2 appendices) |
 | Outside coverage | 2 rounds | 2 |
-| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | **5 (v1–v5): over by 1**, v5 = Tomas's gag (rule 19) |
+| Script (generated from `src/bb_scenes.py`, never hand-written) | 4 | **6 (v1–v6): over by 2**, v5 and v6 = Tomas's gags (rule 19) |
 | Board | 3 | 2 (talking board v1, v2) |
 | Motion tests | 3 each | 0 |
 | Polish | 5 | 0 |

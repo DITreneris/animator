@@ -110,3 +110,10 @@ smoke, the flame gone. Then "I will kill him." / "He never pays for anything." T
 ends stamped out on the deck. The small puff is the first smoke of the film; the big smoke closes it. The threat now has
 two reasons: the bill and the trousers. Script v5 (over the budget of 4, logged).
 
+## Appendix (19 Dec, afternoon): the run from the cloud
+
+Tomas's gag (rule 19). After the bang, the Client still stops at Don's smoking shoes, looks at them, then at Father, and
+takes Father by the arm: the pause stays (Tomas: "pauzė prie batų ir tada bėgimas"). Then the smoke cloud rolls back
+across the room toward them and the two run from it out through the blown glass door, the Client pulling Father; the
+cloud fills the doorway behind them. The calm look, then the panic. Script v6 (9.4 split, 9.4b new).
+
