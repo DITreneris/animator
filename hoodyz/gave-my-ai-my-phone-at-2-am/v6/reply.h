@@ -76,9 +76,13 @@ void herRoom(int f){
  // 162..203 receiving. 204..245 the interruption.
  const double t=f-204;
  bool reveal=t>=0;
- double wide=e(t,7,18)+.017*arc(t,18,22);
+ double wide=V7?1.:e(t,7,18)+.017*arc(t,18,22);
  double z=1-.286*wide;
- save();T(320-129*wide,440+55*wide);S(z,z);T(-320,-440);
+ // v7: one medium framing for the whole shot, both of them and the robot whole.
+ double camZ=getenv("V7Z")?atof(getenv("V7Z")):.735, camX=getenv("V7X")?atof(getenv("V7X")):219, camY=getenv("V7Y")?atof(getenv("V7Y")):462;
+ if(V7)z=camZ;
+
+ save();if(V7)T(camX,camY);else T(320-129*wide,440+55*wide);S(z,z);T(-320,-440);
  roomBackground();
  double arrived=e(f,161,169),take=e(f,168,179),fly=e(f,177,197);
  double surprise=e(t,4,8), resign=e(t,16,24);
@@ -123,35 +127,54 @@ void herRoom(int f){
  double len=146;
  V contact=tip+polar(a,69);
  V palm=move({441,662},contact,e(f,178,184));
+ const V V7HANG={598+V7RX,676};
+ if(V7 && !reveal){
+   // v7: her AI is on the table from her first wide, asleep on its safe:
+   // head down, both arms hanging, antenna dim, a slow breath.
+   save();T(663+V7RX,500);S(-1.39,1.39);
+   oval(0,163,60,10,0x8f4d45,0,ink,.4);
+   robot({0,0},.17,3,.6,false,1.6*sin(f*.08));
+   armIK({-30,65},{-40,140},34,30,18,light,3.6);palmHand({-40,140},12.5,light);
+   T(-87,-548);casebox(0);rest();
+   // The front hand hangs limp just outside the body line, so the wake's reach never folds.
+   armIK({620+V7RX,590},V7HANG+V{6,-6},46,40,25,light,4.9);
+   palmHand(V7HANG,12.5,light,3.5,1.35);
+ }
  if(!reveal){
    armIK({398,571},palm,40,36,35,0x986ca7,4);
    pencil(tip,a,len,5.1);pinchHand(palm,18,skin2,4,a);
    rest();return;
  }
  // Only the palm enters initially. The camera reveals an identical AI facing left.
- double reach=e(t,0,6), give=e(t,20,32), close=e(t,32,35), pull=e(t,35,42);
+
+ // v7: the wake snaps in 4 frames, then the v6 reach starts from the hanging hand.
+ double wake=V7?e(t,0,4):1;
+ double reach=V7?e(t,3,9):e(t,0,6), give=e(t,20,32), close=e(t,32,35), pull=e(t,35,42);
  double angle=mix(a,-pi+.21,e(t,19.8,29.3))-.16*pull;
  // Roll the pencil clear of her chin. Lead the tip over the lip of the cupped hand.
  tip.x=mix(tip.x,447.,e(t,20,27))+113*e(t,26,32);
  tip.y=mix(tip.y-16*surprise-10*e(t,20,23),603.,e(t,23,28.5))+27*e(t,29,32);
- tip=move(tip,{694,644},pull);
+ tip=move(tip,{694.+V7RX,644},pull);
  V shaft=tip+polar(angle,43);
- V paw=move({574,661},{474,632},reach);
+ V paw=move(V7?V7HANG+V{-14,-4}:V{574,661},{474,632},reach);
  paw.x+=44*e(t,10,19);
- paw.y-=11*arc(t,0,7);
+ paw.y-=11*arc(V7?t-3:t,0,7);
  paw=move(paw,shaft+V{0,10},close);
  V herGrip=tip+polar(angle,69+37*give);
  palm=move(herGrip,{419,704},e(t,35,41));palm.y-=9*arc(t,35,41);
  // Back arm, white body and the safe are fixed on the table.
- save();T(663,500);S(-1.39,1.39);
+ save();T(663+V7RX,500);S(-1.39,1.39);
  oval(0,163,60,10,0x8f4d45,0,ink,.4);
- robot({0,0},-.06+.093*e(t,15,21)-.09*e(t,27,33),0);
- armIK({-30,65},{-53,134},34,30,18,light,3.6);palmHand({-53,134},12.5,light);
+ robot({0,V7?-2.5*arc(t,2.5,5.5):0.},mix(.17,-.06,wake)+.093*e(t,15,21)-.09*e(t,27,33),V7&&t<3?3:0,.6*(1-wake));
+ V backHand=V7?move(V{-40,140},V{-53,134},wake):V{-53,134};
+ armIK({-30,65},backHand,34,30,18,light,3.6);palmHand(backHand,12.5,light);
  T(-87,-548);casebox(0);rest();
- armIK({620,590},paw+V{14,4},46,40,25,light,4.9);
+ armIK({620.+V7RX,590},paw+V{14,4},46,40,25,light,4.9);
  armIK({gx+78,gy+131},palm,40,36,35,0x986ca7,4);
- save();T(paw.x,paw.y);S(-1,1);
- waitingHand({0,0},1.40-.26*close,close,-.05-.04*close);rest();
+ // v7: the limp sleeping hand holds its shape until the reach starts.
+ if(V7&&t<3)palmHand(V7HANG,12.5,light,3.5,1.35);
+ else{save();T(paw.x,paw.y);S(-1,1);
+ waitingHand({0,0},1.40-.26*close,close,-.05-.04*close);rest();}
  pencil(tip,angle,len,5.1);
  if(close>0){
     save();T(paw.x+5,paw.y);R(angle+pi);S(-1.4,1.4);
