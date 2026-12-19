@@ -16,11 +16,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-big-bang")
 TAKES = os.path.join(EP, "runway", "takes")
 OUT = os.path.join(EP, "opening")
-V = 1
+V = 2
 FPS, SR = 30, 48000
 
-LIGHT = os.path.join(TAKES, "rw_light_v1_seedance_4s.mp4")
-DROP = os.path.join(TAKES, "rw_v3_seedance_8s.mp4")
+LIGHT = os.path.join(TAKES, "rw_light_v1_seedance_4s_lips.mp4")   # v2: his mouth moved up to the cigar (bb_lips.py)
+DROP = os.path.join(TAKES, "rw_v3_seedance_8s_lips.mp4")
 # (take, in, out, speed): the slow parts sped up, the gag (the stamps) at its own speed
 PIECES = [
     (LIGHT, 0.00, 2.00, 1.8),     # the light and the puff: 2.0 s -> 1.1 s
