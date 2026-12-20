@@ -23,6 +23,7 @@ import json
 import math
 import subprocess
 import numpy as np
+from scipy import ndimage
 
 import bb_talkboard as B
 
@@ -136,6 +137,11 @@ def foley(mix, st, SR):
 
     def put(t, x):
         i = int(t * SR); mix[i:i + len(x)] += x[:max(0, len(mix) - i)].astype(np.float32)
+    # V4.1: the stamp's hit, with the punch-in (a short low thud and a slap)
+    if STAMP_IN[0] is not None:
+        n = int(0.18 * SR); tt = np.arange(n) / SR
+        hit = (np.sin(2 * np.pi * 90 * tt) * np.exp(-tt / 0.05) + rng.normal(0, 1, n) * np.exp(-tt / 0.012) * 0.6)
+        put(st["1.2"]["t"] + STAMP_IN[0], hit * 0.22)
     # the rip: a dry tearing noise, bright, with a ragged envelope
     n = int(0.45 * SR); tt = np.arange(n) / SR
     rip = rng.normal(0, 1, n) * (0.35 + 0.65 * (rng.random(n // 220 + 1).repeat(220)[:n] > 0.35))
@@ -167,6 +173,108 @@ def foley(mix, st, SR):
     put(b, clank * 0.09)
 
 
+# ---- V4.1 the opening (process v1.2 §7; 20 Dec, Tomas: "įžanga užsitęsia"): 12.8 s -> ~8.3 s ------------------
+TAKES = os.path.join(RW, "takes")
+LIGHT = (os.path.join(TAKES, "rw_light_v1_seedance_4s.mp4"), [(0.0, 2.0, 2.5)])     # the bill already burning at
+# its first frame; the cigar lit and the arm down, at 2x (2.4 s -> 1.0 s)
+DROP_TAKE = (os.path.join(TAKES, "rw_v3_seedance_8s.mp4"),                          # 1.2: (in, out, speed)
+             [(1.1, 2.4, 2.2),    # the bill let go, falling (on the shoe at ~2.3)
+              (2.4, 4.3, 2.4),    # it burns at his shoe; his eyes go down to it (EYES), the rest of him deadpan
+              (4.3, 5.2, 1.15)])  # the stamp (at 4.75); the second stamp and the puff cut (Tomas: "dar šiek tiek
+                                  # lėtokai", 20 Dec)
+EYES = (2.55, 4.5, [(326, 386, 358, 412), (364, 386, 398, 412)], (-0.22, 0.32))   # take time, eye boxes (540),
+# the pupils' shift (of the white's width, height): down and to his right foot (the fire), Tomas: "client gali reaguoti
+# akimis į ugnį"
+PUNCH = (4.62, 10, 1.35, (0.58, 0.78))  # 1.2's stamp: 10 frames (0.33 s; 4 read as a glitch to both cold viewers) pushed in x1.3 on the shoe (frame-relative centre)
+LINE_AT = {"1.3_father": 1.27}         # "He never pays for anything." 0.15 s after "I will kill him." (was 0.5 s)
+LENS["1.3"] = 1.27 + 2.87 + 0.1
+
+
+def _eyes_down(im, boxes, shift):
+    """repaint the pupils inside each eye's white, moved by shift (fractions of the white's size)"""
+    from PIL import Image, ImageDraw
+    a = np.asarray(im).astype(int)
+    out = im.copy()
+    for x0, y0, x1, y1 in boxes:
+        reg = a[y0:y1, x0:x1]
+        white = (reg.sum(2) > 640) & (np.abs(reg[..., 0] - reg[..., 2]) < 40)
+        if white.sum() < 12:
+            continue
+        ys, xs = np.where(white)
+        wx0, wx1, wy0, wy1 = xs.min(), xs.max(), ys.min(), ys.max()
+        pup = (reg.sum(2) < 420) & (ys.min() <= np.arange(reg.shape[0])[:, None]) & (np.arange(reg.shape[0])[:, None] <= ys.max())
+        pup &= (np.arange(reg.shape[1])[None, :] >= wx0) & (np.arange(reg.shape[1])[None, :] <= wx1)
+        eye = ndimage.binary_fill_holes(ndimage.binary_closing(white | pup, iterations=1))
+        Z = 4
+        patch = Image.new("RGBA", ((x1 - x0) * Z, (y1 - y0) * Z), (0, 0, 0, 0))
+        d = ImageDraw.Draw(patch)
+        w, h = (wx1 - wx0 + 1), (wy1 - wy0 + 1)
+        cx = (wx0 + wx1) / 2 + shift[0] * w; cy = (wy0 + wy1) / 2 + shift[1] * h
+        r = max(2.6, h * 0.58)
+        d.ellipse(((cx - r) * Z, (cy - r) * Z, (cx + r) * Z, (cy + r) * Z), fill=(110, 70, 40, 255))
+        d.ellipse(((cx - r * 0.5) * Z, (cy - r * 0.5) * Z, (cx + r * 0.5) * Z, (cy + r * 0.5) * Z), fill=(30, 20, 15, 255))
+        patch = patch.resize((x1 - x0, y1 - y0), Image.LANCZOS)
+        base = Image.fromarray(np.where(eye[..., None], np.array([250, 248, 240]), reg).astype(np.uint8))
+        clip = Image.fromarray((eye * 255).astype(np.uint8))
+        pa = np.asarray(patch).copy(); pa[..., 3] = (pa[..., 3] * (np.asarray(clip) / 255.0)).astype(np.uint8)
+        base = base.convert("RGBA"); base.alpha_composite(Image.fromarray(pa))
+        out.paste(base.convert("RGB"), (x0, y0))
+    return out
+
+
+def _ramp(spec, name, punch=None, eyes=None):
+    """a take re-timed by segments (in, out, speed) at 30 fps, 540; returns (path, length, take time -> output time)"""
+    clip, segs = spec
+    tmp = os.path.join(PAD, "ramp_" + name); os.makedirs(tmp, exist_ok=True)
+    for f in os.listdir(tmp):
+        os.remove(os.path.join(tmp, f))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", clip, "-vf", "fps=30,scale=540:960",
+                    os.path.join(tmp, "src_%04d.png")], check=True)
+    from PIL import Image
+    src = sorted(f for f in os.listdir(tmp) if f.startswith("src_"))
+    out, tmap, t_out = [], [], 0.0
+    for a, b, sp in segs:
+        n = int(round((b - a) / sp * 30))
+        for i in range(n):
+            tt = a + i * sp / 30.0
+            out.append((min(len(src) - 1, int(round(tt * 30))), tt))
+        tmap.append((a, b, sp, t_out)); t_out += n / 30.0
+    for j, (fi, tt) in enumerate(out):
+        im = Image.open(os.path.join(tmp, src[fi])).convert("RGB")
+        if eyes and eyes[0] <= tt <= eyes[1]:
+            im = _eyes_down(im, eyes[2], eyes[3])
+        if punch and abs(tt - punch[0]) < punch[1] / 2 / 30.0 * 1.0 + 1e-6 or (punch and 0 <= (tt - punch[0]) < punch[1] / 30.0):
+            z = punch[2]; cx, cy = punch[3][0] * 540, punch[3][1] * 960
+            w, h = 540 / z, 960 / z
+            x0 = min(max(0, cx - w / 2), 540 - w); y0 = min(max(0, cy - h / 2), 960 - h)
+            im = im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((540, 960), Image.LANCZOS)
+        im.save(os.path.join(tmp, "o_%04d.png" % j))
+    mp = os.path.join(PAD, "open_%s.mp4" % name)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(tmp, "o_%04d.png"),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", mp], check=True)
+
+    def to_out(t):
+        for a, b, sp, t0 in tmap:
+            if a <= t <= b:
+                return t0 + (t - a) / sp
+        return None
+    return mp, len(out) / 30.0, to_out
+
+
+def opening():
+    """V4.1: the two takes re-timed; 1.2's stamp time in the new clip for the board's crackle and the hit"""
+    p1, l1, _ = _ramp(LIGHT, "1_1a")
+    p2, l2, to2 = _ramp(DROP_TAKE, "1_2", PUNCH, EYES)
+    B.RUNWAY["1.1a"] = (p1, 0.0, l1, None)
+    B.RUNWAY["1.2"] = (p2, 0.0, l2, to2(4.75))     # the stamp param is the clip's own time: the crackle stops there
+    STAMP_IN[0] = to2(4.75)
+    return l1, l2
+
+
+STAMP_IN = [None]
+OPENING_V41 = [True]
+
+
 def setup():
     """the board's globals for v3: clips as takes, the dropped shots, the sound hooks"""
     B.OUT = OUT
@@ -188,6 +296,9 @@ def setup():
             mix[i:i + len(x)] += x[:max(0, len(mix) - i)] * 0.9
     B.SOUND_EXTRA = [clips, siren_bed, foley]
     B.TIMES_OUT[0] = os.path.join(PAD, "times.json")
+    if OPENING_V41[0]:
+        opening()
+        B.LINE_AT.update(LINE_AT)
     B.CAM_OVERRIDE.update(CAMS)
     B.LEN_OVERRIDE.update(LENS)
     B.SPLIT["2.4"] = ["watch", "don", "rattle"]       # the Client's eyes: watch, Don, watch; the cups shake in the last third

@@ -71,6 +71,7 @@ NO_SYNTH = set()       # opt-in (board v3): {"bang", "ring"} when a clip carries
 PROPS_EXTRA = []       # opt-in (board v3b): callables f(c, sid, heads) drawn after a shot's sketch props
 LEN_OVERRIDE = {}      # opt-in (board v3b): a shot's new length; later shots move by the change
 CAM_OVERRIDE = {}      # opt-in (board v3b): a tighter camera for a shot, the same set and marks
+LINE_AT = {}           # opt-in (board v4): a line's new start in its shot (id -> s)
 CLIP_LINES = {}        # opt-in (board v3b): sid -> (who, text, (x, y) of the head on the 540 frame, on, off) in the clip:
                        # one bubble placed on the window's first frame, its layer laid on every frame of the window
 TIMES_OUT = [None]     # opt-in (board v3): write each shot's (start, length) as the board placed it
@@ -343,6 +344,10 @@ def main():
     speech.series_look()
     os.makedirs(WORK, exist_ok=True)
     tm = json.load(open(TIMING))
+    for x in tm["shots"]:
+        for ln_ in x["lines"]:
+            if ln_["id"] in LINE_AT:
+                ln_["at"] = LINE_AT[ln_["id"]]
     for sid_, new in LEN_OVERRIDE.items():
         sh_ = next(x for x in tm["shots"] if x["shot"] == sid_)
         d_ = new - sh_["len"]
