@@ -52,16 +52,17 @@ def main():
     # stage 9 (17 Dec): shots 6, 8 and 9 are their approved motion (stage9/street_b.py), frame by frame; 11 from 20 Dec (swing_t7.py)
     sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
     import swing_t7 as T7                                                              # stage 9 T7 (20 Dec, Tomas: "good"): shot 11, the swing and bill2
+    import highfive_t6 as T6                                                          # stage 9 T6 (20 Dec, Tomas: A, "proceed"): shot 3, the missed high five, the laptop tucked and carried out
     import seam_t9 as T9                                                              # stage 9 T9 (20 Dec, Tomas: "proceed"): shot 14, the walk-in, the pinch, the push onto the seam
-    MOTION = {'6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {}),
+    MOTION = {'3': (T6.shot3, lambda lf: {'Hoody': (330, 905 - T6.leap(lf))}, None, T6.label3), '6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {}),
               '11': (T7.shot11, lambda lf: {'Hoody': (360, 1150)} if lf >= 52 else {}),
               '14': (T9.shot14, lambda lf: shots['14'][5] if lf >= T9.GRIP else {'Hoody': shots['14'][5]['Hoody']}, T9.bubbles)}
     for n, spec in MOTION.items():
-        fn, faces = spec[:2]; bub = spec[2] if len(spec) > 2 else None
+        fn, faces = spec[:2]; bub = spec[2] if len(spec) > 2 else None; lab = spec[3] if len(spec) > 3 else None
         sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
         for f in range(a, b + 1):
             M, z = fn(f - a); shown = bub(f - a, bubbles) if bub else [t for t in bubbles if LINE_AT.get(t[0], a) <= f]
-            surf, fails = g4.render((sh[0], sh[1], M, z, sh[4], faces(f - a), shown, sh[7])); put(f, f, 's%02d_m%02d' % (int(n), f - a), surf, fails)
+            surf, fails = g4.render((sh[0], sh[1], M, z, lab(f - a) if lab else sh[4], faces(f - a), shown, sh[7])); put(f, f, 's%02d_m%02d' % (int(n), f - a), surf, fails)
     # shots 2-13: the key pose(s) held; a bubble from its line's frame
     for n in [str(i) for i in range(2, 14)]:
         if n in MOTION: continue

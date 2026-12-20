@@ -101,10 +101,10 @@ HF = [(100, -70), 880, 1402]   # Tomas 13 Dec (B, 1 ok): MY AI walked off onto t
 PIG_SILL_X = [700]               # Tomas 13 Dec: the pig on the windowsill (left part, clear of MY AI's head on the sofa)                                                                    # the high-five palm's direction from his shoulder; MY AI's x on the desk
 
 
-def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
+def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0, hoody_dy=0, hoody_gaze=0):
     """Shots 3-4: Hoody up behind the desk, his palm up for the high five; (3) MY AI on the desk, the shut laptop under its arm,
     turning away; (4) the room empty, the palm still up. The pig on the windowsill (Tomas 13 Dec)."""
-    D = SC.DESK; bg(c, 'home'); x, gy, s = SC.CHAIR_X, SC.FLOOR_Y, HS
+    D = SC.DESK; bg(c, 'home'); x, gy, s = SC.CHAIR_X, SC.FLOOR_Y - hoody_dy, HS                 # hoody_dy (T6, opt-in, 0 = as before): his leap onto his toes
     SILL = SC.WIN[1] + SC.WIN[3] + 14                                                    # the sill's top (scene.py: rr at y + h + 14)
     pk = g2.PIG_K * .75; px, py = PIG_SILL_X[0], SILL + 26 - 74 * pk                                   # Tomas 13 Dec: the pig on the windowsill, not in front of his chest
     rr(c, px - 120, SILL - 3, 240, 20, 6); fs(c, hx('d9c2a0'), 5)                          # stage 8 (mute test: 3 of 3 read the pig as floating away): a sill board under it, deep enough to read
@@ -114,7 +114,7 @@ def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
     tR = g2.reach(shR, (shR[0] + HF[0][0], shR[1] + HF[0][1]), .88, L)                                 # hands round: the palm up for the high five, the elbow bent and out
     tL = g2.reach(shL, (shL[0] - 25, shL[1] + 100), .80, L)                                 # the other arm down at his side
     CV.FREE.clear(); CV.FREE.update({1: (tR, g2._lowbend(shR, tR, 112 * s, 104 * s, 1), None, 1), -1: (tL, g2._lowbend(shL, tL, 112 * s, 104 * s, -1), 'mitt', 1)})
-    CV.hoody2(c, x, gy, s, expr, 'light', arms=('free', 'free')); CV.FREE.clear()
+    CV.hoody2(c, x, gy, s, expr, 'light', gaze=hoody_gaze, arms=('free', 'free')); CV.FREE.clear()      # hoody_gaze (T6, opt-in, 0 = as before)
     g2.hoody_arm(c, shR, tR, s, 'fan', -1, q=1, hk=.94)                                   # the audit: the palm 6 % smaller, drawn over the rig's sleeve
     HIGHFIVE_PALM[0] = tR
     c.save(); c.rectangle(0, D['top'] + 2, D['x1'] + 20, H); c.clip(); SC.home(c); c.restore()
