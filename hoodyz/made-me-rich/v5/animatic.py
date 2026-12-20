@@ -6,7 +6,7 @@ no in-betweens, timed by timing.py.
               pincer (14e, the G5 seam camera) for its last 10 frames, so frame 785 runs into frame 0
   python3 animatic.py     writes stage8/keys/*.png, stage8/mmr5_animatic.mp4 (1080x1920, 30 fps, voices) and a 540 px copy,
                           stage8/cuts.json, and prints every key's frames and any gate miss (faces, safe zone, tails)"""
-import os, sys, json, subprocess
+import os, sys, json, subprocess, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sys.argv = sys.argv[:1]
 import g2, g4, timing as T
@@ -18,6 +18,24 @@ END_PUSH = 10                                                                   
 
 
 def shot_span(n): return [(a, b) for k, a, b in T.SHOTS if k == n][0]
+
+
+ALIVE = {'4', '5', '7', '12'}                                                    # stage 10: held shots redrawn per frame (breath, blinks, sway, wag)
+FILM_N = 786
+BLINK_OFF = 760                                                                     # the blink clock's offset: blinks in the held CUs of Eva (7, 12) and in 5 and 14, none on the seam frames
+
+
+def alive(f):
+    """Stage 10: the film's clock into the shared rigs (opt-in globals), periods that divide the loop so the seam holds;
+    alive(None) switches them off."""
+    import kit as K_; from cast import AI as A_; import cast as C_
+    K_.FRAME[0] = None if f is None else f + BLINK_OFF; A_.SWAY[0] = None if f is None else f * 45 / (FILM_N / 17)
+    C_.ST.CATFX['wag'] = 0. if f is None else 12 * math.sin(2 * math.pi * 30 * f / FILM_N)
+
+
+def breath(z, f, a):
+    """A held shot breathes: the camera's zoom +-0.4 % over 2 s, about the shot's own centre."""
+    return (z[0] * (1 + .004 * math.sin(2 * math.pi * (f - a) / 60)), z[1], z[2])
 
 
 def _talk_track():
@@ -49,7 +67,7 @@ def main():
     g2.PREV_POSE[0] = None; g4.master(lambda: g2.panel_A('slot')); cam0 = g4.seam_cam(g2.CLAW0[0])
     a, b = shot_span('1')
     for f in range(a, b + 1):
-        _AI.TALK[0] = TALK.get(f, 0.0)
+        _AI.TALK[0] = TALK.get(f, 0.0); alive(f)
         surf, fails, _ = S6.frame(min(f, 59), cam0)
         _AI.TALK[0] = 0.0
         put(f, f, 's01_f%02d' % f, surf, fails)
@@ -81,10 +99,10 @@ def main():
         fn, faces = spec[:2]; bub = spec[2] if len(spec) > 2 else None; lab = spec[3] if len(spec) > 3 else None
         sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
         for f in range(a, b + 1):
-            _AI.TALK[0] = TALK.get(f, 0.0)
+            _AI.TALK[0] = TALK.get(f, 0.0); alive(f)
             M, z = fn(f - a); shown = bub(f - a, bubbles) if bub else [t for t in bubbles if LINE_AT.get(t[0], a) <= f]
             surf, fails = g4.render((sh[0], sh[1], M, z, lab(f - a) if lab else sh[4], faces(f - a), shown, sh[7])); put(f, f, 's%02d_m%02d' % (int(n), f - a), surf, fails)
-    _AI.TALK[0] = 0.0
+    _AI.TALK[0] = 0.0; alive(None)
     # shots 2-13: the key pose(s) held; a bubble from its line's frame
     for n in [str(i) for i in range(2, 14)]:
         if n in MOTION: continue
@@ -98,14 +116,24 @@ def main():
                     nxt = [x for x in sorted(set([LINE_AT[t[0]] for t in bubbles if t[0] in LINE_AT])) if x > ls]
                     le = min([e0] + [x - 1 for x in nxt])
                     sh_ = (sh[0], sh[1], M, sh[3], lab or sh[4], sh[5], [t for t in bubbles if LINE_AT.get(t[0], a) <= ls], sh[7])
-                    surf, fails = g4.render(sh_); put(ls, le, 's%02d_k%d%s' % (int(n), i, chr(97 + j)), surf, fails)
+                    if n in ALIVE:
+                        for f in range(ls, le + 1):
+                            alive(f); surf, fails = g4.render(sh_[:3] + (breath(sh[3], f, a),) + sh_[4:]); put(f, f, 's%02d_k%d%s_%03d' % (int(n), i, chr(97 + j), f), surf, fails)
+                        alive(None)
+                    else:
+                        surf, fails = g4.render(sh_); put(ls, le, 's%02d_k%d%s' % (int(n), i, chr(97 + j)), surf, fails)
             continue
         starts = sorted(set([a] + [LINE_AT[t[0]] for t in bubbles if t[0] in LINE_AT and a < LINE_AT[t[0]] <= b]))
         for i, s in enumerate(starts):
             e = starts[i + 1] - 1 if i + 1 < len(starts) else b
             shown = [t for t in bubbles if LINE_AT.get(t[0], a) <= s]
-            surf, fails = g4.render(sh[:6] + (shown,) + sh[7:])
-            put(s, e, 's%02d_k%d' % (int(n), i), surf, fails)
+            if n in ALIVE:
+                for f in range(s, e + 1):
+                    alive(f); surf, fails = g4.render(sh[:3] + (breath(sh[3], f, a),) + sh[4:6] + (shown,) + sh[7:]); put(f, f, 's%02d_k%d_%03d' % (int(n), i, f), surf, fails)
+                alive(None)
+            else:
+                surf, fails = g4.render(sh[:6] + (shown,) + sh[7:])
+                put(s, e, 's%02d_k%d' % (int(n), i), surf, fails)
     # shot 14 (before T9): the two lines, then the push onto the seam
     if '14' not in MOTION:
      sh = shots['14']; she = shots['14e']; a, b = shot_span('14')

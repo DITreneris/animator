@@ -71,6 +71,7 @@ def arm(c, q, pose, prop=None):
     hand(c, *h_, t2, q, open_=(pose == 'wait'))
     return h_
 
+SWAY = [None]                                                         # opt-in (MMR v5 stage 10): the film's frame; None = as before
 TALK = [0.0]                                                          # opt-in (MMR v5 stage 10): a film can drive talk per frame from its voice track; 0 = as before
 
 
@@ -93,6 +94,7 @@ def myai(c, x, gy, s, eye='happy', look=(0, 0), arms=('down', 'down'), props=(No
     c.save(); c.translate(*NECK); c.rotate(math.radians(tilt)); c.translate(-NECK[0], -NECK[1])
     ax = turn * 40
     bx, by = ax + 70 * droop, -140 + 30 * droop                 # droop 0..1: patience running out, the antenna bends over
+    if SWAY[0] is not None: bx += 6 * math.sin(2 * math.pi * SWAY[0] / 45)          # opt-in (MMR v5 stage 10): the antenna sways on the film's clock
     if droop: c.move_to(ax, -90); c.curve_to(ax, -128, bx - 20 * droop, by - 30, bx, by + 8)
     else: c.move_to(ax, -90); c.line_to(ax, -132)
     c.set_source_rgb(*INK); c.set_line_width(9); c.stroke()

@@ -224,4 +224,6 @@ Still open: the swing as an uptimez canon row; the YouTube title.
 |---|---|---|---|
 | Talk glow | 20 Dec | MY AI's antenna glows and its visor squashes with its own voice, per frame from the line's loudness (`animatic._talk_track`; `myai.TALK`, opt-in in the shared rig, 0 = as before): shot 1 F40 "Trust me.", shot 8 F395 "Reinvesting.", shot 14 F756 "You said...". In shot 1 the "Trust me." bubble covers the antenna, so only the visor shows it (open). | animatic gate, G5 |
 
+| Alive | 20 Dec | The held shots 4, 5, 7, 12 drawn per frame with a breathing camera (+-0.4 % over 2 s); everyone blinks and Hoody's hair bobs on the film's clock (`kit.FRAME`, `eva_head` reads it), MY AI's antenna sways (`myai.SWAY`, 17 cycles a loop), the cat's tail wags (`CATFX['wag']`, 30 a loop); all opt-in in the shared rigs. `BLINK_OFF = 760`: blinks in 5 (F212), 7 (F350), 12 (F605), 14 (F710), none on the seam frames; none found for Hoody in 4. | animatic gate, G5, continuity (no spike in 4, 5, 7, 12) |
+
 Open for stage 11 (sound): `h_oh_hope` starts at F668, but since T8 the bill lands on F656 and the grin is F663: move it to ~F660-663.
