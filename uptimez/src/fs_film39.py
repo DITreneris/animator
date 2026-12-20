@@ -3,6 +3,12 @@
   the edge); the shredder out of "It found nothing." (3.3), as v36 did in 1.2.
 - M2: "Young man." below the phone, the tail up to the side of her mouth (it crossed the phone).
 - M3: Don's bump in the opening once we cut back to him (2.12 s on); frame 0 stays without it (the loop).
+- M4 (20 Dec): LAST WEEK drops the plan's own five strips (episode 9's plan cut in five, no tape) into the bin, the
+  bin emptied of episode 9's confetti (plan_clean, BIN_GLASS). Pam's hands on the plan stay as they are (his pick).
+- M5: Mom's stretch 14.1 -> 13.1 s: the wide lick out (round already licks), the travel kept (his pick A: the wet thumb
+  on its way builds the gross-out); zoom 0.6, round 0.6, scrub 1.0.
+- M6: the glance 1.0 s (he freezes); LAST WEEK 2.0 s with his navy vest in frame (whose hand); the glance's shredder
+  raised into frame (its window and label were cut) and empty (Pam has the strips) - glance39.
 Below: v38's notes.
 FIRST SEARCH (episode 10): film v38 (25 Nov). fs_film37.py is kept.
 - the cold open: the gag comes first. The film's last slam (the loop) runs along the wall at frame 0, the nail
@@ -237,19 +243,19 @@ LIST = [
     ("N", [("like", "7.1", 0.6, None)]),
     ("M", [("comments", "6.2b", 2.4, "p1")]),
     ("L2", [("hussy", "momdesk", None, "7.5")]),
-    ("N3", [("zoom", "mzoom", 0.8, None), ("youngman", "mzoom2", None, "7.1")]),
-    ("O", [("round", "7.2", 0.7, None)]),
-    ("O2", [("lick", "tlick", 0.6, None)]),
+    ("N3", [("zoom", "mzoom", 0.6, None),           # v39 M5: 0.8
+          ("youngman", "mzoom2", None, "7.1")]),
+    ("O", [("round", "7.2", 0.6, None)]),               # v39 M5: 0.7
     ("O3", [("mouth", "tmouth", 0.9, None)]),
-    ("O4", [("travel", "ttravel", 0.6, None)]),
-    ("O5", [("scrub", "tbald", 1.1, None)]),
+    ("O4", [("travel", "ttravel", 0.6, None)]),          # v39 M5: kept (the wet thumb on its way: the gross-out builds)
+    ("O5", [("scrub", "tbald", 1.0, None)]),             # v39 M5: 1.1; the wide lick is out (round already licks)
     ("P", [("eww", "7.4", None, "7.4")]),
     ("T", [("week", "week", 1.1, None)]),
     ("T2", [("write", "stupidcu", 2.3, None)]),
     ("RET", [("ret", "ret", 0.9, None)]),
     ("H", [("h1", "h51", 0.4, None), ("h2", "h51", None, "5.2")]),
-    ("I", [("glance", "5.2b", 0.5, None)]),
-    ("J", [("memory", "memory", 1.4, None)]),
+    ("I", [("glance", "5.2b", 1.0, None)]),            # v39 M6: 0.5, he freezes on it
+    ("J", [("memory", "memory", 2.0, None)]),          # v39 M6: 1.4
     ("X", [("x1", "huddle", None, "x1"), ("x2", "huddle2", None, "x2")]),
     ("X3", [("x3", "robot", None, "x3")]),
     ("Q", [("hug", "hug", None, "8.1")]),
@@ -270,7 +276,7 @@ CUR_SHOTNAME = [None]
 LOOPING = [False]                                          # True while the film's frames (not the look-ahead) are drawn
 CUR_BEAT = [None]
 EXTRA = {"b": {"card": True}, "h2": {"cl_look": (1, -0.2), "cl_face": "suspicious"}, "h1": {"cl_face": "suspicious"}}
-STATE = {"plancu": "8.2", "stupidcu": "9.2", "mzoom": "7.1", "mzoom2": "7.1", "photo": "3.2", "sees": "7.2", "mstern": "6.1b", "tap": "3.2", "payok": "3.2", "tmouth": "7.3", "tbald": "7.3", "h51": "5.1", "tlick": "7.3", "ttravel": "7.3", "tscrub": "7.3", "open": "1.1a", "red": "3.1", "term": "3.1", "flirt": "1.2", "bshot": "1.2", "paid": "3.2", "fright": "3.3", "memory": "5.2c", "momdesk": "6.1b", "show": "8.2",
+STATE = {"plancu": "8.2", "stupidcu": "9.2", "mzoom": "7.1", "mzoom2": "7.1", "photo": "3.2", "sees": "7.2", "mstern": "6.1b", "tap": "3.2", "payok": "3.2", "tmouth": "7.3", "tbald": "7.3", "h51": "5.1", "tlick": "7.3", "ttravel": "7.3", "tscrub": "7.3", "open": "1.1a", "red": "3.1", "term": "3.1", "flirt": "1.2", "bshot": "1.2", "paid": "3.2", "fright": "3.3", "memory": "5.2c", "5.2b": "5.2b", "momdesk": "6.1b", "show": "8.2",
          "fury": "8.2", "week": "9.2", "ret": "5.1", "huddle": "5.3", "huddle2": "5.3", "robot": "5.3", "hug": "7.5",
          "leave": "8.2"}
 BUMPED = {"PH", "S", "B", "C", "E", "F", "M", "N2", "O", "O2", "O3", "O4"}
@@ -745,6 +751,56 @@ def _stupidcu(k, t, c):
     ellipse(k, hx - 20, hy - 14, 10, 15, pb.SKIN, 1706, shadow=False, lw=2)      # the thumb, along the case
 
 
+def glance39(k):
+    """v39 M6: I, his eyes dart to the shredder near the lens (storyboard f7_5_2b), the shredder raised so its window and
+    label are in frame (they were cut by the bottom edge), and its bin empty: Pam has the strips (she tapes them)."""
+    def draw(k_):
+        def ex(k2, o):
+            hx, hy = o["don"]["head"]
+            c = k2.c
+            c.save(); c.translate(hx - 30, hy - 26)                                        # a drop of sweat
+            c.move_to(0, -14); c.curve_to(7, -2, 8, 6, 0, 8); c.curve_to(-8, 6, -7, -2, 0, -14); c.close_path()
+            c.set_source_rgb(0.75, 0.88, 1.0); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(1.6); c.stroke()
+            c.restore()
+        sb.CAM4[0] = (446, F - 166, 6.4)
+        try:
+            sb.scene(k_, cl=False, sf=False, rb=False, pm=False, mm=False,
+                     dn=dict(x4=True, x=440, face="shock", look=(1.8, 1.2)), extra=ex)
+        finally:
+            sb.CAM4[0] = None
+        c = k_.c
+        c.save(); c.translate(420, GLANCE_Y); c.scale(3.2, 3.2)
+        ac.shredder(k_, 0, 0, 1.0, fill=0.0)
+        rect(k_, -20, -40, 40, 14, (0.86, 0.10, 0.12), 41, shadow=False, lw=1.4)
+        c.restore()
+    sb._warp(k, draw, "high")
+
+
+GLANCE_Y = 932                                              # v39 M6: was 1060
+
+
+STRIP_W = 34                                                # v39 M4: a strip in LAST WEEK, px (the plan's fifth)
+BIN_GLASS = (151, 634, 238, 232)                            # v39 M4: the bin's window in episode 9's picture (x, y, w, h)
+_CLEAN = [None]
+
+
+def plan_clean():
+    """v39 M4: the plan of his ten garages, whole and untaped (episode 9's drawing), to cut the falling strips from."""
+    if _CLEAN[0] is None:
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 400, 400); surf.set_device_scale(2, 2)
+        old = ac.GARAGES[0], ac.TITLE[0]
+        ac.GARAGES[0], ac.TITLE[0] = True, True
+        try:
+            ac.plan_open(Ctx(cairo.Context(surf), 0), 100, 100, 1.0, 740)
+        finally:
+            ac.GARAGES[0], ac.TITLE[0] = old
+        surf.flush()
+        a = np.frombuffer(surf.get_data(), np.uint8).reshape(400, 400, 4)[:, :, 3]
+        ys, xs = np.where(a > 0)
+        _CLEAN[0] = (surf, xs.min() / 2.0, ys.min() / 2.0, xs.max() / 2.0, ys.max() / 2.0)
+    return _CLEAN[0]
+
+
 def memory(k):
     """J (v25): LAST WEEK. The roll really goes in: it sinks into the slot under Don's finger, the shredder shakes,
     strips drop into the bin. (The picture is episode 9's; the part above the slot is slid down under a clip.)"""
@@ -759,15 +815,27 @@ def memory(k):
     cc.set_source_surface(base, 0, 0); cc.paint()
     cc.save(); cc.rectangle(196, 0, 150, 414); cc.clip(); cc.set_source_surface(base, 0, dy); cc.paint(); cc.restore()
     cc.set_line_cap(1)                                                                      # strips, into the bin
+    psurf, px0, py0, px1, py1 = plan_clean()                 # v39 M4: the plan's own five strips (the ones Pam tapes),
+    pw = (px1 - px0) / 5.0; ph = py1 - py0                   # not confetti
+    ss = STRIP_W / pw
+    bs = base.get_data(); stride = base.get_stride()          # the bin's glass, emptied of episode 9's confetti
+    gb, gg, gr = bs[660 * stride + 270 * 4], bs[660 * stride + 270 * 4 + 1], bs[660 * stride + 270 * 4 + 2]
+    cc.set_source_rgb(gr / 255.0, gg / 255.0, gb / 255.0); cc.rectangle(*BIN_GLASS); cc.fill()
+    cc.save(); cc.rectangle(*BIN_GLASS); cc.clip()
     rng = np.random.default_rng(7)
-    for i in range(int(24 * feed)):
-        u = min(1.0, (feed - i / 24.0) * 3.2)
-        x_ = 165 + rng.random() * 200
-        y_ = 628 + (160 + rng.random() * 60) * u * u
-        a_ = 1.57 + (rng.random() - 0.5) * (0.4 + 2.2 * u)
-        for col, lw in (((0.10, 0.16, 0.36), 11), ((0.30, 0.52, 0.95), 7)):
-            cc.set_source_rgb(*col); cc.set_line_width(lw)
-            cc.new_path(); cc.move_to(x_, y_); cc.line_to(x_ + 44 * math.cos(a_), y_ + 44 * math.sin(a_)); cc.stroke()
+    for i, j in enumerate((3, 0, 4, 1, 2)):
+        u = min(1.0, max(0.0, (feed - i / 5.0) * 2.6))
+        if u <= 0:
+            continue
+        x_ = 196 + 38 * i + rng.random() * 10
+        y_ = 600 + 196 * u * u                               # down to the bin's floor, leaning on each other
+        a_ = (0.35 + 0.35 * rng.random()) * u * (1 if i % 2 else -1)
+        cc.save(); cc.translate(x_, y_); cc.rotate(a_); cc.scale(ss, ss)
+        cc.rectangle(-pw / 2, -ph / 2, pw, ph); cc.save(); cc.clip()
+        cc.set_source_surface(psurf, -pw / 2 - (px0 + j * pw), -ph / 2 - py0); cc.paint(); cc.restore()
+        cc.set_source_rgb(*INK); cc.set_line_width(1.6 / ss); cc.rectangle(-pw / 2, -ph / 2, pw, ph); cc.stroke()
+        cc.restore()
+    cc.restore()
     sb._FB[0] = comp
     jit = 2.5 * math.sin(2 * math.pi * 14 * t) if 0.25 < t < 1.15 else 0.0
     try:
@@ -788,6 +856,9 @@ def memory(k):
         c.new_path(); c.move_to(300, -40); c.line_to(276, yy - 96); c.stroke()
     for col, lw in ((INK, 100), ((0.12, 0.17, 0.33), 92)):                                   # his vest's armhole
         c.set_source_rgb(*col); c.set_line_width(lw); c.new_path(); c.move_to(304, -60); c.line_to(298, -14); c.stroke()
+    for col, lw in ((INK, 64), ((0.12, 0.17, 0.33), 56)):     # v39 M6: his navy vest over the shoulder, in frame (whose hand)
+        c.set_source_rgb(*col); c.set_line_width(lw); c.set_line_cap(cairo.LINE_CAP_BUTT)
+        c.new_path(); c.move_to(352, -10); c.line_to(334, yy - 150); c.stroke()
     sb.thumb(k, 268, yy, 1.15, sb.SKIN_DON, ang=0.0, who="don")
 
 
@@ -2363,7 +2434,7 @@ def build(d, S=1, music="A"):
     sb._post_card_surface()
     for name, fn in (("open", opening), ("red", f4.red), ("fright", f4.fright), ("memory", memory),
                      ("momdesk", momdesk25), ("show", show19), ("fury", fury19), ("week", week), ("ret", ret),
-                     ("leave", leave), ("stupidcu", stupidcu), ("term", term), ("flirt", flirt), ("h51", h51), ("tlick", tlick), ("ttravel", ttravel), ("tscrub", tscrub), ("tap", tap), ("payok", payok), ("photo", photo), ("sees", sees), ("mstern", mstern), ("mzoom", mzoom), ("mzoom2", mzoom2), ("tmouth", tmouth), ("tbald", tbald), ("bshot", bshot), ("paid", paid), ("huddle", huddle), ("huddle2", huddle2), ("robot", robot_cu), ("hug", hug)):
+                     ("leave", leave), ("stupidcu", stupidcu), ("term", term), ("flirt", flirt), ("h51", h51), ("tlick", tlick), ("ttravel", ttravel), ("tscrub", tscrub), ("tap", tap), ("payok", payok), ("photo", photo), ("sees", sees), ("mstern", mstern), ("mzoom", mzoom), ("mzoom2", mzoom2), ("tmouth", tmouth), ("tbald", tbald), ("bshot", bshot), ("paid", paid), ("huddle", huddle), ("huddle2", huddle2), ("robot", robot_cu), ("hug", hug), ("5.2b", glance39)):
         fns[name] = sb._with_state(STATE[name], fn)
     CAMD.update({"photo": (326, 695, 1.72), "5.2b": (470, 700, 4.0), "mstern": CAMD["momdesk"], "sees": (440, 665, 3.0), "hug": (556, 742, 2.2), "bshot": (336, 680, 1.45), "h51": (292, 700, 1.5), "paid": (110, 635, 3.0)})
     pass
