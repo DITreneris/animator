@@ -23,6 +23,9 @@ CV = g4.CV if hasattr(g4, 'CV') else g3.CV
 
 HOLD_ANG = (74, 145)          # the canon corridor for a person's arm that holds a prop (rules-hands 'The arm')
 HELD = {'5': ['cup'], '8': ['cup'], '9': ['cup'], '12': ['shades'], '13': ['cup', 'shades'], '14': ['cup', 'shades']}
+import g2 as _g2
+if _g2.EVA_SHADES_ON[0]:                                   # D6a / T8 pick D: on the steps the shades are worn, not held
+    for _k in ('13', '14'): HELD[_k] = ['cup']
 R_HOLD = {'cup': 55, 'shades': 45}
 EDGE_HANDS = {'5': [(890, 1193)]}       # declared: the passer-by's hand, its sleeve out of the right frame edge (HAND_JOBS row 5)
 ELBOW_LOW_OK = {'8': "Hoody's free arm, 'Seriously?' (Tomas 14 Dec): the elbow low and OUTSIDE his torso, the forearm rising out to the palm; the shoulder->wrist line test reads it as in",
@@ -119,8 +122,8 @@ def motion_shots():
     """The approved motion of shots 6, 8 and 9, every frame, as g4 shot tuples (the camera is the shot's own per frame)."""
     sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
     out = []
-    import swing_t7 as T7, seam_t9 as T9, highfive_t6 as T6
-    for n, fn, nf in (('3', T6.shot3, 60), ('6', SB.shot6, 60), ('8', SB.shot8, 75), ('9', SB.shot9, 45), ('11', T7.shot11, 75), ('14', T9.shot14, 96)):
+    import swing_t7 as T7, seam_t9 as T9, highfive_t6 as T6, shades_t8 as T8
+    for n, fn, nf in (('3', T6.shot3, 60), ('13', T8.shot13, 60), ('6', SB.shot6, 60), ('8', SB.shot8, 75), ('9', SB.shot9, 45), ('11', T7.shot11, 75), ('14', T9.shot14, 96)):
         for lf in range(nf):
             M, cam_ = fn(lf); out.append(('%s.%02d' % (n, lf), 'motion', M, cam_, 'ITS MONEY', {}, [], False))
     return out

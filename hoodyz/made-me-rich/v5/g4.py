@@ -127,10 +127,10 @@ def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0, hoody_dy=0, hoody_
         c.save(); c.translate(hp[0] + 6, hp[1] - 40); c.rotate(-1.35); P.laptop(c, 0, 0, .42, 'shut'); c.restore()
     neck = gy - 476 * s; return (x + (92 * 1.1 * s - 14 * s) + 140 * s, neck + 18 * s - 160 * s)    # the palm
 
-def eva_on_steps(c, expr='amused', shades=True):
+def eva_on_steps(c, expr='amused', shades=True, tilt=0.0, glint=None):
     """Hands round: g2.eva_steps, the one seated-Eva staging for shots 13 and 14."""
     step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4; seat_y = SC.STEPS_TOP + step; feet_y = SC.STEPS_TOP + 3 * step + 26
-    g2.eva_steps(c, SC.STREET_MARKS['eva_seat'][0] - 30, seat_y, feet_y, expr, shades)
+    g2.eva_steps(c, SC.STREET_MARKS['eva_seat'][0] - 30, seat_y, feet_y, expr, shades, tilt, glint)
 
 def m_shot12(c):
     """Eva at the casino door, alone, the shades in her hand; the women and MY AI gone inside (the door lit)."""

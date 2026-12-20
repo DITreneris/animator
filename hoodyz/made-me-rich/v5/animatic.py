@@ -53,8 +53,9 @@ def main():
     sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
     import swing_t7 as T7                                                              # stage 9 T7 (20 Dec, Tomas: "good"): shot 11, the swing and bill2
     import highfive_t6 as T6                                                          # stage 9 T6 (20 Dec, Tomas: A, "proceed"): shot 3, the missed high five, the laptop tucked and carried out
+    import shades_t8 as T8                                                            # stage 9 T8 (20 Dec, Tomas: D, "Proceed"): shot 13, Eva's chin and glint, the bill into the cup, ITS -> OUR on F26
     import seam_t9 as T9                                                              # stage 9 T9 (20 Dec, Tomas: "proceed"): shot 14, the walk-in, the pinch, the push onto the seam
-    MOTION = {'3': (T6.shot3, lambda lf: {'Hoody': (330, 905 - T6.leap(lf))}, None, T6.label3), '6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {}),
+    MOTION = {'3': (T6.shot3, lambda lf: {'Hoody': (330, 905 - T6.leap(lf))}, None, T6.label3), '13': (T8.shot13, lambda lf: shots['13'][5], None, T8.label13), '6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {}),
               '11': (T7.shot11, lambda lf: {'Hoody': (360, 1150)} if lf >= 52 else {}),
               '14': (T9.shot14, lambda lf: shots['14'][5] if lf >= T9.GRIP else {'Hoody': shots['14'][5]['Hoody']}, T9.bubbles)}
     for n, spec in MOTION.items():
