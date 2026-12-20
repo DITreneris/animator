@@ -827,5 +827,33 @@
    "pose": "insert",
    "lean": null
   }
+ },
+ "C3": {
+  "who": "client",
+  "shot": "1.5a",
+  "shots": [
+   "1.5a"
+  ],
+  "insert": true,
+  "cam": [
+   631.8,
+   430,
+   6.0
+  ],
+  "mat": [
+   6.0,
+   0.0,
+   0.0,
+   6.0,
+   -3520.7999999999997,
+   -2100.0
+  ],
+  "anchor": {
+   "x": 0.0,
+   "feet": 0.0,
+   "s": 1.0,
+   "pose": "insert",
+   "lean": null
+  }
  }
 }

@@ -89,7 +89,7 @@ def _meta():
     return _json.load(open(_os.path.join(_OUT, "poses.json")))
 
 
-def paste_pose(k, pid, x, feet, s, lean=0.0):
+def paste_pose(k, pid, x, feet, s, lean=0.0, sx=1.0):
     """the pose's cut-out in this rig's coordinates: the work frame's pixels -> its world -> rig-relative -> here"""
     import cairo
     m = _meta()[pid]
@@ -97,7 +97,7 @@ def paste_pose(k, pid, x, feet, s, lean=0.0):
     cx, cy, z = m["cam"]
     c = k.c
     c.save()
-    c.translate(x, feet); c.rotate((lean or 0.0) - (a.get("lean") or 0.0)); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
+    c.translate(x, feet); c.scale(sx, 1.0); c.rotate((lean or 0.0) - (a.get("lean") or 0.0)); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
     if "mat" in m:                     # the rig was drawn inside a turned frame (Don asleep): undo the work frame's own matrix
         w = cairo.Matrix(*m["mat"]); w.invert()
         c.transform(w); c.scale(0.5, 0.5)
@@ -345,10 +345,10 @@ def install_client():
     _ORIG["client"] = cp.client
 
     def client(k, x, feet, s=1.0, pose="open", face="bored", look=(0, 0), seed=900, turn=0.0, hands=None):
-        if "C1" in POSES_ON and pose == "open" and hands is None and not turn and s >= 0.4:
+        if "C1" in POSES_ON and pose == "open" and hands is None and abs(turn) <= 0.3 and s >= 0.4:
             with BH.no_hands():
                 o = _ORIG["client"](k, x, feet, s, pose, face, look, seed, turn, hands)
-            if not DRY[0] and paste_pose(k, "C1", x, feet, s):
+            if not DRY[0] and paste_pose(k, "C1", x, feet, s, sx=1 - 0.18 * abs(turn)):   # a turn squeezes his body (3.6)
                 PASTED.append(("client", "C1"))
             return o
         return _ORIG["client"](k, x, feet, s, pose, face, look, seed, turn, hands)

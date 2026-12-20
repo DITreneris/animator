@@ -34,3 +34,5 @@ Order: by how many shots the pose carries (the most first).
 
 Not here yet (action inserts and patches, step 8): Sofía G6 (2.1, 2.3 seated with the clipboard: her hands are under the seat cut, a patch on the finished still),
 Sofía G7 (2.5i insert), Father G4 (6.2, K2 unlocked: K2 v8), Don D3's insert (3.4b). Don's 1.2 (his fist round the mug) is Tomas's lock: not touched.
+
+| 22 | `C3` | client | 1.5a | 1.5a | insert: his hand pushes the folded sheet wedge under the chair's short leg (hand and sheet one cut-out; try 1 spiky knuckles, try 2 kept). 3.6 takes C1, squeezed by his turn (20 Dec) |

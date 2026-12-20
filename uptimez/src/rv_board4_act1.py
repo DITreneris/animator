@@ -305,6 +305,9 @@ def s15(key):
             c.save(); c.translate(LEG[0] + 6, LEG[1] - 2); c.rotate(-0.10)
             p2.wedge(k, 0, 0, CS); c.restore()
             rh.prop(k, "the folded sheet", LEG[0] - 4, LEG[1] - 12, 26, 14)
+            import rv_gemini_hands as gh
+            if gh.lay_here(k, "C3", "client"):                 # 20 Dec: his push = the Gemini paint (hand and sheet)
+                return {}
             _arm_to(k, (LEG[0] + 26, LEG[1] - 2), w, ("pinch", "pinch"))   # try 2: the pinch on the sheet's end,
                                                                           # pushing left along the floor
         else:                                                  # the leg down on the wedge, the hand gone

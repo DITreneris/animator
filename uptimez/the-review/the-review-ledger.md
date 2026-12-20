@@ -199,3 +199,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 20 Dec | hands 8 | G4 6.2: Gemini refused twice; Tomas "B": 6.2 stays K2 v7; step 8 closed | committed |
 | 20 Dec | hands 9 | size gate: pasted people left to the 4x look; the Client head logged (client_of exec globals, H13): 3.6 measured -1.4 %, gate 0; uptimez branch e16-pose-rows (row + 38 MB of work frames, prompts, cuts) committed locally, waits for "suliek" | committed |
 | 20 Dec | hands 9 | Tomas "suliek": uptimez PR #57 merged (b5b2b85), canon_sync --pull, lock at b5b2b85, self-test pass. Step 9 done | pushed |
+| 20 Dec | hands 8b | Client: 3.6 = C1 squeezed by the turn (paste_pose sx); 1.5a = new insert C3 (Gemini try 2; try 1 spiky knuckles kept as history); 71 stills, gate {}, size gate 0; Tomas "good" | committed |
