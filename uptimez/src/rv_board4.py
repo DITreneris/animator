@@ -42,7 +42,7 @@ _gh.install()
 _gh.POSES_ON.add("D-stand")                             # 19 Dec (steps 7b): Don's standing rest = Gemini (rv_gemini_work)
 _gh.POSES_ON.update({"D-sleep", "D-fists"})                # 20 Dec (step 7b): Don asleep on the throne, fists on hips = Gemini
 _gh.install_poses()
-_gh.POSES_ON.add("F5")                                  # 19 Dec (step 7, Tomas "Taip, imk"): Father at rest = The Big Bang's W2 paint
+_gh.POSES_ON.update({"F5", "F4"})                                  # 19 Dec (step 7, Tomas "Taip, imk"): Father at rest = The Big Bang's W2 paint
 _gh.install_father()
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
 CS = S.MARKS["chair"][2]                 # the chair's scale on the set (0.60)

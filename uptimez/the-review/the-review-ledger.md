@@ -183,3 +183,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 19 Dec | H-steps 7, 7b | Gemini work frames | v1 | `src/rv_gemini_work.py` → `the-review/gemini_hands/`: 21 poses (Father 10, Client 1, Don 10), work frame + prompt each, `poses.json`, `index.md`; camera pushed in per pose, 8 moved after looking (a hand cut off); no film drawing changed | Tomas ("proceed") | looked at, full sheet | 1 (+1 camera fix) | — |
 | 20 Dec | hands 7/7b | D-stand = Gemini try 1 (Tomas "a"), F5 = The Big Bang W2 cut-out; 14 + 4 stills changed, hand gate 0; Tomas "tinka" | committed, not pushed |
 | 20 Dec | hands 7b | Don D-sleep and D-fists (Gemini) in the film; 11 stills changed, hand gate 0, loop seam 7.2 = 1.1a kept; Tomas "taip" | committed, not pushed |
+| 20 Dec | hands 7 | Father F4 (4.2b) = W2 hands turned at the wrist, one hand (the other behind Don's); gate 0; Tomas "tinka" | committed, not pushed |
