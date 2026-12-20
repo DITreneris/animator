@@ -166,3 +166,19 @@ def fingers(c,f):
     c.set_source_rgb(*col(I)[:3]);c.set_line_width(2.6)
     for x in (-9,2,13):c.move_to(x,-15);c.line_to(x,-6);c.stroke()
     c.restore()
+
+# r5c: MY AI's chest disc is a window, like a piggy bank's: after the post the coin shows in it
+# (a short gold glint as it lands), all through Hoody's frame, and is gone by the time MY AI is
+# back at the top.
+def coin_window(c,x,y,alpha=1.,glint=0.):
+    if alpha<=0:return
+    from draw import coin as _coin
+    c.save();c.push_group()
+    if glint>0:
+        c.set_source_rgba(1,.82,.25,.55*glint);c.arc(x,y,24+14*glint,0,2*pi);c.fill()
+    dot(c,x,y,23,'BFD3E6',4)                 # the glass
+    c.save();c.arc(x,y,21,0,2*pi);c.clip()
+    _coin(c,x,y+5,17)                        # the coin lies at the bottom of the window
+    c.set_source_rgba(1,1,1,.35);c.move_to(x-14,y-8);c.line_to(x-4,y-17);c.set_line_width(4);c.stroke()   # glass shine
+    c.restore()
+    c.pop_group_to_source();c.paint_with_alpha(alpha);c.restore()

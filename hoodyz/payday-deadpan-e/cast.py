@@ -330,6 +330,10 @@ def ai(c,f):
         t=hold(f,538,547,556,558)+hold(f,559,562,POST[1],POST[1]+4)
         dot(c,*chest(f),23*t,'18293A',3)
         box(c,x-18,chest(f)[1]-4,36,8,'FEC62D',4)
+    if f>=POST[1]-1:
+        # r5c: the coin is now behind the window in its chest, with one glint as it lands
+        import award as _AW
+        _AW.coin_window(c,x+turn*22*S,chest(f)[1],ramp(f,POST[1]-1,POST[1]+1),hold(f,POST[1],POST[1]+1,POST[1]+3,POST[1]+9))
     for q in (-1,1):
         a,e,h=robot_arm(f,q)
         pipe(c,[a,e,h],milk,20,4.7)

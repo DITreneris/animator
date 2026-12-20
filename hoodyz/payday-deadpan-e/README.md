@@ -14,7 +14,7 @@ A 19.2-second seamless loop for ME + MY AI. The film has 577 frames at 30 fps, 1
 
 - r1–r3: evening sky, no game tones or sweat, uneven breathing; the warped clock (`loopback.py`) adds a reaction beat and a loop reset in which the boss and the manager tip their piles into their desk drawers; manager hands on both sides of his stack; a 1.5× push-in on the basement.
 - r4: MY AI is a vending machine. It takes the coin from Hoody's palm and posts it into its chest; an "Employee of the Month" frame with his photo slides out of its side and goes into his empty palm (`award.py`). He looks at us, blinks, hangs the frame on a nail, and while the building resets it melts away.
-- r5: a flicker of hope on Hoody's face as the frame comes out; the lift rides play 1.3× faster (`edit.RIDES`; 1.7× sped up his crank too much), 20.6 s → 19.2 s; a smooth wax melt.
+- r5: a flicker of hope on Hoody's face as the frame comes out; the lift rides play 1.3× faster (`edit.RIDES`; 1.7× sped up his crank too much), 20.6 s → 19.2 s; a smooth wax melt; the coin shows in a window in MY AI's chest (r5c, after the cold test).
 
 ## Build on Linux or WSL
 

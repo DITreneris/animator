@@ -79,6 +79,7 @@ def ai_reset(c,n):
     k=win(n,0,14)                       # arms travel from the thumb to the frame-0 rest
     turn=-.42*(1-win(n,2,15))
     R.A.myai(c,x,y,S,eye='open',look=(0,-6*win(n,2,8)+6*win(n,12,17)),arms=(None,None),turn=turn,tilt=0)
+    AW.coin_window(c,x+turn*22*S,y-130*S,1-win(n,20,34))     # r5c: the coin in its chest, gone by the top
     rel_start={-1:(510-X,1476-BOT),1:(682-X,1414-BOT)}
     for q in (-1,1):
         sh=(x+q*72*S,y-168*S)
