@@ -40,7 +40,7 @@ import rv_gemini_hands as _gh                           # 19 Dec (hands plan ste
 _gh.SOFIA_STAND[0] = True                               # rest hands in pose "stand" = the Gemini cut-out (5.1, 6.3a)
 _gh.install()
 _gh.POSES_ON.add("D-stand")                             # 19 Dec (steps 7b): Don's standing rest = Gemini (rv_gemini_work)
-_gh.POSES_ON.update({"D-sleep", "D-fists", "D-palms", "D-52", "D-point", "D-510", "D-report", "D-back", "D-back2"})                # 20 Dec (step 7b): Don asleep on the throne, fists on hips = Gemini
+_gh.POSES_ON.update({"D-sleep", "D-fists", "D-palms", "D-52", "D-point", "D-510", "D-report", "D-back", "D-back2", "G7", "D3"})                # 20 Dec (step 7b): Don asleep on the throne, fists on hips = Gemini
 _gh.install_poses()
 _gh.POSES_ON.update({"F5", "F4", "F3", "F3h", "FS2", "FS1", "FS3", "F1", "F2", "F6", "C1"})                                # 19 Dec (step 7, Tomas "Taip, imk"): Father at rest = The Big Bang's W2 paint
 _gh.install_father()

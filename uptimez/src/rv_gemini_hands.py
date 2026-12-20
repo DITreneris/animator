@@ -363,3 +363,18 @@ def back_pid(arm):
         if pid in POSES_ON and tuple(arm) == a:
             return pid
     return None
+
+
+# ---- inserts (20 Dec, step 8): the hand painted on the insert itself, laid in the shot's own units -------------------
+MARKS = {}
+
+
+def lay_here(k, pid, who):
+    """in a shot's draw, where its coded hand was: the work render records the matrix here (MARKS), the film lays
+    the cut-out with it (poses.json "mat", anchor 0, 0, 1). Returns True when the coded hand must not be drawn."""
+    if pid not in POSES_ON:
+        MARKS[pid] = tuple(k.c.get_matrix())
+        return False
+    if not DRY[0] and paste_pose(k, pid, 0.0, 0.0, 1.0):
+        PASTED.append((who, pid))
+    return True
