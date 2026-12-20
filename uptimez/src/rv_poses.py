@@ -153,6 +153,9 @@ def don_sprawl(k, var="A", s=0.60, face="squint", report=False, arms=None, hands
         c.save(); c.translate(hx + 6, hy - 40 * s); c.rotate(-0.1); c.scale(1.0, 0.7)
         import rv_props as pr
         pr.report(k, 0, 0, 1.1); c.restore()
+        import rv_gemini_hands as gh
+        c.save(); c.rectangle(hx - 400, hy - 2000, 800, 2000 + 4 * s); c.clip()   # opt-in (E16, 20 Dec): the
+        gh.relay_over_report(k); c.restore()                                    # Gemini hand and mug on the report
     c.restore()
     return o
 

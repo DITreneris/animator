@@ -31,7 +31,7 @@ import rv_board4 as B
 A6 = ALL.A6
 EP = B.EP
 FPS, DRAW = 30, 15
-V = "v3"
+V = "v4"
 SPANS = [("1.1a", 0.40), ("1.1c", 0.55), ("1.1b1", 0.20), ("1.1b2", 0.28), ("1.2", 1.86)]
 
 
@@ -112,6 +112,7 @@ def spec_11b2(u):
     return sp
 
 
+KEY12_CUT = 0.45                    # s into 1.2: the cut to the mug up ("Pam!")
 HOLD_12 = [True]                    # v3: 1.2 is the board's approved still, held (the cup already up in his locked
                                     # fist); False = v2's coded rise
 
@@ -125,8 +126,17 @@ def drawing(sid, u, dur):
         return spec_11b1(u)
     if sid == "1.1b2":
         return spec_11b2(u)
-    if sid == "1.2" and HOLD_12[0]:
-        return None                                  # v3 (Tomas: the grip plays badly in the rise): the approved still
+    if sid == "1.2" and HOLD_12[0]:                  # v4 (grill A): two Gemini keys, cut on "Pam!": the mug on the floor
+        if u * dur < KEY12_CUT:                      # by his hand (D-back + mug), then 1.2's mug up (D-12)
+            sp = A1.s12()
+
+            def draw(k):
+                p2.report(k, B.DON_FLOOR[0] + 70, B.DON_FLOOR[1] + 4, 0.45, u=0.0)
+                o = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, 8, 0))
+                return {"don": o["head"]}
+            sp["draw"] = draw
+            return sp
+        return None
     if sid == "1.2":
         keep = A1.ARM_UP
         t = u * dur
@@ -165,7 +175,8 @@ def main():
         for i in range(frames):
             j = i - i % (FPS // DRAW)                  # a new drawing every 2 frames
             u = j / max(1, frames - 1)
-            key = (sid, j) if not (sid == "1.1a" or (sid == "1.2" and HOLD_12[0])) else (sid, 0)
+            key = (sid, j) if not (sid == "1.1a" or (sid == "1.2" and HOLD_12[0])) else \
+                (sid, 0 if sid == "1.1a" else int(j / FPS >= KEY12_CUT))
             if key not in cache:
                 im, faults = render_one(sid, u, dur)
                 cache = {key: im}

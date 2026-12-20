@@ -145,6 +145,7 @@ def install_poses():
                 o = _ORIG["don"](k, x, feet, s, pose, face, look, knee, lean, chin, hands)
             if not DRY[0] and paste_pose(k, pid, x, feet, s, lean):
                 PASTED.append(("don", pid))
+            LAST_DON[0] = (tuple(k.c.get_matrix()), pid, x, feet, s, lean)   # 20 Dec: for a re-lay over the report (K1)
             return o
         return _ORIG["don"](k, x, feet, s, pose, face, look, knee, lean, chin, hands)
     dp.don = don
@@ -353,6 +354,22 @@ def install_client():
             return o
         return _ORIG["client"](k, x, feet, s, pose, face, look, seed, turn, hands)
     cp.client = client
+
+
+LAST_DON = [None]
+OVER_REPORT = {"D-sleep"}           # 20 Dec (Tomas B): his left hand and the mug lie ON the report: laid again after it
+
+
+def relay_over_report(k):
+    """K1: the D-sleep cut-out laid again after the report (the mug and his left hand are on top of it)"""
+    import cairo
+    if DRY[0] or LAST_DON[0] is None or LAST_DON[0][1] not in OVER_REPORT or LAST_DON[0][1] not in POSES_ON:
+        return
+    m, pid, x, feet, s, lean = LAST_DON[0]
+    c = k.c
+    c.save(); c.set_matrix(cairo.Matrix(*m))
+    paste_pose(k, pid, x, feet, s, lean)
+    c.restore()
 
 
 BACK_POSES = {"D-back": (-8, 0, 8, 0), "D-back2": (-30, 25, 35, -30), "D-12": (-8, 0, 100, -45)}   # D-12: 1.2, the cup up (20 Dec)   # rv_poses.don_on_back's arms (20 Dec)
