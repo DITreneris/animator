@@ -1,0 +1,58 @@
+{
+ "r1": {
+  "fps": 12,
+  "seq": "MEEECECXXXACECMOUCCCAAMMAAEMEX",
+  "parts": [
+   [
+    0.0,
+    0.61
+   ],
+   [
+    0.86,
+    2.45
+   ]
+  ]
+ },
+ "r2": {
+  "fps": 12,
+  "seq": "AFECMACECCCMAMXXXXCEEMFCULAEEFX",
+  "parts": [
+   [
+    0.0,
+    1.2
+   ],
+   [
+    1.45,
+    2.53
+   ]
+  ]
+ },
+ "r3": {
+  "fps": 12,
+  "seq": "CACEEAUCCEEEOUEEMECECXXXCUMCACEMMMCECCCACCFCMAFCMOCXXXXXCAUCCUECCX",
+  "parts": [
+   [
+    0.0,
+    1.77
+   ],
+   [
+    2.02,
+    4.3
+   ],
+   [
+    4.7,
+    5.47
+   ]
+  ]
+ },
+ "r4": {
+  "fps": 12,
+  "seq": "CEUUOCUCMCCMECUME",
+  "parts": [
+   [
+    0.0,
+    1.4
+   ]
+  ]
+ }
+}

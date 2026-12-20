@@ -2711,8 +2711,43 @@ RUBY_LABELS = (("onair", "01 ON AIR"), ("offair", "02 OFF AIR"), ("empathy", "03
                ("rage", "04 CONTROLLED RAGE"), ("breaking", "05 BREAKING NEWS"), ("dead", "06 DEADPAN"))
 
 
+BLINK = [None]    # opt-in (19 Dec, HERO SAVES TWO v2.2): a lid value for both eyes, e.g. 7 closed, 1 half
+TALK = [None]     # opt-in (19 Dec, HERO SAVES TWO): a viseme code draws a speaking mouth in face_ruby; None/"X" = as before
+VISEMES = ("X", "M", "A", "E", "O", "U", "F", "C", "L")
+
+
+def _talk_mouth(k, x, my, v):
+    """Ruby's speaking mouths, from her TV smile (BERRY lips, as the star smile; widths near the star's): M closed
+    (m/b/p), A wide open, E wide and low, O round, U small round (w/oo), F teeth on the lip (f/v), C a small open (most
+    consonants), L open with the tongue up."""
+    keep = LIPS_NOW[0]
+    LIPS_NOW[0] = BERRY
+    try:
+        if v == "M":
+            _lips7(k, x, my, 17, up=2.5)
+        elif v == "A":
+            _smile_open(k, x, my + 1, 18, 14)
+        elif v == "E":
+            _smile_open(k, x, my, 20, 7)
+        elif v == "O":
+            _smile_open(k, x, my + 1, 11, 12, teeth=False)
+        elif v == "U":
+            _smile_open(k, x, my + 1, 8, 8, teeth=False)
+        elif v == "F":
+            _smile_open(k, x, my, 16, 4)
+        elif v == "L":
+            _smile_open(k, x, my, 16, 10)
+            c = k.c; c.set_source_rgb(0.80, 0.36, 0.42); c.arc(x, my + 2, 4.5, 3.14159, 0); c.fill()
+        else:
+            _smile_open(k, x, my, 17, 6)
+    finally:
+        LIPS_NOW[0] = keep
+
+
 def face_ruby(k, x, y, kind="base", look=(0, 0), seed=0):
     ll, lr, extra, br, mouth, wide, lift = FACES_RUBY.get(kind) or FACES_RUBY["base"]
+    if BLINK[0] is not None:                            # opt-in: a blink frame (the lid as a number; None draws as before)
+        ll = lr = BLINK[0]
     lk = extra if extra is not None else look
     c = k.c
     c.save(); c.translate(x, y); c.scale(HEAD_S, HEAD_S); c.translate(-x, -y)
@@ -2721,6 +2756,10 @@ def face_ruby(k, x, y, kind="base", look=(0, 0), seed=0):
     _brows7(k, x, y, *br)
     _nose6(k, x, y)
     my = y + 31
+    if TALK[0] and TALK[0] != "X":                      # opt-in: a speaking mouth (default None draws as before)
+        _talk_mouth(k, x, my, TALK[0])
+        c.restore()
+        return
     if mouth == "star":
         _smile_star2(k, x, my)
     elif mouth == "flat":
@@ -2782,7 +2821,7 @@ def ruby2(k, x, feet, s=1.0, outfit="suit", ear="drop", face_kind="base", **kw):
 
 
 def studio_ruby2(k, w=540, h=960, seed=0, live=True, clock="06:59", ticker="BREAKING NEWS",
-                 crawl="RUBY LOOKS AMAZING TODAY", picture=True):
+                 crawl="RUBY LOOKS AMAZING TODAY", picture=True, screens=True):
     """The studio in its own 540x960 world, flat colours. Layers that change per gag are arguments: live (the LIVE
     plate on/off), clock, ticker, crawl, picture (the screen's headline picture)."""
     c = k.c
@@ -2823,28 +2862,29 @@ def studio_ruby2(k, w=540, h=960, seed=0, live=True, clock="06:59", ticker="BREA
     sunrise_logo(k, w * 0.12, hh * 0.62, w * 0.055)
     _txt_c(c, w * 0.56, hh * 0.56, "GOOD MORNING, RUBY!", w * 0.068, RUBY["cream"], stroke=(INK, 1.2))
     _txt_c(c, w * 0.56, hh * 0.86, "Your morning. Her version.", w * 0.030, RUBY["gold"], font="Inter")
-    tx0, ty0, tw, th = w * 0.03, h * 0.14, w * 0.36, h * 0.12        # the news screen (a layer)
-    cut(k, [(tx0, ty0), (tx0 + tw, ty0), (tx0 + tw, ty0 + th), (tx0, ty0 + th)], (0.10, 0.10, 0.14), shadow=False, lw=2.4)
-    c.set_source_rgb(0.20, 0.30, 0.52); c.rectangle(tx0 + 4, ty0 + 4, tw - 8, th * 0.62); c.fill()
-    if picture:
-        c.set_source_rgb(0.86, 0.88, 0.92)
-        c.rectangle(tx0 + tw * 0.40, ty0 + th * 0.28, tw * 0.20, th * 0.38); c.fill()
-        c.rectangle(tx0 + tw * 0.70, ty0 + th * 0.12, 2, th * 0.50); c.fill()
-        c.set_source_rgb(*RUBY["red"]); c.rectangle(tx0 + tw * 0.70 + 2, ty0 + th * 0.12, tw * 0.12, th * 0.12); c.fill()
-    c.set_source_rgb(*RUBY["red"]); c.rectangle(tx0 + 4, ty0 + th * 0.66, tw - 8, th * 0.17); c.fill()
-    _txt_c(c, tx0 + tw * 0.5, ty0 + th * 0.79, ticker, th * 0.13, (1, 1, 1), font="Inter")
-    c.set_source_rgb(1, 1, 1); c.rectangle(tx0 + 4, ty0 + th * 0.83, tw - 8, th * 0.14); c.fill()
-    c.select_font_face("Inter", 0, 1); fs_ = th * 0.10; c.set_font_size(fs_)
-    fs_ = min(fs_, fs_ * (tw - 16) / c.text_extents(crawl).width)
-    _txt_c(c, tx0 + tw * 0.5, ty0 + th * 0.94, crawl, fs_, (0.12, 0.12, 0.16), font="Inter")
-    cx0, cy0, cw, chh = w * 0.66, h * 0.15, w * 0.30, h * 0.065       # the clock (a layer), the LIVE plate (a switch)
-    cut(k, [(cx0, cy0), (cx0 + cw, cy0), (cx0 + cw, cy0 + chh), (cx0, cy0 + chh)], (0.10, 0.10, 0.14), shadow=False,
-        lw=2.4)
-    _txt_c(c, cx0 + cw * 0.5, cy0 + chh * 0.78, clock, chh * 0.72, (1.0, 0.30, 0.30), font="Inter")
-    lp = [(cx0 + cw * 0.25, cy0 + chh + 5), (cx0 + cw * 0.75, cy0 + chh + 5), (cx0 + cw * 0.75, cy0 + chh + 25),
-          (cx0 + cw * 0.25, cy0 + chh + 25)]
-    cut(k, lp, RUBY["red"] if live else (0.30, 0.28, 0.28), shadow=False, lw=1.8)
-    _txt_c(c, cx0 + cw * 0.5, cy0 + chh + 21, "LIVE", 15, (1, 1, 1) if live else (0.52, 0.50, 0.50), font="Inter")
+    if screens:                                                    # off when a broadcast layer covers them
+        tx0, ty0, tw, th = w * 0.03, h * 0.14, w * 0.36, h * 0.12        # the news screen (a layer)
+        cut(k, [(tx0, ty0), (tx0 + tw, ty0), (tx0 + tw, ty0 + th), (tx0, ty0 + th)], (0.10, 0.10, 0.14), shadow=False, lw=2.4)
+        c.set_source_rgb(0.20, 0.30, 0.52); c.rectangle(tx0 + 4, ty0 + 4, tw - 8, th * 0.62); c.fill()
+        if picture:
+            c.set_source_rgb(0.86, 0.88, 0.92)
+            c.rectangle(tx0 + tw * 0.40, ty0 + th * 0.28, tw * 0.20, th * 0.38); c.fill()
+            c.rectangle(tx0 + tw * 0.70, ty0 + th * 0.12, 2, th * 0.50); c.fill()
+            c.set_source_rgb(*RUBY["red"]); c.rectangle(tx0 + tw * 0.70 + 2, ty0 + th * 0.12, tw * 0.12, th * 0.12); c.fill()
+        c.set_source_rgb(*RUBY["red"]); c.rectangle(tx0 + 4, ty0 + th * 0.66, tw - 8, th * 0.17); c.fill()
+        _txt_c(c, tx0 + tw * 0.5, ty0 + th * 0.79, ticker, th * 0.13, (1, 1, 1), font="Inter")
+        c.set_source_rgb(1, 1, 1); c.rectangle(tx0 + 4, ty0 + th * 0.83, tw - 8, th * 0.14); c.fill()
+        c.select_font_face("Inter", 0, 1); fs_ = th * 0.10; c.set_font_size(fs_)
+        fs_ = min(fs_, fs_ * (tw - 16) / c.text_extents(crawl).width)
+        _txt_c(c, tx0 + tw * 0.5, ty0 + th * 0.94, crawl, fs_, (0.12, 0.12, 0.16), font="Inter")
+        cx0, cy0, cw, chh = w * 0.66, h * 0.15, w * 0.30, h * 0.065       # the clock (a layer), the LIVE plate (a switch)
+        cut(k, [(cx0, cy0), (cx0 + cw, cy0), (cx0 + cw, cy0 + chh), (cx0, cy0 + chh)], (0.10, 0.10, 0.14), shadow=False,
+            lw=2.4)
+        _txt_c(c, cx0 + cw * 0.5, cy0 + chh * 0.78, clock, chh * 0.72, (1.0, 0.30, 0.30), font="Inter")
+        lp = [(cx0 + cw * 0.25, cy0 + chh + 5), (cx0 + cw * 0.75, cy0 + chh + 5), (cx0 + cw * 0.75, cy0 + chh + 25),
+              (cx0 + cw * 0.25, cy0 + chh + 25)]
+        cut(k, lp, RUBY["red"] if live else (0.30, 0.28, 0.28), shadow=False, lw=1.8)
+        _txt_c(c, cx0 + cw * 0.5, cy0 + chh + 21, "LIVE", 15, (1, 1, 1) if live else (0.52, 0.50, 0.50), font="Inter")
     c.set_source_rgb(*RUBY["cream_sh"]); c.rectangle(0, wy1 + 4, w, h * 0.64 - wy1); c.fill()
     c.set_source_rgb(*RUBY["gold"]); c.rectangle(0, h * 0.64 - 6, w, 6); c.fill()
     c.set_source_rgb(*RUBY["red"]); c.rectangle(0, h * 0.64, w, h * 0.36); c.fill()        # the floor, flat

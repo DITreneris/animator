@@ -1,0 +1,24 @@
+{
+ "vo1": {
+  "text": "The coffee machine on the sixth floor exploded.",
+  "give": "The coffee machine on the sixth floor exploded.",
+  "len": 2.36,
+  "asr": [
+   "The coffee machine on the sixth floor exploded.",
+   "The coffee machine on the sixth floor exploded.",
+   "The coffee machine on the sixth floor exploded."
+  ],
+  "ok": 3
+ },
+ "vo2": {
+  "text": "Our investor and a client, trapped in the smoke.",
+  "give": "Our investor and a client, trapped in the smoke.",
+  "len": 2.37,
+  "asr": [
+   "Our investor and a client, trapped in the smoke.",
+   "Our investor and a client, trapped in the smoke.",
+   "Our investor and a client, trapped in the smoke."
+  ],
+  "ok": 3
+ }
+}
