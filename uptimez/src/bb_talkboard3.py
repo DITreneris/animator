@@ -29,13 +29,15 @@ import bb_talkboard as B
 EP = B.EP
 RW = os.path.join(EP, "runway")
 PAD = "/tmp/bb_talkboard3"
+D_IN = 0.4         # grill 20 Dec (A): sequence D from 0.4 s, its bang at 0.69 s; with 7.3 at 1.0 s the silence is ~1.3 s
+D_BANG = 0.69 - D_IN
 # shot: (clip, in, out, sound)   out past the clip's end holds its last frame
 CLIPS = {"2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "2.2": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 0.0, 1.6, False),
          "3.1": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 1.6, 2.6, False),
          "5.2": (os.path.join(RW, "robot52", "bb_5_2_v3.mp4"), 0.0, 2.47, True),
-         "6.2": (os.path.join(RW, "cross62", "bb_6_2_v4.mp4"), 0.0, 2.4, False),
-         "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), 0.0, 11.86, True),
+         "6.2": (os.path.join(RW, "cross62", "bb_6_2_v5.mp4"), 0.0, 2.4, False),
+         "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),
          "10.1": (os.path.join(RW, "ext101", "v3", "bb_10_1_v3.mp4"), 0.0, 2.0, False)}
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
 OUT = os.path.join(EP, "bb_talkboard_v3.mp4")
@@ -101,7 +103,7 @@ CAMS = {"2.3": (715, 300, 2.7), "2.4": (715, 300, 2.7),        # medium two-shot
         "5.3": (788, 350, 3.2), "5.4": (788, 350, 3.2),        # Don medium, the dial over his shoulder
         "7.1": (788, 350, 3.2), "7.2": (788, 340, 2.9),
         "3.1i": (821, 270, 10.0), "5.5": (821, 270, 10.0)}       # the dial inserts: the dial fills the frame
-LENS = {"1.3": 4.6}                                             # to the end of Father's line (+0.1 s)
+LENS = {"1.3": 4.6, "7.3": 1.0}                                 # 7.3: the whine stops dead, Father looks away (1.6 -> 1.0)                                             # to the end of Father's line (+0.1 s)
 CUPS = ((776, 240), (791, 240))                                 # the two cups on the machine's top (world, set)
 
 
@@ -142,8 +144,12 @@ def foley(mix, st, SR):
     # the wad on the floor: a soft tap
     n = int(0.12 * SR); tt = np.arange(n) / SR
     put(st["2.1"]["t"] + 1.7, (np.sin(2 * np.pi * 180 * tt) + 0.4 * rng.normal(0, 1, n)) * np.exp(-tt / 0.025) * 0.10)
-    # the cups: ceramic ticks, faster and louder from 2.4's half to the end of 3.1
-    t0 = st["2.4"]["t"] + st["2.4"]["len"] / 2
+    # the Client's watch: two soft ticks while he looks at it (script v6 2.4: "a tick")
+    for dt in (0.25, 0.75):
+        n = int(0.02 * SR); tt = np.arange(n) / SR
+        put(st["2.4"]["t"] + dt, np.sin(2 * np.pi * 4200 * tt) * np.exp(-tt / 0.003) * 0.05)
+    # the cups: ceramic ticks, faster and louder from 2.4's last third to the end of 3.1
+    t0 = st["2.4"]["t"] + st["2.4"]["len"] * 2 / 3
     t1 = st["3.1"]["t"] + st["3.1"]["len"]
     t = t0
     while t < t1:
@@ -154,7 +160,7 @@ def foley(mix, st, SR):
         put(t, tick * (0.03 + 0.07 * k))
         t += 1.0 / (9 + 16 * k) * rng.uniform(0.7, 1.3)
     # the debris: one metal piece lands, rings short
-    b = st["8.1"]["t"] + 0.69 + 1.3
+    b = st["8.1"]["t"] + D_BANG + 1.3
     n = int(0.5 * SR); tt = np.arange(n) / SR
     clank = (np.sin(2 * np.pi * 870 * tt) + 0.6 * np.sin(2 * np.pi * 1390 * tt) + 0.3 * np.sin(2 * np.pi * 2210 * tt)) \
         * np.exp(-tt / 0.09) + rng.normal(0, 1, n) * np.exp(-tt / 0.01) * 0.8
@@ -184,8 +190,12 @@ def setup():
     B.TIMES_OUT[0] = os.path.join(PAD, "times.json")
     B.CAM_OVERRIDE.update(CAMS)
     B.LEN_OVERRIDE.update(LENS)
-    B.SPLIT["2.4"] = ["calm", "rattle"]
+    B.SPLIT["2.4"] = ["watch", "don", "rattle"]       # the Client's eyes: watch, Don, watch; the cups shake in the last third
     B.PROPS_EXTRA.append(rattle)
+    # grill 20 Dec (A): the lines said in clips get bubbles, from when the speaker stands still (2.1: Don up from the
+    # tape at 0.5 s; 5.2: the robot stopped at 1.15 s) to the line's end + 0.4 s; heads measured on the clips' frames
+    B.CLIP_LINES.update({"2.1": ("Don", "Watch me, Dad.", (437, 395), 0.5, 1.6),
+                         "5.2": ("robot", "Human approval required.", (275, 215), 1.15, 2.47)})
     import bb_board_hands
     bb_board_hands.install()              # Don's and the Client's hands: Gemini cut-outs (20 Dec)
 

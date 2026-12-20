@@ -43,6 +43,9 @@ POSE = {("2.3", "Don"): DON_HOLD, ("2.4", "Don"): DON_HOLD, ("5.4", "Don"): DON_
         ("7.1", "Don"): (-30, 80, 20, -95),           # the page in his left, the right (pen) on it
         ("2.3", "Client"): (-10, 5, 55, -20)}         # the page held out toward Don; the other hand hangs
 CUR = [None]
+# 2.4, the watch beat by the eyes (Tomas 20 Dec: A, after the silhouette test failed: both cold viewers read the raised
+# arm as "holding a card or a phone"): his hand hangs with the watch on, his eyes go watch, Don, watch
+CLIENT_LOOK = {("2.4", "watch"): (0.35, 1.0), ("2.4", "don"): (1, 0), ("2.4", "rattle"): (0.35, 1.0)}
 
 
 def _ready():
@@ -77,12 +80,13 @@ def _ready():
     def _client(x, f, look=(0, 0)):
         def d(k):
             p_ = POSE.get((CUR[0], "Client"), "open")
+            lk = CLIENT_LOOK.get((CUR[0], B.PHASE[0]), look)
             if not NOHANDS[0]:
-                return cp.client(k, x, f, 0.52, pose=p_, look=look)
+                return cp.client(k, x, f, 0.52, pose=p_, look=lk)
             import kit as kk
             old = kk.HAND[0]; kk.HAND[0] = lambda *a, **kw: None
             try:
-                return cp.client(k, x, f, 0.52, pose=p_, look=look)
+                return cp.client(k, x, f, 0.52, pose=p_, look=lk)
             finally:
                 kk.HAND[0] = old
         return d

@@ -25,7 +25,7 @@ import bb_burst
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "cross62")
-V = 4                     # what the build writes (v4: hands from the library, 19 Dec)
+V = 5                     # what the build writes (v5: Pam's and Don's hands from Gemini on 6.2's frame, 20 Dec)
 SID, CAM = "6.2", "E"
 VIEW = (660.0, 335.0, 1.75)        # E widened for this shot: Pam seen on Don's side of the tape at the start, Don whole
 PAM_S = 0.62

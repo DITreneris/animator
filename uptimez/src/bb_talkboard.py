@@ -71,6 +71,8 @@ NO_SYNTH = set()       # opt-in (board v3): {"bang", "ring"} when a clip carries
 PROPS_EXTRA = []       # opt-in (board v3b): callables f(c, sid, heads) drawn after a shot's sketch props
 LEN_OVERRIDE = {}      # opt-in (board v3b): a shot's new length; later shots move by the change
 CAM_OVERRIDE = {}      # opt-in (board v3b): a tighter camera for a shot, the same set and marks
+CLIP_LINES = {}        # opt-in (board v3b): sid -> (who, text, (x, y) of the head on the 540 frame, on, off) in the clip:
+                       # one bubble placed on the window's first frame, its layer laid on every frame of the window
 TIMES_OUT = [None]     # opt-in (board v3): write each shot's (start, length) as the board placed it
 SOUND_EXTRA = []       # opt-in (board v3): callables f(mix, st, SR) adding a clip's sound or a bed
 SPLIT = {"1.2": ["drop", "fire", "out"]}          # 1.2's three keys: the bill falls from his hand, the hem on fire, stamped out (review 19 Dec: show the cause)
@@ -387,6 +389,26 @@ def main():
             STAMP_AT[0] = sh["t"] + (stamp - a_)
     for s in tm["shots"]:
         sid, t0, ln = s["shot"], s["t"], s["len"]
+        if sid in RW_FRAMES and sid in CLIP_LINES:          # a line said in a clip: its bubble on those frames
+            who, text, (hx_, hy_), on_, off_ = CLIP_LINES[sid]
+            fr_ = RW_FRAMES[sid]
+            i0, i1 = int(on_ * FPS), min(len(fr_), int(off_ * FPS))
+            first = cairo.ImageSurface.create_from_png(fr_[i0])
+            im_, fb = bubble(first, text, who, {who: {"screen": (hx_, hy_), "head": None}}, None)
+            report.append((sid, who, text, "ok (clip)" if not fb else fb))
+            if fb:
+                faults += [(sid, x) for x in fb]
+            else:
+                import numpy as _np
+                from PIL import Image as _I
+                a0 = _np.asarray(_I.open(fr_[i0]).convert("RGB")).astype(int)
+                im_.write_to_png(os.path.join(WORK, "cb_%s.png" % sid))
+                b0 = _np.asarray(_I.open(os.path.join(WORK, "cb_%s.png" % sid)).convert("RGB")).astype(int)
+                m_ = _np.abs(b0 - a0).max(axis=2) > 6
+                for j in range(i0, i1):
+                    fj = _np.asarray(_I.open(fr_[j]).convert("RGB")).copy()
+                    fj[m_] = b0[m_]
+                    _I.fromarray(fj.astype(_np.uint8)).save(fr_[j])
         if sid in RW_FRAMES:                                 # the take's own frames, one per board frame
             for p_ in RW_FRAMES[sid]:
                 segs.append((p_, 1.0 / FPS))

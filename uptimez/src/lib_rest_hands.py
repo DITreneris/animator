@@ -28,9 +28,18 @@ EXCLUDE = {"pam": [((110, 70, 160), 120), ((90, 55, 140), 120), ((60, 40, 100), 
            "don": [((40, 55, 95), 110), ((245, 243, 238), 40), ((230, 228, 222), 30)]}       # vest, white sleeve
 BG = np.array([206, 211, 224])
 SCALE = {"pam": 1.30, "don": 1.30}
+SCALE_GEM = {"pam": 1.75, "don": 1.55}   # the paint's hands are bigger than the rig's quiet hand (as Gemini drew them)
 TUCK = 0.35
 LW_K = 0.085        # the rig's ink line over the hand width w (hands_ps LW 2.0 x s 0.6 at w 19.5)
 INK = (0.16, 0.11, 0.09)          # how far the cut-out's wrist runs up under the sleeve, in hand widths       # cut-out width over the rig's hand width w
+# 20 Dec (Tomas: "Gemini Pam ir Don"): the hands Gemini painted on 6.2's own frame replace the library cells. The paint
+# moved the bodies, so each hand is cut out alone and laid at the rig's wrist as before (box in the band's px; Don's
+# right hand is off the paint's edge: his left, mirrored).
+GEM = {"pam": {-1: (445, 535, 515, 635, False), 1: (650, 535, 720, 635, False)},
+       "don": {-1: (715, 440, 785, 540, False), 1: (715, 440, 785, 540, True)}}
+GEM_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "the-big-bang", "gemini",
+                       "hands_6_2_gemini_band.png")
+USE_GEM = [True]
 _SURF = {}
 WHO = [None]
 LOG = []
@@ -40,10 +49,18 @@ def _cut(who, arm, tone=(0.96, 0.80, 0.68)):
     key = (who, arm, tuple(round(v, 3) for v in tone))
     if key in _SURF:
         return _SURF[key]
-    im = np.array(Image.open(os.path.join(LIB, SRC[who])).convert("RGB")).astype(int)
-    x0, y0, x1, y1 = BOX[who][arm]
-    a = im[y0:y1, x0:x1]
+    if USE_GEM[0] and who in GEM:
+        x0, y0, x1, y1, mirror = GEM[who][arm]
+        a = np.array(Image.open(GEM_SRC).convert("RGB")).astype(int)[y0:y1, x0:x1]
+        if mirror:
+            a = a[:, ::-1]
+    else:
+        im = np.array(Image.open(os.path.join(LIB, SRC[who])).convert("RGB")).astype(int)
+        x0, y0, x1, y1 = BOX[who][arm]
+        a = im[y0:y1, x0:x1]
     skin = (a[:, :, 0] > 180) & (a[:, :, 0] - a[:, :, 2] > 35) & (a[:, :, 1] > 140)    # cream / pink skin
+    if USE_GEM[0] and who in GEM:
+        skin &= a.sum(2) > 585                       # the paint's floor is skin-coloured but darker
     lab, n = ndimage.label(skin)
     if n:
         sz = ndimage.sum(skin, lab, range(1, n + 1))
@@ -68,7 +85,8 @@ def _cut(who, arm, tone=(0.96, 0.80, 0.68)):
     mf = np.array(Image.fromarray((m * 255).astype(np.uint8)).resize((m.shape[1] * U, m.shape[0] * U), Image.BILINEAR))
     shape = ndimage.gaussian_filter(mf / 255.0, U * 0.6) > 0.5
     shape = ndimage.binary_fill_holes(shape)
-    lw = LW_K * width * U / SCALE[who]                 # the rig's line at the size the cut-out is drawn
+    sc = SCALE_GEM[who] if (USE_GEM[0] and who in GEM) else SCALE[who]
+    lw = LW_K * width * U / sc                 # the rig's line at the size the cut-out is drawn
     inner = ndimage.binary_erosion(shape, iterations=int(lw * 1.6))
     ink = (src.sum(2) < 300) & inner
     ink = ndimage.binary_opening(ink, iterations=int(U * 0.4))
@@ -112,7 +130,7 @@ def _cut(who, arm, tone=(0.96, 0.80, 0.68)):
 def paint(k, who, hx, hy, w, d, arm, skin=(0.96, 0.80, 0.68)):
     surf, wx, top, width = _cut(who, 1 if arm >= 0 else -1, skin)
     c = k.c
-    s = SCALE[who] * w / width
+    s = (SCALE_GEM[who] if (USE_GEM[0] and who in GEM) else SCALE[who]) * w / width
     a = math.atan2(d[1], d[0]) - math.pi / 2          # the cut-out hangs down (+y): turn it along the forearm
     c.save()
     c.translate(hx, hy); c.rotate(a); c.translate(0, -TUCK * w); c.scale(s, s); c.translate(-wx, -top)
