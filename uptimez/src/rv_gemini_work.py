@@ -163,7 +163,7 @@ def render(pid, hands=True):
     return im.convert("RGB")
 
 
-def cut(pid, gem_path=None, thr=30, grow=70, keep_forearm=False):
+def cut(pid, gem_path=None, thr=30, grow=70, keep_forearm=False, hull=False):
     """-> <pid>_cut.png (1080x1920 RGBA, the new hands only), <pid>_cut_check.png"""
     import numpy as np
     import cv2
@@ -210,6 +210,17 @@ def cut(pid, gem_path=None, thr=30, grow=70, keep_forearm=False):
     sizes = ndimage.sum(m, lab, range(1, n + 1))
     m = np.isin(lab, [i + 1 for i, s_ in enumerate(sizes) if s_ > 800])
     m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=4))
+    if hull:                                                        # 20 Dec (FS1): Gemini redrew the forearm too: take
+        lab2, n2 = ndimage.label(ndimage.binary_dilation(m, iterations=25))   # each hand's whole piece (its convex hull),
+        hm = np.zeros_like(m)                                       # the sleeve and the wall between included
+        for i in range(1, n2 + 1):
+            pts = np.argwhere((lab2 == i) & m)[:, ::-1].astype(np.int32)
+            if len(pts) < 50:
+                continue
+            hl = np.zeros(m.shape, np.uint8)
+            cv2.fillConvexPoly(hl, cv2.convexHull(pts), 1)
+            hm |= hl.astype(bool)
+        m = hm
     m = ndimage.binary_dilation(m, iterations=2)
     al = ndimage.gaussian_filter(m.astype(np.float32), 0.8)
     rgba = np.dstack([gem.astype(np.uint8), (np.clip(al, 0, 1) * 255).astype(np.uint8)])

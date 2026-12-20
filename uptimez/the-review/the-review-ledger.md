@@ -187,3 +187,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 20 Dec | hands 7 G1 | Father F3 (1.7a, 1.7b, 6.10a) = Gemini paint with library A5 as reference; gate 0; Tomas "tinka" | committed, not pushed |
 | 20 Dec | hands 7 G1 | Father F3h (1.7h hop) = Gemini paint, library A5 ref; gate 0; Tomas "tinka"; branch pushed | committed, pushed |
 | 20 Dec | hands 7 | Father FS2 seated (5.9, 5.2, 5.10, 1.6, 3.9) = Gemini paint; gate 0; Tomas "tinka" | committed |
+| 20 Dec | hands 7 G2 | Father FS1 palm 'no' (2.1, 2.3) = Gemini; cut redone with a hull after a clipped first paste; gate 0; Tomas "tinka" | committed |
