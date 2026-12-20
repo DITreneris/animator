@@ -178,6 +178,25 @@ def slot_state(c, cx, cy, w, state='rest'):
 REST_SPIN = ('7', 'cherry', 'bar')
 
 
+def reel_blur(c, cx, cy, w, i, phase=0.0):
+    """T10: reel i of a slot face (same geometry as SC.slot_face) shown spinning: the symbols smeared into bands that run
+    down by phase (in reel heights), speed lines. Drawn over the face."""
+    rw, gap = w * .29, w * .035; x0 = cx - (3 * rw + 2 * gap) / 2; rh = rw * 1.35
+    x = x0 + i * (rw + gap); c.save(); rr(c, x, cy, rw, rh, w * .03); c.clip()
+    c.set_source_rgba(*SC.CREAM, .92); c.paint()
+    off = (phase % 1.0) * rh * .6
+    for j in range(-3, 5):
+        yy = cy + rh * .3 * j + off + i * rh * .11
+        c.set_source_rgba(.85, .2, .2, .38) if (i + j) % 2 else c.set_source_rgba(.2, .55, .3, .32)
+        c.rectangle(x + rw * .2, yy, rw * .6, rh * .16); c.fill()
+    for j in range(5):
+        c.move_to(x + rw * (.15 + .17 * j), cy + rh * .08); c.line_to(x + rw * (.15 + .17 * j), cy + rh * .92)
+        c.set_source_rgba(.3, .25, .4, .25); c.set_line_width(max(1.5, w * .006)); c.stroke()
+    g = cairo.LinearGradient(0, cy, 0, cy + rh); g.add_color_stop_rgba(0, 0, 0, .1, .3); g.add_color_stop_rgba(.3, 0, 0, 0, 0)
+    g.add_color_stop_rgba(.7, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, .1, .3); c.set_source(g); c.paint()
+    c.restore()
+
+
 def piggy_bank(c, x, y, s=1.0):
     """The piggy bank (G2 audit): a coin slot on its back that shows, round ears forward of it, thicker legs, the snout, a curly tail."""
     c.save(); c.translate(x, y); c.scale(s, s)
