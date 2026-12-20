@@ -23,6 +23,11 @@ import math, cairo, cv2, numpy as np
 
 W, H = 540, 960
 NAVY, NAVY_D = (0.10, 0.10, 0.20), (0.06, 0.06, 0.13)
+# v1c variants (20 Dec, Tomas: "labai tamsus vaizdas už nugaros žmonėms", "plakatą įtraukti?"; measured: the wall behind the
+# heads L 38, the robot's head 53, Don's vest 67): the wall's colour, the Office Noir 3 fight bill (poster_on3.bill) on
+# the lectern, and the HUMAN vs ROBOT strip off the wall when the bill carries it
+LOOK = {"wall": "pool", "bill": "wall"}                      # Tomas 20 Dec: "B" (the pool, the two bills on the wall)
+WALLS = {"navy": NAVY, "cream": (0.93, 0.89, 0.80), "steel": (0.60, 0.65, 0.76), "pool": NAVY}
 GOLD, RUBY_R, CREAM = Hs.RUBY["gold"], Hs.RUBY["red"], (1.0, 0.93, 0.80)
 SHOTS = {
     # cast: (who, x, feet, scale); lectern: (x, top, width); broadcast window top (frame units, 304 tall = 16:9)
@@ -44,7 +49,12 @@ def backdrop(k):
     """the step-and-repeat wall: navy, small sunrises in a grid, the show's name, FIGHT NIGHT, HUMAN vs ROBOT."""
     c = k.c
     x0, y0, x1, y1 = (30, 170, 510, 760) if not WIDE[0] else (-200, 170, 740, 760)
-    c.set_source_rgb(*NAVY); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.fill()
+    c.set_source_rgb(*WALLS[LOOK["wall"]]); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.fill()
+    if LOOK["wall"] == "pool":                                  # a spotlight's warm pool on the wall behind the three
+        g = cairo.RadialGradient(270, 600, 20, 270, 600, 330)
+        g.add_color_stop_rgba(0, 1.0, 0.92, 0.75, 0.62); g.add_color_stop_rgba(0.6, 1.0, 0.92, 0.75, 0.30)
+        g.add_color_stop_rgba(1, 1.0, 0.92, 0.75, 0.0)
+        c.set_source(g); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.fill()
     c.save(); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.clip()
     for j, yy in enumerate(range(y0 + 30, y1, 64)):
         for xx in range(x0 + (20 if j % 2 else 58), x1, 76):
@@ -57,8 +67,16 @@ def backdrop(k):
     Hs.sunrise_logo(k, 112, 238, 17)
     txt(c, 300, 240, "GOOD MORNING, RUBY!", 27, CREAM)
     txt(c, 270, 330, "FIGHT NIGHT", 70, GOLD, stroke=(kit.INK, 7))
-    c.set_source_rgb(*NAVY_D); c.rectangle(110, 352, 320, 52); c.fill()
-    txt(c, 270, 392, "HUMAN  vs  ROBOT", 34, (1, 1, 1))
+    if not LOOK["bill"]:                                        # with the bills, the strip goes
+        c.set_source_rgb(*NAVY_D); c.rectangle(110, 352, 320, 52); c.fill()
+        txt(c, 270, 392, "HUMAN  vs  ROBOT", 34, (1, 1, 1))
+    elif LOOK["bill"] == "wall":                                # two Office Noir 3 bills pasted on the wall, over the
+        import poster_on3 as po                                 # two fighters (the lectern's front is caption zone)
+        bs = 0.70
+        for bx, rot in ((104, -0.04), (420, 0.035)):
+            c.save(); c.translate(bx, 418); c.rotate(rot); c.translate(-bx, -418)
+            po.bill(k, bx - po.W * 1.3 * bs / 2 + 14, 352 + 34, bs, 21 + bx)
+            c.restore()
 
 
 def curtains(k):
@@ -81,9 +99,15 @@ def lectern(k, x, top, w):
     kit.rect(k, x - w / 2 - 8, top - 12, w + 16, 16, (0.22, 0.14, 0.09), 4601, shadow=False, lw=2.2)
     c.move_to(x - w / 2, top + 4); c.line_to(x + w / 2, top + 4); c.line_to(x + w / 2 - 14, H); c.line_to(x - w / 2 + 14, H)
     c.close_path(); c.set_source_rgb(*cps.TABLE); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(2.4); c.stroke()
-    c.set_source_rgb(*RUBY_R); c.rectangle(x - w * 0.36, top + 26, w * 0.72, w * 0.36); c.fill()
-    c.set_source_rgb(*GOLD); c.set_line_width(2); c.rectangle(x - w * 0.36, top + 26, w * 0.72, w * 0.36); c.stroke()
-    Hs.sunrise_logo(k, x, top + 26 + w * 0.24, w * 0.10)
+    if LOOK["bill"] == "lectern":                               # the Office Noir 3 bill, its real colours, on the front
+        import poster_on3 as po
+        bs = w * 0.66 / (po.W * 1.3)
+        bx, by = x - po.W * 1.3 * bs / 2, top + 18
+        po.bill(k, bx + 14, by + 34, bs, 21)
+    else:
+        c.set_source_rgb(*RUBY_R); c.rectangle(x - w * 0.36, top + 26, w * 0.72, w * 0.36); c.fill()
+        c.set_source_rgb(*GOLD); c.set_line_width(2); c.rectangle(x - w * 0.36, top + 26, w * 0.72, w * 0.36); c.stroke()
+        Hs.sunrise_logo(k, x, top + 26 + w * 0.24, w * 0.10)
     for i, (dx, col) in enumerate(((-30, (0.2, 0.4, 0.8)), (-10, RUBY_R), (10, (0.9, 0.9, 0.9)), (30, (0.25, 0.6, 0.35)))):
         bx, by = x + dx * w / 150, top - 14                                                    # the mics: plain flags
         c.set_source_rgb(0.12, 0.12, 0.13); c.set_line_width(3); c.move_to(bx, by); c.line_to(bx + dx * 0.25, by - 38); c.stroke()

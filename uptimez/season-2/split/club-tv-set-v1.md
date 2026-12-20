@@ -75,7 +75,7 @@ The glasses moved 262/344 → 330/360: his folded hands own the table's middle.
 `press_s2_v1.py`: the stage end of the club in its noir state; Ruby's brand on the backdrop ("GOOD MORNING, RUBY!",
 FIGHT NIGHT, HUMAN vs ROBOT; D25, D28); Don at a lectern (it hides his hands). A: the Client, Don, the robot
 (the fight's line-up); B: Don alone (+18 % after review). Each has its own 16:9 broadcast camera with the same
-graphics, shown on the hall TV. Open: A or B; Ruby beside the lectern as the host.
+graphics, shown on the hall TV. Sheets: `set_s2_press_A_sheet_v1.png`, `set_s2_press_A_broadcast_v1.png` (`press_sheet_s2.py`). The wall (Tomas, 20 Dec: "labai tamsus vaizdas už nugaros"; measured L 38 behind the heads): **B**, navy with a spotlight's warm pool behind the three (L 133), and **two Office Noir 3 fight bills** (`poster_on3.bill`, real colours, "LAST ROUND") on the wall over the Client and the robot; the HUMAN vs ROBOT strip is off. Not on the lectern: there the bill fell in the caption zone (y 1468-1760). **Picked A** (Tomas, 20 Dec: "A"). Ruby as the host beside the lectern: later, maybe (Tomas: "Ruby dėsime vėliau gal kažkada").
 
 ## Open
 
