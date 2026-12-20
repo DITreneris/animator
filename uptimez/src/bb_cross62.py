@@ -25,12 +25,18 @@ import bb_burst
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "cross62")
-V = 5                     # what the build writes (v5: Pam's and Don's hands from Gemini on 6.2's frame, 20 Dec)
+V = 6                     # v6 (20 Dec, people test R3 failed twice: Pam's purpose unread): a 0.5 s end hold, she turns to the Client and he to her
+# v5 (v5: Pam's and Don's hands from Gemini on 6.2's frame, 20 Dec)
 SID, CAM = "6.2", "E"
 VIEW = (660.0, 335.0, 1.75)        # E widened for this shot: Pam seen on Don's side of the tape at the start, Don whole
 PAM_S = 0.62
-START, END = 528.0, 700.0          # pam_cross moved to (700, MID-front) per pick A          # her x: on Don's side of the tape (left of it), to pam_cross (moved to MID)
-FEET = 520.0                       # v2: in front of the shredder (measured on this view: x 531-588, standing on 503) and
+START, END = 528.0, 700.0
+PICK_A6 = [True]                       # v6, R3 (Tomas: A): she ends beside the Client, in his depth, not beside Don
+if PICK_A6[0]:
+    END = 645.0                        # just past the tape (~614 on her line): on screen in front of the Client (x ~238
+                                       # against his ~214), Don ~240 px away; her line stays 520 (no new leg job)          # pam_cross moved to (700, MID-front) per pick A          # her x: on Don's side of the tape (left of it), to pam_cross (moved to MID)
+FEET = 520.0
+                       # v2: in front of the shredder (measured on this view: x 531-588, standing on 503) and
                                    # the Client (418); Don at 500 stays a floor line behind her
 ARM_SWING, BOB = 8.0, 3.0          # degrees and units of rise, at the middle of each step
 T_LOOK = (0.0, 0.6)                # she looks RIGHT at Don once, standing
@@ -144,7 +150,7 @@ def pam_walk_layers(cam, x, look, t):
     C = cam[0]
 
     def body(bk, bx, bfeet, bs_):
-        pm.NOSE[0] = True
+        pm.NOSE[0] = V < 6                    # v6 (Tomas: "juodas kažkoks daiktas po akiniais"): the sheet nose off, as every board key
         try:
             with canon_hands.people(), _lib("pam", bx):
                 return pm.pam(bk, bx, bfeet - bob * bs_, bs_, "_pam_walk", "neutral", look=look)
@@ -227,7 +233,10 @@ def _lib(who, cx=None):
     return lib_rest_hands.use(who, cx)
 
 
-def scene(dur=2.4, fps=30):
+HOLD = 0.5                         # v6: the end, held: Pam looks at the Client, he looks back
+
+
+def scene(dur=2.4 + HOLD, fps=30):
     import canon_enforce as ch
     ch.setup()
     import client_ps
@@ -255,6 +264,7 @@ def scene(dur=2.4, fps=30):
     cx_, cf_ = P.M["client_tape"]
     dx_, df_ = P.M["don"]
     client = layer(lambda k_: cp.client(k_, cx_, cf_, 0.52, look=(-1, 0)))
+    client_to_pam = layer(lambda k_: cp.client(k_, cx_, cf_, 0.52, look=(1, 0.25)))     # v6: at her, beside him
     def don_body(bk, bx, bf, bs_):
         if not LIB_HANDS[0]:
             return dp.don(bk, bx, bf, bs_, "stand", "neutral", (0, 0.4))
@@ -270,6 +280,8 @@ def scene(dur=2.4, fps=30):
             continue
         x = START + (END - START) * ease(t, *T_WALK)
         look = (1, 0.1) if t < T_LOOK[1] else (1 - 2 * ease(t, T_LOOK[1], T_LOOK[1] + 0.3), 0)   # at Don, then ahead
+        if t >= T_WALK[1] - 0.15:                                       # v6: arrived: she looks at the Client (left)
+            look = (-1, -0.15)
         log = [("person", "client", cx_, cf_, 0.52), ("person", "pam", x, FEET, PAM_S), ("person", "don", dx_, df_, 0.60)]
         bad = [f_ for f_ in SG.faults(SID, log) if f_.startswith("DEPTH")]
         bad += SG.body_faults(SID, {"shredder": (560, 503, 29, 30)}, [("pam", x, FEET, 40, 14, "over")])
@@ -277,7 +289,8 @@ def scene(dur=2.4, fps=30):
         pam = pam_walk_layers(cam, x, look, t)
         out = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1080, 1920)
         c = cairo.Context(out)
-        for lay in (base, client, pam, don):              # back to front
+        cl = client_to_pam if t >= T_WALK[1] + 0.1 else client         # v6: he looks back at her a beat later
+        for lay in (base, cl, pam, don):                  # back to front
             c.set_source_surface(lay, 0, 0); c.paint()
         out.write_to_png(os.path.join(fr, "f%03d.png" % i))
     if STILLS:

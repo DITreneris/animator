@@ -62,7 +62,7 @@ CLIPS = {"2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "2.2": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 0.0, 1.6, False),
          "3.1": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 1.6, 2.6, False),
          "5.2": (os.path.join(RW, "robot52", "bb_5_2_v3.mp4"), 0.0, 2.47, True),
-         "6.2": (os.path.join(RW, "cross62", "bb_6_2_v5.mp4"), 0.0, 2.4, False),
+         "6.2": (os.path.join(RW, "cross62", "bb_6_2_v6.mp4"), 0.0, 2.9, False),     # v6: R3, she ends in front of the Client
          "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),     # V4.7: d_cut() in setup
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v2.mp4"), 0.0, 3.09, False)}    # smoke v4 behind them
@@ -130,7 +130,9 @@ CAMS = {"2.3": (715, 300, 2.7), "2.4": (715, 300, 2.7),        # medium two-shot
         "5.3": (788, 350, 3.2), "5.4": (788, 350, 3.2),        # Don medium, the dial over his shoulder
         "7.1": (788, 350, 3.2), "7.2": (788, 340, 2.9),
         "3.1i": (821, 270, 10.0), "5.5": (821, 270, 10.0)}       # the dial inserts: the dial fills the frame
-LENS = {"1.3": 4.6, "7.3": 1.0}                                 # 7.3: the whine stops dead, Father looks away (1.6 -> 1.0)                                             # to the end of Father's line (+0.1 s)
+LENS = {"1.3": 4.6, "7.3": 1.0,
+        # R10 (people test, both viewers: the middle is slow): the still keys without a line, shorter
+        "2.4": 2.2, "4.1": 1.8, "5.4": 1.6, "6.3": 1.0, "7.1": 1.3}                                 # 7.3: the whine stops dead, Father looks away (1.6 -> 1.0)                                             # to the end of Father's line (+0.1 s)
 CUPS = ((776, 240), (791, 240))                                 # the two cups on the machine's top (world, set)
 
 
