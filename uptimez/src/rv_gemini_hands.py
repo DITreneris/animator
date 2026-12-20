@@ -355,7 +355,7 @@ def install_client():
     cp.client = client
 
 
-BACK_POSES = {"D-back": (-8, 0, 8, 0), "D-back2": (-30, 25, 35, -30)}   # rv_poses.don_on_back's arms (20 Dec)
+BACK_POSES = {"D-back": (-8, 0, 8, 0), "D-back2": (-30, 25, 35, -30), "D-12": (-8, 0, 100, -45)}   # D-12: 1.2, the cup up (20 Dec)   # rv_poses.don_on_back's arms (20 Dec)
 
 
 def back_pid(arm):

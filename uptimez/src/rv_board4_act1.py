@@ -185,6 +185,11 @@ def _fit_up():
 # ---- 1.2: Don on his back, the empty cup straight up (canon: a glass along the forearm, `fist`) ----------------------
 def s12():
     def draw(k):
+        import rv_gemini_hands as gh
+        if "D-12" in gh.POSES_ON:                            # 20 Dec (Tomas grill A): his raised cup = the Gemini paint,
+            p2.report(k, B.DON_FLOOR[0] + 70, B.DON_FLOOR[1] + 4, 0.45, u=0.0)   # both hands and the mug one cut-out
+            o = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, ARM_UP[0], ARM_UP[1]))
+            return {"don": o["head"]}
         import da_cups as cups
         import hands_ps as hp
         cups.install()
