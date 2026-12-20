@@ -32,13 +32,38 @@ RW = os.path.join(EP, "runway")
 PAD = "/tmp/bb_talkboard3"
 D_IN = 0.4         # grill 20 Dec (A): sequence D from 0.4 s, its bang at 0.69 s; with 7.3 at 1.0 s the silence is ~1.3 s
 D_BANG = 0.69 - D_IN
+# V4.7 (20 Dec, after two audits; Tomas: CCTV stays, Sofía's reaction stays, no Runway regeneration): sequence D's
+# empty beats cut, measured on the clip (luminance, frame motion): the white flash 0.33 -> 0.20 s; the shoes' still
+# 6.0-6.3; the exit's standing 8.6-8.9; the exit from 9.8 (a tilted reframe and the Client's arm smearing, a Runway
+# artefact) to the smoke; the smoke wipe 1.2 -> 0.4 s. Kept spans, in the clip's own seconds:
+D_KEEP = [(0.0, 1.77), (1.90, 6.0), (6.3, 8.6), (8.9, 9.8), (11.0, 11.4)]
+D_CUT_ON = [True]
+
+
+def d_cut():
+    """the clip with only D_KEEP, sound and picture, as its own file (the source untouched)"""
+    src = os.path.join(RW, "act89", "bb_act89_D.mp4")
+    out = os.path.join(RW, "act89", "bb_act89_D_v47.mp4")
+    if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(__file__):
+        return out
+    parts, labels = [], ""
+    for i, (a, b) in enumerate(D_KEEP):
+        parts.append("[0:v]trim=%.3f:%.3f,setpts=PTS-STARTPTS[v%d]" % (a, b, i))
+        parts.append("[0:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=%.3f:d=0.01[a%d]"
+                     % (a, b, max(0, b - a - 0.01), i))
+        labels += "[v%d][a%d]" % (i, i)
+    fc = ";".join(parts) + ";%sconcat=n=%d:v=1:a=1[v][a]" % (labels, len(D_KEEP))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    out], check=True)
+    return out
 # shot: (clip, in, out, sound)   out past the clip's end holds its last frame
 CLIPS = {"2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "2.2": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 0.0, 1.6, False),
          "3.1": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 1.6, 2.6, False),
          "5.2": (os.path.join(RW, "robot52", "bb_5_2_v3.mp4"), 0.0, 2.47, True),
          "6.2": (os.path.join(RW, "cross62", "bb_6_2_v5.mp4"), 0.0, 2.4, False),
-         "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),
+         "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),     # V4.7: d_cut() in setup
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v2.mp4"), 0.0, 3.09, False)}    # smoke v4 behind them
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
@@ -167,7 +192,7 @@ def foley(mix, st, SR):
         put(t, tick * (0.03 + 0.07 * k))
         t += 1.0 / (9 + 16 * k) * rng.uniform(0.7, 1.3)
     # the debris: one metal piece lands, rings short
-    b = st["8.1"]["t"] + D_BANG + 1.3
+    b = st["8.1"]["t"] + D_BANG + 1.3 - (0.13 if D_CUT_ON[0] else 0.0)   # the debris after the flash (0.13 s shorter)
     n = int(0.5 * SR); tt = np.arange(n) / SR
     clank = (np.sin(2 * np.pi * 870 * tt) + 0.6 * np.sin(2 * np.pi * 1390 * tt) + 0.3 * np.sin(2 * np.pi * 2210 * tt)) \
         * np.exp(-tt / 0.09) + rng.normal(0, 1, n) * np.exp(-tt / 0.01) * 0.8
@@ -439,6 +464,9 @@ def setup():
     """the board's globals for v3: clips as takes, the dropped shots, the sound hooks"""
     B.OUT = OUT
     B.DROP = list(B.DROP) + DROP
+    if D_CUT_ON[0]:                                   # V4.7 (Tomas: "good"): sequence D with its empty beats cut
+        p_ = d_cut()
+        CLIPS["8.1"] = (p_, D_IN, sum(b - a for a, b in D_KEEP), True)
     rw = dict(B.RUNWAY)
     snd = {}
     for sid in CLIPS:
