@@ -205,10 +205,11 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
     feet_x = hip_x - w * s                                  # the virtual feet, turned: to screen right of the belt
     lift = 10 * s                                           # his back's thickness off the floor
     oy = floor - lift
-    c.save(); c.translate(feet_x, oy); c.rotate(a); c.translate(-feet_x, -oy)
-    c.save(); c.rectangle(feet_x - 400, oy - 2000, 800, 2000 + w * s + 2); c.clip()
     import rv_gemini_hands as gh
-    gem = None if (cup or hold) else gh.back_pid(arm)        # opt-in (E16, 20 Dec): Don on his back, Gemini's hands
+    gem = None if (cup or hold) else gh.back_pid(arm)
+    wm = c.get_matrix()
+    c.save(); c.translate(feet_x, oy); c.rotate(a); c.translate(-feet_x, -oy)
+    c.save(); c.rectangle(feet_x - 400, oy - 2000, 800, 2000 + w * s + 2); c.clip()        # opt-in (E16, 20 Dec): Don on his back, Gemini's hands
     mat = []
     def _don():
         mat.append(c.get_matrix())
@@ -233,7 +234,8 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
         kit.cut(k, [(fx - 2 * s, fy - 24 * s), (fx + 12 * s, fy - 22 * s), (fx + 14 * s, fy + 12 * s),
                     (fx - 2 * s, fy + 12 * s)], SHOE, shadow=False, lw=2)          # the shoe, toe up
     if gem and not gh.DRY[0]:                               # laid after the legs, outside the belt's clip
-        c.save(); c.set_matrix(mat[-1])
+        c.save(); c.set_matrix(wm); gh.mug_floor(k, gem, x, floor); c.restore()   # opt-in (E16, 20 Dec, Tomas "C"):
+        c.save(); c.set_matrix(mat[-1])                     # his mug beside his hand, under his fingertips
         if gh.paste_pose(k, gem, feet_x, oy, s):
             gh.PASTED.append(("don", gem))
         c.restore()

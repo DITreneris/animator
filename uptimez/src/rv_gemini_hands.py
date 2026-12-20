@@ -378,3 +378,28 @@ def lay_here(k, pid, who):
     if not DRY[0] and paste_pose(k, pid, 0.0, 0.0, 1.0):
         PASTED.append((who, pid))
     return True
+
+
+# ---- Don's mug on the floor beside his hand (20 Dec, Tomas "C"): the D-sleep paint's own mug (mug_floor.png, cut from
+# it, the fingers left out), laid before the rig so his D-back hand's fingers come over its handle ----------------------
+MUG_BESIDE = {"D-back": (-9.0, -40.0, 22.0)}     # pose -> (dx, dy, width) in world units from (x, floor): its left
+                                                 # end under his fingertips, on its side past his hand
+
+
+def mug_floor(k, pid, x, floor):
+    import cairo
+    if pid not in MUG_BESIDE or DRY[0]:
+        return
+    dx, dy, w = MUG_BESIDE[pid]
+    sf = _MUGSF.get(0)
+    if sf is None:
+        sf = _MUGSF[0] = cairo.ImageSurface.create_from_png(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                                                            "..", "the-review", "gemini_hands", "mug_floor.png"))
+    sc = w / sf.get_width()
+    c = k.c
+    c.save(); c.translate(x + dx, floor + dy); c.scale(sc, sc); c.translate(-0.12 * sf.get_width(), -0.45 * sf.get_height())
+    c.set_source_surface(sf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
+    c.restore()
+
+
+_MUGSF = {}
