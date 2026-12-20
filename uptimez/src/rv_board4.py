@@ -43,6 +43,12 @@ _gh.POSES_ON.add("D-stand")                             # 19 Dec (steps 7b): Don
 _gh.POSES_ON.update({"D-12", "D-sleep", "D-fists", "D-palms", "D-52", "D-point", "D-510", "D-report", "D-report2", "D-back", "D-back2", "G7", "D3"})                # 20 Dec (step 7b): Don asleep on the throne, fists on hips = Gemini
 _gh.install_poses()
 _gh.POSES_ON.update({"F5", "F4", "F3", "F3h", "FS2", "FS1", "FS3", "F1", "F2", "F6", "C1", "C3"})                                # 19 Dec (step 7, Tomas "Taip, imk"): Father at rest = The Big Bang's W2 paint
+import bp_set as _bp                                     # 20 Dec (Tomas C: "ją išvis reikia išjungti"): the ARCHIVE shredder
+_bp._shredder = lambda k: None                           # stood in front of Father's chair (its feet 470 behind the box's
+                                                         # 504) and was drawn under it: E16 draws the room without it
+                                                         # (the canon room keeps it; only bp_set's room draw calls it)
+import rv_props2 as _p2
+_p2.FOOT_SHADOWS[0] = True                               # 20 Dec: a contact shadow under each of the chair's feet
 _gh.install_father()
 _gh.install_client()                                     # 20 Dec (step 7): the Client at rest = Gemini (C1)
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
