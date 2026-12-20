@@ -217,7 +217,7 @@ def _human(f):
 def working_hand(f):
     if f<=446 or f>=603:return handle(f)
     return keyed(f,[(446,handle(446)),(455,(413,1455)),(465,(450,1489)),(469,(450,1489)),
-                    (483,(355,1416)),(493,(316,1427)),(545,(316,1427)),(551,(313,1416)),(557,(315,1428)),(579,(315,1428)),(588,(315,1430)),(595,(333,1436)),(603,handle(603))])
+                    (483,(355,1416)),(493,(316,1427)),(545,(316,1427)),(551,(313,1416)),(557,(315,1428)),(579,(315,1428)),(588,(315,1430)),(593,(340,1380)),(596,(340,1382)),(603,handle(603))])
 def regrip(f):return ramp(f,590,603)
 def payday_radius(f):
     return 1.18*(36+2*hold(f,472,490,543,557))
@@ -230,7 +230,7 @@ def last_coin(f):
     u=ramp(f,543,557)
     return 343+207*u,1382+74*u-16*sin(pi*u)
 def chest(f):return bot(f)[0],elevation(f)-130*S
-HAND_OVERRIDE=[None]     # r4: award.take, MY AI's left hand while it takes the frame back
+HAND_OVERRIDE=[None]     # r4: unused hook for MY AI's left hand
 def claw(f,q):
     x,y=bot(f)
     if q==-1 and 'ai_left' in OV:return OV['ai_left']        # r4: the dispense (react block)

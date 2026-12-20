@@ -274,6 +274,10 @@ def reset_frame(c,n):
     mgr_stack(c,n,drop)
     drawer_front(c,MGR_DRAWER,mdraw)
     manager_front(c,HOLD)
+    u=ramp(n,*AW.MELT)                           # r4: the frame melts away while the building resets
+    if u<1:
+        c.push_group();AW.nail(c);c.pop_group_to_source();c.paint_with_alpha((1-u)**.7)
+    AW.melt(c,u)
     glove(c,*ch)
     OV.clear()
 

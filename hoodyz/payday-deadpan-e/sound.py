@@ -175,9 +175,8 @@ class Foley:
         self.brush(D+2,.26,.016,.0,1309)
         self.contact(D+9,'click',.05,.0,.8)
         self.contact(D+22,'wood',.06,-.14,.6)
-        self.brush(frame(595),.2,.013,-.1,1309)
-        self.brush(frame(601),.18,.016,.0,1309)
-        self.contact(frame(605),'click',.06,.02,1.0)
+        self.brush(frame(590),.12,.012,-.2,1309)           # lifted to the nail
+        self.contact(frame(594),'wood',.07,-.22,.6)        # ta-dam: hung
         F=_frame(HOLD+REACT)
         self.lift(F+AI_RIDE[0],F+AI_RIDE[1],True,.6)
         st=boss_steps()

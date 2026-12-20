@@ -2,8 +2,9 @@
 
 The coin goes into MY AI's chest (the post, POST). During the reaction beat the frame
 slides out of the side of its chest, like a card out of a machine, and MY AI puts it in
-Hoody's empty palm. Thumb up, his look to us. Then MY AI takes it back and feeds it
-into its chest again: the same frame next month. Nothing of it shows before the post.
+Hoody's empty palm. Thumb up, his look to us. Then Hoody hangs it on a nail beside him
+(ta-dam) and goes back to the crank, and while the building resets the frame slowly melts
+away. Nothing of it shows before the post, nothing is left at the wrap.
 
 Clocks: the dispense runs in the first DISPENSE steps k of the react block
 (loopback.react_frame); the take-back runs on the basement cue 589..606.
@@ -19,7 +20,9 @@ GRIP=(FW/2-4,43)                # MY AI's hand on the frame's right edge, lower 
 PALM_OFF=(34,-110)              # frame centre relative to Hoody's open hand
 DISPENSE=30                     # steps of the react block used for the frame
 SLIDE=(0,9); GRAB=(7,10); GIVE=(10,22); LET=(22,25); BACK=(25,30)
-TAKE=(589,595,601,606)          # reach, pull to the chest, back in, gone (basement cue)
+HANG=(589,593,596)              # lift to the nail, hooked, let go (basement cue)
+HUNG=(374,1270)                 # centre of the hung frame
+MELT=(8,70)                     # reset steps over which it melts away
 
 def palm_centre(f):
     h=working_hand(f)
@@ -44,20 +47,38 @@ def dispense(k):
         hand=xy((grip_of(palm_centre(589))[0]+30,1460),rest_hand(),ramp(k,*BACK))
     return centre,u<1,hand
 
-def take(f):
-    """(frame centre or None, clipped?, MY AI's left hand or None) on basement cue f."""
-    if not TAKE[0]<=f<TAKE[3]:return None,False,None
-    p=palm_centre(TAKE[1])
-    if f<TAKE[1]:
-        return palm_centre(f),False,xy(rest_hand(),grip_of(p),ramp(f,TAKE[0],TAKE[1]))
-    if f<TAKE[2]:
-        g=ramp(f,TAKE[1],TAKE[2]);g=g*g*(3-2*g)
-        c=xy(p,OUT,g);c=(c[0],c[1]-20*sin(pi*g))
-        return c,False,grip_of(c)
-    u=ramp(f,TAKE[2],TAKE[3]-1);u=u*u*(3-2*u)
-    c=xy(OUT,inside(),u)
-    hand=xy(grip_of(OUT),rest_hand(),ramp(f,TAKE[2],TAKE[3]))
-    return c,True,hand
+def hung(f):
+    """(frame centre or None, swing angle, held in his hand?) on basement cue f (589..606)."""
+    if not HANG[0]<=f<606:return None,0.,False
+    if f<HANG[2]:return palm_centre(f),0.,True
+    k=f-HANG[2]
+    return HUNG,.07*sin(k*1.2)*max(0,1-k/8),False
+
+def nail(c):
+    x,y=HUNG[0],HUNG[1]-FH/2
+    c.save();c.set_source_rgb(*col(I)[:3]);c.set_line_width(2.5)
+    c.move_to(x-34,y+6);c.line_to(x,y-16);c.line_to(x+34,y+6);c.stroke();c.restore()
+    dot(c,x,y-16,5,'6B7280',2.5)
+
+def melt(c,u,ang=0.):
+    """The hung frame melting away, u 0..1: it sags from the nail, runs in drips, fades."""
+    if u>=1:return
+    a=(1-u)**1.4
+    c.save()
+    c.push_group()
+    x,y=HUNG;top=y-FH/2
+    c.translate(x,top);c.scale(1-.06*u,1+.32*u*u);c.translate(-x,-top)
+    draw(c,HUNG,ang)
+    c.pop_group_to_source();c.paint_with_alpha(a)
+    # drips run off the bottom edge
+    bottom=top+FH*(1+.32*u*u)
+    for i,(dx,t0) in enumerate(((-52,.10),(8,.22),(46,.35),(-18,.5))):
+        v=(u-t0)/.45
+        if 0<v<1:
+            c.save();c.set_source_rgba(.95,.94,.90,a*(1-v))
+            c.arc(x+dx,bottom-4+90*v*v,6-3*v,0,2*pi);c.fill()
+            c.restore()
+    c.restore()
 
 def portrait(c):
     box(c,-58,40,116,60,R.K.NAVY,28,3)

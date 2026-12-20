@@ -346,16 +346,14 @@ def ai(c,f):
 
 # ---------------------------------------------------------------- r4: the award frame
 import award as AW
-HAND_OVERRIDE[0]=lambda f:AW.take(f)[2]
 def award_holds(f):
-    if 'award_hold' in OV:return OV['award_hold']
-    return AW.TAKE[0]+3<=f<AW.TAKE[3]-2
+    return OV.get('award_hold',False)
 def award_front(c,f):
-    """The take-back on the basement cue (589..606). The dispense is drawn by loopback.react_frame."""
-    if OV.get('in_react'):return                 # the react block draws its own frame
-    centre,clip,hand=AW.take(f)
+    """After the reaction beat: Hoody hangs it on the nail (cue 589..606). The dispense is drawn by
+    loopback.react_frame, the melting by loopback.reset_frame."""
+    if OV.get('in_react'):return
+    centre,ang,held=AW.hung(f)
     if centre is None:return
-    AW.slit(c,ramp(f,AW.TAKE[2]-2,AW.TAKE[2])*(1-ramp(f,AW.TAKE[3]-2,AW.TAKE[3])))
-    AW.draw(c,centre,0.,clip)
-    if f<AW.TAKE[1]:AW.fingers(c,f)
-    if award_holds(f):glove(c,hand,milk,.80,-1,'hold',pi-.1)
+    AW.nail(c)
+    AW.draw(c,centre,ang)
+    if held:AW.fingers(c,f)
