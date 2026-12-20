@@ -33,7 +33,7 @@ import rv_film4_seg1 as S1
 A6 = ALL.A6
 EP = S1.EP
 FPS, DRAW = 30, 15
-V = "v1"
+V = "v2"
 SPANS = [("6.1", 1.00), ("6.2", 1.20), ("6.3a", 0.40), ("6.3b", 0.40), ("6.4", 1.20), ("6.5", 1.00), ("6.6", 0.80),
          ("6.7", 1.20), ("6.8", 0.80), ("6.7b", 1.38), ("6.9", 1.00), ("6.10a", 0.90), ("6.10b", 1.00)]
 ease, seg, lerp = S1.ease, S1.seg, S1.lerp
@@ -79,32 +79,54 @@ def setup(sid, u, dur):
 
 
 def render_one(sid, u, dur):
+    import rv_film4_life as L
+    t = u * dur
     sp, restore, _ = setup(sid, u, dur)
     keep_fn = A1.SHOTS[sid]
-    if sp is not None:
-        A1.SHOTS[sid] = lambda sp=sp: sp
+    if sp is None:
+        sp = keep_fn()
+    if LIFE[0] and "file" not in sp:                           # v2 (Tomas: "statiška"): drift, breathing, blinks, shake
+        sp = L.shake(L.drift(sp, sid, t, dur), sid, t)
+    A1.SHOTS[sid] = lambda sp=sp: sp
     try:
-        im, faults, _ = A6.still(sid)
+        if LIFE[0]:
+            with L.alive(GLOBAL_T[0] + t):
+                im, faults, _ = A6.still(sid)
+        else:
+            im, faults, _ = A6.still(sid)
     finally:
         A1.SHOTS[sid] = keep_fn
         if restore:
             restore()
-    return im.convert("RGB"), faults
+    im = im.convert("RGB")
+    if LIFE[0] and "file" in sp:
+        im = L.drift_image(im, t, dur)
+    return im, faults
+
+
+LIFE = [True]
+GLOBAL_T = [0.0]
 
 
 def main():
     out_dir = "/tmp/rv_seg2"
     shutil.rmtree(out_dir, ignore_errors=True); os.makedirs(out_dir)
     n, log, cache = 0, [], {}
+    t0 = 0.0
     for sid, dur in SPANS:
+        GLOBAL_T[0] = t0; t0 += dur
         frames = int(round(dur * FPS))
+        if LIFE[0]:
+            import rv_film4_life as L
+            base = set(render_one(sid, 0.0, dur)[1] and [str(x) for x in render_one(sid, 0.0, dur)[1]] or [])
+            L.choose_sign(sid, lambda: [x for x in render_one(sid, 1.0, dur)[1] if str(x) not in base])
         for i in range(frames):
             j = i - i % (FPS // DRAW)
             u = j / max(1, frames - 1)
             _, restore, part = setup(sid, u, dur)
             if restore:
                 restore()
-            key = (sid, part)
+            key = (sid, j) if LIFE[0] else (sid, part)
             if key not in cache:
                 im, faults = render_one(sid, u, dur)
                 cache = {key: im}

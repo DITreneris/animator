@@ -31,7 +31,7 @@ import rv_board4 as B
 A6 = ALL.A6
 EP = B.EP
 FPS, DRAW = 30, 15
-V = "v4"
+V = "v5"
 SPANS = [("1.1a", 0.40), ("1.1c", 0.55), ("1.1b1", 0.20), ("1.1b2", 0.28), ("1.2", 1.86)]
 
 
@@ -74,7 +74,7 @@ def spec_11c(u):
 
 def spec_11b1(u):
     sp = A1.s11b1()
-    v = 0.5 + 0.5 * ease_out(u)                      # v1b: the cut lands mid-throw (from 0 his head was cut by L's edge)
+    v = 0.56 + 0.44 * ease_out(u)                    # v1b: the cut lands mid-throw (from 0 his head was cut by L's edge)
     lean = A1.LEAN_B * ease_out(0.5 + 0.5 * u)
     sp["state"] = dict(sp["state"], throne_lean=lean)
     sp["behind"] = [lambda k: A1.gripper(k, lean, press=3)]
@@ -149,19 +149,32 @@ def drawing(sid, u, dur):
 
 
 def render_one(sid, u, dur):
+    import rv_film4_life as L
+    t = u * dur
     sp = drawing(sid, u, dur)
     keep_fn = A1.SHOTS[sid]
     restore = None
-    if sp is not None:
-        restore = sp.pop("_restore", None)
-        A1.SHOTS[sid] = lambda sp=sp: sp
+    if sp is None:
+        sp = keep_fn()
+    restore = sp.pop("_restore", None)
+    if LIFE[0]:                                                # v5 (Tomas "statiška"): drift, breathing, blinks
+        sp = L.drift(sp, sid, t, dur)
+    A1.SHOTS[sid] = lambda sp=sp: sp
     try:
-        im, faults, _ = A6.still(sid)
+        if LIFE[0]:
+            with L.alive(GLOBAL_T[0] + t):
+                im, faults, _ = A6.still(sid)
+        else:
+            im, faults, _ = A6.still(sid)
     finally:
         A1.SHOTS[sid] = keep_fn
         if restore is not None:
             A1.ARM_UP = restore
     return im.convert("RGB"), faults
+
+
+LIFE = [True]
+GLOBAL_T = [0.0]
 
 
 def main():
@@ -170,12 +183,18 @@ def main():
     n = 0
     log = []
     cache = {}
+    t0 = 0.0
     for sid, dur in SPANS:
+        GLOBAL_T[0] = t0; t0 += dur
         frames = int(round(dur * FPS))
+        if LIFE[0]:
+            import rv_film4_life as L
+            base = set(render_one(sid, 0.0, dur)[1] and [str(x) for x in render_one(sid, 0.0, dur)[1]] or [])
+            L.choose_sign(sid, lambda: [x for x in render_one(sid, 1.0, dur)[1] if str(x) not in base])
         for i in range(frames):
             j = i - i % (FPS // DRAW)                  # a new drawing every 2 frames
             u = j / max(1, frames - 1)
-            key = (sid, j) if not (sid == "1.1a" or (sid == "1.2" and HOLD_12[0])) else \
+            key = (sid, j) if (LIFE[0] or not (sid == "1.1a" or (sid == "1.2" and HOLD_12[0]))) else \
                 (sid, 0 if sid == "1.1a" else int(j / FPS >= KEY12_CUT))
             if key not in cache:
                 im, faults = render_one(sid, u, dur)
