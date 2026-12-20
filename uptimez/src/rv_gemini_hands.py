@@ -34,3 +34,157 @@ def uninstall():
     import sofia_da as sd
     if "sofia" in _ORIG:
         sd.sofia = _ORIG.pop("sofia")
+
+
+# ---- rest poses from rv_gemini_work (19 Dec, hands plan steps 7/7b): one Gemini cut-out per rig pose ---------------
+import json as _json
+import os as _os
+
+_OUT = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "the-review", "gemini_hands")
+POSES_ON = set()          # opt-in, per pose id (set by rv_board4): e.g. {"D-stand"}
+DRY = [False]             # the film's rig without hands and WITHOUT the cut-out: the base a cut is taken against
+PASTED = []               # (who, pose id) laid in the frame being drawn: the hand gate's job list drops their hands
+_SURF = {}
+
+
+def _surface(pid):
+    if pid not in _SURF:
+        import cairo
+        import numpy as np
+        from PIL import Image
+        im = Image.open(_os.path.join(_OUT, "%s_cut.png" % pid)).convert("RGBA")
+        a = np.asarray(im).astype(np.float32)
+        pre = a.copy(); pre[..., :3] *= a[..., 3:4] / 255.0
+        bgra = np.dstack([pre[..., 2], pre[..., 1], pre[..., 0], a[..., 3]]).astype(np.uint8)
+        W, H = im.size
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        np.ndarray((H, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :W] = bgra
+        s.mark_dirty()
+        _SURF[pid] = s
+    return _SURF[pid]
+
+
+def _meta():
+    return _json.load(open(_os.path.join(_OUT, "poses.json")))
+
+
+def paste_pose(k, pid, x, feet, s, lean=0.0):
+    """the pose's cut-out in this rig's coordinates: the work frame's pixels -> its world -> rig-relative -> here"""
+    import cairo
+    m = _meta()[pid]
+    a = m["anchor"]
+    cx, cy, z = m["cam"]
+    c = k.c
+    c.save()
+    c.translate(x, feet); c.rotate(lean or 0.0); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
+    c.translate(cx, cy); c.scale(1.0 / z, 1.0 / z); c.translate(-270, -480); c.scale(0.5, 0.5)
+    sf = _surface(pid)
+    dx, dy = c.user_to_device(sf.get_width() / 2, sf.get_height() * 0.6)   # the cut-out's hands, on the frame?
+    c.set_source_surface(sf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
+    c.restore()
+    return -20 <= dx <= 560 and -20 <= dy <= 980
+
+
+def install_poses():
+    """Don's standing rest ("D-stand") for now; more poses as their paints come in."""
+    import don_ps as dp
+    import ctm_big_hands as BH
+    if "don" in _ORIG:
+        return
+    _ORIG["don"] = dp.don
+
+    def don(k, x, feet, s=0.60, pose="stand", face="neutral", look=(0, 0), knee=0.0, lean=0.0, chin=0, hands=None):
+        if "D-stand" in POSES_ON and pose == "stand" and not knee and hands is None and s >= 0.4:   # not the robot screen's little Don
+            with BH.no_hands():
+                o = _ORIG["don"](k, x, feet, s, pose, face, look, knee, lean, chin, hands)
+            if not DRY[0] and paste_pose(k, "D-stand", x, feet, s, lean):
+                PASTED.append(("don", "D-stand"))
+            return o
+        return _ORIG["don"](k, x, feet, s, pose, face, look, knee, lean, chin, hands)
+    dp.don = don
+
+
+def jobs_without_pasted(hands):
+    """the shot's declared hands with every pasted person's two hands as "-" (CTM: the job lists drop pasted hands)"""
+    who = {w for w, _ in PASTED}
+    out = []
+    for part in hands.split(";"):
+        name = part.split(":")[0].strip()
+        out.append(" %s: -, -" % name if name in who else part)
+    return ";".join(out).strip()
+
+
+# ---- Father at rest (F5, 19 Dec, Tomas "Taip, imk"): The Big Bang's W2 paint, the same rig and scale ----------------
+_ANCHOR_HANDS = {}
+
+
+def _rig_hands(pose, x, feet, s):
+    """where dh_cast.father puts the two hand points for this pose (drawn on a scratch surface)"""
+    import cairo
+    import kit
+    import dh_cast as dc
+    import ctm_big_hands as BH
+    sc = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)
+    with BH.no_hands():
+        o = dc.father(kit.Ctx(cairo.Context(sc), 0), x, feet, s, pose, "hard", (0, 0))
+    return o["hands"]
+
+
+def paste_split(k, pid, x, feet, s, hands_now):
+    """each hand of the pose's cut-out moved onto this drawing's own wrist point (rig units), then laid as paste_pose"""
+    import cairo
+    m = _meta()[pid]
+    a = m["anchor"]; cx, cy, z = m["cam"]; sc_ = m.get("scale", 2)
+    if pid not in _ANCHOR_HANDS:
+        _ANCHOR_HANDS[pid] = _rig_hands(a["pose"], a["x"], a["feet"], a["s"])
+    c = k.c
+    inside = False
+    for i, name in enumerate(m["split"]):
+        ax_, ay_ = _ANCHOR_HANDS[pid][i]
+        hx, hy = hands_now[i]
+        dx = (hx - x) / s - (ax_ - a["x"]) / a["s"]                 # the wrist's shift, in rig units
+        dy = (hy - feet) / s - (ay_ - a["feet"]) / a["s"]
+        key = pid + ":" + name
+        if key not in _SURF:
+            import numpy as np
+            from PIL import Image
+            im = Image.open(_os.path.join(_OUT, name)).convert("RGBA")
+            arr = np.asarray(im).astype(np.float32)
+            pre = arr.copy(); pre[..., :3] *= arr[..., 3:4] / 255.0
+            bgra = np.dstack([pre[..., 2], pre[..., 1], pre[..., 0], arr[..., 3]]).astype(np.uint8)
+            W, H = im.size
+            srf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+            np.ndarray((H, srf.get_stride() // 4, 4), np.uint8, srf.get_data())[:, :W] = bgra
+            srf.mark_dirty(); _SURF[key] = srf
+        srf = _SURF[key]
+        c.save()
+        c.translate(x, feet); c.scale(s / a["s"], s / a["s"]); c.translate(dx * a["s"], dy * a["s"])
+        c.translate(-a["x"], -a["feet"])
+        c.translate(cx, cy); c.scale(1.0 / z, 1.0 / z); c.translate(-270, -480); c.scale(1.0 / sc_, 1.0 / sc_)
+        px, py = c.user_to_device(srf.get_width() * 0.1, srf.get_height() * 0.65)
+        c.set_source_surface(srf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
+        c.restore()
+        inside = inside or (-20 <= px <= 560 and -20 <= py <= 980)
+    return inside
+
+
+F5_POSE = (-6, 0, 6, 0)
+
+
+def install_father():
+    import rv_hands as rh
+    import ctm_big_hands as BH
+    if "father" in _ORIG:
+        return
+    _ORIG["father"] = rh.father
+
+    def father(k, x, feet, s, hands=("quiet", "quiet"), **kw):
+        pose = kw.get("pose")
+        if "F5" in POSES_ON and tuple(hands) == ("quiet", "quiet") and pose is not None and tuple(pose) == F5_POSE:
+            with BH.no_hands():
+                o = _ORIG["father"](k, x, feet, s, hands=hands, **kw)
+            if not DRY[0] and paste_split(k, "F5", x, feet, s, o["hands"]):
+                PASTED.append(("father", "F5"))
+            return o
+        return _ORIG["father"](k, x, feet, s, hands=hands, **kw)
+    rh.father = father

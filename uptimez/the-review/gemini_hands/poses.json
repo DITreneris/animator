@@ -117,9 +117,9 @@
    "6.9"
   ],
   "cam": [
-   562,
-   382.6207702857143,
-   3.5
+   523,
+   304,
+   1.95
   ],
   "shot_cam": [
    462,
@@ -129,6 +129,18 @@
   "head": [
    562,
    332.335056
+  ],
+  "source": "the-big-bang/runway/v3/hands_W2_cut.png (Tomas 19 Dec: 'Taip, imk')",
+  "scale": 2,
+  "anchor": {
+   "x": 440.0,
+   "feet": 458.0,
+   "s": 0.581672,
+   "pose": "stand"
+  },
+  "split": [
+   "F5_cut_L.png",
+   "F5_cut_R.png"
   ]
  },
  "F6": {
@@ -340,7 +352,14 @@
   "head": [
    476,
    318.79999999999995
-  ]
+  ],
+  "anchor": {
+   "x": 476,
+   "feet": 500,
+   "s": 0.6,
+   "pose": "stand",
+   "lean": null
+  }
  },
  "D-palms": {
   "who": "don",

@@ -35,7 +35,7 @@ POSES = {
     # the Client (client_ps, E16's work clothes)
     "C1": ("client", "3.2", ["3.7a"], "both hands hang relaxed at his sides: big, heavy, knuckly hands of a strong man"),
     # Don (don_ps / rv_poses)
-    "D-sleep": ("don", "1.1a", ["1.1c", "1.1b1", "7.1b0", "7.1b1", "7.1b2", "7.2"], "asleep across the throne: both hands limp and relaxed, fingers loosely curled (7.2 = 1.1a, the loop's seam)"),
+    "D-sleep": ("don", "1.1a", ["1.1c", "1.1b1", "7.1b0", "7.1b1", "7.1b2", "7.2"], "asleep across the throne: both hands limp and relaxed, fingers loosely curled"),
     "D-back": ("don", "1.4a", ["1.1b2", "1.4b"], "lying on his back on the floor: both hands lie limp on the floor beside him"),
     "D-back2": ("don", "2.1", [], "lying on his back, starting to get up: both palms pushing on the floor"),
     "D-stand": ("don", "5.9", ["3.2", "3.4a", "3.7a", "3.7b", "3.7c", "4.2b a", "5.8b", "6.1", "6.3a", "6.4"], "both hands hang relaxed at his sides"),
@@ -134,3 +134,119 @@ if __name__ == "__main__":
     ids = sys.argv[1:] or list(POSES)
     build(ids)
     sheet(ids, "/tmp/rv_gemini_work_sheet.png")
+
+
+# ---- the cut-out (19 Dec): Gemini's paint against the same frame drawn with the person's hands off -------------------
+def render(pid, hands=True):
+    """the pose's work frame again (540x960, the camera of poses.json), with or without the hands (all of them)"""
+    import rv_board4_all as ALL
+    import ctm_big_hands as BH
+    A6, A1 = ALL.A6, ALL.A1
+    meta = json.load(open(os.path.join(OUT, "poses.json")))[pid]
+    sid = meta["shot"]
+    spec_fn = A1.SHOTS[sid]
+    sp = dict(spec_fn())
+    sp["cam"] = tuple(meta["cam"])
+    import rv_gemini_hands as gh
+    keep_on, keep_dry = set(gh.POSES_ON), gh.DRY[0]
+    if hands:                                   # the work frame: the coded hands (the guide Gemini paints over)
+        gh.POSES_ON.discard(pid)
+    else:                                       # the base: the film's own way of drawing the pose without hands
+        gh.POSES_ON.add(pid); gh.DRY[0] = True
+        gh.install_poses()
+    A1.SHOTS[sid] = lambda sp=sp: dict(sp)
+    try:
+        im, f, n = A6.still(sid)
+    finally:
+        A1.SHOTS[sid] = spec_fn
+        gh.POSES_ON.clear(); gh.POSES_ON.update(keep_on); gh.DRY[0] = keep_dry
+    return im.convert("RGB")
+
+
+def cut(pid, gem_path=None, thr=30, grow=70, keep_forearm=False):
+    """-> <pid>_cut.png (1080x1920 RGBA, the new hands only), <pid>_cut_check.png"""
+    import numpy as np
+    import cv2
+    from scipy import ndimage
+    W, H = 1080, 1920
+    work = np.asarray(Image.open(os.path.join(OUT, "%s_work.png" % pid)).convert("RGB")).astype(np.float32)
+    base = np.asarray(render(pid, hands=False).resize((W, H), Image.LANCZOS)).astype(np.float32)
+    gp = gem_path or os.path.join(OUT, "%s_gemini.png" % pid)
+    gem = np.asarray(Image.open(gp).convert("RGB").resize((W, H), Image.LANCZOS)).astype(np.float32)
+    # align Gemini's picture to the work frame (ECC, affine), on grey levels
+    g1 = cv2.cvtColor(work.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
+    g2 = cv2.cvtColor(gem.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
+    M = np.eye(2, 3, dtype=np.float32)
+    try:
+        _, M = cv2.findTransformECC(g1, g2, M, cv2.MOTION_AFFINE,
+                                    (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), None, 5)
+    except cv2.error:
+        pass
+    gem = cv2.warpAffine(gem, M, (W, H), flags=cv2.INTER_LINEAR + cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    # tone: Gemini's colours to the work frame's, on what both share (ctm_big_hands.make's way)
+    shared = np.abs(gem - work).max(axis=2) < 24
+    for ch in range(3):
+        gs, ws = gem[..., ch][shared], work[..., ch][shared]
+        a_ = ws.std() / max(1e-3, gs.std()); b_ = ws.mean() - a_ * gs.mean()
+        gem[..., ch] = np.clip(a_ * gem[..., ch] + b_, 0, 255)
+    old = np.abs(work - base).max(axis=2) > 20                      # where the coded hands were
+    old = ndimage.binary_opening(old, iterations=1)
+    zone = ndimage.binary_dilation(old, iterations=grow)            # Gemini's hands may be longer: near the old ones
+    d = np.abs(gem - base).max(axis=2)
+    m = (d > thr) & zone
+    if keep_forearm:                                                # only the hand: nothing above where each old hand began
+        lab0, n0 = ndimage.label(ndimage.binary_dilation(old, iterations=6))
+        top = np.full(W, H, int)
+        for i in range(1, n0 + 1):
+            ys, xs = np.nonzero(lab0 == i)
+            if len(xs) < 200:
+                continue
+            x0, x1 = max(0, xs.min() - grow), min(W, xs.max() + grow)
+            top[x0:x1] = np.minimum(top[x0:x1], ys.min() + 6)
+        rows = np.arange(H)[:, None]
+        m &= rows >= top[None, :]
+    m = ndimage.binary_opening(m, iterations=2)
+    lab, n = ndimage.label(m)
+    sizes = ndimage.sum(m, lab, range(1, n + 1))
+    m = np.isin(lab, [i + 1 for i, s_ in enumerate(sizes) if s_ > 800])
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=4))
+    m = ndimage.binary_dilation(m, iterations=2)
+    al = ndimage.gaussian_filter(m.astype(np.float32), 0.8)
+    rgba = np.dstack([gem.astype(np.uint8), (np.clip(al, 0, 1) * 255).astype(np.uint8)])
+    Image.fromarray(rgba, "RGBA").save(os.path.join(OUT, "%s_cut.png" % pid))
+    # check: base + cut, beside the work frame
+    comp = base * (1 - al[..., None]) + gem * al[..., None]
+    sheet = np.concatenate([work, comp, np.where(m[..., None], gem, work * 0.35)], axis=1).astype(np.uint8)
+    Image.fromarray(sheet).resize((1620, 960), Image.LANCZOS).save(os.path.join(OUT, "%s_cut_check.png" % pid))
+    return M, int(m.sum())
+
+
+RIG = {"don": ("don_ps", "don"), "father": ("dh_cast", "father"), "client": ("client_ps", "client")}
+
+
+def anchor(pid):
+    """the rig call that drew the person in the pose's first shot: x, feet, s (rig coordinates for the cut-out)"""
+    import importlib
+    import inspect
+    who = POSES[pid][0]
+    mod = importlib.import_module(RIG[who][0])
+    f = getattr(mod, RIG[who][1])
+    sig = inspect.signature(f)
+    got = []
+
+    def w(*a, **k):
+        b = sig.bind_partial(*a, **k).arguments
+        got.append({kk: (vv if isinstance(vv, (int, float, str, tuple, type(None))) else str(vv))
+                    for kk, vv in b.items() if kk != "k"})
+        return f(*a, **k)
+    setattr(mod, RIG[who][1], w)
+    try:
+        render(pid, hands=True)
+    finally:
+        setattr(mod, RIG[who][1], f)
+    a = got[-1]
+    p = os.path.join(OUT, "poses.json")
+    meta = json.load(open(p))
+    meta[pid]["anchor"] = {k: a.get(k) for k in ("x", "feet", "s", "pose", "lean")}
+    json.dump(meta, open(p, "w"), indent=1)
+    return meta[pid]["anchor"]
