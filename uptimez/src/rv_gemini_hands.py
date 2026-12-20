@@ -331,3 +331,22 @@ def lay(k, pid, x, feet, s):
     if ok:
         PASTED.append(("father", pid))
     return ok
+
+
+# ---- the Client at rest (C1, 20 Dec): client_ps.client in its default open pose, both hands from the Gemini paint ----
+def install_client():
+    import client_ps as cp
+    import ctm_big_hands as BH
+    if "client" in _ORIG:
+        return
+    _ORIG["client"] = cp.client
+
+    def client(k, x, feet, s=1.0, pose="open", face="bored", look=(0, 0), seed=900, turn=0.0, hands=None):
+        if "C1" in POSES_ON and pose == "open" and hands is None and not turn and s >= 0.4:
+            with BH.no_hands():
+                o = _ORIG["client"](k, x, feet, s, pose, face, look, seed, turn, hands)
+            if not DRY[0] and paste_pose(k, "C1", x, feet, s):
+                PASTED.append(("client", "C1"))
+            return o
+        return _ORIG["client"](k, x, feet, s, pose, face, look, seed, turn, hands)
+    cp.client = client
