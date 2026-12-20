@@ -1,4 +1,4 @@
-# The Big Bang (E17): working process v1.1 (16 Dec; v1.1 19 Dec)
+# The Big Bang (E17): working process v1.2 (16 Dec; v1.1 19 Dec; v1.2 20 Dec: §7, board v4)
 
 This file governs the work on E17 *The Big Bang* from today until the master. It is written on the
 series process ([`../series/production-process-v2.md`](../series/production-process-v2.md)) and on E16's
@@ -149,3 +149,35 @@ terrace's numbers (D17, **locked 16 Dec**) and B1's three stages if the script k
 A master that passes every gate, read correctly by three cold viewers on the protect list (P1–P9), judged
 funny at the end by the talking-board people, with the ledger showing every over-budget version's reason,
 every picture made for it in the repo, and nothing approved broken on the way.
+
+## 7. P4b: board v4 (20 Dec; Tomas: "įžanga užsitęsia ... plan detailed, įtrauk į procesą")
+
+Source: outside audit 2 of board v3 (7.2/10, "Reikalinga V4") and Tomas's own read: the opening drags. Triage in
+the chat of 20 Dec (OK / partial / fail / disagree). The causes behind most points: (1) **no state is kept per shot**
+(the page, the Client's soot, the room after the bang are drawn shot by shot), (2) **the opening and the cause chain
+run long and unclear**, (3) **15 shots are still still keys** (that is P5/P6 work, not this pass). Board budget: 2;
+v3 was the third, v4 is the fourth (over budget: the reason is this audit and the shots made on 19 Dec).
+
+Order: each step is built, shown as stills or a strip, and waits for his word before the next.
+
+| # | Step | What changes | Output (shown first) | Pass | Stop |
+|---|---|---|---|---|---|
+| **V4.1** | The opening, ~12.8 → ~7.5 s | 1.1a starts with the bill already burning, the cigar lit within 1.0 s (cut 2.4 → 1.0); 1.2's take sped up between its beats (×1.8–2): the bill let go → the hem catches → **one** stamp (the second cut); a 4-frame punch-in (×1.3) on the stamp with a hit; 1.3 the gap between "I will kill him." and "He never pays for anything." 0.5 → 0.15 s, the shot ends on the line. No smoke at the start (it would give the ending away) | a 10 fps strip and the 8 s clip with sound | the first physical action in frame by 0.3 s and the bill on the shoe by ~1.5 s (lesson: the first joke by 0:01); 2 cold agents on the strip tell back "the old man burns the bill, drops it, the other stamps it out"; the takes are never cut inside a word | **S3a** |
+| **V4.2** | One STATE per shot, and a gate | `bb_state.py`: per shot the page (`offer` / `offer_signed`), the Client (`clean` / `soot`), the room (`whole` / `blown`), Don (`there` / `shoes`); every key and clip lists the state it shows; `state_gate` fails a shot whose drawing disagrees, and a change of state with no shot that causes it | the state table (one screen) + the shots that change | the gate fails a planted case (7.2 holding an unsigned OFFER after 7.1) before it passes the board | his word on the table (**D-V4-1** below) |
+| **V4.3** | The cause on screen, without sound (R2) | Don signs **the OFFER** (the signature and a red APPROVED stamp on the same page, kept in 7.2 and 9.1); the shutdown request is a thing in the picture, never signed: **D-V4-2** below | stills of 5.1, 5.2, 7.1, 7.2 | 2 cold agents, frames only: "why didn't the robot pull the plug?" → *nobody approved it; Don signed something else* | **S3b** |
+| **V4.4** | The room after the bang | 9.5 (and every shot after 8.1) in the `blown` state: the throne sooted, REVIEW TOMORROW burnt at the edge, smoke drawn as the burst's (one smoke style: the code puffs of 2.2 / 10.1) | stills of 9.5 and the aftermath shots | `state_gate`; one smoke function for every smoke in the film | with V4.3 |
+| **V4.5** | Reactions, at board level | each still shot gets 2–3 keys of eyes and head only (the 2.4 method): Don's eyes on the page, never the machine; the Client machine → Don → the machine; Father turns away (7.3, D9); the robot's visor stays happy; Sofía steps back (4.1) | a sheet: one row per shot, its keys | no new gesture without its silhouette test (rules §0); faces never covered | with V4.3 |
+| **V4.6** | The robot's last line (9.5) | **D-V4-3** below: keep "Human approval required." (the script's runner, the third time) or test "Incident successfully logged." | — | his pick; if B, the voice take and a mute read | his pick |
+| **V4.7** | Sequence D, measured first | the white flash's length and the burst's beats measured on the clip; a cut only where a beat is empty (B/C/D were his picks) | the measurements + a strip of any proposed trim | nothing of B/C/D's picks removed without his word | his pick |
+| **V4.8** | Board v4 and the people test | all the above in `bb_talkboard3.py` (the timing moved, never edited by hand); then the people test of §4 (R1–R11 + **R12** below), 2–3 people with sound | `bb_talkboard_v4.mp4` + the question sheet | target 50–55 s (the audit's 45–48 only with V4.7); R1–R12 read | **S3** |
+
+**Decisions for Tomas (asked one at a time, recommended first, before the step that needs them):**
+- **D-V4-1, the Client's soot before the bang.** He is sooted in the 2.2 and 6.2 clips and clean in 2.3–2.4. A: clean in every shot before 8.1, sooted after (recommended: the soot is the bang's mark on him, R5) · B: sooted from the start (the terrace look) · C: as now.
+- **D-V4-2, the shutdown request in the picture.** A: the robot's visor shows a small "SHUTDOWN? → APPROVE" card toward Don in 5.2 and 7.1, unanswered (recommended: no new prop, the robot's own screen) · B: a paper the robot holds out, Don signs the OFFER instead · C: the panel's SHUTDOWN? insert (5.1) held longer (R2's fallback).
+- **D-V4-3, 9.5.** A: keep "Human approval required." (the third time; recommended: the script's runner) · B: "Incident successfully logged." (the audit's) · C: test both on cold agents.
+
+**Added to the deferred-reads register (§4):**
+
+| # | Read | Question for the people | If it fails twice |
+|---|---|---|---|
+| R12 | Don signed the OFFER, not the shutdown | "What did Don sign?" → *the deal / the offer, not the machine* | the stamp bigger; the visor card held |
