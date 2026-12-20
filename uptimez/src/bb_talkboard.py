@@ -67,6 +67,12 @@ DROP = ["1.1b"]   # Tomas 19 Dec: the opening is one action (light the cigar fro
 RW_FRAMES = {}
 STAMP_AT = [None]
 PHASE = ["fire"]
+NO_SYNTH = set()       # opt-in (board v3): {"bang", "ring"} when a clip carries its own sound there
+PROPS_EXTRA = []       # opt-in (board v3b): callables f(c, sid, heads) drawn after a shot's sketch props
+LEN_OVERRIDE = {}      # opt-in (board v3b): a shot's new length; later shots move by the change
+CAM_OVERRIDE = {}      # opt-in (board v3b): a tighter camera for a shot, the same set and marks
+TIMES_OUT = [None]     # opt-in (board v3): write each shot's (start, length) as the board placed it
+SOUND_EXTRA = []       # opt-in (board v3): callables f(mix, st, SR) adding a clip's sound or a bed
 SPLIT = {"1.2": ["drop", "fire", "out"]}          # 1.2's three keys: the bill falls from his hand, the hem on fire, stamped out (review 19 Dec: show the cause)
 
 
@@ -147,6 +153,8 @@ def props(sid, heads):
             _burst(c, 802, 330)
         if MACHINE_STATE[sid] == "destroyed" and sid not in ("8.1", "8.2"):
             _smoke(c, 0.18)
+        for f_ in PROPS_EXTRA:
+            f_(c, sid, h)
     return draw
 
 
@@ -156,7 +164,7 @@ MACHINE_STATE = {}
 def room_key(sid):
     """the shot plan's room still, cast in colour (not silhouettes), sketch props over them."""
     cam_name, _, cast, _ = P.SH[sid]
-    cam = P.CAMS[cam_name][0]
+    cam = CAM_OVERRIDE.get(sid, P.CAMS[cam_name][0])
     keep, kv2, kst = S.pam, S.PROPS_V2[0], dict(S.PROPS_STATE)
     S.pam = lambda k: None
     needle = {"ok": "green", "amber": "orange", "red": "red", "destroyed": "red", "—": "green"}[MACHINE_STATE[sid]]
@@ -315,10 +323,14 @@ def sound(tm, total):
     b0 = int(st["8.1"]["t"] * SR); nb = int(0.9 * SR)
     rng = np.random.default_rng(17)
     bang = rng.normal(0, 1, nb) * np.exp(-np.arange(nb) / (0.18 * SR)) * 0.55
-    mix[b0:b0 + nb] += bang.astype(np.float32)
+    if "bang" not in NO_SYNTH:
+        mix[b0:b0 + nb] += bang.astype(np.float32)
     r0 = int(st["9.1"]["t"] * SR); nr = int(2.0 * SR)
     ring = 0.025 * np.sin(2 * np.pi * 3200 * np.arange(nr) / SR) * np.exp(-np.arange(nr) / (0.9 * SR))
-    mix[r0:r0 + nr] += ring.astype(np.float32)
+    if "ring" not in NO_SYNTH:
+        mix[r0:r0 + nr] += ring.astype(np.float32)
+    for f_ in SOUND_EXTRA:
+        f_(mix, st, SR)
     peak = np.abs(mix).max()
     if peak > 0.89:
         mix *= 0.89 / peak
@@ -329,6 +341,13 @@ def main():
     speech.series_look()
     os.makedirs(WORK, exist_ok=True)
     tm = json.load(open(TIMING))
+    for sid_, new in LEN_OVERRIDE.items():
+        sh_ = next(x for x in tm["shots"] if x["shot"] == sid_)
+        d_ = new - sh_["len"]
+        for x in tm["shots"]:
+            if x["t"] > sh_["t"] + 1e-6:
+                x["t"] += d_
+        sh_["len"] = new; tm["total"] += d_
     import bb_scenes as b
     b.times()
     P.SCRIPT_CAM.update({s["id"]: s["cam"] for s in b.S})
@@ -408,6 +427,10 @@ def main():
             print("FAIL", *f)
         return False
     total = tm["total"]
+    if TIMES_OUT[0]:
+        d_ = {x["shot"]: (x["t"], x["len"]) for x in tm["shots"]}
+        d_["_total"] = (total, 0)
+        json.dump(d_, open(TIMES_OUT[0], "w"))
     wav = os.path.join(WORK, "sound.wav")
     mix = sound(tm, total)
     with wave.open(wav, "wb") as w:
