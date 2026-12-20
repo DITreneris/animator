@@ -197,3 +197,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 20 Dec | hands 7b | Don D-back (1.1b2, 1.4a, 1.4b, 1.6) and D-back2 (2.1) = Gemini; steps 7/7b done; gate 0; Tomas "tinka" | committed |
 | 20 Dec | hands 8 | Don D3 (3.4b) and Sofía G7 (2.5i) inserts = Gemini; G6 dropped (hands not in frame); gate 0; Tomas "tinka" | committed |
 | 20 Dec | hands 8 | G4 6.2: Gemini refused twice; Tomas "B": 6.2 stays K2 v7; step 8 closed | committed |
+| 20 Dec | hands 9 | size gate: pasted people left to the 4x look; the Client head logged (client_of exec globals, H13): 3.6 measured -1.4 %, gate 0; uptimez branch e16-pose-rows (row + 38 MB of work frames, prompts, cuts) committed locally, waits for "suliek" | committed |

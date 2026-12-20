@@ -162,6 +162,17 @@ def _heads():
         return oc(k, pts, fill, *a, **kw)
     _replace(oe, ellipse)
     _replace(oc, cut)
+    try:                                                   # 20 Dec (step 9, H13): client_of builds the Client by exec into
+        import client_of as cof                            # a plain dict, which _replace never sees: his head went unlogged
+        g = getattr(getattr(cof, "client", None), "__globals__", None)
+        if isinstance(g, dict) and g is not vars(cof):
+            for kk, vv in list(g.items()):
+                if vv is oe:
+                    g[kk] = ellipse
+                elif vv is oc:
+                    g[kk] = cut
+    except Exception:
+        pass
 
 
 def install():
@@ -284,7 +295,10 @@ def run_rv():
             REC.clear()
             A6.still(sid)
             rec = [r for r in drawing() if r.get("surf") in (None, FRAME_RV)]   # the frame's own surface only
-            res.append(dict(shot=sid, rec=rec))
+            import rv_gemini_hands as gh                        # 20 Dec (step 9): a person whose hands are a Gemini
+            painted = {w for w, _p in gh.PASTED}                # cut-out in this still is sized by the paint (looked at
+            rec = [r for r in rec if not (r["kind"] == "hand" and WHO.get(tuple(r["skin"] or ())) in painted)]  # 4x)
+            res.append(dict(shot=sid, rec=rec, painted=sorted(painted)))
     return res
 
 
