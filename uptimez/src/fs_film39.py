@@ -18,6 +18,11 @@
 - S2: the full green zero held ~0.8 s (G 1.6 s); the green check 20% bigger.
 - S3: the plan close-up 1.6 s (was 0.9). Its look stays v38's (two tries at a clearer plan, wrong_plan39, did not
   read better; he locked v38's: kept in the code, off).
+- Cold test (2 viewers, 5/5): both gave the huddle's lines to the wrong speakers: Sofia's mouth is shut (sideeye)
+  while Don asks (HUDDLE_SF; with "drop" her open mouth took his line).
+- Dead zones (TikTok / YouTube Shorts; SAFE and RAIL from speech_gate.py): Pam's face was in the button rail in
+  show/fury (DZ_SHOW: 14% wider); the post's headline in the top bar and Sofia's "!!" in the rail (DZ_M: no drift,
+  50 px down; her line at most 330 px); "Where is his blueprint?" ended in the rail (a bubble of its own, left).
 - Not done, and why: S4 (the wide shots are full width: 12% closer cuts people at the edges), S5 (every bubble is the
   same 30 px), S6 (Sofia walking in needs the canon walk cycle, not reachable here).
 Below: v38's notes.
@@ -889,9 +894,13 @@ def huddle(k, two=False):
 
 def _huddle_scene(k, two, t):
     sb.scene(k, cam=(262, 640, 2.3),
-             sf=dict(face="charm" if two else "drop", look=(-1.2, -0.2) if two else (1.2, 0)),
+             sf=dict(face="charm" if two else HUDDLE_SF, look=(-1.2, -0.2) if two else (1.2, 0)),
              dn=dict(face="confused", look=(-1, -0.3) if two else (-1, -0.1),
                      pose="panic" if (not two and 0.15 < t < 1.2) else "stand"), cl=False, rb=False)
+
+
+HUDDLE_SF = "sideeye"                                       # v39 (cold test): her mouth shut while Don asks; with "drop"
+                                                            # her open mouth took his line (both viewers)
 
 
 def huddle2(k):
@@ -1640,8 +1649,8 @@ def post_b(k):
     c.set_source_rgb(0.93, 0.94, 0.96); c.rectangle(106, 500 + 92, 392, 132); c.fill()   # v39 S1: her words on one line
     c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(46)
     e_ = c.text_extents("Congrats Don!!")
-    if e_.x_advance > 366:
-        c.set_font_size(46 * 366 / e_.x_advance)
+    if e_.x_advance > 330:                                  # v39 dead zones: it ends before the rail (x 470)
+        c.set_font_size(46 * 330 / e_.x_advance)
     c.set_source_rgb(*INK); c.move_to(122, 500 + 165); c.show_text("Congrats Don!!")
     if t < t_s:
         c.set_source_rgb(1, 1, 1); c.rectangle(26, 486, 488, 300); c.fill()
@@ -1661,6 +1670,8 @@ def post_b(k):
 
 
 _POST_B = [None]
+DZ_SHOW = (426, 668, 1.86 * 0.86)                           # v39 dead zones: Pam's face was in TikTok's button rail
+DZ_M = (270, 430, 1.0)
 S4Z = 1.0                                                   # v39 S4: tried 1.12; these shots are full width (people cut at the edges), so no
 SOFIA_AT = 0.85                                             # v39 S1: her comment, while Pam still speaks
 
@@ -2378,6 +2389,8 @@ def move(shot, t, ln, hl, anch, port):
     if shot == "E2":                                        # v12: in on the plaster (it read as a kiss)
         v = ease((t - 0.30) / 0.40)
         return (270 + (398 - 270) * v, 480 + (220 - 480) * v, 1 + 1.95 * v)     # v36: the plaque all the way out
+    if shot == "M":                                         # v39 dead zones: no drift, the post 50 px down (its headline
+        return DZ_M                                         # sat in the top bar, Sofia's "!!" in the rail)
     if shot == "CC":                                        # v39 M7: in on the screen, held
         return (225, 236, 1.36)
     if shot == "E0":
@@ -2413,7 +2426,9 @@ IMPACT = {"A": [T_DROP1], "D0": [0.6], "OUT": [0.95]}          # v33: no flash o
 CUSTOM_BUB = {"Young man.": (318, 70, (452, 204)), "Pam has a plan.": (270, 176, (356, 284))}
 CUSTOM_SIDE = {"Young man.": -1, "Pam has a plan.": 1}
 CUSTOM_BUB["Young man."] = (22, 600, (452, 204))          # v39 M2: below the phone, the tail up to the side of her mouth
-STRAIGHT = {"Young man."}                                 # v39 M2: no curve round the head (it swung out over the phone)    # v36: the side of her face the tail comes down to          # v20: text -> bubble x, y, the tail's tip     # v14: a white frame on the hits
+STRAIGHT = {"Young man.", "Where is his blueprint?"}
+CUSTOM_BUB["Where is his blueprint?"] = (84, 330, (0, 0))    # v39 dead zones: its end sat in the rail (x 470+)
+CUSTOM_SIDE["Where is his blueprint?"] = 1                                 # v39 M2: no curve round the head (it swung out over the phone)    # v36: the side of her face the tail comes down to          # v20: text -> bubble x, y, the tail's tip     # v14: a white frame on the hits
 
 
 MOUTH_Y = 0.72                                              # v36: the mouth, below the head point (at the eyes)
@@ -2622,7 +2637,7 @@ def build(d, S=1, music="A"):
         for d_ in ("show", "fury"):                          # headroom for his line: the picture a little down and out
             draw(d_, d_, 0.0, 1.0, None, 1, 1)
             cam_ = sb.LASTCAM[0]
-            CAMD[d_] = (418, 668, 1.86 * S4Z)                # v19: both of them and the plan, whole (v39 S4: 12% closer)
+            CAMD[d_] = DZ_SHOW                               # v19: both of them and the plan, whole (v39: out of the rail)
         f4_arm = f4.mom_arm
         f4.mom_arm = f4_arm                                  # (the thinner sleeve is set below, on kit.arm's stand-in)
         for shot, beats in LIST:

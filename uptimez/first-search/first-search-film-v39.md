@@ -25,6 +25,15 @@ UptimeZ Inc. · episode 10 · reopened 20 Dec. v39 is v38 (25 Nov, the cold open
 
 Not done, and why: S4 (the wide shots are full width: 12% closer cuts people at the edges, and the set may not move); S5 (every bubble is the same 30 px; the small look was the thumbnail); S6 (Sofía walking into the opening needs the canon walk cycle, not reachable from this session). Still in the film from v38: the Client cut at the left edge in B and H, Pam's hand at the right edge in R2; the room shredder's narrow confetti at frame 0 and the end (changing it means changing both loop frames).
 
+## After the cold test and the dead-zone check (20 Dec)
+
+- **The huddle:** both viewers swapped its speakers. Sofía's mouth is now shut (side-eye at him) while Don asks "Where is his blueprint?"; his line has its own bubble on the left.
+- **Dead zones** (TikTok / YouTube Shorts, the series' own SAFE (18, 96, 522, 820) and RAIL (470, 380, 540, 860) from `src/speech_gate.py`), checked on one frame per shot:
+  - fixed: Pam's face in the button rail in the plan shots (R, R2: 14% wider); the post's headline in the top bar and Sofía's "!!" in the rail (M: no drift, 50 px down); "Where is his blueprint?" ending in the rail (X);
+  - left, minor (props and symbols, no line or face): the plaque's "CLIENT" and Don's headset at the rail's edge in E; the WORLD'S BEST MOM mug in L and L2; the green check in G; the robot's head in the top bar in T2.
+- No face and no line is in the bottom bar anywhere in the film.
+- Speech check after the fixes: PASS, every line 3/3; −15.2 LUFS.
+
 ## Shot by shot
 
 | Time | Shot | What we see | Line |
