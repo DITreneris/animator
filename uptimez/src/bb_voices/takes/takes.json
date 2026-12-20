@@ -81,11 +81,33 @@
      "He never pays for anything.",
      "He never pays for anything."
     ]
+   },
+   "D": {
+    "speed": 1.12,
+    "len": 2.19,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "He never pays for anything.",
+     "He never pays for anything.",
+     "He never pays for anything."
+    ]
+   },
+   "E": {
+    "speed": 1.2,
+    "len": 2.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "He never pays for anything.",
+     "He never pays for anything.",
+     "He never pays for anything."
+    ]
    }
   },
-  "pick": "B",
+  "pick": "D",
   "by_ear": true,
-  "len": 2.87
+  "len": 2.19
  },
  "2.1_don": {
   "shot": "2.1",

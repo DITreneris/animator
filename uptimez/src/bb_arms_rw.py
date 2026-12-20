@@ -1,0 +1,75 @@
+"""THE BIG BANG (episode 17): the Client's forearms and hands as skin in the two opening Runway takes (P7 segment 1;
+Tomas 20 Dec: "juodos nuo riešų iki alkūnių, nėra gerai" -- his forearms and hands are skin, as client_ps.ARMS_SKIN
+draws them in every code shot). The takes came from keys with the old black forearms and dark gloves; no new Runway
+(Tomas). Per frame, in a box round his arms: the large dark, non-blue masses (forearms, gloves; thin outlines, the
+navy jeans, the watch's green dial left alone) are painted his face's skin, keeping their shading, and given back a
+1 px ink edge.
+
+  python3 bb_arms_rw.py   ->  ../the-big-bang/runway/takes/<take>_arms.mp4 (+ a before/after sheet)
+"""
+import os
+import subprocess
+import sys
+
+import cv2
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TAKES = os.path.join(HERE, "..", "the-big-bang", "runway", "takes")
+SKIN = np.array([118., 152., 205.], np.float32)      # BGR, sampled on his cheek in the takes
+INK = np.array([38., 34., 40.], np.float32)
+BOX = (300, 680, 720, 910)                           # x0, y0, x1, y1 at 720 x 1280: his forearms and hands
+LO, HI, AMIN = 20, 82, 900
+FILES = ["rw_light_v1_seedance_4s_lips.mp4", "rw_v3_seedance_8s_lips.mp4"]   # opening v2 (bb_lips): his mouth on the cigar
+
+
+def recolor(im):
+    x0, y0, x1, y1 = BOX
+    roi = im[y0:y1, x0:x1].astype(np.float32)
+    b, g, r = roi[..., 0], roi[..., 1], roi[..., 2]
+    luma = 0.114 * b + 0.587 * g + 0.299 * r
+    dark = (luma < HI) & (b < r + 14) & (g < r + 6)
+    core = cv2.morphologyEx((dark & (luma >= LO)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(core, 8)
+    keep = np.zeros(core.shape, np.uint8)
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] >= AMIN:
+            keep[lab == i] = 1
+    keep = cv2.dilate(keep, np.ones((5, 5), np.uint8)) & (dark & (luma >= LO)).astype(np.uint8)
+    keep = cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))     # no thin rail line beside a hand
+    k = keep.astype(bool)
+    t = np.clip((luma - LO) / (HI - LO), 0, 1)
+    roi[k] = (SKIN[None, None, :] * (0.80 + 0.20 * t)[..., None])[k]
+    edge = (keep - cv2.erode(keep, np.ones((3, 3), np.uint8))).astype(bool)
+    roi[edge] = INK
+    out = im.copy(); out[y0:y1, x0:x1] = np.clip(roi, 0, 255).astype(np.uint8)
+    return out
+
+
+def run(name):
+    src = os.path.join(TAKES, name)
+    dst = src.replace(".mp4", "_arms.mp4")
+    cap = cv2.VideoCapture(src)
+    fps = cap.get(cv2.CAP_PROP_FPS); w = int(cap.get(3)); h = int(cap.get(4))
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "%dx%d" % (w, h),
+                          "-r", str(fps), "-i", "-", "-i", src, "-map", "0:v", "-map", "1:a?", "-c:v", "libx264",
+                          "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "copy", dst],
+                         stdin=subprocess.PIPE)
+    sheet, i = [], 0
+    while True:
+        ok, im = cap.read()
+        if not ok:
+            break
+        o = recolor(im)
+        if i % 40 == 0:
+            sheet.append(np.hstack([im[640:960, 280:720], o[640:960, 280:720]]))
+        p.stdin.write(o.tobytes()); i += 1
+    p.stdin.close(); p.wait()
+    cv2.imwrite(dst.replace(".mp4", "_sheet.png"), np.vstack(sheet))
+    print("wrote", dst, i, "frames")
+    return dst
+
+
+if __name__ == "__main__":
+    for f in FILES:
+        run(f)

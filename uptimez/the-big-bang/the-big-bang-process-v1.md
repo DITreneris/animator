@@ -134,6 +134,7 @@ terrace's numbers (D17, **locked 16 Dec**) and B1's three stages if the script k
 | R8 | Father stays deniable | "Did Father plan it?" → *uncertain* is the pass; *yes* is a fail | the line is changed, not the staging |
 | R9 | Dark comedy, not slapstick | "What was the funniest moment?" — if everyone names the explosion, the film has failed | back to the script |
 | R11 | **P10 the Client chooses Father** | "Who did the Client go to after the blast, and why?" → *Father: the money* | his head-turn from Don's shoes to Father, held |
+| | *20 Dec, Tomas: R11 dropped as a must (failed with 2 AI viewers; the exit already shows the Client leading Father out). P7 starts with segment 1 while S3 (people with sound) runs alongside; P5 only for the shots that need new sets or props* | | |
 | R10 | Pace | "Where did it get slow?" | trim at the script |
 
 ## 5. What every stop sends

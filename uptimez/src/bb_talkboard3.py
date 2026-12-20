@@ -58,14 +58,15 @@ def d_cut():
                     out], check=True)
     return out
 # shot: (clip, in, out, sound)   out past the clip's end holds its last frame
-CLIPS = {"2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
+CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),    # P7 seg 1: animated (bb_shot13)
+         "2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "2.2": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 0.0, 1.6, False),
          "3.1": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 1.6, 2.6, False),
          "5.2": (os.path.join(RW, "robot52", "bb_5_2_v3.mp4"), 0.0, 2.47, True),
          "6.2": (os.path.join(RW, "cross62", "bb_6_2_v6.mp4"), 0.0, 2.9, False),     # v6: R3, she ends in front of the Client
          "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),     # V4.7: d_cut() in setup
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
-         "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v2.mp4"), 0.0, 3.09, False)}    # smoke v4 behind them
+         "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
 OUT = os.path.join(EP, "bb_talkboard_v4.mp4")    # V4.8 (20 Dec): board v4 = this builder with V4.1-V4.7 on
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
@@ -201,11 +202,23 @@ def foley(mix, st, SR):
     put(b, clank * 0.09)
 
 
+# P7 segment 1 (20 Dec, Tomas: "Animate segment 1 now"): the opening takes with the Client's forearms and hands as
+# skin (bb_arms_rw.py), as every code shot draws him (ARMS_SKIN)
+ARMS_RW = [True]
+
+
+def _arms(p):
+    q = p.replace(".mp4", "_arms.mp4")
+    return q if ARMS_RW[0] and os.path.exists(q) else p
+
+
 # ---- V4.1 the opening (process v1.2 §7; 20 Dec, Tomas: "įžanga užsitęsia"): 12.8 s -> ~8.3 s ------------------
 TAKES = os.path.join(RW, "takes")
-LIGHT = (os.path.join(TAKES, "rw_light_v1_seedance_4s.mp4"), [(0.0, 2.0, 2.5)])     # the bill already burning at
+LIGHT = (_arms(os.path.join(TAKES, "rw_light_v1_seedance_4s_lips.mp4")),   # _lips: opening v2's mouth on the cigar
+ [(0.0, 2.0, 2.5)])     # the bill already burning at
 # its first frame; the cigar lit and the arm down, at 2x (2.4 s -> 1.0 s)
-DROP_TAKE = (os.path.join(TAKES, "rw_v3_seedance_8s.mp4"),                          # 1.2: (in, out, speed)
+DROP_TAKE = (_arms(os.path.join(TAKES, "rw_v3_seedance_8s_lips.mp4")),     # (bb_lips, 19 Dec), lost in V4.1
+                          # 1.2: (in, out, speed)
              [(1.1, 2.4, 2.2),    # the bill let go, falling (on the shoe at ~2.3)
               (2.4, 4.3, 2.4),    # it burns at his shoe; his eyes go down to it (EYES), the rest of him deadpan
               (4.3, 5.2, 1.15)])  # the stamp (at 4.75); the second stamp and the puff cut (Tomas: "dar šiek tiek
@@ -215,7 +228,7 @@ EYES = (2.55, 4.5, [(326, 386, 358, 412), (364, 386, 398, 412)], (-0.22, 0.32)) 
 # akimis į ugnį"
 PUNCH = (4.62, 10, 1.35, (0.58, 0.78))  # 1.2's stamp: 10 frames (0.33 s; 4 read as a glitch to both cold viewers) pushed in x1.3 on the shoe (frame-relative centre)
 LINE_AT = {"1.3_father": 1.27}         # "He never pays for anything." 0.15 s after "I will kill him." (was 0.5 s)
-LENS["1.3"] = 1.27 + 2.87 + 0.1
+LENS["1.3"] = 1.27 + 2.19 + 0.1     # 20 Dec: take D (1.12), Tomas "per lėtai" (was B, 2.87)
 
 
 def _eyes_down(im, boxes, shift):
@@ -573,7 +586,7 @@ def setup():
     _bh.CARDS["7.2"] = (shutdown_card(os.path.join(PAD, "card_shutdown_72.png"), arrow=(50, 52)), (22, 112))
     B.CLIP_LINES.update({"2.1": ("Don", "Watch me, Dad.", (437, 395), 0.5, 1.6),
                          "5.2": ("robot", "Human approval required.", (275, 215), 1.15, 2.47),
-                         "10.2": ("Father", "Rest in peace.", (108, 437), 0.0, 3.09, {"Client": (367, 403)})})
+                         "10.2": ("Father", "Rest in peace.", (108, 437), 1.0, 3.09, {"Client": (367, 403)})})   # on with his voice (1.0 s)
     client_look()
     import bb_board_hands
     bb_board_hands.install()              # Don's and the Client's hands: Gemini cut-outs (20 Dec)

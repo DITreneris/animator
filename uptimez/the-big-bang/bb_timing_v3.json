@@ -85,14 +85,15 @@
      "who": "FATHER",
      "text": "He never pays for anything.",
      "at": 1.62,
-     "len": 2.87,
-     "take": "B",
+     "len": 2.19,
+     "take": "D",
      "mix_heard": 3,
      "mix_asr": [
       "He never pays for anything.",
       "He never pays for anything",
       "He never pays for anything."
-     ]
+     ],
+     "note_20dec": "Tomas: per l\u0117tai -> take D (1.12)"
     }
    ]
   },

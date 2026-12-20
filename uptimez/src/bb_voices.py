@@ -49,6 +49,29 @@ SPEEDS = {"A": 0.90, "B": 0.96, "C": 1.02}
 PICK = {"1.3_client": "B", "1.3_father": "B", "2.1_don": "B", "5.1_client": "B", "5.3_don": "C", "10.2_father": "C"}
 
 
+EXTRA = {"1.3_father": {"D": 1.12, "E": 1.20}}   # 20 Dec, Tomas: "per lėtai truputį kalba Dad, he never pays..."
+PICK["1.3_father"] = "D"
+
+
+def extra():
+    """the EXTRA takes only, added to takes.json beside the line's others (the rest untouched)"""
+    r = rv.recognizer()
+    meta = json.load(open(OUT + "/takes.json"))
+    for lid, sp in EXTRA.items():
+        _, shot, who, line, note = [x for x in LINES if x[0] == lid][0]
+        for L, k in sp.items():
+            path = "%s/%s_%s.wav" % (OUT, lid, L)
+            a = ob.trim(np.asarray(voice(who, line, k), dtype=np.float64))
+            sf.write(path, a.astype(np.float32), SR)
+            good, heard = rv.score(r, a, line, None)
+            want = sfs._words(line)
+            exact = sum(1 for h in heard[:3] if sfs._words(h) == want)
+            meta[lid]["takes"][L] = dict(speed=k, len=round(len(a) / float(SR), 2), ok=good, exact=exact, asr=heard)
+            print(lid, L, k, meta[lid]["takes"][L]["len"], good, exact, " / ".join(heard[:3]))
+        meta[lid]["pick"] = PICK[lid]; meta[lid]["by_ear"] = True; meta[lid]["len"] = meta[lid]["takes"][PICK[lid]]["len"]
+    json.dump(meta, open(OUT + "/takes.json", "w"), indent=1)
+
+
 def voice(who, txt, k):
     if who == "CLIENT":
         v, sp, semis, _ = ob.CANDS[ob.CLIENT]
@@ -221,6 +244,8 @@ def radio(out="/tmp/bb_radio_v3.mp4"):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["extra"]:
+        extra()
     if sys.argv[1:] == ["timing"]:
         sys.exit(0 if timing()[2] else 1)
     if sys.argv[1:] == ["radio"]:

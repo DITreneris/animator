@@ -28,8 +28,13 @@ T0 = 2.0                         # the smoke's clock at 10.2's first frame (10.1
 ORIGIN = (215.0, 452.0)          # behind the rail, between and behind the two men, so the wind keeps it in frame (540 px)
 RAIL_Y = 436                     # the smoke is drawn above this line only (the rail and the deck stay in front)
 SC = 1.7                         # 10.1's units to 540 px here (far below, the column ~100 px wide)
-V = 2                            # v1: smoke_v3; v2 (20 Dec): smoke v4 (`bb_smoke4`), rim 1.7 px against the cast's 2.3
+V = 5                            # v5: his mouth line up on the cigar (bb_shot13 v3); v4 (20 Dec, Tomas: "Rest in peace sync lūpos?"): Father's mouth on his line and
+                                 # the cigar wisp, as 1.3 (bb_shot13); v3 (20 Dec, P7 segment 1): the cast is board 1.3's key (Gemini hands, the Client's
+                                 # skin forearms, Father's lit cigar), cut from its still by difference; v1: smoke_v3; v2 (20 Dec): smoke v4 (`bb_smoke4`), rim 1.7 px against the cast's 2.3
 RIM = 1.7
+
+
+HERE_ = os.path.dirname(os.path.abspath(__file__))
 
 
 def puffs(seed=211):
@@ -69,16 +74,50 @@ def layers():
     return base, cast, heads, cam
 
 
+def layers3():
+    """v3: board 1.3's key (default looks) as the men's layer: the pixels where it differs from the empty terrace"""
+    import numpy as np
+    import bb_talkboard3 as T
+    T.setup()
+    import bb_talkboard as B
+    import tr_set
+    B.PHASE[0] = "x"
+    img, heads, cam = B.key_image("1.3")
+    base = tr_set.still(cam)
+    W, H = base.get_width(), base.get_height()
+    a = np.ndarray((H, W, 4), np.uint8, img.get_data(), strides=(img.get_stride(), 4, 1)).astype(np.int16)
+    b = np.ndarray((H, W, 4), np.uint8, base.get_data(), strides=(base.get_stride(), 4, 1)).astype(np.int16)
+    m = (np.abs(a[..., :3] - b[..., :3]).max(axis=2) > 10).astype(np.uint8)
+    import cv2
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    m = cv2.dilate(m, np.ones((3, 3), np.uint8))
+    al = cv2.GaussianBlur(m.astype(np.float32), (3, 3), 0)
+    cast = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    d = np.ndarray((H, W, 4), np.uint8, cast.get_data(), strides=(cast.get_stride(), 4, 1))
+    d[..., :3] = (a[..., :3] * al[..., None]).astype(np.uint8); d[..., 3] = (al * 255).astype(np.uint8)
+    cast.mark_dirty()
+    return base, cast, heads, cam
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fr = os.path.join(OUT, "_frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr):
         os.remove(os.path.join(fr, f))
-    base, cast, heads, cam = layers()
+    import bb_talkboard3 as _T
+    _T.CLIPS.pop("10.2", None)                       # this builder makes that clip
+    base, cast, heads, cam = layers3() if V >= 3 else layers()
     W, H = base.get_width(), base.get_height()
     P_ = puffs() if V == 1 else S4.puffs(ORIGIN[0], ORIGIN[1], T0 + DUR, seed=211, sc=SC, spread=4)
     ink = (0.16, 0.12, 0.11)
     n = int(round(DUR * FPS))
+    env = None
+    if V >= 4:
+        import json
+        import bb_shot13 as S13
+        tm = json.load(open(os.path.join(HERE_, "..", "the-big-bang", "bb_timing_v3.json")))
+        ln = [x for x in tm["shots"] if x["shot"] == "10.2"][0]["lines"][0]
+        env = S13.envelope(os.path.join(HERE_, "bb_voices", "takes", "%s_%s.wav" % (ln["id"], ln["take"])), n, ln["at"])
     for i in range(n):
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         c = cairo.Context(s)
@@ -90,6 +129,9 @@ def main():
             S4.draw(c, T0 + i / FPS, P_, ink, rim=RIM)
         c.restore()
         c.set_source_surface(cast, 0, 0); c.paint()
+        if env is not None:
+            S13.wisp(c, i / FPS)
+            S13.mouth(c, "Father", env[i])
         s.write_to_png(os.path.join(fr, "f%03d.png" % i))
     mp = os.path.join(OUT, "bb_10_2_v%d.mp4" % V)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fr, "f%03d.png"),
