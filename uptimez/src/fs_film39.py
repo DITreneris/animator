@@ -23,6 +23,10 @@
 - Dead zones (TikTok / YouTube Shorts; SAFE and RAIL from speech_gate.py): Pam's face was in the button rail in
   show/fury (DZ_SHOW: 14% wider); the post's headline in the top bar and Sofia's "!!" in the rail (DZ_M: no drift,
   50 px down; her line at most 330 px); "Where is his blueprint?" ended in the rail (a bubble of its own, left).
+- Grill (20 Dec): Mom's mug is Office Noir's #1 MOM (MOM in red), moved left off the rail, its base on the desk
+  (mug_one39, his pick B); her acting: "Machines." eyes shut, "That..." eyes open, "...hussy." the glare, then her
+  pressed lips held 0.3 s (L2 1.55 s). Left as they are by his picks: the length (64.6 s, canon 60-90 s), the bonk's
+  flash, the plaster, the frame-0 shredder's confetti, STUPID's robot.
 - Not done, and why: S4 (the wide shots are full width: 12% closer cuts people at the edges), S5 (every bubble is the
   same 30 px), S6 (Sofia walking in needs the canon walk cycle, not reachable here).
 Below: v38's notes.
@@ -258,7 +262,7 @@ LIST = [
     ("E2", [("plaster", "3.4", 0.9, None)]),
     ("N", [("like", "7.1", 0.6, None)]),
     ("M", [("comments", "6.2b", None, "p1")]),      # v39 S1: 2.4 -> her line's own length
-    ("L2", [("hussy", "momdesk", None, "7.5")]),
+    ("L2", [("hussy", "momdesk", 1.55, "7.5")]),           # v39: +0.3 s held on her pressed lips after the line
     ("N3", [("zoom", "mzoom", 0.6, None),           # v39 M5: 0.8
           ("youngman", "mzoom2", None, "7.1")]),
     ("O", [("round", "7.2", 0.6, None)]),               # v39 M5: 0.7
@@ -1670,6 +1674,23 @@ def post_b(k):
 
 
 _POST_B = [None]
+MUG39 = [os.environ.get("FS_MUG", "one")]                # v39 dead zones: "keep" (v38), "move" (WORLD'S BEST MOM, left),
+MUG39_DX = -21                                              # "one" (#1 MOM, left; his pick B, 20 Dec): out of the button rail,
+                                                            # its base whole on the desk
+
+
+def mug_one39(k, x, y, s=1.0):
+    """v39: mom_on._mug (Office Noir's #1 MOM), the same size and handle; MOM in red, as WORLD'S BEST MOM's (his pick)."""
+    c = k.c
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.new_path(); c.arc(17, 0, 9, -math.pi / 2, math.pi / 2); c.set_source_rgb(*INK); c.set_line_width(7.5); c.stroke()
+    c.new_path(); c.arc(17, 0, 9, -math.pi / 2, math.pi / 2); c.set_source_rgb(*mo.MUG); c.set_line_width(4); c.stroke()
+    mo._rrect(c, -15, -18, 32, 36, 4); mo._fill_stroke(c, mo.MUG, 2.2)
+    c.new_path(); c.save(); c.translate(1, -18); c.scale(16, 4); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    mo._fill_stroke(c, (0.42, 0.27, 0.16), 1.6)
+    kit.text(k, "#1", 1, -4, 11, mo.TEAL_DARK)
+    kit.text(k, "MOM", 1, 8, 10, (0.80, 0.10, 0.20))
+    c.restore()
 DZ_SHOW = (426, 668, 1.86 * 0.86)                           # v39 dead zones: Pam's face was in TikTok's button rail
 DZ_M = (270, 430, 1.0)
 S4Z = 1.0                                                   # v39 S4: tried 1.12; these shots are full width (people cut at the edges), so no
@@ -2073,7 +2094,10 @@ def momdesk25(k):
     hussy = CUR_BEAT[0] == "hussy"
     talk = bool(TALK.get("mom"))
     def ex(k_, o):
-        mfs.mug(k_, 902, F - 198, 0.6)
+        if MUG39[0] == "one":                               # v39 dead zones: Office Noir's #1 MOM mug, moved off the rail
+            mug_one39(k_, 902 + MUG39_DX, F - 192, 0.72)
+        else:
+            mfs.mug(k_, 902 + (MUG39_DX if MUG39[0] == "move" else 0), F - 198, 0.6)
     d0 = sb.fd.office_door
 
     def plain_door(k_):                                     # v36: the door without its plates (DON was cut at the top)
@@ -2084,6 +2108,10 @@ def momdesk25(k):
             rect(k_, x + 8, yy, w - 16, 120, (0.56, 0.39, 0.24), 803, shadow=False, lw=1.4)
         ellipse(k_, x + 10, y + 180, 4, 4, (0.85, 0.72, 0.38), 804, shadow=False, lw=1.2)
     sb.fd.office_door = plain_door
+    if not hussy and talk:                                  # v39 (his acting notes): "Machines." with her eyes shut, the
+        BLINK["mom"] = True                                 # everyday annoyance
+    elif hussy:                                             # "That..." her eyes snap open; "...hussy." the fixed glare; after
+        BLINK["mom"] = False                                # the line the pressed lips (glare), held (L2 +0.3 s)
     try:
         sb.scene(k, mm=dict(face="stern" if talk else "glare", look=(-0.5, 0.9) if hussy else (-1.2, 0.4), chin=not hussy,
                             feet=F - 112 + (6 if hussy else 0)),

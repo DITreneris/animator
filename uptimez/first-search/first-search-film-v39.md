@@ -3,7 +3,7 @@
 UptimeZ Inc. · episode 10 · reopened 20 Dec. v39 is v38 (25 Nov, the cold open: the gag first) with the MUST and SHOULD fixes of `first-search-v39-plan.md`, each one approved by Tomas on stills before it went in. For what is on screen, this file is current; `first-search-film-v35.md` is kept for v35.
 
 - **Builder:** `src/fs_film39.py` (a copy of `fs_film38.py` with asserted patches; v38 is kept). `cd src && python3 fs_film39.py ../first-search 1080`; `FS_ONLY=CC,U` renders only those shots.
-- **Film:** `fs_film39_540.mp4`, 64.3 s, 39 shots, 540×960 (the 1080 is rebuilt, not committed; no .mp4 is committed).
+- **Film:** `fs_film39_540.mp4`, 64.6 s, 39 shots, 540×960 (the 1080 is rebuilt, not committed; no .mp4 is committed).
 - **Voices:** `src/fs_voices/film_v13` (unchanged). **Timing:** `fs_timing_film39.json`.
 - **QA (v39, 20 Dec):** −15.2 LUFS, LRA 5.2, peak −2.8 dBFS. Speech check (G5, Whisper base.en, 3 windows): PASS, every line 3/3. The loop: the last frame against frame 0 differs only where v38 did (the calendar MON 1 / MON 8 and the same few pixels of line).
 - **Cold test:** see the end.
@@ -33,6 +33,20 @@ Not done, and why: S4 (the wide shots are full width: 12% closer cuts people at 
   - left, minor (props and symbols, no line or face): the plaque's "CLIENT" and Don's headset at the rail's edge in E; the WORLD'S BEST MOM mug in L and L2; the green check in G; the robot's head in the top bar in T2.
 - No face and no line is in the bottom bar anywhere in the film.
 - Speech check after the fixes: PASS, every line 3/3; −15.2 LUFS.
+
+## The grill (20 Dec)
+
+| Decision | Pick | What it changes |
+|---|---|---|
+| Length | 64.6 s stays (canon 60–90 s) | — |
+| The bonk's white flash | stays | — |
+| Sofía's plaster | stays (the end closes it) | — |
+| Frame 0's shredder confetti | stays | — |
+| Mom's mug | B: Office Noir's #1 MOM, MOM in red, moved left off the button rail, its base on the desk | L, L2 |
+| Mom's acting | "Machines." eyes shut; "That…" eyes open; "…hussy." the glare; her pressed lips held 0.3 s after | L, L2 (1.55 s) |
+| STUPID's robot | stays | — |
+
+After it: speech PASS (every line 3/3), −15.2 LUFS, peak −2.5 dBFS.
 
 ## Shot by shot
 

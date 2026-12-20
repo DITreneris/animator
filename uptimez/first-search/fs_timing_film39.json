@@ -178,14 +178,14 @@
  {
   "shot": "hussy",
   "start": 31.051,
-  "len": 1.247,
+  "len": 1.55,
   "of": "L2",
   "drawing": "momdesk",
   "take": "7.5"
  },
  {
   "shot": "zoom",
-  "start": 32.298,
+  "start": 32.601,
   "len": 0.6,
   "of": "N3",
   "drawing": "mzoom",
@@ -193,7 +193,7 @@
  },
  {
   "shot": "youngman",
-  "start": 32.898,
+  "start": 33.201,
   "len": 1.595,
   "of": "N3",
   "drawing": "mzoom2",
@@ -201,7 +201,7 @@
  },
  {
   "shot": "round",
-  "start": 34.493,
+  "start": 34.796,
   "len": 0.6,
   "of": "O",
   "drawing": "7.2",
@@ -209,7 +209,7 @@
  },
  {
   "shot": "mouth",
-  "start": 35.093,
+  "start": 35.396,
   "len": 0.9,
   "of": "O3",
   "drawing": "tmouth",
@@ -217,7 +217,7 @@
  },
  {
   "shot": "travel",
-  "start": 35.993,
+  "start": 36.296,
   "len": 0.6,
   "of": "O4",
   "drawing": "ttravel",
@@ -225,7 +225,7 @@
  },
  {
   "shot": "scrub",
-  "start": 36.593,
+  "start": 36.896,
   "len": 1.0,
   "of": "O5",
   "drawing": "tbald",
@@ -233,7 +233,7 @@
  },
  {
   "shot": "eww",
-  "start": 37.593,
+  "start": 37.896,
   "len": 1.316,
   "of": "P",
   "drawing": "7.4",
@@ -241,7 +241,7 @@
  },
  {
   "shot": "week",
-  "start": 38.909,
+  "start": 39.212,
   "len": 1.1,
   "of": "T",
   "drawing": "week",
@@ -249,7 +249,7 @@
  },
  {
   "shot": "write",
-  "start": 40.009,
+  "start": 40.312,
   "len": 2.3,
   "of": "T2",
   "drawing": "stupidcu",
@@ -257,7 +257,7 @@
  },
  {
   "shot": "ret",
-  "start": 42.309,
+  "start": 42.612,
   "len": 0.9,
   "of": "RET",
   "drawing": "ret",
@@ -265,7 +265,7 @@
  },
  {
   "shot": "h1",
-  "start": 43.209,
+  "start": 43.512,
   "len": 0.4,
   "of": "H",
   "drawing": "h51",
@@ -273,7 +273,7 @@
  },
  {
   "shot": "h2",
-  "start": 43.609,
+  "start": 43.912,
   "len": 1.69,
   "of": "H",
   "drawing": "h51",
@@ -281,7 +281,7 @@
  },
  {
   "shot": "glance",
-  "start": 45.299,
+  "start": 45.602,
   "len": 1.0,
   "of": "I",
   "drawing": "5.2b",
@@ -289,7 +289,7 @@
  },
  {
   "shot": "memory",
-  "start": 46.299,
+  "start": 46.602,
   "len": 2.0,
   "of": "J",
   "drawing": "memory",
@@ -297,7 +297,7 @@
  },
  {
   "shot": "x1",
-  "start": 48.299,
+  "start": 48.602,
   "len": 1.576,
   "of": "X",
   "drawing": "huddle",
@@ -305,7 +305,7 @@
  },
  {
   "shot": "x2",
-  "start": 49.875,
+  "start": 50.178,
   "len": 1.168,
   "of": "X",
   "drawing": "huddle2",
@@ -313,7 +313,7 @@
  },
  {
   "shot": "x3",
-  "start": 51.043,
+  "start": 51.346,
   "len": 1.342,
   "of": "X3",
   "drawing": "robot",
@@ -321,7 +321,7 @@
  },
  {
   "shot": "hug",
-  "start": 52.385,
+  "start": 52.688,
   "len": 1.712,
   "of": "Q",
   "drawing": "hug",
@@ -329,7 +329,7 @@
  },
  {
   "shot": "show",
-  "start": 54.097,
+  "start": 54.4,
   "len": 0.8,
   "of": "R",
   "drawing": "show",
@@ -337,7 +337,7 @@
  },
  {
   "shot": "plancu",
-  "start": 54.897,
+  "start": 55.2,
   "len": 1.6,
   "of": "R1",
   "drawing": "plancu",
@@ -345,7 +345,7 @@
  },
  {
   "shot": "fury",
-  "start": 56.497,
+  "start": 56.8,
   "len": 1.407,
   "of": "R2",
   "drawing": "fury",
@@ -353,7 +353,7 @@
  },
  {
   "shot": "leave",
-  "start": 57.904,
+  "start": 58.207,
   "len": 1.9,
   "of": "OUT",
   "drawing": "leave",
@@ -361,7 +361,7 @@
  },
  {
   "shot": "closed",
-  "start": 59.804,
+  "start": 60.107,
   "len": 1.75,
   "of": "CC",
   "drawing": "closed",
@@ -369,7 +369,7 @@
  },
  {
   "shot": "heal",
-  "start": 61.554,
+  "start": 61.857,
   "len": 1.2,
   "of": "U",
   "drawing": "9.3",
@@ -377,7 +377,7 @@
  },
  {
   "shot": "zero",
-  "start": 62.754,
+  "start": 63.057,
   "len": 1.2,
   "of": "U",
   "drawing": "9.4",
@@ -385,7 +385,7 @@
  },
  {
   "shot": "shake",
-  "start": 63.954,
+  "start": 64.257,
   "len": 0.35,
   "of": "U",
   "drawing": "9.5",

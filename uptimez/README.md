@@ -304,7 +304,7 @@ Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob` (
 
 ### First Search — [`first-search/`](first-search/)
 
-Episode 10, **built: film v39 (20 Dec), 64.3 s** (v35, 21 Nov, 62.9 s, kept). The Client needs his blueprint by Friday. Don sells him a guarantee, takes his $999, posts the win, and has the robot paint the empty search result green. Sofía plasters the cracked portrait, Pam writes STUPID on the robot's back and tapes the plan, Mom scrubs the bump off Don's head with a licked thumb. On Friday the plan is shredded strips; "See you in court." The machine reports 100% customer satisfaction, CASE CLOSED. On Monday the portrait is whole again.
+Episode 10, **built: film v39 (20 Dec), 64.6 s** (v35, 21 Nov, 62.9 s, kept). The Client needs his blueprint by Friday. Don sells him a guarantee, takes his $999, posts the win, and has the robot paint the empty search result green. Sofía plasters the cracked portrait, Pam writes STUPID on the robot's back and tapes the plan, Mom scrubs the bump off Don's head with a licked thumb. On Friday the plan is shredded strips; "See you in court." The machine reports 100% customer satisfaction, CASE CLOSED. On Monday the portrait is whole again.
 
 | File | Notes |
 |---|---|
