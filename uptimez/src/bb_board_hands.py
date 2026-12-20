@@ -247,7 +247,7 @@ POSE_SHOTS = ("2.3", "2.4", "5.3", "5.4", "7.1", "7.2")
 CLIENT_OIL = [True]          # D-V4-1 (Tomas 20 Dec: B): the Client's hands in the cut-outs as his E14 oil, not skin
 CLIENT_BOX = {"2.3": (285, 480, 415, 665), "2.4": (185, 560, 295, 745)}
 SIGNED = {"7.1", "7.2"}
-BLOWN = {"9.5": os.path.join(G, "blown_9_5_gemini.png")}   # V4.4: the room after the bang, painted by Gemini on the
+BLOWN = {"9.5": os.path.join(G, "blown_9_5_flat.png")}   # V4.4: the room after the bang, painted by Gemini on the
 # shot's own key (the throne untouched gold, REVIEW TOMORROW still on it, the robot happy; soot, debris, the DON tape burnt)
 CARDS = {}                   # V4.3: sid -> (card png, (x, y)): the robot's unanswered SHUTDOWN? while Don signs             # V4.2: the page after 7.1 is the signed page (bb_state), not the OFFER
 
