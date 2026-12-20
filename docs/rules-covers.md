@@ -63,6 +63,30 @@ The test before anything is drawn, in one line each:
 11. **A cover's colour is its biggest mass.** Before recolouring the title, name the largest colour area at 120 px;
     a new title colour does not change a green cover.
 
+## 1b. The title standard and the cover gate (20 Dec, *First Search* v39)
+
+A review of three covers found the titles at three heights and three places: each title had been fitted (shrunk to
+900 px) and placed by eye per picture. From then on one standard, the picture framed under it
+(`uptimez/src/thumb_fs_v39.py`: `headline_yellow`, `gate`, `--selftest`):
+
+| | Standard |
+|---|---|
+| Size | Lilita One 140 at 1080 (caps 99 px); never shrunk to fit |
+| Lines | 1 or 2, broken greedily at 840 px; a third line means the headline is too long |
+| Place | the first line's outline top at y 280, centred at x 540, 14 px between the two outlines |
+| Style | the yellow title of *The Best Candidate* v4 / *The Onboarding* v3 (gradient, light top, drop), outline 18 (9 px outside) |
+
+The gate, measured on the PNG (each check fails its plant in `--selftest`): 1080×1920; 2–4 words; ≤ 2 lines at the
+fixed size; widest line ≤ 840 px; title inside the grid crop; plain wall behind it (< 1 % not wall within 24 px);
+title-to-picture gap 30–90 px (more is an empty third: the faces are too small); caps ≥ 10 px at 120 px; the
+biggest colour at 120 px not green. By eye: one emotion, one conflict, one object; the faces' reactions at 120 px.
+
+**Hands on a cover are the canon's rows, not the film's** (same day: "blogai su visom rankom"). A cover drawn by an
+older film's renderer inherits that film's hands (First Search's kit balls, the Client's coded hands). Name the rows,
+draw them in the cover's process only, and run `canon_picture.check` on the still (`--flag`): the old A had 5 skin
+balls, the new 0. The Client's Gemini `client_hands` are not flagged and his face is tinted red, so the gate cannot
+see his hands: looked at 1:1. A still from a film: switch the blinks off (Pam was caught with her lids shut).
+
 ## 2. Measure before showing
 
 Every cover ships with a checks sheet next to it:
