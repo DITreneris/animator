@@ -73,6 +73,7 @@ LEN_OVERRIDE = {}      # opt-in (board v3b): a shot's new length; later shots mo
 CAM_OVERRIDE = {}      # opt-in (board v3b): a tighter camera for a shot, the same set and marks
 LINE_AT = {}           # opt-in (board v4): a line's new start in its shot (id -> s)
 CLIP_OVERLAY = {}       # opt-in (board v4): sid -> (RGBA png, (x, y) on the 540 frame, on, off) laid on a clip's frames
+SPLIT_W = {}            # opt-in (V4.5): a split shot's phase lengths as weights (default: even)
 CLIP_LINES = {}        # opt-in (board v3b): sid -> (who, text, (x, y) of the head on the 540 frame, on, off) in the clip:
                        # one bubble placed on the window's first frame, its layer laid on every frame of the window
 TIMES_OUT = [None]     # opt-in (board v3): write each shot's (start, length) as the board placed it
@@ -440,24 +441,41 @@ def main():
             tag(img)
             plains.append(os.path.join(WORK, "%s%s.png" % (sid, "_" + ph if ph else "")))
             img.write_to_png(plains[-1])
-        plain = plains[0]
-        cuts = [(t0 + i * ln / len(plains), p_) for i, p_ in enumerate(plains)]
+        # the shot's phases (its eye keys) split it evenly; a line's bubble is drawn on whichever phase is showing,
+        # so a bubble and the keys run together (one phase: exactly the old cut list)
+        n_ = len(plains)
+        w_ = SPLIT_W.get(sid) if len(SPLIT_W.get(sid, ())) == n_ else [1.0] * n_   # opt-in: uneven keys
+        starts = [t0 + ln * sum(w_[:i]) / sum(w_) for i in range(n_)]
+        spans = []                                   # (on, off, [bubbled image per phase])
         for line in s["lines"]:
             who = WHO[line["who"]]
             on = t0 + line["at"]; off = min(t0 + ln, on + max(line["len"] + 0.4, 1.0))
             if sid in OFF_FRAME:
                 report.append((sid, who, line["text"], "off frame, no bubble")); continue
-            im, fb = bubble(cairo.ImageSurface.create_from_png(cuts[-1][1]), line["text"], who, heads, cam)
-            report.append((sid, who, line["text"], "ok" if not fb else fb))
-            if fb:
-                faults += [(sid, x) for x in fb]; continue
-            hb = os.path.join(WORK, "%s_%s.png" % (sid, line["id"])); im.write_to_png(hb)
-            cuts = [c_ for c_ in cuts if c_[0] < on] + [(on, hb)] + ([(off, plain)] if off < t0 + ln - 1e-3 else [])
-            # (a shot split into phases carries no line: 1.2 is silent)
-        for i, (ta, p_) in enumerate(cuts):
-            tb = cuts[i + 1][0] if i + 1 < len(cuts) else t0 + ln
-            if tb - ta > 1e-3:
-                segs.append((p_, tb - ta))
+            ims, bad = [], []
+            for pi, p0 in enumerate(plains):
+                im, fb = bubble(cairo.ImageSurface.create_from_png(p0), line["text"], who, heads, cam)
+                bad += [x for x in fb if x not in bad]
+                hb = os.path.join(WORK, "%s_%s%s.png" % (sid, line["id"], "" if n_ == 1 else "_%d" % pi))
+                im.write_to_png(hb); ims.append(hb)
+            report.append((sid, who, line["text"], "ok" if not bad else bad))
+            if bad:
+                faults += [(sid, x) for x in bad]; continue
+            spans.append((on, off, ims))
+        marks = sorted(set(starts + [a for a, _, _ in spans] + [b for _, b, _ in spans if b < t0 + ln - 1e-3]))
+        for i, ta in enumerate(marks):
+            tb = marks[i + 1] if i + 1 < len(marks) else t0 + ln
+            if tb - ta <= 1e-3:
+                continue
+            pi = max(j for j, st_ in enumerate(starts) if st_ <= ta + 1e-6)
+            img_ = plains[pi]
+            for on, off, ims in spans:               # the later line wins where two overlap
+                if on <= ta + 1e-6 and ta < off - 1e-6:
+                    img_ = ims[pi]
+            if segs and segs[-1][0] == img_:
+                segs[-1] = (img_, segs[-1][1] + tb - ta)
+            else:
+                segs.append((img_, tb - ta))
     for r in report:
         print("  %-5s %-7s %-30s %s" % r)
     if faults:

@@ -276,6 +276,91 @@ STAMP_IN = [None]
 OPENING_V41 = [True]
 
 
+# V4.5 (20 Dec, Tomas: "darom"): reactions by the eyes only, 2-3 keys per still shot (the 2.4 method); no new
+# gesture, no face covered. look = (x right, y down). A shot's keys split it evenly; its bubble runs across them.
+EYES_V45 = [True]
+EYE_KEYS = {          # after the eyes audit (8.2/10, Tomas "taip"): gaze at the real thing, uneven keys, faces
+    "1.3": {"Client": [(-0.7, 0.0), (0.0, 0.0), (0.0, 0.0)],         # his line at Father; then front, deadpan
+            "Father": [(-0.8, 0.0), (-0.8, 0.0), (0.8, 0.0)]},       # away while he says it; at the Client at the end
+    "2.3": {"Don": [(-0.6, 0.8), (-1.0, -0.3), (-0.6, 0.8)],         # the OFFER (low left, in the Client's hand), him, it
+            "Client": [(1.0, 0.2), (1.0, 0.2), (0.7, -0.7)]},        # Don, Don, the machine up behind him
+    "3.2": {"Father": [(1.0, 0.0), ((0.0, 0.0), "brow")]},           # at Don (off right); then front, the brow up
+    "4.1": {"Sofía": [(-1.0, 0.0), (-0.3, 1.0)]},                   # the robot, then down (her step back: a legs job, later)
+    "5.1": {"Don": [(0.0, 0.5), ((-0.7, -0.7), "shock"), (0.0, 0.5)]},      # the page; up at the Client's "Unplug it.", shocked
+    "5.3": {"Don": [(0.0, 0.6), (0.0, 0.0), (0.0, 0.6)]},            # the page; up on "Almost done."; the page
+    "5.4": {"Don": [(0.0, 0.6), (-1.0, 0.0), (0.0, 0.6)]},           # the page, LEFT to Father (off frame), the page
+    "7.2": {"Don": [((0.0, 0.6), "pleased"), (-1.0, -0.2)]},      # signed: pleased (eyes shut); then eyes open, up LEFT for Father (smug shuts them too)
+    "7.3": {"Father": [(1.0, 0.0), (-1.0, 0.0), (-0.6, 0.8)]},       # at Don, away LEFT, down (D9, kept)
+}
+EYE_W = {"1.3": [0.3, 0.4, 0.3], "2.3": [0.35, 0.25, 0.4], "3.2": [0.4, 0.6], "5.1": [0.4, 0.25, 0.35],
+         "5.3": [0.35, 0.25, 0.4], "5.4": [0.4, 0.2, 0.4], "7.3": [0.25, 0.35, 0.4]}   # Don quick, Father slow
+EYE_CUR = [None]
+
+
+def eye_keys():
+    import tr_set
+    for sid, d in EYE_KEYS.items():
+        n = max(len(v) for v in d.values())
+        B.SPLIT[sid] = ["e%d" % i for i in range(n)]
+
+    B.SPLIT_W.update(EYE_W)
+
+    def _key(who):
+        d = EYE_KEYS.get(EYE_CUR[0], {}).get(who)
+        ph = B.PHASE[0]
+        if not d or not (isinstance(ph, str) and ph.startswith("e")):
+            return None
+        v = d[min(int(ph[1:]), len(d) - 1)]
+        return v if isinstance(v[0], tuple) else (v, None)
+
+    def _look(who, default):
+        v = _key(who)
+        return v[0] if v else default
+
+    def _face(who):
+        v = _key(who)
+        return v[1] if v else None
+    import bb_board_hands as BH
+    import dh_cast as dc
+    BH.FACE_FN[0] = _face
+    keep_cast = B.P._cast_fn
+
+    def cast_fn(who, mark, look):
+        d = keep_cast(who, mark, _look(who, look))
+        fc = _face(who)
+        if who != "Father" or not fc:
+            return d
+
+        def d2(k):                                            # Father's rig takes the face; the seated pose does not pass it
+            keep_f = dc.father
+            dc.father = lambda *a, **kw: keep_f(*a, **{**kw, "face": kw.get("face", fc)})
+            try:
+                return d(k)
+            finally:
+                dc.father = keep_f
+        return d2
+    B.P._cast_fn = cast_fn
+    keep_key = B.key_image
+
+    def key_image(sid):
+        EYE_CUR[0] = sid
+        if sid == "1.3":                                      # the terrace cast is built once in tr_set: rebuild it
+            keep_t0 = tr_set.CAST["T0"]
+            tr_set.CAST["T0"] = [("Client", tr_set._client(tr_set.MARKS["client"][0], tr_set.MID,
+                                                           look=_look("Client", (-0.7, 0.0)))),
+                                 ("Father", tr_set._father(tr_set.MARKS["father"][0], tr_set.MID,
+                                                           look=_look("Father", (-0.8, 0.0))))]
+            try:
+                return keep_key(sid)
+            finally:
+                tr_set.CAST["T0"] = keep_t0
+        return keep_key(sid)
+    B.key_image = key_image
+
+
+ARMS_SKIN_V45 = [True]
+
+
 def client_look():
     """D-V4-1 (Tomas 20 Dec: B): the Client's E14 garage look (oil, the palm print, the red rag) in every shot, as on
     the terrace takes, 2.2 and 6.2; the board's E15/E16 modules switch the clean look on (da_set, rv_layouts)"""
@@ -285,6 +370,10 @@ def client_look():
     cp.CLEAN[0] = False
     cp.overlay = rl._overlay0
     cof.POCKET_RAG[0] = True
+    if ARMS_SKIN_V45[0]:                     # V4.5b: oily, but his forearms and hands are dirty skin, not black
+        cp.ARMS_SKIN[0] = True
+        import bb_board_hands as BH
+        BH.CLIENT_OIL[0] = False             # the paint's own greasy-skin hands in the 2.3/2.4 cut-outs
 
 
 def drawn():
@@ -373,6 +462,8 @@ def setup():
     B.CAM_OVERRIDE.update(CAMS)
     B.LEN_OVERRIDE.update(LENS)
     B.SPLIT["2.4"] = ["watch", "don", "rattle"]       # the Client's eyes: watch, Don, watch; the cups shake in the last third
+    if EYES_V45[0]:
+        eye_keys()
     B.PROPS_EXTRA.append(rattle)
     # grill 20 Dec (A): the lines said in clips get bubbles, from when the speaker stands still (2.1: Don up from the
     # tape at 0.5 s; 5.2: the robot stopped at 1.15 s) to the line's end + 0.4 s; heads measured on the clips' frames
