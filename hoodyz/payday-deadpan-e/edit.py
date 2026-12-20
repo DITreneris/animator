@@ -3,7 +3,7 @@ from math import floor
 from bisect import bisect_right
 
 NAME = 'Payday-Deadpan-E'
-COUNT = 480+24+84   # r2/r3: a 24-frame reaction beat and an 84-frame loop reset (loopback.py)
+COUNT = 480+54+84   # r2/r3: a 24-frame reaction beat and an 84-frame loop reset (loopback.py)
 # Score cue, film frame at 30 Hz. The repeating journeys compress first.
 # The grasp stays at unit speed. Eight extra frames let the smile linger.
 EDIT = [(0,0),(12,9),(51,35),(62,43),(85,58),(106,73),(127,87),(146,101),
@@ -11,7 +11,7 @@ EDIT = [(0,0),(12,9),(51,35),(62,43),(85,58),(106,73),(127,87),(146,101),
         (271,183),(289,195),(309,208),(324,220),(333,227),(343,234),(350,239),
         (355,243),(369,254),(380,262),(397,275),(417,291),(426,298),
         (434,304),(451,316),(469,330),(477,336),(513,357),(520,362),
-        (543,385),(557,399),(558,400),(561,411),(630+108,480+108)]
+        (543,385),(557,399),(558,400),(561,411),(630+138,480+138)]
 
 def remap(t,pairs):
     i=max(0,min(len(pairs)-2,bisect_right(pairs,(t,float('inf')))-1))

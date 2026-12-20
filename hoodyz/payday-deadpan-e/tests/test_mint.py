@@ -1,4 +1,3 @@
-from math import hypot
 """Film timing, the loaded drive, inventory and the visible contacts."""
 from math import degrees
 import unittest
@@ -11,13 +10,13 @@ TIMES = sorted(set(range(630)).union(c for c in (cue(n) for n in range(COUNT)) i
 
 class Mint(unittest.TestCase):
     def test_edit(self):
-        self.assertEqual(COUNT,480+108)
-        self.assertEqual(cue(COUNT),630+108)
+        self.assertEqual(COUNT,480+138)
+        self.assertEqual(cue(COUNT),630+138)
         for n in range(COUNT):
             self.assertLess(cue(n),cue(n+1))
             self.assertEqual(frame(cue(n)),n)
         for m in range(520,559):self.assertEqual(cue(m-158),m)
-        for m in range(561,631+108):self.assertEqual(cue(m-150),m)
+        for m in range(561,631+138):self.assertEqual(cue(m-150),m)
         self.assertEqual(frame(561)-frame(558),11)
         for k in list(STRIKES[1:])+[j for l in LOADS for j in (*l.small,*l.big,l.mid,l.top,l.up)]:
             self.assertEqual(cue(frame(k)),k)
@@ -143,27 +142,12 @@ class Mint(unittest.TestCase):
                         self.assertLess(dist(robot_arm(f,q)[2],payload(f,l,q)),31)
 
     def test_last_coin(self):
-        # r4: the coin never reaches Hoody. It waits on the tray, MY AI's hand takes it
-        # to its own chest, and the coin is in exactly one place on every frame.
-        import award as AW
         self.assertEqual(arrival(STRIKES[-1]),440)
+        self.assertEqual(last_coin(469),(497,1489))
+        self.assertEqual(last_coin(543),(343,1382))
         for f in TIMES:
-            if 440<=f<=AW.COIN[1]:self.assertEqual(last_coin(f),(497,1489))
-            if AW.COIN[1]<=f<=557:self.assertLess(abs(dist(last_coin(f),claw(f,-1))-hypot(40,20)),1e-6)
-            if 440<=f<557:self.assertGreater(dist(last_coin(f),working_hand(f)),payday_radius(f)+30)
-        self.assertEqual(last_coin(557),chest(557))
-    def test_award(self):
-        # The frame is always in one place: on its nail, in MY AI's hand or in Hoody's palm,
-        # and a hand that holds it is at its grip.
-        import award as AW
-        for f in TIMES:
-            centre,ang,state=AW.where(f)
-            if state=='wall':self.assertEqual(centre,AW.HOOK)
-            if AW.PICK<=f<AW.GIVE[0] or f>=AW.TAKE[1]:
-                g=AW.grip_of(centre);self.assertLess(dist(g,claw(f,-1)),1e-6)
-            if state=='palm':
-                self.assertLess(dist(centre,AW.palm_centre(min(f,AW.TAKE[1]))),1e-6)
-            if f<AW.PICK-6:self.assertEqual(state,'wall')
+            if 469<=f<=543:self.assertLess(dist(last_coin(f),working_hand(f)),payday_radius(f)+11)
+            if 543<=f<=557:self.assertTrue(46<=dist(last_coin(f),claw(f,-1))<=49)
             if f>=557:self.assertEqual(last_coin(f),chest(f))
         self.assertEqual(frame(557)-frame(543),14)
         self.assertEqual(relief(561),1)

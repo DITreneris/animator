@@ -172,8 +172,9 @@ def money(c,f):
         edge,sink=post(f)
         if sink>0:
             c.save();c.rectangle(-50,-50,1180,y+50);c.clip()
+        # r4 fix: the coin is drawn where it is (his palm, MY AI's hand) until the post starts
         c.save();c.translate(*(post_coin(f) if f>=POST[0] else (x,y)));c.scale(1-.82*edge,1)
-        coin(c,0,0,r,.24*sin(pi*ramp(f,549,556)))
+        coin(c,0,0,r,.24*sin(pi*ramp(f,543,556)))
         c.restore()
         if sink>0:c.restore()
 def flying(c,f,h,q,index):

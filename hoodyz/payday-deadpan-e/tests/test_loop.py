@@ -28,11 +28,5 @@ class Loop(unittest.TestCase):
 
     def test_before_the_take_is_untouched(self):
         bg=stage()
-        # r4: E plus the frame on its nail: outside the frame's box nothing has changed.
-        import award as AW
-        x0,y0=int(AW.HOOK[0]-AW.FW/2-8),int(AW.HOOK[1]-AW.FH/2-30)
-        x1,y1=int(AW.HOOK[0]+AW.FW/2+8),int(AW.HOOK[1]+AW.FH/2+8)
-        for w in (0,262,440):
-            d=np.abs(pixels(picture(w,bg))-pixels(picture_e(w,bg))).max(2)
-            d[y0:y1,x0:x1]=0
-            self.assertEqual(d.max(),0)
+        for w in (0,262,540):
+            self.assertEqual(np.abs(pixels(picture(w,bg))-pixels(picture_e(w,bg))).max(),0)

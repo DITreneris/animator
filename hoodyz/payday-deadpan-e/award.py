@@ -1,74 +1,65 @@
-"""r4: the Employee of the Month frame (replaces the payday coin gag).
+"""r4: the Employee of the Month frame. MY AI is a vending machine.
 
-The frame hangs on the basement wall. MY AI plucks it off the hook on its way down,
-puts it in Hoody's waiting palm, then takes the payday coin off the tray for itself.
-After Hoody's look to us MY AI takes the frame back and hangs it up again on the way
-up: the same frame every month.
+The coin goes into MY AI's chest (the post, POST). During the reaction beat the frame
+slides out of the side of its chest, like a card out of a machine, and MY AI puts it in
+Hoody's empty palm. Thumb up, his look to us. Then MY AI takes it back and feeds it
+into its chest again: the same frame next month. Nothing of it shows before the post.
 
-All positions are in the film's scene plane. FW x FH is the frame; GRIP is where
-MY AI's hand holds it (the middle of its right edge).
+Clocks: the dispense runs in the first DISPENSE steps k of the react block
+(loopback.react_frame); the take-back runs on the basement cue 589..606.
 """
 from motion import *
 import rig as R
 from draw import box,dot,col,I
 
 FW,FH=164,204
-GRIP=(FW/2-4,0)                 # MY AI's hand on the right edge
-HOOK=(342,1255)                 # centre of the hung frame (wall left of the shaft)
-PICK=503                        # cue at which MY AI's hand meets the hung frame
-HANDOVER=(426,1342)             # MY AI's hand as the frame settles in Hoody's palm
-GIVE=(529,536)                  # settle, let go
-COIN=(545,549,557)              # hand at the tray, grip and lift, coin at the chest
-TAKE=(590,596,606)              # back to the frame, grip, carried to the robot's side
-CARRY=(-128,-118)               # carried frame: MY AI's hand relative to its feet
-PALM_OFF=(34,-110)              # frame centre relative to Hoody's working hand
+SLOT_X=522                      # the slit on the left of MY AI's chest the frame comes out of
+OUT=(SLOT_X-FW/2-4,1452)        # frame centre once it is all the way out
+GRIP=(FW/2-4,43)                # MY AI's hand on the frame's right edge, lower third
+PALM_OFF=(34,-110)              # frame centre relative to Hoody's open hand
+DISPENSE=30                     # steps of the react block used for the frame
+SLIDE=(0,9); GRAB=(7,10); GIVE=(10,22); LET=(22,25); BACK=(25,30)
+TAKE=(589,595,601,606)          # reach, pull to the chest, back in, gone (basement cue)
 
-def palm_centre(fb):
-    h=working_hand(fb)
+def palm_centre(f):
+    h=working_hand(f)
     return h[0]+PALM_OFF[0],h[1]+PALM_OFF[1]
-def grip_of(centre):return centre[0]+GRIP[0],centre[1]+GRIP[1]
-HOOK_GRIP=grip_of(HOOK)
+def grip_of(c):return c[0]+GRIP[0],c[1]+GRIP[1]
+def rest_hand():return (510,1476)          # MY AI's left hand after the post (motion.claw keys)
+def inside():return (SLOT_X+FW/2+4,OUT[1])
 
-def hand(fa,fb=None):
-    """MY AI's left hand while it handles the frame or the coin, else None."""
-    fb=fa if fb is None else fb
-    x,y=bot(fa)
-    if PICK-6<=fa<PICK:
-        rest=(x-86,y-44)
-        return xy(rest,HOOK_GRIP,ramp(fa,PICK-6,PICK))
-    if PICK<=fa<GIVE[1]:
-        rel=(HOOK_GRIP[0]-bot(PICK)[0],HOOK_GRIP[1]-bot(PICK)[1])
-        ride=(x+rel[0],y+rel[1])
-        return xy(ride,HANDOVER,ramp(fa,PICK+2,GIVE[0]))
-    if GIVE[1]<=fa<=COIN[2]:
-        # the hand closes round the coin from below-left, the grip the post (POST) starts from
-        tray=(497-40,1489+20)
-        if fa<COIN[0]:return xy(HANDOVER,tray,ramp(fa,GIVE[1],COIN[0]))
-        if fa<COIN[1]:return tray
-        cx,cy=last_coin(fa)
-        return cx-40,cy+20
-    if TAKE[0]-4<=fa<TAKE[2]+1:
-        g=grip_of(palm_centre(TAKE[1]))
-        if fa<TAKE[1]:return xy((510,1476),g,ramp(fa,TAKE[0]-4,TAKE[1]))
-        return xy(g,(x+CARRY[0],y+CARRY[1]),ramp(fa,TAKE[1]+1,TAKE[2]))
-    if fa>=TAKE[2]:return x+CARRY[0],y+CARRY[1]
-    return None
+def dispense(k):
+    """(frame centre, clipped at the slit?, MY AI's left hand) at react step k."""
+    u=ramp(k,*SLIDE)
+    centre=xy(inside(),OUT,u*u*(3-2*u))
+    hand=xy(rest_hand(),grip_of(OUT),ramp(k,*GRAB))
+    if k>=GIVE[0]:
+        g=ramp(k,*GIVE);g=g*g*(3-2*g)
+        centre=xy(OUT,palm_centre(589),g)
+        centre=(centre[0],centre[1]-26*sin(pi*g))      # a small lift over his crank
+        hand=grip_of(centre)
+    if k>=LET[0]:
+        hand=xy(grip_of(palm_centre(589)),(grip_of(palm_centre(589))[0]+30,1460),ramp(k,*LET))
+    if k>=BACK[0]:
+        hand=xy((grip_of(palm_centre(589))[0]+30,1460),rest_hand(),ramp(k,*BACK))
+    return centre,u<1,hand
 
-def where(fa,fb=None):
-    """(centre, angle, state): state 'wall', 'robot' or 'palm'."""
-    fb=fa if fb is None else fb
-    if fa<PICK:return HOOK,0.,'wall'
-    if fa<GIVE[1]:
-        h=hand(fa,fb);swing=.10*sin((fa-PICK)*.9)*(1-ramp(fa,PICK,PICK+9))
-        settle=ramp(fa,GIVE[0],GIVE[1])
-        c=(h[0]-GRIP[0],h[1]-GRIP[1])
-        return xy(c,palm_centre(fb),settle),swing-.06*settle,'robot' if settle<1 else 'palm'
-    if fa<=TAKE[1]:return palm_centre(min(fb,TAKE[1])),-.06,'palm'
-    h=hand(fa,fb)
-    return (h[0]-GRIP[0],h[1]-GRIP[1]),-.06*(1-ramp(fa,TAKE[1],TAKE[2])),'robot'
+def take(f):
+    """(frame centre or None, clipped?, MY AI's left hand or None) on basement cue f."""
+    if not TAKE[0]<=f<TAKE[3]:return None,False,None
+    p=palm_centre(TAKE[1])
+    if f<TAKE[1]:
+        return palm_centre(f),False,xy(rest_hand(),grip_of(p),ramp(f,TAKE[0],TAKE[1]))
+    if f<TAKE[2]:
+        g=ramp(f,TAKE[1],TAKE[2]);g=g*g*(3-2*g)
+        c=xy(p,OUT,g);c=(c[0],c[1]-20*sin(pi*g))
+        return c,False,grip_of(c)
+    u=ramp(f,TAKE[2],TAKE[3]-1);u=u*u*(3-2*u)
+    c=xy(OUT,inside(),u)
+    hand=xy(grip_of(OUT),rest_hand(),ramp(f,TAKE[2],TAKE[3]))
+    return c,True,hand
 
 def portrait(c):
-    # A headshot: the same Hoody, office-photo smile, plain blue backdrop.
     box(c,-58,40,116,60,R.K.NAVY,28,3)
     R.K.hoodyz_head(c,0,-14,.47,era='young',expr='payday',gaze=0)
     c.save();c.translate(0,-14);c.scale(.47,.47)
@@ -77,11 +68,14 @@ def portrait(c):
     c.set_source_rgb(*col(I)[:3]);c.set_line_width(6.5);c.set_line_cap(1);c.stroke()
     c.restore()
 
-def draw(c,centre,ang=0.):
+def draw(c,centre,ang=0.,clip=False):
     x,y=centre
-    c.save();c.translate(x,y);c.rotate(ang)
-    box(c,-FW/2,-FH/2,FW,FH,'F4F1E6',5,4)                 # thin dark edge, white card
-    box(c,-FW/2+6,-FH/2+6,FW-12,40,'1E5AA8',3,0)          # corporate blue band
+    c.save()
+    if clip:
+        c.rectangle(-50,0,SLOT_X+50,1920);c.clip()          # the part still inside MY AI
+    c.translate(x,y);c.rotate(ang)
+    box(c,-FW/2,-FH/2,FW,FH,'F4F1E6',5,4)
+    box(c,-FW/2+6,-FH/2+6,FW-12,40,'1E5AA8',3,0)
     c.select_font_face('DejaVu Sans',0,1);c.set_font_size(24)
     t='EMPLOYEE';e=c.text_extents(t)
     c.set_source_rgb(1,1,1);c.move_to(-e.width/2-e.x_bearing,-FH/2+37);c.show_text(t)
@@ -89,7 +83,6 @@ def draw(c,centre,ang=0.):
     box(c,px,py,ps,ps,'BFD3E6',3,3)
     c.save();c.rectangle(px+2,py+2,ps-4,ps-4);c.clip();c.translate(0,py+ps/2+6);portrait(c);c.restore()
     c.rectangle(px,py,ps,ps);c.set_source_rgb(*col(I)[:3]);c.set_line_width(3);c.stroke()
-    # "#1" rosette over the photo's corner
     rx,ry=px+ps-6,py+ps-8
     for a in (-.5,.5):
         c.save();c.translate(rx,ry);c.rotate(a);box(c,-7,0,14,30,'C8362E',2,3);c.restore()
@@ -99,15 +92,15 @@ def draw(c,centre,ang=0.):
     c.move_to(rx-e.width/2-e.x_bearing,ry+e.height/2);c.show_text('#1')
     c.restore()
 
-def nail(c):
-    dot(c,HOOK[0],HOOK[1]-FH/2-16,5,'6B7280',2.5)
-    c.save();c.set_source_rgb(*col(I)[:3]);c.set_line_width(2.5)
-    c.move_to(HOOK[0]-36,HOOK[1]-FH/2+4);c.line_to(HOOK[0],HOOK[1]-FH/2-16);c.line_to(HOOK[0]+36,HOOK[1]-FH/2+4);c.stroke();c.restore()
+def slit(c,open_):
+    # the dispenser slit on the left of the chest, only while the frame passes through it
+    if open_<=0:return
+    h=150*open_
+    box(c,SLOT_X-5,OUT[1]-h/2,10,h,'18293A',5,3)
 
-def thumb(c,fb):
-    # Hoody's thumb over the front of the frame's bottom edge (TUCK rule: thumb in front).
-    h=working_hand(fb)
-    # Palm up under the frame; the four fingertips curl up over the front of its bottom edge.
+def fingers(c,f):
+    # Hoody's fingertips curl up over the front of the frame's bottom edge (TUCK rule).
+    h=working_hand(f)
     y0=h[1]+PALM_OFF[1]+FH/2
     c.save();c.translate(h[0],y0)
     box(c,-20,-15,44,22,R.K.SKIN,9,3.8)

@@ -16,7 +16,7 @@ from cast import *
 import cast, mint
 from mint import lift, machine, money, dock
 
-REACT_AT=589; REACT=24          # frames of the reaction beat
+REACT_AT=589; REACT=24+30       # frames of the reaction beat: r4 the frame (30), then his look (24)
 HOLD=606; LENGTH=84             # frames of the reset
 TOTAL=630+REACT+LENGTH          # length of the warped clock
 PRE=HOLD-630                    # the upper floors resume at -24
@@ -79,11 +79,10 @@ def ai_reset(c,n):
     k=win(n,0,14)                       # arms travel from the thumb to the frame-0 rest
     turn=-.42*(1-win(n,2,15))
     R.A.myai(c,x,y,S,eye='open',look=(0,-6*win(n,2,8)+6*win(n,12,17)),arms=(None,None),turn=turn,tilt=0)
-    rel_start={-1:AW.CARRY,1:(682-X,1414-BOT)}
+    rel_start={-1:(510-X,1476-BOT),1:(682-X,1414-BOT)}
     for q in (-1,1):
         sh=(x+q*72*S,y-168*S)
         h=lerp((x+rel_start[q][0],y+rel_start[q][1]),(x+q*86,y-44),k)
-        if q==-1:h=reset_hand(n)
         side=1
         if q==1:
             # The near arm changes its bend side only while it is straight.
@@ -97,34 +96,6 @@ def ai_reset(c,n):
         else:
             dot(c,*h,17,milk,4.5)
             dot(c,h[0]-q*10,h[1]-9,8,milk,3.8)
-
-# r4: the frame rides up in MY AI's hand and is hung back on the wall as the hand passes the nail.
-def hang_at():
-    # first step of the ride at which the hand is at (or above) the hook
-    for i in range(0,200):
-        if elevation_at(i/8)+AW.CARRY[1]<=AW.HOOK_GRIP[1]:return i/8
-    return AI_RIDE[1]
-HANG=None
-def reset_hand(n):
-    global HANG
-    if HANG is None:HANG=hang_at()
-    x=X;y=elevation_at(n)
-    carry=(x+AW.CARRY[0],y+AW.CARRY[1])
-    if n<=HANG:return carry
-    return lerp(carry,(x-86,y-44),win(n,HANG,HANG+6))
-def reset_award(c,n,front):
-    global HANG
-    if HANG is None:HANG=hang_at()
-    if n<HANG:
-        if front:
-            h=reset_hand(n)
-            AW.draw(c,(h[0]-AW.GRIP[0],h[1]-AW.GRIP[1]),0.)
-            glove(c,h,milk,.80,-1,'hold',pi-.06)
-        else:AW.nail(c)
-    elif not front:
-        AW.nail(c)
-        k=n-HANG
-        AW.draw(c,AW.HOOK,.08*sin(k*1.1)*max(0,1-k/12))   # it swings on the nail, then hangs still
 
 # ---------------------------------------------------------------- the boss
 def fall(n,start,length):
@@ -221,7 +192,6 @@ def breath_bridge(n,phase):
 
 # ---------------------------------------------------------------- frames
 def layers(c,fb,fu,fa):
-    award_back(c,fa)
     ch=ceo(c,fu)
     manager(c,fu)
     machine(c,fb)
@@ -232,24 +202,45 @@ def layers(c,fb,fu,fa):
     desks(c)
     money(c,fu)       # after the reset fu==fb-630, so money() also draws the first blank's flight
     manager_front(c,fu)
-    award_front(c,fa,fb)
-    if AW.COIN[1]<=fa<POST[1]:
+    award_front(c,fb)
+    if 540<=fa<POST[1]:
         p=claw(fa,-1)
         h=last_coin(fa)
         glove(c,p,milk,.80,-1,'hold',atan2(p[1]-h[1],p[0]-h[0]))
     glove(c,*ch)
 
 def react_frame(c,k):
-    """The thumb is up. Hoody's eyes come off MY AI to us, one tired blink, then hold."""
+    """r4: the thumb is up and MY AI dispenses the frame into his palm (AW.DISPENSE steps).
+    Then Hoody's eyes come off it to us, one tired blink, then hold."""
     OV.clear()
-    g0,d0=last_look(REACT_AT-1e-6)
+    centre,clip,hand=AW.dispense(min(k,AW.DISPENSE))
+    OV['ai_left']=hand;OV['in_react']=True
+    OV['award_hold']=AW.GRAB[0]+1<=k<AW.LET[0]+1
+    if k<AW.DISPENSE:
+        g0,d0=last_look(REACT_AT-1e-6)
+        at=ramp(k,2,7)*(1-ramp(k,AW.GIVE[1]-2,AW.GIVE[1]+3))   # to the slit, then down at the frame in his hand
+        down=ramp(k,AW.GIVE[1]-2,AW.GIVE[1]+3)
+        OV['hoody_look']=(g0+4*at-14*down,d0+10*at+14*down)
+        try:
+            layers(c,REACT_AT,REACT_AT,REACT_AT)
+            AW.slit(c,ramp(k,0,2)*(1-ramp(k,AW.SLIDE[1]-1,AW.SLIDE[1]+1)))
+            AW.draw(c,centre,0.,clip)
+            if k>=AW.GIVE[1]-1:AW.fingers(c,REACT_AT)
+            if OV['award_hold']:glove(c,hand,milk,.80,-1,'hold',pi-.1)
+        finally:OV.clear()
+        return
+    k-=AW.DISPENSE
+    OV['ai_left']=hand;OV['in_react']=True
+    g0,d0=last_look(REACT_AT-1e-6);g0,d0=g0-14,d0+14       # from the frame in his hand
     t=win(k,2,8)
     OV['hoody_look']=(g0*(1-t),d0*(1-t))
     lid=.53                                    # his deadpan lids from the take
     OV['hoody_lid']=lid+.25*win(k,9,12)-.25*win(k,18,22)
     OV['hoody_blink']=13<=k<16
     OV['hoody_dy']=7*win(k,4,12)*(1-win(k,17,23))   # r3b: one exhale, the shoulders drop and come back
-    try:layers(c,REACT_AT,REACT_AT,REACT_AT)
+    try:
+        layers(c,REACT_AT,REACT_AT,REACT_AT)
+        AW.draw(c,AW.palm_centre(REACT_AT));AW.fingers(c,REACT_AT)
     finally:OV.clear()
 
 def reset_frame(c,n):
@@ -259,7 +250,6 @@ def reset_frame(c,n):
     OV['hoody_look']=(15*win(n,0,6)*back,-16*look*back)   # his eyes follow his coin up the shaft
     OV['ceo_breath']=breath_bridge(n,0.)
     OV['mgr_breath']=breath_bridge(n,2.1)
-    reset_award(c,n,False)
     bdraw=boss_reset(n)
     mdraw,drop=mgr_reset(n)
     if n<MGR[0]:OV.update(mgr_hands=manager_hands(HOLD),mgr_bar=0,mgr_guard=1,mgr_hug=1,mgr_watch=.52)
@@ -284,7 +274,6 @@ def reset_frame(c,n):
     mgr_stack(c,n,drop)
     drawer_front(c,MGR_DRAWER,mdraw)
     manager_front(c,HOLD)
-    reset_award(c,n,True)
     glove(c,*ch)
     OV.clear()
 

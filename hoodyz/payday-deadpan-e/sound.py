@@ -153,12 +153,10 @@ class Foley:
         self.brush(frame(460),.23,.016,-.18,981)
         self.brush(frame(505),.17,.029,.31,1319)
         self.contact(frame(515),'wood',.044,.33,.64)
-        self.contact(frame(503),'wood',.05,-.10,.55)          # r4: the frame off its nail
-        self.contact(frame(536),'wood',.06,-.14,.60)          # set down in his palm
+        self.contact(frame(469),'cash',.083,-.15,.85)
         self.lift(frame(477),frame(513),False,.52)
         self.brush(frame(537),.16,.013,-.09,1309)
-        self.contact(frame(549),'cash',.059,-.02,.62)         # MY AI picks the coin off the tray
-        self.brush(frame(592),.14,.013,-.12,1309)             # the frame taken back
+        self.contact(frame(543),'cash',.059,-.12,.62)
         # r1: a precise contact, then only the room. No electronic confirmation.
         self.contact(frame(557),'cash',.123,.02,.75)
         self.contact(frame(557)+.73,'click',.084,.02)
@@ -171,9 +169,16 @@ class Foley:
         self.contact(frame(POST[1]-3),'cash',.08,.02,.55)
         self.contact(frame(POST[1]+2),'click',.05,.02,.9)
         # r2/r3: the loop reset, one floor at a time, dry and close.
+        # r4: the dispenser. Click, the frame slides out, it is set in his palm; later taken back in.
+        D=_frame(REACT_AT)
+        self.contact(D+1,'click',.06,.02,1.0)
+        self.brush(D+2,.26,.016,.0,1309)
+        self.contact(D+9,'click',.05,.0,.8)
+        self.contact(D+22,'wood',.06,-.14,.6)
+        self.brush(frame(595),.2,.013,-.1,1309)
+        self.brush(frame(601),.18,.016,.0,1309)
+        self.contact(frame(605),'click',.06,.02,1.0)
         F=_frame(HOLD+REACT)
-        import loopback as LB
-        self.contact(F+LB.hang_at(),'wood',.07,-.18,.6)   # r4: the frame back on its nail
         self.lift(F+AI_RIDE[0],F+AI_RIDE[1],True,.6)
         st=boss_steps()
         self.brush(F+st['open'][0],.15,.016,-.30,980);self.contact(F+st['open'][1],'wood',.06,-.30,.8)
