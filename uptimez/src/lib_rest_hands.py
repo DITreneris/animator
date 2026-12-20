@@ -45,9 +45,60 @@ WHO = [None]
 LOG = []
 
 
+GEM_PX = 1080 / 945.0     # the band's px to the film's device px (the paint is the 6.2 frame, 756 wide, at 1.25)
+
+
+def _cut_gem(who, arm, tone):
+    """the paint's own hand, pixel for pixel (fingers, the ink between them), recoloured flat: skin -> the rig's
+    tone, ink -> INK; never vectorized (20 Dec: the vector redraw of the library cells merged the fingers into claws)"""
+    x0, y0, x1, y1, mirror = GEM[who][arm]
+    a = np.array(Image.open(GEM_SRC).convert("RGB")).astype(int)[y0:y1, x0:x1]
+    if mirror:
+        a = a[:, ::-1]
+    skin = (a[:, :, 0] > 180) & (a[:, :, 0] - a[:, :, 2] > 35) & (a[:, :, 1] > 140) & (a.sum(2) > 585)
+    lab, n = ndimage.label(skin)
+    sz = ndimage.sum(skin, lab, range(1, n + 1)) if n else []
+    skin = np.isin(lab, 1 + np.where(np.asarray(sz) > 25)[0])
+    dark = a.sum(2) < 360
+    ink = dark & ndimage.binary_dilation(skin, iterations=4)
+    m = ndimage.binary_fill_holes(skin | ink)
+    lab, n = ndimage.label(m)
+    sz = ndimage.sum(m, lab, range(1, n + 1))
+    m = lab == (1 + int(np.argmax(sz)))
+    ink &= m
+    U = 4
+    big = lambda b: np.array(Image.fromarray((b * 255).astype(np.uint8)).resize((b.shape[1] * U, b.shape[0] * U),
+                                                                             Image.BILINEAR)) / 255.0
+    soft = lambda f: np.array(Image.fromarray(f.astype(np.float32)).resize((f.shape[1] * U, f.shape[0] * U),
+                                                                            Image.BICUBIC))
+    mA = soft(ndimage.gaussian_filter(m.astype(np.float32), 0.7))
+    alpha = np.clip((ndimage.gaussian_filter(mA, 2.0) - 0.5) * 4 + 0.5, 0, 1)        # a smooth edge, not stairs
+    dk = np.clip((520 - a.sum(2)) / 300.0, 0, 1) * ndimage.binary_dilation(m, iterations=1)   # how dark, not a cut
+    iA = soft(dk)
+    inkA = np.clip((ndimage.gaussian_filter(iA, 1.6) - 0.3) * 2.2, 0, 1)
+    col = np.zeros(alpha.shape + (3,))
+    for i in range(3):
+        col[..., i] = tone[i] * (1 - inkA) + INK[i] * inkA
+    hh, ww = alpha.shape
+    rgba = np.zeros((hh, ww, 4), np.uint8)
+    for i in range(3):
+        rgba[..., i] = np.clip(col[..., 2 - i] * alpha * 255, 0, 255)
+    rgba[..., 3] = np.clip(alpha * 255, 0, 255)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, ww, hh)
+    np.ndarray((hh, surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :ww] = rgba
+    surf.mark_dirty()
+    ys, xs = np.where(m)
+    top = ys.min()
+    wx = 0.5 * (xs[ys <= top + 3].min() + xs[ys <= top + 3].max())
+    return surf, wx * U, top * U, None
+
+
 def _cut(who, arm, tone=(0.96, 0.80, 0.68)):
     key = (who, arm, tuple(round(v, 3) for v in tone))
     if key in _SURF:
+        return _SURF[key]
+    if USE_GEM[0] and who in GEM:
+        _SURF[key] = _cut_gem(who, arm, tone)
         return _SURF[key]
     if USE_GEM[0] and who in GEM:
         x0, y0, x1, y1, mirror = GEM[who][arm]
@@ -130,7 +181,11 @@ def _cut(who, arm, tone=(0.96, 0.80, 0.68)):
 def paint(k, who, hx, hy, w, d, arm, skin=(0.96, 0.80, 0.68)):
     surf, wx, top, width = _cut(who, 1 if arm >= 0 else -1, skin)
     c = k.c
-    s = (SCALE_GEM[who] if (USE_GEM[0] and who in GEM) else SCALE[who]) * w / width
+    if width is None:                                  # a paint's hand: its own size, the paint's px -> device px
+        dx, dy = c.user_to_device_distance(1, 0)
+        s = GEM_PX / (4 * math.hypot(dx, dy))
+    else:
+        s = SCALE[who] * w / width
     a = math.atan2(d[1], d[0]) - math.pi / 2          # the cut-out hangs down (+y): turn it along the forearm
     c.save()
     c.translate(hx, hy); c.rotate(a); c.translate(0, -TUCK * w); c.scale(s, s); c.translate(-wx, -top)
