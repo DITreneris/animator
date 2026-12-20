@@ -189,14 +189,15 @@ Lighter moves (shots 4, 5, 7, 12) go straight to stage 10: one take each, no cli
 | D5 result | Gate on motion frames (19 Dec) | **A, then A** | `arm_gate.py` now gates every frame of shots 6, 8 and 9 (it only saw G4 keys before, the cup fold's cause). A hanging arm at rest (wrist < elbow < shoulder, nothing held, ≥ 150°) is a rest pose. The low-elbow exception for shots 8-9 reads "elbow below the shoulder, not over the torso". Two in-between frames (8 F51, 9 F6) bend to 143° via `hoody_arm_keys.no_gap` (keys unchanged). **0 of 196 fail** |
 | D6a | Eva and the shades on the steps | **she puts them on** | shots 13-14 redrawn: shades on Eva's face (prop timeline); tested in T8; frame 0 is unaffected (Eva is not in it) |
 | D6b | The loop's wrist sign | **gold bracelet stays** | — |
-| D6c | The cash stack in the car | **taller** | car shots 6-9 (approved staging) change. A still of the new stack first (6, 8 and the M2 pick); MY AI's seat height, wheel grip, coin reach and the cup position re-checked by the gates |
+| D6c | The cash stack in the car | **Y + polish (19-20 Dec)** | After A (lift) failed on reach (wheel 35 px, door 125 px, M2 re-solve): no lift; under-seat 3 layers with the cash drawn under the cushion (`g3.THRONE`); the side stack 12 layers, 10 % wider, 2 layers sunk behind the door, bundles turned, a big $ on top, two more notes out, the band 15 % narrower (`props.cash_stack(mess=2)`, `g3.SIDE_POL=2`); MY AI's free hand on its top corner; Eva's phone lower, her hand half behind the cash (`P4_PHONE (.4, 1.0), .74`, H2); the door hand solved each frame (`R_door`, byte-identical at the old height). Audit triage 20 Dec: the 'offer the coin' beat and a bigger coin rejected (story, match cut), the chest disc is the shared rig |
+| D6d | Shot 7 and shot 8's end camera (20 Dec) | **7: (2.2, 790, 1080); 8 end: (1.10, 555, 1140)** | 7: Eva, phone and MY AI all in frame (2.4 cut her phone). 8: CASINO clears the title bar; 1.15 sat on the set's floor clamp, so a lower y never moved it |
 
 Still open: the swing as an uptimez canon row; the YouTube title.
 
 ## 4b. Order of work from here
 
 1. ~~D5: the HOLD gate~~ done, 0 of 196.
-2. D6c: the taller stack, as stills of shots 6, 8 and 9 before and after, at full size and 270 px.
+2. ~~D6c~~ done (Y + polish, 20 Dec).
 3. T7, then T9, T6, T8 (with D6a), T10. Each test starts as a key strip PNG and is rendered only after "tinka".
 4. Stage 10, then 11, then 12, as in section 3.
 

@@ -168,6 +168,7 @@ UP_OPT = ['A']                                                                  
 
 SEATED_LEGS = [False]                                                                     # stage 9 (the car audit: 'it floats, no pelvis, no legs')
 SIT_DROP = [12]
+THRONE = [False]; DOOR_Y = [None]; R_ON = ['door']; SIDE_POL = [0]; SIDE_HAND = [(-130, 15)]   # SIDE_POL 1: the side stack 10 % wider, a few bundles turned, its foot behind the door, the hand on its near corner           # D6c A+B (19 Dec): the cash drawn under the seat cushion, down to the door top, so the money visibly holds the seat up
 CASH_SIDE = [None]                                                                        # (dx car units from MY AI, scale, layers)
 CASH_TOP = [None]
 SEAT2 = [False]                                                                           # stage 9 car audit 2: lower on a thin cash cushion, one lap shape (no knee ovals), the seat back behind, the rim gripped
@@ -180,7 +181,7 @@ P4 = [False]                                                                    
 P4_CUP = [(620, 1380)]                                                                   # the cup nearer MY AI (was 600, 1320)
 HX9 = [-130]                                                                               # stage 9 (Tomas 14 Dec): Hoody 70 px left in the car shots, his cup arm out of the 43 deg fold (arm gate 0.37 -> 0.62)
 CUP_SIDE = [True]                                                                          # see the one-hand branch (17 Dec)
-P4_PHONE = [[(1.2, .5), .62]]                                                           # audit 4: her phone at her own chest, off Hoody's face
+P4_PHONE = [[(.4, 1.0), .74]]   # D6c H2 (20 Dec): lower, her hand half behind the cash, clear of MY AI's claw; was (1.2, .5), .62                                                           # audit 4: her phone at her own chest, off Hoody's face
 P4_UP = [(690, 1070)]
 P4_UP_ROT = [None]
 OVR = {}                                                                                  # stage 9 motion test: per-frame L/R targets, face, gaze, thumb, coin clip
@@ -215,6 +216,9 @@ def robot_lap(c, mx, rgy, RS, rot):
             for kx in (-40, 40): c.move_to(kx, 268); c.line_to(kx, 316); c.set_source_rgb(*GREY_J); c.set_line_width(6); c.stroke()   # the hip joints' seams
         else:
             if P4[0]: c.restore(); c.save(); c.translate(mx, rgy - 280 * RS); c.scale(RS, RS)   # audit 4: the cushion is the car's, never turned with the robot
+            if THRONE[0] and DOOR_Y[0] is not None:                                       # D6c: the stack under the cushion, its bottom behind the door top
+                yd = (DOOR_Y[0] - (rgy - 280 * RS)) / RS; n_ = max(2, int(round((yd + 24 - 290 - 44) / 13)))
+                P.cash_stack(c, 0, yd + 24, 1.0, n_)
             rr(c, -120, 244, 240, 60, 22); fs(c, C3.COGNAC, 6)                                  # the seat cushion it sinks into
             c.move_to(-110, 270); c.line_to(110, 270); c.set_source_rgb(*C3.COGNAC_D); c.set_line_width(4); c.stroke()   # its stitch line
         c.restore(); return
@@ -277,12 +281,13 @@ M2_KEY = {'open': 12, 'grip': 17, 'up': 64}                                     
 _M2 = []
 
 
+STACK9 = [3]; SIDE9 = [12]                # D6c (19 Dec): the cash under MY AI and beside its hip, in layers (approved 'po 3': 3 and 6)
 def _car9_flags(on):
-    vals = dict(SEATED_LEGS=True, SEAT2=True, P4=True, LAP_STYLE='cushion', GRIP_STYLE='wrap', UP_OPT='C', CASH_SIDE=(-62, .42, 6))
+    vals = dict(SEATED_LEGS=True, SEAT2=True, P4=True, LAP_STYLE='cushion', GRIP_STYLE='wrap', UP_OPT='C', CASH_SIDE=(-62, .42, SIDE9[0]), THRONE=True, SIDE_POL=2)   # SIDE_POL 2 (20 Dec): the stack's $ top, two more notes out, a narrower band
     old = {k: globals()[k][0] for k in vals}; old3 = (C3.CUSHIONS[0], C3.FAR_SEAT_DX[0], C3.STACK_LAYERS[0], P.CUP_P4[0])
     if on:
         for k, v in vals.items(): globals()[k][0] = v
-        C3.CUSHIONS[0], C3.FAR_SEAT_DX[0], C3.STACK_LAYERS[0], P.CUP_P4[0] = True, 50, 3, True
+        C3.CUSHIONS[0], C3.FAR_SEAT_DX[0], C3.STACK_LAYERS[0], P.CUP_P4[0] = True, 50, STACK9[0], True
     return old, old3
 
 
@@ -326,7 +331,9 @@ def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
     if eva: EL, ephone, er = eva_in_car(c, mx, cg, k)
     if SEAT2[0] and CASH_SIDE[0]:                                                       # audit 2: its cash beside its hip (seen, not under it; over Eva's lap edge), its free hand on top
         door_y = cg + (C3.BELT - C3.GROUND) * k; cs_ = CASH_SIDE[0]
-        P.cash_stack(c, mx + cs_[0] * k, door_y + 6, cs_[1] * k, cs_[2]); CASH_TOP[0] = door_y + 6 - (cs_[2] * 13 + 44) * cs_[1] * k
+        sink = min(SIDE_POL[0], 1) * 2 * 13 * cs_[1] * k                                             # D6c Y polish: 2 layers sunk behind the door top (its foot hidden), the visible top the same
+        P.cash_stack(c, mx + cs_[0] * k, door_y + 6 + sink, cs_[1] * k, cs_[2] + 2 * SIDE_POL[0], wx=1.1 if SIDE_POL[0] else 1.0, mess=(2 if SIDE_POL[0] == 2 else bool(SIDE_POL[0])))
+        CASH_TOP[0] = door_y + 6 - (cs_[2] * 13 + 44) * cs_[1] * k
     SEATED = SEATED_LEGS[0]
     RS = C3.E * .6 / 464 * k; rgy = cg + (C3.STACK_TOP + 60 * C3.E * .6 / 464 - C3.GROUND) * k; rot = -.08
     if SEAT2[0]: rgy += (C3.stack_top() - C3.STACK_TOP) * k + SIT_DROP[0] * RS   # audit 2: down with the thinner cash, and into it
@@ -352,7 +359,7 @@ def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
     if state in ('drive', 'leave'): rot = 0.0
     if state == 'up' and P4[0] and P4_UP_ROT[0] is not None: rot = P4_UP_ROT[0]
     if state == 'up' and UP_OPT[0] == 'A': rot = -.16                                       # A: it leans toward him to hold the coin high
-    if state == 'drive' and SEAT2[0]: bL = (solve_fine if P4[0] else solve_arm)(mx, rgy, RS, -1, ((mx - 104 * RS, rgy - 280 * RS + 226 * RS) if not CASH_SIDE[0] else (mx + CASH_SIDE[0][0] * k + 14 * RS, CASH_TOP[0] + 2)), 0.0)   # audit 2: its free hand flat on the cash beside its hip, away from Eva
+    if state == 'drive' and SEAT2[0]: bL = (solve_fine if P4[0] else solve_arm)(mx, rgy, RS, -1, ((mx - 104 * RS, rgy - 280 * RS + 226 * RS) if not CASH_SIDE[0] else ((mx + CASH_SIDE[0][0] * k + 112 * 1.1 * CASH_SIDE[0][1] * k + SIDE_HAND[0][0] * RS, CASH_TOP[0] + SIDE_HAND[0][1] * RS) if SIDE_POL[0] else (mx + CASH_SIDE[0][0] * k + 14 * RS, CASH_TOP[0] + 2))), 0.0)   # audit 2: its free hand flat on the cash beside its hip, away from Eva
     elif state == 'drive' and SEATED: bL = solve_arm(mx, rgy, RS, -1, (mx - 92 * RS, rgy - 280 * RS + 188 * RS), 0.0)   # stage 9 seated: its free hand on its hip (hanging, it was cut at the seat)
     else: bL = solve_arm(mx, rgy, RS, -1, tgtL, rot) if state != 'drive' else (0, g2.ROBOT_REST, ST_.hand_rot(mx, rgy, RS, -1, g2.ROBOT_REST, 0, None))
     if state == 'up': bR = solve_arm(mx, rgy, RS, 1, (mx + 120 * RS, rgy - 280 * RS - 20 * RS + (40 if P4[0] else 0)), rot)   # audit 4: the thumbs-up lower, second to the coin
@@ -365,9 +372,12 @@ def _T3_frame(state, eva=True, hoody_expr=None, car_dx=0, hoody='stand'):
         rot = OVR.get('rot', rot)
         if 'poseL' in OVR: bL = (0.0, OVR['poseL'], ST_.hand_rot(mx, rgy, RS, -1, OVR['poseL'], rot, None))   # joint-space in-betweens
         else: bL = solve_fine(mx, rgy, RS, -1, OVR['L'], rot)
-        if 'poseR' in OVR: bR = (0.0, OVR['poseR'], ST_.hand_rot(mx, rgy, RS, 1, OVR['poseR'], rot, None))
+        if OVR.get('R_door') and R_ON[0] == 'seat': bR = solve_arm(mx, rgy, RS, 1, (mx + 70 * RS, rgy - 280 * RS + 250 * RS), rot)   # D6c option: on the cushion's top edge, over its money
+        elif OVR.get('R_door'): bR = solve_arm(mx, rgy, RS, 1, (mx + 70 * RS, cg + (C3.BELT - C3.GROUND) * k - 6), rot)   # D6c (19 Dec): the door hand solved each frame, so it stays on the door top however high the cash lifts MY AI
+        elif 'poseR' in OVR: bR = (0.0, OVR['poseR'], ST_.hand_rot(mx, rgy, RS, 1, OVR['poseR'], rot, None))
         elif 'R' in OVR: bR = solve_fine(mx, rgy, RS, 1, OVR['R'], rot)
         if 'cup' in OVR: cup_c = OVR['cup']; mouth = (cup_c[0] + 8, cup_c[1] + 40 - 150 * CK)
+    DOOR_Y[0] = cg + (C3.BELT - C3.GROUND) * k
     if SEAT2[0]: robot_seat_back(c, mx, rgy, RS); robot_lap(c, mx, rgy, RS, rot)
     elif SEATED: robot_seated_legs(c, mx, rgy, RS, rot)                                     # stage 9: thighs on the stack toward the wheel, knees over the door top (drawn before the body: the hips tuck under it)
     c.save(); c.rectangle(0, 0, W, (rgy - 280 * RS + 226 * RS) if SEATED else stack_top); c.clip()   # seated: the body keeps its bottom outline; the standing legs cut just under it, over the hips

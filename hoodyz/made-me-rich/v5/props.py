@@ -35,22 +35,31 @@ def bill(c, x, y, k=1.0, rot=0.0):
     c.restore()
 
 
-def cash_stack(c, x, y, k=1.0, layers=9):
+MESS_ROT = {2: .07, 5: -.06, 8: .05, 10: -.07}          # D6c Y polish (Tomas 19 Dec): a few bundles turned a little, so the stack is not too regular
+
+
+def cash_stack(c, x, y, k=1.0, layers=9, wx=1.0, mess=False):
     """Banded $100s, seen from the side and a little above: (x, y) = the bottom middle, where it sits on the car seat.
-    G2 audit: the notes are not a clean block: each layer shifted a little, one note sticking out."""
-    c.save(); c.translate(x, y); c.scale(k, k)
+    G2 audit: the notes are not a clean block: each layer shifted a little, one note sticking out.
+    wx: its width alone (D6c: 1.1 = 10 % wider, not taller); mess: MESS_ROT turns a few bundles. Defaults draw as before."""
+    c.save(); c.translate(x, y); c.scale(k * wx, k)
     SH = [0, 7, -5, 9, -8, 4, -3, 8, -6, 5, -2]
+    if mess == 2:                                                                                     # D6c audit (Tomas 20 Dec): two more notes out at other angles, drawn first so they come out from inside the stack
+        for (nx, li, ang, w) in ((-40, 6, .22, 120), (40, 9, .14, 124)):
+            c.save(); c.translate(nx, -li * 13 - 8); c.rotate(ang); rr(c, 0 if nx > 0 else -w, -7, w, 14, 3); fs(c, NOTE_L, 3); c.restore()
     for i in range(layers):
         yy = -i * 13; dx = SH[i % len(SH)]
-        c.save(); c.translate(dx, yy - 8); c.rotate(.012 * SH[(i + 3) % len(SH)])
+        c.save(); c.translate(dx, yy - 8); c.rotate(.012 * SH[(i + 3) % len(SH)] + (MESS_ROT.get(i, 0) if mess else 0))
         rr(c, -112, -8, 224, 16, 4); fs(c, NOTE if i % 2 else NOTE_L, 4)
         c.move_to(-104, 0); c.line_to(104, 0); c.set_source_rgb(*NOTE_D); c.set_line_width(1.5); c.stroke(); c.restore()
     c.save(); c.translate(70, -3 * 13 - 8); c.rotate(-.18); rr(c, 0, -7, 90, 14, 3); fs(c, NOTE_L, 3); c.restore()      # one note sticking out
     top = -layers * 13
     c.move_to(-106, top - 2); c.line_to(-80, top - 44); c.line_to(136, top - 40); c.line_to(116, top + 2); c.close_path(); fs(c, NOTE, 5)
-    ell(c, 14, top - 21, 14, 10); fs(c, NOTE_L, 3); txt(c, '100', -40, top - 22, 16, NOTE_D)
+    if mess == 2: txt(c, '$', 14, top - 22, 34, NOTE_D)                                              # D6c audit: one big dark $ reads at 270 px; '100' and the oval did not
+    else: ell(c, 14, top - 21, 14, 10); fs(c, NOTE_L, 3); txt(c, '100', -40, top - 22, 16, NOTE_D)
+    bw = 24 if mess == 2 else 28                                                                      # D6c audit: the gold band 15 % narrower
     for bx in (-44, 50):
-        rr(c, bx - 14, top - 40, 28, layers * 13 + 40, 4); fs(c, BAND, 4)
+        rr(c, bx - bw / 2, top - 40, bw, layers * 13 + 40, 4); fs(c, BAND, 4)
     c.restore()
 
 
