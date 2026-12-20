@@ -185,3 +185,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 20 Dec | hands 7b | Don D-sleep and D-fists (Gemini) in the film; 11 stills changed, hand gate 0, loop seam 7.2 = 1.1a kept; Tomas "taip" | committed, not pushed |
 | 20 Dec | hands 7 | Father F4 (4.2b) = W2 hands turned at the wrist, one hand (the other behind Don's); gate 0; Tomas "tinka" | committed, not pushed |
 | 20 Dec | hands 7 G1 | Father F3 (1.7a, 1.7b, 6.10a) = Gemini paint with library A5 as reference; gate 0; Tomas "tinka" | committed, not pushed |
+| 20 Dec | hands 7 G1 | Father F3h (1.7h hop) = Gemini paint, library A5 ref; gate 0; Tomas "tinka"; branch pushed | committed, pushed |

@@ -381,9 +381,17 @@ def s17h():
         import canon_hands as ch
         c = k.c
         B.contact(k, fx, FATHER_17[1], 34 * 0.7)
+        import rv_gemini_hands as gh
+        gem = "F3h" in gh.POSES_ON                         # 20 Dec (step 7, G1): both hands = the Gemini paint, laid last
         c.save(); c.translate(fx, FATHER_17[1]); c.rotate(HOP_LEAN); c.translate(-fx, -FATHER_17[1])
         o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_17[1] - lift, B.F_S, pose=pose,
-                                                          look=(-0.8, -0.6)), (0,))
+                                                          look=(-0.8, -0.6)), (0, 1) if gem else (0,))
+        if gem:
+            rh.prop(k, "the ticket", 370, 229, 57, 53)
+            if not gh.DRY[0] and gh.paste_pose(k, "F3h", fx, FATHER_17[1] - lift, B.F_S):
+                gh.PASTED.append(("father", "F3h"))
+            c.restore()
+            return {"father": o_f["head"]}
         c.restore()
         h = held[0]
         x, y, d, w = rh._local(k, h)
