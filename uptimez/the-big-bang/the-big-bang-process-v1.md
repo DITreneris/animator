@@ -174,7 +174,7 @@ Order: each step is built, shown as stills or a strip, and waits for his word be
 **Decisions for Tomas (asked one at a time, recommended first, before the step that needs them):**
 - **D-V4-1, the Client's look — closed 20 Dec: A** (corrected the same day, Tomas: "o kaip bus su scena ant stogo?"). The black on him is not soot: it is his canon garage oil (`client_ps`, since E14 *Pick a Side*: the oily arms, the black handprint on the shirt, the red rag over his shoulder), worn on the terrace and in 2.2 and 6.2; the board's 2.3–2.4 keys drew him without it. A: the oil in every shot, the terrace included, and real soot (grey dust, the cough, R5) only after 8.1 (recommended: the canon, and the terrace needs no change) · B: clean before the bang, oil gone everywhere (would change the terrace and his canon look) · C: as now.
 - **D-V4-2, the shutdown request in the picture.** A: the robot's visor shows a small "SHUTDOWN? → APPROVE" card toward Don in 5.2 and 7.1, unanswered (recommended: no new prop, the robot's own screen) · B: a paper the robot holds out, Don signs the OFFER instead · C: the panel's SHUTDOWN? insert (5.1) held longer (R2's fallback).
-- **D-V4-3, 9.5.** A: keep "Human approval required." (the third time; recommended: the script's runner) · B: "Incident successfully logged." (the audit's) · C: test both on cold agents.
+- **D-V4-3, 9.5 — closed 20 Dec: A** (Tomas). A: keep "Human approval required." (the third time; recommended: the script's runner) · B: "Incident successfully logged." (the audit's) · C: test both on cold agents.
 
 **Added to the deferred-reads register (§4):**
 
