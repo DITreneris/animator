@@ -67,7 +67,7 @@ CLIPS = {"2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v2.mp4"), 0.0, 3.09, False)}    # smoke v4 behind them
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
-OUT = os.path.join(EP, "bb_talkboard_v3.mp4")
+OUT = os.path.join(EP, "bb_talkboard_v4.mp4")    # V4.8 (20 Dec): board v4 = this builder with V4.1-V4.7 on
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
 
 
