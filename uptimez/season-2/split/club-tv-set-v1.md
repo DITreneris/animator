@@ -70,7 +70,7 @@ All through `s2_hands.py` (opt-in; v1 sheets rebuild byte-identical, md5 checked
 Job-table rows for all three: uptimez branch `hands-rows-guard-client-s2` (to merge, then `canon_sync --pull`).
 The glasses moved 262/344 → 330/360: his folded hands own the table's middle.
 
-## Don's press conference (same set, concept v1b, not locked)
+## Don's press conference (same set): A, LOCKED 20 Dec 2026 (Tomas: "Lock")
 
 `press_s2_v1.py`: the stage end of the club in its noir state; Ruby's brand on the backdrop ("GOOD MORNING, RUBY!",
 FIGHT NIGHT, HUMAN vs ROBOT; D25, D28); Don at a lectern (it hides his hands). A: the Client, Don, the robot
