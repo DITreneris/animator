@@ -284,12 +284,17 @@ def s510():
         import hands_lr
         hands_lr.figure()
         B.contact(k, DON_510[0], DON_510[1], 34)
+        import rv_gemini_hands as gh
+        gem = "D-510" in gh.POSES_ON                           # 20 Dec (step 7b, D4): both hands = the Gemini paint
         o, held = rh.without_hands(k, lambda: dp.don(k, DON_510[0], DON_510[1], 0.60, pose, "grin", (1, -0.2),
-                                                     hands=False), (1,))
+                                                     hands=False), (0, 1) if gem else (1,))
         hh = held[1]
         x, y, d, w = rh._local(k, hh)
         rh.prop(k, "the throne's back", BACK_PT[0][0] - 8, BACK_PT[0][1] - 10, 16, 20)
-        hp.draw(k, "palm", x, y, w, hh["skin"], d, hh["arm"])
+        if gem:
+            gh.lay(k, "D-510", DON_510[0], DON_510[1], 0.60, "don")
+        else:
+            hp.draw(k, "palm", x, y, w, hh["skin"], d, hh["arm"])
         h["don"] = o["head"]
         return h
     return dict(cam=CAM_510, state=dict(tag="TODAY", chair="none", needle="orange", throne_lean=0.14), behind=[],

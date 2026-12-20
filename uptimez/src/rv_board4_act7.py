@@ -38,10 +38,20 @@ def s71a(key="2"):
         x, f = A6.DON_6R
         B.contact(k, x, f, 34)
         face, look = {"1": ("neutral", (0.3, 1.0)), "2": ("grin", (0.6, -1.0))}[key]   # review 15 Dec: the decision (pleased shut his eyes: the look was lost)
+        import rv_gemini_hands as gh
+        gem = "D-report" in gh.POSES_ON                        # 20 Dec (step 7b, D5): both hands = the Gemini paint
         o, held = rh.without_hands(k, lambda: dp.don(k, x, f, 0.60, (-8, 0, 60, -100), face, look,
-                                                     hands=False), (1,))
-        RL.held_sheet(k, held[1], lambda k_, P: p2.report(k_, P[0], P[1] + 20 * 1.3, 1.3, u=0.0),
-                      "the report's tail", 40, 50, pose="PINCH")
+                                                     hands=False), (0, 1) if gem else (1,))
+        if gem:
+            pc = gh.props_only(); pc.__enter__()
+        try:
+            RL.held_sheet(k, held[1], lambda k_, P: p2.report(k_, P[0], P[1] + 20 * 1.3, 1.3, u=0.0),
+                          "the report's tail", 40, 50, pose="PINCH")
+        finally:
+            if gem:
+                pc.__exit__(None, None, None)
+        if gem:
+            gh.lay(k, "D-report", x, f, 0.60, "don")
         return {"don": o["head"]}
     return dict(cam=A1._cam("W"), state=STATE, behind=[], draw=draw, hands="don: quiet, sheet_hold",
                 note={"1": "a1: the room empty; the report's spilled tail picked up, folded once: his eyes down on it",

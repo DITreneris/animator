@@ -326,13 +326,13 @@ class props_only(object):
             setattr(m, n, f)
 
 
-def lay(k, pid, x, feet, s):
+def lay(k, pid, x, feet, s, who="father"):
     """paste_pose + the gate's record of it (the shot's own draw calls it last)"""
     if DRY[0]:
         return False
     ok = paste_pose(k, pid, x, feet, s)
     if ok:
-        PASTED.append(("father", pid))
+        PASTED.append((who, pid))
     return ok
 
 
