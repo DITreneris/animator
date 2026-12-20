@@ -255,7 +255,12 @@ def install():
         else:
             cut_im = _moved(donc, T.CAMS[DON_FROM[0]], cam)
             base.alpha_composite(cut_im)
-        if sid in SIGNED:
+        if PAGE_REPAIR[0]:
+            if sid in CLIENT_PAGE:
+                base = _signed_page(base, None, sign=False, stamp=False, lines=PAGE_LINES,
+                                    box=CLIENT_BOX[sid]).convert("RGBA")
+            base = _signed_page(base, cut_im, sign=False, stamp=sid in SIGNED, lines=PAGE_LINES).convert("RGBA")
+        elif sid in SIGNED:
             base = _signed_page(base, cut_im, sign=False).convert("RGBA")   # 7.1 and 7.2: the pen's own signature
         if sid in CARDS:
             base.alpha_composite(Image.open(CARDS[sid][0]).convert("RGBA"), CARDS[sid][1])
@@ -474,7 +479,15 @@ def _oil(im, box):
     return Image.fromarray(a.astype(np.uint8), im.mode)
 
 
-def _signed_page(base, cut_im, sign=True):
+# 20 Dec (Tomas "A", after "kažkokia logika man neaiški"): the page is the Client's REPAIR quote for the machine, the
+# unpaid $80 of the opening: the robot cannot spend money, so the repair waits for Don's approval while he reads it.
+# Opt-in: PAGE_REPAIR[0] False draws the OFFER pages as before.
+PAGE_REPAIR = [True]
+PAGE_LINES = ("REPAIR", "$80")
+CLIENT_PAGE = {"2.3"}                    # the Client's own sheet in his hand (the cw paint), in CLIENT_BOX
+
+
+def _signed_page(base, cut_im, sign=True, stamp=True, lines=("OFFER", "UptimeZ"), box=None):
     """V4.3 (D-V4-2 A): the page in Don's hands is THE OFFER, signed: "OFFER UptimeZ" at its head, a red APPROVED stamp
     across it, his signature on the line. Painted only on the page's own pixels (its white and its old letters), so
     the fingers and the pen over it stay."""
@@ -482,7 +495,12 @@ def _signed_page(base, cut_im, sign=True):
     a = np.asarray(base.convert("RGB")).astype(int)
     paper = (a.min(-1) > 215) & (a.max(-1) - a.min(-1) < 22)      # white and grey-neutral: not the pale skin
     letters = (a[..., 0] > 60) & (a[..., 1] < 150) & (a[..., 0] - a[..., 1] > 30)   # the red and its edge, not skin
-    reg = np.asarray(cut_im)[..., 3] > 200
+    if PAGE_REPAIR[0]:                       # the old letters' pink edges too (green = blue there; skin has green > blue)
+        letters |= (a[..., 0] - a[..., 1] > 12) & (np.abs(a[..., 1] - a[..., 2]) < 10) & (a[..., 0] > 150)
+    if box is None:
+        reg = np.asarray(cut_im)[..., 3] > 200
+    else:
+        reg = np.zeros(a.shape[:2], bool); reg[box[1]:box[3], box[0]:box[2]] = True
     pl = ndimage.binary_closing((paper | letters) & reg, iterations=2)
     pl = ndimage.binary_opening(pl, iterations=3)             # the sleeves' white cuffs come apart from the page
     lab, n = ndimage.label(pl)
@@ -498,7 +516,10 @@ def _signed_page(base, cut_im, sign=True):
     sk = (a[..., 0] > 195) & (a[..., 1] > 150) & (a[..., 2] > 115) & (a[..., 0] - a[..., 2] > 35) & ~paper
     sk = ndimage.binary_opening(sk, iterations=1)
     dark = a.max(-1) < 110
-    front = ndimage.binary_fill_holes(sk | (dark & ndimage.binary_dilation(sk, iterations=5)))
+    if PAGE_REPAIR[0]:                       # holes of the fingers only: two hands and their outlines enclose old letters
+        front = ndimage.binary_fill_holes(sk) | (dark & ndimage.binary_dilation(sk, iterations=5))
+    else:
+        front = ndimage.binary_fill_holes(sk | (dark & ndimage.binary_dilation(sk, iterations=5)))
     inner = np.zeros_like(comp); inner[y0:y1 + 1, x0:x1 + 1] = ndimage.binary_fill_holes(comp)[y0:y1 + 1, x0:x1 + 1]
     m = inner & ~front
     W_, H_ = x1 - x0 + 1, y1 - y0 + 1
@@ -510,15 +531,36 @@ def _signed_page(base, cut_im, sign=True):
             return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", max(4, int(px)))
         except Exception:
             return None
-    f1 = font(W_ * Z * 0.16)
-    for i, t in enumerate(("OFFER", "UptimeZ")):
-        tw = d.textlength(t, font=f1)
-        d.text(((W_ * Z - tw) / 2, H_ * Z * (0.08 + 0.16 * i)), t, fill=(60, 60, 70), font=f1)
+    if lines[0] == "REPAIR":                                  # the repair quote: REPAIR and a big red $80, sized and
+        rw = comp.sum(1); rw = rw[rw > 0]                     # centred on the page itself (its median row), not on the
+        Wp = float(np.median(rw))                             # box, which a white cuff can widen
+        rows = np.where(comp.any(1))[0]
+        cx = float(np.median([np.where(comp[r])[0].mean() for r in rows])) - x0
+        f1 = font(Wp * Z * 0.19); f3 = font(Wp * Z * 0.34)
+        tw = d.textlength(lines[0], font=f1)
+        d.text((cx * Z - tw / 2, H_ * Z * 0.06), lines[0], fill=(60, 60, 70), font=f1)
+        tw = d.textlength(lines[1], font=f3)
+        d.text((cx * Z - tw / 2, H_ * Z * 0.27), lines[1], fill=(200, 25, 25), font=f3)
+        for k in range(3):                                    # a few grey lines of the quote
+            yy = H_ * Z * (0.64 + 0.06 * k)
+            d.line((cx * Z - Wp * Z * 0.32, yy, cx * Z + Wp * Z * (0.32 - 0.12 * k), yy), fill=(170, 170, 178), width=max(1, Z // 2))
+    else:
+        f1 = font(W_ * Z * 0.16)
+        for i, t in enumerate(lines):
+            tw = d.textlength(t, font=f1)
+            d.text(((W_ * Z - tw) / 2, H_ * Z * (0.08 + 0.16 * i)), t, fill=(60, 60, 70), font=f1)
     sy = H_ * Z * 0.80                                         # the signature on its line
     pts = None if not sign else 0
     if sign:
         pts = [(W_ * Z * (0.30 + 0.40 * t / 10), sy + (H_ * Z * 0.03) * (1 if t % 2 else -1)) for t in range(11)]
         d.line(pts, fill=(35, 30, 60), width=max(1, Z))
+    if not stamp:
+        lay = lay.resize((W_, H_), Image.LANCZOS)
+        out = np.asarray(base.convert("RGB")).copy()
+        la = np.asarray(lay); mm = m[y0:y1 + 1, x0:x1 + 1]
+        out[y0:y1 + 1, x0:x1 + 1][mm] = la[mm]
+        out[inner & letters & ~ndimage.binary_dilation(sk, iterations=1) & ~m] = (250, 249, 244)   # old letters left
+        return Image.fromarray(out)
     st = Image.new("RGBA", (int(W_ * Z * 0.70), int(H_ * Z * 0.17)), (0, 0, 0, 0)); ds = ImageDraw.Draw(st)
     f2 = font(W_ * Z * 0.115)
     ds.rounded_rectangle((2, 2, st.width - 3, st.height - 3), radius=Z * 2, outline=(200, 25, 25, 255), width=max(2, Z))
@@ -531,6 +573,8 @@ def _signed_page(base, cut_im, sign=True):
     la = np.asarray(lay)
     mm = m[y0:y1 + 1, x0:x1 + 1]
     out[y0:y1 + 1, x0:x1 + 1][mm] = la[mm]
+    if PAGE_REPAIR[0]:
+        out[inner & letters & ~ndimage.binary_dilation(sk, iterations=1) & ~m] = (250, 249, 244)
     return Image.fromarray(out)
 
 

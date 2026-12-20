@@ -58,6 +58,47 @@ def d_cut():
                     out], check=True)
     return out
 # shot: (clip, in, out, sound)   out past the clip's end holds its last frame
+# P7b step 6 (20 Dec, Tomas "proceed"): the hero shot, the bang: the picture kicks (a punch-in 1.08 -> 1.0 and a shake
+# that dies in 0.45 s, border replicated) and a sub thump under the clip's own bang (foley). Opt-in: SHAKE_ON[0] False
+# plays sequence D as V4.7 cut it.
+SHAKE_ON = [True]
+SHAKE = (0.45, 12.0, 26.0, 0.08)     # (seconds, amplitude px at 540, Hz, punch-in)
+
+
+def d_shake(src):
+    """sequence D's cut with the kick at its bang (D_BANG + D_IN in the cut's own time)"""
+    import cv2
+    out = src.replace(".mp4", "_kick.mp4")
+    if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(__file__):
+        return out
+    tmp = out.replace(".mp4", "_v.mp4")
+    cap = cv2.VideoCapture(src); fps = cap.get(cv2.CAP_PROP_FPS)
+    w, h = int(cap.get(3)), int(cap.get(4))
+    wr = cv2.VideoWriter(tmp, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+    t0 = D_IN + D_BANG
+    dur, amp, hz, punch = SHAKE
+    k = w / 540.0
+    i = 0
+    while True:
+        ok, fr = cap.read()
+        if not ok:
+            break
+        t = i / fps - t0
+        if 0 <= t < dur:
+            e = math.exp(-t * 7.0)
+            dx = amp * k * e * math.sin(2 * math.pi * hz * t)
+            dy = amp * k * 0.6 * e * math.cos(2 * math.pi * hz * 0.83 * t)
+            z = 1 + punch * max(0.0, 1 - t / 0.25)
+            M = np.float32([[z, 0, (1 - z) * w / 2 + dx], [0, z, (1 - z) * h / 2 + dy]])
+            fr = cv2.warpAffine(fr, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        wr.write(fr); i += 1
+    cap.release(); wr.release()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", src, "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
+                    "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "copy", out], check=True)
+    os.remove(tmp)
+    return out
+
+
 CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),    # P7 seg 1: animated (bb_shot13)
          "2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "2.2": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 0.0, 1.6, False),
@@ -68,6 +109,11 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "5.3": (os.path.join(RW, "keys", "bb_5_3_v1.mp4"), 0.0, 1.64, False),        # P7 seg 3 (bb_shot_keys): eyes glide,
          "5.4": (os.path.join(RW, "keys", "bb_5_4_v1.mp4"), 0.0, 1.60, False),        # "Almost done." mouth
          "7.2": (os.path.join(RW, "keys", "bb_7_2_v1.mp4"), 0.0, 1.00, False),
+         "7.3": (os.path.join(RW, "shot73", "bb_7_3_v1.mp4"), 0.0, 1.00, False),
+         "2.4": (os.path.join(RW, "shot24", "bb_2_4_v1.mp4"), 0.0, 1.50, False),
+         "7.1": (os.path.join(RW, "sign71", "bb_7_1_v1.mp4"), 0.0, 1.75, False),
+         "6.3": (os.path.join(RW, "shot63", "bb_6_3_v1.mp4"), 0.0, 0.70, False),      # P7b: behind the throne, Pam in view
+         # P7b step 4: 7.3 Father turns away, 2.4 the Client's watch; step 5: 7.1 Runway, Don signs
          "9.5": (os.path.join(RW, "shot95", "bb_9_5_v1.mp4"), 0.0, 2.27, False),      # P7 seg 2: smile to the voice, no badge
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
@@ -198,12 +244,69 @@ def foley(mix, st, SR):
         tick = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 1.51 * tt)) * np.exp(-tt / 0.006)
         put(t, tick * (0.03 + 0.07 * k))
         t += 1.0 / (9 + 16 * k) * rng.uniform(0.7, 1.3)
+    # P7b step 5: the APPROVED stamp on 7.1's page, the same thud as the opening's stamp, a little drier
+    n = int(0.16 * SR); tt = np.arange(n) / SR
+    hit = (np.sin(2 * np.pi * 110 * tt) * np.exp(-tt / 0.04) + rng.normal(0, 1, n) * np.exp(-tt / 0.01) * 0.5)
+    put(st["7.1"]["t"] + STAMP71_AT, hit * 0.2)
+    # P7b step 6: a sub thump under the clip's bang (weight, felt more than heard)
+    if SHAKE_ON[0]:
+        n = int(0.6 * SR); tt = np.arange(n) / SR
+        f = 70 * np.exp(-tt / 0.12) + 38
+        thump = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.16) * np.minimum(1, tt / 0.004)
+        put(st["8.1"]["t"] + D_BANG, thump * 0.5)
     # the debris: one metal piece lands, rings short
     b = st["8.1"]["t"] + D_BANG + 1.3 - (0.13 if D_CUT_ON[0] else 0.0)   # the debris after the flash (0.13 s shorter)
     n = int(0.5 * SR); tt = np.arange(n) / SR
     clank = (np.sin(2 * np.pi * 870 * tt) + 0.6 * np.sin(2 * np.pi * 1390 * tt) + 0.3 * np.sin(2 * np.pi * 2210 * tt)) \
         * np.exp(-tt / 0.09) + rng.normal(0, 1, n) * np.exp(-tt / 0.01) * 0.8
     put(b, clank * 0.09)
+
+
+# P7b step 3 (20 Dec, Tomas "proceed"): the machine escalates by sound, under the still shots of the middle: a motor hum
+# from the first amber (3.1i) that grows rougher, a warning beep that speeds up and rises (amber 1/s at 1.1 kHz -> red
+# 4/s at 1.7 kHz from 5.5), one relay clack on each dial insert; all of it dead at 7.3 (the silence before the bang is
+# kept). Ducked under every line (-9 dB) so no word is masked. Opt-in: MACHINE_SOUND[0] False draws the old mix.
+MACHINE_SOUND = [True]
+
+
+def machine_sound(mix, st, SR):
+    if not MACHINE_SOUND[0]:
+        return
+    import soundfile as sf
+    t0, tr, t1 = st["3.1i"]["t"], st["5.5"]["t"], st["7.3"]["t"]
+    n = int((t1 - t0) * SR); tt = np.arange(n) / SR; T = tt + t0
+    k = np.clip((T - t0) / (t1 - t0), 0, 1)                               # 0 -> 1 across the middle
+    red = (T >= tr).astype(float)
+    f0 = 52 + 10 * k                                                     # the motor: a low buzz, odd harmonics
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    hum = sum(np.sin(h * ph) / h for h in (1, 3, 5, 7))
+    hum *= 1 + (0.15 + 0.5 * k) * np.sin(2 * np.pi * (3 + 6 * k) * tt)  # the wobble grows faster and deeper
+    bed = hum * (0.012 + 0.030 * k ** 1.3)
+    beep = np.zeros(n)                                                   # the warning beep
+    t = 0.15
+    while t < (t1 - t0) - 0.05:
+        isred = (t0 + t) >= tr
+        f, ln_, a = (1700, 0.06, 0.05) if isred else (1100, 0.09, 0.035)
+        i = int(t * SR); m = min(int(ln_ * SR), n - i); u = np.arange(m) / SR
+        beep[i:i + m] += np.sign(np.sin(2 * np.pi * f * u)) * 0.5 * a * np.minimum(1, (ln_ - u) / 0.01) * np.minimum(1, u / 0.004)
+        t += (0.25 if isred else 0.95) * (1 - 0.25 * (t / (t1 - t0)))
+    for sid in ("3.1i", "5.5"):                                          # the relay on each dial insert
+        i = int((st[sid]["t"] - t0) * SR); m = int(0.05 * SR); u = np.arange(m) / SR
+        rng = np.random.default_rng(31)
+        beep[i:i + m] += (rng.normal(0, 1, m) * np.exp(-u / 0.006) + np.sin(2 * np.pi * 400 * u) * np.exp(-u / 0.02)) * 0.06
+    x = bed + beep
+    g = np.ones(n)                                                       # duck under the lines
+    for s in st.values():
+        for ln in s["lines"]:
+            a_ = s["t"] + ln["at"] - t0
+            d_ = len(sf.read(os.path.join(B.VOX, "%s_%s.wav" % (ln["id"], ln["take"])))[0]) / SR
+            i0, i1 = int((a_ - 0.05) * SR), int((a_ + d_ + 0.1) * SR)
+            if i1 > 0 and i0 < n:
+                g[max(0, i0):min(n, i1)] = 0.35
+    g = np.convolve(g, np.ones(int(0.03 * SR)) / int(0.03 * SR), "same")
+    x *= g
+    x[-int(0.004 * SR):] *= np.linspace(1, 0, int(0.004 * SR))          # dead at 7.3: a 4 ms edge, no fade
+    i = int(t0 * SR); mix[i:i + n] += x[:max(0, len(mix) - i)].astype(np.float32)
 
 
 # P7 segment 1 (20 Dec, Tomas: "Animate segment 1 now"): the opening takes with the Client's forearms and hands as
@@ -233,6 +336,12 @@ EYES = (2.55, 4.5, [(326, 386, 358, 412), (364, 386, 398, 412)], (-0.22, 0.32)) 
 PUNCH = (4.62, 10, 1.35, (0.58, 0.78))  # 1.2's stamp: 10 frames (0.33 s; 4 read as a glitch to both cold viewers) pushed in x1.3 on the shoe (frame-relative centre)
 LINE_AT = {"1.3_father": 1.27}         # "He never pays for anything." 0.15 s after "I will kill him." (was 0.5 s)
 LENS["1.3"] = 1.27 + 2.19 + 0.1     # 20 Dec: take D (1.12), Tomas "per lėtai" (was B, 2.87)
+# P7b step 2 (20 Dec, Tomas "do 2-6 step by step"): cut before animating, only the still keys without a line in the
+# middle; nothing that carries the cause (7.1, 7.3, the dial inserts, 6.2 Pam) is touched
+CUT_P7B = {"2.4": 1.5, "3.2": 0.75, "5.4": 1.2, "6.3": 0.7, "7.1": 1.75}   # 7.1: the Runway signing + the stamp (step 5)
+STAMP71_AT = 1.40                       # bb_shot71.STAMP_AT: the APPROVED stamp lands, a thud
+LENS.update(CUT_P7B)
+CLIPS["5.4"] = CLIPS["5.4"][:2] + (CUT_P7B["5.4"],) + CLIPS["5.4"][3:]
 
 
 def _eyes_down(im, boxes, shift):
@@ -548,6 +657,8 @@ def setup():
     B.DROP = list(B.DROP) + DROP
     if D_CUT_ON[0]:                                   # V4.7 (Tomas: "good"): sequence D with its empty beats cut
         p_ = d_cut()
+        if SHAKE_ON[0]:
+            p_ = d_shake(p_)
         CLIPS["8.1"] = (p_, D_IN, sum(b - a for a, b in D_KEEP), True)
     rw = dict(B.RUNWAY)
     snd = {}
@@ -564,7 +675,7 @@ def setup():
         for sid, x in snd.items():
             i = int(st[sid]["t"] * SR)
             mix[i:i + len(x)] += x[:max(0, len(mix) - i)] * 0.9
-    B.SOUND_EXTRA = [clips, siren_bed, foley]
+    B.SOUND_EXTRA = [clips, siren_bed, foley, machine_sound]
     B.TIMES_OUT[0] = os.path.join(PAD, "times.json")
     if OPENING_V41[0]:
         opening()
