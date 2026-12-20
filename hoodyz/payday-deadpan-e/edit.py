@@ -18,7 +18,7 @@ EDIT = [(0,0),(12,9),(51,35),(62,43),(85,58),(106,73),(127,87),(146,101),
 # else keeps E's timing. Built once, before set_marks adds the contact frames.
 RIDES=((10,51),(62,85),(106,127),(188,241),(252,271),(289,309),
        (350,375),(383,399),(417,434),(477,513))
-RIDE_SPEED=1.7
+RIDE_SPEED=1.3          # r5b: 1.7 also sped up his crank too much (the clock is shared)
 def _ride_warp(pairs):
     old=lambda t:remap(t,pairs)
     cuts=sorted(set([a for a,_ in pairs]+[t for r in RIDES for t in r]))
