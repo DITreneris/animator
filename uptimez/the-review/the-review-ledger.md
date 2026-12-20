@@ -191,3 +191,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 20 Dec | hands 7 G3 | Father FS3 invoice hold (5.3) = Gemini; palm outline inked by hand; gate 0; Tomas "tinka" | committed |
 | 20 Dec | hands 7 G5 | Father F1, F2, F6 (chair, report) = Gemini, body-only cuts; Father's hands all Gemini; gate 0; Tomas "tinka" | committed |
 | 20 Dec | hands 7 | Client C1 at rest (3.2, 3.7a) = Gemini; gate 0; Tomas "tinka" | committed |
+| 20 Dec | hands 7b D2 | Don D-palms (4.2b b) = Gemini; gate 0; Tomas "tinka" | committed |

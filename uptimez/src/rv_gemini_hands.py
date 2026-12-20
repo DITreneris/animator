@@ -97,7 +97,7 @@ def paste_pose(k, pid, x, feet, s, lean=0.0):
     cx, cy, z = m["cam"]
     c = k.c
     c.save()
-    c.translate(x, feet); c.rotate(lean or 0.0); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
+    c.translate(x, feet); c.rotate((lean or 0.0) - (a.get("lean") or 0.0)); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
     if "mat" in m:                     # the rig was drawn inside a turned frame (Don asleep): undo the work frame's own matrix
         w = cairo.Matrix(*m["mat"]); w.invert()
         c.transform(w); c.scale(0.5, 0.5)
@@ -113,6 +113,9 @@ def paste_pose(k, pid, x, feet, s, lean=0.0):
 DON_POSES = {                                  # pose id -> (rig pose, hands) as the board calls don_ps.don
     "D-sleep": ((-18, -6, 10, 2), ("quiet", "quiet")),
     "D-fists": ((-62, 105, 62, -105), ("fist", "fist")),
+    "D-palms": ((-18, 40, 18, -40), ("palm", "palm")),        # 4.2b b (20 Dec)
+    "D-52": ((-24, -22, 8, 0), ("palm", "quiet")),             # 5.2
+    "D-point": ((-8, 0, 122, 60), ("relax", "point")),         # 6.5, 6.6
 }
 
 
@@ -122,7 +125,7 @@ def _don_pid(pose, knee, hands, s):
     if pose == "stand" and hands is None:
         return "D-stand"
     for pid, (p, h) in DON_POSES.items():
-        if not isinstance(pose, str) and tuple(pose) == p and hands is not None and tuple(hands) == h:
+        if not isinstance(pose, str) and tuple(pose) == p and isinstance(hands, (tuple, list)) and tuple(hands) == h:
             return pid
     return None
 
