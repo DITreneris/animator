@@ -203,6 +203,16 @@ def install():
     donc = _don_cut()
 
     def key_image(sid):
+        if sid in BLOWN:
+            surf, heads, cam = keep(sid)                        # the heads for the bubble; the picture is the paint
+            im = Image.open(BLOWN[sid]).convert("RGB").resize((surf.get_width(), surf.get_height()), Image.LANCZOS)
+            rgb = np.asarray(im)
+            h, w = rgb.shape[:2]
+            out = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+            buf = np.ndarray((h, out.get_stride() // 4, 4), np.uint8, out.get_data())
+            buf[:, :w, 0] = rgb[..., 2]; buf[:, :w, 1] = rgb[..., 1]; buf[:, :w, 2] = rgb[..., 0]; buf[:, :w, 3] = 255
+            out.mark_dirty()
+            return out, heads, cam
         if sid not in POSE_SHOTS:
             return keep(sid)
         a, heads, cam = frame(sid, False)
@@ -237,6 +247,8 @@ POSE_SHOTS = ("2.3", "2.4", "5.3", "5.4", "7.1", "7.2")
 CLIENT_OIL = [True]          # D-V4-1 (Tomas 20 Dec: B): the Client's hands in the cut-outs as his E14 oil, not skin
 CLIENT_BOX = {"2.3": (285, 480, 415, 665), "2.4": (185, 560, 295, 745)}
 SIGNED = {"7.1", "7.2"}
+BLOWN = {"9.5": os.path.join(G, "blown_9_5_gemini.png")}   # V4.4: the room after the bang, painted by Gemini on the
+# shot's own key (the throne untouched gold, REVIEW TOMORROW still on it, the robot happy; soot, debris, the DON tape burnt)
 CARDS = {}                   # V4.3: sid -> (card png, (x, y)): the robot's unanswered SHUTDOWN? while Don signs             # V4.2: the page after 7.1 is the signed page (bb_state), not the OFFER
 
 

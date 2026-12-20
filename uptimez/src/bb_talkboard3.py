@@ -308,7 +308,7 @@ def drawn():
     return d
 
 
-ROOM_95 = ["whole"]          # V4.4 draws 9.5 in the blown room
+ROOM_95 = ["blown"]          # V4.4 (20 Dec): 9.5 is the Gemini paint of the blown room (bb_board_hands.BLOWN)
 
 
 def shutdown_card(path, name=True, arrow=None):
