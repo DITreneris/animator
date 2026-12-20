@@ -89,6 +89,9 @@ def _meta():
     return _json.load(open(_os.path.join(_OUT, "poses.json")))
 
 
+NUDGE = {}                           # pid -> (dx, dy) in the rig's units, for motion only (empty: as on the board)
+
+
 def paste_pose(k, pid, x, feet, s, lean=0.0, sx=1.0):
     """the pose's cut-out in this rig's coordinates: the work frame's pixels -> its world -> rig-relative -> here"""
     import cairo
@@ -97,7 +100,8 @@ def paste_pose(k, pid, x, feet, s, lean=0.0, sx=1.0):
     cx, cy, z = m["cam"]
     c = k.c
     c.save()
-    c.translate(x, feet); c.scale(sx, 1.0); c.rotate((lean or 0.0) - (a.get("lean") or 0.0)); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
+    nx, ny = NUDGE.get(pid, (0.0, 0.0))                # 20 Dec (motion P): a small slide of the whole cut-out
+    c.translate(x + nx, feet + ny); c.scale(sx, 1.0); c.rotate((lean or 0.0) - (a.get("lean") or 0.0)); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
     if "mat" in m:                     # the rig was drawn inside a turned frame (Don asleep): undo the work frame's own matrix
         w = cairo.Matrix(*m["mat"]); w.invert()
         c.transform(w); c.scale(0.5, 0.5)
