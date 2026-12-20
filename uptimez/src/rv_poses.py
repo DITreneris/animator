@@ -261,7 +261,12 @@ def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.
     c.save(); c.rectangle(x - 400, (neck if head_level else seat_y - 2000), 800,
                           (seat_y + 2 - neck) if head_level else 2000 + 2); c.clip()
     held = {}
-    if hold:                                                # a hand that holds: the rig's own is not drawn there (rv_hands)
+    import rv_gemini_hands as gh
+    gem = gh.seated_pid(arms, hands, hold)                  # opt-in (E16, 20 Dec): the Gemini cut-out, laid after the legs
+    if gem:
+        with gh.record_father() as rec:
+            o = rh.father(k, x, vfeet, s, hands=hands, pose=arms, look=look)
+    elif hold:                                              # a hand that holds: the rig's own is not drawn there (rv_hands)
         o, held = rh.without_hands(k, lambda: dc.father(k, x, vfeet, s, pose=arms, look=look), hold, hands)
     else:
         o = rh.father(k, x, vfeet, s, hands=hands, pose=arms, look=look)
@@ -294,6 +299,8 @@ def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.
         kit.cut(k, [(ax - 12, ay + 2), (ax + 26, ay + 4), (ax + 28, ay + 14), (ax - 14, ay + 14)], (0.05, 0.05, 0.06),
                 shadow=False, lw=2)                          # the shoe, toe to screen right
     c.restore()
+    if gem:
+        gh.paste_at(k, gem, rec)
     hx, hy = o["head"][:2]
     dx, dy = hx - x, hy - seat_y
     return dict(head=(x + dx * math.cos(lean) - dy * math.sin(lean), seat_y + dx * math.sin(lean) + dy * math.cos(lean)), held=held)

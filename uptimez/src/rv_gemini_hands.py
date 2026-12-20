@@ -254,3 +254,50 @@ def install_father():
             return o
         return _ORIG["father"](k, x, feet, s, hands=hands, **kw)
     rh.father = father
+
+
+# ---- Father seated on the folding chair (FS1, FS2; 20 Dec): rv_poses.father_folding lays the cut-out last ------------
+FATHER_SEATED = {                      # pose id -> (arms, hands) as father_folding is called
+    "FS1": ((-75, -55, 30, -26), ("palm", "quiet")),
+    "FS2": ((-30, 26, 30, -26), ("quiet", "quiet")),
+}
+
+
+def seated_pid(arms, hands, hold):
+    if hold:
+        return None
+    for pid, (a, h) in FATHER_SEATED.items():
+        if pid in POSES_ON and tuple(arms) == a and tuple(hands) == h:
+            return pid
+    return None
+
+
+class record_father(object):
+    """records dh_cast.father's matrix and arguments (the last call) while the rig is drawn without its hands"""
+    def __enter__(self):
+        import dh_cast as dc
+        import ctm_big_hands as BH
+        self.dc = dc; self.f = dc.father; self.got = []
+        def w(k, x, feet, s=1.0, *a, **kw):
+            self.got.append((k.c.get_matrix(), x, feet, s)); return self.f(k, x, feet, s, *a, **kw)
+        dc.father = w
+        self.nh = BH.no_hands(); self.nh.__enter__()
+        return self
+
+    def __exit__(self, *a):
+        self.nh.__exit__(*a)
+        self.dc.father = self.f
+
+
+def paste_at(k, pid, rec):
+    """the cut-out laid with the matrix the rig was drawn under (after the legs and the clip are done)"""
+    if DRY[0] or not rec.got:
+        return False
+    m, x, feet, s = rec.got[-1]
+    c = k.c
+    c.save(); c.set_matrix(m)
+    ok = paste_pose(k, pid, x, feet, s)
+    c.restore()
+    if ok:
+        PASTED.append(("father", pid))
+    return ok
