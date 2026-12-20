@@ -9,6 +9,10 @@
   on its way builds the gross-out); zoom 0.6, round 0.6, scrub 1.0.
 - M6: the glance 1.0 s (he freezes); LAST WEEK 2.0 s with his navy vest in frame (whose hand); the glance's shredder
   raised into frame (its window and label were cut) and empty (Pam has the strips) - glance39.
+- M7 (his ending A): CC, after the slam and before the heal, 1.75 s: the robot hits ENTER, UptimeZ Find reports
+  CUSTOMER SATISFACTION 100% in the series' green, and after 0.5 s a red CASE CLOSED stamp comes down over the search
+  (140% -> 95% in 3 frames, back to 100% in 2), wiping "blueprint" clean; a short dry thunk (audit 20 Dec, its darker
+  green not taken: GRN is the green zero's).
 Below: v38's notes.
 FIRST SEARCH (episode 10): film v38 (25 Nov). fs_film37.py is kept.
 - the cold open: the gag comes first. The film's last slam (the loop) runs along the wall at frame 0, the nail
@@ -263,12 +267,13 @@ LIST = [
     ("R1", [("plancu", "plancu", 0.9, None)]),
     ("R2", [("fury", "fury", None, "t2")]),
     ("OUT", [("leave", "leave", 1.9, None)]),
+    ("CC", [("closed", "closed", 1.75, None)]),           # v39 M7: his ending A, after the slam, before the heal
     ("U", [("heal", "9.3", 1.2, None), ("zero", "9.4", 1.2, None), ("shake", "9.5", 0.35, None)]),
 ]
 SHARE = {"E": "3.3", "F": "4.1", "X": "huddle"}
 CAMD = dict(f4.CAMD)
 
-MOVES = {"C", "F", "U", "E0", "E2", "D"}
+MOVES = {"C", "F", "U", "E0", "E2", "D", "CC"}
 ONLY = set(filter(None, os.environ.get("FS_ONLY", "").split(",")))
 DRAW30 = {"A", "RET", "OUT"}                               # shots whose camera is inside the drawing
 SHOT_OFF = {}                                              # beat -> seconds from its shot's start
@@ -276,7 +281,7 @@ CUR_SHOTNAME = [None]
 LOOPING = [False]                                          # True while the film's frames (not the look-ahead) are drawn
 CUR_BEAT = [None]
 EXTRA = {"b": {"card": True}, "h2": {"cl_look": (1, -0.2), "cl_face": "suspicious"}, "h1": {"cl_face": "suspicious"}}
-STATE = {"plancu": "8.2", "stupidcu": "9.2", "mzoom": "7.1", "mzoom2": "7.1", "photo": "3.2", "sees": "7.2", "mstern": "6.1b", "tap": "3.2", "payok": "3.2", "tmouth": "7.3", "tbald": "7.3", "h51": "5.1", "tlick": "7.3", "ttravel": "7.3", "tscrub": "7.3", "open": "1.1a", "red": "3.1", "term": "3.1", "flirt": "1.2", "bshot": "1.2", "paid": "3.2", "fright": "3.3", "memory": "5.2c", "5.2b": "5.2b", "momdesk": "6.1b", "show": "8.2",
+STATE = {"plancu": "8.2", "stupidcu": "9.2", "mzoom": "7.1", "mzoom2": "7.1", "photo": "3.2", "sees": "7.2", "mstern": "6.1b", "tap": "3.2", "payok": "3.2", "tmouth": "7.3", "tbald": "7.3", "h51": "5.1", "tlick": "7.3", "ttravel": "7.3", "tscrub": "7.3", "open": "1.1a", "red": "3.1", "term": "3.1", "flirt": "1.2", "bshot": "1.2", "paid": "3.2", "fright": "3.3", "memory": "5.2c", "5.2b": "5.2b", "closed": "3.1", "momdesk": "6.1b", "show": "8.2",
          "fury": "8.2", "week": "9.2", "ret": "5.1", "huddle": "5.3", "huddle2": "5.3", "robot": "5.3", "hug": "7.5",
          "leave": "8.2"}
 BUMPED = {"PH", "S", "B", "C", "E", "F", "M", "N2", "O", "O2", "O3", "O4"}
@@ -979,6 +984,57 @@ def term(k):
             c.set_source_rgb(*INK); c.rectangle(xr + 3, by + 3 * sc_, 1.6 * sc_, 12 * sc_); c.fill()
     if 0.5 <= t < 0.7:
         sb.lines(k.c, 225, 228, 9, 190, 230, 0, 360)
+
+
+T_STAMP = 0.68                                              # v39 M7: 100% at 0.18, a 0.5 s pause, then the stamp
+
+
+def _stamp_scale(t):
+    """v39 M7 (audit 20 Dec): 140% -> 95% in 3 frames, 95% -> 100% in 2, then held."""
+    u = (t - T_STAMP) * 30.0
+    if u < 3:
+        return 1.40 - 0.45 * max(0.0, u) / 3.0
+    if u < 5:
+        return 0.95 + 0.05 * (u - 3) / 2.0
+    return 1.0
+
+
+def closed_screen(k, t):
+    """v39 M7 (his ending A): the machine's own report, after the door slams: CUSTOMER SATISFACTION 100%, green, and
+    at T_STAMP a red CASE CLOSED stamp comes down over the search field, which it wipes clean."""
+    c = k.c
+    x, y, w, h = 60, 120, 330, 215
+    sc = w / 150.0
+    cy = y + 44 * sc
+    ah = h - 52 * sc
+    c.set_source_rgb(*sb.fs.GRN); c.rectangle(x + 8 * sc, cy, w - 16 * sc, ah); c.fill()     # the series' green (as G)
+    sb.fs._text(c, "CUSTOMER SATISFACTION", x + w / 2, cy + 22 * sc * 0.62, 8.2 * sc)
+    sb.fs._text(c, "100%", x + w / 2, cy + ah - 8 * sc, 26 * sc)
+    if t >= T_STAMP:
+        c.set_source_rgb(0.97, 0.98, 1.0)                    # contact: "blueprint" and its box are gone, clean white
+        c.rectangle(x + 2, y + 15 * sc + 1, w - 4, cy - (y + 15 * sc) - 3); c.fill()
+        z = _stamp_scale(t) * STAMP_S
+        c.save(); c.translate(x + w / 2, (y + 15 * sc + cy) / 2); c.rotate(-math.radians(5)); c.scale(z, z)
+        c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(40)
+        e = c.text_extents("CASE CLOSED")
+        fw, fh = e.width * 1.18 + 16, 64                     # the frame 18% wider than the words, the words centred
+        c.set_source_rgba(*STAMP_RED, 1.0); c.set_line_width(6)
+        c.rectangle(-fw / 2, -fh / 2, fw, fh); c.stroke()
+        c.move_to(-e.width / 2 - e.x_bearing, -e.height / 2 - e.y_bearing); c.show_text("CASE CLOSED")
+        c.restore()
+
+
+STAMP_RED = (0.80, 0.08, 0.10)
+STAMP_S = 0.66                                              # its size on the screen: between the app bar and the green
+
+
+def closed(k):
+    """CC (v39 M7): the robot hits ENTER; the screen reports the meeting: 100% satisfied; CASE CLOSED."""
+    t = CUR_T[0]
+    press = 1.0 if 0.10 <= t < 0.24 else 0.0
+    terminal(k, "query" if t < 0.18 else "blank", press)
+    if t >= 0.18:
+        closed_screen(k, t)
 
 
 def flirt(k):
@@ -2251,6 +2307,8 @@ def move(shot, t, ln, hl, anch, port):
     if shot == "E2":                                        # v12: in on the plaster (it read as a kiss)
         v = ease((t - 0.30) / 0.40)
         return (270 + (398 - 270) * v, 480 + (220 - 480) * v, 1 + 1.95 * v)     # v36: the plaque all the way out
+    if shot == "CC":                                        # v39 M7: in on the screen, held
+        return (225, 236, 1.36)
     if shot == "E0":
         v = ease((t - 0.75) / 0.5)
         return (270 + (225 - 270) * v, 480 + (250 - 480) * v, 1 + 0.55 * v)
@@ -2434,7 +2492,7 @@ def build(d, S=1, music="A"):
     sb._post_card_surface()
     for name, fn in (("open", opening), ("red", f4.red), ("fright", f4.fright), ("memory", memory),
                      ("momdesk", momdesk25), ("show", show19), ("fury", fury19), ("week", week), ("ret", ret),
-                     ("leave", leave), ("stupidcu", stupidcu), ("term", term), ("flirt", flirt), ("h51", h51), ("tlick", tlick), ("ttravel", ttravel), ("tscrub", tscrub), ("tap", tap), ("payok", payok), ("photo", photo), ("sees", sees), ("mstern", mstern), ("mzoom", mzoom), ("mzoom2", mzoom2), ("tmouth", tmouth), ("tbald", tbald), ("bshot", bshot), ("paid", paid), ("huddle", huddle), ("huddle2", huddle2), ("robot", robot_cu), ("hug", hug), ("5.2b", glance39)):
+                     ("leave", leave), ("stupidcu", stupidcu), ("term", term), ("flirt", flirt), ("h51", h51), ("tlick", tlick), ("ttravel", ttravel), ("tscrub", tscrub), ("tap", tap), ("payok", payok), ("photo", photo), ("sees", sees), ("mstern", mstern), ("mzoom", mzoom), ("mzoom2", mzoom2), ("tmouth", tmouth), ("tbald", tbald), ("bshot", bshot), ("paid", paid), ("huddle", huddle), ("huddle2", huddle2), ("robot", robot_cu), ("hug", hug), ("5.2b", glance39), ("closed", closed)):
         fns[name] = sb._with_state(STATE[name], fn)
     CAMD.update({"photo": (326, 695, 1.72), "5.2b": (470, 700, 4.0), "mstern": CAMD["momdesk"], "sees": (440, 665, 3.0), "hug": (556, 742, 2.2), "bshot": (336, 680, 1.45), "h51": (292, 700, 1.5), "paid": (110, 635, 3.0)})
     pass
@@ -2654,6 +2712,9 @@ def build(d, S=1, music="A"):
     put(sx.whoosh(0.05), at["leave"] + 1.17, 0.25)
     put(bm.chime([1568, 2093, 2637], 0.07, 0.5), at["leave"] + 1.19, 0.14)
     put(sx.rustle(0.2), at["plancu"] + 0.05, 0.12)
+    put(sx.thunk(0.03, 1400), at["closed"] + 0.10, 0.12)                          # v39 M7: ENTER
+    put(bm.chime([1047, 1319, 1568], 0.09, 0.7), at["closed"] + 0.20, 0.16)     # the report: the green chime
+    put(sx.thunk(0.06, 160), at["closed"] + T_STAMP + 0.10, 0.75)                # CASE CLOSED: a short dry thunk
     put(sx.rustle(0.25), at["zero"] + 0.45, 0.12)                                 # the page turns: MONDAY
     m += voice
     m += si.lp(np.random.default_rng(5).standard_normal(len(m)), 160) * 0.006
