@@ -13,6 +13,13 @@
   CUSTOMER SATISFACTION 100% in the series' green, and after 0.5 s a red CASE CLOSED stamp comes down over the search
   (140% -> 95% in 3 frames, back to 100% in 2), wiping "blueprint" clean; a short dry thunk (audit 20 Dec, its darker
   green not taken: GRN is the green zero's).
+- S1: the comments shot to Pam's line (2.03 s, was 2.4); Sofia's comment from 0.85 s (1.2 s on screen, was 0.5),
+  on one line ("Congrats Don!!", her words), sliding up in 0.13 s.
+- S2: the full green zero held ~0.8 s (G 1.6 s); the green check 20% bigger.
+- S3: the plan close-up 1.6 s (was 0.9). Its look stays v38's (two tries at a clearer plan, wrong_plan39, did not
+  read better; he locked v38's: kept in the code, off).
+- Not done, and why: S4 (the wide shots are full width: 12% closer cuts people at the edges), S5 (every bubble is the
+  same 30 px), S6 (Sofia walking in needs the canon walk cycle, not reachable here).
 Below: v38's notes.
 FIRST SEARCH (episode 10): film v38 (25 Nov). fs_film37.py is kept.
 - the cold open: the gag comes first. The film's last slam (the loop) runs along the wall at frame 0, the nail
@@ -241,11 +248,11 @@ LIST = [
     ("E0", [("red", "term", 1.3, None)]),
     ("E", [("fright", "fright", 0.6, None), ("nothing", "3.3", None, "3.3")]),
     ("F", [("f1", "4.1", None, "4.1"), ("f2", "4.1", None, "4.2"), ("f3", "4.1", 0.8, "4.3")]),
-    ("G", [("wipe", "4.5", 1.1, None)]),
+    ("G", [("wipe", "4.5", 1.6, None)]),               # v39 S2: the full green held ~0.8 s
     ("L", [("machines", "momdesk", None, "6.1b")]),
     ("E2", [("plaster", "3.4", 0.9, None)]),
     ("N", [("like", "7.1", 0.6, None)]),
-    ("M", [("comments", "6.2b", 2.4, "p1")]),
+    ("M", [("comments", "6.2b", None, "p1")]),      # v39 S1: 2.4 -> her line's own length
     ("L2", [("hussy", "momdesk", None, "7.5")]),
     ("N3", [("zoom", "mzoom", 0.6, None),           # v39 M5: 0.8
           ("youngman", "mzoom2", None, "7.1")]),
@@ -264,7 +271,7 @@ LIST = [
     ("X3", [("x3", "robot", None, "x3")]),
     ("Q", [("hug", "hug", None, "8.1")]),
     ("R", [("show", "show", 0.8, None)]),
-    ("R1", [("plancu", "plancu", 0.9, None)]),
+    ("R1", [("plancu", "plancu", 1.6, None)]),       # v39 S3: bay 7 readable
     ("R2", [("fury", "fury", None, "t2")]),
     ("OUT", [("leave", "leave", 1.9, None)]),
     ("CC", [("closed", "closed", 1.75, None)]),           # v39 M7: his ending A, after the slam, before the heal
@@ -1627,19 +1634,35 @@ def post_b(k):
     kit.text(k, "PAID. $999.", 270, 142, 42, sb.fs.GRN)
     c.set_source_rgb(1, 1, 1); c.rectangle(26, 232, 76, 96); c.fill(); c.rectangle(26, 496, 76, 96); c.fill()
     avatar(k, 62, 280, 39, "pam")
-    t_s = LEAD + PAM_LEN[0] + 0.02
+    t_s = SOFIA_AT                                                                # v39 S1: was after Pam's line (0.5 s on screen)
     if LEAD <= t < LEAD + PAM_LEN[0] + 0.1:                                       # she is saying it
         c.set_source_rgb(0.45, 0.28, 0.62); c.set_line_width(5); c.rectangle(101, 233, 402, 236); c.stroke()
+    c.set_source_rgb(0.93, 0.94, 0.96); c.rectangle(106, 500 + 92, 392, 132); c.fill()   # v39 S1: her words on one line
+    c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(46)
+    e_ = c.text_extents("Congrats Don!!")
+    if e_.x_advance > 366:
+        c.set_font_size(46 * 366 / e_.x_advance)
+    c.set_source_rgb(*INK); c.move_to(122, 500 + 165); c.show_text("Congrats Don!!")
     if t < t_s:
         c.set_source_rgb(1, 1, 1); c.rectangle(26, 486, 488, 300); c.fill()
     else:
         avatar(k, 62, 544, 39, "sofia")
-        u = (t - t_s) * DR
-        if u < 2:                                                                 # it pops in
-            c.set_source_rgba(1, 1, 1, 0.6 if u < 1 else 0.25); c.rectangle(26, 486, 488, 300); c.fill()
+        u = (t - t_s) / 0.13                                                      # v39 S1: it slides up into place (0.13 s)
+        if u < 1:
+            dy = 40 * (1 - ease(u))
+            ds = c.get_target().get_device_scale()[0]
+            snap = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(540 * ds), int(960 * ds)); snap.set_device_scale(ds, ds)
+            sc_ = cairo.Context(snap); sc_.rectangle(26, 486, 488, 300); sc_.clip()          # her card only
+            sc_.set_source_surface(c.get_target(), 0, 0); sc_.paint()
+            c.save(); c.rectangle(26, 486, 488, 300); c.clip()
+            c.set_source_rgb(1, 1, 1); c.paint()
+            c.set_source_surface(snap, 0, dy); c.paint_with_alpha(min(1.0, 0.4 + u))
+            c.restore()
 
 
 _POST_B = [None]
+S4Z = 1.0                                                   # v39 S4: tried 1.12; these shots are full width (people cut at the edges), so no
+SOFIA_AT = 0.85                                             # v39 S1: her comment, while Pam still speaks
 
 
 # ---------------------------------------------------------------- v13: the acting
@@ -1760,6 +1783,7 @@ def wipe32(k):
     """G (v32): the sweep to green; the robot's arm comes in from the right and holds the paddle (it floated)."""
     sb.f_4_5(k)
     c = k.c
+    sb.st.paddle(k, 430, 820, 1.6 * 1.2, ok=True)           # v39 S2 (audit): the green check 20% bigger, over the old one
     gx, gy = 430, 820 - 6
     CREAM = (0.95, 0.94, 0.89)
     c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -1961,6 +1985,53 @@ def heal19(k):
 
 BROW28 = (5.6, -9.6)                                      # v28: his screen-right eyebrow in the photograph (portrait units)
 BROW28_SKIN = (0.89, 0.68, 0.55)
+
+
+def plan_source39():
+    """v39 S3 (audit 20 Dec): the taped plan's source without its own small tape bits and confetti (the board's patched
+    look): the plan, its cuts, bay 7 a hole. The only tape is wrong_plan39's, one big piece per seam."""
+    if f4._PLAN[0] is None or not PLAN39[0]:
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 400, 400); surf.set_device_scale(2, 2)
+        old = sb.fs.PLAN_V2[0]; sb.fs.PLAN_V2[0] = False
+        try:
+            sb.fs.plan_taped(Ctx(cairo.Context(surf), 0), 100, 100, 1.0)
+        finally:
+            sb.fs.PLAN_V2[0] = old
+        surf.flush()
+        a = np.frombuffer(surf.get_data(), np.uint8).reshape(400, 400, 4)[:, :, 3]
+        ys, xs = np.where(a > 0)
+        f4._PLAN[0] = (surf, xs.min() / 2.0, ys.min() / 2.0, xs.max() / 2.0, ys.max() / 2.0)
+        PLAN39[0] = True
+
+
+PLAN39 = [False]
+
+
+def wrong_plan39(k, x, y, s):
+    """v39 S3: f4.wrong_plan (five strips out of order, one upside down, crooked) on the clean source, with one big,
+    clear piece of tape across each seam (it had a dozen bits of the same size)."""
+    plan_source39()
+    surf, x0, y0, x1, y1 = f4._PLAN[0]
+    c = k.c
+    w = (x1 - x0) / 5.0; h = y1 - y0
+    c.save(); c.translate(x, y); c.scale(s, s); c.translate(-(x1 - x0) / 2.0, -h / 2.0)
+    for i, (j, flip, dy, rot) in enumerate(((3, False, -5, -0.05), (0, True, 6, 0.04), (4, False, -2, 0.07),
+                                            (1, False, 8, -0.06), (2, True, -6, 0.03))):
+        c.save(); c.translate(i * w + w / 2, h / 2 + dy); c.rotate(rot)
+        if flip:
+            c.scale(1, -1)
+        c.rectangle(-w / 2, -h / 2, w, h); c.clip()
+        c.set_source_surface(surf, -w / 2 - (x0 + j * w), -h / 2 - y0); c.paint()
+        c.restore()
+        c.save(); c.translate(i * w + w / 2, h / 2 + dy); c.rotate(rot)
+        c.set_source_rgb(*INK); c.set_line_width(1.6); c.rectangle(-w / 2, -h / 2, w, h); c.stroke()
+        c.restore()
+    for i in range(1, 5):
+        c.save(); c.translate(i * w, h * (0.32 if i % 2 else 0.68)); c.rotate(0.45 if i % 2 else -0.35)
+        c.set_source_rgba(0.98, 0.95, 0.78, 0.72); c.rectangle(-15, -4.5, 30, 9); c.fill()
+        c.set_source_rgba(0.50, 0.42, 0.24, 0.8); c.set_line_width(1.0); c.rectangle(-15, -4.5, 30, 9); c.stroke()
+        c.restore()
+    c.restore()
 
 
 def plancu(k):
@@ -2486,6 +2557,7 @@ def build(d, S=1, music="A"):
     fns["momdesk"] = sb._with_state(STATE["momdesk"], momdesk25)
     fns["7.2"] = sb._with_state("7.2", march19); fns["9.3"] = sb._with_state("9.3", heal19)
     fns["9.4"] = sb._with_state(STATE["open"], loop_end); fns["9.5"] = sb._with_state(STATE["open"], loop_end)
+    # f4.wrong_plan = wrong_plan39                          # v39 S3: two tries, not clearer; off until he picks
     _POST_B[0] = fns["6.2b"]
     sb.f5_6_2a = post_a; sb._CARD[0] = None                 # Mom's phone shows this post too
     fns["6.2a"] = sb._with_state("6.2a", post_a); fns["6.2b"] = sb._with_state("6.2b", post_b)
@@ -2495,6 +2567,7 @@ def build(d, S=1, music="A"):
                      ("leave", leave), ("stupidcu", stupidcu), ("term", term), ("flirt", flirt), ("h51", h51), ("tlick", tlick), ("ttravel", ttravel), ("tscrub", tscrub), ("tap", tap), ("payok", payok), ("photo", photo), ("sees", sees), ("mstern", mstern), ("mzoom", mzoom), ("mzoom2", mzoom2), ("tmouth", tmouth), ("tbald", tbald), ("bshot", bshot), ("paid", paid), ("huddle", huddle), ("huddle2", huddle2), ("robot", robot_cu), ("hug", hug), ("5.2b", glance39), ("closed", closed)):
         fns[name] = sb._with_state(STATE[name], fn)
     CAMD.update({"photo": (326, 695, 1.72), "5.2b": (470, 700, 4.0), "mstern": CAMD["momdesk"], "sees": (440, 665, 3.0), "hug": (556, 742, 2.2), "bshot": (336, 680, 1.45), "h51": (292, 700, 1.5), "paid": (110, 635, 3.0)})
+    CAMD.update({"bshot": (336, 676, 1.45 * S4Z), "h51": (292, 696, 1.5 * S4Z)})          # v39 S4: the wide shots 12% closer
     pass
     sb.DROP32.setdefault("1.2", set()).add("portrait")
     sb.DROP32.setdefault("5.2b", set()).update({"counter", "shredder"})       # v25: the glance showed two shredders
@@ -2549,7 +2622,7 @@ def build(d, S=1, music="A"):
         for d_ in ("show", "fury"):                          # headroom for his line: the picture a little down and out
             draw(d_, d_, 0.0, 1.0, None, 1, 1)
             cam_ = sb.LASTCAM[0]
-            CAMD[d_] = (418, 672, 1.86)                      # v19: both of them and the plan, whole
+            CAMD[d_] = (418, 668, 1.86 * S4Z)                # v19: both of them and the plan, whole (v39 S4: 12% closer)
         f4_arm = f4.mom_arm
         f4.mom_arm = f4_arm                                  # (the thinner sleeve is set below, on kit.arm's stand-in)
         for shot, beats in LIST:
@@ -2683,7 +2756,7 @@ def build(d, S=1, music="A"):
     put(bm.chime([1760, 2349], 0.07, 0.3), at["post"] + 0.3, 0.14)
     put(bm.chime([1760, 2349], 0.07, 0.3), at["like"] + 0.35, 0.14)
     put(sx.thunk(0.12, 200), at["zoom"] + 0.55, 0.35)
-    put(bm.chime([2093, 2637], 0.06, 0.3), at["comments"] + LEAD + PAM_LEN[0] + 0.02, 0.12)   # Sofia's comment lands
+    put(bm.chime([2093, 2637], 0.06, 0.3), at["comments"] + SOFIA_AT, 0.12)       # Sofia's comment lands (v39 S1)
     for i_ in range(3):
         put(sx.thunk(0.04, 700), at["round"] + 0.05 + i_ * 0.25, 0.05)
     put(an.slurp(), at["mouth"] + 0.10, 0.40)
