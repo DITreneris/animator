@@ -353,3 +353,13 @@ def install_client():
             return o
         return _ORIG["client"](k, x, feet, s, pose, face, look, seed, turn, hands)
     cp.client = client
+
+
+BACK_POSES = {"D-back": (-8, 0, 8, 0), "D-back2": (-30, 25, 35, -30)}   # rv_poses.don_on_back's arms (20 Dec)
+
+
+def back_pid(arm):
+    for pid, a in BACK_POSES.items():
+        if pid in POSES_ON and tuple(arm) == a:
+            return pid
+    return None

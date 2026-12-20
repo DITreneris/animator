@@ -207,8 +207,13 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
     oy = floor - lift
     c.save(); c.translate(feet_x, oy); c.rotate(a); c.translate(-feet_x, -oy)
     c.save(); c.rectangle(feet_x - 400, oy - 2000, 800, 2000 + w * s + 2); c.clip()
-    o, held = rh.without_hands(k, lambda: dp.don(k, feet_x, oy, s, arm, face, look or (0, 0.4 if var == "C" else 0),
-                                                 hands=False), (1,) if (cup or hold) else ())
+    import rv_gemini_hands as gh
+    gem = None if (cup or hold) else gh.back_pid(arm)        # opt-in (E16, 20 Dec): Don on his back, Gemini's hands
+    mat = []
+    def _don():
+        mat.append(c.get_matrix())
+        return dp.don(k, feet_x, oy, s, arm, face, look or (0, 0.4 if var == "C" else 0), hands=False)
+    o, held = rh.without_hands(k, _don, (0, 1) if gem else ((1,) if (cup or hold) else ()))
     c.restore(); c.restore()
     def r(px, py):
         dx, dy = px - feet_x, py - oy
@@ -227,6 +232,11 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
             dp._cap(c, [(hip_x, y0), (fx, fy)], 30 * s, col)
         kit.cut(k, [(fx - 2 * s, fy - 24 * s), (fx + 12 * s, fy - 22 * s), (fx + 14 * s, fy + 12 * s),
                     (fx - 2 * s, fy + 12 * s)], SHOE, shadow=False, lw=2)          # the shoe, toe up
+    if gem and not gh.DRY[0]:                               # laid after the legs, outside the belt's clip
+        c.save(); c.set_matrix(mat[-1])
+        if gh.paste_pose(k, gem, feet_x, oy, s):
+            gh.PASTED.append(("don", gem))
+        c.restore()
     hx, hy_ = r(*o["head"][:2])
     if hold:                                                # opt-in (E16 board v4): hold(k, hand) draws the thing and
         hold(k, held[1])                                    # the canon hand on it (a glass along the forearm: `fist`)
