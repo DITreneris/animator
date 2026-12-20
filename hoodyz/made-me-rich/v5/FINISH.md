@@ -217,3 +217,11 @@ Still open: the swing as an uptimez canon row; the YouTube title.
 ## Sound notes for stage 11 (T6 audit, 20 Dec)
 
 - Shot 3: a tiny cash-register ding on the dollar eyes, a dry CLACK on the shut (F30), the music drops out for the take, a small click on the pickup, a cheerful two-note on the way out.
+
+## Stage 10 log
+
+| Step | Date | What | Gates |
+|---|---|---|---|
+| Talk glow | 20 Dec | MY AI's antenna glows and its visor squashes with its own voice, per frame from the line's loudness (`animatic._talk_track`; `myai.TALK`, opt-in in the shared rig, 0 = as before): shot 1 F40 "Trust me.", shot 8 F395 "Reinvesting.", shot 14 F756 "You said...". In shot 1 the "Trust me." bubble covers the antenna, so only the visor shows it (open). | animatic gate, G5 |
+
+Open for stage 11 (sound): `h_oh_hope` starts at F668, but since T8 the bill lands on F656 and the grin is F663: move it to ~F660-663.

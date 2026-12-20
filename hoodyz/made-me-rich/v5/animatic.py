@@ -20,8 +20,24 @@ END_PUSH = 10                                                                   
 def shot_span(n): return [(a, b) for k, a, b in T.SHOTS if k == n][0]
 
 
+def _talk_track():
+    """Stage 10: MY AI's talk 0..1 per film frame, from its own lines' loudness (RMS per frame, peak = 1, a light smooth)."""
+    import numpy as np, soundfile as sf
+    out = {}
+    for fn, who, shot, f0, *_ in T.LINES:
+        if who != 'MY AI': continue
+        y, sr = sf.read(os.path.join(HERE, 'vo', 'final', fn + '.wav'))
+        if y.ndim > 1: y = y.mean(1)
+        n = int(len(y) * T.FPS / sr) + 1; hop = sr / T.FPS
+        r = np.array([np.sqrt(np.mean(y[int(i * hop):int((i + 1) * hop)] ** 2)) if int(i * hop) < len(y) else 0 for i in range(n)])
+        r = r / (r.max() or 1); r = np.convolve(r, [.25, .5, .25], 'same')
+        for i, v in enumerate(r): out[f0 + i] = max(out.get(f0 + i, 0), float(min(1, v * 1.2)))
+    return out
+
+
 def main():
     shots = {str(s[0]): s for s in g4.shots()}
+    TALK = _talk_track(); from cast import AI as _AI           # stage 10: the antenna glows and the visor squashes with MY AI's voice
     keys = []                                                                           # (first frame, last frame, png)
     misses = []
 
@@ -33,7 +49,9 @@ def main():
     g2.PREV_POSE[0] = None; g4.master(lambda: g2.panel_A('slot')); cam0 = g4.seam_cam(g2.CLAW0[0])
     a, b = shot_span('1')
     for f in range(a, b + 1):
+        _AI.TALK[0] = TALK.get(f, 0.0)
         surf, fails, _ = S6.frame(min(f, 59), cam0)
+        _AI.TALK[0] = 0.0
         put(f, f, 's01_f%02d' % f, surf, fails)
     # stage 8 round 2 (mute test, 14 Dec: no viewer saw the million, the coin taken, the 777, or where the $100 came from):
     # each story action gets its own key: (first frame, master, label)
@@ -63,8 +81,10 @@ def main():
         fn, faces = spec[:2]; bub = spec[2] if len(spec) > 2 else None; lab = spec[3] if len(spec) > 3 else None
         sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
         for f in range(a, b + 1):
+            _AI.TALK[0] = TALK.get(f, 0.0)
             M, z = fn(f - a); shown = bub(f - a, bubbles) if bub else [t for t in bubbles if LINE_AT.get(t[0], a) <= f]
             surf, fails = g4.render((sh[0], sh[1], M, z, lab(f - a) if lab else sh[4], faces(f - a), shown, sh[7])); put(f, f, 's%02d_m%02d' % (int(n), f - a), surf, fails)
+    _AI.TALK[0] = 0.0
     # shots 2-13: the key pose(s) held; a bubble from its line's frame
     for n in [str(i) for i in range(2, 14)]:
         if n in MOTION: continue
