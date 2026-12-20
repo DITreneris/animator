@@ -60,24 +60,62 @@ def nail(c):
     c.move_to(x-34,y+6);c.line_to(x,y-16);c.line_to(x+34,y+6);c.stroke();c.restore()
     dot(c,x,y-16,5,'6B7280',2.5)
 
+PAD_X,PAD_T=FW/2+30,10
+_FLAT={}
+def _flat(ang):
+    """The frame drawn once into a small image (top of the frame at row PAD_T)."""
+    import cairo,numpy as np
+    key=round(ang,3)
+    if key not in _FLAT:
+        w,h=int(2*PAD_X),int(FH+PAD_T+20)
+        sf=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h);cc=cairo.Context(sf)
+        draw(cc,(PAD_X,PAD_T+FH/2),ang);sf.flush()
+        _FLAT.clear();_FLAT[key]=np.ndarray((h,w,4),np.uint8,sf.get_data(),0,(sf.get_stride(),4,1)).copy()
+    return _FLAT[key]
+def _melt_image(u,ang):
+    """Smooth wax sag: each row of the flat frame moves down more the lower it is, narrows and
+    waves sideways; resampled per row, so there are no seams."""
+    import cairo,numpy as np
+    src=_flat(ang);h,w,_=src.shape
+    sag=.55*u*u
+    H=int(h+sag*FH+4)
+    out=np.zeros((H,w,4),np.uint8)
+    # source row for each output row: y_out = y + sag*FH*k^2 with k=(y-PAD_T)/FH  -> invert numerically
+    ys=np.arange(h,dtype=np.float64);k=np.clip((ys-PAD_T)/FH,0,1)
+    yo=ys+sag*FH*k*k
+    rows=np.interp(np.arange(H),yo,ys,right=-1)
+    for r in range(H):
+        sr=rows[r]
+        if sr<0:continue
+        kk=min(1,max(0,(sr-PAD_T)/FH))
+        sx=1-.18*u*kk;dx=6*u*np.sin(kk*7+3*u)*kk
+        xs=(np.arange(w)-w/2-dx)/sx+w/2
+        ok=(xs>=0)&(xs<w-1)
+        line=src[int(sr)]
+        out[r,ok]=line[xs[ok].astype(int)]
+    sf=cairo.ImageSurface.create_for_data(out.data,cairo.FORMAT_ARGB32,w,H,w*4)
+    return sf
 def melt(c,u,ang=0.):
     """The hung frame melting away, u 0..1: it sags from the nail, runs in drips, fades."""
     if u>=1:return
-    a=(1-u)**1.4
-    c.save()
-    c.push_group()
+    # r5: a clear melt, like wax: the lower part sags and narrows, drips run down to the floor,
+    # and only in the last third does what is left fade.
+    a=1-ramp(u,.62,1)
     x,y=HUNG;top=y-FH/2
-    c.translate(x,top);c.scale(1-.06*u,1+.32*u*u);c.translate(-x,-top)
-    draw(c,HUNG,ang)
-    c.pop_group_to_source();c.paint_with_alpha(a)
-    # drips run off the bottom edge
-    bottom=top+FH*(1+.32*u*u)
-    for i,(dx,t0) in enumerate(((-52,.10),(8,.22),(46,.35),(-18,.5))):
-        v=(u-t0)/.45
+    sag=.55*u*u
+    img=_melt_image(u,ang)
+    c.save();c.set_source_surface(img,x-PAD_X,top-PAD_T);c.paint_with_alpha(a);c.restore()
+    c.save()
+    bottom=top+FH+sag*FH
+    floor=1590
+    for dx,t0,r in ((-50,.08,9),(14,.18,8),(48,.30,7),(-16,.42,9),(30,.55,6)):
+        v=(u-t0)/.4
         if 0<v<1:
-            c.save();c.set_source_rgba(.95,.94,.90,a*(1-v))
-            c.arc(x+dx,bottom-4+90*v*v,6-3*v,0,2*pi);c.fill()
-            c.restore()
+            yy=bottom-6+(floor-bottom)*v*v
+            c.set_source_rgba(.96,.94,.89,max(0,1-ramp(u,.7,1)))
+            c.save();c.translate(x+dx,yy);c.scale(1,1+1.2*v);c.arc(0,0,r*(1-.4*v),0,2*pi);c.restore();c.fill()
+            c.set_source_rgba(.12,.36,.66,.8*max(0,1-ramp(u,.7,1)))     # a blue streak from the band
+            c.save();c.translate(x+dx,yy-r);c.arc(0,0,r*.35,0,2*pi);c.restore();c.fill()
     c.restore()
 
 def portrait(c):
@@ -116,8 +154,8 @@ def draw(c,centre,ang=0.,clip=False):
 def slit(c,open_):
     # the dispenser slit on the left of the chest, only while the frame passes through it
     if open_<=0:return
-    h=150*open_
-    box(c,SLOT_X-5,OUT[1]-h/2,10,h,'18293A',5,3)
+    h=96*open_                                  # r5: chest height only
+    box(c,SLOT_X-5,OUT[1]-12-h/2,10,h,'18293A',5,3)
 
 def fingers(c,f):
     # Hoody's fingertips curl up over the front of the frame's bottom edge (TUCK rule).

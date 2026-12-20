@@ -1,6 +1,6 @@
 # PAYDAY • Deadpan E
 
-A 16-second continuous shot for ME + MY AI. The film has 480 frames at 30 fps, 1080 × 1920 pixels, BT.709 video and 48 kHz stereo effects. The board in this archive uses frames from that same cut.
+An 18.1-second seamless loop for ME + MY AI. The film has 544 frames at 30 fps, 1080 × 1920 pixels, BT.709 video and 48 kHz stereo effects. The board in this archive uses frames from that same cut.
 
 ## What to watch
 
@@ -9,6 +9,12 @@ A 16-second continuous shot for ME + MY AI. The film has 480 frames at 30 fps, 1
 - The loads contain 3, 6 and 12 coins. The boss takes 14 in total and makes room for his own leaning stack. The manager recounts the first coin and eventually wraps both arms around all seven. MY AI keeps the twenty-second coin. Hoody earns zero.
 - The last coin is 18% larger than in D. MY AI closes its grip at frame 385 and secures the coin at frame 399. Hoody holds his smile for another 12 frames, eight more than before. He looks at his palm, looks at MY AI and goes back to work under the raised thumb.
 - On replay the crank, die and incoming coin continue across the cut. The lift and the stacks on the upper floors reset visibly.
+
+## Since E (branch hoodyz-payday-deadpan-e-r1)
+
+- r1–r3: evening sky, no game tones or sweat, uneven breathing; the warped clock (`loopback.py`) adds a reaction beat and a loop reset in which the boss and the manager tip their piles into their desk drawers; manager hands on both sides of his stack; a 1.5× push-in on the basement.
+- r4: MY AI is a vending machine. It takes the coin from Hoody's palm and posts it into its chest; an "Employee of the Month" frame with his photo slides out of its side and goes into his empty palm (`award.py`). He looks at us, blinks, hangs the frame on a nail, and while the building resets it melts away.
+- r5: a flicker of hope on Hoody's face as the frame comes out; the lift rides play 1.7× faster (`edit.RIDES`), 20.6 s → 18.1 s; a smooth wax melt.
 
 ## Build on Linux or WSL
 
@@ -27,7 +33,7 @@ export ANIMATOR_ROOT=/absolute/path/to/animator
 export FONTCONFIG_FILE="$PWD/out/fontconfig.xml"
 python check.py
 python render.py
-python "$ANIMATOR_ROOT/hoodyz/qa.py" renders/Payday-Deadpan-E.mp4 480
+python "$ANIMATOR_ROOT/hoodyz/qa.py" renders/Payday-Deadpan-E.mp4 544
 ```
 
 Keep assertions enabled. Use `python render.py --board-only` for the board and review frames, `--silent` for the picture pass, `--remix` for a new effects mix over the current silent cut or `--no-rail` for a version without the header. Each render replaces that cut's outputs.

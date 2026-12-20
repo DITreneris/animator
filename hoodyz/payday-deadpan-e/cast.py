@@ -269,6 +269,9 @@ def hoody(c,f):
         dead=ramp(f,576,589)
         lid=.53*dead+.29*hold(f,205,212,232,245)+.51*hold(f,423,431,441,453)+.18*rush+.33*jam(f)
         blink=ov('hoody_blink',blink);lid=ov('hoody_lid',lid)
+        hope=OV.get('hoody_hope',0.)      # r5: a flicker of hope when the frame comes out of MY AI
+        if hope:
+            lid*=1-hope;dead*=1-hope;relax=max(relax,.8*hope)
         return gaze,down,rot,x,y,relax,load,dead,lid,blink,pressure_pose,t
     gaze,down,rot,dx,dy,relax,load,dead,lid,blink,pressure_pose,t=face(f)
     if f>610:
@@ -286,8 +289,9 @@ def hoody(c,f):
         if blink:K.eye_closed(c,q,False)
         else:K.eye_open(c,q,gaze,lid=lid)
         c.restore()
-        effort_brow=load-.18*relax
-        if load>.02 or dead>.02 or lid>.12:
+        hope=OV.get('hoody_hope',0.)
+        effort_brow=load-.18*relax-1.1*hope        # hope: the inner ends of the brows go up
+        if load>.02 or dead>.02 or lid>.12 or hope>.02:
             rise=12*effort_brow
             curve(c,(q*69,-26-rise*.56,q*53,-26-rise*.12,q*39,-26+rise*.35,q*20,-26+rise),I,7)
     smile=relax

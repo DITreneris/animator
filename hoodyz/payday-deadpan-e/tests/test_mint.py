@@ -10,13 +10,15 @@ TIMES = sorted(set(range(630)).union(c for c in (cue(n) for n in range(COUNT)) i
 
 class Mint(unittest.TestCase):
     def test_edit(self):
-        self.assertEqual(COUNT,480+138)
+        self.assertEqual(COUNT,frame(630+138))
         self.assertEqual(cue(COUNT),630+138)
         for n in range(COUNT):
             self.assertLess(cue(n),cue(n+1))
             self.assertEqual(frame(cue(n)),n)
-        for m in range(520,559):self.assertEqual(cue(m-158),m)
-        for m in range(561,631+138):self.assertEqual(cue(m-150),m)
+        # r5: the take and everything after it stay at unit speed, on whole frames
+        a=520-frame(520);b=561-frame(561)
+        for m in range(520,559):self.assertEqual(cue(m-a),m)
+        for m in range(561,631+138):self.assertEqual(cue(m-b),m)
         self.assertEqual(frame(561)-frame(558),11)
         for k in list(STRIKES[1:])+[j for l in LOADS for j in (*l.small,*l.big,l.mid,l.top,l.up)]:
             self.assertEqual(cue(frame(k)),k)
@@ -265,8 +267,8 @@ class Mint(unittest.TestCase):
         from episode import stage,picture
         from PIL import Image
         bg=stage()
-        for n in [28,48,156,254,268,352]:
-            t=cue(n)
+        for c in [40.5,69.67,228.4,369.0,387.85,504.43]:   # r5: E's checked cues (frames moved with the faster rides)
+            t=cue(frame(c))
             sf=picture(t,bg)
             sf.flush()
             im=Image.frombuffer('RGB',(1080,1920),sf.get_data(),'raw','BGRX',sf.get_stride(),1)

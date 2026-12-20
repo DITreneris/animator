@@ -221,6 +221,9 @@ def react_frame(c,k):
         at=ramp(k,2,7)*(1-ramp(k,AW.GIVE[1]-2,AW.GIVE[1]+3))   # to the slit, then down at the frame in his hand
         down=ramp(k,AW.GIVE[1]-2,AW.GIVE[1]+3)
         OV['hoody_look']=(g0+4*at-14*down,d0+10*at+14*down)
+        # r5: hope as the frame slides out, it sags once it is in his hand and he sees what it is
+        OV['hoody_hope']=ramp(k,2,6)*(1-ramp(k,AW.GIVE[1]+1,AW.GIVE[1]+6))
+        OV['hoody_lid']=.53*(1-OV['hoody_hope'])
         try:
             layers(c,REACT_AT,REACT_AT,REACT_AT)
             AW.slit(c,ramp(k,0,2)*(1-ramp(k,AW.SLIDE[1]-1,AW.SLIDE[1]+1)))
