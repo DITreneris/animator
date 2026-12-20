@@ -65,6 +65,9 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "5.2": (os.path.join(RW, "robot52", "bb_5_2_v4.mp4"), 0.0, 2.47, True),     # v4: no badge
          "6.2": (os.path.join(RW, "cross62", "bb_6_2_v6.mp4"), 0.0, 2.9, False),     # v6: R3, she ends in front of the Client
          "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),     # V4.7: d_cut() in setup
+         "5.3": (os.path.join(RW, "keys", "bb_5_3_v1.mp4"), 0.0, 1.64, False),        # P7 seg 3 (bb_shot_keys): eyes glide,
+         "5.4": (os.path.join(RW, "keys", "bb_5_4_v1.mp4"), 0.0, 1.60, False),        # "Almost done." mouth
+         "7.2": (os.path.join(RW, "keys", "bb_7_2_v1.mp4"), 0.0, 1.00, False),
          "9.5": (os.path.join(RW, "shot95", "bb_9_5_v1.mp4"), 0.0, 2.27, False),      # P7 seg 2: smile to the voice, no badge
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."

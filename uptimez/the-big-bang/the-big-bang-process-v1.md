@@ -1,4 +1,4 @@
-# The Big Bang (E17): working process v1.2 (16 Dec; v1.1 19 Dec; v1.2 20 Dec: §7, board v4)
+# The Big Bang (E17): working process v1.3 (16 Dec; v1.1 19 Dec; v1.2 20 Dec: §7, board v4; v1.3 20 Dec: §8, P7b motion)
 
 This file governs the work on E17 *The Big Bang* from today until the master. It is written on the
 series process ([`../series/production-process-v2.md`](../series/production-process-v2.md)) and on E16's
@@ -182,3 +182,26 @@ Order: each step is built, shown as stills or a strip, and waits for his word be
 | # | Read | Question for the people | If it fails twice |
 |---|---|---|---|
 | R12 | Don signed the OFFER, not the shutdown | "What did Don sign?" → *the deal / the offer, not the machine* | the stamp bigger; the visor card held |
+
+## 8. P7b: more lines, more motion (20 Dec; Tomas: "čia mažai replikų, mažai judesio, kodėl taip? /grill-me")
+
+Segment 3 played as held keys with one line: the middle reads as a slideshow. Grill picks (20 Dec): **Mixed**
+(code motion everywhere, Runway only where a body must act); Runway beats **7.1, 5.1, 4.1, 2.3**; **2 short new
+lines** (2.3 the Client "Sign here.", 7.1 Don "Done."); code motion = **the machine escalating, camera
+push/pans, head and body, blinks**.
+
+Before any of it: **asset library v2** in the canon (DITreneris/uptimez `docs/asset-library-v2-plan.md`, branch
+`asset-library-v2`): Gemini 4×4 sheets per person for **S** signing and the pen, **H** two-person handovers, **W**
+side walks, **T** turnarounds. A film key takes a hand, a pen or a turn from these cells (pixels, by paint), never
+redrawn in code; a new gesture still needs its silhouette test.
+
+| # | Step | Output (shown first) | Pass | Stop |
+|---|---|---|---|---|
+| **P7b.1** ✓ 20 Dec | Asset library v2: S, H, W, T for Don, the Client, Father, Sofía, Pam (Mom and the guards later; the Client's W redo) | the sheets + one overview per set | faces hold from every side; badges from sheets never used | his word, then commit |
+| **P7b.2** | The two lines | script v6, two takes each, the timing file patched for these lines only (never regenerated) | heard 3/3 in the mix | his word |
+| **P7b.3** | Runway beats 7.1, 5.1, 4.1, 2.3, one at a time | per beat: key + prompt + **the price**, then his approval; the take; the lips/arms fixes on it | canon hands from the library; no badge; the beat reads mute (2 cold agents) | **his approval of each price before Generate** |
+| **P7b.4** | Code motion 2.4, 3.2, 3.3, 5.4, 5.5, 6.3, 7.2, 7.3 | strips per shot | motion_gate; no still over 1.5 s without a move | per segment |
+| **P7b.5** | Board v5 and the people test (S3) | `bb_talkboard_v5.mp4` | R1–R12 | **S3** |
+
+Credits: ~283 left (19 Dec); four beats at Seedance 4 s 720p = 512, more with retries: a cheaper model or fewer
+beats is his pick when P7b.3 starts.
