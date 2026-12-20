@@ -52,12 +52,15 @@ def main():
     # stage 9 (17 Dec): shots 6, 8 and 9 are their approved motion (stage9/street_b.py), frame by frame; 11 from 20 Dec (swing_t7.py)
     sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
     import swing_t7 as T7                                                              # stage 9 T7 (20 Dec, Tomas: "good"): shot 11, the swing and bill2
+    import seam_t9 as T9                                                              # stage 9 T9 (20 Dec, Tomas: "proceed"): shot 14, the walk-in, the pinch, the push onto the seam
     MOTION = {'6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {}),
-              '11': (T7.shot11, lambda lf: {'Hoody': (360, 1150)} if lf >= 52 else {})}
-    for n, (fn, faces) in MOTION.items():
+              '11': (T7.shot11, lambda lf: {'Hoody': (360, 1150)} if lf >= 52 else {}),
+              '14': (T9.shot14, lambda lf: shots['14'][5] if lf >= T9.GRIP else {'Hoody': shots['14'][5]['Hoody']}, T9.bubbles)}
+    for n, spec in MOTION.items():
+        fn, faces = spec[:2]; bub = spec[2] if len(spec) > 2 else None
         sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
         for f in range(a, b + 1):
-            M, z = fn(f - a); shown = [t for t in bubbles if LINE_AT.get(t[0], a) <= f]
+            M, z = fn(f - a); shown = bub(f - a, bubbles) if bub else [t for t in bubbles if LINE_AT.get(t[0], a) <= f]
             surf, fails = g4.render((sh[0], sh[1], M, z, sh[4], faces(f - a), shown, sh[7])); put(f, f, 's%02d_m%02d' % (int(n), f - a), surf, fails)
     # shots 2-13: the key pose(s) held; a bubble from its line's frame
     for n in [str(i) for i in range(2, 14)]:
@@ -80,13 +83,14 @@ def main():
             shown = [t for t in bubbles if LINE_AT.get(t[0], a) <= s]
             surf, fails = g4.render(sh[:6] + (shown,) + sh[7:])
             put(s, e, 's%02d_k%d' % (int(n), i), surf, fails)
-    # shot 14: the two lines, then the push onto the seam
-    sh = shots['14']; she = shots['14e']; a, b = shot_span('14')
-    h_at, ai_at = LINE_AT['I said make ME rich!'], LINE_AT["You said 'make me rich'."]
-    bub_h, bub_ai = [t for t in sh[6] if t[1] == 'Hoody'], [t for t in sh[6] if t[1] == 'MY AI']
-    for name, s, e, bub, base in (('s14_k0', a, h_at - 1, [], sh), ('s14_k1', h_at, ai_at - 1, bub_h, sh),
-                                  ('s14_k2', ai_at, b - END_PUSH, bub_ai, sh), ('s14_k3', b - END_PUSH + 1, b, [], she)):
-        surf, fails = g4.render(base[:6] + (bub,) + base[7:]); put(s, e, name, surf, fails)
+    # shot 14 (before T9): the two lines, then the push onto the seam
+    if '14' not in MOTION:
+     sh = shots['14']; she = shots['14e']; a, b = shot_span('14')
+     h_at, ai_at = LINE_AT['I said make ME rich!'], LINE_AT["You said 'make me rich'."]
+     bub_h, bub_ai = [t for t in sh[6] if t[1] == 'Hoody'], [t for t in sh[6] if t[1] == 'MY AI']
+     for name, s, e, bub, base in (('s14_k0', a, h_at - 1, [], sh), ('s14_k1', h_at, ai_at - 1, bub_h, sh),
+                                   ('s14_k2', ai_at, b - END_PUSH, bub_ai, sh), ('s14_k3', b - END_PUSH + 1, b, [], she)):
+         surf, fails = g4.render(base[:6] + (bub,) + base[7:]); put(s, e, name, surf, fails)
 
     # the film: concat with durations, the voice track under it
     seq = os.path.join(OUT, 'seq'); os.makedirs(seq, exist_ok=True)                    # one link per frame: exact cuts (the concat demuxer's durations moved five cuts a frame early)
@@ -103,7 +107,7 @@ def main():
                     os.path.join(OUT, 'mmr5_animatic_540.mp4')], check=True)
     cuts = [x[1] for x in T.SHOTS]
     json.dump({'cuts': cuts, 'holds': {'4': 'his palm up (a deliberate hold)', '7': 'Eva CU', '12': 'Eva CU', '14': 'the deadpan'},
-               'camera_moves': {'1': [28, 38], '14': [b - END_PUSH + 1, b]}, 'motion': {n: list(shot_span(n)) for n in MOTION}}, open(os.path.join(OUT, 'cuts.json'), 'w'), indent=1)
+               'camera_moves': {'1': [28, 38], '14': [shot_span('14')[0] + T9.PUSH, shot_span('14')[1]]}, 'motion': {n: list(shot_span(n)) for n in MOTION}}, open(os.path.join(OUT, 'cuts.json'), 'w'), indent=1)
     for f0, f1, p in keys[59:]: print('F%03d-%03d  %s' % (f0, f1, os.path.basename(p)))
     print('keys %d (shot 1: 60 frames), film %d frames' % (len(keys), T.FRAMES))
     print('\n'.join(misses) if misses else 'GATE: no face / safe-zone / tail miss on any key')
