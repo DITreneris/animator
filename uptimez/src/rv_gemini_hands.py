@@ -64,6 +64,26 @@ def _surface(pid):
     return _SURF[pid]
 
 
+_CEN = {}
+
+
+def _ink_centres(pid):
+    """the middle of each of the cut-out's two biggest painted pieces (its hands), in the cut-out's own pixels"""
+    if pid not in _CEN:
+        import numpy as np
+        from PIL import Image
+        from scipy import ndimage
+        a = np.asarray(Image.open(_os.path.join(_OUT, "%s_cut.png" % pid)).split()[-1]) > 40
+        lab, n = ndimage.label(a)
+        if not n:
+            _CEN[pid] = []
+        else:
+            size = ndimage.sum(a, lab, range(1, n + 1))
+            big = [i + 1 for i in np.argsort(size)[::-1][:2]]
+            _CEN[pid] = [(c[1], c[0]) for c in ndimage.center_of_mass(a, lab, big)]
+    return _CEN[pid]
+
+
 def _meta():
     return _json.load(open(_os.path.join(_OUT, "poses.json")))
 
@@ -77,12 +97,33 @@ def paste_pose(k, pid, x, feet, s, lean=0.0):
     c = k.c
     c.save()
     c.translate(x, feet); c.rotate(lean or 0.0); c.scale(s / a["s"], s / a["s"]); c.translate(-a["x"], -a["feet"])
-    c.translate(cx, cy); c.scale(1.0 / z, 1.0 / z); c.translate(-270, -480); c.scale(0.5, 0.5)
+    if "mat" in m:                     # the rig was drawn inside a turned frame (Don asleep): undo the work frame's own matrix
+        w = cairo.Matrix(*m["mat"]); w.invert()
+        c.transform(w); c.scale(0.5, 0.5)
+    else:
+        c.translate(cx, cy); c.scale(1.0 / z, 1.0 / z); c.translate(-270, -480); c.scale(0.5, 0.5)
     sf = _surface(pid)
-    dx, dy = c.user_to_device(sf.get_width() / 2, sf.get_height() * 0.6)   # the cut-out's hands, on the frame?
+    seen = [c.user_to_device(hx, hy) for hx, hy in _ink_centres(pid)]   # the cut-out's hands, on the frame?
     c.set_source_surface(sf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
     c.restore()
-    return -20 <= dx <= 560 and -20 <= dy <= 980
+    return any(-20 <= dx <= 560 and -20 <= dy <= 980 for dx, dy in seen)
+
+
+DON_POSES = {                                  # pose id -> (rig pose, hands) as the board calls don_ps.don
+    "D-sleep": ((-18, -6, 10, 2), ("quiet", "quiet")),
+    "D-fists": ((-62, 105, 62, -105), ("fist", "fist")),
+}
+
+
+def _don_pid(pose, knee, hands, s):
+    if s < 0.4 or knee:                        # not the robot screen's little Don
+        return None
+    if pose == "stand" and hands is None:
+        return "D-stand"
+    for pid, (p, h) in DON_POSES.items():
+        if not isinstance(pose, str) and tuple(pose) == p and hands is not None and tuple(hands) == h:
+            return pid
+    return None
 
 
 def install_poses():
@@ -94,11 +135,12 @@ def install_poses():
     _ORIG["don"] = dp.don
 
     def don(k, x, feet, s=0.60, pose="stand", face="neutral", look=(0, 0), knee=0.0, lean=0.0, chin=0, hands=None):
-        if "D-stand" in POSES_ON and pose == "stand" and not knee and hands is None and s >= 0.4:   # not the robot screen's little Don
+        pid = _don_pid(pose, knee, hands, s)
+        if pid in POSES_ON:
             with BH.no_hands():
                 o = _ORIG["don"](k, x, feet, s, pose, face, look, knee, lean, chin, hands)
-            if not DRY[0] and paste_pose(k, "D-stand", x, feet, s, lean):
-                PASTED.append(("don", "D-stand"))
+            if not DRY[0] and paste_pose(k, pid, x, feet, s, lean):
+                PASTED.append(("don", pid))
             return o
         return _ORIG["don"](k, x, feet, s, pose, face, look, knee, lean, chin, hands)
     dp.don = don
