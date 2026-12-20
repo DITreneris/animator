@@ -49,9 +49,11 @@ def main():
         '10': [(480, casino('coin'), None), (505, casino('777'), None)],
         '13': [(630, g4.master(lambda: g2.panel_B('drift')), 'ITS MONEY'), (665, g4.master(lambda: g2.panel_B('landed')), 'OUR MONEY')],
     }
-    # stage 9 (17 Dec): shots 6, 8 and 9 are their approved motion (stage9/street_b.py), frame by frame
+    # stage 9 (17 Dec): shots 6, 8 and 9 are their approved motion (stage9/street_b.py), frame by frame; 11 from 20 Dec (swing_t7.py)
     sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
-    MOTION = {'6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {})}
+    import swing_t7 as T7                                                              # stage 9 T7 (20 Dec, Tomas: "good"): shot 11, the swing and bill2
+    MOTION = {'6': (SB.shot6, lambda lf: {}), '8': (SB.shot8, lambda lf: shots['8'][5] if lf >= SB.WALK else {'MY AI': shots['8'][5]['MY AI']}), '9': (SB.shot9, lambda lf: {'Hoody': shots['9'][5]['Hoody']} if lf >= 10 else {}),
+              '11': (T7.shot11, lambda lf: {'Hoody': (360, 1150)} if lf >= 52 else {})}
     for n, (fn, faces) in MOTION.items():
         sh = shots[n]; a, b = shot_span(n); bubbles = sh[6]
         for f in range(a, b + 1):
