@@ -36,6 +36,14 @@ import pam_mf as _pm                                     # H12 (15 Dec, Tomas "t
 _pm.HAND_SCALE[0] = 15.0 / 17.0                         # canon's female size (the gate measured Don's size on her)
 import sofia_da as _sd                                  # H14: Sofía v5's look with the canon's hands_ps hands
 _sd.CANON_HANDS_V5[0] = True
+import rv_gemini_hands as _gh                           # 19 Dec (hands plan step 5, Tomas "tinka"): Sofía's
+_gh.SOFIA_STAND[0] = True                               # rest hands in pose "stand" = the Gemini cut-out (5.1, 6.3a)
+_gh.install()
+_gh.POSES_ON.add("D-stand")                             # 19 Dec (steps 7b): Don's standing rest = Gemini (rv_gemini_work)
+_gh.POSES_ON.update({"D-sleep", "D-fists"})                # 20 Dec (step 7b): Don asleep on the throne, fists on hips = Gemini
+_gh.install_poses()
+_gh.POSES_ON.update({"F5", "F4", "F3", "F3h"})                                # 19 Dec (step 7, Tomas "Taip, imk"): Father at rest = The Big Bang's W2 paint
+_gh.install_father()
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
 CS = S.MARKS["chair"][2]                 # the chair's scale on the set (0.60)
 MID, BACK = S.MID, S.BACK
@@ -231,12 +239,13 @@ def still(sid):
     RL.INSERT[0] = bool(spec.get("insert"))                   # an insert is the prop itself: the zones exempt it (G3)
     pr.begin_frame()
     rh.begin()
+    del _gh.PASTED[:]
     try:
         s = N.night(cam, before=cast)
     finally:
         S.PROPS_V2[0] = False; N.V2[0] = False; N.RIM_LOOK[0] = False
         S.PROPS_STATE.clear(); S.PROPS_STATE.update(keep[0]); S.EXTRA_BEHIND[:] = keep[1]
-    faults = list(rh.check(v5._h(spec["hands"]))) + list(pr.cover_faults(s)) + list(RL.zone_faults())
+    faults = list(rh.check(v5._h(_gh.jobs_without_pasted(spec["hands"])))) + list(pr.cover_faults(s)) + list(RL.zone_faults())
     # the cast's edges and headroom (as the cameras' sheets): the cast drawn alone under the camera
     one = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
     k = kit.Ctx(cairo.Context(one), 0)

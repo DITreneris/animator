@@ -381,9 +381,17 @@ def s17h():
         import canon_hands as ch
         c = k.c
         B.contact(k, fx, FATHER_17[1], 34 * 0.7)
+        import rv_gemini_hands as gh
+        gem = "F3h" in gh.POSES_ON                         # 20 Dec (step 7, G1): both hands = the Gemini paint, laid last
         c.save(); c.translate(fx, FATHER_17[1]); c.rotate(HOP_LEAN); c.translate(-fx, -FATHER_17[1])
         o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_17[1] - lift, B.F_S, pose=pose,
-                                                          look=(-0.8, -0.6)), (0,))
+                                                          look=(-0.8, -0.6)), (0, 1) if gem else (0,))
+        if gem:
+            rh.prop(k, "the ticket", 370, 229, 57, 53)
+            if not gh.DRY[0] and gh.paste_pose(k, "F3h", fx, FATHER_17[1] - lift, B.F_S):
+                gh.PASTED.append(("father", "F3h"))
+            c.restore()
+            return {"father": o_f["head"]}
         c.restore()
         h = held[0]
         x, y, d, w = rh._local(k, h)
@@ -409,8 +417,10 @@ def s17(word):
         import hands_ps as hp
         c = k.c
         B.contact(k, FATHER_17[0], FATHER_17[1], 34)
+        import rv_gemini_hands as gh
+        gem = "F3" in gh.POSES_ON                          # 20 Dec (step 7, G1): both hands = the Gemini paint, laid last
         o_f, held = rh.without_hands(k, lambda: dc.father(k, FATHER_17[0], FATHER_17[1], B.F_S, pose=POSE_17,
-                                                          look=(-0.8, -0.2)), (0,))
+                                                          look=(-0.8, -0.2)), (0, 1) if gem else (0,))
         h = held[0]
         x, y, d, w = rh._local(k, h)
         n = math.hypot(*d); ux, uy = d[0] / n, d[1] / n
@@ -418,7 +428,11 @@ def s17(word):
         ts = 0.885 * THRONE[2]
         pr.review_tag(k, tip[0], tip[1] - 20 * ts, ts, word)   # the ticket hangs from his pinch (its loop at the tip)
         rh.prop(k, "the ticket's cord", tip[0] - 8, tip[1] - 8, 16, 16)
-        hp.draw(k, "pinch", x, y, w, h["skin"], d, h["arm"])
+        if gem:
+            if not gh.DRY[0] and gh.paste_pose(k, "F3", FATHER_17[0], FATHER_17[1], B.F_S):
+                gh.PASTED.append(("father", "F3"))
+        else:
+            hp.draw(k, "pinch", x, y, w, h["skin"], d, h["arm"])
         return {"father": o_f["head"]}
     return dict(cam=_cam("T"), state=dict(tag=None, chair="none"), behind=[], draw=draw,
                 crown_fn=cord_on_crown(tip_), hands="father: pinch, quiet",

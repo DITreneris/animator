@@ -56,7 +56,7 @@ def s51():
         h["robot"] = o["head"]
         return h
     return dict(cam=A1._cam("R"), state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw,
-                hands="sofia: quiet, quiet", note="the robot at its station, head up: ROBOT: \"Yes.\"")
+                hands="sofia: -, -", note="the robot at its station, head up: ROBOT: \"Yes.\"")
 
 
 # ---- 5.2 L: it rolls to Father; the report unfurls from its chest over Don's shoes; Don steps back ---------------------

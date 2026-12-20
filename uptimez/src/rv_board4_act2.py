@@ -60,7 +60,10 @@ def s21():
                                                                      # he covered Father's palm: try 2)
         return h
     return dict(cam=CAM_21, state=dict(tag="TODAY", chair="none"), behind=[], draw=draw,
-                hands="sofia: quiet, quiet; father: palm, quiet; don: quiet, quiet; " + B.PAM,   # Sofía's canon pinch (sofia_ob.CANON) draws
+                hands="sofia: -, quiet; father: palm, quiet; don: quiet, quiet; " + B.PAM,   # 19 Dec (hands plan step 3): her screen-left
+                # hand is the clipboard pinch (SIDE_ROW "none" under CANON_HANDS_V5), and both her hands sit under the throne's
+                # seat cut (rv_layouts.sofia_in_throne clips the rig at the seat): not seen; the hold is group G6 (Gemini).
+                  # Sofía's canon pinch (sofia_ob.CANON) draws
                                                                           # canon_hands.pinch itself: unlogged, seen by eye
                 note="Sofía is in the throne first, chin up; Father's palm up at her: no; Don, still on the floor, starting up")
 
@@ -102,7 +105,7 @@ def s23():
         h["robot"] = o_r["head"]
         return h
     return dict(cam=CAM_21, state=dict(tag="TODAY", chair="none"), behind=[], draw=draw,
-                hands="sofia: quiet, quiet; father: palm, quiet; " + B.PAM,
+                hands="sofia: -, quiet; father: palm, quiet; " + B.PAM,   # 19 Dec: as 2.1 (G6)
                 note="Sofía still in the throne; the robot rolls up holding out a report; Father's palm up before it can present it")
 
 
@@ -161,7 +164,8 @@ def s25():
         c.restore()
         return {"sofia": o_s["head"], "robot": o_r["head"]}
     return dict(cam=A1._cam("R"), state=dict(tag="TODAY", chair="none"), behind=[], draw=draw,
-                hands="sofia: quiet, quiet",              # her rig logs two; the canon pinch on the card is drawn by
+                hands="sofia: -, -",                      # 19 Dec (hands plan step 3): both hands are the Gemini patch laid on the finished
+                #                                          still (rv_board4_patch, as CTM's "gemini"); before 15 Dec: her rig logs two; the canon pinch on the card is drawn by
                                                           # sofia_ob.CANON itself (unlogged, seen by eye)
                 note="Sofía has the robot's HR card on her jacket, her pinch on it; the robot, badge gone, looks to "
                 "its corner")

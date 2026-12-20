@@ -103,7 +103,7 @@ def s63(key):
         return h
     if key == "a":
         return dict(cam=(430, 380, 1.5), state=STATE, behind=[], draw=draw,
-                    hands="sofia: quiet, quiet; father: quiet, quiet; don: quiet, quiet",
+                    hands="sofia: -, -; father: quiet, quiet; don: quiet, quiet",   # 19 Dec: Sofía's Gemini cut-out (rv_gemini_hands)
                     note="a: Father turns to Don; Sofía and the robot in the throne turn to Don")
     return dict(cam=(690, 360, 2.0), state=STATE, behind=[], draw=draw, pam_look=(-1.4, 0.3), pam_face="peer",
                 hands="client: quiet, point; pam: quiet, quiet",
@@ -182,7 +182,8 @@ def s68():
         rt.tg_badge(k, -29, -20, 5010)
         c.restore()
         return {"sofia": o_s["head"]}
-    return dict(cam=(250, 380, 2.4), state=STATE, behind=[], draw=draw, hands="sofia: quiet, quiet",
+    return dict(cam=(250, 380, 2.4), state=STATE, behind=[], draw=draw, hands="sofia: -, -",   # 19 Dec: both hands the Gemini patch (rv_board4_patch)
+               
                 note="Sofía adjusts her new HR card (her canon pinch on it); the silence ends")
 
 

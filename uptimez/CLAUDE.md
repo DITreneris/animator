@@ -4,7 +4,7 @@ These rules apply to the UptimeZ episodes in `uptimez/` only, not to Hoodyz (`..
 
 ## Hands first (do not skip)
 
-Before any hand, arm, phone, grip, or gesture change: read [`HANDS.md`](HANDS.md) (one screen), then section 0 of [`../docs/rules-hands-and-phones.md`](../docs/rules-hands-and-phones.md). **New drawing scripts** call `canon_enforce.setup()` (not a bare `hands_ps` / `hand_lib` / rig cartoon hand). A review that names a hand is not a licence to patch without naming the job-table row. Frozen films stay off STRICT.
+Before any hand, arm, phone, grip, or gesture change: read [`HANDS.md`](HANDS.md) (one screen; its step 0: **the Client's, Father's, the guards' and Sofía's hands are Gemini cut-outs and pose libraries, not code**, and `python3 ../tools/canon_sync.py --behind` must pass), then section 0 of [`../docs/rules-hands-and-phones.md`](../docs/rules-hands-and-phones.md). **New drawing scripts** call `canon_enforce.setup()` (not a bare `hands_ps` / `hand_lib` / rig cartoon hand). A review that names a hand is not a licence to patch without naming the job-table row. Frozen films stay off STRICT.
 
 ## Canon in five lines (details in STORYLINE.md)
 
