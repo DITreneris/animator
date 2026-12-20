@@ -1,0 +1,27 @@
+# Season 2 · Runway ledger v1 (20 Dec 2026)
+
+Takes made from `../runway-pack-v1.md`, in Tomas's Chrome (Runway Tool, Seedance 2.6, 720p, 4 s, native audio off,
+128 credits each; every spend on Tomas's yes with the price). Grids: frames every 0.4 s. mp4 takes and cuts are not
+committed (rebuild the cuts from the take files with the commands below).
+
+| Shot | Keys | Take | What happens | Used | Credits left |
+|---|---|---|---|---|---|
+| P5 Pam fires the extinguisher | `p5_key_gemini_v1.png` (Gemini, from the I10 sheet cell; first frame only) | v1 `rw_p5_v1_grid.png` | 0.9 s the jet; 1.2–3.4 s foam on Ruby's head; drips on the skirt | as is (Tomas: "naudojam, padarysim dekoracijas"); E01 0:01; studio dressing later in code. Not a flat plate: E03 needs its own key (+128) | 6,545 |
+| P4 the Client fixes the remote | `../split/gemini/p4_key_gemini_v1.png` (IK work frame `p4_work_v3.png` + hand examples, Gemini) | v1 `rw_p4_v1_grid.png` | 0.6–1.8 s the right hand flattens over the handle (fail); 2.4–2.8 s the lid shuts; 3 s the screwdriver away | cut 2.0–3.2 s at 1x (`p4_cut_v1_strip.png`); the TV picture returns in code at 0.7 s of the cut | 6,283 (134 left the balance between P5 and P4 outside this session) |
+| P3a Ruby laughs | R01 first = last (Ruby library) | v1 `rw_p3a_v1_grid.png` | 0.8–2.8 s the laugh, back to R01 | loop: frames 0–95 (the last frame is R01 again); seam diff 7/765 | 6,155 |
+| P3b Ruby sips | R14 first = last | v1 `rw_p3b_v1_grid.png` | 1.2–2.8 s the mug at her chest, a closed smile; 3.6 s sipping again | loop as P3a; seam 7/765 | 6,027 |
+| P3c Ruby to a guest | R01 first, R02 last | v1 `rw_p3c_v1_grid.png` | 1.6–2.4 s the arm out (small overshoot), 2.8 s R02 | full take; R02's Gemini pendant pops in at 1.6 s: removed per frame (`p3c_pendant_fix.py`, `p3c_v1b_neck.png`) | 5,899 |
+
+Total today: 640 credits (P5, P4, P3a, P3b, P3c).
+
+## The TV loops
+
+`tv_loop_comp.py <loop.mp4> <out.mp4> [office|office_gemini] [crop_y]`: the set drawn with a black and a white TV
+picture, each loop frame laid in by out = black + (white - black) x picture (bezel and sheen exact). Crops from the
+1080x1920 loop: P3a 40 (hair to chin), P3b 150 (the mug). Stills: `office_tv_p3ab_stills.png`.
+
+## Rebuild the cuts
+
+    ffmpeg -ss 2.0 -i <P4 take> -t 1.2 -vf "scale=1080:1920:flags=lanczos,fps=30" ... p4_cut_v1_1080.mp4
+    ffmpeg -i <P3a take> -vf "trim=end_frame=96,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps=30" ... p3a_loop_v1_1080.mp4
+    python3 p3c_pendant_fix.py <P3c take> p3c_v1b_1080.mp4
