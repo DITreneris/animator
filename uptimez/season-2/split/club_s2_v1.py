@@ -29,6 +29,7 @@ TV_OUT = (70, 125, 400)                                    # as the cabinet: x 7
 BENCH_TOP, SEAT_Y, TABLE_Y = 392, 640, 690              # the table hides him below the waist: seated
 FATHER = (262, 792, 0.86)
 GUARDS = {"V1": ((92, 800, 0.70), (404, 800, 0.70)), "V2": ((150, 770, 0.62), (376, 770, 0.62))}   # V2: a step behind him
+GEMINI_FATHER = [False]                                   # opt-in: s2_hands' Gemini cut-out of his body and hands
 LIVE_RED, LIVE_GREEN = (0.86, 0.12, 0.14), (0.20, 0.85, 0.35)
 CONE_A, CONE_END = 0.18, 500                               # review 20 Dec: 0.30 -> 0.18 (-40 %), ends at the brows
 NEON_DIM = 0.75                                            # review 20 Dec: PAM-CAT -25 %, under the TV
@@ -105,7 +106,7 @@ def table(k, state):
     for px in range(0, W, 135):                                     # review 20 Dec: quiet panels (03_Club's bar front)
         kit.rect(k, px + 14, TABLE_Y + 46, 107, 150, (0.14, 0.085, 0.06), 4502, shadow=False, lw=1.4)
         c.set_source_rgba(1, 1, 1, 0.04); c.rectangle(px + 16, TABLE_Y + 48, 103, 6); c.fill()
-    for gx in (262, 344):                                                                                    # two glasses
+    for gx in ((262, 344) if not GEMINI_FATHER[0] else (330, 360)):   # v1b: his folded hands own the table's middle                                                                                    # two glasses
         c.set_source_rgba(0.85, 0.90, 0.95, 0.55); c.move_to(gx - 9, TABLE_Y - 30); c.line_to(gx + 9, TABLE_Y - 30)
         c.line_to(gx + 7, TABLE_Y + 2); c.line_to(gx - 7, TABLE_Y + 2); c.close_path(); c.fill_preserve()
         c.set_source_rgb(*cps.INK); c.set_line_width(1.6); c.stroke()
@@ -190,11 +191,17 @@ def render(variant, state, cast=True, call=True):
         if variant == "V2":                                                             # behind him: drawn first
             dc.guard(k, g1[0], g1[1], g1[2]); dc.guard(k, g2[0], g2[1], g2[2], flip=True)
         dc.father(k, FATHER[0], FATHER[1], FATHER[2], face="hard", look=(0, -0.6))
+        if GEMINI_FATHER[0]:                                    # opt-in (v1b, 20 Dec): Gemini F1 body and hands
+            import s2_hands as SH
+            SH.paste_father(k, FATHER[0], FATHER[1], FATHER[2])
         if variant == "V1":
             dc.guard(k, g1[0], g1[1], g1[2]); dc.guard(k, g2[0], g2[1], g2[2], flip=True)
     if state == "noir":
         tv_light(k); lamp_light(k); haze(k)
     table(k, state)
+    if cast and GEMINI_FATHER[0]:                                # his fingers over the table's edge
+        import s2_hands as SH
+        SH.paste_father(k, FATHER[0], FATHER[1], FATHER[2], below_table=True)
     if state == "warm":
         c.set_source_rgba(1.0, 0.70, 0.35, 0.10); c.rectangle(0, 0, W, H); c.fill()          # the warm room
     return np.ndarray((H * 2, W * 2, 4), np.uint8, s.get_data())[..., :3].copy()
