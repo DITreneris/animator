@@ -311,6 +311,40 @@ def drawn():
 ROOM_95 = ["whole"]          # V4.4 draws 9.5 in the blown room
 
 
+def shutdown_card(path, name=True, arrow=None):
+    """D-V4-2 (Tomas 20 Dec: A): the robot's own screen asking for the one approval nobody gives: SHUTDOWN? the coffee
+    machine, APPROVE, 1 pending. The robot's look (navy, its cyan). arrow: (dx, dy) from the card's right edge to the
+    machine it means, drawn as the robot's dotted link (V4.3, cold read: "which machine?")"""
+    from PIL import Image, ImageDraw, ImageFont
+    Z, W_, H_ = 4, 158, 88
+    pad = 0 if not arrow else max(0, arrow[0])
+    padh = 0 if not arrow else max(0, arrow[1])
+    im = Image.new("RGBA", ((W_ + pad + 6) * Z, (H_ + padh + 6) * Z), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = lambda px, b=True: ImageFont.truetype("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf", int(px * Z))
+    if arrow:
+        x0, y0 = (W_ - 2) * Z, 40 * Z
+        x1, y1 = (W_ + arrow[0]) * Z, (40 + arrow[1]) * Z
+        n = 9
+        for i in range(n):
+            t0, t1 = i / n, (i + 0.55) / n
+            d.line((x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0, x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1),
+                   fill=(90, 220, 240, 255), width=2 * Z)
+        d.ellipse((x1 - 4 * Z, y1 - 4 * Z, x1 + 4 * Z, y1 + 4 * Z), fill=(90, 220, 240, 255))
+    d.rounded_rectangle((Z, Z, W_ * Z - Z, H_ * Z - Z), radius=9 * Z, fill=(24, 34, 60, 245), outline=(90, 220, 240, 255),
+                        width=2 * Z)
+    y = 7
+    if name:
+        d.text((10 * Z, y * Z), "ROBOT", fill=(90, 220, 240, 255), font=f(9)); y = 18
+    d.text((10 * Z, y * Z), "SHUTDOWN?", fill=(255, 255, 255, 255), font=f(17))
+    d.text((10 * Z, (y + 21) * Z), "coffee machine", fill=(150, 225, 240, 255), font=f(9.5, False))
+    py = y + 36
+    d.rounded_rectangle((10 * Z, py * Z, 80 * Z, (py + 18) * Z), radius=8 * Z, fill=(60, 190, 90, 255))
+    d.text((17 * Z, (py + 3) * Z), "APPROVE", fill=(255, 255, 255, 255), font=f(10.5))
+    d.text((86 * Z, (py + 3.5) * Z), "1 pending", fill=(205, 215, 235, 255), font=f(10, False))
+    im.resize((im.width // Z, im.height // Z), Image.LANCZOS).save(path)
+    return path
+
+
 def setup():
     """the board's globals for v3: clips as takes, the dropped shots, the sound hooks"""
     B.OUT = OUT
@@ -341,6 +375,12 @@ def setup():
     B.PROPS_EXTRA.append(rattle)
     # grill 20 Dec (A): the lines said in clips get bubbles, from when the speaker stands still (2.1: Don up from the
     # tape at 0.5 s; 5.2: the robot stopped at 1.15 s) to the line's end + 0.4 s; heads measured on the clips' frames
+    card = shutdown_card(os.path.join(PAD, "card_shutdown.png"), name=False)
+    B.CLIP_OVERLAY["5.2"] = (card, (326, 140), 1.15, 2.47)     # beside the robot's head, toward Don's side
+    import bb_board_hands as _bh
+    # off frame: named, no tail; beside the machine it means, a dotted link to its panel (Tomas 20 Dec: "taip")
+    _bh.CARDS["7.1"] = (shutdown_card(os.path.join(PAD, "card_shutdown_71.png"), arrow=(44, 36)), (22, 112))
+    _bh.CARDS["7.2"] = (shutdown_card(os.path.join(PAD, "card_shutdown_72.png"), arrow=(50, 52)), (22, 112))
     B.CLIP_LINES.update({"2.1": ("Don", "Watch me, Dad.", (437, 395), 0.5, 1.6),
                          "5.2": ("robot", "Human approval required.", (275, 215), 1.15, 2.47)})
     client_look()

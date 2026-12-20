@@ -38,7 +38,7 @@ NOHANDS = [False]
 ORIG_KEY = [None]
 # the arms in the job's pose (rig angles: upper, fore for the screen-left arm, then the screen-right), tried 20 Dec:
 DON_HOLD = (-30, 80, 30, -80)            # the page at the belt, both hands at its lower corners, ~32 units apart
-POSE = {("2.3", "Don"): DON_HOLD, ("2.4", "Don"): DON_HOLD, ("5.4", "Don"): DON_HOLD, ("7.2", "Don"): DON_HOLD,
+POSE = {("2.3", "Don"): DON_HOLD, ("2.4", "Don"): DON_HOLD, ("5.4", "Don"): DON_HOLD, ("7.2", "Don"): (-30, 80, 20, -95),     # 7.2: still the signing pose, the pen in hand (V4.3)
         ("5.3", "Don"): (-30, 80, 40, -150),          # the page in his left, the right index up by the shoulder
         ("7.1", "Don"): (-30, 80, 20, -95),           # the page in his left, the right (pen) on it
         ("2.3", "Client"): (-10, 5, 55, -20)}         # the page held out toward Don; the other hand hangs
@@ -207,16 +207,22 @@ def install():
             return keep(sid)
         a, heads, cam = frame(sid, False)
         base = Image.fromarray(a).convert("RGBA")
+        cut_im = None
         if sid in cuts:
             cut_im = Image.open(cuts[sid]).convert("RGBA")
             if CLIENT_OIL[0] and sid in CLIENT_BOX:
                 cut_im = _oil(cut_im, CLIENT_BOX[sid])
             base.alpha_composite(cut_im)
+        elif sid == "7.2":                    # after signing: 7.1's hands, the page and the pen, under 7.2's camera
+            cut_im = _moved(cuts["7.1"], T.CAMS["7.1"], cam)
+            base.alpha_composite(cut_im)
         else:
             cut_im = _moved(donc, T.CAMS[DON_FROM[0]], cam)
             base.alpha_composite(cut_im)
         if sid in SIGNED:
-            base = _signed_page(base, cut_im).convert("RGBA")
+            base = _signed_page(base, cut_im, sign=False).convert("RGBA")   # 7.1 and 7.2: the pen's own signature
+        if sid in CARDS:
+            base.alpha_composite(Image.open(CARDS[sid][0]).convert("RGBA"), CARDS[sid][1])
         rgb = np.asarray(base.convert("RGB"))
         h, w = rgb.shape[:2]
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
@@ -230,7 +236,8 @@ def install():
 POSE_SHOTS = ("2.3", "2.4", "5.3", "5.4", "7.1", "7.2")
 CLIENT_OIL = [True]          # D-V4-1 (Tomas 20 Dec: B): the Client's hands in the cut-outs as his E14 oil, not skin
 CLIENT_BOX = {"2.3": (285, 480, 415, 665), "2.4": (185, 560, 295, 745)}
-SIGNED = {"7.2"}             # V4.2: the page after 7.1 is the signed page (bb_state), not the OFFER
+SIGNED = {"7.1", "7.2"}
+CARDS = {}                   # V4.3: sid -> (card png, (x, y)): the robot's unanswered SHUTDOWN? while Don signs             # V4.2: the page after 7.1 is the signed page (bb_state), not the OFFER
 
 
 def _oil(im, box):
@@ -257,32 +264,64 @@ def _oil(im, box):
     return Image.fromarray(a.astype(np.uint8), im.mode)
 
 
-def _signed_page(base, cut_im):
-    """the page in Don's hands repainted as 7.1's: the word APPROVED and a signature (the page: the cut-out's white)"""
+def _signed_page(base, cut_im, sign=True):
+    """V4.3 (D-V4-2 A): the page in Don's hands is THE OFFER, signed: "OFFER UptimeZ" at its head, a red APPROVED stamp
+    across it, his signature on the line. Painted only on the page's own pixels (its white and its old letters), so
+    the fingers and the pen over it stay."""
     from PIL import ImageDraw, ImageFont
     a = np.asarray(base.convert("RGB")).astype(int)
-    white = (a.min(-1) > 215) | ((a[..., 0] > 150) & (a[..., 1] < 90))      # the paper and its red letters
+    paper = (a.min(-1) > 215) & (a.max(-1) - a.min(-1) < 22)      # white and grey-neutral: not the pale skin
+    letters = (a[..., 0] > 60) & (a[..., 1] < 150) & (a[..., 0] - a[..., 1] > 30)   # the red and its edge, not skin
     reg = np.asarray(cut_im)[..., 3] > 200
-    lab, n = ndimage.label(ndimage.binary_closing(white & reg, iterations=2))
+    pl = ndimage.binary_closing((paper | letters) & reg, iterations=2)
+    pl = ndimage.binary_opening(pl, iterations=3)             # the sleeves' white cuffs come apart from the page
+    lab, n = ndimage.label(pl)
     if not n:
         return base
     sz = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
-    m = lab == (1 + int(np.argmax(sz)))
-    ys, xs = np.where(m)
+    comp = lab == (1 + int(np.argmax(sz)))
+    ys, xs = np.where(comp)
     x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
-    out = base.copy(); d = ImageDraw.Draw(out)
-    d.rectangle((x0 + 1, y0 + 1, x1 - 1, y1 - 1), fill=(250, 249, 244))
-    try:
-        f = ImageFont.truetype("DejaVuSans-Bold.ttf", max(6, int((x1 - x0) * 0.17)))
-    except Exception:
-        f = None
-    tw = d.textlength("APPROVED", font=f)
-    d.text(((x0 + x1 - tw) / 2, y0 + (y1 - y0) * 0.18), "APPROVED", fill=(190, 30, 30), font=f)
-    sy = y0 + (y1 - y0) * 0.68
-    pts = [(x0 + (x1 - x0) * (0.25 + 0.5 * t / 12), sy + (2.5 if t % 2 else -2.5)) for t in range(13)]
-    d.line(pts, fill=(40, 30, 25), width=1)
-    d.line(((x0 + (x1 - x0) * 0.2, sy + 5), (x0 + (x1 - x0) * 0.8, sy + 5)), fill=(40, 30, 25), width=1)
-    return out
+    comp = ndimage.binary_dilation(comp, iterations=3) & ((paper | letters) & reg)
+    # the page drawn whole over its box, then what lies on its front put back: the fingers (skin) and the dark things
+    # touching them (their outline, the pen)
+    sk = (a[..., 0] > 195) & (a[..., 1] > 150) & (a[..., 2] > 115) & (a[..., 0] - a[..., 2] > 35) & ~paper
+    sk = ndimage.binary_opening(sk, iterations=1)
+    dark = a.max(-1) < 110
+    front = ndimage.binary_fill_holes(sk | (dark & ndimage.binary_dilation(sk, iterations=5)))
+    inner = np.zeros_like(comp); inner[y0:y1 + 1, x0:x1 + 1] = ndimage.binary_fill_holes(comp)[y0:y1 + 1, x0:x1 + 1]
+    m = inner & ~front
+    W_, H_ = x1 - x0 + 1, y1 - y0 + 1
+    Z = 4
+    lay = Image.new("RGB", (W_ * Z, H_ * Z), (250, 249, 244)); d = ImageDraw.Draw(lay)
+
+    def font(px, bold=True):
+        try:
+            return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", max(4, int(px)))
+        except Exception:
+            return None
+    f1 = font(W_ * Z * 0.16)
+    for i, t in enumerate(("OFFER", "UptimeZ")):
+        tw = d.textlength(t, font=f1)
+        d.text(((W_ * Z - tw) / 2, H_ * Z * (0.08 + 0.16 * i)), t, fill=(60, 60, 70), font=f1)
+    sy = H_ * Z * 0.80                                         # the signature on its line
+    pts = None if not sign else 0
+    if sign:
+        pts = [(W_ * Z * (0.30 + 0.40 * t / 10), sy + (H_ * Z * 0.03) * (1 if t % 2 else -1)) for t in range(11)]
+        d.line(pts, fill=(35, 30, 60), width=max(1, Z))
+    st = Image.new("RGBA", (int(W_ * Z * 0.70), int(H_ * Z * 0.17)), (0, 0, 0, 0)); ds = ImageDraw.Draw(st)
+    f2 = font(W_ * Z * 0.115)
+    ds.rounded_rectangle((2, 2, st.width - 3, st.height - 3), radius=Z * 2, outline=(200, 25, 25, 255), width=max(2, Z))
+    tw = ds.textlength("APPROVED", font=f2)
+    ds.text(((st.width - tw) / 2, st.height * 0.18), "APPROVED", fill=(200, 25, 25, 255), font=f2)
+    st = st.rotate(14, expand=True, resample=Image.BICUBIC)
+    lay = lay.convert("RGBA"); lay.alpha_composite(st, (int((W_ * Z - st.width) / 2), int(H_ * Z * 0.44)))
+    lay = lay.convert("RGB").resize((W_, H_), Image.LANCZOS)
+    out = np.asarray(base.convert("RGB")).copy()
+    la = np.asarray(lay)
+    mm = m[y0:y1 + 1, x0:x1 + 1]
+    out[y0:y1 + 1, x0:x1 + 1][mm] = la[mm]
+    return Image.fromarray(out)
 
 
 if __name__ == "__main__":

@@ -72,6 +72,7 @@ PROPS_EXTRA = []       # opt-in (board v3b): callables f(c, sid, heads) drawn af
 LEN_OVERRIDE = {}      # opt-in (board v3b): a shot's new length; later shots move by the change
 CAM_OVERRIDE = {}      # opt-in (board v3b): a tighter camera for a shot, the same set and marks
 LINE_AT = {}           # opt-in (board v4): a line's new start in its shot (id -> s)
+CLIP_OVERLAY = {}       # opt-in (board v4): sid -> (RGBA png, (x, y) on the 540 frame, on, off) laid on a clip's frames
 CLIP_LINES = {}        # opt-in (board v3b): sid -> (who, text, (x, y) of the head on the 540 frame, on, off) in the clip:
                        # one bubble placed on the window's first frame, its layer laid on every frame of the window
 TIMES_OUT = [None]     # opt-in (board v3): write each shot's (start, length) as the board placed it
@@ -414,6 +415,13 @@ def main():
                     fj = _np.asarray(_I.open(fr_[j]).convert("RGB")).copy()
                     fj[m_] = b0[m_]
                     _I.fromarray(fj.astype(_np.uint8)).save(fr_[j])
+        if sid in RW_FRAMES and sid in CLIP_OVERLAY:
+            from PIL import Image as _I
+            png_, (ox_, oy_), on_, off_ = CLIP_OVERLAY[sid]
+            card_ = _I.open(png_).convert("RGBA")
+            for j in range(int(on_ * FPS), min(len(RW_FRAMES[sid]), int(off_ * FPS))):
+                fj = _I.open(RW_FRAMES[sid][j]).convert("RGBA"); fj.alpha_composite(card_, (int(ox_), int(oy_)))
+                fj.convert("RGB").save(RW_FRAMES[sid][j])
         if sid in RW_FRAMES:                                 # the take's own frames, one per board frame
             for p_ in RW_FRAMES[sid]:
                 segs.append((p_, 1.0 / FPS))
