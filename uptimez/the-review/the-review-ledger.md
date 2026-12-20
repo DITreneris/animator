@@ -196,3 +196,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 20 Dec | hands 7b D4/D5 | Don D-510 (5.10) and D-report (7.1a1/a2) = Gemini; D-report kept as is (Tomas "palik, tinka"); gate 0 | committed |
 | 20 Dec | hands 7b | Don D-back (1.1b2, 1.4a, 1.4b, 1.6) and D-back2 (2.1) = Gemini; steps 7/7b done; gate 0; Tomas "tinka" | committed |
 | 20 Dec | hands 8 | Don D3 (3.4b) and Sofía G7 (2.5i) inserts = Gemini; G6 dropped (hands not in frame); gate 0; Tomas "tinka" | committed |
+| 20 Dec | hands 8 | G4 6.2: Gemini refused twice; Tomas "B": 6.2 stays K2 v7; step 8 closed | committed |
