@@ -312,14 +312,14 @@ EYE_KEYS = {          # after the eyes audit (8.2/10, Tomas "taip"): gaze at the
     "2.3": {"Don": [(-0.6, 0.8), (-1.0, -0.3), (-0.6, 0.8)],         # the OFFER (low left, in the Client's hand), him, it
             "Client": [(1.0, 0.2), (1.0, 0.2), (0.7, -0.7)]},        # Don, Don, the machine up behind him
     "3.2": {"Father": [(1.0, 0.0), ((0.0, 0.0), "brow")]},           # at Don (off right); then front, the brow up
-    "4.1": {"Sofía": [(-1.0, 0.0), (-0.3, 1.0)]},                   # the robot, then down (her step back: a legs job, later)
+    "4.1": {"Sofía": [(-1.0, 0.0), (-1.0, 0.1), (0.4, 0.6)]},      # CARD41: the robot all through, a little down at the end
     "5.1": {"Don": [(0.0, 0.5), ((-0.7, -0.7), "shock"), (0.0, 0.5)]},      # the page; up at the Client's "Unplug it.", shocked
     "5.3": {"Don": [(0.0, 0.6), (0.0, 0.0), (0.0, 0.6)]},            # the page; up on "Almost done."; the page
     "5.4": {"Don": [(0.0, 0.6), (-1.0, 0.0), (0.0, 0.6)]},           # the page, LEFT to Father (off frame), the page
     "7.2": {"Don": [((0.0, 0.6), "pleased"), (-1.0, -0.2)]},      # signed: pleased (eyes shut); then eyes open, up LEFT for Father (smug shuts them too)
     "7.3": {"Father": [(1.0, 0.0), (-1.0, 0.0), (-0.6, 0.8)]},       # at Don, away LEFT, down (D9, kept)
 }
-EYE_W = {"1.3": [0.3, 0.4, 0.3], "2.3": [0.35, 0.25, 0.4], "3.2": [0.4, 0.6], "5.1": [0.4, 0.25, 0.35],
+EYE_W = {"4.1": [0.5, 0.25, 0.25], "1.3": [0.3, 0.4, 0.3], "2.3": [0.35, 0.25, 0.4], "3.2": [0.4, 0.6], "5.1": [0.4, 0.25, 0.35],
          "5.3": [0.35, 0.25, 0.4], "5.4": [0.4, 0.2, 0.4], "7.3": [0.25, 0.35, 0.4]}   # Don quick, Father slow
 EYE_CUR = [None]
 
@@ -386,6 +386,66 @@ def eye_keys():
 
 
 ARMS_SKIN_V45 = [True]
+
+
+def legs21(out):
+    """0:07 (Tomas: "dingo dad kojos"): the 2.1 take kept Father's jacket and the chair but lost his legs. Drawn here as
+    two trouser legs and shoes standing behind the folding chair (he grips its arms), the chair's grey metal kept in
+    front (masked from the take's own frame); the take's camera does not move, so one layer serves every frame."""
+    import cairo
+    import numpy as np
+    from scipy import ndimage
+    from PIL import Image
+    s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960); c = cairo.Context(s_)
+    ink, tr, sh = (0.10, 0.08, 0.08), (0.12, 0.12, 0.14), (0.07, 0.06, 0.06)
+
+    def poly(p, col):
+        c.new_path(); c.move_to(*p[0])
+        for q in p[1:]:
+            c.line_to(*q)
+        c.close_path(); c.set_source_rgb(*col); c.fill_preserve()
+        c.set_source_rgb(*ink); c.set_line_width(1.8); c.set_line_join(1); c.stroke()
+    poly([(236, 498), (262, 498), (260, 592), (240, 592)], tr)
+    poly([(266, 498), (292, 498), (290, 592), (270, 592)], tr)
+    for x0 in (236, 268):
+        c.save(); c.translate(x0 + 11, 596); c.scale(15, 6); c.arc(0, 0, 1, 0, 6.283); c.restore()
+        c.set_source_rgb(*sh); c.fill_preserve(); c.set_source_rgb(*ink); c.set_line_width(1.6); c.stroke()
+    buf = np.ndarray((960, s_.get_stride() // 4, 4), np.uint8, s_.get_data())[:, :540]
+    lay = buf[..., [2, 1, 0, 3]].copy()
+    fr = os.path.join(PAD, "_21_frame.png")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.0", "-i", CLIPS["2.1"][0], "-frames:v", "1",
+                    "-vf", "scale=540:960", fr], check=True)
+    f = np.asarray(Image.open(fr).convert("RGB")).astype(int)
+    chair = (np.ptp(f, axis=2) < 16) & (f[..., 0] > 140) & (f[..., 0] < 215)
+    chair = ndimage.binary_dilation(ndimage.binary_opening(chair, iterations=1), iterations=1)
+    lay[chair, 3] = 0
+    Image.fromarray(lay, "RGBA").save(out)
+    return out
+
+
+LEGS21_ON = [True]
+SCOOT_ON = [True]
+
+
+def scoot(c, sid, heads):
+    """3.3's first beat (Tomas: "fizika, kaip dad važinėja ant kėdės" -> A): the cut keeps the chair gag, and its first
+    frames show how he got there: speed lines back toward mark 1 and a dust trail on the floor behind the chair"""
+    if sid != "3.3" or B.PHASE[0] != "trail":
+        return
+    import random
+    rnd = random.Random(33)
+    x1, x2, fl = 548.0, 462.0, 418.0                 # chair1 -> chair2 (bb_shots.M), the floor
+    c.save(); c.set_line_cap(1)
+    c.set_source_rgba(0.12, 0.10, 0.09, 0.8); c.set_line_width(1.8)
+    for i, y in enumerate((305, 318, 331)):                             # speed lines beside his back, trailing right
+        a = 512 + 4 * (i % 2); c.move_to(a, y); c.line_to(a + 30 + 8 * (i % 2), y); c.stroke()
+    for i in range(5):                                                   # dust along the floor, thinning to mark 1
+        u = i / 4.0
+        x = x2 + 60 + (x1 - x2 - 40) * u
+        c.save(); c.translate(x + rnd.uniform(-2, 2), fl - 2); c.scale(7 - 3 * u, 2.6 - 1.0 * u)
+        c.arc(0, 0, 1, 0, 6.283); c.restore()
+        c.set_source_rgba(0.80, 0.74, 0.64, 0.8 - 0.45 * u); c.fill()
+    c.restore()
 
 
 def client_look():
@@ -492,13 +552,21 @@ def setup():
     B.CAM_OVERRIDE.update(CAMS)
     B.LEN_OVERRIDE.update(LENS)
     B.SPLIT["2.4"] = ["watch", "don", "rattle"]       # the Client's eyes: watch, Don, watch; the cups shake in the last third
+    if CARD41_ON[0]:
+        card41()                                       # before eye_keys: its look wraps this
     if EYES_V45[0]:
         eye_keys()
     B.PROPS_EXTRA.append(rattle)
+    if SCOOT_ON[0]:
+        B.SPLIT["3.3"] = ["trail", "still"]
+        B.SPLIT_W["3.3"] = [0.15, 0.85]
+        B.PROPS_EXTRA.append(scoot)
     # grill 20 Dec (A): the lines said in clips get bubbles, from when the speaker stands still (2.1: Don up from the
     # tape at 0.5 s; 5.2: the robot stopped at 1.15 s) to the line's end + 0.4 s; heads measured on the clips' frames
     card = shutdown_card(os.path.join(PAD, "card_shutdown.png"), name=False)
     B.CLIP_OVERLAY["5.2"] = (card, (326, 140), 1.15, 2.47)     # beside the robot's head, toward Don's side
+    if LEGS21_ON[0]:
+        B.CLIP_OVERLAY["2.1"] = (legs21(os.path.join(PAD, "legs_2_1.png")), (0, 0), 0.0, 99.0)
     import bb_board_hands as _bh
     # off frame: named, no tail; beside the machine it means, a dotted link to its panel (Tomas 20 Dec: "taip")
     _bh.CARDS["7.1"] = (shutdown_card(os.path.join(PAD, "card_shutdown_71.png"), arrow=(44, 36)), (22, 112))
@@ -544,6 +612,75 @@ def sheet():
         d.text((x, y + 324), "%s  %.1f s @ %.1f" % (sid if sid != "8.1" else "8.1-9.4b (D)", ln, t0), fill=0)
     im.save(SHEET)
     print("wrote", SHEET)
+
+
+# 4.1 (20 Dec, Tomas: the line "I can approve that." + three keys): Sofía's arm out LEFT to the robot, the HR card
+# up in it (pose "show", sofia_pose_library A15 "offering a business card" = row pinch); the robot looks at the card,
+# leans in to it, then looks away LEFT (back to Don, off frame). No new gesture for the robot: look + tilt only.
+CARD41_ON = [True]
+CARD41_HAND = (-70, -165)   # low enough that her bubble at mouth height clears the card
+CARD41_DROP = 7
+CARD41_XY = [(253.3, 393.8)]
+ROBOT41 = {"e0": dict(), "e1": dict(tilt=0.14), "e2": dict(tilt=-0.05)}
+FACE41 = {"e0": (1.0, 0.5), "e1": (1.0, 0.8), "e2": (-1.0, -0.2)}   # e1/e2: E16's flat face (2.6a), eyes down on the card
+                                                               # (left of its screen), then RIGHT, back to Don (off frame)
+
+
+def card41():
+    B.CARD_OWN["4.1"] = True
+
+    def avoid(heads, cam):                                  # the Gemini hand and card (rv_patch_2.5's box, at 540)
+        return [(783 / 2, 1150 / 2, 923 / 2, 1421 / 2)]
+    B.AVOID["4.1"] = avoid
+    keep_key = B.key_image
+
+    def key_image(sid):
+        img, heads, cam = keep_key(sid)
+        if sid == "4.1" and EYE_CUR[0] == "4.1" and cam == (218, 350, 2.15):
+            import cairo as _cr
+            pt = _cr.ImageSurface.create_from_png(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rv_patch_2.5.png"))
+            c = _cr.Context(img); c.scale(img.get_width() / 1080.0, img.get_height() / 1920.0)
+            c.set_source_surface(pt, 0, 0); c.get_source().set_filter(_cr.FILTER_GOOD); c.paint()
+        return img, heads, cam
+    B.key_image = key_image
+    keep = B.P._cast_fn
+
+    def cast_fn(who, mark, look):
+        if EYE_CUR[0] != "4.1" or who not in ("robot", "Sofía"):
+            return keep(who, mark, look)
+        x, f = B.P.M[mark]
+        lk = look if isinstance(look, tuple) else (0, 0)
+        if who == "robot":
+            kw = ROBOT41.get(B.PHASE[0], ROBOT41["e0"])
+
+            def d(k):
+                import robot_ps as rp
+                import rv_layouts as RL
+                import rv_board4_act2 as A2
+                with RL.no_badge():                           # its HR card is in Sofía's hand (E16 2.5)
+                    o = rp.robot(k, x, f, 0.48, **kw)
+                fl = FACE41.get(B.PHASE[0])
+                if fl:                                        # the screen as the tilt carries it (o["screen"] is untilted)
+                    import math
+                    sx, sy = o["screen"][:2]; th = kw.get("tilt", 0.0); px, py = x, f - 12
+                    dx, dy = sx - px, sy - py
+                    A2.flat_face(k, px + dx * math.cos(th) - dy * math.sin(th), py + dx * math.sin(th) + dy * math.cos(th),
+                                 look=fl)
+                return o
+            return d
+
+        def d(k):                                               # E16 2.5 exactly (same camera R, same mark SOF_25):
+            import rv_props as pr                               # the card on her jacket, her pinch on it; the hand
+            import robot_tg as rt                               # itself is Gemini's (row 52), pasted in key_image
+            o_s = pr.sofia_ceo(k, x, f, 0.47, "pinch", "knowing", look=lk)
+            hx, hy = o_s["head"][:2]
+            c = k.c
+            c.save(); c.translate(hx + 12 * 0.47, hy + 118 * 0.47); c.scale(0.42, 0.42)
+            rt.tg_badge(k, -29, -20, 5010)
+            c.restore()
+            return o_s
+        return d
+    B.P._cast_fn = cast_fn
 
 
 if __name__ == "__main__":

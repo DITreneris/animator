@@ -36,6 +36,7 @@ LINES = [
     ("1.3_father", "1.3", "FATHER", "He never pays for anything.", "not looking at him; level, no weight on any word"),
     ("2.1_don", "2.1", "DON", "Watch me, Dad.", "eager, a boy showing his father"),
     ("2.3_robot", "2.3", "ROBOT", "Human approval required.", "E16's take, reused"),
+    ("4.1_sofia", "4.1", "SOFIA", "I can approve that.", "level, sure of her card; offering, not asking (20 Dec)"),
     ("5.1_client", "5.1", "CLIENT", "Unplug it.", "a flat order, not a shout; used to being obeyed"),
     ("5.2_robot", "5.2", "ROBOT", "Human approval required.", "E16's take, reused"),
     ("5.3_don", "5.3", "DON", "Almost done.", "not looking up, one finger raised; mild, sure of himself"),

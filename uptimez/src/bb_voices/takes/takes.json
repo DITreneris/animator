@@ -153,6 +153,50 @@
   "by_ear": false,
   "len": 1.42
  },
+ "4.1_sofia": {
+  "shot": "4.1",
+  "who": "SOFIA",
+  "text": "I can approve that.",
+  "note": "level, sure of her card; offering, not asking (20 Dec)",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I can approve that.",
+     "I can approve that.",
+     "I can approve that."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.06,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I can approve that.",
+     "I can approve that.",
+     "I can approve that."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.92,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I can approve that.",
+     "I can approve that.",
+     "I can approve that."
+    ]
+   }
+  },
+  "pick": "B",
+  "by_ear": false,
+  "len": 1.06
+ },
  "5.1_client": {
   "shot": "5.1",
   "who": "CLIENT",

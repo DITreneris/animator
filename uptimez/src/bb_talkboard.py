@@ -35,9 +35,9 @@ WORK = "/tmp/bb_talkboard"
 VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bb_voices", "takes")
 SR, FPS = 48000, 30          # the takes are 48 kHz (sound_bc.SR); v1 mixed them as 24 kHz: half speed (Tomas: "super lėtai")
 TAG = "SKETCH · hands not final"
-NAMES = {"Don": "DON", "Father": "FATHER", "Client": "CLIENT", "robot": "ROBOT"}
-RAD = {"Don": 30.0, "Father": 50 * 0.581672, "Client": 28.0, "robot": 50 * 0.48 * 1.16}
-WHO = {"CLIENT": "Client", "FATHER": "Father", "DON": "Don", "ROBOT": "robot"}
+NAMES = {"Don": "DON", "Father": "FATHER", "Client": "CLIENT", "robot": "ROBOT", "Sofía": "SOFÍA"}
+RAD = {"Don": 30.0, "Father": 50 * 0.581672, "Client": 28.0, "robot": 50 * 0.48 * 1.16, "Sofía": 28.0}
+WHO = {"CLIENT": "Client", "FATHER": "Father", "DON": "Don", "ROBOT": "robot", "SOFIA": "Sofía"}
 OFF_FRAME = {"2.3"}                               # the robot speaks from its station (shot plan v2, closed 19 Dec)
 
 
@@ -73,6 +73,9 @@ LEN_OVERRIDE = {}      # opt-in (board v3b): a shot's new length; later shots mo
 CAM_OVERRIDE = {}      # opt-in (board v3b): a tighter camera for a shot, the same set and marks
 LINE_AT = {}           # opt-in (board v4): a line's new start in its shot (id -> s)
 CLIP_OVERLAY = {}       # opt-in (board v4): sid -> (RGBA png, (x, y) on the 540 frame, on, off) laid on a clip's frames
+AVOID = {}              # opt-in (20 Dec): sid -> fn(heads, cam) giving screen rects a bubble keeps off (a held card)
+CARD_OWN = {}           # opt-in (20 Dec): a shot whose card the cast draws in the hand (no sketch card)
+CUR_SID = [None]
 SPLIT_W = {}            # opt-in (V4.5): a split shot's phase lengths as weights (default: even)
 CLIP_LINES = {}        # opt-in (board v3b): sid -> (who, text, (x, y) of the head on the 540 frame, on, off) in the clip:
                        # one bubble placed on the window's first frame, its layer laid on every frame of the window
@@ -140,7 +143,7 @@ def props(sid, heads):
             _paper(c, (lx + rx) / 2, (ly + ry) / 2 - 6, 26, 32, text="OFFER\nUptimeZ" if sid != "7.1" else "APPROVED")
         if sid == "2.3" and "Client" in h:
             hx, hy = h["Client"]["hands"][1]; _paper(c, hx + 6, hy - 6, 22, 28, 0.2, text="OFFER")
-        if sid == "4.1" and "Sofía" in h:
+        if sid == "4.1" and "Sofía" in h and not CARD_OWN.get("4.1"):
             hx, hy = h["Sofía"]["hands"][1]
             c.set_source_rgb(0.95, 0.95, 1); c.rectangle(hx - 4, hy - 26, 18, 12); c.fill()
             c.select_font_face(kit.FONT, 0, 1); c.set_font_size(5); c.set_source_rgb(0.1, 0.2, 0.6); c.move_to(hx - 2, hy - 18); c.show_text("HR")
@@ -269,6 +272,7 @@ def bubble(img, text, who, heads, cam):
     hx, hy, r = head
     tries = ([(None, False), (None, True)] if who not in ("Don", "robot") else []) + [((hx, hy - r * 1.05), True)]
     faults = []
+    av = [speech_gate.RAIL] + (AVOID[CUR_SID[0]](heads, cam) if CUR_SID[0] in AVOID else [])
     for above, top in tries:
         im = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
         cc = cairo.Context(im); cc.set_source_surface(img, 0, 0); cc.paint()
@@ -277,10 +281,10 @@ def bubble(img, text, who, heads, cam):
         speech.ROBOT[0] = mono; speech.TOP_FIRST[0] = top
         try:
             box, tip = speech.draw(k, text, head, above=above, mono=mono, name=NAMES[who], others=others,
-                                   avoid=[speech_gate.RAIL])
+                                   avoid=av)
         finally:
             speech.ROBOT[0] = False; speech.TOP_FIRST[0] = False
-        faults = speech_gate.check(im, box, tip, others + [head], above=above, before=before, avoid=[speech_gate.RAIL],
+        faults = speech_gate.check(im, box, tip, others + [head], above=above, before=before, avoid=av,
                                    fill=speech.TINT if mono else None) if tip is not None else []
         if not faults:
             return im, []
@@ -437,6 +441,7 @@ def main():
         plains = []
         for ph in phases:
             PHASE[0] = ph or "fire"
+            CUR_SID[0] = sid
             img, heads, cam = key_image(sid)
             tag(img)
             plains.append(os.path.join(WORK, "%s%s.png" % (sid, "_" + ph if ph else "")))

@@ -128,7 +128,8 @@ act("IV · the card")
 sh("4.1", 2.4, "R", "**Sofía holds up her HR card** to the robot; the robot leans in, **examines it, straightens "
    "and turns back to Don.** Sofía, card still up, alone", sound="a scanner beep; servo",
    gag="the robot inspects her authority while the machine screams, then turns away from it",
-   hands=[("Sofía", "the card held up", "sofia_hands (canon)")])
+   hands=[("Sofía", "the card held up", "sofia_hands (canon)")],
+   lines=[("SOFIA", "I can approve that.", 0.3)])   # 20 Dec, Tomas: "I can approve that." (people test: 4.1 read nothing)
 
 act("V · unplug it")
 sh("5.1", 1.8, "E", "**The Client walks up to the tape and stops at it** — the machine's wall socket is on Don's "

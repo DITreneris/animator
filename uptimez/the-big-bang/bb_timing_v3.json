@@ -196,7 +196,22 @@
    "t": 20.21,
    "script_len": 2.4,
    "len": 2.4,
-   "lines": []
+   "lines": [
+    {
+     "id": "4.1_sofia",
+     "who": "SOFIA",
+     "text": "I can approve that.",
+     "at": 0.3,
+     "len": 1.06,
+     "take": "B",
+     "mix_heard": 3,
+     "mix_asr": [
+      "I can approve that.",
+      "I can approve that.",
+      "I can approve that."
+     ]
+    }
+   ]
   },
   {
    "shot": "5.1",
