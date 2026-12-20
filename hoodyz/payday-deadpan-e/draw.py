@@ -54,15 +54,11 @@ def new():
     return sf,c
 
 def sky(c):
-    box(c,0,0,1080,723,grad(0,715,'6CBCD3','FFE7AC','FFD377'))
-    dot(c,811,144,90,'FFF4C7')
-    for x,y,s in ((-8,120,1.3),(240,58,.65),(685,168,.63),(984,94,.85)):
-        c.save();c.translate(x,y);c.scale(s,s)
-        for cx,cy,r in [(24,0,20),(55,-14,34),(92,-6,26),(121,3,15)]:dot(c,cx,cy,r,'FFFAE3')
-        box(c,0,0,143,22,'FFFAE3',12);c.restore()
+    # r1: evening, not a sunny cartoon sky. Overtime: no sun, no clouds, lit office windows.
+    box(c,0,0,1080,723,grad(0,715,'27335A','5B5F86','E39A68'))
     for x,y,w in ((-38,178,130),(100,207,100),(913,168,113),(1035,117,89)):
-        box(c,x,y,w,195,'7A9FB5');box(c,x+12,y-16,w-24,22,'7A9FB5')
-        for k in range(3):box(c,x+14+24*k,y+17,10,170,'B7C7CA')
+        box(c,x,y,w,195,'34416A');box(c,x+12,y-16,w-24,22,'34416A')
+        for k in range(3):box(c,x+14+24*k,y+17,10,170,'FFD486' if (x+k)%3 else '4A577E')
     # A quiet rooftop crown above the title rail.
     box(c,105,185,870,95,'24324C',14,8)
     box(c,262,150,556,95,'354766',8,7)
@@ -115,13 +111,13 @@ def sheet(c,x,y,w,h,ang,color,clip=True):
 def background(c,header=True):
     sky(c)
     # Continuous floors, one clear central lane.
-    box(c,0,339,1080,385,grad(340,367,'F9BC55','FFE6AA','FFDA78'))
-    dot(c,877,448,65,'FFF4C7')
+    # r1: the boss's window shows the same evening; the warm lamp light stays in the room.
+    box(c,0,339,1080,385,grad(340,367,'4A5784','B98493','F2B27A'))
     for j,(x,y,w) in enumerate([(6,520,93),(94,432,122),(195,528,108),(312,509,90),(453,569,64),(567,495,99),(666,553,80),(728,447,95),(813,535,89),(924,497,160)]):
-        fill=('EFB865','F7C575','E9AD5D')[j%3]
+        fill=('5C5F86','67698E','535880')[j%3]
         box(c,x,y,w,648-y,fill)
         if j%2==1:box(c,x+17,y-14,w-34,38,fill)
-        for k in range(3):box(c,x+13+(w-20)/3*k,y+14,9,636-y,'FFDF98')
+        for k in range(3):box(c,x+13+(w-20)/3*k,y+14,9,636-y,'FFD486' if (j+k)%3 else '7A7CA0')
     for x in (24,333,748,1040):
         box(c,x,341,12,324,'A67647')
         box(c,x+2,341,3,317,'EAD3A3')
@@ -188,12 +184,13 @@ def desks(c):
     for x in range(40,1080,110):bolt(c,x,1637,7)
     for x in (745,994):box(c,x-49,1070,98,8,'D4BD75',3,3)
 
+# r2: gold lifted ~12 % in value so the money path reads on the evening palette.
 def coin(c,x,y,r=36,rot=0):
     c.save();c.translate(x,y);c.rotate(rot);c.scale(r/40,r/40)
-    dot(c,0,0,40,'D57705',5)
-    dot(c,0,-3,36,'FFDF35',2,'F49E00')
-    dot(c,0,-3,29,'FFCA17',2.4,'ED9907')
-    arc(c,0,-3,32,3.44,4.88,'FFFFB4',4.5)
+    dot(c,0,0,40,'EF8300',5)
+    dot(c,0,-3,36,'FFDC25',2,'FFA500')
+    dot(c,0,-3,29,'FFC604',2.4,'FFA200')
+    arc(c,0,-3,32,3.44,4.88,'FFFFAE',4.5)
     K.txt(c,'$',0,-2,51,K.hx('8F4904'),lw=0)
     c.restore()
 def stack(c,x,y,n,pitch=17,w=47,face=True):
@@ -207,11 +204,11 @@ def stack(c,x,y,n,pitch=17,w=47,face=True):
         return
     for j in range(n):
         yy=y-(j+1)*pitch
-        box(c,x-w,yy,w*2,pitch,'F29B09',5,4)
-        box(c,x-w*.82,yy+2,w*.42,pitch-4,'FFDC32',2)
-        box(c,x+w*.44,yy+2,w*.21,pitch-4,'D77B07',2)
-        dot(c,x,yy,w,'FFDE26',3.3,I,6)
-    dot(c,x,y-n*pitch-1,w*.77,'F9BB10',2,'CC8006',4.5)
+        box(c,x-w,yy,w*2,pitch,'FFA000',5,4)
+        box(c,x-w*.82,yy+2,w*.42,pitch-4,'FFD922',2)
+        box(c,x+w*.44,yy+2,w*.21,pitch-4,'F18600',2)
+        dot(c,x,yy,w,'FFDB15',3.3,I,6)
+    dot(c,x,y-n*pitch-1,w*.77,'FFBB00',2,'E48D00',4.5)
     if face:coin(c,x+3,y-31,31)
 
 def vault(c):

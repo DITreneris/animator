@@ -45,6 +45,13 @@ def arm(c,sh,el,h,colr,width=33,skin=None):
     else:pipe(c,[sh,el,h],colr,width,6)
 
 MAN='C78359'
+# r2: the loop reset (loopback.py) overrides a few values for its frames only.
+# Empty everywhere else, so every other frame draws exactly as before.
+def ov(name,value):return OV.get(name,value)   # OV lives in motion.py
+def breath(f,phase):
+    # r1: an uneven breath instead of a sine bob. Both periods divide the 630-cue loop.
+    return 1.0*sin(f*tau/90+phase)+.55*sin(f*tau/63+1.1+phase)
+
 def ceo(c,f):
     # All he ever moves is his coffee and his index finger.
     h=command(f)
@@ -54,8 +61,9 @@ def ceo(c,f):
     alert=hold(f,-9,0,20,26)+hold(f,118,131,167,175)+hold(f,207,220,233,246)+hold(f,285,307,345,353)+hold(f,428,445,474,482)
     impatience=.73*hold(f,155,166,200,211)+.74*hold(f,325,329,344,351)+hold(f,446,453,473,480)
     withdraw=ramp(f,456,469)
+    h=ov('ceo_h',h);action=ov('ceo_action',action);withdraw=ov('ceo_withdraw',withdraw)
     x=173+2*action-38*withdraw
-    y=477+1.5*sin(f*tau/93)+action
+    y=477+ov('ceo_breath',breath(f,0.))+action
     c.save();c.translate(x,y)
     box(c,-90,81,180,151,'26334D',35,7)
     poly(c,[(-44,87),(0,195),(44,87)],'F9F8F3',5)
@@ -82,7 +90,7 @@ def ceo(c,f):
         ln(c,[(k-17,height+q*2),(k+15,height-q*2)],I,8)
     curve(c,(-18,60,-4,61,10,61,22,59+5*impatience),I,6)
     c.restore();c.restore()
-    cupx,cupy,tilt=cup(f)
+    cupx,cupy,tilt=ov('ceo_cup',cup(f))
     left=radial((cupx,cupy),49*.90,tilt)
     arm(c,(x-62,y+116),xy((94,632),(91,607),sip),left,'2C3B54',32)
     c.save();c.translate(cupx,cupy);c.rotate(tilt)
@@ -90,14 +98,15 @@ def ceo(c,f):
     c.restore()
     glove(c,left,K.SKIN,.76,1,'hold',tilt)
     # The long reach is reserved for his own money.
-    reach=hold(f,132,146,153,167)+hold(f,326,335,347,357)
-    e=xy((252,616),(.43*h[0]+142+20*reach,min(619,h[1]+69)),action)
+    reach=ov('ceo_reach',hold(f,132,146,153,167)+hold(f,326,335,347,357))
+    e=ov('ceo_elbow',xy((252,616),(.43*h[0]+142+20*reach,min(619,h[1]+69)),action))
     arm(c,(x+62,y+119),e,h,'2A3853',33)
-    return (h,K.SKIN,1.02,1,'point' if pointing(f) else 'hold',-.03 if pointing(f) else 0)
+    point=ov('ceo_point',pointing(f))
+    return (h,K.SKIN,1.02,1,'point' if point else 'hold',-.03 if point else 0)
 
 def manager(c,f):
     step=counting(f)
-    positions=manager_hands(f)
+    positions=ov('mgr_hands',manager_hands(f))
     impulse=sum(hold(f,b-9,b-5,b,b+6) for a,b,q in COUNTS)
     watch=0 if f<91 else -.6
     if step:watch=(step[0][0]-870)/126
@@ -110,8 +119,9 @@ def manager(c,f):
     watch=mix(watch,-.84,up)
     watching=hold(f,228,237,259,264)+hold(f,371,380,396,406)
     watch=mix(watch,-1,watching)
-    x=870+6*watch+6*guard(f)-31*hugging(f)
-    y=889+1.6*impulse+1.1*sin(f*tau/84)+4*guard(f)-5*up-15*hugging(f)
+    watch=ov('mgr_watch',watch);g=ov('mgr_guard',guard(f));hug=ov('mgr_hug',hugging(f))
+    x=870+6*watch+6*g-31*hug
+    y=889+1.6*impulse+.8*ov('mgr_breath',breath(f,2.1))+4*g-5*up-15*hug
     c.save();c.translate(x,y)
     box(c,-90,81,180,158,'F6FCFF',41,7)
     poly(c,[(-44,85),(2,121),(-31,149),(-62,103)],'D5E9F1',4)
@@ -139,7 +149,7 @@ def manager(c,f):
             dot(c,gx,gy,11,I,0,I,14)
             dot(c,gx+3,gy-6,3,'FFFFFF')
             # Keep the round spectacles, lower the lids inside them.
-            lid=6+6*guard(f)-22*up-7*watching
+            lid=6+6*g-22*up-7*watching
             c.save();K.ell(c,m,8,31,28);c.clip()
             box(c,m-32,-27,64,lid+27,'F9E8D0')
             ln(c,[(m-21,lid-1*q),(m+21,lid+1*q)],I,5)
@@ -155,7 +165,7 @@ def manager(c,f):
         extent=1-ramp(abs(h[0]-x),58,90)
         e=(x+q*(70+23*extent),1049)
         if q==1:
-            k=guard(f)
+            k=ov('mgr_bar',barrier(f))
             e=xy(e,(1005,1046),k)
             if k>0.02:
                 target=xy(target,(955,993),k)
@@ -166,13 +176,13 @@ def manager(c,f):
     return positions
 def manager_front(c,f):
     # The forearm passes in front of the stash, as a physical barrier to MY AI.
-    k=guard(f)
-    h=manager_hands(f)[1]
+    k=ov('mgr_bar',barrier(f))
+    hands=ov('mgr_hands',manager_hands(f));h=hands[1]
     if k>.02:
         c.save()
         # Draw exactly one forearm and one hand, from the same elbow as the
         # shirt sleeve. Never dissolve between two different wrist positions.
-        x=870+6*mix(mix(1,-.84,look_up(f)),-1,hold(f,228,237,259,264)+hold(f,371,380,396,406))+6*k
+        x=870+6*ov('mgr_watch',mix(mix(1,-.84,look_up(f)),-1,hold(f,228,237,259,264)+hold(f,371,380,396,406)))+6*k
         e=xy((x+70+23*(1-ramp(abs(h[0]-x),58,90)),1049),(1005,1046),k)
         pipe(c,[e,h],MAN,24,5)
         a=atan2(h[1]-e[1],h[0]-e[0])
@@ -180,11 +190,11 @@ def manager_front(c,f):
         box(c,-10,-20,22,40,'D8E9F0',4,4);c.restore()
         glove(c,h,MAN,.84,-1,'hold',-.09+.17*k)
         c.restore()
-    if hugging(f)>.01:
+    if ov('mgr_sleeve',0)>.01:   # r3b: no forearm across the stack's face any more
         # His other sleeve slides across the near face of the stack.
-        h=manager_hands(f)[0]
-        u=hugging(f)
-        watch=1-.48*ramp(f,515,534)
+        h=hands[0]
+        u=ov('mgr_hug',hugging(f))
+        watch=ov('mgr_watch',1-.48*ramp(f,515,534))
         xx=870+6*mix(watch,-.84,look_up(f))+6*k-31*u
         extent=1-ramp(abs(h[0]-xx),58,90)
         e=(xx-70-23*extent,1049)
@@ -228,33 +238,45 @@ def hoody(c,f):
         # The near thumb closes over the outside edge of the rim.
         box(c,2,-15,21,12,K.SKIN,5,3.8)
         c.restore()
-    gaze,down=last_look(f)
-    gaze+=7*hold(f,142,148,162,165)+7*hold(f,342,350,364,369)
-    t=phase(f)
-    angle=body_angle(f)
-    fatigue_drop=fatigue(f)*(1-hold(f,440,462,564,586))*(1-ramp(f,610,630))
-    pressure_pose=effort(f)+.38*(binding(f)+ramp(f,621,630))
-    downlook=hold(f,534,557,568,579)
-    rot=(.018+.042*sin(t)+.076*fatigue_drop+.086*hold(f,450,470,559,577)-
-         .068*ramp(f,580,595)+.53*angle+.12*pressure_pose+.086*slam(f)+
-         .098*downlook+.05*desk_brace(f))
-    x+=90.2*s*(1-cos(angle))+172*s*sin(angle)
-    y+=172*s*(1-cos(angle))-90.2*s*sin(angle)
-    x-=11*cos(t)*(1-hold(f,446,462,589,604));y-=11*sin(t)
-    x+=6*pressure_pose+6*slam(f)+8*downlook
-    y+=12*pressure_pose+5*slam(f)+10*fatigue_drop+10*downlook
-    # Suppress the head's circular tracking at speed. His force reads in the
-    # shoulders, elbow and wrist, with one hard recoil on each release.
-    rush=hold(f,240,255,339,351)
-    x-=1*cos(t)*rush
-    y+=1*sin(t)*rush
-    rot-=.034*sin(t)*rush
-    blink=any(0<=f-a<d for a,d in ((26,3),(73,3),(132,3),(199,4),(226,4),
-               (300,4),(355,4),(404,10),(420,10),(460,3),(492,3),(585,4)))
-    relax=relief(f)
-    load=max(pressure_pose,.69*hold(f,241,269,339,349),.55*hold(f,-7,0,20,37))
-    dead=ramp(f,576,589)
-    lid=.53*dead+.29*hold(f,205,212,232,245)+.51*hold(f,423,431,441,453)+.18*rush+.33*jam(f)
+    def face(f):
+        x=y=0.
+        angle=body_angle(f)
+        gaze,down=ov('hoody_look',last_look(f))
+        gaze+=7*hold(f,142,148,162,165)+7*hold(f,342,350,364,369)
+        t=phase(f)
+        angle=body_angle(f)
+        fatigue_drop=fatigue(f)*(1-hold(f,440,462,564,586))*(1-ramp(f,610,630))
+        pressure_pose=effort(f)+.38*(binding(f)+ramp(f,621,630))
+        downlook=hold(f,534,557,568,579)
+        rot=(.018+.042*sin(t)+.076*fatigue_drop+.086*hold(f,450,470,559,577)-
+             .068*ramp(f,580,595)+.53*angle+.12*pressure_pose+.086*slam(f)+
+             .098*downlook+.05*desk_brace(f))
+        x+=90.2*s*(1-cos(angle))+172*s*sin(angle)
+        y+=172*s*(1-cos(angle))-90.2*s*sin(angle)
+        x-=11*cos(t)*(1-hold(f,446,462,589,604));y-=11*sin(t)
+        x+=6*pressure_pose+6*slam(f)+8*downlook
+        y+=12*pressure_pose+5*slam(f)+10*fatigue_drop+10*downlook
+        # Suppress the head's circular tracking at speed. His force reads in the
+        # shoulders, elbow and wrist, with one hard recoil on each release.
+        rush=hold(f,240,255,339,351)
+        x-=1*cos(t)*rush
+        y+=1*sin(t)*rush
+        rot-=.034*sin(t)*rush
+        blink=any(0<=f-a<d for a,d in ((26,3),(73,3),(132,3),(199,4),(226,4),
+                   (300,4),(355,4),(404,10),(420,10),(460,3),(492,3),(585,4)))
+        relax=relief(f)
+        load=max(pressure_pose,.69*hold(f,241,269,339,349),.55*hold(f,-7,0,20,37))
+        dead=ramp(f,576,589)
+        lid=.53*dead+.29*hold(f,205,212,232,245)+.51*hold(f,423,431,441,453)+.18*rush+.33*jam(f)
+        blink=ov('hoody_blink',blink);lid=ov('hoody_lid',lid)
+        return gaze,down,rot,x,y,relax,load,dead,lid,blink,pressure_pose,t
+    gaze,down,rot,dx,dy,relax,load,dead,lid,blink,pressure_pose,t=face(f)
+    if f>610:
+        # r2: his face goes back to the frame-0 face with the body (human() blends the same way).
+        k=ramp(f,611,628)
+        z=face(f-630)
+        gaze,down,rot,dx,dy,relax,load,dead,lid=[mix(u,v,k) for u,v in zip((gaze,down,rot,dx,dy,relax,load,dead,lid),z)]
+    x+=dx;y+=dy
     K.hoodyz_head(c,x,y,s,era='young',expr='payday',gaze=gaze,blink=blink,rot=rot)
     c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s)
     for q in (-1,1):
@@ -271,12 +293,7 @@ def hoody(c,f):
     smile=relax
     curve(c,(-19,68-7*smile,-10,68+13*smile,10,68+13*smile,19,68-7*smile),I,6.6)
     c.restore()
-    for start,end in ((181,222),(337,451)):
-        if start<f<end:
-            d=(f-start)/(end-start)
-            R.P.C.sweat(c,x-99,y+5+51*d,(.65 if start<220 else 1.01)*hold(f,start,start+6,end-9,end))
-    if 383<f<438:
-        R.P.C.sweat(c,x-74,y+41+49*ramp(f,385,438),.62*hold(f,383,390,426,438))
+    # r1: no sweat drops. The effort reads in the grip and the brow.
     if f<477 or f>=601:
         # A visible edge of the handle is held between palm and hooked thumb.
         grip=.91+.047*effort(f)
@@ -303,16 +320,17 @@ def ai(c,f):
     verify=hold(f,547,556,568,577)
     spot=hold(f,515,525,542,550)
     tilt=-5*hold(f,495,522,544,557)+3.6*respond(f)
+    tilt+=7*sin(pi*(f-579)/3.5)*hold(f,579,580,585,589)   # r3b: a happy wiggle with the thumb
     R.A.myai(c,x,y,S,eye='open',look=(-7*spot,12*verify+8*spot+8*respond(f)),arms=(None,None),turn=turn,tilt=tilt)
-    if 538<=f<557:
-        t=hold(f,538,547,556,558)
+    if 538<=f<557 or 559<=f<POST[1]+5:
+        t=hold(f,538,547,556,558)+hold(f,559,562,POST[1],POST[1]+4)
         dot(c,*chest(f),23*t,'18293A',3)
         box(c,x-18,chest(f)[1]-4,36,8,'FEC62D',4)
     for q in (-1,1):
         a,e,h=robot_arm(f,q)
         pipe(c,[a,e,h],milk,20,4.7)
-        if q==-1 and f>=540:continue
-        if f>=579:
+        if q==-1 and 540<=f<POST[1]:continue
+        if f>=579 and q==1:
             u=ramp(f,579,589)
             glove(c,h,milk,.76+.20*u,q,'thumb',q*.07)
         elif 522<=f<536 and q==-1:

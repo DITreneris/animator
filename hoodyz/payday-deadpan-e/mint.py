@@ -1,4 +1,5 @@
 """Hand wheel, timed belt drive, eccentric press and every visible moving coin."""
+import cairo
 from draw import *
 from motion import *
 from antique import casting, tread, gauge, vapor, hexnut, stuck
@@ -20,6 +21,14 @@ def wheel(c,pt,t,red=False):
         dot(c,0,0,9,'708CA4',4)
     c.restore()
 def machine(c,f):
+    # r2: the press sits 13 % less saturated, so the gold is the brightest thing in the basement.
+    c.push_group()
+    _machine(c,f)
+    group=c.pop_group()
+    c.set_source(group);c.paint()
+    c.save();c.set_operator(cairo.OPERATOR_HSL_SATURATION)
+    c.set_source_rgba(.5,.5,.5,.13);c.mask(group);c.restore()
+def _machine(c,f):
     angle=phase(f)
     casting(c)
     # A strip of blanks feeds the die from the right.
@@ -49,7 +58,7 @@ def machine(c,f):
     for p in (cross,pin):
         dot(c,*p,16,'6692A0',5);bolt(c,*p,7)
     gauge(c,f)
-    vapor(c,f)
+    # r1: no steam puffs.
     # A short, worn exit lip connects the die to the outgoing blank.
     poly(c,[(729,1360),(778,1360),(793,1370),(770,1385),(724,1381)],'304650',4.5)
     box(c,722,1372,66,9,'DAC18D',4,3.8)
@@ -63,6 +72,12 @@ def dock(c):
     box(c,544,1519,12,14,'526479',3,4)
 def lift(c,f):
     y=elevation(f)
+    # r2: the lit arrow on every floor shows where the car is going, like a real lift.
+    dy=elevation(f+1)-elevation(f-1)
+    if abs(dy)>2:
+        d=-1 if dy<0 else 1
+        for yy in (476,901,1268):
+            ln(c,[(530,yy+d*32-9*d),(552,yy+d*32+9*d),(574,yy+d*32-9*d)],'E8912A',9)
     box(c,426,y+10,248,23,'3E4F6A',7,6)
     box(c,435,y+15,230,8,'AFCFDF',4)
     shadow(c,X,y+9,66,8)
@@ -151,10 +166,16 @@ def money(c,f):
     if f>=628:flying(c,f-630,STRIKES[0],-1,1)
     h=STRIKES[-1]
     if h+1<=f<arrival(h):flying(c,f,h,-1,1)
-    if f>=arrival(h):
+    if arrival(h)<=f<POST[1]:
         x,y=last_coin(f)
         r=payday_radius(f)
-        coin(c,x,y,r,.24*sin(pi*ramp(f,543,556)))
+        edge,sink=post(f)
+        if sink>0:
+            c.save();c.rectangle(-50,-50,1180,y+50);c.clip()
+        c.save();c.translate(*post_coin(f));c.scale(1-.82*edge,1)
+        coin(c,0,0,r,.24*sin(pi*ramp(f,543,556)))
+        c.restore()
+        if sink>0:c.restore()
 def flying(c,f,h,q,index):
     x,y,t=trajectory(f,h,q,index)
     c.save()

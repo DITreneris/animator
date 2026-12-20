@@ -5,6 +5,14 @@ import numpy as np
 import soundfile as sf
 from motion import COUNT,STRIKES,LOADS,arrival,COUNTS,frame,VENTS,TAPS
 from edit import NAME
+from edit import frame as _frame
+from loopback import REACT_AT,REACT,HOLD,LENGTH,BOSS,MGR,AI_RIDE,boss_steps,mgr_steps,POUR_STEP,POUR_FALL
+from motion import POST
+def frame(t):
+    # r2/r3: the basement waits through the reaction beat and the reset; its sounds move with it.
+    if t<REACT_AT:return _frame(t)
+    if t<HOLD-1:return _frame(t+REACT)
+    return _frame(t+REACT+LENGTH)
 
 SR=48000
 TICK=SR//30
@@ -30,7 +38,8 @@ class Foley:
     def contact(self,f,kind,vol,pan=0,dur=1.):
         # Aperiodic impact energy into mixed short inharmonic modes.
         modes={
-            'cash':((735,.23,.012),(1264,.24,.028),(2173,.36,.038),(3608,.33,.041),(5124,.18,.019)),
+            # r1: a dull coin on wood, no bright game jingle partials.
+            'cash':((612,.30,.010),(1005,.25,.016),(1690,.17,.017),(2580,.08,.012)),
             'wood':((140,.78,.032),(273,.46,.028),(431,.26,.026),(1075,.19,.018)),
             'cast':((91,.7,.059),(195,.53,.042),(327,.29,.038),(488,.34,.029),(975,.23,.02),(2010,.15,.024)),
             'cup':((266,.42,.022),(491,.32,.022),(1350,.23,.034),(2775,.33,.044),(3534,.22,.022)),
@@ -118,8 +127,7 @@ class Foley:
                       (216,223,.36),(353,362,.55),(366,374,1.10),
                       (383,393,1.22),(402,410,1.43),(415,423,1.57)):
             self.grind(max(0,frame(f)),frame(e),g)
-        for f,g in VENTS:
-            self.brush(frame(f),.34+.09*g,.016*g,.22,2180)
+        # r1: no steam hiss; the steam puffs are gone from the picture.
         self.contact(frame(196),'cast',.077,.18,1.13)
         self.contact(frame(366),'cast',.165,.26,1.32)
         self.contact(frame(411),'cast',.119,.15,1.38)
@@ -149,16 +157,41 @@ class Foley:
         self.lift(frame(477),frame(513),False,.52)
         self.brush(frame(537),.16,.013,-.09,1309)
         self.contact(frame(543),'cash',.059,-.12,.62)
-        # A precise contact, a short electronic confirmation, then room tone.
+        # r1: a precise contact, then only the room. No electronic confirmation.
         self.contact(frame(557),'cash',.123,.02,.75)
         self.contact(frame(557)+.73,'click',.084,.02)
-        self.accepted(frame(559))
         self.brush(frame(596),.19,.013,-.23,1105)
         self.contact(frame(603),'wood',.082,-.22,.7)
         self.brush(frame(605),.552,.016,-.14,737)
         self.contact(frame(617),'click',.062,-.15,.88)
+        # r3: the post. The slot opens, the coin drops inside MY AI, the slot shuts.
+        self.contact(frame(POST[0]-2),'click',.045,.02,1.1)
+        self.contact(frame(POST[1]-3),'cash',.08,.02,.55)
+        self.contact(frame(POST[1]+2),'click',.05,.02,.9)
+        # r2/r3: the loop reset, one floor at a time, dry and close.
+        F=_frame(HOLD+REACT)
+        self.lift(F+AI_RIDE[0],F+AI_RIDE[1],True,.6)
+        st=boss_steps()
+        self.brush(F+st['open'][0],.15,.016,-.30,980);self.contact(F+st['open'][1],'wood',.06,-.30,.8)
+        self.contact(F+st['tip'][0],'click',.04,-.28,1.2)              # one fingertip on the top coin
+        t0=st['pour']
+        for i in range(0,12,2):                                       # the tower pours in, coin after coin
+            self.contact(F+t0+(11-i)*POUR_STEP+POUR_FALL,'cash',.07+.006*i,-.30,.55)
+        self.contact(F+t0+11*POUR_STEP+POUR_FALL+.5,'wood',.07,-.30,.6)
+        self.contact(F+st['small'][0]+8,'cash',.06,-.28,.62)           # the cup-side pile
+        self.contact(F+st['shut'][1],'wood',.09,-.30,.75)
+        st=mgr_steps()
+        self.brush(F+st['open'][0],.12,.013,.30,1050);self.contact(F+st['open'][1],'wood',.05,.30,.85)
+        d0=st['drop'][0]
+        for k,g in ((7,.09),(9.5,.06)):self.contact(F+d0+k,'cash',g,.30,.62)
+        self.contact(F+st['shut'][1],'wood',.075,.30,.8)
         # Small early reflections glue the different mechanisms to the building.
         mixed=self.mix.copy()
+        # r3: the building goes quiet while he looks at his one coin, and comes back with the lift.
+        n=len(mixed);t=np.arange(n)/SR
+        q0,q1=frame(471)/30,frame(498)/30
+        quiet=np.clip((t-q0)/.10,0,1)*np.clip((q1-t)/.20,0,1)
+        mixed*=(1-.88*quiet)[:,None]
         for d,g in ((.018,.085),(.032,.067),(.057,.044),(.082,.033),(.107,.021)):
             n=round(SR*d);mixed[n:]+=self.mix[:-n,::-1]*g
         mixed[:320]*=np.linspace(0,1,320)[:,None]

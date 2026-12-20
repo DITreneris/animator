@@ -102,8 +102,10 @@ def tower_lean(f):
 def hugging(f):
     return ramp(f,505,517)
 def binding(f):
+    # r2: the first bind of the next cycle starts before the cut, so it is also
+    # played at 623..630 (it was only in the pre-roll, and the seam jumped).
     return (hold(f,-7,-1,3,11)+hold(f,35,43,51,64)+hold(f,208,218,237,248)+
-            .63*hold(f,331,341,350,355))
+            .63*hold(f,331,341,350,355)+hold(f-630,-7,-1,3,11))
 def turns(f):
     i=bisect_right(STRIKES,f)-1
     if i<0:return (f-STRIKES[0])/15
@@ -194,6 +196,9 @@ def trajectory(f,hit,q,index):
     return xx,yy-4*t*(1-t)*(50 if q==1 else 61),t
 
 def human(f):
+    x,y=_human(f)
+    return x,y+OV.get('hoody_dy',0)   # r3b: his exhale in the reaction beat
+def _human(f):
     t=phase(f)
     lean=hold(f,446,462,466,488)
     taking=hold(f,446,462,589,604)
@@ -207,7 +212,7 @@ def human(f):
     y-=6*sin(t)*rush
     y+=22*effort(f)-26*heave(f)+22*slam(f)+12*desk_brace(f)
     y-=17*hold(f,462,490,561,584)
-    if f>610:return xy((x,y),human(f-630),ramp(f,611,628))
+    if f>610:return xy((x,y),_human(f-630),ramp(f,611,628))
     return x,y
 def working_hand(f):
     if f<=446 or f>=603:return handle(f)
@@ -227,6 +232,14 @@ def last_coin(f):
 def chest(f):return bot(f)[0],elevation(f)-130*S
 def claw(f,q):
     x,y=bot(f)
+    if q==-1 and 557<f<POST[1]+6:
+        # r3b: the hand rides on the coin while it turns, pushes it into the slot, lets go.
+        cx,cy=post_coin(min(f,POST[1]-.01))
+        hold_pt=(cx-40,cy+20)
+        push=(cx-24,y-130*S-8)
+        _,sink=post(f)
+        p=xy(hold_pt,push,ramp(sink,0,.35))
+        return xy(p,(510,1476),ramp(f,POST[1],POST[1]+6))
     if f>=511 and q==-1:
         if f<=543:
             return keyed(f,[(511,(464,y-44)),(519,(458,1500)),(527,(437,1466)),
@@ -302,6 +315,12 @@ def snatch(f):
 def guard(f):
     return (hold(f,134,141,150,159)+hold(f,214,222,266,281)+
             hold(f,344,353,396,410)+ramp(f,505,516))
+def barrier(f):
+    # r3b: the forearm laid across the stash as a barrier, only on MY AI's passes.
+    # At the end he holds the stack with a hand on each side instead (canon: no crossed forearms).
+    return guard(f)-ramp(f,505,516)
+# r3b: the reset and the reaction beat set these; empty everywhere else.
+OV={}
 def stash(f,side):
     return (745+61*snatch(f)) if not side else (993-56*guard(f)-31*hugging(f))
 def position(f,side,existing):
@@ -364,8 +383,9 @@ def manager_hands(f):
         h[1]=xy(h[1],(stash(f,1)-41,top+9),guard(f))
     # With the last receipt counted, close both forearms around it.
     k=hugging(f)
-    h[0]=xy(h[0],(stash(f,1)-38,1038),k)
-    h[1]=xy(h[1],(stash(f,1)+13,993),k)
+    # r3b: a hand on each side of the stack, elbows out (variant A).
+    h[0]=xy(h[0],(stash(f,1)-56,1038),k)
+    h[1]=xy(h[1],(stash(f,1)+56,1036),k)
     return h
 def look_up(f):
     return hold(f,137,141,148,151)+hold(f,352,357,367,372)+hold(f,499,504,510,516)
@@ -415,8 +435,22 @@ def support_arm(f):
     return sh,xy(relaxed,desired,ramp(k,.62,1)),p
 
 def relief(f):return hold(f,492,509,561,574)
+# r3: MY AI posts the coin into its chest right after the take, while Hoody watches.
+POST=(562,581)
+def post(f):
+    """(edge-on, sunk) of the stolen coin going into the chest slot. r3b: slower, pushed in."""
+    return ramp(f,POST[0],POST[0]+5),ramp(f,POST[0]+6,POST[1])
+def post_coin(f):
+    x,y=chest(f);r=payday_radius(f);edge,sink=post(f)
+    return x,y-r*edge+(2*r+4)*sink*sink
 def last_look(f):
-    # Eyes reach the empty palm, then the courier. The head follows later.
-    down=hold(f,469,483,568,576)
-    at_ai=hold(f,569,576,583,591)
-    return 15+6*down+15*at_ai-15*ramp(f,584,592), 13*down-4*at_ai
+    # r3: eyes on the empty palm until the take, then on MY AI through the post and
+    # the thumb. At 589 the reaction beat (loopback.py) turns them to us; after it
+    # he looks at us (0,0) until his face goes back to the frame-0 face.
+    if f>=589:return 0.,0.
+    # r3b: palm -> the coin going into the slot -> MY AI's face and thumb.
+    down=hold(f,469,483,562,566)
+    slot=hold(f,563,567,578,583)
+    face=ramp(f,580,585)
+    gaze=15+6*down+15*max(slot,face)
+    return gaze, 13*down+9*slot-5*face
