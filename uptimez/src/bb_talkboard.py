@@ -396,11 +396,14 @@ def main():
     for s in tm["shots"]:
         sid, t0, ln = s["shot"], s["t"], s["len"]
         if sid in RW_FRAMES and sid in CLIP_LINES:          # a line said in a clip: its bubble on those frames
-            who, text, (hx_, hy_), on_, off_ = CLIP_LINES[sid]
+            who, text, (hx_, hy_), on_, off_ = CLIP_LINES[sid][:5]
+            others_ = CLIP_LINES[sid][5] if len(CLIP_LINES[sid]) > 5 else {}
             fr_ = RW_FRAMES[sid]
             i0, i1 = int(on_ * FPS), min(len(fr_), int(off_ * FPS))
             first = cairo.ImageSurface.create_from_png(fr_[i0])
-            im_, fb = bubble(first, text, who, {who: {"screen": (hx_, hy_), "head": None}}, None)
+            hd_ = {who: {"screen": (hx_, hy_), "head": None}}
+            hd_.update({w: {"screen": xy, "head": None} for w, xy in others_.items()})
+            im_, fb = bubble(first, text, who, hd_, None)
             report.append((sid, who, text, "ok (clip)" if not fb else fb))
             if fb:
                 faults += [(sid, x) for x in fb]

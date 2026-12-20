@@ -9,7 +9,7 @@ timing v3 (a clip shorter than the shot's line holds its last frame; a later sho
   6.2        runway/cross62/bb_6_2_v4.mp4           (code: the side step, the library hands)
   8.1-9.4b   runway/act89/bb_act89_D.mp4            (sequence D: burst, 9.1 take, 9.2 code smoke, 9.3 take, exit;
                                                      its own sound; 8.2, 8.3, 9.1-9.4 dropped from the timing)
-  10.1       runway/ext101/v3/bb_10_1_v3.mp4        (code: the push to the men, the smoke)
+  10.1       runway/ext101/v4/bb_10_1_v4.mp4        (code: the push to the men, the smoke v4)
 Sound: the board's voices and beds as v2, without its synth bang and ring (sequence D carries its own); sequence D's and
 5.2's own sound; 10.1's wind and far siren made here from the same recipe and carried on under 10.2, quieter under
 Father's line, out at the end (Tomas: "sirenos garsą galėsime palikti fone tolesnėje scenoje").
@@ -39,7 +39,8 @@ CLIPS = {"2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "5.2": (os.path.join(RW, "robot52", "bb_5_2_v3.mp4"), 0.0, 2.47, True),
          "6.2": (os.path.join(RW, "cross62", "bb_6_2_v5.mp4"), 0.0, 2.4, False),
          "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),
-         "10.1": (os.path.join(RW, "ext101", "v3", "bb_10_1_v3.mp4"), 0.0, 2.0, False)}
+         "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
+         "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v2.mp4"), 0.0, 3.09, False)}    # smoke v4 behind them
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
 OUT = os.path.join(EP, "bb_talkboard_v3.mp4")
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
@@ -382,7 +383,8 @@ def setup():
     _bh.CARDS["7.1"] = (shutdown_card(os.path.join(PAD, "card_shutdown_71.png"), arrow=(44, 36)), (22, 112))
     _bh.CARDS["7.2"] = (shutdown_card(os.path.join(PAD, "card_shutdown_72.png"), arrow=(50, 52)), (22, 112))
     B.CLIP_LINES.update({"2.1": ("Don", "Watch me, Dad.", (437, 395), 0.5, 1.6),
-                         "5.2": ("robot", "Human approval required.", (275, 215), 1.15, 2.47)})
+                         "5.2": ("robot", "Human approval required.", (275, 215), 1.15, 2.47),
+                         "10.2": ("Father", "Rest in peace.", (108, 437), 0.0, 3.09, {"Client": (367, 403)})})
     client_look()
     import bb_board_hands
     bb_board_hands.install()              # Don's and the Client's hands: Gemini cut-outs (20 Dec)

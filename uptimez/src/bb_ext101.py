@@ -349,5 +349,40 @@ def main_v3():
     print("wrote", mp)
 
 
+def main_v4():
+    """10.1 with smoke v4 (`bb_smoke4`, 20 Dec): v3's camera, set and sound; only the smoke's painting changes"""
+    import bb_establish as E
+    import bb_smoke4 as S4
+    B = E.B
+    out = os.path.join(OUT, "v4"); os.makedirs(out, exist_ok=True)
+    fr = os.path.join(out, "_frames"); os.makedirs(fr, exist_ok=True)
+    for f in os.listdir(fr):
+        os.remove(os.path.join(fr, f))
+    x0, x1, z1 = 6.15, 8.0, 23.4
+    sx, top = B.P((x0 + x1) / 2, 0, z1)
+    P_ = S4.puffs(sx, top - 4, DUR)
+    for i in range(int(DUR * FPS)):
+        t = i / FPS
+        cx, cy, z = cam_v3(t)
+        s = cairo.ImageSurface(cairo.FORMAT_RGB24, 1080, 1920)
+        s.set_device_scale(2, 2)
+        c = cairo.Context(s)
+        c.translate(270, 480); c.scale(z, z); c.translate(-cx, -cy)
+        B.scene(c, "day")
+        E.blown_pane(c)
+        E._person(c, "client", *E.CLIENT)
+        E._person(c, "father", *E.FATHER)
+        S4.draw(c, t, P_, B.INK)
+        s.write_to_png(os.path.join(fr, "f%03d.png" % i))
+    wav = os.path.join(out, "_sound.wav"); sound_v3(wav)
+    mp = os.path.join(out, "bb_10_1_v4.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fr, "f%03d.png"),
+                    "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", mp], check=True)
+    print("wrote", mp)
+
+
 if __name__ == "__main__" and __import__("sys").argv[1:] == ["v3"]:
     main_v3()
+if __name__ == "__main__" and __import__("sys").argv[1:] == ["v4"]:
+    main_v4()
