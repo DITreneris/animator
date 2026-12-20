@@ -25,3 +25,12 @@ picture, each loop frame laid in by out = black + (white - black) x picture (bez
     ffmpeg -ss 2.0 -i <P4 take> -t 1.2 -vf "scale=1080:1920:flags=lanczos,fps=30" ... p4_cut_v1_1080.mp4
     ffmpeg -i <P3a take> -vf "trim=end_frame=96,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps=30" ... p3a_loop_v1_1080.mp4
     python3 p3c_pendant_fix.py <P3c take> p3c_v1b_1080.mp4
+
+## P5 in the studio (20 Dec, Tomas "good!")
+
+`p5_redress.py <P5 take> <out.mp4> [still]`: the take is the master (Tomas: "mums reikia derintis prie šito"). Its
+flat cream wall and floor are found per frame by a flood fill from the frame edges, bounded by the ink outlines, and
+replaced by the studio plate (`../split/studio_downtime_s2.py`, variant C, no furniture) with the v3 rug under the
+take's furniture (its own soft shadows land on it). The news screen shows UptimeZ HQ (the canon building, day, roof
+terrace and top floors: `studio_downtime_s2.uptimez_hq`; Tomas: "TV kadras turi rodyti kažką iš UptimeZ").
+Stills: `p5_studio_v1_trio.png`, `p5_studio_v2_f0.png`. The scene needs nothing more (Tomas).
