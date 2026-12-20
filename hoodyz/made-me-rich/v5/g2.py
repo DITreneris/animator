@@ -429,7 +429,7 @@ def hoody_arm(c, sh, tgt, s, shape='mitt', ts=1, cup=None, q=None, hk=1.0, bd=No
     return wr, d, bottom
 
 
-def hoody_steps(c, x, seat_y, feet_y, cup_state, expr, k=CUP_K_HELD):
+def hoody_steps(c, x, seat_y, feet_y, cup_state, expr, k=CUP_K_HELD, gaze=0):
     """Hoody seated on the steps, ONE function for shots 5, 13 and 14 (it was two copies): the cup in his screen-right
     fist on his knee, the other hand on his knee. Both arms solved in reach and drawn over his legs.
     Returns (the cup's mouth, the cup's bottom)."""
@@ -438,7 +438,7 @@ def hoody_steps(c, x, seat_y, feet_y, cup_state, expr, k=CUP_K_HELD):
     tR = reach(shR, (x + 30 * s, seat_y + 140 * s), .80, L)                                # the cup on his right knee, in front of his jeans (out to the side the cat hid it)
     tL = reach(shL, (x - 60 * s, seat_y + 40 * s), .78, L)                                # the hand on his left knee
     CV.FREE.clear(); CV.FREE.update({1: (tR, _lowbend(shR, tR, 112 * s, 104 * s, 1), None, -1), -1: (tL, _lowbend(shL, tL, 112 * s, 104 * s, -1), None, 1)})
-    c.save(); c.rectangle(0, 0, W, seat_y - 20 * s); c.clip(); CV.hoody2(c, x, gy, s, expr, 'light', arms=('free', 'free')); c.restore(); CV.FREE.clear()
+    c.save(); c.rectangle(0, 0, W, seat_y - 20 * s); c.clip(); CV.hoody2(c, x, gy, s, expr, 'light', arms=('free', 'free'), gaze=gaze); c.restore(); CV.FREE.clear()
     legs_seated(c, x, seat_y, feet_y, s, CV.JEANS, CV.SHOE)
     hoody_arm(c, shL, tL, s, 'mitt', 1, q=-1)
     wr, d, bottom = hoody_arm(c, shR, tR, s, ts=-1, cup=(k, cup_state), q=1)

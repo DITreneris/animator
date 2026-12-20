@@ -119,7 +119,8 @@ def motion_shots():
     """The approved motion of shots 6, 8 and 9, every frame, as g4 shot tuples (the camera is the shot's own per frame)."""
     sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
     out = []
-    for n, fn, nf in (('6', SB.shot6, 60), ('8', SB.shot8, 75), ('9', SB.shot9, 45)):
+    import swing_t7 as T7
+    for n, fn, nf in (('6', SB.shot6, 60), ('8', SB.shot8, 75), ('9', SB.shot9, 45), ('11', T7.shot11, 75)):
         for lf in range(nf):
             M, cam_ = fn(lf); out.append(('%s.%02d' % (n, lf), 'motion', M, cam_, 'ITS MONEY', {}, [], False))
     return out

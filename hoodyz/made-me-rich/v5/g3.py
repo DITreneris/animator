@@ -37,9 +37,9 @@ def frame(bg='street'):
 LAST_CUP = [None]                                                                          # the cup's bottom in the last steps shot (for the claw, the coin)
 
 
-def hoody_on_steps(c, cup_state, expr='hopeful', x=330):
+def hoody_on_steps(c, cup_state, expr='hopeful', x=330, gaze=0):
     """Hands round (13 Dec): g2.hoody_steps, the one steps staging for shots 5, 13, 14."""
-    mouth, bottom = g2.hoody_steps(c, x, SEAT_Y, FEET_Y, cup_state, expr)
+    mouth, bottom = g2.hoody_steps(c, x, SEAT_Y, FEET_Y, cup_state, expr, gaze=gaze)
     LAST_CUP[0] = bottom
     P.sign(c, SC.STREET_PROPS[1][1][0], FEET_Y - 4, .62)
     C.ST.cat(c, SC.STREET_MARKS['cat'][0] + 40, FEET_Y - 70, CS, 'awake', look=-1)

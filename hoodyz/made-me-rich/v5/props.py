@@ -24,6 +24,7 @@ txt = SC.text
 # ---------------------------------------------------------------- money
 def bill(c, x, y, k=1.0, rot=0.0):
     """A $100 note (no real currency design): green, a pale frame, 100 in two corners, a round seal with a star. Centre (x, y)."""
+    if BILL_V2[0]: return bill_bent(c, x, y, k, rot)
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k)
     rr(c, -110, -50, 220, 100, 8); fs(c, NOTE, 6)
     rr(c, -96, -38, 192, 76, 6); c.set_source_rgb(*NOTE_D); c.set_line_width(3); c.stroke()
@@ -32,6 +33,45 @@ def bill(c, x, y, k=1.0, rot=0.0):
     for i in range(1, 10): a = -math.pi / 2 + i * math.pi / 5; r = 18 if i % 2 == 0 else 8; c.line_to(r * math.cos(a), r * math.sin(a))
     c.close_path(); c.set_source_rgb(*NOTE_D); c.fill()
     txt(c, '100', -66, -20, 24, NOTE_D); txt(c, '100', 66, 22, 24, NOTE_D)
+    c.restore()
+
+
+BILL_V2 = [True]                                                        # 20 Dec (Tomas: "rekvizitas banknoto, svarbi detalė"; sheet "tinka"): the v2 note everywhere; False draws the star note
+NOTE2, NOTE2_D, NOTE2_L = hx('82db92'), hx('287346'), hx('c7f6a7')
+
+
+def bill_v2_flat(c):
+    """The redesigned $100 (no real currency design), centred, unit scale, 2.35:1: square-ish corners, a dark green
+    inner border, a bigger medallion with a bold $, heavier 100s, one crease and a lifted corner. Flat colours."""
+    rr(c, -117.5, -50, 235, 100, 3); fs(c, NOTE2, 5)
+    rr(c, -103, -38, 206, 76, 2); c.set_source_rgb(*NOTE2_D); c.set_line_width(3.4); c.stroke()
+    ell(c, 0, 0, 34, 34); fs(c, NOTE2_L, 4)
+    txt(c, '$', 0, 2, 50, NOTE2_D)                                                                       # audit 20 Dec: +14 %
+    txt(c, '100', -70, -19, 30, NOTE2_D); txt(c, '100', 70, 21, 30, NOTE2_D)
+    c.move_to(38, -50); c.line_to(30, 50); c.set_source_rgba(*NOTE2_D, .6); c.set_line_width(3); c.stroke()         # the crease (audit: stronger)
+    c.move_to(117.5, -50); c.line_to(117.5, -20); c.line_to(92, -50); c.close_path()                                    # the lifted corner (audit: +25 %, lighter)
+    c.set_source_rgb(*hx('c4f3cb')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(3); c.stroke()
+
+
+_BILL_TEX = {}
+def bill_bent(c, x, y, k=1.0, rot=0.0, bend='flat', amt=1.0):
+    """The v2 note bent like paper (states A flat, B 'c' both ends toward the camera, C 's' opposite corners), up to
+    ~8 % of its width; the whole artwork follows the bend (drawn flat once, then in 28 vertical strips)."""
+    if bend == 'flat' or amt == 0:
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k); bill_v2_flat(c); c.restore(); return
+    R = 3.0; key = R
+    key = (R, 'v2b')
+    if key not in _BILL_TEX:
+        S = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(260 * R), int(130 * R)); cc = cairo.Context(S)
+        cc.scale(R, R); cc.translate(130, 65); bill_v2_flat(cc); _BILL_TEX[key] = S
+    S = _BILL_TEX[key]; N = 140; A = 20 * amt                                          # 20 units = 8.5 % of 235
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k)
+    for i in range(N):
+        x0 = -130 + 260 * i / N; x1 = -130 + 260 * (i + 1) / N; u = ((x0 + x1) / 2) / 117.5        # -1 .. 1 along the note
+        if bend == 'c': dy, sy = -A * u * u, 1 + .07 * amt * u * u
+        else: dy, sy = A * math.sin(math.pi * u * .9), 1 + .05 * amt * math.sin(math.pi * u * .9)
+        c.save(); c.rectangle(x0 - .6, -80, x1 - x0 + 1.2, 160); c.clip()
+        c.translate(0, dy); c.scale(1, sy); c.scale(1 / R, 1 / R); c.set_source_surface(S, -130 * R, -65 * R); c.paint(); c.restore()
     c.restore()
 
 
