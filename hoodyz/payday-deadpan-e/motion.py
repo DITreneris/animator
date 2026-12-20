@@ -216,22 +216,26 @@ def _human(f):
     return x,y
 def working_hand(f):
     if f<=446 or f>=603:return handle(f)
-    return keyed(f,[(446,handle(446)),(455,(413,1455)),(465,(450,1489)),(469,(450,1489)),
-                    (483,(355,1416)),(493,(316,1427)),(545,(316,1427)),(551,(313,1416)),(557,(315,1428)),(579,(315,1428)),(588,(315,1430)),(595,(333,1436)),(603,handle(603))])
+    return keyed(f,[(446,handle(446)),(457,(405,1458)),(469,(392,1452)),
+                    (483,(340,1428)),(493,(316,1427)),(545,(316,1427)),(551,(313,1416)),(557,(315,1428)),(579,(315,1428)),(588,(315,1430)),(595,(333,1436)),(603,handle(603))])
 def regrip(f):return ramp(f,590,603)
 def payday_radius(f):
     return 1.18*(36+2*hold(f,472,490,543,557))
 def last_coin(f):
-    if f<=469:return (497,1489)
-    if f<543:
-        h=working_hand(f)
-        return xy((h[0]+47,h[1]),(h[0]+27,h[1]-45),ramp(f,469,487))
+    # r4: the payday coin stays on the tray. Hoody gets the frame (award.py);
+    # MY AI lifts the coin off the tray to its own chest.
+    if f<=549:return (497,1489)
     if f>=557:return chest(f)
-    u=ramp(f,543,557)
-    return 343+207*u,1382+74*u-16*sin(pi*u)
+    u=ease01(ramp(f,549,557));x,y=chest(557)
+    return 497+(x-497)*u,1489+(y-1489)*u-22*sin(pi*u)
+def ease01(t):return t*t*(3-2*t)
 def chest(f):return bot(f)[0],elevation(f)-130*S
+HAND_OVERRIDE=[None]     # r4: award.hand, MY AI's left hand while it handles the frame
 def claw(f,q):
     x,y=bot(f)
+    if q==-1 and HAND_OVERRIDE[0] and not 557<f<POST[1]+6:
+        h=HAND_OVERRIDE[0](f)
+        if h is not None:return h
     if q==-1 and 557<f<POST[1]+6:
         # r3b: the hand rides on the coin while it turns, pushes it into the slot, lets go.
         cx,cy=post_coin(min(f,POST[1]-.01))

@@ -322,23 +322,38 @@ def ai(c,f):
     tilt=-5*hold(f,495,522,544,557)+3.6*respond(f)
     tilt+=7*sin(pi*(f-579)/3.5)*hold(f,579,580,585,589)   # r3b: a happy wiggle with the thumb
     R.A.myai(c,x,y,S,eye='open',look=(-7*spot,12*verify+8*spot+8*respond(f)),arms=(None,None),turn=turn,tilt=tilt)
-    if 538<=f<557 or 559<=f<POST[1]+5:
-        t=hold(f,538,547,556,558)+hold(f,559,562,POST[1],POST[1]+4)
+    if 549<=f<557 or 559<=f<POST[1]+5:
+        t=hold(f,549,553,556,558)+hold(f,559,562,POST[1],POST[1]+4)
         dot(c,*chest(f),23*t,'18293A',3)
         box(c,x-18,chest(f)[1]-4,36,8,'FEC62D',4)
     for q in (-1,1):
         a,e,h=robot_arm(f,q)
         pipe(c,[a,e,h],milk,20,4.7)
-        if q==-1 and 540<=f<POST[1]:continue
+        if q==-1 and 549<=f<POST[1]:continue
+        if q==-1 and award_holds(f):continue          # r4: drawn over the frame (award_glove)
         if f>=579 and q==1:
             u=ramp(f,579,589)
             glove(c,h,milk,.76+.20*u,q,'thumb',q*.07)
-        elif 522<=f<536 and q==-1:
-            glove(c,h,milk,.78,q,'palm',-.11)
-        elif 536<=f<540 and q==-1:
-            glove(c,h,milk,.80,q,'hold',-.10)
         elif any(l.dock-4<=f<l.delivery(q)[1]+2 for l in LOADS):
             glove(c,h,milk,.86,-q,'carry')
         else:
             dot(c,*h,17,milk,4.5)
             dot(c,h[0]-q*10,h[1]-9,8,milk,3.8)
+
+# ---------------------------------------------------------------- r4: the award frame
+import award as AW
+HAND_OVERRIDE[0]=AW.hand
+def award_holds(fa):
+    return (AW.PICK<=fa<AW.GIVE[1]) or fa>=AW.TAKE[1]
+def award_back(c,fa):
+    AW.nail(c)
+    centre,ang,state=AW.where(fa)
+    if state=='wall':AW.draw(c,centre,ang)
+def award_front(c,fa,fb):
+    centre,ang,state=AW.where(fa,fb)
+    if state=='wall':return
+    AW.draw(c,centre,ang)
+    if state=='palm' and fb<AW.TAKE[1]+2:AW.thumb(c,fb)
+    if award_holds(fa):
+        h=claw(fa,-1)
+        glove(c,h,milk,.80,-1,'hold',pi-.06)
