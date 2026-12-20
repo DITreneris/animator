@@ -208,9 +208,15 @@ def install():
         a, heads, cam = frame(sid, False)
         base = Image.fromarray(a).convert("RGBA")
         if sid in cuts:
-            base.alpha_composite(Image.open(cuts[sid]))
+            cut_im = Image.open(cuts[sid]).convert("RGBA")
+            if CLIENT_OIL[0] and sid in CLIENT_BOX:
+                cut_im = _oil(cut_im, CLIENT_BOX[sid])
+            base.alpha_composite(cut_im)
         else:
-            base.alpha_composite(_moved(donc, T.CAMS[DON_FROM[0]], cam))
+            cut_im = _moved(donc, T.CAMS[DON_FROM[0]], cam)
+            base.alpha_composite(cut_im)
+        if sid in SIGNED:
+            base = _signed_page(base, cut_im).convert("RGBA")
         rgb = np.asarray(base.convert("RGB"))
         h, w = rgb.shape[:2]
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
@@ -222,6 +228,61 @@ def install():
 
 
 POSE_SHOTS = ("2.3", "2.4", "5.3", "5.4", "7.1", "7.2")
+CLIENT_OIL = [True]          # D-V4-1 (Tomas 20 Dec: B): the Client's hands in the cut-outs as his E14 oil, not skin
+CLIENT_BOX = {"2.3": (285, 480, 415, 665), "2.4": (185, 560, 295, 745)}
+SIGNED = {"7.2"}             # V4.2: the page after 7.1 is the signed page (bb_state), not the OFFER
+
+
+def _oil(im, box):
+    """the skin inside box turned to the client_ps hand oil, its light and shade kept (the watch untouched)"""
+    a = np.asarray(im).astype(float).copy()
+    x0, y0, x1, y1 = box
+    r = a[y0:y1, x0:x1]
+    skin = (r[..., 0] > r[..., 1]) & (r[..., 1] > r[..., 2]) & (r[..., 0] - r[..., 2] > 40) & (r[..., :3].sum(-1) > 330) \
+        & (r[..., 1] > 0.66 * r[..., 0])                     # not the page's red letters
+    page = ndimage.binary_fill_holes(ndimage.binary_closing(r[..., :3].min(-1) > 215, iterations=3))
+    page = ndimage.binary_opening(page, iterations=2)
+    red = ndimage.binary_dilation((r[..., 0] > 150) & (r[..., 1] < 110), iterations=2)
+    skin &= ~(page & red)                                     # on the page, its letters and their soft edge stay red
+    rim = ndimage.binary_dilation(skin, iterations=2) & (r[..., 0] > r[..., 2] + 15) & (r[..., :3].sum(-1) > 200) & ~page
+    skin |= rim                                               # off the page, the hand's soft edge goes with it
+    if r.shape[-1] == 4:
+        skin &= r[..., 3] > 0
+    lum = r[..., :3].mean(-1) / 200.0
+    oil = np.array([54, 31, 18], float)
+    for i in range(3):
+        ch = r[..., i]
+        ch[skin] = np.clip(oil[i] * (0.75 + 0.6 * (lum[skin] - 0.8)) + 6, 0, 255)
+    a[y0:y1, x0:x1] = r
+    return Image.fromarray(a.astype(np.uint8), im.mode)
+
+
+def _signed_page(base, cut_im):
+    """the page in Don's hands repainted as 7.1's: the word APPROVED and a signature (the page: the cut-out's white)"""
+    from PIL import ImageDraw, ImageFont
+    a = np.asarray(base.convert("RGB")).astype(int)
+    white = (a.min(-1) > 215) | ((a[..., 0] > 150) & (a[..., 1] < 90))      # the paper and its red letters
+    reg = np.asarray(cut_im)[..., 3] > 200
+    lab, n = ndimage.label(ndimage.binary_closing(white & reg, iterations=2))
+    if not n:
+        return base
+    sz = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    m = lab == (1 + int(np.argmax(sz)))
+    ys, xs = np.where(m)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    out = base.copy(); d = ImageDraw.Draw(out)
+    d.rectangle((x0 + 1, y0 + 1, x1 - 1, y1 - 1), fill=(250, 249, 244))
+    try:
+        f = ImageFont.truetype("DejaVuSans-Bold.ttf", max(6, int((x1 - x0) * 0.17)))
+    except Exception:
+        f = None
+    tw = d.textlength("APPROVED", font=f)
+    d.text(((x0 + x1 - tw) / 2, y0 + (y1 - y0) * 0.18), "APPROVED", fill=(190, 30, 30), font=f)
+    sy = y0 + (y1 - y0) * 0.68
+    pts = [(x0 + (x1 - x0) * (0.25 + 0.5 * t / 12), sy + (2.5 if t % 2 else -2.5)) for t in range(13)]
+    d.line(pts, fill=(40, 30, 25), width=1)
+    d.line(((x0 + (x1 - x0) * 0.2, sy + 5), (x0 + (x1 - x0) * 0.8, sy + 5)), fill=(40, 30, 25), width=1)
+    return out
 
 
 if __name__ == "__main__":

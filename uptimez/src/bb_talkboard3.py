@@ -275,6 +275,42 @@ STAMP_IN = [None]
 OPENING_V41 = [True]
 
 
+def client_look():
+    """D-V4-1 (Tomas 20 Dec: B): the Client's E14 garage look (oil, the palm print, the red rag) in every shot, as on
+    the terrace takes, 2.2 and 6.2; the board's E15/E16 modules switch the clean look on (da_set, rv_layouts)"""
+    import client_ps as cp
+    import rv_layouts as rl
+    import client_of as cof
+    cp.CLEAN[0] = False
+    cp.overlay = rl._overlay0
+    cof.POCKET_RAG[0] = True
+
+
+def drawn():
+    """V4.2: what the board draws, per shot and thing, as the code is set now (for bb_state.gate)"""
+    import client_ps as cp
+    import bb_board_hands as H
+    d = {}
+    look = "clean" if cp.CLEAN[0] else "oil"
+    for sid in ("2.3", "2.4", "5.1"):
+        d.setdefault(sid, {})["client"] = look
+    for sid in ("1.1a", "1.2", "1.3", "2.2", "3.1", "6.2", "10.2"):       # the takes and the code clips: his E14 oil
+        d.setdefault(sid, {})["client"] = "oil"
+    d.setdefault("8.3", {})["client"] = "oil+soot"
+    for sid in ("2.3", "2.4", "5.3", "5.4"):
+        d.setdefault(sid, {})["page"] = "offer"
+    d.setdefault("7.1", {})["page"] = "signing"
+    d.setdefault("7.2", {})["page"] = "signed" if "7.2" in H.SIGNED else "offer"
+    d.setdefault("9.1", {})["page"] = "signed"
+    for sid in ("8.3", "9.1", "9.2", "9.3", "9.4"):                        # sequence D: drawn after the bang
+        d.setdefault(sid, {})["room"] = "blown"
+    d.setdefault("9.5", {})["room"] = ROOM_95[0]
+    return d
+
+
+ROOM_95 = ["whole"]          # V4.4 draws 9.5 in the blown room
+
+
 def setup():
     """the board's globals for v3: clips as takes, the dropped shots, the sound hooks"""
     B.OUT = OUT
@@ -307,6 +343,7 @@ def setup():
     # tape at 0.5 s; 5.2: the robot stopped at 1.15 s) to the line's end + 0.4 s; heads measured on the clips' frames
     B.CLIP_LINES.update({"2.1": ("Don", "Watch me, Dad.", (437, 395), 0.5, 1.6),
                          "5.2": ("robot", "Human approval required.", (275, 215), 1.15, 2.47)})
+    client_look()
     import bb_board_hands
     bb_board_hands.install()              # Don's and the Client's hands: Gemini cut-outs (20 Dec)
 
@@ -348,6 +385,11 @@ def sheet():
 
 if __name__ == "__main__":
     setup()
+    import bb_state
+    bb_state.selftest()
+    for f in bb_state.gate(drawn()):
+        print("STATE", *f)
+    bb_state.sheet(drawn(), os.path.join(EP, "v4", "bb_v4_2_state.png"))
     import bb_talkboard
     orig_main = bb_talkboard.main
     ok = orig_main()
