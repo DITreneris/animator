@@ -115,3 +115,60 @@ def shake(spec, sid, t):
         return h
     sp["draw"] = d
     return sp
+
+
+# ---- lip sync (20 Dec, grill: as The Offer: Rhubarb cues -> the series mouths, iwry_mouths) --------------------------
+VISEME = {"A": "M", "B": "C", "C": "E", "D": "A", "E": "O", "F": "U", "G": "F", "H": "E", "X": None}   # of_film's map
+LIP_AHEAD = 2 / 30.0                       # the mouth 2 frames ahead of the sound (The Offer v3)
+MOUTH = {}                                 # who -> code, for this drawing
+_CUES = {}
+DON_MOUTH_AT = (0.0, 30.0, 0.80)           # Don's mouth from his head point, rig units at s 1 (dx, dy, size): checked on a still
+
+
+def mouth_at(key, t_line):
+    """the mouth code `t_line` s after the take starts (None outside it)"""
+    import json
+    import os
+    import rv_talkboard2 as T
+    if key not in _CUES:
+        p = os.path.join(T.VOX, "visemes", "%s.json" % key)
+        _CUES[key] = json.load(open(p))["mouthCues"] if os.path.exists(p) else []
+    tt = t_line + LIP_AHEAD + 0.5 / 15
+    for cu in _CUES[key]:
+        if cu["start"] <= tt < cu["end"]:
+            return VISEME.get(cu["value"])
+    return None
+
+
+@contextlib.contextmanager
+def speaking(mouths):
+    """mouths: {"don": code, "father": code}: Don's drawn after his rig in its own matrix, scaled with him; Father's
+    through dh_cast.MOUTH_CODE (episode 13's hook)"""
+    import don_ps as dp
+    import dh_cast as dc
+    import iwry_mouths as im_
+    keep_don, keep_f = dp.don, dc.MOUTH_CODE[0]
+    dc.MOUTH_CODE[0] = mouths.get("father")
+    code = mouths.get("don")
+    if code:
+        orig = dp.don
+
+        def don(k, x, feet, s=0.60, *a, **kw):
+            o = orig(k, x, feet, s, *a, **kw)
+            hx, hy = o["head"][:2]
+            dx, dy, sz = DON_MOUTH_AT
+            c = k.c
+            c.save(); c.translate(hx + dx * s, hy + dy * s); c.scale(s * sz / 0.6, s * sz / 0.6)
+            im_.mouth(k, 0, 0, code, kit_skin("DON"), erase=(20, 15), seed=530)
+            c.restore()
+            return o
+        dp.don = don
+    try:
+        yield
+    finally:
+        dp.don, dc.MOUTH_CODE[0] = keep_don, keep_f
+
+
+def kit_skin(name):
+    import kit
+    return kit.PEOPLE[name]["skin"]
