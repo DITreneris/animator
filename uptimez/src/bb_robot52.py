@@ -83,6 +83,7 @@ def reach_angles(k_probe, x):
     return best
 
 
+V = 4                           # v4: no HR badge; v3: the clip the board used until 20 Dec
 ROBOT_X, ROBOT_F = 478.0, 418.0  # v2 (19 Dec, an outside review: v1 at 462 was drawn OVER the throne it
                                 # stood behind). The path runs along the back strip (feet 418, between the wall at 400 and
                                 # the throne's base at 438-478), the throne drawn again over it (occlusion); it stops with
@@ -132,6 +133,9 @@ def scene(dur=2.2, fps=30):
     for f in os.listdir(fr):
         os.remove(os.path.join(fr, f))
     s0 = 0.48
+    if V >= 4:                                            # v4 (20 Dec, Tomas): no HR badge in E17 (Sofía has it, E16 2.5)
+        _rm = rp.dq.rm; _old = _rm.robot                  # rv_keys._no_hr_badge, inline (its imports clash here)
+        _rm.robot = lambda *a, **kw: _old(*a, **dict(kw, badge=False))
     for i in range(int(dur * fps)):
         t = i / fps
         x = 360 + (ROBOT_X - 360) * ease_out(t, *T_ROLL)
@@ -178,7 +182,7 @@ def scene(dur=2.2, fps=30):
         c.set_source_surface(front, 0, 0); c.paint()                        # the throne in front of both
         out.write_to_png(os.path.join(fr, "f%03d.png" % i))
     wav = os.path.join(OUT, "_sound.wav"); sound(wav, dur)
-    mp = os.path.join(OUT, "bb_5_2_v3.mp4")
+    mp = os.path.join(OUT, "bb_5_2_v%d.mp4" % V)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", os.path.join(fr, "f%03d.png"),
                     "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", mp], check=True)

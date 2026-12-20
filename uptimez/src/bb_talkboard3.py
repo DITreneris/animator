@@ -62,9 +62,10 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
          "2.2": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 0.0, 1.6, False),
          "3.1": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 1.6, 2.6, False),
-         "5.2": (os.path.join(RW, "robot52", "bb_5_2_v3.mp4"), 0.0, 2.47, True),
+         "5.2": (os.path.join(RW, "robot52", "bb_5_2_v4.mp4"), 0.0, 2.47, True),     # v4: no badge
          "6.2": (os.path.join(RW, "cross62", "bb_6_2_v6.mp4"), 0.0, 2.9, False),     # v6: R3, she ends in front of the Client
          "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),     # V4.7: d_cut() in setup
+         "9.5": (os.path.join(RW, "shot95", "bb_9_5_v1.mp4"), 0.0, 2.27, False),      # P7 seg 2: smile to the voice, no badge
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
@@ -447,14 +448,17 @@ def scoot(c, sid, heads):
         return
     import random
     rnd = random.Random(33)
-    x1, x2, fl = 548.0, 462.0, 418.0                 # chair1 -> chair2 (bb_shots.M), the floor
+    (x1, f1), (x2, f2) = B.P.M["chair1"], B.P.M["chair2"]
+    dx, dy = x2 - 462.0, f2 - 418.0                  # the lines were drawn for mark 2 at (462, 418)
+    ang = math.atan2(f1 - f2, x1 - x2)               # back toward mark 1
     c.save(); c.set_line_cap(1)
     c.set_source_rgba(0.12, 0.10, 0.09, 0.8); c.set_line_width(1.8)
-    for i, y in enumerate((305, 318, 331)):                             # speed lines beside his back, trailing right
-        a = 512 + 4 * (i % 2); c.move_to(a, y); c.line_to(a + 30 + 8 * (i % 2), y); c.stroke()
+    for i, y in enumerate((305, 318, 331)):                             # speed lines beside his back, trailing to mark 1
+        a = 512 + 4 * (i % 2) + dx; y = y + dy; ln = 30 + 8 * (i % 2)
+        c.move_to(a, y); c.line_to(a + ln * math.cos(ang), y + ln * math.sin(ang)); c.stroke()
     for i in range(5):                                                   # dust along the floor, thinning to mark 1
         u = i / 4.0
-        x = x2 + 60 + (x1 - x2 - 40) * u
+        x = x2 + 45 + (x1 - x2 - 45) * u; fl = f2 + (f1 - f2) * u
         c.save(); c.translate(x + rnd.uniform(-2, 2), fl - 2); c.scale(7 - 3 * u, 2.6 - 1.0 * u)
         c.arc(0, 0, 1, 0, 6.283); c.restore()
         c.set_source_rgba(0.80, 0.74, 0.64, 0.8 - 0.45 * u); c.fill()
@@ -570,6 +574,13 @@ def setup():
     if EYES_V45[0]:
         eye_keys()
     B.PROPS_EXTRA.append(rattle)
+    if CHAIR2_V48[0]:                     # 20 Dec, Tomas: "susimala Dad, kėdė, sostas": mark 2 off the throne's footprint,
+        (nx, nf) = CHAIR2_V48[0]          # in front of it on the open floor; his Gemini hands go with him (cam C, x2.1)
+        import bb_board_hands as _bh
+        cx, cf = B.P.M["chair2"]
+        off = (round((nx - cx) * 2.1), round((nf - cf) * 2.1))
+        B.P.M["chair2"] = (nx, nf)
+        _bh.FROM["3.3"] = ("3.3", off); _bh.FROM["7.3"] = ("3.3", off)
     if SCOOT_ON[0]:
         B.SPLIT["3.3"] = ["trail", "still"]
         B.SPLIT_W["3.3"] = [0.15, 0.85]
@@ -590,6 +601,10 @@ def setup():
     client_look()
     import bb_board_hands
     bb_board_hands.install()              # Don's and the Client's hands: Gemini cut-outs (20 Dec)
+    if NO_BADGE_E17[0]:                   # 20 Dec, Tomas: "No badge anywhere": its HR card is Sofía's (E16 2.5); last, so
+        import robot_ps as _rp            # nothing set up after it wraps the robot again
+        _rm = _rp.dq.rm; _old = _rm.robot
+        _rm.robot = lambda *a, **kw: _old(*a, **dict(kw, badge=False))
 
 
 def sheet():
@@ -631,6 +646,8 @@ def sheet():
 # up in it (pose "show", sofia_pose_library A15 "offering a business card" = row pinch); the robot looks at the card,
 # leans in to it, then looks away LEFT (back to Don, off frame). No new gesture for the robot: look + tilt only.
 CARD41_ON = [True]
+NO_BADGE_E17 = [True]
+CHAIR2_V48 = [(470.0, 545.0)]
 CARD41_HAND = (-70, -165)   # low enough that her bubble at mouth height clears the card
 CARD41_DROP = 7
 CARD41_XY = [(253.3, 393.8)]
