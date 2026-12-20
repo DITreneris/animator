@@ -301,3 +301,33 @@ def paste_at(k, pid, rec):
     if ok:
         PASTED.append(("father", pid))
     return ok
+
+
+class props_only(object):
+    """the held things drawn where the canon's holds put them, without the canon's hands (a Gemini cut-out goes on top):
+    canon_hands.clutch / sheet_hold, rv_hands.clutch_draw and hands_ps.draw are no-ops, the gate paused."""
+    def __enter__(self):
+        import canon_hands as ch
+        import rv_hands as rh
+        import hands_ps as hp
+        self.mods = [(ch, "clutch"), (ch, "sheet_hold"), (rh, "clutch_draw"), (hp, "draw")]
+        self.keep = [getattr(m, n) for m, n in self.mods]
+        for m, n in self.mods:
+            setattr(m, n, lambda *a, **kw: None)
+        self.sp = rh.second_pass(); self.sp.__enter__()
+        return self
+
+    def __exit__(self, *a):
+        self.sp.__exit__(*a)
+        for (m, n), f in zip(self.mods, self.keep):
+            setattr(m, n, f)
+
+
+def lay(k, pid, x, feet, s):
+    """paste_pose + the gate's record of it (the shot's own draw calls it last)"""
+    if DRY[0]:
+        return False
+    ok = paste_pose(k, pid, x, feet, s)
+    if ok:
+        PASTED.append(("father", pid))
+    return ok

@@ -255,13 +255,19 @@ def s14b():
         B.contact(k, fx, FATHER_14B[1], 34)
         B.contact(k, CHAIR[0], CHAIR[1], 34)
         p2.chair(k, CHAIR[0], CHAIR[1], CS, "tilt")             # on its mark: the thing first
-        o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_14B[1], B.F_S, pose=pose, look=(0.8, 0.6)), (1,))
+        import rv_gemini_hands as gh
+        gem = "F2" in gh.POSES_ON                              # 20 Dec (step 7, G5): both hands = the Gemini paint
+        o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_14B[1], B.F_S, pose=pose, look=(0.8, 0.6)),
+                                     (0, 1) if gem else (1,))
         import canon_hands as ch
         h1 = held[1]
         P = _corner()
         x_, y_, d_, w_ = rh._local(k, h1)
         rh.prop(k, "the chair's back", P[0] - 6, P[1] - 4, 44 * CS, 30)
-        ch.clutch(k, P[0], P[1], w_, h1["skin"], h1["arm"])
+        if gem:
+            gh.lay(k, "F2", fx, FATHER_14B[1], B.F_S)
+        else:
+            ch.clutch(k, P[0], P[1], w_, h1["skin"], h1["arm"])
         h["father"] = o_f["head"]
         o_d = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, 8, 0), face="neutral",
                               look=(1.0, 0.6))

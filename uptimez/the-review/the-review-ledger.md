@@ -189,3 +189,4 @@ One row per version of anything. Written **before** the build. A version over bu
 | 20 Dec | hands 7 | Father FS2 seated (5.9, 5.2, 5.10, 1.6, 3.9) = Gemini paint; gate 0; Tomas "tinka" | committed |
 | 20 Dec | hands 7 G2 | Father FS1 palm 'no' (2.1, 2.3) = Gemini; cut redone with a hull after a clipped first paste; gate 0; Tomas "tinka" | committed |
 | 20 Dec | hands 7 G3 | Father FS3 invoice hold (5.3) = Gemini; palm outline inked by hand; gate 0; Tomas "tinka" | committed |
+| 20 Dec | hands 7 G5 | Father F1, F2, F6 (chair, report) = Gemini, body-only cuts; Father's hands all Gemini; gate 0; Tomas "tinka" | committed |
