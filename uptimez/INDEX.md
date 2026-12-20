@@ -51,7 +51,7 @@ Episodes in **story order** (STORYLINE.md, Season 1). Each folder holds its rend
 | — | *Office Noir 2: The Shadow of Fate* (New Year special) | [`office-noir-2/`](office-noir-2/) | `office-noir-2-script-v6.md` (current, release v28); concepts v1–v4; README section |
 | 8 | *The Best Candidate* | [`the-best-candidate/`](the-best-candidate/) | `the-best-candidate-interview-script-v1.md` … `v6.md` (v6 is current) |
 | 9 | *The Onboarding* | [`the-onboarding/`](the-onboarding/) | `the-onboarding-film-v21.md` (current: the film as built, shot by shot); `the-onboarding-script-v11.md`; concepts v1–v9; `storyline-proposal-act-b.md` (STORYLINE v3.2 decides). Release: animation v21 (`./build.sh ob`; v19's `uptimez_ob_anim_v19.mp4` kept) + cover `ob_cover_v1.png` |
-| 10 | *First Search* | [`first-search/`](first-search/) | `first-search-film-v35.md` (current: the film as built, shot by shot); film `fs_film35_540.mp4` (62.9 s; `fs_film36`–`v37` tail/limb fixes in `src/`); scripts v1–v10, concepts v1–v6 and premises v1–v3 kept |
+| 10 | *First Search* | [`first-search/`](first-search/) | `first-search-film-v39.md` (current, 20 Dec: v38's cold open + the v39 plan's fixes, the CASE CLOSED ending; 64.3 s, `src/fs_film39.py`); `first-search-v39-plan.md`; `first-search-film-v35.md` and v35's film kept; scripts v1–v10, concepts v1–v6 and premises v1–v3 kept |
 | — | *Office Noir 3: The Last Round* (Client's dream, between 10 and 11) | [`office-noir-3/`](office-noir-3/) | `office-noir-3-script-v73.md` (current; v1–v72 kept); `office-noir-3-concept-v1.md`; `ring-set.md`. Release: `office_noir_3_release_v6_540.mp4` (87.2 s; native 1080 rebuilt by `src/on3_native.py`), `on3_cover_v1.png` |
 | 11 | *One Star* (working title: Customer Success) | [`customer-success/`](customer-success/) | **Master:** `one_star_master_v13_540.mp4` + `one_star_cover_v1.png` (`one-star-master-v13.md`, 61.3 s); `one-star-shot-list-v19.md`; `one-star-gates-v19-r2.md` (GV/GP/GD/GH pass); `customer-success-script-v18.md` |
 | 12 | *Daddy's Home* | [`daddys-home/`](daddys-home/) | `daddys-home-script-v2.md` (current, generated from the eight scene sheets); `daddys-home-fix-plan-v1.md`, `daddys-home-bubble-lessons-v1.md`, `daddys-home-restaging-lessons-v1.md`; animation `daddys_home_anim_v7.mp4` (v8 scenes 3–4 restaged in `src/`; <90 s trim & 1080 master pending) |
@@ -90,7 +90,7 @@ Each episode has its own file prefix. Existing `_v1`, `_v2`… files stay untouc
 | `on2_*`, `noir2_cast`, `thumb_on2` | Office Noir 2 | `build.sh on2` |
 | `*_bc`, `bc_*`, `cand_bc`, `qa_bc*`, `sound_bc*` | The Best Candidate | `build.sh bc` |
 | `*_ob`, `ob_*`, `client_ob`, `qa_ob*`, `sound_ob*`, `thumb_ob` | The Onboarding | `build.sh ob` |
-| `fs_*`, `sound_fs*`, `thumb_fs` | First Search | `python3 fs_film35.py ../first-search 1080` |
+| `fs_*`, `sound_fs*`, `thumb_fs` | First Search | `python3 fs_film39.py ../first-search 1080` |
 | `*_on3`, `on3_*`, `film_on3*`, `board_on3`, `on3_native` | Office Noir 3 | `python3 on3_native.py` |
 | `cs_*`, `gates_os` | One Star (ep. 11) | `python3 cs_film_v13.py ../customer-success`, `python3 gates_os.py` |
 | `dh_*`, `gates_dh`, `dh_tailcheck` | Daddy's Home (ep. 12) | `python3 dh_film_v7.py 1..8`, `join` |
