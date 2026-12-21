@@ -124,7 +124,7 @@ void sceneDesk(int f){
  V h={final?290.:285.,final?487.:486+3*cos(.14*f)+2*arc(f,67,86)};double hs=.67;
  drawHood(h.x,h.y,hs);
  Em feel=receive?ANX:final?FLAT:(f>=132?SHY:f>=123?FLAT:WAIT);
- std::function<void()> drawBirdFn;
+ std::function<void()> drawBirdFn, noteFn;
  auto drawBoy=[&]{boy(h.x,h.y,hs,receive?-.045:final?-.018:.071*g0-.098*check,feel,eyedir,receive?6-9*arc(f,62,81):final?-3:8-8*g0,closed,(f>=46 && f<=51)?.83*arc(f,45,52):0,final?1.:receive?0.:-.94*check+.84*g0);};
  drawBoy();
  desktop();
@@ -169,13 +169,17 @@ void sceneDesk(int f){
   V hp=move(grip,{370,677},release);
   if(f>156)hp=move({390.5,542.5},{371,676},release);
   if(!(V7&&f>=153))hp=armIK(armR,hp,46,40,28);
-  profileNote({mx,my},ang,w,true);
+  auto noteInBeak=[=]{
+   profileNote({mx,my},ang,w,true);
+   if(f>=153){
+    save();T(mx,my);R(-.17*fly);S(.577,.577);
+    M(-15,-2);C(-14,-17,13,-17,15,-2);L(1,11);Z();paint(0xf9a52d,3.8);
+    rest();
+   }
+  };
+  noteInBeak();
   if(!(V7&&f>=153))pinchHand(hp,14.4,peach,3.5,ang);
-  if(f>=153){
-   save();T(mx,my);R(-.17*fly);S(.577,.577);
-   M(-15,-2);C(-14,-17,13,-17,15,-2);L(1,11);Z();paint(0xf9a52d,3.8);
-   rest();
-  }
+  if(V7&&f>=153)noteFn=noteInBeak;   // v7: the note goes back on top of the redrawn pigeon, in its beak
  }
  // phone surrender, pencil handover, last surrender
  V pa,ha,j,ja={142,651};
@@ -258,5 +262,6 @@ void sceneDesk(int f){
    cairo_set_source_surface(g,v7layer(std::string("key_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest();
    drawBoy();
    if(drawBirdFn&&(k[1]!='4'||k[2]=='n'))drawBirdFn();
+   if(noteFn)noteFn();
  }
 }

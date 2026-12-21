@@ -152,7 +152,18 @@ void reaction(int f,int heartF=-1){
      cairo_set_source_surface(g,v7layer(n),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest(); };
    const char* k=f<330?"k2":f<380?"k1":"k3";
    layer(std::string("plate_")+k+".png");
-   if(k[1]!='2'){ V t2; flatHeart(295+off.x,721+off.y,1.32,k[1]=='1'?.5:1.,&t2); }
+   if(k[1]=='2'){
+     // K2: he starts at his pencil tip: a short stroke of the heart's left lobe ending exactly at the tip
+     double l=.06*e(f,283,306);
+     double a0=.205*2*pi; V e0={295-1.32*2.85*16*pow(sin(a0),3),721-1.32*.78*2.85*(13*cos(a0)-5*cos(2*a0)-2*cos(3*a0)-cos(4*a0))};
+     V tipG=V{244,700}+off;   // K2's pencil tip
+     if(l>.002){ save();T(295+off.x+tipG.x-e0.x-off.x,721+off.y+tipG.y-e0.y-off.y);S(1.32,1.32*.78);
+       for(int i=0;i<=40;i++){ double a=(.205-l+l*i/40.)*2*pi;
+         V p={-2.85*16*pow(sin(a),3),-2.85*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))};
+         if(i)L(p.x,p.y);else M(p.x,p.y);}
+       line(5.5,0xbe2c46);rest(); }
+   }
+   else { V t2; flatHeart(295+off.x,721+off.y,1.32,k[1]=='1'?.5:1.,&t2); }
    layer(std::string("hand_")+k+".png");
  }else{
  arm({164,611},leftJ,grip,43,blue,5.8);
