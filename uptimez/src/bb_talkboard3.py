@@ -36,7 +36,12 @@ D_BANG = 0.69 - D_IN
 # empty beats cut, measured on the clip (luminance, frame motion): the white flash 0.33 -> 0.20 s; the shoes' still
 # 6.0-6.3; the exit's standing 8.6-8.9; the exit from 9.8 (a tilted reframe and the Client's arm smearing, a Runway
 # artefact) to the smoke; the smoke wipe 1.2 -> 0.4 s. Kept spans, in the clip's own seconds:
-D_KEEP = [(0.0, 1.77), (1.90, 6.0), (6.3, 8.6), (8.9, 9.33), (11.0, 11.4)]   # 20 Dec: 8.9-9.8 -> 9.33 (the AI test,
+V6 = [os.environ.get("BB_V5") != "1"]   # v6 (21 Dec); BB_V5=1 builds v5 exactly as sent (bb_talkboard_v5.mp4)
+D_KEEP = [(0.0, 1.77), (2.45, 3.40), (3.90, 5.10), (5.70, 6.0), (6.3, 8.0), (8.9, 9.33), (11.0, 11.4)]   # v6 (21 Dec,
+# audits + Tomas "karpyti"): CCTV 2.0 -> 1.2 s (v6.1: from 2.45, after its own burst: "double explosion", 0.95 s), Sofía 1.8 -> 1.2 s, Pam 1.87 -> 1.27 s (8.6 -> 7.0 s); v5 below
+D_KEEP_V5 = [(0.0, 1.77), (1.90, 6.0), (6.3, 8.6), (8.9, 9.33), (11.0, 11.4)]
+if not V6[0]:
+    D_KEEP = D_KEEP_V5   # 20 Dec: 8.9-9.8 -> 9.33 (the AI test,
 # both: "a black triangle in the corner at 43 s": the smoke's dark edge rolling in from both sides before the wipe, and
 # the take's reframe jump at 9.34; the exit beat keeps its first 0.43 s)
 D_CUT_ON = [True]
@@ -45,7 +50,7 @@ D_CUT_ON = [True]
 def d_cut():
     """the clip with only D_KEEP, sound and picture, as its own file (the source untouched)"""
     src = os.path.join(RW, "act89", "bb_act89_D.mp4")
-    out = os.path.join(RW, "act89", "bb_act89_D_v47.mp4")
+    out = os.path.join(RW, "act89", "bb_act89_D_v6.mp4" if V6[0] else "bb_act89_D_v47.mp4")   # v6: its own cut
     if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(__file__):
         return out
     parts, labels = [], ""
@@ -71,7 +76,7 @@ SHAKE = (0.45, 12.0, 26.0, 0.08)     # (seconds, amplitude px at 540, Hz, punch-
 # the shoes' cut, with no walk between. Smoke puffs roll over each of those two cuts (0.36 s), so
 # they read as time passing in the smoke, not as a jump. Cartoon puffs grow over the cut and shrink away. Opt-in: SMOKE_ON[0] False plays the hard cuts as before.
 SMOKE_ON = [True]
-SMOKE_AT = (3.7667, 6.3)               # the cuts (CCTV -> Sofía, shoes -> Pam), in d_cut's own seconds (frame diff)
+SMOKE_AT = (2.72, 4.65) if V6[0] else (3.7667, 6.3)   # v6 cut (v5: 3.7667, 6.3)               # the cuts (CCTV -> Sofía, shoes -> Pam), in d_cut's own seconds (frame diff)
 SMOKE = (0.36, 1.0)                    # length, peak (1: the puffs at full size cover the cut)
 
 
@@ -182,7 +187,7 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
-OUT = os.path.join(EP, "bb_talkboard_v4.mp4")    # V4.8 (20 Dec): board v4 = this builder with V4.1-V4.7 on
+OUT = os.path.join(EP, "bb_talkboard_v6_1.mp4" if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
 
 
@@ -391,9 +396,10 @@ LIGHT = (_arms(os.path.join(TAKES, "rw_light_v1_seedance_4s_lips.mp4")),   # _li
 # its first frame; the cigar lit and the arm down, at 2x (2.4 s -> 1.0 s)
 DROP_TAKE = (_arms(os.path.join(TAKES, "rw_v3_seedance_8s_lips.mp4")),     # (bb_lips, 19 Dec), lost in V4.1
                           # 1.2: (in, out, speed)
-             [(1.1, 2.4, 2.2),    # the bill let go, falling (on the shoe at ~2.3)
-              (2.4, 4.3, 2.4),    # it burns at his shoe; his eyes go down to it (EYES), the rest of him deadpan
-              (4.3, 5.2, 1.15)])  # the stamp (at 4.75); the second stamp and the puff cut (Tomas: "dar šiek tiek
+             [(1.1, 2.4, 2.6 if V6[0] else 2.2),    # the bill let go, falling (on the shoe at ~2.3)
+              (2.4, 4.3, 5.0 if V6[0] else 2.4),    # it burns at his shoe; his eyes go down to it (EYES), the rest of him deadpan
+                                  # (v6, 21 Dec, audits: "3-6 s dead": x2.4 -> x4.0)
+              (4.3, 5.2, 1.5 if V6[0] else 1.15)])   # (v6: x1.15 -> x1.5)  # the stamp (at 4.75); the second stamp and the puff cut (Tomas: "dar šiek tiek
                                   # lėtokai", 20 Dec)
 EYES = (2.55, 4.5, [(326, 386, 358, 412), (364, 386, 398, 412)], (-0.22, 0.32))   # take time, eye boxes (540),
 # the pupils' shift (of the white's width, height): down and to his right foot (the fire), Tomas: "client gali reaguoti
@@ -689,7 +695,7 @@ def drawn():
     import bb_shot63 as S63
     dh = {"2.4": "page", "5.3": "page", "5.4": "page", "7.1": "signing", "7.2": "page",
           "5.1": "page" if H.PAGE_51[0] else "wad",
-          "3.1": "page" if "shot31" in CLIPS["3.1"][0] else "none",
+          "3.1": "page" if "shot31" in CLIPS.get("3.1", ("shot31",))[0] else "none",   # v6: dropped (no frames)
           "6.2": "page" if C62.DON_PAGE[0] else "none"}
     for sid, v in dh.items():
         d.setdefault(sid, {})["don_hand"] = v
@@ -703,7 +709,7 @@ def drawn():
 ROOM_95 = ["blown"]          # V4.4 (20 Dec): 9.5 is the Gemini paint of the blown room (bb_board_hands.BLOWN)
 
 
-def shutdown_card(path, name=True, arrow=None):
+def shutdown_card(path, name=True, arrow=None, pending=False):
     """D-V4-2 (Tomas 20 Dec: A): the robot's own screen asking for the one approval nobody gives: SHUTDOWN? the coffee
     machine, APPROVE, 1 pending. The robot's look (navy, its cyan). arrow: (dx, dy) from the card's right edge to the
     machine it means, drawn as the robot's dotted link (V4.3, cold read: "which machine?")"""
@@ -730,15 +736,22 @@ def shutdown_card(path, name=True, arrow=None):
     d.text((10 * Z, y * Z), "SHUTDOWN?", fill=(255, 255, 255, 255), font=f(17))
     d.text((10 * Z, (y + 21) * Z), "coffee machine", fill=(150, 225, 240, 255), font=f(9.5, False))
     py = y + 36
-    d.rounded_rectangle((10 * Z, py * Z, 80 * Z, (py + 18) * Z), radius=8 * Z, fill=(60, 190, 90, 255))
-    d.text((17 * Z, (py + 3) * Z), "APPROVE", fill=(255, 255, 255, 255), font=f(10.5))
-    d.text((86 * Z, (py + 3.5) * Z), "1 pending", fill=(205, 215, 235, 255), font=f(10, False))
+    if pending:     # v6 (audit: APPROVED on paper vs the machine's request): the request still waiting, in red
+        d.rounded_rectangle((10 * Z, py * Z, 104 * Z, (py + 20) * Z), radius=9 * Z, fill=(215, 40, 45, 255))
+        d.ellipse((16 * Z, (py + 6) * Z, 24 * Z, (py + 14) * Z), fill=(255, 255, 255, 255))
+        d.text((29 * Z, (py + 3) * Z), "PENDING", fill=(255, 255, 255, 255), font=f(12))
+    else:
+        d.rounded_rectangle((10 * Z, py * Z, 80 * Z, (py + 18) * Z), radius=8 * Z, fill=(60, 190, 90, 255))
+        d.text((17 * Z, (py + 3) * Z), "APPROVE", fill=(255, 255, 255, 255), font=f(10.5))
+        d.text((86 * Z, (py + 3.5) * Z), "1 pending", fill=(205, 215, 235, 255), font=f(10, False))
     im.resize((im.width // Z, im.height // Z), Image.LANCZOS).save(path)
     return path
 
 
 def setup():
     """the board's globals for v3: clips as takes, the dropped shots, the sound hooks"""
+    if V6[0]:
+        v6_clips()                            # before the clips are padded and handed to the board
     B.OUT = OUT
     B.DROP = list(B.DROP) + DROP
     if D_CUT_ON[0]:                                   # V4.7 (Tomas: "good"): sequence D with its empty beats cut
@@ -789,14 +802,20 @@ def setup():
         B.PROPS_EXTRA.append(scoot)
     # grill 20 Dec (A): the lines said in clips get bubbles, from when the speaker stands still (2.1: Don up from the
     # tape at 0.5 s; 5.2: the robot stopped at 1.15 s) to the line's end + 0.4 s; heads measured on the clips' frames
-    card = shutdown_card(os.path.join(PAD, "card_shutdown.png"), name=False)
+    card = shutdown_card(os.path.join(PAD, "card_shutdown.png"), name=V6[0])     # v6: ROBOT on it from the start (v5: no name)
     B.CLIP_OVERLAY["5.2"] = (card, (326, 140), 1.15, 2.47)     # beside the robot's head, toward Don's side
     if LEGS21_ON[0]:
         B.CLIP_OVERLAY["2.1"] = (legs21(os.path.join(PAD, "legs_2_1.png")), (0, 0), 0.0, 99.0)
     import bb_board_hands as _bh
     # off frame: named, no tail; beside the machine it means, a dotted link to its panel (Tomas 20 Dec: "taip")
-    _bh.CARDS["7.1"] = (shutdown_card(os.path.join(PAD, "card_shutdown_71.png"), arrow=(44, 36)), (22, 112))
-    _bh.CARDS["7.2"] = (shutdown_card(os.path.join(PAD, "card_shutdown_72.png"), arrow=(50, 52)), (22, 112))
+    _bh.CARDS["7.1"] = (shutdown_card(os.path.join(PAD, "card_shutdown_71.png"), arrow=(44, 36), pending=V6[0]), (22, 112))
+    _bh.CARDS["7.2"] = (shutdown_card(os.path.join(PAD, "card_shutdown_72.png"), arrow=(50, 52), pending=V6[0]), (22, 112))
+    if V6[0]:                                 # 7.1 is the Runway take (its card baked in): the PENDING card laid over it
+        B.CLIP_OVERLAY["7.1"] = (_bh.CARDS["7.1"][0], _bh.CARDS["7.1"][1], 0.0, 99.0)
+        B.CLIP_OVERLAY["7.2"] = (_bh.CARDS["7.2"][0], _bh.CARDS["7.2"][1], 0.0, 99.0)
+        if HAND23_ON[0]:                      # the robot's 2.3 line, off frame: speech.draw's named card (no tail)
+            B.CLIP_OVERLAY["2.3"] = (robot_card23(os.path.join(PAD, "card_robot_23.png")), (22, 112),
+                                     LINE_AT["2.3_robot"], LINE_AT["2.3_robot"] + 1.42 + 0.3)
     if P7B2_LINES[0]:
         B.TIMING = timing_p7b2()
         B.ON_FRAME_LINES.add("2.3_client")    # the Client is in 2.3's picture; the robot still speaks off frame
@@ -816,8 +835,12 @@ def setup():
 
     def _key_sh(sid):
         surf, heads, cam = _kk(sid)
-        return _shadows(surf, sid), heads, cam
+        surf = _shadows(surf, sid)
+        return (_v6_key(surf, sid) if V6[0] else surf), heads, cam
     B.key_image = _key_sh
+    if V6[0]:
+        B.tag = lambda img: None              # the SKETCH tag off (audit P0)
+        B.PEAK_CAP[0] = 0.80                  # v6.1: the true peak was -0.5 dBTP at 0.89
     if NO_BADGE_E17[0]:                   # 20 Dec, Tomas: "No badge anywhere": its HR card is Sofía's (E16 2.5); last, so
         import robot_ps as _rp            # nothing set up after it wraps the robot again
         _rm = _rp.dq.rm; _old = _rm.robot
@@ -831,6 +854,80 @@ def setup():
 HAND23_ON = [True]
 if HAND23_ON[0]:
     CLIPS["2.3"] = (os.path.join(RW, "hand23", "bb_2_3_v1.mp4"), 0.0, 2.4667, False)
+
+
+# ---- v6 (21 Dec, Tomas "tvarkom" after two outside audits: "daug kartojasi, kadruotė tokia pati, reikia karpyti") ----
+# trims: 2.2 0.4-1.4 (the lean and the steam in his face), 3.1 dropped (3.1i's dial says it sooner), 4.1 1.8 -> 1.4,
+# 6.2 0.3-2.2 (the crossing; she stands after 2.1), 9.5 2.27 -> 2.0 (the line ends 1.92); sequence D in D_KEEP.
+# punch-ins where the camera repeats: 2.4 on the Client's watch and face (M2 three times in a row), 5.4 on Don's eyes
+# (B1 four times). The counter's mug off in every shot of that room (bb_v6.unmug). The SKETCH tag off. The robot's
+# screen: ROBOT on it from its first show; at the signing it says PENDING in red (APPROVED on the paper, PENDING on
+# the machine). The robot's 2.3 line off frame: a quoted card with its name, no tail.
+DON_LEGS = ("5.1",)        # v6.1: keys where Don's feet are in the picture (the rig alone ends in a flat hem)
+PUNCH_V6 = {"2.4": (1.45, 150, 470), "5.4": (1.45, 290, 400)}
+MUG_KEYS = ("5.1",)                # the room's only key; the rest are clips (v6_clips)
+if V6[0]:
+    CLIPS["2.2"] = (CLIPS["2.2"][0], 0.4, 1.4, False)
+    CLIPS["6.2"] = (CLIPS["6.2"][0], 0.3, 2.2, False)
+    CLIPS["9.5"] = (CLIPS["9.5"][0], 0.0, 2.0, False)
+    DROP.append("3.1")
+    CLIPS.pop("3.1", None)
+    # 3.2 + 3.3 (Tomas 21 Dec: "dad nušoka, 0:14" -> B, Runway; "gera komiška scena"): Father hops his stool from
+    # mark 1 (behind the ARCHIVE bin) out left, back right past the bin, and down to mark 2, deadpan, eyes on Don.
+    # The whole take (first frame the 3.2 key, last the 3.3 key) at x1.8 = 2.24 s replaces both; 3.3 dropped.
+    CLIPS["3.2"] = (os.path.join(RW, "scoot33", "bb_3_2_scoot_v2.mp4"), 0.0, 2.0333, False)   # v6.1: x2.0
+    LENS["3.2"] = 2.0333
+    # v6.1 micro-trims (second audit, 21 Dec): the watch 1.5 -> 1.3, the dial 0.8 -> 0.6, the exterior's last 0.5 s
+    # (the zoom put the roof's red pole straight behind Father's head: the tangent)
+    CLIPS["2.4"] = (CLIPS["2.4"][0], 0.0, 1.3, False)
+    LENS["3.1i"] = 0.6
+    CLIPS["10.1"] = (CLIPS["10.1"][0], 0.0, 0.6, False)    # the wide only: from 0.7 s the zoom stands the pole on his head
+    DROP.append("3.3")
+    LENS["4.1"] = 1.4
+
+
+def robot_card23(path):
+    """v6.1 (audit: the named quote card read as a label over the Client): the robot's line off frame as its own
+    screen, in the SHUTDOWN card's look (navy, its cyan, ROBOT on top), top left where its cards always are"""
+    from PIL import Image, ImageDraw, ImageFont
+    Z, W_, H_ = 4, 158, 62
+    im = Image.new("RGBA", ((W_ + 6) * Z, (H_ + 6) * Z), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = lambda px: ImageFont.truetype("DejaVuSans-Bold.ttf", int(px * Z))
+    d.rounded_rectangle((Z, Z, W_ * Z - Z, H_ * Z - Z), radius=9 * Z, fill=(24, 34, 60, 245), outline=(90, 220, 240, 255),
+                        width=2 * Z)
+    d.text((10 * Z, 7 * Z), "ROBOT", fill=(90, 220, 240, 255), font=f(9))
+    d.text((10 * Z, 19 * Z), "HUMAN APPROVAL", fill=(255, 255, 255, 255), font=f(13))
+    d.text((10 * Z, 36 * Z), "REQUIRED.", fill=(255, 255, 255, 255), font=f(13))
+    im.resize((im.width // Z, im.height // Z), Image.LANCZOS).save(path)
+    return path
+
+
+def v6_clips():
+    """the room's clips without the mug (and 2.4 punched in), each its own _v6 file (sources untouched)"""
+    import bb_v6
+    for sid in ("2.2", "2.3", "2.4", "5.3", "5.4", "6.2", "7.1", "7.2"):
+        c, a, b, snd = CLIPS[sid]
+        CLIPS[sid] = (bb_v6.clip(c, mug=True, pz=PUNCH_V6.get(sid)), a, b, snd)
+
+
+def _v6_key(surf, sid):
+    """a key without the mug, punched in where PUNCH_V6 says (cairo ARGB32 in place)"""
+    import numpy as np
+    import bb_v6
+    if sid not in MUG_KEYS and sid not in PUNCH_V6:
+        return surf
+    surf.flush()
+    w, h, st_ = surf.get_width(), surf.get_height(), surf.get_stride()
+    a = np.ndarray((h, st_ // 4, 4), np.uint8, surf.get_data())[:, :w]
+    rgb = np.ascontiguousarray(a[..., [2, 1, 0]])
+    if sid in MUG_KEYS:
+        rgb = bb_v6.unmug(rgb)
+    if sid in PUNCH_V6:
+        z, cx, cy = PUNCH_V6[sid]
+        rgb = bb_v6.punch(rgb, z, cx, cy)
+    a[..., 0], a[..., 1], a[..., 2] = rgb[..., 2], rgb[..., 1], rgb[..., 0]
+    surf.mark_dirty()
+    return surf
 
 
 # P7b.4 (21 Dec, Tomas "proceed"): the three lines spoken over still keys open their speaker's mouth by the take's
@@ -901,7 +998,8 @@ CHAIR2_V48 = [(470.0, 545.0)]
 # 20 Dec (the AI people test: "the robot behind the HR woman looks like a floating head with no body or shadow"): a soft
 # contact shadow under the robot's wheel on the floor (only the floor's own pixels darken, so the wheel stays over it)
 SHADOWS = {"4.1": [(335, 690, 32, 7)],      # (x, y, rx, ry) at 540
-           "9.5": [(437, 634, 44, 9)]}    # continuity (20 Dec): the robot by the throne in the blown room, its wheel on the floor
+           "9.5": [(437, 634, 44, 9)],
+           "5.1": [(140, 630, 52, 8), (442, 802, 36, 7)]}   # v6.1: the Client and Don on the floor (audit: "hanging")    # continuity (20 Dec): the robot by the throne in the blown room, its wheel on the floor
 
 
 def _shadows(surf, sid):
@@ -946,6 +1044,21 @@ def card41():
             c.set_source_surface(pt, 0, 0); c.get_source().set_filter(_cr.FILTER_GOOD); c.paint()
         return img, heads, cam
     B.key_image = key_image
+    if V6[0]:                                 # v6.1 (audit: "Don's legs cut flat at the shins" in 5.1): the canon front legs
+        _kc = B.P._cast_fn
+
+        def cast_legs(who, mark, look):
+            d = _kc(who, mark, look)
+            if who == "Don" and EYE_CUR[0] in DON_LEGS:
+                import bp_leg_side as side
+                x, f = B.P.M[mark]
+                def legs(k):
+                    got = []
+                    side.front(k, x, f, 0.60, "don", "contact", lambda k_, x_, f_, s_: got.append(d(k_)) or got[-1])
+                    return got[-1] if got else None
+                return legs
+            return d
+        B.P._cast_fn = cast_legs
     keep = B.P._cast_fn
 
     def cast_fn(who, mark, look):

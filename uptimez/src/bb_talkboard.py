@@ -41,6 +41,7 @@ WHO = {"CLIENT": "Client", "FATHER": "Father", "DON": "Don", "ROBOT": "robot", "
 OFF_FRAME = {"2.3"}                               # the robot speaks from its station (shot plan v2, closed 19 Dec)
 KEY_MOUTHS = {}           # opt-in (21 Dec, P7b.4): line id -> ((x, y), w, h) at 540: on a still key, the speaker's mouth
                          # opens by the take's loudness (bb_shot13's mouth and envelope), frame by frame over the line
+PEAK_CAP = [0.89]         # the mix's sample-peak cap; opt-in lower when the true peak (AAC) goes past -1 dBTP
 ON_FRAME_LINES = set()   # opt-in (21 Dec, P7b.2): lines in an OFF_FRAME shot whose speaker is in the picture get a bubble
 
 
@@ -344,8 +345,8 @@ def sound(tm, total):
     for f_ in SOUND_EXTRA:
         f_(mix, st, SR)
     peak = np.abs(mix).max()
-    if peak > 0.89:
-        mix *= 0.89 / peak
+    if peak > PEAK_CAP[0]:
+        mix *= PEAK_CAP[0] / peak
     return mix
 
 
