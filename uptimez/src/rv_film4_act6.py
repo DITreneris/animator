@@ -22,8 +22,10 @@ import rv_film4_act1 as F
 import rv_board4_act1 as A1
 import rv_board4_act6 as M
 import rv_film4_life as L
+import rv_board4 as B
+import robot_ps as rp
 
-V = "v3"
+V = "v4"
 ease, seg, lerp = F.ease, F.seg, F.lerp
 
 SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.40, []), ("6.3b", 0.40, []), ("6.4", 1.20, []),
@@ -326,10 +328,35 @@ def beats(sid, t, dur):
                 return h
             sp["draw"] = draw
             return sp, ctx
-        x0 = A1.THRONE[0]
-        keep = M.ROBOT_ASIDE
-        ctx.append(patch(M, "ROBOT_ASIDE", lambda k_: (x0 + (keep[0] - x0) * ease(seg(t, 0.40, 0.85)), keep[1])))
-        return None, ctx
+        sp = A1.SHOTS["6.9"]()                               # v4 (21 Dec, cold test 3/3 "seated, then on the floor"): it
+        sx0, sf0 = M.RL.TX + A1.OLD2NEW[0], M.RL.SEAT_Y + 4 + A1.DY_SEAT   # rises in the seat, hops down and over to its
+        ax, af = M.ROBOT_ASIDE                                # mark, stiffly; the CEO screen stays on until it lands
+        up = ease(seg(t, 0.40, 0.55))
+        u = ease(seg(t, 0.55, 0.88))
+        x = sx0 + (ax - sx0) * u
+        f = sf0 - 8 * up * (1 - u) + (af - sf0) * u - 22 * math.sin(math.pi * u)
+        w = max(0.0, t - 0.88)
+        tilt = -0.10 * up * (1 - u) + 0.06 * math.exp(-8 * w) * math.sin(2 * math.pi * 3 * w) * (t >= 0.88)
+
+        def draw(k):
+            import rv_keys as rk
+            import rv_props as pr
+            if t >= 0.88:
+                B.contact(k, x, f, 26)
+            with M.RL.no_badge():
+                a6 = M.RL.ROBOT_ARMS_6 or ((-8, 0), (8, 0))
+                ua = 0.0 if t < 0.55 else 1.0                 # seated arms while it rises in the seat; hanging as it hops (a blend read POLE)
+                arms = tuple(tuple(a6[i][j] + (((-8, 0), (8, 0))[i][j] - a6[i][j]) * ua for j in (0, 1)) for i in (0, 1))
+                o = rp.robot(k, x, f, 0.48, arms=arms, tilt=tilt, look=(1, 0) if t >= 0.88 else (1, -0.2))
+            if t < 0.88:
+                sx_, sy_ = o["screen"][:2]
+                M.RL.drawn(lambda: pr.screen(k, sx_, sy_, 50 * 0.48 * 1.16, "APPROVER: CEO", face_fn=rk._don_head))
+            h = {"robot": o["head"]}
+            h["father"] = M.father_stand(k, (-1, 0.1))
+            h["don"] = M.don(k, M.DON_6R, M.RL.HIPS2, "neutral", (1, -0.2), ("fist", "fist"))["head"]
+            return h
+        sp["draw"] = draw
+        return sp, ctx
     if sid == "6.10a":                                        # TODAY under his pinch, turned on 0.45, then the swing
         if t < 0.45:
             sp = A1.SHOTS["1.7b"]()
@@ -340,11 +367,29 @@ def beats(sid, t, dur):
     if sid == "6.10b":                                        # Don's eyes follow Father out to screen right
         u = ease(seg(t, 0.10, 0.80))
         ctx.append(patch(M, "don", arg_at(4, lambda end: mix(end, (1.5, 0.15), u))))
-        return None, ctx
+        sp = A1.SHOTS["6.10b"]()                              # v4 (21 Dec, cold test 3/3 "gone with no exit"): the robot
+        d0 = sp["draw"]                                       # stays on its mark from 6.9, eyes after Father
+
+        ax, af = M.ROBOT_ASIDE                                # v4 (Tomas A): once Father is gone it rolls out to screen
+        ur = seg(t, 0.35, 1.0)                                # left, past the throne's foot and behind Don (his plane is
+        xr = ax + (EXIT_X - ax) * ur * ur                     # nearer): 7.1a has no robot, so it leaves, not vanishes
+        tilt = -0.08 * math.sin(math.pi * min(1.0, ur * 1.6))
+
+        def draw(k):
+            B.contact(k, xr, af, 26)
+            with M.RL.no_badge():
+                o = rp.robot(k, xr, af, 0.48, arms=((-14, 78), (14, -78)) if t >= 0.35 else None, tilt=tilt,
+                             look=mix((1, 0), (1.5, 0.1), u) if t < 0.35 else (-1, 0))
+            h = d0(k)
+            h["robot"] = o["head"]
+            return h
+        sp["draw"] = draw
+        return sp, ctx
     return None, ctx
 
 
 SOF_AIR = 12
+EXIT_X = 240.0                    # 6.10b: past WX's left edge (480 - 540/2/1.3 = 272) by the robot's width
 
 
 def beats_w6(sid, t, dur):

@@ -22,7 +22,7 @@ import rv_board4_act5 as A5
 import rv_board4_act2 as A2
 import rv_board4 as B
 
-V = "v7"
+V = "v8"
 ease, seg = F.ease, F.seg
 
 SHOTS = [("5.1", 1.07, []), ("5.2", 1.20, []), ("5.3", 1.20, []), ("5.4", 1.00, []), ("5.6", 0.80, []),
@@ -89,6 +89,7 @@ def beats(sid, t, dur):
     ctx = []
     if sid == "5.1":
         ctx.append(screen_glow(math.sin(math.pi * seg(t, 0.30, 0.60))))
+        ctx.append(patch(A5, "S51_HOLD", lambda keep: [True]))   # v8 (21 Dec, cold test 3/3): held to its chest, not handed
         return None, ctx
     if sid in ("5.6", "5.8"):
         ctx.append(screen_glow(math.sin(math.pi * seg(t, 0.0, 0.25))))

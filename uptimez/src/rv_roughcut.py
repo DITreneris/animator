@@ -24,10 +24,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-review")
 FPS, SR = 30, 48000
-V = "v4"
+V = "v5"
 WORK = "/tmp/rv_roughcut"
 ACTS = [(1, "/tmp/rv_act1"), (2, "/tmp/rv_act2"), (3, "/tmp/rv_act3"), (4, "/tmp/rv_act4"), (5, "/tmp/rv_act5"),
-        (6, "/tmp/rv_act6_v3"), (7, "/tmp/rv_act7_v3")]
+        (6, "/tmp/rv_act6_v4"), (7, "/tmp/rv_act7_v3")]
 EXTRA_LINES = [("3.3", "3.3", None, "3.3", None), ("5.1", "5.1", 0.30, "5.1", "robot")]   # (shot, key, at, , who)
 
 import da_animatic as DA                                        # noqa: E402  the episode-15 synths

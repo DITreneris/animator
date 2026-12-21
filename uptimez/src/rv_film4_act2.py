@@ -20,7 +20,7 @@ import rv_film4_act1 as F
 import rv_board4_act2 as A2
 import rv_board4_act1 as A1
 
-V = "v4"
+V = "v5"
 ease, seg = F.ease, F.seg
 
 
@@ -32,6 +32,7 @@ def lerp(a, b, u):
 SHOTS = [("2.1", 1.40, []), ("2.3", 1.00, []), ("2.4", 0.60, []), ("2.5i", 0.60, []),
          ("2.5", 1.47, [("2.5", 0.15, "sofia")]), ("2.6", 1.40, [])]
 T0 = 10.18
+ROLL_23 = 200.0
 ROBOT_25_DX = 14                  # v3: 20 -> 14 (21 Dec): at 20 the plant's leaves sat on its antenna
 
 
@@ -99,9 +100,9 @@ def beats(sid, t, dur):
         ctx.append(patch(RL, "sofia_in_throne", lambda keep: (lambda k, face="smile", look=(0, -0.3):
                                                              keep(k, "interested", (0.7, 0.7)))))   # eyes down to its card
         sp23 = with_don(A2.s23())                          # v2 (Q3 A): Don still on the floor beside it
-        u = ease(seg(t, 0.0, 0.45))
-        x0, f0 = A2.ROBOT_AT
-        ctx.append(patch(A2, "ROBOT_AT", lambda keep: (x0 - 28 * (1 - u), f0)))
+        u = ease(seg(t, 0.0, 0.50))                          # v5 (21 Dec, cold test 3/3 "pops in"): from past the frame's
+        x0, f0 = A2.ROBOT_AT                                  # left edge (W: 520 - 540/2/1.7 = 361), not 28 units off its mark
+        ctx.append(patch(A2, "ROBOT_AT", lambda keep: (x0 - ROLL_23 * (1 - u), f0)))
         if t >= 0.65:
             ctx.append(patch(A2, "robot_with_report", lambda keep: (lambda k, x, f, look=(1, -0.3), badge=True, out=True:
                                                                    keep(k, x, f, look, badge, False))))
