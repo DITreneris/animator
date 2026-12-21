@@ -16,7 +16,7 @@ the "Fix (draft)" column proposes the cut; nothing is cut until Tomas picks.
 | Ep | Title · tier | A (the mechanism) | B (background) | Twist (D62–D66) | Running gags | Ruby (gate) | Set / version | Load |
 |---|---|---|---|---|---|---|---|---|
 | 01 | Breaking · M | own track | — | — | G2, G7 plant | studio, the crop | own track | — |
-| 02 | Risen · M | the interview makes Don a star, with the Perfect Interview inside it (D69); 0:01 the halo slips, he shifts the chair under it | Mom's hand through the TV: Ruby pushes it out, "DONNIE!" (D70: Mom + N14 + the hand, one beat) | — | G2 | the interview | studio + hall D | OK |
+| 02 | Risen · M | the interview makes Don a star, with the Perfect Interview inside it (D69); 0:01 the halo slips, he shifts the chair under it | Mom in the hall sees Don alive on the TV: "DONNIE!" (D43; the hand through the TV dropped, D78) | — | G2 | the interview | studio + hall D | OK |
 | 03 | The Terrace · M | the terrace war: the napkin ready too early, Ruby's soaked return | N13 Ruby pours to camera (same scene) | — | G2 | the dinner | terrace | OK |
 | 04 | The First Contract · L | the sale in full (template); 0:01 the contract wraps Don's shoes; G4, G5 planted inside it | **twist:** Father sees Sofía rehearse the spoon flick | D66 | G4, G5 plant | her show teases Don (office TV) | sale template + hall + reaction framing | OK (A + B) |
 | 05 | Mentioned · L | MENTIONED 0 → 1; N12 Don stamps his own forehead | G1 plant: every mug jumps except Pam's | — | G1 plant | her show announces the first MENTIONED | hall D | OK |
@@ -38,7 +38,7 @@ the "Fix (draft)" column proposes the cut; nothing is cut until Tomas picks.
 
 | Ep | v1 overload | Fix |
 |---|---|---|
-| 02 | A + Mom + N14 | Mom's hand through the TV is the one beat (D70); the Perfect Interview joins A (D69) |
+| 02 | A + Mom + N14 | N14 dropped (D78); Mom's "DONNIE!" is the one B; the Perfect Interview joins A (D69) |
 | 06 | A + twist + N10 | N10 inside the handshake (D71) |
 | 09 | twist + G5 + the Perfect Interview | the Perfect Interview to E02 (D69) |
 | 13 | A + G6 + N11 | N11 ends the fight (D72); the Client's squeak reaction inside A (D75) |

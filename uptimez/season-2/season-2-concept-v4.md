@@ -4,7 +4,7 @@ Paper only, nothing drawn. **v4** is concept v3 §8 step 3: **one outside covera
 stage 0.5). The coverage is the *Physical Comedy Audit* of 21 Dec (score 7.3/10 now, 9/10 potential; 100 cinema gags
 ranked for UptimeZ). v4 also takes in what was decided after v3: the split sets (hall D, CEO office V1, club warm/noir,
 press A, all LOCKED 20 Dec), the DOWNTIME studio (O14 closed), and E01 *Breaking* concept v3 with the picks of 21 Dec.
-v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D77).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
+v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D78).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
 
 Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3 D1–D30); animator `main` at `493ad4f`;
 `DITreneris/uptimez` `main` (STORYLINE v3.6, CANON.md).
@@ -54,7 +54,7 @@ Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3
 | D67 | **No twist for the car:** nobody sees Pam's chip before E17; the mug lift stays the surprise for everyone | twist grill | E17 |
 | D68 | **The twist rule:** whoever sees a secret tells no one and acts on it only at its payoff; **the Client never sees Ruby's act**. Every secret is tracked in `secrets-ledger-v1.md` | twist grill | all |
 | D69 | **The Perfect Interview moves to E02** (Ruby interviews Don: the crop vs the wide); E09's Ruby slot becomes her crew filming Don's fame in the hall | balance grill 21 Dec | E02, E09 |
-| D70 | **E02: Mom's hand through the TV.** In the hall Mom sees her 'dead' son alive on Ruby's show, reaches to touch his face on the screen, her hand enters Ruby's frame, Ruby pushes it out without dropping her smile; Mom: "DONNIE!". Mom's reaction (D43), N14 and the Perfect Interview's hand are one beat | balance grill | E02 |
+| ~~D70~~ | ~~E02: Mom's hand through the TV~~ **Dropped by D78** | balance grill | — |
 | D71 | **E06: the lucky charm inside the handshake (N10 plant):** the deal holds while Pam stands beside Don and slips when she steps away | balance grill | E06 |
 | D72 | **E13: Don's pat ends the fight (N11):** after the last blow he pats the robot and it rolls off; then the bet (G6) | balance grill | E13 |
 | D73 | **E14 = the Client's thread + Pam's twist:** the TV insults mechanics → he catches the wrench without looking → alone, he shadowboxes at the TV; Pam sees (D62). G1 and the G3 reversal leave E14 (D57 reversed); G3 = E08 + E18 | balance grill | E14; G3 |
@@ -62,6 +62,7 @@ Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3
 | D75 | **E13: the Client in the Fight Night crowd.** One reaction inside the fight: at the robot's wheel squeak (**seen**: the scratch mark, D31; never sound alone) he alone turns his head; he looks once at Ruby on stage (G2). His first notice of the squeak moves to E13 (ledger S10) | balance grill | E13, E17 |
 | D76 | **G2 pays in E15** (Sofía sees Ruby's face cool, D65); E18 keeps a 1 s echo (the arrest with the LIVE smile). Finale payoffs: E17 G4, G6, G7 · E18 G1, G3, G5 | balance grill | E15, E17, E18 |
 | D77 | **E15 plays in the CEO office V1:** Ruby broadcasts live from the office; Sofía on the visitor's mark 3 sees her face cool; the Client faces Ruby, his back to it (D68) | balance grill | E15 |
+| D78 | **The hand through the TV is dropped** (Tomas 21 Dec: it breaks the season's space; Mom is in the hall, Ruby in the studio). D70 and **N14 out** (D45 now takes three MUST gags: N10, N12, N13). E02 = A the interview (with the Perfect Interview, D69) + B Mom: in the hall she sees Don alive on the TV and says only "DONNIE!" (D43, L14) | Tomas | E02; §2b N14 |
 
 ## 1. Triage of the audit
 
@@ -148,7 +149,7 @@ Not used by the audit; each rests on canon that exists. **MUST** = carries the s
 | N11 | **MUST** | #99 *The Naked Gun* wheelchair | Don pats his winning robot on the shoulder; it rolls off on its squeaky wheel into the crowd. **Plants E17's recoil** (§4) without a word | 13 | robot_mf's one wheel; the shove, *Daddy's Home* 2.3b | Very low |
 | N12 | **MUST** | #8 *L'Arroseur arrosé* | The MENTIONED stamp won't ink; Don peers in, taps it, stamps his own forehead; MENTIONED on him the rest of the episode | 05 | MENTIONED stamp template | Low |
 | N13 | **MUST** | #61 *Young Frankenstein* | Ruby pours the Client's wine smiling to camera; misses into his hand, then his shoe; he says nothing (in love). Her rule: emotion follows the camera | 03 | terrace; Ruby library C (wine) | Low |
-| N14 | **MUST** | #12 *Sherlock Jr.* / #74 *The Bell Boy* | Don wipes the office TV; his hand "enters" Ruby's frame; she pushes it out without breaking her smile | 02 or 09 | split hall D, the glass bridge (Tomas, 20 Dec) | Low |
+| N14 | ~~MUST~~ **dropped (D78)** | #12 *Sherlock Jr.* / #74 *The Bell Boy* | Don wipes the office TV; his hand "enters" Ruby's frame; she pushes it out without breaking her smile | 02 or 09 | split hall D, the glass bridge (Tomas, 20 Dec) | Low |
 | N15 | SHOULD | #9 *The Music Box* | The lift is broken; the "AI product" has one wheel and no stairs: Pam carries the robot up, mug in the other hand | 06 or 07 | robot's wheel; building set (lift, landing) | Medium |
 | N16 | SHOULD | #45 *Top Secret!* | On the press broadcast the robot towers over the Client; the wide: it stands on a crate | 13 or 14 | press conference A (LOCKED); broadcast crop | Very low |
 | N17 | SHOULD | #53 *Bean* | Don "fixes" his own memorial portrait: peels the ribbon, touches up DECEASED; it gets worse (everybody fixes the surface) | 02 | ribboned portrait (`bld_rooms.portrait`); STORYLINE 10 | Low |
@@ -323,7 +324,7 @@ his own Approve.
 | The squeak mark + the oil can on the robot | 13 | oil can EXISTS (*Pick a Side*); `fx.scratch` EXISTS |
 | Bodyguard sunglasses crooked L / R | 13 | bodyguards EXIST (G2 cut-out); two states are new |
 | Screwdriver in the Client's breast pocket (G7) | 01 | E01 §7: a Gemini paint |
-| **Mom's hand through the TV** + Ruby's push-out (D70) | 02 | **new**: Mom's hand enters the screen's picture from the hall side, Ruby's hand pushes it out, her smile held; Mom library EXISTS (*The Best Candidate*) |
+| Mom in the hall, "DONNIE!" (D43) | 02 | Mom library EXISTS (*The Best Candidate*); no new prop (the hand through the TV dropped, D78) |
 | **Reaction library** (D59): Father 4 faces, the Client 4 faces, Pam and Sofía one "I saw it" face each | 04 | **new**, drawn on the locked framing `split/reaction_glass_v2.py` (tinka 21 Dec); all 6 twists use it (D62–D66, D74) |
 | The blank sheet handed back (D63) | 06 | the contract stack (G5, row above) + one blank page; no new prop |
 | Memorial portrait for Don's bow and selfie (D64) | 09 | **EXISTS**: the portrait from *First Search* (`src/fs_storyboard.py`, `portrait=` states); S2 = it hangs in the hall, Don's phone in a selfie |
