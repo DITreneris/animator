@@ -1,6 +1,6 @@
 # Season 2 (*On the House*) · production plan v2 (21 Dec 2026)
 
-Paper only. Replaces **§6 "Next ten actions"** of `season-2-audit-and-plan-v1.md` and **§4–§5** (build order, open)
+Paper only. **Superseded in how the season is run by `season-2-plan-v3.md` (21 Dec); its WP2–WP8 stand.** Replaces **§6 "Next ten actions"** of `season-2-audit-and-plan-v1.md` and **§4–§5** (build order, open)
 of `season-2-asset-plan-01-09-v1.md`; their other sections stand. Built from concept v4 (D31–D46), dialogue matrix
 v2, the G3 plan (`gags/g3-throne-height-plan-v1.md`), the E08 setup (`episodes/08-good-judgement/e08-setup-v1.md`) and
 Tomas's picks of 21 Dec. **E01 runs on its own track** (Tomas, 21 Dec) and is not planned here; this plan is E02–E18.

@@ -4,7 +4,7 @@ Paper only, nothing drawn. **v4** is concept v3 §8 step 3: **one outside covera
 stage 0.5). The coverage is the *Physical Comedy Audit* of 21 Dec (score 7.3/10 now, 9/10 potential; 100 cinema gags
 ranked for UptimeZ). v4 also takes in what was decided after v3: the split sets (hall D, CEO office V1, club warm/noir,
 press A, all LOCKED 20 Dec), the DOWNTIME studio (O14 closed), and E01 *Breaking* concept v3 with the picks of 21 Dec.
-v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D61).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
+v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D68).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
 
 Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3 D1–D30); animator `main` at `493ad4f`;
 `DITreneris/uptimez` `main` (STORYLINE v3.6, CANON.md).
@@ -36,16 +36,23 @@ Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3
 | D49 | **Heights, two states:** the throne at its **V1 height**, and **GAG** throne +40 / chair L −80 (21 Dec, after Q3: REST +16 / −30 is dropped, no episode uses it). A rise only in the office + hall version, V1 may only drop; the height holds across a cut | — | G3 in 08, 14, 18 (`gags/g3-throne-height-plan-v1.md`) |
 | D50 | **The office + hall version keeps the S8 rule** (*The Double Agent*): two stories in one frame; the hall through the glass is never empty | — | E08, E09, E18 |
 | D51 | **The reverse device:** the hall acts, the office watches, in **two shots**: the hall action, then the reaction **through the office glass from the hall side** | — | a new reaction framing (plan v2 WP3.2) |
-| D52 | **The watchers are Father + the Client**, a fixed pair with a reaction library (3–4 faces each) | — | plan v2 WP5.1 |
-| D53 | **The reverse device runs in E05, E06, E07, E09:** MENTIONED on Don's forehead · Pam the lucky charm · *THE CUSTOMER* · Father watches Don's fame (→ E10) | — | §3 rows 05–07, 09 |
+| D52 | **The watchers** (revised by D68): Father + the Client watch the hall in E04, E06, E09; Pam (E14) and Sofía (E15) watch from the other side | grill 21 Dec; D68 | plan v3 |
+| D53 | **The reverse device (revised by D62–D68)** runs in **E04, E06, E09, E14, E15**, each with a twist (someone sees what they shouldn't). E05 (MENTIONED forehead) and E07 (*THE CUSTOMER*) keep their hall gags without it | grill 21 Dec | §3 rows |
 | D54 | **E09 is the reverse device** (Father watches Don's fame → E10); the G3 reminder leaves E09: **G3 runs 08 → 14 → 18** | plan v2 Q1 | E09; G3 plan |
 | D55 | **E08's hall through the glass: Pam's coffee (G1)**, another request, the mug stops at her lips | Q2 | E08 setup v2 |
 | D56 | **Ruby in E08: a V1 insert first** (Ruby's show on the CEO office TV, the throne at its V1 height); the gag starts from that height: 0 → +40 | Q3 | E08 |
 | D57 | **E14 keeps the reversal:** the throne drops under Sofía in V1 | Q4 | E14 |
 | D58 | **Ruby's slots in 03–12** as drafted in §3, written into `split/ruby-season-plan.json` | Q5 (N6) | the Ruby gate |
-| D59 | **The reaction library, canon minimal:** Father: stone face, closes his eyes, a glance at the Client, a slight nod · the Client: blank, eyebrows up, a glance at Father, a half smile | Q6 | plan v2 WP5.1 |
+| D59 | **The reaction library:** Father + the Client, four faces each (stone face, closes his eyes / blank, eyebrows up; the glance at each other; a slight nod / a half smile) **plus one 'I saw it' face each for Pam and Sofía** (D68) | Q6; D68 | plan v3 |
 | D60 | **E14: the Client catches the wrench** without looking and goes on fixing (N5) · **E18 0:01: the flourish matched to the cell grate** (N8) | N5, N8 | E14, E18 |
 | D61 | **Pam's proverb only where an episode has a beat for it** (N9) · **the bad people are the bodyguards**; a new face only if the story needs one (O18) | N9, O18 | dialogue; cast |
+| D62 | **Twist, who fights in the ring:** E14, Pam in the hall sees the Client alone in the office shadowboxing in front of the TV where Don says a robot will replace any mechanic. She tells no one; **it is why she bets on him in E16** | twist grill 21 Dec | E14, E16 |
+| D63 | **Twist, will Sofía be CEO:** E06, in the hall Don presses Sofía to sign inflated sales; she quietly hands the sheet back blank. The Client sees it through the glass and tells no one; **it is why he hands her the throne in E18** | twist grill | E06, E18 |
+| D64 | **Twist, will Don run the club:** E09, Father sees first Don playing Father to the staff (the phone face down, the calm look), then, the crowd gone, Don bowing alone to the empty hall and taking selfies with his own memorial portrait; **it is the pity behind E10's keys** (D6) | twist grill | E09, E10 |
+| D65 | **Twist, does Ruby love the Client:** E15, the Client signs, LIVE goes off, Ruby's face cools and she checks her watch; **Sofía sees and says nothing**, because his fall gives her the throne. The Client never sees it | twist grill | E15, E18 |
+| D66 | **Twist, was the wine on purpose:** E04, Sofía alone in the hall repeats the spoon flick on her cup and smiles; **Father sees and his face doesn't move** (stone face): to him a schemer is useful, not someone to hire; **E11's CV coaster is the same verdict** | twist grill + E04/E11 fix 21 Dec | E04, E11 |
+| D67 | **No twist for the car:** nobody sees Pam's chip before E17; the mug lift stays the surprise for everyone | twist grill | E17 |
+| D68 | **The twist rule:** whoever sees a secret tells no one and acts on it only at its payoff; **the Client never sees Ruby's act**. Every secret is tracked in `secrets-ledger-v1.md` | twist grill | all |
 
 ## 1. Triage of the audit
 
@@ -189,19 +196,19 @@ At most three bank lines an episode; from a line's third use the picture carries
 | 01 | Breaking | E01 concept v3 + picks of 21 Dec | **E1-3 (decided):** Pam's extinguisher on Ruby's steam, smile intact | G2 plant, G7 plant | studio, the crop | M |
 | 02 | Risen | D20: the interview makes Don a star | chair spins into the halo → **keep +:** the halo slips each time he moves; he shifts the chair back under it, mid-answer | G2 | the interview | M |
 | 03 | The Terrace | D20: the dinner; the spoon | spoon on glass → **keep +:** Sofía's napkin is out *before* the spill; then Ruby's soaked-napkin return (gag 11) | G2 | the dinner | M |
-| 04 | The First Contract | the sale in full, once (D4); a neighbour | contract unrolls to the shoes → **upgrade:** it rolls past the buyer and wraps Don's own shoes; he signs on standing in it | G4, G5 plant | on the office TV: Don's segment teased | L (builds the sale template, D44) |
-| 05 | Mentioned | stamp and counter 0 → 1; reverse device D53: N12 in the hall, Father + the Client react through the glass | every mug jumps → **keep +:** every mug jumps except Pam's, already lifted | **G1 plant** | the TV announces the first MENTIONED | L |
-| 06 | Same Again | sale two, same pitch, new plate; reverse device D53: Pam the lucky charm (N10) | Don pulls a backdrop → **upgrade:** one handshake that never lets go while the plate behind changes shop by shop (gag "Stepping into the screen") | G5 | Don's handshake as her show's segment | L |
-| 07 | The Counter | who makes it climb: *THE CUSTOMER* (a thousand mentions, one person: Pam; [dialogue matrix §6](dialogue/dialogue-matrix-v2.md)); reverse device D53: Father walks out and taps | Pam taps the robot → **replace:** the counter hits 1,000, the confetti cannon fires into Pam's mug; she goes on tapping | **G1** | the office TV: "One thousand mentions!" | L |
+| 04 | The First Contract | the sale in full, once (D4); a neighbour; twist D66: Father sees Sofía rehearse the spoon flick | contract unrolls to the shoes → **upgrade:** it rolls past the buyer and wraps Don's own shoes; he signs on standing in it | G4, G5 plant | on the office TV: Don's segment teased | L (builds the sale template, D44) |
+| 05 | Mentioned | stamp and counter 0 → 1; N12 in the hall (no twist, D53) | every mug jumps → **keep +:** every mug jumps except Pam's, already lifted | **G1 plant** | the TV announces the first MENTIONED | L |
+| 06 | Same Again | sale two, same pitch, new plate; twist D63: the Client sees Sofía refuse to fake the sales; N10 plant | Don pulls a backdrop → **upgrade:** one handshake that never lets go while the plate behind changes shop by shop (gag "Stepping into the screen") | G5 | Don's handshake as her show's segment | L |
+| 07 | The Counter | who makes it climb: *THE CUSTOMER* (a thousand mentions, one person: Pam; [dialogue matrix §6](dialogue/dialogue-matrix-v2.md)); Father walks out and taps (no twist, D53) | Pam taps the robot → **replace:** the counter hits 1,000, the confetti cannon fires into Pam's mug; she goes on tapping | **G1** | the office TV: "One thousand mentions!" | L |
 | 08 | Good Judgement | Sofía and the Client | chair slide → **replace:** the CEO mirror; his throne up, her chair down to her eyes (G3 plant; own setup D48, heights D49; the hall through the glass: Q2 in plan v2) | G3 plant, G7 (he fixes her chair? draft) | the office TV in the background, her show | M |
-| 09 | Popular | fame at its top; Father watches Ruby's show; reverse device D53: Father watches Don's fame (→ E10) (D54: E09 has no G3 beat) | the stack → **upgrade:** the Client vanishes behind it; only the signing hand moves | G1, G2, G5 | **the Perfect Interview** (gag 09) | M |
+| 09 | Popular | fame at its top; Father watches Ruby's show; twist D64: Father sees Don play Father, then bow alone (→ E10) (D54: no G3 beat) | the stack → **upgrade:** the Client vanishes behind it; only the signing hand moves | G1, G2, G5 | **the Perfect Interview** (gag 09) | M |
 
 ### Act II — The club (10–12)
 
 | # | Title | What happens | 0:01 v3 → **v4 draft** | Running gags | Ruby | Tier |
 |---|---|---|---|---|---|---|
-| 10 | Pity | Father gives Don the club (D6) | keys past Sofía's CV → **keep +:** the VIP rope opens for Father, shuts in Don's face, opens only after the keys land in his hands (gag 06) | G3 | LIVE CALL from the club (Tomas, 20 Dec: Father gives Ruby assignments over the club TV) | L |
-| 11 | The Best Candidate, Again | Sofía applied; the son got it | **LOCK** (v3): her CV as Father's coaster; the glass ring over her photograph | **G6 plant**, G3 | Father's call to Ruby: the new manager's segment | L |
+| 10 | Pity | Father gives Don the club (D6) | keys past Sofía's CV → **keep +:** the VIP rope opens for Father, shuts in Don's face, opens only after the keys land in his hands (gag 06) | — (G3 runs 08–14–18, D54) | LIVE CALL from the club (Tomas, 20 Dec: Father gives Ruby assignments over the club TV) | L |
+| 11 | The Best Candidate, Again | Sofía applied; the son got it | **LOCK** (v3): her CV as Father's coaster; the glass ring over her photograph | **G6 plant** | Father's call to Ruby: the new manager's segment | L |
 | 12 | Pam-Cat | the rebrand (D24), the car pitch (D13), noir (D26) | the sign falls → **upgrade:** Pam stands untouched in its opening, mug steady; straightens Don's vest; the cat lights over her; she thinks it's for her | G1 | Ruby announces the rebrand | M |
 
 ### Act III — The ring (13–18)
@@ -209,8 +216,8 @@ At most three bank lines an episode; from a line's third use the picture carries
 | # | Title | What happens | 0:01 v3 → **v4 draft** | Running gags | Ruby | Tier |
 |---|---|---|---|---|---|---|
 | 13 | Fight Night | first fight (D28), Father's bodyguard (D34); Pam wins the first bet | arm stops mid-swing → **keep +:** the bodyguard waits, eyes shut; opens one; leans aside; Approve; the fist hits air (gag 02) | **G4**, G6, the squeak planted (§4) | D25 her Fight Night | M |
-| 14 | Replaced | Don on her show: a robot will replace any mechanic; the Client sees it (D22); G3 reversal: the throne drops under Sofía in V1 (plan v2 Q4) | wrench on his foot → **replace:** the wrench falls; he catches it without looking; goes on fixing the TV stand while the TV says "any mechanic" | G7, G1 | her show, the put-down | L |
-| 15 | Signed | Ruby offers the fight live; the signature (D21) | pen across ten pages → **upgrade:** Ruby holds his free hand; Don feeds pages under the pen; the sales pages *seen* going in; he signs Don's hand | **G5, G2** | the offer, live | M |
+| 14 | Replaced | Don on her show: a robot will replace any mechanic; the Client sees it (D22); G3 reversal: the throne drops under Sofía in V1 (D57); twist D62: Pam sees the Client shadowbox | wrench on his foot → **replace:** the wrench falls; he catches it without looking; goes on fixing the TV stand while the TV says "any mechanic" | G7, G1 | her show, the put-down | L |
+| 15 | Signed | Ruby offers the fight live; the signature (D21); twist D65: Sofía sees Ruby's face cool | pen across ten pages → **upgrade:** Ruby holds his free hand; Don feeds pages under the pen; the sales pages *seen* going in; he signs Don's hand | **G5, G2** | the offer, live | M |
 | 16 | All In | the big fight begins; Don bets Father's car | key slides as a chip → **upgrade:** Don pushes the fob forward; a hand pulls it back: Father (or: Pam's mug comes down beside it, draft) | G4, **G6** | Fight Night, live (O8 draft) | M |
 | 17 | The House Loses | the Client wins; Pam wins the car (D9) | key in Pam's hand → **replace:** open on the impossible near-miss (the fist over the kneeling Client); the key is the payoff | **G4, G6, G7 pay** | Fight Night, live | M |
 | 18 | Approved | the arrest on air (D21), Sofía's throne, Pam drives, the counter stops (D14); G3 payoff at E08's GAG height to the unit (D49) | throne lever → **replace:** the signature's flourish matched to the cell's grate closing; the throne saved for the succession | **G1, G2, G3, G5 pay** | the arrest, live | M |
