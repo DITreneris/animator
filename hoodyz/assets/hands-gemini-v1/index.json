@@ -334,5 +334,485 @@
    334
   ],
   "what": "open pinch, reaching to take"
+ },
+ {
+  "file": "her_G1_bold_a.png",
+  "who": "her",
+  "pose": "G1",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   343,
+   326
+  ],
+  "what": "writing grip, pencil tip up-right"
+ },
+ {
+  "file": "her_G1_bold_b.png",
+  "who": "her",
+  "pose": "G1",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   343,
+   326
+  ],
+  "what": "writing grip, pencil tip up-right"
+ },
+ {
+  "file": "her_G1_bold_c.png",
+  "who": "her",
+  "pose": "G1",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   344,
+   327
+  ],
+  "what": "writing grip, pencil tip up-right"
+ },
+ {
+  "file": "her_G1_fine_a.png",
+  "who": "her",
+  "pose": "G1",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   480,
+   433
+  ],
+  "what": "writing grip, pencil tip up-right"
+ },
+ {
+  "file": "her_G1_fine_b.png",
+  "who": "her",
+  "pose": "G1",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   495,
+   500
+  ],
+  "what": "writing grip, pencil tip up-right"
+ },
+ {
+  "file": "her_G2_bold_a.png",
+  "who": "her",
+  "pose": "G2",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   323,
+   359
+  ],
+  "what": "writing, pencil tip lifted"
+ },
+ {
+  "file": "her_G2_bold_b.png",
+  "who": "her",
+  "pose": "G2",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   324,
+   359
+  ],
+  "what": "writing, pencil tip lifted"
+ },
+ {
+  "file": "her_G2_bold_c.png",
+  "who": "her",
+  "pose": "G2",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   325,
+   359
+  ],
+  "what": "writing, pencil tip lifted"
+ },
+ {
+  "file": "her_G2_fine_a.png",
+  "who": "her",
+  "pose": "G2",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   489,
+   437
+  ],
+  "what": "writing, pencil tip lifted"
+ },
+ {
+  "file": "her_G2_fine_b.png",
+  "who": "her",
+  "pose": "G2",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   492,
+   501
+  ],
+  "what": "writing, pencil tip lifted"
+ },
+ {
+  "file": "her_G3_bold_a.png",
+  "who": "her",
+  "pose": "G3",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   411,
+   323
+  ],
+  "what": "holds a sticky note by its top-right corner"
+ },
+ {
+  "file": "her_G3_bold_b.png",
+  "who": "her",
+  "pose": "G3",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   411,
+   322
+  ],
+  "what": "holds a sticky note by its top-right corner"
+ },
+ {
+  "file": "her_G3_bold_c.png",
+  "who": "her",
+  "pose": "G3",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   412,
+   321
+  ],
+  "what": "holds a sticky note by its top-right corner"
+ },
+ {
+  "file": "her_G3_fine_a.png",
+  "who": "her",
+  "pose": "G3",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   573,
+   399
+  ],
+  "what": "holds a sticky note by its top-right corner"
+ },
+ {
+  "file": "her_G3_fine_b.png",
+  "who": "her",
+  "pose": "G3",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   562,
+   422
+  ],
+  "what": "holds a sticky note by its top-right corner"
+ },
+ {
+  "file": "her_G4_bold_a.png",
+  "who": "her",
+  "pose": "G4",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   404,
+   280
+  ],
+  "what": "holds a sticky note by its left edge"
+ },
+ {
+  "file": "her_G4_bold_b.png",
+  "who": "her",
+  "pose": "G4",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   405,
+   280
+  ],
+  "what": "holds a sticky note by its left edge"
+ },
+ {
+  "file": "her_G4_bold_c.png",
+  "who": "her",
+  "pose": "G4",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   406,
+   279
+  ],
+  "what": "holds a sticky note by its left edge"
+ },
+ {
+  "file": "her_G4_fine_a.png",
+  "who": "her",
+  "pose": "G4",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   488,
+   467
+  ],
+  "what": "holds a sticky note by its left edge"
+ },
+ {
+  "file": "her_G4_fine_b.png",
+  "who": "her",
+  "pose": "G4",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   475,
+   495
+  ],
+  "what": "holds a sticky note by its left edge"
+ },
+ {
+  "file": "her_G5_bold_a.png",
+  "who": "her",
+  "pose": "G5",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   298,
+   330
+  ],
+  "what": "holds the pencil loosely, tip down"
+ },
+ {
+  "file": "her_G5_bold_b.png",
+  "who": "her",
+  "pose": "G5",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   299,
+   330
+  ],
+  "what": "holds the pencil loosely, tip down"
+ },
+ {
+  "file": "her_G5_bold_c.png",
+  "who": "her",
+  "pose": "G5",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   301,
+   330
+  ],
+  "what": "holds the pencil loosely, tip down"
+ },
+ {
+  "file": "her_G5_fine_a.png",
+  "who": "her",
+  "pose": "G5",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   446,
+   463
+  ],
+  "what": "holds the pencil loosely, tip down"
+ },
+ {
+  "file": "her_G5_fine_b.png",
+  "who": "her",
+  "pose": "G5",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   442,
+   496
+  ],
+  "what": "holds the pencil loosely, tip down"
+ },
+ {
+  "file": "her_G6_bold_a.png",
+  "who": "her",
+  "pose": "G6",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   444,
+   274
+  ],
+  "what": "lets go of the pencil, fingers opening"
+ },
+ {
+  "file": "her_G6_bold_b.png",
+  "who": "her",
+  "pose": "G6",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   446,
+   283
+  ],
+  "what": "lets go of the pencil, fingers opening"
+ },
+ {
+  "file": "her_G6_bold_c.png",
+  "who": "her",
+  "pose": "G6",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   447,
+   311
+  ],
+  "what": "lets go of the pencil, fingers opening"
+ },
+ {
+  "file": "her_G6_fine_a.png",
+  "who": "her",
+  "pose": "G6",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   555,
+   435
+  ],
+  "what": "lets go of the pencil, fingers opening"
+ },
+ {
+  "file": "her_G6_fine_b.png",
+  "who": "her",
+  "pose": "G6",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   507,
+   484
+  ],
+  "what": "lets go of the pencil, fingers opening"
+ },
+ {
+  "file": "her_G7_bold_a.png",
+  "who": "her",
+  "pose": "G7",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   381,
+   190
+  ],
+  "what": "open empty hand, palm down"
+ },
+ {
+  "file": "her_G7_bold_b.png",
+  "who": "her",
+  "pose": "G7",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   385,
+   190
+  ],
+  "what": "open empty hand, palm down"
+ },
+ {
+  "file": "her_G7_bold_c.png",
+  "who": "her",
+  "pose": "G7",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   387,
+   190
+  ],
+  "what": "open empty hand, palm down"
+ },
+ {
+  "file": "her_G7_fine_a.png",
+  "who": "her",
+  "pose": "G7",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   465,
+   382
+  ],
+  "what": "open empty hand, palm down"
+ },
+ {
+  "file": "her_G7_fine_b.png",
+  "who": "her",
+  "pose": "G7",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   398,
+   452
+  ],
+  "what": "open empty hand, palm down"
+ },
+ {
+  "file": "her_G8_bold_a.png",
+  "who": "her",
+  "pose": "G8",
+  "style": "bold_a",
+  "src": "src/sheet8.png",
+  "size": [
+   286,
+   339
+  ],
+  "what": "raised palm, surprised \"hey!\""
+ },
+ {
+  "file": "her_G8_bold_b.png",
+  "who": "her",
+  "pose": "G8",
+  "style": "bold_b",
+  "src": "src/sheet9.png",
+  "size": [
+   286,
+   340
+  ],
+  "what": "raised palm, surprised \"hey!\""
+ },
+ {
+  "file": "her_G8_bold_c.png",
+  "who": "her",
+  "pose": "G8",
+  "style": "bold_c",
+  "src": "src/sheet10.png",
+  "size": [
+   287,
+   340
+  ],
+  "what": "raised palm, surprised \"hey!\""
+ },
+ {
+  "file": "her_G8_fine_a.png",
+  "who": "her",
+  "pose": "G8",
+  "style": "fine_a",
+  "src": "src/sheet11.jpg",
+  "size": [
+   354,
+   482
+  ],
+  "what": "raised palm, surprised \"hey!\""
+ },
+ {
+  "file": "her_G8_fine_b.png",
+  "who": "her",
+  "pose": "G8",
+  "style": "fine_b",
+  "src": "src/sheet12.jpg",
+  "size": [
+   335,
+   506
+  ],
+  "what": "raised palm, surprised \"hey!\""
  }
 ]
