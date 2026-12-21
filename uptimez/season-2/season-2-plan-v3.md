@@ -1,5 +1,7 @@
 # Season 2 (*On the House*) · production plan v3 (21 Dec 2026)
 
+**Superseded in its order (§2) by `season-2-plan-v4.md` (21 Dec, evening); its eight rules stand.**
+
 Paper only. **v3 keeps plan v2's work packages (WP2–WP8) and changes how the season is run.** It answers the review
 of 21 Dec ("revise plan, what to improve"): paper had run far ahead of pictures, episodes were overloaded, the twists
 had no logic check, the truth lived in too many files, the canon repo lagged, blocking items sat late, E01's handoff
