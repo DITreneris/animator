@@ -37,9 +37,11 @@ D_BANG = 0.69 - D_IN
 # 6.0-6.3; the exit's standing 8.6-8.9; the exit from 9.8 (a tilted reframe and the Client's arm smearing, a Runway
 # artefact) to the smoke; the smoke wipe 1.2 -> 0.4 s. Kept spans, in the clip's own seconds:
 V6 = [os.environ.get("BB_V5") != "1"]   # v6 (21 Dec); BB_V5=1 builds v5 exactly as sent (bb_talkboard_v5.mp4)
-D_KEEP = [(0.0, 1.77), (2.45, 3.40), (3.90, 5.10), (5.70, 6.0), (6.3, 8.0), (8.9, 9.33), (11.0, 11.4)]   # v6 (21 Dec,
+D_KEEP = [(0.0, 1.77), (2.45, 3.40), (3.90, 5.10), (5.70, 6.0), (6.3, 8.0), (8.9, 11.4)]   # v6 (21 Dec,
 # audits + Tomas "karpyti"): CCTV 2.0 -> 1.2 s (v6.1: from 2.45, after its own burst: "double explosion", 0.95 s), Sofía 1.8 -> 1.2 s, Pam 1.87 -> 1.27 s (8.6 -> 7.0 s); v5 below
 D_KEEP_V5 = [(0.0, 1.77), (1.90, 6.0), (6.3, 8.6), (8.9, 9.33), (11.0, 11.4)]
+# v6.10 (21 Dec, Tomas: "pritruko scenos, kur pabėga Client ir Dad, graži buvo dutch kirpimas"): the exit back whole,
+# 8.9 -> 11.4: they stand, the tilted reframe at 9.34, the walk out past the window, into the smoke (+1.67 s)
 if not V6[0]:
     D_KEEP = D_KEEP_V5   # 20 Dec: 8.9-9.8 -> 9.33 (the AI test,
 # both: "a black triangle in the corner at 43 s": the smoke's dark edge rolling in from both sides before the wipe, and
@@ -50,6 +52,8 @@ D_CUT_ON = [True]
 def d_cut():
     """the clip with only D_KEEP, sound and picture, as its own file (the source untouched)"""
     src = os.path.join(RW, "act89", "bb_act89_D.mp4")
+    if V6[0] and os.path.exists(os.path.join(RW, "act89", "bb_act89_D_x.mp4")):
+        src = os.path.join(RW, "act89", "bb_act89_D_x.mp4")    # v6.11: the exit's black strip under cartoon smoke
     out = os.path.join(RW, "act89", "bb_act89_D_v6.mp4" if V6[0] else "bb_act89_D_v47.mp4")   # v6: its own cut
     if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(__file__):
         return out
@@ -187,7 +191,7 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
-OUT = os.path.join(EP, "bb_talkboard_v6_7_pre.mp4" if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
+OUT = os.path.join(EP, ("bb_talkboard_v6_9_%s_pre.mp4" % os.environ["BB_MUSIC_TAG"] if os.environ.get("BB_MUSIC_TAG") else "bb_talkboard_v6_12_pre.mp4") if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
 
 
@@ -338,6 +342,102 @@ def foley(mix, st, SR):
 MACHINE_SOUND = [True]
 
 
+SFX_V7 = [V6[0]]       # 21 Dec, the sound stage (grill): room tone under everything, the dials' takes, debris after
+
+
+def sfx_v7(mix, st, SR):
+    """room tone under the whole film (no digital zero, motion_gate M2, lesson 285); the dial takes' sounds on their
+    own frames (bb_shot_dial v2 KEYS/SLAMS: 3.1i "fwip - tik", 5.5 "KLAK - trrr - tik"); soot and grit trickling
+    down after the bang"""
+    if not SFX_V7[0]:
+        return
+    rng = np.random.default_rng(71)
+    n = len(mix)
+    w = rng.standard_normal(n)                                         # room tone: soft brown-ish air, a faint 50 Hz
+    w = np.cumsum(w); w -= np.convolve(w, np.ones(4801) / 4801, mode="same")
+    w /= np.abs(w).max() + 1e-9
+    tt = np.arange(n) / SR
+    tone = 0.034 * w + 0.002 * np.sin(2 * math.pi * 50 * tt)        # about -48 dBFS RMS, under everything
+    mix += tone.astype(np.float32)
+
+    def put(t, x, g=1.0):
+        i = int(t * SR)
+        if i < n:
+            mix[i:i + len(x)] += (x[:n - i] * g).astype(np.float32)
+
+    def click(dur=0.012, f=3200, g=0.5):
+        k = int(dur * SR); u = np.arange(k) / SR
+        return (np.sin(2 * math.pi * f * u) * 0.6 + rng.standard_normal(k) * 0.4) * np.exp(-u / (dur / 4)) * g
+
+    def klak(g=0.6):
+        k = int(0.16 * SR); u = np.arange(k) / SR
+        x = rng.standard_normal(k) * np.exp(-u / 0.006) * 0.8
+        x += (np.sin(2 * math.pi * 1250 * u) + 0.6 * np.sin(2 * math.pi * 2730 * u) + 0.3 * np.sin(2 * math.pi * 410 * u)) \
+            * np.exp(-u / 0.05)
+        return x * g
+
+    def fwip(dur=0.11, g=0.35):
+        k = int(dur * SR); u = np.arange(k) / SR
+        f = 600 + 4200 * (u / dur) ** 1.5
+        x = rng.standard_normal(k) * np.sin(2 * math.pi * np.cumsum(f) / SR)
+        return x * np.sin(math.pi * u / dur) ** 2 * g
+    fr = 1 / 30.0
+    a = st["3.1i"]["t"]
+    put(a + 3 * fr, fwip())                                            # the swing up
+    put(a + 6 * fr, click(0.02, 2400, 0.35))                           # the overshoot's tick
+    put(a + 15 * fr, click(0.012, 3600, 0.22))                         # it settles: "tik"
+    b = st["5.5"]["t"]
+    put(b + 1 * fr, fwip(0.06, 0.3))
+    put(b + 2 * fr, klak(0.55)); put(b + 6 * fr, klak(0.4))              # KLAK, KLAK
+    for k in range(7 * 2, 12 * 2 + 1):                                 # trrr: the needle buzzing on the stop
+        put(b + k * fr / 2, click(0.008, 2900 + 200 * (k % 2), 0.16))
+    put(b + 19 * fr, click(0.02, 2200, 0.32))                          # the small last slam: "tik"
+    d = st["8.1"]["t"] + 1.2                                           # after the bang: grit and soot trickling
+    for i in range(70):
+        tt_ = d + rng.exponential(1.1)
+        if tt_ < st["9.5"]["t"] + 2.0:
+            put(tt_, click(rng.uniform(0.004, 0.02), rng.uniform(1500, 5000), rng.uniform(0.03, 0.12)))
+
+
+MUSIC = [os.environ.get("BB_MUSIC") or (os.path.join(EP, "music", "bed_3.mp3") if V6[0] else None)]
+# 21 Dec, the grill: one bed, cut dead at the bang, back softly on the roof. Tomas picked m3 (bed_3.mp3, his
+# "E17_bed_3.mp3" from Runway), "+3 % louder": x1.03 on the bed
+MUSIC_DB = [-34.0 + 20 * math.log10(1.03)]  # the bed's RMS (dBFS) where nobody speaks; -9 dB more under every line
+
+
+def music_bed(mix, st, SR):
+    """the chosen Runway bed (a 45 s mp3, BB_MUSIC): from 0:00 to the bang's first frame (cut dead, 20 ms), nothing
+    through the explosion, back on 10.1 (the roof) with a 0.8 s fade-in, out over the last 0.3 s (the loop's seam);
+    ducked 9 dB under the lines (lessons 107, 390, 429)"""
+    if not MUSIC[0]:
+        return
+    import soundfile as sf
+    wav = os.path.join(PAD, "music_bed.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", MUSIC[0], "-ac", "1", "-ar", str(SR), wav], check=True)
+    x, _ = sf.read(wav)
+    x = x.astype(np.float32)
+    x *= 10 ** (MUSIC_DB[0] / 20) / (np.sqrt((x[:SR * 30] ** 2).mean()) + 1e-9)
+    n = len(mix)
+    bed = np.zeros(n, np.float32); bed[:min(n, len(x))] = x[:n]
+    g = np.zeros(n, np.float32)
+    cut, back = int(st["8.1"]["t"] * SR), int(st["10.1"]["t"] * SR)
+    g[:cut] = 1.0
+    fo = int(0.02 * SR); g[cut - fo:cut] = np.linspace(1, 0, fo)
+    fi = int(0.8 * SR); g[back:] = 0.7; g[back:back + fi] = np.linspace(0, 0.7, fi)
+    duck = np.ones(n, np.float32)
+    for sid, sh in st.items():
+        if sh.get("len", 1) <= 0:                            # a dropped shot: its lines are not in the film
+            continue
+        for ln in sh.get("lines", []):
+            w = os.path.join(B.VOX, "%s_%s.wav" % (ln["id"], ln["take"]))
+            d = sf.info(w).duration
+            a = int((sh["t"] + ln["at"] - 0.12) * SR); b = int((sh["t"] + ln["at"] + d + 0.15) * SR)
+            duck[max(0, a):min(n, b)] = np.minimum(duck[max(0, a):min(n, b)], 10 ** (-9 / 20))
+    k = int(0.12 * SR)
+    duck = np.convolve(duck, np.ones(k) / k, mode="same").astype(np.float32)   # the ramps
+    mix += bed * g * duck
+
+
 def machine_sound(mix, st, SR):
     if not MACHINE_SOUND[0]:
         return
@@ -407,7 +507,8 @@ DROP_TAKE = (_arms(os.path.join(TAKES, "rw_v3_seedance_8s_lips.mp4")),     # (bb
 EYES = (2.55, 4.5, [(326, 386, 358, 412), (364, 386, 398, 412)], (-0.22, 0.32))   # take time, eye boxes (540),
 # the pupils' shift (of the white's width, height): down and to his right foot (the fire), Tomas: "client gali reaguoti
 # akimis į ugnį"
-PUNCH = (4.62, 10, 1.35, (0.58, 0.78))  # 1.2's stamp: 10 frames (0.33 s; 4 read as a glitch to both cold viewers) pushed in x1.3 on the shoe (frame-relative centre)
+PUNCH = (4.62, 10, 1.35, (0.58, 0.78)) if not V6[0] else (4.62, 10, 1.9, (0.741, 0.737))   # v6.12: 3 of 3 cold
+# viewers read the half Father at the left edge as a glitch: x1.9 on the shoe and his legs, Father wholly out of frame  # 1.2's stamp: 10 frames (0.33 s; 4 read as a glitch to both cold viewers) pushed in x1.3 on the shoe (frame-relative centre)
 LINE_AT = {"1.3_father": 1.27, "2.3_robot": 0.2}   # 2.3: the page already handed (20 Dec): the line sooner         # "He never pays for anything." 0.15 s after "I will kill him." (was 0.5 s)
 LENS["1.3"] = 1.27 + 2.19 + 0.1     # 20 Dec: take D (1.12), Tomas "per lėtai" (was B, 2.87)
 # P7b step 2 (20 Dec, Tomas "do 2-6 step by step"): cut before animating, only the still keys without a line in the
@@ -458,6 +559,47 @@ def _eyes_down(im, boxes, shift):
     return out
 
 
+FIRE_BIG = [V6[0]]     # v6.12 (21 Dec, 3 of 3 cold viewers took the burning bill for a cigarette; Tomas: "ugnį didinam")
+
+
+def _big_fire(im, tt):
+    """the take's own little flame found by its colour (hot orange-yellow) and a cartoon fire drawn over it, ~3x as
+    tall, three tongues (red, orange, yellow), flickering, rooted where the take's flame is"""
+    import cairo
+    import cv2
+    a = np.asarray(im).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    hot = (r > 220) & (g > 90) & (g < 215) & (b < 90) & (r - b > 150)
+    hot[:490] = False                     # not his lit cigar at the mouth (y ~420-470): the bill from his hand down
+    n, lab, st, cen = cv2.connectedComponentsWithStats(hot.astype(np.uint8), 8)
+    if n < 2:
+        return im
+    i = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    if st[i, cv2.CC_STAT_AREA] < 18:          # his ring (4-13 px) is not a fire
+        return im
+    x, y, w, h = st[i, 0], st[i, 1], st[i, 2], st[i, 3]
+    bx, by = x + w / 2.0, y + h                                         # the flame's root
+    H = max(26.0, 3.0 * h) * (1 + 0.12 * math.sin(tt * 31) + 0.08 * math.sin(tt * 53))
+    W = max(10.0, 1.6 * w)
+    rgba = np.dstack([a[..., 2], a[..., 1], a[..., 0], np.full(a.shape[:2], 255, np.int16)]).astype(np.uint8).copy()
+    srf = cairo.ImageSurface.create_for_data(rgba, cairo.FORMAT_ARGB32, im.width, im.height, im.width * 4)
+    c = cairo.Context(srf)
+    for k, (col, sw, sh, dx) in enumerate((((0.86, 0.16, 0.08), 1.0, 1.0, 0.0), ((1.0, 0.55, 0.10), 0.72, 0.78, 0.0),
+                                          ((1.0, 0.86, 0.25), 0.40, 0.48, 0.0))):
+        for j, off in enumerate((-0.32, 0.0, 0.30)):                     # three tongues
+            hh = H * sh * (0.75 if j != 1 else 1.0) * (1 + 0.15 * math.sin(tt * (23 + 7 * j) + j))
+            ww = W * sw * 0.55
+            xx = bx + off * W * sw + 2 * math.sin(tt * 19 + j)
+            c.set_source_rgb(*col)
+            c.move_to(xx - ww, by)
+            c.curve_to(xx - ww * 1.1, by - hh * 0.45, xx - ww * 0.2, by - hh * 0.7, xx + 1.5 * math.sin(tt * 17 + j), by - hh)
+            c.curve_to(xx + ww * 0.3, by - hh * 0.6, xx + ww * 1.1, by - hh * 0.4, xx + ww, by)
+            c.close_path(); c.fill()
+    from PIL import Image
+    out = np.ndarray((im.height, im.width, 4), np.uint8, srf.get_data())
+    return Image.fromarray(out[..., [2, 1, 0]].copy())
+
+
 def _ramp(spec, name, punch=None, eyes=None):
     """a take re-timed by segments (in, out, speed) at 30 fps, 540; returns (path, length, take time -> output time)"""
     clip, segs = spec
@@ -479,6 +621,8 @@ def _ramp(spec, name, punch=None, eyes=None):
         im = Image.open(os.path.join(tmp, src[fi])).convert("RGB")
         if eyes and eyes[0] <= tt <= eyes[1]:
             im = _eyes_down(im, eyes[2], eyes[3])
+        if FIRE_BIG[0]:
+            im = _big_fire(im, tt)
         if punch and abs(tt - punch[0]) < punch[1] / 2 / 30.0 * 1.0 + 1e-6 or (punch and 0 <= (tt - punch[0]) < punch[1] / 30.0):
             z = punch[2]; cx, cy = punch[3][0] * 540, punch[3][1] * 960
             w, h = 540 / z, 960 / z
@@ -579,6 +723,9 @@ def eye_keys():
 
     def key_image(sid):
         EYE_CUR[0] = sid
+        if V6[0]:                                             # v6.12: DON shifted only where its arrow stays off frame
+            import ps_set as _ps
+            _ps.MARK_DX[0] = 0 if sid == "4.1" else -34
         if sid == "1.3":                                      # the terrace cast is built once in tr_set: rebuild it
             keep_t0 = tr_set.CAST["T0"]
             tr_set.CAST["T0"] = [("Client", tr_set._client(tr_set.MARKS["client"][0], tr_set.MID,
@@ -782,7 +929,7 @@ def setup():
         for sid, x in snd.items():
             i = int(st[sid]["t"] * SR)
             mix[i:i + len(x)] += x[:max(0, len(mix) - i)] * 0.9
-    B.SOUND_EXTRA = [clips, siren_bed, foley, machine_sound]
+    B.SOUND_EXTRA = [clips, siren_bed, foley, machine_sound, sfx_v7, music_bed]
     B.TIMES_OUT[0] = os.path.join(PAD, "times.json")
     if OPENING_V41[0]:
         opening()
@@ -878,6 +1025,9 @@ if V6[0]:
     CLIPS["9.5"] = (os.path.join(RW, "shot95", "bb_9_5_v2.mp4"), 0.0, 2.0, False)
     CLIPS["3.1i"] = (os.path.join(RW, "dials", "bb_3_1i_v2.mp4"), 0.0, 0.6, False)   # 21 Dec grill: the dial takes
     CLIPS["5.5"] = (os.path.join(RW, "dials", "bb_5_5_v2.mp4"), 0.0, 0.8, False)    # v2: the audit's frame tables
+    CLIPS["2.1"] = (os.path.join(RW, "tear21", "bb_2_1_v2.mp4"),) + tuple(CLIPS["2.1"][1:])   # v6.12: DON whole (bb_don21)
+    import ps_set as _pss
+    _pss.MARK_DX[0] = -34                                    # v6.12: DON clear of the archive cabinet (cold: "DOR"); 4.1 keeps 0 (key_image)
     import rv_props2 as _p2
     _p2.NEEDLE_R[0] = 0.75                                   # the needle 6 % shorter, its tip off the rim (all v6)
     CLIPS["5.3"] = (os.path.join(RW, "takes2", "bb_5_3_take_v1.mp4"),) + tuple(CLIPS["5.3"][1:])   # the nod (bb_take)   # 21 Dec polish #2: the robot's take

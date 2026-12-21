@@ -210,6 +210,7 @@ GUARD_CUES = [False]                                        # opt-in (ep 14 v4, 
 PLATE_BIG = [False]                                         # opt-in (ep 14 v4, 5.4: "whose side is his door on?" 2 of 3 can't
 #                                                             tell): the door's DON · CEO plate drawn big enough to read                                  # opt-in (ep 14 scenes, 24 Nov): episode 10's confetti by the door
                                                             # taken off the floor: two cold viewers asked what the blue squiggles were
+MARK_DX = [0]                                               # opt-in (E17 v6.12): DON and its arrow moved along the floor
 MARK_SMALL = [False]                                        # opt-in (ps_scenes v2): DON smaller and close beside the tape,
                                                             # so a close shot holds it whole or not at all (lesson 295)
 
@@ -227,7 +228,7 @@ def tape_line(k, mark=True):
     if MARK_SMALL[0]:
         c.save(); c.translate(x0 + 100 * 28 / 160 - 40, F + 100); c.rotate(-0.04); c.scale(0.50, 0.50 * 0.55)
     else:
-        c.save(); c.translate(x0 - 46, F + 110); c.rotate(-0.04); c.scale(1.0, 0.55)   # in marker, on the floor, his side
+        c.save(); c.translate(x0 - 46 + MARK_DX[0], F + 110); c.rotate(-0.04); c.scale(1.0, 0.55)   # in marker, on the floor, his side
     c.select_font_face("Permanent Marker", 0, 1); c.set_font_size(52); c.set_source_rgb(0.08, 0.08, 0.10)
     e = c.text_extents("DON"); c.move_to(-e.x_advance, 0); c.show_text("DON")
     c.set_line_width(7); c.set_line_cap(1)                                             # the arrow: into his side

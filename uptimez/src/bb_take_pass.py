@@ -60,6 +60,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MASKS = os.path.join(HERE, "..", "the-big-bang", "runway", "takes2")
 
 
+def plate_path(sid, who):
+    return os.path.join(MASKS, "headplate_%s_%s.png" % (sid.replace(".", "_"), who.replace("í", "i")))
+
+
+ELL_GROW = 1.35     # v2 (21 Dec, Tomas: "Don galva blogai iškirpta", "Client galvos judesys matosi"): the ellipse only
+                    # bounds the head from the room; the silhouette decides, so headset, ears and hair turn whole
+
+
 def mask_path(sid, who):
     return os.path.join(MASKS, "headmask_%s_%s.png" % (sid.replace(".", "_"), who.replace("í", "i")))
 
@@ -92,13 +100,19 @@ def masks():
             finally:
                 P._cast_fn = keep
             m = (np.abs(full.astype(int) - wo.astype(int)).max(2) > 8).astype(np.uint8) * 255
+            pl = wo.copy()                                          # the room without this person: the fill
+            if sid in T.MUG_KEYS:
+                pl = bb_v6.unmug(pl[..., ::-1].copy())[..., ::-1].copy()
             if sid in T.PUNCH_V6:                                   # as the board's v6 key: punched in
                 z, cx, cy = T.PUNCH_V6[sid]
                 m = bb_v6.punch(np.dstack([m] * 3), z, cx, cy)[..., 0]
+                pl = bb_v6.punch(pl[..., ::-1].copy(), z, cx, cy)[..., ::-1].copy()
+            cv2.imwrite(plate_path(sid, hd["who"]), pl)
             m = cv2.morphologyEx((m > 127).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
             cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
             cv2.drawContours(m, cs, -1, 1, -1)
-            e = np.zeros_like(m); cv2.ellipse(e, hd["c"], hd["ax"], 0, 0, 360, 1, -1)
+            e = np.zeros_like(m)
+            cv2.ellipse(e, hd["c"], (int(hd["ax"][0] * ELL_GROW), int(hd["ax"][1] * ELL_GROW)), 0, 0, 360, 1, -1)
             e[int(hd["neck"][1]):, :] = 0
             hm = cv2.dilate(m & e, np.ones((3, 3), np.uint8))
             cv2.imwrite(mask_path(sid, hd["who"]), hm * 255)
@@ -122,15 +136,27 @@ def head_take(f, hd, deg):
         return f
     if "m" not in hd:
         hd["m"] = (cv2.imread(mask_path(hd["sid"], hd["who"]), 0) > 127).astype(np.uint8)
+        pp = plate_path(hd["sid"], hd["who"])
+        hd["pl"] = cv2.imread(pp) if os.path.exists(pp) else None
     e = hd["m"].copy()
     e &= ~bubbles(f).astype(np.uint8)
-    a = cv2.GaussianBlur(e.astype(np.float32), (0, 0), 0.8)
     R = cv2.getRotationMatrix2D(hd["neck"], deg, 1.0)
-    img = cv2.warpAffine(f.astype(np.float32), R, (f.shape[1], f.shape[0]), flags=cv2.INTER_LINEAR)
-    al = cv2.warpAffine(a, R, (f.shape[1], f.shape[0]), flags=cv2.INTER_LINEAR)
-    hole = ((e > 0) & (al < 0.98)).astype(np.uint8)                  # what the head uncovers
-    base = cv2.inpaint(f, cv2.dilate(hole, np.ones((3, 3), np.uint8)) * 255, 4, cv2.INPAINT_TELEA) if hole.any() else f
-    o = base.astype(np.float32) * (1 - al[..., None]) + img * al[..., None]
+    W, H = f.shape[1], f.shape[0]
+    img = cv2.warpAffine(f, R, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    al = cv2.warpAffine(e.astype(np.float32), R, (W, H), flags=cv2.INTER_LINEAR)
+    al = np.clip((al - 0.5) * 3 + 0.5, 0, 1)                         # a crisp edge (the ink line carries it)
+    ny = int(hd["neck"][1])                                          # the neck bends, it is not cut: over the last
+    ramp = np.clip((ny - np.arange(H, dtype=np.float32)) / 26.0, 0, 1)[:, None]   # 26 px the turn fades to none
+    al = al * ramp
+    hole = ((e > 0) & (al < 0.98) & (ramp > 0.98)).astype(np.uint8)  # what the head uncovers (above the bend)
+    base = f.copy()
+    if hole.any():
+        hz = cv2.dilate(hole, np.ones((3, 3), np.uint8)).astype(bool)
+        if hd["pl"] is not None:
+            base[hz] = hd["pl"][hz]                                  # the room itself, drawn clean
+        else:
+            base = cv2.inpaint(f, hz.astype(np.uint8) * 255, 4, cv2.INPAINT_TELEA)
+    o = base.astype(np.float32) * (1 - al[..., None]) + img.astype(np.float32) * al[..., None]
     return np.clip(o, 0, 255).astype(np.uint8)
 
 
