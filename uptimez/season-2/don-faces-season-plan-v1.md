@@ -12,10 +12,10 @@ open triple picked by the lip-sync's viseme), `_m` mirrored. Opt-in: an empty sc
 hold: **every Don face in a film from Gemini (one style)**; a blink (102-113) only on a face held ≥ 1 s, picked by its
 brows and mouth; **angry brows** (30, 31, 36, 39, 40, 51, 61) only where Don is angry or scheming (E16: read as anger 3/3).
 
-**D79 (draft, for Tomas):** the season looks grill (21 Dec, pick 4) allowed a Gemini face only on held close-ups,
+**D79 (decided, Tomas 21 Dec: "taip"):** the season looks grill (21 Dec, pick 4) allowed a Gemini face only on held close-ups,
 because rule 9's twist close-ups need pupils that travel. **Don is the watcher in no twist** (the watchers are Father,
 the Client, Pam, Sofía), so for Don the E16 method applies to every shot: Gemini faces on the code rig, talking
-triples, gaze faces, blinks. Pick 4 stays for the watchers. *Needs Tomas's word: it widens pick 4 for Don.*
+triples, gaze faces, blinks. Pick 4 stays for the watchers. Pick 4 is widened for Don only.
 
 ## 1. Don's face arc (one line per act)
 

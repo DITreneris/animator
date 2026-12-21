@@ -4,7 +4,7 @@ Paper only, nothing drawn. **v4** is concept v3 §8 step 3: **one outside covera
 stage 0.5). The coverage is the *Physical Comedy Audit* of 21 Dec (score 7.3/10 now, 9/10 potential; 100 cinema gags
 ranked for UptimeZ). v4 also takes in what was decided after v3: the split sets (hall D, CEO office V1, club warm/noir,
 press A, all LOCKED 20 Dec), the DOWNTIME studio (O14 closed), and E01 *Breaking* concept v3 with the picks of 21 Dec.
-v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D78).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
+v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D79).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
 
 Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3 D1–D30); animator `main` at `493ad4f`;
 `DITreneris/uptimez` `main` (STORYLINE v3.6, CANON.md).
@@ -63,6 +63,7 @@ Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3
 | D76 | **G2 pays in E15** (Sofía sees Ruby's face cool, D65); E18 keeps a 1 s echo (the arrest with the LIVE smile). Finale payoffs: E17 G4, G6, G7 · E18 G1, G3, G5 | balance grill | E15, E17, E18 |
 | D77 | **E15 plays in the CEO office V1:** Ruby broadcasts live from the office; Sofía on the visitor's mark 3 sees her face cool; the Client faces Ruby, his back to it (D68) | balance grill | E15 |
 | D78 | **The hand through the TV is dropped** (Tomas 21 Dec: it breaks the season's space; Mom is in the hall, Ruby in the studio). D70 and **N14 out** (D45 now takes three MUST gags: N10, N12, N13). E02 = A the interview (with the Perfect Interview, D69) + B Mom: in the hall she sees Don alive on the TV and says only "DONNIE!" (D43, L14) | Tomas | E02; §2b N14 |
+| D79 | **Don's faces are Gemini on every shot** (the E16 method, `rv_don_faces`: talking triples, gaze faces, blinks, on the code rig). Don is the watcher in no twist, so the season looks grill's pick 4 (Gemini only on held close-ups) is widened for Don only; the watchers keep it. The season's faces: `don-faces-season-plan-v1.md` §2, checked by `don_faces_season_v2.py` | Tomas 21 Dec | every Don episode |
 
 ## 1. Triage of the audit
 
