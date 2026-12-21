@@ -494,10 +494,23 @@ def still(sid):
             finally:
                 dhp._price_tag = k0
         b3.crown = crown
+    import bp_set as bps
+    keep_ficus = bps._ficus
+    if spec.get("plant_fade"):                         # opt-in (21 Dec, E16 5.1/2.5): the plant painted at less contrast
+        a_ = spec["plant_fade"]
+
+        def ficus(k, *a, **kw):
+            c = k.c
+            c.push_group()
+            try:
+                return keep_ficus(k, *a, **kw)
+            finally:
+                c.pop_group_to_source(); c.paint_with_alpha(a_)
+        bps._ficus = ficus
     try:
         return B.still(sid)
     finally:
-        S.MARKS.clear(); S.MARKS.update(keep_marks); S.pam = keep_pam; b3.crown = keep_crown
+        S.MARKS.clear(); S.MARKS.update(keep_marks); S.pam = keep_pam; b3.crown = keep_crown; bps._ficus = keep_ficus
         g_.VESSEL_FIST[0] = keep_vf
         B.SHOTS.pop(sid, None)
 
