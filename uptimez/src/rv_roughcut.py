@@ -24,7 +24,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-review")
 FPS, SR = 30, 48000
-V = "v2"
+V = "v3"
 WORK = "/tmp/rv_roughcut"
 ACTS = [(1, "/tmp/rv_act1"), (2, "/tmp/rv_act2"), (3, "/tmp/rv_act3"), (4, "/tmp/rv_act4"), (5, "/tmp/rv_act5"),
         (6, "/tmp/rv_act6_v3"), (7, "/tmp/rv_act7_v3")]
@@ -62,7 +62,9 @@ def sfx():
         ("3.4b", 0.40, 0.5 * S.beep(), 1.0),                             # a beep
         ("3.7a", 0.00, 0.4 * S.noise_burst(0.5, 2, 0.4), 1.0),           # hiss
         ("3.7c", 0.05, 0.5 * S.thud(220), 1.0),                          # a soft catch, no smash
-        ("5.2", 0.15, S.pings(10, 1800, 2600, 0.65) * 0.6, 1.0),         # a long printer rattle
+        ("5.2", 0.00, servo(0.55, 280, 380, 0.35), 1.0),                 # v3: it rolls in (a servo, rising)
+        ("5.2", 0.55, 0.5 * S.thud(140), 1.0),                           # it brakes: a small clunk
+        ("5.2", 0.62, S.pings(10, 1800, 2600, 0.40) * 0.6, 1.0),         # a long printer rattle (the report, after the stop)
         ("5.3", 0.20, 0.5 * S.noise_burst(0.3, 2, 0.15), 1.0),           # a tear
         ("5.6", 0.00, blip(), 1.0), ("5.8", 0.00, blip(), 1.0),          # blips
         ("5.9", 0.08, S._sweep(200, 150, 0.4, 0.3) * 0.35, 1.0),         # the chair creaks now

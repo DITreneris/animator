@@ -20,14 +20,17 @@ import rv_film4_act1 as F
 import rv_board4_act1 as A1
 import rv_board4_act5 as A5
 import rv_board4_act2 as A2
+import rv_board4 as B
 
-V = "v5"
+V = "v6"
 ease, seg = F.ease, F.seg
 
 SHOTS = [("5.1", 1.07, []), ("5.2", 1.20, []), ("5.3", 1.20, []), ("5.4", 1.00, []), ("5.6", 0.80, []),
          ("5.8", 0.80, []), ("5.8b", 1.82, [("5.8b_don", 0.15, "don")]), ("5.9", 0.80, []),
          ("5.10", 2.20, [("5.10_don", 0.15, "don")])]
 THRONE_PIVOT = (430, 478)
+ROLL_FROM = 330.0               # 5.2 v6: it enters at the W frame's left edge (361): half of it already in
+ROLL_T = 0.55                   # the roll, then the brake
 
 
 @contextlib.contextmanager
@@ -72,25 +75,54 @@ def beats(sid, t, dur):
     if sid in ("5.6", "5.8"):
         ctx.append(screen_glow(math.sin(math.pi * seg(t, 0.0, 0.25))))
         return None, ctx
-    if sid == "5.2":
-        import rv_props2 as p2
-        uu = ease(seg(t, 0.15, 0.80))
-        roll = ease(seg(t, 0.0, 0.30))
-        x0, f0 = A5.ROBOT_AT
-        ctx.append(patch(A5, "ROBOT_AT", lambda keep: (x0 + 24 * (1 - roll), f0)))
-        drop = 2.5 * math.sin(math.pi * seg(t, 0.80, 0.95)) * (1 if t < 0.95 else 0)   # v2: the last fold lands, settles
+    if sid == "5.2":                                          # v6 (21 Dec, Tomas: "it comes from nowhere": mechanics,
+        import rv_props2 as p2                                # shadows, motion): it rolls in from screen left (the corner
+        import robot_ps as rp                                 # of 5.1), behind Don (his plane is nearer), leaning into the
+        x1, f0 = A5.ROBOT_AT                                  # move, its wheel turning; it brakes, rocks back, settles;
+        x0 = ROLL_FROM                                        # then the report unfurls over Don's shoes
+        u = seg(t, 0.0, ROLL_T)
+        pos = u * u * (3 - 2 * u)                             # ease in and out
+        x = x0 + (x1 - x0) * pos
+        if t < ROLL_T:                                        # leans into it accelerating, back braking
+            tilt = 0.10 * math.sin(2 * math.pi * u)
+        else:                                                 # past the stop: a small rock back and forth, damped
+            w = t - ROLL_T
+            tilt = -0.07 * math.exp(-6.0 * w) * math.sin(2 * math.pi * 2.4 * w)
+        spin = (x - x0) / 12.0                                # the wheel's turn (radius ~12 world units)
+        ctx.append(patch(A5, "ROBOT_AT", lambda keep: (x, f0)))
+
+        def roller(keep):
+            def robot(k, x_, feet, s_=0.48, *a, **kw):
+                kw["tilt"] = kw.get("tilt", 0.0) + tilt
+                B.contact(k, x_, feet, 16)                    # a darker core under the wheel (it rolls on the floor)
+                o = keep(k, x_, feet, s_, *a, **kw)
+                c = k.c                                       # the wheel's two spokes, turning with the distance
+                wx, wy, r = x_, feet - 25 * s_, 23 * s_
+                c.save(); c.set_source_rgb(0.62, 0.64, 0.68); c.set_line_width(2.2); c.set_line_cap(1)
+                for a_ in (spin, spin + math.pi):
+                    c.move_to(wx + 0.45 * r * math.cos(a_), wy + 0.45 * r * math.sin(a_))
+                    c.line_to(wx + 0.85 * r * math.cos(a_), wy + 0.85 * r * math.sin(a_))
+                c.stroke(); c.restore()
+                return o
+            return robot
+        ctx.append(patch(rp, "robot", roller))
+        uu = ease(seg(t, ROLL_T + 0.05, 1.02))
+        drop = 2.5 * math.sin(math.pi * seg(t, 1.02, 1.15)) * (1 if t < 1.15 else 0)   # the last fold lands, settles
 
         def report(keep):
-            def rep(k, x, y, s=1.0, u=0.0):
+            def rep(k, x_, y, s_=1.0, u=0.0):
+                u_ = u
+                if uu <= 0.0 and u_ == 1.0:
+                    return None                               # nothing out until it has stopped
                 c = k.c
                 c.save(); c.translate(0, -drop)
                 try:
-                    return keep(k, x, y, s, uu if u == 1.0 else u)
+                    return keep(k, x_, y, s_, uu if u_ == 1.0 else u_)
                 finally:
                     c.restore()
             return rep
         ctx.append(patch(p2, "report", report))
-        back = ease(seg(t, 0.35, 0.75))
+        back = ease(seg(t, 0.30, 0.65))                       # Don leans back as it passes behind him
         ctx.append(F.force(dp, "don", lean=lambda kw: kw.get("lean", 0.0) - 0.05 * back if kw.get("lean") else kw.get("lean", 0.0)))
         return None, ctx
     if sid == "5.3":                                          # v2: closer on Father, the invoice and the robot (Don is out of
