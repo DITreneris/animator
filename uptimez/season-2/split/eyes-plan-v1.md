@@ -110,3 +110,12 @@ eyeline shot. The eyeline is framed from where the watcher stands: never a view 
 objekto neužteks"): never one object alone. The thing the twist is about (the splash, the blank page, the portrait,
 the screen) plus enough of the one who did it to know her: a sleeve and the spoon, a hand on the sheet, the back of a
 head. Her face is not needed, and not shown when the watcher couldn't see it.
+
+## 10. The cut's canon: ACTION -> NOTICE -> EVIDENCE -> JUDGMENT (outside review of v4, 21 Dec; v5)
+
+`e04_motion_test_v5.py`, 4.5 s, hard cuts, no camera moves, no sound effect on his reaction, silence after the splash:
+ACTION (wide: she does it) -> NOTICE (his close-up: on her, then the pupils drop to the consequence in 4 frames, a
+held beat) -> EVIDENCE (his eyeline through the window, 0.8 s: the consequence centred, a piece of her framed on
+purpose) -> JUDGMENT (his close-up: still down, the pupils back to her in 4 frames, then the upper lids 12 % lower and
+held). The second close-up is never a copy of the first. Lids only: D66 (brows and mouth still).
+Not re-tested with cold viewers yet; the eyeline runs 0.8 s (the review asked 0.6; v3 passed at 1.07).
