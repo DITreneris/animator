@@ -10,7 +10,7 @@ was undefined, and picks reached the files late.
 | # | Problem (21 Dec review) | v3 rule |
 |---|---|---|
 | 1 | 68 decisions, no board after E01 | **No new device is added until E02 has a board and a mute test.** New ideas go to a parking list (§5) |
-| 2 | Episodes overloaded | **The load rule:** one A + at most one B per episode (`season-2-sheet-v1.md` §1); OVER rows are fixed before their board |
+| 2 | Episodes overloaded | **The load rule:** one A + at most one B per episode (`season-2-sheet-v2.md` §1); OVER rows are fixed before their board |
 | 3 | Twists with broken logic (E04 vs E11) | **The secrets ledger** (`secrets-ledger-v1.md`): every beat checked against it before it reaches Tomas |
 | 4 | The truth in eight files | **The season sheet is the one place** to read an episode. Concept v4 holds the decisions; plan v1/v2, the asset plan, the G3 plan keep their history and point to the sheet |
 | 5 | The canon repo on season 1 | **STORYLINE v4 (season 2 section) right after the sheet's fixes** |
@@ -23,7 +23,7 @@ was undefined, and picks reached the files late.
 | Step | What | Output | Stop |
 |---|---|---|---|
 | 1 | Twists into concept v4 (D62–D68), the E04/E11 fix, the ledger, the sheet | **DONE today** (this commit) | — |
-| 2 | **Fix the overloads** (sheet §2: E02, E06, E09, E13, E14) + E15's place (S-2) | sheet v2 | Tomas (one grill) |
+| 2 | **Fix the overloads** + E15's place + the balance (Act II twist, the Client's gap, the finale) | **DONE** (D69–D77, `season-2-sheet-v2.md`) | — |
 | 3 | **STORYLINE v4**, the season 2 section; CANON.md rows (chair D the S2 throne, chair L, the split sets, the ring) | `DITreneris/uptimez` | Tomas |
 | 4 | **E01 → E02 handoff list** (§3) | `episodes/02-risen/handoff-from-e01.md` | Tomas, when E01 locks |
 | 5 | **Season looks S0.5**: restored Don, the Client as CEO, Sofía S2 (E01 has one under review) | sheets | Tomas |

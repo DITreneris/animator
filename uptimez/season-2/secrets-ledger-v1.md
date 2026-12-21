@@ -1,4 +1,4 @@
-# Season 2 · The secrets ledger v1 (21 Dec 2026)
+# Season 2 · The secrets ledger v1 (21 Dec 2026; S12 and S10 updated after the balance grill)
 
 Who knows what, from which episode, and what they may do with it. Every new beat is checked against this page: **a
 character never acts on something they don't know yet, and never ignores something they do know without a reason
@@ -15,11 +15,12 @@ written here.** The audience's column says when the viewer learns it. Source: co
 | S3 | **Sofía never fakes a record** | E06 | the Client, E06 (D63) | he hands her the throne in E18 | he never says why before E18 | E18 |
 | S4 | **The wine was on purpose** | E03 (the napkin ready too early) | Ruby, E03 (her soaked-napkin return); Father, E04 (D66) | Ruby answers in kind, politely (E03); Father's verdict on Sofía: useful, not hireable | Father never uses it against her openly | E11: the CV coaster |
 | S5 | **Don is pitiable, not a manager** | E09 | Father, E09 (D64) | he gives Don the club out of pity (E10) | Father never says it | E10: the keys |
-| S6 | **Ruby doesn't love the Client** (ratings, D16) | E01 (the OFF AIR melt) | Father (her money-melt is for him, D16); Sofía, E15 (D65) | Sofía keeps quiet: his fall gives her the throne | **the Client never knows** (or the E15 trap fails) | E18: Ruby reports his arrest with the LIVE smile |
+| S6 | **Ruby doesn't love the Client** (ratings, D16) | E01 (the OFF AIR melt); **G2 pays in E15** (D76) | Father (her money-melt is for him, D16); Sofía suspects from E11 (S12), sees it in E15 (D65) | Sofía keeps quiet: his fall gives her the throne | **the Client never knows** (or the E15 trap fails) | E18: Ruby reports his arrest with the LIVE smile |
 | S7 | **The fight papers carry Don's sales** (the trap, D21) | E15 (the pages seen going into the stack) | Don, Ruby, E15; Sofía guesses from S6 | nobody warns the Client | the Client reads nothing (L11 "Where do I sign?") | E18 |
 | S8 | **The Client will fight** (D22) | E14 | Pam, E14 (D62) | she bets on him (E16) | she tells no one, not even him | E16–17 |
 | S9 | **The robot hits only on Don's Approve** (D23) | E13 | everyone at Fight Night, E13; the Client learns to read Don's thumb in E16 | the Client watches the thumb (E16) | — | E16–17 |
-| S10 | **The robot's wheel squeaks and it has an oil can** (D31) | E13 (seen, not only heard) | the Client notices in E16, uses it in E17 | he oils the wheel | — | E17 |
+| S10 | **The robot's wheel squeaks and it has an oil can** (D31) | E13 (seen, not only heard) | the Client notices in **E13** (D75: the crowd), reads it in E16, uses it in E17 | he oils the wheel | — | E17 |
+| S12 | **Ruby takes orders from Father** (his LIVE CALL assignments) | E10–E11 | Father; Sofía, E11 (D74) | Sofía stays silent; in E15 she knows what she sees | the Client never knows (D68) | E15, E18 |
 | S11 | **Pam's chip is under her mug, on the Client's side** (D30) | E17 (the lift) | Pam only (D67: nobody else) | — | nobody sees it before E17 | E17 |
 
 ## 2. Per character: what they know, by episode
@@ -27,11 +28,11 @@ written here.** The audience's column says when the viewer learns it. Source: co
 | Who | Knows (from) | Doesn't know | Watch for |
 |---|---|---|---|
 | **Don** | S2 (E07), S7 (E15), S9 (E13) | S1 (he believes), S3, S4, S5 (he thinks the club is a reward), S6, S8, S11 | Don never acts as if he knew he was pitied or that the product is empty |
-| **Father** | S2 (E07), S4 (E04), S5 (E09), S6 (D16), S9 (E13) | S3, S8, S11 | his reactions stay one small gesture; he never explains |
-| **The Client** | S3 (E06), S9 (E13), S10 (E16) | **S6 (never)**, S7 (until E18), S8 is his own, S11 | he must not look at Ruby off air; he must not read the papers |
-| **Sofía** | S1, S4 (her own), S6 (E15), S7 (guesses, E15) | S5, S8, S11 | her silence in E15 is chosen, not ignorance |
+| **Father** | S2 (E07), S4 (E04), S5 (E09), S6 (D16), S9 (E13), S12 (his own) | S3, S8, S11 | his reactions stay one small gesture; he never explains |
+| **The Client** | S3 (E06), S9 (E13), S10 (E13) | **S6, S12 (never)**, S7 (until E18), S8 is his own, S11 | he must not look at Ruby off air; he must not read the papers |
+| **Sofía** | S1, S4 (her own), S12 (E11), S6 (E15), S7 (guesses, E15) | S5, S8, S11 | her silence in E15 is chosen, not ignorance |
 | **Pam** | S1, S2 (her own), S8 (E14), S11 (her own) | S3, S4, S5, S6 | strategic silence: she never tells |
-| **Ruby** | S4 (E03), S6 (her own), S7 (E15) | S3, S5, S8, S11 | on air she never shows what she knows |
+| **Ruby** | S4 (E03), S6 (her own), S12 (her own), S7 (E15) | S3, S5, S8, S11 | on air she never shows what she knows |
 | **The robot** | S1, S2 (it counts), S9 (it waits) | — | technically true in every statement: it may say a fact nobody asked for, never a lie |
 
 ## 3. Check before any new beat
@@ -40,4 +41,4 @@ written here.** The audience's column says when the viewer learns it. Source: co
 2. Does any character act on a secret before the "from" episode? → fail.
 3. Does any character who knows a secret ignore it where it matters, with no reason in this page? → fail, or write
    the reason.
-4. Does the Client come near S6? → fail.
+4. Does the Client come near S6 or S12? → fail.

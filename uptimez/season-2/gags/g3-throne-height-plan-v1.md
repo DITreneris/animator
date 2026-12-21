@@ -36,7 +36,7 @@ the glass (cast 0.36–0.40) with its own action. Rows marked *draft* are for To
 |---|---|
 | G3-1 | E08's hall: **Pam's coffee, G1** (D55) |
 | G3-2 | Ruby in E08: **a V1 insert first**, the gag rises from V1's height: 0 → +40 (D56) |
-| G3-3 | E14's reversal **kept** (D57) |
+| G3-3 | ~~E14's reversal kept (D57)~~ **reversed (D73): G3 = E08 plant + E18 payoff**; the E14 column in §1 is withdrawn |
 | G3-4 | closed: **E09 has no G3 beat** (D54); the E09 column in §1 is withdrawn |
 
 ## 3. To draw, in order (each a still sheet shown before the next)
