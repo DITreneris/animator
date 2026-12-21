@@ -97,6 +97,13 @@ V reachPoint(V shoulder,V palm,double upper,double lower){
  V d=palm-shoulder;double dist=vlen(d),limit=upper+lower-.1;
  return dist>limit?shoulder+unit(d)*limit:palm;
 }
+// v7: a sleeve as one soft tube: round shoulder, round elbow, narrower toward the wrist, one outline.
+void armSoft(V a,V j,V p,double w0,double w1,color c,double o){
+ M(a.x,a.y);L(j.x,j.y);line(w0+2*o,ink);
+ M(j.x,j.y);L(p.x,p.y);line(w1+2*o,ink);
+ M(a.x,a.y);L(j.x,j.y);line(w0,c);
+ M(j.x,j.y);L(p.x,p.y);line(w1,c);
+}
 V armIK(V shoulder,V palm,double upper,double lower,double w,color c=blue,double o=3.6){
  V target=reachPoint(shoulder,palm,upper,lower);
  arm(shoulder,ik2(shoulder,target,upper,lower),target,w,c,o);

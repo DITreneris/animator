@@ -33,3 +33,10 @@ inline void tubeArm(V a,V dir,double w,color fill,double outline){
  M(a.x,a.y);L(b.x,b.y);line(w+2*outline,ink);
  M(a.x,a.y);L(b.x,b.y);line(w,fill);
 }
+// v7: a full-canvas layer of this film (v7layers/), cached
+inline CA* v7layer(const std::string& n){
+ static std::map<std::string,CA*> cache;
+ auto it=cache.find(n); if(it!=cache.end())return it->second;
+ CA* s=cairo_image_surface_create_from_png(("v7layers/"+n).c_str());
+ cache[n]=s; return s;
+}

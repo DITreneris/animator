@@ -118,7 +118,15 @@ void reaction(int f,int heartF=-1){
  Em em=f>=396?FLAT:f>=384?OH:f>=286?GLEE:WAIT;
  // Clean expression swap after twelve frames. No one-frame squint.
  double blink=1-arc(f,291,295);
- boy(h.x,h.y,hs,tilt,em,f>=396?3:f>=384?14:9-8*dn,f>=396?-3:f>=384?-5:-5+15*dn,blink,f>=384&&f<396?.65:0,turn);
+ double eyeX=f>=396?3:f>=384?14:9-8*dn, eyeY=f>=396?-3:f>=384?-5:-5+15*dn;
+ if(V7){
+   // micro-acting (outside audit): eyes follow the pencil tip, two extra blinks, a glance at MY AI's open
+   // palm when it slides in, then back to the heart before the 384 reaction.
+   double look=e(f,366,369)*(1-e(f,377,381));
+   eyeX=mix(eyeX+3*sin(f*.21)*(f<384?1:0),-13,look); eyeY=mix(eyeY,7,look);
+   blink*=(1-arc(f,303,306))*(1-arc(f,362,365));
+ }
+ boy(h.x,h.y,hs,tilt,em,eyeX,eyeY,blink,f>=384&&f<396?.65:0,turn);
  desktop();
  pad(293,664,252,131);
  double first=e(hf,297,321); double second=e(hf,349,376);
@@ -134,15 +142,34 @@ void reaction(int f,int heartF=-1){
  V grip=tip+polar(angle,80);
  V leftJ=move({97,651},{144,702},e(hf,298,358));
  leftJ=move(leftJ,{94,680},e(hf,377,392));
+ if(V7){
+   // v7 (pose to pose, outside audit): his torso, arms, hands and the pad are one Gemini drawing per key
+   // (v7layers/make_plate.py). Nothing tracks the pencil: K2 he starts the heart (first close-up), K1 he is at
+   // its bottom with the left half drawn, K3 the heart is done and the pencil lifts (from 380, before the OH).
+   // The film's line is drawn on the plate's pad; the writing hand is laid again on top of the line.
+   V off{0,0};   // pinned to the desk and pad like the film's own pad; his head still bobs above the collar
+   auto layer=[&](const std::string& n){ save();T(off.x,280+off.y);S(.5,.5);
+     cairo_set_source_surface(g,v7layer(n),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest(); };
+   const char* k=f<330?"k2":f<380?"k1":"k3";
+   layer(std::string("plate_")+k+".png");
+   if(k[1]!='2'){ V t2; flatHeart(295+off.x,721+off.y,1.32,k[1]=='1'?.5:1.,&t2); }
+   layer(std::string("hand_")+k+".png");
+ }else{
  arm({164,611},leftJ,grip,43,blue,5.8);
  armIK({369,611},{421,725},72,64,44,blue,5.8);
  palmHand({421,725},25,peach,5.3);
  pencil(tip,angle,164,5.1);pinchHand(grip,25,peach,5.3,angle);
+ }
  // MY AI already knows the outcome. Settle before Hoody's eyes lift at 384.
  if(f>=361){
   double reach=e(f,361,379);
   V a={-47+113*reach+4*arc(f,375,381),758-14*reach-8*arc(f,361,379)};
+  if(V7)a.x-=22;   // a little air between MY AI's palm and his sleeve
   arm({-94,712},{-31,774},a+V{-18,4},29,light,5.1);
-  waitingHand(a,1.58,0,.26*(1-reach)-.05);
+  if(V7){   // v7: library R3, MY AI's open palm up, forearm on the film arm's last segment
+    V w=a+V{-18,4}; V d=V{-31,774}-w; double phi=atan2(d.y,d.x);
+    drawHand("myai_R3_bold.png",{150,150},w,phi-2.69-(.26*(1-reach)-.05),.3);
+  }
+  else waitingHand(a,1.58,0,.26*(1-reach)-.05);
  }
 }
