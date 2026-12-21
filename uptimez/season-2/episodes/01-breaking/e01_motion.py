@@ -263,11 +263,12 @@ def crop(render=True):
         nodon = office("wave", True)
     finally:
         B.D.DON_HIDE[0] = False
-    dm = (cv2.absdiff(lean, nodon).max(axis=2) > 22).astype(np.uint8)
+    dm = (cv2.absdiff(lean, nodon).max(axis=2) > 14).astype(np.uint8)
     dm[:, 560:] = 0; dm[:700] = 0; dm[1400:] = 0
-    dm = cv2.morphologyEx(dm, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
-    cs, _ = cv2.findContours(dm, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    dm = np.zeros_like(dm); cv2.drawContours(dm, [max(cs, key=cv2.contourArea)], -1, 1, -1)
+    dm = cv2.morphologyEx(dm, cv2.MORPH_CLOSE, np.ones((31, 31), np.uint8))   # v11: the white sleeve on the pale wall
+    cs, _ = cv2.findContours(dm, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)  # left holes (a ghost when he moves)
+    dm = np.zeros_like(dm); cv2.drawContours(dm, [c for c in cs if cv2.contourArea(c) > 800], -1, 1, -1)
+    dm = cv2.dilate(dm, np.ones((5, 5), np.uint8))
     dmf = cv2.GaussianBlur(dm.astype(np.float32), (5, 5), 0)[..., None]
 
     def pop(dx):
@@ -288,14 +289,19 @@ def crop(render=True):
         return img[b[1]:b[3], b[0]:b[2]]
 
     def f(t):
-        if 33.45 <= t < 34.8:
+        if 33.6 <= t < 34.9:                          # v13: Ruby's line 0.1 s later (Not now. got air)
             return r9                                     # Ruby asks: "A little tighter, please." (she is the cause)
         if t < 31.35:                                 # v7: the call opens tight on Father and the Client; Don slides in
             dx = int(round(-260 * (1 - back((t - 30.95) / 0.25))))     # 30.95-31.2
             return B.split_call(show, call(pop(dx), 1 - ease((t - 31.1) / 0.25)))   # the frame widens 31.1-31.35
-        u = ease((t - 34.8) / 0.9) if t >= 34.8 else 0.0    # v10 (cold test: "too fast"): the push lands at 35.7
-        src = lean if t < 36.5 else low               # the hand held at the edge 0.8 s, then lowered
-        return B.split_call(show, call(src, u))
+        u = ease((t - 34.9) / 0.9) if t >= 34.9 else 0.0    # v10 (cold test: "too fast"): the push lands at 35.7
+        if t < 35.1:
+            dx = 0
+        elif t < 35.35:                               # v11 (Tomas "A", cold test 2/3 missed the exit): he is shoved
+            dx = int(round(-260 * back((t - 35.1) / 0.25)))   # out the way he came in, as the frame tightens
+        else:                                         # v12 (Tomas: the hand coming back said nothing): he stays out
+            dx = -260
+        return B.split_call(show, call(pop(dx), u))
     if not render:
         return f
     write("crop", 30.8, frames_for(30.8, 38.75, f), ["09a_don", "09b_father", "09_ruby", "10_ruby", "10b_client", "11_father"])

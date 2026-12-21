@@ -15,7 +15,7 @@ import e01_motion as M
 B = M.B
 import e01_scenes as S
 
-V = "v10"                                  # v4 pan, keys, lines; v5 the ending re-cut (R7/R8), bubbles; v7 going live (A), Don pops in
+V = "v13"                                  # v4 pan, keys, lines; v5 the ending re-cut (R7/R8), bubbles; v7 going live (A), Don pops in
 OUT = "/home/claude/out"
 
 

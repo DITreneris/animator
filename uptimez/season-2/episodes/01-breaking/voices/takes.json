@@ -290,9 +290,9 @@
  "09b_father": {
   "who": "father",
   "text": "Not now.",
-  "give": "Not now.",
+  "give": "Nott now.",
   "t": 32.45,
-  "len": 1.11,
+  "len": 1.15,
   "asr": [
    "Hi Dad not now",
    "Hi Dad not now",
@@ -303,14 +303,15 @@
   ],
   "ok": 6,
   "context": "09a_don",
-  "peak_dbfs": -6.1
+  "peak_dbfs": -6.1,
+  "bank": "voice-bank/father/not-now.wav"
  },
  "10b_client": {
   "who": "client",
   "text": "Keep it there.",
-  "give": "Keep it there.",
+  "give": "Keep it there!",
   "t": 36.65,
-  "len": 0.83,
+  "len": 0.81,
   "asr": [
    "Keep it there.",
    "Keep it there.",
@@ -321,14 +322,15 @@
   ],
   "ok": 6,
   "context": null,
-  "peak_dbfs": -4.6
+  "peak_dbfs": -4.6,
+  "bank": "voice-bank/client/keep-it-there.wav"
  },
  "11_father": {
   "who": "father",
   "text": "Better.",
-  "give": "Bet-ter.",
+  "give": "Bedder.",
   "t": 37.75,
-  "len": 1.07,
+  "len": 0.72,
   "asr": [
    "better",
    "better to",
@@ -339,7 +341,8 @@
   ],
   "ok": 4,
   "context": null,
-  "peak_dbfs": -4.5
+  "peak_dbfs": -4.5,
+  "bank": "voice-bank/father/better.wav"
  },
  "06b_father": {
   "who": "father",

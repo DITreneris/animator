@@ -1,0 +1,42 @@
+{
+ "father/not-now": {
+  "who": "father",
+  "text": "Not now.",
+  "give": "Nott now.",
+  "tempo": 1.0,
+  "alone": 6,
+  "mix": 8,
+  "room_after": 0.03,
+  "len": 1.15,
+  "file": "father/not-now.wav",
+  "context": "Hi, Dad!",
+  "film": "3/3",
+  "note": "E01 rough v9 uses this take: final mastered mix heard 1/3 ('not not not'); Tomas listened 21 Dec: fine"
+ },
+ "client/keep-it-there": {
+  "who": "client",
+  "text": "Keep it there.",
+  "give": "Keep it there!",
+  "tempo": 1.06,
+  "alone": 5,
+  "mix": 9,
+  "room_after": 0.15,
+  "len": 0.81,
+  "file": "client/keep-it-there.wav",
+  "context": "Perfect.",
+  "film": "3/3"
+ },
+ "father/better": {
+  "who": "father",
+  "text": "Better.",
+  "give": "Bedder.",
+  "tempo": 1.0,
+  "alone": 4,
+  "mix": 5,
+  "room_after": 0.3,
+  "len": 0.72,
+  "file": "father/better.wav",
+  "context": null,
+  "film": "3/3"
+ }
+}

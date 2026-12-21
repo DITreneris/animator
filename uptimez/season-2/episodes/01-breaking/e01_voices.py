@@ -73,6 +73,9 @@ def voice(who, give):
     return bc.norm(a)
 
 
+BANKED = {"09b_father": "father/not-now.wav", "10b_client": "client/keep-it-there.wav", "11_father": "father/better.wav"}
+
+
 def main(only=None):
     os.makedirs(OUT, exist_ok=True)
     r = rv.recognizer()
@@ -80,6 +83,8 @@ def main(only=None):
     gap = np.zeros(int(0.6 * SR))
     for lid, t, who, line, gives, key, ctx in LINES:
         if only and lid not in only:
+            continue
+        if lid in BANKED:                                   # 21 Dec: chosen by mix score in the season voice bank
             continue
         want = " ".join(sfs._words(line.replace("UptimeZ", "uptime z")))
         best = None

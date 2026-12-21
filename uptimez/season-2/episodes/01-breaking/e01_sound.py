@@ -38,7 +38,7 @@ LINES += [(l["id"], SC_.ft(i["at"]) - i["len"] + l["rel"], l["text"], KEYS[l["id
           for i in SC_.INSERTS for l in i.get("lines", [])]
 LINES.sort(key=lambda x: x[1])
 # lone words Whisper cannot place inside a mix (logged in e01_voices.py): checked alone, allowed by name
-KNOWN = {"01b_sofia", "08c_client", "11_father", "06c_client"}   # 06c: heard "I know" 3/3, repeated by the recognizer
+KNOWN = {"01b_sofia", "08c_client", "06c_client"}   # 06c: heard "I know" 3/3, repeated by the recognizer; 09b, 10b, 11 now from the voice bank (mix-scored), checked
 
 
 def static(d):
@@ -78,11 +78,14 @@ def servo(d):
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 0.5 * 0.6
 
 
-def mix():
+def mix(takes=None, write=True):
+    """takes: {line id: array} in place of voices/<id>.wav (the voice bank's in-film probe). Returns the mix."""
+    takes = takes or {}
+    rd = lambda name: takes[name] if name in takes else sf.read(f"{V}/{name}.wav")[0]
     N = int(DUR * SR)
     voice, fx = np.zeros(N), np.zeros(N)
     for name, t0, *_ in LINES:
-        a, _ = sf.read(f"{V}/{name}.wav"); S1.add(voice, S1.norm_db(a, -20), t0, 1.0)
+        a = rd(name); S1.add(voice, S1.norm_db(a, -20), t0, 1.0)
     add = lambda sig, t, g: S1.add(fx, sig, ft(t), g)            # accents placed in story time
     S1.add(fx, S1.chime(), 0.0, 0.10)                             # the show's sting
     S1.add(fx, S1.hiss(1.3), 1.35, 0.14)                          # the extinguisher fires (P5's spray)
@@ -95,19 +98,21 @@ def mix():
     gl = SC_.ft(23.8) - SC_.INSERTS[1]["len"]                    # v7: the going-live studio insert
     S1.add(fx, S1.chime(), gl + 0.02, 0.07)                       # the show's sting: LIVE · UPTIMEZ HQ
     add(S1.whoosh(0.22), 30.93, 0.09)                             # v7: Don pops into the call
+    add(S1.whoosh(0.22), 35.08, 0.09)                             # v11: shoved out of it
     add(S1.norm_db(static(2.4), -26), 24.0, 1.0)                  # the office TV breaks up
     add(S1.click(), 26.4, 0.10)                                   # the remote case opens
     add(S1.click(), 29.37, 0.30)                                  # the click: the light on "Now."
     add(S1.chime(), 30.0, 0.05)                                   # LIVE CALL connects
-    add(servo(0.55), 34.8, 0.10)                                  # "a little tighter": the camera's motor (R8)
+    add(servo(0.55), 34.9, 0.10)                                  # "a little tighter": the camera's motor (R8)
     add(S1.click(), 39.75, 0.22)                                  # the extinguisher's trigger before the loop (R8)
     room = S1.norm_db(S1.lp(rng.standard_normal(N), 30), -60)
     g = np.ones(N)
     for name, t0, *_ in LINES:
-        a, _ = sf.read(f"{V}/{name}.wav"); i0, i1 = int((t0 - 0.1) * SR), int((t0 + len(a) / SR + 0.15) * SR)
+        a = rd(name); i0, i1 = int((t0 - 0.1) * SR), int((t0 + len(a) / SR + 0.15) * SR)
         g[max(0, i0):i1] = 10 ** (-8 / 20)
     g = S1.lp(g, int(0.05 * SR))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUSIC, "-ac", "1", "-ar", str(SR), "/tmp/_e01_mus.wav"], check=True)
+    if write or not os.path.exists("/tmp/_e01_mus.wav"):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUSIC, "-ac", "1", "-ar", str(SR), "/tmp/_e01_mus.wav"], check=True)
     m, _ = sf.read("/tmp/_e01_mus.wav")
     reps = int(np.ceil(N / len(m))) + 1
     xf = int(0.5 * SR)
@@ -121,7 +126,28 @@ def mix():
     music = music * gm * S1.lp(hold, int(0.1 * SR))
     tail = int(0.3 * SR); music[-tail:] *= np.linspace(1, 0.6, tail)   # through the seam, no dead stop
     out = voice + fx * g + music + room * np.maximum(g, 0.65)
-    sf.write("/tmp/_e01_mix.wav", out.astype(np.float32), SR)
+    if write:
+        sf.write("/tmp/_e01_mix.wav", out.astype(np.float32), SR)
+    return out
+
+
+_R = []
+
+
+def in_mix(lid, take):
+    """the speech check for one line with `take` in its place, in this film's own mix (window as asr()): (ok/3, heard)."""
+    import ruby_tv_voices as RV
+    if not _R:
+        _R.append(RV.recognizer())
+    a = mix({lid: take}, write=False)
+    a = a / (np.abs(a).max() + 1e-9) * 0.5
+    t0, text, key = next((t, x, k) for n, t, x, k in LINES if n == lid)
+    starts = sorted(t for _, t, *_ in LINES)
+    nxt = min([t for t in starts if t > t0] + [DUR])
+    seg = a[max(0, int((t0 - 0.2) * SR)):int(min(t0 + len(take) / SR + 0.3, nxt - 0.02) * SR)]
+    h = RV.heard3(_R[0], seg)
+    want = " ".join(RV.sfs._words(text.replace("UptimeZ", "uptime z")))
+    return sum(1 for x in h if RV.sfs._match(x, want, key)), h
 
 
 def asr(path):
