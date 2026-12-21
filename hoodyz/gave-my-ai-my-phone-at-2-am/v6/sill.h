@@ -6,6 +6,8 @@
 #include <cstring>
 #include <initializer_list>
 using namespace std;
+// v7 pass, opt-in: without HOODYZ_V7 the v6 frames are unchanged.
+static const bool V7=getenv("HOODYZ_V7")!=nullptr;
 extern "C" {
 typedef void CA;
 CA* cairo_image_surface_create(int,int,int); CA *cairo_create(CA*);

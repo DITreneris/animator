@@ -91,6 +91,14 @@ def phrase(fn,at,p,level):
     add(at,x,p)
     add(at+.41,x*.052,-p)
     add(at+.85,x*.038,p)
+# v7 (opt-in, HOODYZ_V7=1): Tomas's recordings replace the synthesised effects and voices (v7sound.py).
+import os
+V7=os.environ.get('HOODYZ_V7') is not None
+GAIN=float(os.environ.get('MIXGAIN','2.54'))
+o_paper=paper
+def block(kind,at,fn,dur=None): fn()
+if V7:
+    import v7sound; v7sound.install(globals())
 # Bird insert. The same sound runs beneath Hoody's smile.
 for i,f in enumerate((21,30,39)):
     p=(i-1)*.52
@@ -110,10 +118,12 @@ for j in (0,1):
         tone(432+i*37,at,.148,.099,p,sweep=-1100)
         tone(910+i*19,at,.048,.077,p)
 # Electrical switch at the far window.
-noise(2800,1600,116,.122,.061,.27)
-tone(1340,116,.162,.055,.27)
-noise(1700,920,116.85,.108,.073,.27)
-tone(385,116.9,.216,.109,.27,sweep=-340)
+def switch():
+    noise(2800,1600,116,.122,.061,.27)
+    tone(1340,116,.162,.055,.27)
+    noise(1700,920,116.85,.108,.073,.27)
+    tone(385,116.9,.216,.109,.27,sweep=-340)
+block('switch',116,switch)
 for i in [-1,0,1]:
     p=i*.58
     a=121+2.5*abs(i)
@@ -130,8 +140,20 @@ ambience(total,.61)
 y[238*1600:344*1600] += 1.34*insert[:106*1600]
 y[386*1600:444*1600] += 1.34*insert[106*1600:]
 background=y.copy()
-phrase('voice_h.wav',.5,.04,.156)
-phrase('voice_a.wav',64,-.10,.147)
+if V7:
+    def ref(fn,level):
+        r=wave.open(fn,'rb'); x=np.frombuffer(r.readframes(r.getnframes()),dtype='<i2').astype(float)/32768
+        x=.45*np.tanh(x*level/(.45*x.std())); return np.sqrt(np.mean(x[np.abs(x)>.01]**2))
+    rh=ref('voice_h.wav',.156); ra=ref('voice_a.wav',.147)
+    v7_voice('h_line_take2.wav',.5,rh,.04)
+    v7_voice('ai_journaling.wav',64,ra,-.10)
+    # His reactions: the blush at the typing dots, the shock as the hand comes in, the deadpan.
+    v7_voice('h_mm.wav',322.5,.55*rh,.04)
+    v7_voice('h_oh.wav',460.5,.75*rh,.04)
+    v7_voice('h_sigh.wav',475.5,.5*rh,.04)
+else:
+    phrase('voice_h.wav',.5,.04,.156)
+    phrase('voice_a.wav',64,-.10,.147)
 voices=y-background
 # Thumb, safe and the offered pencil
 noise(740,407,31,.017,.26,.23,True)
@@ -140,6 +162,8 @@ ball(54,-.27,.87)
 noise(280,157,61.3,.063,.20,-.41,True)
 tone(237,65,.123,.123,-.42,sweep=-270)
 latch=make_latch()
+if V7:
+    lx=v7_latch(np.abs(latch).max()*0.5); latch=np.zeros_like(latch); n=min(len(lx),len(latch)); latch[:n]=lx[:n,None]*np.sqrt(np.array([[.5+.46*.44,.5-.46*.44]]))
 latch_at(69.25)
 noise(465,220,75,.015,.29,-.19,True)
 ball(87,-.08,.7)
@@ -148,9 +172,11 @@ pencil(94,103,.043,.15)
 pencil(102,110,.038,.12)
 ball(114,.19,1.15)
 # The paper peels. The AI checks the case just before the pigeon opens one eye.
-paper(120.9,.030,.20,.11)
-for j in range(8):
-    noise(2455,1371,122+float(j)*.52,.033-.0016*j,.029,.22)
+def peel():
+    o_paper(120.9,.030,.20,.11)
+    for j in range(8):
+        noise(2455,1371,122+float(j)*.52,.033-.0016*j,.029,.22)
+block('peel',120.9,peel)
 tone(330,127.6,.128,.099,-.5,sweep=-220)
 noise(2420,1430,127.6,.028,.066,-.5)
 tone(419,131.4,.07,.07,-.5,sweep=-240)
@@ -205,25 +231,31 @@ palm_out(448,-.49)
 noise(514,268,453,.016,.19,-.12,True)
 noise(492,299,492,.019,.29,-.03,True)
 # Pull the runner open and take the pencil over its groove.
-noise(483,207,511,.028,.176,-.40,True)
-noise(1327,517,512,.013,.157,-.38,True)
-tone(311,517,.107,.116,-.42,sweep=-626)
-noise(942,431,517.1,.035,.092,-.44)
+def runner():
+    noise(483,207,511,.028,.176,-.40,True)
+    noise(1327,517,512,.013,.157,-.38,True)
+    tone(311,517,.107,.116,-.42,sweep=-626)
+    noise(942,431,517.1,.035,.092,-.44)
+block('runner',511,runner)
 # The wood makes contact, then the end of the pencil comes to rest.
-for base,gain,pan in [(528.65,1.,.07),(532.3,.36,.25)]:
+def wood():
+  for base,gain,pan in [(528.65,1.,.07),(532.3,.36,.25)]:
     tone(539,base,.144*gain,.135,pan,sweep=-341)
     tone(989,base,.128*gain,.082,pan,sweep=214)
     tone(1731,base,.054*gain,.066,pan,sweep=-122)
     noise(1820,763,base,.082*gain,.067,pan)
     noise(561,210,base+.5,.03*gain,.107,pan)
+block('wood',528.65,wood)
 # The slider accelerates across the desk. A quiet stop, then the same latch as the phone.
-for j in range(3):
+def slide():
+  for j in range(3):
     start=546.9+j*2
     amp=[.022,.032,.026][j]
     noise(398+41*j,165,start,amp,.157,-.43+.4*j,True)
     noise(1283+149*j,551,start,.42*amp,.146,-.43+.4*j,True)
-tone(198,555.83,.166,.142,.27,sweep=-315)
-noise(730,336,555.9,.056,.104,.21)
+  tone(198,555.83,.166,.142,.27,sweep=-315)
+  noise(730,336,555.9,.056,.104,.21)
+block('slide',546.9,slide)
 latch_at(558)
 # The case locks exactly as it did in V4. The courier returns both times.
 v4=y.copy()
@@ -245,12 +277,14 @@ y=both[:624*1600].copy()
 noise(580,250,584,.009,.148,.04,True)
 wing(590,.039,.14,.196)
 paper(592,.018,.137,.2)
-for i in range(5):
+def bundle():
+  for i in range(5):
     at=596.3+i*.69
     side=.13+.072*i
     tone(503+41*i,at,.116-.008*i,.104,side,sweep=-502)
     tone(1045+79*i,at+.08,.047,.079,side,sweep=-331)
     noise(2080,960,at,.045-.004*i,.059,side)
+block('bundle',596.3,bundle)
 # A tiny two-part bell on the wink. Leave the last pose quiet.
 tone(1568,606.7,.095,.35,.08,.0013,-11)
 tone(3134,606.7,.024,.15,.08,.0011,-18)
@@ -273,18 +307,25 @@ chirp(627.7,315,198,.255,.081,-.06)
 B=y.copy()
 
 # Deliver the masters, corresponding full-length effects stems, and the two tags.
+def duck(track):
+    # v7: effects step back 6 dB wherever someone speaks (series rule: no effect on a spoken word).
+    v=voices[:len(track)]; e=np.abs(v).max(1)
+    w=480; k=np.convolve((e>.003).astype(float),np.ones(w*3)/(w*3),'same')
+    g=1-.5*np.clip(k*3,0,1)
+    return v+(track-v)*g[:,None]
+if V7: A=duck(A); B=duck(B)
 for name,track in [('A',A),('B',B)]:
     t=np.arange(len(track))/fs
     y=track
-    save('mix_'+name+'.wav',2.54)
+    save('mix_'+name+'.wav',GAIN)
     y=track-voices[:len(track)]
-    save('FX_'+name+'.wav',2.54)
+    save('FX_'+name+'.wav',GAIN)
     y=voices[:len(track)]
-    save('Dialogue_'+name+'.wav',2.54)
+    save('Dialogue_'+name+'.wav',GAIN)
     y=track[522*1600:].copy()
     t=np.arange(len(y))/fs
-    save('Ending_'+name+'.wav',2.54)
+    save('Ending_'+name+'.wav',GAIN)
 # The comparison reel plays the two versions in order with the same visual cut in.
 y=np.concatenate([A[522*1600:],B[522*1600:]],axis=0)
 t=np.arange(len(y))/fs
-save('AB.wav',2.54)
+save('AB.wav',GAIN)

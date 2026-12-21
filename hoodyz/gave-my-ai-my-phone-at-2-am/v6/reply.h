@@ -9,6 +9,7 @@ struct Stroke {
  }
 };
 // The line grows under the pencil, including the loop of the y and the start of the s.
+double writeWidth=14.5;
 V writeBack(double f){
  const Stroke script[]={
    {{-99,101},{-130,187},{-85,174},{-47,99}, 0,4.7},
@@ -26,7 +27,7 @@ V writeBack(double f){
       tip=seg.sample(u*k/32.);L(tip.x,tip.y);
    }
  }
- line(14.5,0x151932);return tip;
+ line(writeWidth,0x151932);return tip;
 }
 void answer(int t){
  grad(190,790,0xab5545,0xe0995d);
@@ -118,8 +119,12 @@ void herRoom(int f){
  }
  pinchHand(grip,19,skin2,4.3,ta);
  // Her reply is upside-down from the window. Keep the point in contact with the ink.
- save();T(367,761);S(-.41,-.196);V projected=writeBack(reveal?(22+2*e(t,0,5)):-1);rest();
- V nib={367-.41*projected.x,761-.196*projected.y};
+ // v7: her reply faces the camera and fills the pad, so "ye" reads at phone size.
+ const double wx=V7?397:367, wy=V7?677:761, sx=V7?.56:-.41, sy=V7?.33:-.196;
+ if(V7)writeWidth=19;
+ save();T(wx,wy);S(sx,sy);V projected=writeBack(reveal?(22+2*e(t,0,5)):-1);rest();
+ writeWidth=14.5;
+ V nib={wx+sx*projected.x,wy+sy*projected.y};
  double lift=e(f,184,201);
  V tip=move({378,746},nib,lift);
  tip.y-=43*arc(f,184,201);

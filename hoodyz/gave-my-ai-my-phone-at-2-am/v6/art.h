@@ -14,8 +14,6 @@ const char* heavy="Open Sans Extrabold";
 double e(double t,double a,double b){return smooth((t-a)/(b-a));}
 double mv(double f,double a,double b,double x,double y){return mix(x,y,e(f,a,b));}
 double arc(double f,double a,double b){return sin(pi*sat((f-a)/(b-a)));}
-// v7 pass, opt-in: without HOODYZ_V7 the v6 frames are unchanged.
-static const bool V7=getenv("HOODYZ_V7")!=nullptr;
 // v7: her AI and its safe sit 6 % of the frame further left on her table.
 static const double V7RX=V7?-32.:0.;
 struct V{
