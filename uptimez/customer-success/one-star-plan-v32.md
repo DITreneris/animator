@@ -1,0 +1,477 @@
+# One Star v32: the move into the canon room, and the fixes (plan and process)
+
+Tomas, 21 Dec 2026: "search one star video, ok/fail analysis, deep audit" → two outside audits brought for
+comparison → "paliekam PAM rule, 1/5 before reveal, keep the plan" → "mums reikia migruoti į naują ofisą, pažiūrėk
+mūsų canon, kaip tai padaryti" → "peržiūrėk chat, suplanuok detalų procesą .md".
+
+This page is the process. Work moves down it one stage at a time; a stage starts only when the stage before it
+has Tomas's word in the status table. If this page and a canon page disagree, the canon page wins
+(`DITreneris/uptimez` `CANON.md`, `docs/rules-*.md`; animator `uptimez/CLAUDE.md`, `docs/lessons.md`).
+The template is *Happy Compliance* v12 (`happy-compliance/happy-compliance-plan-v1.md`), which moved a finished
+film into the same room; *Day One* v4 and E16 *Approved.* are the other two films already there.
+
+- **Film:** UptimeZ episode 11, *One Star*. Folder `customer-success/`, files `cs_*` / `one_star_*` (working title).
+- **Current version:** rough v31 (28 Nov, `src/cs_film_v31.py`), 67.25 s, 807 drawings, 1080×1920, −15.6 LUFS.
+  Never released. Last committed video: `one_star_master_v13_540.mp4` (renders are not committed since 24 Nov).
+- **Canon at the start:** uptimez main `b411555`; animator main `c737d33` (21 Dec). New drawing scripts call
+  `import canon_enforce as ch; ch.setup()` (`CLAUDE.md` 4); the hands edition is written down by name at stage 0
+  (`"2026-12-13"`, today's `CURRENT`) so a later edition never reaches v32 as a side effect (4a').
+  `python3 ../tools/canon_sync.py --behind` must pass (`HANDS.md` step 0).
+- **Branches:** animator `uptimez-one-star-v32`. Canon branch only if the room needs a new switch (the wall
+  calendar, stage 2), named `one-star-room`.
+
+## 0. Status
+
+"Word" is Tomas's own word, quoted with the date. No word, no next stage.
+
+| # | Stage | State | Tomas's word |
+|---|---|---|---|
+| D | Decisions (section 4) | D0–D4 picked; D5 dropped (F5 withdrawn) | "paliekam PAM rule, 1/5 before reveal", "keep the plan", 21 Dec 14:11; "kelsim visas likusias serijas, vardu zenkliukus nuimsim, … galim ir nerodyti, trumpinam, kur reikia", 21 Dec 14:18 |
+| 0 | Branch, harness, v31 reference, lessons, voices | done, waiting for his word | |
+| 1 | Protect list | not started | |
+| 2 | The room: props table, prop sheets, top-down plan, cameras | not started | |
+| 3 | Cast in the room, hand-jobs table | not started | |
+| 4 | The 0:01 joke and frame 0 in the room | not started | |
+| 5 | Shot list and board (the audit fixes go in here) | not started | |
+| 6 | Motion strips | not started | |
+| 7 | Rough cut 540 with sound, cold viewers, the sound test with people | not started | |
+| 8 | Master 1080, cover, docs, merge | not started | |
+
+## 1. Why reopened: the open list
+
+One list for every note from 21 Dec (Tomas's rule, 17 Dec: every agreed note is carried out or the version says
+why not). Each row closes at the stage named, with a frame as proof. Times are v31's.
+
+### 1a. From the audit of v31 (21 Dec, rendered from main)
+
+| # | Fault | Where | Closed at |
+|---|---|---|---|
+| F1 | **v31 does not build on main.** Noir 2 v44 (8 Dec) added `LIMB44` to the shared `client_ob.client`; `cs_grips._round_shoulder_client` no longer finds its anchor line ("cannot find its shoulder"). A finished film changed by a later one. | build | 0 (reference), 3 (the new build) |
+| F2 | **The speech gate fails:** 2.1, `BUBBLE outside the safe area (6, 382, 164, 504)` on "Let's fix this together." (it passed on 28 Nov). A failing gate is a stop. | 0:13 | 5 |
+| F3 | **No cold viewers on the whole film since rough v5** (21 Nov). v14–v31 were checked shot by shot only. The sound test with people is still pending. | — | 7 |
+| F4 | **Screens instead of action** (Tomas, 25 Nov: "the film lacks action"): **25.3 of 67.25 s (38 %) are inserts**, 12 of 35 shots (measured at stage 0, `regress32/v31_reference.json`): the post 1.2 (3.8 s), the reply 1.4b (2.2), dialing 2.1a (0.5), FRI 9:00 2.2 (2.3), the calendar 3.2a (0.8), the AI plan 3.4 (2.2), the taped plan 4.2 (2.7) and 4.3w (1.2), the pen 5.2 (2.5), the contact 5.3 (2.8), the update 6.2 (2.1) and 6.3b (2.3). Lesson 1: characters act, labels don't. | many | 5 (holds trimmed, a body reaction over each screen beat) |
+| F5 | ~~0:22: the door and the paper roll with nobody in the shot.~~ **Withdrawn 21 Dec:** a 10 fps strip shows it is a gag, not an empty shot: the printout rolls across the floor from the robot and bumps into the front door (1.2 s), then the calendar tears THU 11 → FRI 12. It is redrawn in the room as it is. | 3.2 | — |
+| F6 | **The crumpled printout reads as a blue gem** in his hand and on Don's head (0:30–0:32). Lesson 59: a prop reads at a glance. | 3.5, 3.5b | 2 (prop sheet), 5 |
+| F7 | Composition: 0:01 wide (figures tiny in the bottom third, empty wall); 0:13 (Don squeezed left, 60 % empty); 0:23, 0:46, 0:47 (Sofía cut by the right edge, half her face at 0:47); 0:00–0:01 (Don's raised arm cut by the edge). Lesson 68; Tomas 17 Dec ("liliputų gaudynės", "1/4 perkrauta, 3/4 tuščia"). | 1.1, 1.4, 2.1, 3.3, 5.x | 2 (cameras), 5 |
+| F8 | Bottom dead zone: the wide shots put bodies low (faces clear). | 1.4, 5.x | 5 |
+| F9 | Loop: the last frame (wide room, FRI 12) cuts to frame 0 (medium, THU 11). Lesson 57: frame 0 is drawn by the same code as the last frame. The dates stay as Tomas picked (21 Nov). | seam | 4, 7 |
+| F10 | Pam's hands: "Wait." at 0:34 reads curled, a claw, not the STOP palm Tomas picked (26 Nov); her hand on the phone at 1:00 is thin and does not read at 270 px. | 4.1, 6.3 | 3 |
+| F11 | Name badges on everyone (DON, PAM, SOFÍA, VISITOR, HR) against the series rule of 17 Dec. **D2: off.** | all | 3 |
+| F12 | Length: 67.25 s. The v13 audit aimed at 55–57 s; the film has grown 6 s since. **D4: trimmed where needed**, holds only. | all | 5 |
+
+### 1b. From the two outside audits (triage of 21 Dec)
+
+| # | Note | Verdict | Where it goes |
+|---|---|---|---|
+| A1 | v13 audit P0: the 1/5 shows before "Still one star." | **Kept as is** (Tomas 21 Dec: "1/5 before reveal"; his 28 Nov pick that 6.4's close-up carries the 1/5 stays) | locked, D0 |
+| A2 | v13 audit P0: cut Pam's "Some post. Others find." | **Kept** (Tomas 21 Dec: "paliekam PAM rule"; the series' "Some… Others…" runner) | locked, D0 |
+| A3 | English audit: platform-safe alternative to the phallic site plan | **Kept as is, no alternative cut** (Tomas 21 Dec: "keep the plan") | locked, D0 |
+| A4 | v13 audit P1: open on a ★☆☆☆☆ card at 0.5 s | **Not taken:** a sign joke; the series rule is a physical joke at 0:01, which v14+ already has | — |
+| A5 | v13 audit P1: the missing bay 7 (darken the rest, raise the slot's contrast, hold 6–8 drawings, keep the red ring round 7) | **Taken** (a hold, not a cut) | 5, 6 |
+| A6 | v13 audit: trim the number-writing (now about 5–6 s, 0:49–0:54) | **Taken** (holds only) | 5 |
+| A7 | English audit: "Customers access", clipped robot audio | **Not taken:** the line is "Customer success." (ASR 3/3); the robot's "h-human" is Tomas's pick (26 Nov); takes are never cut or spliced | — |
+| A8 | English audit: "I like it" at the end | **Not taken:** no such line exists (the 17 spoken lines are in section 3); misheard | — |
+| A9 | English audit: the pocket reveal is rushed | **Already met in v31** (0:34–0:42, about 8 s); only A5's hold remains | 5 |
+
+**What correlates** (`CLAUDE.md`, outside reviews): three causes sit behind most rows. (1) The film was checked
+shot by shot from v14 to v31 and never as a whole, so F3, F4, F12 and A6 grew unseen. (2) It is built as 31 stacked
+layers patching shared modules by their source text, so a change elsewhere (F1) and in the shared speech code (F2)
+breaks it silently. (3) The front desk's cameras set their own sizes per shot, so F7 and F8 recur. The move to a new
+scene file in the canon room (section 2) answers (2) and (3); stage 7's whole-film test answers (1).
+
+## 2. The move: what the canon says
+
+The new office is the canon room *The Blueprint* (uptimez `src/bp_set.py`, 960×540 world, F 400, planes
+BACK 418 / MID 458 / FRONT 500), seen in 9:16 through animator `src/pt_room.py` `view(c, cx, cy, z)`.
+`series/front-desk-set.md` already records E16's move there (14 Dec: Pam "sunk into the counter", S6 zooms lost
+the room). Rules that follow from the three films already moved:
+
+1. **A new scene file in the canon room, not a 32nd layer over v31** (HC D1). This also ends F1: v32 does not run
+   through `cs_film_v14…v31`.
+2. **Sizes** from `characters/uptimez-team-lineup.png`, scaled by depth (Day One v4, HC D6). The Client is a head
+   taller than Don. Measured, not eyeballed (lesson 69).
+3. **Locked pieces are not moved:** Pam's desk, the CEO door (888), the front door and its blind, the FILES
+   cabinet, the logo at (330, 18). People and new props move around them (Tomas 9 Dec: "nelaužom sprendimų").
+4. **Props come from the latest frames of the episode before** (`CANON.md`, Props): First Search v39 (20 Dec).
+   Before stage 3 the table in stage 2 is filled in.
+5. **Hands:** the canon rules page first, at every hand change. The Client's and Sofía's hands come from the
+   Gemini libraries (`pic_hands/client_gemini`, `sofia_gemini`, the cast library), never coded or improvised
+   (Tomas 19 Dec). The robot has only the canon rest and gripper (Tomas 9 Dec).
+6. **The inserts are not redrawn** (phone screens, the AI site plan, the taped plan, the contact, the pen): only
+   their holds change (F4, A5, A6). Every shot that shows the room is redrawn in it.
+7. **Marks, cameras and the set gate** the way E16 did it: the episode's own `MARKS` and cameras in a
+   `rv_set_bp`-style module, `set_gate` run with those marks, every walk listed.
+
+## 3. Changing and staying
+
+**Changing:** the room; every room shot's framing and camera; the sizes; the room shots' hands (canon and Gemini);
+inserts' hold lengths; the crumpled printout; the loop's seam (frame 0 through the same code);
+bubbles re-placed through `speech.draw` in the series look (`speech.series_look()`); badges per D2; the cover;
+the folder's docs.
+
+**Staying (protect, section 7 adds the five beats):**
+- The story and the order of its beats; the 0:01 gag's mechanics (Tomas's v14 pick); both "Approved."; the AI site
+  plan exactly as drawn; the taped plan and bay 7; the 1/5 shown before "Still one star." with 6.4's close-up;
+  Pam's line; the update screen; Don clutching his phone at the end.
+- THU 11 for the post and the call, the page tearing to FRI 12 before the Client walks in (Tomas 21 Nov).
+- The voices: `src/cs_voices/film_v11` (`takes.json`), dry, **never cut or spliced**; only silence at the ends
+  is trimmed (Tomas 17 Dec). The robot's effect only on the robot. The music: sparse vibes of *The Onboarding*
+  (option A, 21 Nov), cuts at story points.
+- v31 and every older version stay in the folder and in `src/` as they are.
+
+The 17 spoken lines (v31 times, from `one_star_rough_v31_timing.json`; all 18 takes checked at stage 0: length and rate match `takes.json`):
+
+| Shot | Who | Line | v31 |
+|---|---|---|---|
+| 1.2 | Client (over the post) | Paid $999. They lost my blueprint. My lawyer will call. | 1.42–6.24 |
+| 1.4r | Robot | Reply drafted. Human approval required. | 6.25–8.62 |
+| 1.4d | Don | Approved. | 8.82–9.54 |
+| 1.4b | Don (reads the reply) | Stupid human. | 11.00–12.17 |
+| 2.1 | Don | Let's fix this together. | 13.50–15.00 |
+| 2.2 | Client | Nine o'clock. Your office. | 15.52–17.21 |
+| 3.1r | Robot | Blueprint generated. Human approval required. | 17.85–20.29 |
+| 3.1d | Don | Approved. | 20.45–21.17 |
+| 3.3 | Don | Recovered. | 25.50–26.34 |
+| 3.5 | Client | Is this a joke? | 30.33–31.41 |
+| 4.1p | Pam | Wait. | 33.67–34.25 |
+| 4.2p | Pam | Check your pocket. | 38.20–39.28 |
+| 4.4 | Robot | The result was obtained by a h-human. | 43.33–45.51 |
+| 5.1 | Client | Your number. | 46.92–47.73 |
+| 5.4d | Don | Customer success. | 54.58–55.94 |
+| 6.3p | Pam (her comment) | Some post. Others find. | 61.67–63.36 |
+| 6.5 | Sofía | Still one star. | 63.88–64.76 |
+
+(`takes.json` also holds Sofía's "He's not looking at you." (5.4s), which v31 does not use; it stays unused unless
+Tomas says otherwise.)
+
+## 4. Decisions (stage D)
+
+D0–D4 are picked (21 Dec). D1–D5 were Tomas's; each option says which canon page or lesson it rests on. His letter is copied into
+the last column and the stages below are edited to match before stage 0 starts.
+
+| # | Decision | A | B | Rests on | Pick |
+|---|---|---|---|---|---|
+| D0 | Pam's line, the 1/5 before the reveal, the site plan | kept as they are | — | Tomas 21 Dec | **locked** |
+| D1 | Continuity: `front-desk-set.md` says the front desk "stays the room for episodes 10–15". | Move One Star alone | All remaining episodes on the front desk move to the canon room | `front-desk-set.md`; Day One (1) and HC (6) already moved | **B** ("kelsim visas likusias serijas"). One Star is the first; its room module (`os32_set.py`) is written so the next episodes can take it; `front-desk-set.md` changes once the last one has moved. Each other episode is its own branch and its own plan (rule 13). |
+| D2 | Name badges | Off on every person (the 17 Dec rule) | Kept | series rule 17 Dec | **A** ("vardų ženkliukus nuimsim") |
+| D3 | Mom in the 0:01 wide | At her canon mark `MOM (778, BACK)` behind the desk | Not in this episode | script v18: no line, her nod to Pam cut ("nobody who hadn't seen ep 10 knew who she was"); she is only dressing in the wides | **B** (Tomas: "jei ne [vaidmens], galim ir nerodyti"; she has none) |
+| D4 | Length | Trim holds where needed, nothing cut | Keep ~67 s | v13 audit (55–57 s); Tomas 16 Dec | **A** ("trumpinam, kur reikia") |
+| D5 | ~~The 0:22 door shot~~ | — | — | dropped: F5 withdrawn (the roll gag) | — |
+
+## 5. Rules that hold at every stage
+
+1. A question from Tomas is answered, cause first; no code is touched (work order 1).
+2. Before any change, one line: "Keičiu: X. Visa kita lieka." Other faults are reported, not fixed (work order 2).
+3. Nothing is rendered as video before his word. A changed drawing is shown as a PNG first.
+4. Before any still is sent: the whole frame looked at as a viewer at full size and at 270 px, with the
+   checklist under it: every character has a head, two arms, two hands (hidden only behind a named object);
+   nothing cut at the frame's edge; nothing over a face; characters big for a phone; no quarter crowded and the
+   rest empty; nothing in the bottom dead zone that matters (work order 4; Tomas 17 Dec).
+5. A gate that fails is a stop: `speech_gate`, `set_gate`, the canon hand checks (`cs_grips`, `phone_gate`,
+   GV/GP/GD/GH in `gates_os.py`), the dead-zone check, `props_selftest`. Nothing failing is sent, even with the
+   faults listed. A passing gate is not the proof; the frame is (work order 5).
+6. Hands: before every hand change, read `docs/rules-hands-and-phones.md` in uptimez main and this film's
+   hand-jobs table, and list the lessons that apply, with numbers, in the reply. One hand per wrist, the rig's own.
+   Thumb up on a raised hand with the elbow down. Elbows never broken, no arm across its own body.
+7. Props, rooms, sizes and holds are looked up in the canon, never invented. A new prop, or a known prop in a new
+   state, gets a prop sheet (the thing, its black silhouette, in the shot at full size and at 270 px) and his
+   approval before it enters a shot.
+8. No joke stands on sound. Every beat reads in the picture.
+9. How a line is shown (bubble or card) is his decision; ask before changing it.
+10. Two failed tries at one spot: stop, bring options with pictures. No third try without his word.
+11. Choices are based on the canon and the lessons, named; no recommendation of my own against them.
+12. Commit only after his "tinka", on the branch. Merge only on his word. Renders (.mp4) are never committed and
+    `.gitignore` is never bypassed.
+13. This film only. A fault seen in another film is written into section 9, not fixed.
+
+## 6. The stages
+
+Every stage has the same shape: **Entry**, **Do**, **Checks** (each tried first on a planted fault), **Out**,
+**Stop** (what Tomas gets and what his word unlocks), **If it fails**.
+
+### Stage 0. Branch, harness, v31 reference, lessons, voices
+
+**Entry:** stage D done (D0–D4 picked 21 Dec).
+
+**Do**
+1. Branch `uptimez-one-star-v32` from animator main; confirm main holds the last merged work
+   (`git merge-base --is-ancestor`). `python3 tools/canon_sync.py` exits 0 (its `--plant` must catch).
+2. **The v31 reference (F1).** v31 is rendered once with a read-only shim that matches the new indentation of
+   `client_ob.client`'s shoulder (not committed; this is how the 21 Dec audit render was made; the render is
+   byte-identical twice, md5 `d9a4d5e3…`). Committed: `regress32/v31_reference.json` (35 shots with drawings, times
+   and room/insert, the 17 lines' times, the gate results). Not committed: the 1 fps sheet and the per-shot sheet
+   (contact sheets). v31 itself is not rebuilt or edited.
+3. **Regression harness** `src/os32_regress.py` (as built), `hc_regress.py`'s pattern:
+   - FILES: the md5 of every tracked code and text file at the baseline (by content: the clone is shallow);
+     `ALLOWED` lists the canon pull of 21 Dec.
+   - FRAMES: the approved films already drawn in the canon room: HC v12 (`hc_scenes.shot_frame`, shots 3, 6, 9,
+     12, 16, 21) and E16 board v4 (`rv_board4.still`, 1.4a, 1.6, 4.2, 5.9), each in a fresh process.
+   - LEAK: the same stills after importing `os32_set` / `os32_scenes` and drawing one of their frames
+     (`regress_touch()`), once they exist.
+   - CANON: `canon_sync`, `canon_sync --behind <uptimez>`, the canon self-tests.
+   - `plant`: `kit.ellipse` left patched (FRAMES), `client_ob.py` edited (FILES), `canon_sync --plant` (CANON):
+     all three must be caught.
+4. **Lessons page** `one-star-migration-lessons-v1.md` (`CLAUDE.md` "Before writing any code" 1), sent to Tomas
+   before building: every rule that applies, with line numbers: `docs/lessons.md` (Openings and loops; the 0:01
+   joke and the loop; 1, 8, 21, 35, 51, 52, 56, 57, 59, 63, 68, 69, 70), `happy-compliance-lessons-v1.md`, the
+   `the-review` board lessons (E16 in this room), `docs/rules-loops.md`, `rules-motion.md`, `rules-sound.md`.
+   Hands, bubbles and legs are not copied into it: their rules pages are the source (`CLAUDE.md` 4–6).
+5. **Pin the reference:** propose the tag `uptimez-one-star-v31` on main's commit (`CLAUDE.md`: approved versions
+   pinned by tags); it is pushed only on his word.
+6. **Voices:** confirm the 17 takes in `cs_voices/film_v11` load and match `takes.json` (length, md5). Kokoro is
+   not needed; no new recording without his word.
+
+**Checks:** harness green, its plant red; canon sync green and its plant red; takes all present.
+
+**Out:** `src/os32_regress.py`, `customer-success/regress32/baseline.json`, `one-star-migration-lessons-v1.md`,
+the v31 reference sheet.
+
+**Stop 0:** the baseline report, the lessons page, the voices answer.
+
+**If it fails:** another film that does not rebuild to its own bytes is reported (section 9), not fixed.
+
+### Stage 1. Protect list
+
+**Entry:** stop 0.
+
+**Do:** write the five beats that make this episode, and run the series check G0 against `STORYLINE.md` (two wants
+that collide, one mechanism, one iconic image, status moving, the loop). Draft for his correction:
+1. 0:00: the phone leaps out of Don's hand at the buzz, bounces off the robot, the robot catches it, 1/5 on its
+   visor; Don's shock → relief → horror.
+2. Don approves the machine twice without reading: "Stupid human." 🤡, then the AI site plan.
+3. The SITE PLAN · RECOVERED BY AI · 99% CONFIDENT (twelve garages for a man with ten, the silhouette) → "Is this
+   a joke?" and the throw.
+4. Pam's taped plan with the hole at bay 7 → "Check your pocket." → the 7 in his own hand → HUMAN.
+5. "Customer success." / "UPDATE: Pam found it." / "Still one star." → Don clutching his phone, back to 0:00.
+
+**Stop 1:** the list. From here on every cut or change is checked against it.
+
+### Stage 2. The room
+
+**Entry:** stop 1.
+
+**Do**
+1. Read again `the-blueprint/set-16x9.md` and `src/bp_set.py` (uptimez), and in animator `pt_room.py`,
+   `day1_bp_room.py`, `hc_scenes.py`, `rv_set_bp.py` (`MARKS`, `CAMS_V3`), `rv_props2.py`. Name what is reused.
+2. **Episode 11's state of the room:** the OUR FIRST CLIENT portrait on (healed: First Search v39 ends with it
+   whole); the shredder at `SHRED_AT` (Pam found the strips there); no Mom (D3 = B), her desk mark empty; Don's office glass with blinds
+   behind Pam's desk; the front door, the ficus.
+3. **Props table** (`CANON.md` rule): prop → First Search v39's function and flags → One Star v32's. At least: the
+   portrait, the wall calendar, Don's phone, Pam's phone, Sofía's clipboard, the robot (HR desk robot, visor
+   screens), the printer roll, the taped plan, strip 7, the AI site plan, the HUMAN sign, mugs (`da_cups`).
+   A retired function fails `props_selftest`.
+4. **Prop sheets**, one PNG each (the thing, black silhouette, in a shot at full size and 270 px):
+   - **the wall calendar** in the canon room (new in this room): THU 11, the tearing page, FRI 12; drawn from the
+     series' one calendar (First Search's drawing, right of the portrait, Tomas 21 Nov);
+   - **the crumpled printout** (F6): blue blueprint paper, white edges, a fold line, readable as paper at 270 px;
+   - the printer roll as it runs across the floor and bumps the front door (3.2);
+   - the taped plan's empty bay 7 slot (A5: the rest darker, the slot's contrast up, the red ring round 7).
+5. **Top-down plan** `os32_plan_v1.png`, solved in world units (960×540): marks and floor lines for Don, the
+   robot, Pam (her desk, BACK 418), Sofía (no Mom: D3 = B), the Client's way in from the front door. Walks listed as
+   `SET_WALKS`.
+6. **Cameras:** each v31 room shot mapped to one setup in the room (three sizes only, ×1.5 / ×2.5 / ×3.5, as
+   Day One v4), written in `src/os32_set.py` with `MARKS` and `CAMS`. The 0:01 wide gets a size where the figures
+   are big for a phone (F7).
+
+**Checks:** `set_gate` with v32's marks (its plants fail first); every locked still of `bp_set` rebuilds byte for
+byte (a canon switch, if any, is off by default).
+
+**Out:** `src/os32_set.py`, `os32_plan_v1.png`, the prop sheets, the props table in this page.
+
+**Stop 2:** the plan, the prop sheets, one still per camera with the room only.
+
+### Stage 3. Cast in the room, hand-jobs table
+
+**Entry:** stop 2.
+
+**Do**
+1. Every character at its mark at the line-up's height, scaled by depth; the Client a head taller than Don.
+   One still per camera with the cast at rest.
+2. **Hand-jobs table**, in this page (section 7b), not an episode hands file (`CLAUDE.md` 4): one row per shot
+   where a hand works, naming its row on `rules-hands-and-phones.md` (`canon_enforce.job("…")`) before drawing. The job (phone v4c grip, the
+   catch, the toss back, pointing at the visor, holding the printout, the throw, the STOP palm, the pocket, the
+   strip held up, the pen, the phone at the counter, both hands clutching the phone), the canon row or Gemini cell
+   it uses, the source file. A job with no row becomes a new row on the rules page first. Pam's "Wait." gets the STOP palm Tomas picked (F10); her counter phone hand is checked
+   at 270 px (F10).
+3. No name badges on anyone (D2 = A).
+
+**Checks:** the canon hand checks, `phone_gate`, the elbow gate; the PNG against `rules-hands-and-phones.md`.
+
+**Out:** the cast stills, section 7b filled in. Arms: `da_layouts.ELBOW_RULE` and `da_hand_gate.ARM_RULES` on;
+a hands sheet and two cold viewers on arms before stage 7 (`CLAUDE.md` 4b).
+
+**Stop 3:** the stills with the checklist under each; his word on the table.
+
+### Stage 4. The 0:01 joke and frame 0 in the room
+
+**Entry:** stop 3.
+
+**Do:** v14's opening (phone leaps, bounces off the robot, the catch, 1/5 on the visor, Don's three faces) staged
+in the room; a 10 fps strip of 0.0–1.6 s. Frame 0 complete (no flash, nothing scaling in), held ≥ 0.4 s before the
+camera moves; the last shot's last drawings lead into it, drawn through the same code (F9, lesson 57). Diff
+frame 0 against the last frame.
+
+**Checks:** the 0:01 rule (the joke physical, landed by 1.0 s); `loop_gate`.
+
+**Out:** the strip, the seam pair.
+
+**Stop 4:** the strip and the seam pair.
+
+### Stage 5. Shot list and board
+
+**Entry:** stop 4.
+
+**Do**
+1. Shot list `one-star-shot-list-v32.md`: every shot with its camera, its marks, its line, its length, and the open
+   list rows (section 1) it closes.
+2. Timing: the line timings of v31 stay; only holds change, trimmed where needed (D4). Inserts (F4): each screen
+   held only as long as it takes to read at phone size, with a body reaction cut against each screen beat; the
+   number-writing trimmed (A6); the missing bay 7 held 6–8 drawings (A5).
+3. Composition per shot (F7, F8), gate G3: characters big, nobody cut at an edge, no crowded quarter; faces and
+   every story prop (declared with `of_set.protect()`) out of the dead zones (y > 720; x > 470 between y 380 and
+   860, at 540), measured where the rig drew them; the board looked at under the mock app overlay.
+4. Bubbles through `speech.draw` (series look), each place named from `rules-bubbles.md`'s table before drawing;
+   `avoid=` given the frame's signs, story props, hands and `speech_gate.RAIL`; 2.1's bubble inside the safe area
+   (F2). Lines go where both speakers are in frame (lesson 266).
+5. The 1/5 stays where it is (D0); the board is checked against the protect list.
+6. The board: one frame per shot, at full size and at 270 px.
+
+**Checks:** `speech_gate`, `set_gate`, the dead-zone check, `props_selftest`, the hand checks, all with their plants.
+
+**Out:** the shot list, the board PNGs.
+
+**Stop 5:** the board and the closed rows of section 1.
+
+### Stage 6. Motion strips
+
+**Entry:** stop 5.
+
+**Do:** 10 fps PNG strips of every shot with motion; drawing-by-drawing strips of the quick moments: the catch,
+the throw and the hit, the strip out of the pocket, the pen, the toss of the phone. Takes: anticipation, accent,
+settle, hold ≥ 0.5 s (lesson 21). Secondary motion from v24–v26 kept (push-ins, shakes, the whip, the visor
+close-ups) where its shot still exists.
+
+**Out:** the strips.
+
+**Stop 6:** the strips. His word unlocks the first video.
+
+### Stage 7. Rough cut 540 with sound, cold viewers, the sound test with people
+
+**Entry:** stop 6.
+
+**Do**
+1. Render 540 with the v31 mix rebuilt to the new holds (voices untouched, dry; music cut at story points; the
+   sound runs through the seam, no dead stop).
+2. All gates; −14 to −16 LUFS and true peak ≤ −1 dBTP on the final AAC. Each take checked with silence after it
+   inside the mix ("Check your pocket." was once heard as "pocketer"). Speech: Whisper on every line in the final
+   mix if it runs here; otherwise Tomas checks by ear, as on Day One v4, and the page says so.
+3. **Cold mute test of the whole film** (lessons 27, 35, 51): two fresh viewers, numbered sheets at 4 fps plus
+   270 px sheets at 2 fps, plus strips of the quick moments; the same questions every time (what happens, whose is
+   it, what changed, who sides with whom, what is the last image, does it loop) and a second round on the weak
+   frames. Viewers are a smoke test; Tomas is the judge (lesson 65).
+4. **The sound test with people** (pending since 26 Nov): Tomas's call, with this cut.
+
+**Out:** `one_star_rough_v32_540.mp4` (not committed), `cs_cold_test_film_v3.md`.
+
+**Stop 7:** the cut, the cold-test page, the gate report. At most one fix round for shared misreads before stop 8.
+
+### Stage 8. Master 1080, cover, docs, merge
+
+**Entry:** stop 7.
+
+**Do**
+1. Native 1080×1920 (render at 2× device scale), 30 fps, BT.709, the expected frame count; QA per `CLAUDE.md`.
+2. Cover through `/cover`: one emotion, one conflict, one object, few words, warm gold-and-red title (not green).
+3. Docs: the series README's episode 11 entry (v32), `customer-success/` version notes, the ledger,
+   `front-desk-set.md` per D1, new lessons into `docs/lessons.md` (in English).
+4. Commit the code and docs (no .mp4), push the branch; merge only on "suliek".
+
+**Out:** the 1080 master (not committed), the cover, the docs.
+
+**Stop 8:** the master, the cover, the PR.
+
+## 7. Protect list
+
+Filled in at stage 1.
+
+## 7b. Hand-jobs table (draft, 21 Dec: v31's hands against the canon)
+
+The work list built from this table (Gemini paints, the Client's back, Runway for his entrance and exit) is
+[`one-star-assets-v32.md`](one-star-assets-v32.md).
+
+Tomas, 21 Dec: "dabar reikia paimti mūsų kanoną ir peržiūrėti rankas", "mes turėjome pilną rankų sugeneruotų su
+gemini". Read first: `HANDS.md` step 0, the rules page's Jobs table (uptimez main `b411555`), uptimez
+`docs/cast-pose-library-v1.md`, `docs/sofia-pose-library-v1.md`, `pic_hands/e16_pose_rows/index.md`.
+
+**What changes for every shot:** the Client's, Sofía's, Don's and Pam's hands come from Gemini paints, one paint per
+rig **pose**, laid in the rig's own coordinates (E16's way, `rv_gemini_work.py` work frames, `ctm_big_hands.py`'s
+cut-out). v31 draws every hand in code (`of_cast` grips, `hands_v4` v4c phones, `hands_ps`). The Client's existing
+paints (C1, K1) were made on **`client_ps.client`**, not on v31's `client_ob.client`: v32 draws the Client with
+`client_ps`, which also ends F1 (`client_ob`'s shoulder). The robot keeps the canon rest and gripper (code).
+Inserts keep their coded canon rows (`point_t`, `tap_insert` v10, `pinch` v9.1): they are rows with functions.
+
+Source column: **CUT** an existing Gemini cut-out of the same pose (re-laid on v32's rig, checked on the still);
+**LIB** a library cell to paint from on v32's own work frame (a reference, never cut out); **NEW** no cell: a new
+Gemini paint on the work frame; **ROW?** no canon row for the job: silhouette test and a new row first (section 0.2).
+
+| v31 shot | Who | Hands do | Canon row | Source for v32 |
+|---|---|---|---|---|
+| 1.1 (0.0–0.4) | Don | the phone in one hand, the other hanging | `phone_grip` + `quiet` | LIB Don D1 + NEW (phone) |
+| 1.1 (0.4–0.9) | Don | both arms up in shock | — | **ROW?** (arms thrown up) |
+| 1.1 (0.6) | Don | relief: hands to his chest | `palm` on the chest | LIB Don D9 |
+| 1.1 (1.0) | Don | horror: hands on his head | — | **ROW?** (hands on the head) |
+| 1.1, 1.4 | robot | catches the phone, holds it up, tosses it back | robot gripper | code (canon) |
+| 1.4 | Don | his raised finger to the robot's visor, the other hand hanging | raised `point` | **CUT D-point** (E16: "points one index finger up toward the robot's screen, not touching it") |
+| 2.1 | Don | phone at his chest, the other hanging | `phone_grip` + `quiet` | NEW (phone) + CUT D-stand |
+| 3.1 | Don | points at the robot, then hangs | `point` level + `quiet` | LIB Don D6 + CUT D-stand |
+| 3.2 | Client | both hands hanging as he comes in | `client_hands` / `quiet` | **CUT C1** |
+| 3.2 | Sofía | the clipboard at her hip, the other hanging | `sheet_hold` (lower edge, hip) + `sofia_hands` | the HR-card paint's method (*Approved.* 2.5, 6.8) + **CUT S2** |
+| 3.3 | Don (over the Client's shoulder) | holds the printout up in two hands | `board_two` | NEW (Don, two hands on the sheet's top corners) |
+| 3.4 | Client (insert) | finger traces the plan | `point_t` | code row |
+| 3.4b | Client | holds the plan's lower edge in both hands | `clutch` ×2 | NEW (Client) |
+| 3.5 | Client | the crumpled printout raised in a fist, the other hanging | `fist` (raised, thumb toward the head) + `quiet` | LIB Client D11 (the arm) + NEW (the ball: F6's prop sheet first) |
+| 3.5b | Don | hands hanging, hit | `quiet` | CUT D-stand |
+| 4.1 | Pam | STOP palm raised (F10), the roll held to her chest in the other | `palm` raised + `wrap_palm` (a stick to the chest) | LIB Pam G5 (stop) + NEW (the roll) |
+| 4.2b | Pam | points at his pocket | `point` (down) | LIB Pam D7 |
+| 4.2b | Client | one hand in his pocket, the other hanging | `client_hands` (K1: pocket, thumb out) | **CUT K1** |
+| 4.3a | Client (close) | pulls strip 7 out, holds it | `pinch` / `clutch` on the strip | NEW (Client, close) |
+| 4.3s | Client (from behind) | holds strip 7 up | `clutch` raised, seen from behind | NEW |
+| 4.4 | Pam | hands hanging | `quiet` | LIB Pam D1 |
+| 4.4 | robot | holds the HUMAN sign on its pole | robot gripper | code (canon) |
+| 5.1 | Pam | her phone in one hand | `phone_grip` | NEW (Pam, phone) |
+| 5.1 | Client | his phone held out | `phone_grip` | NEW (Client, phone) |
+| 5.1 | Sofía | clipboard, the other hanging | as 3.2 | as 3.2 |
+| 5.2 | Pam (insert) | writes the number on the tape | `pinch` (pen) v9.1 | code row |
+| 5.3 | Client (insert) | taps SAVE | `tap_insert` v10 | code row |
+| 5.4c | Don, Pam | hands hanging | `quiet` | CUT D-stand; LIB Pam D1 |
+| 6.1 | Client | his phone at his chest, thumb typing | `phone_grip` | NEW (Client, phone: the same paint as 5.1 if the pose is the same) |
+| 6.2 | Client (insert) | taps the update | `tap_insert` v10 | code row |
+| 6.3 | Pam (at her desk in the canon room) | turns her phone face down on the desk | `palm` on a flat thing (a hand on a table) | LIB Pam D16 (hands flat on a table) |
+| 6.5 | Sofía | arms hanging, the clipboard under her arm | `sofia_hands` | **CUT S2** (+ the clipboard as in 3.2) |
+| 6.6a, 6.6 | Don | the phone clutched in both hands at his chest | `phone_grip` ×2 | NEW (Don, two hands; Sofía A7's two-hand hold as the reference) |
+
+**Count:** 5 poses already cut (D-stand, D-point, C1, K1, S2); 7 poses with a library cell to paint from; 10 new
+paints; **2 jobs without a row** (Don's arms thrown up, his hands on his head, both in the 0:01 gag); inserts and
+the robot stay in code. The pose list is final only after stage 2's cameras: a cut-out serves every shot of its
+pose, so poses are grouped then (HANDS.md 6: a held prop's hand changes in every shot or none).
+
+## 8. Files
+
+v32 lives in new files only: `src/os32_set.py` (marks, cameras, props switches), `src/os32_scenes.py` (the shots
+in the room), `src/os32_film.py` (the build and the gates), `src/os32_regress.py`, and the pages named above.
+
+**Never edited in this work:** `client_ob.py`, `of_cast.py`, `sofia_ob.py`, `cs_scene*.py`, `cs_film_v*.py`,
+`cs_os*.py`, `cs_grips.py`, `kit.py`, `hands_*.py`, any `fs_*` (First Search), any canon copy pinned in
+`canon.lock`, any locked `bp_set` drawing. A change one of them seems to need is reported first.
+
+**Version budget:** stills: two tries per spot, then options (rule 10). Rough cuts: two before stop 7's fix round;
+a third needs a ledger row saying why (`series/production-process.md`). After one hour or two full check runs
+without the faults going down: stop and report (`CLAUDE.md` 7). One working version per round; a new number only on
+his "tinka" (lesson 302).
+
+## 9. Faults seen outside this film (reported, not fixed here)
+
+| Date | Where | Fault |
+|---|---|---|
+| 21 Dec | `client_ob.client` (Noir 2 v44, 8 Dec, `LIMB44`) | Changed a shared rig that a finished film patches by its source text; One Star v31 stopped building. Any other film patching `client_ob` by source should be checked. |
+| 21 Dec | v31 render | The build writes `cs_scene*_timing_v31.json` and `one_star_rough_v31_timing.json` into `src/`, untracked; not covered by `.gitignore`. |
