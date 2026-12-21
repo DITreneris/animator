@@ -68,6 +68,23 @@ void lid(double x, double latch,double squash=0){
  rest();
  rest();
 }
+// v7 (outside audit): MY AI's flat mitt (library R3) pushes the cover by its contact ridge and rides with it.
+// 471-480 push, bound to the cover; 480 impact, 5 % squash along the push; 481 release, the hand lifts;
+// 482-486 it leaves up-left before the padlock settles. No film arm geometry, so no stray rings or crescents.
+void lidHandV7(int f,double xL){
+ if(f<471||f>486)return;
+ const V tipPNG{388,112}, ringPNG{150,150}, armEnd{40,205};
+ const double s=.56;
+ const double impact=arc(f,479,481.5), lift=e(f,480.5,482), leave=e(f,482,486);
+ V at=V{xL+433,362}+V{-14,-12}*lift+V{-330,-260}*leave;
+ const double rot=1.0-.12*lift-.25*leave;
+ V a0=handMap(armEnd,tipPNG,at,rot,s), a1=handMap(ringPNG,tipPNG,at,rot,s);
+ tubeArm(a0,unit(a0-a1),48,light,5.4);
+ // squash: 5 % shorter along the push (x), a little taller, about the fingertips on the ridge
+ save();T(at.x,at.y);S(1-.05*impact,1+.03*impact);T(-at.x,-at.y);
+ drawHand("myai_R3_bold.png",tipPNG,at,rot,s);
+ rest();
+}
 void drawer(int f){
  grad(190,813,0x995257,0xe5a16c);
  for(int k:{0,1,2}){stripe(0,216+315*k,540,216+315*k,4,0x844148);stripe(0,221+315*k,540,221+315*k,3,0xf5b272);}
@@ -148,8 +165,8 @@ void drawer(int f){
     rest();
  }
  // His other palm is on the raised runner from the first frame.
- // v7: the second hand waits off frame and comes in with the lid (it read as a stray white fragment).
- V contact={xL+450-(V7?110*(1-slide):0.),338};
+ if(V7){lidHandV7(f,xL);return;}
+ V contact={xL+450,338};
  double pressure=arc(f,469,473);
  V wrist=contact+V{-6-4*pressure,0};
  V shoulder={-94,218};
@@ -165,13 +182,5 @@ void drawer(int f){
   oval(0,0,13,13,0xc0cce1,3.8);
   rest();
  }
- if(V7){   // library hand R1: open claw on the lid, its forearm along the film's forearm
-   // turned along the shoulder-to-wrist line, so the claw always faces the lid's direction of travel
-   V d=wrist-shoulder; double phi=atan2(d.y,d.x);
-   const V ring{182,136}; double s=.6*(1-.03*pressure);
-   V a0=handMap({40,136},ring,wrist,phi,s), a1=handMap({182,136},ring,wrist,phi,s);
-   tubeArm(a0,unit(a0-a1),70*s,light,5.4);
-   drawHand("myai_R1_bold.png",ring,wrist,phi,s);
- }
- else palmHand(wrist,40-2*pressure,light,5.3);
+ palmHand(wrist,40-2*pressure,light,5.3);
 }
