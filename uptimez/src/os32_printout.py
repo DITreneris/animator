@@ -258,9 +258,40 @@ def plan_a6(k, hi, show_title=True):
     return whole
 
 
-def piece7(k, whole, x, y, s=1.0, a=0.0, back=False):
+def _seven_box(hole):
+    xs = [p[0] for p in hole]; ys = [p[1] for p in hole]
+    return min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
+
+
+def _seven_face(c, hole):
+    """face="seven": print blue, one big white 7 a little left of centre (Gemini's OS-C5)"""
+    x0, y0, w, h = _seven_box(hole)
+    c.set_source_rgb(*PRINT_BLUE); c.paint()
+    c.select_font_face("Inter", 0, 1); c.set_font_size(h * 0.78)
+    e = c.text_extents("7")
+    c.move_to(x0 + w * 0.47 - e.width / 2 - e.x_bearing, y0 + h * 0.50 - e.height / 2 - e.y_bearing)
+    c.set_source_rgb(*BACK); c.show_text("7")
+
+
+def _seven_tape(c, hole):
+    """two grey tape strips over the left and right torn edges (it was taped into Pam's plan), a lighter fold end"""
+    x0, y0, w, h = _seven_box(hole)
+    for cx, cy, ang in ((x0 + w * 0.10, y0 + h * 0.46, -0.10), (x0 + w * 0.88, y0 + h * 0.56, 0.06)):
+        c.save(); c.translate(cx, cy); c.rotate(ang)
+        tw, th = w * 0.38, h * 0.15
+        c.rectangle(-tw / 2, -th / 2, tw, th)
+        c.set_source_rgba(0.74, 0.75, 0.77, 0.92); c.fill_preserve()
+        c.set_source_rgb(*INK); c.set_line_width(max(0.6, h * 0.014)); c.stroke()
+        c.move_to(tw * 0.22, -th / 2); c.line_to(tw / 2, -th / 2); c.line_to(tw / 2, th * 0.2); c.close_path()
+        c.set_source_rgba(0.93, 0.92, 0.88, 0.95); c.fill()
+        c.restore()
+
+
+def piece7(k, whole, x, y, s=1.0, a=0.0, back=False, face=None):
     """the torn-out piece, the same TEAR7 outline, cut from the same whole plan; drawn with its centre at (x, y).
-    back=True: its blank side (plain blue paper back of Pam's plan... her plan is printed on blue stock)."""
+    back=True: its blank side (plain blue paper back of Pam's plan... her plan is printed on blue stock).
+    face="seven" (opt-in, 21 Dec, Tomas "1" on OS-C5): Gemini's reading of it, the TEAR7 outline in print blue
+    with one big white 7 and two grey tape strips over its left and right edges, so it reads at 270 px (F6)."""
     c = k.c
     hole = tear7_frame()
     cx = sum(p[0] for p in hole) / len(hole); cy = sum(p[1] for p in hole) / len(hole)
@@ -268,9 +299,13 @@ def piece7(k, whole, x, y, s=1.0, a=0.0, back=False):
     c.save(); _poly(c, hole); c.clip()
     if back:
         c.set_source_rgb(0.16, 0.36, 0.76); c.paint()
+    elif face == "seven":
+        _seven_face(c, hole)
     else:
         c.set_source_surface(whole, 0, 0); c.paint()
     c.restore()
+    if face == "seven":
+        _seven_tape(c, hole)
     fibres(c, hole, inside=False)
     c.set_source_rgb(*INK); c.set_line_width(1.6 / max(0.3, s)); _poly(c, hole); c.stroke()
     c.restore()

@@ -30,7 +30,7 @@ film into the same room; *Day One* v4 and E16 *Approved.* are the other two film
 | 0 | Branch, harness, v31 reference, lessons, voices | done (local commit a63c1d9, not pushed) | "proceed step by step", 21 Dec 14:39 |
 | 1 | Protect list | done | "proceed", 21 Dec 14:41 |
 | 2 | The room: props table, prop sheets, top-down plan, cameras | 2a done: 12 cameras (`os32_cams.py`, v3 with the canon's rest hands), act 3 in zone A; 2b done (v2 props, Tomas "proceed" 15:44) | "tvarkom", grill picks; "taip, taip" 21 Dec 15:14 |
-| 3 | Cast in the room, hand-jobs table | line-up, badges off, table 7b v2; Gemini batch 1: OS-D4, OS-D6, OS-P2, OS-C3 cut; OS-P1 open; 3.5 → 3.5b throw v1 (7b v4); stop 3 pending | "proceed" 21 Dec 15:44, 18:52 |
+| 3 | Cast in the room, hand-jobs table | line-up, badges off, table 7b v2; Gemini batch 1: OS-D4, OS-D6, OS-P2, OS-C3 cut; 3.5 → 3.5b throw v1 (7b v4); batch 2 + OS-P1 cut, the 7 piece, 4.3a from Gemini frames (7b v5); stop 3 pending | "proceed" 21 Dec 15:44, 18:52, 20:37 |
 | 4 | The 0:01 joke and frame 0 in the room | not started | |
 | 5 | Shot list and board (the audit fixes go in here) | not started | |
 | 6 | Motion strips | not started | |
@@ -582,6 +582,28 @@ this timing.
   in from the left (the Client's side; his eyes in 3.5 look right) in 0.2 s, squashes on the top of Don's head for 2
   frames with impact lines, bounces up and back in 0.2 s; Don's face "shock" from the hit, held 0.3 s. No blink: the
   rig has no closed-eyes face. Clip v1: `gemini32/throw/os32_3.5_3.5b_v1.mp4` (51 frames, 30 fps, silent).
+
+## 7b v5. Batch 2, OS-P1, the 7 piece and 4.3a (21 Dec, Tomas "proceed" 20:07, "1" 20:05, "darom 1" 20:22, "proceed" 20:37)
+
+- **The method that works in Gemini web:** a fresh chat in "Automat." mode, ONE work frame, no reference picture
+  (with a reference Gemini redraws the whole character from it: a DON badge, a grey ground). The prompt names the
+  person ("the man in the green jacket") and lists what stays. A refused chat stays refused: a new chat each time.
+  Tomas pressed send on several (my sends were refused or answered "I am only a language model").
+- **Cut** (`os32_gemini_work.cut`, `os32_gemini_batch2.py`): OS-D1, OS-D8, OS-D7, OS-C2, OS-P3, OS-S1, OS-S2, OS-P1,
+  OS-C6, OS-C5. Notes: OS-D7's arms are a "W" (the rig pose); OS-S2's clipboard floats at the shoulder (our prop,
+  stage 5); OS-P4 stays open (the desk, stage 5).
+- **The 7 piece** (Tomas "1"): Gemini read the torn piece as a big white 7 on blue with two strips of tape; it reads
+  at 270 px (F6), ours (the plan's drawing) did not. `os32_printout.piece7(..., face="seven")`, opt-in: the TEAR7
+  outline kept (it still fits the hole in 4.2), print blue, a white 7, two grey tapes over the left and right edges.
+  OS-C5's cut keeps only Gemini's fingers over the piece (skin and its ink, holes filled); the piece is ours.
+- **4.3a (OS-C4):** Gemini refused C4 three times; the code try (`os32_c4.py`, C5's hand moved onto the rig) left a
+  doubled watch and the hand off the wrist: kept, not used. Tomas then made four Gemini frames (`gemini32/batch2/
+  c4seq/C4_01-04.png`). **Exception, this shot only** (as 3.5's take): 4.3a is Gemini's whole frame, the arm
+  included; the rig can't reach that arm in 02-04 (35-58 px off) and the piece would leave the pocket. The frames were
+  drawn on OS-C5's camera 54 px up: shifted back. `os32_c4_seq.py`: held drawings 04 (0.4 s), 03 (0.2), 02 (0.2), 01
+  (0.5), then the cut to 4.3s (OS-C5, ours). The jacket's flap sits higher in Gemini's frames: it jumps at the cut.
+  Clip v1: `c4seq/os32_4.3a_4.3s_v1.mp4` (54 frames, silent, not committed).
+- Committed: the code, the Gemini sources and prompts. Work frames, cuts and check sheets are rebuilt by the scripts.
 
 ## 7c. Stage 2a: the room, the marks, the cameras (21 Dec)
 

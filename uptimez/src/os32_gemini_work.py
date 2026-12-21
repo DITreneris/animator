@@ -40,6 +40,8 @@ LOOKS = {"don": (DON_LOOK, DON_HANDS), "pam": (PAM_LOOK, PAM_HANDS), "client": (
 def lib_cell(sheet, cell, out, crop=None):
     """one cell of a 4x4 library sheet, as its own reference file"""
     im = Image.open(sheet).convert("RGB")
+    if crop:                                           # opt-in: a title band to drop first (Don E: "crop it off")
+        im = im.crop((0, crop, im.size[0], im.size[1]))
     w, h = im.size[0] / 4, im.size[1] / 4
     r, c = (cell - 1) // 4, (cell - 1) % 4
     im.crop((int(c * w), int(r * h), int((c + 1) * w), int((r + 1) * h))).save(out)
@@ -199,6 +201,8 @@ def work(pid, outdir, hands=True):
     OC._shadow(k, who, x, feet, sc)
     if hands:
         o = _rig(who, k, x, feet, sc, p)
+        if p.get("prop_first") and p.get("prop"):      # opt-in (batch 2): the prop under the guide hands
+            p["prop"](k, o)
         if p.get("on_top"):
             for hx, hy in o["hands"]:                  # the guide hands on top (a head drawn over them): Gemini is
                 hp.redraw_at(k, hx, hy)                # never given a hidden hand
@@ -206,18 +210,19 @@ def work(pid, outdir, hands=True):
         import ctm_big_hands as BH
         with BH.no_hands():
             o = _rig(who, k, x, feet, sc, p)
-    if p.get("prop"):
+    if p.get("prop") and not (hands and p.get("prop_first")):
         p["prop"](k, o)
     c.restore()
     if not hands:
         return s, o
     os.makedirs(outdir, exist_ok=True)
     wp = os.path.join(outdir, "%s_work.png" % pid); s.write_to_png(wp)
-    sheet, cell, name = p["ref"]
+    sheet, cell, name = p["ref"][:3]
     if sheet == "FILE":                                  # a cell already cut from a sheet in this folder
         rp = os.path.join(outdir, name)
     else:
-        rp = lib_cell(os.path.join(LIB, sheet), cell, os.path.join(outdir, name))
+        rp = lib_cell(os.path.join(LIB, sheet), cell, os.path.join(outdir, name),
+                      p["ref"][3] if len(p["ref"]) > 3 else None)
     look, hands_t = LOOKS[who]
     pr, Pr = PRON[who]
     text = ("Edit the attached image %s_work.png: one frame of a bright day office in a flat paper cut-out cartoon "

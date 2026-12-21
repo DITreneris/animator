@@ -1,0 +1,255 @@
+"""One Star v32, stage 3, Gemini batch 2 (Tomas 21 Dec 18:54, "darom toliau"): the work frames, refs and prompts for
+the rest of the hand table's NEW rows (os32_hands_table): the phones (OS-D1, D5, D8, P3, C6), the printout in two
+hands (OS-D7 OTS, OS-C2), the torn piece (OS-C4, OS-C5), Sofía's clipboard (OS-S1, OS-S2), Pam's phone face down
+(OS-P4). Same method as batch 1 (os32_gemini_work): our rig and room, the pose's arms drawn by the rig with canon
+hands as the guide, the prop drawn by us; Gemini paints only the hands. Tomas runs them in his Chrome (from my side
+the image tool does not send, 21 Dec 17:40); each package is a work frame, one ref, a short prompt.
+
+  python3 os32_gemini_batch2.py           -> gemini32/batch2/<id>_work.png, _prompt.txt, refs; batch2_sheet.png, .zip
+"""
+import math
+import os
+import sys
+
+import cairo
+import kit
+from PIL import Image, ImageDraw
+
+import os32_gemini_work as G
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "customer-success", "gemini32", "batch2")
+PHONE_DARK = (0.13, 0.14, 0.17)
+SCREEN = (0.55, 0.78, 0.95)
+PAPER = (0.98, 0.97, 0.93)
+
+
+# ---------------------------------------------------------------------------------------------------------- props
+def phone(c, x, y, a=0.0, h=26, face=True):
+    """an upright phone, the centre at x, y, turned a: a dark body, a light screen (face) or its plain back"""
+    w = h * 0.52
+    c.save(); c.translate(x, y); c.rotate(a)
+    r = w * 0.18
+    c.new_sub_path()
+    c.arc(-w / 2 + r, -h / 2 + r, r, math.pi, 1.5 * math.pi); c.arc(w / 2 - r, -h / 2 + r, r, 1.5 * math.pi, 0)
+    c.arc(w / 2 - r, h / 2 - r, r, 0, 0.5 * math.pi); c.arc(-w / 2 + r, h / 2 - r, r, 0.5 * math.pi, math.pi)
+    c.close_path()
+    c.set_source_rgb(*PHONE_DARK); c.fill_preserve()
+    c.set_source_rgb(*kit.INK); c.set_line_width(1.4); c.stroke()
+    if face:
+        c.rectangle(-w / 2 + 1.6, -h / 2 + 2.6, w - 3.2, h - 5.2); c.set_source_rgb(*SCREEN); c.fill()
+    c.restore()
+
+
+def sheet(c, x0, y0, x1, y1, a=0.0):
+    """the printout: white paper, the blue print band of os32_printout, a fold line"""
+    import os32_printout as PO
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    c.save(); c.translate(cx, cy); c.rotate(a)
+    w, h = x1 - x0, y1 - y0
+    c.rectangle(-w / 2, -h / 2, w, h); c.set_source_rgb(*PAPER); c.fill_preserve()
+    c.set_source_rgb(*kit.INK); c.set_line_width(1.4); c.stroke()
+    c.rectangle(-w / 2 + w * 0.12, -h / 2 + h * 0.18, w * 0.76, h * 0.42); c.set_source_rgb(*PO.PRINT_BLUE); c.fill()
+    c.set_source_rgba(*kit.INK, 0.35); c.set_line_width(0.8)
+    c.move_to(-w / 2, h * 0.05); c.line_to(w / 2, h * 0.05); c.stroke()
+    c.restore()
+
+
+def _hands(o):
+    """the rig's two hand points, screen-left first"""
+    return sorted(o["hands"], key=lambda h: h[0])
+
+
+def p_phone_right(k, o):                       # one phone in the screen-right hand, upright, the screen to us
+    hx, hy = _hands(o)[1]; phone(k.c, hx, hy - 6, -0.08)
+
+
+def p_phone_above(k, o):                       # Pam's rig hand is drawn by her rig (no redraw): the phone sits
+    hx, hy = _hands(o)[1]; phone(k.c, hx, hy - 15, -0.08)   # above it, its foot in the palm, so the guide hand shows
+
+
+def p_phone_left(k, o):
+    hx, hy = _hands(o)[0]; phone(k.c, hx, hy - 6, 0.08)
+
+
+def p_phone_out(k, o):                         # held out toward the other person: the screen to us, tilted
+    hx, hy = _hands(o)[1]; phone(k.c, hx + 4, hy - 8, 0.25)
+
+
+def p_phone_two(k, o):                         # both hands round one phone at the chest
+    (lx, ly), (rx, ry) = _hands(o); phone(k.c, (lx + rx) / 2, (ly + ry) / 2 - 8, 0.0, h=28)
+
+
+def p_phone_down(k, o):                        # face down on the desk under the screen-left palm
+    hx, hy = _hands(o)[0]; phone(k.c, hx, hy + 2, 1.45, face=False)
+
+
+def p_sheet_top(k, o):                         # held up by its top corners: the hands at the top edge
+    (lx, ly), (rx, ry) = _hands(o)
+    sheet(k.c, lx + 3, (ly + ry) / 2 - 3, rx - 3, (ly + ry) / 2 + 40)   # narrower than the hands: wrists show
+
+
+def p_sheet_low(k, o):                         # held by its lower edge: the sheet stands above the hands
+    (lx, ly), (rx, ry) = _hands(o)
+    sheet(k.c, lx + 3, (ly + ry) / 2 - 40, rx - 3, (ly + ry) / 2 + 3)
+
+
+_WHOLE = []
+
+
+def p_piece(k, o, which=1, dy=-14, wide=20.0):  # the torn piece with the 7 (os32_printout.piece7) at the pinch,
+    import os32_printout as PO, os32_props as PR  # cut from the same plan (A6), scaled to ~20 world units across
+    if not _WHOLE:
+        s_, c_, k_ = PR._surf(); _WHOLE.append(PO.plan_a6(k_, PR.HI)); _WHOLE.append(s_)
+    hole = PO.tear7_frame()
+    w = max(p[0] for p in hole) - min(p[0] for p in hole)
+    hx, hy = _hands(o)[which]
+    PO.piece7(k, _WHOLE[0], hx, hy + dy, wide / w, 0.0, face="seven")   # Tomas "1", 21 Dec
+
+
+def p_piece_pocket(k, o):
+    p_piece(k, o, 1, -10)
+
+
+def p_clip_under(k, o):                        # the clipboard under her screen-right arm, against her side
+    (rx, ry) = _hands(o)[1]
+    c = k.c
+    c.save(); c.translate(rx - 6, ry - 40); c.rotate(0.12)
+    c.rectangle(-9, -24, 18, 48); c.set_source_rgb(0.62, 0.45, 0.28); c.fill_preserve()
+    c.set_source_rgb(*kit.INK); c.set_line_width(1.3); c.stroke()
+    c.rectangle(-7, -20, 14, 40); c.set_source_rgb(*PAPER); c.fill()
+    c.restore()
+
+
+# ---------------------------------------------------------------------------------------------------------- poses
+# refs (Tomas 21 Dec 19:00, "mes daug client buvom padare su gemini"): the Client's printout, card and held-out rows
+# take the canon's pair sheet H (library_v2, the Client and Don handing things over): H1 a sheet held at the chest,
+# H3 Don holding a sheet, (19:02 "ar visus patikrinom kanonus": the whole library read, docs/cast-pose-library-v1.md)
+# Don's phones take E4 (his own hands on two phones; the sheet's title band cropped), Sofía A14 (the clipboard)
+# and A16 (a thing under her arm); Pam and the Client have no phone cell: D1 and H7 stay.
+# H7 a small card held out by its corner; C5 takes D11 (a hand raised by the head; H9 is Don's hand).
+SHORT = ("Edit this cartoon image. Change only {pr} hands: {what} Keep {pr} arms, sleeves, cuffs, face, body, the "
+         "{prop}, the other people, the room, the style and the framing exactly as they are. {hands_t} The second attached "
+         "picture is only a reference for the hands' shape and size. Flat paper cut-out style, thick dark-brown "
+         "outlines, no shading.")
+HANDS_SHORT = {"don": "Ordinary male office hands, fingers of four lengths, short plain nails.",
+               "pam": "Practical women's hands, slim strong fingers, short unpainted nails.",
+               "client": "Big heavy working man's hands, thick fingers, short nails, the gold watch on his wrist.",
+               "sofia": "Slim elegant women's hands, fingers of four lengths, short neat nails."}
+
+B2 = {
+    "OS-D1": dict(cut_r=24, on_top=True, prop_first=True, who="don", mark="don", others=["robot"], pose=(-8, 0, 48, 118), face="neutral",
+                  prop=p_phone_right, job="phone_grip", prop_name="phone",
+                  ref=("don_gemini/library_v1/don_library_E_ceo.png", 4, "don_E4_ref.png", 64),
+                  what=("the hand on the right of the image holds the phone upright at his chest, palm behind it, the "
+                        "thumb over its near edge, the fingertips round the far edge, never on the screen; the other "
+                        "hand hangs relaxed by his thigh.")),
+    "OS-D5": None,                              # = OS-D1 (2.1: the same phone at his chest, the other hanging)
+    "OS-D8": dict(on_top=True, prop_first=True, who="don", mark="don", others=["robot"], pose=(-12, 105, 12, -105), face="shock",
+                  prop=p_phone_two, job="phone_grip", prop_name="phone",
+                  ref=("don_gemini/library_v1/don_library_E_ceo.png", 4, "don_E4_ref.png", 64),
+                  what=("both hands clutch the one phone at his chest, the fingers wrapped round its sides and back, "
+                        "the thumbs on its edges, the screen toward us and not covered.")),
+    "OS-D7": dict(who="don", mark="don_present", others=[], pose=(-55, 120, 55, -120), face="neutral",
+                  prop=p_sheet_top, job="board_two", prop_name="printout", on_top=True, prop_first=True,
+                  ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 3, "don_H3_ref.png"),
+                  what=("both hands hold the printout up by its two top corners, thumbs in front on the paper, the "
+                        "fingers behind it, the wrists showing above the corners.")),
+    "OS-C2": dict(who="client", mark="client", others=[], pose=(-15, 75, 15, -75), face="plain",
+                  prop=p_sheet_low, job="clutch", prop_name="printout", on_top=True, prop_first=True,
+                  ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 1, "client_H1_ref.png"),
+                  what=("both hands hold the printout by its lower edge, thumbs in front on the paper, the thick "
+                        "fingers behind, the sheet standing above his hands.")),
+    "OS-C4": dict(who="client", mark="client", others=[], pose=(-8, 0, 25, 25), face="plain",
+                  prop=p_piece_pocket, job="pinch", prop_name="torn paper piece",
+                  ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 7, "client_H7_ref.png"),
+                  what=("the hand on the right of the image comes out of his trouser pocket pinching the small torn "
+                        "piece of blue paper between thumb and index, the other fingers curled; the other hand "
+                        "hangs relaxed.")),
+    "OS-C5": dict(who="client", mark="client", others=[], pose=(-8, 0, 140, 50), face="plain",
+                  prop=p_piece, job="clutch", prop_name="torn paper piece",
+                  ref=("client_gemini/library_v1/client_library_D_basic.png", 11, "client_D11_ref.png"),
+                  what=("the raised hand holds the small torn piece of blue paper up beside his head, pinched by its "
+                        "lower corner between thumb and index, the 7 on it clear; the other hand hangs relaxed.")),
+    "OS-P3": dict(who="pam", mark="pam_door", others=["client_stop"], pose=(-8, 0, 40, 120), face="neutral",
+                  prop=p_phone_above, job="phone_grip", prop_name="phone", frame_h=0.85,
+                  ref=("pam_gemini/library_v1/pam_library_D_basic.png", 1, "pam_D1_ref.png"),
+                  what=("her hand on the right of the image holds the phone upright at her chest, palm behind it, the "
+                        "thumb over its edge, fingertips round the other edge, never on the screen; the other hand "
+                        "hangs relaxed.")),
+    "OS-C6": dict(on_top=True, prop_first=True, who="client", mark="client_stop", others=["pam_door"], pose=(-8, 0, 60, 60), face="plain",
+                  prop=p_phone_out, job="phone_grip", prop_name="phone",
+                  ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 7, "client_H7_ref.png"),
+                  what=("his hand on the right of the image holds his phone out in front of him, the screen toward us, "
+                        "palm behind, thumb on the edge; the other hand hangs relaxed.")),
+    "OS-P4": None,                              # open: Pam's desk top is below her reach in DESK (stage 5 staging)
+    "_OS-P4": dict(who="pam", mark="pam", others=[], pose=(-35, -60, 8, 0), face="neutral",
+                  prop=p_phone_down, job="palm", prop_name="phone face down",
+                  ref=("pam_gemini/library_v1/pam_library_D_basic.png", 16, "pam_D16_ref.png"),
+                  what=("her hand on the left of the image lies flat on the back of the phone, face down on the desk, "
+                        "the fingers together; the other hand hangs relaxed.")),
+    "OS-S1": dict(who="sofia", mark="sofia", others=[], pose="hold", face="smile",
+                  prop=None, job="clutch", prop_name="clipboard",
+                  ref=("sofia_gemini/library_v1/sofia_library_A_phone_docs.png", 14, "sofia_A14_ref.png"),
+                  what=("the hand on the left of the image holds the clipboard at her hip, fingers round its edge, "
+                        "the thumb in front; the other hand hangs relaxed.")),
+    "OS-S2": dict(who="sofia", mark="sofia", others=[], pose="low", face="smile", tablet=None,
+                  prop=p_clip_under, job="quiet", prop_name="clipboard",
+                  ref=("sofia_gemini/library_v1/sofia_library_A_phone_docs.png", 16, "sofia_A16_ref.png"),
+                  what=("both hands hang relaxed at her sides, the clipboard pressed under her arm on the right of the "
+                        "image.")),
+}
+
+
+def _rig(who, k, x, feet, sc, p):
+    if who == "sofia":
+        import sofia_cs
+        return sofia_cs.sofia(k, x, feet, sc, p["pose"], p.get("face", "smile"), badge=False,
+                              tablet_kind=p.get("tablet", "auto"))
+    return G._rig_orig(who, k, x, feet, sc, p)
+
+
+def install():
+    if not hasattr(G, "_rig_orig"):
+        G._rig_orig = G._rig
+        G._rig = _rig
+    G.HANDS_SHORT = HANDS_SHORT
+    for pid, p in B2.items():
+        if p is None or pid.startswith("_"):
+            continue
+        pr = "her" if p["who"] in ("pam", "sofia") else "his"
+        p = dict(p)
+        p["keep"] = "the %s, " % p["prop_name"]
+        p["pose_text"] = ("Do NOT move or bend %s arms: each hand goes exactly where that arm ends now. %s Use the "
+                          "attached %s only for the hands' shape and size; keep everything else from %s_work.png."
+                          % (pr, p["what"][0].upper() + p["what"][1:], p["ref"][2], pid))
+        p["short"] = SHORT.format(pr=pr, what=p["what"], prop=p["prop_name"], hands_t=HANDS_SHORT[p["who"]])
+        G.POSES[pid] = p
+
+
+def build():
+    import canon_enforce
+    canon_enforce.setup(edition="2026-12-13")
+    install()
+    os.makedirs(OUT, exist_ok=True)
+    made = []
+    for pid, p in B2.items():
+        if p is None or pid.startswith("_"):
+            continue
+        if p["who"] not in G.LOOKS:
+            G.LOOKS[p["who"]] = (("the woman with long blonde hair, red lips, gold triangle earrings and a wine-red blazer and dress"), HANDS_SHORT["sofia"])
+            G.SLEEVES[p["who"]] = "Her blazer sleeves end at the wrist: keep them; the hand starts at the cuff."
+            G.PRON[p["who"]] = ("her", "Her")
+        wp, rp, tp = G.work(pid, OUT)
+        open(os.path.join(OUT, "%s_prompt_short.txt" % pid), "w").write(G.POSES[pid]["short"] + "\n")
+        made.append((pid, wp))
+    W = 270
+    sh = Image.new("RGB", (W * 6, 500 * 2), "white"); d = ImageDraw.Draw(sh)
+    for i, (pid, wp) in enumerate(made):
+        im = Image.open(wp).convert("RGB").resize((W, 480))
+        sh.paste(im, (W * (i % 6), 500 * (i // 6))); d.text((W * (i % 6) + 4, 500 * (i // 6) + 482), pid, fill=(0, 0, 0))
+    sh.save(os.path.join(OUT, "batch2_sheet.png"))
+    return made
+
+
+if __name__ == "__main__":
+    print(build())
