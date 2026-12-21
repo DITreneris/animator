@@ -76,7 +76,7 @@ void lidHandV7(int f,double xL){
  const V tipPNG{388,112}, ringPNG{150,150}, armEnd{40,205};
  const double s=.56;
  const double impact=arc(f,479,481.5), lift=e(f,480.5,482), leave=e(f,482,486);
- V at=V{xL+433,362}+V{-14,-12}*lift+V{-330,-260}*leave;
+ V at=V{xL+433,362}+V{-14,-12}*lift+V{-560,-420}*leave;
  const double rot=1.0-.12*lift-.25*leave;
  V a0=handMap(armEnd,tipPNG,at,rot,s), a1=handMap(ringPNG,tipPNG,at,rot,s);
  tubeArm(a0,unit(a0-a1),48,light,5.4);

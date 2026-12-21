@@ -68,8 +68,15 @@ void phoneShot(int f){
  stroke2({318,420},{261+76*(1-touch),286+103*(1-touch)},133,blue,7);
  stroke2({273+110*(1-touch),306+102*(1-touch)},thumb,100,peach,7);
  rest();
+ if(V7){
+   // v7 (D1): his head peeks in at the right edge (hood, eye, cheek), the tail ends on his cheek inside x 480
+   const double hx=530, hs=.45;
+   save();clipbox(462,250,78,330);drawHood(hx,430,hs);boy(hx,430,hs,-.12,ANX,-9,2);rest();
+   bubble(88,202,362,105,max(470.,hx-70*hs),400,.90);
+ }else{
  save();clipbox(500,300,60,190);drawHood(558,421,.28);oval(507,392,6,8,peach,2.4);rest();
  bubble(88,202,362,105,500,392,.90);
+ }
  label("DON’T LET ME",269,235,268,26,ink,heavy,1);
  label("TEXT HER AGAIN.",269,272,310,27,ink,heavy,1);
 }
@@ -221,6 +228,7 @@ void sceneDesk(int f){
   pa=aiReach-V{-10,2};
   ha=armIK(armL,ha,46,40,28);
   save();clipbox(0,0,540,704);
+  if(V7)cairo_rectangle(g,0,0,0,0),cairo_clip(g);   // v7: the B5 key draws these hands and the pencil
   waitingHand(pa,1-.19*pinch,pinch,-.05-.04*pinch);
   pencil(tip,ang,104,5.1);
   if(pinch>0){
@@ -233,7 +241,7 @@ void sceneDesk(int f){
     C(8,top-5,12,top+3,8,top+9);line(2.9);
     rest();
   }
-  rest();palmHand(ha,14.6);
+  rest();if(!V7)palmHand(ha,14.6);
   casebox(e(f,435,441));palmHand(railPalm,12,light);
  }
 }
