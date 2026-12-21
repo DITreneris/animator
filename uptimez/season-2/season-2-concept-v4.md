@@ -1,0 +1,319 @@
+# UptimeZ Inc. — Season 2: *On the House* (concept v4, 21 Dec 2026)
+
+Paper only, nothing drawn. **v4** is concept v3 §8 step 3: **one outside coverage of v3, triaged** (process v2,
+stage 0.5). The coverage is the *Physical Comedy Audit* of 21 Dec (score 7.3/10 now, 9/10 potential; 100 cinema gags
+ranked for UptimeZ). v4 also takes in what was decided after v3: the split sets (hall D, CEO office V1, club warm/noir,
+press A, all LOCKED 20 Dec), the DOWNTIME studio (O14 closed), and E01 *Breaking* concept v3 with the picks of 21 Dec.
+v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D46).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
+
+Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3 D1–D30); animator `main` at `493ad4f`;
+`DITreneris/uptimez` `main` (STORYLINE v3.6, CANON.md).
+
+---
+
+## 0. Decided in v4 (Tomas's /grill-me, 21 Dec, two rounds)
+
+| # | Decision | Closes | What it fixes |
+|---|---|---|---|
+| D31 | **Pam wins the car by the coaster:** her purple chip hidden under her mustard mug on the Client's side; she reads Don's thumb in 16 and puts the mug down; in 17 she lifts it | O4 | G6 is MUST; E13 (first bet), E16, E17 |
+| D32 | **The Client wins E17 by the squeak and the oil can:** he oils the robot's squeaking wheel with its own oil can (*Pick a Side*); Don approves; the frictionless robot rides its own recoil out of the ring. Planted: the squeak (seen, not only heard) and the recoil in 13 (Don's pat rolls it away, N11) and 16. No wheel brake | N4 | §4; N11 becomes a plant, not an option |
+| D33 | **Pam's coffee is her season gag (G1), full run:** plant 05; grow 07, 09, 14; pay 18 (first uninterrupted sip, the counter stops) | N2 | D14's last image gets its cause |
+| D34 | **E13's opponent is Father's bodyguard** (bodyguard 1; the three-blow sunglasses gag, §4) | O16; starts O18 (the bodyguards are the first bad people) | no new cast |
+| D35 | **The evidence in E18 is the Client's signature flourish under a short CEO line**; Ruby's "A little tighter, please." crop fills the screen with it. Rule: the sales pages are seen going into the stack in 15 before he signs | O17 | G5 is MUST; E18's 0:01 (the flourish matched to the grate) |
+| D36 | **Don's pitch (bank L10): "Want to be found?"** One take, reused in 04, 06, 09 and to the Client in 15 | L10 | the sale template's only line |
+| D37 | **The Client's line in 15 (bank L11): "Where do I sign?"**, his only line without a condition, said looking at Ruby, the pen taken before Don finishes; in 18 Ruby silently holds up where | L11 | E15's beat |
+| D38 | **E16 and E17 are one live Fight Night** on Ruby's show, split into two shorts; E16 ends on Pam putting her mug down on the Client's chip. The season's only live (D1) | O8 | E16–17 built as one event; Ruby in both |
+| D39 | **The ring stands in the middle of the Pam-Cat room** (the locked club set, noir state): Father's booth upper left with its TV, the entrance right, Don's approval corner always on the same side, Pam's betting table as a foreground insert, two ropes visible in medium shots | O15 | the ring's set page next; §5 |
+| D40 | **The throne gets a height prop sheet** (throne high / low, an ordinary office chair high / low, silhouettes, 270 px), approved before E08 | N3 | G3 becomes MUST once the sheet is approved |
+| D41 | **The car is the club manager's company car:** Father pays for it as the manager's status (Don's pitch, 12); in 16 Don bets a car that is really Father's | O12 | E12's pitch; L4 "You can keep my car." |
+| D42 | **Father sees the car go from his booth, live:** in 16 Don slides the fob in and Father's hand pulls it back once (N7; Don gets it onto the table again); in 17 Pam wins it; Father: "Find my car." (L12) | O13, N7 | E16's 0:01; L12 picked as a payoff |
+| D43 | **Mom has one reaction, in E02:** she sees Don alive and says only "DONNIE!" (L14) | O10 | E02 |
+| D44 | **Tiers: 10 major** (02, 03, 08, 09, 12, 13, 15, 16, 17, 18) **+ 7 light** (04, 05, 06, 07, 10, 11, 14); E04 is light but builds the sale template the others reuse | O11 | §3 Tier column |
+| D45 | **Four MUST gags taken:** N10 Pam the lucky charm (06, 12, 17), N12 MENTIONED on Don's forehead (05), N13 Ruby pours to camera (03), N14 Don's hand through the TV (02 or 09). N11 was already in (D32) | N10, N12–N14 | §2b rows picked |
+| D46 | **D29 amended:** Ruby asks Don like any guest, but never listens to the answer (she turns to the camera or the next guest before he finishes). Replaces D29's "Ruby never asks Don anything"; the rest of D29 (leading questions, not curious) stands. D30 (Sofía's look) unchanged | D29 | dialogue matrix v2 voice sheet, pair matrix, gate |
+
+## 1. Triage of the audit
+
+Rule for the triage (same as E01 v3): a point that undoes a pick is **not taken**; a point that needs a prop, state or
+trait the canon does not have is **CHECK** (prop sheet first, never invented); a point that the canon already supports
+is **OK** and becomes a draft row below.
+
+### 1.1 The diagnosis
+
+| Audit finding | Verdict | Why |
+|---|---|---|
+| Too many 0:01 drafts are actions that only state information (contract unrolls, Pam taps the robot, key slides, chair reclines) | **OK** | Rule 8 asks for a *joke* by 0:01, not a movement. 7 of v3's 18 openings fail the audit's test (§3, column "0:01 v3 → v4") |
+| A gag needs one of: object behaves unexpectedly / discovery too late / wrong problem solved perfectly / disproportionate consequence / dignity kept while the world humiliates | **OK** as the season's 0:01 checklist | Matches the season 1 openings that worked (the portrait drop on Don in 10, the wet filter in 12) |
+| Escalation inside episodes and locations as comic machinery are weak (6.0–6.2) | **OK** | v3 lists sets as places, not as machines. §5 gives each locked set one mechanism |
+| "The same human approval that sells the product also controls the violence" | **OK** — already the engine (v3 §3: "one sale, repeated / one blow, repeated") | The audit's value is making it *visible*: the thumb, the delay, the man who watches the thumb |
+| Priority mix: object antagonism 30 %, deadpan 25 %, spatial 18 %, chain 15 %, gravity 8 %, body 4 % | **OK as a direction, not a quota** | Fits stills-first, locked cameras, Gemini hand libraries (big body comedy is expensive and breaks hands canon). The percentages are the audit's editorial guess, not data |
+| Pam's physical comedy is weak (6.5) | **OK** | In v3 Pam has no running gag of her own between the prequel and E17. §2 gives her one (G1) |
+| Reject list: falls, pie fights, martial arts, deformation, gore, chases, explosions | **OK** | D27 (no blood), the faces canon, budget; "season 1 owns the explosion" |
+
+### 1.2 The audit's twelve gags
+
+| # | Gag | Verdict | Canon / pick it rests on, or the conflict |
+|---|---|---|---|
+| 01 | **LOVE IS LIVE** — Ruby's affection switches with the LIVE light; the Client's hand stays in the air | **OK** | D16 (love for the ratings), D17 (LIVE is a comic switch), E01 E1-5 (her OFF AIR melt). Becomes G2 |
+| 02 | **THE APPROVAL WINDOW** — the fist frozen at the nose; the opponent opens one eye, leans aside; Approve; the fist hits air | **OK** | D23 exactly, made physical. Becomes G4 |
+| 03 | **THE MECHANIC** — the Client fixes the robot mid-fight and wins by its own recoil | **OK, re-anchored on canon** | Canon has **no wheel brake**. It has better: the robot's **single wheel squeaks** (*Daddy's Home* 2.3b), and bodyguard 2 gives the robot **an oil can** (*Pick a Side*). Draft: the Client oils the squeak; the robot, now frictionless, rides its own recoil out of the ring. See §4 |
+| 04 | **THE AI FACTORY** — every request costs Pam her sip; E18 the first uninterrupted sip, the counter stops | **OK — the strongest new row** | v3 §3: "The counter is Pam." Pam's mustard mug is canon (`da_cups`). D14's last image gets its cause. Becomes G1 |
+| 05 | **THE CEO MIRROR** — Sofía mirrors the Client; his throne rises, her chair drops; E18 she rises to the exact height | **CHECK** | The throne (`dh_props.ceo_chair`, $49,999, casters) has **no height lever in canon**: a new prop state, sheet first. Sofía × Client stays "rivals with respect, not romance" (STORYLINE) — the mirror is about the chair, not the man (D10 "circles the chair"). OK in spirit |
+| 06 | **THE VIP ROPE** — the rope opens for Father, closes in front of Don; later opens for Don, the door stays locked | **OK** | Bodyguards' protocol (*Daddy's Home*); location-code `club_door` has rope and door as separate parts. The door is a proposal (P1 clean vector): set page needed |
+| 07 | **THE COASTER** — E11 CV under Father's glass; Pam's mug hides her chip; E17 she lifts it on the Client's side | **OK** | Location pack K3 (the closest chip wins; Pam's chip is **purple**, her office colour; mustard mug). v3 E11 row already has the CV coaster. Answers O4. Becomes G6 |
+| 08 | **THE SIGN SURVIVOR** — the old sign falls around Pam through an opening; Pam fixes Don's … | **OK, one fix** | The audit names "Don's hairpiece, headphones": **neither is canon** (the "headphones" in `pam_on.py` describe Pam's hair). Use a canon item: Don's vest, which he pulls straight in 9 (STORYLINE). Pam reading it as love = D24 |
+| 09 | **THE PERFECT INTERVIEW** — broadcast crop immaculate, the wide shows the crew holding the set together; Ruby pushes a hand out of frame | **OK** | D17 "chaos under a perfect smile"; the DOWNTIME rolling panel and broadcast crop exist in location-code. E01's crop of Don (21 Dec) is the same joke's first use |
+| 10 | **THE SIGNATURE MACHINE** — the Client signs page after page looking at Ruby; signs Don's hand | **OK** | D21 (he signs without reading because he wants the ring), D22. The audit's warning stands: **the sales pages must be seen going into the stack** before he signs, or E18 does not read on mute. Becomes G5 |
+| 11 | **THE TERRACE WAR** — Sofía's napkin ready too early; Ruby returns it soaked, closes Sofía's hand on it | **OK** | Adds the reversal to D20's spoon. Keeps both women elegant (Sofía's canon: never a tantrum) |
+| 12 | **THE POSTHUMOUS WAVE** — Don waves at his own portrait; next image is Don waving; he waves back | **CONSIDER (E01 only)** | E01's beats and lines are picked (21 Dec). The second photo is a free visual add inside beat 6 that changes no line; Tomas decides (N1) |
+
+### 1.3 The audit's episode table and fight notes
+
+| Point | Verdict | Reason |
+|---|---|---|
+| E01 "falling blind → REPLACE" | **Already done** | E01 v3: 0:01 is Pam's extinguisher on Ruby's steam (E1-3) |
+| E14 wrench on the Client's own foot is cheap humiliation; he catches it blind | **OK** | Canon: "Not an idiot"; E16 *Approved.*: he hears the machine first and **catches Pam's mug: "Good hands."** The catch is a callback, the drop on his foot breaks him |
+| E17 "don't show Pam catching the key at 0:01" | **OK** | It spoils the bet. The key goes to the payoff |
+| E18 open on the signature, not the throne | **OK** | The finale's engine is D21; the throne is the succession beat |
+| E13 opponent: Father's bodyguard; three punches, the sunglasses | **OK** (closes O16 if picked) | The bodyguards and their sunglasses are canon (*Daddy's Home*: "The sunglasses never turned"). No new cast |
+| E16 the Client learns to watch Don's thumb; Pam moves her mug | **OK** | D23 + G6 |
+| Ring in the Pam-Cat room, four cameras, two visible ropes | **OK, after the set page** | Fits the locked club set (Father's booth upper left, TV over the booth); "too complex → simplify" rule |
+| O-answers (§12 of the audit) | **as options** in §6 | They are proposals; none is taken without a pick |
+| Character comedy languages (§7 of the audit) | **OK** with two edits | Ruby's "avoid: visibly malicious too early" is already E01's crop (on air she is sweet: keep the malice in her *edits*, never her face). Father's row: add "one small gesture" = canon's turning the phone face down (*The Offer*) |
+| The swap test ("could Don and Pam swap?") | **OK** | Added to the 0:01 checklist (§3) |
+
+---
+
+## 2. Seven running gags (the season's visual spine)
+
+Each runs under the dialogue, needs no words, and pays off in the finale. "Canon anchor" is what already exists.
+
+| # | Gag | Plant | Grow | Pay | Canon anchor | Reusable asset |
+|---|---|---|---|---|---|---|
+| G1 | **Pam never gets her sip** (each request to the robot interrupts it) | E05 | E07, E09, E14 | **E18** first uninterrupted sip; cut to the office: the counter stopped | "The counter is Pam"; mustard mug; E01 0:01 is a coffee joke too | Pam's mug lift / lower cycle; counter state |
+| G2 | **Ruby's love is LIVE** (affection on with the light, off with it; his hand stays up) | E01 (the melt) | E03, E09, E15 | **E18** she reports his arrest with the same LIVE smile; light off; she checks the gold watch | D16, D17, D18 (the watch) | LIVE light; Ruby pose pair ON/OFF from the library |
+| G3 | **Sofía's height** (her chair against the throne) | E08 | E10, E11 | **E18** the throne, exactly the height she wanted | the throne; D11–D12 | throne height state (**CHECK**: sheet) |
+| G4 | **Don's thumb** (APPROVE: his whole power is one press) | E04 (he approves the sale) | E13, E16 | **E17** he approves his own defeat | "Approved." unread since E01 of season 1 | Don thumb hover / press insert |
+| G5 | **The Client's signature** (one flourish, faster each time) | E04 | E09, E15 | **E18** the same flourish on the evidence, in frame | D21, O17 | signature cycle; contract stack |
+| G6 | **The coaster** (what's under the glass decides) | E11 (the CV) | E13, E16 | **E17** Pam lifts her mug: her chip, the Client's side | location pack K3 | mug, purple chip, red fob |
+| G7 | **The Client repairs things** (without looking, while others talk) | E01 (the remote) | E08, E14, E16 | **E17** he repairs the robot into losing | the washer under Father's chair (E16 s1), "Good hands" | screwdriver in breast pocket (E01), the oil can |
+
+**Two women, two coasters** (the audit's best line, kept): Sofía's qualifications become a coaster (E11); Pam's coaster
+becomes a car (E17).
+
+**Priority (draft):** **MUST** G1, G2, G4, G5, G6, G7 (each pays the finale and uses assets that exist) · **SHOULD** G3
+(needs the throne height sheet, N3).
+
+---
+
+## 2b. Ten more gags from the Top 100 (21 Dec analysis)
+
+Not used by the audit; each rests on canon that exists. **MUST** = carries the spine or plants a payoff, low cost.
+**SHOULD** = strong, take it if the episode has room. **COULD** = reserve. All drafts (N10–N21).
+
+| N | Pri. | Source | UptimeZ version | Ep. | Canon anchor | Cost |
+|---|---|---|---|---|---|---|
+| N10 | **MUST** | #70 *Bad Luck Blackie* | **Pam the lucky charm, made physical (D24):** with Pam beside Don, things land for him (the pen, the stamp, the deal); when she steps away they fall on him, one bigger than the last. E17: she crosses to the Client's side and Don's luck collapses | 06 plant, 12, **17** | D24; the cat sign | Low |
+| N11 | **MUST** | #99 *The Naked Gun* wheelchair | Don pats his winning robot on the shoulder; it rolls off on its squeaky wheel into the crowd. **Plants E17's recoil** (§4) without a word | 13 | robot_mf's one wheel; the shove, *Daddy's Home* 2.3b | Very low |
+| N12 | **MUST** | #8 *L'Arroseur arrosé* | The MENTIONED stamp won't ink; Don peers in, taps it, stamps his own forehead; MENTIONED on him the rest of the episode | 05 | MENTIONED stamp template | Low |
+| N13 | **MUST** | #61 *Young Frankenstein* | Ruby pours the Client's wine smiling to camera; misses into his hand, then his shoe; he says nothing (in love). Her rule: emotion follows the camera | 03 | terrace; Ruby library C (wine) | Low |
+| N14 | **MUST** | #12 *Sherlock Jr.* / #74 *The Bell Boy* | Don wipes the office TV; his hand "enters" Ruby's frame; she pushes it out without breaking her smile | 02 or 09 | split hall D, the glass bridge (Tomas, 20 Dec) | Low |
+| N15 | SHOULD | #9 *The Music Box* | The lift is broken; the "AI product" has one wheel and no stairs: Pam carries the robot up, mug in the other hand | 06 or 07 | robot's wheel; building set (lift, landing) | Medium |
+| N16 | SHOULD | #45 *Top Secret!* | On the press broadcast the robot towers over the Client; the wide: it stands on a crate | 13 or 14 | press conference A (LOCKED); broadcast crop | Very low |
+| N17 | SHOULD | #53 *Bean* | Don "fixes" his own memorial portrait: peels the ribbon, touches up DECEASED; it gets worse (everybody fixes the surface) | 02 | ribboned portrait (`bld_rooms.portrait`); STORYLINE 10 | Low |
+| N18 | SHOULD | #58 *One A.M.* | Don climbs into the ring to celebrate before he has won; the ropes throw him out. E17 the Client steps through the same ropes easily | 13, 17 | the ring (O15) | Medium |
+| N19 | SHOULD | #96 *The Jerk* | The Client is led to the cell carrying only his screwdriver, still repairing the cuff lock | 18 | screwdriver (E01), G7 | Low |
+| N20 | COULD | #98 *Smokey and the Bandit* | E04's contract wraps Don's shoes; he walks out trailing it into Ruby's broadcast | 04 | contract (E04 row) | Low |
+| N21 | COULD | #30 *Holy Grail* Black Knight | E17: the robot loses its screen, then an arm, still asking APPROVAL REQUIRED (bloodless, D27) | 17 | robot library | High |
+
+**The best pair:** N11 (13) plants the physics, N10 (17) gives Don's collapse its cause; with §4's oil can the final fight
+reads on mute in three pictures: Pam leaves, the Client oils the wheel, Don approves.
+
+**Not taken from the list:** heights and falls (#2, #15, #16, #19, #75), pie and food chaos (#10, #31, #34, #69), martial
+arts and dance fights (#43, #47, #57, #82), gross-out (#64, #65, #77), face deformation (#25, #52). The list ranks fame,
+not fit for a locked-camera, vertical, mute short; its top category (gravity) is the season's weakest fit.
+
+---
+
+## 2c. Running lines (the line bank)
+
+The verbal side of §2: fifteen lines said in the same words all season, one recorded take each, their meaning changing
+with the situation. Full table, status and rules: [dialogue matrix v2 §7](dialogue/dialogue-matrix-v2.md).
+
+| L | Line | Who | Pays in | With gag |
+|---|---|---|---|---|
+| L1 | "Human approval required." | robot | 18 (Sofía reads before she approves) | G4 |
+| L2 | "Approved." | Don | 17 (he approves his own defeat) | G4 |
+| L3 | "You're welcome." | Don | 17 (Pam takes the key) | — |
+| L4 | "You can keep my ___." | Don | 16 ("…car.") | G6 |
+| L5 | "Some ___. Others ___." | Pam | 18 | G1 |
+| L6 | "A little tighter, please." … "Perfect." | Ruby | 18 (the signature fills the screen) | G2, G5 |
+| L7 | "Now the weather." | Ruby | 18 (after the arrest) | G2 |
+| L8 | "See you on Good Morning, Ruby!" | Ruby | 18 (to the cell) | G2 |
+| L9 | "Mentioned." + a name | robot | 07, then 18 silent | G1 |
+| L10 | "Want to be found?" (D36) | Don | 15 (to the Client) | G5 |
+| L11 | "Where do I sign?" (D37) | the Client | 15 | G5 |
+| L12 | "Find my ___." | Father | 17 ("…car.", D42) | G6 |
+| L13 | "Next week she'll want a raise." | Sofía | 01 (18 optional) | G3 |
+| L14 | "DONNIE!" | Mom | 02, once (D43) | — |
+| L15 | "After the break." (draft) | Ruby | 18 | G2 |
+
+At most three bank lines an episode; from a line's third use the picture carries it and the line can go.
+
+## 3. The eighteen episodes, v4 (rows are **drafts**, except where a D- or E1-row is named)
+
+**0:01 checklist** for every row: (1) physical, readable on mute at 270 px; (2) one of the five gag types (§1.1);
+(3) the swap test — the action belongs to this character; (4) nothing spoils the episode's payoff.
+**Tier** answers O11 as a draft: **M** = major build, **L** = light (template sale, split set, TV insert).
+**Ruby** is the season gate (`split/ruby_season_gate.py`): every row names her slot.
+
+### Act I — The return and the career (01–09)
+
+| # | Title | What happens | 0:01 v3 → **v4 draft** | Running gags | Ruby | Tier |
+|---|---|---|---|---|---|---|
+| 01 | Breaking | E01 concept v3 + picks of 21 Dec | **E1-3 (decided):** Pam's extinguisher on Ruby's steam, smile intact | G2 plant, G7 plant | studio, the crop | M |
+| 02 | Risen | D20: the interview makes Don a star | chair spins into the halo → **keep +:** the halo slips each time he moves; he shifts the chair back under it, mid-answer | G2 | the interview | M |
+| 03 | The Terrace | D20: the dinner; the spoon | spoon on glass → **keep +:** Sofía's napkin is out *before* the spill; then Ruby's soaked-napkin return (gag 11) | G2 | the dinner | M |
+| 04 | The First Contract | the sale in full, once (D4); a neighbour | contract unrolls to the shoes → **upgrade:** it rolls past the buyer and wraps Don's own shoes; he signs on standing in it | G4, G5 plant | on the office TV: Don's segment teased | L (builds the sale template, D44) |
+| 05 | Mentioned | stamp and counter 0 → 1 | every mug jumps → **keep +:** every mug jumps except Pam's, already lifted | **G1 plant** | the TV announces the first MENTIONED | L |
+| 06 | Same Again | sale two, same pitch, new plate | Don pulls a backdrop → **upgrade:** one handshake that never lets go while the plate behind changes shop by shop (gag "Stepping into the screen") | G5 | Don's handshake as her show's segment | L |
+| 07 | The Counter | who makes it climb: *THE CUSTOMER* (a thousand mentions, one person: Pam; [dialogue matrix §6](dialogue/dialogue-matrix-v2.md)) | Pam taps the robot → **replace:** the counter hits 1,000, the confetti cannon fires into Pam's mug; she goes on tapping | **G1** | the office TV: "One thousand mentions!" | L |
+| 08 | Good Judgement | Sofía and the Client | chair slide → **replace:** the CEO mirror; his throne up, her chair down to her eyes (**G3 CHECK**) | G3 plant, G7 (he fixes her chair? draft) | the office TV in the background, her show | M |
+| 09 | Popular | fame at its top; Father watches Ruby's show | the stack → **upgrade:** the Client vanishes behind it; only the signing hand moves | G1, G2, G5 | **the Perfect Interview** (gag 09) | M |
+
+### Act II — The club (10–12)
+
+| # | Title | What happens | 0:01 v3 → **v4 draft** | Running gags | Ruby | Tier |
+|---|---|---|---|---|---|---|
+| 10 | Pity | Father gives Don the club (D6) | keys past Sofía's CV → **keep +:** the VIP rope opens for Father, shuts in Don's face, opens only after the keys land in his hands (gag 06) | G3 | LIVE CALL from the club (Tomas, 20 Dec: Father gives Ruby assignments over the club TV) | L |
+| 11 | The Best Candidate, Again | Sofía applied; the son got it | **LOCK** (v3): her CV as Father's coaster; the glass ring over her photograph | **G6 plant**, G3 | Father's call to Ruby: the new manager's segment | L |
+| 12 | Pam-Cat | the rebrand (D24), the car pitch (D13), noir (D26) | the sign falls → **upgrade:** Pam stands untouched in its opening, mug steady; straightens Don's vest; the cat lights over her; she thinks it's for her | G1 | Ruby announces the rebrand | M |
+
+### Act III — The ring (13–18)
+
+| # | Title | What happens | 0:01 v3 → **v4 draft** | Running gags | Ruby | Tier |
+|---|---|---|---|---|---|---|
+| 13 | Fight Night | first fight (D28), Father's bodyguard (D34); Pam wins the first bet | arm stops mid-swing → **keep +:** the bodyguard waits, eyes shut; opens one; leans aside; Approve; the fist hits air (gag 02) | **G4**, G6, the squeak planted (§4) | D25 her Fight Night | M |
+| 14 | Replaced | Don on her show: a robot will replace any mechanic; the Client sees it (D22) | wrench on his foot → **replace:** the wrench falls; he catches it without looking; goes on fixing the TV stand while the TV says "any mechanic" | G7, G1 | her show, the put-down | L |
+| 15 | Signed | Ruby offers the fight live; the signature (D21) | pen across ten pages → **upgrade:** Ruby holds his free hand; Don feeds pages under the pen; the sales pages *seen* going in; he signs Don's hand | **G5, G2** | the offer, live | M |
+| 16 | All In | the big fight begins; Don bets Father's car | key slides as a chip → **upgrade:** Don pushes the fob forward; a hand pulls it back: Father (or: Pam's mug comes down beside it, draft) | G4, **G6** | Fight Night, live (O8 draft) | M |
+| 17 | The House Loses | the Client wins; Pam wins the car (D9) | key in Pam's hand → **replace:** open on the impossible near-miss (the fist over the kneeling Client); the key is the payoff | **G4, G6, G7 pay** | Fight Night, live | M |
+| 18 | Approved | the arrest on air (D21), Sofía's throne, Pam drives, the counter stops (D14) | throne lever → **replace:** the signature's flourish matched to the cell's grate closing; the throne saved for the succession | **G1, G2, G3, G5 pay** | the arrest, live | M |
+
+**Tier count: 10 M + 7 L (D44).** E04 moves to L: it builds the sale template once, and 05, 06, 07, 10, 11, 14 reuse it.
+
+---
+
+## 4. The fights: three rules, one per fight episode (D32, D34)
+
+| Ep | The audience learns | Mechanism | Pays | Canon / assets |
+|---|---|---|---|---|
+| 13 | The robot cannot hit without Don's press | **Delay** | the bodyguard's three blows: sunglasses crooked → crooked the other way → he hands them to bodyguard 2, takes the blow, bodyguard 2 puts them back on him, perfectly straight; he falls over | D23; bodyguards and sunglasses (*Daddy's Home*); APPROVAL REQUIRED screen |
+| 16 | The Client can read the blow by watching Don's thumb | **Anticipation** | for a moment Don drives both fighters; Pam sees it and sets her mug on the Client's chip | G4, G6 |
+| 17 | The Client understands the machine better than its owner | **Reversal** | he hears the squeak (as he heard the coffee machine in season 1's 16), kneels, oils the wheel with the robot's own oil can; Don approves; the smooth robot rides its own recoil out through the ropes; the Client reaches after it to help | robot_mf's single wheel and its squeak (*Daddy's Home* 2.3b); the oil can (*Pick a Side*); "Good hands" |
+
+**Plant list** so 17 reads on mute: the squeak is heard **and seen** (a scratch mark, `fx.scratch`) in 13 and 16 —
+never the payoff by sound alone (sound rule, 28 Nov); the oil can is seen on the robot in 13; the recoil (the robot
+rolls back a little after each blow) in 13 and 16.
+
+Why it beats a knockout (kept from the audit): the Client wins by his trade; Don's claim from 14 gets a physical answer;
+the robot breaks no rule; no blood (D27); Ruby has a real reason to look at him (D16: men who repair cars); Don loses by
+his own Approve.
+
+---
+
+## 5. Each locked set gets one comic machine
+
+| Set (state) | Its machine | Used in |
+|---|---|---|
+| Studio, DOWNTIME re-dress (O14 closed, C approved) | the broadcast crop vs the wide: perfect inside, chaos outside | 01, 02, 09, 14 |
+| Hall split D (LOCKED) | the TV over the glass door: the staff react to what the screen says about them | 01, 05, 07 |
+| CEO office split V1 (LOCKED) | the throne and the nameplate; the TV with its call camera | 01, 08, 15, 18 |
+| Club split, warm / noir (LOCKED) | Father's booth glass (G6), the LIVE CALL to Ruby | 10, 11, 12, 16, 17 |
+| Press conference A (LOCKED) | the line-up: Don, the robot, the Client side by side under the fight bills | 13, 14 |
+| Club door (proposal) | the rope and the door move separately | 10, 12 |
+| The ring (O15, new) | the horizontal axis inside 9:16; Don's approval corner fixed on one side | 13, 16, 17 |
+| Terrace (DRAFT) | table level: everything happens at the glasses | 03 |
+| The sale template (PLAN, K1) | one contact frame, the plate behind changes | 04, 06 |
+| The cell (proposal) | the bars as a foreground layer, one gap on the face (K7) | 18 |
+| The car (proposal) | the cup holder: G1's last sip | 18 |
+
+---
+
+## 6. For /grill-me (one question at a time; options are drafts)
+
+### Open from v3
+
+| # | Open | Options |
+|---|---|---|
+| ~~O4~~ | How Pam wins | **closed: D31** |
+| ~~O8~~ | Which shorts are lives | **closed: D38** |
+| ~~O10~~ | Mom | **closed: D43** |
+| ~~O11~~ | Tiers | **closed: D44** |
+| ~~O12~~ | The car | **closed: D41** |
+| ~~O13~~ | Father learns | **closed: D42** |
+| ~~O15~~ | The ring | **closed: D39** |
+| ~~O16~~ | E13's opponent | **closed: D34** |
+| ~~O17~~ | The papers readable on mute | **closed: D35** |
+| O18 | The bad people | the bodyguards first / new faces only if the story needs them |
+
+### New in v4
+
+| # | Open | Options |
+|---|---|---|
+| N1 | E01: the second photo (Don waving) in beat 6 | add (no line changes) / leave E01 as picked |
+| ~~N2~~ | Pam's coffee | **closed: D33** |
+| ~~N3~~ | The throne height | **closed: D40** |
+| ~~N4~~ | E17's mechanism | **closed: D32** |
+| N5 | E14 wrench | the blind catch / keep v3 (on his foot) |
+| N6 | Ruby slots for 04–12 | the §3 column / other |
+| ~~N7~~ | E16's 0:01 | **closed: D42** |
+| N8 | E18's 0:01 | the flourish matched to the grate / v3's throne lever |
+| N9 | Pam's line ("Some … Others …") each episode, as in season 1 and *HERO SAVES TWO* | yes, where there is a beat for it / only in 01 and 18 |
+| N10–N21 | The Top 100 gags of §2b | MUST rows N10–N14 **closed: D45, D32**; open: SHOULD N15–N19, COULD N20–N21 |
+| N22 | The line bank (§2c) | take the bank as the season's recurring voice / pick row by row; L10 and L11 wordings first |
+
+---
+
+## 7. To draw before the episodes that need them (rule: prop sheet first, then the scene)
+
+| Asset | First ep. | State |
+|---|---|---|
+| Pam's mug lift / stop / lower cycle (G1) | 05 | rig + mustard mug EXIST; the cycle is new: a 10 fps strip |
+| Counter on the robot / office screen | 05 | MENTIONED template EXISTS; the counter state is new |
+| Ruby LIVE ON / OFF pair (G2) | 01 | Ruby library EXISTS (R01, R05); LIVE light on the studio set |
+| Don thumb insert (G4) | 04 | Don Gemini library; the Approve button is new (v3 §7) |
+| The Client's signature cycle + contract stack (G5) | 04 | Client S signing library EXISTS; the stack is new |
+| The throne height state + ordinary chair (G3) | 08 | **CHECK (N3)** |
+| VIP rope + club door | 10 | location-code proposal → set page |
+| Purple chip, mug over chip, red fob (G6) | 13 | location-pack proposal → prop sheet |
+| The ring | 13 | **new** (O15) |
+| Robot: APPROVAL REQUIRED screen, frozen / extended / recoil fist | 13 | robot library EXISTS; fist and blow rows into the hands canon when 13 is drawn (D27) |
+| The squeak mark + the oil can on the robot | 13 | oil can EXISTS (*Pick a Side*); `fx.scratch` EXISTS |
+| Bodyguard sunglasses crooked L / R | 13 | bodyguards EXIST (G2 cut-out); two states are new |
+| Screwdriver in the Client's breast pocket (G7) | 01 | E01 §7: a Gemini paint |
+
+Hands for every row above: the season hand-jobs table (season plan v1, §5 S0.4), Gemini libraries first (19–20 Dec).
+
+## 8. Proof before animation: five silent tests
+
+The audit's tests, run as the cold-viewer mute test (fresh subagents, frame grids, no captions), at **270 × 480**:
+
+| Test | ~s | The question a cold viewer must answer |
+|---|---:|---|
+| Ruby LIVE switch | 3 | Is her affection conditional? |
+| Approval punch | 4 | Who controls the robot? |
+| Pam's coffee | 4 | Why can't she drink? |
+| CEO chair mirror | 5 | What does Sofía want? |
+| Coaster reveal | 5 | Who won the car? |
+
+A test that needs an explanation fails: the staging changes, not the caption.
+
+## 9. Next
+
+1. Done 21 Dec (two rounds): O4, O8, O10–O13, O15–O17, N2–N4, N7, N10–N14, L10, L11 (§0, D31–D46). Still open: N1 (E01's
+   own track), N5 (E14's wrench), N6 (Ruby's slots 04–12), N8 (E18's 0:01), N9 (Pam's proverb each episode), O18 (the bad
+   people beyond the bodyguards), the SHOULD / COULD gags, the bank's draft payoffs.
+2. The STORYLINE rows of v3 §6, plus: the squeak and the oil can as the fight's mechanism (if N4), Pam's coffee (if N2).
+3. The five silent tests (§8) on stills before any episode beyond 01 is boarded.
+4. E01 continues on its own track (script v2 picked 21 Dec); E17's last frame still gates the recap footage.
