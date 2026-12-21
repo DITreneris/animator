@@ -90,6 +90,8 @@ def _meta():
 
 
 NUDGE = {}                           # pid -> (dx, dy) in the rig's units, for motion only (empty: as on the board)
+WRIST_TURN = {}                      # pid -> (deg, wrist px, hand box px, slide px), the cut-out's own pixels; motion only
+                                     # (21 Dec, E16 6.5/6.6: the point turned along the forearm, aimed at the screen)
 
 
 def paste_pose(k, pid, x, feet, s, lean=0.0, sx=1.0):
@@ -109,7 +111,21 @@ def paste_pose(k, pid, x, feet, s, lean=0.0, sx=1.0):
         c.translate(cx, cy); c.scale(1.0 / z, 1.0 / z); c.translate(-270, -480); c.scale(0.5, 0.5)
     sf = _surface(pid)
     seen = [c.user_to_device(hx, hy) for hx, hy in _ink_centres(pid)]   # the cut-out's hands, on the frame?
-    c.set_source_surface(sf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
+    wt = WRIST_TURN.get(pid)
+    if wt is None:
+        c.set_source_surface(sf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
+    else:                              # 21 Dec (motion, opt-in): one hand of the paint turned at its wrist, the rest as painted
+        deg, (wx, wy), (bx0, by0, bx1, by1), (mx, my) = wt
+        c.save()                       # the rest: everything outside the turned hand's box
+        c.rectangle(-10000, -10000, 30000, 30000); c.rectangle(bx1, by0, bx0 - bx1, by1 - by0)
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.clip()
+        c.set_source_surface(sf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
+        c.restore()
+        c.save()                       # the hand: slid (mx, my cut-out px), turned about its wrist, clipped to its box
+        c.translate(mx, my); c.translate(wx, wy); c.rotate(math.radians(deg)); c.translate(-wx, -wy)
+        c.rectangle(bx0, by0, bx1 - bx0, by1 - by0); c.clip()
+        c.set_source_surface(sf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
+        c.restore()
     c.restore()
     return any(-20 <= dx <= 560 and -20 <= dy <= 980 for dx, dy in seen)
 
