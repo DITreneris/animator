@@ -1,3 +1,4 @@
+#pragma once
 // v7: hands from the Hoodyz hands library (hoodyz/assets/hands-gemini-v1), drawn as PNGs.
 // One PNG is one hand (with its cuff or joint ring and any held prop) at one moment; where it is used, the
 // film's own hand and prop for that wrist are not drawn (one hand per wrist).

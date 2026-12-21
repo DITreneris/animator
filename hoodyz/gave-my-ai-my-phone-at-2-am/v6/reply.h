@@ -100,6 +100,7 @@ void herSill(){
  box(-160,698,1080,505,0x7e4140,6);box(-160,702,1080,80,0xe59a60,5);box(-160,778,1080,19,0xffbf76,4);
  rr(38,840,710,216,15,0x924746,6,0x5b3040);rr(265,878,235,27,12,0xd58455,5,0x5b3040);
 }
+std::function<void()> herBirdFn;
 void herRoom(int f){
  // 162..203 receiving. 204..245 the interruption.
  const double t=f-204;
@@ -135,9 +136,12 @@ void herRoom(int f){
  if(!reveal){
    oval(137-48*e(f,171,180),700,48*arrived*(1-fly)+.03,7,0xb46052,0,ink,.5*arrived*(1-fly));
    courier(bx,by,.775,-.06-.18*fly,ax>0?min(1.0,ax*5):0,(f-164)*.78,false,-1);
+   if(V7&&fly<1)herBirdFn=[=]{courier(bx,by,.775,-.06-.18*fly,ax>0?min(1.0,ax*5):0,(f-164)*.78,false,-1);};
  }
  V corner=V{mx,my}+polar(ta,w*.47)+polar(ta+pi/2,w*.37);
  V grip=move({227,684},corner,e(f,162,169));
+ const bool keyOn=V7&&f>=180;   // v7: from here the C keys draw her arms, hands and the note
+ if(!keyOn){
  arm({249,573},{220,662},grip,35,0x986ca7,4.2);
  profileNote({mx,my},ta,w,true);
  if(f<170){
@@ -145,6 +149,7 @@ void herRoom(int f){
   M(-15,-2);C(-14,-17,13,-17,15,-2);L(1,11);Z();paint(0xffa52a,3.6);rest();
  }
  pinchHand(grip,19,skin2,4.3,ta);
+ }
  // Her reply is upside-down from the window. Keep the point in contact with the ink.
  // v7: her reply faces the camera and fills the pad, so "ye" reads at phone size.
  const double wx=V7?397:367, wy=V7?677:761, sx=V7?.56:-.41, sy=V7?.33:-.196;

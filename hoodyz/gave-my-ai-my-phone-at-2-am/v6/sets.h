@@ -1,4 +1,6 @@
 #include "art.h"
+#include "v7hands.h"
+#include <functional>
 void desktop(){
  box(0,685,540,121,0xd78c5d);stripe(0,685,540,685,5);
  box(0,690,540,10,0xbf7056);box(0,796,540,8,0xf4b564);rr(-10,804,560,35,3,0x9b5145,5);
@@ -37,8 +39,10 @@ void phoneShot(int f){
  // the near silhouette of his sleeve
  double t=e(f,34,48);save();T(278-50*t,534+12*t+1.5*sin(f*.19));R(-.018-.085*t);
  stroke2({-222,451},{-154,220},129,blue,7);
+ if(!V7){   // v7: the A1/A2 keys draw his hand and thumb
  M(-153,295);C(-228,255,-236,118,-211,32);L(-96,38);L(-30,236);Z();paint(peach,6);
  for(int i:{0,1,2})rr(-215-i*2,-26+66*i,92,60,27,peach,5.5);
+ }
  rr(-176,-223,356,508,41,0x394467,8);
  rr(-160,-209,324,475,29,0xf8f8ff,5.5);
  box(-154,-118,312,252,0xe6eafa);
@@ -66,7 +70,7 @@ void phoneShot(int f){
  double angle=.70+.046*jitter*sin(1.07*f);
  V thumb=move({252,262},V{99,127}+polar(angle,max(88.5,distance)),touch);
  stroke2({318,420},{261+76*(1-touch),286+103*(1-touch)},133,blue,7);
- stroke2({273+110*(1-touch),306+102*(1-touch)},thumb,100,peach,7);
+ if(!V7)stroke2({273+110*(1-touch),306+102*(1-touch)},thumb,100,peach,7);
  rest();
  if(V7){
    // v7 (D1): his head peeks in at the right edge (hood, eye, cheek), the tail ends on his cheek inside x 480
@@ -120,7 +124,9 @@ void sceneDesk(int f){
  V h={final?290.:285.,final?487.:486+3*cos(.14*f)+2*arc(f,67,86)};double hs=.67;
  drawHood(h.x,h.y,hs);
  Em feel=receive?ANX:final?FLAT:(f>=132?SHY:f>=123?FLAT:WAIT);
- boy(h.x,h.y,hs,receive?-.045:final?-.018:.071*g0-.098*check,feel,eyedir,receive?6-9*arc(f,62,81):final?-3:8-8*g0,closed,(f>=46 && f<=51)?.83*arc(f,45,52):0,final?1.:receive?0.:-.94*check+.84*g0);
+ std::function<void()> drawBirdFn;
+ auto drawBoy=[&]{boy(h.x,h.y,hs,receive?-.045:final?-.018:.071*g0-.098*check,feel,eyedir,receive?6-9*arc(f,62,81):final?-3:8-8*g0,closed,(f>=46 && f<=51)?.83*arc(f,45,52):0,final?1.:receive?0.:-.94*check+.84*g0);};
+ drawBoy();
  desktop();
  // sleeping pigeon at ledge, delivery pose and departure
  double fly=e(f,156,178);
@@ -129,7 +135,8 @@ void sceneDesk(int f){
  double bx=451+213*fly,by=505-147*fly+dip;
  if(!final){
   oval(451,608,39*(1-fly)+.03,6,0x975351,0,ink,.45*(1-fly));
-  courier(bx,by,.577,.01*sin(.2*f)-.17*fly,e(f,153,159),(f-154)*.69,receive||f<134,1,f>=134&&f<148?f-133:0,dip/.577);
+  drawBirdFn=[&]{courier(bx,by,.577,.01*sin(.2*f)-.17*fly,e(f,153,159),(f-154)*.69,receive||f<134,1,f>=134&&f<148?f-133:0,dip/.577);};
+  drawBirdFn();
  }
  V a={87,548};
  double inspect=(!receive&&!final)?1.-.25*e(f,149,164):0;
@@ -161,9 +168,9 @@ void sceneDesk(int f){
   V grip=V{mx,my}+polar(ang,-w*.538)+polar(ang+pi/2,w*.29);
   V hp=move(grip,{370,677},release);
   if(f>156)hp=move({390.5,542.5},{371,676},release);
-  hp=armIK(armR,hp,46,40,28);
+  if(!(V7&&f>=153))hp=armIK(armR,hp,46,40,28);
   profileNote({mx,my},ang,w,true);
-  pinchHand(hp,14.4,peach,3.5,ang);
+  if(!(V7&&f>=153))pinchHand(hp,14.4,peach,3.5,ang);
   if(f>=153){
    save();T(mx,my);R(-.17*fly);S(.577,.577);
    M(-15,-2);C(-14,-17,13,-17,15,-2);L(1,11);Z();paint(0xf9a52d,3.8);
@@ -243,5 +250,13 @@ void sceneDesk(int f){
   }
   rest();if(!V7)palmHand(ha,14.6);
   casebox(e(f,435,441));palmHand(railPalm,12,light);
+ }
+ // v7: the Gemini key of this pose over the hands, then his head and the pigeon again on top (they animate)
+ const char* k=!V7?nullptr:receive?(f<56?"B1":f<70?"B2":"B3"):final?"B5":(f>=122&&f<153)?"B4":(f>=153)?"B4n":nullptr;
+ if(k){
+   save();T(0,280);S(.5,.5);
+   cairo_set_source_surface(g,v7layer(std::string("key_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest();
+   drawBoy();
+   if(drawBirdFn&&(k[1]!='4'||k[2]=='n'))drawBirdFn();
  }
 }

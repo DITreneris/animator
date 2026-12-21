@@ -41,22 +41,21 @@ int reactionHeartLocal(int f){return f<SC_REACTION_1_END?f-34:309+(f-SC_SILL_2_E
 // v7: Gemini keys for the hands, pose to pose (v7layers/key_*.png, made by mk.py); heads, pigeon and bubbles stay
 // the film's. Drawn over the finished shot in the 1080 crop space of the shot (film y 280..820).
 void v7keys(int f){
+ struct Clr{~Clr(){herBirdFn=nullptr;}} clr;
  auto key=[&](const char* k){ save();T(0,280);S(.5,.5);
    cairo_set_source_surface(g,v7layer(std::string("key_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest(); };
  if(f<SC_PHONE_END){
    // the phone group moves; the key was registered to frame fr, so it rides the same move
-   bool a1=f>=4&&f<31; int fr=a1?18:40;
+   // his left hand (key A1) rides the phone; the thumb slides in and out like v6's (touch)
    auto P=[](int q,double&x,double&y,double&r){double t=e(q,34,48);x=278-50*t;y=534+12*t+1.5*sin(q*.19);r=-.018-.085*t;};
-   double x,y,r,x0,y0,r0;P(f,x,y,r);P(fr,x0,y0,r0);
-   save();T(x,y);R(r-r0);T(-x0,-y0);key(a1?"A1":"A2");rest();
+   double x,y,r,x0,y0,r0;P(f,x,y,r);P(18,x0,y0,r0);
+   double touch=e(f,0,8)-e(f,29,39);
+   save();T(x,y);R(r-r0);T(-x0,-y0);key("A1h");
+   T(110*(1-touch),130*(1-touch));key("A1t");rest();
  }
- else if(f<56)key("B1");
- else if(f<70)key("B2");
- else if(f<SC_DESK_1_END)key("B3");
- else if(f>=SC_WRITE_END&&f<153)key("B4");
- else if(f>=SC_DESK_2_END&&f<SC_HER_ROOM_1_END)key("C1");
+ else if(f>=SC_DRAWER_END&&f<SC_DRAWER_END+15)key("E");
+ else if(f>=SC_DESK_2_END+18&&f<SC_HER_ROOM_1_END){key("C1");if(herBirdFn)herBirdFn();}
  else if(f>=SC_REACTION_1_END&&f<SC_HER_ROOM_2_END)key(f<349?"C1":"C2");
- else if(f>=SC_REACTION_2_END&&f<SC_DESK_3_END)key("B5");
 }
 void scene(int f,bool second){
  if(f<SC_PHONE_END)phoneShot(f);
