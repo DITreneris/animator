@@ -20,6 +20,12 @@ SKIN = np.array([118., 152., 205.], np.float32)      # BGR, sampled on his cheek
 INK = np.array([38., 34., 40.], np.float32)
 BOX = (300, 680, 720, 910)                           # x0, y0, x1, y1 at 720 x 1280: his forearms and hands
 LO, HI, AMIN = 20, 82, 900
+# v2 (Tomas 20 Dec: "0:03 pasikeičia client rankų spalva"): v1 painted the take's cheek colour darkened by 0.80-1.0
+# shading, so his forearms came out tan (170,127,98) and changed at the cut to 1.3's code skin. v2 paints client_ob.SKIN
+# (230,176,140), as ARMS_SKIN draws him in the code shots, with light shading only. Writes <take>_arms2.mp4.
+V2 = [True]
+SKIN2 = np.array([140., 176., 230.], np.float32)     # BGR = client_ob.SKIN (0.9, 0.69, 0.55)
+SHADE2 = (0.92, 0.08)
 FILES = ["rw_light_v1_seedance_4s_lips.mp4", "rw_v3_seedance_8s_lips.mp4"]   # opening v2 (bb_lips): his mouth on the cigar
 
 
@@ -39,7 +45,8 @@ def recolor(im):
     keep = cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))     # no thin rail line beside a hand
     k = keep.astype(bool)
     t = np.clip((luma - LO) / (HI - LO), 0, 1)
-    roi[k] = (SKIN[None, None, :] * (0.80 + 0.20 * t)[..., None])[k]
+    sk, (s0, s1) = (SKIN2, SHADE2) if V2[0] else (SKIN, (0.80, 0.20))
+    roi[k] = (sk[None, None, :] * (s0 + s1 * t)[..., None])[k]
     edge = (keep - cv2.erode(keep, np.ones((3, 3), np.uint8))).astype(bool)
     roi[edge] = INK
     out = im.copy(); out[y0:y1, x0:x1] = np.clip(roi, 0, 255).astype(np.uint8)
@@ -48,7 +55,7 @@ def recolor(im):
 
 def run(name):
     src = os.path.join(TAKES, name)
-    dst = src.replace(".mp4", "_arms.mp4")
+    dst = src.replace(".mp4", "_arms2.mp4" if V2[0] else "_arms.mp4")
     cap = cv2.VideoCapture(src)
     fps = cap.get(cv2.CAP_PROP_FPS); w = int(cap.get(3)); h = int(cap.get(4))
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "%dx%d" % (w, h),

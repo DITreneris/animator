@@ -1,6 +1,6 @@
 # E17 „The Big Bang“: board v4 patikrinimas su žmonėmis (V4.8, S3)
 
-Failas: `the-big-bang/bb_talkboard_v4.mp4` (54,5 s, 540×960, su garsu).
+Failas: `the-big-bang/bb_talkboard_v4.mp4` (51,0 s po P7b, 540×960, su garsu; 20 Dec: lapas = REPAIR $80).
 
 ## Kaip daryti
 
@@ -29,7 +29,7 @@ Failas: `the-big-bang/bb_talkboard_v4.mp4` (54,5 s, 540×960, su garsu).
 | # | Klausimas | Skaitosi (pass) | Jei du kartus nepraeina |
 |---|---|---|---|
 | R1 | 4 | jis vaidina tėvui, užuot dirbęs savo darbą | variantai su paveikslais |
-| R12 | 5 | sutartį / OFFER, ne aparato išjungimą | didesnis antspaudas; ilgiau laikoma kortelė |
+| R12 | 5 | remonto sąskaitą / $80 remontą (20 Dec, A), ne aparato išjungimą | didesnis antspaudas; ilgiau laikoma kortelė |
 | R2 | 6 | taip, ne vieną kartą (vienas patvirtinimas) | ilgiau laikomas skydelio intarpas |
 | R3 | 7 | pereina pas Client'ą | jos judėjimo kryptis |
 | R4 | 8 | dingo / neliko (tuščias sostas, batai) | lapas ant sosto laikomas ilgiau |

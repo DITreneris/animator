@@ -36,7 +36,9 @@ D_BANG = 0.69 - D_IN
 # empty beats cut, measured on the clip (luminance, frame motion): the white flash 0.33 -> 0.20 s; the shoes' still
 # 6.0-6.3; the exit's standing 8.6-8.9; the exit from 9.8 (a tilted reframe and the Client's arm smearing, a Runway
 # artefact) to the smoke; the smoke wipe 1.2 -> 0.4 s. Kept spans, in the clip's own seconds:
-D_KEEP = [(0.0, 1.77), (1.90, 6.0), (6.3, 8.6), (8.9, 9.8), (11.0, 11.4)]
+D_KEEP = [(0.0, 1.77), (1.90, 6.0), (6.3, 8.6), (8.9, 9.33), (11.0, 11.4)]   # 20 Dec: 8.9-9.8 -> 9.33 (the AI test,
+# both: "a black triangle in the corner at 43 s": the smoke's dark edge rolling in from both sides before the wipe, and
+# the take's reframe jump at 9.34; the exit beat keeps its first 0.43 s)
 D_CUT_ON = [True]
 
 
@@ -63,6 +65,68 @@ def d_cut():
 # plays sequence D as V4.7 cut it.
 SHAKE_ON = [True]
 SHAKE = (0.45, 12.0, 26.0, 0.08)     # (seconds, amplitude px at 540, Hz, punch-in)
+
+
+# continuity (Tomas 20 Dec, sequence D: "Accept as a time skip"): Sofía is at the throne after the CCTV cut, Pam after
+# the shoes' cut, with no walk between. Smoke puffs roll over each of those two cuts (0.36 s), so
+# they read as time passing in the smoke, not as a jump. Cartoon puffs grow over the cut and shrink away. Opt-in: SMOKE_ON[0] False plays the hard cuts as before.
+SMOKE_ON = [True]
+SMOKE_AT = (3.7667, 6.3)               # the cuts (CCTV -> Sofía, shoes -> Pam), in d_cut's own seconds (frame diff)
+SMOKE = (0.36, 1.0)                    # length, peak (1: the puffs at full size cover the cut)
+
+
+def d_smoke(src):
+    """d_cut's file with a drifting grey smoke veil over the two time-skip cuts (picture only; the sound is copied)"""
+    import cv2
+    import numpy as np
+    out = src.replace(".mp4", "_smoke.mp4")
+    if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(__file__):
+        return out
+    tmp = out.replace(".mp4", "_v.mp4")
+    cap = cv2.VideoCapture(src); fps = cap.get(cv2.CAP_PROP_FPS)
+    w, h = int(cap.get(3)), int(cap.get(4))
+    import cairo
+    import math
+    rng = np.random.default_rng(7)
+    puffs = [(rng.uniform(-0.1, 1.1) * w, rng.uniform(-0.05, 1.05) * h, rng.uniform(0.10, 0.20) * w, rng.uniform(0, 6.3))
+             for _ in range(40)]
+
+    def veil(cov, t):
+        """cartoon smoke puffs (bb_steam22's order: all rims, then the shade, then the light body); cov 0..1 grows them"""
+        col = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(col)
+        live = [(x + 160 * t + 20 * math.sin(t * 5 + ph), y - 60 * t, r * cov) for x, y, r, ph in puffs]
+        for sh, rgb, dx in ((6, (0.17, 0.12, 0.09), 0), (0, (0.55, 0.55, 0.56), 0), (-1, (0.72, 0.72, 0.72), 1)):
+            c.set_source_rgb(*rgb)
+            for x, y, r in live:
+                if r < 0.03 * w:                              # no specks while they grow
+                    continue
+                rr = r + sh if sh >= 0 else r * 0.8
+                c.arc(x - dx * r * 0.12, y - dx * r * 0.16, max(rr, 1), 0, 2 * math.pi); c.new_sub_path()
+            c.fill()
+        col.flush()
+        return np.ndarray((h, w, 4), np.uint8, col.get_data()).copy()
+    wr = cv2.VideoWriter(tmp, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+    i = 0
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        t = i / fps; i += 1
+        a = 0.0
+        for c in SMOKE_AT:
+            u = abs(t - c) / (SMOKE[0] / 2)
+            if u < 1:
+                a = max(a, SMOKE[1] * (1 - u * u))
+        if a > 0:
+            v = veil(a / SMOKE[1], t - min(SMOKE_AT, key=lambda c: abs(t - c)))     # drift measured from the cut
+            al = v[..., 3:4].astype(np.float32) / 255.0
+            f = (f.astype(np.float32) * (1 - al) + v[..., :3].astype(np.float32) * al).astype(np.uint8)
+        wr.write(f)
+    wr.release()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", src, "-map", "0:v", "-map", "1:a", "-c:v",
+                    "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "copy", out], check=True)
+    os.remove(tmp)
+    return out
 
 
 def d_shake(src):
@@ -101,10 +165,10 @@ def d_shake(src):
 
 CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),    # P7 seg 1: animated (bb_shot13)
          "2.1": (os.path.join(RW, "tear21", "bb_2_1_v1.mp4"), 0.0, 2.0, False),
-         "2.2": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 0.0, 1.6, False),
-         "3.1": (os.path.join(RW, "steam22", "bb_2_2_3_1_v5.mp4"), 1.6, 2.6, False),
+         "2.2": (os.path.join(RW, "steam22", "bb_2_2_v2.mp4"), 0.0, 1.6, False),         # v2: his forearms skin
+         "3.1": (os.path.join(RW, "shot31", "bb_3_1_v2.mp4"), 0.0, 1.0, False),       # continuity: Don holds the page
          "5.2": (os.path.join(RW, "robot52", "bb_5_2_v4.mp4"), 0.0, 2.47, True),     # v4: no badge
-         "6.2": (os.path.join(RW, "cross62", "bb_6_2_v6.mp4"), 0.0, 2.9, False),     # v6: R3, she ends in front of the Client
+         "6.2": (os.path.join(RW, "cross62", "bb_6_2_v9.mp4"), 0.0, 2.9, False),     # v9: the Client's forearms skin; v8: she carries the extinguisher (R3), Don holds the page
          "8.1": (os.path.join(RW, "act89", "bb_act89_D.mp4"), D_IN, 11.86, True),     # V4.7: d_cut() in setup
          "5.3": (os.path.join(RW, "keys", "bb_5_3_v1.mp4"), 0.0, 1.64, False),        # P7 seg 3 (bb_shot_keys): eyes glide,
          "5.4": (os.path.join(RW, "keys", "bb_5_4_v1.mp4"), 0.0, 1.60, False),        # "Almost done." mouth
@@ -112,7 +176,7 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "7.3": (os.path.join(RW, "shot73", "bb_7_3_v1.mp4"), 0.0, 1.00, False),
          "2.4": (os.path.join(RW, "shot24", "bb_2_4_v1.mp4"), 0.0, 1.50, False),
          "7.1": (os.path.join(RW, "sign71", "bb_7_1_v1.mp4"), 0.0, 1.75, False),
-         "6.3": (os.path.join(RW, "shot63", "bb_6_3_v1.mp4"), 0.0, 0.70, False),      # P7b: behind the throne, Pam in view
+         "6.3": (os.path.join(RW, "shot63", "bb_6_3_v2.mp4"), 0.0, 0.70, False),      # P7b: behind the throne, Pam in view
          # P7b step 4: 7.3 Father turns away, 2.4 the Client's watch; step 5: 7.1 Runway, Don signs
          "9.5": (os.path.join(RW, "shot95", "bb_9_5_v1.mp4"), 0.0, 2.27, False),      # P7 seg 2: smile to the voice, no badge
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
@@ -315,7 +379,8 @@ ARMS_RW = [True]
 
 
 def _arms(p):
-    q = p.replace(".mp4", "_arms.mp4")
+    import bb_arms_rw as AR
+    q = p.replace(".mp4", "_arms2.mp4" if AR.V2[0] else "_arms.mp4")
     return q if ARMS_RW[0] and os.path.exists(q) else p
 
 
@@ -334,11 +399,11 @@ EYES = (2.55, 4.5, [(326, 386, 358, 412), (364, 386, 398, 412)], (-0.22, 0.32)) 
 # the pupils' shift (of the white's width, height): down and to his right foot (the fire), Tomas: "client gali reaguoti
 # akimis į ugnį"
 PUNCH = (4.62, 10, 1.35, (0.58, 0.78))  # 1.2's stamp: 10 frames (0.33 s; 4 read as a glitch to both cold viewers) pushed in x1.3 on the shoe (frame-relative centre)
-LINE_AT = {"1.3_father": 1.27}         # "He never pays for anything." 0.15 s after "I will kill him." (was 0.5 s)
+LINE_AT = {"1.3_father": 1.27, "2.3_robot": 0.2}   # 2.3: the page already handed (20 Dec): the line sooner         # "He never pays for anything." 0.15 s after "I will kill him." (was 0.5 s)
 LENS["1.3"] = 1.27 + 2.19 + 0.1     # 20 Dec: take D (1.12), Tomas "per lėtai" (was B, 2.87)
 # P7b step 2 (20 Dec, Tomas "do 2-6 step by step"): cut before animating, only the still keys without a line in the
 # middle; nothing that carries the cause (7.1, 7.3, the dial inserts, 6.2 Pam) is touched
-CUT_P7B = {"2.4": 1.5, "3.2": 0.75, "5.4": 1.2, "6.3": 0.7, "7.1": 1.75}   # 7.1: the Runway signing + the stamp (step 5)
+CUT_P7B = {"2.3": 1.75, "2.4": 1.5, "3.2": 0.75, "5.4": 1.2, "6.3": 0.7, "7.1": 1.75}   # 7.1: the Runway signing + the stamp (step 5)
 STAMP71_AT = 1.40                       # bb_shot71.STAMP_AT: the APPROVED stamp lands, a thud
 LENS.update(CUT_P7B)
 CLIPS["5.4"] = CLIPS["5.4"][:2] + (CUT_P7B["5.4"],) + CLIPS["5.4"][3:]
@@ -611,6 +676,19 @@ def drawn():
     for sid in ("8.3", "9.1", "9.2", "9.3", "9.4"):                        # sequence D: drawn after the bang
         d.setdefault(sid, {})["room"] = "blown"
     d.setdefault("9.5", {})["room"] = ROOM_95[0]
+    # continuity (20 Dec): what is in the hands, as the builders draw it now
+    import bb_cross62 as C62
+    import bb_shot63 as S63
+    dh = {"2.4": "page", "5.3": "page", "5.4": "page", "7.1": "signing", "7.2": "page",
+          "5.1": "page" if H.PAGE_51[0] else "wad",
+          "3.1": "page" if "shot31" in CLIPS["3.1"][0] else "none",
+          "6.2": "page" if C62.DON_PAGE[0] else "none"}
+    for sid, v in dh.items():
+        d.setdefault(sid, {})["don_hand"] = v
+    ph = "ext" if C62.EXT_ON[0] else "none"
+    for sid in ("6.2", "9.3", "9.4", "9.5"):
+        d.setdefault(sid, {})["pam_hand"] = ph if sid == "6.2" else "ext"     # sequence D: the Gemini paints spray it
+    d.setdefault("6.3", {})["pam_hand"] = "ext" if (S63.V >= 2 and C62.EXT_ON[0]) else "none"
     return d
 
 
@@ -657,6 +735,8 @@ def setup():
     B.DROP = list(B.DROP) + DROP
     if D_CUT_ON[0]:                                   # V4.7 (Tomas: "good"): sequence D with its empty beats cut
         p_ = d_cut()
+        if SMOKE_ON[0]:
+            p_ = d_smoke(p_)
         if SHAKE_ON[0]:
             p_ = d_shake(p_)
         CLIPS["8.1"] = (p_, D_IN, sum(b - a for a, b in D_KEEP), True)
@@ -715,6 +795,12 @@ def setup():
     client_look()
     import bb_board_hands
     bb_board_hands.install()              # Don's and the Client's hands: Gemini cut-outs (20 Dec)
+    _kk = B.key_image
+
+    def _key_sh(sid):
+        surf, heads, cam = _kk(sid)
+        return _shadows(surf, sid), heads, cam
+    B.key_image = _key_sh
     if NO_BADGE_E17[0]:                   # 20 Dec, Tomas: "No badge anywhere": its HR card is Sofía's (E16 2.5); last, so
         import robot_ps as _rp            # nothing set up after it wraps the robot again
         _rm = _rp.dq.rm; _old = _rm.robot
@@ -762,6 +848,29 @@ def sheet():
 CARD41_ON = [True]
 NO_BADGE_E17 = [True]
 CHAIR2_V48 = [(470.0, 545.0)]
+# 20 Dec (the AI people test: "the robot behind the HR woman looks like a floating head with no body or shadow"): a soft
+# contact shadow under the robot's wheel on the floor (only the floor's own pixels darken, so the wheel stays over it)
+SHADOWS = {"4.1": [(335, 690, 32, 7)],      # (x, y, rx, ry) at 540
+           "9.5": [(437, 634, 44, 9)]}    # continuity (20 Dec): the robot by the throne in the blown room, its wheel on the floor
+
+
+def _shadows(surf, sid):
+    if sid not in SHADOWS:
+        return surf
+    w, h = surf.get_width(), surf.get_height()
+    a = np.ndarray((h, surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :w]
+    sc = w / 540.0
+    yy, xx = np.mgrid[0:h, 0:w]
+    for x, y, rx, ry in SHADOWS[sid]:
+        d = ((xx - x * sc) / (rx * sc)) ** 2 + ((yy - y * sc) / (ry * sc)) ** 2
+        k = np.clip(1 - d, 0, 1) ** 0.6 * 0.38
+        b, g, r = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)
+        floor = (r > 120) & (r - b > 20) & (g > 90)
+        f = 1 - k * floor
+        for i in range(3):
+            a[..., i] = (a[..., i] * f).astype(np.uint8)
+    surf.mark_dirty()
+    return surf
 CARD41_HAND = (-70, -165)   # low enough that her bubble at mouth height clears the card
 CARD41_DROP = 7
 CARD41_XY = [(253.3, 393.8)]

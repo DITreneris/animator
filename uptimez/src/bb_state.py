@@ -34,10 +34,21 @@ SHOWS = {"page": {"2.3", "2.4", "5.3", "5.4", "7.1", "7.2", "9.1"},
 TERRACE = {"1.1a", "1.1b", "1.2", "1.3", "10.1", "10.2"}
 
 
+# continuity of hands and props (Tomas 20 Dec: "Pam tai vaikšto su gesintuvu, tai be jo"; "5.1: the page"): what each
+# one carries, in story order, with the shot that causes each change. Shown only where the person is in the picture.
+#   don_hand  none · page (2.3: the Client hands him the $80 page) · signing (7.1) · page (7.2, signed) · none (8.1)
+#   pam_hand  ext (6.2 on: she carries the extinguisher in; sequence D sprays it)
+CARRY_START = {"don_hand": "none", "pam_hand": "none"}
+CARRY_CAUSE = {"2.3": {"don_hand": "page"}, "7.1": {"don_hand": "signing"}, "7.2": {"don_hand": "page"},
+               "8.1": {"don_hand": "none"}, "6.2": {"pam_hand": "ext"}}
+SHOWS.update({"don_hand": {"2.4", "3.1", "5.1", "5.3", "5.4", "6.2", "7.1", "7.2"},
+              "pam_hand": {"6.2", "6.3", "9.3", "9.4", "9.5"}})
+
+
 def table():
-    st, out = dict(START), {}
+    st, out = dict(START, **CARRY_START), {}
     for sid in ORDER:
-        st.update(CAUSE.get(sid, {}))
+        st.update(CAUSE.get(sid, {})); st.update(CARRY_CAUSE.get(sid, {}))
         row = dict(st)
         if sid in TERRACE:
             row["client"] = "oil"
@@ -58,11 +69,14 @@ def gate(drawn):
 
 
 def selftest():
-    """planted: 7.2 with an unsigned OFFER after 7.1; the Client clean in 2.3; 9.5 in a whole room"""
-    bad = {"7.2": {"page": "offer"}, "2.3": {"client": "clean"}, "9.5": {"room": "whole"}}
+    """planted: 7.2 with an unsigned OFFER after 7.1; the Client clean in 2.3; 9.5 in a whole room; Pam empty-handed
+    in 6.3 (v1's fault); Don's hands empty in 3.1 (the take's fault)"""
+    bad = {"7.2": {"page": "offer"}, "2.3": {"client": "clean"}, "9.5": {"room": "whole"},
+           "6.3": {"pam_hand": "none"}, "3.1": {"don_hand": "none"}}
     f = gate(bad)
-    assert len(f) == 3, f
-    good = {"7.2": {"page": "signed"}, "2.3": {"client": "oil"}, "9.5": {"room": "blown"}}
+    assert len(f) == 5, f
+    good = {"7.2": {"page": "signed"}, "2.3": {"client": "oil"}, "9.5": {"room": "blown"},
+            "6.3": {"pam_hand": "ext"}, "3.1": {"don_hand": "page"}}
     assert not gate(good), gate(good)
     return True
 
@@ -72,9 +86,9 @@ def sheet(drawn, path):
     want = table()
     f = {(s, t) for s, t, _ in gate(drawn)}
     rows = [s for s in ORDER]
-    W, H = 760, 26 + 18 * len(rows)
+    W, H = 1120, 26 + 18 * len(rows)
     im = Image.new("RGB", (W, H), (248, 246, 240)); d = ImageDraw.Draw(im)
-    cols = ["shot", "page", "client", "room", "don"]
+    cols = ["shot", "page", "client", "room", "don", "don_hand", "pam_hand"]
     for i, c in enumerate(cols):
         d.text((10 + i * 150, 6), c.upper(), fill=0)
     for j, sid in enumerate(rows):

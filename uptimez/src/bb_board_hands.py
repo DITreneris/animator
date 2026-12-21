@@ -41,7 +41,8 @@ DON_HOLD = (-30, 80, 30, -80)            # the page at the belt, both hands at i
 POSE = {("2.3", "Don"): DON_HOLD, ("2.4", "Don"): DON_HOLD, ("5.4", "Don"): DON_HOLD, ("7.2", "Don"): (-30, 80, 20, -95),     # 7.2: still the signing pose, the pen in hand (V4.3)
         ("5.3", "Don"): (-30, 80, 40, -150),          # the page in his left, the right index up by the shoulder
         ("7.1", "Don"): (-30, 80, 20, -95),           # the page in his left, the right (pen) on it
-        ("2.3", "Client"): (-10, 5, 55, -20)}         # the page held out toward Don; the other hand hangs
+        ("2.3", "Client"): (-10, 5, 55, -20),
+        ("5.1", "Don"): DON_HOLD}                     # continuity: the page held as in 2.4 (PAGE_51)         # the page held out toward Don; the other hand hangs
 CUR = [None]
 FACE_FN = [None]                         # opt-in (V4.5): who -> a face name for this key, or None for the default
 # 2.4, the watch beat by the eyes (Tomas 20 Dec: A, after the silhouette test failed: both cold viewers read the raised
@@ -196,6 +197,25 @@ def _don_cut():
     return p
 
 
+def don_page_cut():
+    """continuity (20 Dec): 2.4's cut of Don's two hands on the page, repainted as the REPAIR $80 page (camera 2.4)"""
+    rp = os.path.join(G, "hands_don_hold_repair_cut.png")
+    if not os.path.exists(rp):
+        cut_im = Image.open(_don_cut()).convert("RGBA")
+        bg = Image.new("RGBA", cut_im.size, (120, 120, 120, 255)); bg.alpha_composite(cut_im)
+        pg = _signed_page(bg, cut_im, sign=False, stamp=False, lines=PAGE_LINES).convert("RGBA")
+        out = np.array(pg); out[..., 3] = np.asarray(cut_im)[..., 3]
+        Image.fromarray(out).save(rp)
+    return rp
+
+
+# continuity (Tomas 20 Dec: "5.1: the page"): Don holds the $80 page in 5.1 too, not the red wad; his Gemini wad hands
+# are taken out of the 5.1 cut and 2.4's page cut is laid on his hands at DON_HOLD
+PAGE_51 = [True]
+DON51_BOX = (330, 520, 540, 668)
+DON_HANDS_24 = [None]
+
+
 def _moved(path, cam1, cam2):
     """a 540 cut-out drawn under camera cam1, as camera cam2 would see it (the same world)"""
     im = Image.open(path)
@@ -278,9 +298,22 @@ def install():
         c_ = Image.open(new_cuts[src]).convert("RGBA")
         if dx or dy:
             c_ = c_.transform(c_.size, Image.AFFINE, (1, 0, -dx, 0, 1, -dy), Image.BICUBIC)
+        if sid == "5.1" and PAGE_51[0]:
+            a_ = np.asarray(c_).copy(); x0, y0, x1, y1 = DON51_BOX; a_[y0:y1, x0:x1, 3] = 0
+            c_ = Image.fromarray(a_, "RGBA")
         base.alpha_composite(c_)
+        if sid == "5.1" and PAGE_51[0]:
+            if DON_HANDS_24[0] is None:
+                DON_HANDS_24[0] = keep("2.4")[1]["Don"]["head"]
+            h24 = np.array(DON_HANDS_24[0]); h51 = np.array(heads["Don"]["head"])
+            pc = _moved(don_page_cut(), T.CAMS["2.4"], cam)
+            ox, oy = (h51 - h24) * cam[2]
+            pc = pc.transform(pc.size, Image.AFFINE, (1, 0, -ox, 0, 1, -oy), Image.BICUBIC)
+            base.alpha_composite(pc)
         if CW_ON[0] and sid in CW_BOXES:
             base.alpha_composite(cw_cut(sid))
+        if OCCLUDE_ON[0] and sid in OCCLUDE:                  # a prop nearer than the pasted person, drawn again over him
+            base = _occlude(base, sid, cam)
         if sid in NEW_CLIENT_BOX:                             # the Client's own rig hands, from the hands-on key
             on = keep(sid)[0]
             w_, h_ = on.get_width(), on.get_height()
@@ -298,6 +331,17 @@ def install():
             if sid in RING_FIX:
                 _move_ring(p, *RING_FIX[sid])
         new_cuts[sid] = p
+    if HANDED_23[0]:                         # 20 Dec (Tomas: "Sheet already handed"): 2.3 is 2.4's picture (the same
+        _k = key_image                       # camera): only Don holds the $80 page, the Client's arm hangs; no arm over
+                                             # Don's face, no second sheet; the robot's line over it (OFF_FRAME card)
+        def key_image(sid):
+            if sid == "2.3":
+                ph = B.PHASE[0]; B.PHASE[0] = "watch"
+                try:
+                    return _k("2.4")
+                finally:
+                    B.PHASE[0] = ph
+            return _k(sid)
     B.key_image = key_image
 
 
@@ -446,6 +490,44 @@ FROM = {"7.3": ("3.3", (0, 0)),                                    # the same ca
 RING_FIX = {"3.3": ((7, 479, 23, 497), (192, 474))}   # Gemini put the ring on his screen-left hand; the rig and 1.3 wear it
                                                     # on the screen-right one: moved there (patch box, new centre)
 NEW_ON = [True]
+# 20 Dec (the AI people test, both viewers: "the old man's chair overlaps the archive box" in 3.2): Father at chair mark
+# 1 (548, BACK) is behind the ARCHIVE bin (550, its feet 503), but his pasted cut-out lay over it. The bin's own pixels,
+# from the room alone in this camera, are laid again over him (its colours, not the wall or floor round it).
+OCCLUDE_ON = [True]
+OCCLUDE = {"3.2": (236, 580, 384, 800)}       # the bin's box at 540 in 3.2
+
+
+def _occlude(base, sid, cam):
+    import bb_talkboard as B_
+    S_ = B_.S
+    keep_, kv2, kst = S_.pam, S_.PROPS_V2[0], dict(S_.PROPS_STATE)
+    S_.pam = lambda k: None
+    S_.PROPS_V2[0] = True; S_.PROPS_STATE.update(chair="none", tag="TOMORROW")
+    try:
+        room = B_.P._still_with_cord(cam, sid)
+    finally:
+        S_.pam, S_.PROPS_V2[0] = keep_, kv2; S_.PROPS_STATE.clear(); S_.PROPS_STATE.update(kst)
+    w_, h_ = room.get_width(), room.get_height()
+    r = np.ndarray((h_, room.get_stride() // 4, 4), np.uint8, room.get_data())[:, :w_, :3][..., ::-1].astype(int)
+    if (w_, h_) != base.size:
+        r = np.asarray(Image.fromarray(r.astype(np.uint8)).resize(base.size, Image.LANCZOS)).astype(int)
+    x0, y0, x1, y1 = OCCLUDE[sid]
+    sc = base.size[0] / 540.0
+    x0, y0, x1, y1 = [int(v * sc) for v in (x0, y0, x1, y1)]
+    reg = r[y0:y1, x0:x1]
+    beige = (reg[..., 0] > 150) & (reg[..., 0] - reg[..., 2] > 25) & (reg[..., 1] > 120)    # the wall and the floor
+    yellow = (reg[..., 0] > 190) & (reg[..., 1] > 150) & (reg[..., 2] < 90)
+    m = ~(beige | yellow)
+    m = ndimage.binary_opening(m, iterations=1)
+    lab, n = ndimage.label(m)
+    if n:
+        sz = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+        m = lab == (1 + int(np.argmax(sz)))
+    m = ndimage.binary_fill_holes(m)
+    out = np.asarray(base).copy()
+    sub = out[y0:y1, x0:x1]
+    sub[m, :3] = reg[m]
+    return Image.fromarray(out, base.mode)
 CW_ON = [True]
 CLIENT_OIL = [True]          # D-V4-1 (Tomas 20 Dec: B): the Client's hands in the cut-outs as his E14 oil, not skin
 CLIENT_BOX = {"2.3": (285, 480, 415, 665), "2.4": (185, 560, 295, 745)}
@@ -483,6 +565,7 @@ def _oil(im, box):
 # unpaid $80 of the opening: the robot cannot spend money, so the repair waits for Don's approval while he reads it.
 # Opt-in: PAGE_REPAIR[0] False draws the OFFER pages as before.
 PAGE_REPAIR = [True]
+HANDED_23 = [True]
 PAGE_LINES = ("REPAIR", "$80")
 CLIENT_PAGE = {"2.3"}                    # the Client's own sheet in his hand (the cw paint), in CLIENT_BOX
 

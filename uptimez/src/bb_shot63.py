@@ -25,7 +25,7 @@ import bb_cross62 as C62
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "shot63")
 SID, CAM = "6.3", "P"
-V = 1
+V = 2                     # v2 (20 Dec, continuity): Pam still carries the extinguisher
 VIEW = (566.0, 372.0, 2.05)     # x 434-698, y 138-606 (world): the robot peeking past the throne's edge, Pam whole by the tape
 LEN, FPS = 0.7, 30
 T_TURN = (0.12, 0.45)
@@ -51,6 +51,32 @@ def throne(out):
     R52.throne_layer(out)
 
 
+def _ext_on(pam, cam):
+    """6.2 v7's extinguisher cut-out (its camera C62.VIEW, her body at EXT_T) moved into this camera, her body at END"""
+    import numpy as np
+    import cv2
+    ex = C62._ext_cut()
+    xE, yE, zE = C62.VIEW
+    x2, y2, z2 = cam
+    k = z2 / zE
+    # her body's world shift from the paint's frame to the end of the walk (the step's rise is 0 at END)
+    x = C62.START + (C62.END - C62.START) * C62.ease(C62.EXT_T, *C62.T_WALK)
+    lx, rx, bc0, mover, u = C62._feet_at(x)
+    bob0 = C62.BOB * (math.sin(math.pi * u) if mover else 0.0)
+    bc1 = C62._feet_at(C62.END)[2]
+    # E screen (1080): sx = (wx - xE) * zE * 2 + 540  ->  world  ->  this screen: (wx - x2) * z2 * 2 + 540
+    ox = 540 - 540 * k + (xE - x2) * z2 * 2 + (bc1 - bc0) * z2 * 2
+    oy = 960 - 960 * k + (yE - y2) * z2 * 2 + bob0 * C62.PAM_S * z2 * 2
+    M = np.float32([[k, 0, ox], [0, k, oy]])
+    sh = cv2.warpAffine(ex, M, (1080, 1920), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    pa = np.ndarray((1920, 1080, 4), np.uint8, pam.get_data())
+    a_ = sh[..., 3:4].astype(np.float32) / 255.0
+    src = np.dstack([sh[..., 2], sh[..., 1], sh[..., 0]]).astype(np.float32)
+    pa[..., :3] = (pa[..., :3] * (1 - a_) + src * a_).astype(np.uint8)
+    pa[..., 3] = np.maximum(pa[..., 3], sh[..., 3])
+    pam.mark_dirty()
+
+
 def ease(t, a, b):
     u = min(1.0, max(0.0, (t - a) / (b - a)))
     return u * u * (3 - 2 * u)
@@ -72,6 +98,8 @@ def scene():
     _rm = rp.dq.rm; _old = _rm.robot                      # no HR badge in E17 (as 5.2 v4)
     _rm.robot = lambda *a, **kw: _old(*a, **dict(kw, badge=False))
     pam = C62.pam_walk_layers(cam, C62.END, (1.0, 0.0), 99.0)     # her end pose, looking right at the Client
+    if C62.EXT_ON[0]:                                     # continuity (20 Dec): she still carries the extinguisher
+        _ext_on(pam, cam)
     wall_y = (S.F - cam[1]) * cam[2] * 2 + 960
     fr = os.path.join(OUT, "_frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr):

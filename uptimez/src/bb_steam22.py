@@ -19,6 +19,8 @@ import bb_burst
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "steam22")
 SID, CAM = "2.2", "E"
+V = 2               # v2 (Tomas 20 Dec: "taip", the Client's forearms one colour): his forearms and hands skin (ARMS_SKIN)
+ARMS_SKIN = [V >= 2]
 
 
 def work():
@@ -129,6 +131,7 @@ def layers():
     import client_ps as cp
     import don_ps as dp
     import bp_leg_side as side
+    cp.ARMS_SKIN[0] = ARMS_SKIN[0]
     cam = P.CAMS[CAM][0]
     out = {}
     for who in ("client", "don"):
@@ -289,7 +292,7 @@ def scene(dur=1.6, fps=30):
         img = steam_over(img, t, jy)                         # Tomas: "animuok patį garą, max effort": puffs, not a cone
         img = over(img, dn)                                 # Don in front: the jet starts behind his head
         cv2.imwrite(os.path.join(fr, "f%03d.png" % i), (np.clip(img, 0, 1) * 255).astype(np.uint8))
-    mp = os.path.join(OUT, "bb_2_2_v1.mp4")
+    mp = os.path.join(OUT, "bb_2_2_v%d.mp4" % V)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", os.path.join(fr, "f%03d.png"),
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", mp], check=True)
     print("wrote", mp, "pivot", feet)
