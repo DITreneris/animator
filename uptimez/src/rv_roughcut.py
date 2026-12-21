@@ -24,10 +24,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-review")
 FPS, SR = 30, 48000
-V = "v1"
+V = "v2"
 WORK = "/tmp/rv_roughcut"
 ACTS = [(1, "/tmp/rv_act1"), (2, "/tmp/rv_act2"), (3, "/tmp/rv_act3"), (4, "/tmp/rv_act4"), (5, "/tmp/rv_act5"),
-        (6, "/tmp/rv_act6_v2"), (7, "/tmp/rv_act7_v3")]
+        (6, "/tmp/rv_act6_v3"), (7, "/tmp/rv_act7_v3")]
 EXTRA_LINES = [("3.3", "3.3", None, "3.3", None), ("5.1", "5.1", 0.30, "5.1", "robot")]   # (shot, key, at, , who)
 
 import da_animatic as DA                                        # noqa: E402  the episode-15 synths
@@ -82,13 +82,13 @@ def sfx():
     ]
 
 
-def timeline():
+def timeline(check=True):
     """shot -> (act, film start, length); the acts' frame folders checked against their SHOTS"""
     out, t, acts = {}, 0.0, []
     for a, d in ACTS:
         m = importlib.import_module("rv_film4_act%d" % a)
-        n = len([f for f in os.listdir(d) if f.endswith(".png")])
         want = sum(int(round(x[1] * FPS)) for x in m.SHOTS)
+        n = len([f for f in os.listdir(d) if f.endswith(".png")]) if check else want
         assert n == want, "act %d: %d frames in %s, its SHOTS want %d" % (a, n, d, want)
         f0 = int(round(t * FPS))
         for sid, dur, lines in m.SHOTS:
@@ -171,9 +171,11 @@ def heads_at(a, m, sid, t, dur):
     import rv_talkboard2 as T2
     import rv_film4_act1 as F
     F.SHOTS[:] = m.SHOTS
-    sp, ctx = m.beats(sid, t, dur)
+    sp, ctx = getattr(m, 'beats_w6', m.beats)(sid, t, dur)
     if sp is None:
         sp = A1.SHOTS[sid]()
+    import rv_cams
+    sp = rv_cams.apply(sid, sp)                           # the camera map, as the film draws it
     if "file" in sp:
         return {}
     k = kit.Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)), 0)
@@ -216,6 +218,8 @@ def bubbles(rows, meta, pick, acts, frames):
         heads = heads_at(a, mods[a], sid, on - s0, dur)
         out = os.path.join(WORK, "b_%s_%s.png" % (sid.replace(" ", "_"), key))
         f = T2.bubble(src, out, meta[key]["text"], who, heads)
+        if f and who in ("don", "robot"):                 # v2: above failed (a face in the way): beside, as the others
+            f = T2._bubble(src, out, meta[key]["text"], who, heads, None)
         if f:
             faults.append((sid, key, f)); continue
         A = np.asarray(Image.open(src).convert("RGB")).astype(np.int16)

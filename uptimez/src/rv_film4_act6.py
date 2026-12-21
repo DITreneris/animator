@@ -23,7 +23,7 @@ import rv_board4_act1 as A1
 import rv_board4_act6 as M
 import rv_film4_life as L
 
-V = "v2"
+V = "v3"
 ease, seg, lerp = F.ease, F.seg, F.lerp
 
 SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.40, []), ("6.3b", 0.40, []), ("6.4", 1.20, []),
@@ -202,9 +202,10 @@ def edge_band(im):
     low = a[h - 8:].mean()
     above = a[h - 60:h - 30].mean()
     top, under = a[:8].mean(), a[30:60].mean()
-    out = []
-    if abs(low - above) > 40:
-        out.append("EDGE band at the bottom (%.0f vs %.0f)" % (low, above))
+    floor = a[int(h * 0.66):int(h * 0.70)].mean()           # v2 (rough cut v2 6.9): a band thicker than 60 px was
+    out = []                                                 # missed (both rows inside it): the floor at 2/3 too
+    if low - above > 40 or (low > 120 and low - floor > 50):     # a LIGHT band (the set's grey edge); dark counters pass
+        out.append("EDGE band at the bottom (%.0f vs %.0f, floor %.0f)" % (low, above, floor))
     if abs(top - under) > 60:
         out.append("EDGE band at the top (%.0f vs %.0f)" % (top, under))
     return out
@@ -223,6 +224,8 @@ def beats(sid, t, dur):
     ctx = []
     if sid == "6.1":
         ctx.append(rim_glow(math.sin(math.pi * seg(t, 0.15, 0.45))))
+        import rv_board4 as B_                                # v3 (camera audit): WX shows Pam at her desk
+        sp61 = A1.SHOTS["6.1"](); sp61["hands"] = "don: -, -"   # C61: Don and the robot only
         rk = math.radians(1.8) * math.exp(-5.0 * t) * math.cos(2 * math.pi * 2.0 * t) * (1 if t < 0.6 else 0)
 
         def chair_w(keep):                                    # the empty chair settles on its short leg (he just got up)
@@ -236,7 +239,7 @@ def beats(sid, t, dur):
                     c.restore()
             return chair
         ctx.append(patch(p2, "chair", chair_w))
-        return None, ctx
+        return sp61, ctx
     if sid == "6.2":
         ctx.append(drift_file(t, dur))
         return None, ctx
@@ -260,8 +263,10 @@ def beats(sid, t, dur):
         return sp, ctx
     if sid == "6.4":                                          # seg2's push; his eyes from the text down to his own face
         sp = A1.SHOTS["6.4"]()
-        c0 = (M.DON_6[0] + 40, 360, 2.6)
-        sp["cam"] = lerp(c0, sp["cam"], ease(seg(t, 0.15, 1.0)))
+        import rv_cams                                        # 21 Dec (camera audit): the push ends where 6.5 opens (D6);
+        c1 = rv_cams.SETUPS["D6"]                             # v2 ended at 3.2 and 6.5 opened at 2.6 (a pull on the cut)
+        c0 = (c1[0], c1[1] + 12, 2.0)
+        sp["cam"] = lerp(c0, c1, ease(seg(t, 0.15, 1.0)))
         u = ease(seg(t, 0.25, 0.60))                          # v2: he reads; then "wait, that's me" (review timings)
         bu = 7.0 * ease(seg(t, 0.55, 0.75))
         o = 0.35 * ease(seg(t, 0.60, 0.80))
@@ -297,15 +302,19 @@ def beats(sid, t, dur):
                              mouth="press" if t >= 0.60 else "flat"))
         ctx.append(don_face_look(lambda end: lk))
         return None, ctx
+    if sid == "6.7":                                          # 21 Dec (camera audit): on DON_6, his mark in 6.4-6.6 (v2
+        ctx.append(patch(M, "don", arg_at(1, lambda xy: M.DON_6)))   # stepped to DON_6R on the cut)
+        return None, ctx
     if sid == "6.8":                                          # v2: the plant less loud; her eyes on Don (documenting him)
         import bp_set as bp
         ctx.append(faded(bp, "_ficus", 0.80))
         ctx.append(patch(pr, "sofia_ceo", arg_at(99, lambda end: (1.4, -0.1))))
         return None, ctx
     if sid == "6.7b":                                         # eyes up to Father, then the line
+        sp67b = A1.SHOTS["6.7b"]()
         u = ease(seg(t, 0.0, 0.25))
         ctx.append(patch(M, "don", arg_at(4, lambda end: mix((0.6, -0.2), end, u))))
-        return None, ctx
+        return sp67b, ctx
     if sid == "6.9":                                          # seg2: seated, dead still; then up and aside
         if t < 0.40:
             sp = A1.SHOTS["6.9"]()
@@ -338,10 +347,20 @@ def beats(sid, t, dur):
 SOF_AIR = 12
 
 
+def beats_w6(sid, t, dur):
+    """v3 (camera audit): on W6 the run's pull shows Pam's near hand at her desk: listed for the hand gate"""
+    sp, ctx = beats(sid, t, dur)
+    if sid == "6.9":
+        sp = dict(sp) if sp is not None else A1.SHOTS[sid]()
+        if "pam" not in sp.get("hands", ""):
+            sp["hands"] = sp.get("hands", "") + "; pam: quiet, -"
+    return sp, ctx
+
+
 def main(mode="strip"):
     F.render = _with_edge(F.render)
     F.SHOTS[:] = SHOTS
-    F.beats = beats
+    F.beats = beats_w6
     F.V = V
     F._picks()
     out = "/tmp/rv_act6_%s" % V

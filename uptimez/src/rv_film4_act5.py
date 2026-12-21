@@ -21,7 +21,7 @@ import rv_board4_act1 as A1
 import rv_board4_act5 as A5
 import rv_board4_act2 as A2
 
-V = "v4"
+V = "v5"
 ease, seg = F.ease, F.seg
 
 SHOTS = [("5.1", 1.07, []), ("5.2", 1.20, []), ("5.3", 1.20, []), ("5.4", 1.00, []), ("5.6", 0.80, []),
@@ -135,6 +135,8 @@ def beats(sid, t, dur):
         ctx.append(patch(dp, "don", wrap))
         return None, ctx
     if sid == "5.9":                                          # v2: eyes to Don first, then up to the throne; the head tips
+        sp59 = A1.SHOTS["5.9"]()                              # v5 (camera audit): F9, Father alone: only his hands listed
+        sp59["hands"] = "father: quiet, quiet; pam: quiet, quiet"   # Pam at her desk is in F9
         up = ease(seg(t, 0.10, 0.35))                         # a little; still for the last 0.2 s
         a1 = ease(seg(t, 0.05, 0.25))
         a2 = ease(seg(t, 0.32, 0.55))
@@ -168,7 +170,7 @@ def beats(sid, t, dur):
                     c.restore()
             return chair
         ctx.append(patch(p2, "chair", chair_w))
-        return None, ctx
+        return sp59, ctx
     if sid == "5.10":                                         # the push on the back: lean 0.11 -> 0.14 under his palm (the
         sp = A1.SHOTS["5.10"]()                               # D-510 paint holds both hands: turning it with the back moved
         lean = 0.11 + 0.03 * ease(seg(t, 0.25, 0.75))         # his hanging hand off the frame; ~4 px under a still palm)

@@ -20,7 +20,7 @@ import rv_film4_act1 as F
 import rv_board4_act2 as A2
 import rv_board4_act1 as A1
 
-V = "v3"
+V = "v4"
 ease, seg = F.ease, F.seg
 
 
