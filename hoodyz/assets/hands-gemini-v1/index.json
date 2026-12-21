@@ -814,5 +814,53 @@
    506
   ],
   "what": "raised palm, surprised \"hey!\""
+ },
+ {
+  "file": "her_G3_bold_a_nonote.png",
+  "who": "her",
+  "pose": "G3",
+  "style": "bold_a",
+  "src": "src/strip_note.py",
+  "size": [
+   243,
+   274
+  ],
+  "what": "her_G3_bold_a with the note cut away: hand and cuff only, a stub of the note edge under the thumb"
+ },
+ {
+  "file": "her_G4_bold_a_nonote.png",
+  "who": "her",
+  "pose": "G4",
+  "style": "bold_a",
+  "src": "src/strip_note.py",
+  "size": [
+   241,
+   231
+  ],
+  "what": "her_G4_bold_a with the note cut away: only the thumb sits on the note front; mirrored, it is the 2AM note hand"
+ },
+ {
+  "file": "myai_R7_bold_nopencil.png",
+  "who": "myai",
+  "pose": "R7",
+  "style": "bold",
+  "src": "src/strip_pencil.py",
+  "size": [
+   458,
+   386
+  ],
+  "what": "R7 without its pencil (same canvas): claw astride a pencil, relaxing"
+ },
+ {
+  "file": "myai_R4_bold_clawonly.png",
+  "who": "myai",
+  "pose": "R4",
+  "style": "bold",
+  "src": "src/strip_pencil.py",
+  "size": [
+   471,
+   482
+  ],
+  "what": "R4 claw alone (same canvas): claw open above a pencil"
  }
 ]
