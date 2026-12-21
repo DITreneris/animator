@@ -42,10 +42,12 @@ python3 Work_Smart_Timing.py --export next_board
 | board/shots.csv | Twelve shots. Frame numbers are zero-based, inclusive at both ends. |
 | board/rig.csv | One row per frame. Coordinates are in the master stage, before editorial camera transforms. Angles are degrees. |
 | board/cuts.json | Shot name, start seconds, exclusive end seconds in the format expected by hoodyz/motion.py. |
-| board/cut_starts.txt | Comma-separated editorial starts after F000 for the continuity tool. Declare real cuts only. |
+| board/cut_starts.txt | Comma-separated editorial starts after F000. |
+| board/continuity.txt | Shot starts plus declared impacts for `continuity.py --cuts`. |
 | board/keys.json | Sorted set of proposed pose keys including every shot start. Compare against the actual loaded pose IDs before rendering. |
 | board/lines_plan.json | Provisional line windows. Replace durations with measured performances to produce lines.json. |
-| Work_Smart_Timing.py | Edit here and regenerate the other files. Any edit to stage, timing or pose may require revising dependent cues and the proof. |
+| lines.json | Provisional QA lines, same windows as `board/lines_plan.json` until the takes are measured. |
+| Work_Smart_Timing.py | Edit here and regenerate the other files. A default run fails if `board/` or `lines.json` drifts from this source. Any edit to stage, timing or pose may require revising dependent cues and the proof. |
 
 ## Block one scene
 
@@ -55,19 +57,19 @@ Use one pier, three actors, a tripod camera, a hoist with a geared crank, two fi
 
 | Object | Parent and position | Change over time |
 |---|---|---|
-| Hoody | 560 px tall. Deck x375, y1400. Net centre x585. | Aboard at both ends. Track him out in S01, on deck S02–S08, board in S09. Step in front of the rear cable. F339 onward, both soles follow floor_y. |
-| Eva | 560 px tall, same as Hoody. | Works the camera from the near walkway. |
+| Hoody | 560 px tall in this pack. Deck x375, y1400. Net centre x585. | Aboard at both ends. Track him out in S01, on deck from F044, board in S09. Step in front of the rear cable. F339 onward, both soles follow floor_y. |
+| Eva | 560 px tall, same as Hoody in this pack. | Works the camera from the near walkway. |
 | Minnow | Screen-left hand. Clear of eyebrow and far cable. | Remains with Hoody. Tail tick at F009. Raise it again from F417. |
 | Eva and camera | x132 and x240 respectively. Anchor pan bar to the operating hand. | Pan right in S04, tighten right again in S07, follow the second lift in S10. Return to host close-up in S12. Keep the front tally on. |
 | Net and winch | Rear lines x465 and x705. Axis near x743.24, y1288.48. Front mesh behind the fish during its exit. | Rim at 1040 raised, 1400 boarding and 1580 dipped. Floor is rim + 110. Use the same cable travel in both sight lines. |
-| Big fish | Basket centre. Height 148 stage px. Front water mask begins at y1525. | Hidden at first. Reveal from below water, leave the plate at F274. Draw in front of the rim from F279, the first frame the entire silhouette has cleared it. Stay in front through the fall. Splash F297. Out of view F298. |
+| Big fish | Basket centre. Height 148 stage px. Front water mask begins at y1525. | Hidden at first. Lift starts F105 with the fish still under water. First breach F110. Leave the plate at F274. Draw in front of the rim from F278, the first frame the entire silhouette has cleared it. Stay in front through the fall. Splash F297. Out of view F298. |
 | MY AI | x862, y1400, 336 px tall. Screen-left arm drives crank. | Stays in contact. Free hand repeats the host’s wave. Head tilt and visor act. The torso stays fixed for this rig calculation. |
 | Live feed | Same camera matte, live_overlay in rig.csv. | S01, S05, S07, S11, S12. Match the mark and wave. The tighter crop hides the mesh at the seam. |
 | Header | HOODYZ / ME + MY AI. Episode-specific safe placement. | HIS SHOT until F185, ITS SHOT F186–455, HIS SHOT from F456. Only one 15-frame pulse F186–200. |
 
 ## Rig integration
 
-Follow the cast setup in hoodyz/made-me-rich/v5/cast.py. Use comfort-zone/cast_cz2.py for the humans and perfect-date/characters/myai.py for MY AI. Make local film wrappers for the grip, shoes and operating arm. An unmodified Eva pose may retain the phone or cup. Recheck all bounding boxes after fitting her hands.
+Use the rigs in comfort-zone/cast_cz2.py for the humans and perfect-date/characters/myai.py for MY AI. made-me-rich/v5/cast.py is the wiring example only: keep this pack’s 560 px Hoody/Eva height and 336 px MY AI. Do not drop in that file’s 740 px standing scale without recomputing `S` and every stage coordinate. Make local film wrappers for the grip, shoes and operating arm. An unmodified Eva pose may retain the phone or cup. Recheck all bounding boxes after fitting her hands.
 
 Pass the already imported MY AI module as A. A.myai expects the screen-left arm first. Keep rotation and bob at zero while the claw is attached. For a moving torso, inverse-transform the crank target through the torso first.
 
@@ -97,10 +99,10 @@ Draw the crank shaft behind the hand and its knob at the returned target. A gear
 ep=hoodyz/work-smart
 python3 hoodyz/motion.py "$ep/film.mp4" "$ep/board/cuts.json"
 python3 hoodyz/motion.py "$ep/film.mp4"
-python3 hoodyz/perfect-date/v2/continuity.py "$ep/film.mp4" --cuts "$(cat "$ep/board/cut_starts.txt")"
+python3 hoodyz/perfect-date/v2/continuity.py "$ep/film.mp4" --cuts "$(cat "$ep/board/continuity.txt")"
 python3 hoodyz/qa.py "$ep/film.mp4" 480 "$ep/lines.json"
 ```
 
 ## Verification boundary
 
-The proposed schedule covers F000–F479. The numerical grip was cross-checked against the pinned arm_points and hand_at functions. It stays within the rig joint limits. The basket is stationary during both transfers and the modeled endpoint fields match. No listener test, cold-viewer result, final camera visibility, encoded audio or pixel seam is claimed.
+The proposed schedule covers F000–F479. The numerical grip is checked against `hand_at` when that rig can be imported, otherwise against the same two-link formula. It stays within the rig joint limits. The basket is stationary during both transfers and the modeled endpoint fields match. No listener test, cold-viewer result, final camera visibility, encoded audio or pixel seam is claimed.
