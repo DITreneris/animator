@@ -21,7 +21,7 @@ import rv_board4_act1 as A1
 import rv_board4_act5 as A5
 import rv_board4_act2 as A2
 
-V = "v3"
+V = "v4"
 ease, seg = F.ease, F.seg
 
 SHOTS = [("5.1", 1.07, []), ("5.2", 1.20, []), ("5.3", 1.20, []), ("5.4", 1.00, []), ("5.6", 0.80, []),

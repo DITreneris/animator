@@ -86,6 +86,9 @@ TAG_FONT = [23]                                            # opt-in (26 Nov, epi
 TAG_ANG = [0.0]                                            # its swing, radians, for the animation
 
 
+KNOB_DY = [0.0]   # 21 Dec (E16 7.1b, opt-in): the lever's knob pushed down this many chair units; 0 draws as before
+
+
 def ceo_chair(k, x, feet, s=1.0, seed=2000, lean=0.0, sink=0.0, puff=False, seat_drop=0.0):
     """v2 (after the props review): a throne. The back a quarter wider and taller, a few big buttons, ONE big crown, and
     a height lever with a red knob. sink 0..1: the gas lift lets go and the seat drops 46 units (frame 0: DAD rings, he
@@ -106,9 +109,10 @@ def ceo_chair(k, x, feet, s=1.0, seed=2000, lean=0.0, sink=0.0, puff=False, seat
     c.translate(0, drop); c.rotate(lean)
     c.save(); c.translate(0, sd)
     c.set_source_rgb(*INK); c.set_line_width(7); c.set_line_cap(1)           # the lever: far too big, a red knob
-    c.move_to(46, -84); c.line_to(118, -70); c.stroke()
-    c.set_source_rgb(*STEEL); c.set_line_width(4); c.move_to(46, -84); c.line_to(118, -70); c.stroke()
-    ellipse(k, 122, -69, 11, 11, (0.86, 0.14, 0.14), seed + 3, shadow=False, lw=2)
+    kd = KNOB_DY[0]                                                           # opt-in (E16 7.1b): the knob pressed down
+    c.move_to(46, -84); c.line_to(118, -70 + kd); c.stroke()
+    c.set_source_rgb(*STEEL); c.set_line_width(4); c.move_to(46, -84); c.line_to(118, -70 + kd); c.stroke()
+    ellipse(k, 122, -69 + kd, 11, 11, (0.86, 0.14, 0.14), seed + 3, shadow=False, lw=2)
     cut(k, [(-84, -98), (84, -98), (78, -76), (-78, -76)], LEATHER, lw=2.4)   # the seat
     cut(k, [(-84, -98), (84, -98), (80, -110), (-80, -110)], LEATHER_L, shadow=False, lw=1.8)
     c.restore()

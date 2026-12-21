@@ -49,14 +49,42 @@ def sofia_side(k):
 
 
 # ---- 5.1 R: the robot at its station, head up: "Yes." -----------------------------------------------------------------
+S51_V2 = [True]                 # 21 Dec (Tomas: "Sofía and the robot look glued, it climbs on her"; outside review D, b):
+ROBOT_51 = (152, STATION[1])    # the robot left of the plant's pot, drawn BEHIND her (v1 drew it after her: its arm and the
+SOF_51 = (256, A2.SOF_25[1])    # report lay on her chest), apart, a 3 deg lean to her; 16 % closer (R 2.15 -> 2.5), the
+Z_51 = 2.5                      # report near the frame's middle; the plant at 80 %; contact shadows doubled. False: v1
+
+
 def s51():
+    if not S51_V2[0]:
+        def draw0(k):
+            h = {"sofia": sofia_side(k)}
+            o = A2.robot_with_report(k, *STATION, look=(0.4, -1.0), badge=False, out=False)
+            h["robot"] = o["head"]
+            return h
+        return dict(cam=A1._cam("R"), state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw0,
+                    hands="sofia: -, -", note="the robot at its station, head up: ROBOT: \"Yes.\"")
+    rx, fa = ROBOT_51
+    sx, fs = SOF_51
+    z = Z_51
+    cam = ((rx + sx) / 2 + (270 - 0.515 * 540) / z, 312.8 + 192 / z, z)   # the robot's antenna at 30 % of the height
+
     def draw(k):
-        h = {"sofia": sofia_side(k)}
-        o = A2.robot_with_report(k, *STATION, look=(0.4, -1.0), badge=False, out=False)
-        h["robot"] = o["head"]
-        return h
-    return dict(cam=A1._cam("R"), state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw,
-                hands="sofia: -, -", note="the robot at its station, head up: ROBOT: \"Yes.\"")
+        import rv_props as pr
+        c = k.c
+        B.contact(k, rx, fa, 26); B.contact(k, rx, fa, 18)
+        c.save(); c.translate(rx, fa); c.rotate(math.radians(3.0)); c.translate(-rx, -fa)   # a lean toward her
+        try:
+            o = A2.robot_with_report(k, rx, fa, look=(0.4, -1.0), badge=False, out=False)
+        finally:
+            c.restore()
+        B.contact(k, sx, fs, 28); B.contact(k, sx, fs, 20)
+        hs = pr.sofia_ceo(k, sx, fs, A2.SOF_S, "stand", "knowing", look=(-0.8, 0.6))["head"]   # her eyes down on the report
+        return {"robot": o["head"], "sofia": hs}
+
+    return dict(cam=cam, state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw,
+                hands="sofia: -, -", plant_fade=0.80,
+                note="the robot, apart from Sofía and behind her, leans to her with the report: ROBOT: \"Yes.\"")
 
 
 # ---- 5.2 L: it rolls to Father; the report unfurls from its chest over Don's shoes; Don steps back ---------------------

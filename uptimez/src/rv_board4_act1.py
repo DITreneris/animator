@@ -67,7 +67,7 @@ def knob(lean=0.0):
     return (THRONE[0] + x * ca - y * sa, THRONE[1] + x * sa + y * ca)
 
 
-def gripper(k, lean=0.0, press=0.0):
+def gripper(k, lean=0.0, press=0.0, jaw=0.0):
     """the robot's own arm style (rv_keys: thin grey segments, a round joint, small jaws), short: out from behind the
     throne's column, under the seat, its jaws closed on the red knob from above. Drawn in the layer behind the throne,
     so the column hides its root; press pushes the knob down (key b)."""
@@ -81,9 +81,10 @@ def gripper(k, lean=0.0, press=0.0):
             c.set_source_rgb(*col); c.set_line_width(wdt); c.set_line_cap(1)
             c.move_to(ax, ay); c.line_to(bx, by); c.stroke()
     kit.ellipse(k, elbow[0], elbow[1], 5.5, 5.5, rk.STEEL_D, 3, shadow=False, lw=1.5)
-    for dx in (-6, 3):                                       # the two jaws, down on the knob's top
-        kit.cut(k, [(tip[0] + dx, tip[1] - 6), (tip[0] + dx + 3, tip[1] - 6), (tip[0] + dx + 3, tip[1] + 2),
-                    (tip[0] + dx, tip[1] + 2)], rk.STEEL, lw=1.2, shadow=False)
+    for dx, sd in ((-6, -1), (3, 1)):                        # the two jaws, down on the knob's top; jaw > 0 (21 Dec,
+        o = sd * 4.5 * jaw                                   # motion, opt-in): spread open before the grip
+        kit.cut(k, [(tip[0] + dx + o * 0.4, tip[1] - 6), (tip[0] + dx + 3 + o * 0.4, tip[1] - 6), (tip[0] + dx + 3 + o, tip[1] + 2),
+                    (tip[0] + dx + o, tip[1] + 2)], rk.STEEL, lw=1.2, shadow=False)
 
 
 def s11a():
@@ -493,10 +494,23 @@ def still(sid):
             finally:
                 dhp._price_tag = k0
         b3.crown = crown
+    import bp_set as bps
+    keep_ficus = bps._ficus
+    if spec.get("plant_fade"):                         # opt-in (21 Dec, E16 5.1/2.5): the plant painted at less contrast
+        a_ = spec["plant_fade"]
+
+        def ficus(k, *a, **kw):
+            c = k.c
+            c.push_group()
+            try:
+                return keep_ficus(k, *a, **kw)
+            finally:
+                c.pop_group_to_source(); c.paint_with_alpha(a_)
+        bps._ficus = ficus
     try:
         return B.still(sid)
     finally:
-        S.MARKS.clear(); S.MARKS.update(keep_marks); S.pam = keep_pam; b3.crown = keep_crown
+        S.MARKS.clear(); S.MARKS.update(keep_marks); S.pam = keep_pam; b3.crown = keep_crown; bps._ficus = keep_ficus
         g_.VESSEL_FIST[0] = keep_vf
         B.SHOTS.pop(sid, None)
 

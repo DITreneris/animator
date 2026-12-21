@@ -20,7 +20,7 @@ import rv_film4_act1 as F
 import rv_board4_act2 as A2
 import rv_board4_act1 as A1
 
-V = "v2"
+V = "v3"
 ease, seg = F.ease, F.seg
 
 
@@ -32,6 +32,7 @@ def lerp(a, b, u):
 SHOTS = [("2.1", 1.40, []), ("2.3", 1.00, []), ("2.4", 0.60, []), ("2.5i", 0.60, []),
          ("2.5", 1.47, [("2.5", 0.15, "sofia")]), ("2.6", 1.40, [])]
 T0 = 10.18
+ROBOT_25_DX = 14                  # v3: 20 -> 14 (21 Dec): at 20 the plant's leaves sat on its antenna
 
 
 @contextlib.contextmanager
@@ -120,7 +121,10 @@ def beats(sid, t, dur):
         sp = A1.SHOTS["2.5"]()
         cx, cy, z = sp["cam"]
         sp["cam"] = (cx + 30, cy + 22, z * 1.3)
-        ctx.append(patch(A2, "STATION", lambda keep: (keep[0] - 20, keep[1] - 6)))
+        ctx.append(patch(A2, "STATION", lambda keep: (keep[0] - ROBOT_25_DX, keep[1] - 6)))
+        sp["plant_fade"] = 0.80                               # v3 (21 Dec, Tomas b): the plant quieter, as 5.1; the robot 6
+        import rv_board4 as B_                                # units right (its head off the trunk); contact shadows doubled
+        ctx.append(patch(B_, "contact", lambda keep: (lambda k, x, f, w=30: (keep(k, x, f, w), keep(k, x, f, w * 0.7))[0])))
         e = ease(seg(t, 0.9, 1.3))
         ctx.append(patch(A2, "flat_face", lambda keep: (lambda k, sx, sy, look=(0, 0):
                                                        keep(k, sx, sy, (lerp(1, -1, e), lerp(0.3, -0.6, e))))))
