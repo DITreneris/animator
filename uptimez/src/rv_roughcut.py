@@ -24,7 +24,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-review")
 FPS, SR = 30, 48000
-V = "v5"
+V = "v7"
 WORK = "/tmp/rv_roughcut"
 ACTS = [(1, "/tmp/rv_act1"), (2, "/tmp/rv_act2"), (3, "/tmp/rv_act3"), (4, "/tmp/rv_act4"), (5, "/tmp/rv_act5"),
         (6, "/tmp/rv_act6_v4"), (7, "/tmp/rv_act7_v3")]
@@ -58,8 +58,10 @@ def sfx():
         ("2.6", 0.90, 0.35 * S._tone(440, 0.25, 0.4), 1.0),              # a flat beep: NOTED.
         ("3.2", 0.30, 0.6 * S.thud(160), 1.0),                           # a plastic clunk
         ("3.3", 0.10, chime(), 1.0),                                     # a polite chime
-        ("3.4b", 0.27, S.click(1800, 0.02), 1.0),                        # the button's click
-        ("3.4b", 0.40, 0.5 * S.beep(), 1.0),                             # a beep
+        ("3.4b", 0.08, 0.35 * S.click(900, 0.015), 1.0),                 # v6: the blind finger taps the panel (miss)
+        ("3.4b", 0.24, 0.35 * S.click(900, 0.015), 1.0),                 # and again, past it
+        ("3.4b", 0.52, S.click(1800, 0.02), 1.0),                        # the button's click (Act III v3: the grope)
+        ("3.4b", 0.64, 0.5 * S.beep(), 1.0),                             # a beep; the needle to red at 0.62
         ("3.7a", 0.00, 0.4 * S.noise_burst(0.5, 2, 0.4), 1.0),           # hiss
         ("3.7c", 0.05, 0.5 * S.thud(220), 1.0),                          # a soft catch, no smash
         ("5.2", 0.00, servo(0.55, 280, 380, 0.35), 1.0),                 # v3: it rolls in (a servo, rising)

@@ -928,5 +928,45 @@
    -1054.8,
    -944.48
   ]
+ },
+ "S25": {
+  "who": "sofia",
+  "shot": "2.5",
+  "shots": [
+   "2.5"
+  ],
+  "cam": [
+   218,
+   350,
+   2.15
+  ],
+  "anchor": {
+   "x": 290,
+   "feet": 500,
+   "s": 0.47,
+   "pose": "pinch",
+   "lean": 0.0
+  },
+  "note": "21 Dec: rv_patch_2.5.png (15 Dec Gemini, row 52) laid in Sofia's rig coordinates in the film (the screen-space patch slid under the film's cameras)"
+ },
+ "S68": {
+  "who": "sofia",
+  "shot": "6.8",
+  "shots": [
+   "6.8"
+  ],
+  "cam": [
+   250,
+   380,
+   2.4
+  ],
+  "anchor": {
+   "x": 290,
+   "feet": 500,
+   "s": 0.47,
+   "pose": "pinch",
+   "lean": 0.0
+  },
+  "note": "21 Dec: rv_patch_6.8.png (15 Dec Gemini, row 52) laid in Sofia's rig coordinates in the film (the screen-space patch slid under the film's cameras)"
  }
 }

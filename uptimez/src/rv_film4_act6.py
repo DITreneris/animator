@@ -143,6 +143,8 @@ def dawn_face(**p):
             if m == "open":
                 o = p.get("o", 0.3)
                 kit.ellipse(k, 0, my, 6 + 3 * o, 2 + 7 * o, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
+            elif m == "side":                                 # v4 (cold test: the hold read as anger 3/3): pulled to
+                c.set_line_width(4); c.move_to(-9, my + 1); c.curve_to(-2, my + 2, 5, my, 11, my - 4); c.stroke()   # one side
             elif m == "press":
                 c.set_line_width(5); c.move_to(-8, my); c.line_to(8, my); c.stroke()
             else:
@@ -164,9 +166,18 @@ AIM = (30.0, (728, 720), (640, 460, 830, 745), (-50, 45))   # D-point: turned al
 AIM_FROM = (0.0, (0, 0))                                     # the cut's rise: the finger up, as painted
 
 
+POINT_V2 = [True]                 # 21 Dec (Tomas A): D-point2's paint already aims the finger at the screen; no turn
+
+
 @contextlib.contextmanager
 def wrist(u):
     import rv_gemini_hands as gh
+    if POINT_V2[0]:
+        gh.CUT_FILE["D-point"] = "D-point2_cut.png"
+        gh._SURF.pop("D-point", None) if gh._SURF.get("D-point") is not None and not getattr(gh, "_V2", False) else None
+        gh._V2 = True
+        yield
+        return
     deg = AIM_FROM[0] + (AIM[0] - AIM_FROM[0]) * u
     sl = (AIM_FROM[1][0] + (AIM[3][0] - AIM_FROM[1][0]) * u, AIM_FROM[1][1] + (AIM[3][1] - AIM_FROM[1][1]) * u)
     gh.WRIST_TURN["D-point"] = (deg, AIM[1], AIM[2], sl)
@@ -219,6 +230,33 @@ def _with_edge(render):
         return im, list(faults) + edge_band(im)
     return r
 
+
+
+@contextlib.contextmanager
+def sofia_rig_patch():
+    """21 Dec (Tomas: "Sofía's hand with the pearl plays badly"): her Gemini hands (rv_patch, row 52) laid in her rig's
+    coordinates, not on the screen: the screen-space patch slid under the film's camera and drift."""
+    import rv_board4_patch as P
+    keep = P.ON[0]
+    P.ON[0] = False
+    try:
+        yield
+    finally:
+        P.ON[0] = keep
+
+
+def with_sofia_hands(sp, pid):
+    import rv_gemini_hands as gh
+    import rv_board4_act2 as A2_
+    d0 = sp["draw"]
+
+    def draw(k):
+        h = d0(k)
+        gh.paste_pose(k, pid, A2_.SOF_25[0], A2_.SOF_25[1], A2_.SOF_S)
+        return h
+    sp = dict(sp)
+    sp["draw"] = draw
+    return sp
 
 def beats(sid, t, dur):
     import rv_props as pr
@@ -296,22 +334,29 @@ def beats(sid, t, dur):
             lk = (1.0, -0.4)                                  # still on his portrait
         elif t < 0.25:
             lk = mix((1.0, -0.4), (1.0, 0.5), ease(seg(t, 0.12, 0.25)))      # down to the robot's body in his throne
+        elif t < 0.40:
+            lk = mix((1.0, 0.5), (0.5, -1.2), ease(seg(t, 0.25, 0.33)))      # up to the crown
+        elif t < 0.55:
+            lk = mix((0.5, -1.2), (1.0, 0.5), ease(seg(t, 0.40, 0.47)))      # v4: back to the robot (CEO if I approve)
         else:
-            lk = mix((1.0, 0.5), (0.5, -1.2), ease(seg(t, 0.25, 0.40)))      # a jump up to the crown, and they stay there
-        ctx.append(dawn_face(ps=5.0, brow_up=3.0 * (1 - ease(seg(t, 0.25, 0.55))),
-                             lower_lid=0.55 * ease(seg(t, 0.40, 0.55)),
-                             brow_down=ease(seg(t, 0.55, 0.70)),
-                             mouth="press" if t >= 0.60 else "flat"))
+            lk = mix((1.0, 0.5), (0.5, -1.2), ease(seg(t, 0.55, 0.62)))      # and the crown again: he computes
+        ctx.append(dawn_face(ps=5.0, brow_up=3.0 + 4.0 * ease(seg(t, 0.40, 0.60)),   # v4: one brow climbs (calculating),
+                             lower_lid=0.35 * ease(seg(t, 0.55, 0.70)),              # no brows to the nose (read angry 3/3)
+                             mouth="side" if t >= 0.60 else "flat"))
         ctx.append(don_face_look(lambda end: lk))
         return None, ctx
     if sid == "6.7":                                          # 21 Dec (camera audit): on DON_6, his mark in 6.4-6.6 (v2
         ctx.append(patch(M, "don", arg_at(1, lambda xy: M.DON_6)))   # stepped to DON_6R on the cut)
+        ctx.append(dawn_face(ps=5.0, brow_up=7.0, lower_lid=0.35, mouth="side"))   # v4: not "hard" (read as anger 3/3):
+        ctx.append(don_face_look(lambda end: (0.5, -1.2) if t < 0.55 else mix((0.5, -1.2), (0.2, 0.2),   # 6.6's sly
+                                                                                 ease(seg(t, 0.55, 0.75)))))   # face; eyes off the crown
         return None, ctx
     if sid == "6.8":                                          # v2: the plant less loud; her eyes on Don (documenting him)
         import bp_set as bp
         ctx.append(faded(bp, "_ficus", 0.80))
         ctx.append(patch(pr, "sofia_ceo", arg_at(99, lambda end: (1.4, -0.1))))
-        return None, ctx
+        ctx.append(sofia_rig_patch())                         # v4 (21 Dec): her Gemini hands in her rig's coordinates
+        return with_sofia_hands(A1.SHOTS["6.8"](), "S68"), ctx
     if sid == "6.7b":                                         # eyes up to Father, then the line
         sp67b = A1.SHOTS["6.7b"]()
         u = ease(seg(t, 0.0, 0.25))

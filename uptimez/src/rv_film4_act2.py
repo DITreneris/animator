@@ -20,7 +20,7 @@ import rv_film4_act1 as F
 import rv_board4_act2 as A2
 import rv_board4_act1 as A1
 
-V = "v5"
+V = "v6"
 ease, seg = F.ease, F.seg
 
 
@@ -79,6 +79,33 @@ def sofia_drop(t):
     return wrap, sq
 
 
+
+@contextlib.contextmanager
+def sofia_rig_patch():
+    """21 Dec (Tomas: "Sofía's hand with the pearl plays badly"): her Gemini hands (rv_patch, row 52) laid in her rig's
+    coordinates, not on the screen: the screen-space patch slid under the film's camera and drift."""
+    import rv_board4_patch as P
+    keep = P.ON[0]
+    P.ON[0] = False
+    try:
+        yield
+    finally:
+        P.ON[0] = keep
+
+
+def with_sofia_hands(sp, pid):
+    import rv_gemini_hands as gh
+    import rv_board4_act2 as A2_
+    d0 = sp["draw"]
+
+    def draw(k):
+        h = d0(k)
+        gh.paste_pose(k, pid, A2_.SOF_25[0], A2_.SOF_25[1], A2_.SOF_S)
+        return h
+    sp = dict(sp)
+    sp["draw"] = draw
+    return sp
+
 def beats(sid, t, dur):
     import rv_poses as rpo
     ctx = []
@@ -129,7 +156,8 @@ def beats(sid, t, dur):
         e = ease(seg(t, 0.9, 1.3))
         ctx.append(patch(A2, "flat_face", lambda keep: (lambda k, sx, sy, look=(0, 0):
                                                        keep(k, sx, sy, (lerp(1, -1, e), lerp(0.3, -0.6, e))))))
-        return sp, ctx
+        ctx.append(sofia_rig_patch())                         # v6 (21 Dec): her Gemini hands in her rig's coordinates
+        return with_sofia_hands(sp, "S25"), ctx
     if sid == "2.5i":
         import rv_gemini_hands as gh
 
