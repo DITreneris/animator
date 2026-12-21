@@ -29,3 +29,22 @@ Shared misreads and jumps (staging faults):
 - **The report's tail on the floor (#193–196): "a floor marking / tape / receipt"; never seen printed (3/3).** The 5.2 unfurl doesn't carry over to Act VI: at 4 fps it is not seen, and the tail's shape on the floor differs.
 - **7.1a: "Don suddenly has papers and a mug" (3/3).**
 - **2.1: Sofía in the throne with no entrance (3/3)**, after the 1.7 close-up.
+
+## Round 2 (rough cut v7, 3 new viewers A2 B2 C2, same generic prompt + 5 targeted questions)
+
+| Beat | v1 | A2 | B2 | C2 | Verdict |
+|---|---|---|---|---|---|
+| 1 fall, Father, TODAY | 3/3 | read | read | read | **read 3/3** |
+| 2 Sofía in the throne, the card to her, the tear | 3/3 | read ("pins a badge ON it") | half ("made HR or fired?") | read ("pulls the badge off") | **read 2.5/3**; the card's direction ambiguous 2/3 |
+| 3 approves without looking; red; the catch | 0/3 | "no, he doesn't look" | "sees the screen, the press has no face" | "glances, approves without really checking" | **partial, up from 0**: blind approval 2/3; whose finger 3/3 unclear (the insert has no face); the red needle 0/3; the catch read as "the big guy gets his coffee" 3/3 |
+| 4 the robot works for nothing, Father sees it | partial | read | read | read | **read 3/3** (UPTIME / SALARY $0, Father with the robot) |
+| 5 the approver is Don, he holds back; tomorrow; loop | partial (anger 3/3) | "smug relief: the robot's the approver, not my problem" | "seriously? then smug" | "wait, that's me? they still need me" | **mostly read**: 6.6/6.7 no longer read as anger (0/3); the anger moved to 6.7b's "hard" face (#193-197) 3/3. Loop 3/3 |
+
+About 4 of 5 for A2 and C2, 3.5 for B2: borderline, up from 3 + two halves.
+
+Shared (staging):
+- The robot still "pops" where the 4 fps grid catches one tile: 2.3 (#47->48, 3/3; the roll is 0.5 s), 6.10b exit (#208->209, 3/3: behind Don on the second tile), 5.2 (#122-124, 2/3, behind Don), into the throne over a cut (#160->161, 2/3), the opening's peek then gone (3/3).
+- 6.3a: Sofía's 0.4 s two-shot read as a one-frame flash (3/3).
+- Father at the coffee group with no entrance (#93->94, 3/3); Don floor -> standing (#121->122) and standing -> asleep in the throne (#212->213) over act cuts (3/3).
+- The mug "floats" by Don on the floor in the opening (2/3); a grey thing on the floor at the end (the folded stool?) not in frame 0 (2/3).
+- 5.1: "holds it against its chest" 3/3 (fixed: v1 read "hands her a paper").

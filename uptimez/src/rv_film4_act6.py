@@ -25,10 +25,10 @@ import rv_film4_life as L
 import rv_board4 as B
 import robot_ps as rp
 
-V = "v4"
+V = "v5"
 ease, seg, lerp = F.ease, F.seg, F.lerp
 
-SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.40, []), ("6.3b", 0.40, []), ("6.4", 1.20, []),
+SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.70, []), ("6.3b", 0.40, []), ("6.4", 1.20, []),
          ("6.5", 1.00, []), ("6.6", 0.80, []), ("6.7", 1.20, []), ("6.8", 0.80, []),
          ("6.7b", 1.38, [("6.7b_don", 0.30, "don")]), ("6.9", 1.00, []), ("6.10a", 0.90, []), ("6.10b", 1.00, [])]
 
@@ -136,7 +136,7 @@ def dawn_face(**p):
             c.move_to(9, y - 17 + 5 * bd - bu); c.line_to(26, y - 17 - bu - 0 * bd); c.stroke()     # his right brow
             my = y + 28
             if kit.MOUTH[0]:
-                o = kit.MOUTH[0]
+                o = kit.MOUTH[0] * p.get("talk", 1.0)          # v5: a smaller mouth while he talks (6.7b: not a shout)
                 kit.ellipse(k, 0, my + 1, 8 + 4 * o, 3 + 8 * o, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
                 return
             m = p.get("mouth", "flat")
@@ -360,7 +360,9 @@ def beats(sid, t, dur):
     if sid == "6.7b":                                         # eyes up to Father, then the line
         sp67b = A1.SHOTS["6.7b"]()
         u = ease(seg(t, 0.0, 0.25))
-        ctx.append(patch(M, "don", arg_at(4, lambda end: mix((0.6, -0.2), end, u))))
+        ctx.append(dawn_face(ps=5.0, brow_up=8.0, lower_lid=0.15, mouth="side", talk=0.45))
+        ctx.append(patch(L, "DON_MOUTH_SCALE", lambda keep: [0.62]))   # v5 (cold test 2: "hard" read as
+        ctx.append(don_face_look(lambda end: mix((0.6, -0.2), (1.4, -0.7), u)))    # shouting 3/3): 6.6's sly face, asking
         return sp67b, ctx
     if sid == "6.9":                                          # seg2: seated, dead still; then up and aside
         if t < 0.40:
@@ -416,16 +418,18 @@ def beats(sid, t, dur):
         d0 = sp["draw"]                                       # stays on its mark from 6.9, eyes after Father
 
         ax, af = M.ROBOT_ASIDE                                # v4 (Tomas A): once Father is gone it rolls out to screen
-        ur = seg(t, 0.35, 1.0)                                # left, past the throne's foot and behind Don (his plane is
+        ur = seg(t, 0.15, 1.0)                                # v5 (cold test 2: behind Don it "vanished"): from 0.15, in front                                # left, past the throne's foot and behind Don (his plane is
         xr = ax + (EXIT_X - ax) * ur * ur                     # nearer): 7.1a has no robot, so it leaves, not vanishes
         tilt = -0.08 * math.sin(math.pi * min(1.0, ur * 1.6))
 
+        fr = af + 34 * ease(seg(t, 0.15, 0.45))              # a step nearer the camera than Don's feet (528): in front
+
         def draw(k):
-            B.contact(k, xr, af, 26)
-            with M.RL.no_badge():
-                o = rp.robot(k, xr, af, 0.48, arms=((-14, 78), (14, -78)) if t >= 0.35 else None, tilt=tilt,
-                             look=mix((1, 0), (1.5, 0.1), u) if t < 0.35 else (-1, 0))
             h = d0(k)
+            B.contact(k, xr, fr, 26)
+            with M.RL.no_badge():
+                o = rp.robot(k, xr, fr, 0.48, arms=((-14, 78), (14, -78)) if t >= 0.15 else None, tilt=tilt,
+                             look=mix((1, 0), (1.5, 0.1), u) if t < 0.15 else (-1, 0))
             h["robot"] = o["head"]
             return h
         sp["draw"] = draw

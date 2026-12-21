@@ -968,5 +968,36 @@
    "lean": 0.0
   },
   "note": "21 Dec: rv_patch_6.8.png (15 Dec Gemini, row 52) laid in Sofia's rig coordinates in the film (the screen-space patch slid under the film's cameras)"
+ },
+ "S21": {
+  "who": "sofia",
+  "shot": "2.3",
+  "shots": [
+   "2.1",
+   "2.3",
+   "2.4"
+  ],
+  "cam": [
+   434,
+   418.7,
+   3.74
+  ],
+  "shot_cam": [
+   520,
+   400,
+   1.7
+  ],
+  "head": [
+   430,
+   348.7
+  ],
+  "anchor": {
+   "x": 430,
+   "feet": 476.54,
+   "s": 0.47,
+   "pose": "hold",
+   "lean": 0.0
+  },
+  "note": "21 Dec: Sof\u00eda seated in the throne, both hands on the HR clipboard in her lap (Gemini)"
  }
 }

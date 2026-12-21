@@ -20,7 +20,7 @@ import rv_film4_act1 as F
 import rv_board4_act2 as A2
 import rv_board4_act1 as A1
 
-V = "v6"
+V = "v7"
 ease, seg = F.ease, F.seg
 
 
@@ -32,6 +32,7 @@ def lerp(a, b, u):
 SHOTS = [("2.1", 1.40, []), ("2.3", 1.00, []), ("2.4", 0.60, []), ("2.5i", 0.60, []),
          ("2.5", 1.47, [("2.5", 0.15, "sofia")]), ("2.6", 1.40, [])]
 T0 = 10.18
+SEATED_HANDS = {"2.1", "2.3", "2.4"}   # 21 Dec: Sofía in the throne, Gemini hands (S21)
 ROLL_23 = 200.0
 ROBOT_25_DX = 14                  # v3: 20 -> 14 (21 Dec): at 20 the plant's leaves sat on its antenna
 
@@ -106,9 +107,28 @@ def with_sofia_hands(sp, pid):
     sp["draw"] = draw
     return sp
 
+
+def sofia_seated_hands():
+    """21 Dec (Tomas: "Sofía's first shot: a bad hand"): her seated hands = the Gemini paint S21 (both hands on the
+    clipboard's lower edge in her lap), laid over the throne rig in the rig's coordinates (anchor in poses.json)"""
+    import rv_gemini_hands as gh
+
+    def wrap(keep):
+        def sofia_throne(k, *a, **kw):
+            o = keep(k, *a, **kw)
+            an = gh._meta()["S21"]["anchor"]
+            gh.paste_pose(k, "S21", an["x"], an["feet"], an["s"])
+            return o
+        return sofia_throne
+    return patch(A2, "sofia_throne", wrap)
+
 def beats(sid, t, dur):
+    if sid in SEATED_HANDS:
+        ctx0 = [sofia_seated_hands()]
+    else:
+        ctx0 = []
     import rv_poses as rpo
-    ctx = []
+    ctx = list(ctx0)
     if sid == "2.1":
         wrap, _ = sofia_drop(t)
         ctx.append(patch(A2, "sofia_throne", wrap))
@@ -127,10 +147,10 @@ def beats(sid, t, dur):
         ctx.append(patch(RL, "sofia_in_throne", lambda keep: (lambda k, face="smile", look=(0, -0.3):
                                                              keep(k, "interested", (0.7, 0.7)))))   # eyes down to its card
         sp23 = with_don(A2.s23())                          # v2 (Q3 A): Don still on the floor beside it
-        u = ease(seg(t, 0.0, 0.50))                          # v5 (21 Dec, cold test 3/3 "pops in"): from past the frame's
+        u = ease(seg(t, 0.0, 0.75))                          # v7 (cold test 2: 0.50 caught one tile); v5 (21 Dec, cold test 3/3 "pops in"): from past the frame's
         x0, f0 = A2.ROBOT_AT                                  # left edge (W: 520 - 540/2/1.7 = 361), not 28 units off its mark
         ctx.append(patch(A2, "ROBOT_AT", lambda keep: (x0 - ROLL_23 * (1 - u), f0)))
-        if t >= 0.65:
+        if t >= 0.85:
             ctx.append(patch(A2, "robot_with_report", lambda keep: (lambda k, x, f, look=(1, -0.3), badge=True, out=True:
                                                                    keep(k, x, f, look, badge, False))))
         import rv_gemini_hands as gh
