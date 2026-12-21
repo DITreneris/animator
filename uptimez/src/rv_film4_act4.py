@@ -18,11 +18,11 @@ import sys
 import rv_film4_act1 as F
 import rv_board4_act1 as A1
 
-V = "v2"
+V = "v3"
 ease, seg = F.ease, F.seg
 
 SHOTS = [("4.2b a", 2.45, [("4.2", 0.15, "father"), ("4.2b_don", 1.82, "don")]),
-         ("4.2b b", 0.73, [("4.2b_don", 1.82 - 2.45, "don")]),
+         ("4.2b b", 0.45, [("4.2b_don", 1.82 - 2.45, "don")]),
          ("4.4a", 1.36, [("4.4", 0.50, "pam")]),
          ("4.4b", 1.36, [("4.4", 0.50 - 1.36, "pam")])]
 

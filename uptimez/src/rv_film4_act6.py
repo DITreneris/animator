@@ -25,12 +25,12 @@ import rv_film4_life as L
 import rv_board4 as B
 import robot_ps as rp
 
-V = "v5"
+V = "v6"
 ease, seg, lerp = F.ease, F.seg, F.lerp
 
-SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.70, []), ("6.3b", 0.40, []), ("6.4", 1.20, []),
-         ("6.5", 1.00, []), ("6.6", 0.80, []), ("6.7", 1.20, []), ("6.8", 0.80, []),
-         ("6.7b", 1.38, [("6.7b_don", 0.30, "don")]), ("6.9", 1.00, []), ("6.10a", 0.90, []), ("6.10b", 1.00, [])]
+SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.70, []), ("6.3b", 0.40, []), ("6.4", 0.90, []),
+         ("6.5", 1.00, []), ("6.6", 0.80, []), ("6.7", 0.90, []), ("6.8", 0.60, []),
+         ("6.7b", 1.20, [("6.7b_don", 0.30, "don")]), ("6.9", 1.00, []), ("6.10a", 0.90, []), ("6.10b", 1.00, [])]
 
 
 @contextlib.contextmanager
@@ -437,13 +437,19 @@ def beats(sid, t, dur):
     return None, ctx
 
 
+import rv_props as _pr
+_pr.CEO_FACE[0] = 1.35            # v6 (outside review 2): Don's face on APPROVER: CEO +35 %
 SOF_AIR = 12
 EXIT_X = 240.0                    # 6.10b: past WX's left edge (480 - 540/2/1.3 = 272) by the robot's width
 
 
+REMAP = {"6.4": 1.20 / 0.90}      # v6 (outside review 2, polish: the realisation -0.8 s): its moves played faster
+
+
 def beats_w6(sid, t, dur):
     """v3 (camera audit): on W6 the run's pull shows Pam's near hand at her desk: listed for the hand gate"""
-    sp, ctx = beats(sid, t, dur)
+    q = REMAP.get(sid, 1.0)
+    sp, ctx = beats(sid, t * q, dur * q)
     if sid == "6.9":
         sp = dict(sp) if sp is not None else A1.SHOTS[sid]()
         if "pam" not in sp.get("hands", ""):

@@ -77,6 +77,9 @@ def heads_world(sid):
     return out, cam
 
 
+AVOID_NOW = []       # opt-in: extra rects (px) a bubble must not cover in this frame (E16 v9: a hand and its mug)
+
+
 def bubble(src, out, text, who, heads):
     head = heads.get(who)
     if head is None:
@@ -103,10 +106,10 @@ def _bubble(src, out, text, who, heads, above, top_only=False):
         speech.ROBOT[0] = mono; speech.TOP_FIRST[0] = top
         try:
             box, tip = speech.draw(k, text, head, above=above, mono=mono, name=NAMES[who], others=others,
-                                   avoid=[speech_gate.RAIL])
+                                   avoid=[speech_gate.RAIL] + list(AVOID_NOW))
         finally:
             speech.ROBOT[0] = False; speech.TOP_FIRST[0] = False
-        faults = speech_gate.check(im, box, tip, others + [head], above=above, before=before, avoid=[speech_gate.RAIL],
+        faults = speech_gate.check(im, box, tip, others + [head], above=above, before=before, avoid=[speech_gate.RAIL] + list(AVOID_NOW),
                                    fill=speech.TINT if mono else None) if tip is not None else []
         if not faults:
             im.write_to_png(out)

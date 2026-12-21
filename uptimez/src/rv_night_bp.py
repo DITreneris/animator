@@ -83,11 +83,41 @@ def _hsv_scale(col, v, sat):
     return tuple(min(1.0, max(0.0, (m + (c_ - m) * sat) * v)) for c_ in col)
 
 
+PAM_VISIBLE = [False]   # 21 Dec, opt-in (E16 v9, outside review 2: "Pam's legs bleed through the desk"): her mask
+                        # only where she is seen (the set drawn with and without her); False: her whole figure, as before
+_VIS = {}
+
+
+def _pam_visible(cam):
+    key = tuple(round(v, 3) for v in cam)
+    if key not in _VIS:
+        def shot(with_pam):
+            sf = cairo.ImageSurface(cairo.FORMAT_RGB24, 540, 960)
+            k = kit.Ctx(cairo.Context(sf), 0)
+            keep = S.pam
+            if not with_pam:
+                S.pam = lambda k_: None
+            try:
+                S.scene(k, cam)
+            finally:
+                S.pam = keep
+            sf.flush()
+            return np.ndarray((960, sf.get_stride() // 4, 4), np.uint8, sf.get_data())[:, :540, :3].astype(np.int16)
+        d = np.abs(shot(True) - shot(False)).max(axis=2) > 6
+        if len(_VIS) > 64:
+            _VIS.clear()
+        _VIS[key] = d
+    return _VIS[key]
+
+
 def _pam_mask(cam):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
     k = kit.Ctx(cairo.Context(s), 0)
     k.c.save(); S.R.view(k.c, *cam); S.pam(k); k.c.restore(); s.flush()
-    return np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, 3].astype(np.float64) / 255.0
+    m = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, 3].astype(np.float64) / 255.0
+    if PAM_VISIBLE[0]:
+        m = m * _pam_visible(cam)
+    return m
 
 
 def _face_lift(s, cam):

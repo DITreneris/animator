@@ -22,6 +22,8 @@ import rv_board4  # noqa: F401
 import rv_board4_all as ALL
 import rv_board4_act1 as A1
 import rv_film4_life as L
+import rv_night_bp as _N
+_N.PAM_VISIBLE[0] = True         # 21 Dec (outside review 2): Pam's lift only where she is seen (the desk opaque)
 import rv_film4_seg1 as S1
 import rv_talkboard2 as T
 

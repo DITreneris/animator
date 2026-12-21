@@ -24,10 +24,11 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-review")
 FPS, SR = 30, 48000
-V = "v8"
+V = "v9"
+AVOID = {}                        # v9: the "Thank you, Dad." avoid (318, 445, 425, 505): no place found, 2 tries; open   # v9 (outside review 2): "Thank you, Dad." off the Client's arm and mug
 WORK = "/tmp/rv_roughcut"
 ACTS = [(1, "/tmp/rv_act1"), (2, "/tmp/rv_act2"), (3, "/tmp/rv_act3"), (4, "/tmp/rv_act4"), (5, "/tmp/rv_act5"),
-        (6, "/tmp/rv_act6_v5"), (7, "/tmp/rv_act7_v3")]
+        (6, "/tmp/rv_act6_v6"), (7, "/tmp/rv_act7_v3")]
 EXTRA_LINES = [("3.3", "3.3", None, "3.3", None), ("5.1", "5.1", 0.30, "5.1", "robot")]   # (shot, key, at, , who)
 
 import da_animatic as DA                                        # noqa: E402  the episode-15 synths
@@ -41,6 +42,19 @@ def sfx():
     chime = lambda: S.seq((0, 0.45 * S._tone(1320, 0.5, 0.25)), (0.14, 0.45 * S._tone(990, 0.6, 0.3)))
     buzz = lambda: 0.35 * np.sign(np.sin(2 * np.pi * 110 * np.arange(int(0.28 * SR)) / SR)) * S._env(int(0.28 * SR), 0.01, 0.2)
     blip = lambda: 0.3 * S._tone(1800, 0.07, 0.03)
+
+    def roll(sec, g):                                         # casters on the floor: a low rumble, rising then fading
+        n = int(sec * SR)
+        return g * S._lp(S._noise(sec), 18)[:n] * S._env(n, 0.05, sec * 0.5)
+
+    def creak(sec, g):                                        # leather / a chair: a slow, slightly rough sweep
+        return g * (S._sweep(190, 140, sec, sec * 0.8) * 0.8 + 0.2 * S._lp(S._noise(sec), 40)[:int(sec * SR)])
+
+    def bed(sec):                                             # a fridge-like hum: 55 Hz + 110 Hz, soft in and out
+        n = int(sec * SR)
+        tt = np.arange(n) / SR
+        env = np.minimum(1.0, np.minimum(tt / 0.4, (sec - tt) / 0.6))   # flat, 0.4 s in and 0.6 s out
+        return 0.025 * (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 110 * tt)) * env
     return [
         ("1.1a", 0.05, servo(0.30, 320, 380, 0.25), 1.0),                 # a soft servo (the gripper)
         ("1.1c", 0.45, S.click(1400, 0.015), 0.8),                       # the lever's click
@@ -88,6 +102,20 @@ def sfx():
         ("7.1b", 0.90, 0.3 * S.noise_burst(0.15, 3, 0.08), 1.0),         # paper
         ("7.2", 0.15, servo(0.70, 300, 340, 0.15), 1.0),                 # a subtle servo
         ("7.2", 1.28, 0.35 * S._tone(4200, 0.04, 0.008), 1.0),           # a dry metal tik (the grip, not the press)
+        # v9 (outside review 2, "it sounds like an animatic"): five physical sounds and a bed under the realisation
+        ("1.1b1", 0.00, roll(0.55, 0.30), 1.0),                          # the throne's casters roll
+        ("1.1c", 0.47, 0.45 * S.thud(320), 1.0),                         # the lever's mechanism (with its click)
+        ("7.2", 1.32, 0.35 * S.thud(320), 1.0),                          # the same mechanism as it grips: into the seam
+        ("1.4b", 0.06, S.pings(2, 3000, 3600, 0.04) * 0.40, 1.0),        # the folding chair's metal
+        ("6.10b", 0.02, S.pings(2, 3000, 3600, 0.04) * 0.40, 1.0),       # and folded again
+        ("2.1", 0.02, creak(0.35, 0.28), 1.0),                           # Father has just sat: his chair creaks
+        ("5.3", 0.55, 0.22 * S.noise_burst(0.30, 3, 0.18), 1.0),         # the invoice's paper
+        ("5.4", 0.10, 0.22 * S.noise_burst(0.30, 3, 0.18), 1.0),         # into the pocket
+        ("6.1", 0.05, creak(0.40, 0.30), 1.0),                           # the throne's leather under the robot
+        ("6.9", 0.45, creak(0.35, 0.28), 1.0),                           # and as it gets up
+        ("6.3a", 0.00, bed(5.70), 1.0),                                  # a low room hum under the silence (6.3a-6.8)
+        ("6.5", 0.04, 0.45 * S._tone(3600, 0.035, 0.006), 1.0),          # the finger stops: a dry tick
+        ("6.6", 0.30, 0.20 * S._tone(2400, 0.03, 0.006), 1.0),           # his eyes jump to the crown: a softer tick
     ]
 
 
@@ -226,6 +254,7 @@ def bubbles(rows, meta, pick, acts, frames):
         src = frames[i0]
         heads = heads_at(a, mods[a], sid, on - s0, dur)
         out = os.path.join(WORK, "b_%s_%s.png" % (sid.replace(" ", "_"), key))
+        T2.AVOID_NOW[:] = AVOID.get(sid, [])               # v9: extra rects a bubble must not cover (a hand, a prop)
         f = T2.bubble(src, out, meta[key]["text"], who, heads)
         if f and who in ("don", "robot"):                 # v2: above failed (a face in the way): beside, as the others
             f = T2._bubble(src, out, meta[key]["text"], who, heads, None)
