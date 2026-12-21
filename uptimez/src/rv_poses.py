@@ -153,6 +153,9 @@ def don_sprawl(k, var="A", s=0.60, face="squint", report=False, arms=None, hands
         c.save(); c.translate(hx + 6, hy - 40 * s); c.rotate(-0.1); c.scale(1.0, 0.7)
         import rv_props as pr
         pr.report(k, 0, 0, 1.1); c.restore()
+        import rv_gemini_hands as gh
+        c.save(); c.rectangle(hx - 400, hy - 2000, 800, 2000 + 4 * s); c.clip()   # opt-in (E16, 20 Dec): the
+        gh.relay_over_report(k); c.restore()                                    # Gemini hand and mug on the report
     c.restore()
     return o
 
@@ -205,10 +208,16 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
     feet_x = hip_x - w * s                                  # the virtual feet, turned: to screen right of the belt
     lift = 10 * s                                           # his back's thickness off the floor
     oy = floor - lift
+    import rv_gemini_hands as gh
+    gem = None if (cup or hold) else gh.back_pid(arm)
+    wm = c.get_matrix()
     c.save(); c.translate(feet_x, oy); c.rotate(a); c.translate(-feet_x, -oy)
-    c.save(); c.rectangle(feet_x - 400, oy - 2000, 800, 2000 + w * s + 2); c.clip()
-    o, held = rh.without_hands(k, lambda: dp.don(k, feet_x, oy, s, arm, face, look or (0, 0.4 if var == "C" else 0),
-                                                 hands=False), (1,) if (cup or hold) else ())
+    c.save(); c.rectangle(feet_x - 400, oy - 2000, 800, 2000 + w * s + 2); c.clip()        # opt-in (E16, 20 Dec): Don on his back, Gemini's hands
+    mat = []
+    def _don():
+        mat.append(c.get_matrix())
+        return dp.don(k, feet_x, oy, s, arm, face, look or (0, 0.4 if var == "C" else 0), hands=False)
+    o, held = rh.without_hands(k, _don, (0, 1) if gem else ((1,) if (cup or hold) else ()))
     c.restore(); c.restore()
     def r(px, py):
         dx, dy = px - feet_x, py - oy
@@ -227,6 +236,12 @@ def don_on_back(k, x, floor, s=0.60, var="A", cup=True, arm=(-8, 0, 92, 2), cup_
             dp._cap(c, [(hip_x, y0), (fx, fy)], 30 * s, col)
         kit.cut(k, [(fx - 2 * s, fy - 24 * s), (fx + 12 * s, fy - 22 * s), (fx + 14 * s, fy + 12 * s),
                     (fx - 2 * s, fy + 12 * s)], SHOE, shadow=False, lw=2)          # the shoe, toe up
+    if gem and not gh.DRY[0]:                               # laid after the legs, outside the belt's clip
+        c.save(); c.set_matrix(wm); gh.mug_floor(k, gem, x, floor); c.restore()   # opt-in (E16, 20 Dec, Tomas "C"):
+        c.save(); c.set_matrix(mat[-1])                     # his mug beside his hand, under his fingertips
+        if gh.paste_pose(k, gem, feet_x, oy, s):
+            gh.PASTED.append(("don", gem))
+        c.restore()
     hx, hy_ = r(*o["head"][:2])
     if hold:                                                # opt-in (E16 board v4): hold(k, hand) draws the thing and
         hold(k, held[1])                                    # the canon hand on it (a glass along the forearm: `fist`)
@@ -261,7 +276,12 @@ def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.
     c.save(); c.rectangle(x - 400, (neck if head_level else seat_y - 2000), 800,
                           (seat_y + 2 - neck) if head_level else 2000 + 2); c.clip()
     held = {}
-    if hold:                                                # a hand that holds: the rig's own is not drawn there (rv_hands)
+    import rv_gemini_hands as gh
+    gem = gh.seated_pid(arms, hands, hold)                  # opt-in (E16, 20 Dec): the Gemini cut-out, laid after the legs
+    if gem:
+        with gh.record_father() as rec:
+            o = rh.father(k, x, vfeet, s, hands=hands, pose=arms, look=look)
+    elif hold:                                              # a hand that holds: the rig's own is not drawn there (rv_hands)
         o, held = rh.without_hands(k, lambda: dc.father(k, x, vfeet, s, pose=arms, look=look), hold, hands)
     else:
         o = rh.father(k, x, vfeet, s, hands=hands, pose=arms, look=look)
@@ -294,6 +314,8 @@ def father_folding(k, x, floor, s, var="A", lean_side=0.0, chair_s=0.9, look=(0.
         kit.cut(k, [(ax - 12, ay + 2), (ax + 26, ay + 4), (ax + 28, ay + 14), (ax - 14, ay + 14)], (0.05, 0.05, 0.06),
                 shadow=False, lw=2)                          # the shoe, toe to screen right
     c.restore()
+    if gem:
+        gh.paste_at(k, gem, rec)
     hx, hy = o["head"][:2]
     dx, dy = hx - x, hy - seat_y
     return dict(head=(x + dx * math.cos(lean) - dy * math.sin(lean), seat_y + dx * math.sin(lean) + dy * math.cos(lean)), held=held)

@@ -87,11 +87,30 @@ def s52():
 def s53():
     def draw(k):
         B.contact(k, S.MARKS["chair"][0], S.MARKS["chair"][1], 34)
-        of = rpo.father_folding(k, S.MARKS["chair"][0], S.MARKS["chair"][1], B.F_S, "A", chair_s=B.CS,
-                                look=(-0.6, 0.6), arms=(-30, -125, 30, -26), hold=(0,),
-                                chair_fn=lambda k_, x, f: p2.chair(k_, x, f, B.CS, "fixed"))
-        RL.held_sheet(k, of["held"][0], lambda k_, P: p2.invoice(k_, P[0], P[1] + 58 * 0.42, 0.42, ang=0.0),
-                      "the invoice", 19, 49, pose="PINCH")
+        import rv_gemini_hands as gh
+        gem = "FS3" in gh.POSES_ON                             # 20 Dec (step 7, G3): both hands = the Gemini paint
+        rec = gh.record_father() if gem else None
+        if gem:
+            rec.__enter__()
+        try:
+            of = rpo.father_folding(k, S.MARKS["chair"][0], S.MARKS["chair"][1], B.F_S, "A", chair_s=B.CS,
+                                    look=(-0.6, 0.6), arms=(-30, -125, 30, -26), hold=(0, 1) if gem else (0,),
+                                    chair_fn=lambda k_, x, f: p2.chair(k_, x, f, B.CS, "fixed"))
+        finally:
+            if gem:
+                rec.__exit__(None, None, None)
+        sheet = lambda k_, P: p2.invoice(k_, P[0], P[1] + 58 * 0.42, 0.42, ang=0.0)
+        if gem:                                                 # the invoice where the canon's hold puts it, no hand;
+            import canon_hands as ch_                           # then the painted hands over it
+            keep = ch_.sheet_hold; ch_.sheet_hold = lambda *a, **kw: None
+            try:
+                with rh.second_pass():
+                    RL.held_sheet(k, of["held"][0], sheet, "the invoice", 19, 49, pose="PINCH")
+            finally:
+                ch_.sheet_hold = keep
+            gh.paste_at(k, "FS3", rec)
+        else:
+            RL.held_sheet(k, of["held"][0], sheet, "the invoice", 19, 49, pose="PINCH")
         B.contact(k, ROBOT_AT[0], ROBOT_AT[1], 26)
         with RL.no_badge():
             o = rp.robot(k, ROBOT_AT[0], ROBOT_AT[1], 0.48, arms=((-8, 0), (70, 80)), look=(1, -0.3))
@@ -265,12 +284,17 @@ def s510():
         import hands_lr
         hands_lr.figure()
         B.contact(k, DON_510[0], DON_510[1], 34)
+        import rv_gemini_hands as gh
+        gem = "D-510" in gh.POSES_ON                           # 20 Dec (step 7b, D4): both hands = the Gemini paint
         o, held = rh.without_hands(k, lambda: dp.don(k, DON_510[0], DON_510[1], 0.60, pose, "grin", (1, -0.2),
-                                                     hands=False), (1,))
+                                                     hands=False), (0, 1) if gem else (1,))
         hh = held[1]
         x, y, d, w = rh._local(k, hh)
         rh.prop(k, "the throne's back", BACK_PT[0][0] - 8, BACK_PT[0][1] - 10, 16, 20)
-        hp.draw(k, "palm", x, y, w, hh["skin"], d, hh["arm"])
+        if gem:
+            gh.lay(k, "D-510", DON_510[0], DON_510[1], 0.60, "don")
+        else:
+            hp.draw(k, "palm", x, y, w, hh["skin"], d, hh["arm"])
         h["don"] = o["head"]
         return h
     return dict(cam=CAM_510, state=dict(tag="TODAY", chair="none", needle="orange", throne_lean=0.14), behind=[],

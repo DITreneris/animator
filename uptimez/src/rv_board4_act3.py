@@ -267,6 +267,9 @@ def s34b():
     def draw(k):
         panel(k, pressed=True)
         w = cups.hand_w(0.60)
+        import rv_gemini_hands as gh
+        if gh.lay_here(k, "D3", "don"):                      # 20 Dec (step 8, D3): his press = the Gemini paint
+            return {}
         ch.tap_insert(k, BUTTON[0], BUTTON[1], "left", w, rk.SKIN, cuff=rk.SHIRT, arm=-1)   # rv_keys: Don's skin, shirt
         import da_hand_gate as g_
         c_ = k.c

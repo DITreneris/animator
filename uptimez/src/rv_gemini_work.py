@@ -163,7 +163,7 @@ def render(pid, hands=True):
     return im.convert("RGB")
 
 
-def cut(pid, gem_path=None, thr=30, grow=70, keep_forearm=False):
+def cut(pid, gem_path=None, thr=30, grow=70, keep_forearm=False, hull=False, body_only=False):
     """-> <pid>_cut.png (1080x1920 RGBA, the new hands only), <pid>_cut_check.png"""
     import numpy as np
     import cv2
@@ -210,6 +210,30 @@ def cut(pid, gem_path=None, thr=30, grow=70, keep_forearm=False):
     sizes = ndimage.sum(m, lab, range(1, n + 1))
     m = np.isin(lab, [i + 1 for i, s_ in enumerate(sizes) if s_ > 800])
     m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=4))
+    if hull:                                                        # 20 Dec (FS1): Gemini redrew the forearm too: take
+        lab2, n2 = ndimage.label(ndimage.binary_dilation(m, iterations=25))   # each hand's whole piece (its convex hull),
+        hm = np.zeros_like(m)                                       # the sleeve and the wall between included
+        for i in range(1, n2 + 1):
+            pts = np.argwhere((lab2 == i) & m)[:, ::-1].astype(np.int32)
+            if len(pts) < 50:
+                continue
+            hl = np.zeros(m.shape, np.uint8)
+            cv2.fillConvexPoly(hl, cv2.convexHull(pts), 1)
+            hm |= hl.astype(bool)
+        m = hm
+    if body_only:                                                   # 20 Dec (F1, F2, F6): from Gemini only his skin, his
+        gi = gem.astype(int)                                        # sleeve and the ink beside them; the held things
+        skin = (gi[..., 0] > 190) & (gi[..., 1] > 140) & (gi[..., 1] < 225) & (gi[..., 2] > 100) & (gi[..., 2] < 200) \
+            & (gi[..., 0] - gi[..., 2] > 35)                       # and the wall stay the film's own
+        sleeve = (gi[..., 0] > 80) & (gi[..., 1] < 60) & (gi[..., 2] < 75) & (gi[..., 0] - gi[..., 1] > 50)
+        body = ndimage.binary_opening(skin | sleeve, iterations=1)
+        ink = gi.max(axis=2) < 110
+        m = ndimage.binary_dilation(m, iterations=8) & (body | (ink & ndimage.binary_dilation(body, iterations=6)))   # the outline on the hull's edge too
+        m = ndimage.binary_closing(m, iterations=1)
+        sk = ndimage.binary_opening(skin, iterations=1) & m          # every hand closed by its outline (the cartoon's
+        rim = ndimage.binary_dilation(sk, iterations=2) & ~sk & ~ink & ~sleeve   # rule): where Gemini's line fell on a
+        gem[rim] = (42, 24, 22)                                    # held thing's edge, it is drawn here, 2 px
+        m |= rim
     m = ndimage.binary_dilation(m, iterations=2)
     al = ndimage.gaussian_filter(m.astype(np.float32), 0.8)
     rgba = np.dstack([gem.astype(np.uint8), (np.clip(al, 0, 1) * 255).astype(np.uint8)])

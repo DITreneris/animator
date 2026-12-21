@@ -185,6 +185,11 @@ def _fit_up():
 # ---- 1.2: Don on his back, the empty cup straight up (canon: a glass along the forearm, `fist`) ----------------------
 def s12():
     def draw(k):
+        import rv_gemini_hands as gh
+        if "D-12" in gh.POSES_ON:                            # 20 Dec (Tomas grill A): his raised cup = the Gemini paint,
+            p2.report(k, B.DON_FLOOR[0] + 70, B.DON_FLOOR[1] + 4, 0.45, u=0.0)   # both hands and the mug one cut-out
+            o = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, ARM_UP[0], ARM_UP[1]))
+            return {"don": o["head"]}
         import da_cups as cups
         import hands_ps as hp
         cups.install()
@@ -255,13 +260,19 @@ def s14b():
         B.contact(k, fx, FATHER_14B[1], 34)
         B.contact(k, CHAIR[0], CHAIR[1], 34)
         p2.chair(k, CHAIR[0], CHAIR[1], CS, "tilt")             # on its mark: the thing first
-        o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_14B[1], B.F_S, pose=pose, look=(0.8, 0.6)), (1,))
+        import rv_gemini_hands as gh
+        gem = "F2" in gh.POSES_ON                              # 20 Dec (step 7, G5): both hands = the Gemini paint
+        o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_14B[1], B.F_S, pose=pose, look=(0.8, 0.6)),
+                                     (0, 1) if gem else (1,))
         import canon_hands as ch
         h1 = held[1]
         P = _corner()
         x_, y_, d_, w_ = rh._local(k, h1)
         rh.prop(k, "the chair's back", P[0] - 6, P[1] - 4, 44 * CS, 30)
-        ch.clutch(k, P[0], P[1], w_, h1["skin"], h1["arm"])
+        if gem:
+            gh.lay(k, "F2", fx, FATHER_14B[1], B.F_S)
+        else:
+            ch.clutch(k, P[0], P[1], w_, h1["skin"], h1["arm"])
         h["father"] = o_f["head"]
         o_d = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, 8, 0), face="neutral",
                               look=(1.0, 0.6))
@@ -299,6 +310,9 @@ def s15(key):
             c.save(); c.translate(LEG[0] + 6, LEG[1] - 2); c.rotate(-0.10)
             p2.wedge(k, 0, 0, CS); c.restore()
             rh.prop(k, "the folded sheet", LEG[0] - 4, LEG[1] - 12, 26, 14)
+            import rv_gemini_hands as gh
+            if gh.lay_here(k, "C3", "client"):                 # 20 Dec: his push = the Gemini paint (hand and sheet)
+                return {}
             _arm_to(k, (LEG[0] + 26, LEG[1] - 2), w, ("pinch", "pinch"))   # try 2: the pinch on the sheet's end,
                                                                           # pushing left along the floor
         else:                                                  # the leg down on the wedge, the hand gone

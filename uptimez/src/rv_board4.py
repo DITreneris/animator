@@ -40,10 +40,17 @@ import rv_gemini_hands as _gh                           # 19 Dec (hands plan ste
 _gh.SOFIA_STAND[0] = True                               # rest hands in pose "stand" = the Gemini cut-out (5.1, 6.3a)
 _gh.install()
 _gh.POSES_ON.add("D-stand")                             # 19 Dec (steps 7b): Don's standing rest = Gemini (rv_gemini_work)
-_gh.POSES_ON.update({"D-sleep", "D-fists"})                # 20 Dec (step 7b): Don asleep on the throne, fists on hips = Gemini
+_gh.POSES_ON.update({"D-12", "D-sleep", "D-fists", "D-palms", "D-52", "D-point", "D-510", "D-report", "D-report2", "D-back", "D-back2", "G7", "D3"})                # 20 Dec (step 7b): Don asleep on the throne, fists on hips = Gemini
 _gh.install_poses()
-_gh.POSES_ON.update({"F5", "F4", "F3", "F3h"})                                # 19 Dec (step 7, Tomas "Taip, imk"): Father at rest = The Big Bang's W2 paint
+_gh.POSES_ON.update({"F5", "F4", "F3", "F3h", "FS2", "FS1", "FS3", "F1", "F2", "F6", "C1", "C3"})                                # 19 Dec (step 7, Tomas "Taip, imk"): Father at rest = The Big Bang's W2 paint
+import bp_set as _bp                                     # 20 Dec (Tomas C: "ją išvis reikia išjungti"): the ARCHIVE shredder
+_bp._shredder = lambda k: None                           # stood in front of Father's chair (its feet 470 behind the box's
+                                                         # 504) and was drawn under it: E16 draws the room without it
+                                                         # (the canon room keeps it; only bp_set's room draw calls it)
+import rv_props2 as _p2
+_p2.FOOT_SHADOWS[0] = True                               # 20 Dec: a contact shadow under each of the chair's feet
 _gh.install_father()
+_gh.install_client()                                     # 20 Dec (step 7): the Client at rest = Gemini (C1)
 F_S = 0.581672                           # Father's rig scale (dh_cast, E12-15)
 CS = S.MARKS["chair"][2]                 # the chair's scale on the set (0.60)
 MID, BACK = S.MID, S.BACK
@@ -67,9 +74,10 @@ def s14a():
         h = {}
         contact(k, 470, 480, 34)
         dc.FATHER_HEM[0] = True; dc.FATHER_STEP[0] = ((-10, 9), (8, 0))   # mid-step: the back foot lifting (lesson 55)
+        gem = "F1" in _gh.POSES_ON                          # 20 Dec (step 7, G5): both hands = the Gemini paint, laid last
         try:
             o_f, held = rh.without_hands(k, lambda: dc.father(k, 470, 480, F_S, pose=(-30, -40, 20, 0), look=(0.6, 1.0)),
-                                         (0,))
+                                         (0, 1) if gem else (0,))
         finally:
             dc.FATHER_STEP[0] = None
         h0 = held[0]                                          # H1: the canon's clutch (v6, with a side), not
@@ -77,7 +85,10 @@ def s14a():
         pr.folding_chair(k, P[0], P[1] + 150 * CS - 2, CS, "folded")          # the thing first
         x_, y_, d_, w_ = rh._local(k, h0)
         import canon_hands as ch
-        ch.clutch(k, P[0], P[1], w_, h0["skin"], h0["arm"])                    # then the fingers over its edge
+        if gem:
+            _gh.lay(k, "F1", 470, 480, F_S)
+        else:
+            ch.clutch(k, P[0], P[1], w_, h0["skin"], h0["arm"])                # then the fingers over its edge
         import da_hand_gate as g_
         g_.prop(k, "the folded chair", P[0] - 14, P[1], 28, 150 * CS) if hasattr(g_, "prop") else None
         dc.FATHER_HEM[0] = False

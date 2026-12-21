@@ -214,7 +214,10 @@ def s25i():
             px = hx - d[0] / n * (0.98 * w) + (-d[1] / n) * i * 0.26 * w
             py = hy - d[1] / n * (0.98 * w) + (d[0] / n) * i * 0.26 * w
             so.pearl(k, px, py, 0.17 * w, 90 + i, lw=1.0)     # try 2b: larger, seen at 270 px
-        ch.pinch(k, hx, hy, w, so.SKIN, d, 1, pose="grip")
+        import rv_gemini_hands as gh
+        gem = gh.lay_here(k, "G7", "sofia")                  # 20 Dec (step 8, G7): her pinch = the Gemini paint
+        if not gem:
+            ch.pinch(k, hx, hy, w, so.SKIN, d, 1, pose="grip")
         import sofia_v4 as sv
         ex = x + 6 + 270 / 5.5                               # the frame's right edge (cam x + half width)
         ty = by - 30                                         # the tip of her ponytail, in at the edge above her arm
@@ -226,8 +229,9 @@ def s25i():
         c.set_source_rgb(*sv.HAIR_SHINE); c.set_line_width(1.2); c.stroke()
         c.restore()
         import da_hand_gate as g_
-        g_.HANDS.append(dict(g="pinch", at=g_._f(c, hx, hy), d=d, d_user=d, arm=1,
-                             w=w * c.get_matrix()[0] / g_.S[0], contacts={"pads": g_._f(c, *tip)}))
+        if not gem:
+            g_.HANDS.append(dict(g="pinch", at=g_._f(c, hx, hy), d=d, d_user=d, arm=1,
+                                 w=w * c.get_matrix()[0] / g_.S[0], contacts={"pads": g_._f(c, *tip)}))
         return {}
     return dict(cam=(x + 6, f - 66, 5.5), state=dict(tag="TODAY", chair="none"), behind=[], draw=draw, insert=True,
                 hands="sofia: -, pinch",
