@@ -106,3 +106,7 @@ close-up through the glass (ON) -> **his eyeline: what he sees, framed by the wi
 watcher's close-up (BACK, held). The eyes only confirm direction; the cut carries "he saw it". The reaction
 library becomes: per watcher, ON and BACK close-ups (eyes variant b, pupils inside the white); per twist, one
 eyeline shot. The eyeline is framed from where the watcher stands: never a view the watcher can't have.
+**The eyeline holds the consequence AND a piece of the person** (Tomas 21 Dec: "gali likti truputis jos, vieno
+objekto neužteks"): never one object alone. The thing the twist is about (the splash, the blank page, the portrait,
+the screen) plus enough of the one who did it to know her: a sleeve and the spoon, a hand on the sheet, the back of a
+head. Her face is not needed, and not shown when the watcher couldn't see it.
