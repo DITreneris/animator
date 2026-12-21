@@ -1,0 +1,338 @@
+[
+ {
+  "file": "myai_R1_bold.png",
+  "who": "myai",
+  "pose": "R1",
+  "style": "bold",
+  "src": "src/sheet1.png",
+  "size": [
+   393,
+   262
+  ],
+  "what": "open claw reaching in sideways, about to grab"
+ },
+ {
+  "file": "myai_R2_bold.png",
+  "who": "myai",
+  "pose": "R2",
+  "style": "bold",
+  "src": "src/sheet1.png",
+  "size": [
+   495,
+   346
+  ],
+  "what": "fist around a pencil, forearm from above"
+ },
+ {
+  "file": "myai_R3_bold.png",
+  "who": "myai",
+  "pose": "R3",
+  "style": "bold",
+  "src": "src/sheet1.png",
+  "size": [
+   399,
+   261
+  ],
+  "what": "open palm up, waiting to receive"
+ },
+ {
+  "file": "myai_R4_bold.png",
+  "who": "myai",
+  "pose": "R4",
+  "style": "bold",
+  "src": "src/sheet1.png",
+  "size": [
+   471,
+   482
+  ],
+  "what": "claw above a pencil over a tray (hand, pencil and tray are separate shapes)"
+ },
+ {
+  "file": "hoody_H13_bold.png",
+  "who": "hoody",
+  "pose": "H13",
+  "style": "bold",
+  "src": "src/sheet2.png",
+  "size": [
+   560,
+   523
+  ],
+  "what": "writing on paper, stroke 1 (paper sheet included)"
+ },
+ {
+  "file": "hoody_H14_bold.png",
+  "who": "hoody",
+  "pose": "H14",
+  "style": "bold",
+  "src": "src/sheet2.png",
+  "size": [
+   577,
+   501
+  ],
+  "what": "writing on paper, stroke 2"
+ },
+ {
+  "file": "hoody_H15_bold.png",
+  "who": "hoody",
+  "pose": "H15",
+  "style": "bold",
+  "src": "src/sheet2.png",
+  "size": [
+   582,
+   477
+  ],
+  "what": "writing on paper, stroke 3"
+ },
+ {
+  "file": "hoody_H16_bold.png",
+  "who": "hoody",
+  "pose": "H16",
+  "style": "bold",
+  "src": "src/sheet2.png",
+  "size": [
+   597,
+   467
+  ],
+  "what": "writing on paper, stroke 4, pencil lifting"
+ },
+ {
+  "file": "hoody_H1_fine.png",
+  "who": "hoody",
+  "pose": "H1",
+  "style": "fine",
+  "src": "src/sheet3.jpg",
+  "size": [
+   704,
+   816
+  ],
+  "what": "holds a phone upright, thumb over the screen"
+ },
+ {
+  "file": "hoody_H2_fine.png",
+  "who": "hoody",
+  "pose": "H2",
+  "style": "fine",
+  "src": "src/sheet3.jpg",
+  "size": [
+   665,
+   767
+  ],
+  "what": "phone lying on the open palm, offered"
+ },
+ {
+  "file": "hoody_H3_fine.png",
+  "who": "hoody",
+  "pose": "H3",
+  "style": "fine",
+  "src": "src/sheet3.jpg",
+  "size": [
+   738,
+   556
+  ],
+  "what": "writing grip, tip down-left"
+ },
+ {
+  "file": "hoody_H4_fine.png",
+  "who": "hoody",
+  "pose": "H4",
+  "style": "fine",
+  "src": "src/sheet3.jpg",
+  "size": [
+   865,
+   469
+  ],
+  "what": "holds a pencil out horizontally, offering it"
+ },
+ {
+  "file": "myai_R1_fine.png",
+  "who": "myai",
+  "pose": "R1",
+  "style": "fine",
+  "src": "src/sheet4.jpg",
+  "size": [
+   756,
+   402
+  ],
+  "what": "open hand reaching in from the left"
+ },
+ {
+  "file": "myai_R2_fine.png",
+  "who": "myai",
+  "pose": "R2",
+  "style": "fine",
+  "src": "src/sheet4.jpg",
+  "size": [
+   836,
+   348
+  ],
+  "what": "holds a pencil horizontally"
+ },
+ {
+  "file": "myai_R3_fine.png",
+  "who": "myai",
+  "pose": "R3",
+  "style": "fine",
+  "src": "src/sheet4.jpg",
+  "size": [
+   726,
+   564
+  ],
+  "what": "open palm up"
+ },
+ {
+  "file": "myai_R4_fine.png",
+  "who": "myai",
+  "pose": "R4",
+  "style": "fine",
+  "src": "src/sheet4.jpg",
+  "size": [
+   796,
+   660
+  ],
+  "what": "places a pencil into a tray"
+ },
+ {
+  "file": "hoody_H9_bold.png",
+  "who": "hoody",
+  "pose": "H9",
+  "style": "bold",
+  "src": "src/sheet5.png",
+  "size": [
+   448,
+   527
+  ],
+  "what": "holds a phone upright, thumb on the send arrow"
+ },
+ {
+  "file": "hoody_H10_bold.png",
+  "who": "hoody",
+  "pose": "H10",
+  "style": "bold",
+  "src": "src/sheet5.png",
+  "size": [
+   400,
+   506
+  ],
+  "what": "holds a phone, back of the phone to us"
+ },
+ {
+  "file": "hoody_H11_bold.png",
+  "who": "hoody",
+  "pose": "H11",
+  "style": "bold",
+  "src": "src/sheet5.png",
+  "size": [
+   554,
+   303
+  ],
+  "what": "writing grip, tip down-left, no paper"
+ },
+ {
+  "file": "hoody_H12_bold.png",
+  "who": "hoody",
+  "pose": "H12",
+  "style": "bold",
+  "src": "src/sheet5.png",
+  "size": [
+   409,
+   340
+  ],
+  "what": "fist"
+ },
+ {
+  "file": "myai_R5_bold.png",
+  "who": "myai",
+  "pose": "R5",
+  "style": "bold",
+  "src": "src/sheet6.png",
+  "size": [
+   491,
+   247
+  ],
+  "what": "holds a phone flat"
+ },
+ {
+  "file": "myai_R6_bold.png",
+  "who": "myai",
+  "pose": "R6",
+  "style": "bold",
+  "src": "src/sheet6.png",
+  "size": [
+   390,
+   454
+  ],
+  "what": "holds a phone upright"
+ },
+ {
+  "file": "myai_R7_bold.png",
+  "who": "myai",
+  "pose": "R7",
+  "style": "bold",
+  "src": "src/sheet6.png",
+  "size": [
+   458,
+   386
+  ],
+  "what": "claw closing on a pencil lying flat"
+ },
+ {
+  "file": "myai_R8_bold.png",
+  "who": "myai",
+  "pose": "R8",
+  "style": "bold",
+  "src": "src/sheet6.png",
+  "size": [
+   469,
+   352
+  ],
+  "what": "holds a pencil like a writer"
+ },
+ {
+  "file": "hoody_H5_bold.png",
+  "who": "hoody",
+  "pose": "H5",
+  "style": "bold",
+  "src": "src/sheet7.png",
+  "size": [
+   585,
+   269
+  ],
+  "what": "holds a phone flat, offering it"
+ },
+ {
+  "file": "hoody_H6_bold.png",
+  "who": "hoody",
+  "pose": "H6",
+  "style": "bold",
+  "src": "src/sheet7.png",
+  "size": [
+   530,
+   351
+  ],
+  "what": "open palm up, offering or receiving"
+ },
+ {
+  "file": "hoody_H7_bold.png",
+  "who": "hoody",
+  "pose": "H7",
+  "style": "bold",
+  "src": "src/sheet7.png",
+  "size": [
+   415,
+   460
+  ],
+  "what": "pencil held upright, tip down"
+ },
+ {
+  "file": "hoody_H8_bold.png",
+  "who": "hoody",
+  "pose": "H8",
+  "style": "bold",
+  "src": "src/sheet7.png",
+  "size": [
+   446,
+   334
+  ],
+  "what": "open pinch, reaching to take"
+ }
+]
