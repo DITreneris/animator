@@ -101,10 +101,10 @@ HF = [(100, -70), 880, 1402]   # Tomas 13 Dec (B, 1 ok): MY AI walked off onto t
 PIG_SILL_X = [700]               # Tomas 13 Dec: the pig on the windowsill (left part, clear of MY AI's head on the sofa)                                                                    # the high-five palm's direction from his shoulder; MY AI's x on the desk
 
 
-def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
+def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0, hoody_dy=0, hoody_gaze=0):
     """Shots 3-4: Hoody up behind the desk, his palm up for the high five; (3) MY AI on the desk, the shut laptop under its arm,
     turning away; (4) the room empty, the palm still up. The pig on the windowsill (Tomas 13 Dec)."""
-    D = SC.DESK; bg(c, 'home'); x, gy, s = SC.CHAIR_X, SC.FLOOR_Y, HS
+    D = SC.DESK; bg(c, 'home'); x, gy, s = SC.CHAIR_X, SC.FLOOR_Y - hoody_dy, HS                 # hoody_dy (T6, opt-in, 0 = as before): his leap onto his toes
     SILL = SC.WIN[1] + SC.WIN[3] + 14                                                    # the sill's top (scene.py: rr at y + h + 14)
     pk = g2.PIG_K * .75; px, py = PIG_SILL_X[0], SILL + 26 - 74 * pk                                   # Tomas 13 Dec: the pig on the windowsill, not in front of his chest
     rr(c, px - 120, SILL - 3, 240, 20, 6); fs(c, hx('d9c2a0'), 5)                          # stage 8 (mute test: 3 of 3 read the pig as floating away): a sill board under it, deep enough to read
@@ -114,7 +114,7 @@ def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
     tR = g2.reach(shR, (shR[0] + HF[0][0], shR[1] + HF[0][1]), .88, L)                                 # hands round: the palm up for the high five, the elbow bent and out
     tL = g2.reach(shL, (shL[0] - 25, shL[1] + 100), .80, L)                                 # the other arm down at his side
     CV.FREE.clear(); CV.FREE.update({1: (tR, g2._lowbend(shR, tR, 112 * s, 104 * s, 1), None, 1), -1: (tL, g2._lowbend(shL, tL, 112 * s, 104 * s, -1), 'mitt', 1)})
-    CV.hoody2(c, x, gy, s, expr, 'light', arms=('free', 'free')); CV.FREE.clear()
+    CV.hoody2(c, x, gy, s, expr, 'light', gaze=hoody_gaze, arms=('free', 'free')); CV.FREE.clear()      # hoody_gaze (T6, opt-in, 0 = as before)
     g2.hoody_arm(c, shR, tR, s, 'fan', -1, q=1, hk=.94)                                   # the audit: the palm 6 % smaller, drawn over the rig's sleeve
     HIGHFIVE_PALM[0] = tR
     c.save(); c.rectangle(0, D['top'] + 2, D['x1'] + 20, H); c.clip(); SC.home(c); c.restore()
@@ -127,10 +127,10 @@ def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
         c.save(); c.translate(hp[0] + 6, hp[1] - 40); c.rotate(-1.35); P.laptop(c, 0, 0, .42, 'shut'); c.restore()
     neck = gy - 476 * s; return (x + (92 * 1.1 * s - 14 * s) + 140 * s, neck + 18 * s - 160 * s)    # the palm
 
-def eva_on_steps(c, expr='amused', shades=True):
+def eva_on_steps(c, expr='amused', shades=True, tilt=0.0, glint=None):
     """Hands round: g2.eva_steps, the one seated-Eva staging for shots 13 and 14."""
     step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4; seat_y = SC.STEPS_TOP + step; feet_y = SC.STEPS_TOP + 3 * step + 26
-    g2.eva_steps(c, SC.STREET_MARKS['eva_seat'][0] - 30, seat_y, feet_y, expr, shades)
+    g2.eva_steps(c, SC.STREET_MARKS['eva_seat'][0] - 30, seat_y, feet_y, expr, shades, tilt, glint)
 
 def m_shot12(c):
     """Eva at the casino door, alone, the shades in her hand; the women and MY AI gone inside (the door lit)."""
@@ -221,7 +221,7 @@ def shots():
         (4, 'HOME CU: his palm (doubt)', vector(lambda c: m_home_highfive(c, False, 'doubt')), (2.0, 500, 1000), 'ITS MONEY', {'Hoody': HO_H, 'palm': (557, 986)}, [], False),
         (5, 'STREET WIDE: the coin', s5, (1.0, 540, 960), 'ITS MONEY', {'Hoody': (360, 1150)}, [], False),
         (6, 'STREET MED: car pulls up (disbelief)', drive, (1.7, 762, 1150), 'ITS MONEY', {'MY AI': (740, 1065), 'Eva': (555, 1044)}, [], False),
-        (7, 'Eva CU in the car', vector(lambda c: g3.T3_frame('drive', car_dx=g3.ACT_DX[0])), (2.4, 800, 1060), 'ITS MONEY', {'Eva': (695, 1044)}, [], False),   # 17 Dec: the car stopped 140 px right (shots 6-9)
+        (7, 'Eva CU in the car', vector(lambda c: g3.T3_frame('drive', car_dx=g3.ACT_DX[0])), (2.2, 790, 1080), 'ITS MONEY', {'Eva': (695, 1044)}, [], False),   # 17 Dec: the car stopped 140 px right (shots 6-9)
         (8, 'STREET MED: the theft (aghast)', vector(lambda c: g3.T3_frame('up')), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_8, 'MY AI': RO_8}, [('Reinvesting.', 'MY AI', (760, 760))], False),
         (9, 'STREET MED: car pulls away right', vector(lambda c: g3.T3_frame('leave', car_dx=40)), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_8, 'MY AI': (905, 1010)}, [], False),
         (10, 'CASINO insert: coin in', casino, (1.0, 540, 960), 'ITS MONEY', {}, [], False),

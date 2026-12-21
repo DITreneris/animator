@@ -71,9 +71,14 @@ def arm(c, q, pose, prop=None):
     hand(c, *h_, t2, q, open_=(pose == 'wait'))
     return h_
 
+SWAY = [None]                                                         # opt-in (MMR v5 stage 10): the film's frame; None = as before
+TALK = [0.0]                                                          # opt-in (MMR v5 stage 10): a film can drive talk per frame from its voice track; 0 = as before
+
+
 def myai(c, x, gy, s, eye='happy', look=(0, 0), arms=('down', 'down'), props=(None, None), rot=0, walk=None, bob=0, tilt=0, turn=0, talk=0.0, droop=0.0):
     """Standing on ground y. arms = (screen-left pose, screen-right pose). rot tips the whole robot about its feet (bow: -.35).
     tilt: head tilt in degrees (limit +-15). turn: -1..1, a three-quarter turn (visor and antenna slide, far ear hides)."""
+    talk = max(talk, TALK[0])
     tilt = max(LIMITS['tilt'][0], min(LIMITS['tilt'][1], tilt))
     c.save(); c.translate(x, gy); c.rotate(rot); c.translate(0, -280 * s - bob - (abs(math.sin(walk)) * 8 * s if walk is not None else 0)); c.scale(s, s); c.set_line_cap(cairo.LINE_CAP_ROUND)
     if walk is None:
@@ -89,6 +94,7 @@ def myai(c, x, gy, s, eye='happy', look=(0, 0), arms=('down', 'down'), props=(No
     c.save(); c.translate(*NECK); c.rotate(math.radians(tilt)); c.translate(-NECK[0], -NECK[1])
     ax = turn * 40
     bx, by = ax + 70 * droop, -140 + 30 * droop                 # droop 0..1: patience running out, the antenna bends over
+    if SWAY[0] is not None: bx += 6 * math.sin(2 * math.pi * SWAY[0] / 45)          # opt-in (MMR v5 stage 10): the antenna sways on the film's clock
     if droop: c.move_to(ax, -90); c.curve_to(ax, -128, bx - 20 * droop, by - 30, bx, by + 8)
     else: c.move_to(ax, -90); c.line_to(ax, -132)
     c.set_source_rgb(*INK); c.set_line_width(9); c.stroke()

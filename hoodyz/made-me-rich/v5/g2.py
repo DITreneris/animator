@@ -429,7 +429,7 @@ def hoody_arm(c, sh, tgt, s, shape='mitt', ts=1, cup=None, q=None, hk=1.0, bd=No
     return wr, d, bottom
 
 
-def hoody_steps(c, x, seat_y, feet_y, cup_state, expr, k=CUP_K_HELD):
+def hoody_steps(c, x, seat_y, feet_y, cup_state, expr, k=CUP_K_HELD, gaze=0):
     """Hoody seated on the steps, ONE function for shots 5, 13 and 14 (it was two copies): the cup in his screen-right
     fist on his knee, the other hand on his knee. Both arms solved in reach and drawn over his legs.
     Returns (the cup's mouth, the cup's bottom)."""
@@ -438,7 +438,7 @@ def hoody_steps(c, x, seat_y, feet_y, cup_state, expr, k=CUP_K_HELD):
     tR = reach(shR, (x + 30 * s, seat_y + 140 * s), .80, L)                                # the cup on his right knee, in front of his jeans (out to the side the cat hid it)
     tL = reach(shL, (x - 60 * s, seat_y + 40 * s), .78, L)                                # the hand on his left knee
     CV.FREE.clear(); CV.FREE.update({1: (tR, _lowbend(shR, tR, 112 * s, 104 * s, 1), None, -1), -1: (tL, _lowbend(shL, tL, 112 * s, 104 * s, -1), None, 1)})
-    c.save(); c.rectangle(0, 0, W, seat_y - 20 * s); c.clip(); CV.hoody2(c, x, gy, s, expr, 'light', arms=('free', 'free')); c.restore(); CV.FREE.clear()
+    c.save(); c.rectangle(0, 0, W, seat_y - 20 * s); c.clip(); CV.hoody2(c, x, gy, s, expr, 'light', arms=('free', 'free'), gaze=gaze); c.restore(); CV.FREE.clear()
     legs_seated(c, x, seat_y, feet_y, s, CV.JEANS, CV.SHOE)
     hoody_arm(c, shL, tL, s, 'mitt', 1, q=-1)
     wr, d, bottom = hoody_arm(c, shR, tR, s, ts=-1, cup=(k, cup_state), q=1)
@@ -501,15 +501,34 @@ def eva_shades_hand(c, x, gy, s, pose, k=.5):
 STEPS_EVA = eva_ph((.35, 1), .70, .3, free_dir=(-.1, 1), free_ratio=.90)                # Tomas 13 Dec: hands apart (they met in her lap as a knot); the rest hand on her lap, the shades hand down at her side, clear of Hoody's sleeve                  # 13-14: phone away, that hand in her lap; the shades in the other
 
 
-def eva_steps(c, ex, seat_y, feet_y, expr='amused', shades=True):
-    """Eva seated on the steps, ONE function for shots 13 and 14 (was two copies)."""
+EVA_SHADES_ON = [True]          # D6a (Tomas 20 Dec, T8 pick D): on the steps (shots 13, 14) the shades are on her face, her hand empty; False = in her hand, as before
+
+
+def eva_steps(c, ex, seat_y, feet_y, expr='amused', shades=True, tilt=0.0, glint=None):
+    """Eva seated on the steps, ONE function for shots 13 and 14 (was two copies). tilt: her head (the chin up, T8);
+    glint: 0..1 a white flash across the lenses (T8), None none."""
     s = ES; egy = seat_y + 300 * s
+    on = shades and EVA_SHADES_ON[0]
     CV.EVA_PH['steps_shades'] = STEPS_EVA
     _ph = CV.phone; CV.phone = lambda *a, **k: None                                       # (2B) the phone put away for these shots
-    c.save(); c.rectangle(0, 0, W * 3, seat_y - 20 * s); c.clip(); CV.eva2(c, ex, egy, s, expr, pose='steps_shades', gaze=14); c.restore()
+    c.save(); c.rectangle(0, 0, W * 3, seat_y - 20 * s); c.clip(); CV.eva2(c, ex, egy, s, expr, pose='steps_shades', gaze=14, head_tilt=tilt); c.restore()
     CV.phone = _ph
     legs_seated(c, ex, seat_y, feet_y, s, CV.SKIN_E, hx('1f2230'), knees=40, skirt=(CV.COAT, CV.SKIN_E))
-    if shades: eva_shades_hand(c, ex, egy, s, 'steps_shades', .5)
+    if on: eva_shades_on(c, ex, egy - 690 * s, s, tilt, glint)
+    elif shades: eva_shades_hand(c, ex, egy, s, 'steps_shades', .5)
+
+
+def eva_shades_on(c, ex, hy, s, tilt=0.0, glint=None, k=.62):
+    """MY AI's gold shades on Eva's face (her head's centre (ex, hy)), turning with her head; glint 0..1 sweeps a white
+    diagonal flash across both lenses."""
+    c.save(); c.translate(ex, hy); c.rotate(tilt); c.translate(4 * s, 6 * s); BL.shades_local(c, k)
+    if glint is not None and 0 <= glint <= 1:
+        c.scale(k, k)
+        for q in (-1, 1): BL.ell(c, q * 38, -8, 29, 25)
+        c.clip(); gx = -110 + 220 * glint
+        c.move_to(gx - 10, 30); c.line_to(gx + 14, 30); c.line_to(gx + 44, -46); c.line_to(gx + 20, -46); c.close_path()
+        c.set_source_rgba(1, 1, 1, .9); c.fill()
+    c.restore()
 
 
 def panel_B(state='landed'):

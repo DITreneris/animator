@@ -171,7 +171,7 @@ Key poses on their frames, hard cuts, no in-betweens. Then, in this order:
 
 ### Stage 9. Hardest-move tests
 
-One short clip each, approved one by one, at 540 px: the bill tug; the coin picked out of the cup; the car's arrival and bounce; the shades lowered; the cup turned over and shaken. Each move in four phases (anticipation, action, overshoot, settle), nobody starting on the same frame.
+One short clip each, approved one by one, at 540 px. Done: the bill tug; the car interior; the coin picked out of the cup (M2); the street staging of shots 6, 8 and 9 (the car's arrival and bounce). Left (Tomas 19 Dec, D2, riskiest first, D4): T7 the swing (shot 11), T9 the seam pinch (shot 14), T6 the missed high five and the laptop carried out (shot 3), T8 Eva sits and the $100 drifts into the cup (shot 13), T10 the slot reels and the coin into the slot (shots 2, 10). The v4 moves "shades lowered" and "cup turned over" are not in the v5 shot list. Working list: [`v5/FINISH.md`](v5/FINISH.md). Each move in four phases (anticipation, action, overshoot, settle), nobody starting on the same frame.
 
 ### Stage 10. Full motion and polish
 
