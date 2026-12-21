@@ -129,3 +129,16 @@ Next: stage 4, `e01_scenes.py` and the board (14 keys), then three cold viewers.
 - 20 shots with times (contiguous 0–42.3 s), how each is made, action + reaction (G2), every line placed in a shot with its speaker on screen or off.
 - G3 measured on the keys: faces from eye pairs (white + pupil, skin below, brow/hair above), text boxes from the code. Not measured by the eye test: 1a (foam), 8e (eyes closed), 5b (by the code's numbers); the table mugs in 5a/10a are listed as not faces. The Client's heavy-lid eyes are not picked up either: checked by eye on `e01_scenes_gate_v1.png`.
 - Faults it found and fixed in board v7: 7a push put Father's face in the button rail and cut the TV's DECEASED (now 1.43x on Don + Client, below the TV text); 7b back to wide (the glance needs Father); 9b call crop 20 px right; the PAM strap out of the rail and the bottom quarter (x 470–900, y 1388); 5b portrait 800 px.
+
+## 9. Released: E01 *Breaking* v1 (21 Dec, Tomas: "turim galutinį filmą 1080, tvirtinam")
+
+- **The film:** `e01_breaking_v1.mp4` (local `out/`, not committed), cut v13 + sound = rough v9: 1080×1920, 30 fps,
+  1337 frames (44.57 s), BT.709, AAC 48 kHz; −15.0 LUFS integrated, −1.7 dBTP; seam (last → first frame) 1.18/255;
+  md5 `b09474963b4296a99f371a19b3a9d5ef`. Rebuild: `e01_cut.py` (V = "v13"), then `e01_sound.py <cut> <out>`.
+- **Gates at release:** scenes gate clean; motion gate PASS (longest hold 28 frames); speech in the final mix PASS
+  except "Not now." 1–2/3 (the recognizer repeats "not"; 6/6 alone; Tomas listened: fine); bubbles: every video line
+  `below`, live lines in the show's caption (rules-bubbles, lesson 303); cold mute test 2: ~3.5/5 beats, the remote
+  3/3, Pam's spray and the hall cutaways carried by sound.
+- **Cover:** A v2 *GOOD PHOTO.* (`covers/cover_e01_A_v2.png`, `cover_e01_v2.py`). Open: Dad's half face in the
+  button rail.
+- **Pinned:** git tag `uptimez-s2e01-v1`. From here the film is frozen (CLAUDE.md "Never break earlier work").
