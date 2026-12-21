@@ -88,3 +88,25 @@ if __name__ == '__main__':
         for k, (name, f, cam, label, lines) in vs.items():
             im = cover(part, name, f, cam, label, lines); im.save(os.path.join(OUT, '%s_%s.png' % (part, k))); ims.append(('%s %s: %s' % (part.upper(), k, ' '.join(l[0] for l in lines)), im))
         checks(part, ims); print(part, 'ok')
+
+
+# Tomas 21 Dec: Part 1 = A "MADE ME RICH" (the car), Part 2 = the piggy-bank shot (P1 B) "TRUST ME."
+FINAL = {'p1': ('p1', 'A'), 'p2': ('p1', 'B')}
+
+
+def finals():
+    font = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 24)
+    ims = []
+    for part, (src, k) in FINAL.items():
+        name, f, cam, label, lines = VERS[src][k]
+        im = cover(src, name, f, cam, label, lines); im.save(os.path.join(OUT, 'cover_%s.png' % part)); ims.append((part, im))
+    sheet = Image.new('RGB', (2 * 860, 1010), (22, 22, 22)); d = ImageDraw.Draw(sheet)
+    for i, (part, im) in enumerate(ims):
+        x = i * 860; d.text((x + 10, 8), 'Part %s cover' % part[1], fill=(255, 255, 0), font=font)
+        sheet.paste(im.resize((506, 900)), (x + 10, 50))
+        sheet.paste(im.crop((0, 240, 1080, 1680)).resize((240, 320)), (x + 530, 50)); d.text((x + 530, 372), 'grid 1080x1440', fill=(200, 200, 200), font=font)
+        sheet.paste(im.resize((120, 213)), (x + 530, 410)); d.text((x + 660, 410), '120 px', fill=(200, 200, 200), font=font)
+    sheet.save(os.path.join(OUT, 'checks_final.png'))
+
+
+if __name__ == '__main__' and os.environ.get('FINAL') == '1': finals()
