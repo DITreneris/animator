@@ -165,5 +165,13 @@ void drawer(int f){
   oval(0,0,13,13,0xc0cce1,3.8);
   rest();
  }
- palmHand(wrist,40-2*pressure,light,5.3);
+ if(V7){   // library hand R1: open claw on the lid, its forearm along the film's forearm
+   // turned along the shoulder-to-wrist line, so the claw always faces the lid's direction of travel
+   V d=wrist-shoulder; double phi=atan2(d.y,d.x);
+   const V ring{182,136}; double s=.6*(1-.03*pressure);
+   V a0=handMap({40,136},ring,wrist,phi,s), a1=handMap({182,136},ring,wrist,phi,s);
+   tubeArm(a0,unit(a0-a1),70*s,light,5.4);
+   drawHand("myai_R1_bold.png",ring,wrist,phi,s);
+ }
+ else palmHand(wrist,40-2*pressure,light,5.3);
 }
