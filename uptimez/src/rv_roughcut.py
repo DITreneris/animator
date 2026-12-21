@@ -24,7 +24,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.join(HERE, "..", "the-review")
 FPS, SR = 30, 48000
-V = "v9"
+V = "v10"
 AVOID = {}                        # v9: the "Thank you, Dad." avoid (318, 445, 425, 505): no place found, 2 tries; open   # v9 (outside review 2): "Thank you, Dad." off the Client's arm and mug
 WORK = "/tmp/rv_roughcut"
 ACTS = [(1, "/tmp/rv_act1"), (2, "/tmp/rv_act2"), (3, "/tmp/rv_act3"), (4, "/tmp/rv_act4"), (5, "/tmp/rv_act5"),

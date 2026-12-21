@@ -18,11 +18,22 @@ import sys
 import rv_film4_act1 as F
 import rv_board4_act1 as A1
 
-V = "v3"
+V = "v4"
 ease, seg = F.ease, F.seg
 
-SHOTS = [("4.2b a", 2.45, [("4.2", 0.15, "father"), ("4.2b_don", 1.82, "don")]),
-         ("4.2b b", 0.45, [("4.2b_don", 1.82 - 2.45, "don")]),
+# v4 (21 Dec, outside review 2 + the stills review, Tomas "proceed"): "Thank you, Dad." moved onto 4.2b b, a closer
+# shot on Don (the bubble had no place off the Client's mug in the wide): palms, eyes up to Father, the line, a forced
+# smile. Don stands DX_42 units right in both shots (the machine grew out of his head in the close).
+DX_42 = 0.0                       # 26 tried: the machine is wider than his head (still behind it) and in a he hit the edge
+HEAD_42B = (806.0, 318.7)           # his head in world units on DON_37 (dry-measured in the 4.2b wide)
+
+
+def mix2(a, b, u):
+    return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+
+
+SHOTS = [("4.2b a", 2.05, [("4.2", 0.15, "father")]),
+         ("4.2b b", 1.60, [("4.2b_don", 0.45, "don")]),
          ("4.4a", 1.36, [("4.4", 0.50, "pam")]),
          ("4.4b", 1.36, [("4.4", 0.50 - 1.36, "pam")])]
 
@@ -46,7 +57,10 @@ def beats(sid, t, dur):
     import rv_hands as rh
     ctx = []
     if sid in ("4.2b a", "4.2b b"):
-        T = t if sid == "4.2b a" else t + 2.45                # time in the whole 4.2b
+        T = t if sid == "4.2b a" else t + 2.05                # time in the whole 4.2b
+        import rv_board4_act4 as A4
+        dx_ = DX_42
+        ctx.append(patch(A3, "DON_37", lambda keep: (keep[0] + dx_, keep[1])))
         to_don = ease(seg(T, 2.00, 2.30))                     # the Client's eyes: Father, then (late) Don
         cl = (-1.2 + 2.4 * to_don, 0.3 - 0.3 * to_don)
         ctx.append(patch(A3, "_client_catch", lambda keep: (lambda k, pose, look, lean=0.0: keep(k, pose, cl, lean))))
@@ -60,9 +74,28 @@ def beats(sid, t, dur):
                 ctx.append(patch(RL, "father_smile", lambda keep: (lambda *a, **kw: None)))
             return sp, ctx
         import rv_gemini_hands as gh
+        import rv_board4 as B_
+        cx, cy, z = sp["cam"]                                 # the close: on his head (dry-measured), 1.6 x 1.08 nearer
+        hx, hy = HEAD_42B
+        sp = dict(sp)
+        sp["cam"] = (hx + dx_ + 10, hy + 40, z * 1.6 * 1.08)      # +10: Pam out (the cut to 4.4a: a 273 px jump)
+        sp["hands"] = "client: -, point; don: palm, palm; pam: quiet, -"   # the close: Pam's near hand, his hook only
+        sp["edge_ok"] = True                                  # the Client's hook (and mug) from the left edge (Tomas "proceed")
+        if t < 0.25:                                          # his palms; eyes up to Father (off left); the line; a forced
+            lk, face = (0, 1.0), "neutral"                    # smile after it
+        elif t < 0.40:
+            lk, face = mix2((0, 1.0), (-1.5, -0.4), ease(seg(t, 0.25, 0.40))), "neutral"
+        elif t < 1.46:
+            lk, face = (-1.5, -0.4), "neutral"
+        else:
+            lk, face = (-1.5, -0.4), "grin"
+        ctx.append(patch(A4, "don_hands", lambda keep: (lambda k, x, f, face_="neutral", look=(0, 1.0), **kw:
+                                                        (B_.contact(k, x, f, 30), keep(k, x, f, face, lk, **kw))[1])))
         dip = math.sin(math.pi * seg(t, 0.0, 0.10))           # 3 frames down first, then the rise
         u = ease(seg(t, 0.10, 0.40))
         dy = 1.6 * (1 - u) + 0.8 * dip
+        gh.WRIST_TURN["D-palms"] = (-6.0, (420, 1075), (343, 1069, 500, 1266), (0, -9))   # his right palm a little higher,
+                                                                                          # turned (not a mirrored pair)
 
         @contextlib.contextmanager
         def rise():
@@ -71,6 +104,7 @@ def beats(sid, t, dur):
                 yield
             finally:
                 gh.NUDGE.pop("D-palms", None)
+                gh.WRIST_TURN.pop("D-palms", None)
         ctx.append(rise())
         return sp, ctx
     if sid in ("4.4a", "4.4b"):

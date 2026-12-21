@@ -281,7 +281,8 @@ def still(sid):
         px[:] = np.clip(px.astype(np.float32) * (1 + m), 0, 255).astype(np.uint8)
         s.mark_dirty()
     ys, xs = np.nonzero(a)
-    if len(xs) and not spec.get("insert"):                    # an insert's arms come in from the edges by design
+    if len(xs) and not spec.get("insert") and not spec.get("edge_ok"):   # an insert's arms come in from the edges by
+                                                              # design; edge_ok (opt-in, 21 Dec): a hand from the edge in a close
         if xs.min() <= 1 or xs.max() >= 538:
             faults.append("CAST cut at the %s edge" % ("left" if xs.min() <= 1 else "right"))
         if ys.min() < 0.05 * 960:
