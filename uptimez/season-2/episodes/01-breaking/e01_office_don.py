@@ -20,6 +20,8 @@ import office_hands_s2 as OH
 DON_X, DON_F, DON_S = 102, 760, 0.98       # Tomas 21 Dec ("A"): Don and Father swap; Don at the left mark, the tallest
 FATHER_X = 424                              # Father at the right mark (slim, hands folded): clear of the rail
 FATHER_LOOK = [None]                        # board v2 (cold test 0/3, R6): his eyes up-left to the TV; None = as V1
+FATHER_HIDE = [False]                       # motion (21 Dec): the room without Father, the plate behind his head turn
+DON_HIDE = [False]                          # cut v7 (21 Dec): the room without Don, under his pop-in to the call
 FATHER_FACE = [None]                        # board v3 (v2 test still 0/3): "low" brings the eyes up under the brows
 POSES = {                                   # (left a1, a2, right a1, a2): kit's arm angles (0 = down, +90 = screen right)
     "stand": ((-8, 0, 8, 0), ("relax", "relax")),
@@ -38,11 +40,15 @@ def render(pose):
     undo = OH._install_ik()
     import dh_cast as dc
     keep_fa = dc.father
-    if FATHER_LOOK[0] is not None:
+    if FATHER_HIDE[0]:
+        dc.father = lambda *a, **kw: {"head": (0, 0), "hands": []}
+    elif FATHER_LOOK[0] is not None:
         dc.father = lambda k, x, feet, s=1.0, pose="stand", face="hard", look=(0, 0), seed=1500: \
             keep_fa(k, x, feet, s, pose, FATHER_FACE[0] or face, FATHER_LOOK[0], seed)
 
     def don_at_left(k, x, f, s, face="knowing", look=(-0.4, -1)):
+        if DON_HIDE[0]:
+            return
         arms, hands = POSES[pose]
         SP.R.contact(k, DON_X, DON_F, 40 * DON_S / 0.6)
         dp.don(k, DON_X, DON_F, DON_S, arms, "grin" if pose != "stand" else "smug", (0.6, -1), hands=hands)
@@ -96,7 +102,7 @@ def composite(pose):
         x0, y0, x1, y1 = OH.O3_BOXES[who]
         patch = cv2.resize(o3[y0:y1, x0:x1], (round((x1 - x0) * k), round((y1 - y0) * k)), interpolation=cv2.INTER_AREA)
         _feather(patch, img, round(x0 * k + OH.X0 * 2) + shift[who], round(y0 * k + OH.Y0 * 2))
-    if pose in GEM:
+    if pose in GEM and not DON_HIDE[0]:
         g = cv2.imread(os.path.join(SPLIT, "gemini", GEM[pose]))
         x0, y0, x1, y1 = [v * 2 for v in DON_BOX]
         _feather(g[y0:y1, x0:x1], img, x0, y0)

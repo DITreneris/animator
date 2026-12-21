@@ -68,8 +68,8 @@ def screen(kind, base, picture=None):
     # the set's two-row strip: red band with the slug, white band under it (P5's own screen layout)
     c.set_source_rgb(*RED); c.rectangle(0, sy, w, (h - sy) * 0.52); c.fill()
     c.set_source_rgb(1, 1, 1); c.rectangle(0, sy + (h - sy) * 0.52, w, (h - sy) * 0.48); c.fill()
-    top = {"breaking": "BREAKING NEWS", "missing": "MISSING", "deceased": "DECEASED"}[kind]
-    low = {"breaking": "UPTIMEZ HQ EXPLODES", "missing": "DON · CEO", "deceased": "DON · CEO"}[kind]
+    top = {"breaking": "BREAKING NEWS", "missing": "MISSING", "deceased": "DECEASED", "live": "LIVE"}[kind]
+    low = {"breaking": "UPTIMEZ HQ EXPLODES", "missing": "DON · CEO", "deceased": "DON · CEO", "live": "UPTIMEZ HQ"}[kind]   # live: 21 Dec, the going-live insert
     hb = (h - sy) * 0.52
     _text(c, top, hb * 0.80, "Lilita One", 0, 0, w, sy + hb * 0.82, (1, 1, 1))
     _text(c, low, (h - sy - hb) * 0.66, "Inter", 1, 0, w, sy + hb + (h - sy - hb) * 0.78, L.INK)

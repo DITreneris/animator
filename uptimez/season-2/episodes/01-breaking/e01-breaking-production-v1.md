@@ -124,3 +124,8 @@ Next: stage 4, `e01_scenes.py` and the board (14 keys), then three cold viewers.
 - Father looks up at the TV: `dh_cast.FATHER_LID` (opt-in) + `e01_office_don.FATHER_LOOK`.
 - Gemini faces pasted on our frames: Sofía's smirk (4a), Ruby's real smile (8e, colour matched with `split/gemini_match.py`).
 - v5 cold test (3 viewers): every beat read; open only what sound must carry (who asks for the zoom, why the hall matters).
+
+### 21 Dec: stage 4, the scene file (`e01_scenes.py`)
+- 20 shots with times (contiguous 0–42.3 s), how each is made, action + reaction (G2), every line placed in a shot with its speaker on screen or off.
+- G3 measured on the keys: faces from eye pairs (white + pupil, skin below, brow/hair above), text boxes from the code. Not measured by the eye test: 1a (foam), 8e (eyes closed), 5b (by the code's numbers); the table mugs in 5a/10a are listed as not faces. The Client's heavy-lid eyes are not picked up either: checked by eye on `e01_scenes_gate_v1.png`.
+- Faults it found and fixed in board v7: 7a push put Father's face in the button rail and cut the TV's DECEASED (now 1.43x on Don + Client, below the TV text); 7b back to wide (the glance needs Father); 9b call crop 20 px right; the PAM strap out of the rail and the bottom quarter (x 470–900, y 1388); 5b portrait 800 px.

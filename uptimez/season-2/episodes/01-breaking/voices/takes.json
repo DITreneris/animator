@@ -250,5 +250,131 @@
   "ok": 0,
   "context": null,
   "peak_dbfs": -7.7
+ },
+ "06c_client": {
+  "who": "client",
+  "text": "I know.",
+  "give": "I know.",
+  "t": 20.25,
+  "len": 0.64,
+  "asr": [
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know."
+  ],
+  "ok": 6,
+  "context": "06_don",
+  "peak_dbfs": -4.7
+ },
+ "07b_client": {
+  "who": "client",
+  "text": "Sit down, Don.",
+  "give": "Sit down, Don.",
+  "t": 22.6,
+  "len": 1.03,
+  "asr": [
+   "Sit down, Don",
+   "Sit down, Don",
+   "",
+   "",
+   "Sit Sit Sit Sit Sit Sit Sit Sit Sit Sit Sit",
+   ""
+  ],
+  "ok": 2,
+  "context": null,
+  "peak_dbfs": -4.0
+ },
+ "09b_father": {
+  "who": "father",
+  "text": "Not now.",
+  "give": "Not now.",
+  "t": 32.45,
+  "len": 1.11,
+  "asr": [
+   "Hi Dad not now",
+   "Hi Dad not now",
+   "Hi Dad not now",
+   "Hi Dad. Not now.",
+   "Hi Dad. Not now.",
+   "Hi Dad. Not now."
+  ],
+  "ok": 6,
+  "context": "09a_don",
+  "peak_dbfs": -6.1
+ },
+ "10b_client": {
+  "who": "client",
+  "text": "Keep it there.",
+  "give": "Keep it there.",
+  "t": 36.65,
+  "len": 0.83,
+  "asr": [
+   "Keep it there.",
+   "Keep it there.",
+   "Keep it there.",
+   "Keep it there.",
+   "Keep it there.",
+   "keep it there"
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -4.6
+ },
+ "11_father": {
+  "who": "father",
+  "text": "Better.",
+  "give": "Bet-ter.",
+  "t": 37.75,
+  "len": 1.07,
+  "asr": [
+   "better",
+   "better to",
+   "better",
+   "better",
+   "better better better better better better better better better better better",
+   "better"
+  ],
+  "ok": 4,
+  "context": null,
+  "peak_dbfs": -4.5
+ },
+ "06b_father": {
+  "who": "father",
+  "text": "Good photo.",
+  "give": "Good photo.",
+  "t": 17.1,
+  "len": 1.38,
+  "asr": [
+   "Good photo",
+   "Good photo",
+   "Good photo.",
+   "Good photo",
+   "Good photo",
+   "Good photo"
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -5.9
+ },
+ "07c_ruby": {
+  "who": "ruby",
+  "text": "We're going live to UptimeZ HQ!",
+  "give": "We're going live|to Uptime Z H.Q.!",
+  "t": 23.8,
+  "len": 2.62,
+  "asr": [
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -1.0
  }
 }

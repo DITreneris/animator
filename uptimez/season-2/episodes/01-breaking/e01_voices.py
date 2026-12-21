@@ -36,12 +36,20 @@ LINES = [
     ("05_ruby", 11.8, "ruby", "Who could replace him?", ["Who could replace him?", "Who could, replace him?"], "replace", None),
     ("06_don", 18.5, "don", "You can keep my chair.", ["You can keep my chair.", "You can keep, my chair."], "chair", None),
     ("07_don", 21.5, "don", "You're welcome.", ["You're welcome.", "You are welcome."], "welcome", "06_don"),
+    ("07c_ruby", 23.8, "ruby", "We're going live to UptimeZ HQ!", ["We're going live|to Uptime Z H.Q.!", "We're going live to Uptime Z H.Q.!", "We are going live,|to Uptime Z H.Q.!"], "going", None),   # 21 Dec (Tomas "A"): Ruby says where the call goes, before "Joining us live"
     ("08_ruby", 23.8, "ruby", "Joining us live, the new CEO!", ["Joining us live,|the new C.E.O.!", "Joining us live, the new C.E.O.!"], "live", None),
     ("08b_ruby", 25.0, "ruby", "Is everything under control?", ["Is everything under control?", "Is everything, under control?"], "control", None),
     ("08c_client", 27.0, "client", "Now.", ["Now."], "now", None),   # heard alone 3/3; after Ruby's line Whisper drops it, and with silence after it repeats "now now now" (a recognizer artifact on a lone word, allowed by name: QA note)
     ("09a_don", 31.0, "don", "Hi, Dad!", ["Hi, Dad!", "Hi Dad!", "Hey, Dad!"], "dad", None),
     ("09_ruby", 33.0, "ruby", "A little tighter, please.", ["A little tighter,|please.", "A little tighter, please."], "tighter", None),
     ("10_ruby", 35.5, "ruby", "Perfect.", ["Perfect.", "Perfect!"], "perfect", "09_ruby"),
+    # 21 Dec (Tomas, after animatic v3: "more lines from Dad and the Client"), picked one by one:
+    ("06b_father", 17.1, "father", "Good photo.", ["Good photo.", "Good. Photo."], "photo", None),
+    ("06c_client", 20.25, "client", "I know.", ["I know.", "I know!"], "know", "06_don"),
+    ("07b_client", 22.6, "client", "Sit down, Don.", ["Sit down, Don.", "Sit down Don."], "down", None),
+    ("09b_father", 32.45, "father", "Not now.", ["Not now.", "Not, now."], "now", "09a_don"),
+    ("10b_client", 36.65, "client", "Keep it there.", ["Keep it there.", "Keep it, there."], "keep", None),
+    ("11_father", 37.75, "father", "Better.", ["Bet-ter.", "Betterr.", "Bedder.", "Better.", "Better!"], "better", None),   # after "Keep it there." Whisper drops the lone word (as "Now."): checked alone
 ]
 
 
@@ -54,6 +62,9 @@ def voice(who, give):
         a = rv.tight(sx.best_take(give, "af_bella", 0.95, "en-us"))
     elif who == "sofia":
         a = rv.tight(sx.best_take(give, "af_bella", 1.0, "en-us"))
+    elif who == "father":
+        import dh_voices as dv                                   # Father B (Tomas 21 Nov, by ear): am_liam 0.96, -2
+        a = rv.tight(dv.father_line(give))
     elif who == "don":
         a = rv.tight(sx.best_take(give, "am_onyx", 1.0, "en-us"))
     else:
@@ -74,6 +85,8 @@ def main(only=None):
         best = None
         for g in gives:
             a = voice(who, g)
+            if ctx and ctx not in takes:                       # a kept take as the context (main(only=...))
+                takes[ctx] = sf.read(f"{OUT}/{ctx}.wav")[0]
             probe = np.concatenate([takes[ctx], np.zeros(int(0.3 * SR)), a]) if ctx else a
             if ctx:
                 want_p = " ".join(sfs._words(LINES[[x[0] for x in LINES].index(ctx)][3].replace("UptimeZ", "uptime z"))) + " " + want

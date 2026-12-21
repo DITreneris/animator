@@ -59,6 +59,7 @@ CLAUDE.md step 1, before any stage 3 code. Collected from `docs/lessons.md` (num
 | 301 | At most two files per request; paste the prompt; Tomas downloads takes; Gemini never without hands; measure reach | no new take planned; any spend needs his yes with the price |
 | Runway pack rule 3 | Runway does organic motion only; holds, reflexes, steam, zooms are code | the bow, the lean, the head turn, the zoom, the steam |
 | 180 | Check the delivered file, not the frames you meant to put in it | the P4 and P5 cuts inside the final encode |
+| 303 | Live = caption inside the broadcast picture; video = bubbles with a tail (`below` under the face where there is no wall); the gate is fed the Client's head and the measured chin | every line of rough v4 |
 
 ## 6. Work rules (Tomas, standing)
 

@@ -142,8 +142,8 @@ def obit_full(kind="DECEASED", strike=None):
     W, H = 1080, 1920
     img = np.full((H, W, 3), 14, np.uint8)
     por = SC.portrait()
-    pw = 860; ph = int(por.shape[0] * pw / por.shape[1])
-    px, py = (W - pw) // 2, 330
+    pw = 800; ph = int(por.shape[0] * pw / por.shape[1])
+    px, py = (W - pw) // 2, 200                       # v7: all of it above y 1440 (G3: the bottom quarter is captions)
     img[py:py + ph, px:px + pw] = cv2.resize(por, (pw, ph), interpolation=cv2.INTER_CUBIC)
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
     c.select_font_face("Inter", 0, 1)
@@ -265,50 +265,52 @@ def build_v2():
     keys.append(("1b", "the hall TV (broadcast cut, no screen in it): \"Eww.\"", on_tv(hall, HALL_TV, broadcast(p5_hit))))
     keys.append(("2a", "recap on Ruby's screen (E17)", studio(k3, "breaking", picture=e17)))
     k3m = studio(k3, "missing")
-    keys.append(("3a", "\"Pam, how did you save two lives?\" (strap under Pam)", card(k3m, "PAM · OFFICE MANAGER", 470, 1655, 42)))
+    keys.append(("3a", "\"Pam, how did you save two lives?\" (strap under Pam)", card(k3m, "PAM · OFFICE MANAGER", 470, 1388, 28)))
     keys.append(("4a", "the hall: \"Next week she'll want a raise.\" (the smirk)", on_tv(cv2.imread(HALL_SMIRK), HALL_TV, broadcast(k3))))
     k5d = studio(k5, "deceased")
     keys.append(("5a", "SADLY: MISSING -> DECEASED, \"Who could replace him?\"", k5d))
     keys.append(("5b", "CUT: the obituary, full screen (0.6 s; MISSING struck, DECEASED)", obit_full(strike="MISSING")))
     import dh_cast as dc
-    D.FATHER_LOOK[0] = (-1.4, -2)                      # Father's eyes up-left, on the TV (v1 and v2 tests: 0/3)
-    dc.FATHER_LID[0] = 4                               # v3: the lids up, so the pupils show the look on a phone
+    D.FATHER_LOOK[0] = (-1.0, -2.8)                    # Father's eyes up at the TV (v1, v2: 0/3; motion re-test: v3 higher)
+    dc.FATHER_LID[0] = 3                               # the lids up, so the pupils show the look on a phone
     o_wave, P = office("wave")
     o_open, _ = office("open")
     o_stand, _ = office("stand")
     obit = obit_card()
     keys.append(("6a", "the reveal: the TV holds only his obituary; Don waves under it", on_tv(o_wave, OFFICE_TV, obit)))
-    CLOSE = (76, 360, 940, 1896)                       # 7a-7b: the camera 25 % closer; nameplate in, TV half out
+    CLOSE = (0, 576, 756, 1920)                         # 7a: 1.43x on Don and the Client; Father out (G3 rail) and the TV text out (G3: signs whole or out):
+    #                                                   G3, his face would sit in the button rail); nameplate in
     keys.append(("7a", "\"You can keep my chair.\" closer: the nameplate tap", push(on_tv(o_open, OFFICE_TV, obit), CLOSE)))
-    keys.append(("7b", "\"You're welcome.\" the glance; Father watches the TV", push(on_tv(o_stand, OFFICE_TV, obit), CLOSE)))
+    keys.append(("7b", "\"You're welcome.\" the glance; Father watches the TV (wide: a push puts Father in the rail)", on_tv(o_stand, OFFICE_TV, obit)))
     keys.append(("8a", "\"Joining us live...\" the TV's obituary breaks up", P.break_up(on_tv(o_stand, OFFICE_TV, obit), 1.0)))
-    keys.append(("8b", "\"Is everything under control?\" the Client opens the remote (P4)", frame(P4, 0.3)))
-    keys.append(("8c", "click: \"Now.\" the remote's light comes on (P4 end)", led_glow(frame(P4, 1.0))))
+    r9 = cv2.resize(studio(k3)[520:1409, 0:500], (1080, 1920), interpolation=cv2.INTER_CUBIC)   # Ruby close, below the box
+    keys.append(("8b", "Ruby asks: \"Is everything under control?\" (motion test: the question gets its own shot)", r9))
+    keys.append(("8c", "the Client opens the remote (P4 at its own speed, 1.2 s)", frame(P4, 0.3)))
+    keys.append(("8d", "click: \"Now.\" the remote's light comes on (P4 end)", led_glow(frame(P4, 1.0))))
     o_live = on_tv(o_stand, OFFICE_TV, broadcast(p5_f0, bug="LIVE CALL"))
-    keys.append(("8d", "...and the office TV is back: Ruby, LIVE CALL", o_live))
+    keys.append(("8e", "...and the office TV is back: Ruby, LIVE CALL", o_live))
     kr = studio(cv2.imread(KEY_REAL))
-    keys.append(("8e", "Ruby, close: the real smile (\"Now.\" -> the new CEO is on)", cv2.resize(kr[520:1409, 0:500], (1080, 1920), interpolation=cv2.INTER_CUBIC)))
+    keys.append(("8f", "Ruby, close: the real smile (\"Now.\" -> the new CEO is on)", cv2.resize(kr[520:1409, 0:500], (1080, 1920), interpolation=cv2.INTER_CUBIC)))
     show = broadcast(k3, y0=520, h=800, bug=None)       # the show above the call (Pam freezes)
     call = o_wave[720:1840]                             # the office through its call camera, below the TV
     keys.append(("9a", "the call on the show: Don leans in, \"Hi, Dad!\"; Pam freezes", split_call(show, call)))
-    keys.append(("9b", "\"A little tighter, please.\" Don out, his hand last", split_call(show, o_wave[760:1486, 300:1000])))
-    rc = cv2.resize(k3[520:1180, 0:560], (1080, 1273), interpolation=cv2.INTER_CUBIC)
-    r9 = cv2.resize(studio(k3)[520:1409, 0:500], (1080, 1920), interpolation=cv2.INTER_CUBIC)   # below the box
-    keys.append(("9c", "Ruby, close: the sweet smile, \"Perfect.\"", r9))
+    keys.append(("9b", "Ruby asks: \"A little tighter, please.\" (she is the cause)", r9))
+    keys.append(("9c", "the call pushes in: Don out, his hand last (Tomas: no half hand at the end)", split_call(show, o_wave[790:1443, 450:1080])))
+    keys.append(("9d", "Ruby, close: the sweet smile, \"Perfect.\"", r9))
     client_only = bug_mark(o_stand[790:1026, 330:750].copy(), "LIVE CALL")
-    keys.append(("9d", "the office TV: only the Client; Don waves, Father watches", on_tv(o_wave, OFFICE_TV, client_only)))
+    keys.append(("9e", "the office TV: only the Client; Don waves, Father watches", on_tv(o_wave, OFFICE_TV, client_only)))
     keys.append(("10a", "the loop: clean Ruby lifts the mug = frame 0", studio(p5_f0)))
     D.FATHER_LOOK[0] = None; dc.FATHER_LID[0] = None
     for sid, _, img in keys:
         cv2.imwrite(f"{OUT}_v2/{sid}.png", img)
-    sheet(keys, "/home/claude/out/e01_board_v6.png")
+    sheet(keys, "/home/claude/out/e01_board_v8.png")
     sm = [np.pad(cv2.resize(img, (150, 267), interpolation=cv2.INTER_AREA), ((20, 4), (4, 4), (0, 0)), constant_values=255)
           for _, _, img in keys]
     for i, (sid, _, _) in enumerate(keys):
         cv2.putText(sm[i], sid, (6, 15), 0, 0.45, (0, 0, 0), 1)
     while len(sm) % 10:
         sm.append(np.full_like(sm[0], 240))
-    cv2.imwrite("/home/claude/out/e01_board_v6_150.png", np.vstack([np.hstack(sm[i:i + 10]) for i in range(0, len(sm), 10)]))
+    cv2.imwrite("/home/claude/out/e01_board_v8_150.png", np.vstack([np.hstack(sm[i:i + 10]) for i in range(0, len(sm), 10)]))
     return keys
 
 
