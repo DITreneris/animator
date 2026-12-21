@@ -99,7 +99,11 @@ def cigar(c, x, y, sc=1.0):
     c.save(); c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.set_source_rgb(*INK); c.set_line_width(6.0 * sc); c.move_to(x, y); c.line_to(x + 15 * sc, y + 2 * sc); c.stroke()
     c.set_source_rgb(0.42, 0.24, 0.12); c.set_line_width(4.0 * sc); c.move_to(x, y); c.line_to(x + 15 * sc, y + 2 * sc); c.stroke()
-    c.set_source_rgb(1, 0.45, 0.1); c.arc(x + 16 * sc, y + 2 * sc, 2.3 * sc, 0, 6.3); c.fill()
+    gl = cairo.RadialGradient(x + 16 * sc, y + 2 * sc, 0, x + 16 * sc, y + 2 * sc, 7 * sc)      # the ember glows
+    gl.add_color_stop_rgba(0, 1, 0.55, 0.1, 0.7); gl.add_color_stop_rgba(1, 1, 0.55, 0.1, 0.0)
+    c.set_source(gl); c.arc(x + 16 * sc, y + 2 * sc, 7 * sc, 0, 6.3); c.fill()
+    c.set_source_rgb(1, 0.38, 0.06); c.arc(x + 16 * sc, y + 2 * sc, 2.6 * sc, 0, 6.3); c.fill()
+    c.set_source_rgb(1, 0.92, 0.55); c.arc(x + 16.3 * sc, y + 1.7 * sc, 1.2 * sc, 0, 6.3); c.fill()
     c.set_source_rgba(0.55, 0.55, 0.55, 0.75); c.set_line_width(1.3)
     c.move_to(x + 16 * sc, y); c.curve_to(x + 12 * sc, y - 10, x + 22 * sc, y - 16, x + 16 * sc, y - 28); c.stroke()
     c.restore()
@@ -139,7 +143,7 @@ def terrace(c, k, cam, father_face="hard", father_look=(-0.8, 0.0), client_face=
         heads["Father"] = dc.father(k, fx, F, 0.581672, "stand", father_face, father_look) or {}
         heads["Client"] = cp.client(k, cx, F, 0.52, face=client_face, look=client_look_) or {}
     hx, hy = heads["Father"]["head"]
-    cigar(c, hx + 6, hy + 14)
+    cigar(c, hx + 6, hy + 18.5)                         # on his lower lip (Tomas 21 Dec)
     c.restore()
     if front:
         front(c)
@@ -150,13 +154,14 @@ CAM_T = (514, 281, 4.0)
 FX, CX = [470.0], [560.0]
 
 
+CAM_A = (514, 289, 4.2)      # polish (Tomas 21 Dec, "poliruojam dar"): 5 % closer, the two men ~20 px higher
+
+
 def cover_a(out):
     s, c, k = surface()
-    terrace(c, k, CAM_T, "hard", (-0.8, 0.0), "shock", (-0.55, 0.95),
-            front=lambda c: bill(c, 292, 740, -0.18, w=150, h=80))
-    BRAND_Y[0] = 208
-    headline(c, "HE NEVER PAYS.", 178)
-    brand(c)
+    terrace(c, k, CAM_A, "hard", (-0.8, 0.0), "shock", (-0.55, 0.95),
+            front=lambda c: bill(c, 290, 742, -0.18, w=188, h=100))     # the $80 +25 % (its flames grow with it)
+    headline(c, "HE NEVER PAYS.", 178)                                   # no brand line: the film says the series
     s.write_to_png(out)
 
 
