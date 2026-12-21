@@ -25,7 +25,46 @@ triples, gaze faces, blinks. Pick 4 stays for the watchers. *Needs Tomas's word:
 | II · the pitied | 10-12 | wounded, then scheming | HEARTBROKEN 53, BEGGING triple 72-74, INVESTOR triple 81-83, SCHEMING Q 87-89 |
 | III · the house | 13-18 | power, then the fall | COMMAND 40, SCHEMING 36, CAUGHT triple 69-71, SMILE FADES 114, DESPAIR 41, TEARY 42 |
 
-## 2. Per episode (Don's beats from the season sheet v2 → the faces)
+## 2. The season's distribution, for variety (v2, 21 Dec)
+
+Tomas: "paskirstyk DON veidus visam sezonui pagal įvairovę, kad būtų nesikartojančių ir DON vaidyba atsiskleistų".
+**The table is `don_faces_season_v2.py`; run it: it fails on any repeat.** Every single face appears **once** in the
+season (49 of them); a face repeats only by design: **121 APPROVED is every Approve (G4)**, with its blink 123. Talking
+triples are Don's **voices** (8 exist): each episode's voice is new, except PROUD, his on-air salesman voice, in the
+interview and the two sales (02, 04, 06), on purpose. A face not on the list is a board's to ask for, from the reserve.
+
+| Ep | Act | Beat → face | Voice (triple) | Blink |
+|---|---|---|---|---|
+| 02 | I | the halo: RISEN on the robot's screen → **120 Risen**; sees himself on Ruby's monitor → **101 That'S Me?**; the halo slips → **115 Double Take** | PROUD 75-77 | — |
+| 04 | I | before the pitch, chest out → **116 Fake Confidence**; the contract wraps his shoes → **119 Shock Down Right**; Approve (G4 plant) → **121 Approved**; walks off whistling → **64 Whistle** | PROUD 75-77 | 123 |
+| 05 | I | MENTIONED 0 -> 1, reading it → **99 Shock Reading Up Right**; in love with his own mention → **47 Lovestruck**; the stamp on his forehead → **57 Dizzy** | SMITTEN 78-80 | 104 |
+| 06 | I | the handshake, held → **49 Fake Smile**; it slips when Pam steps away → **114 Smile Fades**; looks at his own hand → **94 Suspicion Down Right**; Pam back, the deal holds → **45 Relief** | PROUD 75-77 | — |
+| 07 | I | a thousand mentions, one person → **61 Brain Freeze**; refuses it → **38 Denial**; Father taps himself: Don suspects → **33 Suspicion**; looks at Father sideways → **92 Disapproving Left** | — | 108 |
+| 09 | I | playing Father → **122 Father Impression**; bows to the empty hall, basking → **98 Pleased Up**; the selfie: a glance at the portrait → **118 Pleased Glance Left**; posing, tongue out → **100 Concentrate** | — | 105 |
+| 10 | II | waiting at the rope → **56 Exhausted**; the rope shuts on him → **53 Heartbroken**; the keys in his hand → **97 Pleased Down** | BEGGING 72-74 | 110 |
+| 12 | II | the sign above: will it fall? → **95 Suspicion Up Right**; the car in his head → **65 Hungry**; the pitch lands: Father's money → **36 Scheming** | INVESTOR 81-83 | 109 |
+| 13 | III | APPROVAL REQUIRED, again: bored → **55 Yawn**; thinks under pressure → **39 Concentrate**; strike! → **40 Command**; Approve → **121 Approved** | — | 123 |
+| 14 | III | on Ruby's show: mechanics? → **35 Scoff**; rolls his eyes at the wrench → **34 Eye Roll**; to the camera, after the put-down → **117 Deadpan Camera** | SCHEMING Q 87-89 | 103 |
+| 15 | III | feeds the pages, hiding glee → **48 Suppress**; feeding: the stack → **90 Glance Down Left**; nearly sneezes on the papers → **62 Pre Sneeze**; the sneeze, held in → **63 Sneeze** | — | — |
+| 16 | III | the Client reads his thumb → **93 Busted Left**; Father's hand pulls the fob back → **31 Seething**; the fob on the table again: sour → **60 Sour**; Approve → **121 Approved** | CAUGHT 69-71 | — |
+| 17 | III | the Client oils the wheel → **30 Rage**; Approve: his own defeat → **121 Approved**; the robot rolls out on its recoil → **41 Despair**; Pam wins the car → **43 Sobbing**; the car keys go → **42 Teary** | — | 110 |
+| 18 | III | the arrest on air, watched → **96 Relief Watching**; the throne to Sofía → **51 Envy**; the counter stops → **91 Look Down**; Pam drives off: his car, not her → **44 Sniffle** | — | 113 |
+
+**The arc this makes:** Act I shows him basking (RISEN, THAT'S ME?, LOVESTRUCK, PLEASED UP) and the first cracks
+(SMILE FADES, DENIAL, BRAIN FREEZE); Act II the wound and the greed (HEARTBROKEN, EXHAUSTED, HUNGRY for the car,
+SCHEMING); Act III power gone sour (YAWN at the robot's delay, COMMAND, SEETHING, SOUR) and the fall (RAGE, DESPAIR,
+SOBBING, TEARY, and a SNIFFLE as Pam drives off in his car).
+
+**Reserve** (unused, for the boards): 32 DISGUST, 37 BUSTED, 46 TENDER (never at Pam: canon, he never knows), 50 GUILT, 52 BEGGING (still), 54 SLEEP,
+58 KNOCKED OUT, 59 NAUSEOUS; voices ASLEEP and IN LOVE.
+
+**Two proposals inside the table, not picks:** E15's near-sneeze on the signature pages (62 → 63) is a new small beat:
+it must pass E15's load rule (A + one B) or go; if it goes, E15 takes 37 BUSTED from the reserve. E13's YAWN at
+APPROVAL REQUIRED plays the approval delay as boredom, not tension.
+
+v1's per-episode table follows as the first pass (superseded by the table above).
+
+## 2a. First pass (v1)
 
 | Ep | Don's beat | Faces (numbers) | Gap |
 |---|---|---|---|
