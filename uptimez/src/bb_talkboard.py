@@ -39,6 +39,9 @@ NAMES = {"Don": "DON", "Father": "FATHER", "Client": "CLIENT", "robot": "ROBOT",
 RAD = {"Don": 30.0, "Father": 50 * 0.581672, "Client": 28.0, "robot": 50 * 0.48 * 1.16, "Sofía": 28.0}
 WHO = {"CLIENT": "Client", "FATHER": "Father", "DON": "Don", "ROBOT": "robot", "SOFIA": "Sofía"}
 OFF_FRAME = {"2.3"}                               # the robot speaks from its station (shot plan v2, closed 19 Dec)
+KEY_MOUTHS = {}           # opt-in (21 Dec, P7b.4): line id -> ((x, y), w, h) at 540: on a still key, the speaker's mouth
+                         # opens by the take's loudness (bb_shot13's mouth and envelope), frame by frame over the line
+ON_FRAME_LINES = set()   # opt-in (21 Dec, P7b.2): lines in an OFF_FRAME shot whose speaker is in the picture get a bubble
 
 
 # ---- props as sketches (world coordinates of the shot's camera) ---------------------------------------------------
@@ -455,7 +458,7 @@ def main():
         for line in s["lines"]:
             who = WHO[line["who"]]
             on = t0 + line["at"]; off = min(t0 + ln, on + max(line["len"] + 0.4, 1.0))
-            if sid in OFF_FRAME:
+            if sid in OFF_FRAME and line["id"] not in ON_FRAME_LINES:
                 report.append((sid, who, line["text"], "off frame, no bubble")); continue
             ims, bad = [], []
             for pi, p0 in enumerate(plains):
@@ -497,6 +500,8 @@ def main():
     with wave.open(wav, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(mix[:int(total * SR)], -1, 1) * 32767).astype(np.int16).tobytes())
+    if KEY_MOUTHS:
+        segs = _key_mouths(segs, tm)
     lst = os.path.join(WORK, "list.txt")
     with open(lst, "w") as f:
         acc, frames = 0.0, 0
@@ -509,6 +514,37 @@ def main():
                     "-c:a", "aac", "-b:a", "160k", "-shortest", OUT], check=True)
     print("wrote", OUT, "| %d segments, %.1f s" % (len(segs), total))
     return True
+
+
+def _key_mouths(segs, tm):
+    """the segments as frames; over each KEY_MOUTHS line, its frame again with the mouth open by the take's loudness"""
+    import bb_shot13 as S13
+    frames, acc = [], 0.0
+    for p_, dur in segs:
+        acc += dur
+        frames += [p_] * max(0, round(acc * FPS) - len(frames))
+    for x in tm["shots"]:
+        for ln in x["lines"]:
+            if ln["id"] not in KEY_MOUTHS:
+                continue
+            (mx, my), mw, mh = KEY_MOUTHS[ln["id"]]
+            i0 = int(round((x["t"] + ln["at"]) * FPS)); n = int(round((ln["len"] + 0.2) * FPS))
+            env = S13.envelope(os.path.join(VOX, "%s_%s.wav" % (ln["id"], ln["take"])), n, 0.0)
+            for j in range(n):
+                k = i0 + j
+                if k >= len(frames) or env[j] <= 0:
+                    continue
+                im = cairo.ImageSurface.create_from_png(frames[k]); c = cairo.Context(im)
+                S13.MOUTH["_k"] = ((mx, my), mw, mh)
+                S13.mouth(c, "_k", float(env[j]))
+                q = os.path.join(WORK, "km_%s_%03d.png" % (ln["id"], j)); im.write_to_png(q); frames[k] = q
+    out = []
+    for p_ in frames:
+        if out and out[-1][0] == p_:
+            out[-1] = (p_, out[-1][1] + 1.0 / FPS)
+        else:
+            out.append((p_, 1.0 / FPS))
+    return out
 
 
 if __name__ == "__main__":

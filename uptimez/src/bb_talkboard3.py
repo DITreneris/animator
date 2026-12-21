@@ -404,6 +404,14 @@ LENS["1.3"] = 1.27 + 2.19 + 0.1     # 20 Dec: take D (1.12), Tomas "per lėtai" 
 # P7b step 2 (20 Dec, Tomas "do 2-6 step by step"): cut before animating, only the still keys without a line in the
 # middle; nothing that carries the cause (7.1, 7.3, the dial inserts, 6.2 Pam) is touched
 CUT_P7B = {"2.3": 1.75, "2.4": 1.5, "3.2": 0.75, "5.4": 1.2, "6.3": 0.7, "7.1": 1.75}   # 7.1: the Runway signing + the stamp (step 5)
+# P7b.2 (21 Dec, Tomas "proceed"): the two new lines, heard 3/3 alone. The timing file is v3 with these two lines added
+# (nothing else in it changes): 2.3 the Client "Sign here." (0.1 s) before the robot's line (moved 0.2 -> 0.95), the
+# shot 1.75 -> 2.47; 7.1 Don "Done." at 1.2 s, the stamp landing on it (1.40). Opt-in: P7B2_LINES[0] False = v3.
+P7B2_LINES = [True]
+P7B2_AT = {"2.3_client": 0.1, "2.3_robot": 0.95, "7.1_don": 1.2}
+if P7B2_LINES[0]:
+    CUT_P7B["2.3"] = 0.95 + 1.42 + 0.1
+    LINE_AT.update({"2.3_robot": P7B2_AT["2.3_robot"]})
 STAMP71_AT = 1.40                       # bb_shot71.STAMP_AT: the APPROVED stamp lands, a thud
 LENS.update(CUT_P7B)
 CLIPS["5.4"] = CLIPS["5.4"][:2] + (CUT_P7B["5.4"],) + CLIPS["5.4"][3:]
@@ -789,6 +797,15 @@ def setup():
     # off frame: named, no tail; beside the machine it means, a dotted link to its panel (Tomas 20 Dec: "taip")
     _bh.CARDS["7.1"] = (shutdown_card(os.path.join(PAD, "card_shutdown_71.png"), arrow=(44, 36)), (22, 112))
     _bh.CARDS["7.2"] = (shutdown_card(os.path.join(PAD, "card_shutdown_72.png"), arrow=(50, 52)), (22, 112))
+    if P7B2_LINES[0]:
+        B.TIMING = timing_p7b2()
+        B.ON_FRAME_LINES.add("2.3_client")    # the Client is in 2.3's picture; the robot still speaks off frame
+        B.CLIP_LINES["7.1"] = ("Don", "Done.", (240, 385), P7B2_AT["7.1_don"], CUT_P7B["7.1"])
+        if HAND23_ON[0]:                      # 2.3 is a clip now: his bubble on its frames, clear of Don's head
+            B.CLIP_LINES["2.3"] = ("Client", "Sign here.", (94, 384), P7B2_AT["2.3_client"],
+                                   P7B2_AT["2.3_client"] + 1.2, {"Don": (445, 531)})
+    if KEY_MOUTHS_ON[0]:
+        B.KEY_MOUTHS.update(KEY_MOUTHS)
     B.CLIP_LINES.update({"2.1": ("Don", "Watch me, Dad.", (437, 395), 0.5, 1.6),
                          "5.2": ("robot", "Human approval required.", (275, 215), 1.15, 2.47),
                          "10.2": ("Father", "Rest in peace.", (108, 437), 1.0, 3.09, {"Client": (367, 403)})})   # on with his voice (1.0 s)
@@ -805,6 +822,39 @@ def setup():
         import robot_ps as _rp            # nothing set up after it wraps the robot again
         _rm = _rp.dq.rm; _old = _rm.robot
         _rm.robot = lambda *a, **kw: _old(*a, **dict(kw, badge=False))
+
+
+# P7b.3 (21 Dec, Tomas "generuok", "A"): 2.3 is the handover, a Runway take by the canon recipe
+# (uptimez docs/handover-runway-recipe.md): first frame the Gemini "offered" paint on the 2.3 key, last frame the key.
+# Take 1 (rw23_v1.mp4, 24 fps) 0.0-3.2 s at x1.3 = 2.47 s: offered (his "Sign here."), Don's hands come up, both on
+# the page, the Client lets go and his arm comes down, the page at Don's belly as the key (2.4 follows on it).
+HAND23_ON = [True]
+if HAND23_ON[0]:
+    CLIPS["2.3"] = (os.path.join(RW, "hand23", "bb_2_3_v1.mp4"), 0.0, 2.4667, False)
+
+
+# P7b.4 (21 Dec, Tomas "proceed"): the three lines spoken over still keys open their speaker's mouth by the take's
+# loudness (bb_shot13's mouth). The mouth line measured on each key at 540: centre, width, the open height.
+KEY_MOUTHS_ON = [True]
+KEY_MOUTHS = {"2.3_client": ((100.0, 433.0), 30.0, 10.0), "4.1_sofia": ((425.0, 557.0), 17.0, 6.0),
+              "5.1_client": ((107.0, 263.0), 30.0, 10.0)}
+
+
+def timing_p7b2():
+    """bb_timing_v3.json with the two P7b.2 lines added (their takes' picks and lengths from takes.json): v4"""
+    src = os.path.join(B.EP, "bb_timing_v3.json"); dst = os.path.join(B.EP, "bb_timing_v4.json")
+    tm = json.load(open(src))
+    meta = json.load(open(os.path.join(B.VOX, "takes.json")))
+    for lid in ("2.3_client", "7.1_don"):
+        m = meta[lid]
+        sh = next(x for x in tm["shots"] if x["shot"] == m["shot"])
+        sh["lines"] = [l for l in sh["lines"] if l["id"] != lid]
+        sh["lines"].append(dict(id=lid, who=m["who"], text=m["text"], at=P7B2_AT[lid], len=m["len"], take=m["pick"],
+                                note_21dec="P7b.2, heard 3/3 alone"))
+        sh["lines"].sort(key=lambda l: l["at"])
+    tm["note_v4"] = "21 Dec: v3 + 2.3_client and 7.1_don (P7b.2); nothing else changed"
+    json.dump(tm, open(dst, "w"), indent=1)
+    return dst
 
 
 def sheet():
