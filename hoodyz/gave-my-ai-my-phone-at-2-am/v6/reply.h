@@ -35,11 +35,26 @@ void answer(int t){
  // The received note stays in her right hand. She writes with her left.
  double drift=2.6*e(t,0,14);
  V hold={438,338+drift};
- stroke2({593,579},hold,81,0x986ca7,7);
- save();T(306,338+drift);R(.075);
+ if(!V7)stroke2({593,579},hold,81,0x986ca7,7);
+ const double noteY=V7?-8:0;   // v7: note raised so its folded corner clears the pad (outside audit)
+ save();T(306,338+drift+noteY);R(.075);
  oval(2,82,167,43,0x8c423e,0,ink,.5);
  memo(0,0,316,0,true);rest();
- palmHand(hold+V{18,3},39,skin2,6,.18);
+ if(V7&&getenv("V7G3")){   // earlier pick: library hand her_G3 (note cut away), thumb pinches the note's right edge
+   const V pinch{30,104}; const double s=.62, rot=.36;
+   V at=hold+V{12,0};
+   V c0=handMap({205,232},pinch,at,rot,s), c1=handMap({150,175},pinch,at,rot,s);
+   tubeArm(c0,unit(c0-c1),150*s,0x986ca7,7);
+   drawHand("her_G3_bold_a_nonote.png",pinch,at,rot,s);
+ }
+ else if(V7){   // library hand her_G4 mirrored, note cut away: only her thumb is in front of the note, fingers behind it
+   const double HOLDY=getenv("V7HY")?atof(getenv("V7HY")):10; const double s=.8, rot=.075;
+   V at=V{306,338+drift+noteY}+V{158*cos(rot)-HOLDY*sin(rot),158*sin(rot)+HOLDY*cos(rot)};
+   const V edge{241-55.,72}; V c0=handMap({241-228.,222},edge,at,rot,s,true), c1=handMap({241-172.,150},edge,at,rot,s,true);
+   tubeArm(c0,unit(c0-c1),105*s,0x9569a7,7);
+   drawHand("her_G4_bold_a_nonote.png",{241-55.,72},at,rot,s,true);
+ }
+ else palmHand(hold+V{18,3},39,skin2,6,.18);
  save();T(259,451);R(-.035);
  oval(1,285,219,57,0x803e38,0,ink,.52);
  pad(0,0,430,310);
@@ -49,6 +64,18 @@ void answer(int t){
  double angle=2.25+.06*sin(t*.4)-.10*e(t,10,20);
  // She moves her hand below the baseline to reveal both letters.
  V grip=tip+polar(angle,149),wrist=grip+V{-20,58};
+ if(V7){   // library hand her_G1: pencil and fist in one PNG; its tip rides the stroke
+   const V pTip{332,10}; const double s=.85, rot=angle-2.324+.07*sin(t*.8);   // ~4 deg wrist roll while writing
+   V c0=handMap({75,312},pTip,tip,rot,s), c1=handMap({140,225},pTip,tip,rot,s);
+   tubeArm(c0,unit(c0-c1),150*s,0x9569a7,7);
+   drawHand("her_G1_bold_a.png",pTip,tip,rot,s);
+   // graphite point in pencil grey, so the tip stays readable against the dark handwriting
+   V d=polar(rot+2.324,1.); V q=tip+d*18, w=tip+d*9;
+   M(tip.x,tip.y);L(q.x-d.y*7,q.y+d.x*7);L(q.x+d.y*7,q.y-d.x*7);Z();col(0xfbe6cf);cairo_fill_preserve(g);line(2.4,ink);
+   M(tip.x,tip.y);L(w.x-d.y*3.6,w.y+d.x*3.6);L(w.x+d.y*3.6,w.y-d.x*3.6);Z();col(0xfff3c4);cairo_fill_preserve(g);line(1.6,0xfff3c4);
+   M(tip.x,tip.y);L(w.x-d.y*3.6,w.y+d.x*3.6);L(w.x+d.y*3.6,w.y-d.x*3.6);Z();col(0x4a4f5c);cairo_fill(g);
+   rest();return;
+ }
  armIK({-297,481},wrist,180,165,62,0x986ca7,7);
  palmHand(wrist,67,skin2,7,angle);
  pencil(tip,angle,360,4.6);

@@ -1,3 +1,4 @@
+#include "v7hands.h"
 // The last stroke is always linked to the pencil tip.
 void writeNote(int f){
  grad(258,813,0x985456,0xe3a069);
@@ -27,8 +28,27 @@ void writeNote(int f){
  line(13.5);
  double ease=e(f,110,114);tip=move(tip,{102,40},ease);
  if(f>=114)oval(102,40,9,10,ink,0);
- tip=tip+V{-42*e(f,115,122),-40*e(f,115,122)};
+ tip=tip+V{-42*e(f,V7?117:115,122),-40*e(f,V7?117:115,122)};
  double a=2.24+.07*cos(f*.52);
+ if(V7){
+   // v7: his writing hand is the library's H11 (bold): the PNG's pencil tip sits on the ink, its pencil along
+   // the v6 pencil's angle and length (368); the sleeve runs to the PNG's cuff. The cut-off second hand at the
+   // pad's right edge is gone (it was a skin blob at the frame edge).
+   const V pngTip{6,262}; const double s=.93*368/558.8;   // hand 7 % smaller (outside audit)
+   const bool flip=true;   // mirrored: the hand rises from below with the thumb up on the pencil (anatomy rule)
+   const double rot=flip?a+2.704:a+.438;
+   // After the "?" the hand drops away so the whole "u up?" shows.
+   // "?" dot (outside audit): the hand lifts clearly on its way to the dot (110-114), presses at 114,
+   // holds two frames (115-116), then drops away relaxing the wrist (117-121).
+   const double lift=arc(f,109,114), press=arc(f,113.5,115.5), drop=e(f,117,121);
+   V t2=tip+V{0,-14*lift}+V{38,150}*drop;
+   const double rot2=rot+.06*arc(f,100,108)+.10*drop, s2=s*(1+.05*lift-.02*press);
+   // The sleeve continues the PNG cuff's own axis in the cuff's colour: no glued-on wrist, no seam.
+   V c0=handMap({494,203},pngTip,t2,rot2,s2,flip), c1=handMap({270,190},pngTip,t2,rot2,s2,flip);
+   tubeArm(c0,unit(c0-c1),128*s2,0x1c2c49,8);
+   drawHand("hoody_H11_bold.png",pngTip,t2,rot2,s2,flip);
+   rest();return;
+ }
  V grip=tip+polar(a,148),wrist=grip+V{-25,38};
  armIK({-265,457},wrist,180,165,62,blue,8);
  palmHand(wrist,71,peach,7,a);

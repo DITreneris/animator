@@ -125,7 +125,7 @@ struct Pose {
  int id;
  double turn=0;
 };
-Pose stage(int i,int f){
+Pose stage(int i,double f){
  const double c=i-1;
  const int land=21+9*i;
  const double t=f-land, lift=f-(i==1?121.:123.5);
@@ -165,6 +165,8 @@ void flapwing(int s,double air,double phase){
  M(-18,37);C(-10,44,9,47,24,44);M(-20,53);C(-6,59,3,62,18,59);line(6,0x2d3b64);
  rest();
 }
+// v7 (F3 B): typing pulse for a card whose bird has landed but whose bubble is not formed yet.
+double v7pulse=0;
 void tile(int id,double bob,double xangle, double seam){
  save();T(0,-174);R(xangle);
  color fill=0xfffefa;
@@ -185,14 +187,16 @@ void tile(int id,double bob,double xangle, double seam){
  else L(-70.5,h);line(4.5);
  if(id>0){M(-70.5,1.0);L(-70.5,h-1);line(3.2,ink,seam);}
  if(id<2){M(70.5,1.0);L(70.5,h-1);line(3.2,ink,seam);}
- const double emphas=sat(-bob/9.);
- double restLight=1-max(emphas,seam);
+ const double emphas=max(sat(-bob/9.),v7pulse);
+ // v7 (F3 B): the dot is a light typing dot from the moment its card arrives and darkens on each bob,
+ // instead of solid black until the bubble forms.
+ double restLight=V7?1-emphas:1-max(emphas,seam);
  int red=16+int(131*restLight), green=17+int(136*restLight), blue=39+int(136*restLight);
  color dot=(red<<16)|(green<<8)|blue;
  oval((1-id)*12,60-21*emphas,19.5+5.4*emphas,19.5+5.4*emphas,dot,0);
  rest();
 }
-void face(int i,int f,double bob,double spin){
+void face(int i,double f,double bob,double spin){
  save();T(0,bob);
  // neck and a small flash of iridescent plumage
  M(-46,-200);C(-47,-180,-38,-166,-51,-141);C(-26,-127,29,-129,51,-141);
@@ -229,7 +233,7 @@ void face(int i,int f,double bob,double spin){
  }
  rest();rest();
 }
-void render_bird(Pose p,int frame){
+void render_bird(Pose p,double frame){
  save();T(p.x,p.y); S(p.stretch,p.stretch); R(p.angle);
  // feet stretch on landing
  for(int s:{-1,1}){
@@ -255,13 +259,16 @@ void render_bird(Pose p,int frame){
  face(p.id,frame,p.headbob*.08,p.turn);
  rest();
 }
-void render_sign(Pose p,int frame){
+void render_sign(Pose p,double frame){
  save();T(p.x,p.y); S(p.stretch,p.stretch); R(p.angle);T(0,p.dip);
  double seam=max(1-smooth((frame-40)/5.),smooth((frame-119)/4.));
  // Flip with the beak as the messenger turns away from us.
  T(47*(p.id==2?-1:1)*sin(pi*p.turn),0);
  save();S(max(.035,abs(cos(pi*p.turn))),1);
+ // Each landed dot darkens in turn (left, middle, right), as in a chat window, until the bubble forms.
+ v7pulse=(V7&&seam>.001&&p.air<.05&&p.turn<.01)?pow(max(0.,sin(2*pi*(frame/18.-p.id/3.))),3)*seam:0;
  tile(p.id,p.headbob,p.cardangle,seam);
+ v7pulse=0;
  rest();
  if(p.turn>=.5){rest();return;}
 

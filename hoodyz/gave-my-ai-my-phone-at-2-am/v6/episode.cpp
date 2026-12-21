@@ -4,26 +4,29 @@
 void sill(int f){
  int tick=f-204;
  backdrop(tick<116);
+ // v7 (F4 C): from the release on, the take-off runs 1.6x slower and fills the empty sill that followed it
+ // (ticks 138-149), so the cards narrow with the turn instead of flicking; no frame outside this shot moves.
+ const double ft=(V7&&tick>118)?118+(tick-118)*20./32.:tick;
  vector<Pose> poses;
  for(int id=0;id<3;id++){
-   if(tick<=1+id*9 || tick>=138)continue;
-   poses.push_back(stage(id,tick));shadow(poses.back());
+   if(tick<=1+id*9 || ft>=138)continue;
+   poses.push_back(stage(id,ft));shadow(poses.back());
  }
  if(poses.empty())return;
  if(tick<39){
    // Full shapes overlap in perspective before landing.
-   for(auto p=poses.rbegin();p!=poses.rend();++p){render_bird(*p,tick);render_sign(*p,tick);}
- }else if(tick>121){
+   for(auto p=poses.rbegin();p!=poses.rend();++p){render_bird(*p,ft);render_sign(*p,ft);}
+ }else if(ft>121){
    // Centre bird moves into the distance first. Side birds occlude its wings.
    for(int id:{1,0,2}){
     const Pose &p=poses[id];
-    if(p.turn>=.5)render_sign(p,tick);
-    render_bird(p,tick);
-    if(p.turn<.5)render_sign(p,tick);
+    if(p.turn>=.5)render_sign(p,ft);
+    render_bird(p,ft);
+    if(p.turn<.5)render_sign(p,ft);
    }
  }else{
-   for(auto p:poses)render_bird(p,tick);
-   for(auto p:poses)render_sign(p,tick);
+   for(auto p:poses)render_bird(p,ft);
+   for(auto p:poses)render_sign(p,ft);
  }
 }
 #include "other.h"
