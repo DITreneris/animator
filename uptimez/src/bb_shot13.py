@@ -20,7 +20,17 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "shot13")
-V = 3                                # v3: his mouth on the cigar; v2: Father's take D (faster)
+V = 4                                # v4: life in the hold (bb_life); v3: his mouth on the cigar; v2: Father's take D
+LIFE = [V >= 4]
+# v4 (21 Dec, polish #1, Tomas "proceed"): the shot read still (2.2 s with only the wisp moving). A take for each:
+# the Client blinks after his threat and again on Father's line; Father a slow deadpan blink while the Client talks,
+# then after his line he lets the smoke out (one puff out of the mouth's corner, up and away from the Client),
+# and blinks through it. Eye whites measured on the key (540): no new face.
+EYES = {"Client": [(334, 397, 18, 9), (372, 397, 18, 8)], "Father": [(79, 443, 14, 8), (118, 443, 14, 8)]}
+SKIN = {"Client": (228 / 255.0, 174 / 255.0, 138 / 255.0), "Father": (234 / 255.0, 193 / 255.0, 164 / 255.0)}
+MOUTH_CORNER = (124.0, 470.0)     # the lips' cigar side: the smoke out past the cigar, into the gap toward the Client
+EXHALE_AT = 0.45        # the take's line runs to the shot's end (2.19 s from 1.27): he lets the smoke out while the
+                        # Client threatens, unimpressed (his mouth shut then)
 FPS = 30
 TAKES = os.path.join(HERE, "bb_voices", "takes")
 MOUTH = {"Client": ((362.0, 441.0), 30.0, 10.0), "Father": ((107.0, 467.0), 22.0, 8.0)}
@@ -128,6 +138,9 @@ def main():
     at = {"CLIENT": lines["CLIENT"]["at"], "FATHER": T.LINE_AT.get("1.3_father", lines["FATHER"]["at"])}
     env = {"Client": envelope(os.path.join(TAKES, "1.3_client_%s.wav" % lines["CLIENT"]["take"]), n, at["CLIENT"]),
            "Father": envelope(os.path.join(TAKES, "1.3_father_%s.wav" % lines["FATHER"]["take"]), n, at["FATHER"])}
+    FA_LEN = len(sf.read(os.path.join(TAKES, "1.3_father_%s.wav" % lines["FATHER"]["take"]))[0]) / \
+        sf.info(os.path.join(TAKES, "1.3_father_%s.wav" % lines["FATHER"]["take"])).samplerate   # the take's own length
+    print("Father's line", at["FATHER"], "+", round(FA_LEN, 2))
     # the bubbles: placed once each (on the line's first frame), as the board does
     bub = []
     for key, who in (("CLIENT", "Client"), ("FATHER", "Father")):
@@ -153,8 +166,20 @@ def main():
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
         c = cairo.Context(s); c.set_source_surface(img, 0, 0); c.paint()
         wisp(c, t)
+        if LIFE[0]:                                                 # the smoke under his line's mouth and the bubbles
+            import bb_life as LF
+            fa_end = at["FATHER"] + FA_LEN
+            bl, al = LF.exhale(t, EXHALE_AT, MOUTH_CORNER, toward=(1.0, -0.42), dur=1.4, n=6, dist=62.0, rmax=10.0)
+            LF.puff(c, bl, al)
         for who in ("Client", "Father"):
             mouth(c, who, env[who][i])                              # Father: always (his line up on the cigar)
+        if LIFE[0]:
+            cl_end = at["CLIENT"] + lines["CLIENT"]["len"]
+            kc = max(LF.blink_curve(t, cl_end + 0.25), LF.blink_curve(t, 2.9))
+            kf = LF.blink_curve(t, 2.45, close=3 / 30.0, hold=3 / 30.0, opn=4 / 30.0)       # slow, deadpan
+            for who, k_ in (("Client", kc), ("Father", kf)):
+                for eb in EYES[who]:
+                    LF.blink(c, eb, SKIN[who], k_)
         s.flush()
         d = np.ndarray((960, 540, 4), np.uint8, s.get_data(), strides=(s.get_stride(), 4, 1))
         for on, off, m, b in bub:

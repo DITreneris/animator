@@ -187,7 +187,7 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
-OUT = os.path.join(EP, "bb_talkboard_v6_1.mp4" if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
+OUT = os.path.join(EP, "bb_talkboard_v6_5.mp4" if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
 
 
@@ -386,6 +386,9 @@ ARMS_RW = [True]
 def _arms(p):
     import bb_arms_rw as AR
     q = p.replace(".mp4", "_arms2.mp4" if AR.V2[0] else "_arms.mp4")
+    q3 = p.replace(".mp4", "_arms3.mp4")                     # v6 (21 Dec, A): his oil smudges in the takes too
+    if V6[0] and os.path.exists(q3):
+        q = q3
     return q if ARMS_RW[0] and os.path.exists(q) else p
 
 
@@ -760,6 +763,9 @@ def setup():
             p_ = d_smoke(p_)
         if SHAKE_ON[0]:
             p_ = d_shake(p_)
+        if V6[0]:                             # the mug is off the counter in every other shot of the room
+            import bb_v6
+            p_ = bb_v6.clip(p_, mug=True)
         CLIPS["8.1"] = (p_, D_IN, sum(b - a for a, b in D_KEEP), True)
     rw = dict(B.RUNWAY)
     snd = {}
@@ -867,9 +873,10 @@ DON_LEGS = ("5.1",)        # v6.1: keys where Don's feet are in the picture (the
 PUNCH_V6 = {"2.4": (1.45, 150, 470), "5.4": (1.45, 290, 400)}
 MUG_KEYS = ("5.1",)                # the room's only key; the rest are clips (v6_clips)
 if V6[0]:
-    CLIPS["2.2"] = (CLIPS["2.2"][0], 0.4, 1.4, False)
-    CLIPS["6.2"] = (CLIPS["6.2"][0], 0.3, 2.2, False)
-    CLIPS["9.5"] = (CLIPS["9.5"][0], 0.0, 2.0, False)
+    CLIPS["2.2"] = (os.path.join(RW, "steam22", "bb_2_2_v3.mp4"), 0.4, 1.4, False)   # 21 Dec: the Client's Gemini hands (bb_steam22 v3)
+    CLIPS["6.2"] = (os.path.join(RW, "cross62", "bb_6_2_v10.mp4"), 0.3, 2.2, False)   # 21 Dec: the Client's Gemini hands
+    CLIPS["9.5"] = (os.path.join(RW, "shot95", "bb_9_5_v2.mp4"), 0.0, 2.0, False)   # 21 Dec polish #2: the robot's take
+    CLIPS["1.3"] = (os.path.join(RW, "shot13", "bb_1_3_v4.mp4"),) + tuple(CLIPS["1.3"][1:])   # polish #1: blinks, the smoke
     DROP.append("3.1")
     CLIPS.pop("3.1", None)
     # 3.2 + 3.3 (Tomas 21 Dec: "dad nušoka, 0:14" -> B, Runway; "gera komiška scena"): Father hops his stool from
@@ -881,6 +888,14 @@ if V6[0]:
     # (the zoom put the roof's red pole straight behind Father's head: the tangent)
     CLIPS["2.4"] = (CLIPS["2.4"][0], 0.0, 1.3, False)
     LENS["3.1i"] = 0.6
+    # P7 animation, segment 1 (Tomas 21 Dec: "eik prie animacijos", the climax first): 7.2 is a take, not a swap
+    # (lesson 525: anticipation, accent, settle, hold >= 0.5 s; the audit: "pride -> the beep goes -> eyes to the machine
+    # -> the smile freezes -> cut"): proud (^^), eyes open still smiling, the eyes slide right toward the machine behind
+    # him and the smile stays on, held. 1.0 -> 1.3 s. bb_shot_keys builds it (v2).
+    EYE_KEYS["7.2"] = {"Don": [((0.0, 0.4), "pleased"), ((0.0, 0.0), "grin"), ((1.0, -0.3), "frozen")]}
+    EYE_W["7.2"] = [0.40, 0.25, 0.35]
+    LENS["7.2"] = 1.3
+    CLIPS["7.2"] = (os.path.join(RW, "keys", "bb_7_2_v2.mp4"), 0.0, 1.3, False)
     CLIPS["10.1"] = (CLIPS["10.1"][0], 0.0, 0.6, False)    # the wide only: from 0.7 s the zoom stands the pole on his head
     DROP.append("3.3")
     LENS["4.1"] = 1.4
@@ -906,8 +921,10 @@ def v6_clips():
     """the room's clips without the mug (and 2.4 punched in), each its own _v6 file (sources untouched)"""
     import bb_v6
     for sid in ("2.2", "2.3", "2.4", "5.3", "5.4", "6.2", "7.1", "7.2"):
+        if sid not in CLIPS:                  # a shot being rebuilt by its own builder (bb_shot_keys pops it)
+            continue
         c, a, b, snd = CLIPS[sid]
-        CLIPS[sid] = (bb_v6.clip(c, mug=True, pz=PUNCH_V6.get(sid)), a, b, snd)
+        CLIPS[sid] = (bb_v6.clip(c, mug=not c.endswith("bb_2_2_v3.mp4"), pz=PUNCH_V6.get(sid)), a, b, snd)   # 2.2 v3: no mug drawn
 
 
 def _v6_key(surf, sid):
@@ -933,7 +950,8 @@ def _v6_key(surf, sid):
 # P7b.4 (21 Dec, Tomas "proceed"): the three lines spoken over still keys open their speaker's mouth by the take's
 # loudness (bb_shot13's mouth). The mouth line measured on each key at 540: centre, width, the open height.
 KEY_MOUTHS_ON = [True]
-KEY_MOUTHS = {"2.3_client": ((100.0, 433.0), 30.0, 10.0), "4.1_sofia": ((425.0, 557.0), 17.0, 6.0),
+KEY_MOUTHS = {"7.1_don": ((245.0, 441.0), 30.0, 10.0),      # P7 seg 1: "Done." on his mouth (the take's face is shut)
+              "2.3_client": ((100.0, 433.0), 30.0, 10.0), "4.1_sofia": ((425.0, 557.0), 17.0, 6.0),
               "5.1_client": ((107.0, 263.0), 30.0, 10.0)}
 
 

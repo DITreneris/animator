@@ -205,3 +205,18 @@ redrawn in code; a new gesture still needs its silhouette test.
 
 Credits: ~283 left (19 Dec); four beats at Seedance 4 s 720p = 512, more with retries: a cheaper model or fewer
 beats is his pick when P7b.3 starts.
+
+## 9. P7: animation (21 Dec; Tomas: "eik prie animacijos, geriausios praktikos, žiūrėk mūsų repo")
+
+Picks (21 Dec): the order **by risk, the climax first**; 1080 for the Runway takes: **test first, decide after**.
+
+Baseline on board v6.1 (`tools/motion_gate.py`, `tools/loop_gate.py`, lesson 1580 "static gates green does not mean
+alive"): M1 FAIL (44 still frames at 37.8 s, 9.5; 58 % of frames still), M2 FAIL (171 windows of digital silence),
+loop L6 board-level (540, no BT.709 tags, −25 LUFS: master items).
+
+| Seg | What | Repo practice it follows | Pass |
+|---|---|---|---|
+| 1 | the climax 7.1–7.3: "Done." on his mouth; 7.2 a take (proud ^^ → eyes open still smiling → wide eyes to the machine, the smile frozen, held) → Father turns | lesson 525 (anticipation, accent, settle, hold ≥ 0.5 s); 15 drawings/s for acting | strip at 10 fps; two cold viewers on the beat |
+| 2 | life in the still keys and frozen holds (4.1, 5.1, the dials 3.1i/5.5, 9.5's 44 frames) | motion_gate M1 ≤ 30 frames; blinks 2–6 s, darts 0.25–0.5 s (lesson 963) | M1 pass |
+| 3 | sound after the bang (ringing, debris, the extinguisher), room tone under everything | M2: no digital zero (lesson 285); the robot's voice clean and the same three times | M2 pass |
+| 4 | the 1080 master: code shots re-rendered at 2×; Runway 720p takes by the tested route; BT.709; −14 to −16 LUFS, ≤ −1 dBTP | rules §G5; production stage 7 | loop_gate + motion_gate + G5 |

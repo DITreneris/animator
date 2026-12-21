@@ -26,6 +26,33 @@ LO, HI, AMIN = 20, 82, 900
 V2 = [True]
 SKIN2 = np.array([140., 176., 230.], np.float32)     # BGR = client_ob.SKIN (0.9, 0.69, 0.55)
 SHADE2 = (0.92, 0.08)
+# v3 (21 Dec, Tomas: "pradžioje aiškiai matosi, kaip rankos pasiverčia kitokiomis" -> A: greasy everywhere): the code
+# shots and 1.3's Gemini hands carry his E14 oil smudges (D-V4-1 B); the takes had clean skin, so the cut at 2.27 s
+# changed his arms. v3 puts the same soft oil smudges on each arm's skin, placed by fractions of that arm's own box
+# every frame, so they ride with the arm. Writes <take>_arms3.mp4.
+V3 = [True]
+OIL = np.array([0.11, 0.15, 0.21], np.float32) * 255          # BGR of bb_board_hands._grease's oil
+SPOTS = [(0.40, 0.30, 0.09), (0.58, 0.48, 0.07), (0.38, 0.80, 0.08), (0.66, 0.88, 0.065)]   # u, v, r/w: 2 forearm, 2 hand
+
+
+def grease(roi, keep):
+    """per ARM (the box's left and right halves, all its pieces as one), a few smudges at fixed fractions of its box"""
+    lay = np.zeros(keep.shape, np.float32)
+    mid = keep.shape[1] // 2
+    for half in (slice(0, mid), slice(mid, keep.shape[1])):
+        m = np.zeros_like(keep); m[:, half] = keep[:, half]
+        ys, xs = np.nonzero(m)
+        if len(xs) < AMIN:
+            continue
+        x, y, w, h = xs.min(), ys.min(), xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+        for j, (u, v, rr) in enumerate(SPOTS):
+            cx, cy = int(x + u * w), int(y + v * h)
+            r = max(2, int(rr * w))
+            cv2.ellipse(lay, (cx, cy), (r, int(r * 0.75)), 15 * j, 0, 360, 0.55, -1)
+    lay = cv2.GaussianBlur(lay, (0, 0), 1.4) * (keep > 0)
+    roi[:] = roi * (1 - lay[..., None]) + OIL[None, None, :] * lay[..., None]
+
+
 FILES = ["rw_light_v1_seedance_4s_lips.mp4", "rw_v3_seedance_8s_lips.mp4"]   # opening v2 (bb_lips): his mouth on the cigar
 
 
@@ -47,6 +74,8 @@ def recolor(im):
     t = np.clip((luma - LO) / (HI - LO), 0, 1)
     sk, (s0, s1) = (SKIN2, SHADE2) if V2[0] else (SKIN, (0.80, 0.20))
     roi[k] = (sk[None, None, :] * (s0 + s1 * t)[..., None])[k]
+    if V3[0]:
+        grease(roi, cv2.erode(keep, np.ones((3, 3), np.uint8)))
     edge = (keep - cv2.erode(keep, np.ones((3, 3), np.uint8))).astype(bool)
     roi[edge] = INK
     out = im.copy(); out[y0:y1, x0:x1] = np.clip(roi, 0, 255).astype(np.uint8)
@@ -55,7 +84,7 @@ def recolor(im):
 
 def run(name):
     src = os.path.join(TAKES, name)
-    dst = src.replace(".mp4", "_arms2.mp4" if V2[0] else "_arms.mp4")
+    dst = src.replace(".mp4", "_arms3.mp4" if V3[0] else "_arms2.mp4" if V2[0] else "_arms.mp4")
     cap = cv2.VideoCapture(src)
     fps = cap.get(cv2.CAP_PROP_FPS); w = int(cap.get(3)); h = int(cap.get(4))
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "%dx%d" % (w, h),

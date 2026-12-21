@@ -19,6 +19,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "keys")
 V = 1
+VER = {"7.2": 2}           # 21 Dec, P7 seg 1: 7.2's take (bb_talkboard3 V6: proud -> eyes open -> eyes to the machine)
 FPS = 30
 TWEEN = 0.2
 MOUTHS = {"5.3": {"Don": ((245.0, 441.0), 40.0, 12.0)}}   # centre, width, max open at 540 (camera B1 at x3.2)
@@ -107,7 +108,7 @@ def build(sid, T, B):
                 d[m] = b[m]
         s.mark_dirty()
         s.write_to_png(os.path.join(fr, "f%03d.png" % i))
-    mp = os.path.join(OUT, "bb_%s_v%d.mp4" % (sid.replace(".", "_"), V))
+    mp = os.path.join(OUT, "bb_%s_v%d.mp4" % (sid.replace(".", "_"), VER.get(sid, V)))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fr, "f%03d.png"),
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", mp], check=True)
     print("wrote", mp, n, "frames, %.2f s," % L, len(cache), "keys")

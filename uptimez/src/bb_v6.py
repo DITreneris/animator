@@ -107,7 +107,8 @@ def clip(src, mug=True, pz=None, a=None, b=None):
             rgb = punch(rgb, *pz)
         wr.write(np.ascontiguousarray(rgb[..., ::-1]))
     wr.release()
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-c:v", "libx264", "-preset", "veryfast", "-crf",
-                    "15", "-pix_fmt", "yuv420p", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", src, "-map", "0:v", "-map", "1:a?",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-pix_fmt", "yuv420p", "-c:a", "copy", out],
+                   check=True)                        # the source's sound kept, if it has any
     os.remove(tmp)
     return out

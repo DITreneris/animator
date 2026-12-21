@@ -25,7 +25,7 @@ import bb_burst
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "the-big-bang", "runway", "cross62")
-V = 9                     # v7 (20 Dec, R3 failed 3x; Tomas "Carries the extinguisher", Y 2/2 cold): she carries the red
+V = 10                    # v7 (20 Dec, R3 failed 3x; Tomas "Carries the extinguisher", Y 2/2 cold): she carries the red
                           # extinguisher at her chest in both hands (a Gemini paint on v6's 1.5 s frame, laid as one
                           # cut-out with her arms, moved with her body), her arms not swinging
 # v6 (20 Dec, people test R3 failed twice: Pam's purpose unread): a 0.5 s end hold, she turns to the Client and he to her
@@ -211,6 +211,9 @@ def pam_walk_layers(cam, x, look, t):
 
 
 LIB_HANDS = [os.environ.get("LIB_HANDS", "1") == "1"]
+# v10 (21 Dec, Tomas: "0:25 kliento rankos blogos" -> "taisyk"): the Client's hands were rv_hands.client_hand (E16's
+# fingerless mitts). As 2.2 v3: his rig's hands off and 1.3's Gemini paint laid on his forearm ends (bb_steam22.gem_hands)
+GEM_CLIENT = [V >= 10]
 EXT_ON = [V >= 7]
 EXT_T = 1.5                                   # the frame the paint was made on (bb_6_2_v6.mp4 at 1.5 s, 1080)
 EXT_BOX = (150, 1105, 420, 1395)              # her torso and both arms at 1080 on that frame (below the chin)
@@ -341,8 +344,21 @@ def scene(dur=2.4 + HOLD, fps=30):
     cp.ARMS_SKIN[0] = V >= 9            # v9 (20 Dec): the Client's forearms and hands skin, as in every code shot
     cx_, cf_ = P.M["client_tape"]
     dx_, df_ = P.M["don"]
-    client = layer(lambda k_: cp.client(k_, cx_, cf_, 0.52, look=(-1, 0)))
-    client_to_pam = layer(lambda k_: cp.client(k_, cx_, cf_, 0.52, look=(1, 0.25)))     # v6: at her, beside him
+    if GEM_CLIENT[0]:
+        import ctm_big_hands as CB
+        import bb_steam22 as S22
+
+        def gem(look, tag):
+            kh = client_ps.hand; client_ps.hand = lambda *a, **kw: None
+            with CB.no_hands():
+                s_ = layer(lambda k_: cp.client(k_, cx_, cf_, 0.52, look=look))
+            client_ps.hand = kh
+            return S22.gem_surface(s_, cam, (cx_, cf_), tag)
+        client = gem((-1, 0), "c62a")
+        client_to_pam = gem((1, 0.25), "c62b")
+    else:
+        client = layer(lambda k_: cp.client(k_, cx_, cf_, 0.52, look=(-1, 0)))
+        client_to_pam = layer(lambda k_: cp.client(k_, cx_, cf_, 0.52, look=(1, 0.25)))     # v6: at her, beside him
     def don_body(bk, bx, bf, bs_):
         if not LIB_HANDS[0]:
             return dp.don(bk, bx, bf, bs_, "stand", "neutral", (0, 0.4))
