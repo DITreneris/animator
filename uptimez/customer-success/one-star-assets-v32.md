@@ -101,6 +101,14 @@ in the same pose share one paint.
 
 ## 2. Runway: the Client's entrance and exit
 
+**Changed 21 Dec (Tomas, the 2a v2 grill: "Kodas iš CTM ėjimų"): R1, R2 and R3 are built in code from *Coming to
+the Meeting*'s canon walks, not in Runway.** Reused: the legs rows `side` (`motion_on3.stride`) and `toward`
+(`bp_leg_side.front`, `ctm_legs.front_walk`, `stance_blend`), the Client's front-walk legs library (uptimez
+`pic_legs/client_gemini/`, row `toward (paint)`), `ctm_walk21.py` (the Client's walk toward the camera, the rig
+growing by depth, the planted boot held), the step toward another person (`ctm_motion.step22`, 2.2's Gemini keys),
+the step onto a mark (`mark25b`). Runway keeps R4 (the crumple) and R5 (the pocket): **256 credits** for one take of
+each. The table below stays as the record of what R1-R3 were to show; the shots are the same, only the method changed.
+
 Both are organic, many-part moves (a door, a walk, a turn): the skill's step 0 says Runway. Seedance 2.6, 720p,
 native audio off.
 
@@ -108,8 +116,11 @@ native audio off.
 |---|---|---|---|---|---|
 | R1 entrance | 3.2 (2.0 s; after the roll bumps the door and the calendar tears) | The Client pushes the glass front door open and walks in; Sofía steps into his eyeline (lapel, earring); he walks past her, eyes on Don; the 7 strip peeks from his pocket. Locked camera. | **first + last**: first = the door closed, the Client behind the glass (C1 hands), Sofía at her mark (S2 + OS-S1); last = the Client at his mark for 3.3, Sofía turned after him | take 5 s, cut to ~2.0 s | 160 |
 | R2 exit | 6.1 (1.0 s) | The Client, his phone at his chest (OS-C5), turns to the door, pushes it and walks out; the door swings shut. Locked camera. | first = the work frame with OS-C5; (last only if the door must land shut on a given frame) | take 4 s, cut to ~1.5 s | 128 |
+| R3 turn for the door | 3.5 → 4.1 (v31: a cut) | After "Is this a joke?" the Client turns from Don toward the front door and takes a step; Pam steps into his way with her taped roll under her arm. Locked camera. | first = the work frame after his line (OS-C2 or C1 hands, Pam at her desk mark with the roll, OS-P1's arm down); last = Pam in front of him at the door, the STOP palm not yet up | take 4 s, cut to ~1.5 s | 128 |
 
-**Budget:** 288 credits for one take of each, 576 at most with one retake each (rule 8 stops there). Each spend is
+Tomas, 21 Dec: "daryk ir 3, galim iki 5 runway padaryti"; R4 (crumple) and R5 (pocket) picked ("proceed", 14:40), section 2b.
+
+**Budget (from 21 Dec, R1–R3 in code):** 256 credits for one take of R4 and R5, 512 at most with one retake each (rule 8 stops there). Each spend is
 asked with its price first.
 
 **The prompt** (per lesson 300): flat 2D cartoon, paper cut-out, thick dark-brown outlines, no shading; "locked static
@@ -125,8 +136,21 @@ the strip in his pocket, the door and Sofía. Logged in the ledger with credits 
 **The cut:** speed and in/out to the shot's length; hard cuts at both ends; the 7 strip visible at the cut-in. The
 sound (the door, steps) is placed on its contact frames (lesson 302.1).
 
-**Open for Tomas:** v31 also has the Client turning for the door after "Is this a joke?" (3.5 → 4.1, Pam steps into
-his way). It is a cut in v31, not a move. Whether it becomes a third Runway take (R3, 4 s, 128) is his call.
+## 2b. Up to five Runway shots: the candidates for R4 and R5
+
+The skill's step 0 decides: Runway for an organic, many-part action (hands and paper, a door, a walk); code for a
+timing gag that must land on a frame (a hit, a catch: Runway reversed *The Big Bang*'s 2.2), small atmosphere, and a
+canon pose moved. Candidates in One Star, for Tomas's pick:
+
+| Id | Shots | Action | Why Runway | Against |
+|---|---|---|---|---|
+| R4 crumple | 3.4b → 3.5 | the Client crumples the AI plan into a ball in both hands, then raises it | paper deforming in two hands is many-part; it shows the ball is paper (F6) and is action in place of a held screen (F4) | his face must stay readable through it |
+| R5 pocket | 4.2b → 4.3a | his hand goes into his pocket and pulls strip 7 out; he looks at it | the story's reveal, a hand and paper out of a pocket; v31 cuts from pocket to strip in hand | K1's hand in the pocket must match the key |
+| (R6 printout) | 3.1 → 3.1b | the robot prints the long sheet; it runs across the floor and bumps the front door | paper motion | v31's code version reads, and the bump is a timing gag |
+| code: the opening | 1.1 | the phone leaps, bounces off the robot, the catch, 1/5 on the visor | — | the 0:01 joke is a catch on an exact frame with text on the screens: code (step 0) |
+| code: the throw | 3.5 → 3.5b | the ball thrown, hits Don's head | — | a hit gag on a frame, already built in code with the whip (v24–v26) |
+
+**Picked: R4 and R5** (Tomas, 21 Dec 14:40). R6 stays code, as v31.
 
 ## 3. Order
 
@@ -137,7 +161,7 @@ his way). It is a cut in v31, not a move. Whether it becomes a third Runway take
 | C | F6's prop sheet: the crumpled printout as paper | — (beside A) | "tinka" |
 | D | Work frames + hand-example sheets + prompts for every PAINT, by character (the Client first: R1 and R2 need his hands) | A, (B, C for their poses) | he runs Gemini |
 | E | Cut-outs, laid on the rigs; the hands sheet of all v32 poses at full size and 270 px; `canon_picture` | D's paints | "tinka" per character |
-| F | Runway keys R1, R2 (work frames with E's hands) | E for the Client and Sofía | the keys, then each spend with its price |
+| F | Runway keys R1–R5 (work frames with E's hands; R4's paper is the AI plan as drawn, R5 starts from K1) | E for the Client and Sofía | the keys, then each spend with its price |
 | G | Takes read, cut, joined into their sequences | F | the sequence |
 
 Files: work frames, prompts and paints in `customer-success/gemini/` (as `coming-to-the-meeting/gemini/`); cut-outs

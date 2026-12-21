@@ -27,10 +27,10 @@ film into the same room; *Day One* v4 and E16 *Approved.* are the other two film
 | # | Stage | State | Tomas's word |
 |---|---|---|---|
 | D | Decisions (section 4) | D0–D4 picked; D5 dropped (F5 withdrawn) | "paliekam PAM rule, 1/5 before reveal", "keep the plan", 21 Dec 14:11; "kelsim visas likusias serijas, vardu zenkliukus nuimsim, … galim ir nerodyti, trumpinam, kur reikia", 21 Dec 14:18 |
-| 0 | Branch, harness, v31 reference, lessons, voices | done, waiting for his word | |
-| 1 | Protect list | not started | |
-| 2 | The room: props table, prop sheets, top-down plan, cameras | not started | |
-| 3 | Cast in the room, hand-jobs table | not started | |
+| 0 | Branch, harness, v31 reference, lessons, voices | done (local commit a63c1d9, not pushed) | "proceed step by step", 21 Dec 14:39 |
+| 1 | Protect list | done | "proceed", 21 Dec 14:41 |
+| 2 | The room: props table, prop sheets, top-down plan, cameras | 2a done: 12 cameras (`os32_cams.py`, v3 with the canon's rest hands), act 3 in zone A; 2b done (v2 props, Tomas "proceed" 15:44) | "tvarkom", grill picks; "taip, taip" 21 Dec 15:14 |
+| 3 | Cast in the room, hand-jobs table | line-up, badges off, table 7b v2; Gemini batch 1: OS-D4, OS-D6, OS-P2, OS-C3 cut; OS-P1 open; 3.5 → 3.5b throw v1 (7b v4); stop 3 pending | "proceed" 21 Dec 15:44, 18:52 |
 | 4 | The 0:01 joke and frame 0 in the room | not started | |
 | 5 | Shot list and board (the audit fixes go in here) | not started | |
 | 6 | Motion strips | not started | |
@@ -390,9 +390,87 @@ close-ups) where its shot still exists.
 
 **Stop 8:** the master, the cover, the PR.
 
-## 7. Protect list
+## 7. Protect list (stage 1, draft for Tomas, 21 Dec)
 
-Filled in at stage 1.
+Five things that make the episode. From here on every cut, trim, Runway take or redraw is checked against them; a
+change that weakens one is his call, not mine.
+
+| # | Beat | The picture that must stay | v31 | Carried in v32 by |
+|---|---|---|---|---|
+| P1 | **0:00 the phone gag** | Don's phone leaps at the buzz, bounces off the robot, the robot catches it, ★ 1/5 on its visor; Don's shock → relief → horror; landed by 1.0 s | 1.1, 0.0–1.3 s | code (stage 4); Don's two rowless poses (OS-D3, OS-D4) |
+| P2 | **"Approved." twice, unread** | Don approves the reply ("Stupid human." 🤡) and then the AI plan, both without looking: the same gesture, the same word | 1.4, 3.1 | D-point, OS-D5; the robot's HUMAN APPROVAL cards |
+| P3 | **The AI site plan → "Is this a joke?"** | SITE PLAN · RECOVERED BY AI · 99 % CONFIDENT, the drawing as it is (D0); his slow read, the red rising, the crumpled ball | 3.3–3.5b | the insert as drawn; R4 (the crumple); the throw in code |
+| P4 | **Pam's taped plan, bay 7, his own pocket** | Pam stops him at the door ("Wait."), the taped plan with the hole at 7, "Check your pocket.", the 7 in his own hand fills the hole, HUMAN | 4.1–4.4 | R3 (his turn to the door, Pam in his way), R5 (the pocket), K1, OS-P1, the inserts |
+| P5 | **Still one star, and the loop** | "finds things" saved; "Customer success."; UPDATE: Pam found it. with the 1/5 above it (D0); Pam's "Some post. Others find." (D0); Sofía: "Still one star."; Don clutching his phone → frame 0 | 5.1–6.6 | OS-C4/C5, OS-P3/P4, OS-D7; the loop seam (F9) |
+
+**G0, the series check** (`CLAUDE.md` gate G0, against `STORYLINE.md` row 11):
+
+| Check | One Star | Holds? |
+|---|---|---|
+| Two wants that collide | the Client wants his blueprint (and his money's worth); Don wants the post to go away without fixing anything | yes |
+| One comic mechanism | the machine is approved unread, and a human fixes it while the machine and Don take the credit | yes |
+| One iconic image | the taped plan with bay 7 filled by the strip from his own pocket | yes |
+| Status moves in every scene | the Client up (the post, the threat) → Don down ("Is this a joke?") → Pam up (she finds it) → Don "up" in his own eyes ("Customer success.") while the rating stays down | yes |
+| The image loops while the story advances | Don's phone: buzzing at 0:00, clutched at the end; THU 11 → FRI 12 | yes (the seam is F9) |
+| The first joke is physical and lands by 0:01 | the phone off the robot, the catch, 1/5 on the visor at 0.8 s | yes (v31); kept |
+| It works on mute | last whole-film cold test: rough v5 (21 Nov) | **to prove at stage 7** (F3) |
+
+Continuity with the series (`STORYLINE.md`): picks up after episode 10's "See you in court."; the portrait healed;
+the strip in his pocket from episode 9; Friday the 12th; the Client keeps Pam's number (episode 12 on). Episode 10
+is still on the front desk when v32 ships (D1: it moves later).
+
+## 7b v2. Hand-jobs table for v32 (stage 3, 21 Dec; Tomas "proceed" 15:44)
+
+Supersedes the draft below: each v31 shot now has its v32 camera, every job is checked against the rules page by
+`canon_enforce.job()` (`src/os32_hands_table.py`, the table as data; a name that is not a row stops the script), and
+the Client is drawn with **`client_ob`** (K1 was cut on `client_ob` "stand", `ctm_big_hands`; the draft's "v32 draws
+the Client with `client_ps`" was wrong: `client_ps` is episode 14's oily Client, as section 7d found). **Tomas 21 Dec 15:49-15:50:** the robot's HR plate and Pam's lanyard stay; the table "tinka"; the Client **A by the
+canon** (E16's 238/230). After an outside camera audit (8/10), 2a v4: the solver measures each drawn figure (`BOX1`,
+`SHOULDER1`), the OTS holds the shoulder at 20-25 % and Don's face at 60-65 % across (its final foreground is the
+Client's back, OS-CB1), no object shows a sliver at an edge (< 50 %), close-ups 5 % wider, a flat contact shadow under
+Don and Pam (their rigs draw none), Sofía (343, MID) and the robot (410, 420) apart in WIDE (WIDE stays: zooming in
+cuts the logo or the calendar; Don's home stays; the DON two-shot stays). Name badges are
+off for everyone (D2: `os32_cams.NOBADGE`); the robot keeps its HR plate (its part, not a name card) and Pam her
+lanyard, pending Tomas. The line-up sheet `os32_lineup.py` shows the Client at E16's 238/230 of Don (A, what the
+cameras use) beside "a head taller" (B, the concept pages and rule 2 above): they disagree, Tomas picks.
+
+| v31 shot | v32 camera | Who | Hands do | Job (rules page) | Source | Id |
+|---|---|---|---|---|---|---|
+| 1.1 open | WIDE, DON | Don | his phone in one hand, the other hanging | `phone_grip` + `quiet` | NEW (LIB Don D1 + phone) + CUT D-stand | OS-D1 |
+| 1.1 (0.4) | DON_CU, DON | Don | both arms thrown up in shock | **no row** | ROW (silhouettes, 2 cold viewers, a new row) | OS-D3 |
+| 1.1 (0.6) | DON | Don | relief: a hand to his chest | `palm` | LIB Don D9 | OS-D2 |
+| 1.1 (1.0) | DON_CU, DON | Don | horror: hands on his head | **no row** | ROW (as OS-D3) | OS-D4 |
+| 1.1, 1.4 | DON, ROBOT_CU | robot | catches the phone, holds it up, tosses it back | robot (code) | CODE (robot gripper, canon) | - |
+| 1.4 | DON | Don | a raised finger to the visor, the other hanging | `point` + `quiet` | CUT D-point | D-point |
+| 2.1 | DON | Don | phone at his chest, the other hanging | `phone_grip` + `quiet` | NEW (phone) + CUT D-stand | OS-D5 |
+| 3.1 | DON | Don | points at the robot, then hangs | `point` + `quiet` | LIB Don D6 + CUT D-stand | OS-D6 |
+| 3.2 (R1) | DOOR, WIDE | Client | walks in, hands at his sides | `quiet` | CTM 2.1's walk (ctm_walk21: the rig's K1 on top), checked at stage 6 | R1 |
+| 3.2 | SOFIA, WIDE | Sofía | the clipboard at her hip, the other hanging | `clutch` + `quiet` | NEW (the HR-card paint's method, E16 2.5) + CUT S2 | OS-S1 |
+| 3.3 | OTS | Don | holds the printout up by its top corners | `board_two` | NEW (the printout in os32_printout's look) | OS-D7 |
+| 3.4 | insert | Client | a finger traces the plan | `point_t` | CODE (point_t) | - |
+| 3.4b | CLIENT | Client | holds the printout's lower edge in both hands | `clutch` + `clutch` | NEW | OS-C2 |
+| 3.5 | CLIENT, CLIENT_CU | Client | the crumpled ball (B+) raised in a fist, the other hanging | `fist` + `quiet` | LIB Client D11 (the arm) + NEW (the ball in the fist) | OS-C3 |
+| 3.5b | DON | Don | hands hanging, hit | `quiet` | CUT D-stand | D-stand |
+| 4.1 | AT_DOOR | Pam | STOP palm raised, the roll to her chest in the other | `palm` + `wrap_palm` | LIB Pam G5 + NEW (the roll) | OS-P1 |
+| 4.2b | AT_DOOR | Pam | points down at his pocket | `point` | LIB Pam D7 | OS-P2 |
+| 4.2b | AT_DOOR | Client | one hand in his pocket, the other hanging | `quiet` | CUT K1 | K1 |
+| 4.3a | CLIENT_CU | Client | pulls the torn piece (TEAR7) out of his pocket | `pinch` | NEW (close) | OS-C4 |
+| 4.3s | insert | Client | holds the torn piece up | `clutch` | NEW (the piece = os32_printout.piece7) | OS-C5 |
+| 4.4 | AT_DOOR | Pam | hands hanging | `quiet` | CUT P-D1 (os32_pam_hands) | P-D1 |
+| 4.4 | AT_DOOR | robot | holds the HUMAN sign on its pole | robot (code) | CODE (robot gripper, canon) | - |
+| 5.1 | AT_DOOR | Pam | her phone in one hand | `phone_grip` + `quiet` | NEW (phone) + CUT P-D1 | OS-P3 |
+| 5.1 | AT_DOOR | Client | his phone held out | `phone_grip` + `quiet` | NEW (phone) | OS-C6 |
+| 5.2 | insert | Pam | writes the number on the tape | `pinch` | CODE (pinch v9.1, the pen) | - |
+| 5.3 | insert | Client | taps SAVE | `tap_insert` | CODE (tap_insert v10) | - |
+| 5.4c | WIDE | Don, Pam | hands hanging | `quiet` | CUT D-stand, CUT P-D1 | - |
+| 6.1 | CLIENT | Client | phone at his chest, thumb typing | `phone_grip` | NEW (as OS-C6 if the pose is the same) | OS-C6 |
+| 6.2 | insert | Client | taps the update | `tap_insert` | CODE (tap_insert v10) | - |
+| 6.3 | DESK | Pam | turns her phone face down on the desk | `palm` | LIB Pam D16 (hands flat on a table) | OS-P4 |
+| 6.5 | SOFIA | Sofía | arms hanging, the clipboard under her arm | `quiet` | CUT S2 + NEW (the clipboard) | OS-S2 |
+| 6.6a | DON, DON_CU | Don | the phone clutched in both hands at his chest | `phone_grip` + `phone_grip` | NEW (Sofía A7's two-hand hold as the reference) | OS-D8 |
+
+**Count:** 17 Gemini paints to make (OS-C2, OS-C3, OS-C4, OS-C5, OS-C6, OS-D1, OS-D2, OS-D5, OS-D6, OS-D7, OS-D8, OS-P1, OS-P2, OS-P3, OS-P4, OS-S1, OS-S2); 5 poses from existing cut-outs (D-point, D-stand, K1, P-D1, S2); 2 jobs without a row (OS-D3, OS-D4); inserts and the robot in code.
+
 
 ## 7b. Hand-jobs table (draft, 21 Dec: v31's hands against the canon)
 
@@ -454,6 +532,138 @@ Gemini paint on the work frame; **ROW?** no canon row for the job: silhouette te
 paints; **2 jobs without a row** (Don's arms thrown up, his hands on his head, both in the 0:01 gag); inserts and
 the robot stay in code. The pose list is final only after stage 2's cameras: a cut-out serves every shot of its
 pose, so poses are grouped then (HANDS.md 6: a held prop's hand changes in every shot or none).
+
+
+## 7b v3. ROW tests OS-D3 and OS-D4 (21 Dec, Tomas "daryk")
+
+Don's rig (`don_ps`, canon hands `palm`), black silhouettes at 270 px, two fresh cold viewers per round (subagents,
+frames only). Sheets: `os32_row_silhouettes_v1.png`, `_v2.png`, `os32_row_test_results.png`.
+- **OS-D4, hands on his head (horror): PASS 2/2** with both hands at the top of the head, elbows out, arms
+  (-120, -100, 120, 100): "dismay, oh no, disbelief" twice. Lower elbows (hands behind the head) read "relaxed" 2/2;
+  one hand on the head read "confused" 2/2. The rig cannot reach the crown (the canon's big head): the hands sit on
+  its upper sides; the paint draws them over the head. A new row goes to the rules page (uptimez) once Tomas agrees.
+- **OS-D3, arms thrown up in shock: FAIL after two rounds.** Straight up: "surrender / cheer"; a wide V: "celebration"
+  2/2; fists by the head: "fist-pump"; palms out at the shoulders with a lean back: "surrender" 2/2; arms flung out:
+  "ta-da" 2/2; hands to the cheeks: "shock" 1 of 2, "overwhelmed" 1 of 2. Rule 10 (two failed tries): stop, options
+  with pictures (`os32_row_options.png`): A hands to the cheeks, B the whoa palms, C no gesture (a recoil and the face).
+
+**Picked 21 Dec 16:01 (Tomas): C → D4.** D3 = no gesture (the recoil and the face, polished at stage 4: the legs
+stay, the torso leans back 6-8° from the waist, the head jerks back, the shoulders up, the arms a little off the body,
+the eyes 10-12 % bigger with pupils 20 % smaller, a small round O mouth; a little inertia in the headset and the curl);
+D4 = hands on the head, LOCKED (2/2), polish: a clear palm contact, one elbow 3-4° lower, the mouth 15-20 % bigger
+than in D3. Timing at 30 fps: 0-2 eyes open, 3-6 recoil, 7-13 frozen, 14-19 hands to the head, 20-22 overshoot,
+23-35 hold. A and B archived. C → D4 is tested as the animated sequence, mute, at phone size (stage 4). OS-D3 needs no
+paint; OS-D4 is the first Gemini work frame (`src/os32_gemini_work.py`, `gemini32/OS-D4_work.png`, `_prompt.txt`,
+`don_D10_ref.png`). Open: the relief beat (OS-D2, the hand to his chest when the robot catches the phone) is not in
+this timing.
+
+**Picked 21 Dec 16:37 (Tomas "proceed"):** 0:01 = shock C (no gesture) → relief: the flat hands on the head
+(OS-D4 cut `_relief`/`_1`) with the rig's "pleased" face → horror: the fingers dig in (`OS-D4_cut_grip`) with the
+"shock" face ("panic" reads angry). One pose carries both feelings; **OS-D2 dropped**. Gemini batch 1 prepared
+(`gemini32/gemini_batch1.zip`): OS-D6, OS-P2, OS-C3, OS-P1, framed on the whole gesture (head, every hand, the prop).
+
+## 7b v4. Batch 1 results and the throw 3.5 → 3.5b (21 Dec, Tomas "proceed" 18:41, 18:52)
+
+- **Gemini from my side:** sending fails on Gemini's image tool page (from OS-P2 on), and the plain modes refuse
+  or error on an image edit (Neon, Helis, 17:40). Tomas runs the packages in his Chrome; I cut what he sends.
+- **OS-D6** (Don points at the robot): cut. The arm crosses the robot (the robot is close): shorten or bend at stage 5.
+- **OS-P2** (Pam points at the pocket), **OS-C3** (the Client's fist round the ball): cut, his paints.
+  OS-C3 needs a wider cut (`cut_r=23`, opt-in per pose in `os32_gemini_work.POSES`): the fist rises past the arm.
+- **OS-P1** (Pam's STOP palm with the roll): open; package in `gemini32/gemini_C3_P1.zip`.
+- **The throw (P3, 3.5):** Tomas's Gemini 8-frame sequence → keys 1, 3, 5 on our rig (`src/os32_throw.py`; 6–8
+  dropped: a facepalm reads "oops", not anger). K2's fist would not join the strap cleanly (two tries; A/B shown).
+  His Gemini video (trash can, thumbs up) is off model: a timing reference only (wind-up behind the ear ~0.8 s,
+  release, follow-through ~0.5 s). **Picked (18:33, "darom is sito"): his Runway take made from our K1** (9:16,
+  locked, on model, the watch kept): **3.5 = its 1.60–2.45 s** (`src/os32_throw_cut.py`, take
+  `gemini32/throw/rw_os32_3.5_throw.mp4`, not committed). **Exception, this shot only:** the Client's hands in 3.5
+  are Runway's, not the Gemini cut-outs (HANDS.md step 0); checked at full size: fist, release, two hands per frame.
+  The camera is the OS-C3 work frame (321, 356, 3.388), not CLIENT's solve: use it for 3.5.
+- **3.5b** (ours, the DON shot, canon hands): the B+ ball x1.5 (7.5 → 11.25, to read at 270 px in a full shot) flies
+  in from the left (the Client's side; his eyes in 3.5 look right) in 0.2 s, squashes on the top of Don's head for 2
+  frames with impact lines, bounces up and back in 0.2 s; Don's face "shock" from the hit, held 0.3 s. No blink: the
+  rig has no closed-eyes face. Clip v1: `gemini32/throw/os32_3.5_3.5b_v1.mp4` (51 frames, 30 fps, silent).
+
+## 7c. Stage 2a: the room, the marks, the cameras (21 Dec)
+
+`src/os32_set.py` (new file): `room()` is `pt_room.room` (Prompt Telephone's approved 9:16 view of the canon room) in
+episode 11's state: the portrait healed (`fs_set.PSTATE "clean"`), First Search's calendar right of it
+(`cs_cal.wall`, scaled by the portrait's ratio 0.72/1.12, at (600, 150)), Mom's chair off, the shredder on its mark.
+`python3 os32_set.py OUT` writes the elevation, one still per camera with the marks, and one with the cast as flat
+silhouettes (a camera check only; no hands are judged from it).
+
+**Marks** (world units; scales are E16's until stage 3's line-up): Don (476, 500) his canon home · the robot (410,
+432) a step behind him, screen left · Sofía (345, 458) zone A · Pam (694, 418) her desk · the Client in the door (86,
+404), at his act-3 mark (670, 530: in front of Don, right of the shredder, nearer the camera, so 3.3 looks over his
+back) and stopped by Pam (312, 492) · Pam at the door (238, 458). Walks: R1 door → mark, R3 mark → stop, R2 stop/door.
+
+**Cameras** (three sizes: x1.62 wide, x2.5 medium, x3.5 close, plus the door at x1.8 and the desk at x3.2): WIDE,
+DON, DOOR, OTS, CLIENT, AT_DOOR, PAM, DESK, SOFIA, each with the v31 shots it serves (`CAMS`).
+
+**Signs whole or out (G3):** `os32_set.sign_faults(cam)` checks the logo, the portrait, the calendar, the cabinet,
+the shredder and the CEO plate against every camera; its plant (a camera cutting the cabinet) fails. v1's first
+cameras cut the portrait's plate, the calendar, the logo and the cabinet; all nine pass now.
+
+**Seen, for stage 3:** Sofía (0.47) and Pam (0.54) read small beside Don and the Client: the line-up decides (Day
+One v4: Pam = Sofía, Don ×1.10, scaled by depth). Pam's taped plan is a canon desk prop (`bp_set._desk_things`,
+`fs.plan_taped`) that `pt_room` leaves off as "a later episode's": episode 11 is that episode, so it comes back in 2b.
+
+**Props table** (CANON.md "Props": episode 10 as built → episode 11), to confirm at 2b:
+
+| Prop | First Search v39 / v31 | v32 |
+|---|---|---|
+| OUR FIRST CLIENT | `fs_set.portrait`, PSTATE "clean" at the end | the same, in `pt_room`'s place (508, 128) |
+| Wall calendar | `cs_cal.wall` → `fs_film30.calendar` | the same drawing, (600, 150), scale 0.643 |
+| Pam's taped plan | `fs.plan_taped` (bp_set's desk prop) | on her desk until 4.1, then under her arm (`wrap_palm` row) |
+| Shredder | `bp_set._shredder` | on its mark |
+| Mugs | `da_cups` | Pam's mustard mug only if a shot needs it |
+| Phones and their screens | `cs_props.phone`, `phone2` (inserts) | the inserts as drawn; held phones by the canon row (`phone_grip` / Gemini paints) |
+| The AI site plan, the printout | `cs_props.ai_site`, `plan` | the insert as drawn (D0); the printout and its ball: prop sheet (F6) |
+| The robot's cards and visor | `cs_board.robot_signs`, the visor close-ups (v26) | on the canon robot (`robot_ps`), checked at stage 3 |
+| Name badges | on every rig | off (D2) |
+
+## 7d. Stage 2a v2 (21 Dec, after the outside camera audit; Tomas: "tvarkom", then the grill)
+
+Picks: 3.3 Don walks to the Client (over the Client's shoulder); R1–R3 in code from *Coming to the Meeting*'s walks;
+singles stay full shots (the figure 78 % of the height; in 9:16 the canon's big heads already give the face ~110 px).
+`src/os32_cams.py` solves the cameras from the cast at line-up size (Day One v4: Pam = Sofía, Don ×1.10, by depth; the
+Client and the robot at E16's ratios; Pam behind her desk at E16's 0.62), with headroom (W/FS 11 %, M 8 %, C 5 %),
+the signs, the widths, the shoulder share (OTS 20–30 %) and the backdrop tangents (a head with 5 % of the width
+around it crossing an object's edge: the monitor, the ficus, the door, the glass, the counter top, the cabinet).
+Twelve cameras: WIDE (kept), DON, DON_CU, ROBOT_CU, DOOR, OTS, CLIENT, CLIENT_CU, AT_DOOR, PAM, DESK, SOFIA.
+Marks moved: the robot 18 left (apart from Don), Pam at her desk 36 right (clear of the monitor), Pam at the door 32
+right (clear of the ficus), the Client stopped 42 right (apart from Pam). **Proposed:** act 3 (3.3–3.5b) in zone A
+(Client 320, 520; Don steps to 440, 495): every place at the desk end crossed an edge, and the floor ends at 540.
+**Picked 21 Dec 15:14** (Tomas: "taip, taip"): the twelve cameras and act 3 in zone A. The camera stills carry the
+canon's rest hands (Tomas: "visi liko be riešų?"): Don D-stand, the Client K1, Sofía S2 (her coded ball hands off),
+Pam P-D1 (the pose library's D sheet, painted on her own rig, plain short nails: `os32_pam_hands.py`, Tomas "pam irgi
+turi rankas paprastas be manikiuro"), the robot its own. Close-ups end above the hands at rest (no hand cut by the edge).
+Found: `client_ps` is episode 14's oily Client and `sofia_da` E16's suit: v32 draws `client_ob` (his office look)
+and `sofia_cs` (her episode-11 look), as v31. Hands off in these stills (stage 3 brings the Gemini cut-outs);
+badges come off at stage 3 (D2).
+
+## 7e. Stage 2b: the prop sheets (21 Dec)
+
+`src/os32_props.py` draws each prop with the film's own code, called (nothing in `cs_*`, `fs_*`, `pt_room` changed), in
+its camera in the canon room, at full size and at 270 px:
+1. **The wall calendar** at (600, 150): THU 11, the page tearing off (First Search's `fall`), FRI 12; and in WIDE.
+2. **The crumpled printout (F6):** v31's `cs_v15b.ball` (straight facets to one centre: a gem in silhouette) beside
+   A, blue paper (`ball_paper`: a lumpy outline, three corners poking out, soft hollows, short creases, a white
+   corner) and B, the white back out with the blue print in the folds; A and B a fist's size (radius 9.5 against v31's
+   7.5), beside his head in CLIENT; each also as a black silhouette.
+3. **The roll** (3.1b) in the room, no longer an insert: it runs the floor from the robot's side, over the doormat, and
+   knocks on the front door's glass (`ROLL_CAM` (128, 380, 3.2); also in DOOR).
+4. **Bay 7 (A5):** v31's 4.2 beside the stressed slot: the rest darker, the hole darker still, a red ring round it.
+
+**v2 (Tomas 21 Dec 15:31: "B+, kalendorių taisom ir kitame filme, A6", after an outside prop audit):**
+`src/os32_printout.py` holds one look for the AI printout (ai_site's blue, the white back, its numbered square) used
+by the roll (`band`, `roll_end`: a wide printed band, an open paper spiral, a contact shadow; four phases: approach,
+impact with the band waving, rebound half a diameter, settle), the ball (`ball`, B+: ~65 % white back, blue in two
+open folds, one numbered square, four folds that break, one short corner up) and bay 7 (`plan_a6`: no ring, the rest
+muted 25 %, MY GARAGES bright, the AI sheet under hers shows only its blank edge, the hole torn by ONE outline
+`tear7` with white fibres and nothing printed through it; `piece7` cuts his pocket piece by the same outline from the
+same whole plan, so they fit). The calendar v2 is `src/cal_tear_v2.py` (opt-in, shared: the rings and header on the
+pad, the nail on a string, a perforated top, a curling page, a moving shadow); One Star uses it (`os32_set.CAL_V2`);
+First Search takes it in its next version (its render is rebuilt then; nothing of First Search is changed now).
 
 ## 8. Files
 
