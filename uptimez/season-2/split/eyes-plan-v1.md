@@ -118,4 +118,10 @@ ACTION (wide: she does it) -> NOTICE (his close-up: on her, then the pupils drop
 held beat) -> EVIDENCE (his eyeline through the window, 0.8 s: the consequence centred, a piece of her framed on
 purpose) -> JUDGMENT (his close-up: still down, the pupils back to her in 4 frames, then the upper lids 12 % lower and
 held). The second close-up is never a copy of the first. Lids only: D66 (brows and mouth still).
-Not re-tested with cold viewers yet; the eyeline runs 0.8 s (the review asked 0.6; v3 passed at 1.07).
+**v5 cold test (21 Dec, 3 viewers): PASS.** "He saw it" 3/3 ("his pupils drop to the floor, we get the insert, then
+his eyes come back up to her"); the change in him 3/3 (the lids: "he's quietly writing her off"); whose situation:
+his 3/3. Shared notes: (1) two of three read his first close-up's pupils as pointing RIGHT; the drawn frame has both
+pupils LEFT with a band of white (checked on the pixels): at the 270 px tile the eye is ~8 px and the viewers' read
+is unreliable there, so the direction is checked by a person on a phone; (2) the hand and spoon in the eyeline enter
+from the edge and read "a loose hand" (2/3): show more of her arm or her shoulder in the next eyeline; (3) the
+coffee's cause (the spoon striking the cup) isn't seen (2/3).
