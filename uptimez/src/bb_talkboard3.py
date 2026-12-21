@@ -187,7 +187,7 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
-OUT = os.path.join(EP, "bb_talkboard_v6_5.mp4" if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
+OUT = os.path.join(EP, "bb_talkboard_v6_7_pre.mp4" if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
 
 
@@ -875,7 +875,12 @@ MUG_KEYS = ("5.1",)                # the room's only key; the rest are clips (v6
 if V6[0]:
     CLIPS["2.2"] = (os.path.join(RW, "steam22", "bb_2_2_v3.mp4"), 0.4, 1.4, False)   # 21 Dec: the Client's Gemini hands (bb_steam22 v3)
     CLIPS["6.2"] = (os.path.join(RW, "cross62", "bb_6_2_v10.mp4"), 0.3, 2.2, False)   # 21 Dec: the Client's Gemini hands
-    CLIPS["9.5"] = (os.path.join(RW, "shot95", "bb_9_5_v2.mp4"), 0.0, 2.0, False)   # 21 Dec polish #2: the robot's take
+    CLIPS["9.5"] = (os.path.join(RW, "shot95", "bb_9_5_v2.mp4"), 0.0, 2.0, False)
+    CLIPS["3.1i"] = (os.path.join(RW, "dials", "bb_3_1i_v2.mp4"), 0.0, 0.6, False)   # 21 Dec grill: the dial takes
+    CLIPS["5.5"] = (os.path.join(RW, "dials", "bb_5_5_v2.mp4"), 0.0, 0.8, False)    # v2: the audit's frame tables
+    import rv_props2 as _p2
+    _p2.NEEDLE_R[0] = 0.75                                   # the needle 6 % shorter, its tip off the rim (all v6)
+    CLIPS["5.3"] = (os.path.join(RW, "takes2", "bb_5_3_take_v1.mp4"),) + tuple(CLIPS["5.3"][1:])   # the nod (bb_take)   # 21 Dec polish #2: the robot's take
     CLIPS["1.3"] = (os.path.join(RW, "shot13", "bb_1_3_v4.mp4"),) + tuple(CLIPS["1.3"][1:])   # polish #1: blinks, the smoke
     DROP.append("3.1")
     CLIPS.pop("3.1", None)
@@ -924,7 +929,8 @@ def v6_clips():
         if sid not in CLIPS:                  # a shot being rebuilt by its own builder (bb_shot_keys pops it)
             continue
         c, a, b, snd = CLIPS[sid]
-        CLIPS[sid] = (bb_v6.clip(c, mug=not c.endswith("bb_2_2_v3.mp4"), pz=PUNCH_V6.get(sid)), a, b, snd)   # 2.2 v3: no mug drawn
+        nomug = c.endswith("bb_2_2_v3.mp4") or "takes2" in c          # made without the mug already
+        CLIPS[sid] = (bb_v6.clip(c, mug=not nomug, pz=PUNCH_V6.get(sid)), a, b, snd)   # 2.2 v3: no mug drawn
 
 
 def _v6_key(surf, sid):

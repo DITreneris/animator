@@ -198,6 +198,7 @@ def invoice(k, x, y, s=1.0, ang=-0.05):
 # ---- the machine ---------------------------------------------------------------------------------------------------
 DIAL = (36.0, -108.0, 13.0)          # dh_props.coffee_machine's own gauge: centre and radius, machine units
 NEEDLE = {"green": 0.12, "yellow": 0.40, "orange": 0.64, "red": 0.90}
+NEEDLE_R = [0.80]     # the needle's length (x the dial's radius); E17 v6 sets 0.75 (21 Dec audit: its tip met the rim)
 STEAM_FROM = (4.0, -168.0)           # the cups on top: where the machine's own steam starts (dh_props)
 
 
@@ -237,7 +238,7 @@ def machine(k, x, base, s=1.0, needle="green", t=0.0, steam_on=True):
         c.new_path(); c.arc(cx, cy, r * 0.70, a0 + (a1 - a0) * u0, a0 + (a1 - a0) * u1); c.stroke()
     a = a0 + (a1 - a0) * NEEDLE[needle]
     c.set_source_rgb(*INK); c.set_line_width(2.2 * s); c.set_line_cap(1)
-    c.move_to(cx, cy); c.line_to(cx + math.cos(a) * r * 0.80, cy + math.sin(a) * r * 0.80); c.stroke()
+    c.move_to(cx, cy); c.line_to(cx + math.cos(a) * r * NEEDLE_R[0], cy + math.sin(a) * r * NEEDLE_R[0]); c.stroke()
     c.set_line_cap(0); c.arc(cx, cy, 2.0 * s, 0, 2 * math.pi); c.fill()
     c.set_line_width(2.0); c.arc(cx, cy, r, 0, 2 * math.pi); c.stroke()                   # the rim, as before
     c.restore()
