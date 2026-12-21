@@ -315,14 +315,25 @@ his own Approve.
 | Ruby LIVE ON / OFF pair (G2) | 01 | Ruby library EXISTS (R01, R05); LIVE light on the studio set |
 | Don thumb insert (G4) | 04 | Don Gemini library; the Approve button is new (v3 §7) |
 | The Client's signature cycle + contract stack (G5) | 04 | Client S signing library EXISTS; the stack is new |
-| The throne height: chair D's gas column (rise), chair L (drop), the V1 drop state (G3) | 08 | DRAFT: sheet v1 + E08 setup sheet v1 sent (D47–D49) |
+| The throne height: chair D's gas column (rise), chair L (drop) (G3; the E14 drop withdrawn, D73) | 08 | DRAFT: sheet v1 + E08 setup sheet v1 sent (D47–D49) |
 | VIP rope + club door | 10 | location-code proposal → set page |
 | Purple chip, mug over chip, red fob (G6) | 13 | location-pack proposal → prop sheet |
-| The ring | 13 | **new** (O15) |
+| The ring + the Fight Night crowd (D75) | 13 | **base EXISTS**: *Office Noir 3* (`src/film_on3_v34.py`: `_ring_with_wall`, `_wall_crowd`, three tiers of people, bobbing on a hit); S2 work = the ring on the Pam-Cat floor (D39), Don's approval corner (§5), the Client as one crowd face that turns (D75) |
 | Robot: APPROVAL REQUIRED screen, frozen / extended / recoil fist | 13 | robot library EXISTS; fist and blow rows into the hands canon when 13 is drawn (D27) |
 | The squeak mark + the oil can on the robot | 13 | oil can EXISTS (*Pick a Side*); `fx.scratch` EXISTS |
 | Bodyguard sunglasses crooked L / R | 13 | bodyguards EXIST (G2 cut-out); two states are new |
 | Screwdriver in the Client's breast pocket (G7) | 01 | E01 §7: a Gemini paint |
+| **Mom's hand through the TV** + Ruby's push-out (D70) | 02 | **new**: Mom's hand enters the screen's picture from the hall side, Ruby's hand pushes it out, her smile held; Mom library EXISTS (*The Best Candidate*) |
+| **Reaction library** (D59): Father 4 faces, the Client 4 faces, Pam and Sofía one "I saw it" face each | 04 | **new**, drawn on the locked framing `split/reaction_glass_v2.py` (tinka 21 Dec); all 6 twists use it (D62–D66, D74) |
+| The blank sheet handed back (D63) | 06 | the contract stack (G5, row above) + one blank page; no new prop |
+| Memorial portrait for Don's bow and selfie (D64) | 09 | **EXISTS**: the portrait from *First Search* (`src/fs_storyboard.py`, `portrait=` states); S2 = it hangs in the hall, Don's phone in a selfie |
+| Manager's car keys (D41, E10 payoff of D64) | 10 | **new**: one key fob on a ring; never confused with Pam's red fob (G6): different colour and shape |
+| **Father's LIVE CALL screen** (D74) | 11 | **EXISTS**: the call band (red strip, green dot, LIVE CALL) in `split/club_s2_v1.py`; S2 = it seen from Sofía's place |
+| Sofía's CV as Father's coaster (E11 LOCK, D66) | 11 | **EXISTS** as a study (`location-pack/tests/club_study.py`, the coaster frames) + her photograph from *First Search* / *Office Noir 3* |
+| A wrench, held and caught (D73, N5) | 14 | **EXISTS**: the held wrench in *The Offer* (`src/of_scenes.py`, at the garage bolt); S2 = in flight + the catch without looking: a hands row (Client S) |
+| The TV's put-down of mechanics (D73) | 14 | the studio broadcast (Ruby's show) on the V1 TV; the picture is new, the TV EXISTS |
+
+**§7 updated 21 Dec** for D59–D77; checked in the repo: the ring, crowd, wrench, portrait, LIVE CALL band and coaster study already exist.
 
 Hands for every row above: the season hand-jobs table (season plan v1, §5 S0.4), Gemini libraries first (19–20 Dec).
 
