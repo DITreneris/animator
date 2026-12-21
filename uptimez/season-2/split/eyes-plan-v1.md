@@ -91,3 +91,18 @@ BACK. Drawn at the locked framing (`reaction_glass_v2.py`), measured by §3.
   (one ink for the series); **Father's brow in BACK** (D66: his face doesn't move; lids only); **the Client
   nervous** (canon: not an idiot; D63: he understands and later hands her the throne): his reaction is "he got it".
   Father: no blink.
+
+## 9. The E04 motion tests (21 Dec): the device is a cut, not the eyes
+
+| Test | Change | "He saw it" (3 cold viewers) |
+|---|---|---|
+| v1 (`e04_motion_test_v1.py`) | close-up, pupil gain 6.5 | implied 3/3; his ON/BACK read as looking RIGHT: the pupil left the white and merged with the outline |
+| v2 (`e04_motion_test_v2.py`) | pupil kept inside the white (travel 3.2), camera z 12, hands (his canon ring) out of frame | yes 1/3: each viewer read a different direction; ON and BACK, one drawing, read as two |
+| v3 (`e04_motion_test_v3.py`) | **the eyeline cut: him (ON) -> what he sees through the glass -> him (BACK)**; the coffee a stream | **3/3**: "the cut order says so"; whose situation: "his, he goes from not seeing to knowing" |
+| v4 (`e04_motion_test_v4.py`) | v3's shared faults fixed: the eyeline shows the floor only (his office is behind her: no front view of her), a short low arc, the hall camera closer | not re-tested (Tomas: "sutvarkom, commit and push") |
+
+**Season rule (replaces §6's library-first plan):** every twist through the glass is **three shots**: the watcher's
+close-up through the glass (ON) -> **his eyeline: what he sees, framed by the window** (the consequence: TO) -> the
+watcher's close-up (BACK, held). The eyes only confirm direction; the cut carries "he saw it". The reaction
+library becomes: per watcher, ON and BACK close-ups (eyes variant b, pupils inside the white); per twist, one
+eyeline shot. The eyeline is framed from where the watcher stands: never a view the watcher can't have.
