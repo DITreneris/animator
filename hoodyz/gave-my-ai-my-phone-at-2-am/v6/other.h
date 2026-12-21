@@ -165,6 +165,8 @@ void reaction(int f,int heartF=-1){
    }
    else { V t2; flatHeart(295+off.x,721+off.y,1.32,k[1]=='1'?.5:1.,&t2); }
    layer(std::string("hand_")+k+".png");
+   // his head again on top: the plate now carries his whole shoulders and collar, no flat cut under the chin
+   boy(h.x,h.y,hs,tilt,em,eyeX,eyeY,blink,f>=384&&f<396?.65:0,turn);
  }else{
  arm({164,611},leftJ,grip,43,blue,5.8);
  armIK({369,611},{421,725},72,64,44,blue,5.8);

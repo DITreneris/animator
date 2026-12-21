@@ -9,7 +9,7 @@ im=Image.open(src).convert('RGB'); im=im if im.size==(1080,1080) else im.resize(
 g=np.array(im).astype(np.float32); r,gg,b=g[...,0],g[...,1],g[...,2]; H,W=r.shape
 Y0=600
 # top edge: 560 beside the chin (whole shoulders come from Gemini), 600 under the chin
-xs_=np.arange(1080); Ytop=np.where((xs_<430)|(xs_>650),548,600)
+xs_=np.arange(1080); Ytop=np.full(1080,470)   # whole shoulders and hood collar; the film redraws his head on top
 YTOP=np.zeros((1080,1080),bool)
 for x in range(1080): YTOP[:Ytop[x],x]=True
 # ---- silhouette: everything that is not wall, desk, window or robot, below Y0
@@ -29,7 +29,7 @@ body=np.zeros((H,W),bool)
 for i in range(1,n):
     if st[i,4]>3000 and 150<cen[i][0]<860 and st[i,0]>40: body|=lab==i
 # collar rows: everything between the leftmost and rightmost body pixel of the row (the inner hood is near black)
-for y in range(548,720):
+for y in range(470,720):
     xs=np.where(body[y])[0]
     if len(xs)>1: body[y,xs.min():xs.max()+1]=True
 # fill holes (outlines inside), then grow by the outline width so the outer outline comes along
@@ -55,9 +55,17 @@ out=np.clip(g,0,255).astype(np.uint8).copy()
 ring=cv2.dilate(redm,np.ones((7,7),np.uint8)).astype(bool)
 fringe=ring&((r-gg)>35)&((r+gg+b)>260)
 out[(redm>0)|fringe]=(253,226,128)
-neck=np.zeros((H,W),bool); neck[548:660,430:650]=True
-neck&=(r>150)&(gg>90)&(pb==0)
+neck=np.zeros((H,W),bool); neck[470:690,360:720]=True
+neck&=(((r>150)&(gg>90))|((r>40)&(r<110)&(gg<70)&(b<60)))&(pb==0)   # Gemini's face, neck and hair -> collar black
 out[neck]=(10,13,30)
+# collar: a rounded dark hood collar up under the film's chin (its head moves; never a flat cut)
+cm=np.zeros((H,W),np.uint8); cv2.ellipse(cm,(540,610),(185,140),0,180,360,1,-1); cm=cm>0
+out[cm&(np.arange(H)[:,None]<640)]=(10,13,30); alpha=np.maximum(alpha,cv2.GaussianBlur(cm.astype(np.float32),(0,0),1.0))
+# Gemini heart: its pink fringe too
+padm=(r>235)&(gg>195)&(b<190)
+pinks=(r-gg>25)&(r>200)&~padm&(cv2.dilate(padm.astype(np.uint8),np.ones((9,9),np.uint8))>0)
+pinks&=(pb==0)&(np.arange(H)[:,None]>700)
+out[pinks]=(253,226,128)
 rgba=np.dstack([out,(alpha*255).astype(np.uint8)])
 Image.fromarray(rgba).save(f'plate_{key}.png')
 # ---- hand overlay: polygon around hand + pencil, matted against the pad colour
