@@ -140,6 +140,9 @@ def mouth_at(key, t_line):
     return None
 
 
+DON_MOUTH_SCALE = [1.0]          # E16 6.7b: a smaller talking mouth (a question, not a shout)
+
+
 @contextlib.contextmanager
 def speaking(mouths):
     """mouths: {"don": code, "father": code}: Don's drawn after his rig in its own matrix, scaled with him; Father's
@@ -158,7 +161,8 @@ def speaking(mouths):
             hx, hy = o["head"][:2]
             dx, dy, sz = DON_MOUTH_AT
             c = k.c
-            c.save(); c.translate(hx + dx * s, hy + dy * s); c.scale(s * sz / 0.6, s * sz / 0.6)
+            q = DON_MOUTH_SCALE[0]                            # 21 Dec, opt-in (default 1.0: as before)
+            c.save(); c.translate(hx + dx * s, hy + dy * s); c.scale(s * sz / 0.6 * q, s * sz / 0.6 * q)
             im_.mouth(k, 0, 0, code, kit_skin("DON"), erase=(20, 15), seed=530)
             c.restore()
             return o

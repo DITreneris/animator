@@ -28,7 +28,7 @@ import rv_talkboard2 as T
 A6 = ALL.A6
 EP = S1.EP
 FPS, DRAW = 30, 15
-V = "v4"
+V = "v5"
 ease, seg, lerp = S1.ease, S1.seg, S1.lerp
 
 # (sid, length, lines: [(take key, at s, who)])
@@ -105,9 +105,10 @@ def beats(sid, t, dur):
     if sid == "1.4a":                                         # the mug up until he stops, then down by his hand (2 keys)
         import rv_runway_14a_keys as RK                       # v3 (Tomas "A", 20 Dec): his walk in code, not Runway:
         u = min(1.0, t / WALK_14A)                            # rules-legs `toward` + `onto a mark`, three steps in from
-        dx = RK.WALK_FROM * (1.0 - (1.5 * u - 0.5 * u ** 3))  # the right edge, slowing into the stop over Don
-        ctx.append(RK.walking(dx))
-        ctx.append(RK.father_dx(dx))
+        dx = (200.0 - STOP_14A) * (1.0 - (1.5 * u - 0.5 * u ** 3))  # the right edge, slowing into the stop over Don
+        RK.WALK_X0 = 470.0 + STOP_14A; RK.WALK_FROM = 200.0 - STOP_14A   # he enters where v4 entered (670)                         # 21 Dec (camera audit): the walk ends on 1.4b's mark (536),
+        ctx.append(RK.walking(dx))                            # not in front of the throne (470): v1 jumped 66 on the cut
+        ctx.append(RK.father_dx(dx + STOP_14A))
         if t < WALK_14A:
             ctx.append(force(rpo, "don_on_back", arm=(-8, 0, 100, -45)))
         ctx.append(force(dc, "father", look=lambda kw: (-0.4, 0.9) if t > 1.4 else kw.get("look", (0, 0))))
@@ -160,7 +161,8 @@ def folded_14b():
     return sp
 
 
-WALK_14A = 1.2                                                # the walk-in, then he stands (script: "the shoes stop")
+WALK_14A = 1.2
+STOP_14A = 66.0                     # 1.4b's Father (536) - the board 1.4a key's (470)                                                # the walk-in, then he stands (script: "the shoes stop")
 
 
 def rock_angle(t):
@@ -242,7 +244,9 @@ def render(sid, t, dur, lines, t_film):
     if sp is None:
         sp = keep_fn()
     restore = sp.pop("_restore", None) if isinstance(sp, dict) else None
-    sp = L.shake(L.drift(sp, sid, t, dur), sid, t)
+    import rv_cams
+    sp = rv_cams.apply(sid, sp)                               # 21 Dec: the camera map (one set of numbers per setup)
+    sp = L.shake(rv_cams.drift(L, sp, sid, t, dur), sid, t)
     A1.SHOTS[sid] = lambda sp=sp: sp
     try:
         with contextlib.ExitStack() as st:

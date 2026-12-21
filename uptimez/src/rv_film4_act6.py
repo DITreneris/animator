@@ -22,11 +22,13 @@ import rv_film4_act1 as F
 import rv_board4_act1 as A1
 import rv_board4_act6 as M
 import rv_film4_life as L
+import rv_board4 as B
+import robot_ps as rp
 
-V = "v2"
+V = "v5"
 ease, seg, lerp = F.ease, F.seg, F.lerp
 
-SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.40, []), ("6.3b", 0.40, []), ("6.4", 1.20, []),
+SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.70, []), ("6.3b", 0.40, []), ("6.4", 1.20, []),
          ("6.5", 1.00, []), ("6.6", 0.80, []), ("6.7", 1.20, []), ("6.8", 0.80, []),
          ("6.7b", 1.38, [("6.7b_don", 0.30, "don")]), ("6.9", 1.00, []), ("6.10a", 0.90, []), ("6.10b", 1.00, [])]
 
@@ -134,13 +136,15 @@ def dawn_face(**p):
             c.move_to(9, y - 17 + 5 * bd - bu); c.line_to(26, y - 17 - bu - 0 * bd); c.stroke()     # his right brow
             my = y + 28
             if kit.MOUTH[0]:
-                o = kit.MOUTH[0]
+                o = kit.MOUTH[0] * p.get("talk", 1.0)          # v5: a smaller mouth while he talks (6.7b: not a shout)
                 kit.ellipse(k, 0, my + 1, 8 + 4 * o, 3 + 8 * o, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
                 return
             m = p.get("mouth", "flat")
             if m == "open":
                 o = p.get("o", 0.3)
                 kit.ellipse(k, 0, my, 6 + 3 * o, 2 + 7 * o, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
+            elif m == "side":                                 # v4 (cold test: the hold read as anger 3/3): pulled to
+                c.set_line_width(4); c.move_to(-9, my + 1); c.curve_to(-2, my + 2, 5, my, 11, my - 4); c.stroke()   # one side
             elif m == "press":
                 c.set_line_width(5); c.move_to(-8, my); c.line_to(8, my); c.stroke()
             else:
@@ -162,9 +166,18 @@ AIM = (30.0, (728, 720), (640, 460, 830, 745), (-50, 45))   # D-point: turned al
 AIM_FROM = (0.0, (0, 0))                                     # the cut's rise: the finger up, as painted
 
 
+POINT_V2 = [True]                 # 21 Dec (Tomas A): D-point2's paint already aims the finger at the screen; no turn
+
+
 @contextlib.contextmanager
 def wrist(u):
     import rv_gemini_hands as gh
+    if POINT_V2[0]:
+        gh.CUT_FILE["D-point"] = "D-point2_cut.png"
+        gh._SURF.pop("D-point", None) if gh._SURF.get("D-point") is not None and not getattr(gh, "_V2", False) else None
+        gh._V2 = True
+        yield
+        return
     deg = AIM_FROM[0] + (AIM[0] - AIM_FROM[0]) * u
     sl = (AIM_FROM[1][0] + (AIM[3][0] - AIM_FROM[1][0]) * u, AIM_FROM[1][1] + (AIM[3][1] - AIM_FROM[1][1]) * u)
     gh.WRIST_TURN["D-point"] = (deg, AIM[1], AIM[2], sl)
@@ -202,9 +215,10 @@ def edge_band(im):
     low = a[h - 8:].mean()
     above = a[h - 60:h - 30].mean()
     top, under = a[:8].mean(), a[30:60].mean()
-    out = []
-    if abs(low - above) > 40:
-        out.append("EDGE band at the bottom (%.0f vs %.0f)" % (low, above))
+    floor = a[int(h * 0.66):int(h * 0.70)].mean()           # v2 (rough cut v2 6.9): a band thicker than 60 px was
+    out = []                                                 # missed (both rows inside it): the floor at 2/3 too
+    if low - above > 40 or (low > 120 and low - floor > 50):     # a LIGHT band (the set's grey edge); dark counters pass
+        out.append("EDGE band at the bottom (%.0f vs %.0f, floor %.0f)" % (low, above, floor))
     if abs(top - under) > 60:
         out.append("EDGE band at the top (%.0f vs %.0f)" % (top, under))
     return out
@@ -217,12 +231,41 @@ def _with_edge(render):
     return r
 
 
+
+@contextlib.contextmanager
+def sofia_rig_patch():
+    """21 Dec (Tomas: "Sofía's hand with the pearl plays badly"): her Gemini hands (rv_patch, row 52) laid in her rig's
+    coordinates, not on the screen: the screen-space patch slid under the film's camera and drift."""
+    import rv_board4_patch as P
+    keep = P.ON[0]
+    P.ON[0] = False
+    try:
+        yield
+    finally:
+        P.ON[0] = keep
+
+
+def with_sofia_hands(sp, pid):
+    import rv_gemini_hands as gh
+    import rv_board4_act2 as A2_
+    d0 = sp["draw"]
+
+    def draw(k):
+        h = d0(k)
+        gh.paste_pose(k, pid, A2_.SOF_25[0], A2_.SOF_25[1], A2_.SOF_S)
+        return h
+    sp = dict(sp)
+    sp["draw"] = draw
+    return sp
+
 def beats(sid, t, dur):
     import rv_props as pr
     import rv_props2 as p2
     ctx = []
     if sid == "6.1":
         ctx.append(rim_glow(math.sin(math.pi * seg(t, 0.15, 0.45))))
+        import rv_board4 as B_                                # v3 (camera audit): WX shows Pam at her desk
+        sp61 = A1.SHOTS["6.1"](); sp61["hands"] = "don: -, -"   # C61: Don and the robot only
         rk = math.radians(1.8) * math.exp(-5.0 * t) * math.cos(2 * math.pi * 2.0 * t) * (1 if t < 0.6 else 0)
 
         def chair_w(keep):                                    # the empty chair settles on its short leg (he just got up)
@@ -236,7 +279,7 @@ def beats(sid, t, dur):
                     c.restore()
             return chair
         ctx.append(patch(p2, "chair", chair_w))
-        return None, ctx
+        return sp61, ctx
     if sid == "6.2":
         ctx.append(drift_file(t, dur))
         return None, ctx
@@ -260,8 +303,10 @@ def beats(sid, t, dur):
         return sp, ctx
     if sid == "6.4":                                          # seg2's push; his eyes from the text down to his own face
         sp = A1.SHOTS["6.4"]()
-        c0 = (M.DON_6[0] + 40, 360, 2.6)
-        sp["cam"] = lerp(c0, sp["cam"], ease(seg(t, 0.15, 1.0)))
+        import rv_cams                                        # 21 Dec (camera audit): the push ends where 6.5 opens (D6);
+        c1 = rv_cams.SETUPS["D6"]                             # v2 ended at 3.2 and 6.5 opened at 2.6 (a pull on the cut)
+        c0 = (c1[0], c1[1] + 12, 2.0)
+        sp["cam"] = lerp(c0, c1, ease(seg(t, 0.15, 1.0)))
         u = ease(seg(t, 0.25, 0.60))                          # v2: he reads; then "wait, that's me" (review timings)
         bu = 7.0 * ease(seg(t, 0.55, 0.75))
         o = 0.35 * ease(seg(t, 0.60, 0.80))
@@ -289,23 +334,36 @@ def beats(sid, t, dur):
             lk = (1.0, -0.4)                                  # still on his portrait
         elif t < 0.25:
             lk = mix((1.0, -0.4), (1.0, 0.5), ease(seg(t, 0.12, 0.25)))      # down to the robot's body in his throne
+        elif t < 0.40:
+            lk = mix((1.0, 0.5), (0.5, -1.2), ease(seg(t, 0.25, 0.33)))      # up to the crown
+        elif t < 0.55:
+            lk = mix((0.5, -1.2), (1.0, 0.5), ease(seg(t, 0.40, 0.47)))      # v4: back to the robot (CEO if I approve)
         else:
-            lk = mix((1.0, 0.5), (0.5, -1.2), ease(seg(t, 0.25, 0.40)))      # a jump up to the crown, and they stay there
-        ctx.append(dawn_face(ps=5.0, brow_up=3.0 * (1 - ease(seg(t, 0.25, 0.55))),
-                             lower_lid=0.55 * ease(seg(t, 0.40, 0.55)),
-                             brow_down=ease(seg(t, 0.55, 0.70)),
-                             mouth="press" if t >= 0.60 else "flat"))
+            lk = mix((1.0, 0.5), (0.5, -1.2), ease(seg(t, 0.55, 0.62)))      # and the crown again: he computes
+        ctx.append(dawn_face(ps=5.0, brow_up=3.0 + 4.0 * ease(seg(t, 0.40, 0.60)),   # v4: one brow climbs (calculating),
+                             lower_lid=0.35 * ease(seg(t, 0.55, 0.70)),              # no brows to the nose (read angry 3/3)
+                             mouth="side" if t >= 0.60 else "flat"))
         ctx.append(don_face_look(lambda end: lk))
+        return None, ctx
+    if sid == "6.7":                                          # 21 Dec (camera audit): on DON_6, his mark in 6.4-6.6 (v2
+        ctx.append(patch(M, "don", arg_at(1, lambda xy: M.DON_6)))   # stepped to DON_6R on the cut)
+        ctx.append(dawn_face(ps=5.0, brow_up=7.0, lower_lid=0.35, mouth="side"))   # v4: not "hard" (read as anger 3/3):
+        ctx.append(don_face_look(lambda end: (0.5, -1.2) if t < 0.55 else mix((0.5, -1.2), (0.2, 0.2),   # 6.6's sly
+                                                                                 ease(seg(t, 0.55, 0.75)))))   # face; eyes off the crown
         return None, ctx
     if sid == "6.8":                                          # v2: the plant less loud; her eyes on Don (documenting him)
         import bp_set as bp
         ctx.append(faded(bp, "_ficus", 0.80))
         ctx.append(patch(pr, "sofia_ceo", arg_at(99, lambda end: (1.4, -0.1))))
-        return None, ctx
+        ctx.append(sofia_rig_patch())                         # v4 (21 Dec): her Gemini hands in her rig's coordinates
+        return with_sofia_hands(A1.SHOTS["6.8"](), "S68"), ctx
     if sid == "6.7b":                                         # eyes up to Father, then the line
+        sp67b = A1.SHOTS["6.7b"]()
         u = ease(seg(t, 0.0, 0.25))
-        ctx.append(patch(M, "don", arg_at(4, lambda end: mix((0.6, -0.2), end, u))))
-        return None, ctx
+        ctx.append(dawn_face(ps=5.0, brow_up=8.0, lower_lid=0.15, mouth="side", talk=0.45))
+        ctx.append(patch(L, "DON_MOUTH_SCALE", lambda keep: [0.62]))   # v5 (cold test 2: "hard" read as
+        ctx.append(don_face_look(lambda end: mix((0.6, -0.2), (1.4, -0.7), u)))    # shouting 3/3): 6.6's sly face, asking
+        return sp67b, ctx
     if sid == "6.9":                                          # seg2: seated, dead still; then up and aside
         if t < 0.40:
             sp = A1.SHOTS["6.9"]()
@@ -317,10 +375,35 @@ def beats(sid, t, dur):
                 return h
             sp["draw"] = draw
             return sp, ctx
-        x0 = A1.THRONE[0]
-        keep = M.ROBOT_ASIDE
-        ctx.append(patch(M, "ROBOT_ASIDE", lambda k_: (x0 + (keep[0] - x0) * ease(seg(t, 0.40, 0.85)), keep[1])))
-        return None, ctx
+        sp = A1.SHOTS["6.9"]()                               # v4 (21 Dec, cold test 3/3 "seated, then on the floor"): it
+        sx0, sf0 = M.RL.TX + A1.OLD2NEW[0], M.RL.SEAT_Y + 4 + A1.DY_SEAT   # rises in the seat, hops down and over to its
+        ax, af = M.ROBOT_ASIDE                                # mark, stiffly; the CEO screen stays on until it lands
+        up = ease(seg(t, 0.40, 0.55))
+        u = ease(seg(t, 0.55, 0.88))
+        x = sx0 + (ax - sx0) * u
+        f = sf0 - 8 * up * (1 - u) + (af - sf0) * u - 22 * math.sin(math.pi * u)
+        w = max(0.0, t - 0.88)
+        tilt = -0.10 * up * (1 - u) + 0.06 * math.exp(-8 * w) * math.sin(2 * math.pi * 3 * w) * (t >= 0.88)
+
+        def draw(k):
+            import rv_keys as rk
+            import rv_props as pr
+            if t >= 0.88:
+                B.contact(k, x, f, 26)
+            with M.RL.no_badge():
+                a6 = M.RL.ROBOT_ARMS_6 or ((-8, 0), (8, 0))
+                ua = 0.0 if t < 0.55 else 1.0                 # seated arms while it rises in the seat; hanging as it hops (a blend read POLE)
+                arms = tuple(tuple(a6[i][j] + (((-8, 0), (8, 0))[i][j] - a6[i][j]) * ua for j in (0, 1)) for i in (0, 1))
+                o = rp.robot(k, x, f, 0.48, arms=arms, tilt=tilt, look=(1, 0) if t >= 0.88 else (1, -0.2))
+            if t < 0.88:
+                sx_, sy_ = o["screen"][:2]
+                M.RL.drawn(lambda: pr.screen(k, sx_, sy_, 50 * 0.48 * 1.16, "APPROVER: CEO", face_fn=rk._don_head))
+            h = {"robot": o["head"]}
+            h["father"] = M.father_stand(k, (-1, 0.1))
+            h["don"] = M.don(k, M.DON_6R, M.RL.HIPS2, "neutral", (1, -0.2), ("fist", "fist"))["head"]
+            return h
+        sp["draw"] = draw
+        return sp, ctx
     if sid == "6.10a":                                        # TODAY under his pinch, turned on 0.45, then the swing
         if t < 0.45:
             sp = A1.SHOTS["1.7b"]()
@@ -331,17 +414,47 @@ def beats(sid, t, dur):
     if sid == "6.10b":                                        # Don's eyes follow Father out to screen right
         u = ease(seg(t, 0.10, 0.80))
         ctx.append(patch(M, "don", arg_at(4, lambda end: mix(end, (1.5, 0.15), u))))
-        return None, ctx
+        sp = A1.SHOTS["6.10b"]()                              # v4 (21 Dec, cold test 3/3 "gone with no exit"): the robot
+        d0 = sp["draw"]                                       # stays on its mark from 6.9, eyes after Father
+
+        ax, af = M.ROBOT_ASIDE                                # v4 (Tomas A): once Father is gone it rolls out to screen
+        ur = seg(t, 0.15, 1.0)                                # v5 (cold test 2: behind Don it "vanished"): from 0.15, in front                                # left, past the throne's foot and behind Don (his plane is
+        xr = ax + (EXIT_X - ax) * ur * ur                     # nearer): 7.1a has no robot, so it leaves, not vanishes
+        tilt = -0.08 * math.sin(math.pi * min(1.0, ur * 1.6))
+
+        fr = af + 34 * ease(seg(t, 0.15, 0.45))              # a step nearer the camera than Don's feet (528): in front
+
+        def draw(k):
+            h = d0(k)
+            B.contact(k, xr, fr, 26)
+            with M.RL.no_badge():
+                o = rp.robot(k, xr, fr, 0.48, arms=((-14, 78), (14, -78)) if t >= 0.15 else None, tilt=tilt,
+                             look=mix((1, 0), (1.5, 0.1), u) if t < 0.15 else (-1, 0))
+            h["robot"] = o["head"]
+            return h
+        sp["draw"] = draw
+        return sp, ctx
     return None, ctx
 
 
 SOF_AIR = 12
+EXIT_X = 240.0                    # 6.10b: past WX's left edge (480 - 540/2/1.3 = 272) by the robot's width
+
+
+def beats_w6(sid, t, dur):
+    """v3 (camera audit): on W6 the run's pull shows Pam's near hand at her desk: listed for the hand gate"""
+    sp, ctx = beats(sid, t, dur)
+    if sid == "6.9":
+        sp = dict(sp) if sp is not None else A1.SHOTS[sid]()
+        if "pam" not in sp.get("hands", ""):
+            sp["hands"] = sp.get("hands", "") + "; pam: quiet, -"
+    return sp, ctx
 
 
 def main(mode="strip"):
     F.render = _with_edge(F.render)
     F.SHOTS[:] = SHOTS
-    F.beats = beats
+    F.beats = beats_w6
     F.V = V
     F._picks()
     out = "/tmp/rv_act6_%s" % V

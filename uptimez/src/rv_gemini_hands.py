@@ -53,7 +53,7 @@ def _surface(pid):
         import cairo
         import numpy as np
         from PIL import Image
-        im = Image.open(_os.path.join(_OUT, "%s_cut.png" % pid)).convert("RGBA")
+        im = Image.open(_os.path.join(_OUT, CUT_FILE.get(pid, "%s_cut.png" % pid))).convert("RGBA")
         a = np.asarray(im).astype(np.float32)
         pre = a.copy(); pre[..., :3] *= a[..., 3:4] / 255.0
         bgra = np.dstack([pre[..., 2], pre[..., 1], pre[..., 0], a[..., 3]]).astype(np.uint8)
@@ -89,6 +89,7 @@ def _meta():
     return _json.load(open(_os.path.join(_OUT, "poses.json")))
 
 
+CUT_FILE = {}                        # pid -> another cut-out file (opt-in; 21 Dec, E16 D-point2: the finger aimed)
 NUDGE = {}                           # pid -> (dx, dy) in the rig's units, for motion only (empty: as on the board)
 WRIST_TURN = {}                      # pid -> (deg, wrist px, hand box px, slide px), the cut-out's own pixels; motion only
                                      # (21 Dec, E16 6.5/6.6: the point turned along the forearm, aimed at the screen)

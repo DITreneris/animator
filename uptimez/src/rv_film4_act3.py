@@ -17,14 +17,19 @@ import rv_film4_act1 as F
 import rv_board4_act3 as A3
 import rv_board4_act1 as A1
 
-V = "v2"
+V = "v4"
 ease, seg = F.ease, F.seg
 
 # v2 (outside review + Tomas "improve", 20 Dec): 3.3 1.80 -> 1.55 (the panel's line from 0.10), 3.4a 1.59 -> 1.45,
 # the catch 1.40 -> 1.80 (a 0.55 / b 0.45 / c 0.45 / i 0.35): Act III stays 6.40 s.
-SHOTS = [("3.2", 1.00, []), ("3.3", 1.55, []), ("3.4a", 1.45, [("3.4", 0.50, "don")]), ("3.4b", 0.60, []),
+SHOTS = [("3.2", 1.00, []), ("3.3", 1.55, []), ("3.4a", 1.20, [("3.4", 0.50, "don")]), ("3.4b", 0.85, []), ("3.4c", 0.40, []),
          ("3.7a", 0.55, []), ("3.7b", 0.45, []), ("3.7c", 0.45, []), ("3.7i", 0.35, [])]
 PANEL_AT = 0.10
+A1.SHOTS.setdefault("3.4c", A1.SHOTS.get("3.4a") or (lambda: A3.SHOTS["3.4a"]()))
+import rv_cams as _rc
+_rc.NO_DRIFT.add("3.4c")       # 3.4c: no drift (it slid Pam's hand into the frame edge for 4 frames)
+C34C_FOLLOW = 0.6                 # 3.4c: the camera follows him part of the way (the red panel stays in frame)
+GROPE = [True]                    # v3 opt-in: 3.4b gropes (0.85 s; 3.4a 1.45 -> 1.20)
 
 
 @contextlib.contextmanager
@@ -119,6 +124,63 @@ def beats(sid, t, dur):
             lift = math.sin(math.pi * seg(t, 0.62, 1.10))
             ctx.append(don_look("grin", (-1.8, -0.4 - 0.5 * lift)))
         return None, ctx
+    if sid == "3.4c":                                         # v4 (cold test 2: "whose finger?" 3/3, the red 0/3): back on
+        import rv_props as pr                                 # his close (3.4a's frame), still grinning at Father, the panel
+        sp = A1.SHOTS["3.4a"]()                               # behind him gone red: the press was his, and he never looked
+        sp["state"] = dict(sp["state"], needle="red")
+        ctx.append(don_look("grin", (-1.8, -0.5)))
+        dx = A3.DON_37[0] - A3.DON_M[0]                      # on 3.7's mark (he has stepped to the machine's front: the
+        ctx.append(patch(A3, "DON_M", lambda keep: (A3.DON_37[0], keep[1])))   # cut gate, 76 units on the cut to 3.7a)
+        cx, cy, z = sp["cam"]
+        sp["cam"] = (cx + dx * C34C_FOLLOW, cy, z)
+        sp["hands"] = "don: quiet, quiet; pam: quiet, -"                    # Pam's near hand at the frame's edge
+
+        def wrap(keep):
+            def screen(k, x, y, r, kind, *a, **kw):
+                o = keep(k, x, y, r, kind, *a, **kw)
+                if kind == "HUMAN APPROVAL REQUIRED":
+                    c = k.c
+                    c.save(); c.set_source_rgba(0.95, 0.10, 0.10, 0.45)
+                    c.rectangle(x - r * 1.25, y - r * 0.75, r * 2.5, r * 1.5); c.fill()
+                    for lw, a_ in ((6.0, 0.30), (3.0, 0.6)):
+                        c.set_source_rgba(1.0, 0.15, 0.12, a_); c.set_line_width(lw)
+                        c.rectangle(x - r * 1.30, y - r * 0.80, r * 2.6, r * 1.6); c.stroke()
+                    c.restore()
+                return o
+            return screen
+        ctx.append(patch(pr, "screen", wrap))
+        return sp, ctx
+    if sid == "3.4b" and GROPE[0]:                           # v3 (cold test 0/3 "he approves without looking"): the
+        import rv_gemini_hands as gh                          # finger gropes blind: lands on the panel above the button,
+        pts = [(0.00, (-15.0, -9.0)), (0.10, (-1.0, -9.0)), (0.20, (-1.0, -9.0)), (0.28, (3.0, -3.0)),
+               (0.36, (3.0, -3.0)), (0.46, (0.0, 0.0)), (0.52, (0.0, 0.0)), (0.56, (0.6, 0.0)), (9.0, (0.6, 0.0))]
+        for (t0, p0), (t1, p1) in zip(pts, pts[1:]):
+            if t <= t1:
+                v = ease(seg(t, t0, t1))
+                dx, dy = p0[0] + (p1[0] - p0[0]) * v, p0[1] + (p1[1] - p0[1]) * v
+                break
+        touch = t >= 0.52
+
+        @contextlib.contextmanager
+        def grope():
+            gh.NUDGE["D3"] = (dx, dy)
+            keep = gh._SURF.get("D3")
+            if not touch:
+                gh._SURF["D3"] = gh._surface("D3hand")
+            try:
+                yield
+            finally:
+                gh.NUDGE.pop("D3", None)
+                if keep is None:
+                    gh._SURF.pop("D3", None)
+                else:
+                    gh._SURF["D3"] = keep
+        ctx.append(grope())
+        ctx.append(patch(A3, "panel", lambda keep: (lambda k, text=True, button=True, pressed=False: keep(k, text, button, touch))))
+        sp = A1.SHOTS["3.4b"]()
+        if t >= 0.62:
+            sp["state"] = dict(sp["state"], needle="red")
+        return sp, ctx
     if sid == "3.4b":                                         # v2: the finger comes in, stops short, touches, presses
         import rv_gemini_hands as gh
         touch = t >= 0.27

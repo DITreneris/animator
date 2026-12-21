@@ -52,6 +52,8 @@ def sofia_side(k):
 S51_V2 = [True]                 # 21 Dec (Tomas: "Sofía and the robot look glued, it climbs on her"; outside review D, b):
 ROBOT_51 = (152, STATION[1])    # the robot left of the plant's pot, drawn BEHIND her (v1 drew it after her: its arm and the
 SOF_51 = (256, A2.SOF_25[1])    # report lay on her chest), apart, a 3 deg lean to her; 16 % closer (R 2.15 -> 2.5), the
+S51_HOLD = [False]              # 21 Dec (cold test 3/3 "it hands her a paper"): no lean, the report held to its own
+                                # chest, its eyes up past her, hers on it. Opt-in (the film's 5.1); False: as before
 Z_51 = 2.5                      # report near the frame's middle; the plant at 80 %; contact shadows doubled. False: v1
 
 
@@ -73,13 +75,21 @@ def s51():
         import rv_props as pr
         c = k.c
         B.contact(k, rx, fa, 26); B.contact(k, rx, fa, 18)
-        c.save(); c.translate(rx, fa); c.rotate(math.radians(3.0)); c.translate(-rx, -fa)   # a lean toward her
-        try:
-            o = A2.robot_with_report(k, rx, fa, look=(0.4, -1.0), badge=False, out=False)
-        finally:
-            c.restore()
+        if S51_HOLD[0]:
+            with RL.no_badge():
+                o = rp.robot(k, rx, fa, 0.48, arms=((-8, 0), (14, -78)), look=(0.6, -1.0))
+            gx, gy = o["hands"][1]
+            p2.report(k, gx - 2, gy - 4, 0.6, u=0.0)
+            look_s = (-1.0, -0.2)
+        else:
+            c.save(); c.translate(rx, fa); c.rotate(math.radians(3.0)); c.translate(-rx, -fa)   # a lean toward her
+            try:
+                o = A2.robot_with_report(k, rx, fa, look=(0.4, -1.0), badge=False, out=False)
+            finally:
+                c.restore()
+            look_s = (-0.8, 0.6)
         B.contact(k, sx, fs, 28); B.contact(k, sx, fs, 20)
-        hs = pr.sofia_ceo(k, sx, fs, A2.SOF_S, "stand", "knowing", look=(-0.8, 0.6))["head"]   # her eyes down on the report
+        hs = pr.sofia_ceo(k, sx, fs, A2.SOF_S, "stand", "knowing", look=look_s)["head"]   # her eyes down on the report
         return {"robot": o["head"], "sofia": hs}
 
     return dict(cam=cam, state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw,

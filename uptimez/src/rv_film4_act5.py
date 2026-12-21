@@ -20,14 +20,35 @@ import rv_film4_act1 as F
 import rv_board4_act1 as A1
 import rv_board4_act5 as A5
 import rv_board4_act2 as A2
+import rv_board4 as B
 
-V = "v4"
+V = "v8"
 ease, seg = F.ease, F.seg
 
 SHOTS = [("5.1", 1.07, []), ("5.2", 1.20, []), ("5.3", 1.20, []), ("5.4", 1.00, []), ("5.6", 0.80, []),
          ("5.8", 0.80, []), ("5.8b", 1.82, [("5.8b_don", 0.15, "don")]), ("5.9", 0.80, []),
          ("5.10", 2.20, [("5.10_don", 0.15, "don")])]
 THRONE_PIVOT = (430, 478)
+ROLL_FROM = 330.0               # 5.2 v6: it enters at the W frame's left edge (361): half of it already in
+ROLL_T = 0.55                   # the roll, then the brake
+OVERSHOOT = 4.0                 # v7: it runs past its mark and back (world units)
+STOP_GAP = 10.0                 # v7: it stops 10 short of A5.ROBOT_AT (its hand was on Father's chair)
+PULSES = [(0.60, 0.02), (0.64, 0.25), (0.74, 0.25), (0.78, 0.65), (0.84, 0.65), (0.88, 0.92), (1.06, 0.92), (1.09, 1.0)]
+
+
+def report_pulses(t):
+    """v7: the report printed in jerks: a twitch (0.60), 25 % (0.64), 65 % (0.78), the floor (0.88), and after it has
+    landed one more, unexpected (1.06-1.09)"""
+    if t <= PULSES[0][0]:
+        return 0.0
+    for (ta, ua), (tb, ub) in zip(PULSES, PULSES[1:]):
+        if t <= tb:
+            return ua + (ub - ua) * ease(seg(t, ta, tb))
+    return 1.0
+
+
+def mix2(a, b, u):
+    return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
 
 
 @contextlib.contextmanager
@@ -68,30 +89,88 @@ def beats(sid, t, dur):
     ctx = []
     if sid == "5.1":
         ctx.append(screen_glow(math.sin(math.pi * seg(t, 0.30, 0.60))))
+        ctx.append(patch(A5, "S51_HOLD", lambda keep: [True]))   # v8 (21 Dec, cold test 3/3): held to its chest, not handed
         return None, ctx
     if sid in ("5.6", "5.8"):
         ctx.append(screen_glow(math.sin(math.pi * seg(t, 0.0, 0.25))))
         return None, ctx
-    if sid == "5.2":
-        import rv_props2 as p2
-        uu = ease(seg(t, 0.15, 0.80))
-        roll = ease(seg(t, 0.0, 0.30))
-        x0, f0 = A5.ROBOT_AT
-        ctx.append(patch(A5, "ROBOT_AT", lambda keep: (x0 + 24 * (1 - roll), f0)))
-        drop = 2.5 * math.sin(math.pi * seg(t, 0.80, 0.95)) * (1 if t < 0.95 else 0)   # v2: the last fold lands, settles
+    if sid == "5.2":                                          # v6 (21 Dec, Tomas: "it comes from nowhere"): it rolls in
+        import rv_props2 as p2                                # from screen left (the side of 5.1's corner), behind Don,
+        import robot_ps as rp                                 # leaning into the move, its wheel turning. v7 (outside
+        x1, f0 = A5.ROBOT_AT                                  # review, "tvarkom"): an overshoot and its arms lagging; the
+        x1 -= STOP_GAP                                        # report printed in pulses with a shadow; Don's eyes follow
+        x0 = ROLL_FROM
+
+        def tilt_at(tt):
+            uu_ = seg(tt, 0.0, ROLL_T)
+            if tt < ROLL_T:                                   # leans into it accelerating, back braking
+                return 0.10 * math.sin(2 * math.pi * uu_)
+            w = tt - ROLL_T                                   # past the stop: a small rock, damped
+            return -0.07 * math.exp(-6.0 * w) * math.sin(2 * math.pi * 2.4 * w)
+        u = seg(t, 0.0, ROLL_T)
+        x = x0 + (x1 - x0) * (u * u * (3 - 2 * u)) + OVERSHOOT * math.sin(math.pi * seg(t, ROLL_T - 0.08, ROLL_T + 0.20))
+        tilt = tilt_at(t)
+        lag = -140.0 * tilt_at(max(0.0, t - 0.10))            # the arms swing behind the body (3 frames late), in degrees
+        spin = (x - x0) / 12.0                                # the wheel's turn (radius ~12 world units)
+        ctx.append(patch(A5, "ROBOT_AT", lambda keep: (x, f0)))
+
+        def roller(keep):
+            def robot(k, x_, feet, s_=0.48, *a, **kw):
+                kw["tilt"] = kw.get("tilt", 0.0) + tilt
+                if kw.get("arms"):
+                    (u0, f0_), (u1, f1_) = kw["arms"]
+                    kw["arms"] = ((u0, f0_), (u1 + lag, f1_ + lag))   # its bent arm lags; the straight one stays (it read as a POLE swung)
+                B.contact(k, x_, feet, 16)                    # a darker core under the wheel (it rolls on the floor)
+                o = keep(k, x_, feet, s_, *a, **kw)
+                c = k.c                                       # the wheel's two spokes, turning with the distance
+                wx, wy, r = x_, feet - 25 * s_, 23 * s_
+                c.save(); c.set_source_rgb(0.62, 0.64, 0.68); c.set_line_width(2.2); c.set_line_cap(1)
+                for a_ in (spin, spin + math.pi):
+                    c.move_to(wx + 0.45 * r * math.cos(a_), wy + 0.45 * r * math.sin(a_))
+                    c.line_to(wx + 0.85 * r * math.cos(a_), wy + 0.85 * r * math.sin(a_))
+                c.stroke(); c.restore()
+                return o
+            return robot
+        ctx.append(patch(rp, "robot", roller))
+        uu = report_pulses(t)
+        drop = 2.5 * math.sin(math.pi * seg(t, 0.97, 1.05)) + 1.5 * math.sin(math.pi * seg(t, 1.12, 1.19))   # it lands, twice
 
         def report(keep):
-            def rep(k, x, y, s=1.0, u=0.0):
+            def rep(k, x_, y, s_=1.0, u=0.0):
+                if uu <= 0.0 and u == 1.0:
+                    return None                               # nothing out until it has stopped
+                if u != 1.0:
+                    return keep(k, x_, y, s_, u)
                 c = k.c
+                c.push_group()
                 c.save(); c.translate(0, -drop)
                 try:
-                    return keep(k, x, y, s, uu if u == 1.0 else u)
+                    o = keep(k, x_, y, s_, uu)
                 finally:
                     c.restore()
+                pat = c.pop_group()
+                c.save(); c.translate(-3, 3); c.set_source_rgba(0.05, 0.06, 0.10, 0.35); c.mask(pat); c.restore()   # its shadow
+                c.set_source(pat); c.paint()
+                return o
             return rep
         ctx.append(patch(p2, "report", report))
-        back = ease(seg(t, 0.35, 0.75))
+        back = ease(seg(t, 0.30, 0.65))                       # Don leans back as it passes behind him
         ctx.append(F.force(dp, "don", lean=lambda kw: kw.get("lean", 0.0) - 0.05 * back if kw.get("lean") else kw.get("lean", 0.0)))
+        if t < 0.40:                                          # his eyes: ahead; to the robot; down with the paper; the floor
+            lk = (0.2, 0.3)
+        elif t < 0.60:
+            lk = mix2((0.2, 0.3), (1.0, 0.0), ease(seg(t, 0.40, 0.53)))         # the robot is at his right
+        elif t < 0.95:
+            lk = mix2((1.0, 0.0), (0.7, 0.9), ease(seg(t, 0.62, 0.92)))         # the paper coming down
+        else:
+            lk = mix2((0.7, 0.9), (0.1, 1.1), ease(seg(t, 0.95, 1.05)))         # to his shoes, where it lands
+        face = "shock" if t < 1.10 else "neutral"             # 1.10: the shock goes out of his face (confused read angry)
+
+        def eyes(keep):
+            def don(k, x_, f_, s_=0.60, pose="stand", face_="neutral", look=(0, 0), *a, **kw):
+                return keep(k, x_, f_, s_, pose, face, lk, *a, **kw)
+            return don
+        ctx.append(patch(dp, "don", eyes))
         return None, ctx
     if sid == "5.3":                                          # v2: closer on Father, the invoice and the robot (Don is out of
         sp = A1.SHOTS["5.3"]()                                # this shot: at 1.7 he was missing from a near-identical frame)
@@ -135,6 +214,8 @@ def beats(sid, t, dur):
         ctx.append(patch(dp, "don", wrap))
         return None, ctx
     if sid == "5.9":                                          # v2: eyes to Don first, then up to the throne; the head tips
+        sp59 = A1.SHOTS["5.9"]()                              # v5 (camera audit): F9, Father alone: only his hands listed
+        sp59["hands"] = "father: quiet, quiet; pam: quiet, quiet"   # Pam at her desk is in F9
         up = ease(seg(t, 0.10, 0.35))                         # a little; still for the last 0.2 s
         a1 = ease(seg(t, 0.05, 0.25))
         a2 = ease(seg(t, 0.32, 0.55))
@@ -168,7 +249,7 @@ def beats(sid, t, dur):
                     c.restore()
             return chair
         ctx.append(patch(p2, "chair", chair_w))
-        return None, ctx
+        return sp59, ctx
     if sid == "5.10":                                         # the push on the back: lean 0.11 -> 0.14 under his palm (the
         sp = A1.SHOTS["5.10"]()                               # D-510 paint holds both hands: turning it with the back moved
         lean = 0.11 + 0.03 * ease(seg(t, 0.25, 0.75))         # his hanging hand off the frame; ~4 px under a still palm)
