@@ -4,7 +4,7 @@ Paper only, nothing drawn. **v4** is concept v3 §8 step 3: **one outside covera
 stage 0.5). The coverage is the *Physical Comedy Audit* of 21 Dec (score 7.3/10 now, 9/10 potential; 100 cinema gags
 ranked for UptimeZ). v4 also takes in what was decided after v3: the split sets (hall D, CEO office V1, club warm/noir,
 press A, all LOCKED 20 Dec), the DOWNTIME studio (O14 closed), and E01 *Breaking* concept v3 with the picks of 21 Dec.
-v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D53).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
+v1–v3 are kept. **§0 holds what Tomas picked in the grill of 21 Dec (D31–D61).** **Every row marked draft is a proposal for /grill-me, not a pick.** D1–D28 of v3 stand unchanged.
 
 Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3 D1–D30); animator `main` at `493ad4f`;
 `DITreneris/uptimez` `main` (STORYLINE v3.6, CANON.md).
@@ -33,11 +33,19 @@ Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3
 | D46 | **D29 amended:** Ruby asks Don like any guest, but never listens to the answer (she turns to the camera or the next guest before he finishes). Replaces D29's "Ruby never asks Don anything"; the rest of D29 (leading questions, not curious) stands. D30 (Sofía's look) unchanged | D29 | dialogue matrix v2 voice sheet, pair matrix, gate |
 | D47 | **The S2 throne is Don's brown executive chair D** (`da_s8.chair` "D"), not the gold throne; Sofía's ordinary chair is chair L. Correction: the canon gold throne *does* have a height lever and gas lift (down only, `dh_props.ceo_chair` `sink`); §1.2 and §7 said it had none | N3 | G3's props: one new state only (chair D's gas column) |
 | D48 | **E08's height gag gets its own setup** (`episodes/08-good-judgement/e08-setup-v1.md`): the S8 office, front view, no TV, the throne at x 170, chair L at x 380; the CEO office V1 stays as locked; chair D stays canon (no polish) | — | E08 |
-| D49 | **Heights:** REST throne +16 / chair L −30, GAG +40 / −80; a rise only in the office + hall version, V1 may only drop; the height holds across a cut | — | G3 in 08, 09, 14, 18 (`gags/g3-throne-height-plan-v1.md`) |
+| D49 | **Heights, two states:** the throne at its **V1 height**, and **GAG** throne +40 / chair L −80 (21 Dec, after Q3: REST +16 / −30 is dropped, no episode uses it). A rise only in the office + hall version, V1 may only drop; the height holds across a cut | — | G3 in 08, 14, 18 (`gags/g3-throne-height-plan-v1.md`) |
 | D50 | **The office + hall version keeps the S8 rule** (*The Double Agent*): two stories in one frame; the hall through the glass is never empty | — | E08, E09, E18 |
 | D51 | **The reverse device:** the hall acts, the office watches, in **two shots**: the hall action, then the reaction **through the office glass from the hall side** | — | a new reaction framing (plan v2 WP3.2) |
 | D52 | **The watchers are Father + the Client**, a fixed pair with a reaction library (3–4 faces each) | — | plan v2 WP5.1 |
 | D53 | **The reverse device runs in E05, E06, E07, E09:** MENTIONED on Don's forehead · Pam the lucky charm · *THE CUSTOMER* · Father watches Don's fame (→ E10) | — | §3 rows 05–07, 09 |
+| D54 | **E09 is the reverse device** (Father watches Don's fame → E10); the G3 reminder leaves E09: **G3 runs 08 → 14 → 18** | plan v2 Q1 | E09; G3 plan |
+| D55 | **E08's hall through the glass: Pam's coffee (G1)**, another request, the mug stops at her lips | Q2 | E08 setup v2 |
+| D56 | **Ruby in E08: a V1 insert first** (Ruby's show on the CEO office TV, the throne at its V1 height); the gag starts from that height: 0 → +40 | Q3 | E08 |
+| D57 | **E14 keeps the reversal:** the throne drops under Sofía in V1 | Q4 | E14 |
+| D58 | **Ruby's slots in 03–12** as drafted in §3, written into `split/ruby-season-plan.json` | Q5 (N6) | the Ruby gate |
+| D59 | **The reaction library, canon minimal:** Father: stone face, closes his eyes, a glance at the Client, a slight nod · the Client: blank, eyebrows up, a glance at Father, a half smile | Q6 | plan v2 WP5.1 |
+| D60 | **E14: the Client catches the wrench** without looking and goes on fixing (N5) · **E18 0:01: the flourish matched to the cell grate** (N8) | N5, N8 | E14, E18 |
+| D61 | **Pam's proverb only where an episode has a beat for it** (N9) · **the bad people are the bodyguards**; a new face only if the story needs one (O18) | N9, O18 | dialogue; cast |
 
 ## 1. Triage of the audit
 
@@ -99,7 +107,7 @@ Each runs under the dialogue, needs no words, and pays off in the finale. "Canon
 |---|---|---|---|---|---|---|
 | G1 | **Pam never gets her sip** (each request to the robot interrupts it) | E05 | E07, E09, E14 | **E18** first uninterrupted sip; cut to the office: the counter stopped | "The counter is Pam"; mustard mug; E01 0:01 is a coffee joke too | Pam's mug lift / lower cycle; counter state |
 | G2 | **Ruby's love is LIVE** (affection on with the light, off with it; his hand stays up) | E01 (the melt) | E03, E09, E15 | **E18** she reports his arrest with the same LIVE smile; light off; she checks the gold watch | D16, D17, D18 (the watch) | LIVE light; Ruby pose pair ON/OFF from the library |
-| G3 | **Sofía's height** (her chair against the throne; chair D, D47) | E08 | E09 (reminder), E14 (reversal: the throne drops under her) | **E18** the throne, exactly the height she wanted | the throne; D11–D12 | throne height state (**CHECK**: sheet) |
+| G3 | **Sofía's height** (her chair against the throne; chair D, D47) | E08 | E14 (reversal: the throne drops under her, D57) | **E18** the throne, exactly the height she wanted | the throne; D11–D12 | throne height state (**CHECK**: sheet) |
 | G4 | **Don's thumb** (APPROVE: his whole power is one press) | E04 (he approves the sale) | E13, E16 | **E17** he approves his own defeat | "Approved." unread since E01 of season 1 | Don thumb hover / press insert |
 | G5 | **The Client's signature** (one flourish, faster each time) | E04 | E09, E15 | **E18** the same flourish on the evidence, in frame | D21, O17 | signature cycle; contract stack |
 | G6 | **The coaster** (what's under the glass decides) | E11 (the CV) | E13, E16 | **E17** Pam lifts her mug: her chip, the Client's side | location pack K3 | mug, purple chip, red fob |
@@ -186,7 +194,7 @@ At most three bank lines an episode; from a line's third use the picture carries
 | 06 | Same Again | sale two, same pitch, new plate; reverse device D53: Pam the lucky charm (N10) | Don pulls a backdrop → **upgrade:** one handshake that never lets go while the plate behind changes shop by shop (gag "Stepping into the screen") | G5 | Don's handshake as her show's segment | L |
 | 07 | The Counter | who makes it climb: *THE CUSTOMER* (a thousand mentions, one person: Pam; [dialogue matrix §6](dialogue/dialogue-matrix-v2.md)); reverse device D53: Father walks out and taps | Pam taps the robot → **replace:** the counter hits 1,000, the confetti cannon fires into Pam's mug; she goes on tapping | **G1** | the office TV: "One thousand mentions!" | L |
 | 08 | Good Judgement | Sofía and the Client | chair slide → **replace:** the CEO mirror; his throne up, her chair down to her eyes (G3 plant; own setup D48, heights D49; the hall through the glass: Q2 in plan v2) | G3 plant, G7 (he fixes her chair? draft) | the office TV in the background, her show | M |
-| 09 | Popular | fame at its top; Father watches Ruby's show; reverse device D53: Father watches Don's fame (→ E10); G3 reminder (plan v2 Q1: E09's load) | the stack → **upgrade:** the Client vanishes behind it; only the signing hand moves | G1, G2, G5 | **the Perfect Interview** (gag 09) | M |
+| 09 | Popular | fame at its top; Father watches Ruby's show; reverse device D53: Father watches Don's fame (→ E10) (D54: E09 has no G3 beat) | the stack → **upgrade:** the Client vanishes behind it; only the signing hand moves | G1, G2, G5 | **the Perfect Interview** (gag 09) | M |
 
 ### Act II — The club (10–12)
 
@@ -262,7 +270,7 @@ his own Approve.
 | ~~O15~~ | The ring | **closed: D39** |
 | ~~O16~~ | E13's opponent | **closed: D34** |
 | ~~O17~~ | The papers readable on mute | **closed: D35** |
-| O18 | The bad people | the bodyguards first / new faces only if the story needs them |
+| ~~O18~~ | The bad people | **closed: D61** |
 
 ### New in v4
 
@@ -272,11 +280,11 @@ his own Approve.
 | ~~N2~~ | Pam's coffee | **closed: D33** |
 | ~~N3~~ | The throne height | **closed: D40** |
 | ~~N4~~ | E17's mechanism | **closed: D32** |
-| N5 | E14 wrench | the blind catch / keep v3 (on his foot) |
-| N6 | Ruby slots for 04–12 | the §3 column / other |
+| ~~N5~~ | E14's wrench | **closed: D60** |
+| ~~N6~~ | Ruby's slots 04–12 | **closed: D58** |
 | ~~N7~~ | E16's 0:01 | **closed: D42** |
-| N8 | E18's 0:01 | the flourish matched to the grate / v3's throne lever |
-| N9 | Pam's line ("Some … Others …") each episode, as in season 1 and *HERO SAVES TWO* | yes, where there is a beat for it / only in 01 and 18 |
+| ~~N8~~ | E18's 0:01 | **closed: D60** |
+| ~~N9~~ | Pam's proverb | **closed: D61** |
 | N10–N21 | The Top 100 gags of §2b | MUST rows N10–N14 **closed: D45, D32**; open: SHOULD N15–N19, COULD N20–N21 |
 | N22 | The line bank (§2c) | take the bank as the season's recurring voice / pick row by row; L10 and L11 wordings first |
 

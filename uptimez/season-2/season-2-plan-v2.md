@@ -32,20 +32,20 @@ Status words: **DONE** (Tomas said so), **LOCKED**, **DRAFT** (on paper or a she
 | D52 | **The watchers are Father + the Client**, a fixed pair with a reaction library (3–4 faces each) | grill 21 Dec (A) |
 | D53 | **The reverse device runs in E05, E06, E07, E09** (MENTIONED forehead · Pam the lucky charm · *THE CUSTOMER* · Father watches Don's fame → E10) | grill 21 Dec |
 
-## 3. Open decisions (one grill, in this order)
+## 3. Decisions (grill 21 Dec, closed into concept v4 D54–D61)
 
-| # | Question | Unblocks |
+| # | Question | Pick |
 |---|---|---|
-| Q1 | **E09 load:** it now holds the G3 reminder (office + hall), the reverse device (Father watches Don) and G1 in the hall. Keep all three, or move one (the G3 reminder to E11? no: E11 is the club) | the E09 board |
-| Q2 | G3-1: the hall in E08 / E09: Pam's coffee (G1) or Don | E08 setup v2 |
-| Q3 | G3-2: **Ruby in E08** (no TV in its setup): a short V1 insert / Ruby on a phone in the hall / elsewhere | Ruby gate for 08 |
-| Q4 | G3-3: keep E14's reversal (the throne drops under Sofía) | E14 |
-| Q5 | G3-4: Sofía's chair stays at −80 from E08 into E09 | E09 |
-| Q6 | N6: Ruby's slot in each of 04–12 (concept v4 §3 column) → `ruby-season-plan.json` | the Ruby gate |
-| Q7 | The reaction library: which 3–4 faces each for Father and the Client | WP5.1 |
-| Q8 | N5 (E14 wrench), N8 (E18 0:01), N9 (Pam's proverb each episode), O18 (bad people beyond the bodyguards) | E14, E18, dialogue |
-| Q9 | SHOULD gags N15–N19, COULD N20–N21; bank payoffs L1, L5, L13, L15 drafts | boards |
-| Q10 | The voice sheet's "how they talk" column, one card per character | dialogue D2 |
+| Q1 | E09's load | **E09 = the reverse device**; G3 runs 08 → 14 → 18 (D54) |
+| Q2 | E08's hall | **Pam's coffee, G1** (D55) |
+| Q3 | Ruby in E08 | **a V1 insert first**; the gag starts from V1's height (D56); REST dropped (D49) |
+| Q4 | E14's reversal | **kept** (D57) |
+| Q5 | Sofía's chair into E09 | closed by Q1 |
+| Q6 | Ruby's slots 03–12 | **all ten**, in `split/ruby-season-plan.json`; the Ruby gate: **PASS 01–18** (D58) |
+| Q7 | The reaction library | **canon minimal**, four faces each (D59) |
+| Q8 | N5, N8, N9, O18 | **all as drafted** (D60, D61) |
+| Q9 | SHOULD / COULD gags, bank payoffs L1, L5, L13, L15 | **OPEN** (at the boards) |
+| Q10 | The voice sheet, one card per character | **OPEN** (before the E07 pilot) |
 
 ## 4. Work packages
 
@@ -74,7 +74,7 @@ first, every time. Nothing is committed before "tinka".
 
 | # | Set | First need | Builds on | State |
 |---|---|---|---|---|
-| 3.1 | **E08 office + hall setup v2:** v1 + the hall through the glass at hall scale (0.36–0.40, `da_s8.far_room`'s way) | E08 | e08_setup_sheet_v1 | DRAFT → **after Q2** |
+| 3.1 | **E08 office + hall setup v2:** v1 + Pam at the robot through the glass at hall scale (0.36–0.40, `da_s8.far_room`'s way), V1 height → GAG (D49, D55) | E08 | e08_setup_sheet_v1 | TODO |
 | 3.2 | **The reaction framing:** hall-side camera on the CEO office glass; Father + the Client's two marks behind it; glass tint, jambs, blinds, reflections | E05 | `da_s8.glass`, `blinds_tidy`, office_s2 wall | TODO |
 | 3.3 | **Ruby's studio lock page** (DOWNTIME re-dress C + the P5 master) | E02 | approved pieces (20 Dec) | DRAFT → page |
 | 3.4 | **The sale template** (K1) + neighbour backgrounds | E04 | location-pack S, `bld_set` facades | TODO |
@@ -100,7 +100,7 @@ first, every time. Nothing is committed before "tinka".
 
 | # | What | First need | State |
 |---|---|---|---|
-| 5.1 | **Reaction library: Father + the Client behind the glass**, 3–4 faces each (after Q7) | E05 | TODO |
+| 5.1 | **Reaction library: Father + the Client behind the glass**, four faces each (D59) | E05 | TODO |
 | 5.2 | Sofía and the Client **seated, front**, for E08 (mirror poses: legs crossed, hands folded, leaning back; looking up / down) | E08 | TODO |
 | 5.3 | Pam's mug cycle (lift / stop / lower) + at the robot, hall scale | E05 | TODO |
 | 5.4 | Don's thumb insert (Approve) | E04 | TODO |
@@ -137,8 +137,8 @@ first, every time. Nothing is committed before "tinka".
 
 | Step | What | Waits on |
 |---|---|---|
-| 1 | WP0 paper sync + commit | Tomas's word |
-| 2 | WP1 grill Q1–Q10 | — |
+| 1 | WP0 paper sync + commit | **DONE** (53e42a3) |
+| 2 | WP1 grill Q1–Q8 | **DONE** (D54–D61); Q9, Q10 at the boards |
 | 3 | WP2 STORYLINE / CANON rows | 1 |
 | 4 | **E02–E05 enablers:** 3.3 studio page, 5.6 Mom, 3.2 reaction framing, 5.1 reaction library, 4.2 counter, 4.3 forehead stamp, 5.3 Pam's mug | 2 (Q6, Q7) |
 | 5 | **E04, E06 enablers:** 3.4 sale + neighbours, 4.4 contract + pen, 5.4 thumb | 2 |
@@ -158,11 +158,11 @@ first, every time. Nothing is committed before "tinka".
 | 05 | L | hall, counter, reverse device | 3.2, 4.2, 4.3, 5.1, 5.3 |
 | 06 | L | sale (2nd), reverse device | 3.4 reused, 5.1 |
 | 07 | L | hall, robot, confetti, reverse device | 4.5 check, 6.2 pilot |
-| 08 | M | E08 setup, office + hall | 3.1, 5.2, Q2, Q3 |
-| 09 | M | stack, studio, reverse device, G3 reminder | Q1, Q5 |
+| 08 | M | V1 insert, E08 setup, office + hall, Pam in the hall | 3.1, 5.2, 5.3 |
+| 09 | M | stack, studio, reverse device | 3.2, 5.1 |
 | 10–12 | L, L, M | club warm → noir, LIVE CALL, the sign | sign states; Ruby via LIVE CALL |
 | 13 | M | ring, bodyguard, chips | 3.5, 4.6–4.9 |
-| 14 | L | V1, throne drop, wrench | 4.1 drop state, Q4, Q8 |
+| 14 | L | V1, throne drop, the wrench catch | 4.1 drop state |
 | 15 | M | signature, Ruby, the stack | 4.4 |
 | 16–17 | M | ring, live, coaster, oil can | 3.5, 4.6–4.9 |
 | 18 | M | V1 arrest, throne payoff, cell, car | 3.7, height match to E08 |
