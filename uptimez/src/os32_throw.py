@@ -139,7 +139,7 @@ def frame(key):
         c.save(); R.view(c, *CAM)
         hx, hy = o["hands"][1]
         dx, dy = KEYS[key]["ball_at"]
-        PO.ball(kit.Ctx(c, 0), hx + dx, hy + dy, 7.5)
+        import os32_siteplan as SP; SP.ball(c, hx + dx, hy + dy, 7.5)
         c.restore()
         im.alpha_composite(Image.frombuffer("RGBA", (540 * HI, 960 * HI), bytes(s.get_data()), "raw", "BGRA", 0, 1))
     im.save(os.path.join(OUT, "%s_check.png" % key))

@@ -1,0 +1,170 @@
+"""One Star v32, stop 3 (Tomas 21 Dec 20:40, "proceed, žiūrim consistency, shot judėjimą"): every hand job in its
+SHOT camera (os32_set.CAMS), the whole cast of the shot on its marks, so continuity and movement across cuts can be
+read: who stands where, which hand holds what, screen direction, eyelines, the props from shot to shot.
+
+Each posed person: the rig without hands (as the cut's base) + the prop, then the Gemini cut moved from its work
+camera to the shot camera (both are pt_room.view: a scale and a shift, no turn). The rest of the cast: os32_cams._draw
+(the canon rest hands: D-stand, K1, P-D1, S2). Rows that are not a Gemini paint (the canon cut-outs D-point, the gag,
+the throw, 4.3a) show the frame they already have, labelled.
+
+  python3 os32_stop3.py   ->  customer-success/stop3/S_<shot>.png, os32_stop3_board.png
+"""
+import os
+import cairo
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+import kit
+import pt_room as R
+import os32_set as O
+import os32_cams as OC
+import os32_gemini_work as G
+import os32_gemini_batch2 as B
+
+HERE = os.path.dirname(__file__)
+GEM = os.path.join(HERE, "..", "customer-success", "gemini32")
+OUT = os.path.join(HERE, "..", "customer-success", "stop3")
+HI = G.HI
+W, H = 540 * HI, 960 * HI
+
+B1 = {"OS-D4", "OS-D6", "OS-P2", "OS-C3", "OS-P1"}          # batch 1: cuts in gemini32/, the rest in batch2/
+
+# (shot, camera, [(mark, pid or None for rest)], note)
+SHOTS = [                      # (mark, pid or None, Don's face from os32_don_faces or None)
+    ("1.1 open", "WIDE", [("sofia", "OS-S1"), ("robot", None), ("don", "OS-D1", 101)], "frame 0: phone, clipboard"),
+    ("1.1 open", "DON", [("robot", None), ("don", "OS-D1", 101)], "101 at the phone"),
+    ("1.1 gag", "FILE:OS-D4_check_relief.png", [], "stage 4: 105 > 114 > 115"),
+    ("1.1 gag", "FILE:OS-D4_check_grip.png", [], "stage 4: horror (rig shock)"),
+    ("1.4", "DON", [("robot", None), ("don", None, 75)], "Approved. 75-77 (D-point at st. 5)"),
+    ("1.4b", "DON", [("robot", None), ("don", None, 90)], "reads the reply: 90"),
+    ("2.1", "DON", [("robot", None), ("don", "OS-D1", 81)], "= OS-D1; 81-83 talk"),
+    ("3.1", "DON", [("robot", None), ("don", "OS-D6", 75)], "Approved. again: 75-77"),
+    ("3.2", "WIDE", [("sofia", "OS-S1"), ("robot", None), ("don", None)], "Sofía, clipboard at the hip"),
+    ("3.3", "OTS", [("don_present", "OS-D7", 118), ("client", None)], "Recovered. 118"),
+    ("3.4b", "CLIENT", [("client", "OS-C2")], ""),
+    ("3.5", "CLIENT", [("client", "OS-C3")], "the throw: Runway take (7b v4)"),
+    ("3.5b", "FILE:throw/t35b_2.png", [], "the hit (clip v1); faces 103 > 95 next"),
+    ("4.1", "AT_DOOR", [("pam_door", "OS-P1"), ("client_stop", None)], ""),
+    ("4.2b", "AT_DOOR", [("pam_door", "OS-P2"), ("client_stop", None)], "Client: K1, hand in the pocket"),
+    ("4.3a", "FILE:batch2/c4seq/C4_02_al.png", [], "CLIENT_PIECE: Gemini frames"),
+    ("4.3s", "CLIENT_PIECE", [("client", "OS-C5")], "the 7 up (was CLIENT_CU)"),
+    ("4.4", "AT_DOOR", [("pam_door", None), ("client_stop", None)], ""),
+    ("5.1", "AT_DOOR", [("pam_door", "OS-P3"), ("client_stop", "OS-C6")], "both phones"),
+    ("5.4d", "DON_CU", [("robot", None), ("don", None, 117)], "Customer success. 117"),
+    ("6.1", "CLIENT", [("client_stop", "OS-C6")], "camera at stage 5"),
+    ("6.5", "SOFIA", [("sofia", "OS-S2")], ""),
+    ("6.6a", "DON", [("robot", None), ("don", "OS-D8", 119)], "the clutch: 119"),
+    ("6.6", "WIDE", [("sofia", "OS-S1"), ("robot", None), ("don", "OS-D1", 101)], "the end = frame 0"),
+]
+
+
+def _surf():
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(s); c.scale(HI, HI)
+    return s, c, kit.Ctx(c, 0)
+
+
+def _img(s):
+    s.flush()
+    return Image.frombuffer("RGBA", (W, H), bytes(s.get_data()), "raw", "BGRA", 0, 1).convert("RGBA")
+
+
+def _who(mark):
+    return mark.split("_")[0]
+
+
+def _scale(mark):
+    x, feet, sc = O.MARKS[mark]
+    who = _who(mark)
+    return sc if mark in OC.MARK_SCALE or who in OC.MARK_SCALE else OC.scale(who, feet)
+
+
+def _work_cam(pid):
+    p = G.POSES[pid]
+    if "cam" in p:
+        return p["cam"]
+    if "_cam" not in p:
+        G.work(pid, os.path.join(GEM, "" if pid in B1 else "batch2"), hands=False)
+    return p["_cam"]
+
+
+def _moved_cut(pid, cam):
+    cut = Image.open(os.path.join(GEM, "" if pid in B1 else "batch2", "%s_cut.png" % pid)).convert("RGBA")
+    c1x, c1y, z1 = _work_cam(pid)
+    c2x, c2y, z2 = cam
+    k = z2 / z1
+    bx = HI * (270 + (c1x - c2x) * z2) - 270 * HI * k
+    by = HI * (480 + (c1y - c2y) * z2) - 480 * HI * k
+    return cut.transform((W, H), Image.AFFINE, (1 / k, 0, -bx / k, 0, 1 / k, -by / k), Image.BICUBIC)
+
+
+def person(mark, pid, cam, face=None):
+    import contextlib
+    import os32_don_faces as DF
+    with (DF.face(face) if face else contextlib.nullcontext()):
+        return _person(mark, pid, cam)
+
+
+def _person(mark, pid, cam):
+    import ctm_big_hands as BH
+    s, c, k = _surf()
+    c.save(); R.view(c, *cam)
+    x, feet, _ = O.MARKS[mark]
+    sc = _scale(mark)
+    if pid is None:
+        OC._draw(_who(mark), k, x, feet, sc)
+        c.restore()
+        return [_img(s)]
+    p = G.POSES[pid]
+    OC._shadow(k, p.get("who", "don"), x, feet, sc)
+    with BH.no_hands():
+        o = G._rig(p.get("who", "don"), k, x, feet, sc, p)
+    if p.get("prop"):
+        p["prop"](k, o)
+    c.restore()
+    return [_img(s), _moved_cut(pid, cam)]
+
+
+def shot(name, cam_name, cast):
+    if cam_name.startswith("FILE:"):
+        return Image.open(os.path.join(GEM, cam_name[5:])).convert("RGBA").resize((W, H))
+    cam = O.CAMS[cam_name][0]
+    s, c, k = _surf()
+    c.save(); R.view(c, *cam); O.room(k); c.restore()
+    im = _img(s)
+    for m in sorted(cast, key=lambda m: O.MARKS[m[0]][1]):         # further back (feet higher) first
+        for lay in person(m[0], m[1], cam, m[2] if len(m) > 2 else None):
+            im.alpha_composite(lay)
+    return im
+
+
+def board(tiles):
+    w, h, cap = 270, 480, 54
+    cols = 6
+    rows = (len(tiles) + cols - 1) // cols
+    sh = Image.new("RGB", (w * cols, (h + cap) * rows), "white")
+    d = ImageDraw.Draw(sh)
+    try:
+        f = ImageFont.truetype("DejaVuSans.ttf", 13)
+    except OSError:
+        f = ImageFont.load_default()
+    for i, (lab, cam, note, im) in enumerate(tiles):
+        x, y = (i % cols) * w, (i // cols) * (h + cap)
+        sh.paste(im.convert("RGB").resize((w, h)), (x, y + cap))
+        d.text((x + 4, y + 4), "%s  %s" % (lab, cam if not cam.startswith("FILE:") else "(file)"), fill=(0, 0, 0), font=f)
+        d.text((x + 4, y + 22), note[:40], fill=(90, 60, 30), font=f)
+    p = os.path.join(OUT, "os32_stop3_board.png")
+    sh.save(p)
+    return p
+
+
+if __name__ == "__main__":
+    OC._measure(); OC.hands_setup()
+    B.install()
+    os.makedirs(OUT, exist_ok=True)
+    tiles = []
+    for i, (name, cam, cast, note) in enumerate(SHOTS):
+        im = shot(name, cam, cast)
+        im.convert("RGB").save(os.path.join(OUT, "S%02d_%s.png" % (i, name.replace(" ", "_").replace("/", "-"))))
+        tiles.append((name, cam, note, im))
+    print(board(tiles))

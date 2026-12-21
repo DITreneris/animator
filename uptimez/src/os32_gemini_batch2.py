@@ -40,12 +40,17 @@ def phone(c, x, y, a=0.0, h=26, face=True):
     c.restore()
 
 
-def sheet(c, x0, y0, x1, y1, a=0.0):
-    """the printout: white paper, the blue print band of os32_printout, a fold line"""
+def sheet(c, x0, y0, x1, y1, a=0.0, face=None):
+    """the printout: white paper, the blue print band of os32_printout, a fold line.
+    face (opt-in, stop 3, Tomas 21 Dec 20:53/20:57): "front" / "back" = the one AI site plan prop (os32_siteplan.flat)"""
     import os32_printout as PO
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    c.save(); c.translate(cx, cy); c.rotate(a)
     w, h = x1 - x0, y1 - y0
+    if face:                                       # the one prop (os32_siteplan, A4): front portrait, back landscape
+        import os32_siteplan as SP
+        SP.flat(c, cx, cy, w, face, a=a, landscape=(face == "back"), bold=True)
+        return
+    c.save(); c.translate(cx, cy); c.rotate(a)
     c.rectangle(-w / 2, -h / 2, w, h); c.set_source_rgb(*PAPER); c.fill_preserve()
     c.set_source_rgb(*kit.INK); c.set_line_width(1.4); c.stroke()
     c.rectangle(-w / 2 + w * 0.12, -h / 2 + h * 0.18, w * 0.76, h * 0.42); c.set_source_rgb(*PO.PRINT_BLUE); c.fill()
@@ -83,14 +88,23 @@ def p_phone_down(k, o):                        # face down on the desk under the
     hx, hy = _hands(o)[0]; phone(k.c, hx, hy + 2, 1.45, face=False)
 
 
-def p_sheet_top(k, o):                         # held up by its top corners: the hands at the top edge
+def _sheet_box(o, top):
+    """the sheet's box in world units: A4 (os32_siteplan); held by its top corners (portrait, hanging) or by its
+    lower edge (landscape, so it stays under his chin)"""
+    import os32_siteplan as SP
     (lx, ly), (rx, ry) = _hands(o)
-    sheet(k.c, lx + 3, (ly + ry) / 2 - 3, rx - 3, (ly + ry) / 2 + 40)   # narrower than the hands: wrists show
+    my = (ly + ry) / 2
+    w = rx - lx - 6
+    h = w * SP.A4 if top else w / SP.A4
+    return (lx + 3, my - 3, rx - 3, my - 3 + h) if top else (lx + 3, my + 3 - h, rx - 3, my + 3)
+
+
+def p_sheet_top(k, o):                         # held up by its top corners: the hands at the top edge
+    sheet(k.c, *_sheet_box(o, True), face="front")   # narrower than the hands: wrists show
 
 
 def p_sheet_low(k, o):                         # held by its lower edge: the sheet stands above the hands
-    (lx, ly), (rx, ry) = _hands(o)
-    sheet(k.c, lx + 3, (ly + ry) / 2 - 40, rx - 3, (ly + ry) / 2 + 3)
+    sheet(k.c, *_sheet_box(o, False), face="back")
 
 
 _WHOLE = []
@@ -253,3 +267,35 @@ def build():
 
 if __name__ == "__main__":
     print(build())
+
+
+def clean_sheet(pid, outdir, pad=4):
+    """stop 3 (21 Dec): the sheet under the hands is ours (sheet(face=...)); in the cut keep only Gemini's skin and the
+    ink round it (holes filled) inside the sheet's box, so Gemini's own white sheet does not cover ours"""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    install()
+    p = G.POSES[pid]
+    _, o = G.work(pid, outdir, hands=False)
+    cx, cy, z = p.get("cam") or p["_cam"]
+    x0, y0, x1, y1 = _sheet_box(o, p["prop"] is p_sheet_top)
+    fr = lambda wx, wy: (int((270 + (wx - cx) * z) * G.HI), int((480 + (wy - cy) * z) * G.HI))
+    (fx0, fy0), (fx1, fy1) = fr(x0, y0), fr(x1, y1)
+    path = os.path.join(outdir, "%s_cut.png" % pid)
+    c = np.asarray(Image.open(path).convert("RGBA")).copy()
+    g = c[..., :3].astype(int)
+    skin = (g[..., 0] > 200) & (g[..., 1] > 150) & (g[..., 2] > 110) & (g[..., 0] - g[..., 2] > 45)
+    dark = g.max(axis=2) < 110
+    keep = ndimage.binary_fill_holes(ndimage.binary_dilation(skin, iterations=6) & (ndimage.binary_dilation(skin, iterations=1) | dark))
+    reg = np.zeros(keep.shape, bool)
+    q = pad * G.HI
+    reg[max(0, fy0 - q):fy1 + q, max(0, fx0 - q):fx1 + q] = True
+    a = c[..., 3].astype(float); a[reg & ~keep] = 0
+    c[..., 3] = ndimage.gaussian_filter(a, 0.8).astype(np.uint8)
+    Image.fromarray(c, "RGBA").save(path)
+    base, _ = G.work(pid, outdir, hands=False)
+    im = Image.frombuffer("RGBA", (540 * G.HI, 960 * G.HI), bytes(base.get_data()), "raw", "BGRA", 0, 1).convert("RGBA")
+    im.alpha_composite(Image.fromarray(c, "RGBA"))
+    im.convert("RGB").save(os.path.join(outdir, "%s_check.png" % pid))
+    return path

@@ -100,7 +100,7 @@ def cam_for(p):
 def _ball_in_fist(k, o):
     import os32_printout as PO
     hx, hy = max(o["hands"], key=lambda h: -h[1])          # the raised hand (the higher one)
-    PO.ball(k, hx, hy - 6, 7.5)
+    import os32_siteplan as SP; SP.ball(k.c, hx, hy - 6, 7.5)   # stop 3: the one site-plan prop
 
 
 def _roll_at_chest(k, o):

@@ -30,7 +30,7 @@ film into the same room; *Day One* v4 and E16 *Approved.* are the other two film
 | 0 | Branch, harness, v31 reference, lessons, voices | done (local commit a63c1d9, not pushed) | "proceed step by step", 21 Dec 14:39 |
 | 1 | Protect list | done | "proceed", 21 Dec 14:41 |
 | 2 | The room: props table, prop sheets, top-down plan, cameras | 2a done: 12 cameras (`os32_cams.py`, v3 with the canon's rest hands), act 3 in zone A; 2b done (v2 props, Tomas "proceed" 15:44) | "tvarkom", grill picks; "taip, taip" 21 Dec 15:14 |
-| 3 | Cast in the room, hand-jobs table | line-up, badges off, table 7b v2; Gemini batch 1: OS-D4, OS-D6, OS-P2, OS-C3 cut; 3.5 → 3.5b throw v1 (7b v4); batch 2 + OS-P1 cut, the 7 piece, 4.3a from Gemini frames (7b v5); stop 3 pending | "proceed" 21 Dec 15:44, 18:52, 20:37 |
+| 3 | Cast in the room, hand-jobs table | line-up, badges off, table 7b v2; Gemini batch 1: OS-D4, OS-D6, OS-P2, OS-C3 cut; 3.5 → 3.5b throw v1 (7b v4); batch 2 + OS-P1 cut, the 7 piece, 4.3a from Gemini frames (7b v5); stop 3 board, Don's faces, the site plan prop, throw v2 (7b v6); stop 3 open | "proceed" 21 Dec 15:44, 18:52, 20:37, 21:16 |
 | 4 | The 0:01 joke and frame 0 in the room | not started | |
 | 5 | Shot list and board (the audit fixes go in here) | not started | |
 | 6 | Motion strips | not started | |
@@ -604,6 +604,32 @@ this timing.
   (0.5), then the cut to 4.3s (OS-C5, ours). The jacket's flap sits higher in Gemini's frames: it jumps at the cut.
   Clip v1: `c4seq/os32_4.3a_4.3s_v1.mp4` (54 frames, silent, not committed).
 - Committed: the code, the Gemini sources and prompts. Work frames, cuts and check sheets are rebuilt by the scripts.
+
+## 7b v6. Stop 3: the board, Don's faces, the site plan as one prop (21 Dec, Tomas "proceed" 20:40-21:16)
+
+- **The board** (`src/os32_stop3.py` -> `customer-success/stop3/os32_stop3_board.png`, not committed): every hand job in
+  its SHOT camera with the shot's cast on their marks (a cut moved from its work camera to the shot's: a scale and a shift).
+- **Continuity fixed:** 4.3a and 4.3s on a new camera `CLIENT_PIECE` (OS-C5's frame; CLIENT_CU showed no hand); R2 starts
+  at `client_stop`; R3 = `client` -> `client_turn` (296, two steps to the door), R3b = back to `client_stop` at Pam's
+  "Wait." and STOP palm (a turn left there covered Pam: A/B/C tried, `stop3/R3_options.png`); Sofía has her clipboard
+  (OS-S1) from frame 0 to the end. **Left for stage 5:** Pam's walks desk -> door -> desk; 6.1's camera and pose (C6 is
+  the phone held out, 6.1 is at his chest); the DON frame cuts the phone hand (1.1, 2.1) and 5.1 the Client's; OTS shows
+  too little of his back; 1.4's D-point is drawn at rest on the board.
+- **Don's faces** (uptimez PR #62, library v2, not merged: the uptimez checkout is on `pr62`): `src/os32_don_faces.py`,
+  opt-in `with face(n):` lays a cut on the rig's head (the cut's head box onto the head's 100). Picks
+  (`stop3/don_faces_picks.png`): frame 0 and the end 101; the gag 105 > 114 > 115 between the rig's shock and horror
+  (stage 4); "Approved." 75/76/77 both times; 1.4b 90; 2.1 81/82/83; 3.3 118; 3.5b 103 > 95; 5.4d 117; 6.6a 119; blink 108.
+- **The AI site plan, one prop** (`src/os32_siteplan.py`, two outside reviews 20:56, 21:03): the insert's drawing on A4
+  (D0: the drawing and its text as drawn; the review's "stronger shape, 99.9 %" not taken); front (the held copy's white
+  lines grown, to read at 270 px), back #C5DCF5 with the drawing 6 % through, and the crumple keys BENT 85 %, CORNER 76 %,
+  HALF 65 %, SQUEEZED 53 %, CRUSHED 42 %, BALL 30 % from the sheet itself (folds; facets of the drawing or the back;
+  creases flat at 55 % of the outline); `stop3/siteplan_sheet.png`. Don holds the front (A4 portrait, 3.3), the Client the
+  back (A4 landscape, under his chin, 3.4b); the ball everywhere (C3's fist, 3.5b) is `ball()`. Gemini's own sheets and ball
+  are taken out of the cuts (`os32_gemini_batch2.clean_sheet`; old cuts kept as `_whitesheet`, `_oldball`).
+- **Throw v2** (`gemini32/throw/os32_3.5_3.5b_v2.mp4`, not committed): the take's white ball recoloured to the prop's
+  (`os32_throw_cut.recolor_ball`: found by its blue label, above the watch only); Don's eyes stay open on the 2 contact
+  frames (shut on contact they read as shutting before the ball came, Tomas 21:16), then 103 for 3, then 95.
+- The P3 beat stays: the Client's slow read and the red rising (the review's "his face unchanged" not taken).
 
 ## 7c. Stage 2a: the room, the marks, the cameras (21 Dec)
 

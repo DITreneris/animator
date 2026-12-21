@@ -69,14 +69,17 @@ MARKS = {
     "don_present": (440, 495, 0.60), # 3.3 (Tomas 21 Dec: "Donas prieina prie Kliento"): Don steps to him with the
                                      # printout; his face clear of the Client's shoulder (OTS)
     "pam_door": (270, MID, 0.54),    # 4.1, 2a v2: 32 right, her head clear of the ficus
+    "client_turn": (296, 505, 0.52), # R3 (stop 3, Tomas 21 Dec 20:52 "proceed" on option 1): two steps toward the
+                                     # door before Pam cuts in; never held with Pam on her mark (he would cover her)
     "client_stop": (372, 495, 0.52), # where R3's turn ends: Pam in his way, a line nearer than her; 2a v2: 42 right,
                                      # the two apart (audit: "siluetai liečiasi")
 }
 # the scales are E16's (da_layouts.SC); stage 3 sets them from the line-up, scaled by depth
 SET_WALKS = {                        # walks the set gate allows, by shot (stage 5 lists them per shot)
     "R1": ("client_door", "client"),
-    "R2": ("client", "client_door"),
-    "R3": ("client", "client_stop"),
+    "R2": ("client_stop", "client_door"),   # stop 3 (21 Dec): he leaves from where 6.1 left him
+    "R3": ("client", "client_turn"),       # he heads for the door (left)
+    "R3b": ("client_turn", "client_stop"), # Pam in his way, "Wait." and the STOP palm: he steps back (right)
     "3.3": ("don", "don_present"),   # Don walks to the Client with the printout (3.1 -> 3.3), and back after 3.5b  # he turns for the door; Pam steps into his way at pam_door with the roll
 }
 
@@ -117,6 +120,8 @@ CAMS = {
     "PAM": ((270.0, 366.5, 4.092), "FS: Pam at the door (5.2a)"),
     "DESK": ((730.0, 316.6, 3.693), "FS: Pam back at her desk (6.3)"),
     "SOFIA": ((345.0, 366.5, 4.092), "FS: Sofía (6.5)"),
+    "CLIENT_PIECE": ((321.3, 356.2, 3.376), "M: the Client with the 7 up (4.3a, 4.3s): OS-C5's frame, Tomas's 4.3a "
+                     "Gemini frames drawn on it (stop 3, 21 Dec: CLIENT_CU showed no hand)"),
 }
 
 # --------------------------------------------------------------------------------------------------- the room
