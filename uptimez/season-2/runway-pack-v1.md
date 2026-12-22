@@ -30,6 +30,7 @@ them. Method: the `runway-shot-from-canon` skill and lesson 300 (E17: eleven tak
 | 6 | P1 | The signature (Client's hand, pen, page turns) | E04 | E05–E09, E15, E18 | 1 + 1 | 256 |
 | 7 | P2 | Paper flies (the contract unrolls, pages lift) | E04 (0:01) | E09, E11, E15 | 2 | 256 |
 | 8 | P6 | Coffee splashes the screen glass (from inside a TV) | first split bridge use | every TV, every set | 1 | 128 |
+| — | **P9** | **The throne ride** (Pam and the robot ride the gold throne; two loop takes, green screen) — **made** (bloopers, 22 Dec) | the bloopers | **D84:** background crossings E05, E09, E14; payoff E18 (`runway/reusable/throne-ride/`; D81 card fix and 9:16 fit first) | done | 0 |
 | | | | | | **total** | **about 2,000** |
 
 P8 is new against the first list: E03's 0:01 is a liquid arc, so it belongs here.
