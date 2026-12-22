@@ -19,3 +19,16 @@ save(S,'S'); save(E,'E')
 # D: Gemini left the pad blank; it keeps the "ye" from E
 te=cv2.dilate(textmask(E,440,742,620,840).astype(np.uint8),np.ones((3,3),np.uint8))>0
 D2=D.copy(); D2[te]=E[te]; save(D2,'D')
+# S and D: Gemini left the note in her hand blank; it says "u up?" as in the rest of the film
+from PIL import ImageDraw, ImageFont
+def write_note(a,quad):
+    W_,H_=400,280; c=Image.new('L',(W_,H_),0); d=ImageDraw.Draw(c)
+    f=ImageFont.truetype('../fonts/Caveat_700Bold.ttf',150); d.text((W_*.45,H_*.5),"u up?",font=f,fill=255,anchor='mm')
+    M=cv2.getPerspectiveTransform(np.float32([[0,H_],[0,0],[W_,0],[W_,H_]]),np.float32(quad))
+    t=cv2.warpPerspective(np.array(c),M,(1080,1080)).astype(np.float32)/255
+    s=a.astype(int); paper=(s[...,0]>200)&(s[...,1]>170)&(s[...,2]<190)   # never over her fingers
+    t*=cv2.GaussianBlur(paper.astype(np.float32),(0,0),1)
+    ink=np.array([20,22,40],np.float32)
+    return (a*(1-t[...,None])+ink*t[...,None]).astype(np.uint8)
+for n,q in [('S',[[185,666],[171,522],[378,501],[393,646]]),('D',[[193,671],[182,527],[401,509],[412,654]])]:
+    p=np.array(Image.open(f'yeplate_{n}.png')); p[...,:3]=write_note(p[...,:3],q); Image.fromarray(p).save(f'yeplate_{n}.png')
