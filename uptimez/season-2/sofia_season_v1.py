@@ -32,7 +32,7 @@ S = [
  ("18","the throne at exactly the height she wanted (G3 pay)","CEO3","-","smile","the ivory suit (D80); her hands on the armrests rhyme E08's 225"),
  ("18","the last look to camera, in the ivory suit","CEO2","-","charm","not CEO4 (crossed arms)"),
 ]
-# Her Gemini faces (library_v3/faces/cut, 300-323) for held close-ups and still beats; the twist close-ups
+# Her Gemini faces (library_v3/faces/cut, set B 300-335; 324-335 spare) for held close-ups and still beats; the twist close-ups
 # (WATCHER rows) stay code, rule 9. A beat may name its own Gemini face (FACE_ID) instead of the kind's default.
 GEM = {"smile":300,"sideeye":304,"charm":302,"better":311,"freeze":307,"deadpan":303,"contempt":305,"drop":308,
        "resigned":309,"ew":306,"fake":310}
