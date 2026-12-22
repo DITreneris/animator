@@ -137,6 +137,7 @@ DON_POSES = {                                  # pose id -> (rig pose, hands) as
     "D-palms": ((-18, 40, 18, -40), ("palm", "palm")),        # 4.2b b (20 Dec)
     "D-52": ((-24, -22, 8, 0), ("palm", "quiet")),             # 5.2
     "D-point": ((-8, 0, 122, 60), ("relax", "point")),         # 6.5, 6.6
+    "D-point3": ((-8, 0, 84, 75), ("relax", "point")),         # v11 (21 Dec): 6.5, 6.6, the raised point by the row
 }
 
 

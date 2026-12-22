@@ -43,13 +43,14 @@ POSES = {
     "D-52": ("don", "5.2", [], "stepping back: one open palm raised a little in front of him, the other hangs relaxed"),
     "D-fists": ("don", "6.7", ["6.7b", "6.9", "6.10b"], "both fists on his hips, elbows out"),
     "D-point": ("don", "6.5", ["6.6"], "his raised hand points one index finger up toward the robot's screen, not touching it; the other hand hangs relaxed"),
+    "D-point3": ("don", "6.5", ["6.6"], "his raised hand on the right of the image points ONE straight index finger at the small face on the robot's round dark screen above it (the screen that says \"APPROVER: CEO\"), not touching it; the other hand hangs relaxed"),
     "D-510": ("don", "5.10", [], "his raised hand rests flat on the gold edge of the throne's back, tilting it back proudly; the other hand hangs relaxed"),
     "D-report": ("don", "7.1a1", ["7.1a2"], "one hand holds the folded paper report's tail by its edge in front of him; the other hangs relaxed"),
 }
 ZOOM = {"father": 2.0, "client": 2.0, "don": 2.0}
 # per pose (dx, dy, zoom) in world units, where the default centre on the head cut a hand off (looked at, 19 Dec)
 CAMFIX = {"F1": (-15, 0, 3.2), "F3": (-18, -22, 3.6), "F3h": (-34, -28, 3.6), "F6": (0, 10, 3.2),
-          "D-sleep": (-8, 25, 3.4), "D-back": (45, -45, 2.6), "D-back2": (45, -45, 2.6), "D-point": (25, -10, 4.2)}
+          "D-sleep": (-8, 25, 3.4), "D-back": (45, -45, 2.6), "D-back2": (45, -45, 2.6), "D-point": (25, -10, 4.2), "D-point3": (45, -15, 4.2)}
 
 
 def _prompt(who, hands_line):

@@ -81,7 +81,8 @@ def person(fn):
 
 def _people_mask(cam, draw):
     import numpy as np
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
+    import rv_scale
+    s = rv_scale.surf()                                       # 21 Dec: 540, or 2x for the master
     c = cairo.Context(s); k = kit.Ctx(c, 0)
     c.save(); sbv.view(c, *cam)
     _PASS[0] = "mask"
@@ -90,12 +91,13 @@ def _people_mask(cam, draw):
     finally:
         _PASS[0] = None
     c.restore(); s.flush()
-    a = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, 3]
+    a = rn._arr(s)[:, :, 3]
     return a.astype(np.float64) / 255.0
 
 
 def _frame(cam, draw, glows, lights, out, cast=None):
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
+    import rv_scale
+    s = rv_scale.surf()                                       # 21 Dec: 540, or 2x for the master
     c = cairo.Context(s); k = kit.Ctx(c, 0)
     c.set_source_rgb(*kit.WALL); c.paint()
     c.save(); sbv.view(c, *cam); ds._floor_on(c)
@@ -114,7 +116,7 @@ def _frame(cam, draw, glows, lights, out, cast=None):
         rn.RIM_SEEN[0] = False; rn.FLOOR_END[0] = True; rn.CAST_LIGHT[0] = None
     s.write_to_png(out)
     sm = cairo.ImageSurface(cairo.FORMAT_ARGB32, 270, 480)
-    c2 = cairo.Context(sm); c2.scale(0.5, 0.5); c2.set_source_surface(s, 0, 0); c2.get_source().set_filter(cairo.FILTER_GOOD)
+    c2 = cairo.Context(sm); c2.scale(0.5 / rv_scale.S[0], 0.5 / rv_scale.S[0]); c2.set_source_surface(s, 0, 0); c2.get_source().set_filter(cairo.FILTER_GOOD)
     c2.paint(); sm.write_to_png(out.replace(".png", "_270.png"))
     print("wrote", out)
 

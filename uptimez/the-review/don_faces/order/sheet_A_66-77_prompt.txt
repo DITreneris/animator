@@ -1,0 +1,17 @@
+Make ONE sheet of 12 heads, 4 across and 3 down, exactly like the attached don_faces_30-41.png: the same paper background, the same head, headset, curl, navy vest, flag tie and badge in every cell, the same size and framing per cell, and a short red label in each cell's top-left corner (the number and the name given below). Only the face (eyes, eyebrows, mouth, and tears or blush where named) changes from cell to cell. The face style is his own, as in don_faces_30-41.png: white eyes with a thick dark outline and round dark pupils, short thick dark brows, a simple mouth, no nose. Where a face says 'same', it keeps the eyes and brows of the cell before it EXACTLY and changes only the mouth. Where a face names a gaze, both pupils look that way (left and right as you look at the picture).
+
+The 12 cells, left to right, top to bottom:
+1. "66 ASLEEP TALK closed": mouth closed, a sleepy pout. Gaze: eyes shut as curved closed lines (asleep).
+2. "67 ASLEEP TALK half": mouth half open. Gaze: eyes shut as curved closed lines (asleep).
+3. "68 ASLEEP TALK open": mouth open (an 'aa'). Gaze: eyes shut as curved closed lines (asleep).
+4. "69 CAUGHT closed": caught: wide round eyes, brows raised high; mouth closed, tense. Gaze: both pupils to the RIGHT and a little DOWN.
+5. "70 CAUGHT half": same; mouth half open. Gaze: both pupils to the RIGHT and a little DOWN.
+6. "71 CAUGHT open": same; mouth open. Gaze: both pupils to the RIGHT and a little DOWN.
+7. "72 BEGGING closed": pleading: big glossy eyes with white shine dots, brows raised in the middle (no tears); mouth closed. Gaze: both pupils DOWN and to the RIGHT.
+8. "73 BEGGING half": same; mouth half open. Gaze: both pupils DOWN and to the RIGHT.
+9. "74 BEGGING open": same; mouth open, a hopeful 'oo'. Gaze: both pupils DOWN and to the RIGHT.
+10. "75 PROUD closed": proud, chin up: eyes half closed, brows calm and level (NOT down to the nose); a small closed smile. Gaze: both pupils to the LEFT of the image.
+11. "76 PROUD half": same; mouth half open. Gaze: both pupils to the LEFT of the image.
+12. "77 PROUD open": same; mouth open. Gaze: both pupils to the LEFT of the image.
+
+Return one picture the size and layout of don_faces_30-41.png.

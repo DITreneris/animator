@@ -258,7 +258,8 @@ def still(sid):
         S.PROPS_STATE.clear(); S.PROPS_STATE.update(keep[0]); S.EXTRA_BEHIND[:] = keep[1]
     faults = list(rh.check(v5._h(_gh.jobs_without_pasted(spec["hands"])))) + list(pr.cover_faults(s)) + list(RL.zone_faults())
     # the cast's edges and headroom (as the cameras' sheets): the cast drawn alone under the camera
-    one = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
+    import rv_scale
+    one = rv_scale.surf()                                     # 21 Dec: 540 x 960, or natively 2x for the master
     k = kit.Ctx(cairo.Context(one), 0)
     k.c.save(); S.R.view(k.c, *cam)
     S.PROPS_STATE.update(spec["state"])
@@ -267,11 +268,11 @@ def still(sid):
     finally:
         S.PROPS_STATE.clear(); S.PROPS_STATE.update(keep[0])
     k.c.restore(); one.flush()
-    alpha = np.ndarray((960, one.get_stride() // 4, 4), np.uint8, one.get_data())[:, :540, 3]
+    alpha = N.rn._arr(one)[:, :, 3]
     a = alpha > 20
     if PEOPLE_LIFT[0]:                                        # 15 Dec (Tomas A): the people lighter at night, evenly
         s.flush()
-        px = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :3]
+        px = N.rn._arr(s)[:, :, :3]
         mk = alpha.astype(np.float32) / 255.0
         try:                                                  # Pam is the set's (S.pam), not the cast's: her own mask
             mk = np.maximum(mk, N._pam_mask(cam).astype(np.float32))
@@ -281,10 +282,12 @@ def still(sid):
         px[:] = np.clip(px.astype(np.float32) * (1 + m), 0, 255).astype(np.uint8)
         s.mark_dirty()
     ys, xs = np.nonzero(a)
-    if len(xs) and not spec.get("insert"):                    # an insert's arms come in from the edges by design
-        if xs.min() <= 1 or xs.max() >= 538:
-            faults.append("CAST cut at the %s edge" % ("left" if xs.min() <= 1 else "right"))
-        if ys.min() < 0.05 * 960:
+    if len(xs) and not spec.get("insert") and not spec.get("edge_ok"):   # an insert's arms come in from the edges by
+                                                              # design; edge_ok (opt-in, 21 Dec): a hand from the edge in a close
+        q = rv_scale.S[0]
+        if xs.min() <= 1 * q or xs.max() >= 540 * q - 2 * q:
+            faults.append("CAST cut at the %s edge" % ("left" if xs.min() <= 1 * q else "right"))
+        if ys.min() < 0.05 * 960 * q:
             faults.append("CAST headroom %d px" % ys.min())
     RL.INSERT[0] = False
     for who, hd in heads.items():                       # no face in the bottom dead zone
