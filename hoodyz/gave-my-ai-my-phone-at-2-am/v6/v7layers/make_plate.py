@@ -59,8 +59,16 @@ neck=np.zeros((H,W),bool); neck[470:690,360:720]=True
 neck&=(((r>150)&(gg>90))|((r>40)&(r<110)&(gg<70)&(b<60)))&(pb==0)   # Gemini's face, neck and hair -> collar black
 out[neck]=(10,13,30)
 # collar: a rounded dark hood collar up under the film's chin (its head moves; never a flat cut)
+# collar: navy shoulders up under the film's chin; Gemini's black collar blob and its drawstrings become navy hoodie,
+# the film then draws its own collar and drawstrings at the head (same as every other shot)
+NAVY=(24,37,72)
 cm=np.zeros((H,W),np.uint8); cv2.ellipse(cm,(540,610),(185,140),0,180,360,1,-1); cm=cm>0
-out[cm&(np.arange(H)[:,None]<640)]=(10,13,30); alpha=np.maximum(alpha,cv2.GaussianBlur(cm.astype(np.float32),(0,0),1.0))
+zone=np.zeros((H,W),bool); zone[470:760,330:750]=True
+o=out.astype(int); blk=(o.sum(2)<90); blob=cv2.morphologyEx(blk.astype(np.uint8),cv2.MORPH_OPEN,np.ones((13,13),np.uint8))>0
+wht=(o.min(2)>200)&(np.abs(o[...,0]-o[...,2])<40)
+wht=cv2.dilate(wht.astype(np.uint8),np.ones((11,11),np.uint8))>0
+out[zone&(blob|wht)]=NAVY
+out[cm&(np.arange(H)[:,None]<640)]=NAVY; alpha=np.maximum(alpha,cv2.GaussianBlur(cm.astype(np.float32),(0,0),1.0))
 # Gemini heart: its pink fringe too
 padm=(r>235)&(gg>195)&(b<190)
 pinks=(r-gg>25)&(r>200)&~padm&(cv2.dilate(padm.astype(np.uint8),np.ones((9,9),np.uint8))>0)
@@ -74,6 +82,9 @@ padc=np.array([253,226,128],np.float32)
 dist=np.sqrt(((out.astype(np.float32)-padc)**2).sum(2))
 am=np.clip((dist-15)/25,0,1)
 am*=hp
+ob=out.astype(int); sk_=(ob[...,0]>215)&(ob[...,1]>170)&(ob[...,2]>120)&(ob[...,0]-ob[...,2]>25)
+pn_=((ob[...,0]>210)&(ob[...,1]>140)&(ob[...,2]<110))|((ob[...,0]>200)&(ob[...,1]<150)&(ob[...,2]>90))|((np.abs(ob[...,0]-ob[...,2])<20)&(ob[...,0]>150)&(ob[...,0]<235))
+am*=cv2.GaussianBlur((cv2.dilate((sk_|pn_).astype(np.uint8)*hp.astype(np.uint8),np.ones((11,11),np.uint8))>0).astype(np.float32),(0,0),1.0)   # hand and pencil only, never the sleeve
 # drop anything that is part of the film's line colour (in case) and soft-limit
 ha=np.dstack([out,(am*255*(alpha>0.5)).astype(np.uint8)])
 Image.fromarray(ha).save(f'hand_{key}.png')

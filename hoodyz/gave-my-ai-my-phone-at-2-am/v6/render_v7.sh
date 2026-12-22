@@ -18,7 +18,7 @@ python3 mix.py
 ffmpeg -y -v error -i mix_A.wav -af "volume=6.5dB,aresample=192000,alimiter=limit=0.78:attack=1:release=60:level=disabled,aresample=48000" mix_A_v7.wav
 ./anim "$width" A | ffmpeg -y -nostdin -loglevel error -f rawvideo -video_size "${width}x${height}" \
   -pixel_format bgr0 -framerate 30 -i pipe:0 -i mix_A_v7.wav -map 0:v:0 -map 1:a:0 \
-  -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 15 -threads 6 \
+  -vf "tpad=stop_mode=clone:stop_duration=0.7,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -af apad -shortest -c:v libx264 -crf 15 -threads 6 \
   -preset veryfast -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k \
   -ar 48000 -movflags +faststart -metadata title="I Gave My AI My Phone at 2 AM | Hoodyz · v7" -metadata artist="Hoodyz" \
   "$output_dir/Hoodyz_2AM_v7.mp4"

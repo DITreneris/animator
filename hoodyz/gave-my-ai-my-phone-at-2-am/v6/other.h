@@ -164,6 +164,8 @@ void reaction(int f,int heartF=-1){
        line(5.5,0xbe2c46);rest(); }
    }
    else { V t2; flatHeart(295+off.x,721+off.y,1.32,k[1]=='1'?.5:1.,&t2); }
+   { save();T(h.x-7*turn,h.y+6*exhale);S(hs,hs);   // the film's own collar and drawstrings, as in the wide shots
+     rr(-76,88,152,71,33,0x090f21,6);{double sl=k[1]=='3'?178:208;stripe(-19,145,-21,sl,8.5,0xf6f6ff);stripe(17,145,19,sl,8.5,0xf6f6ff);}rest(); }   // K3: his hand is up at the strings
    layer(std::string("hand_")+k+".png");
    // his head again on top: the plate now carries his whole shoulders and collar, no flat cut under the chin
    boy(h.x,h.y,hs,tilt,em,eyeX,eyeY,blink,f>=384&&f<396?.65:0,turn);
