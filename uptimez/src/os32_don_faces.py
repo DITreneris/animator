@@ -60,13 +60,29 @@ def draw(k, x, y, n, mirror=False):
     c.restore()
 
 
+PEEK = (105, 115)   # stand-in for the review's 120 RELIEF PEEK until it is painted: 105 (shut, soft smile) with
+                    # 115's screen-left eye and brow (open, looking left, at the robot)
+
+
+def draw_peek(k, x, y):
+    c = k.c
+    shut, open_ = PEEK
+    c.save(); c.rectangle(x - 200, y + 6, 400, 200); c.rectangle(x, y - 200, 200, 206); c.clip()
+    draw(k, x, y, shut); c.restore()
+    c.save(); c.rectangle(x - 200, y - 200, 200, 206); c.clip()
+    draw(k, x, y, open_); c.restore()
+
+
 @contextlib.contextmanager
 def face(n, talk=None, mirror=False):
     """kit.face_draw replaced by face n (a triple picks n[talk]) for the draws inside"""
     if isinstance(n, (tuple, list)):
         n = n[talk or 0]
     old = kit.face_draw
-    kit.face_draw = lambda k, x, y, f, look, glasses=False, seed=0: draw(k, x, y, n, mirror)
+    if n == "peek":
+        kit.face_draw = lambda k, x, y, f, look, glasses=False, seed=0: draw_peek(k, x, y)
+    else:
+        kit.face_draw = lambda k, x, y, f, look, glasses=False, seed=0: draw(k, x, y, n, mirror)
     try:
         yield
     finally:

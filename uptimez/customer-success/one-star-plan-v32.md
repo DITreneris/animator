@@ -30,8 +30,8 @@ film into the same room; *Day One* v4 and E16 *Approved.* are the other two film
 | 0 | Branch, harness, v31 reference, lessons, voices | done (local commit a63c1d9, not pushed) | "proceed step by step", 21 Dec 14:39 |
 | 1 | Protect list | done | "proceed", 21 Dec 14:41 |
 | 2 | The room: props table, prop sheets, top-down plan, cameras | 2a done: 12 cameras (`os32_cams.py`, v3 with the canon's rest hands), act 3 in zone A; 2b done (v2 props, Tomas "proceed" 15:44) | "tvarkom", grill picks; "taip, taip" 21 Dec 15:14 |
-| 3 | Cast in the room, hand-jobs table | line-up, badges off, table 7b v2; Gemini batch 1: OS-D4, OS-D6, OS-P2, OS-C3 cut; 3.5 → 3.5b throw v1 (7b v4); batch 2 + OS-P1 cut, the 7 piece, 4.3a from Gemini frames (7b v5); stop 3 board, Don's faces, the site plan prop, throw v2 (7b v6); stop 3 open | "proceed" 21 Dec 15:44, 18:52, 20:37, 21:16 |
-| 4 | The 0:01 joke and frame 0 in the room | not started | |
+| 3 | Cast in the room, hand-jobs table | line-up, badges off, table 7b v2; Gemini batch 1: OS-D4, OS-D6, OS-P2, OS-C3 cut; 3.5 → 3.5b throw v1 (7b v4); batch 2 + OS-P1 cut, the 7 piece, 4.3a from Gemini frames (7b v5); stop 3 board, Don's faces, the site plan prop, throw v2 (7b v6); **stop 3 passed** | "proceed" 21 Dec 15:44, 18:52, 20:37, 21:16; "tinka" 21:18 |
+| 4 | The 0:01 joke and frame 0 in the room | DON from 0.0, frame 0 = 6.6a (seam 0 px), the gag 1.9 s (7b v7); **stop 4 passed** | "darom" 22 Dec 05:39, "daryk" 05:43, "tinka" 05:49 |
 | 5 | Shot list and board (the audit fixes go in here) | not started | |
 | 6 | Motion strips | not started | |
 | 7 | Rough cut 540 with sound, cold viewers, the sound test with people | not started | |
@@ -630,6 +630,24 @@ this timing.
   (`os32_throw_cut.recolor_ball`: found by its blue label, above the watch only); Don's eyes stay open on the 2 contact
   frames (shut on contact they read as shutting before the ball came, Tomas 21:16), then 103 for 3, then 95.
 - The P3 beat stays: the Client's slow read and the red rising (the review's "his face unchanged" not taken).
+
+## 7b v7. Stage 4: the 0:01 joke (22 Dec, Tomas "DON from 0.0", "šokas > 105 > 114 > 115 > siaubas", "darom" 05:39, "daryk" 05:43, "tinka" 05:49)
+
+- `src/os32_gag.py` -> `stage4/gag_strip_10fps.png`, `gag_frames/`, `seam_pair.png` (not committed). One camera, DON, from 0.0.
+- **Frame 0 = the film's last frame (6.6a)**: Don clutching the phone at his chest (OS-D8), face 119; the seam pair differs
+  by 0 px. The buzz shakes it out of both hands (the D1 frame 0 had the phone cut by the frame's edge, and the DON camera
+  cannot move right without cutting the shredder's sign).
+- Timing at 30 fps (an outside review 05:41, taken as proposed): buzz f2-5; the jolt f6-7; one arc f8-18 (out to the left
+  at chest height, never across his face, slower at the top, an even ~300 degree turn); BONK on the dome f18 (P1 keeps the
+  bounce: the review's "the robot's head stays still" not taken); the claw meets it, caught f24 (0.80 s), a dip f25-27;
+  his hands rise f24-27; the visor dark f28-29; **the 1/5 at f30 (1.00 s)**, ~25 % bigger, at once; relief 105 f28-39;
+  the peek f40-45 (one eye at the robot, still smiling: 105 + 115's screen-left eye, a stand-in for a painted 120);
+  114 f46-48; 115 f49-51; the grip and the rig's shock f52-57. The gag is 1.9 s (was 1.3): the 1.2 line (1.42 s) is
+  placed at stage 5. Don's look to camera stays only on "Customer success." (117).
+- Sound for stage 7 (the review): a fwip at the throw, a click at the catch, a breath out at the relief, a cheerful
+  corporate ding on the 1/5, silence at the double take, a sharp breath in at the grip.
+- Stage 5: Don's arm sweeping out on the rise (f24), the phone over the robot's face (f12), the caught phone near the
+  frame's left edge.
 
 ## 7c. Stage 2a: the room, the marks, the cameras (21 Dec)
 
