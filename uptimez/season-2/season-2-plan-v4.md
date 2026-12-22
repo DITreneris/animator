@@ -14,7 +14,11 @@ grill). It records what changed today and adds a season 2 **process addendum** (
 | **The twist device, proven**: E04 tests v1–v5; eye-only reactions failed twice; the eyeline cut passed 3/3 | `split/eyes-plan-v1.md` §8–10, `episodes/04-first-contract/e04_motion_test_v*.py` |
 | Voice bank (3 kept takes from E01), **music bank** (3 E17 beds) | `voice-bank/`, `music-bank/` |
 
-Waiting on Tomas: the throne height and E08 setup sheets ("tinka"); E04 v5 not yet cold-tested.
+| **Looks and libraries (21-22 Dec)**: no badges (D81), wardrobe plan (D80), Gemini orders 01-12; Don's faces 120-123 (PR #63); **Sofía's library v3**: hands 201-248, faces 300-371 + 500-510 (set B), CEO and seated looks; Don club manager, Client ring (PR #64) | `gemini-orders/`, uptimez `docs/sofia-library-v3.md` |
+| **Sofía's season in faces** (D82): her arc the mask → seeing → owning, 29 key beats, arc faces once, base faces free | `sofia_season_v2.py`, `sofia-season-plan-v1.md` |
+| Don's faces distributed over the season (D79) | `don_faces_season_v2.py`, `don-faces-season-plan-v1.md` |
+
+Waiting on Tomas: the throne height and E08 setup sheets ("tinka"); the Sofía and Don S2 look sheets ("tinka", to be redrawn with the Gemini hands and faces first); PRs #61, #63, #64; E04 v5 not yet cold-tested; Gemini orders 06 (Ruby Fight Night), 07 (Pam E18).
 
 ## 2. The order from here
 
@@ -23,7 +27,7 @@ Waiting on Tomas: the throne height and E08 setup sheets ("tinka"); E04 v5 not y
 | 1 | **E04 v5 cold test** (3 viewers; the same questions as v3). Pass: 4/5 and "he saw it" 3/3 | table in eyes plan §10 | — |
 | 2 | **E01 → E02 handoff list** (plan v3 §3), now that E01 is frozen | `episodes/02-risen/handoff-from-e01.md` | Tomas |
 | 3 | **STORYLINE v4** season 2 section + CANON.md rows (chair D, chair L, the split sets, the ring, **the twist cut**) | `DITreneris/uptimez` | Tomas |
-| 4 | **Season looks S0.5**: Sofía S2 exists only as a Gemini still (E01 hall); decide: a code rig, or Gemini keys pasted on our frames as E01 did | a look sheet + the decision | Tomas |
+| 4 | **Season looks S0.5**: decided (hybrid rigs, D79, D82), libraries in (21-22 Dec). Left: the S2 look sheets redrawn with the Gemini hands and faces on the rigs, at 540 and 270 px | `characters/look_sheet_*` | Tomas ("tinka") |
 | 5 | **Reaction library v1** (§3 row R1) | sheet | Tomas |
 | 6 | **E02 to a board** (process v1 stages 1–5 + §4 here), the dialogue pilot | E02 board + 3 cold viewers | Tomas's stops |
 | 7 | The enablers by first need (plan v2 §5), each a still sheet first | sheets | per sheet |

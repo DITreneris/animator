@@ -20,6 +20,10 @@ to `DITreneris/uptimez` `the-blueprint/rough_work/pic_hands/<who>_gemini/` (shee
 
 Order 1 first: it unblocks every Sofía shot. 3-7 can wait until the episode that first needs each look.
 
+**Status (22 Dec):** in and cut: 1, 2 (hands 201-248), 3 (CEO 1-8), 4 (Don club manager), 5 (Client ring), 8 + 12 (seated, SEAT2),
+9, 10, 11 (faces; set B 300-371 + 500-510 picked over set A). Still to order: **6** (Ruby Fight Night, before E16), **7** (Pam, before E18).
+Where they went: uptimez `docs/sofia-library-v3.md`.
+
 ## Rules for every order (why they are worded so)
 
 - **Keep everything, add one thing.** The looks (3-7) name only what changes; the rest is "exactly as in the attached image". Describing the face from memory invites Gemini to redraw it (canon: holiday looks are costumes, never redesigns).
