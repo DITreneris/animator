@@ -40,8 +40,8 @@ for k in ['A1','A1h','A1t','A2','B1','B2','B3','B4','B4n','B5','E','C1','C2']:
             A_=a.astype(int); note=(A_[...,0]>225)&(A_[...,1]>190)&(A_[...,2]<170); note[:,:700]=False; note[620:]=False
             m[cv2.dilate(note.astype(np.uint8),np.ones((5,5),np.uint8))>0]=0
     else:
-        rect(m,0,430,1080,1080,255)
-        ell(m,(500,330),(235,265))          # her head
+        rect(m,0,0,1080,1080,255)           # whole square: no seam through her note and shoulders
+        ell(m,(500,315),(205,225))          # her head only (the film animates it)
 
         ell(m,(905,420),(175,165))          # robot head
         if k=='C2':   # Gemini wrote "yes": paint its text out, set the film's "ye" in
