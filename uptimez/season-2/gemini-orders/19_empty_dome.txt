@@ -1,0 +1,11 @@
+ORDER 19 — the empty dome (K2 Coming Soon / AI-2 The Hole; 22 Dec)
+Attach: s2-kiosk-fixes/19_back_wait_16.png. Two takes; name them 19_empty_dome_A.png / _B.png.
+
+PROMPT 19
+Edit this image: the small glass dome on top of the bagel case (left, on the counter) is now EMPTY — clear glass
+over its little round wooden stand, nothing under it, a light highlight on the glass so it still reads as glass.
+Everything else stays exactly the same: the people, their poses, the bagels in the case and on the shelves, the
+sign, the colours, the framing. Same size image. No text, no labels.
+
+Check before keeping: the dome is the same size and in the same place; the bagels inside the case below are still
+there; nothing else moved (we lay this frame over the 16 back_wait frames, so only the dome may change).

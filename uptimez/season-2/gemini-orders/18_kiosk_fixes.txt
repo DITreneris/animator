@@ -1,0 +1,30 @@
+ORDERS 18a–18f — kiosk fixes (22 Dec). Inputs in s2-kiosk-fixes/. Two takes each; keep both.
+Rule for all: keep everything exactly as in the first image, change only what is named; no text, no logos, no badges.
+One change per order: run 18a, then 18b on the picked 18a, then 18c on the picked 18b.
+
+18a — remove the card (attach 18a_queue_client_sofia_pam.jpg)
+  Edit this image: the man in the green jacket at the counter no longer holds the blue card. His raised arm comes
+  down and his hand rests flat on the counter. Everything else exactly the same.
+
+18b — Sofía's season look (attach the picked 18a, then 18_ref_sofia_s2.png)
+  Edit the FIRST image: the blonde woman at the back of the queue wears exactly the outfit of the blonde woman in
+  the SECOND image: the charcoal suit jacket and skirt, the white blouse, her blonde hair up in the high ponytail,
+  the red drop earrings. She keeps her pose, her place, her size, and the clipboard. Nothing else changes.
+
+18c — Benny behind the counter (attach the picked 18b, then 18_ref_benny.png)
+  Edit the FIRST image: the baker from the SECOND image (white paper cap, moustache, red triangle neckerchief, white
+  apron with one flour handprint) stands behind the counter facing the man at the counter, seen from the same high
+  angle, his upper body above the counter. Nothing else changes.
+
+18d — Benny behind the counter (attach 18d_queue_father_vale_flora.jpg, then 18_ref_benny.png)
+  The same prompt as 18c.
+
+18e — the front shot without Mr. Vale (attach 18e_front_13.png) — for E07 "one person"; optional
+  Edit this image: remove the man in the black suit and teal scarf on the left. Where he stood, show the glass case
+  of bagels and the red counter front exactly as they continue. Everything else exactly the same.
+
+18f — the top shot zoomed out (attach 18f_top_zoomout_work.png)
+  The picture in the top middle is finished. Fill ONLY the grey border around it, continuing what is cut at its
+  edges: the blue-grey floor tiles on the sides, the yellow counter, the paper bags, the salt, the card terminal and
+  the glass case of bagels below. Do not change, move or repaint anything inside the finished picture. No people
+  in the new areas. The same 1080 x 1920 image.

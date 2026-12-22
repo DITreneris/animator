@@ -1,0 +1,17 @@
+ORDER 17 — the bagel kiosk, the QUEUE view (setup Q; 22 Dec; work frame: episodes/04-first-contract/set/kiosk_staging_v2.py)
+Attach, in this order:
+  1. s2-new-faces/17_queue_work.png     (our work frame: the camera on the pavement beside the kiosk, looking back
+                                         along the queue; 1080 x 1920)
+  2. s2-new-faces/17_style_ref_kiosk.jpg (the picked kiosk front: the same kiosk, the style to match)
+Two takes. Name them 17_queue_gemini_A.png / _B.png.
+
+PROMPT 17
+Repaint the FIRST image in the exact style of the SECOND image (flat 2D cartoon, thick dark-brown outlines, flat
+colours, a light paper texture, no gradients). It is the SAME bagel kiosk as in the second image, seen from the
+pavement beside it: its red plank front and cream counter run along the right side of the picture into the
+distance, its red-and-cream striped awning above, the warm yellow window above the counter. To the left, an
+empty city pavement of grey-blue tiles goes back along a plain dark-blue street wall with one green door.
+Keep the perspective, the horizon and the size of every part exactly as in the first image; the same
+1080 x 1920 image. Evening light, the window glowing warm.
+Do NOT add people, hands, signs, text, logos, posters or shop names; keep the pavement empty (people will stand
+there later); no cars.
