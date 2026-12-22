@@ -20,3 +20,12 @@ Tomas: "make a few gags for reuse". Built only from `kiosk-pay-library/` pieces 
 Open on purpose: the bagel leaving his hand at the cut (if E10 cuts on to the queue); whether the cold open ends on the empty dome or on him biting. First step: an E10 0:01 still sheet (frame 0, the lift, the empty dome) at 540 and 270 px.
 
 **K5 closed 22 Dec:** built as the E10 cold open (`episodes/10-pity/e10-cold-open-v1.md`): grab → chew → push-in to an extreme close-up. Next for it: the E10 cold mute test (watch the coat in grab 05–12).
+
+## K6 "Open." — the patient's view (proposed 22 Dec; Tomas: "this is a good gag too")
+Source: `characters/new_faces_library/bodies/otto_pov_16.jpg` (16 cells, the camera inside the patient's mouth:
+the lamp, the teeth framing the bottom). Canon hook: Dr. Otto's sale (#2, E05), his line "Open." and "stares at
+Don's teeth" (new-faces-v1). The joke: Don came to sell and ends in the chair, mouth open, unable to pitch; Otto
+searches his mouth with ever bigger tools — mirror (1), drill (3), binoculars (7), torch (8), X-ray (9) — the
+FIND search done by hand, and finds nothing. Ends on the thumbs up with a tooth (16).
+Faults to fix before use: cell 5 has a name-plate strip on the scrubs (D81); cell 14 is the only one with his mask;
+his face is the simplified one (no brows, ears), like the body sheets.

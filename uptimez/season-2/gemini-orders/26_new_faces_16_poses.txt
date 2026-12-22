@@ -1,0 +1,53 @@
+ORDER 26 — 16 new poses for each new face (22 Dec, Tomas: "sheets of the new heroes with 8 poses, Gemini makes 16 more")
+Attach ONE file per run: s2-new-faces-16/26_<name>_ref8.png (the picked face on top, 8 approved poses below).
+Two takes each; name them 26_<name>_16_A.png / _B.png. Run Benny first (E04 is the first episode with him).
+
+PROMPT (the same for all four; paste NAME, LOOK and the 16 poses from the block below)
+Using this reference sheet, draw a NEW sheet: a 4 x 4 grid of 16 square cells with thin dark borders, the same
+plain flat background colour as the reference cells, no numbers, no text, no labels. In every cell the same
+character, NAME (LOOK), standing, seen from the front, full body down to the knees, the same size and place in
+every cell, in exactly the flat cartoon style of the reference: thick dark-brown outlines, flat colours, no
+gradients. His/her FACE is the one in the band at the top marked THE FACE: copy its eyes, brows, nose, mouth and
+every mark on it. Hands: four fingers and a thumb, closed simple shapes, each hand continuing its sleeve,
+readable on a phone screen. No name badges, no lanyards, no logos, no real brands.
+The 16 cells, left to right, top to bottom:
+<the 16 poses>
+
+BENNY, the baker (white baker's hat, white shirt, cream apron with a white hand print, red neckerchief, moustache):
+ 1 waving after someone who walks away, sad hopeful face  2 both palms flat on a counter edge, leaning in
+ 3 holding a bagel out across a counter at arm's length  4 taking a banknote with one hand, the other open below it
+ 5 signing a paper on a counter with a pen  6 holding a phone up, looking at its screen, worried
+ 7 pointing at his own chest: "me?"  8 hands clasped in hope at his chest
+ 9 lifting a small glass dome by its knob  10 putting a bagel into a paper bag
+ 11 arms crossed, sulking  12 scratching his head under the hat, confused
+ 13 shrugging, palms up, eyes closed  14 counting coins in his palm
+ 15 holding a bagel up to one eye, looking through its hole  16 a small proud bow, one hand on his belly
+DR. OTTO, the dentist (light blue dental tunic and trousers, head mirror on a dark band, a surgical mask hanging
+under his chin, the huge white smile with a sparkle):
+ 1 "Open.": one finger tips an invisible chin up  2 holding a dental mirror and probe up, ready
+ 3 holding a small drill up, smiling  4 looking through binoculars  5 holding an X-ray sheet up to the light
+ 6 shining a small torch forward  7 snapping on a blue glove  8 holding up a pulled tooth with pliers
+ 9 thumbs up with a tooth in the other hand  10 writing on a clipboard  11 handing over a small card
+ 12 shaking a hand (his own hand only, held out)  13 pulling the mask up over his mouth
+ 14 arms crossed, smile on  15 tapping his own teeth with one finger, smiling  16 waving goodbye
+MR. VALE, the ad man (black coat, black shirt, long teal scarf, slicked black hair with grey temples, round
+glasses, heavy-lidded bored eyes):
+ 1 framing a shot with both hands (a rectangle of fingers)  2 holding a tablet out to show its screen
+ 3 a "bigger" gesture: hands moving apart  4 one finger raised: "one moment"
+ 5 handing over a business card between two fingers  6 talking on a phone, bored
+ 7 adjusting his scarf  8 slow clap, unimpressed  9 pointing at the viewer
+ 10 checking his wristwatch  11 holding a small microphone out to someone
+ 12 arms spread wide, presenting  13 rubbing his temples  14 a toast with a glass of water
+ 15 a small smug smile, hands in coat pockets  16 turning away, walking off (three-quarter back)
+FLORA, the florist (pink polka-dot headscarf, long brown hair with a curl on the forehead, freckles, worried
+brows, gold earrings, white blouse, green apron with a red rose):
+ 1 holding out one rose by its stem  2 waving at a passer-by, hopeful  3 wrapping a bouquet in pink paper
+ 4 holding a small flower pot in both hands  5 holding a phone up, looking at its screen, worried
+ 6 hands on hips, determined  7 straightening a stem with thumb and index  8 sniffing a bouquet, eyes closed
+ 9 handing a bouquet over (arms out)  10 counting banknotes  11 hands clasped at her chest, hoping
+ 12 arms crossed, sulking  13 pointing at her own chest: "me?"  14 watering can tipped forward
+ 15 a shy small wave, one hand  16 carrying a crate of flowers on her hip, walking
+
+Check before keeping: the face is THE FACE (Otto keeps his mask and brows; Flora keeps her freckles and worried
+brows); no text or badges anywhere; same size in every cell; every hand has five closed fingers and holds what
+its cell says. A sheet with another style (like the off-model walk sheets) is a reject.

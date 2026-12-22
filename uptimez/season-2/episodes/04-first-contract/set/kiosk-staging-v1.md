@@ -60,3 +60,8 @@ The street at dusk, the kiosk in front of a brick wall. **One drawing at four si
 residual 0.7 of 255), so a push-in 04 → 01 is a true zoom, not a switch. 01 at x1.24 lands on the picked plate A
 (the counter, shelves, case and dome line up), but the awning and the floor are drawn differently (residual 20):
 end the push-in on a cut to A, or ask one Gemini edit of 01 to match A's awning and floor.
+
+## Setup Q plate picked (22 Dec, Tomas: "B")
+`set_gemini/queue/queue_plate_picked.jpg` = order 17 take B (dressed: the window's light pool on the pavement, worn
+planks, a WC pictogram on the green door, bagels on the shelves). Its edges match the work frame `17_queue_work.png`
+at 94 % (take A 98 %), so the v2 marks and the Q camera stand. The pavement where the queue stands stays plain.
