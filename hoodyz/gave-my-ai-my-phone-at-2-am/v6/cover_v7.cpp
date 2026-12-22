@@ -25,8 +25,10 @@ int main(int argc,char** argv){
    save();M(0,690);L(540,650);line(7,0x0f1222);rest();
    headline("SHE'S",150,236,64,yellow,-.05); headline("TYPING...",290,300,78,light,-.05);
  }else if(v=='B'){
-   cam(497,1.22,214,500,520);
-   headline("LET GO.",270,250,110,yellow,-.04);
+   // B2 (outside review 22 Dec): characters +20 %, the camera up to the wall above the shelf so the title has a plain
+   // wall and no empty band between title and tug
+   cam(497,1.40,204,505,560);
+   headline("LET GO.",306,268,112,yellow,-.04);
  }else{
    cam(608,1.25,300,480,500);
    headline("PSST.",270,260,120,yellow,-.04);
