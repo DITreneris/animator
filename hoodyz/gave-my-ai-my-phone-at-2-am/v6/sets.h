@@ -92,15 +92,17 @@ void courier(double x,double y,double sc,double tilt,double air,double ph,bool s
  M(-15,-175);C(-14,-190,13,-190,15,-175);L(1,-162);Z();paint(0xffa52a,3.6);stripe(-13,-175,13,-175,2.4);
  rest();
 }
-void casebox(double lid){
- // desktop safe, sliding lid
- rr(5,688,153,79,9,0x485680,4);rr(14,707,135,51,5,0x6074a4,2.7);
- if(V7){   // v7: the same yellow padlock as the safe close-up, small
+void casePadlock(){   // v7: the same yellow padlock as the safe close-up, small, over the front plate
+ rr(60,716,45,40,8,0x485680,0);
    save();T(82,733);S(.17,.17);
    M(-47,4);L(-47,-38);C(-47,-103,47,-103,47,-38);L(47,4);line(33,ink);
    M(-47,4);L(-47,-38);C(-47,-103,47,-103,47,-38);L(47,4);line(22,0xe3ebfb);
    rr(-79,-35,158,115,15,0xffca31,5.6*1.6);oval(0,13,17,17,ink,0);polygon({-7,18,7,18,13,51,-13,51},ink,0);rest();
- }else{
+}
+void casebox(double lid){
+ // desktop safe, sliding lid
+ rr(5,688,153,79,9,0x485680,4);rr(14,707,135,51,5,0x6074a4,2.7);
+ if(V7)casePadlock();else{
  rr(62,722,41,23,7,0xd2dcf1,2);
  oval(82,731,4,4,ink,0);stripe(82,733,82,737,2);
  }
@@ -267,6 +269,7 @@ void sceneDesk(int f){
  if(k){
    save();T(0,280);S(.5,.5);
    cairo_set_source_surface(g,v7layer(std::string("key_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest();
+   casePadlock();
    drawBoy();
    if(drawBirdFn&&(k[1]!='4'||k[2]=='n'))drawBirdFn();
    if(noteFn)noteFn();
