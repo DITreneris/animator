@@ -33,7 +33,7 @@ v1, v2 kept; v2's picks stand unless noted. Tier M. **30.5 s.**
 |---|---|---|---|
 | 1 | 0–3 | **0:01, the stack (G5).** Office V1, frame 0 held 0.4 s: the contract wall, only the Client's hand signing (pen down, mid-stroke); FIND stickers; Ruby's card corner (still). Father at the glass, screen left, **back to us, hands clasped behind**. Party through the glass (D50); Ruby LIVE on the TV. Don's sleeve slaps a page on; the hand signs faster. The pen's scratch from frame 0 | Hook, plants |
 | 2 | 3–5 | **Father's habit.** Medium, 3/4 back. His pocket buzzes; he waits 0.6 s, takes the phone out without looking, **lays it face down on the desk corner with one finger**, clasps his hands again | Plant in action |
-| 3 | 5–9.5 | **Fame (D69, G1 inside).** Split D wide: the operator films Don among staff and neighbours; Ruby LIVE, the strap. During Don's pose Pam's mug stops at her lips; she taps; the laptop ticks (MENTIONS) | Status up |
+| 3 | 5–9.5 | **Fame (D69, G1 inside).** Split D wide: the operator films Don among staff and neighbours; Ruby LIVE, the strap "DON: THE MOST FOUND MAN IN TOWN". During Don's pose Pam's mug stops at her lips; she taps; the laptop ticks (MENTIONS) | Status up |
 | 4 | 9.5–13 | **Don plays Father (D64, part 1).** Don medium: **hands clasped behind**, calm look; his phone buzzes, he waits, **one finger lays it face down**. The crowd hushes and leans in. Held 0.6 s | The imitation |
 | 5 | 13–14.5 | **Father ON.** Camera A through the glass (`reaction_glass_v2`). Face still | He sees it |
 | 6 | 14.5–16.5 | **OFF AIR (G2 inside).** Wide: tally dark, Ruby's smile drops to the operator; Don waves after the crowd (back to her), Pam looks down. All file out | Room empties |
@@ -106,9 +106,9 @@ Stop: smile drop read as giving up (6 frames); look-away read as boredom (longer
 | Don | sidestep to the standee | `docs/rules-legs.md` side step, stance foot planted |
 | Dropped | Father's phone as a frame-0 prop; the second bow | |
 
-## Open (Tomas)
+## Closed (Tomas, 22 Dec)
 
-1. Ruby's strap wording (v2 Open 1; recommended "DON: THE MOST FOUND MAN IN TOWN").
-2. ~~The portrait on the far wall~~: closed by v4, the standee, no set change.
-3. Father's look-away: eyes and head toward the room (recommended, the smallest move that ends the eyeline) / he closes
-   the blinds (stronger, but a new action and prop).
+1. Ruby's strap: "DON: THE MOST FOUND MAN IN TOWN".
+2. The portrait on the far wall: closed by v4, the standee.
+3. Father's look-away: eyes and head toward the room (beat 11), no blinds.
+

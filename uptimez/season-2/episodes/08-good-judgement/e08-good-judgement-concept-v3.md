@@ -97,10 +97,11 @@ else is OVER); no counter, laptop, page or sale is in frame; "Better?" is the on
 | the Client | turning his own chair | a foot push: name the row in `docs/rules-legs.md` first |
 | Sofía | the page's `palm` and `point_t` | **removed** |
 
-## Open (Tomas)
+## Closed (Tomas, 22 Dec)
 
-1. **The turn's direction:** screen left (recommended) or screen right.
-2. **The E08 marks row on locked V1**, signed off with the sheet.
-3. **The setup v2 sheet** and its Q2 (b) fallback.
-4. **The protect order:** G7 is above G3, so the GAG is cut first. Is that right?
-5. **Stale docs** (not edited here): v2's list, plus `act-1-concepts-index-v1.md`, which still has "Bad valve.".
+1. Both chairs turn screen left.
+2. The E08 marks row goes on locked V1, signed off with the sheet.
+3. The setup v2 sheet and its Q2 (b) fallback as proposed.
+4. Protect order stays: G7 above G3, so the GAG is cut first.
+5. Stale docs: the Act I index v2 is fixed; `act-1-concepts-index-v1.md` keeps "Bad valve." as history.
+
