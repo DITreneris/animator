@@ -272,6 +272,12 @@ void sceneDesk(int f){
  }
  // v7: the Gemini key of this pose over the hands, then his head and the pigeon again on top (they animate)
  const char* k=!V7?nullptr:receive?(f<56?"B1":f<70?"B2":"B3"):final?"B5":(f>=122&&f<153)?"B4":(f>=153)?"B4n":nullptr;
+ if(V7&&final){   // outside audit: he doesn't give the pencil up: tug of war (Gemini), then it's gone, fingers still pinched
+   int t=(int)f-411; int i=t<3?1:t<19?t:0;
+   char nm[32]; snprintf(nm,32,"tugplate_%02d.png",i);
+   save();T(0,280);S(.5,.5);cairo_set_source_surface(g,v7layer(nm),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest();   // the padlock is in the plates (the box moves)
+   k=nullptr;
+ }
  if(k){
    save();T(0,280);S(.5,.5);
    // pose to pose, but each change dissolves over 3 frames so the robot doesn't jump (people jump less)

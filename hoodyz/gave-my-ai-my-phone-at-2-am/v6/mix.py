@@ -224,7 +224,7 @@ def transfer_sample():
     y=bed
     return roll
 tap=transfer_sample()
-for f,side in ([(508,-1)] if V7 else [(376,1),(508,-1)]):
+for f,side in ([] if V7 else [(376,1),(508,-1)]):
     y[f*1600:(f+5)*1600]+=tap[:,::side]
 noise(538,237,379.4,.024,.18,.38,True)
 # Nobody speaks over the disappearing birds.
@@ -293,6 +293,8 @@ tone(1568,606.7,.095,.35,.08,.0013,-11)
 tone(3134,606.7,.024,.15,.08,.0011,-18)
 tone(2093,608.3,.069,.29,.12,.001,-15)
 if V7:
+    # his tug of war ends: the same snatch as hers when his AI wins (master 506)
+    noise(3200,1700,505.6,.07,.045,-.35); tone(880,505.6,.09,.06,-.35,sweep=2400); noise(900,500,506.2,.03,.08,-.35)
     # her window goes dark and the typing stops: a soft falling cancel 'bloop'
     tone(988,396,.07,.13,.08,sweep=-620); tone(659,396.18,.06,.16,.08,sweep=-380)
     noise(3200,1700,366.6,.07,.045,.3); tone(880,366.6,.09,.06,.3,sweep=2400); noise(900,500,367.2,.03,.08,.3)
