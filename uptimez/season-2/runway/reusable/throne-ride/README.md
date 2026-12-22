@@ -14,7 +14,7 @@ when they are kept (`A_robot_pushes_pam.mp4`, `B_pam_pushes_robot.mp4`; mp4s sta
 ## Season 2 use (D84, Tomas 22 Dec, "A")
 
 A background running gag, "still not repaired": Pam and the robot ride the gold throne across a hall wide, a
-still state with no beat of its own, in **E05, E09, E14**; **E18** pays it: the throne comes back repaired, gleaming,
+still state with no beat of its own, in **E06, E08, E15** (D88; was E05, E09, E14); **E18** pays it: the throne comes back repaired, gleaming,
 ridden past while Sofía already sits in chair D. D47 is unchanged.
 
 ## Before any season 2 use

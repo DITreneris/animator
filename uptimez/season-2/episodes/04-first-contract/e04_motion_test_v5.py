@@ -63,7 +63,8 @@ def main():
                     "veryfast", "-crf", "20", os.path.join(OUT, "e04_motion_v5_270.mp4")], check=True)
     for fps, w, name in ((4, 360, "sheet_4fps.png"), (8, 270, "sheet_8fps.png")):
         tiles = []
-        for n, i in enumerate(range(0, len(frames), FPS // fps)):
+        idx = [int(round(t)) for t in np.arange(0, len(frames), FPS / fps)]   # by time: FPS // fps gave 4.29 and 10 fps (audit 22 Dec)
+        for n, i in enumerate([i for i in idx if i < len(frames)]):
             im = cv2.resize(frames[i], (w, int(w * 16 / 9)), interpolation=cv2.INTER_AREA)
             im = cv2.copyMakeBorder(im, 26, 4, 4, 4, cv2.BORDER_CONSTANT, value=(255, 255, 255))
             cv2.putText(im, "%d  %.2fs" % (n + 1, i / float(FPS)), (6, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1,
