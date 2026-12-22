@@ -80,6 +80,10 @@ def p_phone_out(k, o):                         # held out toward the other perso
     hx, hy = _hands(o)[1]; phone(k.c, hx + 4, hy - 8, 0.25)
 
 
+def p_phone_left_out(k, o):                    # 5.1 (22 Dec 10:06 "taip"): held out toward Pam on his left, screen to us
+    hx, hy = _hands(o)[0]; phone(k.c, hx - 4, hy - 8, -0.25)
+
+
 def p_phone_two(k, o):                         # both hands round one phone at the chest
     (lx, ly), (rx, ry) = _hands(o); phone(k.c, (lx + rx) / 2, (ly + ry) / 2 - 8, 0.0, h=28)
 
@@ -237,6 +241,13 @@ B2 = {
                          "pocket, the other fingers curled, the thumb over them; her other hand hangs relaxed.")),
                    # 4.2b (review 22 Dec, Tomas "daryk"): the corner is in his jacket pocket on the far side, not
                    # his trousers on the near side (OS-P2 pointed there, its finger hidden behind his arm)
+    "OS-C6b": dict(on_top=True, prop_first=True, prop_in_cut=True, cut_r=30, who="client", mark="client_stop",
+                   others=["pam_door"], pose=(-20, -110, 8, 0), face="warm", prop=p_phone_left_out, job="phone_grip",
+                   prop_name="phone",
+                   ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 7, "client_H7_ref.png"),
+                   what=("his hand on the left of the image holds his phone out toward the woman at chest height, the "
+                         "screen toward us, palm behind, thumb on the edge; the other hand hangs relaxed.")),
+                   # 5.1 (22 Dec 10:06): OS-C6 held it out to the right, away from Pam and off the frame
     "OS-P4": None,                              # 6.3i: an insert of the desk top (os32_desk_insert), not this rig frame
     "_OS-P4": dict(who="pam", mark="pam", others=[], pose=(-35, -60, 8, 0), face="neutral",
                   prop=p_phone_down, job="palm", prop_name="phone face down",

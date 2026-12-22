@@ -48,7 +48,7 @@ ROWS = [
     ("4.3w", 1.17, ("v31", 42.5), "the 7 fills the hole (v31 insert)"),
     ("4.4", 2.83, ("cam", "PAM_ROBOT", [("pam_door", None), ("client_stop", "OS-C8", "dawning"), ("robot_step", None)]),
      "FOUND BY: HUMAN (paddle at stage 6)"),
-    ("5.1", 2.25, ("cam", "AT_DOOR", [("pam_door", "OS-P3"), ("client_stop", "OS-C6", "warm")]), "Your number. (polite)"),
+    ("5.1", 2.25, ("cam", "AT_DOOR", [("pam_door", "OS-P3"), ("client_stop", "OS-C6b", "warm")]), "Your number. (polite, his phone to her)"),
     ("5.2a", 0.92, ("cam", "PAM", [("pam_door", None)]), ""),
     ("5.2", 1.50, ("v31", 50.3), "the number on the tape (v31 insert)"),
     ("5.3", 1.75, ("v31", 53.0), "SAVE (v31 insert)"),
