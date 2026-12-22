@@ -283,6 +283,9 @@ def slot_face(c, cx, cy, w, reels=REST, counter='$100', boxes=None):
 MACH = dict(x0=150, x1=850, top=470, bot=1640, side=90)               # the front face; the side panel slants right
 CASINO_STATE = ['rest']                                                   # stage 8: 'rest' | 'coin' (the coin half in the slot) | '777' (the win)
 COIN_SLOT = (650, 1190)                                                 # the coin's match-cut target (shot 9 > 10)
+CASINO_LOOK = [True]            # T10 audit (Tomas 20 Dec, "what correlates"): the back machines and carpet dimmed, no dark panel behind the coin, no coin icon, SPIN less glossy, JACKPOT dim until the win
+CASINO_WIN = [None]             # T10: None = by CASINO_STATE; else (lit 0/1, bulbs lit 0..13)
+CASINO_REELS, CASINO_COUNTER, CASINO_SPIN = [None], [None], [None]       # T10 (opt-in, None = by CASINO_STATE as before): the reels, the counter, and (indexes, phase) of reels shown spinning
 LEVER = (950, 880)                                                      # the lever's pivot on the side panel
 FLOOR_C = 1600
 
@@ -298,7 +301,8 @@ def neighbour(c, cx, k, col):
     for i in range(3):
         rr(c, x + (38 + i * 98) * k, y + 140 * k, 82 * k, 110 * k, 10 * k); fs(c, wash(CREAM, .45, hx('3b1a44')), LW_BACK)
     for i in range(7): ell(c, x + (40 + i * 47) * k, y + 90 * k, 6 * k, 6 * k); c.set_source_rgba(1, .85, .5, .35); c.fill()
-    rr(c, x + 70 * k, y + 380 * k, w - 140 * k, 90 * k, 14 * k); fs(c, wash(hx('20162e'), .3, hx('3b1a44')), LW_BACK)
+    if not CASINO_LOOK[0]: rr(c, x + 70 * k, y + 380 * k, w - 140 * k, 90 * k, 14 * k); fs(c, wash(hx('20162e'), .3, hx('3b1a44')), LW_BACK)
+    else: rr(c, x - 8, y - 70 * k, w + 16, h + 80 * k, 36 * k); c.set_source_rgba(*hx('3b1a44'), .38); c.fill()   # 35-40 % less contrast
 
 def casino_insert(c):
     B = {}
@@ -314,7 +318,7 @@ def casino_insert(c):
         step = 90 * k
         for i in range(-12, 13):
             x = 540 + i * step + (step / 2 if int((y - FLOOR_C) / 7) % 2 else 0); s_ = 16 * k
-            c.move_to(x, y - s_); c.line_to(x + s_, y); c.line_to(x, y + s_); c.line_to(x - s_, y); c.close_path(); c.set_source_rgb(*hx('c9973a')); c.fill()
+            c.move_to(x, y - s_); c.line_to(x + s_, y); c.line_to(x, y + s_); c.line_to(x - s_, y); c.close_path(); c.set_source_rgb(*(wash(hx('c9973a'), .25, hx('7a1630')) if CASINO_LOOK[0] else hx('c9973a'))); c.fill()
         y += 60 * k; k *= 1.28
     c.move_to(0, FLOOR_C); c.line_to(W, FLOOR_C); c.set_source_rgb(*INK); c.set_line_width(LW_MID); c.stroke()
     m = MACH; shadow(c, (m['x0'] + m['x1'] + m['side']) / 2, m['bot'] + 6, 420, .4)
@@ -324,17 +328,32 @@ def casino_insert(c):
     rr(c, m['x0'] + 34, m['top'] + 34, m['x1'] - m['x0'] - 68, m['bot'] - m['top'] - 68, 40); c.set_source_rgb(*GOLD); c.set_line_width(4); c.stroke()
     # the JACKPOT topper: unlit at rest, still legible (gold on dark plum, not brown on black)
     rr(c, m['x0'] + 90, 372, m['x1'] - m['x0'] - 180, 112, 40); fs(c, hx('4a1238'), LW_FRONT)
-    text(c, 'JACKPOT', (m['x0'] + m['x1']) / 2, 428, 74, hx('c9a24a'), stroke=6, scol=hx('2a0a1f'), boxes=B, name='topper_jackpot')
-    for i in range(13): ell(c, m['x0'] + 70 + i * (m['x1'] - m['x0'] - 140) / 12, m['top'] + 70, 11, 11); fs(c, GOLD if i % 2 else CREAM, 3)
     win = CASINO_STATE[0] == '777'
-    slot_face(c, (m['x0'] + m['x1']) / 2, 600, 640, ('7', '7', '7') if win else REST, counter='$1,000,000' if win else '0', boxes=B)
+    lit, bulbs = CASINO_WIN[0] if CASINO_WIN[0] else ((1, 13) if win else (0, 13 if not CASINO_LOOK[0] else 0))
+    if CASINO_LOOK[0] and lit:                                                                     # the win: the topper lit gold, a glow behind the word
+        g = cairo.RadialGradient((m['x0'] + m['x1']) / 2, 428, 10, (m['x0'] + m['x1']) / 2, 428, 300); g.add_color_stop_rgba(0, 1, .85, .3, .55); g.add_color_stop_rgba(1, 1, .85, .3, 0)
+        c.rectangle(m['x0'], 300, m['x1'] - m['x0'], 260); c.set_source(g); c.fill()
+    jcol = (GOLD if lit else wash(hx('c9a24a'), .3, hx('4a1238'))) if CASINO_LOOK[0] else hx('c9a24a')
+    text(c, 'JACKPOT', (m['x0'] + m['x1']) / 2, 428, 74, jcol, stroke=6, scol=hx('2a0a1f'), boxes=B, name='topper_jackpot')
+    for i in range(13):
+        on = i < bulbs or not CASINO_LOOK[0]
+        ell(c, m['x0'] + 70 + i * (m['x1'] - m['x0'] - 140) / 12, m['top'] + 70, 11, 11); fs(c, (GOLD if i % 2 else CREAM) if on else wash(CREAM, .45, hx('690f38')), 3)
+    slot_face(c, (m['x0'] + m['x1']) / 2, 600, 640, CASINO_REELS[0] or (('7', '7', '7') if win else REST),
+              counter=CASINO_COUNTER[0] or ('$1,000,000' if win else ('$0' if CASINO_LOOK[0] else '0')), boxes=B)
+    if CASINO_LOOK[0] and lit:                                                                     # the gold win frame round the reels (as in shot 2), inside the bulb row
+        w_ = 640; rw, gap = w_ * .29, w_ * .035; x0 = (m['x0'] + m['x1']) / 2 - (3 * rw + 2 * gap) / 2; rh = rw * 1.35
+        for lw_, col in ((26, INK), (16, GOLD)):
+            rr(c, x0 - gap * 1.7, 600 - gap * 1.7, 3 * rw + 2 * gap + gap * 3.4, rh + gap * 3.4, w_ * .05); c.set_source_rgb(*col); c.set_line_width(lw_); c.stroke()
+    if CASINO_SPIN[0]:
+        import props as P_
+        for i in CASINO_SPIN[0][0]: P_.reel_blur(c, (m['x0'] + m['x1']) / 2, 600, 640, i, CASINO_SPIN[0][1])
     # the controls shelf: SPIN, and the coin slot marked with a coin and an arrow (the match-cut target)
     rr(c, m['x0'] + 60, 1110, m['x1'] - m['x0'] - 120, 170, 24); fs(c, hx('3a0f2a'), 6)
-    ell(c, 330, 1195, 74, 74); fs(c, RED, 7); ell(c, 330, 1185, 60, 56); c.set_source_rgba(1, 1, 1, .18); c.fill()
+    ell(c, 330, 1195, 74, 74); fs(c, RED, 7); ell(c, 330, 1185, 60, 56); c.set_source_rgba(1, 1, 1, .07 if CASINO_LOOK[0] else .18); c.fill()
     text(c, 'SPIN', 330, 1195, 40, CREAM, stroke=5, scol=hx('8a0f20'), boxes=B, name='spin')
     rr(c, COIN_SLOT[0] - 140, COIN_SLOT[1] - 58, 280, 116, 22); fs(c, GOLD, 7)
     rr(c, COIN_SLOT[0] - 22, COIN_SLOT[1] - 44, 44, 88, 14); fs(c, INK, 5)                         # a vertical coin mouth, coin-shaped
-    coin_icon(c, COIN_SLOT[0] - 86, COIN_SLOT[1], 26)
+    if not CASINO_LOOK[0]: coin_icon(c, COIN_SLOT[0] - 86, COIN_SLOT[1], 26)
     if CASINO_STATE[0] == 'coin':                                                                  # the coin half into the slot, on edge
         c.save(); c.rectangle(0, 0, W, COIN_SLOT[1] - 30); c.clip(); c.translate(COIN_SLOT[0], COIN_SLOT[1] - 70); coin_icon(c, 0, 0, 62); c.restore()   # big enough to read at 270 px, its lower part already in
     c.move_to(COIN_SLOT[0] - 52, COIN_SLOT[1]); c.line_to(COIN_SLOT[0] - 32, COIN_SLOT[1]); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()

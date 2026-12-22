@@ -1,0 +1,46 @@
+{
+ "r1": {
+  "text": "Breaking: an explosion at UptimeZ.",
+  "give": "Breaking!|:An explosion at Uptime Z.",
+  "len": 2.5,
+  "asr": [
+   "Breaking, an explosion at Uptime Z.",
+   "Breaking, an explosion at Uptime Z.",
+   "Breaking, an explosion at Uptime Z."
+  ],
+  "ok": 3
+ },
+ "r2": {
+  "text": "Office manager Pam saved two lives.",
+  "give": "Office manager Pam|saved two lives.",
+  "len": 2.73,
+  "asr": [
+   "Office Manager Pam. Saved two lives.",
+   "Office Manager Pam. Saved two lives.",
+   "Office Manager Pam. Saved two lives."
+  ],
+  "ok": 3
+ },
+ "r3": {
+  "text": "Sadly, our CEO is missing. Rumor has it he's the son of a mafia boss. Now, the weather.",
+  "give": "Sadly, our C.E.O. is missing.|Rumor has it, he's the son of a mafia boss.||Now, the weather.",
+  "len": 5.97,
+  "asr": [
+   "Sadly our CEO is missing. Rumor has it, he's the son of a mafia boss. Now the weather.",
+   "Sadly, our CEO is missing. Rumor has it, he's the son of a mafia boss. Now the weather.",
+   "Sadly our CEO is missing. Rumor has it, he's the son of a mafia boss. Now the weather."
+  ],
+  "ok": 3
+ },
+ "r4": {
+  "text": "See you on Good Morning, Ruby!",
+  "give": "See you on Good Morning, Ruby!",
+  "len": 1.4,
+  "asr": [
+   "See you on Good Morning, Ruby.",
+   "See you on Good Morning Ruby",
+   "See you on Good Morning, Ruby."
+  ],
+  "ok": 3
+ }
+}

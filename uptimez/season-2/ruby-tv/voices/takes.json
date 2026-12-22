@@ -1,0 +1,50 @@
+{
+ "pam_line": {
+  "text": "Some blow up. Others put out fires.",
+  "len": 2.89,
+  "asr": [
+   "Some blow up, others put out fires.",
+   "Some blow up, others put out fires.",
+   "Some blow up, others put out fires."
+  ],
+  "ok": 3,
+  "peak_dbfs": -2.5,
+  "clipped": 0.0
+ },
+ "ruby_A": {
+  "text": "See you on Good Morning, Ruby!",
+  "len": 1.31,
+  "asr": [
+   "See you on Good Morning Ruby.",
+   "See you on Good Morning Ruby.",
+   "See you on Good Morning Ruby."
+  ],
+  "ok": 3,
+  "peak_dbfs": -4.3,
+  "clipped": 0.0
+ },
+ "ruby_B": {
+  "text": "See you on Good Morning, Ruby!",
+  "len": 1.66,
+  "asr": [
+   "See you on Good Morning Ruby.",
+   "See you on Good Morning Ruby.",
+   "See you on Good Morning Ruby."
+  ],
+  "ok": 3,
+  "peak_dbfs": -2.6,
+  "clipped": 0.0
+ },
+ "ruby_C": {
+  "text": "See you on Good Morning, Ruby!",
+  "len": 1.4,
+  "asr": [
+   "See you on Good Morning, Ruby.",
+   "See you on Good Morning Ruby",
+   "See you on Good Morning, Ruby."
+  ],
+  "ok": 3,
+  "peak_dbfs": -4.6,
+  "clipped": 0.0
+ }
+}

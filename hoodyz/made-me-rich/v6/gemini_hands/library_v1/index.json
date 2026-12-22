@@ -1,0 +1,514 @@
+[
+ {
+  "id": "D.1",
+  "name": "rest",
+  "file": "poses/D_01_rest.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 1,
+  "on_rig": true
+ },
+ {
+  "id": "D.2",
+  "name": "clasped",
+  "file": "poses/D_02_clasped.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 2,
+  "on_rig": true
+ },
+ {
+  "id": "D.3",
+  "name": "pocket",
+  "file": "poses/D_03_pocket.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 3,
+  "on_rig": true
+ },
+ {
+  "id": "D.4",
+  "name": "fist_hip",
+  "file": "poses/D_04_fist_hip.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 4,
+  "on_rig": true
+ },
+ {
+  "id": "D.5",
+  "name": "fists_hips",
+  "file": "poses/D_05_fists_hips.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 5,
+  "on_rig": true
+ },
+ {
+  "id": "D.6",
+  "name": "point_side",
+  "file": "poses/D_06_point_side.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 6,
+  "on_rig": true
+ },
+ {
+  "id": "D.7",
+  "name": "point_down",
+  "file": "poses/D_07_point_down.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 7,
+  "on_rig": true
+ },
+ {
+  "id": "D.8",
+  "name": "palm_up_begging",
+  "file": "poses/D_08_palm_up_begging.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 8,
+  "on_rig": true
+ },
+ {
+  "id": "D.9",
+  "name": "palm_chest",
+  "file": "poses/D_09_palm_chest.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 9,
+  "on_rig": true
+ },
+ {
+  "id": "D.10",
+  "name": "wave",
+  "file": "poses/D_10_wave.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 10,
+  "on_rig": true
+ },
+ {
+  "id": "D.11",
+  "name": "high_five",
+  "file": "poses/D_11_high_five.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 11,
+  "on_rig": true
+ },
+ {
+  "id": "D.12",
+  "name": "thumbs_up",
+  "file": "poses/D_12_thumbs_up.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 12,
+  "on_rig": true
+ },
+ {
+  "id": "D.13",
+  "name": "cup_waist",
+  "file": "poses/D_13_cup_waist.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 13,
+  "on_rig": true
+ },
+ {
+  "id": "D.14",
+  "name": "cup_two_hands",
+  "file": "poses/D_14_cup_two_hands.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 14,
+  "on_rig": true
+ },
+ {
+  "id": "D.15",
+  "name": "cup_upside_down_over_palm",
+  "file": "poses/D_15_cup_upside_down_over_palm.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 15,
+  "on_rig": true
+ },
+ {
+  "id": "D.16",
+  "name": "table_flat",
+  "file": "poses/D_16_table_flat.png",
+  "sheet": "hoody_sheet_D_gemini.jpg",
+  "cell": 16,
+  "on_rig": true
+ },
+ {
+  "id": "P.1",
+  "name": "cup_held_hip",
+  "file": "poses/P_01_cup_held_hip.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 1,
+  "on_rig": true
+ },
+ {
+  "id": "P.2",
+  "name": "cup_two_hands",
+  "file": "poses/P_02_cup_two_hands.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 2,
+  "on_rig": true
+ },
+ {
+  "id": "P.3",
+  "name": "cup_upside_down_over_palm",
+  "file": "poses/P_03_cup_upside_down_over_palm.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 3,
+  "on_rig": true
+ },
+ {
+  "id": "P.4",
+  "name": "coin_pinch",
+  "file": "poses/P_04_coin_pinch.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 4,
+  "on_rig": true
+ },
+ {
+  "id": "P.5",
+  "name": "coin_on_palm",
+  "file": "poses/P_05_coin_on_palm.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 5,
+  "on_rig": true
+ },
+ {
+  "id": "P.6",
+  "name": "coins_into_cupped_hands",
+  "file": "poses/P_06_coins_into_cupped_hands.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 6,
+  "on_rig": true
+ },
+ {
+  "id": "P.7",
+  "name": "bill_by_corner",
+  "file": "poses/P_07_bill_by_corner.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 7,
+  "on_rig": true
+ },
+ {
+  "id": "P.8",
+  "name": "bill_stretched",
+  "file": "poses/P_08_bill_stretched.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 8,
+  "on_rig": true
+ },
+ {
+  "id": "P.9",
+  "name": "cash_stack_on_palm",
+  "file": "poses/P_09_cash_stack_on_palm.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 9,
+  "on_rig": true
+ },
+ {
+  "id": "P.10",
+  "name": "bills_fanned",
+  "file": "poses/P_10_bills_fanned.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 10,
+  "on_rig": true
+ },
+ {
+  "id": "P.11",
+  "name": "pig_hug",
+  "file": "poses/P_11_pig_hug.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 11,
+  "on_rig": true
+ },
+ {
+  "id": "P.12",
+  "name": "pig_shaken_upside_down",
+  "file": "poses/P_12_pig_shaken_upside_down.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 12,
+  "on_rig": true
+ },
+ {
+  "id": "P.13",
+  "name": "phone_one_hand",
+  "file": "poses/P_13_phone_one_hand.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 13,
+  "on_rig": true
+ },
+ {
+  "id": "P.14",
+  "name": "laptop_tucked",
+  "file": "poses/P_14_laptop_tucked.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 14,
+  "on_rig": true
+ },
+ {
+  "id": "P.15",
+  "name": "lever_knob",
+  "file": "poses/P_15_lever_knob.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 15,
+  "on_rig": true
+ },
+ {
+  "id": "P.16",
+  "name": "pig_held_out",
+  "file": "poses/P_16_pig_held_out.png",
+  "sheet": "hoody_sheet_P_canon.jpg",
+  "cell": 16,
+  "on_rig": true
+ },
+ {
+  "id": "G1.1",
+  "name": "think_chin",
+  "file": "poses/G1_01_think_chin.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 1,
+  "on_rig": false
+ },
+ {
+  "id": "G1.2",
+  "name": "shrug_wide",
+  "file": "poses/G1_02_shrug_wide.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 2,
+  "on_rig": false
+ },
+ {
+  "id": "G1.3",
+  "name": "present_side",
+  "file": "poses/G1_03_present_side.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 3,
+  "on_rig": false
+ },
+ {
+  "id": "G1.4",
+  "name": "one_finger_up",
+  "file": "poses/G1_04_one_finger_up.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 4,
+  "on_rig": false
+ },
+ {
+  "id": "G1.5",
+  "name": "arms_crossed",
+  "file": "poses/G1_05_arms_crossed.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 5,
+  "on_rig": false
+ },
+ {
+  "id": "G1.6",
+  "name": "scratch_head",
+  "file": "poses/G1_06_scratch_head.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 6,
+  "on_rig": false
+ },
+ {
+  "id": "G1.7",
+  "name": "hands_clasped_chest",
+  "file": "poses/G1_07_hands_clasped_chest.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 7,
+  "on_rig": false
+ },
+ {
+  "id": "G1.8",
+  "name": "two_thumbs_up",
+  "file": "poses/G1_08_two_thumbs_up.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 8,
+  "on_rig": false
+ },
+ {
+  "id": "G1.9",
+  "name": "finger_up_high",
+  "file": "poses/G1_09_finger_up_high.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 9,
+  "on_rig": false
+ },
+ {
+  "id": "G1.10",
+  "name": "point_side_index",
+  "file": "poses/G1_10_point_side_index.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 10,
+  "on_rig": false
+ },
+ {
+  "id": "G1.11",
+  "name": "stop_two_palms",
+  "file": "poses/G1_11_stop_two_palms.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 11,
+  "on_rig": false
+ },
+ {
+  "id": "G1.12",
+  "name": "pray",
+  "file": "poses/G1_12_pray.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 12,
+  "on_rig": false
+ },
+ {
+  "id": "G1.13",
+  "name": "phone_two_hands",
+  "file": "poses/G1_13_phone_two_hands.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 13,
+  "on_rig": false
+ },
+ {
+  "id": "G1.14",
+  "name": "laptop_table",
+  "file": "poses/G1_14_laptop_table.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 14,
+  "on_rig": false
+ },
+ {
+  "id": "G1.15",
+  "name": "chin_in_hands_table",
+  "file": "poses/G1_15_chin_in_hands_table.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 15,
+  "on_rig": false
+ },
+ {
+  "id": "G1.16",
+  "name": "arms_up_cheer",
+  "file": "poses/G1_16_arms_up_cheer.png",
+  "sheet": "hoody_sheet_G1_gestures.jpg",
+  "cell": 16,
+  "on_rig": false
+ },
+ {
+  "id": "G2.1",
+  "name": "shrug_smirk",
+  "file": "poses/G2_01_shrug_smirk.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 1,
+  "on_rig": false
+ },
+ {
+  "id": "G2.2",
+  "name": "think_eyes_up",
+  "file": "poses/G2_02_think_eyes_up.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 2,
+  "on_rig": false
+ },
+ {
+  "id": "G2.3",
+  "name": "arms_crossed",
+  "file": "poses/G2_03_arms_crossed.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 3,
+  "on_rig": false
+ },
+ {
+  "id": "G2.4",
+  "name": "one_finger_up",
+  "file": "poses/G2_04_one_finger_up.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 4,
+  "on_rig": false
+ },
+ {
+  "id": "G2.5",
+  "name": "hello_both_hands",
+  "file": "poses/G2_05_hello_both_hands.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 5,
+  "on_rig": false
+ },
+ {
+  "id": "G2.6",
+  "name": "peace_wink",
+  "file": "poses/G2_06_peace_wink.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 6,
+  "on_rig": false
+ },
+ {
+  "id": "G2.7",
+  "name": "two_thumbs_up",
+  "file": "poses/G2_07_two_thumbs_up.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 7,
+  "on_rig": false
+ },
+ {
+  "id": "G2.8",
+  "name": "hands_on_hips",
+  "file": "poses/G2_08_hands_on_hips.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 8,
+  "on_rig": false
+ },
+ {
+  "id": "G2.9",
+  "name": "phone_two_hands",
+  "file": "poses/G2_09_phone_two_hands.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 9,
+  "on_rig": false
+ },
+ {
+  "id": "G2.10",
+  "name": "book_open",
+  "file": "poses/G2_10_book_open.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 10,
+  "on_rig": false
+ },
+ {
+  "id": "G2.11",
+  "name": "drink_cup",
+  "file": "poses/G2_11_drink_cup.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 11,
+  "on_rig": false
+ },
+ {
+  "id": "G2.12",
+  "name": "clap_happy",
+  "file": "poses/G2_12_clap_happy.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 12,
+  "on_rig": false
+ },
+ {
+  "id": "G2.13",
+  "name": "hands_behind_back",
+  "file": "poses/G2_13_hands_behind_back.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 13,
+  "on_rig": false
+ },
+ {
+  "id": "G2.14",
+  "name": "hand_on_heart",
+  "file": "poses/G2_14_hand_on_heart.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 14,
+  "on_rig": false
+ },
+ {
+  "id": "G2.15",
+  "name": "salute",
+  "file": "poses/G2_15_salute.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 15,
+  "on_rig": false
+ },
+ {
+  "id": "G2.16",
+  "name": "seated_hands_on_knees",
+  "file": "poses/G2_16_seated_hands_on_knees.png",
+  "sheet": "hoody_sheet_G2_gestures.jpg",
+  "cell": 16,
+  "on_rig": false
+ }
+]

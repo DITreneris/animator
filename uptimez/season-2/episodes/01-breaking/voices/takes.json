@@ -1,0 +1,383 @@
+{
+ "01_ruby": {
+  "who": "ruby",
+  "text": "Yesterday, UptimeZ exploded.",
+  "give": "Yesterday,|Uptime Z exploded.",
+  "t": 2.6,
+  "len": 2.25,
+  "asr": [
+   "Yesterday, Uptime Z exploded.",
+   "Yesterday, Uptime Z exploded.",
+   "Yesterday, Uptime Z exploded.",
+   "Yesterday, Uptime Z exploded.",
+   "Yesterday, Uptime Z exploded.",
+   "Yesterday, Uptime Z exploded."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -0.2
+ },
+ "02_ruby": {
+  "who": "ruby",
+  "text": "Pam, how did you save two lives?",
+  "give": "Pam, how did you save two lives?",
+  "t": 4.8,
+  "len": 1.67,
+  "asr": [
+   "Pam, how did you save two lives?",
+   "Pam, how did you save two lives?",
+   "Pam, how did you save two lives?",
+   "Pam, how did you save two lives?",
+   "Pam, how did you save two lives?",
+   "Pam, how did you save two lives?"
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -3.1
+ },
+ "03_pam": {
+  "who": "pam",
+  "text": "It was on my way out.",
+  "give": "It was on my way out.",
+  "t": 6.3,
+  "len": 1.45,
+  "asr": [
+   "It was on my way out.",
+   "It was on my way out.",
+   "It was on my way out.",
+   "It was on my way out.",
+   "It was on my way out.",
+   "It was on my way out."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -3.9
+ },
+ "04_sofia": {
+  "who": "sofia",
+  "text": "Next week she'll want a raise.",
+  "give": "Next week she'll want a raise.",
+  "t": 8.8,
+  "len": 1.41,
+  "asr": [
+   "Next week she'll want a raise.",
+   "Next week she'll want to raise.",
+   "Next week she'll want a raise.",
+   "Next week she'll want a raise.",
+   "Next week she'll want a raise.",
+   "Next week she'll want a raise."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -2.9
+ },
+ "05_ruby": {
+  "who": "ruby",
+  "text": "Who could replace him?",
+  "give": "Who could replace him?",
+  "t": 11.8,
+  "len": 1.01,
+  "asr": [
+   "Who could replace him?",
+   "Who could replace him?",
+   "Who could replace him?",
+   "Who could replace him?",
+   "Who could replace him?",
+   "Who could replace him?"
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -2.7
+ },
+ "06_don": {
+  "who": "don",
+  "text": "You can keep my chair.",
+  "give": "You can keep my chair.",
+  "t": 18.5,
+  "len": 1.39,
+  "asr": [
+   "You can keep my chair.",
+   "You can keep my chair.",
+   "You can keep my chair.",
+   "You can keep my chair.",
+   "You can keep my chair.",
+   "You can keep my chair."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -3.7
+ },
+ "07_don": {
+  "who": "don",
+  "text": "You're welcome.",
+  "give": "You're welcome.",
+  "t": 21.5,
+  "len": 0.94,
+  "asr": [
+   "You can keep my chair. You're welcome.",
+   "You can keep my chair. You're welcome.",
+   "You can keep my chair. You're welcome.",
+   "You can keep my chair. You're welcome.",
+   "You can keep my chair. You're welcome.",
+   "You can keep my chair. You're welcome."
+  ],
+  "ok": 6,
+  "context": "06_don",
+  "peak_dbfs": -3.3
+ },
+ "08_ruby": {
+  "who": "ruby",
+  "text": "Joining us live, the new CEO!",
+  "give": "Joining us live,|the new C.E.O.!",
+  "t": 23.8,
+  "len": 2.29,
+  "asr": [
+   "Joining us live, the new CEO.",
+   "Joining us live, the new CEO.",
+   "Joining us live, the new CEO.",
+   "Joining us live, the new CEO.",
+   "joining us live, the new CEO.",
+   "Joining us live, the new CEO."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -3.6
+ },
+ "08b_ruby": {
+  "who": "ruby",
+  "text": "Is everything under control?",
+  "give": "Is everything under control?",
+  "t": 25.0,
+  "len": 1.55,
+  "asr": [
+   "is everything under control.",
+   "Is everything under control?",
+   "is everything under control.",
+   "is everything under control.",
+   "Is everything under control?",
+   "is everything under control."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": 0.6
+ },
+ "08c_client": {
+  "who": "client",
+  "text": "Now.",
+  "give": "Now.",
+  "t": 27.0,
+  "len": 0.6,
+  "asr": [
+   "Now",
+   "Now",
+   "Now",
+   "Now",
+   "Now",
+   "Now"
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -5.8
+ },
+ "09a_don": {
+  "who": "don",
+  "text": "Hi, Dad!",
+  "give": "Hi, Dad!",
+  "t": 31.0,
+  "len": 0.82,
+  "asr": [
+   "Hi Dad",
+   "Hi Dad",
+   "Hi Dad",
+   "Hi Dad",
+   "Hi Dad",
+   "Hi Dad."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -5.1
+ },
+ "09_ruby": {
+  "who": "ruby",
+  "text": "A little tighter, please.",
+  "give": "A little tighter, please.",
+  "t": 33.0,
+  "len": 1.28,
+  "asr": [
+   "A little tighter, please.",
+   "A little tighter, please.",
+   "A little tighter, please.",
+   "A little tighter, please.",
+   "A little tighter, please.",
+   "A little tighter, please."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -0.5
+ },
+ "10_ruby": {
+  "who": "ruby",
+  "text": "Perfect.",
+  "give": "Perfect.",
+  "t": 35.5,
+  "len": 0.65,
+  "asr": [
+   "A little tighter, please. Perfect.",
+   "A little tighter, please. Perfect.",
+   "A little tighter, please. Perfect.",
+   "A little tighter, please. Perfect.",
+   "A little tighter, please. Perfect.",
+   "A little tighter, please. Perfect."
+  ],
+  "ok": 6,
+  "context": "09_ruby",
+  "peak_dbfs": -3.4
+ },
+ "01b_sofia": {
+  "who": "sofia_hc",
+  "text": "Eww.",
+  "give": "Eww.",
+  "t": 2.7,
+  "len": 0.45,
+  "asr": [
+   "You are",
+   "You are",
+   "You are.",
+   "You are.",
+   "You are",
+   "You are."
+  ],
+  "ok": 0,
+  "context": null,
+  "peak_dbfs": -7.7
+ },
+ "06c_client": {
+  "who": "client",
+  "text": "I know.",
+  "give": "I know.",
+  "t": 20.25,
+  "len": 0.64,
+  "asr": [
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know.",
+   "You can keep my chair. I know."
+  ],
+  "ok": 6,
+  "context": "06_don",
+  "peak_dbfs": -4.7
+ },
+ "07b_client": {
+  "who": "client",
+  "text": "Sit down, Don.",
+  "give": "Sit down, Don.",
+  "t": 22.6,
+  "len": 1.03,
+  "asr": [
+   "Sit down, Don",
+   "Sit down, Don",
+   "",
+   "",
+   "Sit Sit Sit Sit Sit Sit Sit Sit Sit Sit Sit",
+   ""
+  ],
+  "ok": 2,
+  "context": null,
+  "peak_dbfs": -4.0
+ },
+ "09b_father": {
+  "who": "father",
+  "text": "Not now.",
+  "give": "Nott now.",
+  "t": 32.45,
+  "len": 1.15,
+  "asr": [
+   "Hi Dad not now",
+   "Hi Dad not now",
+   "Hi Dad not now",
+   "Hi Dad. Not now.",
+   "Hi Dad. Not now.",
+   "Hi Dad. Not now."
+  ],
+  "ok": 6,
+  "context": "09a_don",
+  "peak_dbfs": -6.1,
+  "bank": "voice-bank/father/not-now.wav"
+ },
+ "10b_client": {
+  "who": "client",
+  "text": "Keep it there.",
+  "give": "Keep it there!",
+  "t": 36.65,
+  "len": 0.81,
+  "asr": [
+   "Keep it there.",
+   "Keep it there.",
+   "Keep it there.",
+   "Keep it there.",
+   "Keep it there.",
+   "keep it there"
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -4.6,
+  "bank": "voice-bank/client/keep-it-there.wav"
+ },
+ "11_father": {
+  "who": "father",
+  "text": "Better.",
+  "give": "Bedder.",
+  "t": 37.75,
+  "len": 0.72,
+  "asr": [
+   "better",
+   "better to",
+   "better",
+   "better",
+   "better better better better better better better better better better better",
+   "better"
+  ],
+  "ok": 4,
+  "context": null,
+  "peak_dbfs": -4.5,
+  "bank": "voice-bank/father/better.wav"
+ },
+ "06b_father": {
+  "who": "father",
+  "text": "Good photo.",
+  "give": "Good photo.",
+  "t": 17.1,
+  "len": 1.38,
+  "asr": [
+   "Good photo",
+   "Good photo",
+   "Good photo.",
+   "Good photo",
+   "Good photo",
+   "Good photo"
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -5.9
+ },
+ "07c_ruby": {
+  "who": "ruby",
+  "text": "We're going live to UptimeZ HQ!",
+  "give": "We're going live|to Uptime Z H.Q.!",
+  "t": 23.8,
+  "len": 2.62,
+  "asr": [
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ.",
+   "We're going live to Uptime ZHQ."
+  ],
+  "ok": 6,
+  "context": null,
+  "peak_dbfs": -1.0
+ }
+}
