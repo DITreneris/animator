@@ -10,7 +10,9 @@ between two setups changes size by >= 1.4x or changes subject (Approved's rule, 
   GLASS   the reaction close-ups through the office glass (reactions/reaction_library_v2, approved 22 Dec)
 
 A planning module: it draws each setup as a still with stand-in cast (season-1 rigs where the S2 look is a Gemini
-still) and writes the sheet. No film shot is drawn from it; the scene files import SETUPS.
+still) and writes the sheet. No film shot is drawn from it; the scene files import # Camera character per thread (22 Dec review, taken): STUDIO symmetric and clean (TV perfection); OFFICE asymmetric,
+# through glass and past foreground (watched from hiding); HALL static, held, deadpan (Mom and the robot).
+SETUPS.
   python3 s2_cams.py <out dir>
 """
 import os, sys
@@ -36,6 +38,8 @@ SETUPS = {
     "H-E":  ("HALL", (705, 330, 1.82), "the desk end: a visitor at the desk, Pam's face behind", "Approved E (CAMS_V3)"),
     "H-DK": ("HALL", (735, 262, 2.00), "the desk: Pam's place, her monitor, the machine, the mug", "Saved to Cloud CAM_DESK, Approved D (locked)"),
     "H-BD": ("HALL", (150, 330, 1.70), "the glass door alone (an entrance, an exit)", "The Big Bang BD"),
+    "H-RCU": ("HALL", (236, 352, 6.40), "the robot's screen (RESTORED / RECORDING states: s2_closeups_v1)", "new (22 Dec)"),
+    "H-PCU": ("HALL", (160, 358, 4.80), "Mom close, eyes at a third (the twist device's notice / judgment)", "new (22 Dec)"),
     # OFFICE (frame units of the locked V1 frame)
     "K1":   ("OFFICE", (270, 480, 1.00), "the office master: the TV, the Client in the CEO chair, Father, mark 3", "office V1, LOCKED 20 Dec"),
     "K2":   ("OFFICE", (200, 560, 2.00), "the Client and Father, waist up, the desk's front edge low (a bag in the foreground)", "v1b: reframed (camera review: K2 was all furniture)"),
@@ -44,17 +48,19 @@ SETUPS = {
     "K3":   ("OFFICE", (270, 300, 1.45), "the TV and the two heads under it: what they watch, and that they watch", "new: a crop of V1"),
     # STUDIO (frame units of the v3 "C" frame)
     "ST-W": ("STUDIO", (270, 480, 1.00), "the wide: the whole set, the floor, the crew's side", "studio v3 C, approved"),
-    "ST-C": ("STUDIO", (270, 610, 1.40), "the broadcast crop: the two armchairs, host and guest, what goes out on air", "new: a crop of v3 C (E02 crop)"),
-    "ST-1": ("STUDIO", (400, 600, 2.00), "a single on the guest's chair (Don, the halo behind him)", "new: a crop of v3 C"),
+    "ST-C": ("STUDIO", (270, 607, 1.36), "the broadcast crop: host and guest, the halo behind Don, signs out, both chairs cut equally", "new: a crop of v3 C (v1b, 22 Dec)"),
+    "ST-1": ("STUDIO", (418, 560, 2.00), "a single on the guest's chair (Don, the halo behind him)", "new: a crop of v3 C"),
 }
 
 # Planned (concept v6, E2-39): new angles drawn as their own backgrounds, not crops; no numbers until drawn.
 PLANNED = {
-    "ST-BTS": "the studio from 25-35 deg off its axis: the paper flats, the cardboard sunrise taped up, the DOWNTIME cafe behind (Pam at a table)",
-    "K-SIDE": "the office from the side: Father and the Client watching the TV, the desk's front, the bag in the foreground",
-    "H-DOOR": "the hall looking through the office glass: the bag going under the desk (Mom's eyeline, the twist device)",
-    "H-PCU":  "Mom's close-up in the hall (the twist device's notice / judgment), the TV's glow",
     "ST-2":   "Ruby single, left, looking right (a crop)",
+}
+# New angles drawn as their own backgrounds (not crops): each module draws its still.
+DRAWN = {
+    "ST-BTS": "s2_bts_v2.py (the paper studio in the DOWNTIME cafe)",
+    "K-SIDE": "s2_kside_v1.py (the office from the side: the TV, chair D, the desk's kneehole, the bag at the Client's feet)",
+    "H-DOOR": "s2_hdoor_v1.py (the hall through the raised office blinds: Mom's eyeline)",
 }
 
 # E02 Risen (concept v6): every shot names its setup.
@@ -103,9 +109,8 @@ def base(place):
         if place == "OFFICE":
             _BASE[place] = OF.render("V1")
         elif place == "STUDIO":
-            import studio_downtime_s2 as SD
-            SD.V3[0] = True
-            s = SD.render("C", scale=2)
+            import studio_sun_panel_v1 as SUN                   # the approved studio + the gold sun panel (E02)
+            s = SUN.render("C", scale=2)
             a = np.ndarray((H, W, 4), np.uint8, s.get_data())[..., :3].copy()
             _BASE[place] = a
     return _BASE[place]
