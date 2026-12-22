@@ -29,6 +29,8 @@ def client_look():
     cp.overlay = rl._overlay0
     cof.POCKET_RAG[0] = True
     cp.ARMS_SKIN[0] = True
+    import client_ob as cob
+    cob.SHOCK_TEETH[0] = False          # Tomas 21 Dec: the white block in his mouth crossed the lip at cover size
 
 
 def surface():

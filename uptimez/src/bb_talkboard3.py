@@ -191,7 +191,7 @@ CLIPS = {"1.3": (os.path.join(RW, "shot13", "bb_1_3_v3.mp4"), 0.0, 3.56, False),
          "10.1": (os.path.join(RW, "ext101", "v4", "bb_10_1_v4.mp4"), 0.0, 2.0, False),
          "10.2": (os.path.join(RW, "terrace102", "bb_10_2_v5.mp4"), 0.0, 3.09, False)}    # v4: 1.3s cast, his mouth on "Rest in peace."
 DROP = ["8.2", "8.3", "9.1", "9.2", "9.3", "9.4"]
-OUT = os.path.join(EP, ("bb_talkboard_v6_9_%s_pre.mp4" % os.environ["BB_MUSIC_TAG"] if os.environ.get("BB_MUSIC_TAG") else "bb_talkboard_v6_12_pre.mp4") if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
+OUT = os.path.join(EP, ("bb_talkboard_v6_9_%s_pre.mp4" % os.environ["BB_MUSIC_TAG"] if os.environ.get("BB_MUSIC_TAG") else "bb_talkboard_v6_13_pre.mp4") if os.environ.get("BB_V5") != "1" else "bb_talkboard_v5.mp4")    # v6 (21 Dec, audits); v5 = P7b.5; v4 = V4.8
 SHEET = os.path.join(EP, "bb_talkboard_v3_sheet.png")
 
 
@@ -1025,7 +1025,7 @@ if V6[0]:
     CLIPS["9.5"] = (os.path.join(RW, "shot95", "bb_9_5_v2.mp4"), 0.0, 2.0, False)
     CLIPS["3.1i"] = (os.path.join(RW, "dials", "bb_3_1i_v2.mp4"), 0.0, 0.6, False)   # 21 Dec grill: the dial takes
     CLIPS["5.5"] = (os.path.join(RW, "dials", "bb_5_5_v2.mp4"), 0.0, 0.8, False)    # v2: the audit's frame tables
-    CLIPS["2.1"] = (os.path.join(RW, "tear21", "bb_2_1_v2.mp4"),) + tuple(CLIPS["2.1"][1:])   # v6.12: DON whole (bb_don21)
+    CLIPS["2.1"] = (os.path.join(RW, "tear21", "bb_2_1_v3.mp4"),) + tuple(CLIPS["2.1"][1:])   # v6.12: DON whole (bb_don21); v6.13: his mouth by his voice (bb_mouth21)
     import ps_set as _pss
     _pss.MARK_DX[0] = -34                                    # v6.12: DON clear of the archive cabinet (cold: "DOR"); 4.1 keeps 0 (key_image)
     import rv_props2 as _p2
