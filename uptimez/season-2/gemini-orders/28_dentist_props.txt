@@ -1,0 +1,49 @@
+ORDER 28 — Dr. Otto's practice: prop sheets (Tomas 22 Dec, comedy grill C1–C4 + "plakatas, danties modelis, replės")
+Three sheets, one Gemini call each. Attach to every call: s2-dentist-props/28_ref_surgery.jpg (the room's style:
+flat paper cut-out cartoon, dark ink outlines, soft flat colours). For 28b also attach 28_ref_otto.jpg.
+
+Common rules: 16:9 landscape sheet, 1920x1080, plain flat light-grey background (#E6E6E6), every object separate with
+clear space around it, no shadows on the background, no people, no hands, no words or letters anywhere (scribbles are
+fine where noted). Same ink and flat colours as the reference room. Bright, cheerful colours: the practice must feel
+light and friendly.
+
+28a  THE CEILING CRACK (C1) — one row of 3 cells, the same ceiling patch seen straight from below, flat, pale grey
+     ceiling colour like the reference room:
+     "Three cells of the same square of plain pale-grey ceiling, seen straight from below. Cell 1: one short thin crack
+      with a few crumbs of plaster. Cell 2: the SAME crack, longer, with two branches, more crumbs. Cell 3: the SAME
+      crack, big, branching across the square, a small chunk of plaster missing in the middle showing dark beneath.
+      Each cell grows out of the cell before: the first crack is still there, only extended. Dark ink lines."
+     Check: cell 2 contains cell 1 exactly, cell 3 contains cell 2; the square is the same in all three.
+
+28b  THE WALLS (C2, the poster) — one row:
+     "1) A framed diploma: a white certificate in a gold frame with a big round seal showing a tooth and two ribbons;
+         instead of text, a few wavy grey scribble lines (no letters).
+      2) An empty matching gold frame with a plain white card inside (a sticker will be added later), hanging straight.
+      3) The same frame hanging crooked, tilted about 12 degrees, on the same nail.
+      4) A cheerful wordless poster for a dentist's waiting room: a cartoon tooth with the dentist's too-white grin
+         and a sparkle on one tooth (like the man in the second reference), giving a thumbs up, on a sunny yellow
+         background with a light-blue border. No text at all."
+     Check: frames 2 and 3 identical except the tilt; the poster has no letters; the grin has the sparkle.
+
+28c  THE OBJECTS (C3 + the model + the forceps) — 2 rows:
+     "Row 1: a glass candy jar with a teal lid, three states left to right: full of bright mixed sweets; half full;
+      empty with one sweet left at the bottom. Same jar, same size, same angle.
+      Row 2: a giant model of one tooth (a molar, as big as a melon) on a small round stand, standing; the same model
+      knocked over on its side. Then a pair of huge, scary dental extraction forceps (steel, long handles, as long as
+      a forearm), lying flat; and the same forceps standing up, seen from the side."
+     Check: the jar's three states line up (same outline); the model and forceps read at 270 px wide; nothing else on
+      the sheet.
+
+Where each goes (for the plates, by code): crack → the surgery ceiling over the chair (warped onto the ceiling plane,
+state per episode: E05 1, E13 2, E16 3); diploma + framed FIND → the surgery's back wall right of the lamp, under the
+crack (FIND sticker = the E04 module, D9: the mark + FIND, pasted into the white card); poster → the front room over
+the waiting chairs (replaces the abstract picture); candy jar → the reception counter; tooth model → the surgery
+counter by the sink (knocked over by a THUMP); forceps → the instrument tray.
+
+(The reference copies in s2-dentist-props/ and s2-tv/ are not committed: 28_ref_surgery = location-pack/dentist/gemini/
+27c_surgery_patient.jpg, 28_ref_otto = characters/new_faces_library/bodies_v2/otto_01-08.jpg; order 29's refs:
+split/studio_downtime_C_v3.png, characters/ruby_library/ruby_R02.png, split/gemini/e01_don_point_gemini_v1.png;
+27_style_ref_lobby = ../series/building-gemini-lobby-v1.png.)
+
+ORDER 29 — Ruby interviews Don (the TV picture for Otto's TV, E13/E16): see the prompt in the chat of 22 Dec; result
+location-pack/dentist/tv/29_ruby_don_gemini.jpg.
