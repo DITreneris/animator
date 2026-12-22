@@ -207,8 +207,8 @@ Rule for E16 from here: every Don face in the film is a Gemini paint from the li
 | F4 | Blinks | **built 21 Dec**: `rv_don_faces.BLINKS`, 2 drawings (0.13 s), off the lines: 1.4a 124, 1.4b 110, 3.4a 123, 4.2b a 125, 5.10 126; 123-126 composed from the held face + 205's shut eyes (`COMPOSED`, `compose()`; a shaped mask tried once and dropped: it left outline rings) | — |
 | F5 | **Stills sheet** (`don_faces/v12_faces_sheet1.png`, `_sheet2.png`, sent 21 Dec) | one frame per Don shot (start / middle / end), at full size and 270 px, labelled face no. | **Tomas "tinka"** |
 | F6 | Render v12 (**done 21 Dec**: rv_roughcut_v12, G5 PASS, ledger row) | acts with Don re-rendered; regression: non-Don pixels unchanged (masked compare per shot), cut gate, hand gate, G5 | Tomas |
-| F7 | Cold test (3 viewers) | targets: 1.4a "caught", 3.4a "approved without looking", 6.6/6.7 not anger, 6.7b not shouting | Tomas |
-| F8 | 1080 master on the final cut, commit on `uptimez-the-review`, cover, close | as v10's master (`rv_master.py`, `rv_roughcut.py master`) | Tomas "tinka" / push when told |
+| F7 | Cold test (3 viewers; **done 22 Dec**, fix in v12b) | targets: 1.4a "caught", 3.4a "approved without looking", 6.6/6.7 not anger, 6.7b not shouting | Tomas |
+| F8 | 1080 master on the final cut (**done 22 Dec**: rv_master_v12b_1080), commit on `uptimez-the-review`, cover, close | as v10's master (`rv_master.py`, `rv_roughcut.py master`) | Tomas "tinka" / push when told |
 
 Open on the faces: 69-71 came mild (side glance, no raised brows): use 116 FAKE CONFIDENCE or 37 BUSTED for 1.4a, or a redo; 105 PROUD blink has soft brows (75 has level ones): compose it from 75 + 105's eyes, or redo.
 
