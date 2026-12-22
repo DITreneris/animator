@@ -136,11 +136,12 @@ void herRoom(int f){
  if(!reveal){
    oval(137-48*e(f,171,180),700,48*arrived*(1-fly)+.03,7,0xb46052,0,ink,.5*arrived*(1-fly));
    courier(bx,by,.775,-.06-.18*fly,ax>0?min(1.0,ax*5):0,(f-164)*.78,false,-1);
-   if(V7&&fly<1)herBirdFn=[=]{courier(bx,by,.775,-.06-.18*fly,ax>0?min(1.0,ax*5):0,(f-164)*.78,false,-1);};
+   if(V7&&fly<1)herBirdFn=[=]{save();T(camX,camY);S(z,z);T(-320,-440);   // same camera as the shot (the pigeon jumped in size)
+     courier(bx,by,.775,-.06-.18*fly,ax>0?min(1.0,ax*5):0,(f-164)*.78,false,-1);rest();};
  }
  V corner=V{mx,my}+polar(ta,w*.47)+polar(ta+pi/2,w*.37);
  V grip=move({227,684},corner,e(f,162,169));
- const bool keyOn=V7&&f>=180;   // v7: from here the C keys draw her arms, hands and the note
+ const bool keyOn=V7&&f>=185;   // the C1 key has fully dissolved in by then   // v7: from here the C keys draw her arms, hands and the note
  if(!keyOn){
  arm({249,573},{220,662},grip,35,0x986ca7,4.2);
  profileNote({mx,my},ta,w,true);

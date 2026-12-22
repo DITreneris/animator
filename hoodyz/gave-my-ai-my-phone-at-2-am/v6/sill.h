@@ -25,7 +25,7 @@ void cairo_save(CA*);void cairo_restore(CA*);void cairo_new_path(CA*);
 void cairo_close_path(CA*);void cairo_stroke(CA*);void cairo_fill(CA*);
 void cairo_fill_preserve(CA*);void cairo_arc(CA*,double,double,double,double,double);
 void cairo_rectangle(CA*,double,double,double,double);
-void cairo_paint(CA*);void cairo_clip(CA*);
+void cairo_paint(CA*);void cairo_paint_with_alpha(CA*,double);void cairo_clip(CA*);
 CA* cairo_pattern_create_linear(double,double,double,double);
 void cairo_pattern_add_color_stop_rgb(CA*,double,double,double,double);
 void cairo_pattern_destroy(CA*);void cairo_set_source(CA*,CA*);

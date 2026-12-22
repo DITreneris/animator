@@ -42,6 +42,7 @@ for k in ['A1','A1h','A1t','A2','B1','B2','B3','B4','B4n','B5','E','C1','C2']:
     else:
         rect(m,0,0,1080,1080,255)           # whole square: no seam through her note and shoulders
         ell(m,(500,315),(205,225))          # her head only (the film animates it)
+        if k=='C1': rect(m,0,400,270,830,0)   # Gemini's own pigeon: the film's courier has already left
 
         ell(m,(905,420),(175,165))          # robot head
         if k=='C2':   # Gemini wrote "yes": paint its text out, set the film's "ye" in

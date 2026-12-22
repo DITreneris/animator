@@ -92,6 +92,7 @@ void courier(double x,double y,double sc,double tilt,double air,double ph,bool s
  M(-15,-175);C(-14,-190,13,-190,15,-175);L(1,-162);Z();paint(0xffa52a,3.6);stripe(-13,-175,13,-175,2.4);
  rest();
 }
+inline bool v7herRoom=false;
 void casePadlock(){   // v7: the same yellow padlock as the safe close-up, small, over the front plate
  rr(60,716,45,40,8,0x485680,0);
    save();T(82,733);S(.17,.17);
@@ -102,7 +103,7 @@ void casePadlock(){   // v7: the same yellow padlock as the safe close-up, small
 void casebox(double lid){
  // desktop safe, sliding lid
  rr(5,688,153,79,9,0x485680,4);rr(14,707,135,51,5,0x6074a4,2.7);
- if(V7)casePadlock();else{
+ if(V7&&!v7herRoom)casePadlock();else{
  rr(62,722,41,23,7,0xd2dcf1,2);
  oval(82,731,4,4,ink,0);stripe(82,733,82,737,2);
  }
@@ -273,7 +274,11 @@ void sceneDesk(int f){
  const char* k=!V7?nullptr:receive?(f<56?"B1":f<70?"B2":"B3"):final?"B5":(f>=122&&f<153)?"B4":(f>=153)?"B4n":nullptr;
  if(k){
    save();T(0,280);S(.5,.5);
-   cairo_set_source_surface(g,v7layer(std::string("key_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest();
+   // pose to pose, but each change dissolves over 3 frames so the robot doesn't jump (people jump less)
+   const char* kp=nullptr; double ka=1;
+   if(receive&&f>=56&&f<59){kp="B1";ka=(f-55)/4.;} else if(receive&&f>=70&&f<73){kp="B2";ka=(f-69)/4.;}
+   if(kp){cairo_set_source_surface(g,v7layer(std::string("key_")+kp+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);}
+   cairo_set_source_surface(g,v7layer(std::string("key_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint_with_alpha(g,ka);rest();
    casePadlock();
    drawBoy();
    if(drawBirdFn&&(k[1]!='4'||k[2]=='n'))drawBirdFn();
