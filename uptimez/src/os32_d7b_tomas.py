@@ -13,6 +13,8 @@ SHIRT = (249, 249, 246)
 INK = (35, 26, 22)
 X0, X1, Y0, Y1 = 488, 588, 1150, 1470          # the tie's column (his frames, 1080 px)
 DOTS = [(498, 1525), (498, 1593)]
+FIT = 0.88                                      # G3 (stage 5 check, 22 Dec): the whole frame scaled about its top
+                                                # centre so the plan at the chest clears the bottom dead zone (y 720)
 STAIN_C, STAIN_S = (567, 1585), 1.32            # where the v32 stain sits on his shirt, and its scale
 
 
@@ -74,10 +76,16 @@ def fix(im):
     return Image.fromarray(a)
 
 
+def fit(im):
+    a = np.array(im)
+    M = np.float32([[FIT, 0, 540 * (1 - FIT)], [0, FIT, 0]])
+    return Image.fromarray(cv2.warpAffine(a, M, (1080, 1920), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE))
+
+
 def run():
     os.makedirs(OUT, exist_ok=True)
     for i in range(1, 17):
-        fix(Image.open(os.path.join(SRC, "OS_D7b_%02d.png" % i))).save(os.path.join(OUT, "OS_D7b_%02d.png" % i))
+        fit(fix(Image.open(os.path.join(SRC, "OS_D7b_%02d.png" % i)))).save(os.path.join(OUT, "OS_D7b_%02d.png" % i))
 
 
 if __name__ == "__main__":

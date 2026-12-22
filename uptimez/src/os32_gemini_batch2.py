@@ -263,6 +263,12 @@ B2 = {
                    what=("his hand on the left of the image holds his phone out toward the woman at chest height, the "
                          "screen toward us, palm behind, thumb on the edge; the other hand hangs relaxed.")),
                    # 5.1 (22 Dec 10:06): OS-C6 held it out to the right, away from Pam and off the frame
+    "OS-P5": dict(who="pam", mark="pam_door", others=[], pose=(-8, 0, 8, 0), face="neutral", prop_name="cardigan",
+                  job="quiet", frame_h=0.85,
+                  ref=("pam_gemini/library_v1/pam_library_D_basic.png", 1, "pam_D1_ref.png"),
+                  what=("both her hands hang relaxed at her sides, loosely half-closed, the fingers slightly curled, "
+                        "the thumbs forward, no fists.")),
+                  # 22 Dec 10:58 (Tomas: "Pam liko blogos rankos"): 4.4, 5.2a, 6.3, 6.3b-b drew her rig's hands
     "OS-P4": None,                              # 6.3i: an insert of the desk top (os32_desk_insert), not this rig frame
     "_OS-P4": dict(who="pam", mark="pam", others=[], pose=(-35, -60, 8, 0), face="neutral",
                   prop=p_phone_down, job="palm", prop_name="phone face down",

@@ -15,7 +15,12 @@ def stitch(top, bot, out):
     s = a.width / 756.0
     a = a.resize((756, round(a.height / s))); b = b.resize((756, round(b.height / s)))
     o = Image.new("RGB", (756, 1344)); o.paste(a.crop((0, 0, 756, 660)), (0, 0)); o.paste(b.crop((0, 0, 756, 684)), (0, 660))
-    o.resize((1080, 1920), Image.LANCZOS).save(out)
+    o = o.resize((1080, 1920), Image.LANCZOS)
+    import numpy as np                                  # a tile taken at a scale under 1 can end in a white row
+    a = np.array(o)
+    if (a[-3:].min(axis=2) > 245).mean() > 0.3:
+        a[-4:] = a[-5]
+    Image.fromarray(a).save(out)
 
 
 def register(work, gem, box):
