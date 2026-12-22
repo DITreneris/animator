@@ -12,6 +12,10 @@ rows). Where this page and a linked page disagree, the linked page wins.
 
 ---
 
+## 0. Reuse first (D93)
+
+Every new item names at least two uses or becomes a state or dressing of an existing module. Order: modules → sheets → episodes. Act I's new modules: the contract strip, the search screen, the FIND sticker, Don's sales sheet, the laptop's MENTIONS, the Sales Bubble, S-SALE dressings (bagel, tailor, florist), the terrace evening state, the general hand-off row, the G3 camera, the promo standee, the neighbours' look sheet (baker, tailor, florist).
+
 ## 1. Inventory
 
 ### 1.1 Sets

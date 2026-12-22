@@ -11,7 +11,7 @@ written here.** The audience's column says when the viewer learns it. Source: co
 | # | Secret (the truth) | Viewer learns | Who knows, from | May do with it | Must not | Payoff |
 |---|---|---|---|---|---|---|
 | S1 | **UptimeZ Find finds nothing** (0 RESULTS; MENTIONED is the robot saying a name) | S1 canon | Pam, Sofía (S1); the robot (always) | Pam keeps the counter going by hand (G1); Sofía never fakes it (D63) | Don never knows (he believes his pitch) | E18: the counter stops when Pam leaves |
-| S2 | **The counter is Pam** (one person asking the robot) | E05 (G1 plant) | Pam; Don and Father from E07 (*THE CUSTOMER*) | Father taps the robot himself (E07): complicity, not exposure | nobody outside the company learns it | E18 |
+| S2 | **The counter is Pam** (one person tapping the office laptop; D92) | E05 (G1 plant) | Pam; the laptop; Don and Father from E07 (*THE CUSTOMER*); the robot states it only when asked ("One.") | Father taps the laptop himself, then slides it back to her (E07): complicity, not exposure; Don learns it as success, never as fraud | nobody outside the company learns it | E18 |
 | S3 | **Sofía never fakes a record** | E06 | the Client, E06 (D63) | he hands her the throne in E18 | he never says why before E18 | E18 |
 | S4 | **The wine was on purpose** | E03 (the napkin ready too early) | Ruby, E03 (her soaked-napkin return); Father, E04 (D66) | Ruby answers in kind, politely (E03); Father's verdict on Sofía: useful, not hireable | Father never uses it against her openly | E11: the CV coaster |
 | S5 | **Don is pitiable, not a manager** | E09 | Father, E09 (D64) | he gives Don the club out of pity (E10) | Father never says it | E10: the keys |

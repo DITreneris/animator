@@ -54,11 +54,11 @@ the glass, his eyes ON her. It replaces neither shot; it sits between them (or i
 |---|---|---|---|---|---|---|
 | 04 | Father | Sofía's spoon flick | Sofía | the coffee splash on the floor | Sofía, slow blink: no hire | hall + glass |
 | 06 | the Client | Sofía hands the sheet back blank | Sofía | the blank page in Don's hand | Sofía: he keeps it | hall + glass |
-| 09 | Father | Don plays Father, bows, selfie with the portrait | Don | the memorial portrait | Don: the keys (E10) | hall + glass |
+| 09 | Father | Don plays Father, bows, selfie with his promo standee (D92) | Don | the standee | Don: the keys (E10) | hall + glass |
 | 11 | Sofía | Father's LIVE CALL gives Ruby orders | the screen | Father's hand / the call band | Father; she says nothing | club (not glass): same three states, the action screen right |
 | 14 | Pam | the Client shadowboxes at the TV | the Client | the TV | the Client: she bets (E16) | V1 + hall |
 | 15 | Sofía | Ruby's live smile cools | Ruby | Ruby's face off camera | Ruby: silence | CEO office V1 |
-| 05, 07 | Father + the Client (no twist) | the hall's action | the action | — | each other: one glance | hall + glass |
+| 07 | Father (no twist; D92: watchers only where the look leads to a decision) | Pam's finger on the laptop | the action | — | he taps it himself | hall + glass |
 
 ## 6. What the reaction library becomes (D59 revised)
 
