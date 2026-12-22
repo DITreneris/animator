@@ -109,7 +109,9 @@ V armIK(V shoulder,V palm,double upper,double lower,double w,color c=blue,double
  arm(shoulder,ik2(shoulder,target,upper,lower),target,w,c,o);
  return target;
 }
+inline bool coverNoTitle=false;   // the cover draws its own bar once, unzoomed
 void titlebar(){
+ if(coverNoTitle)return;
  rr(20,110,500,71,20,light,4);rr(30,127,99,37,18,0x1c2442,1.5);
  M(36,156);L(36,144);C(36,128,56,128,56,144);L(56,156);Z();paint(light,0);oval(47,144,6.2,6.2,peach,0);
  label("HOODYZ",91,146,59,12,light,heavy,1);
