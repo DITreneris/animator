@@ -44,3 +44,12 @@ written here.** The audience's column says when the viewer learns it. Source: co
 3. Does any character who knows a secret ignore it where it matters, with no reason in this page? → fail, or write
    the reason.
 4. Does the Client come near S6 or S12? → fail.
+
+
+## Running count (D87, 22 Dec)
+
+Don's sales counter climbs from E04; **Sofía's sales sheet stays at 0** from E10 (she stops where Don bends the truth). Seen by: the Client (through the glass, D63) and Father (E11). Pays in E18: the only clean record, why she gets the throne (D12).
+
+## S14 (D89, 22 Dec): Mr. Vale's private life
+
+Known to Ruby only; she quietly covers for him. Never a joke and never outed on screen; it explains why Ruby trusts him and why his betrayal (AI Ruby for $99) costs her more than money.
