@@ -195,6 +195,23 @@ Decided (Tomas, /grill-me 15 Dec): **Don dies in E17, not the Client** ("čia b�
 
 **What it changes in E16** (step 5a): the entrances are answered by the prequel. In E16 only the order and the door: Sofía and the Client come in from the lift just after Father; everyone uses the one door, and Father leaves by it (6.10b leaves right now). Built only on Tomas's word, after S2.
 
+### Don's faces (21 Dec; Tomas: "darom serijoje išraiškų įvairovę"; grill picks all A)
+
+Rule for E16 from here: every Don face in the film is a Gemini paint from the library (uptimez `don_gemini/library_v2/faces/`, `docs/don-faces-library-v2.md`), laid on the rig's head by `rv_don_faces.py`; spoken lines use a closed / half / open triple picked by the lip-sync; a closed-eye blink only on a face held 1 s or more; the face is chosen by the gaze the shot needs (or mirrored, `_m`). 6.2 (K2 locked) keeps its coded face unless Tomas unlocks it.
+
+| # | Step | Out | Stop |
+|---|---|---|---|
+| F1 | Library | **done**: 90 faces, uptimez `don-faces-library` (4f83363, pushed; PR when Tomas says) | — |
+| F2 | 5.8b | **built**: INVESTOR 81-83 talk, nods kept (stills q58b) | Tomas "tinka" |
+| F3 | **Face map, all Don shots** | **built 21 Dec**: 33 shots (probed: every shot that draws Don at s >= 0.4), triples on all 8 lines; 1.4a = 116 FAKE CONFIDENCE talking (121/122 composed with 70/71's mouths); 5.9 and 1.1c: his head is out of frame | — |
+| F4 | Blinks | **built 21 Dec**: `rv_don_faces.BLINKS`, 2 drawings (0.13 s), off the lines: 1.4a 124, 1.4b 110, 3.4a 123, 4.2b a 125, 5.10 126; 123-126 composed from the held face + 205's shut eyes (`COMPOSED`, `compose()`; a shaped mask tried once and dropped: it left outline rings) | — |
+| F5 | **Stills sheet** (`don_faces/v12_faces_sheet1.png`, `_sheet2.png`, sent 21 Dec) | one frame per Don shot (start / middle / end), at full size and 270 px, labelled face no. | **Tomas "tinka"** |
+| F6 | Render v12 (**done 21 Dec**: rv_roughcut_v12, G5 PASS, ledger row) | acts with Don re-rendered; regression: non-Don pixels unchanged (masked compare per shot), cut gate, hand gate, G5 | Tomas |
+| F7 | Cold test (3 viewers) | targets: 1.4a "caught", 3.4a "approved without looking", 6.6/6.7 not anger, 6.7b not shouting | Tomas |
+| F8 | 1080 master on the final cut, commit on `uptimez-the-review`, cover, close | as v10's master (`rv_master.py`, `rv_roughcut.py master`) | Tomas "tinka" / push when told |
+
+Open on the faces: 69-71 came mild (side glance, no raised brows): use 116 FAKE CONFIDENCE or 37 BUSTED for 1.4a, or a redo; 105 PROUD blink has soft brows (75 has level ones): compose it from 75 + 105's eyes, or redo.
+
 ### Work list (open items, added as they come)
 
 | # | Item | From | Before |

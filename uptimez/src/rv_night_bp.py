@@ -89,10 +89,11 @@ _VIS = {}
 
 
 def _pam_visible(cam):
-    key = tuple(round(v, 3) for v in cam)
+    import rv_scale
+    key = tuple(round(v, 3) for v in cam) + ((rv_scale.S[0],) if rv_scale.S[0] != 1 else ())
     if key not in _VIS:
         def shot(with_pam):
-            sf = cairo.ImageSurface(cairo.FORMAT_RGB24, 540, 960)
+            sf = rv_scale.surf(cairo.FORMAT_RGB24)
             k = kit.Ctx(cairo.Context(sf), 0)
             keep = S.pam
             if not with_pam:
@@ -102,7 +103,7 @@ def _pam_visible(cam):
             finally:
                 S.pam = keep
             sf.flush()
-            return np.ndarray((960, sf.get_stride() // 4, 4), np.uint8, sf.get_data())[:, :540, :3].astype(np.int16)
+            return rn._arr(sf)[:, :, :3].astype(np.int16)
         d = np.abs(shot(True) - shot(False)).max(axis=2) > 6
         if len(_VIS) > 64:
             _VIS.clear()
@@ -111,10 +112,11 @@ def _pam_visible(cam):
 
 
 def _pam_mask(cam):
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
+    import rv_scale
+    s = rv_scale.surf()
     k = kit.Ctx(cairo.Context(s), 0)
     k.c.save(); S.R.view(k.c, *cam); S.pam(k); k.c.restore(); s.flush()
-    m = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, 3].astype(np.float64) / 255.0
+    m = rn._arr(s)[:, :, 3].astype(np.float64) / 255.0
     if PAM_VISIBLE[0]:
         m = m * _pam_visible(cam)
     return m
@@ -125,14 +127,15 @@ def _face_lift(s, cam):
     soft at its edge; the amount set so the face's mean luminance rises by FACE_LIFT."""
     fx, fy, rx, ry = PAM_FACE
     cx, cy, z = cam
-    px, py = 270 + (fx - cx) * z, 480 + (fy - cy) * z
-    yy, xx = np.mgrid[0:960, 0:540]
-    d = ((xx - px) / (rx * z)) ** 2 + ((yy - py) / (ry * z)) ** 2
+    import rv_scale
+    q = rv_scale.S[0]
+    px, py = (270 + (fx - cx) * z) * q, (480 + (fy - cy) * z) * q
+    yy, xx = np.mgrid[0:960 * q, 0:540 * q]
+    d = ((xx - px) / (rx * z * q)) ** 2 + ((yy - py) / (ry * z * q)) ** 2
     if d.min() > 1:
         return None
     m = _pam_mask(cam) * np.clip(1.3 - d, 0, 1).clip(0, 1)
-    s.flush()
-    a = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :]
+    a = rn._arr(s)
     rgb = a[:, :, 2::-1].astype(np.float64) / 255.0
     lum = lambda x: (x[..., 0] * 0.2126 + x[..., 1] * 0.7152 + x[..., 2] * 0.0722)
     sel = m > 0.5
@@ -204,13 +207,13 @@ def night(cam, before=None, robot=False):
     _darken(k, (gx + 8, gy + 8, gw - 16, gh - 14), 0.72)                # the street at night, through the door
     if GLASS_SPARES_PAM[0]:                                              # opt-in (E16 board v4, 15 Dec): Pam sits in
         s.flush()                                                        # front of the glass: keep her own pixels out
-        keep_px = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :].copy()   # of its dark
+        keep_px = rn._arr(s).copy()                                       # of its dark
     _darken(k, bs.OFFICE_GLASS, 0.55)                                    # Don's office, lights off
     if GLASS_SPARES_PAM[0]:
         s.flush()
         pm = _pam_mask(cam)[..., None]
         if pm.max() > 0:
-            cur = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :]
+            cur = rn._arr(s)
             cur[:] = (cur * (1 - pm) + keep_px * pm).round().astype(np.uint8)
             s.mark_dirty()
     if before:
@@ -235,8 +238,7 @@ LAST_FACE = [None]
 
 
 def _png(s):
-    s.flush()
-    a = np.ndarray((960, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :540, :]
+    a = rn._arr(s)
     return Image.fromarray(a[:, :, [2, 1, 0]].copy(), "RGB")
 
 

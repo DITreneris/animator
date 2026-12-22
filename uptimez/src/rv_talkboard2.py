@@ -113,8 +113,34 @@ def _bubble(src, out, text, who, heads, above, top_only=False):
                                    fill=speech.TINT if mono else None) if tip is not None else []
         if not faults:
             im.write_to_png(out)
+            if RECORD[0] is not None:                       # 21 Dec (the 1080 master): the placed bubble's own call, to
+                RECORD[0].append(dict(text=text, head=head, above=above, mono=mono, name=NAMES[who],   # draw it again
+                                      others=others, avoid=[speech_gate.RAIL] + list(AVOID_NOW), top=top,   # at 2x
+                                      box=tuple(box)))
             return []
     return faults
+
+
+RECORD = [None]      # 21 Dec, opt-in: a list collects each placed bubble's speech.draw call (None = off, as before)
+
+
+def layer_2x(call, scale=2):
+    """the recorded bubble drawn alone on a transparent frame at scale x (same 540 user space, same geometry)"""
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540 * scale, 960 * scale)
+    s.set_device_scale(scale, scale)
+    k = kit.Ctx(cairo.Context(s), 0)
+    k540 = kit.Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)), 0)
+    keep_m = speech._metrics                              # the text measured at 540 (the 2x hinting measures a few px
+    speech._metrics = lambda k_, *a, **kw: keep_m(k540, *a, **kw)   # wider and can move the box): the same box as placed
+    speech.ROBOT[0] = call["mono"]; speech.TOP_FIRST[0] = call["top"]
+    try:
+        box, _tip = speech.draw(k, call["text"], call["head"], above=call["above"], mono=call["mono"], name=call["name"],
+                                others=call["others"], avoid=call["avoid"])
+        assert tuple(box) == call["box"], ("2x bubble box differs", call["text"], box, call["box"])
+    finally:
+        speech.ROBOT[0] = False; speech.TOP_FIRST[0] = False
+        speech._metrics = keep_m
+    return s
 
 
 def tag(path):

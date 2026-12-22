@@ -1,0 +1,13 @@
+Make ONE sheet of 8 heads, 4 across and 2 down, in the style of the attached Don_66-89.png: on a cream page, each head the same as there (bald, slightly angular, flat skin colour, grey headset pads on both sides, a white shine on the top left, thick dark-brown outline, no nose, no ears, no hair), its number and name in dark red under it. Only the face changes: white eyes with a thick dark outline and round dark pupils, short thick dark brows, a simple mouth. Where a gaze is named, both pupils look that way (left and right as you look at the picture). No brows angled down toward the nose: none of these faces is angry.
+
+The 8 cells, left to right, top to bottom:
+1. "93 BUSTED LEFT": caught: eyes wide open and round, brows raised high, teeth clenched to one side. Gaze: both pupils to the LEFT.
+2. "96 RELIEF WATCHING": relieved: soft raised brows, a relaxed open smile, eyes open. Gaze: both pupils to the RIGHT.
+3. "97 PLEASED DOWN": pleased: soft relaxed brows, a small closed smile. Gaze: both pupils DOWN.
+4. "98 PLEASED UP": pleased: soft relaxed brows, a small closed smile. Gaze: both pupils straight UP.
+5. "99 SHOCK READING": shocked while reading: eyes wide, brows raised, small pupils, mouth a small round 'o'. Gaze: both pupils UP and to the RIGHT.
+6. "100 CONCENTRATE": concentrating: the tip of the tongue out at one corner of the mouth, brows level (NOT angled toward the nose). Gaze: both pupils DOWN and to the LEFT.
+7. "105 PROUD blink": the face 75 PROUD from the new redo sheet, with the eyes closed as curved lid lines and the mouth a small CLOSED smile. Gaze: eyes shut.
+8. leave this cell empty.
+
+Return one picture.

@@ -1,0 +1,17 @@
+Make ONE sheet (blinks: each face is an existing face from the attached sheets with only the eyes closed, as curved lid lines; brows, mouth, blush stay) of 12 heads, 4 across and 3 down, exactly like the attached don_faces_30-41.png: the same paper background, the same head, headset, curl, navy vest, flag tie and badge in every cell, the same size and framing per cell, and a short red label in each cell's top-left corner (the number and the name given below). Only the face (eyes, eyebrows, mouth, and tears or blush where named) changes from cell to cell. The face style is his own, as in don_faces_30-41.png: white eyes with a thick dark outline and round dark pupils, short thick dark brows, a simple mouth, no nose. Where a face says 'same', it keeps the eyes and brows of the cell before it EXACTLY and changes only the mouth. Where a face names a gaze, both pupils look that way (left and right as you look at the picture).
+
+The 12 cells, left to right, top to bottom:
+1. "102 GUILT blink": the face "50 GUILT" from the attached don_faces_42-53.png, exactly, with the eyes closed (lids as curved lines). Gaze: eyes shut.
+2. "103 CAUGHT blink": the face "69 CAUGHT" from the attached don_faces_66-77.png, exactly, with the eyes closed. Gaze: eyes shut.
+3. "104 ENVY blink": the face "92 ENVY LEFT" from the attached don_faces_90-101.png, exactly, with the eyes closed. Gaze: eyes shut.
+4. "105 PROUD blink": the face "75 PROUD" from the attached don_faces_66-77.png, exactly, with the eyes closed. Gaze: eyes shut.
+5. "106 INVESTOR blink": the face "81 INVESTOR" from the attached don_faces_78-89.png, exactly, with the eyes closed. Gaze: eyes shut.
+6. "107 IN LOVE blink": the face "84 IN LOVE WITH THRONE" from the attached don_faces_78-89.png, exactly, with the eyes closed. Gaze: eyes shut.
+7. "108 THAT'S ME blink": the face "101 THAT'S ME?" from the attached don_faces_90-101.png, exactly, with the eyes closed. Gaze: eyes shut.
+8. "109 SUSPICION blink": the face "94 SUSPICION" from the attached don_faces_90-101.png, exactly, with the eyes closed. Gaze: eyes shut.
+9. "110 RELIEF WATCHING blink": the face "96 RELIEF WATCHING" from the attached don_faces_90-101.png, exactly, with the eyes closed. Gaze: eyes shut.
+10. "111 PLEASED blink": the face "97 PLEASED" from the attached don_faces_90-101.png, exactly, with the eyes closed. Gaze: eyes shut.
+11. "112 SHOCK blink": the face "99 SHOCK READING" from the attached don_faces_90-101.png, exactly, with the eyes closed. Gaze: eyes shut.
+12. "113 FAKE SMILE blink": the face "49 FAKE SMILE" from the attached don_faces_42-53.png, exactly, with the eyes closed. Gaze: eyes shut.
+
+Return one picture the size and layout of don_faces_30-41.png.

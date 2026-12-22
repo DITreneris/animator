@@ -48,3 +48,18 @@ Shared (staging):
 - Father at the coffee group with no entrance (#93->94, 3/3); Don floor -> standing (#121->122) and standing -> asleep in the throne (#212->213) over act cuts (3/3).
 - The mug "floats" by Don on the floor in the opening (2/3); a grey thing on the floor at the end (the folded stool?) not in frame 0 (2/3).
 - 5.1: "holds it against its chest" 3/3 (fixed: v1 read "hands her a paper").
+
+## Round v12 (22 Dec): Don's Gemini faces, 3 cold viewers (mute sheets 4 fps + phone size + 13 face close-ups A-M)
+
+| Beat | Intended | V1 | V2 | V3 | Verdict |
+|---|---|---|---|---|---|
+| 1 | robot secretly tips the throne, Don falls asleep | fall read; "robot pushed him or he fell?" | fall read; tilted close-ups = "chair tipping" | fall read; robot not named | partial (as v11: who did it) |
+| 2 | Father comes, Don caught | read (A dazed/wary, B startled) | read (A startled, B alarmed) | read (A startled, B uneasy) | read 3/3 |
+| 3 | Don approves without looking; Client catches, Father praises, Don's forced smile | button pressed bored, smiles; mug hand unclear | read; mug hand unclear; "cardboard box"? | read; "grins nervously"; mug hand unclear | read; mug hand 3/3 unclear (known) |
+| 4 | robot needs a human; Don the approver, smug delay | read ("rubber stamp") | read | read ("rival ends as his tool") | read 3/3 |
+| 5 | Father leaves, Don back asleep, loop | read, loop clean | read, loop clean | read, loop clean | read 3/3 |
+
+Faces: none read angry or shouting outright (3/3). Shared near-misses, all on the wide-open mouth of a talking triple under heavy lids:
+C 3.4a "Approved." (77): bored / yawning, "could pass for yelling" 2/3; F 5.8b "Excellent margins." (83): sneering, "some could call it angry" 1/3, irritated 1/3; L 6.7b "...Tomorrow?" (89): bored / yawning 2/3.
+Targets met: 1.4a caught (A), 6.6/6.7 not anger (I suspicious, J scheming/sly, K pleased).
+Other shared misreads (not faces, open from earlier rounds): the blonde in the throne 10.5-12 s (3/3), whose hand gives the mug 23.5 s (3/3), the robot "in pieces" / white shape on the floor 51 s (2/3), whose $80 invoice (2/3).

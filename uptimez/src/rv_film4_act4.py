@@ -24,6 +24,8 @@ ease, seg = F.ease, F.seg
 # v4 (21 Dec, outside review 2 + the stills review, Tomas "proceed"): "Thank you, Dad." moved onto 4.2b b, a closer
 # shot on Don (the bubble had no place off the Client's mug in the wide): palms, eyes up to Father, the line, a forced
 # smile. Don stands DX_42 units right in both shots (the machine grew out of his head in the close).
+MUG_GLANCE = [True]               # v11 (21 Dec): 4.2b b, Don's eyes on the mug before Father; False = v10
+MUG_LOOK = (-1.6, 0.45)
 DX_42 = 0.0                       # 26 tried: the machine is wider than his head (still behind it) and in a he hit the edge
 HEAD_42B = (806.0, 318.7)           # his head in world units on DON_37 (dry-measured in the 4.2b wide)
 
@@ -81,7 +83,12 @@ def beats(sid, t, dur):
         sp["cam"] = (hx + dx_ + 10, hy + 40, z * 1.6 * 1.08)      # +10: Pam out (the cut to 4.4a: a 273 px jump)
         sp["hands"] = "client: -, point; don: palm, palm; pam: quiet, -"   # the close: Pam's near hand, his hook only
         sp["edge_ok"] = True                                  # the Client's hook (and mug) from the left edge (Tomas "proceed")
-        if t < 0.25:                                          # his palms; eyes up to Father (off left); the line; a forced
+        if MUG_GLANCE[0] and t < 0.30:                        # v11 (outside review B): his palms, a glance at the Client's
+            lk = mix2((0, 1.0), MUG_LOOK, ease(seg(t, 0.08, 0.18)))   # mug (the praise is about it), then up to Father
+            lk, face = lk, "neutral"
+        elif MUG_GLANCE[0] and t < 0.40:
+            lk, face = mix2(MUG_LOOK, (-1.5, -0.4), ease(seg(t, 0.30, 0.40))), "neutral"
+        elif t < 0.25:                                        # his palms; eyes up to Father (off left); the line; a forced
             lk, face = (0, 1.0), "neutral"                    # smile after it
         elif t < 0.40:
             lk, face = mix2((0, 1.0), (-1.5, -0.4), ease(seg(t, 0.25, 0.40))), "neutral"

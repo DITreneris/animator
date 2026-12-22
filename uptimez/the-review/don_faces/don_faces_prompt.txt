@@ -1,0 +1,7 @@
+Edit the attached image don_head_blank.png: the head and shoulders of a bald cartoon man in a flat paper cut-out style (thick dark-brown outlines, flat colours, no shading, no nose). He wears a grey headset with a black microphone, a single curl of hair on top, a navy vest over a white shirt and a name badge DON. His face is empty: draw ONLY his face onto it, in the same style: eyes, eyebrows and mouth. Keep everything else exactly as it is: the head's shape and size, the shine on his scalp, the headset, the curl, the clothes, the badge, the background, the framing.
+
+The face style (his own, from the attached don_face_bank_29.png): two eyes drawn as white shapes with a thick dark outline and a round dark pupil; short thick dark eyebrows; a simple mouth line or a dark open mouth; no nose, no cheeks lines, no teeth unless he laughs. The eyes sit on the face's middle line, a little apart; the mouth a third of the way down from the eyes to the chin.
+
+The expression: [EXPRESSION]
+
+Return one picture the size and framing of don_head_blank.png.

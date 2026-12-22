@@ -25,7 +25,7 @@ import rv_film4_life as L
 import rv_board4 as B
 import robot_ps as rp
 
-V = "v6"
+V = "v7"
 ease, seg, lerp = F.ease, F.seg, F.lerp
 
 SHOTS = [("6.1", 1.00, []), ("6.2", 1.20, []), ("6.3a", 0.70, []), ("6.3b", 0.40, []), ("6.4", 0.90, []),
@@ -166,6 +166,7 @@ AIM = (30.0, (728, 720), (640, 460, 830, 745), (-50, 45))   # D-point: turned al
 AIM_FROM = (0.0, (0, 0))                                     # the cut's rise: the finger up, as painted
 
 
+CAM_63A_DY = [16.0]                # v11 (outside review B, 21 Dec): the UPTIMEZ INC. logo cut by 6.3a's top edge
 POINT_V2 = [True]                 # 21 Dec (Tomas A): D-point2's paint already aims the finger at the screen; no turn
 
 
@@ -294,7 +295,7 @@ def beats(sid, t, dur):
             ctx.append(patch(A2, "SOF_25", lambda keep: (sx - SOF_AIR, sf)))
             sp = A1.SHOTS["6.3a"]()                           # 6 units left, 6 % wider: room for her (at 14 / as drawn: CAST
             x, y, z = sp["cam"]                               # cut at the left edge)
-            sp["cam"] = (x - 6, y, z * 0.94)
+            sp["cam"] = (x - 6, y + CAM_63A_DY[0], z * 0.94)
             return sp, ctx
         sp = A1.SHOTS["6.3b"]()
         sp["pam_look"] = mix((0.2, 0.6), sp["pam_look"], u)
@@ -315,7 +316,7 @@ def beats(sid, t, dur):
         return sp, ctx
     if sid == "6.5":                                          # v2: the rise (the cut), then the finger turns along the
         import rv_gemini_hands as gh                          # forearm to the screen's middle and stops a finger short
-        gh.NUDGE["D-point"] = (0.0, -3.0 * ease(seg(t, 0.2, 1.0)))
+        gh.NUDGE["D-point"] = (0.0, -3.0 * ease(seg(t, 0.2, 1.0)))   # (D-point3: no slide; its arm is the rig's)
         ctx.append(wrist(ease(seg(t, 0.10, 0.60))))
         ctx.append(dawn_face(brow_up=3.0))
         ctx.append(don_face_look(lambda end: (1.0, -0.4)))
@@ -421,6 +422,9 @@ def beats(sid, t, dur):
         ur = seg(t, 0.15, 1.0)                                # v5 (cold test 2: behind Don it "vanished"): from 0.15, in front                                # left, past the throne's foot and behind Don (his plane is
         xr = ax + (EXIT_X - ax) * ur * ur                     # nearer): 7.1a has no robot, so it leaves, not vanishes
         tilt = -0.08 * math.sin(math.pi * min(1.0, ur * 1.6))
+        if EXIT_LEAN[0]:                                      # v11 (outside review A): a small lean back as it starts, then
+            tilt = (0.05 * math.sin(math.pi * seg(t, 0.15, 0.27))         # it leans into the roll as it speeds up
+                    - EXIT_LEAN[0] * ease(seg(t, 0.24, 0.55)))            # and holds the lean out of the frame
 
         fr = af + 34 * ease(seg(t, 0.15, 0.45))              # a step nearer the camera than Don's feet (528): in front
 
@@ -438,8 +442,15 @@ def beats(sid, t, dur):
 
 
 import rv_props as _pr
-_pr.CEO_FACE[0] = 1.35            # v6 (outside review 2): Don's face on APPROVER: CEO +35 %
+_pr.CEO_FACE[0] = 1.35
+POINT3 = [True]                   # v11 (21 Dec, Tomas "darom"): 6.5/6.6 on the raised-point row's arm (84/75) with
+if POINT3[0]:                     # Gemini's D-point3 hand; False = v10 (D-point2)
+    import rv_board4_act6 as _B6
+    import rv_gemini_hands as _gh6
+    _B6.TIP_POSE[0] = (-8, 0, 84, 75)
+    _gh6.POSES_ON.add("D-point3")            # v6 (outside review 2): Don's face on APPROVER: CEO +35 %
 SOF_AIR = 12
+EXIT_LEAN = [0.15]                # v11 (21 Dec): 6.10b's lean into the exit (radians); 0 = v10's hump
 EXIT_X = 240.0                    # 6.10b: past WX's left edge (480 - 540/2/1.3 = 272) by the robot's width
 
 
