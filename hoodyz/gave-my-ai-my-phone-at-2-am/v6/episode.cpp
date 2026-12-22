@@ -55,7 +55,18 @@ void v7keys(int f){
  }
  else if(f>=SC_DRAWER_END&&f<SC_DRAWER_END+15)key("E");
  else if(f>=SC_DESK_2_END+18&&f<SC_HER_ROOM_1_END){key("C1");if(herBirdFn)herBirdFn();}
- else if(f>=SC_REACTION_1_END&&f<SC_HER_ROOM_2_END)key(f<349?"C1":"C2");
+ else if(f>=SC_REACTION_1_END&&f<SC_HER_ROOM_2_END){
+   // her "ye" (outside audit): reads his note (C1), writes "ye" (W, word revealed left to right), her AI snatches
+   // the pencil (S), she looks at her empty hand (E), deadpan at her AI (D). Full Gemini plates, pose to pose.
+   auto plate=[&](const char* k,double clipx=-1){ save();T(0,280);S(.5,.5);
+     if(clipx>=0){cairo_rectangle(g,0,0,clipx,1080);cairo_clip(g);}
+     cairo_set_source_surface(g,v7layer(std::string("yeplate_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest(); };
+   if(f<350)key("C1");
+   else if(f<362){plate("W");plate("Wtext",355+205*e(f,350,360));}
+   else if(f<368)plate("S");
+   else if(f<376)plate("E");
+   else plate("D");
+ }
 }
 void scene(int f,bool second){
  if(f<SC_PHONE_END)phoneShot(f);
@@ -66,7 +77,7 @@ void scene(int f,bool second){
  else if(f<SC_ANSWER_END)answer(f-216);
  else if(f<SC_SILL_1_END)sill(sillLocal(f));
  else if(f<SC_REACTION_1_END)reaction(reactionLocal(f),reactionHeartLocal(f));
- else if(f<SC_HER_ROOM_2_END)herRoom(204+f-SC_REACTION_1_END);
+ else if(f<SC_HER_ROOM_2_END)herRoom(V7?204+std::min(f-SC_REACTION_1_END,2):204+f-SC_REACTION_1_END);   // v7: her AI stays asleep until the Gemini plates take over
  else if(f<SC_SILL_2_END)sill(sillLocal(f));
  else if(f<SC_REACTION_2_END)reaction(reactionLocal(f),reactionHeartLocal(f));
  else if(f<SC_DESK_3_END)sceneDesk(f-76);

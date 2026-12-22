@@ -206,9 +206,12 @@ def palm_out(at,pan):
     noise(1435,425,at+.41,.007,.123,pan,True)
     tone(748,at+4,.047,.067,pan,sweep=-1220)
     tone(350,at+4.35,.063,.078,pan,sweep=-690)
-palm_out(344.7,.43)
-noise(390,217,354,.009,.29,.26,True)
-noise(492,299,364,.021,.28,.22,True)
+if not V7:   # v7: her room 2 is the Gemini 'ye' beat now; its sounds are the snatch at 362
+    palm_out(344.7,.43)
+    noise(390,217,354,.009,.29,.26,True)
+    noise(492,299,364,.021,.28,.22,True)
+else:
+    pencil(350,360,.03,.25)   # she writes
 # Both hands get the very same pencil tap, swapped left to right.
 def transfer_sample():
     global y
@@ -221,7 +224,7 @@ def transfer_sample():
     y=bed
     return roll
 tap=transfer_sample()
-for f,side in [(376,1),(508,-1)]:
+for f,side in ([(508,-1)] if V7 else [(376,1),(508,-1)]):
     y[f*1600:(f+5)*1600]+=tap[:,::side]
 noise(538,237,379.4,.024,.18,.38,True)
 # Nobody speaks over the disappearing birds.
@@ -290,7 +293,7 @@ tone(1568,606.7,.095,.35,.08,.0013,-11)
 tone(3134,606.7,.024,.15,.08,.0011,-18)
 tone(2093,608.3,.069,.29,.12,.001,-15)
 if V7:
-    noise(3200,1700,349,.07,.045,.3); tone(880,349,.09,.06,.3,sweep=2400); noise(900,500,349.6,.03,.08,.3)
+    noise(3200,1700,362,.07,.045,.3); tone(880,362,.09,.06,.3,sweep=2400); noise(900,500,362.6,.03,.08,.3)
 A=y.copy()
 
 # B. The last tap is the same one as the two confiscated pencils.
