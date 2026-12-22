@@ -48,10 +48,10 @@ SHOTS = [                      # (mark, pid or None, Don's face from os32_don_fa
     ("4.2b", "AT_DOOR", [("pam_door", "OS-P2"), ("client_stop", None)], "Client: K1, hand in the pocket"),
     ("4.3a", "FILE:batch2/c4seq/C4_02_al.png", [], "CLIENT_PIECE: Gemini frames"),
     ("4.3s", "CLIENT_PIECE", [("client", "OS-C5")], "the 7 up (was CLIENT_CU)"),
-    ("4.4", "AT_DOOR", [("pam_door", None), ("client_stop", None)], ""),
+    ("4.4", "PAM_ROBOT", [("pam_door", None), ("client_stop", "OS-C8"), ("robot_step", None)], "robot steps; C: OS-C8"),
     ("5.1", "AT_DOOR", [("pam_door", "OS-P3"), ("client_stop", "OS-C6")], "both phones"),
     ("5.4d", "DON_CU", [("robot", None), ("don", None, 117)], "Customer success. 117"),
-    ("6.1", "CLIENT", [("client_stop", "OS-C6")], "camera at stage 5"),
+    ("6.1", "CLIENT_STOP", [("client_stop", "OS-C7")], "phone at his chest (OS-C7, grill 22 Dec)"),
     ("6.5", "SOFIA", [("sofia", "OS-S2")], ""),
     ("6.6a", "DON", [("robot", None), ("don", "OS-D8", 119)], "the clutch: 119"),
     ("6.6", "WIDE", [("sofia", "OS-S1"), ("robot", None), ("don", "OS-D1", 101)], "the end = frame 0"),
@@ -88,19 +88,39 @@ def _work_cam(pid):
     return p["_cam"]
 
 
-def _moved_cut(pid, cam):
+def _moved_cut(pid, cam, mark=None):
+    """the cut from its work camera into cam; mark (opt-in, 22 Dec): a pose cut on another mark of the same person
+    is moved and scaled about the feet as the rig is (r = the marks' scale ratio)"""
     cut = Image.open(os.path.join(GEM, "" if pid in B1 else "batch2", "%s_cut.png" % pid)).convert("RGBA")
     c1x, c1y, z1 = _work_cam(pid)
     c2x, c2y, z2 = cam
-    k = z2 / z1
-    bx = HI * (270 + (c1x - c2x) * z2) - 270 * HI * k
-    by = HI * (480 + (c1y - c2y) * z2) - 480 * HI * k
+    pm = G.POSES[pid]["mark"]
+    if mark is None or mark == pm:
+        k = z2 / z1
+        bx = HI * (270 + (c1x - c2x) * z2) - 270 * HI * k
+        by = HI * (480 + (c1y - c2y) * z2) - 480 * HI * k
+    else:
+        xp, fp, _ = O.MARKS[pm]; xm, fm, _ = O.MARKS[mark]
+        r = _scale(mark) / _scale(pm)
+        k = z2 * r / z1
+        bx = HI * 270 + HI * z2 * (xm - xp * r - c2x) + HI * z2 * r * (c1x - 270 / z1)
+        by = HI * 480 + HI * z2 * (fm - fp * r - c2y) + HI * z2 * r * (c1y - 480 / z1)
     return cut.transform((W, H), Image.AFFINE, (1 / k, 0, -bx / k, 0, 1 / k, -by / k), Image.BICUBIC)
 
 
-def person(mark, pid, cam, face=None):
+def person(mark, pid, cam, face=None, look=None):
     import contextlib
     import os32_don_faces as DF
+    if _who(mark) in ("client", "pam") and pid and (isinstance(face, str) or look is not None):
+        p = G.POSES[pid]; keep = dict(p)                 # opt-in (22 Dec, review 4-5): the rig's face and eyes
+        if isinstance(face, str):
+            p["face"] = face
+        if look is not None:
+            p["look"] = look
+        try:
+            return _person(mark, pid, cam)
+        finally:
+            p.clear(); p.update(keep)
     with (DF.face(face) if face else contextlib.nullcontext()):
         return _person(mark, pid, cam)
 
@@ -119,21 +139,25 @@ def _person(mark, pid, cam):
     OC._shadow(k, p.get("who", "don"), x, feet, sc)
     with BH.no_hands():
         o = G._rig(p.get("who", "don"), k, x, feet, sc, p)
-    if p.get("prop"):
+    if p.get("prop") and not p.get("prop_in_cut"):     # opt-in (22 Dec, OS-C7): the prop is Gemini's, in the cut
         p["prop"](k, o)
+    if p.get("who") == "client":                       # review 22 Dec point 4 (opt-in, os32_pocket.ON)
+        import os32_pocket as PK
+        if PK.ON[0]:
+            PK.draw(k, x, feet, sc)
     c.restore()
-    return [_img(s), _moved_cut(pid, cam)]
+    return [_img(s), _moved_cut(pid, cam, mark)]
 
 
-def shot(name, cam_name, cast):
+def shot(name, cam_name, cast, day=None):
     if cam_name.startswith("FILE:"):
         return Image.open(os.path.join(GEM, cam_name[5:])).convert("RGBA").resize((W, H))
     cam = O.CAMS[cam_name][0]
     s, c, k = _surf()
-    c.save(); R.view(c, *cam); O.room(k); c.restore()
+    c.save(); R.view(c, *cam); O.room(k, day=day); c.restore()     # day: opt-in (22 Dec, review 7a), default THU
     im = _img(s)
     for m in sorted(cast, key=lambda m: O.MARKS[m[0]][1]):         # further back (feet higher) first
-        for lay in person(m[0], m[1], cam, m[2] if len(m) > 2 else None):
+        for lay in person(m[0], m[1], cam, m[2] if len(m) > 2 else None, m[3] if len(m) > 3 else None):
             im.alpha_composite(lay)
     return im
 

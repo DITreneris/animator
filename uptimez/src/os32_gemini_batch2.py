@@ -84,6 +84,10 @@ def p_phone_two(k, o):                         # both hands round one phone at t
     (lx, ly), (rx, ry) = _hands(o); phone(k.c, (lx + rx) / 2, (ly + ry) / 2 - 8, 0.0, h=28)
 
 
+def p_phone_chest(k, o):                       # 6.1 (grill 22 Dec): at his chest, its back to us (he reads and types)
+    hx, hy = _hands(o)[1]; phone(k.c, hx - 2, hy - 8, -0.12, face=False)
+
+
 def p_phone_down(k, o):                        # face down on the desk under the screen-left palm
     hx, hy = _hands(o)[0]; phone(k.c, hx, hy + 2, 1.45, face=False)
 
@@ -131,6 +135,27 @@ def p_clip_under(k, o):                        # the clipboard under her screen-
     c.rectangle(-9, -24, 18, 48); c.set_source_rgb(0.62, 0.45, 0.28); c.fill_preserve()
     c.set_source_rgb(*kit.INK); c.set_line_width(1.3); c.stroke()
     c.rectangle(-7, -20, 14, 40); c.set_source_rgb(*PAPER); c.fill()
+    c.restore()
+
+
+def p_clip_show(k, o):                         # 6.5 (review 22 Dec 1e): the clipboard held out at chest height in her
+    import math                                   # screen-right hand, its page to us: a big star and 1/5 (the post's own)
+    (rx, ry) = _hands(o)[1]
+    c = k.c
+    c.save(); c.translate(rx + 4, ry - 14); c.rotate(-0.10)
+    c.rectangle(-15, -24, 30, 44); c.set_source_rgb(0.62, 0.45, 0.28); c.fill_preserve()
+    c.set_source_rgb(*kit.INK); c.set_line_width(1.3); c.stroke()
+    c.rectangle(-12.5, -19, 25, 36); c.set_source_rgb(*PAPER); c.fill()
+    c.rectangle(-5, -26, 10, 5); c.set_source_rgb(0.72, 0.72, 0.75); c.fill_preserve()
+    c.set_source_rgb(*kit.INK); c.set_line_width(0.9); c.stroke()
+    pts = []
+    for i in range(10):                           # the star
+        r = 6.5 if i % 2 == 0 else 2.7
+        a = -math.pi / 2 + i * math.pi / 5
+        pts.append((r * math.cos(a), -8 + r * math.sin(a)))
+    c.move_to(*pts[0]); [c.line_to(*p_) for p_ in pts[1:]]; c.close_path()
+    c.set_source_rgb(1.0, 0.75, 0.0); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(0.8); c.stroke()
+    kit.text(kit.Ctx(c, 0), "1/5", 0, 9, 10, kit.INK, bold=True)
     c.restore()
 
 
@@ -195,7 +220,24 @@ B2 = {
                   ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 7, "client_H7_ref.png"),
                   what=("his hand on the right of the image holds his phone out in front of him, the screen toward us, "
                         "palm behind, thumb on the edge; the other hand hangs relaxed.")),
-    "OS-P4": None,                              # open: Pam's desk top is below her reach in DESK (stage 5 staging)
+    "OS-C7": dict(on_top=True, prop_first=True, prop_in_cut=True, cut_r=30, who="client", mark="client_stop", others=[], pose=(-8, 0, 15, -120),
+                  face="plain", prop=p_phone_chest, job="phone_grip", prop_name="phone",
+                  ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 7, "client_H7_ref.png"),
+                  what=("his hand on the right of the image holds his phone at his chest, its back toward us, his "
+                        "fingers round the back of the phone and his thumb over its top edge as if typing on the "
+                        "screen he looks at; the other hand hangs relaxed.")),   # 6.1 (grill 22 Dec 06:31)
+    "OS-C8": dict(who="client", mark="client_stop", others=[], pose=(-8, 0, 8, 0), face="plain", prop_name="jacket",
+                  job="quiet", ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 7, "client_H7_ref.png"),
+                  what=("both his hands hang relaxed at his sides, a small gap from his body, the thick fingers loosely "
+                        "curled, the thumbs forward, no fists.")),   # 4.4 (22 Dec 06:39): K1 read badly in PAM_ROBOT
+    "OS-P2b": dict(who="pam", mark="pam_door", others=["client_stop"], pose=(12, 80, 8, 0), face="neutral",
+                   prop_name="cardigan", job="point", frame_h=0.85,
+                   ref=("pam_gemini/library_v1/pam_library_D_basic.png", 7, "pam_D7_ref.png"),
+                   what=("the hand on the LEFT of the image, across her body at her waist, points ONE straight index finger at the big man's jacket "
+                         "pocket, the other fingers curled, the thumb over them; her other hand hangs relaxed.")),
+                   # 4.2b (review 22 Dec, Tomas "daryk"): the corner is in his jacket pocket on the far side, not
+                   # his trousers on the near side (OS-P2 pointed there, its finger hidden behind his arm)
+    "OS-P4": None,                              # 6.3i: an insert of the desk top (os32_desk_insert), not this rig frame
     "_OS-P4": dict(who="pam", mark="pam", others=[], pose=(-35, -60, 8, 0), face="neutral",
                   prop=p_phone_down, job="palm", prop_name="phone face down",
                   ref=("pam_gemini/library_v1/pam_library_D_basic.png", 16, "pam_D16_ref.png"),
@@ -211,12 +253,26 @@ B2 = {
                   ref=("sofia_gemini/library_v1/sofia_library_A_phone_docs.png", 16, "sofia_A16_ref.png"),
                   what=("both hands hang relaxed at her sides, the clipboard pressed under her arm on the right of the "
                         "image.")),
+    "OS-S3": dict(on_top=True, prop_first=True, prop_in_cut=True, cut_r=48, who="sofia", mark="sofia", others=[],
+                  pose=(-8, 0, 40, 115), face="deadpan", tablet=None, prop=p_clip_show, job="clutch",
+                  prop_name="clipboard", frame_h=0.6,
+                  ref=("sofia_gemini/library_v1/sofia_library_A_phone_docs.png", 14, "sofia_A14_ref.png"),
+                  what=("the hand on the right of the image holds the clipboard out at chest height by its right edge, "
+                        "fingers behind it and the thumb on its front, its page with the star and 1/5 toward us; the "
+                        "other hand hangs relaxed.")),   # 6.5 (review 22 Dec 1e, Tomas "darom"): she shows the result
 }
 
 
 def _rig(who, k, x, feet, sc, p):
     if who == "sofia":
         import sofia_cs
+        pose = p["pose"]
+        if isinstance(pose, tuple):                     # opt-in (22 Dec, OS-S3): arm angles as a pose of its own
+            import sofia_ss, sofia_bc, sofia_ob
+            name = "os32_%d_%d_%d_%d" % pose
+            for mod in (sofia_ob, sofia_bc, sofia_ss):   # each layer of sofia_cs reads its own POSES
+                mod.POSES.setdefault(name, pose)
+            p = dict(p, pose=name)
         return sofia_cs.sofia(k, x, feet, sc, p["pose"], p.get("face", "smile"), badge=False,
                               tablet_kind=p.get("tablet", "auto"))
     return G._rig_orig(who, k, x, feet, sc, p)

@@ -71,6 +71,7 @@ MARKS = {
     "pam_door": (270, MID, 0.54),    # 4.1, 2a v2: 32 right, her head clear of the ficus
     "client_turn": (296, 505, 0.52), # R3 (stop 3, Tomas 21 Dec 20:52 "proceed" on option 1): two steps toward the
                                      # door before Pam cuts in; never held with Pam on her mark (he would cover her)
+    "robot_step": (470, 480, 0.48),  # 4.4 (Tomas 22 Dec "1"): one roll forward and right of the Client, clear of him
     "client_stop": (372, 495, 0.52), # where R3's turn ends: Pam in his way, a line nearer than her; 2a v2: 42 right,
                                      # the two apart (audit: "siluetai liečiasi")
 }
@@ -80,6 +81,7 @@ SET_WALKS = {                        # walks the set gate allows, by shot (stage
     "R2": ("client_stop", "client_door"),   # stop 3 (21 Dec): he leaves from where 6.1 left him
     "R3": ("client", "client_turn"),       # he heads for the door (left)
     "R3b": ("client_turn", "client_stop"), # Pam in his way, "Wait." and the STOP palm: he steps back (right)
+    "4.4": ("robot", "robot_step"),  # 22 Dec: the robot rolls a step before its line (FOUND BY: HUMAN)
     "3.3": ("don", "don_present"),   # Don walks to the Client with the printout (3.1 -> 3.3), and back after 3.5b  # he turns for the door; Pam steps into his way at pam_door with the roll
 }
 
@@ -120,6 +122,11 @@ CAMS = {
     "PAM": ((270.0, 366.5, 4.092), "FS: Pam at the door (5.2a)"),
     "DESK": ((730.0, 316.6, 3.693), "FS: Pam back at her desk (6.3)"),
     "SOFIA": ((345.0, 366.5, 4.092), "FS: Sofía (6.5)"),
+    "PAM_ROBOT": ((368.0, 443.0, 2.0), "FS: Pam, the Client and the robot one step forward (4.4: FOUND BY: HUMAN, its "
+                  "arrow at Pam; Tomas 22 Dec 06:37 '1': the robot rolls to robot_step, at its own mark the Client hid it)"),
+    "SOFIA_MS": ((362.0, 352.0, 5.0), "M: Sofía showing the clipboard toward Don (6.5, review 22 Dec 1e)"),
+    "CLIENT_STOP": ((372.0, 384.0, 3.139), "FS: the Client at client_stop (6.1, phone at his chest; CLIENT is his act-3 "
+                    "mark and cut him at x 372)"),
     "CLIENT_PIECE": ((321.3, 356.2, 3.376), "M: the Client with the 7 up (4.3a, 4.3s): OS-C5's frame, Tomas's 4.3a "
                      "Gemini frames drawn on it (stop 3, 21 Dec: CLIENT_CU showed no hand)"),
 }

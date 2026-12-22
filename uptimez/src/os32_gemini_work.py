@@ -81,7 +81,11 @@ def _rig(who, k, x, feet, sc, p):
     if who == "don":
         return don_ps.don(k, x, feet, sc, pose=p["pose"], face=p.get("face", "neutral"), hands=p.get("hands"))
     if who == "pam":
+        if "look" in p:                                    # opt-in (22 Dec, review 4: Pam's eyes to his pocket)
+            return pam_mf.pam(k, x, feet, sc, pose=p["pose"], face=p.get("face", "neutral"), badge=False, look=p["look"])
         return pam_mf.pam(k, x, feet, sc, pose=p["pose"], face=p.get("face", "neutral"), badge=False)
+    if "look" in p:                                        # opt-in (22 Dec): the Client's eyes
+        return client_ob.client(k, x, feet, sc, pose=p["pose"], face=p.get("face", "plain"), badge=False, look=p["look"])
     return client_ob.client(k, x, feet, sc, pose=p["pose"], face=p.get("face", "plain"), badge=False)
 
 
@@ -245,7 +249,13 @@ def cut(pid, gem, outdir):
     method), kept only round the rig's hand points; tone matched on what both share"""
     import numpy as np
     from scipy import ndimage
-    base_s, o = work(pid, outdir, hands=False)
+    pp = POSES[pid]; _prop = pp.get("prop")
+    if pp.get("prop_in_cut"):                         # opt-in (22 Dec, OS-C7): the base has no prop, so the
+        pp["prop"] = None                               # paint's prop is cut out with the hand (one prop, one hold)
+    try:
+        base_s, o = work(pid, outdir, hands=False)
+    finally:
+        pp["prop"] = _prop
     W, H = 540 * HI, 960 * HI
     base = np.ndarray((H, base_s.get_stride() // 4, 4), np.uint8, base_s.get_data())[:, :W, :3][..., ::-1].astype(np.int16)
     full = np.asarray(Image.open(os.path.join(outdir, "%s_work.png" % pid)).convert("RGB")).astype(np.int16)
