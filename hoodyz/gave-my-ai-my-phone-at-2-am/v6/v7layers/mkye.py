@@ -34,3 +34,8 @@ for n,q in [('S',[[185,666],[171,522],[378,501],[393,646]]),('D',[[193,671],[182
     p=np.array(Image.open(f'yeplate_{n}.png')); p[...,:3]=write_note(p[...,:3],q); Image.fromarray(p).save(f'yeplate_{n}.png')
 # round 2 (audit): R1 tug of war, R2 robot lifts the pencil and her fingers stay pinched, R3 slow deadpan look
 for n in ['R1','R2','R3']: save(L(n),n)
+# W2 (regenerated to match R1-R3: small "ye", "u up?" on the desk): bare pad + text revealed left to right
+W2=L('W2'); t2=textmask(W2,465,766,550,832); t2d=cv2.dilate(t2.astype(np.uint8),np.ones((5,5),np.uint8))>0
+A2=W2.astype(int); padc=np.median(A2[760:835,440:620][(A2[760:835,440:620,0]>225)&(A2[760:835,440:620,2]<180)],0)
+b2=W2.copy(); b2[t2d]=padc.astype(np.uint8); save(b2,'W2')
+Image.fromarray(np.dstack([W2,(t2d*255).astype(np.uint8)])).save('yeplate_W2text.png')

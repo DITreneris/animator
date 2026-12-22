@@ -62,7 +62,7 @@ void v7keys(int f){
      if(clipx>=0){cairo_rectangle(g,0,0,clipx,1080);cairo_clip(g);}
      cairo_set_source_surface(g,v7layer(std::string("yeplate_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest(); };
    if(f<350)key("C1");
-   else if(f<362){plate("W");plate("Wtext",355+205*e(f,350,360));}
+   else if(f<362){plate("W2");plate("W2text",465+90*e(f,350,360));}
    else if(f<367)plate("R1");   // tug of war: both hold the pencil
    else if(f<375)plate("R2");   // it's gone up; her fingers still pinch nothing
    else plate("R3");            // the slow deadpan look at her AI
