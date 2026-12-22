@@ -3,18 +3,22 @@ from math import degrees
 import unittest
 from motion import *
 
-TIMES = sorted(set(range(630)).union(cue(n) for n in range(COUNT)))
+# r2: cues past 606 are the warped loop clock (loopback.py); the motion functions
+# are only ever called with the original cues, so test those.
+TIMES = sorted(set(range(630)).union(c for c in (cue(n) for n in range(COUNT)) if c<630))
 
 
 class Mint(unittest.TestCase):
     def test_edit(self):
-        self.assertEqual(COUNT,480)
-        self.assertEqual(cue(COUNT),630)
+        self.assertEqual(COUNT,frame(630+138))
+        self.assertEqual(cue(COUNT),630+138)
         for n in range(COUNT):
             self.assertLess(cue(n),cue(n+1))
             self.assertEqual(frame(cue(n)),n)
-        for m in range(520,559):self.assertEqual(cue(m-158),m)
-        for m in range(561,631):self.assertEqual(cue(m-150),m)
+        # r5: the take and everything after it stay at unit speed, on whole frames
+        a=520-frame(520);b=561-frame(561)
+        for m in range(520,559):self.assertEqual(cue(m-a),m)
+        for m in range(561,631+138):self.assertEqual(cue(m-b),m)
         self.assertEqual(frame(561)-frame(558),11)
         for k in list(STRIKES[1:])+[j for l in LOADS for j in (*l.small,*l.big,l.mid,l.top,l.up)]:
             self.assertEqual(cue(frame(k)),k)
@@ -252,16 +256,19 @@ class Mint(unittest.TestCase):
             self.assertEqual(last_coin(t),chest(t))
             self.assertEqual(relief(t),1)
             self.assertEqual(working_hand(t),working_hand(557))
-        self.assertGreater(last_look(568)[1],0)
-        self.assertLess(last_look(576)[1],0)
+        # r3b: the empty palm, the coin going into the slot, MY AI's face, then (reaction beat) us.
+        self.assertGreater(last_look(561)[1],0)
+        self.assertGreater(last_look(574)[0],last_look(561)[0])
+        self.assertLess(last_look(587)[1],0)
+        self.assertEqual(last_look(589),(0.,0.))
         self.assertLess(frame(574),frame(589))
 
     def test_platform_is_in_front_of_belt(self):
         from episode import stage,picture
         from PIL import Image
         bg=stage()
-        for n in [28,48,156,254,268,352]:
-            t=cue(n)
+        for c in [40.5,69.67,228.4,369.0,387.85,504.43]:   # r5: E's checked cues (frames moved with the faster rides)
+            t=cue(frame(c))
             sf=picture(t,bg)
             sf.flush()
             im=Image.frombuffer('RGB',(1080,1920),sf.get_data(),'raw','BGRX',sf.get_stride(),1)

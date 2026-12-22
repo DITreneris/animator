@@ -1,0 +1,46 @@
+{
+ "2.1a_sofia": {
+  "shot": "2.1a",
+  "who": "SOFIA",
+  "text": "The Client. Of course.",
+  "given": null,
+  "note": "dry, to herself as the compact snaps shut and she sees him come in: a rival noted, not a crush",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.38,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "The client, of course.",
+     "The client, of course.",
+     "The client, of course."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.22,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "The client, of course.",
+     "The client, of course.",
+     "The client, of course."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.2,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "The client, of course.",
+     "The client, of course.",
+     "The client, of course."
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick": "C"
+ }
+}

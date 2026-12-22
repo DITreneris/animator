@@ -1,0 +1,156 @@
+{
+ "1.7_father": {
+  "shot": "1.7",
+  "who": "FATHER",
+  "text": "Check his office.",
+  "given": null,
+  "note": "calm, under Don's portrait, eyes up at it; an order, not a question | C heard 3/3 with the line before (See you soon.); alone base.en loops on 'check' (the low voice)",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.84,
+    "ok": 0,
+    "exact": 0,
+    "asr": [
+     "check check check check check check check check check check check",
+     "check check check check check check check check check check check check",
+     "check check"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.66,
+    "ok": 1,
+    "exact": 1,
+    "asr": [
+     "check his office.",
+     "check",
+     "check his"
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 1.51,
+    "ok": 0,
+    "exact": 0,
+    "asr": [
+     "check check check check check check check check check",
+     "Check his check check check check check check check check",
+     "check check check"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick": "C"
+ },
+ "3.2_don": {
+  "shot": "3.2",
+  "who": "DON",
+  "text": "Mm… boom.",
+  "given": "Mm. Boom.",
+  "note": "asleep, a content mumble while the guard looks him over | D given 'Mmm... boom.' (16 Dec): A-C's 'Mm.' heard as 'A man'; D heard \"MMM's boom\" 3/3",
+  "takes": {
+   "A": {
+    "speed": 0.76,
+    "len": 1.46,
+    "ok": 0,
+    "exact": 0,
+    "asr": [
+     "A-M-Boom",
+     "A-M-Boom",
+     "A-M-Boom"
+    ]
+   },
+   "B": {
+    "speed": 0.82,
+    "len": 1.34,
+    "ok": 0,
+    "exact": 0,
+    "asr": [
+     "A man boom",
+     "A man boom",
+     "Amen Boom"
+    ]
+   },
+   "C": {
+    "speed": 0.88,
+    "len": 1.34,
+    "ok": 0,
+    "exact": 0,
+    "asr": [
+     "A man boom",
+     "A man boom",
+     "A man boom"
+    ]
+   },
+   "D": {
+    "speed": 0.82,
+    "len": 1.4,
+    "ok": 3,
+    "exact": 0,
+    "asr": [
+     "MMM's boom",
+     "MMM's boom",
+     "MMM's boom"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick": "D"
+ },
+ "3.3_pam": {
+  "shot": "3.3",
+  "who": "PAM",
+  "text": "Coffee?",
+  "given": null,
+  "note": "polite, helpful, to the guard bent over her machine | D = C with its first 20 ms cut, 8 ms fade (16 Dec): C's onset was heard 'and coffee'; D 3/3 (v11 uses it)",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.0,
+    "ok": 0,
+    "exact": 0,
+    "asr": [
+     "and coffee",
+     "and coffee",
+     "and coffee"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.63,
+    "ok": 2,
+    "exact": 2,
+    "asr": [
+     "Coffee",
+     "and coffee",
+     "coffee"
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.63,
+    "ok": 2,
+    "exact": 2,
+    "asr": [
+     "Coffee",
+     "and coffee",
+     "coffee"
+    ]
+   },
+   "D": {
+    "speed": 1.02,
+    "len": 0.61,
+    "ok": 3,
+    "exact": 1,
+    "asr": [
+     "coffee",
+     "Coffee",
+     "coffee"
+    ]
+   }
+  },
+  "pick_by_ear": null,
+  "pick": "C"
+ }
+}

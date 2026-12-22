@@ -283,7 +283,8 @@ def _contact(x, gy, wx, side, hand, rot):
     cosv = (UP * UP + FO * FO - d * d) / (2 * UP * FO); return tg, math.degrees(math.acos(max(-1, min(1, cosv))))
 
 D4 = 250
-POSE4 = {1: ((124, 0), -1.2), 2: ((128, -6), -1.2), 3: ((132, 36), -1.2)}   # hands round (13 Dec): phase 3 (shot 11) the robot's raised elbows bent 36 deg, pointing out and down
+POSE4 = {1: ((124, 0), -1.2), 2: ((128, -6), -1.2), 3: ((116, 36), -1.2)}   # T7 (20 Dec, audit): phase 3's arms 132 -> 116 deg, out to the side, the women's fists off its head
+POSE4_T7 = [None]   # T7 (20 Dec): an opt-in phase-3 pose (the arms more out to the side, the women's fists off its head)   # hands round (13 Dec): phase 3 (shot 11) the robot's raised elbows bent 36 deg, pointing out and down
 TGT4 = {1: 160, 2: 148, 3: 136}                              # lifting = bending the elbows (the audit's phase 2: the contact stays, the elbows fold)
 
 def solve4(x=W / 2, gy=H - 120):

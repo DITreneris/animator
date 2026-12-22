@@ -1,0 +1,11 @@
+Attach two files:
+  1. point_1_7_work.png   (the frame to edit, 1080 x 1920)
+  2. point_1_7_ref_D6.png (the same grey-haired man in the red coat, pointing: the gesture to copy, mirrored)
+
+Edit the first attached image, point_1_7_work.png. Keep everything exactly as it is (same size 1080 x 1920, same camera, same flat cartoon style with dark outlines, same colours, same lighting, the two bodyguards in black suits and sunglasses with their hands folded, the gold-framed portrait above them, the UptimeZ sign, the bench, the dark glass door on the right edge), except for one change:
+
+- The grey-haired man in the middle (dark red long coat, black shirt, gold chain, a gold ring with a red stone): his LEFT arm (on the right side of his body as we see it) is raised to shoulder height and stretched out level to the right, the index finger pointing straight at the dark glass door on the right edge of the picture, the thumb up, the other three fingers curled, as in the second attached image (which shows the same gesture with the other arm, to the left: mirror it). His arm passes in front of the bodyguard on the right, at that bodyguard's chest height; the bodyguard stays as he is.
+- His face, his eyes and his other arm stay exactly as now; his right hand hangs by his side with the ring.
+- Same size, place and proportions for him as in the first image; only his left arm and hand change.
+
+Copy only the gesture from the second image, not its background or its size. No text, no logos, no brand names added.

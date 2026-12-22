@@ -43,11 +43,11 @@ SCENES = [
         # 1.5 s -> 1.0 + 1.0: the line needs ~1.0 s to reach "li—", and the slam needs its own second.
         dict(id="1.1pre", src="pre", t=1.0, hands="gemini", lines=[("1.1_sofia", "sofia", 0.1)]),
         dict(id="1.1", src="bld", t=1.0, hands="gemini"),
-        dict(id="1.2", src="bld", t=1.6, hands="father: quiet, quiet"),
-        dict(id="1.3", src="bld", t=2.0, hands="father: quiet, quiet"),
+        dict(id="1.2", src="bld", t=1.2, hands="father: quiet, quiet"),
+        dict(id="1.3", src="bld", t=1.5, hands="father: quiet, quiet"),
         # 1.4a 2.0 -> 2.4: Father's line (take C, 2.22 s) has its bubble here only (1.3 has no wall by him)
         dict(id="1.4a", src="bld", t=2.4, hands="father: quiet, quiet", lines=[("1.3_father", "father", 0.1)]),
-        dict(id="1.4b", src="bld", t=3.1, hands="father: quiet, quiet",
+        dict(id="1.4b", src="bld", t=2.4, hands="father: quiet, quiet",
              lines=[("1.4b_father", "father", 0.5)]),
         dict(id="1.5", src="bld", t=2.0, hands="gemini"),
         dict(id="1.6", src="bld", t=2.33, hands="father: quiet, quiet"),
@@ -57,8 +57,8 @@ SCENES = [
         dict(id="3.1a", src="office", t=0.6, hands="office"),
         dict(id="3.1b", src="office", t=0.9, hands="office"),
         dict(id="3.2", src="office", t=1.2, hands="office"),
-        dict(id="3.3", src="office", t=1.5, hands="office"),
-        dict(id="3.4a", src="office", t=1.2, hands="office"),
+        dict(id="3.3", src="office", t=1.2, hands="office"),
+        dict(id="3.4a", src="office", t=1.0, hands="office"),
         dict(id="3.4b", src="office", t=0.8, hands="office"),
         dict(id="3.5", src="office", t=1.5, hands="gemini"),
         dict(id="3.6", src="office", t=1.0, hands="office"),
@@ -67,15 +67,15 @@ SCENES = [
     ("2", "the building: Sofía and the Client ride up", [
         dict(id="2.1a", src="bld", t=1.2, hands="gemini"),          # Sofía powders, the Client at the door (Tomas "A")
         dict(id="2.1", src="bld", t=1.5, hands="gemini"),            # 2.0 -> 1.5: the arrival is set up in 2.1a (audit, 15 Dec)
-        dict(id="2.2", src="bld", t=1.5, hands="gemini"),
-        dict(id="2.3a", src="bld", t=1.0, hands="gemini"),           # 1.2 -> 1.0 (audit, 15 Dec)
-        dict(id="2.3b", src="bld", t=1.5, hands="gemini"),
-        dict(id="2.3c", src="bld", t=2.2, hands="gemini",
-             lines=[("2.3c_client", "client", 0.3), ("2.3c_sofia", "sofia", 1.35)]),
+        dict(id="2.2", src="bld", t=1.2, hands="gemini"),
+        # (16 Dec, ledger 123: the rhythm grill retimed 1.2, 1.3, 1.4a, 1.4b, 3.3, 3.4a, 2.2, 2.5)
+        # 2.3a (the ride) and 2.3c (the lines in the car) cut (grill 16 Dec, ledger 109): the lines once, in 2.4b
+        dict(id="2.3b", src="bld", t=2.1, hands="gemini"),       # 1.5 -> 2.1: + the third key, she primps, he presses
+
         dict(id="2.4", src="bld", t=1.3, hands="gemini"),        # the jam, wide
         dict(id="2.4b", src="bld", t=1.5, hands="gemini",         # the lines, closer
              lines=[("2.4_client", "client", 0.1), ("2.4_sofia", "sofia", 1.0)]),
-        dict(id="2.5", src="bld", t=2.0, hands="gemini"),
+        dict(id="2.5", src="bld", t=2.5, hands="gemini"),
     ]),
     ("K1", "E16's frame 0", [
         dict(id="K1", src="e16", t=2.0, hands="e16"),              # 1.0 -> 2.0: the punchline held (audit, 15 Dec)

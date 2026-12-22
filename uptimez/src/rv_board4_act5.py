@@ -49,14 +49,52 @@ def sofia_side(k):
 
 
 # ---- 5.1 R: the robot at its station, head up: "Yes." -----------------------------------------------------------------
+S51_V2 = [True]                 # 21 Dec (Tomas: "Sofía and the robot look glued, it climbs on her"; outside review D, b):
+ROBOT_51 = (152, STATION[1])    # the robot left of the plant's pot, drawn BEHIND her (v1 drew it after her: its arm and the
+SOF_51 = (256, A2.SOF_25[1])    # report lay on her chest), apart, a 3 deg lean to her; 16 % closer (R 2.15 -> 2.5), the
+S51_HOLD = [False]              # 21 Dec (cold test 3/3 "it hands her a paper"): no lean, the report held to its own
+                                # chest, its eyes up past her, hers on it. Opt-in (the film's 5.1); False: as before
+Z_51 = 2.5                      # report near the frame's middle; the plant at 80 %; contact shadows doubled. False: v1
+
+
 def s51():
+    if not S51_V2[0]:
+        def draw0(k):
+            h = {"sofia": sofia_side(k)}
+            o = A2.robot_with_report(k, *STATION, look=(0.4, -1.0), badge=False, out=False)
+            h["robot"] = o["head"]
+            return h
+        return dict(cam=A1._cam("R"), state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw0,
+                    hands="sofia: -, -", note="the robot at its station, head up: ROBOT: \"Yes.\"")
+    rx, fa = ROBOT_51
+    sx, fs = SOF_51
+    z = Z_51
+    cam = ((rx + sx) / 2 + (270 - 0.515 * 540) / z, 312.8 + 192 / z, z)   # the robot's antenna at 30 % of the height
+
     def draw(k):
-        h = {"sofia": sofia_side(k)}
-        o = A2.robot_with_report(k, *STATION, look=(0.4, -1.0), badge=False, out=False)
-        h["robot"] = o["head"]
-        return h
-    return dict(cam=A1._cam("R"), state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw,
-                hands="sofia: quiet, quiet", note="the robot at its station, head up: ROBOT: \"Yes.\"")
+        import rv_props as pr
+        c = k.c
+        B.contact(k, rx, fa, 26); B.contact(k, rx, fa, 18)
+        if S51_HOLD[0]:
+            with RL.no_badge():
+                o = rp.robot(k, rx, fa, 0.48, arms=((-8, 0), (14, -78)), look=(0.6, -1.0))
+            gx, gy = o["hands"][1]
+            p2.report(k, gx - 2, gy - 4, 0.6, u=0.0)
+            look_s = (-1.0, -0.2)
+        else:
+            c.save(); c.translate(rx, fa); c.rotate(math.radians(3.0)); c.translate(-rx, -fa)   # a lean toward her
+            try:
+                o = A2.robot_with_report(k, rx, fa, look=(0.4, -1.0), badge=False, out=False)
+            finally:
+                c.restore()
+            look_s = (-0.8, 0.6)
+        B.contact(k, sx, fs, 28); B.contact(k, sx, fs, 20)
+        hs = pr.sofia_ceo(k, sx, fs, A2.SOF_S, "stand", "knowing", look=look_s)["head"]   # her eyes down on the report
+        return {"robot": o["head"], "sofia": hs}
+
+    return dict(cam=cam, state=dict(tag="TODAY", chair="none", needle="orange"), behind=[], draw=draw,
+                hands="sofia: -, -", plant_fade=0.80,
+                note="the robot, apart from Sofía and behind her, leans to her with the report: ROBOT: \"Yes.\"")
 
 
 # ---- 5.2 L: it rolls to Father; the report unfurls from its chest over Don's shoes; Don steps back ---------------------
@@ -87,11 +125,30 @@ def s52():
 def s53():
     def draw(k):
         B.contact(k, S.MARKS["chair"][0], S.MARKS["chair"][1], 34)
-        of = rpo.father_folding(k, S.MARKS["chair"][0], S.MARKS["chair"][1], B.F_S, "A", chair_s=B.CS,
-                                look=(-0.6, 0.6), arms=(-30, -125, 30, -26), hold=(0,),
-                                chair_fn=lambda k_, x, f: p2.chair(k_, x, f, B.CS, "fixed"))
-        RL.held_sheet(k, of["held"][0], lambda k_, P: p2.invoice(k_, P[0], P[1] + 58 * 0.42, 0.42, ang=0.0),
-                      "the invoice", 19, 49, pose="PINCH")
+        import rv_gemini_hands as gh
+        gem = "FS3" in gh.POSES_ON                             # 20 Dec (step 7, G3): both hands = the Gemini paint
+        rec = gh.record_father() if gem else None
+        if gem:
+            rec.__enter__()
+        try:
+            of = rpo.father_folding(k, S.MARKS["chair"][0], S.MARKS["chair"][1], B.F_S, "A", chair_s=B.CS,
+                                    look=(-0.6, 0.6), arms=(-30, -125, 30, -26), hold=(0, 1) if gem else (0,),
+                                    chair_fn=lambda k_, x, f: p2.chair(k_, x, f, B.CS, "fixed"))
+        finally:
+            if gem:
+                rec.__exit__(None, None, None)
+        sheet = lambda k_, P: p2.invoice(k_, P[0], P[1] + 58 * 0.42, 0.42, ang=0.0)
+        if gem:                                                 # the invoice where the canon's hold puts it, no hand;
+            import canon_hands as ch_                           # then the painted hands over it
+            keep = ch_.sheet_hold; ch_.sheet_hold = lambda *a, **kw: None
+            try:
+                with rh.second_pass():
+                    RL.held_sheet(k, of["held"][0], sheet, "the invoice", 19, 49, pose="PINCH")
+            finally:
+                ch_.sheet_hold = keep
+            gh.paste_at(k, "FS3", rec)
+        else:
+            RL.held_sheet(k, of["held"][0], sheet, "the invoice", 19, 49, pose="PINCH")
         B.contact(k, ROBOT_AT[0], ROBOT_AT[1], 26)
         with RL.no_badge():
             o = rp.robot(k, ROBOT_AT[0], ROBOT_AT[1], 0.48, arms=((-8, 0), (70, 80)), look=(1, -0.3))
@@ -265,12 +322,17 @@ def s510():
         import hands_lr
         hands_lr.figure()
         B.contact(k, DON_510[0], DON_510[1], 34)
+        import rv_gemini_hands as gh
+        gem = "D-510" in gh.POSES_ON                           # 20 Dec (step 7b, D4): both hands = the Gemini paint
         o, held = rh.without_hands(k, lambda: dp.don(k, DON_510[0], DON_510[1], 0.60, pose, "grin", (1, -0.2),
-                                                     hands=False), (1,))
+                                                     hands=False), (0, 1) if gem else (1,))
         hh = held[1]
         x, y, d, w = rh._local(k, hh)
         rh.prop(k, "the throne's back", BACK_PT[0][0] - 8, BACK_PT[0][1] - 10, 16, 20)
-        hp.draw(k, "palm", x, y, w, hh["skin"], d, hh["arm"])
+        if gem:
+            gh.lay(k, "D-510", DON_510[0], DON_510[1], 0.60, "don")
+        else:
+            hp.draw(k, "palm", x, y, w, hh["skin"], d, hh["arm"])
         h["don"] = o["head"]
         return h
     return dict(cam=CAM_510, state=dict(tag="TODAY", chair="none", needle="orange", throne_lean=0.14), behind=[],

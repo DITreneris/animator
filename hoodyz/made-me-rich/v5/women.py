@@ -87,6 +87,7 @@ def _ik(sh, tg, UP, FO, q=None):
     return max(sols, key=lambda e: e[0][1]), (-1, 1)[max(range(2), key=lambda i: sols[i][0][1])]
 
 GLASS_K = 1.0                                                            # R3 (13 Dec): a pose may draw the glass bigger
+FIX_BD = {}; BD = {}                                                      # T7: (key, side) -> a fixed elbow side (opt-in); the side last drawn
 HANDS = {}                                                               # R3: (key, 'L'|'R') -> (wrist, dir, HW, skin, ts, shape): a hand drawn again over a contact
 
 def glass(c, x, y, s):
@@ -135,7 +136,9 @@ def woman(c, x, gy, s, key, expr='evacalm', gaze=0, arms=None):
     if arms:
         jobs = [(sh, *(arms.get(k, (tg, shape, prop))[:1]), arms.get(k, (tg, shape, prop))[1], ts, arms.get(k, (tg, shape, prop))[2]) for k, (sh, tg, shape, ts, prop) in zip('LR', jobs)]
     for side, (sh, tg, shape, ts, prop) in zip('LR', jobs):
-        (el, wr), bd = _ik(sh, tg, UP, FO, -1 if side == 'L' else 1)
+        if (key, side) in FIX_BD: bd = FIX_BD[(key, side)]; el, wr = F.ik2(sh, tg, UP, FO, bd)   # T7 (20 Dec): the elbow side held through a motion (elbow_out flips as the hand passes her shoulder line)
+        else: (el, wr), bd = _ik(sh, tg, UP, FO, -1 if side == 'L' else 1)
+        BD[(key, side)] = bd
         n = math.hypot(wr[0] - el[0], wr[1] - el[1]) or 1; d = ((wr[0] - el[0]) / n, (wr[1] - el[1]) / n)
         hc = (wr[0] + d[0] * .55 * HW, wr[1] + d[1] * .55 * HW)                                       # the fist's middle
         HANDS[(key, side)] = (wr, d, HW, SK, ts, shape)

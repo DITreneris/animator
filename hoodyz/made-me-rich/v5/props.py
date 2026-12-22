@@ -24,6 +24,7 @@ txt = SC.text
 # ---------------------------------------------------------------- money
 def bill(c, x, y, k=1.0, rot=0.0):
     """A $100 note (no real currency design): green, a pale frame, 100 in two corners, a round seal with a star. Centre (x, y)."""
+    if BILL_V2[0]: return bill_bent(c, x, y, k, rot)
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k)
     rr(c, -110, -50, 220, 100, 8); fs(c, NOTE, 6)
     rr(c, -96, -38, 192, 76, 6); c.set_source_rgb(*NOTE_D); c.set_line_width(3); c.stroke()
@@ -35,22 +36,70 @@ def bill(c, x, y, k=1.0, rot=0.0):
     c.restore()
 
 
-def cash_stack(c, x, y, k=1.0, layers=9):
+BILL_V2 = [True]                                                        # 20 Dec (Tomas: "rekvizitas banknoto, svarbi detalė"; sheet "tinka"): the v2 note everywhere; False draws the star note
+NOTE2, NOTE2_D, NOTE2_L = hx('82db92'), hx('287346'), hx('c7f6a7')
+
+
+def bill_v2_flat(c):
+    """The redesigned $100 (no real currency design), centred, unit scale, 2.35:1: square-ish corners, a dark green
+    inner border, a bigger medallion with a bold $, heavier 100s, one crease and a lifted corner. Flat colours."""
+    rr(c, -117.5, -50, 235, 100, 3); fs(c, NOTE2, 5)
+    rr(c, -103, -38, 206, 76, 2); c.set_source_rgb(*NOTE2_D); c.set_line_width(3.4); c.stroke()
+    ell(c, 0, 0, 34, 34); fs(c, NOTE2_L, 4)
+    txt(c, '$', 0, 2, 50, NOTE2_D)                                                                       # audit 20 Dec: +14 %
+    txt(c, '100', -70, -19, 30, NOTE2_D); txt(c, '100', 70, 21, 30, NOTE2_D)
+    c.move_to(38, -50); c.line_to(30, 50); c.set_source_rgba(*NOTE2_D, .6); c.set_line_width(3); c.stroke()         # the crease (audit: stronger)
+    c.move_to(117.5, -50); c.line_to(117.5, -20); c.line_to(92, -50); c.close_path()                                    # the lifted corner (audit: +25 %, lighter)
+    c.set_source_rgb(*hx('c4f3cb')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(3); c.stroke()
+
+
+_BILL_TEX = {}
+def bill_bent(c, x, y, k=1.0, rot=0.0, bend='flat', amt=1.0):
+    """The v2 note bent like paper (states A flat, B 'c' both ends toward the camera, C 's' opposite corners), up to
+    ~8 % of its width; the whole artwork follows the bend (drawn flat once, then in 28 vertical strips)."""
+    if bend == 'flat' or amt == 0:
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k); bill_v2_flat(c); c.restore(); return
+    R = 3.0; key = R
+    key = (R, 'v2b')
+    if key not in _BILL_TEX:
+        S = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(260 * R), int(130 * R)); cc = cairo.Context(S)
+        cc.scale(R, R); cc.translate(130, 65); bill_v2_flat(cc); _BILL_TEX[key] = S
+    S = _BILL_TEX[key]; N = 140; A = 20 * amt                                          # 20 units = 8.5 % of 235
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k)
+    for i in range(N):
+        x0 = -130 + 260 * i / N; x1 = -130 + 260 * (i + 1) / N; u = ((x0 + x1) / 2) / 117.5        # -1 .. 1 along the note
+        if bend == 'c': dy, sy = -A * u * u, 1 + .07 * amt * u * u
+        else: dy, sy = A * math.sin(math.pi * u * .9), 1 + .05 * amt * math.sin(math.pi * u * .9)
+        c.save(); c.rectangle(x0 - .6, -80, x1 - x0 + 1.2, 160); c.clip()
+        c.translate(0, dy); c.scale(1, sy); c.scale(1 / R, 1 / R); c.set_source_surface(S, -130 * R, -65 * R); c.paint(); c.restore()
+    c.restore()
+
+
+MESS_ROT = {2: .07, 5: -.06, 8: .05, 10: -.07}          # D6c Y polish (Tomas 19 Dec): a few bundles turned a little, so the stack is not too regular
+
+
+def cash_stack(c, x, y, k=1.0, layers=9, wx=1.0, mess=False):
     """Banded $100s, seen from the side and a little above: (x, y) = the bottom middle, where it sits on the car seat.
-    G2 audit: the notes are not a clean block: each layer shifted a little, one note sticking out."""
-    c.save(); c.translate(x, y); c.scale(k, k)
+    G2 audit: the notes are not a clean block: each layer shifted a little, one note sticking out.
+    wx: its width alone (D6c: 1.1 = 10 % wider, not taller); mess: MESS_ROT turns a few bundles. Defaults draw as before."""
+    c.save(); c.translate(x, y); c.scale(k * wx, k)
     SH = [0, 7, -5, 9, -8, 4, -3, 8, -6, 5, -2]
+    if mess == 2:                                                                                     # D6c audit (Tomas 20 Dec): two more notes out at other angles, drawn first so they come out from inside the stack
+        for (nx, li, ang, w) in ((-40, 6, .22, 120), (40, 9, .14, 124)):
+            c.save(); c.translate(nx, -li * 13 - 8); c.rotate(ang); rr(c, 0 if nx > 0 else -w, -7, w, 14, 3); fs(c, NOTE_L, 3); c.restore()
     for i in range(layers):
         yy = -i * 13; dx = SH[i % len(SH)]
-        c.save(); c.translate(dx, yy - 8); c.rotate(.012 * SH[(i + 3) % len(SH)])
+        c.save(); c.translate(dx, yy - 8); c.rotate(.012 * SH[(i + 3) % len(SH)] + (MESS_ROT.get(i, 0) if mess else 0))
         rr(c, -112, -8, 224, 16, 4); fs(c, NOTE if i % 2 else NOTE_L, 4)
         c.move_to(-104, 0); c.line_to(104, 0); c.set_source_rgb(*NOTE_D); c.set_line_width(1.5); c.stroke(); c.restore()
     c.save(); c.translate(70, -3 * 13 - 8); c.rotate(-.18); rr(c, 0, -7, 90, 14, 3); fs(c, NOTE_L, 3); c.restore()      # one note sticking out
     top = -layers * 13
     c.move_to(-106, top - 2); c.line_to(-80, top - 44); c.line_to(136, top - 40); c.line_to(116, top + 2); c.close_path(); fs(c, NOTE, 5)
-    ell(c, 14, top - 21, 14, 10); fs(c, NOTE_L, 3); txt(c, '100', -40, top - 22, 16, NOTE_D)
+    if mess == 2: txt(c, '$', 14, top - 22, 34, NOTE_D)                                              # D6c audit: one big dark $ reads at 270 px; '100' and the oval did not
+    else: ell(c, 14, top - 21, 14, 10); fs(c, NOTE_L, 3); txt(c, '100', -40, top - 22, 16, NOTE_D)
+    bw = 24 if mess == 2 else 28                                                                      # D6c audit: the gold band 15 % narrower
     for bx in (-44, 50):
-        rr(c, bx - 14, top - 40, 28, layers * 13 + 40, 4); fs(c, BAND, 4)
+        rr(c, bx - bw / 2, top - 40, bw, layers * 13 + 40, 4); fs(c, BAND, 4)
     c.restore()
 
 
@@ -66,10 +115,15 @@ CUP_BILL_DX = 6                                                                 
 
 CUP_P4 = [False]                                                                                      # stage 9 audit 4: 10 % wider, a dark inner rim, the coin 15 % bigger
 
+CUP_ROT = [0.0]; CUP_PIVOT = [(0.0, 0.0)]                                                   # v6 P2 shot 9 (opt-in): the cup's turn (rad) about a point (parent px)
+
+
 def cup(c, x, y, k=1.0, state='empty'):
     """A worn paper cup, no logo (G2 audit: Hoody's world poor and used): a dented rim, a crease, a coffee ring.
     (x, y) = the bottom middle. state: empty / coin (tilted in the mouth) / bill (folded, standing out of it)."""
-    c.save(); c.translate(x, y); c.scale(k * (1.1 if CUP_P4[0] else 1), k)
+    c.save()
+    if CUP_ROT[0]: c.translate(*CUP_PIVOT[0]); c.rotate(CUP_ROT[0]); c.translate(-CUP_PIVOT[0][0], -CUP_PIVOT[0][1])   # v6 P2 shot 9 (opt-in): the cup turned over about the fist
+    c.translate(x, y); c.scale(k * (1.1 if CUP_P4[0] else 1), k)
     body = lambda: (c.move_to(-56, -150), c.line_to(-30, -147), c.line_to(-18, -140), c.line_to(-4, -148), c.line_to(56, -150),
                     c.line_to(42, 0), c.line_to(-42, 0), c.close_path())
     ell(c, 0, -150, 58, 13 * (1.35 if CUP_P4[0] else 1)); fs(c, hx('3b3330'), 5)                         # the dark mouth (behind); audit 4: its ellipse more open
@@ -90,10 +144,13 @@ def cup(c, x, y, k=1.0, state='empty'):
     c.restore()
 
 
+SIGN_DY = [0.0]                                                                             # v6 opt-in (round 2, Tomas Q2 A): the sign raised (px) out of the apps' caption zone; v5: 0
+
+
 def sign(c, x, y, k=1.0):
     """ANYTHING HELPS on a torn cardboard flap: hand lettered in marker, a fold line, a torn corner, a water stain.
     (x, y) = the bottom middle, leaning on his knee."""
-    c.save(); c.translate(x, y); c.scale(k, k); c.rotate(-.05)
+    y = y - SIGN_DY[0]; c.save(); c.translate(x, y); c.scale(k, k); c.rotate(-.05)
     c.move_to(-150, 0); c.line_to(-156, -150); c.line_to(-120, -158); c.line_to(-80, -150); c.line_to(-20, -160); c.line_to(60, -152)
     c.line_to(118, -160); c.line_to(132, -140); c.line_to(156, -146); c.line_to(150, -60); c.line_to(158, -4); c.line_to(100, 6); c.line_to(40, -2); c.close_path()
     fs(c, hx('c3925a'), 6)
@@ -127,6 +184,25 @@ def slot_state(c, cx, cy, w, state='rest'):
         c.restore()
 
 REST_SPIN = ('7', 'cherry', 'bar')
+
+
+def reel_blur(c, cx, cy, w, i, phase=0.0):
+    """T10: reel i of a slot face (same geometry as SC.slot_face) shown spinning: the symbols smeared into bands that run
+    down by phase (in reel heights), speed lines. Drawn over the face."""
+    rw, gap = w * .29, w * .035; x0 = cx - (3 * rw + 2 * gap) / 2; rh = rw * 1.35
+    x = x0 + i * (rw + gap); c.save(); rr(c, x, cy, rw, rh, w * .03); c.clip()
+    c.set_source_rgba(*SC.CREAM, .92); c.paint()
+    off = (phase % 1.0) * rh * .6
+    for j in range(-3, 5):
+        yy = cy + rh * .3 * j + off + i * rh * .11
+        c.set_source_rgba(.85, .2, .2, .38) if (i + j) % 2 else c.set_source_rgba(.2, .55, .3, .32)
+        c.rectangle(x + rw * .2, yy, rw * .6, rh * .16); c.fill()
+    for j in range(5):
+        c.move_to(x + rw * (.15 + .17 * j), cy + rh * .08); c.line_to(x + rw * (.15 + .17 * j), cy + rh * .92)
+        c.set_source_rgba(.3, .25, .4, .25); c.set_line_width(max(1.5, w * .006)); c.stroke()
+    g = cairo.LinearGradient(0, cy, 0, cy + rh); g.add_color_stop_rgba(0, 0, 0, .1, .3); g.add_color_stop_rgba(.3, 0, 0, 0, 0)
+    g.add_color_stop_rgba(.7, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, .1, .3); c.set_source(g); c.paint()
+    c.restore()
 
 
 def piggy_bank(c, x, y, s=1.0):

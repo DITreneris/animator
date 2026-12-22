@@ -1,0 +1,9 @@
+Coming to the Meeting 3.6, Pam brings her step stool. Two files are attached:
+- stool_3_6_work.png: the picture to edit (900 x 1920). A dark night office: a glass door with a blind at the top, a greasy print of a forehead and sunglasses on the glass, a grey metal step stool standing empty in front of the door, the shoulder of a bodyguard in a black suit at the right edge.
+- stool_3_6_ref_pam.png: the same place a moment later (a reference only): Pam standing on the stool wiping the print with a red-and-white checked rag. Take ONLY how Pam looks from it: brown bob with a grey hair band, round glasses, a bored flat face, purple cardigan with white buttons, green lanyard with a PAM badge, beige trousers, white shoes, the checked rag.
+
+These are EDITS of stool_3_6_work.png, not new pictures: keep the same camera, framing, crop and size (900 x 1920), the door, the blind, the print on the glass, the floor, the bodyguard at the right edge and the stool's design exactly as they are. The same flat paper cut-out cartoon style with thick dark-brown outlines and no shading. No text, no motion lines, no symbols.
+
+EDIT 1 (she sets it down). Pam walks in from the left edge of the picture, carrying the stool in both hands by its top step, its four legs just touching the floor at the place where the stool stands now. Her body bent forward a little over it, her rag tucked in her cardigan pocket, her eyes on the print on the glass. Everything else as in the work picture.
+
+EDIT 2 (she steps up). Start again from stool_3_6_work.png. Pam stands at the stool, her right foot up on the stool's lower step, her left foot still on the floor, her right hand holding the rag at her side, her left hand on the top step. Her face flat, eyes up on the print. Everything else as in the work picture.

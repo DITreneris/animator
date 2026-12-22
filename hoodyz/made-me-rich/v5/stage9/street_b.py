@@ -8,7 +8,7 @@ import g3, g4, car_moves as CM
 ease = lambda t: t * t * (3 - 2 * t)
 lerp = lambda a, b, t: tuple(x + (y - x) * t for x, y in zip(a, b))
 STOP = g3.ACT_DX[0]
-CAM6 = ((1.7, 380, 1180), (1.0, 540, 960)); CAM8 = ((1.0, 540, 960), (1.15, 560, 1180))      # 17 Dec: Hoody 60 px further left; the push keeps his 'Seriously?' hand in frame
+CAM6 = ((1.7, 380, 1180), (1.0, 540, 960)); CAM8 = ((1.0, 540, 960), (1.10, 555, 1140))      # 17 Dec: Hoody 60 px further left; the push keeps his 'Seriously?' hand in frame. 20 Dec: 1.15 -> 1.10, so CASINO clears the title bar (1.15 sat on the set's floor clamp)
 HS = g3.HS; hk = (1900 - g3.SC.VP[1]) / (g3.SC.NEAR_Y - g3.SC.VP[1]); s = HS * hk; HX = 440 + g3.HX9[0]; WALK = 18; WALK_FROM = -640                                   # 16 Dec: he comes in from the left edge, round the car's tail, in front of it
 
 
@@ -76,7 +76,7 @@ def shot9(f):
     u = ease(min(1, f / 10)); cup0 = g3.P4_CUP[0]; o['cup'] = (cup0[0] - 25 * u, cup0[1] + 150 * u)   # the cup sinks to his hip
     o['face'] = 'aghast' if f < 6 else DEAD9[0]; o['gz'] = 6 if f < 6 else 10
     import coin_m2 as M2_, hoody_arm_keys as HK                                                   # his free hand comes down from 'Seriously?' with the cup (no pop at the cut)
-    k0, k1 = HK.KEYS[64], HK.KEYS[0]; od, ed = k0[0] + (k1[0] - k0[0]) * u, k0[1] + (k1[1] - k0[1]) * u
+    k0, k1 = HK.KEYS[64], HK.KEYS[0]; od, ed = k0[0] + (k1[0] - k0[0]) * u, HK.no_gap(k0[1] + (k1[1] - k0[1]) * u)
     Hh, Eh = HK.arm_key(M2_.shL, M2_.s, od, ed)
     o['freeBd'] = min((-1, 1), key=lambda b_: math.hypot(*(p - q for p, q in zip(g3.CV.F.ik2(M2_.shL, Hh, 112 * M2_.s, 104 * M2_.s, b_)[0], Eh))))
     o['freeL'] = (Hh, 'palm' if u < .5 else None)

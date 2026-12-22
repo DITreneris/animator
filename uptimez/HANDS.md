@@ -4,6 +4,24 @@ Agents forget the canon when they copy the nearest episode drawer. This card is 
 
 ## Do this, in order
 
+0. **Look first: many hands are already made, by Gemini, not by code** (Tomas 19 Dec: "padarėm daug rankų ir client ir
+   dad, visos yra sugeneruotos su gemini"). Before drawing any hand of the Client, Father, the guards, Sofía, Don or Pam:
+   ```bash
+   python3 ../tools/canon_sync.py --behind      # this repo's copy of the rules page must be uptimez main's (exit 1 = --pull first)
+   ```
+   then read, in this order:
+   - the Gemini rows in the job table: `guard_clasp`, `client_hands` (the Client at rest: one hand hanging, one in the
+     pocket), `sofia_hands`, "Mug on a finger" (the Client's hook and hanging hand), `sheet_hold` (insert: Father's
+     invoice). Cut-outs and code: `src/ctm_big_hands.py` (`install()`, opt-in), `coming-to-the-meeting/gemini/`
+     (`client_hands_cut.png`, `guard_clasp_cut.png`, `sofia_hands_cut.png`), `src/rv_board4_hold.py`, `src/rv_board4_act5.py`;
+   - the pose libraries (DITreneris/uptimez `docs/cast-pose-library-v1.md`, `docs/sofia-pose-library-v1.md`; sheets in
+     uptimez `the-blueprint/rough_work/pic_hands/<who>_gemini/library_v1/`): Father A–D + fix, Don, Pam, Sofía, the
+     Client D, the guards D, the robot. A cell is a reference, not a row;
+   - a pose not cut out yet: Gemini paints it on the shot's own work frame with the character's prompt
+     (`father_hands_prompt.txt`, `client_sheet_D_edit_prompt.txt`, ...) and it is cut out against the same frame drawn
+     without the rig's hands (`ctm_big_hands.py`'s method). Coded hands (`quiet` v8 at male width) on the Client, Father
+     or the guards read "long and thin", "two pink balls": that is why these rows exist.
+
 1. **Open the job table** in `docs/rules-hands-and-phones.md` (section Jobs).
 2. **Name the row** (`quiet`, `pinch`, `phone_grip`, …). Reply with that row before code.  
    - Not in the table → **stop**. Add the row there (silhouette test) first. Do not invent ovals.

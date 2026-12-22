@@ -7,6 +7,14 @@ a row"), merged there, then pulled here with this script.
   python3 tools/canon_sync.py               check: every copy matches the lock (run it before a build; exit 1 = drift)
   python3 tools/canon_sync.py --pull DIR    copy the files from an uptimez checkout at DIR, write the lock
   python3 tools/canon_sync.py --plant       self-test: a planted edit to a copy must fail the check
+  python3 tools/canon_sync.py --behind [DIR]  is the lock behind uptimez main? compares every pinned file with an
+                                            uptimez checkout at DIR, or with a fresh shallow clone of main when no DIR
+                                            is given; exit 1 = a canon file moved on there (then --pull)
+
+Why --behind (19 Dec, Tomas: "kodėl nematai ... kad matytų visi agentai ir žmonės"): the lock pinned uptimez e9640da
+while uptimez main had added the Gemini hand rows (guard_clasp, client_hands, sofia_hands) and the "look before you draw"
+line with the pose libraries (15-16 Dec). The copy matched its old lock, so the plain check passed, and an agent reading
+animator's rules page never saw those rows: it drew The Big Bang's Runway keys with coded hands.
 
 Not synced, on purpose: hands_ps.py, of_cast.py and kit.py. Shipped films build from animator's own copies of those
 (the freeze rule); they differ from the canon's by opt-in flags only. The canon modules import them, so a pull is
@@ -92,6 +100,24 @@ def pull(src_dir):
     return ok and st.returncode == 0 and pic.returncode == 0
 
 
+def behind(src_dir=None):
+    """Every pinned file against uptimez main (a checkout at src_dir, or a shallow clone): True = up to date."""
+    with tempfile.TemporaryDirectory() as t:
+        if src_dir is None:
+            src_dir = os.path.join(t, "uptimez")
+            r = subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/DITreneris/uptimez", src_dir])
+            if r.returncode != 0:
+                print("canon sync --behind: could not clone uptimez (no network?); pass a checkout: --behind DIR")
+                return False
+        head = subprocess.check_output(["git", "-C", src_dir, "rev-parse", "HEAD"], text=True).strip()
+        moved = [dst for src, dst in FILES.items()
+                 if not os.path.exists(os.path.join(src_dir, src)) or sha(os.path.join(src_dir, src)) != sha(os.path.join(ROOT, dst))]
+    print("canon sync --behind: uptimez %s, %d files: %s" % (head[:7], len(FILES), "up to date" if not moved else "BEHIND"))
+    for m in moved:
+        print("    %s: uptimez has a newer version (python3 tools/canon_sync.py --pull <uptimez checkout>)" % m)
+    return not moved
+
+
 def plant():
     """Copy the synced files to a temp tree, change one byte in one copy: the check must fail; untouched: pass."""
     ok = True
@@ -112,6 +138,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--pull"] and len(a) == 2:
         sys.exit(0 if pull(os.path.abspath(a[1])) else 1)
+    if a[:1] == ["--behind"]:
+        sys.exit(0 if behind(os.path.abspath(a[1]) if len(a) == 2 else None) else 1)
     if a == ["--plant"]:
         sys.exit(0 if plant() else 1)
     sys.exit(0 if check() else 1)
