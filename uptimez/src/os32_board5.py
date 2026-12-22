@@ -34,7 +34,8 @@ ROWS = [
     ("3.2a", 0.83, ("v31", 22.8), "THU 11 > FRI 12 (v31 insert)"),
     ("3.2", 1.00, ("step", "DOOR"), "R1 mid-step (toward, as CTM 1.6): confident, the corner"),
     ("3.2w", 1.00, ("cam", "WIDE", [("sofia", "OS-S1"), (R, None), ("don", None)]), "the room (R1 at stage 6)"),
-    ("3.3", 1.42, ("cam", "OTS", [("don_present", "OS-D7", 118), ("client", None)]), "Recovered. 118"),
+    ("3.3", 1.42, ("file", os.path.join(OUT, "d7b_v32", "OS_D7b_03.png"), [dict(who="don", x=268.0, y=452.0, r=118.0, screen=None)]),
+     "Recovered. said at the chest (Tomas f03), then the plan goes up over his head (f16); Tomas 10:39 option 1"),
     ("3.4", 1.50, ("v31", 27.7), "the AI plan, finger (v31 insert)"),
     ("3.4b", 1.67, ("cam", "CLIENT", [("client", "OS-C2", "suspicious")]), "the read: brow up (the 90-degree turn at stage 6)"),
     ("3.5", 1.83, ("cam", "CLIENT", [("client", "OS-C3", "suspicious")]), "Is this a joke? (disgust; Runway take)"),
@@ -98,6 +99,9 @@ def _frame(row):
         return im, src[1]
     if src[0] == "file":
         im = Image.open(src[1]).convert("RGB").resize((1080, 1920))
+        if len(src) > 2:                                    # opt-in (22 Dec, 3.3 Tomas frames): the speaker's head,
+            import os32_stop3 as S                          # measured on the file (540 space), for the bubble
+            S.HEADS.extend(src[2])
     else:
         import os32_stop3 as S
         import cs_cal

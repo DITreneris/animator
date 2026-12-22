@@ -111,6 +111,15 @@ def p_sheet_top(k, o):                         # held up by its top corners: the
     sheet(k.c, *_sheet_box(o, True), face="front")   # narrower than the hands: wrists show
 
 
+def p_sheet_flag(k, o, w=62.0):                # 3.3 (Tomas 10:31 "daryk", option 2): held up high in ONE hand by its
+    import os32_siteplan as SP                 # top corner, like a flag; the other arm down
+    (lx, ly), (rx, ry) = _hands(o)
+    hx, hy = (lx, ly) if ly < ry else (rx, ry)
+    side = -1 if hx < (lx + rx) / 2 else 1      # the sheet hangs outward, off his face
+    x0 = hx - 3 if side > 0 else hx + 3 - w
+    sheet(k.c, x0, hy - 3, x0 + w, hy - 3 + w * SP.A4, face="front")
+
+
 def p_sheet_low(k, o):                         # held by its lower edge: the sheet stands above the hands
     sheet(k.c, *_sheet_box(o, False), face="back")
 
@@ -197,6 +206,12 @@ B2 = {
                   ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 3, "don_H3_ref.png"),
                   what=("both hands hold the printout up by its two top corners, thumbs in front on the paper, the "
                         "fingers behind it, the wrists showing above the corners.")),
+    "OS-D7b": dict(who="don", mark="don_present", others=[], pose=(-8, 0, 150, 40), face="neutral", pad_r=48,
+                   prop=p_sheet_flag, job="board_two", prop_name="printout", on_top=True, prop_first=True,
+                   ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 3, "don_H3_ref.png"),
+                   what=("one hand holds the printout up high beside his head like a flag, pinching its top corner, "
+                         "thumb in front on the paper; the other arm hangs relaxed at his side.")),
+                   # 3.3 (review 2, Tomas 10:30 "darom"): "Recovered." presented like an award
     "OS-C2": dict(who="client", mark="client", others=[], pose=(-15, 75, 15, -75), face="plain",
                   prop=p_sheet_low, job="clutch", prop_name="printout", on_top=True, prop_first=True,
                   ref=("pairs_gemini/library_v2/client_don_library_H_handover.png", 1, "client_H1_ref.png"),

@@ -187,6 +187,8 @@ def work(pid, outdir, hands=True):
         hx_, hy_, hr_ = sub["head"]
         xs = [hx_ - hr_ * 1.2, hx_ + hr_ * 1.2] + [h[0] for h in o0["hands"]]
         ys = [hy_ - hr_ * 1.6, feet - (feet - sub["box"][2]) * 0.38] + [h[1] for h in o0["hands"]]
+        if "pad_r" in p:                               # opt-in (22 Dec, OS-D7b): a prop held out beside him
+            xs.append(max(xs) + p["pad_r"])
         for other in p.get("frame_with", []):
             ob = OC.subject(other)["box"]; xs += [ob[0], ob[1]]
         m = 22
