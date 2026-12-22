@@ -1,6 +1,6 @@
 # E06 *Same Again*: concept v2 (22 Dec 2026)
 
-v1 is kept. v2 applies D90 (Tomas, 22 Dec: "improve"), which wins over D85–D89, and lesson 305 (the E03–E04 deep
+v1 is kept. v2 applies D90 (Tomas, 22 Dec: "improve"), which wins over D85–D89, and lesson 306 (the E03–E04 deep
 audit). Tomas asked for E03–E09 concepts ready and did not answer v1's open questions. Each one is taken at its
 recommended option (table below). Only what truly needs him stays in Open.
 
@@ -17,14 +17,14 @@ S1, S3 and N10; the eyes plan §2, §9–10 (E04 v5 PASS and its three notes); t
 |---|---|---|---|
 | 1 | G5 listed in row 06 (contradiction 1) | **No G5 in E06.** E06 is sale three; no signature in the episode | D90 (9) |
 | 2 | "D88 (4) would remove E06's A" (contradiction 4) | **Settled:** only the sale *tags* left the main episodes. The handshake through the plates is E06's A, with N10 inside it | D90 (5) |
-| 3 | The close: the FIND sticker plus "one counter tick" | **SALES only:** the FIND sticker on the florist's sign and **the third gold mark on Don's sales sheet**. No counter, no robot face. MENTIONS (the office laptop) are not shown in E06 | D90 (1); lesson 305: one display, one meaning |
-| 4 | The sheet is "inflated" by a strip taped on (E6-9), first seen in the hall | **The inflation is planted at the close, at full size.** The gold marks sit on one rising arrow; the arrow runs off the page onto a strip of paper Don has taped on. The strip makes the sheet *longer than a page*: a silhouette read from either side, so the sheet stays readable when turned over (row 7) | Lesson 305: a plant that reads, and early; the watcher behind the glass must be able to read it too |
-| 5 | The slip: the shop's blind comes down, Don grips air (E6-5 a) | **The slip: the same plate, the florist's hand gone, Don gripping air, and Pam in the frame, small, at the crooked sign, away from Don.** No blind | A closing blind is a second cause, and the viewer would blame it (lesson 261 d). Cause and effect in one frame is lesson 305's "the watcher saw the cause", applied to the viewer |
+| 3 | The close: the FIND sticker plus "one counter tick" | **SALES only:** the FIND sticker on the florist's sign and **the third gold mark on Don's sales sheet**. No counter, no robot face. MENTIONS (the office laptop) are not shown in E06 | D90 (1); lesson 306: one display, one meaning |
+| 4 | The sheet is "inflated" by a strip taped on (E6-9), first seen in the hall | **The inflation is planted at the close, at full size.** The gold marks sit on one rising arrow; the arrow runs off the page onto a strip of paper Don has taped on. The strip makes the sheet *longer than a page*: a silhouette read from either side, so the sheet stays readable when turned over (row 7) | Lesson 306: a plant that reads, and early; the watcher behind the glass must be able to read it too |
+| 5 | The slip: the shop's blind comes down, Don grips air (E6-5 a) | **The slip: the same plate, the florist's hand gone, Don gripping air, and Pam in the frame, small, at the crooked sign, away from Don.** No blind | A closing blind is a second cause, and the viewer would blame it (lesson 261 d). Cause and effect in one frame is lesson 306's "the watcher saw the cause", applied to the viewer |
 | 6 | Plates 1–2 "need a shop plate" for neighbour #2 (E6-1 a) | **Plate 1 = E04's bagel kiosk (`bagel_sale`), plate 2 = the hall where E05's neighbour #2 bought (cropped to the glass door wall, the TV out of frame), plate 3 = the florist (new).** One new dressing | E05 v1 sells to neighbour #2 in the hall: no shop exists to draw. The hall TV appears only in beat 6 (one display, one meaning) |
 | 7 | The twist's EVIDENCE: "the blank page, his vest cuff, her sleeve and hand" | **E04 v5's notes taken:** her forearm enters from the elbow (charcoal S2 sleeve, red manicure), never from the frame edge; the page is the *back* of the same sheet, its taped strip still sticking out past the edge, so the turn-over (the cause) is in the picture. The turn itself is seen at full size in ACTION | Eyes plan §10 notes (2) "a loose hand" and (3) "the cause isn't seen" |
 | 8 | The Client's verdict open (E6-12) | **A half smile at BACK, held** (lids unchanged). Not E04's lids: those read "writing her off", the opposite of his verdict | D90 (7) witness pick; eyes plan §8 ("he got it") |
 | 9 | Father maybe in the office (contradiction 2) | **The Client alone behind the glass** | D90 (7); the ledger gives Father no S3 |
-| 10 | Protect list unranked, Tomas to rank | **Ranked; the bottom one is cut first.** The mechanism (the handshake) and its cause (Pam) are on top | Lesson 305: the protect list is the cut order |
+| 10 | Protect list unranked, Tomas to rank | **Ranked; the bottom one is cut first.** The mechanism (the handshake) and its cause (Pam) are on top | Lesson 306: the protect list is the cut order |
 
 ## Picks taken at the recommended option (Tomas may change)
 
@@ -110,14 +110,14 @@ Cut before any of these: the throne ride, then L10's bubble, then Don's "Sign he
 | 7 | S1: Find finds nothing | Sofía (why she won't sign) | Don (sincere: he believes the arrow) | — |
 
 Ledger check: nobody acts before the "from" episode (S3 is E06's own); the Client tells no one (D68), acts only in
-E18; the Client comes nowhere near S6 or S12. **Two secrets, two beats, two eyelines** (lesson 305): N10 never shares a
+E18; the Client comes nowhere near S6 or S12. **Two secrets, two beats, two eyelines** (lesson 306): N10 never shares a
 shot with the glass.
 
 ## Motion proofs before any board
 
 | Proof | Length | Cold-viewer question (open first, then direct) | Pass |
 |---|---|---|---|
-| The handshake (beats 1–4) | ~11 s, a 7.5 fps detail sheet (lesson 267), sampled with `np.arange` (lesson 305) | What stays the same? Why did the handshake fail, and why did it work again? | 3/3 the handshake stays; 3/3 name the woman leaving and coming back |
+| The handshake (beats 1–4) | ~11 s, a 7.5 fps detail sheet (lesson 267), sampled with `np.arange` (lesson 306) | What stays the same? Why did the handshake fail, and why did it work again? | 3/3 the handshake stays; 3/3 name the woman leaving and coming back |
 | The twist (beats 5, 7–8) | ~7.5 s, hard cuts as built | What did the man behind the glass learn about the woman? | 3/3 "she wouldn't sign it" (or fake it) |
 | The throne ride (beat 6) | 2 s at 270 px | What crossed the hall? | 3/3 a throne or big chair with two riders; else cut it |
 

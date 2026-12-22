@@ -51,7 +51,7 @@ title says it twice: the sale is "the same again", and at the end Don offers Sof
 | # | Beat | Picture | ~s |
 |---|---|---|---|
 | 1 | **0:01, the handshake through the plates** | S-SALE, the registered contact (264, 475). Don and the buyer mid-handshake, Pam beside Don (her mark: open, upper left of Don, at character scale). Hard cuts every 0.5–0.7 s: plate 1 → plate 2 → plate 3 (neighbour #3's shop, its hanging sign crooked). The grip, the smiles and Pam don't move (lesson 22). Don's face: **49** (his salesman smile) | 3 |
-| 2 | **Pam steps away** (N10 plant: its own beat, lesson 305) | Plate 3 held, no cut. Pam sees the crooked sign and steps from Don's side to straighten it (E6-4). Only Pam moves | 2.5 |
+| 2 | **Pam steps away** (N10 plant: its own beat, lesson 306) | Plate 3 held, no cut. Pam sees the crooked sign and steps from Don's side to straighten it (E6-4). Only Pam moves | 2.5 |
 | 3 | **The slip** | Hard cut: plate 3 again, but **its blind down: closed** (location-code `blind=1`, E6-5). Pam's place beside Don is empty. The buyer is gone, and Don's hand grips air. Don looks at his hand (**94**), his smile fades (**114**). Held (lesson 23); nothing near him (lesson 261 d) | 3 |
 | 4 | **Pam back: it holds** | Cut: plate 3 open, the sign now straight. Pam steps back beside Don, wiping her hands. The buyer's hand is in Don's again. Don: **45** relief. L10 "Want to be found?" here, if picked (E6-6) | 3 |
 | 5 | **The close** (D88) | Don slaps the FIND sticker on the sign Pam just straightened; the counter moves one notch. E04's close shot reused | 2 |

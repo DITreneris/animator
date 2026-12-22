@@ -6,6 +6,8 @@
 #include <cstring>
 #include <initializer_list>
 using namespace std;
+// v7 pass, opt-in: without HOODYZ_V7 the v6 frames are unchanged.
+static const bool V7=getenv("HOODYZ_V7")!=nullptr;
 extern "C" {
 typedef void CA;
 CA* cairo_image_surface_create(int,int,int); CA *cairo_create(CA*);
@@ -23,7 +25,7 @@ void cairo_save(CA*);void cairo_restore(CA*);void cairo_new_path(CA*);
 void cairo_close_path(CA*);void cairo_stroke(CA*);void cairo_fill(CA*);
 void cairo_fill_preserve(CA*);void cairo_arc(CA*,double,double,double,double,double);
 void cairo_rectangle(CA*,double,double,double,double);
-void cairo_paint(CA*);void cairo_clip(CA*);
+void cairo_paint(CA*);void cairo_paint_with_alpha(CA*,double);void cairo_clip(CA*);
 CA* cairo_pattern_create_linear(double,double,double,double);
 void cairo_pattern_add_color_stop_rgb(CA*,double,double,double,double);
 void cairo_pattern_destroy(CA*);void cairo_set_source(CA*,CA*);
@@ -123,7 +125,7 @@ struct Pose {
  int id;
  double turn=0;
 };
-Pose stage(int i,int f){
+Pose stage(int i,double f){
  const double c=i-1;
  const int land=21+9*i;
  const double t=f-land, lift=f-(i==1?121.:123.5);
@@ -163,6 +165,9 @@ void flapwing(int s,double air,double phase){
  M(-18,37);C(-10,44,9,47,24,44);M(-20,53);C(-6,59,3,62,18,59);line(6,0x2d3b64);
  rest();
 }
+// v7 (F3 B): typing pulse for a card whose bird has landed but whose bubble is not formed yet.
+double v7pulse=0;
+bool v7dotsFreeze=false;   // v7 (outside audit): all three dots stop together just before her light goes out
 void tile(int id,double bob,double xangle, double seam){
  save();T(0,-174);R(xangle);
  color fill=0xfffefa;
@@ -183,14 +188,17 @@ void tile(int id,double bob,double xangle, double seam){
  else L(-70.5,h);line(4.5);
  if(id>0){M(-70.5,1.0);L(-70.5,h-1);line(3.2,ink,seam);}
  if(id<2){M(70.5,1.0);L(70.5,h-1);line(3.2,ink,seam);}
- const double emphas=sat(-bob/9.);
- double restLight=1-max(emphas,seam);
+ const double emphas=v7dotsFreeze?.55:max(sat(-bob/9.),v7pulse);
+ // v7 (F3 B): the dot is a light typing dot from the moment its card arrives and darkens on each bob,
+ // instead of solid black until the bubble forms.
+ double restLight=V7?1-emphas:1-max(emphas,seam);
  int red=16+int(131*restLight), green=17+int(136*restLight), blue=39+int(136*restLight);
  color dot=(red<<16)|(green<<8)|blue;
  oval((1-id)*12,60-21*emphas,19.5+5.4*emphas,19.5+5.4*emphas,dot,0);
  rest();
 }
-void face(int i,int f,double bob,double spin){
+inline double v7gx=1e9,v7gy=0;   // v7: the courier's gaze, set by its shot
+void face(int i,double f,double bob,double spin){
  save();T(0,bob);
  // neck and a small flash of iridescent plumage
  M(-46,-200);C(-47,-180,-38,-166,-51,-141);C(-26,-127,29,-129,51,-141);
@@ -218,16 +226,17 @@ void face(int i,int f,double bob,double spin){
     bool wink=f<0;
     double opening=wink?smooth((-f-1-(s>0?10:0))*.4):blink;
     double dx=wink?-4.6:gaze;
+    double gy=0; if(v7gx<1e8){dx=mix(dx,v7gx,1);gy=v7gy;}
     if(opening>.079){
      oval(x,y,13.3,15.2*opening,0xfffcf4,3);
-     oval(x+dx,y+(1.6-5*turn)*opening,7.2,9.3*opening,ink,0);
-     oval(x+dx-2.2,y-(2.2+5*turn)*opening,2.4,2.4*opening,ivory,0);
+     oval(x+dx,y+gy+(1.6-5*turn)*opening,7.2,9.3*opening,ink,0);
+     oval(x+dx-2.2,y+gy-(2.2+5*turn)*opening,2.4,2.4*opening,ivory,0);
     }
     else {M(x-12,y+1);C(x-6,y+6,x+6,y+6,x+12,y+1);line(4.5);}
  }
  rest();rest();
 }
-void render_bird(Pose p,int frame){
+void render_bird(Pose p,double frame){
  save();T(p.x,p.y); S(p.stretch,p.stretch); R(p.angle);
  // feet stretch on landing
  for(int s:{-1,1}){
@@ -253,13 +262,16 @@ void render_bird(Pose p,int frame){
  face(p.id,frame,p.headbob*.08,p.turn);
  rest();
 }
-void render_sign(Pose p,int frame){
+void render_sign(Pose p,double frame){
  save();T(p.x,p.y); S(p.stretch,p.stretch); R(p.angle);T(0,p.dip);
  double seam=max(1-smooth((frame-40)/5.),smooth((frame-119)/4.));
  // Flip with the beak as the messenger turns away from us.
  T(47*(p.id==2?-1:1)*sin(pi*p.turn),0);
  save();S(max(.035,abs(cos(pi*p.turn))),1);
+ // Each landed dot darkens in turn (left, middle, right), as in a chat window, until the bubble forms.
+ v7pulse=(V7&&seam>.001&&p.air<.05&&p.turn<.01)?pow(max(0.,sin(2*pi*(frame/18.-p.id/3.))),3)*seam:0;
  tile(p.id,p.headbob,p.cardangle,seam);
+ v7pulse=0;
  rest();
  if(p.turn>=.5){rest();return;}
 

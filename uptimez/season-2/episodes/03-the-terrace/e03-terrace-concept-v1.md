@@ -45,7 +45,7 @@ in kind, politely, while back on air. The Client sees none of it. He looks only 
 | # | Beat | Picture | ~s |
 |---|---|---|---|
 | 1 | **0:01, the pour** (N13) | The terrace at dusk under the string lights. The operator's LIVE tally is red. Ruby, smiling into his lens, pours. The wine runs over the Client's hand and onto his shoe. He keeps smiling at her | 4 |
-| 2 | **Sofía sits down** | She arrives with the folder, sits and opens it on the table in front of the Client. **The plant (S4): her napkin is already out of its ring, folded in her lap, before anything is spilled.** It gets its own beat at 2–3× (lesson 305) | 5 |
+| 2 | **Sofía sits down** | She arrives with the folder, sits and opens it on the table in front of the Client. **The plant (S4): her napkin is already out of its ring, folded in her lap, before anything is spilled.** It gets its own beat at 2–3× (lesson 306) | 5 |
 | 3 | **Business** | Sofía talks, finger on the contract. The Client looks at Ruby, not at the page (G5 starts here: he does not read) | 4 |
 | 4 | **The spoon** (D20) | An insert: Sofía's spoon taps Ruby's glass "by accident" (lesson 592). The glass tips, and the wine goes over the champagne dress. **The dress changes**: soaked, dark, dripping (lesson 146), not a small stain. Runway P8: the wine's arc, first and last frame | 4 |
 | 5 | **The napkin, too early** | Sofía's napkin is held out before the glass has even landed. The operator's LIVE goes off (OFF AIR), and Ruby's face cools as she looks at the napkin, then at Sofía. She knows (S4) | 4 |

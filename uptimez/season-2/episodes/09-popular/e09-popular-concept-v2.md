@@ -1,6 +1,6 @@
 # E09 *Popular*: concept v2 (22 Dec 2026)
 
-v1 is kept. v2 applies D90 (22 Dec, newest, wins over v1 and the documents it read) and lessons 305. Tomas asked for
+v1 is kept. v2 applies D90 (22 Dec, newest, wins over v1 and the documents it read) and lessons 306. Tomas asked for
 all E03–E09 concepts ready and did not answer v1's open questions, so each is taken at the recommended option (table
 below); only what needs him is left Open.
 
@@ -15,15 +15,15 @@ Tier M. Length 32 s.
 | # | v1 | v2 | Why |
 |---|---|---|---|
 | 1 | Father in the club, watching on the club TV; the LIVE CALL "assignment" to Ruby; a new "up" eyeline | **Father in the CEO office, standing at the glass**, with the Client behind his stack in the same room. The club, the LIVE CALL, the studio end and the assignment leave E09 | D90 (7). The office glass is the proven cut (ACTION → NOTICE → EVIDENCE → JUDGMENT); the club eyeline was new and untested. Four places become two, joined by one glass |
-| 2 | The crew's camera stays on Don after the crowd goes, so Father can see the empty hall | **Nothing has to stay on.** The crew leaves with the crowd; Father sees the empty hall with his own eyes through the glass | Lesson 305: the watcher sees the cause on screen, himself. No camera left running for no reason |
+| 2 | The crew's camera stays on Don after the crowd goes, so Father can see the empty hall | **Nothing has to stay on.** The crew leaves with the crowd; Father sees the empty hall with his own eyes through the glass | Lesson 306: the watcher sees the cause on screen, himself. No camera left running for no reason |
 | 3 | The assignment as one gesture (S12 risk) | **No assignment, no call.** Father's phone lies face down on the desk corner all film; he contacts no one | Ledger S12 stays in E10–E11: nothing readable as an order in E09 |
 | 4 | Ruby on location or in the studio (open) | **Ruby in the hall with E03's operator** (cap, shoulder camera, red tally) | `ruby-season-plan.json` "09" (D69 / D90): her crew films Don's fame in the hall |
-| 5 | "The robot's counter ticks up" in the fame wide; "Don's numbers" on the office TV | **One display, one meaning:** the stack's pages carry FIND stickers (SALES, G5 grow); the office laptop on Pam's desk ticks (MENTIONS, G1: the tick costs Pam her sip); the office TV shows only Ruby's show, **no number on it** | D90 (1), lesson 305 |
+| 5 | "The robot's counter ticks up" in the fame wide; "Don's numbers" on the office TV | **One display, one meaning:** the stack's pages carry FIND stickers (SALES, G5 grow); the office laptop on Pam's desk ticks (MENTIONS, G1: the tick costs Pam her sip); the office TV shows only Ruby's show, **no number on it** | D90 (1), lesson 306 |
 | 6 | The portrait's wall open (hall D, landing, or the canon x 508) | **The ribboned portrait hangs on the hall's far wall, facing the office glass** (set-page change, below). Don bows to the empty hall in split D; the reverse shows what he bowed to: his own memorial portrait. He turns and takes the selfies with it, grinning straight at the glass where Father stands | The canon portrait at x 508 is on the same wall plane as the office glass: from inside, Father would see it edge-on, a view he can't have (eyes plan §9). On the far wall it is exactly his view out (The Double Agent's S8r) |
 | 7 | Father's own phone face down on the club table | **Father's phone face down on the CEO desk corner, in frame 0** (a still prop). Don's copy in beat 3 matches it | The match tells a mute viewer whom Don imitates (v1 Q6 A); the plant is in the first frame, before the imitation |
 | 8 | The Client's hand pauses and slides Ruby's card out of the stack | **The card is a still:** its corner sticks out of the stack in frame 0 and in the loop, readable at 270 px; nothing moves it, no line | D89 seed as asked (no new action in B) |
 | 9 | The loop: "the stack one page taller"; the hall through the glass empty | **Frame 0 already holds the last page** (v1 Q8 A). In the loop shot the hall through the glass is full again (the next segment, a still state) and the office TV is LIVE again: the same picture as frame 0 | A loop that undoes a change reads as a rewind; D50: the hall through the glass is never empty |
-| 10 | Protect list: D64 at the bottom ("never cut") | **Rewritten as the cut order**: D64 at the top, G2 then G1 at the bottom | Lesson 305: the protect list's order is the cut order |
+| 10 | Protect list: D64 at the bottom ("never cut") | **Rewritten as the cut order**: D64 at the top, G2 then G1 at the bottom | Lesson 306: the protect list's order is the cut order |
 | 11 | No throne mentioned | **No throne anywhere in E09**, not even its back through the glass (S8r's `THRONE_IN_GLASS` off, the tape off) | D88 (2): E09 does not carry the ride; a throne in the glass would read as one |
 
 ## Picks taken at the recommended option (Tomas may change)
@@ -92,7 +92,7 @@ Cut before any of these: crowd reactions beyond the lean-in, the second bow, the
 | Secret | Sees it | Must not see it, and why they don't |
 |---|---|---|
 | **S5: Don is pitiable, not a manager** (E09) | **Father**, through the glass (beats 4–8); the viewer | **Pam, Ruby** (both "don't see S5"): gone with the crowd before the bow. **Sofía**: not in E09. **The Client**: behind the stack, back to the glass. **Don** doesn't know it: he grins at the glass and never sees who is behind it. Father tells no one; acts only in E10 (the keys) |
-| **G2 / S6: Ruby's love is LIVE** | the viewer; Father may (he knows S6, D16) | **the Client** (never, D68): behind the stack, and the office TV cuts to the show's end card at OFF AIR, never her cooled face. **Don**: his back to her, waving. **Pam**: eyes down on her laptop. Two secrets, two eyelines (lesson 305) |
+| **G2 / S6: Ruby's love is LIVE** | the viewer; Father may (he knows S6, D16) | **the Client** (never, D68): behind the stack, and the office TV cuts to the show's end card at OFF AIR, never her cooled face. **Don**: his back to her, waving. **Pam**: eyes down on her laptop. Two secrets, two eyelines (lesson 306) |
 | S2: the counter is Pam | the viewer (G1); Father already knows (E07) | the neighbours: Pam's tap is a background action, nobody looks at it |
 | **S12: Ruby takes orders from Father** | — | **not touched**: no call, no gesture to Ruby; Father's phone stays face down. Starts in E10–E11 as planned |
 | S14: Mr. Vale | — | not touched: the card carries no name (at most E03's mark, if Tomas picks it there) |
@@ -133,7 +133,7 @@ Stop conditions:
 | 305: protect list = cut order | above: D64 on top, G2 at the bottom |
 | 257, D50 | every office shot carries the hall as a still state (party in 1 and 9); no second action through the glass |
 | eyes plan §9 | EVIDENCE is framed from where Father stands: the window's jamb and blinds in frame; the portrait plus a piece of Don (shoulder, arm, head), never the phone hand alone from the edge (§10 note 2) |
-| 136 | beat 3's phone-down and beat 7's selfie each held 0.5–0.6 s, checked on an 8 fps sheet sampled by time (`np.arange`, lesson 305) |
+| 136 | beat 3's phone-down and beat 7's selfie each held 0.5–0.6 s, checked on an 8 fps sheet sampled by time (`np.arange`, lesson 306) |
 | 449 | the fame cheer is eight filtered copies; cut dead on the cut to beat 6: the silence is the joke |
 
 ## Hand rows (HANDS.md; v1's lessons file §2 stands, these change)

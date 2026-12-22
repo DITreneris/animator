@@ -48,7 +48,7 @@ SETUPS = {
     "K3":   ("OFFICE", (270, 300, 1.45), "the TV and the two heads under it: what they watch, and that they watch", "new: a crop of V1"),
     # STUDIO (frame units of the v3 "C" frame)
     "ST-W": ("STUDIO", (270, 480, 1.00), "the wide: the whole set, the floor, the crew's side", "studio v3 C, approved"),
-    "ST-C": ("STUDIO", (270, 607, 1.36), "the broadcast crop: host and guest, the halo behind Don, signs out, both chairs cut equally", "new: a crop of v3 C (v1b, 22 Dec)"),
+    "ST-C": ("STUDIO", (270, 617, 1.40), "the broadcast crop: host and guest, the halo behind Don, signs out, both chairs cut equally, the guest's face above the rail", "new: a crop of v3 C (set page v1, 22 Dec)"),
     "ST-1": ("STUDIO", (418, 560, 2.00), "a single on the guest's chair (Don, the halo behind him)", "new: a crop of v3 C"),
 }
 

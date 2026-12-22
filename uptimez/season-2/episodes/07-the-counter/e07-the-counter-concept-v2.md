@@ -1,6 +1,6 @@
 # E07 *The Counter*: concept v2 (22 Dec 2026)
 
-v1 is kept. v2 applies D90 (Tomas, 22 Dec: "improve"; it wins over D85–D89) and lesson 305 (one display, one meaning;
+v1 is kept. v2 applies D90 (Tomas, 22 Dec: "improve"; it wins over D85–D89) and lesson 306 (one display, one meaning;
 two secrets, two eyelines; the protect list is the cut order). Tomas asked for E03–E09 concepts to be ready and did not
 answer v1's ten open questions: each is taken at its recommended option (table below) and stays his to change.
 
@@ -17,16 +17,16 @@ Tier L. Length ~26 s (target 25–32).
 | # | v1 | v2 | Why |
 |---|---|---|---|
 | 1 | The count is on the robot's face; Pam taps the robot | **The count is on the office laptop on Pam's desk** (hall D, mark 2). **Pam taps the laptop's trackpad herself**; each tap is one more MENTIONS. The robot is not in the counting chain | D90 (1). Cause and effect in one object and one frame (lesson 751): her finger, the digits. A relay (tap the robot → the robot pings the laptop) adds a hop to a 0:01 that already carries four things (lesson 141) |
-| 2 | The robot's screen shows 1,000, then 1 | **Each display keeps one meaning.** The laptop shows MENTIONS only and never changes meaning. "One." is the **robot's spoken answer**; its face screen shows its face, and its body turns to Pam | Lesson 305: 1,000 → 1 on one screen was a mentions number becoming a people number. The turn is a body action (lesson 714), which the robot can do and the laptop can't |
+| 2 | The robot's screen shows 1,000, then 1 | **Each display keeps one meaning.** The laptop shows MENTIONS only and never changes meaning. "One." is the **robot's spoken answer**; its face screen shows its face, and its body turns to Pam | Lesson 306: 1,000 → 1 on one screen was a mentions number becoming a people number. The turn is a body action (lesson 714), which the robot can do and the laptop can't |
 | 3 | Contradictions 1 and 2: the counter's place; which TV is Ruby's | **Resolved.** The laptop holds the count (no new screen in the locked hall, D90 (1)). **The hall TV over the glass door is Ruby's**: "One thousand mentions!" as her show's caption, LIVE. The same show plays on the CEO office TV in the cutaway | One display, one meaning: the TV is Ruby, the laptop is the count |
 | 4 | Contradiction 8: what the counter counts | **Resolved by the split.** MENTIONS on the laptop (Pam's taps); SALES are Don's (the FIND sticker, gold marks on his sheet). E07 has no sale, and Don's sheet is not in frame | D90 (1); the joke of the split: Don's fame is one employee's finger |
-| 5 | Beat 4: a 3 s B through the glass, one glance between Father and the Client, Father rises | **A 1.5 s still cutaway inside A** (like E03's beat 5b): Father at mark 2 in the CEO office, eyes through the glass on Pam tapping; the Client at mark 1, eyes up on the office TV (Ruby's caption). **No glance between them** | D90 (7). Lesson 305: the watcher must have seen the cause (one woman tapping while the TV says a thousand), and the Client must not. A glance is colour (lesson 714); it would also aim the Client's eyes toward the hall |
+| 5 | Beat 4: a 3 s B through the glass, one glance between Father and the Client, Father rises | **A 1.5 s still cutaway inside A** (like E03's beat 5b): Father at mark 2 in the CEO office, eyes through the glass on Pam tapping; the Client at mark 1, eyes up on the office TV (Ruby's caption). **No glance between them** | D90 (7). Lesson 306: the watcher must have seen the cause (one woman tapping while the TV says a thousand), and the Client must not. A glance is colour (lesson 714); it would also aim the Client's eyes toward the hall |
 | 6 | Pam puts the mug down on the robot's head | **She sets it down on her desk, beside the laptop**, by its handle, before Don takes her hands | The robot is no longer at her side; each person handles his own prop (hands page) |
 | 7 | The confetti "stands" in her coffee | **The confetti is flat paper dots that float on the coffee.** Seen from slightly above at 0:01 (the burst lands in the open mug); invisible from a level camera | This is what makes the loop's join clean (row 9): the surface reads only where the camera looks into the mug |
 | 8 | The laptop wasn't in the film | **The laptop is a character with one line and one gesture**, as in *Saved to Cloud*: it says "Mentioned." flat on the 0:01 tap only (L9), and its **one eye-roll comes after the humans** (Father's tap) | Its canon: never smiles, only true things, the eye-roll after the punchline (characters/README) |
 | 9 | Loop join open (A: through the mug, digits out of frame) | **Taken: A, made exact.** The last shot is a level close-up of Pam's eyes as the mug rises to her lips (the surface unseen, the laptop and Father out of frame, two tap rhythms heard). Frame 0 is the medium with the mug at her lips and 999 readable. Nothing on screen goes backwards at the cut | Lesson 257 (the count can't rewind), lesson 19 (the join is her action), lesson 326 (frame 0 is the thumbnail) |
 | 10 | Staging problem: Pam must stand at the robot (lesson 1206) | **Gone.** Pam stays on mark 2 at her desk; the robot stays on mark 4 and turns. Only Don and Father walk (logged as `SET_WALKS`) | The laptop is on her desk |
-| 11 | Protect list: the bottom two "to be ranked by Tomas" | **Ranked below; the bottom one is cut first** | Lesson 305 |
+| 11 | Protect list: the bottom two "to be ranked by Tomas" | **Ranked below; the bottom one is cut first** | Lesson 306 |
 
 ## Picks taken at the recommended option (Tomas may change)
 
@@ -52,7 +52,7 @@ Tier L. Length ~26 s (target 25–32).
 | 1 | 0–2.5 | **0:01, the thousandth tap.** Frame 0 (held 0.4 s): hall D, medium, camera slightly high. Pam at her desk (mark 2), the mustard mug at her lips by its handle (held out past her head's outline), her other fingertip on the laptop's trackpad. The laptop's screen: MENTIONS **999**, big. Tap: **1,000**; the laptop, flat: "Mentioned." The cabled cannon beside it pops; the dots arc down into her open mug. She looks into it, lowers it a hand's breadth, taps again: 1,001 | Hook; G1 grow |
 | 2 | 2.5–5 | The hall TV over the glass door: Ruby's show, caption **"One thousand mentions!"** (LIVE). Don, caught mid-step into the hall, stops under it. Pam's taps heard | Trigger |
 | 3 | 5–8 | Don faces the TV, palm on his chest, sincere: **"You're welcome."** Behind him, small and out of focus, Pam taps | Status: Don up |
-| 4 | 8–9.5 | **Cutaway, a still state:** the CEO office through its glass (reaction framing, camera A). Father at mark 2, eyes on the hall: through the glass, Pam at her desk, finger down. The Client at mark 1, eyes up on the office TV (the same caption). Nothing moves but Father's lids. The hall taps run under it (J-cut, lesson 258) | The cause of Father's walk (lesson 305) |
+| 4 | 8–9.5 | **Cutaway, a still state:** the CEO office through its glass (reaction framing, camera A). Father at mark 2, eyes on the hall: through the glass, Pam at her desk, finger down. The Client at mark 1, eyes up on the office TV (the same caption). Nothing moves but Father's lids. The hall taps run under it (J-cut, lesson 258) | The cause of Father's walk (lesson 306) |
 | 5 | 9.5–14.5 | Hall: Father mid-step through the glass door (held ~1 s, no line on the entrance), stops at Pam's desk. In one frame: Father, Pam, the robot at mark 4. Father: **"How many people?"** The robot: **"One."**, held 0.6 s+; it **turns its whole body to Pam**. The music stops. Push in on the robot (move 1 of 2) | Reveal (S2 to Father and Don) |
 | 6 | 14.5–20.5 | Don misreads it (pattern B). Two-shot Don + Pam: she sets the mug down beside the laptop; Don takes both her hands, moved: **"You're the reason I'm successful."** … **"Can you do ten thousand?"** Pam nods; one hand slips free and her finger is already back on the trackpad | Status: Pam up for a second, then down |
 | 7 | 20.5–23.5 | Father, face unmoved, leans in and taps the trackpad himself, faster than Pam. The count runs (1,0xx climbing fast). Two fingers on one laptop: Pam's purple sleeve, Father's suit cuff. Push in on the hands and the digits (move 2 of 2). **The laptop rolls its eyes**, once | Complicity (payoff) |
@@ -122,7 +122,7 @@ Each proof asks the open question first ("describe what happened"), then the dir
 
 Stop conditions:
 
-- The dots read as milk, steam or sugar: bigger dots, brighter colours, or a 0.6 s insert from above (lesson 305).
+- The dots read as milk, steam or sugar: bigger dots, brighter colours, or a 0.6 s insert from above (lesson 306).
 - Viewers think the laptop counts sales or customers: the word MENTIONS and Ruby's caption must agree; cut nothing else
   onto that screen.
 - Viewers think Father is exposing or scolding Pam: his tap faster, his face held, no look at Don.

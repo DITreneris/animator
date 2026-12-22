@@ -999,5 +999,39 @@
    "lean": 0.0
   },
   "note": "21 Dec: Sof\u00eda seated in the throne, both hands on the HR clipboard in her lap (Gemini)"
+ },
+ "D-point3": {
+  "who": "don",
+  "shot": "6.5",
+  "shots": [
+   "6.5",
+   "6.6"
+  ],
+  "cam": [
+   395,
+   365.6461538461538,
+   4.2
+  ],
+  "shot_cam": [
+   390,
+   360,
+   2.6
+  ],
+  "head": [
+   350,
+   346.79999999999995
+  ],
+  "anchor": {
+   "x": 350,
+   "feet": 528,
+   "s": 0.6,
+   "pose": [
+    -8,
+    0,
+    84,
+    75
+   ],
+   "lean": null
+  }
  }
 }

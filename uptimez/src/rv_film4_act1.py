@@ -11,6 +11,10 @@ Rhubarb cues from rv_visemes), and the life layer (drift, breathing, blinks).
 import contextlib
 import json
 import math
+
+import numpy as np
+
+import kit
 import os
 import shutil
 import subprocess
@@ -22,6 +26,8 @@ import rv_board4  # noqa: F401
 import rv_board4_all as ALL
 import rv_board4_act1 as A1
 import rv_film4_life as L
+import rv_night_bp as _N
+_N.PAM_VISIBLE[0] = True         # 21 Dec (outside review 2): Pam's lift only where she is seen (the desk opaque)
 import rv_film4_seg1 as S1
 import rv_talkboard2 as T
 
@@ -32,7 +38,7 @@ V = "v5"
 ease, seg, lerp = S1.ease, S1.seg, S1.lerp
 
 # (sid, length, lines: [(take key, at s, who)])
-SHOTS = [("1.1a", 0.40, []), ("1.1c", 0.55, []), ("1.1b1", 0.20, []), ("1.1b2", 0.28, []),
+SHOTS = [("1.1a", 0.40, []), ("1.1c", 0.55, []), ("1.1b1", 0.30, []), ("1.1b2", 0.36, []),   # v11: 0.20 / 0.28
          ("1.2", 1.86, [("1.2", 0.60, "don")]),
          ("1.4a", 2.90, [("1.4a_don", 0.15, "don"), ("1.4a_father", 1.53, "father")]),
          ("1.4b", 3.19, [("1.4b_don", 0.15, "don"), ("1.4b_father", 1.18, "father")]),
@@ -97,6 +103,10 @@ def beats(sid, t, dur):
                 A1.robot_peek = k0
         sp["behind"] = [behind]
         return sp, ctx
+    if sid == "1.1b1" and FALL_V11[0]:                      # v11 (outside review A, "falls as one solid object"):
+        return S1.spec_11b1(t / dur, v_fn=throw_v), ctx       # 2 frames he lags the seat, then the throw speeds up
+    if sid == "1.1b2" and FALL_V11[0]:                        # the landing: the body hits, the head and the legs land late
+        return S1.spec_11b2(t / dur, warp=lambda k, fn: landing(k, fn, t)), ctx   # and bounce, then settle
     if sid in ("1.1b1", "1.1b2"):
         return S1.drawing(sid, t / dur, dur), ctx
     if sid == "1.2":                                          # v3: a small chin lift on "Coffee" (0.95 s), eyes shut
@@ -127,6 +137,65 @@ def beats(sid, t, dur):
         ctx.append(tag_swing(a0 * math.exp(-5.0 * t) * math.cos(2 * math.pi * 3.2 * t)))
         return None, ctx
     return None, ctx
+
+
+FALL_V11 = [True]                   # v11 (21 Dec): the fall on ones, 1.1b1 0.30 s, 1.1b2 0.36 s; False = v10
+V10_LEN = {"1.1b1": 0.20, "1.1b2": 0.28}
+if FALL_V11[0]:
+    import rv_cams as _rc11
+    _rc11.RUN_LEN.update(V10_LEN)       # the W run (1.1b1 ... 1.4b) drifts as in v10
+ONES = {"1.1b1", "1.1b2"}           # v11: shots drawn on every frame (a fast fall; all others on twos as before)
+
+
+def throw_v(u):
+    """1.1b1's throw: from mid-throw (0.56), two frames late behind the tipping seat, then speeding up"""
+    if u < 0.2:
+        return 0.56 + 0.03 * (u / 0.2)
+    return 0.59 + 0.41 * min(1.0, (u - 0.2) / (8.0 / 9.0 - 0.2)) ** 2   # the last drawing (u 8/9) at the floor
+
+
+def _smooth(a, b, x):
+    q = np.clip((x - a) / (b - a), 0.0, 1.0)
+    return q * q * (3 - 2 * q)
+
+
+def landing_dy(x, t):
+    """world units down at world x, t s after the impact: the body's hop (v10's), the head and the legs late"""
+    import rv_board4 as B_
+    hip = B_.DON_FLOOR[0]
+    body = -7.0 * math.sin(math.pi * seg(t / 0.28, 0.0, 0.45))
+    head = -8.0 * math.sin(math.pi * seg(t, 0.06, 0.20)) + 2.0 * math.sin(math.pi * seg(t, 0.20, 0.30))
+    legs = -12.0 * math.sin(math.pi * seg(t, 0.03, 0.17)) + 3.0 * math.sin(math.pi * seg(t, 0.17, 0.27))
+    return body + (1.0 - _smooth(hip - 90, hip - 40, x)) * head + _smooth(hip + 30, hip + 110, x) * legs
+
+
+def landing(k, fn, t):
+    """Don drawn on his own layer with this frame's matrix, warped down by landing_dy (smooth: no seams), laid back"""
+    import cairo
+    import cv2
+    c = k.c
+    tgt = c.get_target()
+    W, H = tgt.get_width(), tgt.get_height()
+    ds = tgt.get_device_scale()
+    s2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    s2.set_device_scale(*ds)
+    c2 = cairo.Context(s2); c2.set_matrix(c.get_matrix())
+    out = fn(kit.Ctx(c2, k.boil))
+    s2.flush()
+    a = np.ndarray((H, s2.get_stride() // 4, 4), np.uint8, s2.get_data())[:, :W]
+    m = c.get_matrix()
+    xx = (np.arange(W, dtype=np.float64) / ds[0] - m.x0) / m.xx          # world x of each column (no rotation here)
+    dy = np.array([landing_dy(x, t) for x in xx]) * m.yy * ds[1]         # in device pixels
+    mx = np.tile(np.arange(W, dtype=np.float32), (H, 1))
+    my = (np.arange(H, dtype=np.float32)[:, None] - dy[None, :].astype(np.float32))
+    w = cv2.remap(np.ascontiguousarray(a), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    s3 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    s3.set_device_scale(*ds)
+    np.ndarray((H, s3.get_stride() // 4, 4), np.uint8, s3.get_data())[:, :W] = w
+    s3.mark_dirty()
+    c.save(); c.identity_matrix(); c.set_source_surface(s3, 0, 0); c.paint(); c.restore()
+    hx, hy = out["don"]
+    return {"don": (hx, hy + landing_dy(hx, t))}
 
 
 def folded_14b():
@@ -161,6 +230,7 @@ def folded_14b():
     return sp
 
 
+SETTLE_14B = [4.0]                  # v11 (21 Dec): 1.4b, the chair set down tipped this many degrees; 0 = v10
 WALK_14A = 1.2
 STOP_14A = 66.0                     # 1.4b's Father (536) - the board 1.4a key's (470)                                                # the walk-in, then he stands (script: "the shoes stop")
 
@@ -168,7 +238,12 @@ STOP_14A = 66.0                     # 1.4b's Father (536) - the board 1.4a key's
 def rock_angle(t):
     """the chair on its short leg: still until it snaps open (0.9), then 3 deg, damped"""
     if t < 0.95:
-        return 0.0
+        if not SETTLE_14B[0] or t >= 0.30:
+            return 0.0
+        if t < 0.10:                                          # v11 (outside review B, "the stool snaps"): set down on one
+            return math.radians(SETTLE_14B[0]) * (1.0 - ease(t / 0.10))   # leg (the clack lands at 0.10), a rebound,
+        u = t - 0.10                                          # settled by 0.30; his hand rides it (F2 nudge)
+        return -math.radians(0.4 * SETTLE_14B[0]) * math.exp(-6.0 * u) * math.sin(math.pi * u / 0.10)
     u = t - 0.95
     return math.radians(3.0) * math.exp(-3.0 * u) * math.sin(2 * math.pi * 1.6 * u)
 
@@ -239,6 +314,9 @@ def mouths(lines, t):
 
 
 def render(sid, t, dur, lines, t_film):
+    import rv_don_faces as _DF                                # v11 (opt-in): Don's Gemini faces by shot and time
+    if _DF.SCHEDULE:
+        _DF.install(); _DF.CUR[0] = (sid, t)
     sp, ctx = beats(sid, t, dur)
     keep_fn = A1.SHOTS[sid]
     if sp is None:
@@ -252,7 +330,10 @@ def render(sid, t, dur, lines, t_film):
         with contextlib.ExitStack() as st:
             for c in ctx:
                 st.enter_context(c)
-            st.enter_context(L.speaking(mouths(lines, t)))
+            mo = mouths(lines, t)
+            if _DF.SCHEDULE and _DF.talking(mo.get("don")):        # v11: a Gemini talking face carries the mouth
+                mo.pop("don", None)
+            st.enter_context(L.speaking(mo))
             st.enter_context(L.alive(t_film))
             im, faults, _ = A6.still(sid)
     finally:
@@ -270,12 +351,13 @@ def frames(out_dir):
         nfr = int(round(dur * FPS))
         last = None
         for i in range(nfr):
-            if i % (FPS // DRAW) == 0:
+            if i % (FPS // DRAW) == 0 or (sid in ONES and FALL_V11[0]):
                 last, faults = render(sid, i / FPS, dur, lines, t0 + i / FPS)
                 if faults:
                     log.append((sid, round(i / FPS, 2), faults))
             last.save(os.path.join(out_dir, "f%04d.png" % n)); marks.append(sid); n += 1
-        t0 += dur
+        t0 += V10_LEN.get(sid, dur) if FALL_V11[0] else dur   # v11: the life clock (breath, blinks) of every later shot
+                                                               # as in v10, so only the fall itself changes
     return n, log, marks
 
 
@@ -309,3 +391,8 @@ def main(mode):
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "strip")
+
+
+FACES_V11 = [True]                  # v11 (21 Dec): Don's Gemini face map (rv_film4_faces); False = the rig's faces as v10
+if FACES_V11[0]:
+    import rv_film4_faces  # noqa: F401,E402

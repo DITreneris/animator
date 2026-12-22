@@ -7,7 +7,7 @@ the glass, sees the refusal (S3). Don reads the line as approval.
 The A is v2's: the handshake through the changing plates, Pam the lucky charm inside it (N10).
 
 Tier L, **target 24–27 s (plan ~26 s)**. v1 and v2 kept. Applies Tomas's "improve" on the outside coverage (22 Dec)
-over D85–D90 and lesson 305; D91 was not in concept v4 yet, so this page follows the brief.
+over D85–D90 and lesson 306; D91 was not in concept v4 yet, so this page follows the brief.
 
 ## What changed from v2, and why
 

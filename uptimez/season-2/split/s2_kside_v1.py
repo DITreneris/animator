@@ -1,9 +1,9 @@
 """Season 2 camera K-SIDE v1 (E02 4b; camera map E2-39; concept v7 E2-30): the CEO office from the side. A new angle
 drawn as its own background, not a crop of V1: the office glass at the left (blinds raised, the hall bright beyond;
 as from H-DOOR, the chair's back is to it), the CEO chair D facing the room, the desk in profile with its kneehole
-toward the chair, the TV hung high on the far wall beyond the desk (Father and the Client both face it, their backs to
-the glass, as H-DOOR sees them). v1b (22 Dec review): the camera a little above (the desk's top shows), a dark
-foreground cut-in at the right (the watched-from-hiding look of the office line), the TV moved off the glass. The bag goes in under the desk at
+toward the chair, the TV hung on rods in front of the glass (the locked office V1, ceo-office-set-v1.md). v1b (22 Dec
+review): the camera a little above (the desk's top shows), a dark foreground cut-in at the right. OPEN (E02, Tomas):
+with the TV at the glass, the Client's chair back to the glass (H-DOOR) means he does not face the TV. The bag goes in under the desk at
 the Client's feet, legible at 270 px. Cast are labelled silhouettes (planning; S2 looks and hands are Gemini paints).
   python3 s2_kside_v1.py <out dir>
 """
@@ -22,7 +22,7 @@ CHAIR = (0.30, 0.19, 0.12)                                # chair D, Don's brown
 GLASS = (0, 0, 150, 690)                                  # the office glass at the left: x, y, w, h
 FLOOR_Y = 690
 DESK = (238, 560, 260, 26)                                # top: x, y, w, h (profile)
-TV = (300, 236, 160, 98)                                  # v1b: on the far wall beyond the desk, toward the chair
+TV = (58, 236, 160, 98)                                   # as the locked office V1: hung in front of the glass
 BAG = (188, 632, 112, 56) 
 ZOOM, ZC = 1.3, (262, 510)                                # the floor line at y ~717: the bag above the caption zone (G3)
                                  # half in under the desk at his feet
@@ -72,7 +72,7 @@ def draw(out):
     for i in range(6):
         poly(c, [(gx, 28 + i * 7), (gx + gw, 28 + i * 7), (gx + gw, 34 + i * 7), (gx, 34 + i * 7)], (0.86, 0.84, 0.78), lw=1.2)
     poly(c, [(gx + gw, 0), (gx + gw + 10, 0), (gx + gw + 10, FLOOR_Y), (gx + gw, FLOOR_Y)], (0.62, 0.60, 0.56), lw=2)
-    # the TV, hung on the far wall on two rods, its screen to the chair (Ruby, haloed: a warm glow)
+    # the TV, hung in front of the glass on two rods, its screen to the room (Ruby, haloed: a warm glow)
     tx, ty, tw, th = TV
     for rx in (tx + 30, tx + tw - 30):
         c.set_source_rgb(0.25, 0.25, 0.27); c.set_line_width(3); c.move_to(rx, 0); c.line_to(rx, ty); c.stroke()
@@ -101,7 +101,7 @@ def draw(out):
         c.move_to(198, 670); c.line_to(fx, FLOOR_Y - 4); c.stroke()
     silhouette(c, 205, 470, 300, "CLIENT", seated=True, face=1)
     # Father standing at the glass end, behind the chair, both on the TV
-    silhouette(c, 96, 360, 330, "FATHER", face=1)
+    silhouette(c, 96, 360, 330, "FATHER", face=-1)
     # the bodyguard bending at the desk's end, his hand on the bag (planning: Gemini paints the hands)
     silhouette(c, 392, 452, 250, "GUARD", face=-1, bend=-0.30)
     # v1b: a dark foreground cut-in at the right edge, in the button rail (no story there): leaves out of focus

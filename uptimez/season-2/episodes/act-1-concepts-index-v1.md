@@ -5,7 +5,7 @@ One page to read the act. Each episode has its own files, the latest being v2:
 - `<ep>/<ep>-concept-v2.md`, the concept;
 - `<ep>-lessons-v1.md`, the lessons that apply.
 
-All v2s follow D85–D90 and lessons 305. Open questions that Tomas did not answer were taken at the recommended option,
+All v2s follow D85–D90 and lessons 306. Open questions that Tomas did not answer were taken at the recommended option,
 and each v2 lists them in its "Picks taken" table.
 
 ## The act at a glance
@@ -66,7 +66,7 @@ Inserts (D88, D89):
 
 ## Before any board
 
-Each v2 lists its motion proofs with cold-viewer questions and stop conditions (lessons 305). The first to run:
+Each v2 lists its motion proofs with cold-viewer questions and stop conditions (lessons 306). The first to run:
 
 1. E03's wine (was it on purpose?);
 2. E04's kiosk (what is wrong with the product?);

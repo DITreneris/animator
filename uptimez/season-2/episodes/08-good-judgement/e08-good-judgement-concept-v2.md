@@ -9,7 +9,7 @@ Tier M. Length: about 34 s.
 
 Sources: concept v4 D47–D50, D56, D73, D81, **D88 (no sale; the throne ride through the glass, a still), D90 (8) (D55
 superseded in E08)**; G3, G7; `secrets-ledger-v1.md`; `split/ceo-office-set-v1.md` (V1, LOCKED: its numbers are used
-below); `runway/reusable/throne-ride/README.md`; `runway-pack-v1.md` P4; `sofia_season_v2.py` rows 08; lessons 305.
+below); `runway/reusable/throne-ride/README.md`; `runway-pack-v1.md` P4; `sofia_season_v2.py` rows 08; lessons 306.
 
 ## What changed from v1, and why
 

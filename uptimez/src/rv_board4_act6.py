@@ -114,7 +114,13 @@ def s63(key):
 DON_65 = DON_6                                     # 15 Dec: 6.5/6.6 at K2's place (at DON_6R his head hid the hand)
 
 
+TIP_POSE = [None]                    # v11 (21 Dec, Tomas "darom"): 6.5/6.6's arm by the raised-point row (aim 2 deg, tip
+                                     # 0.62 of a hand short, 24 clear of his head): (-8, 0, 84, 75); None = the fit below
+
+
 def _fit_tip():
+    if TIP_POSE[0] is not None:
+        return TIP_POSE[0], 9.2
     """Don's screen-right arm (from RAISED) whose fingertip stops a finger short of the screen's edge, the hand clear
     of his own head (15 Dec: at DON_6R the best fit sat behind it)."""
     import cairo
@@ -296,7 +302,12 @@ def still(sid, _orig=A1.still):
 def _still(sid, _orig):
     sp = A1.SHOTS[sid]()
     if "file" in sp:                                          # a locked key frame: shown as it is
-        return Image.open(sp["file"]).convert("RGB"), [], sp["note"]
+        import rv_scale
+        f = sp["file"]
+        if rv_scale.S[0] != 1:                                # 21 Dec, the 1080 master: the same key drawn natively at 2x
+            f = f.replace(".png", "_%dx.png" % rv_scale.S[0])   # (rv_K2_v7_2x.png; PSNR 34.6 against the locked 540)
+            assert os.path.exists(f), "no %dx key: %s" % (rv_scale.S[0], f)
+        return Image.open(f).convert("RGB"), [], sp["note"]
     if sp.get("robot_glow"):                                  # 15 Dec: the robot's screen lights the throne (glows and
         import rv_night_bp as N                               # lights at its screen, this still only)
         keep_face, keep_night = N.ROBOT_FACE, N.night

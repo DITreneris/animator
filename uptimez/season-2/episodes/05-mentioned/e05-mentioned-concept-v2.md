@@ -1,6 +1,6 @@
 # E05 *Mentioned*: concept v2 (22 Dec 2026)
 
-v1 is kept. v2 applies D90 (newest, it wins over D85–D89 and over v1), the E04 v2 modules and lessons 305. Tomas asked
+v1 is kept. v2 applies D90 (newest, it wins over D85–D89 and over v1), the E04 v2 modules and lessons 306. Tomas asked
 for all E03–E09 concepts ready and did not answer v1's Open: each v1 question is taken at its recommended option (or
 replaced where D90 decided it), listed in "Picks taken" below. Open keeps only what needs him.
 
@@ -13,16 +13,16 @@ Tier L. Length 29.5 s (target 28–31).
 
 | # | v1 | v2 | Why |
 |---|---|---|---|
-| 1 | One counter, on the robot's face (MENTIONS 0 → 1); contradictions C1/C2 open | **Two indicators, one meaning each.** SALES: the FIND sticker on the neighbour and the **second gold mark** on Don's sales sheet (E04 made the first). MENTIONS: **the office laptop** on Pam's desk, 0 → 1. The robot's face carries no text in E05 | D90 (1), lesson 305 (one display, one meaning). C1 and C2 dissolve: E04's notch was a sale, E05's 1 is a mention |
+| 1 | One counter, on the robot's face (MENTIONS 0 → 1); contradictions C1/C2 open | **Two indicators, one meaning each.** SALES: the FIND sticker on the neighbour and the **second gold mark** on Don's sales sheet (E04 made the first). MENTIONS: **the office laptop** on Pam's desk, 0 → 1. The robot's face carries no text in E05 | D90 (1), lesson 306 (one display, one meaning). C1 and C2 dissolve: E04's notch was a sale, E05's 1 is a mention |
 | 2 | 0 RESULTS on the robot's face | **0 RESULTS on Don's phone**, the E04 search screen module. The query is **a snapshot of the neighbour's own face**: the man, his thumbnail and 0 RESULTS in one frame | One display, one meaning: the laptop counts, the phone searches. The viewer must see what the phone fails to find (305, the E04 icon match) |
 | 3 | Pam's tap is the robot's approval for the stamp (D23) | **The stamp needs no approval** (stamping a record is inside the robot's permissions, D23). It won't ink because nothing has been mentioned yet: technically true. **Pam's tap is the mention**: her fingertip on the laptop, the robot says "Mentioned: Don.", the laptop goes 0 → 1, in one frame | One action, one meaning. The tap now plants S2 exactly as the ledger has it (the count is one person asking), and it costs her the sip (G1). G4 stays Don's |
 | 4 | The tick lands on the forehead's ink (Open 3a) | **The forehead comes first, the tick after it, caused by Pam**, while Don faces the robot and credits its line | Otherwise the 1 is caused by the stamp and S2 has no plant. Don's eyeline keeps S2 from him (until E07) |
 | 5 | Ruby's ticker "1 MENTION" | **"UPTIMEZ: FIRST MENTION"**, no digit | The number lives on one display (the laptop). Ruby's show carries the fame, not the count (ruby-season-plan "05": her show announces the first MENTIONED) |
 | 6 | Neighbour #2 open | **A tailor from the floor below, come up about the banging** (v1 Open 2a). Tape measure round his neck, a pincushion on his wrist (readable at 270 px). His look is open for Tomas | v1's recommendation; frame 0's thump gets a story job |
-| 7 | The watchers after the tick | **The watchers right after the forehead THUMP, before the tap**; their shot ends with their eyes on each other. The laptop's lid has its back to the office glass | Lesson 305: two secrets, two eyelines. They must see Don (the cause of their glance: the thump and the mark) and never S1 or S2 |
+| 7 | The watchers after the tick | **The watchers right after the forehead THUMP, before the tap**; their shot ends with their eyes on each other. The laptop's lid has its back to the office glass | Lesson 306: two secrets, two eyelines. They must see Don (the cause of their glance: the thump and the mark) and never S1 or S2 |
 | 8 | The stamp beat by the robot's mark | **Beats 6–10 play at Pam's desk**: Don drops the signed card there (her paperwork), the robot rolls over with its stamp (`SET_MOVES`, logged), the laptop is already there | One medium framing holds the robot, Pam, the mug, the laptop and Don: fewer setups for an L episode |
 | 9 | — | **The laptop's one eye-roll** (its canon, *Saved to Cloud*) is the reaction to Don's delight, before the loop | The working character gets its one move, after the humans, never a smile |
-| 10 | Protect list unranked against cuts | **Ranked: mechanism and payoff on top; the bottom is cut first** | Lesson 305 |
+| 10 | Protect list unranked against cuts | **Ranked: mechanism and payoff on top; the bottom is cut first** | Lesson 306 |
 
 ## The mechanism (unchanged at heart)
 
@@ -152,7 +152,7 @@ frame; Sofía no hands). Changes:
 | 4 Who approves the stamp | Replaced: no approval needed (a record, inside the robot's permissions, D23); Pam's tap is the mention, keeping v1's reasons (G1 sip lost, S2 plant, E07 setup) |
 | 5 The tailor's place | (a) the doorway under the TV, `SET_WALKS` |
 | 6 The signature | (a) elided by the cut |
-| 7 The watchers' glance | (a) a reaction only, ON Don → each other; placed before the tap (lesson 305) |
+| 7 The watchers' glance | (a) a reaction only, ON Don → each other; placed before the tap (lesson 306) |
 | 8 Where 0 RESULTS and the count show | Replaced: 0 RESULTS on Don's phone (E04 search screen); MENTIONS on the laptop; the robot's face carries no text; the TV stays Ruby's |
 | 9 The loop | (a) Don stamps his forehead again for luck → frame 0; MENTIONS stays at 1 |
 | 10 The robot's line | (a) "Mentioned: Don." |
