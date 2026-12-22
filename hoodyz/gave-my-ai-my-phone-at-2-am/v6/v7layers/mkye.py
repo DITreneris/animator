@@ -32,3 +32,5 @@ def write_note(a,quad):
     return (a*(1-t[...,None])+ink*t[...,None]).astype(np.uint8)
 for n,q in [('S',[[185,666],[171,522],[378,501],[393,646]]),('D',[[193,671],[182,527],[401,509],[412,654]])]:
     p=np.array(Image.open(f'yeplate_{n}.png')); p[...,:3]=write_note(p[...,:3],q); Image.fromarray(p).save(f'yeplate_{n}.png')
+# round 2 (audit): R1 tug of war, R2 robot lifts the pencil and her fingers stay pinched, R3 slow deadpan look
+for n in ['R1','R2','R3']: save(L(n),n)
