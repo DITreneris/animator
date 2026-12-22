@@ -1,0 +1,14 @@
+Attach: s2-hands-work/13A_sheet_work.png (6 numbered cells, the same woman in each).
+
+Edit this image. In EVERY cell, change ONLY the two hands of the woman with the blonde ponytail in the charcoal suit (her hands only, from the white cuff at the end of each sleeve): redraw them as listed for that cell below. Keep everything else exactly as it is in every cell: the grid, the cell borders and numbers, the same flat paper cut-out cartoon style, the same thick dark-brown outlines, the same skin colour as her face, her suit, sleeves and white cuffs, her face, earrings and necklace, the plain blue-grey background, the framing and the size. No shading, no rings, no new objects except the ones named, no text.
+
+Her hands are her own in every cell: slim and elegant, four fingers of different lengths, closed solid shapes (no gaps showing the background through a hand, no claws), pointed DARK RED nails on every visible fingernail, and a thin gold bead bracelet on her RIGHT wrist only (the hand on the LEFT of the image), just above the cuff. Each hand about as long as her face is tall from brows to chin, simple and readable on a phone screen: outline first, few lines inside; each hand continues the direction of its sleeve. Her forearms never cross.
+
+1. LEFT of the image: relaxed, hanging at her side. RIGHT of the image: relaxed, hanging at her side.
+2. LEFT of the image: relaxed, hanging. RIGHT of the image: holds a white coffee mug by its handle at chest height.
+3. LEFT of the image: holds a silver teaspoon up between thumb and index, bowl up. RIGHT of the image: relaxed, hanging.
+4. LEFT of the image: holds a blank white A4 sheet out, thumb on its front, fingers behind. RIGHT of the image: relaxed, hanging.
+5. LEFT of the image: relaxed, hanging. RIGHT of the image: points with the index finger, the other fingers curled.
+6. LEFT of the image: palm up, open, offering. RIGHT of the image: relaxed, hanging.
+
+Return the whole sheet, the same size and layout.

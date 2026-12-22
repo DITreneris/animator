@@ -18,13 +18,13 @@ grill). It records what changed today and adds a season 2 **process addendum** (
 | **Sofía's season in faces** (D82): her arc the mask → seeing → owning, 29 key beats, arc faces once, base faces free | `sofia_season_v2.py`, `sofia-season-plan-v1.md` |
 | Don's faces distributed over the season (D79) | `don_faces_season_v2.py`, `don-faces-season-plan-v1.md` |
 
-Waiting on Tomas: the throne height and E08 setup sheets ("tinka"); the Sofía and Don S2 look sheets ("tinka", to be redrawn with the Gemini hands and faces first); PRs #61, #63, #64; E04 v5 not yet cold-tested; Gemini orders 06 (Ruby Fight Night), 07 (Pam E18).
+Waiting on Tomas: the throne height and E08 setup sheets ("tinka"); the Sofía and Don S2 look sheets ("tinka", to be redrawn with the Gemini hands and faces first); PRs #61, #63, #64; Gemini orders 06 (Ruby Fight Night), 07 (Pam E18).
 
 ## 2. The order from here
 
 | Step | What | Output | Stop |
 |---|---|---|---|
-| 1 | **E04 v5 cold test** (3 viewers; the same questions as v3). Pass: 4/5 and "he saw it" 3/3 | table in eyes plan §10 | — |
+| 1 | **E04 v5 cold test**: **done 21 Dec, PASS** ("he saw it" 3/3; notes: a person checks the eye direction on a phone, more of her arm in the eyeline, the spoon strike) | eyes plan §10 | — |
 | 2 | **E01 → E02 handoff list** (plan v3 §3), now that E01 is frozen | `episodes/02-risen/handoff-from-e01.md` | Tomas |
 | 3 | **STORYLINE v4** season 2 section + CANON.md rows (chair D, chair L, the split sets, the ring, **the twist cut**) | `DITreneris/uptimez` | Tomas |
 | 4 | **Season looks S0.5**: decided (hybrid rigs, D79, D82), libraries in (21-22 Dec). Left: the S2 look sheets redrawn with the Gemini hands and faces on the rigs, at 540 and 270 px | `characters/look_sheet_*` | Tomas ("tinka") |
