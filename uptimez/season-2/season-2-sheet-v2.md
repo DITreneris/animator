@@ -51,3 +51,6 @@ the "Fix (draft)" column proposes the cut; nothing is cut until Tomas picks.
 | # | Open |
 |---|---|
 | S-3 | Q9 (SHOULD / COULD gags, bank payoffs) and Q10 (voice sheet) from plan v2 |
+| S-4 | **D85 (22 Dec): a sale tag (B) in E05, E07, E08**, a new neighbour each (E04 is the full sale, E06's handshake is its own sale). Recheck the load of 05, 07 and 08: an episode that comes out OVER cuts its tag, not its A |
+| S-5 | **D86, D87 (22 Dec):** Don's five sale gags E04–E08 (E05 Perfect Demo, E07 Human Arrow, E08 As Seen on Ruby are B); Sofía's honest repeats in E10, E11, E14 (B). Recheck those rows' load at each concept |
+| S-6 | **D88 (22 Dec) closes S-4 and S-5:** the sales are inserts, not B; the throne ride is in E06, E08, E15; E05's demo is its A; E04 stays L. Recheck E06 and E15 with the throne ride as a still background |

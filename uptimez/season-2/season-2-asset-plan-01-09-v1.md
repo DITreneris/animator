@@ -121,7 +121,9 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 
 | | |
 |---|---|
-| Sets | S-SALE (first dressing), S-NBR #1, S-CEO (the Client signs as CEO approver) |
+| Sets | S-SALE (first dressing), **S-NBR #1 = the bagel shop** (D85; `location-code` `bagel_sale` and `kiosk`), S-CEO (the Client signs as CEO approver) |
+| Crowd (D85) | at the bagel counter people already ask "Did you hear about UptimeZ?" |
+| Sale gag (D86, D88) | Infinite Contract (0:01) + Invisible Customer as one passer-by shot used twice (start and last insert, 0 RESULTS); Ruby on the office TV inside D66's reaction shot. **New:** the Sales Bubble module (season-wide), a passer-by with a phone, the 0 RESULTS phone screen, the FIND sticker |
 | Cast | Don (**S** signing, "sign here", offer the pen), neighbour #1, the Client (**S** sign at a desk; **H Client↔Don** contract), robot (says the name once, stamps) |
 | Props | **contract**, **pen**, MENTIONED stamp |
 | Runway | **P1** signature insert, **P2** the contract unrolls to the shoes (0:01) |
@@ -137,6 +139,7 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 | Props | MENTIONED stamp, **counter** state, `da_cups` |
 | Runway | none (stamp, jump and counter are code) |
 | New | counter state sheet |
+| A chain (D88) | **Perfect Demo is the first MENTIONED**: 0 RESULTS, a hand on his shoulder, sold; the robot stamps it, the stamp won't ink, Don stamps his forehead (N12); the counter 0 → 1. Neighbour #2 |
 | Ruby (**gate: missing**) | proposal: on the hall TV her ticker crawls "1 MENTION" when the stamp lands |
 
 ### E06 · *Same Again* — sale two: same pitch, new background
@@ -148,6 +151,8 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 | Props | the same contract and pen; **blinds** for the 0:01 (Don pulls a backdrop down like a blind: `src/blinds.py`) |
 | Runway | P1 and P2 **reused** (the point of the template) |
 | New | neighbour #2 design + background only |
+| Sale tag (D85) | the handshake through the changing plates is the sale (neighbour #3) |
+| Background (D88) | the throne ride (D84) across the hall wide, a still state |
 | Ruby (**gate: missing**) | proposal: neighbour #2 is a fan: Ruby on the TV behind the counter |
 
 ### E07 · *The Counter* — who makes it climb
@@ -159,6 +164,7 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 | Props | counter, Pam's mug |
 | Runway | none |
 | New | — (all reuse) |
+| Sale (D88) | **none in the episode**: Human Arrow is the insert *Don Sells #1*; here only the counter climbs |
 | Ruby (**gate: missing**) | proposal: Ruby thanks *Don* for the climbing number on the hall TV while Pam taps |
 
 ### E08 · *Good Judgement* — Sofía and the Client
@@ -170,6 +176,8 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 | Props | throne (her chair slides to it: code), contract slid between them |
 | Runway | P1 reused (if he signs) |
 | New | — |
+| Sale (D88) | **none in the episode**: As Seen on Ruby is the insert *Don Sells #2*; the contract Sofía slides is a sale's from the stack |
+| Background (D88) | the throne ride (D84) through the office glass, a still state |
 | Ruby (**gate: missing**) | proposal: Ruby on the CEO office TV, muted; the Client glances at her, not at Sofía's smile |
 | Note | concept v3 O14 said E08 "Out to Lunch" needs DOWNTIME; the row in §4 is *Good Judgement* now: check |
 
@@ -215,12 +223,25 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 8. **Season 2 looks** (S0.5: restored Don, the Client as CEO) before any of these is drawn **final**: every sheet
    above is drawn in the office looks until then.
 
+## 4b. Inserts between episodes (D88)
+
+| Insert | After | Gag | New |
+|---|---|---|---|
+| Don Sells #1 | E06 | Human Arrow (neighbour #4) | arrow prop, queue extras |
+| Don Sells #2 | E07 | As Seen on Ruby (neighbour #5) | a TV in the shop |
+| Don Sells #3 | E08 | reserve: Stampede or Free Sample | — |
+| Sofía Sells #1–#3 | from E10 | her honest repeats (D87) | her sheet at 0 |
+
+| The Ad #1–#3 (D89) | E09 | Mr. Vale's campaign: Make Me Bigger, Cheap Ruby, STOP → "Double the budget." | **Mr. Vale** (new face: Gemini look sheet, hands rows), the ad frame (scale/crop), price cards, the comments wall, AI Ruby (Ruby with three wrong details) |
+
+The sale inserts are all on the D85 template and the Sales Bubble; 8–12 s each; the sticker and the tick close each. **Inserts are outside the Ruby gate** (Tomas 22 Dec): the season rule "Ruby in every episode" covers the main episodes only; As Seen on Ruby keeps her because the gag is her.
+
 ## 5. Open (Tomas)
 
 | # | Question |
 |---|---|
 | A1 | Ruby in 04–08 (the gate): the proposals in §2, or other ways |
 | A2 | E08's row: *Good Judgement* (S-CEO) or "Out to Lunch" (DOWNTIME) |
-| A3 | The neighbours: how many in 01–09 (two: 04, 06), and who they are (D15: the building's neighbours) |
+| A3 | **Closed by D85 (22 Dec):** five, one per episode E04–E08; #1 the bagel shop. Who #2–#5 are is still open (D15) |
 | A4 | The pen: one series pen for all, Father keeps his fountain pen? |
 | A5 | S0.5 looks: before or after the first board of E01 |
