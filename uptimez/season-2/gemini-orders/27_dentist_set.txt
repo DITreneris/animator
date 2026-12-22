@@ -1,0 +1,50 @@
+ORDER 27 — Dr. Otto's practice, three set repaints (+ one clean plate)
+Season 2 "On the House". Same building as *Coming to the Meeting*: the ground floor, a door off the lobby beside the lift.
+Attach for every image: the work frame named below + the UptimeZ lobby style reference (s2-dentist/27_style_ref_lobby.png)
++ otto_01-08.jpg (for the room's character only: do NOT paint Otto or any person).
+
+Shapes Gemini must keep (v2, after the outside review 22 Dec): the dental chair has a ROUND padded head rest on a
+short neck, a soft rounded back and seat, an arm rest on a post; the operating lamp is a big round head on a jointed arm;
+beside the chair a white post with a small round spittoon bowl and two hanging suction hoses; the patient's sheet is
+soft cloth showing chest, belly and knees. Ink: dark outlines as the lobby reference (not brown).
+
+Rules for all four: 9:16 portrait, 1080x1920. Keep the camera, the perspective, the wall lines and where every object
+stands EXACTLY as in the work frame (it is a measured set). Flat paper cut-out cartoon, dark ink outlines, soft flat
+light, like the lobby reference. NO people. NO real brands, no logos, no extra words anywhere. The only word in the
+whole practice is DENTIST on the door sign.
+
+27a  s2-dentist/27a_lobby_door.png
+     "Repaint this lobby in the style of the reference. Keep everything where it is. The white door on the left wall
+      is a dentist's door: a white leaf with a frosted glass panel, a teal frame, a steel lever, and above it a small
+      white plate with a teal tooth pictogram and the one word DENTIST. Night, warm lobby lamps."
+     Check: the lift, its 1-6 display and the bench side unchanged; the sign readable; no second sign.
+
+27b  s2-dentist/27b_front_room.png
+     "Repaint as a small dentist's waiting room. Mint-white walls, pale grey tiles. Right: a teal reception counter
+      with a small dark monitor and a brass desk bell on it, nobody behind it. Left: three teal waiting chairs against
+      the wall and a small wooden side table. The wall over the chairs stays EMPTY (a poster is added later).
+      Back wall: the white door to the surgery, shut. One round ceiling lamp."
+     Check: the counter's top is clear (a candy jar is added later; the receptionist stands behind it); the wall over the
+      chairs is empty; no posters, no text; chairs empty.
+
+27c  s2-dentist/27c_surgery_patient.png
+     "Repaint as a dentist's surgery seen from the side. A white reclined dental chair on a steel pedestal, head to the
+      left. A person lies in it covered by a big plain BLUE sheet from the neck to the knees; paint NO head and NO feet:
+      leave the two grey circles marked HEAD and SHOES as plain flat grey circles exactly where they are (they will be
+      replaced). Above the chair a flat TV hangs from the ceiling on a black pole, its screen tilted down, a plain
+      light-blue glowing screen with nothing on it. Left: the round operating lamp on its arm, a small teal stool on
+      wheels. Behind the chair: a tray arm with three white drill hand-pieces in holders. Back wall: a teal cabinet with
+      a steel sink. Right wall: the white door, shut."
+     Check: the sheet shows a body's shape (chest, belly, knees) but no hands; the grey slots are still there; the TV
+      screen is blank and lit; nothing on the walls.
+
+27d  s2-dentist/27d_surgery_empty.png
+     "The same surgery, the same everything as 27c, but the chair is empty."
+     Check: identical to 27c outside the chair (paint 27c first and give it as the second reference).
+
+27d2 (replaces 27d, rejected 22 Dec: head rest moved, a tray added, a DENTIST door painted on the left wall)
+     Attach ONLY: location-pack/dentist/gemini/27c_surgery_patient.jpg
+     "Edit this image. Remove the blue sheet and the two grey circles marked HEAD and SHOES: show the empty white dental
+      chair under them, with its round head rest exactly where the HEAD circle's pad is now. Change nothing else at
+      all: same walls, same TV, same lamp, same stool, same cabinet, no new door, no new sign, no new objects."
+     Check: outside the chair the picture is identical to 27c (measured: pixels changed outside the chair zone).

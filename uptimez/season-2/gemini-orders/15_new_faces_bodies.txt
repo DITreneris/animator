@@ -1,0 +1,50 @@
+ORDER 15 — UptimeZ season 2: the four new faces, BODIES (22 Dec; after the heads, order 14 picked: take C)
+Attach, in this order:
+  1. s2-new-faces/15_bodies_work.png       (the work frame: our four rigs, full length, on one ground line, 2100 x 660)
+  2. s2-new-faces/15_heads_picked_ref.png  (the picked heads, take C: the heads to put on these bodies)
+  3. s2-new-faces/15_bodies_ref_scale.png  (Don and the Client at the same scale: style and size reference only)
+Two takes. Name them 15_bodies_gemini_A.png / _B.png.
+
+------------------------------------------------------------------------------------------------
+PROMPT 15 (paste as one message)
+
+Repaint the four characters in the FIRST image, full length, in the exact style of the THIRD image (Don and the
+Client from the same TV series). Keep every character standing where it stands now, on the same ground line, at the
+same height and width, in the same order: the baker, the dentist, the florist, the advertising man. The result must
+be the same 2100 x 660 image with the same background and the same floor.
+
+HEADS: each character's head must be exactly the head from the SECOND image (same face, hair, hat, headscarf, head
+mirror, colours), at the size of the head in the first image. Do not redesign the heads.
+
+STYLE: flat 2D paper cut-out cartoon, thick dark-brown outlines of the same weight as Don's and the Client's, flat
+solid colours, at most one flat shadow shape per area, no gradients, no texture, no anime, no mobile-game gloss.
+Bodies built like the reference: real shoulders joined to the torso (no pads stuck on), arms that taper from the
+shoulder to the wrist, an elbow you can see.
+
+HANDS: both hands hang relaxed at the sides, open and empty, in the reference's hand style: a simple palm with four
+fingers and a thumb, one continuous outline from the forearm into the hand. No round ball hands. No props in any hand.
+
+BENNY, the baker (left). A pear: soft rounded belly wider than his chest, LOW rounded shoulders (not an athlete's),
+slightly short legs. White baker's jacket, the long cream apron with ONE white flour handprint on it, the red
+triangle neckerchief. Large soft hands with thick fingers. Broad, worn black work shoes.
+
+DR. OTTO, the dentist (second). Average build, upright and neat. Light-blue tunic buttoned at the side with three
+white buttons, a chest pocket with a blue pen, the matching light-blue trousers, clean white clogs. The mask down
+under the chin. Clean, precise hands.
+
+FLORA, the florist (third). Soft hourglass: a visible waist and hips. Cream blouse, the green apron (shorter, to
+the knee, a soft outline) tied at the waist, a small red rose in its pocket. Shoulder-length brown hair as on her
+head. Bigger working hands with real fingers. LOW practical work shoes (no heels), dark tights.
+
+MR. VALE, the advertising man (right). Tall and narrow: an inverted triangle. A tailored charcoal suit with built
+shoulders and clear narrow lapels, a black shirt, the shirt cuffs showing at the wrists, the TEAL SILK SCARF with
+small gold dots round the neck with both ends down his left side (keep the scarf; no tie). A slightly longer neck,
+chin up. Long elegant fingers. Narrow polished black pointed shoes. One small white speck of lint on his lapel.
+
+DO NOT: add text, labels, logos, badges, props, other characters or scenery; change the heads; move anyone; make
+anyone taller than now; give anyone Don's vest and headset or the Client's T-shirt.
+
+------------------------------------------------------------------------------------------------
+CHECK on the takes (before Tomas): the heads unchanged (against the picked take), the feet on the ground line, the
+silhouettes in black distinct at 64 px, the hands are open palms with fingers (the `quiet` row's job), no props.
+After the bodies: the poses P2–P5 (rows that exist) as one sheet per person; P6 (the tics) waits for their rows.

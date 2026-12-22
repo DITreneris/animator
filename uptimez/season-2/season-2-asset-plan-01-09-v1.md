@@ -12,6 +12,10 @@ rows). Where this page and a linked page disagree, the linked page wins.
 
 ---
 
+## 0. Reuse first (D93)
+
+Every new item names at least two uses or becomes a state or dressing of an existing module. Order: modules → sheets → episodes. Act I's new modules: the contract strip, the search screen, the FIND sticker, Don's sales sheet, the laptop's MENTIONS, the Sales Bubble, S-SALE dressings (bagel, tailor, florist), the terrace evening state, the general hand-off row, the G3 camera, the promo standee, the neighbours' look sheet (baker, tailor, florist).
+
 ## 1. Inventory
 
 ### 1.1 Sets
@@ -125,8 +129,8 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 | Crowd (D85) | at the bagel counter people already ask "Did you hear about UptimeZ?" |
 | Sale gag (D86, D88) | Infinite Contract (0:01) + Invisible Customer as one passer-by shot used twice (start and last insert, 0 RESULTS); Ruby on the office TV inside D66's reaction shot. **New:** the Sales Bubble module (season-wide), a passer-by with a phone, the 0 RESULTS phone screen, the FIND sticker |
 | Cast | Don (**S** signing, "sign here", offer the pen), neighbour #1, the Client (**S** sign at a desk; **H Client↔Don** contract), robot (says the name once, stamps) |
-| Props | **contract**, **pen**, MENTIONED stamp |
-| Runway | **P1** signature insert, **P2** the contract unrolls to the shoes (0:01) |
+| Props | **contract**, **pen**, FIND sticker, Don's sales sheet (gold marks); the MENTIONED stamp moves to E05 (D90) |
+| Runway | P1 signature insert optional; **the contract strip is code first** (D90; P2 only if code fails at 270 px) |
 | New | contract sheet, pen sheet, neighbour #1 design + background, S-SALE built |
 | Ruby (**gate: missing**) | proposal: the sale is at DOWNTIME, her studio's window seat: she is in the back, on air, unaware (location-pack A); or the sale on her show's TV in the CEO office |
 
@@ -136,13 +140,13 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 |---|---|
 | Sets | S-HALL (every mug jumps), S-WALL (the count) |
 | Cast | robot (stamp), Pam, Sofía, Don |
-| Props | MENTIONED stamp, **counter** state, `da_cups` |
+| Props | MENTIONED stamp, **MENTIONS on the office laptop** (D90), `da_cups` |
 | Runway | none (stamp, jump and counter are code) |
 | New | counter state sheet |
 | A chain (D88) | **Perfect Demo is the first MENTIONED**: 0 RESULTS, a hand on his shoulder, sold; the robot stamps it, the stamp won't ink, Don stamps his forehead (N12); the counter 0 → 1. Neighbour #2 |
 | Ruby (**gate: missing**) | proposal: on the hall TV her ticker crawls "1 MENTION" when the stamp lands |
 
-### E06 · *Same Again* — sale two: same pitch, new background
+### E06 · *Same Again* — sale three (D90): same pitch, new background
 
 | | |
 |---|---|
@@ -229,7 +233,7 @@ appearance, built here, reused later)** · **Ruby** (the season gate: she is in 
 |---|---|---|---|
 | Don Sells #1 | E06 | Human Arrow (neighbour #4) | arrow prop, queue extras |
 | Don Sells #2 | E07 | As Seen on Ruby (neighbour #5) | a TV in the shop |
-| Don Sells #3 | E08 | reserve: Stampede or Free Sample | — |
+| Don Sells #3 | E08 | **the baker returns (D91):** "Nobody found me." / "Did you buy Premium?" / he buys Premium (the reserve gags move on) | the baker (E04's), a PREMIUM sticker |
 | Sofía Sells #1–#3 | from E10 | her honest repeats (D87) | her sheet at 0 |
 
 | The Ad #1–#3 (D89) | E09 | Mr. Vale's campaign: Make Me Bigger, Cheap Ruby, STOP → "Double the budget." | **Mr. Vale** (new face: Gemini look sheet, hands rows), the ad frame (scale/crop), price cards, the comments wall, AI Ruby (Ruby with three wrong details) |
