@@ -36,6 +36,13 @@ A whole number of frames and of bars: choose the tempo so a bar is whole frames 
 
 Whether a voice suits the character, whether the stop is funny, whether two lines blur: a person listens. Name those in the hand-over.
 
+## 6. Effects (Coming to the Meeting, lesson 302)
+
+- **Keyed to the cut, checked against it.** An effect table keyed by shot id is checked before every mix: a key with no shot in the cut fails (a rename or a cut silenced the steps, the ding and the intercom), and each effect's time is checked against its contact frame in the current cut (a hold added to a shot moved a door's thump onto a shut door).
+- **Audible, measured alone.** Measure each effect apart from the bed (the mix with and without it): at least 6 dB over the music under it, and the music ducked under the effect. A diff that only says "the mix changed here" passes an inaudible effect.
+- **Phones.** A hit that is mostly under 300 Hz is lost on a phone speaker: it needs a bright transient too.
+- **Real objects are recorded.** A synth stands in only when named as one. For a door, a handle, a body against glass, ask Tomas to record it; he names which take is which before they are placed. Take each event whole, only its ends faded.
+
 ## Where this was learned
 
-Lesson 285. Film Editing Pro on the music stop with a ring-out (https://www.filmeditingpro.com/the-most-powerful-trailer-editing-technique-you-could-ever-learn/); US patent 8,411,876 on silence read as a dropout; ITU-R BT.1359 and EBU R37 on sound against picture (https://tech.ebu.ch/docs/r/r037.pdf).
+Lessons 285 and 302. Film Editing Pro on the music stop with a ring-out (https://www.filmeditingpro.com/the-most-powerful-trailer-editing-technique-you-could-ever-learn/); US patent 8,411,876 on silence read as a dropout; ITU-R BT.1359 and EBU R37 on sound against picture (https://tech.ebu.ch/docs/r/r037.pdf).

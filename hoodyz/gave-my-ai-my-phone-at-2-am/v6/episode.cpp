@@ -34,7 +34,11 @@ void sill(int f){
 constexpr int NA=624, NB=645;
 int sillLocal(int f){return f<SC_SILL_1_END?f-34:f-76;}
 int reactionLocal(int f){return f<SC_REACTION_1_END?f-34:f-76;}
-int reactionHeartLocal(int f){return f<SC_REACTION_1_END?f-34:309+(f-SC_SILL_2_END);}
+int reactionHeartLocal(int f){
+ if(f<SC_REACTION_1_END)return f-34;
+ if(f>=459)return 395;
+ return 309+(f-SC_SILL_2_END)*86/29;
+}
 void scene(int f,bool second){
  if(f<SC_PHONE_END)phoneShot(f);
  else if(f<SC_DESK_1_END)sceneDesk(f);

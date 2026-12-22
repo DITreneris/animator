@@ -29,7 +29,7 @@ def HKpose(f):
     for (f0, a0), (f1, a1) in zip(ks, ks[1:]):
         if f0 <= f <= f1:
             t = ease((f - f0) / (f1 - f0)) if f1 > f0 else 0
-            return a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t
+            return a0[0] + (a1[0] - a0[0]) * t, HK.no_gap(a0[1] + (a1[1] - a0[1]) * t)
     return HK.KEYS[64]
 seq = []
 for f in range(65):
@@ -54,7 +54,7 @@ for f in range(65):
     fr = (Hh, 'palm' if f >= 40 else None); o['freeBd'] = bd; o['freeTs'] = 1                                         # the thumb on top (Tomas 14 Dec)
     if f in (38, 39): o['head'] = {'blink': True}                                                     # a blink before the helpless gesture
     if f >= 40: o['gz'] = -12                                                                         # from the coin to his own empty palm
-    o['freeL'] = fr; o['poseR'] = P_DOOR                                          # the elbow low at his side, the forearm out: one bend all through (no flip)
+    o['freeL'] = fr; o['poseR'] = P_DOOR; o['R_door'] = True                                          # the elbow low at his side, the forearm out: one bend all through (no flip)
     seq.append((ph, hand, o))
 def poses():
     """The whole M2 sequence with the solved claw pose per frame: [(state, OVR dict)] (also used by the still keys)."""

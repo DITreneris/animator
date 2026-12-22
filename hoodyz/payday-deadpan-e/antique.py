@@ -22,7 +22,9 @@ def tread(c,f):
             x=mix(HUB[0],CAM[0],u)
             y=HUB[1]+sign*RADIUS
             y+=(3+slack*(3+7*tension))*sin(pi*u)
-            y+=sin(pi*u)*(1.65*speed+15*tension)*slack*sin(tau*1.72*u+.51*f)
+            # r2: the whip phase wraps with the loop like the crank does.
+            whip=mix(sin(tau*1.72*u+.51*f),sin(tau*1.72*u+.51*(f-630)),ramp(f,611,628))
+            y+=sin(pi*u)*(1.65*speed+15*tension)*slack*whip
             return x,y
         gap=CAM[0]-HUB[0];pitch=LACING
         pipe(c,[point(j/44) for j in range(45)],'75432D',15,4)

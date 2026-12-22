@@ -1,0 +1,11 @@
+Attach two files:
+  1. palm_2_5n_work.png  (the frame to edit, 1080 x 1920)
+  2. palm_2_5n_ref.png   (the same blonde woman, Sofía, making the gesture: the pose to copy)
+
+Edit the first attached image, palm_2_5n_work.png. Keep everything exactly as it is (same size 1080 x 1920, same camera, same flat cartoon style with dark outlines, same colours, same lighting, the man in the green jacket on the right, the gold-framed portrait, the UptimeZ sign behind her, the bench, the dark glass door on the right edge, the blue carpet), except for one change:
+
+- The blonde woman on the left (grey jacket, white blouse, gold necklace with a red pendant, red drop earrings, ponytail) now makes the gesture shown in the second attached image, palm_2_5n_ref.png: her LEFT arm (the one nearer the man in the green jacket, on the right side of her body as we see it) comes out from her shoulder in its grey jacket sleeve, the elbow bent by her side, the forearm raised to about waist-to-chest height and level, reaching to the right; the open hand palm up, fingers together and gently curved, red nails, the gold bead bracelet on that wrist, in a polite "please, this way" gesture toward the man and the dark glass door behind him. Her hand stops in the empty space above the bench, before his body; it does not touch him. Her head and face stay as they are, looking at him.
+- Her RIGHT hand still holds the small red handbag by its handle, down by her side, exactly as now.
+- Same size, place and proportions for her as in the first image; only her left arm and hand change. The man, the portrait and the wall stay exactly as they are.
+
+Copy only the gesture from the second image, not its background or its size. No plants, no text, no logos, no brand names added.

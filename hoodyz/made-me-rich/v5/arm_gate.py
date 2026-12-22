@@ -6,21 +6,32 @@ beside the hand. This gate reads the arms the rigs actually solve and the props 
   ARM    every human arm drawn in frame: reach ratio = |shoulder->target| / (upper + fore) in 0.60..0.95
          (two equal bones: inner elbow angle 74..145 deg); above 1.0 the hand never arrives (a pole, the prop left behind)
   ROBOT  every MY AI arm drawn: the elbow bent at least 30 deg (inner angle <= 150)
-  HOLD   a held prop (the shot's HELD list) within reach of a solved wrist: cup 55 px x zoom, shades 45 px x zoom
+  HOLD   a held prop (the shot's HELD list) within reach of a solved wrist: cup 55 px x zoom, shades 45 px x zoom;
+         and (19 Dec, D5) the arm that holds it bent 74..145 deg inside: the reach ratio alone let a fist folded onto
+         the cup's rim (~45 deg) through, because the gate only ever saw the G4 key stills
+  MOTION (19 Dec, D5) every frame of the shots that move (stage9/street_b.py: 6, 8, 9) is gated too, as shot '8.23' etc.
   THUMB  no open hand (palm, fan) with its thumb side pointing down (more than 30 deg below level): a thumb under the hand reads broken
   FACE   no wrist or claw within 70 px x zoom of a face centre (a hand at the ear reads as a call; a claw over the eyes)
 
 Nothing is drawn differently: it wraps the solvers and the prop functions, renders every G4 shot, and prints a table.
-  python3 arm_gate.py        exit 1 if any shot fails"""
+  python3 arm_gate.py          exit 1 if any shot or motion frame fails
+  python3 arm_gate.py --keys   the G4 key stills only"""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import g4, g3, g2, props as P, bling as BL
 CV = g4.CV if hasattr(g4, 'CV') else g3.CV
 
+HOLD_ANG = (74, 145)          # the canon corridor for a person's arm that holds a prop (rules-hands 'The arm')
 HELD = {'5': ['cup'], '8': ['cup'], '9': ['cup'], '12': ['shades'], '13': ['cup', 'shades'], '14': ['cup', 'shades']}
+import g2 as _g2
+if _g2.EVA_SHADES_ON[0]:                                   # D6a / T8 pick D: on the steps the shades are worn, not held
+    for _k in ('13', '14'): HELD[_k] = ['cup']
 R_HOLD = {'cup': 55, 'shades': 45}
 EDGE_HANDS = {'5': [(890, 1193)]}       # declared: the passer-by's hand, its sleeve out of the right frame edge (HAND_JOBS row 5)
-ELBOW_LOW_OK = {'8': "Hoody's free arm, 'Seriously?' (Tomas 14 Dec): the elbow low and OUTSIDE his torso, the forearm rising out to the palm; the shoulder->wrist line test reads it as in"}
+ELBOW_LOW_OK = {'8': "Hoody's free arm, 'Seriously?' (Tomas 14 Dec): the elbow low and OUTSIDE his torso, the forearm rising out to the palm; the shoulder->wrist line test reads it as in",
+                '9': "shot 9 continues shot 8's pose (Tomas 19 Dec, D5 A): the cup arm comes down with the same low, outside elbow"}
+REST_MIN = 150                 # Tomas 19 Dec (D5 A): an arm hanging at rest (wrist below elbow below shoulder, holding nothing, inner angle >= 150)
+                               # is a rest pose, not a reach: the reach corridor and the ELBOW IN test (no bend side on a straight arm) skip it
 LOG = []                       # per shot: ('arm', sh, el, wr, ratio, inner) | ('robot', inner) | ('prop', kind, pt) | ('claw', pt)
 STATE = {'draw': 0, 'robot': 0}
 
@@ -107,6 +118,17 @@ def _wire():
         setattr(CV, name, hw)
 
 
+def motion_shots():
+    """The approved motion of shots 6, 8 and 9, every frame, as g4 shot tuples (the camera is the shot's own per frame)."""
+    sys.path.insert(0, os.path.join(HERE, 'stage9')); import street_b as SB
+    out = []
+    import swing_t7 as T7, seam_t9 as T9, highfive_t6 as T6, shades_t8 as T8, slot_t10 as T10
+    for n, fn, nf in (('2', T10.shot2, 45), ('10', T10.shot10, 45), ('3', T6.shot3, 60), ('13', T8.shot13, 60), ('6', SB.shot6, 60), ('8', SB.shot8, 75), ('9', SB.shot9, 45), ('11', T7.shot11, 75), ('14', T9.shot14, 96)):
+        for lf in range(nf):
+            M, cam_ = fn(lf); out.append(('%s.%02d' % (n, lf), 'motion', M, cam_, 'ITS MONEY', {}, [], False))
+    return out
+
+
 CTX = [None]
 AI_POSES = [{}]
 
@@ -149,6 +171,7 @@ def run():
             del LOG[:]; b(); mlog[k] = list(LOG)
         del LOG[:]
         S = g4.shots()
+        if '--keys' not in sys.argv: S += motion_shots()
     finally:
         cairo.Context = o_ctx
     bad_total = 0
@@ -156,7 +179,7 @@ def run():
     for s in S:
         no, name, M, (z, cx, cy), label, faces, bubbles, ph = s
         z, cx, cy = g4.clamp_cam(z, cx, cy)
-        k = str(no)
+        k = str(no); kh = k.split('.')[0]                     # a motion frame '8.23' takes shot 8's HELD list
         if callable(M):
             del LOG[:]
             cairo.Context = Ctx
@@ -182,8 +205,11 @@ def run():
             elif e[0] == 'tube': tubes.append(tr(e[1]))
             elif e[0] == 'thumb': thumbs.append((tr(e[1]), e[2], e[3]))
             elif e[0] == 'hand': hands.append((len(hands) + len(props) + len(arms), tr(e[1]), e[2] * (1 if callable(M) else z)))
-        f_arm = ['%.2f/%d°' % (a[3], a[4]) for a in arms if not (0.60 <= a[3] <= 0.95)]
+        held_pts = [p for kk, p, i in props if kk in HELD.get(kh, []) and inf(p)]
+        rest = lambda a: a[2][1] > a[1][1] > a[0][1] and a[4] >= REST_MIN and all(math.hypot(a[2][0] - p[0], a[2][1] - p[1]) > R_HOLD['cup'] * z for p in held_pts)
+        f_arm = ['%.2f/%d°' % (a[3], a[4]) for a in arms if not (0.60 <= a[3] <= 0.95) and not rest(a)]
         for i, a in enumerate(arms):                           # ELBOW IN: the elbow on the body's side of the shoulder->wrist line
+            if rest(a): continue
             mates = [b for b in arms if b is not a and abs(b[0][1] - a[0][1]) < 4 and 20 < abs(b[0][0] - a[0][0]) < 400]
             if not mates: continue
             mates.sort(key=lambda b: abs(b[0][0] - a[0][0]))            # her own other shoulder: the nearest one at that height
@@ -191,17 +217,23 @@ def run():
             vx, vy = wr[0] - sh[0], wr[1] - sh[1]; n = math.hypot(vx, vy) or 1; nx, ny = -vy / n, vx / n
             if nx * (sh[0] - cxb) < 0: nx, ny = -nx, -ny
             if (el[0] - sh[0]) * nx + (el[1] - sh[1]) * ny < -4:
-                if k in ELBOW_LOW_OK and wr[1] < el[1] and (el[0] - sh[0]) * (sh[0] - cxb) > 0: continue   # written exception, see ELBOW_LOW_OK
+                if kh in ELBOW_LOW_OK and el[1] > sh[1] and (el[0] - sh[0]) * (sh[0] - cxb) > 0: continue   # 19 Dec: the elbow low (below the shoulder) and not over the torso; was 'wrist above the elbow', which dropped the same pose as the hand came down   # written exception, see ELBOW_LOW_OK
                 f_arm.append('ELBOW IN (%d,%d)' % el)
         f_rob = sorted({('%d°' % round(r)) + ('' if okp else ' elbow-in') for r, okp in robots if r > 150 or not okp})
         f_hold = []
-        for kind in HELD.get(k, []):                           # a hand within reach of it, drawn AFTER it (fingers over its front)
+        for kind in HELD.get(kh, []):                           # a hand within reach of it, drawn AFTER it (fingers over its front)
             ps = [(p, i) for kk, p, i in props if kk == kind and inf(p)]
             if not ps: continue
             near = [(math.hypot(p[0] - h[0], p[1] - h[1]), i, j) for p, i in ps for j, h, _w in hands]
             d = min(near)[0] if near else 9999
             if d > R_HOLD[kind] * z: f_hold.append('%s: no hand (%dpx)' % (kind, d))
             elif not any(dd <= R_HOLD[kind] * z and j > i for dd, i, j in near): f_hold.append('%s: drawn over the hand' % kind)
+            else:                                              # D5: the holding arm's inner elbow angle
+                hp = [h for j_, h, _w in hands if j_ == min(near)[2]][0]
+                own = [a for a in arms if math.hypot(a[2][0] - hp[0], a[2][1] - hp[1]) < 30 * z]
+                if own:
+                    ang = min(own, key=lambda a: math.hypot(a[2][0] - hp[0], a[2][1] - hp[1]))[4]
+                    if not HOLD_ANG[0] <= ang <= HOLD_ANG[1]: f_hold.append('%s: holding arm %d deg' % (kind, ang))
         for j, h, hw_ in hands:                                # a hand that is no arm's (or forearm tube's) wrist: a second hand (unless declared as an edge hand)
             if any(abs(h[0] - ex_) < 6 and abs(h[1] - ey_) < 6 for ex_, ey_ in EDGE_HANDS.get(k, [])): continue
             ends = [a[2] for a in arms] + tubes

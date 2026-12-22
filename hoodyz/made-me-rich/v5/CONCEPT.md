@@ -1,13 +1,13 @@
 # My AI Made Me Rich: v5 concept
 
-13 Dec 2026. Stage 1 of [`../PROCESS.md`](../PROCESS.md). Text only: nothing drawn, rendered or committed. `v4/` stays untouched as the moving board and acting brief; v5 does not import it.
+13 Dec 2026. Stage 1 of [`../PROCESS.md`](../PROCESS.md), now with gates and animatic source in this folder. `v4/` stays untouched as the moving board and acting brief; v5 does not import it.
 
 **The idea in one line:** Hoody begs MY AI to make him rich. The robot turns his $100 into a million and keeps it. When Hoody is begging on the church steps, it drives up with Eva and "reinvests" his last coin. Then it hits the jackpot across the street and goes off with two women, leaving Eva with its shades. The first $100 that drifts back into Hoody's cup, its hand reaches for again.
 
 - **Working title:** My AI Made Me Rich
 - **Bar label:** OUR MONEY → ITS MONEY (switch at the left-hanging high five, shot 3)
 - **YouTube title (proposed, yours to pick):** "I Asked My AI to Make Me Rich."
-- **Format:** 1080×1920, 30 fps, about 24 s (720 frames), 14 shots, a loop closed by a measured match cut
+- **Format:** 1080×1920, 30 fps, 26.2 s (786 frames, `timing.py`), 14 shots, a loop closed by a measured match cut
 
 ## 1. Series check
 
@@ -101,17 +101,17 @@ Frames are provisional: your takes will set the final timeline. 120 BPM (15 fram
 | 3 | 105–164 | 2.0 | HOME MED | He leaps for a high five; the robot's hand passes his palm, shuts the laptop, tucks it under its arm, jumps down from the desk (pick 17) and walks out right. **OUR → ITS MONEY** on the shut (about F135) | Robot never looks at him (naive, busy) | — |
 | 4 | 165–194 | 1.0 | HOME CU | His palm still up in the empty room | Hoody: Ecstatic → Confused, looks at his hand | — |
 | 5 | 195–269 | 2.5 | STREET WIDE | Hard cut: Hoody on the church steps, cup, ANYTHING HELPS, the cat; across the road, the casino neon with the two women at its door. A coin drops into the cup | Hoody: Grateful; the cat peers into the cup | — |
-| 6 | 270–329 | 2.0 | STREET MED | The red car pulls up with a bounce: MY AI driving in gold shades and chain, Eva in the passenger seat | Robot: Recognition, delighted | — |
-| 7 | 330–359 | 1.0 | Eva CU | — | **Reaction:** Eva sees Hoody, then looks at the robot | — |
-| 8 | 360–434 | 2.5 | STREET MED two-shot | The robot leans out beaming, waves at the car and Eva ("portfolio"), picks the coin from the cup, thumbs up | Hoody: Hopeful → stunned | "Reinvesting." (MY AI) |
-| 9 | 435–479 | 1.5 | STREET MED | The car pulls across the road to the casino; the robot holds the coin at its chest over the door (M2's end pose, Tomas 14 Dec), its other hand on the wheel. The shot ends on the coin | Hoody follows the car with his eyes | — |
+| 6 | 270–329 | 2.0 | STREET MED → WIDE (1.7 on Hoody, pulls back to 1.0 by F36) | Hoody alone on the steps (0–11); he sees the red car coming and gets up (12–24); it stops 140 px right of the steps with a small bounce (8 px), MY AI driving in gold shades and chain, Eva beside it; he walks off left along the steps behind it, out of frame (round its tail, 42–54) | Hoody: hopeful → surprise → recognition → optimistic smile | — |
+| 7 | 330–359 | 1.0 | Eva CU (2.4, follows the car's stop) | — | **Reaction:** Eva sees Hoody, then looks at the robot | — |
+| 8 | 360–434 | 2.5 | STREET WIDE → push to 1.15 (30–74) | Hoody walks in from the left in front of the car (0–17) and holds the cup up from its side, the fist over its lower front; M2: the open pincer shuts on the coin's edge, lifts it straight out of the cup, back to its side over the door, looks it over (a turn) and holds it out from the chain; its other hand stays down on the door | Hoody: hopeful → aghast; his free hand 'Seriously?' (elbow out, thumb on top), eyes coin → palm | "Reinvesting." (MY AI, F395) |
+| 9 | 435–479 | 1.5 | STREET 1.15 → WIDE | Continues 8's last pose: the cup and his free hand come down (0–10), the car squats and pulls away 110 px with the coin held at its side (it stays in frame for the match cut to the slot) | Hoody: aghast → deadpan (F6) | — |
 | 10 | 480–524 | 1.5 | CASINO insert | Match cut: the coin into the slot, 7-7-7 (the same face as shot 2) | — | — |
 | 11 | 525–599 | 2.5 | STREET WIDE from the steps | Foreground: Hoody and the cat. Background: casino lights, bills burst out of the door, the women take the robot inside by the arms; its shades end up in Eva's hand; Eva alone at the door | **Reaction:** Hoody's jaw drops | — |
 | 12 | 600–629 | 1.0 | Eva CU | Eva holds the shades, looks at the door, then across at Hoody | **Reaction** | — |
 | 13 | 630–689 | 2.0 | STREET MED, steps | Eva crosses, sits beside Hoody and the cat; one $100 drifts from the casino door across the road into the cup. **ITS → OUR MONEY** as it lands | **Reaction:** Eva sits beside him; Hoody lights up | — (no line since G4.1) |
-| 14 | 690–785 | 3.2 | MED, steps (G4.1; camera 1.1 as frame 0) | The robot, standing on the step, pinches the bill from the cup (gold bracelet). Hoody `deflated`, Eva `amused` with the shades in her fist. The last frame's hand and bill match frame 0 | Hoody: "I said make ME rich!" MY AI: "You said 'make me rich'." | — |
+| 14 | 690–785 | 3.2 | MED, steps (G4.1; camera 1.1 as frame 0) | The robot, standing on the step, pinches the bill from the cup (gold bracelet). Hoody `deflated`, Eva `amused` wearing the robot's shades (D6a, 19 Dec). The last frame's hand and bill match frame 0 | Hoody deflated; Eva amused | "I said make ME rich!" (Hoody, F696); "You said 'make me rich'." (MY AI, F756) |
 
-Total: 720 frames, 24.0 s. The shortest shots are 1.0 s, so none is under the 0.8 s floor.
+Total: 786 frames, 26.2 s (`timing.py`, stage 7). The shortest shots are 1.0 s, so none is under the 0.8 s floor.
 
 **The bar label:**
 - OUR MONEY in frames 0–134.
@@ -137,7 +137,7 @@ Re-derive this whenever the order or the loop changes.
 | ANYTHING HELPS sign | 5–13 | against his knee |
 | Coin | 5 → 8 → 9 → 10 | passer-by → cup → the robot's pinch → slot |
 | Red car | 6–9; parked at the casino 11–13 | MY AI driving, Eva beside |
-| Gold shades and chain | 6–11 on the robot; shades in Eva's hand 11–13 | |
+| Gold shades and chain | 6–11 on the robot; shades in Eva's hand 11–12, then on her face (13–14, D6a 19 Dec; the frame she puts them on is set in test T8) | |
 | Cash stack | 6–9 in the car; parked 11–13 | on the driver seat, MY AI sits on it |
 | Gold bracelet | robot's right wrist, 6–14 (not in frame 0) | |
 | Casino front, neon, door, women | 5, 9, 11–13 (background across the street) | women at the door from 5, inside with the robot from 11 |
@@ -163,27 +163,16 @@ Two fresh viewers, each must retell at least 4 of 5:
 
 Ask **why** he is poor and **whose** money it is, not only what happened, and list misreads even when the beats pass.
 
-## 10. Left open (proposals for your OK)
+## 10. Left open, and next steps
 
-- **The pronoun line costs time at the end (pick 11, B).** Shots 13–14 need about 2.5 s more for the two lines (the film ~26.5 s), or the time comes out of earlier shots. Re-timed in the shot list at G4 with your takes. Shot 14 must show enough of the robot for its line (its face screen for the bubble's tail), not only its hand.
+Both moved to [`FINISH.md`](FINISH.md), the one open list (19 Dec). Closed there on 19 Dec:
+- D1: no mp4 in git.
+- D2/D4: stage 9 tests T6-T10, riskiest first.
+- D3: shot 9's 110 px pull-away accepted.
+- D5: a hold-angle gate.
+- D6: Eva puts the shades on; the gold bracelet stays; a taller cash stack.
 
-- **Eva on the steps (proposed, to keep her canon "sharp and amused"):** she puts the robot's gold shades on herself and sits beside him, amused rather than sad.
-- **The passer-by in shot 5:** a hand from the frame edge (proposed), or a walking extra.
-- **The two women:** done (v6.1, `cast/`).
-- **Bracelet or a chunky gold watch** as the loop sign (props audit): yours to pick.
-- **A taller cash stack** in the car (a louder gag): yours to pick.
-- **The swing as an uptimez canon row,** or film-only: yours to pick.
-- **Polish rounds:** two (default).
-- **Stepped or smooth animation:** decided on the first motion test.
-- **YouTube title:** to pick.
-
-## 11. Next steps (13 Dec)
-
-Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs (`silh/RESULTS.md`), the prop sheet and registry with car v3 (`props/`).
-1. Pose sheets, drawn as a G2 contact sheet of people in place: Hoody seated with the cup and sign; Hoody hugging the pig (the face carries "won't let go"); MY AI on the desk corner with its claw at the slot (pick 17); MY AI and Eva in the car; Eva with the shades; the women at the door, the glass upright; MY AI's thumbs-up.
-2. G3 transfers ($100 no. 1, the coin, the shades, $100 no. 2), G4 camera test, G5 loop gate.
-3. Frame 0 composed together with shot 14's last frame.
-
+Still open: the swing as an uptimez canon row, and the YouTube title.
 
 ## Hands round decisions (13 Dec)
 
@@ -227,3 +216,13 @@ Done: stages 0-2, G1 sets, the cast line-up and the women, the two new hand jobs
 - Audit triage kept: series pincer (no thumb/index pinch), ITS MONEY label, Hoody seated on the steps in shot 6, set colours and camera.
 - Coin pick M2 (not M1: the seated arm can only reach the chest by swinging over Hoody's face): open pincer 8-16 shuts on the coin's top edge, straight up out of the cup 16-20, back to its own chest over the door 20-28, settle 28-32. Its other hand stays down on the door (no thumbs-up). Cup (620, 1380), 10 % wider, dark inside, coin +15 %.
 - Hoody: the cup in one fist; the free arm by approved keys 0/32/36/44 (elbow 170/150/128/104, always outside the torso, one bend side), fold at the elbow, thumb on top; eyes on the coin 22-36, blink 38-39, then on his own palm. Test: stage9/coin_m2.py -> stage9/mmr5_s9_coin_M2d_540.mp4.
+
+## Stage 9: street staging, shots 6-9 (15-17 Dec, Tomas)
+- Scene and plan sheets in `sheets/` (`shot_sheet.py`, `plan_sheet.py`): every street camera looks north from the camera side; 5, 11 and 13 are one wide camera (S1).
+- Shots 5 and 6 stay separate (shot 6 opens close on Hoody alone). The car stops 140 px further right (`g3.ACT_DX`); car, Hoody and cup move together in shots 8-9.
+- Hoody never passes through the car: he gets up as it comes, walks off left behind it (shot 6) and comes in from the left in front of it (shot 8). Picked "1" (accept that the door hides him to the chest in shot 6 F33-59).
+- The cup is held from its side, low, by the fist over its lower front, the elbow 107 deg outside the torso (`g3.CUP_SIDE`); it was a fist folded up onto its rim (~45 deg), a function made for a cup hanging at his side. Hoody 130 px left (`g3.HX9`) to give the arm room; MY AI does not move with him (fix of 6cc62fb6).
+- The coin after the pick is turned once (looked over) and held out to its side (`g3.P4_PANG`), off the chain (an audit read it as a medallion).
+- Shot 9 deadpan; the close-up held across the 8/9 cut; the car pulls away only 110 px so the coin stays in frame (the camera cannot follow past the set's edge).
+- Audit triage (16-17 Dec): kept MY AI naive (no "greed" motive), ITS MONEY, the series pincer, set colours, timing until stage 12.
+- Motion: `stage9/street_b.py` (shots 6, 8, 9) and `stage9/car_moves.py` (the car: body on springs, wheels turn with distance); the animatic renders these shots frame by frame (declared as motion in `stage8/cuts.json`).

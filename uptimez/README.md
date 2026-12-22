@@ -304,18 +304,20 @@ Built from `src/` (`*_ob`, `ob_anim.py`, `qa_ob*.py`); `./uptimez/build.sh ob` (
 
 ### First Search — [`first-search/`](first-search/)
 
-Episode 10, **built: film v35 (21 Nov), 62.9 s.** The Client needs his blueprint by Friday. Don sells him a guarantee, takes his $999, posts the win, and has the robot paint the empty search result green. Sofía plasters the cracked portrait, Pam writes STUPID on the robot's back and tapes the plan, Mom scrubs the bump off Don's head with a licked thumb. On Friday the plan is shredded strips; "See you in court." On Monday the portrait is whole again.
+Episode 10, **built: film v39 (20 Dec), 64.6 s** (v35, 21 Nov, 62.9 s, kept). The Client needs his blueprint by Friday. Don sells him a guarantee, takes his $999, posts the win, and has the robot paint the empty search result green. Sofía plasters the cracked portrait, Pam writes STUPID on the robot's back and tapes the plan, Mom scrubs the bump off Don's head with a licked thumb. On Friday the plan is shredded strips; "See you in court." The machine reports 100% customer satisfaction, CASE CLOSED. On Monday the portrait is whole again.
 
 | File | Notes |
 |---|---|
-| `first-search-film-v35.md` | **Current.** The film as built: every shot with its time and line, the running props, the hand-off to episode 11, the version history |
+| `first-search-film-v39.md` | **Current.** v39 as built: what changed from v38, shot by shot, QA and the cold test |
+| `first-search-v39-plan.md` | The v39 plan (MUST / SHOULD) from three audits of v38 |
+| `first-search-film-v35.md` | v35 as built, the running props, the hand-off to episode 11, the version history to v35 |
 | `fs_film35_540.mp4` | **Film v35**, 540 (the 1080 is rebuilt, not committed). 62.9 s, −15.2 LUFS, peak −2.2 dBFS, the last frame leads into frame 0 (only the calendar differs: MON 1 / MON 8) |
 | `fs_timing_film3..35.json` | Each film's shot timing (QA and Whisper read it) |
 | `first-search-script-v10.md` | The production script the film started from; the film grew past it (the threat and the court, the post, the lipstick, the flashback, the huddle). Scripts v1–v9 kept |
 | `first-search-concept-v1..v6.md`, `first-search-premise-v1..v3.md` | Kept |
 | `fs_shot_design_v1.md`, `fs_shot_list_v2.md`, `cold_test_v11/`, `cold_test_v12/` | Board-stage staging and cold tests |
 
-Built from `src/` (`fs_film35.py`, over `fs_film5.py` … `fs_film34.py`, all kept; `fs_storyboard.py`, `fs_set.py`, `fs_anim.py`, `fs_animatic.py`, voices in `src/fs_voices/film_v13`): `cd src && python3 fs_film35.py ../first-search 1080`. `FS_ONLY=C,U` renders only those shots.
+Built from `src/` (`fs_film39.py`, over `fs_film5.py` … `fs_film38.py`, all kept; `fs_storyboard.py`, `fs_set.py`, `fs_anim.py`, `fs_animatic.py`, voices in `src/fs_voices/film_v13`): `cd src && python3 fs_film39.py ../first-search 1080`. `FS_ONLY=C,U` renders only those shots.
 
 ### One Star — [`customer-success/`](customer-success/)
 

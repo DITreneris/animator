@@ -103,7 +103,7 @@ def s63(key):
         return h
     if key == "a":
         return dict(cam=(430, 380, 1.5), state=STATE, behind=[], draw=draw,
-                    hands="sofia: quiet, quiet; father: quiet, quiet; don: quiet, quiet",
+                    hands="sofia: -, -; father: quiet, quiet; don: quiet, quiet",   # 19 Dec: Sofía's Gemini cut-out (rv_gemini_hands)
                     note="a: Father turns to Don; Sofía and the robot in the throne turn to Don")
     return dict(cam=(690, 360, 2.0), state=STATE, behind=[], draw=draw, pam_look=(-1.4, 0.3), pam_face="peer",
                 hands="client: quiet, point; pam: quiet, quiet",
@@ -182,7 +182,8 @@ def s68():
         rt.tg_badge(k, -29, -20, 5010)
         c.restore()
         return {"sofia": o_s["head"]}
-    return dict(cam=(250, 380, 2.4), state=STATE, behind=[], draw=draw, hands="sofia: quiet, quiet",
+    return dict(cam=(250, 380, 2.4), state=STATE, behind=[], draw=draw, hands="sofia: -, -",   # 19 Dec: both hands the Gemini patch (rv_board4_patch)
+               
                 note="Sofía adjusts her new HR card (her canon pinch on it); the silence ends")
 
 
@@ -242,10 +243,20 @@ def s610b():
         B.contact(k, FATHER_OUT[0], FATHER_OUT[1], 30)
         o, held = rh.without_hands(k, lambda: dc.father(k, FATHER_OUT[0], FATHER_OUT[1], B.F_S, pose=(-30, 20, 30, -40),
                                                         look=(1, 0)), (0, 1))
-        RL.held_sheet(k, held[1], lambda k_, P: p2.report(k_, P[0], P[1] + 20 * 0.7, 0.7, u=0.0),
-                      "the report", 22, 32, pose="PINCH")          # 15 Dec: he leaves with it (script 6.10b)
-        RL.held_sheet(k, held[0], lambda k_, P: p2.chair(k_, P[0], P[1] + 150 * B.CS * 0.9 - 2, B.CS * 0.9, "folded"),
-                      "the folded chair", 14, 130)
+        import rv_gemini_hands as gh
+        gem = "F6" in gh.POSES_ON                              # 20 Dec (step 7, G5): both hands = the Gemini paint
+        if gem:
+            pc = gh.props_only(); pc.__enter__()
+        try:
+            RL.held_sheet(k, held[1], lambda k_, P: p2.report(k_, P[0], P[1] + 20 * 0.7, 0.7, u=0.0),
+                          "the report", 22, 32, pose="PINCH")      # 15 Dec: he leaves with it (script 6.10b)
+            RL.held_sheet(k, held[0], lambda k_, P: p2.chair(k_, P[0], P[1] + 150 * B.CS * 0.9 - 2, B.CS * 0.9, "folded"),
+                          "the folded chair", 14, 130)
+        finally:
+            if gem:
+                pc.__exit__(None, None, None)
+        if gem:
+            gh.lay(k, "F6", FATHER_OUT[0], FATHER_OUT[1], B.F_S)
         h = {"father": o["head"]}
         h["don"] = don(k, DON_6R, RL.HIPS2, "neutral", (1, 0), ("fist", "fist"))["head"]
         return h

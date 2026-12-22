@@ -67,7 +67,7 @@ def knob(lean=0.0):
     return (THRONE[0] + x * ca - y * sa, THRONE[1] + x * sa + y * ca)
 
 
-def gripper(k, lean=0.0, press=0.0):
+def gripper(k, lean=0.0, press=0.0, jaw=0.0):
     """the robot's own arm style (rv_keys: thin grey segments, a round joint, small jaws), short: out from behind the
     throne's column, under the seat, its jaws closed on the red knob from above. Drawn in the layer behind the throne,
     so the column hides its root; press pushes the knob down (key b)."""
@@ -81,9 +81,10 @@ def gripper(k, lean=0.0, press=0.0):
             c.set_source_rgb(*col); c.set_line_width(wdt); c.set_line_cap(1)
             c.move_to(ax, ay); c.line_to(bx, by); c.stroke()
     kit.ellipse(k, elbow[0], elbow[1], 5.5, 5.5, rk.STEEL_D, 3, shadow=False, lw=1.5)
-    for dx in (-6, 3):                                       # the two jaws, down on the knob's top
-        kit.cut(k, [(tip[0] + dx, tip[1] - 6), (tip[0] + dx + 3, tip[1] - 6), (tip[0] + dx + 3, tip[1] + 2),
-                    (tip[0] + dx, tip[1] + 2)], rk.STEEL, lw=1.2, shadow=False)
+    for dx, sd in ((-6, -1), (3, 1)):                        # the two jaws, down on the knob's top; jaw > 0 (21 Dec,
+        o = sd * 4.5 * jaw                                   # motion, opt-in): spread open before the grip
+        kit.cut(k, [(tip[0] + dx + o * 0.4, tip[1] - 6), (tip[0] + dx + 3 + o * 0.4, tip[1] - 6), (tip[0] + dx + 3 + o, tip[1] + 2),
+                    (tip[0] + dx + o, tip[1] + 2)], rk.STEEL, lw=1.2, shadow=False)
 
 
 def s11a():
@@ -185,6 +186,11 @@ def _fit_up():
 # ---- 1.2: Don on his back, the empty cup straight up (canon: a glass along the forearm, `fist`) ----------------------
 def s12():
     def draw(k):
+        import rv_gemini_hands as gh
+        if "D-12" in gh.POSES_ON:                            # 20 Dec (Tomas grill A): his raised cup = the Gemini paint,
+            p2.report(k, B.DON_FLOOR[0] + 70, B.DON_FLOOR[1] + 4, 0.45, u=0.0)   # both hands and the mug one cut-out
+            o = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, ARM_UP[0], ARM_UP[1]))
+            return {"don": o["head"]}
         import da_cups as cups
         import hands_ps as hp
         cups.install()
@@ -255,13 +261,19 @@ def s14b():
         B.contact(k, fx, FATHER_14B[1], 34)
         B.contact(k, CHAIR[0], CHAIR[1], 34)
         p2.chair(k, CHAIR[0], CHAIR[1], CS, "tilt")             # on its mark: the thing first
-        o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_14B[1], B.F_S, pose=pose, look=(0.8, 0.6)), (1,))
+        import rv_gemini_hands as gh
+        gem = "F2" in gh.POSES_ON                              # 20 Dec (step 7, G5): both hands = the Gemini paint
+        o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_14B[1], B.F_S, pose=pose, look=(0.8, 0.6)),
+                                     (0, 1) if gem else (1,))
         import canon_hands as ch
         h1 = held[1]
         P = _corner()
         x_, y_, d_, w_ = rh._local(k, h1)
         rh.prop(k, "the chair's back", P[0] - 6, P[1] - 4, 44 * CS, 30)
-        ch.clutch(k, P[0], P[1], w_, h1["skin"], h1["arm"])
+        if gem:
+            gh.lay(k, "F2", fx, FATHER_14B[1], B.F_S)
+        else:
+            ch.clutch(k, P[0], P[1], w_, h1["skin"], h1["arm"])
         h["father"] = o_f["head"]
         o_d = rpo.don_on_back(k, *B.DON_FLOOR, 0.60, "B", cup=False, arm=(-8, 0, 8, 0), face="neutral",
                               look=(1.0, 0.6))
@@ -299,6 +311,9 @@ def s15(key):
             c.save(); c.translate(LEG[0] + 6, LEG[1] - 2); c.rotate(-0.10)
             p2.wedge(k, 0, 0, CS); c.restore()
             rh.prop(k, "the folded sheet", LEG[0] - 4, LEG[1] - 12, 26, 14)
+            import rv_gemini_hands as gh
+            if gh.lay_here(k, "C3", "client"):                 # 20 Dec: his push = the Gemini paint (hand and sheet)
+                return {}
             _arm_to(k, (LEG[0] + 26, LEG[1] - 2), w, ("pinch", "pinch"))   # try 2: the pinch on the sheet's end,
                                                                           # pushing left along the floor
         else:                                                  # the leg down on the wedge, the hand gone
@@ -381,9 +396,17 @@ def s17h():
         import canon_hands as ch
         c = k.c
         B.contact(k, fx, FATHER_17[1], 34 * 0.7)
+        import rv_gemini_hands as gh
+        gem = "F3h" in gh.POSES_ON                         # 20 Dec (step 7, G1): both hands = the Gemini paint, laid last
         c.save(); c.translate(fx, FATHER_17[1]); c.rotate(HOP_LEAN); c.translate(-fx, -FATHER_17[1])
         o_f, held = rh.without_hands(k, lambda: dc.father(k, fx, FATHER_17[1] - lift, B.F_S, pose=pose,
-                                                          look=(-0.8, -0.6)), (0,))
+                                                          look=(-0.8, -0.6)), (0, 1) if gem else (0,))
+        if gem:
+            rh.prop(k, "the ticket", 370, 229, 57, 53)
+            if not gh.DRY[0] and gh.paste_pose(k, "F3h", fx, FATHER_17[1] - lift, B.F_S):
+                gh.PASTED.append(("father", "F3h"))
+            c.restore()
+            return {"father": o_f["head"]}
         c.restore()
         h = held[0]
         x, y, d, w = rh._local(k, h)
@@ -409,8 +432,10 @@ def s17(word):
         import hands_ps as hp
         c = k.c
         B.contact(k, FATHER_17[0], FATHER_17[1], 34)
+        import rv_gemini_hands as gh
+        gem = "F3" in gh.POSES_ON                          # 20 Dec (step 7, G1): both hands = the Gemini paint, laid last
         o_f, held = rh.without_hands(k, lambda: dc.father(k, FATHER_17[0], FATHER_17[1], B.F_S, pose=POSE_17,
-                                                          look=(-0.8, -0.2)), (0,))
+                                                          look=(-0.8, -0.2)), (0, 1) if gem else (0,))
         h = held[0]
         x, y, d, w = rh._local(k, h)
         n = math.hypot(*d); ux, uy = d[0] / n, d[1] / n
@@ -418,7 +443,11 @@ def s17(word):
         ts = 0.885 * THRONE[2]
         pr.review_tag(k, tip[0], tip[1] - 20 * ts, ts, word)   # the ticket hangs from his pinch (its loop at the tip)
         rh.prop(k, "the ticket's cord", tip[0] - 8, tip[1] - 8, 16, 16)
-        hp.draw(k, "pinch", x, y, w, h["skin"], d, h["arm"])
+        if gem:
+            if not gh.DRY[0] and gh.paste_pose(k, "F3", FATHER_17[0], FATHER_17[1], B.F_S):
+                gh.PASTED.append(("father", "F3"))
+        else:
+            hp.draw(k, "pinch", x, y, w, h["skin"], d, h["arm"])
         return {"father": o_f["head"]}
     return dict(cam=_cam("T"), state=dict(tag=None, chair="none"), behind=[], draw=draw,
                 crown_fn=cord_on_crown(tip_), hands="father: pinch, quiet",
@@ -465,10 +494,23 @@ def still(sid):
             finally:
                 dhp._price_tag = k0
         b3.crown = crown
+    import bp_set as bps
+    keep_ficus = bps._ficus
+    if spec.get("plant_fade"):                         # opt-in (21 Dec, E16 5.1/2.5): the plant painted at less contrast
+        a_ = spec["plant_fade"]
+
+        def ficus(k, *a, **kw):
+            c = k.c
+            c.push_group()
+            try:
+                return keep_ficus(k, *a, **kw)
+            finally:
+                c.pop_group_to_source(); c.paint_with_alpha(a_)
+        bps._ficus = ficus
     try:
         return B.still(sid)
     finally:
-        S.MARKS.clear(); S.MARKS.update(keep_marks); S.pam = keep_pam; b3.crown = keep_crown
+        S.MARKS.clear(); S.MARKS.update(keep_marks); S.pam = keep_pam; b3.crown = keep_crown; bps._ficus = keep_ficus
         g_.VESSEL_FIST[0] = keep_vf
         B.SHOTS.pop(sid, None)
 

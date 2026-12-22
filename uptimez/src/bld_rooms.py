@@ -289,6 +289,7 @@ def paste(c, cam, img, corners, n=10):
 
 
 _IMG = {}
+DIRECTORY_X = [4.85]    # opt-in (CtM ledger 128): 1.55 = left of the lift (at 4.85 the lift cameras cut it at "6 U")
 
 
 def directory_img():
@@ -321,16 +322,28 @@ def directory_img():
     return s_
 
 
+PORTRAIT_CARD = [False]   # opt-in (CtM, Tomas 17 Dec): no name badge on Don in the portrait, "DON, FOUNDER" under it
+
+
 def portrait_img():
-    if "don" not in _IMG:
-        _IMG["don"] = cairo.ImageSurface.create_from_png(
-            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "series", "bld_asset_don_portrait.png"))
-    return _IMG["don"]
+    key = "don_nb" if PORTRAIT_CARD[0] else "don"
+    if key not in _IMG:
+        _IMG[key] = cairo.ImageSurface.create_from_png(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "series",
+            "bld_asset_don_portrait_nobadge.png" if PORTRAIT_CARD[0] else "bld_asset_don_portrait.png"))
+    return _IMG[key]
+
+
+def plaque_img():
+    if "plaque" not in _IMG:
+        _IMG["plaque"] = cairo.ImageSurface.create_from_png(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "series", "bld_asset_plaque_don_founder.png"))
+    return _IMG["plaque"]
 
 
 def directory(c, cam):
     """G2: on the lobby's back wall, right of the lift and its call button."""
-    a0, a1, z0, z1 = 4.85, 6.15, 1.0, 2.7
+    a0, a1, z0, z1 = DIRECTORY_X[0], DIRECTORY_X[0] + 1.3, 1.0, 2.7
     quad(c, cam, wall_rect("y", LOB["y1"], a0 - 0.06, a1 + 0.06, z0 - 0.06, z1 + 0.06, -0.02), C["metal"],
          shadow=True)
     sgn = 1 if cam.rx > 0 else -1
@@ -340,10 +353,57 @@ def directory(c, cam):
     paste(c, cam, directory_img(), pts)
 
 
+# 17 Dec (Coming to the Meeting ledger 189, Tomas "A"): the 6th floor told apart from the ground floor, opt-in.
+# LAND6: the company's floor: a carpet, the UptimeZ lockup on its walls instead of the two pictures, no plants,
+# and Don's portrait raised above head height (no head of anyone standing under it overlaps it).
+LAND6 = [False]
+
+
+def logo_img():
+    if "logo" not in _IMG:
+        _IMG["logo"] = cairo.ImageSurface.create_from_png(
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "brand", "uptimez-lockup-dark.png"))
+    return _IMG["logo"]
+
+
+FLOORSIGN = [False]   # 17 Dec (ledger 189, Tomas): a big FLOOR 1 / FLOOR 6 plate beside each lift door, opt-in
+
+
+def sign_img(n):
+    k = "floor%s" % n
+    if k not in _IMG:
+        _IMG[k] = cairo.ImageSurface.create_from_png(
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "series", "bld_asset_floor_%s.png" % n))
+    return _IMG[k]
+
+
+def floor_sign(c, cam, axis, const, a0, a1, z0, z1, inward, n):
+    logo_panel(c, cam, axis, const, a0, a1, z0, z1, inward, img=sign_img(n), m=0.0)
+
+
+def logo_panel(c, cam, axis, const, a0, a1, z0, z1, inward, img=None, m=0.05):
+    """the lockup on a white panel on a wall (axis "x": an east/west wall at x = const)"""
+    off = 0.02 * inward
+    quad(c, cam, wall_rect(axis, const, a0, a1, z0, z1, off), (1, 1, 1), shadow=True)
+    xa = const + 2.5 * off
+    if axis == "x":
+        ccw = ((cam.ry < 0) == (inward < 0)) != (inward > 0)
+        pts = [(xa, a1 - m, z1 - m), (xa, a0 + m, z1 - m), (xa, a0 + m, z0 + m), (xa, a1 - m, z0 + m)] if ccw else \
+            [(xa, a0 + m, z1 - m), (xa, a1 - m, z1 - m), (xa, a1 - m, z0 + m), (xa, a0 + m, z0 + m)]
+    else:
+        ya = const + 2.5 * off
+        pts = [(a0 + m, ya, z1 - m), (a1 - m, ya, z1 - m), (a1 - m, ya, z0 + m), (a0 + m, ya, z0 + m)]
+        if (cam.rx < 0) != (inward > 0):
+            pts = [pts[1], pts[0], pts[3], pts[2]]
+    paste(c, cam, img or logo_img(), pts)
+
+
 def portrait(c, cam, ribbon=False):
     """G5: Don in a gold frame on the landing's east wall beside the office doors, over the bench (whoever waits,
     waits under him); seen from the corridor and from the lift's side."""
     a0, a1, z0, z1 = 4.55, 5.85, 1.05, 2.75          # y along the east wall (x = 4)
+    if LAND6[0]:                                      # raised over every head, the same proportions
+        a0, a1, z0, z1 = 4.72, 5.68, 1.78, 2.92
     xw = LAND["x1"]
     quad(c, cam, wall_rect("x", xw, a0 - 0.12, a1 + 0.12, z0 - 0.12, z1 + 0.12, -0.02), (0.85, 0.66, 0.28),
          shadow=True)
@@ -354,7 +414,15 @@ def portrait(c, cam, ribbon=False):
         [(xa, a0, z1), (xa, a1, z1), (xa, a1, z0), (xa, a0, z0)]
     paste(c, cam, portrait_img(), pts)
     # a small brass plate under it: DON, no title (shape reads, words don't need to)
-    quad(c, cam, wall_rect("x", xw, 4.95, 5.45, z0 - 0.32, z0 - 0.18, -0.03), C["plate"], lw=1.0)
+    if PORTRAIT_CARD[0]:                              # the brass plate as wide as the frame, its words on it
+        b0, b1, h0, h1 = a0 + 0.02, a1 - 0.02, z0 - 0.36, z0 - 0.16
+        quad(c, cam, wall_rect("x", xw, b0, b1, h0, h1, -0.03), C["plate"], lw=1.0, shadow=True)
+        xp = xw - 0.035
+        pts = [(xp, b1, h1), (xp, b0, h1), (xp, b0, h0), (xp, b1, h0)] if cam.ry < 0 else \
+            [(xp, b0, h1), (xp, b1, h1), (xp, b1, h0), (xp, b0, h0)]
+        paste(c, cam, plaque_img(), pts)
+    else:
+        quad(c, cam, wall_rect("x", xw, 4.95, 5.45, z0 - 0.32, z0 - 0.18, -0.03), C["plate"], lw=1.0)
     if ribbon:
         # the black ribbon across the frame's upper corner (after E17)
         tl = (xw - 0.04, a1 + 0.12 if cam.ry < 0 else a0 - 0.12, z1 + 0.12)
@@ -737,6 +805,8 @@ def lobby(c, cam, open_frac=0.0, outside=True):
     lift_doors(c, cam, "y", L["y1"], L["lift"], -1, open_frac,
                car=car_inside(axis="y", const=L["y1"], mid=L["lift"], inward=-1))
     floor_display(c, cam, "y", L["y1"], L["lift"], 2.5, -1, lit=LIFT_LIT[0] or 1)
+    if FLOORSIGN[0]:
+        floor_sign(c, cam, "y", L["y1"], L["lift"] + 1.1, L["lift"] + 1.61, 1.26, 1.72, -1, "1")
     call_button(c, cam, "y", L["y1"], L["lift"] + 0.95, 1.15, -1)
     if "directory" in LAYERS:
         directory(c, cam)
@@ -879,6 +949,8 @@ def landing(c, cam, open_frac=0.0):
         c.restore()
     room(c, cam, L["x0"], L["x1"], L["y0"], L["y1"], L["h"],
          holes={"N": [wall_rect("y", 7.0, w0, w1, wz0, wz1)], "E": [wall_rect("x", 4.0, o0, o1, 0, 2.6)]})
+    if LAND6[0]:                                      # the company's carpet, a border round it
+        quad(c, cam, [(0.0, 0.0, 0.004), (4.0, 0.0, 0.004), (4.0, 7.0, 0.004), (0.0, 7.0, 0.004)], (0.24, 0.27, 0.36), ink=False)
     depth_shade(c)
     light_pool(c, cam, 2.0, 1.6, 1.2); light_pool(c, cam, 2.0, 4.6, 1.2)
     if STYLE[0]:
@@ -903,8 +975,14 @@ def landing(c, cam, open_frac=0.0):
                car=car_inside(axis="x", const=0.0, mid=L["lift"], inward=+1))
     floor_display(c, cam, "x", 0.0, L["lift"], 2.45, +1, lit=6)
     call_button(c, cam, "x", 0.0, L["lift"] + 0.95, 1.15, +1)
-    picture(c, cam, "x", 0.0, 4.6, 5.6, 1.3, 2.2, +1)
-    picture(c, cam, "x", 4.0, 1.0, 1.9, 1.3, 2.2, -1)
+    if LAND6[0]:
+        pass                                          # the west wall: the FLOOR 6 plate only (the lockup was cut by 1.6's frame)
+    if FLOORSIGN[0]:
+        floor_sign(c, cam, "x", 0.0, 1.72, 2.23, 1.26, 1.72, +1, "6")
+        logo_panel(c, cam, "x", 4.0, 5.85, 6.9, 1.45, 1.78, -1)
+    else:
+        picture(c, cam, "x", 0.0, 4.6, 5.6, 1.3, 2.2, +1)
+        picture(c, cam, "x", 4.0, 1.0, 1.9, 1.3, 2.2, -1)
     if "portrait" in LAYERS:
         portrait(c, cam, ribbon="ribbon" in LAYERS)
     else:
@@ -913,6 +991,8 @@ def landing(c, cam, open_frac=0.0):
     things = [((0.55, 1.6), lambda: plant(c, cam, 0.55, 1.6)),
               ((3.45, 6.4), lambda: plant(c, cam, 3.45, 6.4)),
               ((3.7, 5.0), lambda: bench(c, cam, 3.4, 3.95, 4.5, 5.9))]
+    if LAND6[0]:
+        things = things[2:]
     for p, fn in sorted(things, key=lambda t: -cam.depth((t[0][0], t[0][1], 0))):
         if cam.depth((p[0], p[1], 0)) > 1.6:
             fn()

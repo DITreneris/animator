@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "soundFile": "/tmp/_rh.wav",
+    "duration": 1.13
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "B" },
+    { "start": 0.04, "end": 0.15, "value": "F" },
+    { "start": 0.15, "end": 0.43, "value": "B" },
+    { "start": 0.43, "end": 0.51, "value": "A" },
+    { "start": 0.51, "end": 0.74, "value": "B" },
+    { "start": 0.74, "end": 0.88, "value": "C" },
+    { "start": 0.88, "end": 0.95, "value": "E" },
+    { "start": 0.95, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.13, "value": "X" }
+  ]
+}
