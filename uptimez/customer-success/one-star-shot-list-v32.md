@@ -59,3 +59,9 @@ OS-C8 there (08:20 "imam 1"); Pam points across her body (OS-P2b, from her Gemin
 pocket; the Client's faces from his rig (confident > suspicious > shock > dawning > warm); R1 mid-step in the door;
 3.4b brow up (the turn at stage 6); 6.5 OS-S3. Open: 1.4b-a dimmed post and the v31 inserts (rebuilt with the
 inserts), 7d the piece's outline (Tomas's tape pick stands), 5.1's phone hand at the edge.
+
+**Board 5 v2 review (22 Dec 10:24, Tomas 10:26 "tobulinam, o ne griaunam"):** improve, no line or length changed.
+Taken: 3.1 on DON_CU (not 1.4's frame; the robot's line before the cut stays on DON at stage 6), 3.5 face suspicious
+(disgust), the contact note on 5.3 written "Finds things." (with the inserts). Not possible without a fault: 3.2w
+tighter (the portrait's plate is cut unless Don leaves the frame; WIDE stays), the Client under his own portrait (R1
+does not pass Don's spot). Open for Tomas: 3.3 Don holds the plan up like a trophy (a Gemini paint, OS-D7b).
