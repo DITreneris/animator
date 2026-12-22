@@ -45,6 +45,13 @@ def _surf(n):
     return _SURF[n]
 
 
+MOUTH_FIX = [True]   # opt-in switch (Tomas 22 Dec 14:20 "Taip 1"): False draws every face exactly as before
+# 90, 101, 119 come from the sheet drawn on a taller, jawed head: on Don's round head their mouth sat on the chin line
+# (119's O below it). Face -> (first row of the mouth in the cut, rows up, the mouth's scale about its top centre);
+# the lift stays inside the gap under the eyes (measured on the cuts' alpha: 90 280-301, 101 272-305, 119 273-290).
+MOUTH = {90: (301, 12, 1.0), 101: (305, 20, 1.0), 119: (290, 10, 0.72)}
+
+
 def draw(k, x, y, n, mirror=False):
     """the cut n centred on the head at (x, y - 4) of kit.face_draw's frame, its head box onto the 100-wide head"""
     c = k.c
@@ -54,6 +61,18 @@ def draw(k, x, y, n, mirror=False):
     c.translate(x, y - 4)
     c.scale(-sc if mirror else sc, sc)
     c.translate(-s.get_width() / 2, -s.get_height() / 2)
+    if MOUTH_FIX[0] and n in MOUTH:
+        split, up, ms = MOUTH[n]
+        W, H = s.get_width(), s.get_height()
+        c.save(); c.rectangle(0, 0, W, split); c.clip()
+        c.set_source_surface(s, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore()
+        c.save()
+        c.translate(W / 2.0, split - up); c.scale(ms, ms); c.translate(-W / 2.0, -split)
+        c.rectangle(0, split, W, H - split); c.clip()
+        c.set_source_surface(s, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint()
+        c.restore()
+        c.restore()
+        return
     c.set_source_surface(s, 0, 0)
     c.get_source().set_filter(cairo.FILTER_BEST)
     c.paint()

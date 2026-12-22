@@ -18,6 +18,8 @@ import speech_gate as gate
 
 LINES = {   # board row -> (who, text, place)
     "1.4": ("don", "Approved.", "over"),
+    "1.4r": ("robot", "Reply drafted. Human approval required.", "over"),     # grill 22 Dec: the robot's lines in a bubble
+    "3.1p": ("robot", "Blueprint generated. Human approval required.", "over"),
     "1.4b-b": ("don", "Stupid human.", "over"),
     "2.1": ("don", "Let's fix this together.", "over"),  # beside him it sat on the robot's face
     "3.1": ("don", "Approved.", "over"),
@@ -41,6 +43,10 @@ def _faces(heads):
         if h["who"] not in big or h["r"] > big[h["who"]]["r"]:
             big[h["who"]] = h
     return big
+
+
+PIN_W = {}          # opt-in: the widest row of a pinned box (540)
+PIN_TOP = {}        # opt-in (22 Dec, stage 8, review: 4.4's box covered the Client's hands): {line: top y (540)}
 
 
 def bubble(name, im, heads):
@@ -78,7 +84,15 @@ def bubble(name, im, heads):
     speech.TOP_FIRST[0] = place == "over"
     before = gate.snapshot(s)
     pin = None
-    if place in ("low", "lowL"):
+    if PIN_TOP.get(name) is not None:                # opt-in (22 Dec, stage 8): left of the speaker, its top at y
+        hx, hy, r = head
+        tx = (sp["screen"][0] if mono and sp.get("screen") else hx) - 0.82 * r
+        room = tx - speech.GAP - gate.SAFE[0]
+        rows, size, font, bw, bh = speech._metrics(k, text, mono, min(PIN_W.get(name, speech.MAX_W[0]), room - 28))
+        bw += 8                                       # slack: rewrapped at the box's width it must keep its rows
+        _r, _s, _f, _w, bh = speech._metrics(k, text, mono, max(48, bw - 28))   # the height speech.draw will paint
+        pin = (tx - speech.GAP - bw, PIN_TOP[name], tx - speech.GAP, PIN_TOP[name] + bh)
+    elif place in ("low", "lowL"):
         hx, hy, r = head
         my = hy + 0.35 * r
         if place == "low":

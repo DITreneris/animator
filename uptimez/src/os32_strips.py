@@ -39,6 +39,8 @@ def from_clip(path, t0=0.0, t1=None):
 # 3.3: which of his drawings shows at each 1/10 s (14 = 1.42 s): chest 0.5, lift 0.4, the top held 0.5
 SEQ33 = [1, 2, 3, 3, 3, 5, 8, 11, 14, 16, 16, 16, 16, 16]
 SAY33 = 6                      # "Recovered." over the head for the first 0.6 s (the plan reaches his crown at f09)
+OTS33 = 9                      # from here (the last 0.5 s) the over-the-shoulder handover, grill 22 Dec: Gemini K33,
+                               # our plan without the 7 and Don's face 75 laid in (gemini32/keys33/K33_A.png)
 
 
 def s33():
@@ -47,11 +49,17 @@ def s33():
     heads = [dict(who="don", x=268.2, y=397.8, r=103.8, screen=None)]
     frames, labels = [], []
     for i, f in enumerate(SEQ33):
+        if i >= OTS33:
+            frames.append(Image.open(os.path.join(CS, "gemini32", "keys33", "K33_A.png")).convert("RGB"))
+            labels.append("%.1f s  OTS handover" % (i / FPS)); continue
         im = Image.open(os.path.join(D, "OS_D7b_%02d.png" % f)).convert("RGB")
         if i < SAY33:
             im, _ = SAY.bubble("3.3", im, heads)
         frames.append(im); labels.append("%.1f s  f%02d" % (i / FPS, f))
     return sheet("3.3", frames, labels)
+
+
+ZOOM35B = [0.93]
 
 
 def s35():
@@ -72,6 +80,13 @@ def s35():
     bs = sorted(f for f in os.listdir(fd) if f.startswith("b"))[::3]
     bb = [Image.open(os.path.join(fd, f)).convert("RGB") for f in bs]
     bb += [bb[-1]] * (15 - len(bb))
+    if ZOOM35B[0]:                                   # 22 Dec: Don's arm touched the right edge; 0.93 out, edges repeated
+        import cv2, numpy as np
+        def _out(im, z=ZOOM35B[0]):
+            a = np.asarray(im); h, w = a.shape[:2]; cx, cy = w * 0.40, h * 0.55
+            M = np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]])
+            return Image.fromarray(cv2.warpAffine(a, M, (w, h), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE))
+        bb = [_out(im) for im in bb]
     plan += [(im, "3.5b hit") for im in bb]
     return sheet("3.5", [p[0] for p in plan], ["%.1f s  %s" % (i / FPS, p[1]) for i, p in enumerate(plan)])
 
@@ -135,11 +150,11 @@ def _setup():
 _CACHE = {}
 
 
-def _still(name, face, robot=None, look=None, paddle=None):
+def _still(name, face, robot=None, look=None, paddle=None, printing=None):
     """the board's frame of shot `name` with Don's face replaced by `face` (no bubble), and its HEADS.
     robot: None = the board's robot; a number 0..1 = it keeps the phone (os32_robot_hold), the 1/5 swollen by it"""
     import os32_board5 as BD, os32_stop3 as S
-    key = (name, face, robot, look, paddle)
+    key = (name, face, robot, look, paddle, printing)
     if key not in _CACHE:
         _setup()
         BD.BUBBLES[0] = False
@@ -149,7 +164,10 @@ def _still(name, face, robot=None, look=None, paddle=None):
         if look is not None:                             # opt-in (4.2b): Pam's eyes
             cast = [(m[0], m[1], m[2] if len(m) > 2 else None, look) if m[0].startswith("pam") else m for m in cast]
         keep = S.person
-        if paddle is not None:                           # opt-in (4.4): the robot rolls in with the paddle
+        if printing is not None:                         # opt-in (3.1p): the robot prints the plan
+            import os32_print31 as P31
+            S.person = lambda mark, pid, cam, f=None, l=None: [P31.layer(cam, printing)] if mark == "robot" else keep(mark, pid, cam, f, l)
+        elif paddle is not None:                         # opt-in (4.4): the robot rolls in with the paddle
             import os32_paddle as PD
             S.person = lambda mark, pid, cam, f=None, l=None: [PD.layer(cam, paddle)] if mark == "robot_step" else keep(mark, pid, cam, f, l)
         elif robot is not None:
@@ -182,7 +200,7 @@ MOUTH = [0, 2, 1, 2, 0, 1, 2, 1]                   # closed, open, half ... for 
 
 
 def hold(name, length, face, push=0.04, blinks=(), blink_face=108, talk=None, say=None, robot=None, faces=(),
-         looks=(), paddle=False):
+         looks=(), paddle=False, printing=False):
     """a held shot at 10 fps: face (a number or a talk triple), a push-in of `push` over the shot (ease in-out),
     blinks at the given times (one drawing), talk = (t0, t1) mouths from the triple, say = (t0, t1) the bubble;
     robot = None (the board's) or (t0, t1): it keeps the phone, the 1/5 pulsing while it speaks in that window;
@@ -210,10 +228,11 @@ def hold(name, length, face, push=0.04, blinks=(), blink_face=108, talk=None, sa
         for t1, l in looks:                              # ((t1, look), ...): Pam's eyes held until t1
             if t < t1:
                 lk = l; break
-        im, heads = _still(name, f, rb, lk, round(t, 2) if paddle else None)
+        im, heads = _still(name, f, rb, lk, round(t, 2) if paddle else None, round(t, 2) if printing else None)
         u = i / max(1, n - 1); z = 1.0 + push * (3 * u * u - 2 * u * u * u)
-        if say and say[0] <= t < say[1]:                 # the bubble where the board puts it, then the push
-            im, _ = SAY.bubble(name, im, heads); tag += " say"   # (placed on the pushed head it fell into the rail)
+        for sw in (say if isinstance(say, list) else [say] if say else []):   # one or more (t0, t1[, LINES key])
+            if sw[0] <= t < sw[1]:                       # the bubble where the board puts it, then the push
+                im, _ = SAY.bubble(sw[2] if len(sw) > 2 else name, im, heads); tag += " say"   # (placed on the pushed head it fell into the rail)
         im, heads = _push(im, heads, z)
         fr.append(im); lb.append("%.1f %s f%s %s" % (t, name, f, tag))
     return fr, lb
@@ -252,7 +271,7 @@ def s1():
         a, b = hold(*args); fr += a; lb += b
     # review 3: the robot keeps the phone and speaks (V.O. 6.25-8.62 = 0.25-2.62 in 1.4); Don reads (90) until
     # "Human approval required." (about 1.4), blinks, and the PROUD face comes for Approved.
-    a, b = hold("1.4", 4.58, (75, 76, 77), 0.05, (1.3, 4.1), 104, (2.82, 3.54), (2.82, 3.9),
+    a, b = hold("1.4", 4.58, (75, 76, 77), 0.05, (1.3, 4.1), 104, (2.82, 3.54), [(0.25, 2.62, "1.4r"), (2.82, 3.9)],
                 robot=(0.25, 2.62), faces=((1.3, 90),)); fr += a; lb += b
     import os32_inserts as IN
     for i in range(10):
@@ -292,10 +311,12 @@ def s3_part():
     step's phase every 1/10 s); 3.2w the room held; 3.4 the plan under his Gemini finger (still); 3.4b brow up"""
     import os32_board5 as BD, os32_entrance as EN, os32_pocket as PK, cs_cal
     fr, lb = [], []
-    # the robot speaks off screen (left): Don listens pleased toward it (118), blinks, and PROUD comes for Approved.
-    a, b = hold("3.1", 3.67, (75, 76, 77), 0.04, (2.55, 3.55), 104, (2.70, 3.42), (2.70, 3.55),
-                faces=((2.55, 118),)); fr += a; lb += b
-    a = from_clip(BD.V31, 21.52, 22.52)[:10]                  # 21.42 is still v31's 3.1; fr += a; lb += ["%.1f 3.1b v31" % (i / FPS) for i in range(len(a))]
+    # 3.1p (grill 22 Dec): Don and the robot; it prints the plan (os32_print31) and says its line in a bubble, Don
+    # listens pleased (118); 3.1: the close-up, PROUD for Approved. (2.70 = 0.15 into it)
+    a, b = hold("3.1p", 2.55, 118, 0.02, (2.3,), 104, None, [(0.10, 2.55, "3.1p")], printing=True); fr += a; lb += b
+    a, b = hold("3.1", 1.12, (75, 76, 77), 0.04, (1.0,), 104, (0.15, 0.87), (0.15, 1.0)); fr += a; lb += b
+    a = from_clip(BD.V31, 21.52, 22.52)[:10]                  # 21.42 is still v31's 3.1
+    fr += a; lb += ["%.1f 3.1b v31" % (i / FPS) for i in range(len(a))]
     a = from_clip(BD.V31, 22.42, 23.25)[:8]; fr += a; lb += ["%.1f 3.2a v31" % (i / FPS) for i in range(len(a))]
     _setup(); PK.ON[0] = True
     for i in range(10):
@@ -306,7 +327,9 @@ def s3_part():
     # the quarter turn failed twice in Gemini: K34b_2 tries kept aside, option A of 22 Dec 12:5x)
     a, b = hold("3.4b", 0.5, None, 0.0, ()); fr += a; lb += b
     K = os.path.join(GEM, "keys34b")
-    for t, f in [(0.5 + i / FPS, "K34b_1") for i in range(12)]:
+    # grill 22 Dec: tilt 0.4, then he crumples it (Gemini K34b_c0 half, K34b_c1 ball), leading into 3.5's ball
+    seq = ["K34b_1"] * 4 + ["K34b_c0"] * 3 + ["K34b_c1"] * 5
+    for t, f in [(0.5 + i / FPS, n) for i, n in enumerate(seq)]:
         fr.append(Image.open(os.path.join(K, f + "_gemini_1.png")).convert("RGB").resize((1080, 1920)))
         lb.append("%.1f 3.4b %s" % (t, f))
     return sheet("s3", fr, lb, cols=10)

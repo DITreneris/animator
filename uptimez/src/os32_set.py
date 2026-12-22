@@ -111,7 +111,7 @@ CAMS_V1 = {
 # about 65 % of the width), M the over-the-shoulder.
 CAMS = {
     "WIDE": ((460, 306, 1.62), "W: frame 0's wide and the end (1.1, 6.6); the audit's 8/10, kept"),
-    "DON": ((443.3, 389.4, 3.188), "FS: Don and the robot (1.1 open, 1.4, 2.1, 3.1, 3.5b, 6.6a)"),
+    "DON": ((455.3, 389.4, 3.188), "FS: Don and the robot (1.1 open, 1.4, 2.1, 3.1, 3.5b, 6.6a); 12 right so his raised phone hand is whole (22 Dec)"),
     "DON_CU": ((476.0, 341.8, 6.878), "C: Don's face (the horror at 0:01, 'Customer success.', the clutch)"),
     "ROBOT_CU": ((392.0, 352.8, 10.054), "C: the robot's visor (1/5, the tick, 99 %)"),
     "DOOR": ((86.0, 313.4, 4.131), "FS: the Client in the front door (R1's start, R2's end)"),
@@ -124,7 +124,9 @@ CAMS = {
     "SOFIA": ((345.0, 366.5, 4.092), "FS: Sofía (6.5)"),
     "PAM_ROBOT": ((368.0, 443.0, 2.0), "FS: Pam, the Client and the robot one step forward (4.4: FOUND BY: HUMAN, its "
                   "arrow at Pam; Tomas 22 Dec 06:37 '1': the robot rolls to robot_step, at its own mark the Client hid it)"),
-    "DON_LOW": ((443.3, 372.0, 3.188), "FS: DON 17 down: headroom for 2.1's line over his crown (beside him it sat on the robot)"),
+    "DON_PRINT": ((432.0, 370.0, 2.70), "FS: Don, the robot and its printout on the floor; headroom over the robot for its "
+                  "line (3.1p, grill 22 Dec: the robot prints the plan)"),
+    "DON_LOW": ((455.3, 372.0, 3.188), "FS: DON 17 down: headroom for 2.1's line over his crown (beside him it sat on the robot); 12 right so his phone hand is whole (22 Dec)"),
     "DESK_LOW": ((730.0, 278.0, 3.693), "FS: DESK 39 down: headroom for Pam's line over her head (6.3b, Tomas's 4.2b way)"),
     "SOFIA_MS": ((362.0, 334.0, 5.0), "M: Sofía showing the clipboard toward Don (6.5, review 22 Dec 1e); headroom for her line over her head (Tomas 10:19)"),
     "CLIENT_STOP": ((372.0, 384.0, 3.139), "FS: the Client at client_stop (6.1, phone at his chest; CLIENT is his act-3 "
