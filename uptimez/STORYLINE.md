@@ -1,8 +1,10 @@
-# UptimeZ Inc. — STORYLINE (series bible, v3.6)
+# UptimeZ Inc. — STORYLINE (series bible, v4.0)
 
 **99.9% uptime. 0% findability.**
 
 v3 took in three outside reviews (17 Nov) and Tomas's decisions on each. **v3.1** rebuilds Act B around the strongest thing we already have, the Client's **blueprint** from *The Onboarding* concept, instead of rewriting episode 9 to fit the plan. **v3.2** brings Act B in line with episode 9 as built (animation v10) and episode 10's concept v2. v1–v3 are kept in [`series/`](series/). **v3.3** (22 Nov) takes in an outside review, *Civil War*, and Tomas's decisions on it: Act C is episode 12, and **Act D, Civil War (13–17)**, splits the company into two camps, with Sofía and the robot as the swing votes and a coffee-machine explosion as the finale; The Demonstration, The Refund, Permission to Succeed and Renewal Day are replaced or folded in. **v3.4** (23 Nov, Tomas's /grill-me after the episode 14 reviews): corporate words were too sophisticated for mute viewers, so **Civil War is physical. Power is the gold CEO throne** (its $49,999 price tag from 12); **the two camps are a tape line on the office floor** (from 14); 15–17 keep their stories with physical mechanisms; **the first joke of every episode is physical and lands by 0:01.** **v3.5** (28 Nov, Tomas's /grill-me on episode 16 concept v7.1): **only the sitting CEO can hand over the throne** (the money is Father's, the chair is not); row 16 now describes *Approved.*; the Client's survival is planted in 16. Rows 11–13 now describe the films as built. **v3.6** (16 Dec, Tomas's /grill-me before E17's script): row 17 describes *The Big Bang* as concept v5 + v6 (the terrace frame, "He's finished.", the throne untouched gold, the Client saves Father); the two repos' copies are one text again (KEVIN, THE CLOUD and the KEVIN note came back from the canon repo). v3.3 is kept in [`series/`](series/).
+
+**v4.0** (21 Dec 2026): **season 2, *On the House*,** enters the bible as planned (concept v4, D1–D78, and the season sheet v2 in animator `uptimez/season-2/` on `uptimez-season-2-concept-v3`): the premise, the new face (Ruby), the sets, the 18 episodes in one line each, the running gags, the secrets, and the twist cut (rule 9). E01 *Breaking* is released (tag `uptimez-s2e01-v1`); E02–E18 are paper. Where this page and the season sheet differ, the sheet is the newer plan and this page is corrected.
 
 ## In one line
 
@@ -156,11 +158,65 @@ People who are exceptionally good at one thing, disastrously bad at another, and
 
 **A candidate finale (not locked): THE HUMAN ALGORITHM.** The Client knowingly pays for Pam's work, not for UptimeZ Find. Don: "AI-powered customer intelligence." Robot: "No AI was involved." Don: "Approved." The revenue is real; the product claim is still false.
 
-**Season 2's question:** how does a company scale an AI product when its actual technology is Pam?
-
-**Season 2 opens (decided 15 Dec, not drawn):** the Client runs the office. The system needs a human approver, so the robot restores the only one who signs anything unread **from backup** (*Saved to Cloud*): Don comes back at the bottom. Sofía and the Client are rivals with respect, not romance.
+**Season 2's question** and how it opens: see **Season 2** below.
 
 **Prequel to 16:** *Coming to the Meeting* (`coming-to-the-meeting/`, blocking done 15 Dec, status in `coming-to-the-meeting-status.md`): it opens on Pam polishing the sleeping Don's dome; the lift, Father's men in first, Sofía left outside ("See you soon."); the bodyguards open the office door with a forehead, bow over the coffee machine and nod (the false lead); Pam wipes the machine and the print off the glass in silence; Sofía and the Client ride up together; it ends on 16's frame 0.
+
+## Season 2: *On the House* (v4.0, 21 Dec 2026)
+
+**In one line:** restored from backup at the bottom of a company the Client now runs, Don sells UptimeZ Find,
+becomes a star on Ruby's morning show and is pitied into Father's night club; he renames it **Pam-Cat** and stages
+fights, human against robot. The Client steps into the ring for Ruby and signs the fight papers as CEO, with Don's
+sales inside them, so he ends in a cell. Sofía takes the throne, and Pam wins the car Don bets.
+
+**The question:** how does a company scale an AI product when its actual technology is Pam? **The title** works twice:
+the club, and "the house always wins", except the one time Pam does.
+
+**What stays canon:** Find still finds nothing (shown by a MENTIONED stamp and a counter); the robot acts only on a
+human's approval (in the ring it asks APPROVAL REQUIRED before every blow and Don presses Approve); Sofía never fakes
+a record (the Client hands her the throne himself); Pam loves Don unrequited (Don calls her his lucky charm: deals
+close when she is near; she reads it as love; he never knows). The Client is not an idiot: he fights because he is in
+love and insulted. Father cannot dethrone the Client as CEO.
+
+**The new face: Ruby**, host of *GOOD MORNING, RUBY!* ("Your morning. Her version."): a prestige morning show, chaos
+under a perfect smile; the LIVE light is a comic switch. Her love for the Client is for the ratings; men who repair
+cars draw her; Don fascinates her like a rare insect; she melts for Father's money. She asks leading questions and
+never listens to Don's answers. In every episode (her show is how the season recaps itself). Mom appears once (E02).
+
+**Where it plays:** the hall split D, the CEO office split V1 (the S2 throne is Don's brown executive chair D;
+Sofía's ordinary chair is chair L), Ruby's studio (DOWNTIME re-dressed), Father's club (warm, and noir as Pam-Cat),
+the press room, the terrace, the ring (in the Pam-Cat room), the cell and the car. Sets and props: `CANON.md`.
+
+| # | Title | The one mechanism |
+|---|---|---|
+| 01 | *Breaking* (released) | Ruby reports Don dead live; the restored Don waves behind her |
+| 02 | *Risen* | her interview makes Don a star (the halo slips); Mom sees him alive on the hall TV: "DONNIE!" |
+| 03 | *The Terrace* | the terrace war; Ruby's soaked return; she pours to camera |
+| 04 | *The First Contract* | the sale in full, once (the template); Father sees Sofía rehearse the spoon flick |
+| 05 | *Mentioned* | MENTIONED 0 → 1; Don stamps his own forehead |
+| 06 | *Same Again* | sale two; the handshake holds while Pam stands by Don; the Client sees Sofía hand back the sheet blank |
+| 07 | *The Counter* | *THE CUSTOMER*: a thousand mentions, one person |
+| 08 | *Good Judgement* | the CEO mirror: his throne up, her chair down |
+| 09 | *Popular* | Father sees Don play Father, then bow alone to the empty hall |
+| 10 | *Pity* | the VIP rope opens for Father, shuts on Don, opens after the keys |
+| 11 | *The Best Candidate, Again* | Sofía's CV as Father's coaster; she sees Father give Ruby her orders |
+| 12 | *Pam-Cat* | the sign falls around Pam, untouched; the car pitch |
+| 13 | *Fight Night* | the approval delay: three blows, then Don's pat rolls the robot off; Pam's first bet |
+| 14 | *Replaced* | the Client's thread (put down by the TV, the wrench, alone he shadowboxes); Pam sees |
+| 15 | *Signed* | the signature machine; Sofía sees Ruby's face cool |
+| 16 | *All In* | the Client learns to read Don's thumb; Pam's mug on his chip (live, part 1) |
+| 17 | *The House Loses* | he oils the robot's squeaking wheel, Don approves his own defeat; Pam wins the car (live, part 2) |
+| 18 | *Approved* | the arrest on air; the throne to Sofía; Pam drives off; the counter stops |
+
+**Running gags** (plant → pay): G1 Pam's coffee, never an uninterrupted sip (05 → 18); G2 Ruby's LIVE love (01 → 15);
+G3 Sofía's height against the throne (08 → 18); G4 Don's thumb, Approve (04 → 17); G5 the Client's signature (04 →
+18); G6 the coaster bet (11 → 17); G7 the Client repairs things (01 → 17). One comic mechanism per short; a running
+gag is at most its B beat.
+
+**Secrets** (who knows what, and when: animator `uptimez/season-2/secrets-ledger-v1.md`): a twist is someone seeing
+what they shouldn't, and acting on it only at its payoff. The Client never sees Ruby's act.
+
+**The car is nobody's secret** (D67): Pam wins it in the open.
 
 ## Rules every episode keeps
 
@@ -178,6 +234,12 @@ People who are exceptionally good at one thing, disastrously bad at another, and
    - the Client checks his watch.
 7. **Length follows the story:** 40–90 s, every pause earned.
 8. **The first joke is physical and lands by 0:01** (decided 23 Nov, lesson 141): an action readable with no sound and no reading. A verbal or sign joke may come second.
+9. **A twist is a cut, not a face** (season 2, 21 Dec, after E04's motion tests: eye-only reactions failed two cold
+   tests, the cut passed 3/3): **ACTION → NOTICE → EVIDENCE → JUDGMENT**. Wide: the act. The watcher's close-up
+   through the glass: on the doer, the pupils drop to the consequence. His eyeline through the window: the
+   consequence and a piece of the doer, from where he stands, never one object alone. His close-up again: still
+   down, back to the doer, the lids lower. Hard cuts, no camera moves, no sound effect on the reaction. The face
+   otherwise does not move (Father: lids only).
 
 ## Canon locks
 

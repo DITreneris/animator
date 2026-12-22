@@ -200,14 +200,60 @@ def _paint(k, box, tip, rows, size, font, mono=False):
 
 
 def draw(k, text, head, mouth=None, above=None, aim=None, mono=False, name=None, others=(), avoid=(), pin=None, safe=None,
-         shout=False):
+         shout=False, below=False, chin=None):
     """shout=True: row `shout` (rules-bubbles.md, 14 Dec): the same places and tail as a line, drawn as the yellow
     spiked box with the tail as one of its spikes. Off: every earlier render is unchanged."""
     SHOUT[0] = bool(shout)
+    if below:                                            # opt-in row `below` (rules-bubbles, 21 Dec): S2 E01 and on
+        return _below(k, text, head, mouth, chin, others, avoid, pin, safe)
     try:
         return _draw(k, text, head, mouth, above, aim, mono, name, others, avoid, pin, safe)
     finally:
         SHOUT[0] = False
+
+
+BELOW_MAX = 720                                         # 540x960: the box ends above the bottom dead zone (y > 720)
+
+
+def _below(k, text, head, mouth, chin, others, avoid, pin, safe):
+    """Row `below`: the box under the face, the tail up to the chin's skin (chin: a point on the skin under the
+    mouth the caller measured; else 30% of the way from the mouth to the jaw). At most two rows; the box slides
+    sideways along the chest until it clears the faces, the avoid rects and the rail, the tail staying 10-20.
+    Returns (box, tip); (None, None) when there is no such place (then the place is reframe)."""
+    if not isinstance(k, Ctx):
+        k = Ctx(k, 0)
+    rect = SAFE if safe is None else safe
+    hx, hy, r = head
+    mx, my = mouth if mouth is not None else (hx, hy + 0.35 * r)
+    tip = chin if chin is not None else (mx, my + 0.3 * (hy + 0.92 * r - my))
+    faces = list(others) + [head]
+    if pin is not None:                                  # the same rows as the first drawing (+2: the wrap's rounding)
+        rows, size, font, _bw, _bh = _metrics(k, text, False, pin[2] - pin[0] - 28 + 2)
+        _paint(k, pin, tip, rows, size, font)
+        return pin, tip
+    y0 = tip[1] + 15
+    best = None
+    for mw in range(MAX_W[0], 119, -20):                 # the widest box first; narrower only while it stays two rows at size
+        rows, size, font, bw, bh = _metrics(k, text, False, mw)
+        if len(rows) > 2 or size < SIZE[0]:
+            break
+        for dx in sorted(range(-int(bw), int(bw) + 1, 2), key=abs):
+            x0 = tip[0] - bw / 2 + dx
+            box = (x0, y0, x0 + bw, y0 + bh)
+            if not (box[0] + 18 <= tip[0] <= box[2] - 18):
+                continue
+            if box[3] > min(rect[3], BELOW_MAX) or _hits(box, [f for f in faces if f is not head], avoid, rect):
+                continue
+            if chin is None and _over_face(box, head) and box[1] < hy + r * 0.8 - 2:
+                continue                                 # a measured chin: the box is under it by construction
+            best = box
+            break
+        if best is not None:
+            break
+    if best is None:
+        return None, None
+    _paint(k, best, tip, rows, size, font)
+    return best, tip
 
 
 def _draw(k, text, head, mouth=None, above=None, aim=None, mono=False, name=None, others=(), avoid=(), pin=None, safe=None):
