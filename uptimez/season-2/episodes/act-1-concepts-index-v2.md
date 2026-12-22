@@ -21,7 +21,7 @@ Each concept's first line names its costly decision.
 |---|---|---|---|---|
 | 03 | Sofía sabotages the dinner because Ruby's card beat her contract; it costs her a wine-soaked cuff | Ruby pours to the lens and misses: hand, then shoe | the Client holds his glass under the stream; Ruby misses again | 30 |
 | 04 | The baker buys FIND; the next passer-by still can't find him | the contract takes Don's second shoe | 0 RESULTS, and the baker's wave slowly stops (the loop joins through the crop) | 32 |
-| 05 | Don decides the stamp worked instead of looking at the blank contract; it costs the tailor | THUMP: every mug jumps except Pam's | downstairs, the tailor's sewing machine jumps at the thump he paid to be found; he looks at his sticker, then up (the loop joins on sound) | 27 |
+| 05 | Don decides the stamp worked instead of looking at the blank contract; it costs the dentist | THUMP: every mug jumps except Pam's | downstairs, Dr. Otto's (the dentist, 22 Dec) sewing machine jumps at the thump he paid to be found; he looks at his sticker, then up (the loop joins on sound) | 27 |
 | 06 | Sofía refuses to make Don's 17 pencilled sales official, which would have bought his favour: one gold line under the 3 real ones | one handshake while the plates cut behind it | Don holds the sheet up proudly; his empty hand cuts to frame 0's grip | 26 |
 | 07 | Don learns his thousand mentions are one woman and asks her for ten thousand; Father joins; Pam pays with her sip | Pam taps the laptop to 1,000; confetti lands in her mug | (recommended) her first free lift of the mug; Father slides the laptop back; she lowers the mug | 26 |
 | 08 | The Client decides Sofía would be happier watching Ruby; it costs her the one level moment she won | her chair drops −80 | he turns her chair to the TV: "Better?" She looks straight ahead | 23 |
@@ -49,7 +49,7 @@ The inserts:
 | G4 / G5 | — | plant / plant | — | — | — | — | — / grow |
 | G7 the Client repairs | — | — | — | — | — | ● (the least important part) | — |
 | Throne ride | — | — | — | — (removed) | — | glass | — |
-| Victim on screen | — | the baker | the tailor | — | Pam | Sofía | Don |
+| Victim on screen | — | the baker | the dentist | — | Pam | Sofía | Don |
 
 ## Open for Tomas
 
@@ -57,12 +57,12 @@ The inserts:
 |---|---|
 | 03 | Father's 1 s cutaway (recommended: keep) · Ruby's "How thoughtful." · the scarf mark on Vale's card |
 | 04 | The queue line · the baker's look and name |
-| 05 | The tailor's look and name, and his room downstairs (a new 1.5 s plate) · the line wordings · the laptop written into the hall's set doc · watchers cut (this changes the earlier glance in eyes plan §5) |
+| 05 | Dr. Otto's (dentist, 22 Dec) look, and his room downstairs (a new 1.5 s plate) · the line wordings · the laptop written into the hall's set doc · watchers cut (this changes the earlier glance in eyes plan §5) |
 | 06 | The florist's look and name · Ruby's strap |
 | 07 | **The ending:** Father's slide (recommended) or the two fingers · **canon:** S2 is "tapping the office laptop" · the line wordings |
 | 08 | Which way the chairs turn (recommended: screen left) · the E08 marks row on V1 · sign-off on the setup v2 sheet · the protect order (G7 above G3) |
 | 09 | Ruby's strap · **canon:** the portrait moves to the hall's far wall · how Father looks away (head turn, recommended) or closes the blinds |
-| All | New hands and legs rows before drawing: Ruby's pour; the napkin hand-off; pen lines on a held sheet; Don holding Pam's hands; Father sliding the laptop; a palm turning a chair; hands clasped behind the back; the tailor guiding cloth |
+| All | New hands and legs rows before drawing: Ruby's pour; the napkin hand-off; pen lines on a held sheet; Don holding Pam's hands; Father sliding the laptop; a palm turning a chair; hands clasped behind the back; the dentist guiding cloth |
 
 ## Before any board
 

@@ -1,0 +1,36 @@
+ORDER 14b — the four faces per new face, on the picked heads (take C, 22 Dec)
+One edit per person. Attach ONLY that person's tile: s2-new-faces/14b_<name>_head.png (500 x 600).
+Two takes each; name them 14b_<name>_gemini_A.png / _B.png. The sheet comes back as four copies in a row.
+
+COMMON TEXT (put the person's lines in the place marked):
+Make a 2000 x 600 image: four copies of this exact character side by side, each copy the attached image unchanged
+in size and position within its quarter. In every copy keep the head shape, hair, hat or scarf, ears, clothes and
+colours pixel-identical; change ONLY the eyes, the eyelids, the brows and the mouth, as listed, 1 to 4 from left to
+right. The same flat paper cut-out style, the same outline weight, no gradients, no new shading, no shine in the
+eyes, no text, no hands, no props.
+<LINES>
+
+------------------------------------------------------------------------------------------------
+BENNY  (14b_benny_head.png)
+1 HOPEFUL (his neutral): the face as it is, inner brows up, a small sincere smile.
+2 LIGHTS UP (Don walks in): eyes wider, brows high, the smile wider, cheeks up.
+3 EXCITED (the sale): eyes wide and bright, mouth open in a happy "oh!", brows high.
+4 BIG SMILE (APPROVE): eyes closed in two happy arcs, the widest smile under the moustache.
+
+DR. OTTO  (14b_otto_head.png)
+1 THE SMILE (his neutral): as it is, the too-white grin, the sparkle.
+2 STARES AT TEETH (Don talks): the grin held, the eyes looking DOWN at the other person's mouth, brows level.
+3 "OPEN." (the sale): mouth open, saying "Open", the teeth still showing, brows a little raised, eyes down.
+4 THE SMILE, BRIGHTER (APPROVE): the widest grin, two sparkles, eyes slightly narrowed with pride.
+
+FLORA  (14b_flora_head.png)
+1 KIND (her neutral): as it is, the gentle closed smile, one brow a little up. The loose curl stays.
+2 SPOTS A MESS: one brow raised high, lips pressed together, eyes looking to her right (at something crooked).
+3 FIXING: concentrated, eyes narrowed and looking down, the tip of her tongue at the corner of the mouth.
+4 RELIEF: eyes closed, brows relaxed, a soft open smile, a small breath out. The curl has sprung loose again.
+
+MR. VALE  (14b_vale_head.png)
+1 ARROGANT (his neutral): as it is, heavy lids, the one-sided smirk, chin up.
+2 IGNORES: eyes turned away to his left, half closed, the mouth flat.
+3 HIDDEN WORRY: the smirk held but the brows lifted a little in the middle, eyes a little wider. Nothing else moves.
+4 FAKES NOT CARING: eyes rolled to the side and up, the smirk on the other side of the mouth, one brow up.
