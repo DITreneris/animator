@@ -125,6 +125,25 @@ def person(mark, pid, cam, face=None, look=None):
         return _person(mark, pid, cam)
 
 
+HEADS = []                                        # opt-in log (22 Dec, stage 5 bubbles): every rig's head as drawn, 540 space
+
+
+def _log_head(c, who, o, sc):
+    """the head the rig drew, in frame space (540 x 960), with its radius (cs_say.K) and, for the robot, its screen"""
+    try:
+        hi = c.get_target().get_width() / 540.0
+        hx, hy = c.user_to_device(*o["head"])
+        m = c.get_matrix()
+        z = (abs(m.xx * m.yy - m.xy * m.yx)) ** 0.5 / hi
+        K = {"don": 50.0, "robot": 52.0, "client": 54.0, "pam": 44.0, "sofia": 44.0}
+        scr = None
+        if "screen" in o and o["screen"]:
+            scr = tuple(v / hi for v in c.user_to_device(*o["screen"]))
+        HEADS.append(dict(who=who, x=hx / hi, y=hy / hi, r=K.get(who, 46.0) * sc * z, screen=scr))
+    except Exception:
+        pass
+
+
 def _person(mark, pid, cam):
     import ctm_big_hands as BH
     s, c, k = _surf()
@@ -132,7 +151,8 @@ def _person(mark, pid, cam):
     x, feet, _ = O.MARKS[mark]
     sc = _scale(mark)
     if pid is None:
-        OC._draw(_who(mark), k, x, feet, sc)
+        o = OC._draw(_who(mark), k, x, feet, sc)
+        _log_head(c, _who(mark), o, sc)
         c.restore()
         return [_img(s)]
     p = G.POSES[pid]
@@ -141,6 +161,7 @@ def _person(mark, pid, cam):
         o = G._rig(p.get("who", "don"), k, x, feet, sc, p)
     if p.get("prop") and not p.get("prop_in_cut"):     # opt-in (22 Dec, OS-C7): the prop is Gemini's, in the cut
         p["prop"](k, o)
+    _log_head(c, p.get("who", "don"), o, sc)
     if p.get("who") == "client":                       # review 22 Dec point 4 (opt-in, os32_pocket.ON)
         import os32_pocket as PK
         if PK.ON[0]:

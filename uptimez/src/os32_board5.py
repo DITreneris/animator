@@ -26,7 +26,7 @@ ROWS = [
     ("1.4b-a", 1.00, ("v31", 11.2), "the visor reply (v31 insert)"),
     ("1.4b-b", 1.17, ("cam", "DON", [(R, None), ("don", None, 93)]), "Stupid human. 93 at the robot"),
     ("2.1a", 0.50, ("v31", 13.0), "dialing (v31 insert)"),
-    ("2.1", 2.17, ("cam", "DON", [(R, None), ("don", "OS-D1", 81)]), "Let's fix this together. 81-83"),
+    ("2.1", 2.17, ("cam", "DON_LOW", [(R, None), ("don", "OS-D1", 81)]), "Let's fix this together. 81-83"),
     ("2.2a", 1.20, ("v31", 16.2), "FRI 9:00 (v31 insert)"),
     ("2.2b", 1.13, ("cam", "DON", [(R, None), ("don", "OS-D1", 119)]), "Don's face 119"),
     ("3.1", 3.67, ("cam", "DON", [(R, None), ("don", "OS-D6", 75)]), "Approved. again"),
@@ -59,7 +59,7 @@ ROWS = [
     ("6.3", 1.50, ("cam", "DESK", [("pam", None)]), "Pam at her desk"),
     ("6.3i", 1.00, ("file", os.path.join(ST3, "S_6.3i_P4.png")), "her hand on the phone (OS-P4)"),
     ("6.3b-a", 1.30, ("v31", 62.0), "UPDATE: Pam found it. (v31 insert)"),
-    ("6.3b-b", 1.03, ("cam", "DESK", [("pam", None)]), "Some post. Others find."),
+    ("6.3b-b", 1.03, ("cam", "DESK_LOW", [("pam", None)]), "Some post. Others find."),
     ("6.5", 1.67, ("cam", "SOFIA_MS", [("sofia", "OS-S3")]), "Still one star. (shows the 1/5, deadpan)"),
     ("6.6a", 1.17, ("cam", "DON", [(R, None), ("don", "OS-D8", 119)]), "the clutch = frame 0"),
 ]
@@ -71,6 +71,20 @@ def v31_frame(t, path):
 
 
 def frame(row):
+    import os32_stop3 as S
+    import os32_say as SAY
+    S.HEADS.clear()
+    im, src = _frame(row)
+    if BUBBLES[0] and row[0] in SAY.LINES:
+        im, fl = SAY.bubble(row[0], im, list(S.HEADS))
+        im.save(os.path.join(OUT, "B_%s.png" % row[0].replace(" ", "_")))
+    return im, src
+
+
+BUBBLES = [False]                  # board v2 (22 Dec 10:17): the spoken lines (os32_say)
+
+
+def _frame(row):
     name, _, src, _ = row
     p = os.path.join(OUT, "B_%s.png" % name.replace(" ", "_"))
     import os32_pocket as PK                               # review 4 (Tomas "imam 1"): the corner from R1 to 4.2b
@@ -108,7 +122,7 @@ def board(tiles, cols=8):
         col = (170, 30, 30) if src == "v31" else (0, 0, 0)
         d.text((x + 4, y + 3), "%s  %.2fs  %s" % (row[0], row[1], src), fill=col, font=f)
         d.text((x + 4, y + 22), row[3][:38], fill=(90, 60, 30), font=f)
-    p = os.path.join(OUT, "board5_v1.png")
+    p = os.path.join(OUT, "board5_v2.png" if BUBBLES[0] else "board5_v1.png")
     sh.save(p)
     return p
 
@@ -118,8 +132,14 @@ if __name__ == "__main__":
     import os32_gemini_batch2 as B
     OC._measure(); OC.hands_setup(); B.install()
     os.makedirs(OUT, exist_ok=True)
+    import sys
+    BUBBLES[0] = "--v2" in sys.argv
     tiles = []
     for row in ROWS:
         im, src = frame(row)
         tiles.append((row, im, src))
     print(board(tiles), "%.2f s" % sum(r[1] for r in ROWS))
+    if BUBBLES[0]:
+        import os32_say as SAY
+        for k_, v in SAY.FAULTS.items():
+            print(k_, v or "pass")

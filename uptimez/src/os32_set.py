@@ -124,7 +124,9 @@ CAMS = {
     "SOFIA": ((345.0, 366.5, 4.092), "FS: Sofía (6.5)"),
     "PAM_ROBOT": ((368.0, 443.0, 2.0), "FS: Pam, the Client and the robot one step forward (4.4: FOUND BY: HUMAN, its "
                   "arrow at Pam; Tomas 22 Dec 06:37 '1': the robot rolls to robot_step, at its own mark the Client hid it)"),
-    "SOFIA_MS": ((362.0, 352.0, 5.0), "M: Sofía showing the clipboard toward Don (6.5, review 22 Dec 1e)"),
+    "DON_LOW": ((443.3, 372.0, 3.188), "FS: DON 17 down: headroom for 2.1's line over his crown (beside him it sat on the robot)"),
+    "DESK_LOW": ((730.0, 278.0, 3.693), "FS: DESK 39 down: headroom for Pam's line over her head (6.3b, Tomas's 4.2b way)"),
+    "SOFIA_MS": ((362.0, 334.0, 5.0), "M: Sofía showing the clipboard toward Don (6.5, review 22 Dec 1e); headroom for her line over her head (Tomas 10:19)"),
     "CLIENT_STOP": ((372.0, 384.0, 3.139), "FS: the Client at client_stop (6.1, phone at his chest; CLIENT is his act-3 "
                     "mark and cut him at x 372)"),
     "CLIENT_PIECE": ((321.3, 356.2, 3.376), "M: the Client with the 7 up (4.3a, 4.3s): OS-C5's frame, Tomas's 4.3a "
