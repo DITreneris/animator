@@ -167,6 +167,7 @@ void flapwing(int s,double air,double phase){
 }
 // v7 (F3 B): typing pulse for a card whose bird has landed but whose bubble is not formed yet.
 double v7pulse=0;
+bool v7dotsFreeze=false;   // v7 (outside audit): all three dots stop together just before her light goes out
 void tile(int id,double bob,double xangle, double seam){
  save();T(0,-174);R(xangle);
  color fill=0xfffefa;
@@ -187,7 +188,7 @@ void tile(int id,double bob,double xangle, double seam){
  else L(-70.5,h);line(4.5);
  if(id>0){M(-70.5,1.0);L(-70.5,h-1);line(3.2,ink,seam);}
  if(id<2){M(70.5,1.0);L(70.5,h-1);line(3.2,ink,seam);}
- const double emphas=max(sat(-bob/9.),v7pulse);
+ const double emphas=v7dotsFreeze?.55:max(sat(-bob/9.),v7pulse);
  // v7 (F3 B): the dot is a light typing dot from the moment its card arrives and darkens on each bob,
  // instead of solid black until the bubble forms.
  double restLight=V7?1-emphas:1-max(emphas,seam);
@@ -196,6 +197,7 @@ void tile(int id,double bob,double xangle, double seam){
  oval((1-id)*12,60-21*emphas,19.5+5.4*emphas,19.5+5.4*emphas,dot,0);
  rest();
 }
+inline double v7gx=1e9,v7gy=0;   // v7: the courier's gaze, set by its shot
 void face(int i,double f,double bob,double spin){
  save();T(0,bob);
  // neck and a small flash of iridescent plumage
@@ -224,10 +226,11 @@ void face(int i,double f,double bob,double spin){
     bool wink=f<0;
     double opening=wink?smooth((-f-1-(s>0?10:0))*.4):blink;
     double dx=wink?-4.6:gaze;
+    double gy=0; if(v7gx<1e8){dx=mix(dx,v7gx,1);gy=v7gy;}
     if(opening>.079){
      oval(x,y,13.3,15.2*opening,0xfffcf4,3);
-     oval(x+dx,y+(1.6-5*turn)*opening,7.2,9.3*opening,ink,0);
-     oval(x+dx-2.2,y-(2.2+5*turn)*opening,2.4,2.4*opening,ivory,0);
+     oval(x+dx,y+gy+(1.6-5*turn)*opening,7.2,9.3*opening,ink,0);
+     oval(x+dx-2.2,y+gy-(2.2+5*turn)*opening,2.4,2.4*opening,ivory,0);
     }
     else {M(x-12,y+1);C(x-6,y+6,x+6,y+6,x+12,y+1);line(4.5);}
  }

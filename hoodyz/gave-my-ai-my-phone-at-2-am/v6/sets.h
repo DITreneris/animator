@@ -144,12 +144,17 @@ void sceneDesk(int f){
  double bx=451+213*fly,by=505-147*fly+dip;
  if(!final){
   oval(451,608,39*(1-fly)+.03,6,0x975351,0,ink,.45*(1-fly));
-  drawBirdFn=[&]{courier(bx,by,.577,.01*sin(.2*f)-.17*fly,e(f,153,159),(f-154)*.69,receive||f<134,1,f>=134&&f<148?f-133:0,dip/.577);};
+  drawBirdFn=[&]{
+    // v7 (outside audit): the courier looks at the note, winks at him, looks at the note again, then takes it
+    if(V7&&!receive&&((f>=134&&f<138)||(f>=148&&f<153))){v7gx=-3.5;v7gy=5.5;}
+    courier(bx,by,.577,.01*sin(.2*f)-.17*fly,e(f,153,159),(f-154)*.69,receive||f<134,1,f>=134&&f<148?f-133:0,dip/.577);
+    v7gx=1e9;v7gy=0;};
   drawBirdFn();
  }
  V a={87,548};
  double inspect=(!receive&&!final)?1.-.25*e(f,149,164):0;
- oval(83,711,60,10,0x834340,0,ink,.4);robot(a,-.08+.19*e(f,51,60)-.18*e(f,74,84)+.29*inspect,final?0:receive?(f>64&&f<91?1:0):2,inspect,receive&&f>=AI_LINE&&f<91,.9*sin(f*.11));
+ oval(83,711,60,10,0x834340,0,ink,.4);if(V7&&receive){a.y+=4*arc(f,74,80);}   // v7: a small proud nod as it hands the pencil over
+ robot(a,-.08+.19*e(f,51,60)-.18*e(f,74,84)+.29*inspect-(V7&&receive?.07*arc(f,74,80):0),final?0:receive?(f>64&&f<91?1:0):2,inspect,receive&&f>=AI_LINE&&f<91,.9*sin(f*.11));
  V railPalm={32,679};
  if(final){
   double reach=e(f,422,434),open=e(f,435,441);

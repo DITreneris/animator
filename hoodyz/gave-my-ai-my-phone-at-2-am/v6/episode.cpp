@@ -78,7 +78,7 @@ void scene(int f,bool second){
  else if(f<SC_SILL_1_END)sill(sillLocal(f));
  else if(f<SC_REACTION_1_END)reaction(reactionLocal(f),reactionHeartLocal(f));
  else if(f<SC_HER_ROOM_2_END)herRoom(V7?204+std::min(f-SC_REACTION_1_END,2):204+f-SC_REACTION_1_END);   // v7: her AI stays asleep until the Gemini plates take over
- else if(f<SC_SILL_2_END)sill(sillLocal(f));
+ else if(f<SC_SILL_2_END){v7dotsFreeze=V7&&f>=391&&f<402;sill(sillLocal(f));v7dotsFreeze=false;}
  else if(f<SC_REACTION_2_END)reaction(reactionLocal(f),reactionHeartLocal(f));
  else if(f<SC_DESK_3_END)sceneDesk(f-76);
  else if(f<SC_DRAWER_END){

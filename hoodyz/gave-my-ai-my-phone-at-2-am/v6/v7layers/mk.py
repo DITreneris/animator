@@ -29,7 +29,7 @@ for k in ['A1','A1h','A1t','A2','B1','B2','B3','B4','B4n','B5','E','C1','C2']:
         rect(m,330,380,800,560,255)     # his shoulders whole from the key (the film redraws only his head)
         ell(m,(570,360),(215,165))      # no Gemini hair or face around the film's head
         if k=='B5': rect(m,800,280,1080,760)   # the film's pigeon
-        if k=='E': rect(m,0,280,345,1080); rect(m,800,280,1080,760); rect(m,370,812,770,960)   # ending: his hands only; the film's robot, pigeon and heart pad
+        if k=='E': rect(m,0,280,345,1080); rect(m,800,280,1080,760); rect(m,772,560,1080,722); rect(m,370,812,770,960)   # ending: his hands only; the film's robot, pigeon and heart pad
         ell(m,(175,470),(155,145))          # robot head
         A_=a.astype(int); neck=np.zeros((1080,1080),bool); neck[540:700,470:690]=True
         neck&=(A_[...,0]>150)&(A_[...,1]>90)&(A_[...,0]-A_[...,2]>30)   # Gemini's V-neck skin -> the film's dark collar

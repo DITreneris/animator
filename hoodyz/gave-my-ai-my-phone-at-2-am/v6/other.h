@@ -123,8 +123,13 @@ void reaction(int f,int heartF=-1){
    // micro-acting (outside audit): eyes follow the pencil tip, two extra blinks, a glance at MY AI's open
    // palm when it slides in, then back to the heart before the 384 reaction.
    double look=e(f,366,369)*(1-e(f,377,381));
-   eyeX=mix(eyeX+3*sin(f*.21)*(f<384?1:0),-13,look); eyeY=mix(eyeY,7,look);
-   blink*=(1-arc(f,303,306))*(1-arc(f,362,365));
+   // outside audit: eyes on the pencil tip while he draws, a glance at the window (the birds), then MY AI's palm
+   double draw2=e(hf,349,361)*(1-e(hf,361,363));
+   double win=arc(f,361.5,366.5);
+   eyeX=mix(eyeX+3*sin(f*.21)*(f<384?1:0),-6+12*e(hf,349,361),draw2); eyeY=mix(eyeY,9,draw2);
+   eyeX=mix(eyeX,17,win); eyeY=mix(eyeY,-7,win);
+   eyeX=mix(eyeX,-13,look); eyeY=mix(eyeY,7,look);
+   blink*=(1-arc(f,303,306))*(1-arc(f,372,375));
  }
  boy(h.x,h.y,hs,tilt,em,eyeX,eyeY,blink,f>=384&&f<396?.65:0,turn);
  desktop();
