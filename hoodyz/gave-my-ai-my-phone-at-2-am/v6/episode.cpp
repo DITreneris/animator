@@ -92,6 +92,7 @@ int main(int argc,char** argv){
  cairo_set_line_join(g,1);cairo_set_line_cap(g,1);cairo_set_antialias(g,6);S(w/540.,w/540.);
  for(int i=0;i<(select?argc-3:end-first);i++){
   int f=select?atoi(argv[i+3]):first+i;
+  if(V7&&!select&&!second&&f>=536&&f<546)continue;   // v7 (outside audit): the safe reveal 1/3 s shorter; render_v7.sh cuts the same samples
   save();scene(f,second);rest();cairo_surface_flush(image);
   if(select){char p[100];snprintf(p,sizeof(p),"tests/%c%03d.png",second?'B':'A',f);cairo_surface_write_to_png(image,p);}
   else fwrite(cairo_image_surface_get_data(image),1,w*h*4,stdout);

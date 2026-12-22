@@ -289,6 +289,8 @@ block('bundle',596.3,bundle)
 tone(1568,606.7,.095,.35,.08,.0013,-11)
 tone(3134,606.7,.024,.15,.08,.0011,-18)
 tone(2093,608.3,.069,.29,.12,.001,-15)
+if V7:
+    noise(3200,1700,349,.07,.045,.3); tone(880,349,.09,.06,.3,sweep=2400); noise(900,500,349.6,.03,.08,.3)
 A=y.copy()
 
 # B. The last tap is the same one as the two confiscated pencils.

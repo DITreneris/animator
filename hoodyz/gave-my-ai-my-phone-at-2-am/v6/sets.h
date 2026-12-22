@@ -95,8 +95,15 @@ void courier(double x,double y,double sc,double tilt,double air,double ph,bool s
 void casebox(double lid){
  // desktop safe, sliding lid
  rr(5,688,153,79,9,0x485680,4);rr(14,707,135,51,5,0x6074a4,2.7);
+ if(V7){   // v7: the same yellow padlock as the safe close-up, small
+   save();T(82,733);S(.17,.17);
+   M(-47,4);L(-47,-38);C(-47,-103,47,-103,47,-38);L(47,4);line(33,ink);
+   M(-47,4);L(-47,-38);C(-47,-103,47,-103,47,-38);L(47,4);line(22,0xe3ebfb);
+   rr(-79,-35,158,115,15,0xffca31,5.6*1.6);oval(0,13,17,17,ink,0);polygon({-7,18,7,18,13,51,-13,51},ink,0);rest();
+ }else{
  rr(62,722,41,23,7,0xd2dcf1,2);
  oval(82,731,4,4,ink,0);stripe(82,733,82,737,2);
+ }
  rr(5,681,154,17,5,0x20243f,4);
  rr(2-145*lid,682,159,18,4,0x97aada,4);
 }

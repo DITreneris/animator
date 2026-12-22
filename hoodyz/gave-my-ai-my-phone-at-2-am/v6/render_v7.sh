@@ -16,6 +16,13 @@ python3 mix.py
 # -15 LUFS with true peak under -1 dBTP after AAC: the mix stays at v6 gain (its tanh guard would clip the voices),
 # the level is raised here into a 4x oversampled limiter.
 ffmpeg -y -v error -i mix_A.wav -af "volume=6.5dB,aresample=192000,alimiter=limit=0.78:attack=1:release=60:level=disabled,aresample=48000" mix_A_v7.wav
+python3 - <<'PY'
+import numpy as np, soundfile as sf
+y,fs=sf.read('mix_A_v7.wav'); a,b=536*1600,546*1600; n=480
+w=np.linspace(1,0,n)[:,None] if y.ndim>1 else np.linspace(1,0,n)
+y[a-n:a]=y[a-n:a]*w+y[b-n:b]*(1-w)   # 10 ms crossfade over the cut
+sf.write('mix_A_v7.wav',np.concatenate([y[:a],y[b:]]),fs,subtype='PCM_24')
+PY
 ./anim "$width" A | ffmpeg -y -nostdin -loglevel error -f rawvideo -video_size "${width}x${height}" \
   -pixel_format bgr0 -framerate 30 -i pipe:0 -i mix_A_v7.wav -map 0:v:0 -map 1:a:0 \
   -vf "tpad=stop_mode=clone:stop_duration=0.7,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -af apad -shortest -c:v libx264 -crf 15 -threads 6 \
