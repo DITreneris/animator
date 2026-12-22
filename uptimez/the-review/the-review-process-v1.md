@@ -50,7 +50,7 @@ E16 was set to finish under process v1 (29 Nov). The audit shows v1's prose budg
 | **P5** | Animation, by risk | segment renders in this order: (1) 0:00–0:04 seam and fall (M1), (2) 6.1–6.10 the silence (M4/M5), (3) 3.3–3.8 machine and catch (M2), (4) the rest | all gates on every drawing; before/after strips; 10 fps strip on every hand action | 3 per segment | per segment |
 | **P6** | Rough cut | full film 540 with sound | G5; 3 cold viewers, words on; same people as P2 if possible | — | **S4** |
 | **P7** | Polish | numbered fix lists, segment renders | each fix seen in the render | 5 | — |
-| **P8** | Master, cover, close | 1080 master, cover (`/cover`), film doc as built, lessons, INDEX/STORYLINE row 16, CANON rows for new props, tag `uptimez-approved-16` | G5 on final AAC; clean-checkout rebuild; cover at 120 px | — | **S5** |
+| **P8** (**closed 22 Dec**: master v12b, cover A2, lesson 305, INDEX/STORYLINE row 16, tag `uptimez-approved-16`) | Master, cover, close | 1080 master, cover (`/cover`), film doc as built, lessons, INDEX/STORYLINE row 16, CANON rows for new props, tag `uptimez-approved-16` | G5 on final AAC; clean-checkout rebuild; cover at 120 px | — | **S5** |
 
 **Blocker:** P5 starts only after E15 (15b) is mastered; P1–P4 run now. P1(c) is redone when 15b masters.
 
