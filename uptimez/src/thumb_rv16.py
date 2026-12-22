@@ -15,6 +15,9 @@ GOLD = (0.98, 0.80, 0.22)
 VERS = {   # act, shot, t, cover cam (x, y, zoom at 540), Don's face, headline, title y (1080 px)
     "A": dict(act=6, sid="6.7", t=0.45, cam=(390, 318, 2.6), face=81, title="APPROVED.", ty=420),
     "B": dict(act=6, sid="6.7b", t=0.6, cam=(462, 292, 1.95), face=87, title="TOMORROW?", ty=420),
+    # A2 (22 Dec, outside cover review + Tomas "daryk A Approved"): the camera ~18 % closer and lower (crown clear of
+    # the title, wheels out), the robot's screen shows only Don's face, bigger (no APPROVER: CEO type: rules-covers 1.5)
+    "A2": dict(act=6, sid="6.7", t=0.45, cam=(378, 290, 3.06), face=81, title="APPROVED.", ty=420, face_only=True),
     "C": dict(act=1, sid="1.1b1", t=0.15, cam=(505, 345, 1.75), face=54, title="OVERTHROWN.", ty=420),
 }
 
@@ -38,7 +41,11 @@ def shot(v, face=None):
     F.L.shake = lambda sp, sid, t: sp                      # a still: no shake
     F.L.SIGN[v["sid"]] = 0                                 # no drift
     f = face if face is not None else v["face"]
-    DF.SCHEDULE[v["sid"]] = [(0, 99, f, "full")]
+    DF.SCHEDULE[v["sid"]] = [(0, 99, (f, f, f), "talk")]   # "talk": the rig's lip-sync mouth is never drawn over it
+    import rv_props as pr
+    keep_screen = pr.screen
+    if v.get("face_only"):
+        pr.screen = _face_only(keep_screen)
     DF.BLINKS.pop(v["sid"], None)
     import bp_set as bs
     keep_portrait = bs.fs.portrait
@@ -47,8 +54,28 @@ def shot(v, face=None):
     try:
         r = V.frame(v["act"], v["sid"], v["t"])
     finally:
-        rv_scale.S[0] = 1; rv_cams.apply = keep; bs.fs.portrait = keep_portrait
+        rv_scale.S[0] = 1; rv_cams.apply = keep; bs.fs.portrait = keep_portrait; pr.screen = keep_screen
     return (r[0] if isinstance(r, tuple) else r).convert("RGB")
+
+
+def _face_only(orig):
+    """the cover's APPROVER: CEO: the robot's round screen with Don's face alone, filling it (cover only)."""
+    import math
+    import rv_props as pr
+
+    def screen(k, x, y, r, kind, shape="round", face_fn=None, pad=1.55):
+        if kind != "APPROVER: CEO" or shape != "round":
+            return orig(k, x, y, r, kind, shape, face_fn, pad)
+        c = k.c; c.save()
+        c.set_source_rgb(*pr.SCREEN_BG); c.arc(x, y, r, 0, 2 * math.pi); c.fill()
+        c.set_source_rgba(*pr.SCREEN_INK, 0.18); c.set_line_width(r * 0.10); c.arc(x, y, r * 0.92, 0, 2 * math.pi); c.stroke()
+        fy, fr = y + r * 0.10, r * 0.70
+        if face_fn:
+            c.save(); c.arc(x, fy, fr, 0, 2 * math.pi); c.clip(); face_fn(k, x, fy, fr); c.restore()
+        else:
+            pr._don_face(c, x, fy, fr * 0.83)
+        c.restore()
+    return screen
 
 
 def headline(im, txt, y, size=170):
@@ -80,7 +107,7 @@ def build(key, out, face=None, title=True):
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else EP
-    keys = [a for a in sys.argv[2:] if a in VERS] or list(VERS)
+    keys = [a for a in sys.argv[2:] if a in VERS] or ["A", "B", "C"]
     face = int(sys.argv[sys.argv.index("--face") + 1]) if "--face" in sys.argv else None
     for k in keys:
         print(build(k, os.path.join(out, "rv_16_cover_%s.png" % k), face))
