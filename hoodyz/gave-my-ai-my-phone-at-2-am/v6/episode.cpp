@@ -68,9 +68,9 @@ void v7keys(int f){
    auto platea=[&](const char* k,double a){ save();T(0,280);S(.5,.5);
      cairo_set_source_surface(g,v7layer(std::string("yeplate_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint_with_alpha(g,a);rest(); };
    if(f<362){plate("W2");plate("W2text",465+90*e(f,346,358));}
-   else if(f<367){plate("W2");plate("W2text");platea("R1",min(1.,(f-361)/2.));}   // tug of war: both hold the pencil
+   else if(f<367)plate("R1");   // tug of war: both hold the pencil (hard cut: her AI wakes and grabs)
    else if(f<375)plate("R2");   // the pull is a hard cut: it's gone up; her fingers still pinch nothing
-   else{plate("R2");platea("R3",min(1.,(f-374)/4.));}   // the slow deadpan look at her AI
+   else plate("R3");   // the deadpan look at her AI (hard cut: a dissolve doubled her face)
  }
 }
 void scene(int f,bool second){
