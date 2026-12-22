@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 CS = os.path.join(HERE, "..", "customer-success")
 OUT = os.path.join(CS, "stage6")
+GEM = os.path.join(CS, "gemini32")
 FPS = 10
 TW, TH = 216, 384
 
@@ -134,25 +135,31 @@ def _setup():
 _CACHE = {}
 
 
-def _still(name, face, robot=None):
+def _still(name, face, robot=None, look=None, paddle=None):
     """the board's frame of shot `name` with Don's face replaced by `face` (no bubble), and its HEADS.
     robot: None = the board's robot; a number 0..1 = it keeps the phone (os32_robot_hold), the 1/5 swollen by it"""
     import os32_board5 as BD, os32_stop3 as S
-    key = (name, face, robot)
+    key = (name, face, robot, look, paddle)
     if key not in _CACHE:
         _setup()
         BD.BUBBLES[0] = False
         row = [r for r in BD.ROWS if r[0] == name][0]
         src = row[2]
         cast = [(m[0], m[1], face) + tuple(m[3:]) if m[0] == "don" else m for m in src[2]]
+        if look is not None:                             # opt-in (4.2b): Pam's eyes
+            cast = [(m[0], m[1], m[2] if len(m) > 2 else None, look) if m[0].startswith("pam") else m for m in cast]
         keep = S.person
-        if robot is not None:
+        if paddle is not None:                           # opt-in (4.4): the robot rolls in with the paddle
+            import os32_paddle as PD
+            S.person = lambda mark, pid, cam, f=None, l=None: [PD.layer(cam, paddle)] if mark == "robot_step" else keep(mark, pid, cam, f, l)
+        elif robot is not None:
             import os32_robot_hold as RH
             S.person = lambda mark, pid, cam, f=None, l=None: [RH.layer(cam, robot)] if mark == "robot" else keep(mark, pid, cam, f, l)
+        out = BD.OUT; BD.OUT = "/tmp/strip_board"; os.makedirs(BD.OUT, exist_ok=True)   # never over the board's B_*.png
         try:
             im, _ = BD.frame((row[0], row[1], (src[0], src[1], cast), row[3]))
         finally:
-            S.person = keep
+            S.person = keep; BD.OUT = out
         _CACHE[key] = (im.convert("RGB"), [dict(h) for h in S.HEADS])
     return _CACHE[key]
 
@@ -174,7 +181,8 @@ def _push(im, heads, z, who="don"):
 MOUTH = [0, 2, 1, 2, 0, 1, 2, 1]                   # closed, open, half ... for the talk triples, 1/10 s each
 
 
-def hold(name, length, face, push=0.04, blinks=(), blink_face=108, talk=None, say=None, robot=None, faces=()):
+def hold(name, length, face, push=0.04, blinks=(), blink_face=108, talk=None, say=None, robot=None, faces=(),
+         looks=(), paddle=False):
     """a held shot at 10 fps: face (a number or a talk triple), a push-in of `push` over the shot (ease in-out),
     blinks at the given times (one drawing), talk = (t0, t1) mouths from the triple, say = (t0, t1) the bubble;
     robot = None (the board's) or (t0, t1): it keeps the phone, the 1/5 pulsing while it speaks in that window;
@@ -198,19 +206,28 @@ def hold(name, length, face, push=0.04, blinks=(), blink_face=108, talk=None, sa
             rb = RH.TALK[int((t - robot[0]) * FPS) % len(RH.TALK)] if robot[0] <= t < robot[1] else 0.0
             if rb:
                 tag += " rob"
-        im, heads = _still(name, f, rb)
+        lk = None
+        for t1, l in looks:                              # ((t1, look), ...): Pam's eyes held until t1
+            if t < t1:
+                lk = l; break
+        im, heads = _still(name, f, rb, lk, round(t, 2) if paddle else None)
         u = i / max(1, n - 1); z = 1.0 + push * (3 * u * u - 2 * u * u * u)
+        if say and say[0] <= t < say[1]:                 # the bubble where the board puts it, then the push
+            im, _ = SAY.bubble(name, im, heads); tag += " say"   # (placed on the pushed head it fell into the rail)
         im, heads = _push(im, heads, z)
-        if say and say[0] <= t < say[1]:
-            im, _ = SAY.bubble(name, im, heads); tag += " say"
-        fr.append(im); lb.append("%.1f %s f%d %s" % (t, name, f, tag))
+        fr.append(im); lb.append("%.1f %s f%s %s" % (t, name, f, tag))
     return fr, lb
 
 
-def _file(path, length, tag):
+def _file(path, length, tag, push=0.0):
+    """a still held; push (opt-in): a slow push-in about the frame's centre, eased"""
     im = Image.open(path).convert("RGB").resize((1080, 1920))
     n = int(round(length * FPS))
-    return [im] * n, ["%.1f %s" % (i / FPS, tag) for i in range(n)]
+    fr = []
+    for i in range(n):
+        u = i / max(1, n - 1); z = 1.0 + push * (3 * u * u - 2 * u * u * u)
+        fr.append(im if z == 1.0 else im.transform(im.size, Image.AFFINE, (1 / z, 0, 540 - 540 / z, 0, 1 / z, 960 - 960 / z), Image.BICUBIC))
+    return fr, ["%.1f %s" % (i / FPS, tag) for i in range(n)]
 
 
 def s1():
@@ -253,7 +270,105 @@ def s1():
     return sheet("s1", fr, lb, cols=10)
 
 
-STRIPS = {"3.3": s33, "3.5": s35, "4.3a": s43a, "5.2": s52, "6.3": s63, "s1": s1}
+def s2():
+    """scene 2 (12.75-17.75 s): 2.1a dialing (v31 insert, 0.5 s); 2.1 Let's fix this together. (v31 13.50-15.00 =
+    0.25-1.75 in the shot, INVESTOR 81/82/83, push 4 %, a blink after); 2.2a FRI 9:00 (v31 insert, 1.2 s) under
+    the Client's V.O. Nine o'clock. Your office.; 2.2b Don's shock (119) with a quick push of 8 %, no blink"""
+    import os32_board5 as BD
+    fr, lb = [], []
+    a = from_clip(BD.V31, 12.85, 13.25)[:4]; a += a[-1:]   # v31's dialing is 12.8-13.2 (12.75 is its reply, 13.25 the room)
+    fr += a; lb += ["%.1f 2.1a v31" % (i / FPS) for i in range(len(a))]
+    a, b = hold("2.1", 2.17, (81, 82, 83), 0.04, (1.95,), 106, (0.25, 1.75), (0.25, 2.05)); fr += a; lb += b
+    a = from_clip(BD.V31, 15.6, 16.8)[:12]
+    fr += a; lb += ["%.1f 2.2a v31" % (i / FPS) for i in range(len(a))]
+    a, b = hold("2.2b", 1.13, 119, 0.08); fr += a; lb += b
+    return sheet("s2", fr, lb, cols=10)
+
+
+def s3_part():
+    """scene 3 up to 3.4b (17.75-29.84 s); 3.3 and 3.5 have their own strips (s33, s35):
+    3.1 the robot's V.O. (17.85-20.29 = 0.10-2.54, off screen left: Don listens, 118), Approved. (20.45-21.17 = 2.70-3.42), PROUD 75/76/77, push 4 %;
+    3.1b the roll to the door and 3.2a the calendar (v31 inserts); 3.2 R1 walks in the door (os32_entrance, the
+    step's phase every 1/10 s); 3.2w the room held; 3.4 the plan under his Gemini finger (still); 3.4b brow up"""
+    import os32_board5 as BD, os32_entrance as EN, os32_pocket as PK, cs_cal
+    fr, lb = [], []
+    # the robot speaks off screen (left): Don listens pleased toward it (118), blinks, and PROUD comes for Approved.
+    a, b = hold("3.1", 3.67, (75, 76, 77), 0.04, (2.55, 3.55), 104, (2.70, 3.42), (2.70, 3.55),
+                faces=((2.55, 118),)); fr += a; lb += b
+    a = from_clip(BD.V31, 21.52, 22.52)[:10]                  # 21.42 is still v31's 3.1; fr += a; lb += ["%.1f 3.1b v31" % (i / FPS) for i in range(len(a))]
+    a = from_clip(BD.V31, 22.42, 23.25)[:8]; fr += a; lb += ["%.1f 3.2a v31" % (i / FPS) for i in range(len(a))]
+    _setup(); PK.ON[0] = True
+    for i in range(10):
+        fr.append(EN.shot("DOOR", cs_cal.FRI, (i * 0.2) % 1.0).convert("RGB")); lb.append("%.1f 3.2 step %.1f" % (i / FPS, (i * 0.2) % 1.0))
+    a, b = hold("3.2w", 1.0, None, 0.02, ()); fr += a; lb += b
+    a, b = _file(os.path.join(GEM, "inserts", "I-3.4_check.png"), 1.5, "3.4 plan"); fr += a; lb += b
+    # 3.4b: brow up, then he tilts the plan to read it another way and holds it there (Gemini K34b_1, review 1c;
+    # the quarter turn failed twice in Gemini: K34b_2 tries kept aside, option A of 22 Dec 12:5x)
+    a, b = hold("3.4b", 0.5, None, 0.0, ()); fr += a; lb += b
+    K = os.path.join(GEM, "keys34b")
+    for t, f in [(0.5 + i / FPS, "K34b_1") for i in range(12)]:
+        fr.append(Image.open(os.path.join(K, f + "_gemini_1.png")).convert("RGB").resize((1080, 1920)))
+        lb.append("%.1f 3.4b %s" % (t, f))
+    return sheet("s3", fr, lb, cols=10)
+
+
+def s4_part():
+    """scene 4 without 4.3a/4.3s (their own strip): 4.1 Wait. (the bubble 0.3-1.2); 4.2 the taped plan (v31 insert);
+    4.2b Check your pocket., her eyes plan > pocket > plan (the clue read, stage 6); 4.3w the 7 fills the hole (v31);
+    4.4 the robot rolls in, lifts the paddle and flips it to FOUND BY: HUMAN at Pam, its line in the bubble"""
+    import os32_board5 as BD
+    fr, lb = [], []
+    a, b = hold("4.1", 2.0, None, 0.03, (), say=(0.3, 1.2)); fr += a; lb += b
+    a = from_clip(BD.V31, 35.9, 37.7)[:18]; fr += a; lb += ["%.1f 4.2 v31" % (i / FPS) for i in range(len(a))]
+    a, b = hold("4.2b", 1.5, None, 0.03, (), say=(0.1, 1.4), looks=((0.4, (1.0, 0.1)), (1.0, (1.0, 0.6)), (9, (1.0, 0.1))))
+    fr += a; lb += b
+    # 4.3w (1.17 s): the 7 raised, seen over his shoulder: Tomas's 16 drawings K43w_01..16 (13:24, Gemini), the fingers
+    # past the strip wiped (os32_k43w_fingers), one per 1/30 s = 0.53 s (every 3rd here); then the 7 fills the hole
+    # (v31 insert) 0.64 s
+    T = os.path.join(GEM, "keys43w", "tomas")
+    for i, n in enumerate((1, 4, 7, 10, 13, 16)):
+        fr.append(Image.open(os.path.join(T, "K43w_%02d_clean.png" % n)).convert("RGB")); lb.append("%.1f 4.3w back %02d" % (i / FPS, n))
+    a = from_clip(BD.V31, 42.05, 42.7)[:6]
+    fr += a; lb += ["%.1f 4.3w v31" % (0.6 + i / FPS) for i in range(len(a))]
+    a, b = hold("4.4", 2.83, None, 0.0, (), say=(0.4, 2.6), paddle=True); fr += a; lb += b
+    return sheet("s4", fr, lb, cols=10)
+
+
+def s5():
+    """scene 5 (44.77-53.69 s on the board): 5.1 Your number. (his phone to her, warm); 5.2a her Gemini hands;
+    5.2 the pen keys (s52); 5.3 Finds things. under his Gemini finger; 5.4c the room a beat; 5.4d Customer success."""
+    fr, lb = [], []
+    a, b = hold("5.1", 2.25, None, 0.03, (), say=(0.3, 1.5)); fr += a; lb += b
+    a, b = hold("5.2a", 0.92, None, 0.03, ()); fr += a; lb += b
+    a, b = _keys([("I-5.2k1_gemini_1.png", 4, "5.2 K1 P"), ("I-5.2k2_gemini_1.png", 4, "5.2 K2 PA 5"),
+                  ("I-5.2_check.png", 7, "5.2 555")]); fr += a; lb += b
+    a, b = _file(os.path.join(GEM, "inserts", "I-5.3_check.png"), 1.75, "5.3 Finds things.", push=0.04); fr += a; lb += b
+    a, b = hold("5.4c", 0.25, None, 0.0, ()); fr += a; lb += b
+    a, b = hold("5.4d", 1.08, 117, 0.05, (), say=(0.0, 1.08)); fr += a; lb += b
+    return sheet("s5", fr, lb, cols=10)
+
+
+def s6():
+    """scene 6 to the seam: 6.1 phone at his chest; 6.2 the update under his Gemini finger; 6.3i + 6.3 the turn (s63);
+    6.3b-a UPDATE: Pam found it. (v31 insert); 6.3b-b Some post. Others find.; 6.5 Still one star.; 6.6a the clutch
+    = frame 0 (no push: its last drawing must be frame 0)"""
+    import os32_board5 as BD
+    fr, lb = [], []
+    a, b = hold("6.1", 1.0, None, 0.03, ()); fr += a; lb += b
+    a, b = _file(os.path.join(GEM, "inserts", "I-6.2_check.png"), 1.5, "6.2 update", push=0.04); fr += a; lb += b
+    a, b = _keys([("I-6.3i_gemini_1.png", 10, "6.3i 1/5"), ("I-6.3k0_gemini_1.png", 4, "6.3 K0 face up"),
+                  ("I-6.3v_gemini_1.png", 3, "6.3v turns"), ("I-6.3k2_gemini_1.png", 8, "6.3 K2 face down")]); fr += a; lb += b
+    # 6.3b-a: the board's v31 frame at 61.7 held (before 61.5 v31 shows its own seated Pam, after 61.9 its baked
+    # "Some post." card), a slow push
+    v = BD.v31_frame(61.7, "/tmp/v31_63ba.png"); v.save("/tmp/v31_63ba.png")
+    a, b = _file("/tmp/v31_63ba.png", 1.3, "6.3b-a v31 61.7", push=0.04); fr += a; lb += b
+    a, b = hold("6.3b-b", 1.03, None, 0.03, (), say=(0.0, 1.03)); fr += a; lb += b
+    a, b = hold("6.5", 1.67, None, 0.03, (), say=(0.1, 1.2)); fr += a; lb += b
+    a, b = hold("6.6a", 1.17, 119, 0.0, ()); fr += a; lb += b
+    return sheet("s6", fr, lb, cols=10)
+
+
+STRIPS = {"s6": s6, "s5": s5, "s4": s4_part, "s3": s3_part, "s2": s2, "3.3": s33, "3.5": s35, "4.3a": s43a, "5.2": s52, "6.3": s63, "s1": s1}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
