@@ -22,6 +22,11 @@ his right half blue, his left half red, a purple tie. Walking right he shows blu
 **A gag found in the test:** he passes Benny blue, comes back red; Benny: did anyone else see that?
 Consequences: he is no longer an extra. In the Invisible Customer gag (E06) the "businessman, anniversary" becomes him, flowers for his wife, or another extra takes the place. In *Toothgate*'s queue the hipster stands instead.
 
+
+## The flat, 5th floor
+`location-pack/politician-flat/flat_work_v1.png` (order 42). A blue corner for camera 1, a red corner for camera 2; between them the purple home nobody films. The same table line as Vale's rooms, so everybody cut at the waist sits in it. The gold frame is always painted empty: the family picture (S15) is laid in by us, never by Gemini.
+Movements: order 41 (seven sheets). The gag: `episodes/running-gags/two-of-him-v1.md`.
+
 ## The outside audit (8.1/10), point by point
 | Point | Verdict |
 |---|---|
