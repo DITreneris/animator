@@ -1,0 +1,95 @@
+ORDER 31 - Mr. Vale, Flora and Dr. Otto at the table + the small things (22 Dec)
+Season 2, Word of Mouth. The people are cut out at the table edge and seated in Vale's rooms (order 30).
+5 pictures. A NEW Gemini chat for each one. Attach ONLY the one file named. Two takes each, keep both.
+Do 31a and 31b first: they are the four Runway stings (mic on, dust brush, phone, guests).
+
+The folder of the files to attach: gemini-orders/s2-vale/
+
+======================================================================== 31a  VALE TALKS
+Attach: 31_vale_table.png        Square, 1:1        Save: 31a_vale_talk_A.png / _B.png
+
+Edit this image. It is a 2 x 2 sheet: the same man four times behind the same table. Redraw it cleanly in the same flat
+cartoon style: thick dark outlines, flat colours. In all four cells he keeps exactly the same face, clothes, size and
+place, and both palms lie flat on the table edge, exactly as now. The whole top of his slicked-back black hair is
+visible and smoothly rounded, with empty space above it. Only his mouth and eyelids change:
+top left: mouth closed, a bored look, exactly as now.
+top right: mouth half open, talking.
+bottom left: mouth wide open, talking, the upper teeth showing.
+bottom right: mouth closed, both eyes shut (a blink).
+The grey background stays plain. The table edge stays a straight line at the same height in every cell. No glasses, no
+words, no numbers, no badge, no logo, no other objects.
+
+CHECK: the heads are the same size and in the same place in all four; the hair is not cut; five fingers on each hand.
+
+======================================================================== 31b  VALE'S FOUR GESTURES
+Attach: 31_vale_table.png        Square, 1:1        Save: 31b_vale_moves_A.png / _B.png
+
+Edit this image. It is a 2 x 2 sheet: the same man four times behind the same table. Redraw it cleanly in the same flat
+cartoon style: thick dark outlines, flat colours. He keeps exactly the same face, clothes, size and place in all four
+cells. The whole top of his slicked-back black hair is visible and smoothly rounded, with empty space above it. Only his
+arms change. The hand on the left side of the picture stays flat on the table edge in every cell; the arm on the right
+side of the picture does this:
+top left: the forearm lies on the table, the index finger stretched out and pressing down on the table top, as if on a
+small button (do not draw the button).
+top right: the hand is at his own shoulder on the same side, two fingers brushing dust off it; he looks down at the
+shoulder, bored.
+bottom left: he holds a plain black phone at his ear; mouth half open, talking, eyelids heavy.
+bottom right: the arm is open to the right, palm up, inviting a guest to sit; a very small smile.
+The grey background stays plain. The table edge stays a straight line at the same height in every cell. No glasses, no
+words, no numbers, no badge, no logo, no other objects.
+
+CHECK: one left and one right hand in every cell, five fingers each; the arm joins the shoulder; nothing is cut by the
+cell's edge; the phone has no logo.
+
+======================================================================== 31c  FLORA AT THE TABLE
+Attach: 31_flora_table.png        Square, 1:1        Save: 31c_flora_table_A.png / _B.png
+
+Edit this image. It is a 2 x 2 sheet: the same woman four times behind the same table. Redraw it cleanly in the same flat
+cartoon style: thick dark outlines, flat colours. She keeps exactly the same face, freckles, pink polka-dot headscarf,
+hair, earrings, blouse, green apron, size and place in all four cells. Only her arms, mouth and eyebrows change:
+top left: both hands lie on the table edge, one on top of the other; mouth closed, a shy smile.
+top right: hands the same as top left; mouth open, talking.
+bottom left: she leans in and whispers behind one raised hand, eyes to the left side of the picture; the other hand is on
+the table edge.
+bottom right: both hands on her cheeks, elbows on the table edge, eyes wide, mouth a small round o: she has just heard
+some gossip.
+The grey background stays plain. The table edge stays a straight line at the same height in every cell. No words, no
+numbers, no badge, no logo, no flowers in her hands, no other objects.
+
+CHECK: no raised finger is left from the attached picture; the face is the same four times; five fingers on each hand.
+
+======================================================================== 31d  DR. OTTO AT THE TABLE
+Attach: 31_otto_table.png        Square, 1:1        Save: 31d_otto_table_A.png / _B.png
+
+Edit this image. It is a 2 x 2 sheet: the same dentist four times behind the same table. Redraw it cleanly in the same
+flat cartoon style: thick dark outlines, flat colours. He keeps exactly the same face, huge white smile, head mirror on
+the dark band, mask under the chin, light blue tunic, size and place in all four cells. Only his arms and mouth change:
+top left: both palms lie flat on the table edge, the huge smile as now, one sparkle on a tooth.
+top right: hands the same as top left; mouth open, talking, still smiling, no sparkle.
+bottom left: he taps his own front teeth with one finger, proud; the other palm is on the table edge.
+bottom right: both palms on the table edge, eyes looking to the left side of the picture, the smile frozen, eyebrows up:
+he has just heard the price.
+The grey background stays plain. The table edge stays a straight line at the same height in every cell. No words, no
+numbers, no badge, no logo, no gloves, no other objects.
+
+CHECK: the tooth smile is the same in all four; five fingers on each hand; the hands really lie on the edge.
+
+======================================================================== 31e  THE SMALL THINGS
+Attach: 31_props_style.png (for the drawing style only)        Square, 1:1        Save: 31e_props_A.png / _B.png
+
+Use the attached picture only as the style: thick dark outlines, flat colours, a little brass. Draw a NEW sheet: a 3 x 3
+grid of nine square cells with thin dark borders, a plain flat light-grey background, one object in the middle of each
+cell with clear space around it, seen straight from the front at table height. No people, no hands, no shadows on the
+background, no words, no numbers, no logos.
+Row 1: a big black studio microphone with brass rings on a jointed black arm with a small heavy foot, the microphone's head
+pointing to the left; a black mug with a pair of pink lips on it; a simple light-blue vase with three red roses, one of
+them drooping.
+Row 2: a tall black vase with a brass ring and three proud red roses; a white plate with a brass rim and three golden
+bagels; a gold lion's head trophy on a small black block, the lion looking pleased with himself.
+Row 3: the same cream paper envelope three times, closed, lying at a slight angle: first thin and flat; then thick, tied
+with a red rubber band; then fat as a brick, the flap hardly closing, green banknote edges showing.
+
+CHECK: the three envelopes are the same colour and width and only get thicker; the lips are only on the mug; nothing
+touches the cell borders.
+
+(The sweet jar is not ordered: Dr. Otto's jar is already painted, location-pack/dentist/props/src/28c_objects.jpg.)

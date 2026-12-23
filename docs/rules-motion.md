@@ -44,6 +44,10 @@ Two characters, or two limbs of one, never start on the same frame: 2–4 frames
 
 Characters stepped on twos (`f - f % 2`), the camera, shakes and strikes on ones. Smooth 30 fps interpolation of flat puppets reads as motion graphics; stepped poses read as a cartoon. Not decided for this series.
 
+## 5b. The body, not the arm (23 Dec, lesson 310)
+
+A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squashed`, `sleeve`; tables `BOW`, `WALK`, `HIT`), written up in DITreneris/uptimez `docs/acting-v1.md`. A front-view figure that slides in is walked in instead. A bow needs about 1 s to read as a gag.
+
 ## 6. Checking
 
 1. The board of stills checks staging only.

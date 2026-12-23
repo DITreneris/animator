@@ -10,8 +10,8 @@ written here.** The audience's column says when the viewer learns it. Source: co
 
 | # | Secret (the truth) | Viewer learns | Who knows, from | May do with it | Must not | Payoff |
 |---|---|---|---|---|---|---|
-| S1 | **UptimeZ Find finds nothing** (0 RESULTS; MENTIONED is the robot saying a name) | S1 canon | Pam, Sofía (S1); the robot (always) | Pam keeps the counter going by hand (G1); Sofía never fakes it (D63) | Don never knows (he believes his pitch) | E18: the counter stops when Pam leaves |
-| S2 | **The counter is Pam** (one person asking the robot) | E05 (G1 plant) | Pam; Don and Father from E07 (*THE CUSTOMER*) | Father taps the robot himself (E07): complicity, not exposure | nobody outside the company learns it | E18 |
+| S1 | **UptimeZ Find finds nothing** (0 RESULTS; MENTIONED is the robot saying a name) | S1 canon | Pam, Sofía (S1); the robot (always); **the Client** (*First Search*, D97); **Ruby and Vale** (*Word of Mouth* #5, D99) | Pam keeps the counter going by hand (G1); Sofía never fakes it (D63); the Client sells it anyway, because it sells (D97); Ruby and Vale keep quiet because it pays (D99) | Don never knows (he believes his pitch) | E18: the counter stops when Pam leaves |
+| S2 | **The counter is Pam** (one person tapping the office laptop; D92) | E05 (G1 plant) | Pam; the laptop; Don and Father from E07 (*THE CUSTOMER*); the robot states it only when asked ("One.") | Father taps the laptop himself, then slides it back to her (E07): complicity, not exposure; Don learns it as success, never as fraud | nobody outside the company learns it | E18 |
 | S3 | **Sofía never fakes a record** | E06 | the Client, E06 (D63) | he hands her the throne in E18 | he never says why before E18 | E18 |
 | S4 | **The wine was on purpose** | E03 (the napkin ready too early) | Ruby, E03 (her soaked-napkin return); Father, E04 (D66) | Ruby answers in kind, politely (E03); Father's verdict on Sofía: useful, not hireable | Father never uses it against her openly | E11: the CV coaster |
 | S5 | **Don is pitiable, not a manager** | E09 | Father, E09 (D64) | he gives Don the club out of pity (E10) | Father never says it | E10: the keys |
@@ -22,7 +22,7 @@ written here.** The audience's column says when the viewer learns it. Source: co
 | S10 | **The robot's wheel squeaks and it has an oil can** (D31) | E13 (seen, not only heard) | the Client notices in **E13** (D75: the crowd), reads it in E16, uses it in E17 | he oils the wheel | — | E17 |
 | S12 | **Ruby takes orders from Father** (his LIVE CALL assignments) | E10–E11 | Father; Sofía, E11 (D74) | Sofía stays silent; in E15 she knows what she sees | the Client never knows (D68) | E15, E18 |
 | S11 | **Pam's chip is under her mug, on the Client's side** (D30) | E17 (the lift) | Pam only (D67: nobody else) | — | nobody sees it before E17 | E17 |
-| S13 | **Father's money is dirty** (the club's banded cash; D83, E02) | E02 (the bag slid under the CEO desk at the Client's feet) | Mom and the robot, E02 (Mom sees it through the office glass, nods; the robot records: RECORDING ●) | the coalition: the human approves, the machine records; they keep the recording | they tell no one, not even Don (D68); the Client never looks at the bag | E18 (the arrest) |
+| S13 | **Father's money is dirty** (the club's banded cash; D83, E02) | E02 (the bag slid under the CEO desk at the Client's feet) | Mom and the robot, E02 (Mom sees it through the office glass; "It's MONEY!" / "Is there a receipt?" / "Just record." → RECORDING ●); **Don sees the recording in E05 and does not understand it ("Great lighting.", D94): he does not know** | the coalition: the human approves, the machine records; the recording is in the robot's memory | nobody but Don sees it before E18, and he takes it for a nice shot; the Client never looks at the bag | E05 (Don sees it), E18 (the arrest) |
 
 ## 2. Per character: what they know, by episode
 
@@ -30,12 +30,12 @@ written here.** The audience's column says when the viewer learns it. Source: co
 |---|---|---|---|
 | **Don** | S2 (E07), S7 (E15), S9 (E13) | S1 (he believes), S3, S4, S5 (he thinks the club is a reward), S6, S8, S11 | Don never acts as if he knew he was pitied or that the product is empty |
 | **Father** | S2 (E07), S4 (E04), S5 (E09), S6 (D16), S9 (E13), S12 (his own) | S3, S8, S11 | his reactions stay one small gesture; he never explains |
-| **The Client** | S3 (E06), S9 (E13), S10 (E13) | **S6, S12 (never)**, S7 (until E18), S8 is his own, S11 | he must not look at Ruby off air; he must not read the papers |
+| **The Client** | S1 (*First Search*, D97), S3 (E06), S9 (E13), S10 (E13) | **S6, S12 (never)**, S7 (until E18), S8 is his own, S11 | he must not look at Ruby off air; he must not read the papers |
 | **Sofía** | S1, S4 (her own), S12 (E11), S6 (E15), S7 (guesses, E15) | S5, S8, S11 | her silence in E15 is chosen, not ignorance |
-| **Mom** | S13 (E02, through the office glass) | everything else | the coalition with the robot (D83): one nod, no words; she returns for E18 |
+| **Mom** | S13 (E02, through the office glass) | everything else | the coalition with the robot (D83): "Just record." (E02); she returns for E18 |
 | **Pam** | S1, S2 (her own), S8 (E14), S11 (her own) | S3, S4, S5, S6 | strategic silence: she never tells |
 | **Ruby** | S4 (E03), S6 (her own), S12 (her own), S7 (E15) | S3, S5, S8, S11 | on air she never shows what she knows |
-| **The robot** | S1, S2 (it counts), S9 (it waits), S13 (E02, it records on Mom's nod) | — | technically true in every statement: it may say a fact nobody asked for, never a lie |
+| **The robot** | S1, S2 (it counts), S9 (it waits), S13 (E02, it records on Mom's word; it shows Don the recording in E05, D94) | — | technically true in every statement: it may say a fact nobody asked for, never a lie |
 
 ## 3. Check before any new beat
 

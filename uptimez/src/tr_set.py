@@ -63,6 +63,9 @@ def _grad(c, y0, y1, a, b):
     c.fill()
 
 
+LIGHTS = [True]
+
+
 def scene(c):
     """the terrace behind and under the cast, in the 960x540 world."""
     # sky
@@ -235,6 +238,8 @@ def scene(c):
             c.fill()
 
     # string lights, from the box to the right edge, slack
+    if not LIGHTS[0]:                                       # opt-in off (E17 cover: nothing behind the title)
+        return
     c.set_source_rgba(*INK, 0.6)
     c.set_line_width(1.8)
     c.move_to(bx - 10, by - 250)

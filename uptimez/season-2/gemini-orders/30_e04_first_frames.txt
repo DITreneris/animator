@@ -1,0 +1,27 @@
+ORDER 30 — E04 "The First Contract": the first two camera frames painted (after the outside audit, 22 Dec)
+Season 2 "On the House". The bagel kiosk (plate A). Attach for both: the work frame named below + the picked kiosk
+plate (episodes/04-first-contract/set/set_gemini/bagel_kiosk_gemini_picked.jpg) as the style reference.
+
+Rules for both: 9:16 portrait, 1080x1920. Keep the camera, the framing and where every object stands EXACTLY as in
+the work frame (a measured set; the app's caption zone below y 1440 and the button rail right of x 940 stay free).
+Flat paper cut-out cartoon, thick dark-brown ink outlines, soft flat light, like the kiosk plate. NO real brands,
+no logos, no extra words. Hands are painted by you, never pasted: every finger joins a hand, every hand a wrist.
+
+30a  s2-e04/30a_ic_work.png   (+ characters/new_faces_library/bodies_v2/benny_01-08.jpg for the baker)
+     "Repaint this frame. Keep the kiosk, the BAGELS sign and the baker exactly. In the left foreground a passer-by
+      seen from behind (no face): brown hair, a slate-blue coat, a white collar. He holds his phone up in his RIGHT
+      hand at eye level, screen toward us: the palm behind the phone, the thumb up its left edge, four fingertips
+      curled round its right edge, the wrist going straight into his coat sleeve. Keep the phone's screen EXACTLY as
+      in the work frame (FIND, the orange bagel, a big red 0, RESULTS): do not redraw or reword it."
+     Check: one hand, five digits, the wrist joined to the sleeve; the screen unchanged and readable; the baker's face
+      unchanged; the phone left of the baker, not over him.
+
+30b  s2-e04/30b_frame0_work.png   (+ characters/gemini_hand_examples/don_D_basic.png for Don's trousers and shoes)
+     "Repaint this close-up of a man's lower legs at the kiosk counter. Dark charcoal suit trousers with a soft crease,
+      black polished oxford shoes, toes turned a little out, both shoes clearly visible. ONE very long contract, a
+      continuous sheet of warm ivory paper with lines of small grey text in paragraphs and a red seal near its end,
+      runs off the counter top, falls between his legs in soft heavy folds, wraps once round each ankle (in front of
+      the right ankle, behind and then in front of the left) and lies curled on the pavement in front of his shoes.
+      Show its front and back where it turns. Keep the paper's path exactly as in the work frame."
+     Check: one sheet, never separate pages; it truly wraps both ankles; both shoes whole; the seal small and red;
+      nothing below y 1440 except the pavement.

@@ -36,16 +36,66 @@ LINES = [
     ("1.3_father", "1.3", "FATHER", "He never pays for anything.", "not looking at him; level, no weight on any word"),
     ("2.1_don", "2.1", "DON", "Watch me, Dad.", "eager, a boy showing his father"),
     ("2.3_robot", "2.3", "ROBOT", "Human approval required.", "E16's take, reused"),
+    ("4.1_sofia", "4.1", "SOFIA", "I can approve that.", "level, sure of her card; offering, not asking (20 Dec)"),
     ("5.1_client", "5.1", "CLIENT", "Unplug it.", "a flat order, not a shout; used to being obeyed"),
     ("5.2_robot", "5.2", "ROBOT", "Human approval required.", "E16's take, reused"),
     ("5.3_don", "5.3", "DON", "Almost done.", "not looking up, one finger raised; mild, sure of himself"),
     ("9.5_robot", "9.5", "ROBOT", "Human approval required.", "E16's take, reused"),
     ("10.2_father", "10.2", "FATHER", "Rest in peace.", "not looking at the smoke; no sadness, no irony"),
+    # P7b.2 (21 Dec, Tomas "proceed"; grill 20 Dec): two new lines, takes made for these only (new_lines)
+    ("2.3_client", "2.3", "CLIENT", "Sign here.", "flat, pushing the page at him; he has done this a thousand times"),
+    ("7.1_don", "7.1", "DON", "Done.", "pleased, a flourish with the pen; a man finishing a job"),
 ]
+NEW_P7B2 = ("2.3_client", "7.1_don")
 SPEEDS = {"A": 0.90, "B": 0.96, "C": 1.02}
 # Tomas, 17 Dec: "you choose best variant". The rule (as E16's rv_voices7, Tomas "you choose", 14 Dec): heard exact
 # 3/3 first, then the shorter take, then the one nearer 0.96.
 PICK = {"1.3_client": "B", "1.3_father": "B", "2.1_don": "B", "5.1_client": "B", "5.3_don": "C", "10.2_father": "C"}
+
+
+EXTRA = {"1.3_father": {"D": 1.12, "E": 1.20}}   # 20 Dec, Tomas: "per lėtai truputį kalba Dad, he never pays..."
+PICK["1.3_father"] = "D"
+
+
+def extra():
+    """the EXTRA takes only, added to takes.json beside the line's others (the rest untouched)"""
+    r = rv.recognizer()
+    meta = json.load(open(OUT + "/takes.json"))
+    for lid, sp in EXTRA.items():
+        _, shot, who, line, note = [x for x in LINES if x[0] == lid][0]
+        for L, k in sp.items():
+            path = "%s/%s_%s.wav" % (OUT, lid, L)
+            a = ob.trim(np.asarray(voice(who, line, k), dtype=np.float64))
+            sf.write(path, a.astype(np.float32), SR)
+            good, heard = rv.score(r, a, line, None)
+            want = sfs._words(line)
+            exact = sum(1 for h in heard[:3] if sfs._words(h) == want)
+            meta[lid]["takes"][L] = dict(speed=k, len=round(len(a) / float(SR), 2), ok=good, exact=exact, asr=heard)
+            print(lid, L, k, meta[lid]["takes"][L]["len"], good, exact, " / ".join(heard[:3]))
+        meta[lid]["pick"] = PICK[lid]; meta[lid]["by_ear"] = True; meta[lid]["len"] = meta[lid]["takes"][PICK[lid]]["len"]
+    json.dump(meta, open(OUT + "/takes.json", "w"), indent=1)
+
+
+def new_lines(ids=NEW_P7B2):
+    """takes A-C for the new lines only, added to takes.json (every other line untouched); pick by the takes() rule"""
+    r = rv.recognizer()
+    meta = json.load(open(OUT + "/takes.json"))
+    for lid in ids:
+        _, shot, who, line, note = [x for x in LINES if x[0] == lid][0]
+        rows = {}
+        for L, k in SPEEDS.items():
+            path = "%s/%s_%s.wav" % (OUT, lid, L)
+            a = ob.trim(np.asarray(voice(who, line, k), dtype=np.float64))
+            sf.write(path, a.astype(np.float32), SR)
+            good, heard = rv.score(r, a, line, None)
+            want = sfs._words(line)
+            exact = sum(1 for h in heard[:3] if sfs._words(h) == want)
+            rows[L] = dict(speed=k, len=round(len(a) / float(SR), 2), ok=good, exact=exact, asr=heard)
+            print("%-12s %s %.2f %4.2f s %d/3 exact %d/3 | %s" % (lid, L, k, rows[L]["len"], good, exact, " / ".join(heard[:3])))
+        best = sorted(rows, key=lambda L: (-rows[L]["exact"], -rows[L]["ok"], rows[L]["len"], abs(rows[L]["speed"] - 0.96)))[0]
+        meta[lid] = dict(shot=shot, who=who, text=line, note=note, takes=rows, pick=best, by_ear=False, len=rows[best]["len"])
+        print("pick", lid, best, rows[best]["len"])
+    json.dump(meta, open(OUT + "/takes.json", "w"), indent=1)
 
 
 def voice(who, txt, k):
@@ -219,7 +269,11 @@ def radio(out="/tmp/bb_radio_v3.mp4"):
     print("wrote", out)
 
 
+if __name__ == "__main__" and sys.argv[1:] == ["new"]:
+    new_lines(); sys.exit(0)
 if __name__ == "__main__":
+    if sys.argv[1:] == ["extra"]:
+        extra()
     if sys.argv[1:] == ["timing"]:
         sys.exit(0 if timing()[2] else 1)
     if sys.argv[1:] == ["radio"]:

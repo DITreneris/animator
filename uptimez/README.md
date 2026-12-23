@@ -350,6 +350,8 @@ python3 gates_os.py collect && python3 gates_os.py depth && python3 gates_os.py 
 
 ### Daddy's Home — [`daddys-home/`](daddys-home/)
 
+**23 Dec: the episode becomes two seamless loops.** **Loop 1 "the wrong man" is closed: v10, 46.9 s, 1080** (canon office, Gemini hands and faces, four Runway gags, everybody's lips; no video in the repo). Build from `uptimez/src`: `dh_loop1_v2.py cut OUT TAKES WAVS FILM.mp4`; acting in `acting.py`; lessons 309 and 310. **Loop 2 "find my money" starts at** [`daddys-home-loop2-reuse-v1.md`](daddys-home/daddys-home-loop2-reuse-v1.md). The table below is the old 97 s film.
+
 Episode 12, **animation v7 (23 Nov), 540; in the fix pass.** The one-star post goes viral and Don's father sees it: a nightclub kingpin and the company's majority investor, coming today at five, his people first. The office mistakes the coffee-machine repairman for Father's man and shows him everything; then the real Father walks in, and the robot looks at the chair. Frame 0 is Don in the gold CEO throne ($49,999 price tag), his phone ringing DAD; the loop ends on the same call.
 
 | File | Notes |

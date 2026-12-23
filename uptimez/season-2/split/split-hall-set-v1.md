@@ -12,6 +12,7 @@ Sheet: `set_s2_hall_sheet_v1.png` (`set_sheets_s2.py`). Code: `split_s2_v1.py`, 
 | TV | the season-2 office TV (black bezel, stand-off shadow, glass sheen, power light); picture x 57.7, y 58.3, w 214.6 (16:9), on the free wall over the glass door, its bottom above the door's head (186) |
 | TV in the frame (1080×1920) | outer frame x 146–936 (73 %), y 258–717 (top 13.4 %, bottom 37.3 %), centred |
 | Marks (world x, feet, scale) | 1 Don (158, 500, 0.60) · 2 Pam (128, BACK 418, 0.62) · 3 Sofía (70, MID 458, 0.47) · 4 the robot (236, MID 458, 0.48) |
+| Laptop (added 22 Dec, Tomas) | the office laptop on Pam's desk at mark 2, lid toward the camera, screen MENTIONS n; the counter of E04–E09 (secret S2). Pam taps it; Father taps it and slides it back in E07 |
 | Rule | any rig may stand on any mark at its home scale; faces in y 960–1440, clear of the rail (x > 940) |
 
 The CEO office is its own room with its own TV (`ceo-office-set-v1.md`), so the hall has one TV and the desk-side

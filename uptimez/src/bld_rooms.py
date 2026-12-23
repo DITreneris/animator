@@ -25,6 +25,7 @@ LW_V2 = 2.2
 SHADE = (0.10, 0.08, 0.12)
 STREET_OPEN = [False]   # opt-in: the street doors' right leaf is open (drawn by street_leaf), its pane gone
 LIFT_LIT = [None]       # opt-in: the floor the lobby's display shows (None = 1, as v2)
+WALL_HOOKS = []         # opt-in (22 Dec): callables (c, cam) drawn on the lobby's walls before its props. Empty = v2
 LAYERS = set()          # opt-in set gags (building-set.md G1): "directory", "portrait", "ribbon". Empty = v2 exactly   # night shadow: the canon's SHADE taken to the blue night
 
 C = dict(
@@ -801,6 +802,8 @@ def lobby(c, cam, open_frac=0.0, outside=True):
     # east wall: wood slats and the bench; west wall: the picture
     slats(c, cam, "x", L["x1"], 0.6, 3.2, L["h"], -1)
     picture(c, cam, "x", L["x0"], 3.6, 4.8, 1.3, 2.2, +1)
+    for hook in WALL_HOOKS:              # opt-in (22 Dec, S2 dentist): extra wall things drawn before the props
+        hook(c, cam)
     # the back wall: the lift, its display, the call button
     lift_doors(c, cam, "y", L["y1"], L["lift"], -1, open_frac,
                car=car_inside(axis="y", const=L["y1"], mid=L["lift"], inward=-1))

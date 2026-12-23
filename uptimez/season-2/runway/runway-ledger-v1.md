@@ -34,3 +34,13 @@ replaced by the studio plate (`../split/studio_downtime_s2.py`, variant C, no fu
 take's furniture (its own soft shadows land on it). The news screen shows UptimeZ HQ (the canon building, day, roof
 terrace and top floors: `studio_downtime_s2.uptimez_hq`; Tomas: "TV kadras turi rodyti kažką iš UptimeZ").
 Stills: `p5_studio_v1_trio.png`, `p5_studio_v2_f0.png`. The scene needs nothing more (Tomas).
+
+## E02 *Risen*, the two studio gags (22 Dec 2026)
+
+| Take | Keys | Model | Credits | What happens | Used |
+|---|---|---|---|---|---|
+| R1 the squeal | 29-3 → 29-4 (`e02-gags/`) | Seedance 2.6, 720p, 4 s, no audio | 128 | still to 0.9 s, blast at 1.0 s, hair back to the end; thin wind lines from Don's face, taken out in `seq.py` | 0.5–2.5 s (script v4, 1a) |
+| R2 the backdrop | 29-1 → 29-5 | the same, 5 s | 160 | wobble 0.5 s, fall 1.75–2.4 s, dust to 3.3 s, hold | 0–4.0 s (7a) |
+
+288 credits. Nano Banana 3 in Runway refused the open vest (third-party filter, refunded); redrawn in `vest.py`. The halo is
+our own layer over both takes (E2-58). The takes themselves are in Tomas's Runway, not in the repo.

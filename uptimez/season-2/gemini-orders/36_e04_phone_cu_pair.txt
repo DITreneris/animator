@@ -1,0 +1,18 @@
+ORDER 36 — E04 frame 0 and last frame: the phone close-up pair (the loop's match cut, 23 Dec)
+Two work frames, one per image: 36a = Don's hand (frame 0), 36b = Benny's hand (the last frame). The screen is code,
+the same pixels in both, at e04_phone_cu_v1.TARGET. Gemini repaints only the hand, arm and background sharp.
+
+36a  attach: s2-e04/36_don_phone_cu_work.png
+"Redraw this image sharp and clean in the same flat cartoon style, exactly the same composition: 1080x1920 vertical,
+the same phone at exactly the same place, size and angle, the same hand holding it (four fingers round the left edge,
+the thumb on the right edge, the white shirt cuff coming in from the bottom right), the same bagel shop behind.
+Do NOT change the phone screen at all: the bagel picture, the big red "0" and "RESULTS" stay exactly as they are.
+No new text, no logos."
+
+36b  attach: s2-e04/36_benny_phone_cu_work.png
+"Redraw this image sharp and clean in the same flat cartoon style, exactly the same composition: 1080x1920 vertical,
+the same phone at exactly the same place, size and angle, the same baker's hand holding it (fingers round the left
+edge, the thumb low on the right edge), the sad baker behind it on the right. Do NOT change the phone screen at all:
+the bagel picture, the big red "0" and "RESULTS" stay exactly as they are. No new text, no logos."
+
+CHECK: the phone's outline lands on the same pixels in 36a and 36b (re-registered in code if not); the screen untouched.

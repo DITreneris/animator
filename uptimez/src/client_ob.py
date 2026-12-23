@@ -187,6 +187,7 @@ FACES = {
     "dawning": dict(bl=(-2, 1), br=(-12, -15), lid=0.0, eye=11.0, iris=4.4, lift=(0, 0), tilt=-0.04),
 }
 FACES["tired"] = FACES["exhausted"]
+SHOCK_TEETH = [True]
 # opt-in, after the mute test of storyboard v2 (his half-smile read as smirking back at Sofia): a face with nothing in
 # it. Level brows, open eyes, a short level mouth: a man answering a question about his postcode.
 FACES["plain"] = dict(bl=(0, 0), br=(0, 0), lid=0.06, eye=10.2, iris=5.2, lift=(0, 0), tilt=0.0)
@@ -273,8 +274,9 @@ def _face(k, y, face, look, mouth, seed, chin):
     elif face == "shock":                                                    # the jaw, dropped, and to one side
         c.save(); c.translate(5, my + 4); c.rotate(0.30); c.scale(9.5, 12); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
         c.set_source_rgb(0.36, 0.11, 0.12); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.8); c.stroke()
-        c.save(); c.translate(5, my + 4); c.rotate(0.30)
-        c.set_source_rgb(1, 1, 1); c.rectangle(-6, -10.5, 12, 4); c.fill(); c.restore()
+        if SHOCK_TEETH[0]:                                                   # opt-out (E17 cover): the teeth overran the lip
+            c.save(); c.translate(5, my + 4); c.rotate(0.30)
+            c.set_source_rgb(1, 1, 1); c.rectangle(-6, -10.5, 12, 4); c.fill(); c.restore()
     elif face == "dawning":
         c.save(); c.translate(1, my + 2); c.scale(10, 5.5); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
         c.set_source_rgb(0.36, 0.11, 0.12); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2.6); c.stroke()
