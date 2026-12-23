@@ -9,6 +9,8 @@
 > walk sheet (order 31: the Gen Z waitress of the vegan café Downtimes, a nervous yoga teacher of 35, a quiet man in a
 > mustard jacket). Closed 23 Dec: beat 10 is the same waitress coming back; names are working names in the docs only (Zoe, Mira, Mr. Mustard).
 
+> **Opening and loop changed 23 Dec (Tomas, after the A/B cold test `cold-tests/opening-ab-v1.md`, 3/3 viewers for B):** the film OPENS on Don's phone in close-up (FIND, the bagel, 0 RESULTS) and ENDS on Benny's phone in close-up: the same screen at the same place, size and angle (`e04_phone_cu_v1.py`, order 36), only the hand changes. The shoe wrap moves after the Sales Bubble (the contract POPs into Don's hand, unrolls and wraps his shoes, then the pen). Frame 0 is no longer the thumbnail: a separate cover (the wrapped shoes) is made with `/cover`. Net +1.0 s against the 32 s plan, to be absorbed at the board.
+
 Source of truth: `e04-first-contract-concept-v2.md` (10 beats, protect list). Sets: `set/kiosk-staging-v1.md` (v2
 marks), `split/ceo-office-set-v1.md` (locked V1), `split/split-hall-set-v1.md` (locked D), the twist cut from
 `split/eyes-plan-v1.md` §9–10 (v5, PASS 3/3). Canon: D66, D68, D81 (no badges), D85, D86, D88 (1, 5), D90 (1, 2, 6).
@@ -30,14 +32,13 @@ A draft for Tomas: nothing here is decided beyond the concept; the open question
   down, TO looks down-left.
 - Eyeline arrows: "→ X" = looks at X. Sizes: ECU, CU, MCU, MS, MWS, WS.
 
-## Beat 1 · 0:00–0:03 · the shoe wrap (protect 2; first physical joke, lands at ~0:00.8)
+## Beat 1 · 0:00–0:01 · the phone (frame 0) and the pull-back (23 Dec)
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 1.1 | kiosk, A low (Don on Q1) | CU (feet) | Don's shoes, the paper | — | frame 0 complete, held 0.4 s: one shoe wrapped, paper heaped; 0.5–0.9 the paper curls over the second shoe | 1.2 | 1.6 | both shoes and the wrap at y 380–700, x < 470 (frame the floor high: shoes in the caption zone is the main risk) |
-| 1.2 | kiosk, A | MS two-shot | Don (Q1), the baker | Don → baker (screen-right), unblinking; baker → the paper at Don's feet (down-left) | Don offers the pen across the counter, forearm visibly into the hand (lesson 1162) | the baker's stare down at the paper, same frame | 1.4 | the pen, the tiny card, Don's face, the paper's edge; baker's face x < 470 |
+| 1.1 | kiosk, IC, close (order 36a) | CU → MS | Don's hand and phone (FIND, the bagel, **0 RESULTS**), the bagel shelves behind; Zoe's hair at the right edge | — | frame 0 complete, held 0.4 s; 0.4–1.0 the camera pulls back and lands exactly on 2.1's framing (one shot, no cut); Zoe already walking | 2.1 | 1.0 | screen at 540 x 110–390, y 175–680 (`e04_phone_cu_v1.TARGET`), off the rail and above the caption line |
 
-## Beat 2 · 0:03–0:07 · Invisible Customer #1 + "Want to be found?" (protect 1, 5) · rewritten 23 Dec
+## Beat 2 · 0:01–0:05 · Invisible Customer #1 + "Want to be found?" (protect 1, 5) · rewritten 23 Dec
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
@@ -51,12 +52,19 @@ A draft for Tomas: nothing here is decided beyond the concept; the open question
 counter from 2.1, and "Want to be found?" is asked there. Beats 2–3 took 6.0 s and now take 4.0 s; the 2.0 s freed go
 to the Sales Bubble (beat 4), which also takes the queue bubble.
 
-## Beat 4 · 0:07–0:11 · the Sales Bubble (protect 5) · 4.0 s, grilled 23 Dec (A: bubble + reaction cut)
+## Beat 4 · 0:05–0:09 · the Sales Bubble (protect 5) · 4.0 s, grilled 23 Dec (A: bubble + reaction cut)
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
 | 4.1 | kiosk, A | MS two-shot | Don, the baker, the Sales Bubble | Don → baker; baker → the bubble | four states: empty shop 0–0.6 · magnifier finds it 0.6–1.3 · a queue appears with the queue bubble "Did you hear about UptimeZ?" 1.3–2.6 · POP, the contract in Don's hand 2.6–3.2 | 4.2 | 3.2 | the bubble (new `rules-bubbles.md` place row first), off faces and the rail; the bagel icon inside it readable at 270 |
 | 4.2 | kiosk, A (closer) or `front/` plate | MCU | Benny | Benny → where the bubble was (up-left), then → Don | his eyes widen and stay wide (Gemini face, the cast's face library) | — (the hook taken: beat 5's signature) | 0.8 | his face x < 470, above y 720 |
+
+## Beat 4b · 0:09–0:12 · the contract wraps his shoes (moved from beat 1, 23 Dec)
+
+| # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
+|---|---|---|---|---|---|---|---|---|
+| 4.3 | kiosk, A low (Don on Q1) | CU (feet) | Don's shoes, the paper | — | the contract from the POP unrolls to the floor: one shoe wrapped, paper heaped; then it curls over the second shoe | 4.4 | 1.6 | both shoes and the wrap at y 380–700, x < 470 (frame the floor high: shoes in the caption zone is the main risk) |
+| 4.4 | kiosk, A | MS two-shot | Don (Q1), the baker | Don → baker (screen-right), unblinking; baker → the paper at Don's feet (down-left) | Don offers the pen across the counter, forearm visibly into the hand (lesson 1162) | the baker's stare down at the paper, same frame | 1.4 | the pen, the tiny card, Don's face, the paper's edge; baker's face x < 470 |
 
 ## Beat 5 · 0:11–0:14 · the signature and the trailing exit (N20)
 
@@ -106,9 +114,9 @@ Silence after the splash; no sound effect on his reaction (§10).
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
 | 10.1 | kiosk, A | MS | the waitress again (Zoe), now walking screen-RIGHT, back the way she came, a takeaway cup in her other hand, eyes on her phone; the baker; the sign with the FIND sticker | Zoe → phone; baker → her (right), waving hopefully | hard cut; she is caught mid-step (walk_R + cup, new sheet), the search sound | 10.2 | 1.3 | sticker and sign whole; the waving hand x < 470; her cup and phone out of the rail |
-| 10.2 | kiosk, A (the plate without Don: `set/set_gemini/bagel_kiosk_gemini_picked.jpg`) | MS | the baker, the sign with the FIND sticker, Zoe leaving | baker → her leaving (right) | she walks off screen-right without looking up (no insert: 2.1b showed her screen once); the baker's wave slows and stops (pose hold); the last image is the stopped hand under the sign with the sticker | the loop: hard cut to frame 0 (1.1), the sign out of 1.1's crop | 2.7 | sign, sticker, the stopping hand x < 470 |
+| 10.2 | kiosk, A (the plate without Don: `set/set_gemini/bagel_kiosk_gemini_picked.jpg`) | MS | Benny behind the counter, the sign with the FIND sticker above him, Zoe leaving | Benny → her leaving (right), then → his own phone | she walks off screen-right without looking up; his wave slows and stops; he takes out his own phone and searches for his own shop: the bagel icon → **0 RESULTS**. then the camera pushes in on his phone until it fills the frame exactly as in 1.1 (order 36b): the last image is his hand with 0 RESULTS, the same screen as frame 0 (grilled 23 Dec: "Benny searches for himself") | the loop: cut to frame 0, Don's hand on the same screen (the match cut) | 2.7 | phone screen readable at 270 and x < 470, y < 720; sign and sticker whole |
 
-> **Open (23 Dec):** with Don gone there is no phone in the foreground at the end, so the film no longer closes on 0 RESULTS. Tomas to pick: the stopped hand as the last image, or the 2.1b insert once more with the sticker added.
+> **Closed (Tomas, 23 Dec):** the last image is Benny searching for himself on his own phone, 0 RESULTS under his own FIND sticker. Needs one Gemini frame (order 35: Benny holding his phone, `find_screen` in code).
 
 ## Timing
 

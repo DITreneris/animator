@@ -40,3 +40,9 @@ Twelve more passers-by, drawn walking both ways (cells 1–4 left, 5–8 right; 
 | `waitress/` | **Zoe** | Gen Z waitress of the vegan café Downtimes; E04 2.1 and beat 10 (back the other way, a takeaway cup: needs a walk_R sheet with the cup) |
 | `yoga_teacher/` | **Mira** | the nervous yoga teacher of 35; E05 run 2 |
 | `mustard_man/` | **Mr. Mustard** | the quiet man in the mustard jacket; E05 run 2 |
+
+## Zoe with a takeaway cup (order 34, 23 Dec): E04 beat 10
+
+`waitress/cup_walk_R_01..04` (walking right, the cup in the hand that held the tote strap) and mirrored `cup_walk_L_01..04`,
+cut by `build_zoe_cup.py` from `src/34/34_take1.jpg` (picked: white gutters; take 2 has framed cells). The drawn ground line
+and the cool lavender floor shadows are erased first; small enclosed holes (sneaker highlights) are filled.

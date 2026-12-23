@@ -14,3 +14,9 @@ searching, all walking past.
 | End | E09 *Popular* | Don's standee | the same crowd comes again and STOPS, at Don's standee, all photographing it; behind them Benny, Otto and Flora wave at nobody. Only Don is ever found (canon: FIND always returns 0) |
 
 Every passer-by's phone shows that shop's sign icon and **0 RESULTS** (the same icon function as the sign).
+
+## The tag (Tomas, 23 Dec)
+
+After the passers-by, the owner searches for himself on his own phone: his own icon, **0 RESULTS**, under the FIND sticker he
+has just paid for. E04: Benny, last image of the film. ▸ Proposed for the next runs: Otto (E05) and Flora (E06) end the same
+way, so the tag becomes the gag's ending; to be confirmed per episode.
