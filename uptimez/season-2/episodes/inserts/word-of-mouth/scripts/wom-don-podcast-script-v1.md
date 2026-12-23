@@ -52,3 +52,12 @@ To check: E04 is Don's first sale at Benny's; here Benny is not in the picture a
 Board: `wom_don_podcast_board_v4.py`, 16 pictures; Ruby's pose `ruby_lipstick.py` (her own approved pictures joined: phone side #0, lipstick arm R16).
 1-2 as v3 · 3 Vale on the phone, Don beside him: "Ruby. A hundred a word?" · 4 Ruby, lipstick on her lips: "Mm-hm." · 5 $0 "Tell me everything." · 6 $300 "UptimeZ finds everyone!" · 7 $12,600, Vale into the phone: "Twelve thousand." · 8 Ruby jerks: a line of lipstick across her cheek · 9 $12,800 "I'm paying?!" · 10 "Who is?" · 11 $13,000 "My dad!" · 12 Father's room, the podcast on his TV, the bill: "What am I paying for?" · 13 the TV answers, Don: "And another thing!", $13,300 · 14 Father, his phone on the table: "How much for silence?" · 15 Vale: "Double." · 16 OFF AIR, PAID, Don goes on.
 For the film: smooth the joins of Ruby's smear pose (neck, tool edge). Length about 38-40 s; first to go if too long: 2 or 10.
+
+## After the outside audit of v4 (19:34, 8.7/10), proposals until Tomas says "darom"
+Pictures: `wom_don_podcast_audit_v5.py`.
+- **0:01:** Don raises a finger, Vale drops a bagel on it without a word. **Loop:** the last picture is Don's raised finger, OFF AIR; frame 0 is the same finger at the kiosk. 1-2 together 2.5-3 s.
+- The meter clicks once per word. 7: "Twelve-six." for $12,600, with a run of clicks for the hour. The paper bill says $100 PER WORD, no sum: the sum lives on the TV.
+- 8: the hand jerks, the eyes open, she listens on and does not notice. 11: panic turns into confidence on "dad".
+- Father: lids only (STORYLINE comedy rule 9), no eyebrow twitch.
+- After "Double.": SILENCE FEE $26,600 (2 x 13,300), then PAID. Vale presses the button that started the meter: the lamp and all sound go off. No cable: that needs a new hand.
+- Target 32-34 s; 30 only if a line goes (first: 10 joined to 9).
