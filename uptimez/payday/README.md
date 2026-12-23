@@ -34,6 +34,7 @@ Everything lands in `out/` (ignored). **Not in git:** the finished films (Tomas 
 | `world.py`, `shots.py`, `rigs.py` | the set, the lift, the rigs |
 | `gem_cut.py`, `gems.py` | hands and figures cut from the canon's Gemini libraries |
 | `garsas.py`, `muzika.py`, `sep.py` | effects and mix, the song, the stems |
+| `cover_payday.py` | the covers |
 | `chk.py` | frame count, the seam, single-frame jumps |
 
 `art/rankos_1.jpg` is Tomas's Gemini sheet of the loading hands. The effects are synthesised; the one recording is Sofía's "Ew." from S2 E01.
@@ -46,6 +47,13 @@ Everything lands in `out/` (ignored). **Not in git:** the finished films (Tomas 
 - The clunk climbs the three floors as one wave, with no shake of the whole frame.
 - The neon: the break blows it out from Z up to U; on the way down it lights letter by letter and burns over the seam.
 
+## Covers (picked by Tomas, 23 Dec)
+
+- A: `covers/cover_payday_teamwork.png`, **TEAMWORK.**
+- B: `covers/cover_payday_working.png`, **STILL WORKING.**
+
+`python3 src/cover_payday.py teamwork working` (needs `fonts/LilitaOne-Regular.ttf` installed). The script also holds an unused spare, `ew`.
+
 ## Open
 
-Covers (one per version); a listen on a phone: the choir's "Uptime Z" at 18 s in A, "Uptime" at 17 s in B.
+A listen on a phone: the choir's "Uptime Z" at 18 s in A, "Uptime" at 17 s in B.
