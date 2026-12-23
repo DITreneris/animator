@@ -18,7 +18,7 @@ WALL = cv2.imread(os.path.join(S2, "characters", "ruby_library", "ruby_R11.png")
 
 def ruby(n, k=.76, x=-72, y=262, head=True):
     """her library picture with its own studio, moved left; the wall and the sofa go on to the right."""
-    r = cv2.imread(os.path.join(S2, "characters", "ruby_library", "ruby_%s.png" % n)); r = cv2.copyMakeBorder(r, 0, 500, 0, 700, cv2.BORDER_REPLICATE); s = WALL[:1920, 780:1078]; r[:1920, 1080:1080 + 298] = s[:, ::-1]; r[:1920, 1378:1676] = s; r[1080:, 870:] = np.concatenate([WALL[1080:], np.repeat(WALL[-1:], len(r) - 1920, 0)])[:, 860:861]
+    r = cv2.imread(os.path.join(S2, "characters", "ruby_library", "ruby_%s.png" % n)); r = cv2.copyMakeBorder(r, 0, 500, 0, 700, cv2.BORDER_REPLICATE); s = WALL[:1920, 780:1078]; r[:1920, 1080:1080 + 298] = s[:, ::-1]; r[:1920, 1378:1676] = s; r[1080:, 835:] = np.concatenate([WALL[1080:], np.repeat(WALL[-1:], len(r) - 1920, 0)])[:, 830:831]
     o = cv2.warpAffine(r, np.float32([[k, 0, x], [0, k, y]]), (W, HH), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     if head:
         o[:240] = HEAD
