@@ -98,24 +98,28 @@ def vector(fn):
 
 HIGHFIVE_PALM = [None]
 HF = [(100, -70), 880, 1402]   # Tomas 13 Dec (B, 1 ok): MY AI walked off onto the sofa's seat with the laptop
+HF_SHAPE = ['fan']               # v6 shot 4 (opt-in): the palm's shape ('fan' up for the high five, 'palm' turned over, begging)
 PIG_SILL_X = [700]               # Tomas 13 Dec: the pig on the windowsill (left part, clear of MY AI's head on the sofa)                                                                    # the high-five palm's direction from his shoulder; MY AI's x on the desk
 
 
-def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
+SILL_BOARD = [(-120, 240)]                                                                # v6 opt-in (round 2): the sill board's left offset and width from the pig (v5: -120, 240)
+
+
+def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0, hoody_dy=0, hoody_gaze=0):
     """Shots 3-4: Hoody up behind the desk, his palm up for the high five; (3) MY AI on the desk, the shut laptop under its arm,
     turning away; (4) the room empty, the palm still up. The pig on the windowsill (Tomas 13 Dec)."""
-    D = SC.DESK; bg(c, 'home'); x, gy, s = SC.CHAIR_X, SC.FLOOR_Y, HS
+    D = SC.DESK; bg(c, 'home'); x, gy, s = SC.CHAIR_X, SC.FLOOR_Y - hoody_dy, HS                 # hoody_dy (T6, opt-in, 0 = as before): his leap onto his toes
     SILL = SC.WIN[1] + SC.WIN[3] + 14                                                    # the sill's top (scene.py: rr at y + h + 14)
     pk = g2.PIG_K * .75; px, py = PIG_SILL_X[0], SILL + 26 - 74 * pk                                   # Tomas 13 Dec: the pig on the windowsill, not in front of his chest
-    rr(c, px - 120, SILL - 3, 240, 20, 6); fs(c, hx('d9c2a0'), 5)                          # stage 8 (mute test: 3 of 3 read the pig as floating away): a sill board under it, deep enough to read
+    rr(c, px + SILL_BOARD[0][0], SILL - 3, SILL_BOARD[0][1], 20, 6); fs(c, hx('d9c2a0'), 5)                          # stage 8 (mute test: 3 of 3 read the pig as floating away): a sill board under it, deep enough to read
     ell(c, px, SILL + 2, 56, 6); c.set_source_rgba(.1, .12, .2, .32); c.fill()            # its contact shadow on the sill
     P.piggy_bank(c, px, py, pk)                                                            # a little smaller: it is on the far wall, out at the sill's right end
     neck = gy - 476 * s; shL, shR = (x - (92 * 1.1 * s - 14 * s), neck + 18 * s), (x + (92 * 1.1 * s - 14 * s), neck + 18 * s); L = (112 + 104) * s
     tR = g2.reach(shR, (shR[0] + HF[0][0], shR[1] + HF[0][1]), .88, L)                                 # hands round: the palm up for the high five, the elbow bent and out
     tL = g2.reach(shL, (shL[0] - 25, shL[1] + 100), .80, L)                                 # the other arm down at his side
     CV.FREE.clear(); CV.FREE.update({1: (tR, g2._lowbend(shR, tR, 112 * s, 104 * s, 1), None, 1), -1: (tL, g2._lowbend(shL, tL, 112 * s, 104 * s, -1), 'mitt', 1)})
-    CV.hoody2(c, x, gy, s, expr, 'light', arms=('free', 'free')); CV.FREE.clear()
-    g2.hoody_arm(c, shR, tR, s, 'fan', -1, q=1, hk=.94)                                   # the audit: the palm 6 % smaller, drawn over the rig's sleeve
+    CV.hoody2(c, x, gy, s, expr, 'light', gaze=hoody_gaze, arms=('free', 'free')); CV.FREE.clear()      # hoody_gaze (T6, opt-in, 0 = as before)
+    g2.hoody_arm(c, shR, tR, s, HF_SHAPE[0], -1, q=1, hk=.94)                             # the audit: the palm 6 % smaller, drawn over the rig's sleeve. HF_SHAPE: v6 shot 4 (opt-in)
     HIGHFIVE_PALM[0] = tR
     c.save(); c.rectangle(0, D['top'] + 2, D['x1'] + 20, H); c.clip(); SC.home(c); c.restore()
     if robot:
@@ -127,10 +131,10 @@ def m_home_highfive(c, robot=True, expr='greedy', robot_dx=0):
         c.save(); c.translate(hp[0] + 6, hp[1] - 40); c.rotate(-1.35); P.laptop(c, 0, 0, .42, 'shut'); c.restore()
     neck = gy - 476 * s; return (x + (92 * 1.1 * s - 14 * s) + 140 * s, neck + 18 * s - 160 * s)    # the palm
 
-def eva_on_steps(c, expr='amused', shades=True):
+def eva_on_steps(c, expr='amused', shades=True, tilt=0.0, glint=None):
     """Hands round: g2.eva_steps, the one seated-Eva staging for shots 13 and 14."""
     step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4; seat_y = SC.STEPS_TOP + step; feet_y = SC.STEPS_TOP + 3 * step + 26
-    g2.eva_steps(c, SC.STREET_MARKS['eva_seat'][0] - 30, seat_y, feet_y, expr, shades)
+    g2.eva_steps(c, SC.STREET_MARKS['eva_seat'][0] - 30, seat_y, feet_y, expr, shades, tilt, glint)
 
 def m_shot12(c):
     """Eva at the casino door, alone, the shades in her hand; the women and MY AI gone inside (the door lit)."""
@@ -152,11 +156,15 @@ def seam_cam(claw):
     return (SEAM_Z, claw[0] - (SEAM_PT[0] - W / 2) / SEAM_Z, claw[1] - (SEAM_PT[1] - H / 2) / SEAM_Z)
 
 
+M14_LIFT = [0.0]                                                                          # v6 P2 14 (opt-in): master px the pincer lifts the bill up out of the cup (MY AI stays where it stood)
+M14_FREE = [None]                                                                         # v6 P2 shot 14 (opt-in): (dx, dy) in AS units from (rx, rgy - 280 AS): its free hand's target (the point at itself)
+
+
 def m_shot14(c):
     """MED: Hoody on the steps, the $100 in his cup (bitter); Eva beside him with the shades; MY AI stands on the step, whole,
     its claw (gold bracelet on that wrist) pinching the bill's top. Camera 1.1, as frame 0: the claw and bill at frame 0's size."""
     bg(c, 'street'); eva_on_steps(c, 'amused')
-    mouth = g3.hoody_on_steps(c, 'bill', 'deflated')
+    mouth = g3.hoody_on_steps(c, 'empty' if M14_LIFT[0] else 'bill', 'deflated')   # v6 P2 14: lifted, the note is drawn once (by the pincer's pass)
     step = (SC.STEPS_BOT - SC.STEPS_TOP) / 4; seat_y = SC.STEPS_TOP + step
     bt = g3.LAST_CUP[0]; k_ = g2.CUP_K_HELD
     top = (bt[0] + P.CUP_BILL_DX * k_, bt[1] - 150 * k_ - 110 * P.SEAM_BILL_K + 6)            # G5: the note's top edge, as frame 0's grip (slot - 110 kb + 6)
@@ -173,12 +181,19 @@ def m_shot14(c):
             hp = g3.ST_.hand_rot(rx, rgy, AS, -1, (a1, a2), -.06, None); d = math.hypot(hp[0] - hand_t[0], hp[1] - hand_t[1])
             if d < fine[0]: fine = (d, (a1, a2), hp)
     b = fine
+    L_ = M14_LIFT[0]
+    if L_: b = g3.solve_fine(rx, rgy, AS, -1, (hand_t[0], hand_t[1] - L_), -.06)       # v6 P2 14: the same spot, the hand higher
     ell(c, rx, rgy + 2, 70, 11); c.set_source_rgba(.1, .12, .2, .28); c.fill()                     # its contact shadow on the step
-    AI.myai(c, rx, rgy, AS, eye='happy', arms=(None, g2.ROBOT_REST), rot=-.06, look=(-16, 6))      # C: the reaching arm drawn once, below, as frame 0's
-    BL.bling(c, rx, rgy, AS, arms=(b[1], g2.ROBOT_REST), rot=-.06, shades=False, bracelet=False)
+    fr = g2.ROBOT_REST
+    if M14_FREE[0]:                                                                      # v6 P2 14: the free arm to its chest; (dx, dy[, u]): u 0..1 from its resting hand to the target
+        tx, ty = rx + M14_FREE[0][0] * AS, rgy - 280 * AS + M14_FREE[0][1] * AS; u_ = M14_FREE[0][2] if len(M14_FREE[0]) > 2 else 1.0
+        h0 = g3.ST_.hand_rot(rx, rgy, AS, 1, g2.ROBOT_REST, -.06, None)
+        if u_ > 0: fr = g3.solve_fine(rx, rgy, AS, 1, (h0[0] + (tx - h0[0]) * u_, h0[1] + (ty - h0[1]) * u_), -.06)[1]
+    AI.myai(c, rx, rgy, AS, eye='happy', arms=(None, fr), rot=-.06, look=(-16, 6))      # C: the reaching arm drawn once, below, as frame 0's
+    BL.bling(c, rx, rgy, AS, arms=(b[1], fr), rot=-.06, shades=False, bracelet=False)
     hd = b[2]
     P.pincer(c, hd[0], hd[1], AS, ang, 'back')                                           # the back finger, then the note again over it (the cup's own pass, same place), the arm, the front finger
-    c.save(); c.translate(*bt); c.scale(k_, k_); c.rectangle(-400, -900, 800, 750 + 4); c.clip(); P.bill(c, P.CUP_BILL_DX, -150, P.SEAM_BILL_K / k_, math.pi / 2); c.restore()
+    c.save(); c.translate(*bt); c.scale(k_, k_); c.rectangle(-400, -900, 800, 750 + 4); c.clip(); P.bill(c, P.CUP_BILL_DX, -150 - L_ / k_, P.SEAM_BILL_K / k_, math.pi / 2); c.restore()
     g2.robot_arm_v2(c, rx, rgy, b[1], -.06)
     c.save(); BL._frame(c, rx, rgy, AS, -.06, None, 0); BL.bracelet_local(c, b[1], -1); c.restore()        # the loop's sign: the bracelet on the pinching wrist
     P.pincer(c, hd[0], hd[1], AS, ang, 'front'); CLAW14[0] = hd
@@ -186,6 +201,9 @@ def m_shot14(c):
     REPORT[('14', 'claw to bill top', 'px')] = round(b[0], 1)
 
 # ------------------------------------------------------------------ bubbles
+BUBBLE_HI = [None]                                                                        # v6 P2 14 (opt-in): a word in the bubble set on a yellow pill
+
+
 def bubble(c, text, size, tip, cx, cy):
     c.save(); c.select_font_face('Lilita One'); c.set_font_size(size); e = c.text_extents(text); c.restore()
     w, h = e.width + 90, size * 1.12 + 56
@@ -196,6 +214,10 @@ def bubble(c, text, size, tip, cx, cy):
         by = cy + h / 2 - 10 if tip[1] > cy else cy - h / 2 + 10
         c.move_to(cx - 30, by); c.line_to(*tip); c.line_to(cx + 30, by); c.close_path(); fs(c, hx('ffffff'), 6)
     rr(c, cx - w / 2, cy - h / 2, w, h, 40); fs(c, hx('ffffff'), 6)
+    if BUBBLE_HI[0] and BUBBLE_HI[0] in text:                                            # v6 P2 14 (opt-in): one word on a yellow pill (the bar's ITS MONEY yellow), ink text over it
+        c.save(); c.select_font_face('Lilita One'); c.set_font_size(size); x0 = cx - e.width / 2 - e.x_bearing
+        i = text.index(BUBBLE_HI[0]); a = c.text_extents(text[:i]).x_advance; wd = c.text_extents(BUBBLE_HI[0]); c.restore()
+        rr(c, x0 + a + wd.x_bearing - 3, cy - size * .58, wd.width + 6, size * 1.1, size * .25); fs(c, hx('ffd43b'), 4)
     SC.text(c, text, cx, cy, size, INK)
     return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
 
@@ -221,7 +243,7 @@ def shots():
         (4, 'HOME CU: his palm (doubt)', vector(lambda c: m_home_highfive(c, False, 'doubt')), (2.0, 500, 1000), 'ITS MONEY', {'Hoody': HO_H, 'palm': (557, 986)}, [], False),
         (5, 'STREET WIDE: the coin', s5, (1.0, 540, 960), 'ITS MONEY', {'Hoody': (360, 1150)}, [], False),
         (6, 'STREET MED: car pulls up (disbelief)', drive, (1.7, 762, 1150), 'ITS MONEY', {'MY AI': (740, 1065), 'Eva': (555, 1044)}, [], False),
-        (7, 'Eva CU in the car', vector(lambda c: g3.T3_frame('drive', car_dx=g3.ACT_DX[0])), (2.4, 800, 1060), 'ITS MONEY', {'Eva': (695, 1044)}, [], False),   # 17 Dec: the car stopped 140 px right (shots 6-9)
+        (7, 'Eva CU in the car', vector(lambda c: g3.T3_frame('drive', car_dx=g3.ACT_DX[0])), (2.2, 790, 1080), 'ITS MONEY', {'Eva': (695, 1044)}, [], False),   # 17 Dec: the car stopped 140 px right (shots 6-9)
         (8, 'STREET MED: the theft (aghast)', vector(lambda c: g3.T3_frame('up')), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_8, 'MY AI': RO_8}, [('Reinvesting.', 'MY AI', (760, 760))], False),
         (9, 'STREET MED: car pulls away right', vector(lambda c: g3.T3_frame('leave', car_dx=40)), (1.0, 540, 960), 'ITS MONEY', {'Hoody': HO_8, 'MY AI': (905, 1010)}, [], False),
         (10, 'CASINO insert: coin in', casino, (1.0, 540, 960), 'ITS MONEY', {}, [], False),

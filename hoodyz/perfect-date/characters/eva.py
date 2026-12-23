@@ -36,6 +36,7 @@ BACK = [(-98, -40, 54), (-62, -98, 56), (0, -120, 60), (62, -98, 56), (98, -40, 
 FRINGE = [(-74, -64, 30), (-36, -82, 32), (8, -86, 32), (50, -72, 30), (80, -44, 24)]
 
 def eva_head(c, x, y, s, expr='evacalm', gaze=0, tilt=0, blink=False, op=0):
+    if not blink and K.FRAME[0] is not None: blink = K.blinking(K.FRAME[0], 7)           # opt-in (MMR v5 stage 10): she blinks on the film's clock
     c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s)
     for b in BACK: ell(c, *b[:2], b[2], b[2])
     c.set_source_rgb(*INK); c.set_line_width(16); c.stroke()

@@ -15,3 +15,8 @@ def arm_key(shL, s, out_deg, elbow_deg):
     H = min(cands, key=lambda p: p[0])                                                  # the outer one (further from his body)
     return H, E
 KEYS = {0: (12, 170), 32: (20, 150), 36: (28, 128), 44: (34, 104), 64: (32, 112)}     # (upper arm out deg, elbow deg): the elbow clear of the torso edge
+
+
+GAP = (143, 150)   # Tomas 19 Dec (D5 A): between a hanging arm (>= 150, a rest pose) and the canon corridor (<= 145) no in-between
+def no_gap(ed):    # frame may sit in the gap; such a frame bends to 143 (the keys are unchanged)
+    return GAP[0] if GAP[0] < ed < GAP[1] else ed

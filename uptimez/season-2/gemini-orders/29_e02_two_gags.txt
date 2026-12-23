@@ -1,0 +1,101 @@
+ORDER 29 - E02 "Risen": two studio gags, Gemini keys and Runway takes (22 Dec 2026, DRAFT)
+
+Format 9:16, 1080x1920. One camera for all keys: never let Gemini reframe. One picture per request, two takes each.
+Order matters: 29-2, 29-3 and 29-4 each start from the picture you kept before.
+
+THE HALO IS OURS (Tomas, 22 Dec): Gemini and Runway never see it. All keys are made without the gold disc; the halo is laid
+over the finished takes here, behind the bald man, always in the same place. If a picture comes back with a disc or a
+glow behind his head, make it again.
+
+  key    attach                         becomes
+  29-1   29-1_work_clean.png            Don touches the window      (gag 2, first frame)
+  29-2   your kept 29-1                 calm two-shot               (after the blast; the loop)
+  29-3   your kept 29-2                 Don leans to the microphone (gag 1, first frame = film frame 0)
+  29-4   your kept 29-3                 the blast                   (gag 1, last frame)
+  29-5   29-5_work_clean.png            the backdrop is gone        (gag 2, last frame; only a tidy-up)
+
+======================================================================
+STATUS 22 Dec, 22:55: all five keys exist (kadrai/29-N_kept.png), from Tomas's eight pictures. 29-3 and 29-4 came back in the
+storeroom and were put back before the city window here; the headset's band was taken off in 29-1 and 29-2; 29-5 = his
+storeroom with the approved worried Don. 
+
+DONE 23:05: Nano Banana 3 in Runway refused the vest (third-party filter, refunded); the vest is redrawn open here:
+29-3_kept_v2.png and 29-4_kept_v2.png are the frames for take R1.
+Take R2 (29-1 to 29-5, Seedance 2.6, 5 s, 160 credits) is good: wobble 0.5 s, fall 1.75-2.4 s, dust to 3.3 s, then a hold.
+The halo is laid over it here: R2_halo_v1.mp4.
+Take R1 (29-3_v2 to 29-4_v2, 4 s, 128 credits) is good: the blast at 1.0 s, Don does not react; the take drew thin wind
+lines from Don's face, taken out here. R1_halo_v1.mp4. Used: 0.5-2.5 s. Both gags in film order: E02_gagai_perziura_v1.mp4.
+
+======================================================================
+PROMPT 29-1 (attach 29-1_work_clean.png)
+Edit this image. Remove the word "WOBBLE!" and every loose motion line and squiggle around the window, the woman's
+hair and the man's hand, and paint the city view cleanly where they were. The bald man's open hand rests flat against
+the window beside him. Behind his head there is only the city: finish the buildings and the evening sky there so they
+match the rest of the window, with clean dark outlines around his head, his curl and his headset. Give the woman short, neat ruby-red nail polish on both hands. Everything else stays exactly the same: both
+faces, hairstyles, clothes, the gold watch, the microphone, the headset, the armchairs, the table with two red mugs,
+the red floor, the colours, the thick dark outlines, the framing. Same size image, vertical 9:16. No text anywhere. The bald man has no nose; do not add one.
+
+PROMPT 29-2 (attach your kept 29-1)
+Edit this image. Change only the bald man: he sits upright in the armchair, both forearms resting on the armrests, his
+head upright, with a proud, happy, open smile, looking at the woman. Everything else
+stays exactly the same: the woman, her smile and her hand with the microphone, the window and the city,
+the furniture, the floor, the colours, the outlines, the framing. Same size image, vertical 9:16. No text. The bald man has no nose; do not add one.
+
+PROMPT 29-3 (attach your kept 29-2)
+Edit this image. Change only the bald man: he leans far forward and to the left from the hips, smiling eagerly, so
+that the small microphone of his headset is a finger's width from the woman's hand microphone. One hand holds his
+armrest, the other rests on his knee. Where his head was there is now only
+the city in the window. The woman keeps her pose, her smile turns slightly uneasy. Everything else stays exactly the same,
+including the framing. Same size image, vertical 9:16. No text. The bald man has no nose; do not add one.
+
+PROMPT 29-4 (attach your kept 29-3)
+Edit this image. A loud microphone squeal has just hit the woman like a strong wind coming from the microphone: all
+her long red hair is blown straight back to the left, her eyes are wide open, her mouth is open in shock, and she is
+pressed back into her armchair. She still holds the microphone in the same hand, in the same place. The bald man has
+not noticed anything: same leaning pose, same happy smile. The two red mugs on the table are tilted. Everything else
+stays exactly the same, including the framing. No lightning, no sound waves, no speed lines,
+no text. Same size image, vertical 9:16. The bald man has no nose; do not add one.
+
+PROMPT 29-5 (attach 29-5_work_clean.png)
+Edit this image, a small tidy-up only. Redraw the big wooden crate behind the bald man so it matches the drawing style of
+the other wooden crates in the room, and let the metal chairs beside it end naturally behind it. Paint the grey concrete
+floor cleanly between the bald man's arm, the table and the man in the cap. Clean dark outlines around the bald man's
+head, his curl, his headset and his open hand. Everything else stays exactly the same: all three people, their faces and
+hands, the clothes, the armchairs, the table with two red mugs, the picture lying on the floor, the pipes, the red
+floor, the framing. Same size image, vertical 9:16. No text. The bald man has no nose; do not add one.
+
+CHECK BEFORE KEEPING
+- the chairs, table and floor have not moved from key to key (flick between the two pictures);
+- each person has two arms and two hands, five fingers; no broken elbow;
+- no gold disc, no halo and no glow in any picture; 29-4: Don is still smiling;
+- 29-5: no stick; the city picture is not in front of the chairs;
+- no letters; Don has no nose and no band over his head; Ruby keeps her hairband and the side lock.
+
+======================================================================
+RUNWAY (Seedance 2.6, 720p, 9:16, native audio off; at most two pictures per request)
+Prices from our 20 Dec ledger: 4 s = 128 credits, 5 s = 160. Check the price before each yes.
+
+TAKE R1, gag 1 "the microphone", 4 s. First frame: 29-3_kept_v2.png. Last frame: 29-4_kept_v2.png.
+Flat 2D cartoon, paper cut-out, thick dark-brown outlines, flat colours. Locked static camera, no zoom, no pan. For the
+first 0.5 s the bald man leans a little closer to the microphone, smiling. At about 0.6 s a strong burst of air comes
+from the microphone: the woman's long red hair is thrown straight back to the left and flutters, her eyes and mouth
+open wide, she is pushed back into her chair. The two mugs rattle. The bald man does not react and keeps smiling. From
+2.5 s everyone holds still. The window, the chairs and the table do not move. Keep faces, hands, clothes
+and the room exactly as drawn. No new people, no text.
+  We use about 1.5 s of it. Then a hard cut to 29-2: her hair is perfect again, she smiles and asks.
+
+TAKE R2, gag 2 "the backdrop", 5 s. First frame: kept 29-1. Last frame: kept 29-5.
+Flat 2D cartoon, paper cut-out, thick dark-brown outlines, flat colours. Locked static camera, no zoom, no pan. The city
+window behind them is only a painted board. At about 0.5 s the bald man presses it with his hand and the whole board
+wobbles, then stands still. At about 1.8 s he touches it again with one finger. At about 2.2 s the board tips
+backwards, away from the camera, and falls flat behind the chairs with a puff of dust, showing the concrete storeroom and the man in
+the cap behind it. The bald man pulls his hand back. From 3.5 s everyone
+holds still; the woman turns to the camera and keeps smiling. The chairs, the table and the two people do not move
+from their places. Keep faces, hands, clothes exactly as drawn. No text.
+
+THE HALO, laid over the takes here (no credits)
+- one place for the whole film, the place in the picture Tomas approved (29-5_kept.png): centre 915, 651, radius 157;
+- halo_A_clean.png until the board falls; halo_B_tape.png and halo_pole.png from the moment the board starts to fall;
+- the bald man is cut out frame by frame and stays in front; when he leans to the microphone the halo stays, empty.
+
+Send the takes back as files: the cut, the speed, the captions and the sound are done here.

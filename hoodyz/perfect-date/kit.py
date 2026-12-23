@@ -121,7 +121,9 @@ def _hair(c, hair, vol, bob):
     bl = [(x * (1 + (vol - 1) * .55), y * vol - (vol - 1) * 30, r * (1 + (vol - 1) * .8)) for x, y, r in BLOBS]
     if vol > 1.1: bl += [(-130, 20, 38), (132, 22, 36), (-118, 60, 30), (120, 62, 28)]   # '80s volume over the ears
     return bl
+FRAME = [None]                                                        # opt-in (MMR v5 stage 10): a film's frame clock; heads that get no f blink and bob by it. None = as before
 def hoodyz_head(c, x, y, s, era=2026, expr='calm', f=0, rot=0, op=0, gaze=0, blink=None):
+    if FRAME[0] is not None and f == 0: f = FRAME[0]
     E = ERA[era]; hair = E['hair']
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     bob = math.sin(f * .5) * 2

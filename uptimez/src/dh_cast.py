@@ -37,6 +37,9 @@ LOOK_GAIN = [4]                                           # opt-in (Noir 5, 30 N
 MOUTH_CODE = [None]                                       # opt-in (episode 13, 23 Nov): a lip-sync mouth (iwry_mouths code) this drawing
 
 
+FATHER_LID = [None]                                     # opt-in (E01 board v3): the upper lid's height; None = as before
+
+
 def _father_face(k, x, y, face, look, glasses=False, seed=0):
     """v2 (21 Nov, after the design review): he does less. Half-closed lids, grey brows level (not pressed into a
     frown), a short flat mouth. face: "hard", "talk" (the mouth opens a little), "brow" (his left brow goes up: the only
@@ -50,9 +53,10 @@ def _father_face(k, x, y, face, look, glasses=False, seed=0):
         ellipse(k, x + sx, y, 10, 8.5, (1, 1, 1), seed + sx, shadow=False, lw=2)
         ellipse(k, x + sx + lx * LOOK_GAIN[0], y + 1.5 + ly * 3, 4.3, 4.3, INK, seed + sx + 1, shadow=False, outline=False)
         c.set_source_rgb(*SKIN_F)                           # the upper lid, half down
-        c.rectangle(x + sx - 12, y - 11, 24, (9.5 if not low else 7.5) if not BLINK[0] else 20.5); c.fill()
+        lid = FATHER_LID[0] if FATHER_LID[0] is not None else ((9.5 if not low else 7.5) if not BLINK[0] else 20.5)
+        c.rectangle(x + sx - 12, y - 11, 24, lid); c.fill()
         c.set_source_rgb(*INK); c.set_line_width(2.8); c.set_line_cap(1)
-        ly_ = y - 1.5 if not BLINK[0] else y + 8.5
+        ly_ = (y - 11 + lid) if FATHER_LID[0] is not None else (y - 1.5 if not BLINK[0] else y + 8.5)
         c.move_to(x + sx - 10.5, ly_); c.line_to(x + sx + 10.5, ly_); c.stroke()
         c.set_source_rgba(0.45, 0.30, 0.28, 0.5); c.set_line_width(1.8)         # a bag under each eye
         c.move_to(x + sx - 8, y + 11); c.curve_to(x + sx - 3, y + 14, x + sx + 3, y + 14, x + sx + 8, y + 11); c.stroke()

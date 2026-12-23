@@ -1,0 +1,10 @@
+ORDER 21 — the Client has swallowed (E10 cold open, last frame; 22 Dec)
+Attach: kiosk-pay-library/client_eat/01.png. One image, same size.
+
+PROMPT 21
+Edit this image: he has just swallowed. Both cheeks flat and normal (no bulge, no cheek crease line), mouth closed
+in a small smug, satisfied smile, eyes still closed, eyebrows relaxed. Everything else stays exactly the same:
+head size and position, hair, ears, jacket, crumbs, the hand with the bagel, the watch, the background, the light.
+No text.
+
+Check before keeping: nothing moved but the cheeks and the mouth (we lay it over frame 01 and warp between them).

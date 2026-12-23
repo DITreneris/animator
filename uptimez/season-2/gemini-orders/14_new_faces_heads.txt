@@ -1,0 +1,80 @@
+ORDER 14 — UptimeZ season 2: the four new faces, HEADS FIRST (22 Dec)
+DONE 22 Dec: take C picked for all four (s2-new-faces/14_heads_gemini_C_picked.jpg). Next: PROMPT 14b on take C.
+Attach, in this order:
+  1. s2-new-faces/14_heads_work.png   (the work frame: our four heads, drawn by our rigs)
+  2. s2-new-faces/14_heads_ref.png    (Don and the Client: style reference only)
+Two takes. Keep both. Name them 14_heads_gemini_A.png / _B.png.
+After that, one face per edit on the take Tomas picks (prompts 14b below).
+
+------------------------------------------------------------------------------------------------
+PROMPT 14 (paste as one message)
+
+Repaint ONLY the four heads in the FIRST image. Each head is the head of an existing character rig: keep every head
+in exactly the same place, at the same size and angle, on the same body. Do not change the bodies, clothes, colours
+below the chin, the background, the labels or the framing. The result must be the same 2100 x 720 image.
+
+The SECOND image is a style reference only: Don and the Client from the same TV series. Match their drawing style
+exactly. Do NOT copy their faces, do not add them to the image, and do not change them.
+
+STYLE (all four heads)
+- Flat 2D paper cut-out cartoon, exactly as the reference: thick dark-brown outlines of the same weight, flat solid
+  colours, at most one flat shadow shape per area, no gradients, no texture, no soft painting.
+- No anime, no glossy mobile-game look, no vector-mascot look, no realistic eyes, no shine in the eyes.
+- The same eye construction as the reference: white eye, dark round pupil, a clear outline. Change only the size,
+  the spacing, the upper lid and the brows.
+- Individual skull and jaw shapes. A little asymmetry. A nose on each head (the Client has one; Don has none: keep
+  the new faces between the two).
+- Neutral resting faces that already show who they are. Each is readable at 64 px.
+
+BENNY, the baker (left). Enormous, warm, a little lonely: wants people to notice his bagels.
+- Keep: white paper cap, thick moustache, the red neckerchief.
+- Wider, softer cheeks. Large round warm nose. Eyes about 10 % smaller than now, the upper lid covering 10 %.
+- Inner ends of the brows raised (hopeful). A small sincere smile under a slightly uneven moustache.
+- Ears a little bigger, sticking out slightly.
+
+DR. OTTO, the dentist (second). Proud of his smile; looks at people's teeth, not their eyes.
+- Keep: the round head mirror on its dark band, the light-blue scrubs, the mask pulled down under the chin,
+  the very white, too-wide smile with a small sparkle (his signature: the brightest thing on him).
+- Neat dark-brown hair with a side part under the band. No glasses.
+- Eyes normal size, wide open, a fixed professional stare (lid 0 %). Brows level and neat.
+- A small straight nose. Clean-shaven, a smooth well-kept face, about 45 years old.
+
+FLORA, the florist (third). Kind and anxious; straightens everything that is crooked, except her own hair.
+- Keep: the pink polka-dot headscarf, its knot OFF CENTRE on her right, the brown hair, the small gold earrings,
+  the green apron below.
+- A softer oval face. Eyes about 15 % smaller than now, the two upper lids at slightly different heights.
+- Only two or three clear lash strokes per eye. One brow slightly raised (worried).
+- A small visible nose. A gentle closed smile, a little asymmetric. A few small freckles.
+- ONE loose curl escaping the scarf on her forehead (her signature: it never stays straight).
+
+MR. VALE, the ad-agency head (right). 45-50, expensive, arrogant, secretly afraid of being unnecessary.
+- Keep: the charcoal suit and the TEAL SILK SCARF with small gold dots (his mark; do not turn it into a tie).
+- A longer, angular head with a defined narrow jaw. Chin slightly raised.
+- Black hair combed straight back, the hairline slightly receded, small grey temples. No spikes, no anime hair.
+- Small eyes (75 % of the others), heavy upper lids covering 40 %. One dark brow raised.
+- A long angular nose. A subtle one-sided smirk. A small crease on the chin. A slightly longer neck.
+- His neutral face says: "I am already disappointed."
+
+DO NOT
+- add hands, props, text, logos, badges or any other character;
+- change any head's size or position;
+- make any of them look like Don (bald, round, no nose) or the Client (stubble, heavy brows, broken nose).
+
+------------------------------------------------------------------------------------------------
+PROMPT 14b (after Tomas picks a take; one edit per person, the picked take attached)
+Four faces per person, by the sale's beats (characters/new-faces-v1.md). Keep the head, hair, hat and clothes
+pixel-identical; change only the eyes, brows and mouth.
+
+  Benny:    1 hopeful (the neutral) · 2 lights up (Don appears) · 3 excited (the sale) · 4 big smile (APPROVE)
+  Dr. Otto: 1 the smile · 2 stares at Don's teeth · 3 "Open." (mouth open, speaking) · 4 the smile, brighter
+  Flora:    1 kind · 2 spots a mess (one brow up, lips pressed) · 3 fixing (concentrated, tongue tip) · 4 relief
+  Vale:     1 arrogant · 2 ignores (eyes away, half closed) · 3 hidden worry (brows up a little, smirk held) ·
+            4 fakes not caring (eyes rolled to the side, the smirk)
+
+"Repaint only {NAME}'s face in this image as four copies side by side on the same background, faces 1-4 as listed:
+{LIST}. Same head, hair, hat, clothes and size in all four; only the eyes, brows and mouth change. The same flat
+paper cut-out style, the same outline weight, no shading, no shine."
+
+------------------------------------------------------------------------------------------------
+CHECK on the paints (before Tomas sees them): silhouette in black (all six still distinct), the face alone without
+the costume, the 64 px tile, next to Don and the Client ("no second artist"). The bodies come after the heads pass.

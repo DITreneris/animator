@@ -1,0 +1,25 @@
+Three prompts, one per key. Each time attach the same two files:
+  1. plant_3_4a_work.png  (the frame to edit, 1080 x 1920)
+  2. plant_3_4a_ref_sequence.png  (three black silhouettes, 1, 2, 3: the action only, not the style)
+Run each prompt in a new chat, so each key starts from the clean frame.
+
+---------------------------------------------------------------- KEY 1 (the box shown)
+Edit the first attached image, plant_3_4a_work.png. Keep everything exactly as it is (same size 1080 x 1920, same camera, same flat cartoon style with dark outlines, same colours, same lighting), except for these changes:
+- The coffee machine on the table: its flat top panel (where the two grey cups stand) is now a lid hinged at its back edge and swung open upward, about 70 degrees, so we see a dark opening on the machine's top. Move the two cups off onto the table beside the machine.
+- The bodyguard standing at the right, behind the table (black suit, sunglasses, earpiece): his right arm (the one nearer the machine) reaches over to the machine and his hand holds a small matte black box, about the size of a cigarette pack, with one tiny red light on its side, just above the open top. His fingers wrap round the box from below, thumb on top; the box is clearly in his hand. His face turns toward the machine.
+- The front bodyguard (left, hands folded) and everything else stay exactly the same.
+The second attached image, plant_3_4a_ref_sequence.png, shows the action as silhouettes (panel 1); copy only the action, not its black style. No text, no logos, no brand names.
+
+---------------------------------------------------------------- KEY 2 (the hand inside)
+Edit the first attached image, plant_3_4a_work.png. Keep everything exactly as it is (same size 1080 x 1920, same camera, same flat cartoon style with dark outlines, same colours, same lighting), except for these changes:
+- The coffee machine on the table: its flat top panel (where the two grey cups stand) is now a lid hinged at its back edge and swung open upward, about 70 degrees, so we see a dark opening on the machine's top. Move the two cups off onto the table beside the machine.
+- The bodyguard standing at the right, behind the table (black suit, sunglasses, earpiece): his right arm reaches over to the machine, bent at the elbow, and his forearm goes down into the open top: his hand is hidden inside the machine up to the wrist, the white shirt cuff just at the opening's edge. His face turns toward the machine.
+- The front bodyguard (left, hands folded) and everything else stay exactly the same.
+The second attached image, plant_3_4a_ref_sequence.png, shows the action as silhouettes (panel 2); copy only the action, not its black style. No text, no logos, no brand names.
+
+---------------------------------------------------------------- KEY 3 (the empty hand, the glance)
+Edit the first attached image, plant_3_4a_work.png. Keep everything exactly as it is (same size 1080 x 1920, same camera, same flat cartoon style with dark outlines, same colours, same lighting), except for these changes:
+- The coffee machine on the table: its flat top panel (where the two grey cups stand) is now a lid hinged at its back edge and swung open upward, about 70 degrees, so we see a dark opening on the machine's top. Move the two cups off onto the table beside the machine.
+- The bodyguard standing at the right, behind the table (black suit, sunglasses, earpiece): his right arm has just come out of the machine and is held above the open top, his hand open and empty, fingers spread, palm down. His head turns away from the machine to glance over his own shoulder toward the right edge of the picture, as if checking nobody saw. Nothing is in his hand.
+- The front bodyguard (left, hands folded) and everything else stay exactly the same.
+The second attached image, plant_3_4a_ref_sequence.png, shows the action as silhouettes (panel 3); copy only the action, not its black style. No text, no logos, no brand names.

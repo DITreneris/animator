@@ -1,0 +1,21 @@
+Edit the attached image hoody_sheet_P_work.png: a 4 x 4 sheet of close-ups of the same young man (his face at the top edge, a navy hoodie with white drawstrings and a front pocket, dark-blue jeans), one pose per cell, each cell about the object he holds. In every cell repaint ONLY his two hands (the skin-coloured parts past the dark navy cuffs) and the object they hold, so each hold reads clearly at a glance. The arms, sleeves and dark cuffs do not move; the object stays about where it is and about its size. Keep everything else exactly as it is: the same flat cartoon sticker style, the same thick near-black outlines, no shading, no gradients, the same pale peach skin colour as his face, the hoodie, the jeans, the grey background, the cell borders and the framing.
+
+His hands: simple, friendly cartoon hands in his round, cute style: a rounded palm, four short rounded fingers and a thumb, no nails, no knuckle lines, no wrinkles; each hand a little wider than its cuff; closed solid shapes with the same thick outline, no claws, no extra fingers. The rule for every held object: the object is drawn first and the fingers lie ON ITS FRONT, wrapping round its edge; the thumb is on the near side or behind; the object never floats beside the hand and never covers the fingers. The objects: a plain white paper coffee cup with no lid and no logo; a gold coin with a "$"; a green paper banknote with "100" in two corners and a "$" seal (no real money design); a banded stack of those notes; a pink piggy bank with a coin slot on its back; a phone with a pale blue screen; a closed grey laptop; a slot machine lever with a red ball knob. No other text, no logos.
+
+The cells, left to right, top to bottom:
+1. One hand holds the paper cup upright by its middle at his hip, the fingers wrapped round the cup's front. The other hand hangs relaxed.
+2. Both hands hold the paper cup upright in front of his belly: one hand round its middle, the other under its bottom.
+3. One hand holds the paper cup UPSIDE DOWN by its bottom, its open mouth pointing down; directly under the mouth the other hand is open, palm up, empty. Nothing falls.
+4. One hand pinches the gold coin between the thumb and the index finger in front of his belly, the coin's face fully visible, the other fingers curled. The other hand hangs relaxed.
+5. One open hand, palm up, with the gold coin lying flat on the palm. The other hand hangs relaxed.
+6. Both hands cupped together in front of his belly, palms up, like a bowl; three gold coins fall into them from above.
+7. One hand pinches the banknote by one corner between the thumb and the index finger, the note hanging from the fingers, fully visible. The other hand hangs relaxed.
+8. Both hands hold the banknote stretched flat in front of his belly, one hand pinching each short end, the note's face fully visible between them.
+9. One open hand, palm up, holds the banded stack of notes; the thumb of the other hand rests on the top note.
+10. One hand holds three banknotes fanned out like playing cards, the thumb on the front at their base. The other hand hangs relaxed.
+11. Both arms hug the piggy bank against his belly: the hands meet on the pig's front, the fingers spread on it.
+12. Both hands hold the piggy bank UPSIDE DOWN in front of his chest, one hand on each side of the pig, shaking it; one gold coin falls out of the slot below.
+13. One hand holds the phone upright, the palm behind it, the thumb on its side, the fingers round the far edge; the screen fully visible. The other hand hangs relaxed.
+14. The closed laptop is tucked upright under one arm against his side; that hand holds its bottom edge, the fingers under it. The other hand hangs relaxed.
+15. One hand grips the red ball knob at the top of the slot machine lever: the fingers wrap round the ball from the front, the thumb on top. The other hand hangs relaxed.
+16. Both hands hold the piggy bank out in front of his belly, one hand under each side of the pig, the fingers wrapped up round its belly.

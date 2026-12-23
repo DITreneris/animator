@@ -135,7 +135,8 @@ def scene(k, cam):
 
 
 def still(cam, out=None):
-    s = cairo.ImageSurface(cairo.FORMAT_RGB24, 540, 960)
+    import rv_scale
+    s = rv_scale.surf(cairo.FORMAT_RGB24)                # 21 Dec: 540 x 960, or natively 2x for the master
     k = Ctx(cairo.Context(s), 0)
     k.c.set_source_rgb(1, 1, 1); k.c.paint()
     scene(k, cam)

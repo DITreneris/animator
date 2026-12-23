@@ -1,0 +1,17 @@
+Make ONE sheet of 12 heads, 4 across and 3 down, exactly like the attached don_faces_30-41.png: the same paper background, the same head, headset, curl, navy vest, flag tie and badge in every cell, the same size and framing per cell, and a short red label in each cell's top-left corner (the number and the name given below). Only the face (eyes, eyebrows, mouth, and tears or blush where named) changes from cell to cell. The face style is his own, as in don_faces_30-41.png: white eyes with a thick dark outline and round dark pupils, short thick dark brows, a simple mouth, no nose. Where a face says 'same', it keeps the eyes and brows of the cell before it EXACTLY and changes only the mouth. Where a face names a gaze, both pupils look that way (left and right as you look at the picture).
+
+The 12 cells, left to right, top to bottom:
+1. "78 SMITTEN closed": dreamy half-closed eyes, a pink blush on both cheeks; a closed shy smile. Gaze: both pupils UP and to the LEFT.
+2. "79 SMITTEN half": same; mouth half open. Gaze: both pupils UP and to the LEFT.
+3. "80 SMITTEN open": same; mouth open. Gaze: both pupils UP and to the LEFT.
+4. "81 INVESTOR closed": satisfied investor: upper lids half down, one brow a little higher, calm (NOT angry, NOT bulging eyes); a small closed pleased smile. Gaze: both pupils to the LEFT of the image.
+5. "82 INVESTOR half": same; mouth half open. Gaze: both pupils to the LEFT of the image.
+6. "83 INVESTOR open": same; mouth open, rounded ('mar-'). Gaze: both pupils to the LEFT of the image.
+7. "84 IN LOVE WITH THRONE closed": dreamy half-closed eyes, a pink blush on both cheeks, brows raised; a closed proud smile. Gaze: both pupils UP and to the RIGHT.
+8. "85 IN LOVE WITH THRONE half": same; mouth half open. Gaze: both pupils UP and to the RIGHT.
+9. "86 IN LOVE WITH THRONE open": same; mouth open. Gaze: both pupils UP and to the RIGHT.
+10. "87 SCHEMING QUESTION closed": half-lidded eyes, one brow raised high, the other flat; mouth closed. Gaze: both pupils UP and to the RIGHT.
+11. "88 SCHEMING QUESTION half": same; mouth half open. Gaze: both pupils UP and to the RIGHT.
+12. "89 SCHEMING QUESTION open": same; mouth open, a small 'oo'. Gaze: both pupils UP and to the RIGHT.
+
+Return one picture the size and layout of don_faces_30-41.png.

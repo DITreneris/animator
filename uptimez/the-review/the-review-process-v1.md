@@ -50,7 +50,7 @@ E16 was set to finish under process v1 (29 Nov). The audit shows v1's prose budg
 | **P5** | Animation, by risk | segment renders in this order: (1) 0:00–0:04 seam and fall (M1), (2) 6.1–6.10 the silence (M4/M5), (3) 3.3–3.8 machine and catch (M2), (4) the rest | all gates on every drawing; before/after strips; 10 fps strip on every hand action | 3 per segment | per segment |
 | **P6** | Rough cut | full film 540 with sound | G5; 3 cold viewers, words on; same people as P2 if possible | — | **S4** |
 | **P7** | Polish | numbered fix lists, segment renders | each fix seen in the render | 5 | — |
-| **P8** | Master, cover, close | 1080 master, cover (`/cover`), film doc as built, lessons, INDEX/STORYLINE row 16, CANON rows for new props, tag `uptimez-approved-16` | G5 on final AAC; clean-checkout rebuild; cover at 120 px | — | **S5** |
+| **P8** (**closed 22 Dec**: master v12b, cover A2, lesson 305, INDEX/STORYLINE row 16, tag `uptimez-approved-16`) | Master, cover, close | 1080 master, cover (`/cover`), film doc as built, lessons, INDEX/STORYLINE row 16, CANON rows for new props, tag `uptimez-approved-16` | G5 on final AAC; clean-checkout rebuild; cover at 120 px | — | **S5** |
 
 **Blocker:** P5 starts only after E15 (15b) is mastered; P1–P4 run now. P1(c) is redone when 15b masters.
 
@@ -194,6 +194,23 @@ Decided (Tomas, /grill-me 15 Dec): **Don dies in E17, not the Client** ("čia b�
 | A5 | **Canon** | STORYLINE row 17, *Decided*, *Open* and the season 2 opening updated on `uptimez-arc-v3` | merged when Tomas says |
 
 **What it changes in E16** (step 5a): the entrances are answered by the prequel. In E16 only the order and the door: Sofía and the Client come in from the lift just after Father; everyone uses the one door, and Father leaves by it (6.10b leaves right now). Built only on Tomas's word, after S2.
+
+### Don's faces (21 Dec; Tomas: "darom serijoje išraiškų įvairovę"; grill picks all A)
+
+Rule for E16 from here: every Don face in the film is a Gemini paint from the library (uptimez `don_gemini/library_v2/faces/`, `docs/don-faces-library-v2.md`), laid on the rig's head by `rv_don_faces.py`; spoken lines use a closed / half / open triple picked by the lip-sync; a closed-eye blink only on a face held 1 s or more; the face is chosen by the gaze the shot needs (or mirrored, `_m`). 6.2 (K2 locked) keeps its coded face unless Tomas unlocks it.
+
+| # | Step | Out | Stop |
+|---|---|---|---|
+| F1 | Library | **done**: 90 faces, uptimez `don-faces-library` (4f83363, pushed; PR when Tomas says) | — |
+| F2 | 5.8b | **built**: INVESTOR 81-83 talk, nods kept (stills q58b) | Tomas "tinka" |
+| F3 | **Face map, all Don shots** | **built 21 Dec**: 33 shots (probed: every shot that draws Don at s >= 0.4), triples on all 8 lines; 1.4a = 116 FAKE CONFIDENCE talking (121/122 composed with 70/71's mouths); 5.9 and 1.1c: his head is out of frame | — |
+| F4 | Blinks | **built 21 Dec**: `rv_don_faces.BLINKS`, 2 drawings (0.13 s), off the lines: 1.4a 124, 1.4b 110, 3.4a 123, 4.2b a 125, 5.10 126; 123-126 composed from the held face + 205's shut eyes (`COMPOSED`, `compose()`; a shaped mask tried once and dropped: it left outline rings) | — |
+| F5 | **Stills sheet** (`don_faces/v12_faces_sheet1.png`, `_sheet2.png`, sent 21 Dec) | one frame per Don shot (start / middle / end), at full size and 270 px, labelled face no. | **Tomas "tinka"** |
+| F6 | Render v12 (**done 21 Dec**: rv_roughcut_v12, G5 PASS, ledger row) | acts with Don re-rendered; regression: non-Don pixels unchanged (masked compare per shot), cut gate, hand gate, G5 | Tomas |
+| F7 | Cold test (3 viewers; **done 22 Dec**, fix in v12b) | targets: 1.4a "caught", 3.4a "approved without looking", 6.6/6.7 not anger, 6.7b not shouting | Tomas |
+| F8 | 1080 master on the final cut (**done 22 Dec**: rv_master_v12b_1080), commit on `uptimez-the-review`, cover, close | as v10's master (`rv_master.py`, `rv_roughcut.py master`) | Tomas "tinka" / push when told |
+
+Open on the faces: 69-71 came mild (side glance, no raised brows): use 116 FAKE CONFIDENCE or 37 BUSTED for 1.4a, or a redo; 105 PROUD blink has soft brows (75 has level ones): compose it from 75 + 105's eyes, or redo.
 
 ### Work list (open items, added as they come)
 

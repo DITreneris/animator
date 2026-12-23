@@ -1,0 +1,18 @@
+Attach: sofia_head_ref.png. Sofía's faces, sheet F2 (312-323): talking, blinks and gaze.
+Make ONE sheet of 12 heads, 4 across and 3 down. Every cell is the SAME woman from the attached sofia_head_ref.png, head and shoulders, front view, in exactly its flat paper cut-out style (thick dark-brown outlines, flat colours, no shading, no nose): the same face shape, the high blonde ponytail with its fringe, the gold earrings with red drops, the gold chain with the red pendant, the charcoal jacket and white blouse, the same size and framing in every cell, on the same plain light background. No badge, no name card, no text on her. A short red label in each cell's top-left corner (the number and the name given below). Only the FACE changes from cell to cell: the eyes, eyelids, eyebrows and mouth (red lips), in her own style as in the reference: big white eyes with a thick dark outline, round dark pupils, long dark lashes, thin arched dark brows. Where a face says "same", it keeps the eyes and brows of the cell it names EXACTLY and changes only what it says. Where a face names a gaze, both pupils look that way (left and right as you look at the picture); with no gaze named she looks straight at us.
+
+The 12 cells, left to right, top to bottom:
+1. "312 TALK CLOSED": her normal voice: soft brows, eyes open, the mouth closed in a relaxed line.
+2. "313 TALK HALF": same as 312, the mouth half open (red lips, a dark mouth inside, no teeth).
+3. "314 TALK OPEN": same as 312, the mouth open wide on a vowel.
+4. "315 CEO CLOSED": her calm boss voice: lids lowered a little, brows level, the mouth closed.
+5. "316 CEO HALF": same as 315, the mouth half open.
+6. "317 CEO OPEN": same as 315, the mouth open.
+7. "318 SMILE BLINK": same as 300 SMILE (soft brows, closed smile) but both eyes CLOSED: two curved lash lines.
+8. "319 DEADPAN BLINK": same as 303 DEADPAN (level brows, flat mouth) but both eyes CLOSED: two straight lash lines.
+9. "320 READING": neutral, attentive, the mouth closed. Gaze: both pupils DOWN.
+10. "321 GLANCE RIGHT": neutral, the mouth closed. Gaze: both pupils to the RIGHT of the image.
+11. "322 KNOWING": she knows something: lids lowered, the faintest closed smile. Gaze: both pupils DOWN and to the LEFT.
+12. "323 SATISFIED": deeply pleased: both eyes CLOSED in happy curves, brows relaxed, a closed smile.
+
+Return one picture of the 12 heads.

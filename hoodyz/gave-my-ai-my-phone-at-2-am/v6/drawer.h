@@ -68,6 +68,23 @@ void lid(double x, double latch,double squash=0){
  rest();
  rest();
 }
+// v7 (outside audit): MY AI's flat mitt (library R3) pushes the cover by its contact ridge and rides with it.
+// 471-480 push, bound to the cover; 480 impact, 5 % squash along the push; 481 release, the hand lifts;
+// 482-486 it leaves up-left before the padlock settles. No film arm geometry, so no stray rings or crescents.
+void lidHandV7(int f,double xL){
+ if(f<471||f>486)return;
+ const V tipPNG{388,112}, ringPNG{150,150}, armEnd{40,205};
+ const double s=.56;
+ const double impact=arc(f,479,481.5), lift=e(f,480.5,482), leave=e(f,482,486);
+ V at=V{xL+433,362}+V{-14,-12}*lift+V{-560,-420}*leave;
+ const double rot=1.0-.12*lift-.25*leave;
+ V a0=handMap(armEnd,tipPNG,at,rot,s), a1=handMap(ringPNG,tipPNG,at,rot,s);
+ tubeArm(a0,unit(a0-a1),48,light,5.4);
+ // squash: 5 % shorter along the push (x), a little taller, about the fingertips on the ridge
+ save();T(at.x,at.y);S(1-.05*impact,1+.03*impact);T(-at.x,-at.y);
+ drawHand("myai_R3_bold.png",tipPNG,at,rot,s);
+ rest();
+}
 void drawer(int f){
  grad(190,813,0x995257,0xe5a16c);
  for(int k:{0,1,2}){stripe(0,216+315*k,540,216+315*k,4,0x844148);stripe(0,221+315*k,540,221+315*k,3,0xf5b272);}
@@ -94,13 +111,50 @@ void drawer(int f){
  // Base of the grip goes behind the shaft. The thumb curls clear first.
  if(f>=460)shortPencil(tip.x,tip.y,329,angle,scale);
  lid(xL,lock,arc(f,481,483));
- if(f<460){
+ if(V7&&f<464){
+    // v7: library hands. Grip: R2 (fist round the pencil, its own pencil on the film's pencil line).
+    // Release in steps (outside audit): pencil seated and held (528-529), claw relaxes 25 % (R7, 530),
+    // opens 60 % above the pencil (R4 claw, 531), fully open (R1, 532), then lifts away up the arm (533-536).
+    const double retract=e(f,456,460);
+    palm=move(grasp+V{0,8},{-69,588},retract); palm.y-=37*arc(f,456,460);
+    const double s2=.965*329*scale/482.;
+    const V gripPt=tip+polar(angle,(250-6)*s2);   // where the R2 fist sits on the pencil
+    if(f<454){
+      const V pTip{6,256}; const double rot=angle+.033;   // .965: the PNG pencil ends where the film pencil does
+      V a0=handMap({118,58},pTip,tip,rot,s2), a1=handMap({259,188},pTip,tip,rot,s2);
+      tubeArm(a0,unit(a0-a1),102*s2,light,5.4);
+      drawHand("myai_R2_bold.png",pTip,tip,rot,s2);
+    }else if(f<456){
+      shortPencil(tip.x,tip.y,329,angle,scale);
+      if(f==454){   // R7 without its pencil: fingers still astride the pencil, wrist ring matched to R2
+        const V c{235,338}; const double s=s2*105/123., rot=angle-.047;   // forearm on the grip arm's line
+        const V at=gripPt+V{0,22};   // fingertips astride the pencil, not on top of it
+        V a0=handMap({90,55},c,at,rot,s), a1=handMap({166,138},c,at,rot,s);
+        tubeArm(a0,unit(a0-a1),100*s,light,5.4);
+        drawHand("myai_R7_bold_nopencil.png",c,at,rot,s);
+      }else{        // R4 claw alone: open, just above the pencil, arm turned toward the grip arm
+        const V c{233,323}; const double s=s2*105/96., rot=angle-.786;   // forearm on the grip arm's line
+        const V at=gripPt+V{37,30};   // between the R7 and R1 positions, so the hand moves one way
+        V a0=handMap({232,20},c,at,rot,s), a1=handMap({232,122},c,at,rot,s);
+        tubeArm(a0,unit(a0-a1),92*s,light,5.4);
+        drawHand("myai_R4_bold_clawonly.png",c,at,rot,s);
+      }
+    }else{
+      shortPencil(tip.x,tip.y,329,angle,scale);
+      const V ring{182,136}; const double rot=.75+.15*retract, s=.6;   // forearm along the grip arm (up-left)
+      V at=palm+V{-24,-30};
+      V a0=handMap({40,136},ring,at,rot,s), a1=handMap({182,136},ring,at,rot,s);
+      tubeArm(a0,unit(a0-a1),70*s,light,5.4);
+      drawHand("myai_R1_bold.png",ring,at,rot,s);
+    }
+ }
+ if(!V7&&f<460){
     V elbow={-8-108*retract,586-71*retract};
     palm=armIK({-120,385},palm,108,96,55,light,5.6);
     palmHand(palm,40,light,5.4);
  }
- if(f<460)shortPencil(tip.x,tip.y,329,angle,scale);
- if(f<460){
+ if(!V7&&f<460)shortPencil(tip.x,tip.y,329,angle,scale);
+ if(!V7&&f<460){
     double lift=e(f,452.8,456);
     V finger=move(palm+V{-8,-7},palm+V{2,-8},lift);
     save();T(finger.x,finger.y);R(-.12-.26*lift);
@@ -111,12 +165,14 @@ void drawer(int f){
     rest();
  }
  // His other palm is on the raised runner from the first frame.
+ if(V7){lidHandV7(f,xL);return;}
  V contact={xL+450,338};
  double pressure=arc(f,469,473);
  V wrist=contact+V{-6-4*pressure,0};
  V shoulder={-94,218};
- V elbow={-50+219*slide,273-25*slide};
- wrist=armIK(shoulder,wrist,108,96,53,light,5.6);
+ wrist=reachPoint(shoulder,wrist,108,96);
+ V elbow=ik2(shoulder,wrist,108,96);
+ arm(shoulder,elbow,wrist,53,light,5.6);
  // A fixed hinge and a small sliding sleeve keep the arm attached to the lid.
  {
   V d=wrist-elbow;

@@ -1,0 +1,24 @@
+ORDER 20 — the Client eats the bagel, close-up (E10 *Pity* cold open, after K5 "On the House"; 22 Dec)
+Attach: s2-kiosk-fixes/20_ref_client_front.png (his face, look), 20_ref_client_sheet.png (hands, jacket, watch),
+20_ref_kiosk_bagel.png (the bagel he just took, the kiosk light). Run 20a first; run 20b only on a kept 20a.
+
+PROMPT 20a — the key (one image, 1080x1920 vertical)
+A close-up of this man (same face, dark brown side-parted hair, heavy brows, stubble, olive-green jacket with a
+brown collar, white shirt, gold watch on his left wrist): head and shoulders, three-quarter view facing left.
+He holds a plain golden sesame bagel in his right hand at his mouth and has just taken a big bite: cheeks full,
+eyes closed in total satisfaction, eyebrows relaxed. A clear bite mark in the bagel, a few crumbs on his collar.
+Behind him, soft and out of focus: the warm yellow lit kiosk with the red-and-cream striped awning edge at the
+top. Same flat cartoon style, thick dark outlines, as the references. His head in the upper-middle of the image
+(between 15% and 45% of the height), the bagel and hand beside his mouth, nothing important in the right 15% of
+the image or the bottom quarter. No text, no logos, no labels, no second person.
+
+PROMPT 20b — the chew (16 frames, same image size, from the kept 20a)
+Using this image as the first frame, make 16 frames of the same shot that loop: he chews slowly with his eyes
+closed, cheeks moving, a tiny contented nod; the bagel stays in his hand at the same place with the same bite.
+Only the jaw, cheeks and a small nod move. Camera, background, light, jacket and hand stay exactly the same in
+every frame. Frame 16 must lead straight back into frame 1.
+
+Check before keeping: same face as the references (not a new man); the watch on the left wrist; five fingers,
+the hand holding the bagel from below or the side (the thumb on top, fingers under); the bite mark faces the
+camera; head inside the 15–45 % band and clear of the right edge; in 20b, nothing but the jaw, cheeks and nod
+changes (we measure it: anything else moving is a reject).

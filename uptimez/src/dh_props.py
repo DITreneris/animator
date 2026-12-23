@@ -78,12 +78,16 @@ def _price_tag(k, style, seed):
     c.restore()
 
 
+ARMS_ON = [(-1, 1)]                                        # opt-in (22 Dec, bloopers): which armrests are on the throne; both = as before
 CROWN_ROT = [0.0]                                          # opt-in (24 Nov, episode 13): the crown rocks on the throne, rad
 TAG = [False]                                              # opt-in (22 Nov, Tomas: "add price tag"): the price still hanging off the crown
 REPLY_V18 = [False]                                        # opt-in (23 Nov, Tomas): the reply is "Stupid human." and a clown
 STARS_FIT = [False]                                        # opt-in (v8): the phone's empty stars kept inside its screen
 TAG_FONT = [23]                                            # opt-in (26 Nov, episode 15 S8r): the price's size; 23 draws as before
 TAG_ANG = [0.0]                                            # its swing, radians, for the animation
+
+
+KNOB_DY = [0.0]   # 21 Dec (E16 7.1b, opt-in): the lever's knob pushed down this many chair units; 0 draws as before
 
 
 def ceo_chair(k, x, feet, s=1.0, seed=2000, lean=0.0, sink=0.0, puff=False, seat_drop=0.0):
@@ -106,9 +110,10 @@ def ceo_chair(k, x, feet, s=1.0, seed=2000, lean=0.0, sink=0.0, puff=False, seat
     c.translate(0, drop); c.rotate(lean)
     c.save(); c.translate(0, sd)
     c.set_source_rgb(*INK); c.set_line_width(7); c.set_line_cap(1)           # the lever: far too big, a red knob
-    c.move_to(46, -84); c.line_to(118, -70); c.stroke()
-    c.set_source_rgb(*STEEL); c.set_line_width(4); c.move_to(46, -84); c.line_to(118, -70); c.stroke()
-    ellipse(k, 122, -69, 11, 11, (0.86, 0.14, 0.14), seed + 3, shadow=False, lw=2)
+    kd = KNOB_DY[0]                                                           # opt-in (E16 7.1b): the knob pressed down
+    c.move_to(46, -84); c.line_to(118, -70 + kd); c.stroke()
+    c.set_source_rgb(*STEEL); c.set_line_width(4); c.move_to(46, -84); c.line_to(118, -70 + kd); c.stroke()
+    ellipse(k, 122, -69 + kd, 11, 11, (0.86, 0.14, 0.14), seed + 3, shadow=False, lw=2)
     cut(k, [(-84, -98), (84, -98), (78, -76), (-78, -76)], LEATHER, lw=2.4)   # the seat
     cut(k, [(-84, -98), (84, -98), (80, -110), (-80, -110)], LEATHER_L, shadow=False, lw=1.8)
     c.restore()
@@ -129,7 +134,7 @@ def ceo_chair(k, x, feet, s=1.0, seed=2000, lean=0.0, sink=0.0, puff=False, seat
     for dx, dy in ((-56, -432), (0, -448), (56, -432)):
         ellipse(k, dx, dy, 7, 7, (0.62, 0.05, 0.12), seed + 20 + dx, shadow=False, lw=1.6)
     c.restore()
-    for sx in (-1, 1):                                                       # the arms
+    for sx in ARMS_ON[0]:                                                    # the arms
         cut(k, [(sx * 80, -110), (sx * 98, -112), (sx * 100, -168), (sx * 88, -172)], GOLD, shadow=False, lw=2.2)
         cut(k, [(sx * 72, -178), (sx * 114, -178), (sx * 116, -160), (sx * 74, -160)], LEATHER, lw=2.2)
     c.set_source_rgba(*GOLD_L, 0.9); c.set_line_width(2.8)

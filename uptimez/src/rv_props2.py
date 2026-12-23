@@ -58,12 +58,29 @@ def chair_feet(state):
     return fl, fr
 
 
+FOOT_SHADOWS = [False]   # opt-in (E16, 20 Dec, Tomas: "po senio kėde turi būti šešėlis"): a contact shadow under each foot
+
+
+def _foot_shadows(k, state):
+    """one soft brown shadow under each of the four feet, on the floor (not turned with a tilt); a foot off the floor
+    (the short leg, neutral) gets a lighter, wider one."""
+    c = k.c
+    import rv_set_bp as S_
+    shade = getattr(S_.R.bs, "SHADE", (0.10, 0.08, 0.10)) if hasattr(S_.R, "bs") else (0.10, 0.08, 0.10)
+    for fx, off in ((-30, 0.0), (30, 0.0), (FOOT_L[0], 0.0), (FOOT_R[0], SHORT if state == "neutral" else 0.0)):
+        c.save(); c.translate(fx + 2, 1.5); c.scale(13 + off * 0.6, 3.6 + off * 0.2)
+        c.set_source_rgba(*shade, 0.34 if off == 0 else 0.18); c.arc(0, 0, 1, 0, 2 * math.pi); c.fill()
+        c.restore()
+
+
 def chair(k, x, feet, s=1.0, state="neutral"):
     """Father's folding chair ("Executive."), front view. The X braces are the front legs, joined by one bolt where they
     cross; the right one ends SHORT above the floor (neutral), rests on the floor with the whole chair rocked about the
     left foot (tilt), or stands on the paper wedge (fixed)."""
     c = k.c
     c.save(); c.translate(x, feet); c.scale(s, s)
+    if FOOT_SHADOWS[0]:
+        _foot_shadows(k, state)
     if state == "tilt":
         c.translate(*FOOT_L); c.rotate(TILT); c.translate(-FOOT_L[0], -FOOT_L[1])
     for lx in (-30, 30):                                     # the back legs rise into the back frame

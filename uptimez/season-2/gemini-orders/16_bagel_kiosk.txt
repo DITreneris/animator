@@ -1,0 +1,15 @@
+ORDER 16 — the bagel kiosk set, repainted (22 Dec; work frame: episodes/04-first-contract/set/kiosk_set_v2.py)
+Attach, in this order:
+  1. s2-new-faces/16_kiosk_work.png       (the work frame: our kiosk, 1080 x 1920)
+  2. s2-new-faces/16_style_ref_flora.png  (Flora's shop, the picked paint: the style to match)
+Two takes. Name them 16_kiosk_gemini_A.png / _B.png.
+
+PROMPT 16
+Repaint the FIRST image in the exact style of the SECOND image: flat 2D paper cut-out, thick dark-brown outlines,
+flat solid colours with a light paper texture, at most one flat shadow shape per area, no gradients, no gloss.
+Keep everything where it is and at the same size: the striped awning, the lamp, the BAGELS sign (one word, keep
+the spelling), the two short shelves of bagels on each side, the glass two-tier case with its bagels (one burnt),
+the single bagel under the glass dome on top of the case, the paper bags, the napkin holder, the small card
+terminal, the counter, the red plank front, the floor tiles. Keep the middle of the back wall EMPTY (a baker will
+stand there). The same 1080 x 1920 image.
+Do NOT add people, hands, text, price tags, labels, logos or any other words; do not move or resize anything.

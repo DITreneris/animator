@@ -2,7 +2,7 @@
 
 Code-generated vertical videos (9:16, 1080×1920) for TikTok, Reels and Shorts: memes about AI and vibe coding, turned into short animated loops. By [promptanatomy.app](https://promptanatomy.app).
 
-Every frame is drawn from code and every sound is synthesized, so a video can be rebuilt exactly from this repo, with no stock footage, samples or AI video generators.
+Every frame is drawn from code, so a video can be rebuilt exactly from this repo with no stock footage or AI video generators. Sound is code-built or assembled from kept takes depending on the series; Hoodyz uses Tomas's recordings, Flite guide takes and Kokoro placeholders as well as synthesized effects.
 
 ## Videos
 
@@ -13,7 +13,7 @@ Every frame is drawn from code and every sound is synthesized, so a video can be
 | [`the-list/`](the-list/) | **The List**: the same joke on one screen, doodle style, with recorded voices | 17 s | ✅ Source + render |
 | [`uptimez/`](uptimez/) | **UptimeZ Inc.** (formerly Uptime Inc.): AI office sitcom. A start-up whose search product finds nothing, its CEO Don who can sell anything, Sofía, Pam, an HR robot that is always technically right, Mom, the Client and Father. Season 1 Acts A–D: *Day One* to *One Star* (ep. 11 master), *Daddy's Home* (ep. 12), *The Offer* (ep. 13) and *Pick a Side* (ep. 14 board), plus *Office Noir* 1–4 and the prequel shorts. Start with [`uptimez/INDEX.md`](uptimez/INDEX.md) and the series bible [`uptimez/STORYLINE.md`](uptimez/STORYLINE.md) | 15–97 s | ✅ Source + renders |
 | [`choose-career/`](choose-career/) | **Choose Your Career**: sound effects added to the four-panel pay GIF, plus a 9:16 cut | 10 s | ✅ Source + render |
-| [`hoodyz/`](hoodyz/) | **ME + MY AI** (Hoodyz): Hoody, his robot MY AI, Eva, the cat and HARV. *Just For Now*, *Who's a Good Boy?*, *Learn to Code*, *Says Here You Were Our Boss* (v4 loop), *He Always Said Thank You* (v2 loop), *Make It Original* (v5.3), *Perfect Date* (v2.3), *Perfect Trip*, *Untitled*, *Just One Line*, *Remove the Bottleneck* (rough 8), *Make It Better*; *Infinite Undo* shelved. See [`hoodyz/README.md`](hoodyz/README.md) | 7–28.5 s | ✅ Source + renders |
+| [`hoodyz/`](hoodyz/) | **ME + MY AI** (Hoodyz): Hoody, his robot MY AI, Eva, the cat and HARV. The active index is [`hoodyz/README.md`](hoodyz/README.md), covering shipped films, roughs, source-only packages and frozen experiments. | 7–28.5 s | ✅ Source + renders |
 | [`chat-gifs/`](chat-gifs/) | **Emma Blocked**, **Babe / Voice Agent** and **Claude / Backups**: chat GIFs re-timed, reframed to 9:16 and given synthesized sound | 12–15 s | ✅ Source + render |
 | [`the-nine-laws/`](the-nine-laws/) | **The Nine Laws** (SeaShell, the hermit-crab Super AI): *The Nine Laws*, Part 2 *Almost Done*, Part 3 *The Bug Trains You* (a David Lynch *Rabbits*-style score). Synthesized soundtracks on supplied video | 21–45 s | 🔊 Sound source + render (picture and voice clips not in repo) |
 | [`every-night-at-midnight/`](every-night-at-midnight/) | **Every Night at Midnight** (*Prarytas valsas*): a music-box ballerina spins, the devil swallows her mid-spin and turns back into her. Seamless loop from AI-generated frames, synthesized *Danse macabre*-style waltz | 7.5 s | ✅ Source + build (source frames local) |
@@ -46,7 +46,7 @@ python3 payday-slam/render.py check 0 228 420   # writes payday-slam/check/f000.
 
 `uptimez/` uses its own paper-cutout kit and a single `build.sh` for all its episodes; see [`uptimez/README.md`](uptimez/README.md).
 
-The older Hoodyz episodes (`hoodyz/says-here-boss/`, `hoodyz/thank-you/`, `hoodyz/make-it-better/` and `hoodyz/just-for-now/`) share one cartoon style (the hoodie guy, white robots, the rewind effect) drawn with pycairo instead of Pillow. Each version folder has:
+The older Hoodyz episodes (`hoodyz/says-here-boss/`, `hoodyz/thank-you/`, `hoodyz/make-it-better/` and `hoodyz/just-for-now/`) share one cartoon style (the hoodie guy, white robots, the rewind effect) drawn with pycairo instead of Pillow. `hoodyz/gave-my-ai-my-phone-at-2-am/v6/` is the C++ cairo exception (`episode.cpp`, `render.sh`) and keeps its own fonts. Each Python version folder usually has:
 
 - `v.py`: the character and prop library as it stood for that version
 - `render.py`: the scenes (`python3 render.py frames 0 120` for check frames, `render` for all scenes)
