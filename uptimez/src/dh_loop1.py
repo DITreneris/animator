@@ -46,6 +46,23 @@ import dh_gem_grip as GG
 GG.install(GH.SHOT)
 import dh_gem_father as GF
 GF.install()
+import dh_gem_tool as GT
+GT.install()
+import dh_don_faces as DF
+DF.install(GH.SHOT)
+import dh_loop1_say as SAY
+SAY.install()
+BUB = [True]
+
+
+def _welcome(k, o, t, tt, n):
+    """5.3: both arms out low, palms open: the arm at his face's height was where his line goes"""
+    dp.ceo_chair(k, A4.S.THR4, A4.CH[1], A4.CH[2]); hp.reset("palm", "palm"); u = min(1.0, t / 0.25)
+    d = A4.don_at(k, A4.S.LINE[1][0], A4.S.LINE[1][1], (-18 - 26 * u, -4 + 8 * u, 18 + 14 * u, 4 - 4 * u), "happy", (-1, 0), tt)
+    A4.A.mouth(k, d["head"], A4.DS_, A4.sc.loud("5.3", tt)); o["head"] = d["head"]
+
+
+KEEP_OFF = []                                               # frame rects a line stays off: the invoice, the mug
 dp.TAG_FONT[0] = 19
 _ash = ac.shredder
 PEOPLE = [False]
@@ -86,6 +103,11 @@ BEHIND["5.4"] = lambda k, b, t, tt, n: _pam_at(A4.r_d)(k, b, t, tt, n, S4.PAM)
 BEHIND["5.4''"] = lambda k, b, t, tt, n: _pam_at(A4.r_point)(k, b, t, tt, n, S4.PAM)
 
 
+def _off(c, x0, y0, x1, y1):
+    q = [c.user_to_device(x, y) for x in (x0, x1) for y in (y0, y1)]; h = c.get_target().get_width() / 540.0
+    KEEP_OFF.append((min(p[0] for p in q) / h, min(p[1] for p in q) / h, max(p[0] for p in q) / h, max(p[1] for p in q) / h))
+
+
 LAP = (0, 75)                                               # an idle hand is in her lap: hanging, it showed alone under the desk
 
 
@@ -97,7 +119,7 @@ def _sip(k, box, t, tt, n):
     hp.reset("quiet", "grab")
     q = ds.pb.pam(k, x, f, s_, pose, "neutral", look=(0.7, 0.3) if not sip else (0, 0.6), glasses="up", mouth=None if sip else A5.sc.code("7.8", tt))
     m, a = max(hp.DRAWN[-2:], key=lambda e: e[0].transform_point(*e[1][1:3])[0]); a = a[1:]; box["head"] = q["head"]; c = k.c; w, d = a[2], a[4]; L = math.hypot(*d); go = 0.1 * w / L
-    c.save(); c.set_matrix(m); c.translate(a[0] + d[0] * go, a[1] + d[1] * go); c.rotate(-0.5 if sip else 0.0); c.scale(1.45, 1.45); c.translate(-1, -5)
+    c.save(); c.set_matrix(m); c.translate(a[0] + d[0] * go, a[1] + d[1] * go); c.rotate(-0.5 if sip else 0.0); c.scale(1.45, 1.45); c.translate(-1, -5); _off(c, -12, -16, 24, 16)
     for col, lw in ((kit.INK, 5), ((0.36, 0.62, 0.80), 2.4)):
         c.set_source_rgb(*col); c.set_line_width(lw); c.new_path(); c.arc(12, 1, 7.5, -1.3, 1.3); c.stroke()
     kit.cut(k, [(-10, -12), (10, -12), (9, 12), (-9, 12)], (0.36, 0.62, 0.80), shadow=False, lw=2)
@@ -165,10 +187,10 @@ def r_clear(k, box, t, tt, n):
 
 def r_inv(k, box, t, tt, n):
     dx = V5.seq(t, [22, 7, -3, 0]); bob = -2 if (A5.sc.speaking("7.6", tt) and n % 2) else 0; x, f = RX + dx, RF + bob; s_ = dl.GS
-    pose = (-6, 3) + dq.ik(dq.co.SH[0], dq.co.BT + 26, 130, dq.co.BT + 96, dq.co.LN1, dq.co.LN2, BEND)
+    pose = (-6, 3) + dq.ik(dq.co.SH[0], dq.co.BT + 26, 130, dq.co.BT + 108, dq.co.LN1, dq.co.LN2, BEND)
     scr = Ctx(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)), 0)
     hp.reset("relax", "grab"); hx, hy = dc.repairman(scr, x, f, s_, pose=pose, case=False, flip=True)["hands"][1]
-    c = k.c; c.save(); c.translate(hx - 84 * s_, hy - 42 * s_); c.rotate(-0.08); c.scale(1.5 * s_, 1.5 * s_)
+    c = k.c; c.save(); c.translate(hx - 84 * s_, hy - 34 * s_); c.rotate(-0.08); c.scale(1.5 * s_, 1.5 * s_); _off(c, -34, -46, 34, 46)
     kit.rect(k, -32, -44, 64, 88, (0.99, 0.98, 0.94), 3240, lw=2); kit.text(k, "INVOICE", 0, -28, 9, kit.INK); kit.text(k, "$80", 0, 10, 34, (0.80, 0.12, 0.12)); c.restore()
     hp.reset("relax", "grab"); dc.repairman(k, x, f, s_, pose=pose, case=False, look=(1, 0), flip=True); _sticker(k, x, f)
 
@@ -194,6 +216,8 @@ for s_ in ("7.2a", "7.2a'", "7.2a''"):
 
 # ---- the frame
 def _film_people(sid):
+    if sid == "5.3":
+        return _welcome
     if sid in A4.T0:
         return lambda k, b, t, tt, n: A4.SHOTS[sid][1](k, b, t, tt, n)
     sc = SCENE[sid[0]].sc
@@ -225,7 +249,7 @@ def frame(sid, i, hi=1, setup=None):
     n = i if sid == "SIT" else int(round(T0(sid) * E.DPS)) + i
     tt = n / float(E.DPS); t = i / float(E.DPS)
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, 540 * hi, 960 * hi); c = cairo.Context(s); c.scale(hi, hi); k = Ctx(c, 0)
-    GH.SHOT[0] = sid; GH._AT.clear(); MF.FACE[0] = MF.SHOTS.get(sid); MH.use(sid); T.HOLD[0] = True; dp.TAG_ANG[0] = TAG_SWING.get(sid, 0.0); ds.ARM_PHONE[0] = sid[0] != "0"
+    GH.SHOT[0] = sid; DF.T[0] = t; SAY.HEADS.clear(); del KEEP_OFF[:]; GH._AT.clear(); MF.FACE[0] = MF.SHOTS.get(sid); MH.use(sid); T.HOLD[0] = True; dp.TAG_ANG[0] = TAG_SWING.get(sid, 0.0); ds.ARM_PHONE[0] = sid[0] != "0"
     T.RUB[0] = (0, 3, -2, 3, -2, 2, 0, 0, 0, 0)[min(9, i)] if sid == "8.2''" else 0.0
     name = setup or SETUP[sid]; dx, dy = OFF.get(sid, (DX, DY)); box = {}; del _SH[:]
     front = []; E.NOBUB[0] = True
@@ -249,6 +273,12 @@ def frame(sid, i, hi=1, setup=None):
         cam = O.CAMS[name][0]; c.identity_matrix(); c.scale(hi, hi)
         if sid in FG:
             FG[sid](k)
+        c.identity_matrix(); c.scale(hi, hi); film = (cam[0] - dx, cam[1] - dy, cam[2]); at = lambda p: (270 + (p[0] - film[0]) * film[2], 480 + (p[1] - film[1]) * film[2])
+        if BUB[0]:
+            SAY.O_NAME[0] = name; ph = at(box["phone"]) if "phone" in box else None
+            SAY.draw(k, sid, tt, n, cam, [(ph[0] - 40, ph[1] - 4, ph[0] + 44, ph[1] + 96)] if ph else list(KEEP_OFF))
+            if sid == "0.5b" and ph:
+                SAY.father(k, sid, tt, phone=ph)
     finally:
         kit.HAND[0] = None
     return s, box, (cam[0] - dx, cam[1] - dy, cam[2])

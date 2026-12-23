@@ -28,10 +28,11 @@ Po kiekvieno žingsnio parodau paveikslus ir laukiu „tinka“. Video tik 6 ži
 | # | Darbas | Ką gausi | Kada laikom padaryta |
 |---|---|---|---|
 | 1 | **Tuščias biuras ir kameros (padaryta, patvirtinta; kodas `src/dh_office.py`).** Dienos šviesa, sostas, aparatas (sugedęs / veikia), 10 kamerų | 10 kadrų be žmonių | karūna, etiketė ir portretas sveiki arba visai už kadro |
-| 2 | **Žmonės į vietas (padaryta, laukia „tinka“; `src/dh_loop1.py`).** Visi 38 kambario kadrai su veikėjais | lentos lapas | niekas nenukirptas, veidai ne po programėlės mygtukais, tas pats žmogus toje pačioje vietoje po kirpimo |
-| 3 | **Gatavos Gemini rankos (padaryta, laukia „tinka“; `src/dh_gem_hands.py`).** Mama (7 kadrai), Donas (4 pozos iš E16) | senos ir naujos rankos greta | viena ranka vienam riešui, spalva ir linija kaip Dono |
-| 4 | **Trūkstamos rankos.** Darbo kadras ir promptas, po vieną; tu generuoji, aš iškerpu ir uždedu | 13 pozų, 5 skyrius | „tinka“ kiekvienai pozai |
-| 5 | **Burbulai ir smulkmenos.** Vietos iš naujo, garai, filtro skrydis, „POP!“ | visa lenta su burbulais | burbulų patikra be klaidų, etiketės neuždengtos |
+| 2 | **Žmonės į vietas (patvirtinta; `src/dh_loop1.py`).** Visi 38 kambario kadrai su veikėjais | lentos lapas | niekas nenukirptas, veidai ne po programėlės mygtukais, tas pats žmogus toje pačioje vietoje po kirpimo |
+| 3 | **Gatavos Gemini rankos (patvirtinta; `src/dh_gem_hands.py`).** Mama (7 kadrai), Donas (4 pozos iš E16) | senos ir naujos rankos greta | viena ranka vienam riešui, spalva ir linija kaip Dono |
+| 3b | **Dono veidai (patvirtinta; `src/dh_don_faces.py`).** 23 kadrai, veidai iš bibliotekos v2 | veidų lapas | žvilgsnis į tą pačią pusę kaip filme, kalbant juda burna |
+| 4 | **Trūkstamos rankos (padaryta).** Darbo kadras ir promptas, po vieną; tu generuoji, aš iškerpu ir uždedu | 13 pozų, 5 skyrius | „tinka“ kiekvienai pozai |
+| 5 | **Burbulai ir smulkmenos (padaryta, laukia „tinka“; `src/dh_loop1_say.py`, `src/dh_loop1_film.py`).** Vietos iš naujo, garai, filtro skrydis, „POP!“ | visa lenta su burbulais | burbulų patikra be klaidų, etiketės neuždengtos |
 | 6 | **540 video su garsu.** Skambutis ir kambario fonas per sujungimą | kilpa mp4 | sujungimas švarus vaizdu ir garsu |
 | 7 | **Du nematę žiūrovai be garso**, tada pataisymai | jų atpasakojimas | abu supranta bent 4 iš 5 įvykių |
 | 8 | **1080 originalas**, šaka `animator` repo | galutinis failas | garsumas, spalvos ir kadrų skaičius pagal standartą |
@@ -73,7 +74,7 @@ Iškarpa galioja tik savo pozai, todėl 5.3, 6.1–6.3, 7.5 ir 8.2' Dono rankos 
 
 ### Trūksta: 13 pozų, svarbiausios pirma
 
-Po 2–3 žingsnio liko 4: Nr. 2, 3, 10 ir 11. 23 gruodžio Nr. 2 ir 10 uždėti (viena ranka abiem), Nr. 3 (Tėtis) irgi uždėtas; liko tik Nr. 11. Kitos uždėtos iš jau turimų Gemini rankų.
+Po 2–3 žingsnio liko 4: Nr. 2, 3, 10 ir 11. 23 gruodžio Nr. 2 ir 10 uždėti (viena ranka abiem), Nr. 3 (Tėtis) irgi uždėtas; Nr. 11 (meistro ranka su šepečiu) irgi. Rankos baigtos. Kitos uždėtos iš jau turimų Gemini rankų.
 
 | # | Kas | Poza | Kadrai | Ekrane | Pavyzdys bibliotekoje |
 |---|---|---|---|---|---|
