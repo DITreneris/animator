@@ -1,5 +1,5 @@
 """The politician IS the passer-by with the phone (Tomas 23 Dec 14:48): crowd/businessman, already in Zoe's drawing. One physical suit: his right half blue, his left half red; a purple tie.
-Walking right he shows blue, walking left red. hair: 0 his own, 1 silver, 2 silver and the big wave.     python3 politician_from_walker.py -> politician/walk_{R,L}_0N.png + /tmp/fam/walker_sheet.png"""
+Walking right he shows blue, walking left red. hair: 0 his own, 1 silver, 2 silver and the big wave.     python3 politician_from_walker.py -> /tmp/fam/walker_sheet.png (the frames in use come from politician_walk.py)"""
 import os, cv2, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(H, "npc_walkers", "crowd", "businessman"); OUT = os.path.join(H, "politician"); os.makedirs(OUT, exist_ok=True); K = 3
 FAR = {1: ([(197, 293), (204, 262), (206, 232), (199, 205), (198, 180), (232, 205), (252, 262), (270, 252), (302, 284), (302, 300), (245, 325), (228, 318), (236, 384), (212, 394), (197, 358)], [(100, 398), (150, 407), (171, 419), (146, 480), (112, 520), (82, 575), (30, 575), (30, 530), (70, 500), (100, 470)]),
@@ -44,9 +44,6 @@ def on(bg, o, x, y, k):
 
 
 if __name__ == "__main__":
-    for n in (1, 2, 3, 4):
-        for l in (0, 1):
-            cv2.imwrite(os.path.join(OUT, "walk_%s_%02d.png" % ("RL"[l], n)), frame(n, l, 2))
     S = np.full((1720, 2920, 3), (241, 227, 229), np.uint8)
     for i, hr in enumerate((0, 1, 2)):
         on(S, frame(1, 0, hr), 150 + i * 960, 40, .55)
@@ -55,6 +52,4 @@ if __name__ == "__main__":
         cv2.putText(S, t, (110 + i * 960, 190), cv2.FONT_HERSHEY_DUPLEX, 4, (50, 34, 40), 8, cv2.LINE_AA)
     cv2.imwrite("/tmp/fam/walker_sheet.png", S)
     G = os.path.join(H, "..", "gemini-orders", "s2-wom02")                 # the attachments of order 40
-    for i, t in enumerate("ABC"):
-        g = np.full((1080, 1440, 3), (241, 227, 229), np.uint8); on(g, frame(1, 0, i), 110, 60, .53); on(g, frame(1, 1, i), 760, 60, .53); cv2.imwrite(os.path.join(G, "40a_politician_%s.png" % t), g)
     f = cv2.imread(os.environ.get("FAM", "/tmp/fam/work_family.png")) ; f = f[:1152, :1600]; g = np.full((1152, 2230, 3), f[4, 4], np.uint8); g[:, :1600] = f; on(g, frame(1, 0, 2), 1590, 70, .56); cv2.imwrite(os.path.join(G, "40c_family.png"), g)

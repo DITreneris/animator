@@ -1,19 +1,18 @@
-ORDER 40 - Word of Mouth: the politician, his wife and son, Benny at the table (23 Dec, v3)
+ORDER 40 - Word of Mouth: the politician, his wife and son, Benny at the table (23 Dec, v4)
 The politician is our passer-by with the phone (Tomas). 3 pictures. A NEW Gemini chat for each one. Attach ONLY the one
 file named. Two takes each, keep both. Do 40a first.
 
 The folder of the files to attach: gemini-orders/s2-wom02/
 
 ======================================================================== 40a  THE POLITICIAN, MODEL SHEET
-Attach: 40a_politician_A.png or _B.png or _C.png (the hair Tomas picked)        Horizontal, 4:3
-Save: 40a_politician_sheet_1.png / _2.png
+Attach: 40a_politician.png        Horizontal, 16:9        Save: 40a_politician_sheet_1.png / _2.png
 
 The attached picture shows one invented cartoon man twice, walking right and walking left. Draw a clean model sheet of exactly
 this man, in exactly this drawing style: thin dark-brown outlines, soft flat shading, natural folds, almond eyes with dark
 irises, thick dark straight eyebrows. Keep his face, age and body. He must not look like any real person.
 His suit is ONE suit made of two halves: the half on HIS right side is blue (jacket, sleeve, trouser leg), the half on HIS
 left side is red; the seam runs down the middle, in front and on the back. The tie is purple, the shirt white, the shoes brown.
-The colours never change sides. The hair as attached: if it is a big silver wave over the forehead, keep it big and smooth.
+The colours never change sides. The hair is one big smooth silver wave out over the forehead, as attached.
 Top row, five full figures on one ground line, the same size, arms hanging, empty hands, no phone, no briefcase:
 1 front view: blue on the left side of the picture, red on the right. 2 three-quarter view turned to the right: mostly blue, a
 narrow red strip. 3 three-quarter view turned to the left: mostly red, a narrow blue strip. 4 back view: red on the left side
@@ -21,7 +20,7 @@ of the picture, blue on the right. 5 front view at home: a purple silk bathrobe 
 white pyjama trousers, purple slippers.
 Bottom row, four heads from the front with shoulders: 1 a wide perfect public smile with teeth. 2 the same smile, both eyes
 rolled up to the ceiling. 3 the smile turned into clenched teeth, eyes wide, caught. 4 off air: no smile, tired half-shut eyes.
-Plain light lavender ground, no cells, no lines, no words, no numbers, no pin, no flag, no logo.
+Leave empty ground under all the shoes: whole soles, nothing cut by the edge. Plain light lavender ground, no cells, no lines, no words, no numbers, no pin, no flag, no logo.
 
 CHECK: figure 1 and figure 4 have the colours on opposite sides of the picture; the same face and hair nine times; one left
 and one right hand, five fingers each.

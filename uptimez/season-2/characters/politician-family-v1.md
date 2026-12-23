@@ -18,7 +18,8 @@ man and the joke stays ours. Its gag: plaster falls into the wave and is gone; i
 
 ## He is the passer-by with the phone (Tomas, 14:47-14:48)
 "Bring the politician nearer to the daughter's style", then: "the man with the phone, let him be the politician." `crowd/businessman` is in Zoe's drawing already, walks in four frames each way, and has **her eyebrows**. Repainted:
-his right half blue, his left half red, a purple tie. Walking right he shows blue, walking left red: one physical suit, nothing changes colour. Hair: A his own, B silver, C silver with the wave (recommended): open.
+his right half blue, his left half red, a purple tie. Walking right he shows blue, walking left red: one physical suit, nothing changes colour. **Hair: C, the silver wave** (Tomas generated his sheets with it, 14:57). **The walk:** his Gemini sheet b (`politician/gemini/40a_walk_b.jpg`) of three, cut by `politician_walk.py` into eight frames each way; the second half of the step is the same poses with the trouser colours exchanged, because on a two-coloured man a four-frame walk limps. Sheet a cuts the shoes, sheet c repeats a pose.
+**A gag found in the test:** he passes Benny blue, comes back red; Benny: did anyone else see that?
 Consequences: he is no longer an extra. In the Invisible Customer gag (E06) the "businessman, anniversary" becomes him, flowers for his wife, or another extra takes the place. In *Toothgate*'s queue the hipster stands instead.
 
 ## The outside audit (8.1/10), point by point
