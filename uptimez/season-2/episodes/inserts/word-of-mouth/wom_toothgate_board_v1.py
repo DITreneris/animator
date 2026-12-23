@@ -134,8 +134,8 @@ def sheet(S, name, n):
 
 
 if __name__ == "__main__":
-    Q3 = [("businessman/walk_R_01", 170), ("green_coat_woman/walk_R_02", 390), ("cap_guy/walk_R_01", 600)]
-    TG = [("1 the interview", t1("Do you regret it?")), ("2 the tooth", t2()), ("3 no comment", t3()), ("4 three", street(Q3, 9)), ("5 one leaves", street([("businessman/walk_L_02", 80)] + Q3[1:], 9)), ("6 the victim", t6()), ("7 none left", street([("cap_guy/walk_L_03", 90)], 13)), ("8 he taps it", t7()),
+    Q3 = [("hipster/walk_R_01", 170), ("green_coat_woman/walk_R_02", 390), ("cap_guy/walk_R_01", 600)]
+    TG = [("1 the interview", t1("Do you regret it?")), ("2 the tooth", t2()), ("3 no comment", t3()), ("4 three", street(Q3, 9)), ("5 one leaves", street([("hipster/walk_L_02", 80)] + Q3[1:], 9)), ("6 the victim", t6()), ("7 none left", street([("cap_guy/walk_L_03", 90)], 13)), ("8 he taps it", t7()),
           ("9 the call", say(counter_shot(15), "You saw my bagel?!", (560, 790, 300), (560, 850), (560, 925))), ("10 noticed", counter_shot(7, 1.7))]
     CM = [("1 sorry", say(pod("vale", 5), "I'm sorry.", (790, 1040, 270), (790, 1141), (790, 1200))), ("2 not that", say(pod("vale_open", 5), "Not that sorry.", (285, 960, 280), (285, 1080), (285, 1130))), ("3 no comment", say(pod("vale_press", 15, mic=False), "No comment.", (285, 960, 280), (285, 1080), (285, 1130))), ("4 opportunity", say(pod("vale_mid", 12, True), "Every crisis is an opportunity.", (285, 960, 280), (285, 1080), (285, 1130))), ("5 the 5th floor", polit(0)), ("6 the hole", eye_hole())]
     sheet(TG, "toothgate", 5); sheet(CM, "crisis", 6)

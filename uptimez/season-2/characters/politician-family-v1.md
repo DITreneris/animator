@@ -1,7 +1,7 @@
 # The 5th floor: the politician and his family · v1 (23 Dec 2026)
 
 Tomas, 23 Dec 14:40: "he must be both red and blue, you can't tell; hair like Trump's; a charming Latina wife; two children: a 9-year-old GTA fan, and the waitress of Downtime with the piercings, which
-must come out only later." Everything else here is a proposal. Sheet: `politician_family/sheet_v1.png` (`politician_family_s2.py`). Names stay out until Tomas gives them.
+must come out only later." Everything else here is a proposal. **Sheet now: `politician/` (`politician_from_walker.py`)**; the first drawing (`politician_family/sheet_v1.png`) stays only for the wife and the boy. Names stay out until Tomas gives them.
 
 | | Look | Wants | Tic | The joke |
 |---|---|---|---|---|
@@ -15,6 +15,23 @@ man and the joke stays ours. Its gag: plaster falls into the wave and is gone; i
 **Two cameras.** Camera 1 sees blue, camera 2 sees red; between them he spins. Facing us he is half and half, and quiet.
 **The game** is invented: a car, a city, no title, no brand, no real game's name on screen.
 **The wife** is glamorous and dry; the joke is never her body or where she is from.
+
+## He is the passer-by with the phone (Tomas, 14:47-14:48)
+"Bring the politician nearer to the daughter's style", then: "the man with the phone, let him be the politician." `crowd/businessman` is in Zoe's drawing already, walks in four frames each way, and has **her eyebrows**. Repainted:
+his right half blue, his left half red, a purple tie. Walking right he shows blue, walking left red: one physical suit, nothing changes colour. Hair: A his own, B silver, C silver with the wave (recommended): open.
+Consequences: he is no longer an extra. In the Invisible Customer gag (E06) the "businessman, anniversary" becomes him, flowers for his wife, or another extra takes the place. In *Toothgate*'s queue the hipster stands instead.
+
+## The outside audit (8.1/10), point by point
+| Point | Verdict |
+|---|---|
+| the split is not the same suit in every view | **fail, taken:** right half blue, left half red, back and trousers too |
+| the daughter is drawn in another style: redraw her | **right that they differ, the other way round** (Tomas): she stays, he moves to her |
+| one inherited trait: the eyebrows | **taken**, it was already there |
+| the cut in the picture is too plain; three states | **taken** (S15) |
+| she has a life of her own: dry, unimpressed by status | **taken** |
+| reveal without a line, by the whole photograph | **open**: against "Your daughter." |
+| first film "The Third Camera", 8-12 s | **taken as a gag**, inside *The Fifth Floor* or alone: open |
+| 30 assets, 16 poses first | **partial:** order 40a (five views, four faces), then only what the scripts need |
 
 ## Rules
 - No party, country, flag, slogan of a real campaign. His poster says one word: **YES.**

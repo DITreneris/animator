@@ -1,40 +1,45 @@
-ORDER 40 - Word of Mouth: the politician, his wife and son, Benny at the table (23 Dec, v2)
-3 pictures. A NEW Gemini chat for each one. Attach ONLY the one file named. Two takes each, keep both.
-Do 40a first: he is the new lead face.
+ORDER 40 - Word of Mouth: the politician, his wife and son, Benny at the table (23 Dec, v3)
+The politician is our passer-by with the phone (Tomas). 3 pictures. A NEW Gemini chat for each one. Attach ONLY the one
+file named. Two takes each, keep both. Do 40a first.
 
 The folder of the files to attach: gemini-orders/s2-wom02/
 
-======================================================================== 40a  THE POLITICIAN
-Attach: 40_politician_work.png        Horizontal, 16:9        Save: 40a_politician_A.png / _B.png
+======================================================================== 40a  THE POLITICIAN, MODEL SHEET
+Attach: 40a_politician_A.png or _B.png or _C.png (the hair Tomas picked)        Horizontal, 4:3
+Save: 40a_politician_sheet_1.png / _2.png
 
-Edit this image. It is a work sheet: the same invented cartoon man four times, full figure. Redraw it cleanly in a flat
-paper cut-out cartoon style: thick dark-brown outlines, flat colours, big round eyes. Keep his face, long narrow head, the
-size, the place and the order of the four figures. He is about 60 and must not look like any real person.
-His hair is one huge smooth silver wave, combed forward, that sticks out far over his forehead like a shelf: keep its shape
-and its silver colour, make it beautiful and a little ridiculous. His wide smile with perfect teeth is the same in all four.
-His suit is cut down the middle: one half blue, the other half red, the tie purple. Keep exactly how much blue and how much
-red each figure shows: left figure almost all blue, second figure half and half, third figure almost all red.
-Fourth figure: at home, a purple silk bathrobe with a cord over a white shirt and the purple tie, white pyjama trousers,
-purple slippers, eyes rolled up to the ceiling, the same smile.
-Redraw the hands properly: one left and one right hand, five fingers each, hanging relaxed.
-The ground stays plain. No words, no numbers, no pin, no flag, no badge, no logo.
+The attached picture shows one invented cartoon man twice, walking right and walking left. Draw a clean model sheet of exactly
+this man, in exactly this drawing style: thin dark-brown outlines, soft flat shading, natural folds, almond eyes with dark
+irises, thick dark straight eyebrows. Keep his face, age and body. He must not look like any real person.
+His suit is ONE suit made of two halves: the half on HIS right side is blue (jacket, sleeve, trouser leg), the half on HIS
+left side is red; the seam runs down the middle, in front and on the back. The tie is purple, the shirt white, the shoes brown.
+The colours never change sides. The hair as attached: if it is a big silver wave over the forehead, keep it big and smooth.
+Top row, five full figures on one ground line, the same size, arms hanging, empty hands, no phone, no briefcase:
+1 front view: blue on the left side of the picture, red on the right. 2 three-quarter view turned to the right: mostly blue, a
+narrow red strip. 3 three-quarter view turned to the left: mostly red, a narrow blue strip. 4 back view: red on the left side
+of the picture, blue on the right. 5 front view at home: a purple silk bathrobe with a cord over the white shirt and purple tie,
+white pyjama trousers, purple slippers.
+Bottom row, four heads from the front with shoulders: 1 a wide perfect public smile with teeth. 2 the same smile, both eyes
+rolled up to the ceiling. 3 the smile turned into clenched teeth, eyes wide, caught. 4 off air: no smile, tired half-shut eyes.
+Plain light lavender ground, no cells, no lines, no words, no numbers, no pin, no flag, no logo.
 
-CHECK: the same face and hair four times; the colours stay on the side they were; the hair is silver, not yellow.
+CHECK: figure 1 and figure 4 have the colours on opposite sides of the picture; the same face and hair nine times; one left
+and one right hand, five fingers each.
 
 ======================================================================== 40c  HIS WIFE AND SON
-Attach: 40_family_work.png        Horizontal, 4:3        Save: 40c_family_A.png / _B.png
+Attach: 40c_family.png        Horizontal, 16:9        Save: 40c_family_1.png / _2.png
 
-Edit this image. It is a work sheet: an elegant woman of about 45 and a boy of 9, full figures. Redraw them cleanly in a flat
-paper cut-out cartoon style: thick dark-brown outlines, flat colours, big round eyes. Keep the faces, clothes, sizes and
-places. The woman is a glamorous Latin American lady with long dark wavy hair, gold hoop earrings and an elegant
-knee-length emerald dress with long sleeves and a gold belt; proud and calm; her eyes look up at the ceiling, one eyebrow
-raised, she has had enough. One hand holds the handle of a packed brown suitcase, the other hangs relaxed.
-The boy wears a yellow hoodie, jeans and big headphones, one front tooth missing; he holds a plain dark game controller in
-both hands and stares at us, thrilled.
-Redraw the hands properly: one left and one right hand each, five fingers. The ground stays plain. No words, no numbers, no
-badge, no logo, no brand on the controller or the headphones.
+The attached picture has three figures. The man on the right shows ONLY the drawing style: thin dark-brown outlines, soft flat
+shading, natural folds, natural proportions, almond eyes with dark irises. Redraw the woman and the boy in exactly his style,
+and leave the man out. Keep who they are and what they wear:
+The woman, about 45, a glamorous Latin American lady: long dark wavy hair, gold hoop earrings, an elegant knee-length emerald
+dress with long sleeves and a gold belt; proud and calm; she looks up at the ceiling with one eyebrow raised, she has had
+enough. One hand holds the handle of a packed brown suitcase.
+The boy, 9, up to her elbow: yellow hoodie, jeans, big blue headphones, one front tooth missing, the same thick dark eyebrows as
+the man; he holds a plain dark game controller in both hands and stares at us, thrilled.
+Full figures, one ground line, plain light lavender ground. No words, no numbers, no badge, no logo, no brand.
 
-CHECK: the suitcase handle is inside her hand; the boy is a child and stays child-sized; nothing is cut by the edge.
+CHECK: only two people; the suitcase handle is inside her hand; the boy is a child and stays child-sized; five fingers.
 
 ======================================================================== 40b  BENNY AT THE TABLE
 Attach: 40_benny_table.png        Square, 1:1        Save: 40b_benny_table_A.png / _B.png
