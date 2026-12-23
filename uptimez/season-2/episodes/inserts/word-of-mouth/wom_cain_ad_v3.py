@@ -96,7 +96,7 @@ def strap(im, s, u=1., y=1330):
 
 def panel(q, cx=1040., w=1155.):
     """the wide in the campaign's frame."""
-    o = np.zeros((HH, W, 3), np.uint8); o[:, :540] = [int(v * 255) for v in V.BL[::-1]]; o[:, 540:] = [int(v * 255) for v in V.RD[::-1]]; k = W / w; h = int(min(1010, 1080 * k)); y = (1080 - h / k) * .25; o[420:420 + h] = cv2.warpAffine(q, np.float32([[k, 0, -(cx - w / 2) * k], [0, k, -y * k]]), (W, h), flags=cv2.INTER_AREA)
+    o = np.zeros((HH, W, 3), np.uint8); o[:, :540] = [int(v * 255) for v in V.BL[::-1]]; o[:, 540:] = [int(v * 255) for v in V.RD[::-1]]; k = W / w; H0 = q.shape[0]; h = int(min(1010, H0 * k)); y = (H0 - h / k) * .25; o[420:420 + h] = cv2.warpAffine(q, np.float32([[k, 0, -(cx - w / 2) * k], [0, k, -y * k]]), (W, h), flags=cv2.INTER_AREA)
 
     def fn(c):
         c.set_source_rgb(1, 1, 1); c.rectangle(0, 404, W, 16); c.rectangle(0, 420 + h, W, 16); c.fill(); text(c, "MIKE CAIN", 540, 345, 150, line=16); text(c, "HE SAYS", 330, 1580, 84, line=12); text(c, "YES.", 720, 1590, 150, (1, .85, .30), 16)

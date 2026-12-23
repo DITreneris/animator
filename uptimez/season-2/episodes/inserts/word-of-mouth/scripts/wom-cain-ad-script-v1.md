@@ -25,3 +25,7 @@ Code: `wom_cain_ad_v1.py` (animatic on his picture). Missing for the film: her h
 
 **v4, decided in the grill (Tomas, 16:25-16:28):** more drawn frames, closer lip sync, a gag that touches: **"The hand"** (order 43): she reaches for his hand, he shakes the voters' on both sides; it replaces shots 2, 2b, 2c, the words stay. The swaying on the blue and red line is put aside.
 Lip sync: v3's mouths follow loudness and never close; v4 takes them from the phonemes (E02's `e02_lips.py`) with drawn shapes, closed lips included.
+
+**v4 board (16:36, Tomas's six drawings, `gemini_cain/43_a..f`; `wom_cain_board_v4.py`), about 27 s, no word changed:** 1 they hold hands ("Meet Mike Cain...") · 2 he lets go for the voters, her palm stays open ("both sides", "Yes." "Yes!") · 3 match cut on the same two handshakes: the rally · 4 our own front page HE SAID YES. / To everyone. · 5 Suzan close ("He says yes to everyone.") · 6 she blows him a kiss · 7 the heart flies over the candle, catches fire, lands in his hair (**proposal: her love lights the fire**) · 8-10 as in v3.
+Runway proposed: R4 = 43_a -> 43_b (5 s), R5 = 43_b, the kiss (5 s); 200 each, his yes first. Rally and paper by code.
+Open: the flags in the rally (D104 says no country); 43_f is not used as drawn (nonsense text, the name of a real paper).

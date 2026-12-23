@@ -31,3 +31,12 @@ At about 1.6 s: a hand in a grey sleeve comes in from the bottom edge; he shakes
 At about 2.8 s: a hand in a mustard sleeve comes in from the bottom edge on the right; he shakes it with his other hand, two shakes.
 3.5-5.0 s: he goes on shaking both hands. The woman's open hand stays where it is, empty; her eyes go down to it; her smile gets smaller.
 Nobody touches her hand. Faces, clothes, the glass, the candle and the room stay exactly as drawn. No new faces, no text.
+
+STATUS 23 Dec 16:36: done; b (43_b_empty_sad) picked for the empty hand, a (holding hands) opens the film, d is the kiss.
+
+------------------------------------------------------------------ 43e  THE RALLY WITHOUT A COUNTRY (if he agrees)
+Attach: episodes/inserts/word-of-mouth/gemini_cain/43_e_rally.jpg   16:9
+Edit this image. Keep the man, the crowd, the camera, the hall and the drawing style exactly as they are. Change only this: every flag, hanging
+banner and half-round bunting becomes plain cloth, half blue and half red, with no stars and no stripes. Every sign people hold is white with
+the single word YES. in thick blue letters. The small man at the speaker's desk on the stage is gone; the desk stands empty under the lights.
+No other words, no logo, no country's flag.
