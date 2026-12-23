@@ -50,6 +50,10 @@ Movements: order 41 (seven sheets). The gag: `episodes/running-gags/two-of-him-v
 - No party, country, flag, slogan of a real campaign. His poster says one word: **YES.**
 - The boy is 9: he sees the lift, a button, sunglasses. Never a weapon or a bomb.
 
+## Names and looks (Tomas, 23 Dec 15:41)
+**Mike Cain, Suzan Cain.** Suzan: `politician/gemini/suzan_sheet_picked.jpg` (six faces, walk with the suitcase, turns, bathrobe), `suzan_armchair.jpg`; the thin gold necklace belongs to the look (the dinner picture has none: small, to fix in the film). The boy: `family_front_picked.jpg` (no name yet; the missing tooth is gone in the painting). Not used: `suzan_sheet_a`, `family_front_a`.
+Films: `scripts/wom-cain-ad-script-v1.md`, `scripts/wom-suzan-morning-script-v1.md` (word-of-mouth).
+
 ## Open (Tomas)
 1. Why the wrong floor? **A (recommended):** the guards asked the waitress "Which floor?", and she said "Six." She saved her father, and nobody knows. **B:** the boy pressed all the buttons. **C:** the guard misread.
-2. Names, or none (as the shops: names only in the documents).
+2. The boy's name.

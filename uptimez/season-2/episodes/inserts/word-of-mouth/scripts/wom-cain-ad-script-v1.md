@@ -1,0 +1,16 @@
+# "Vote for Cain": Mr. Vale's campaign film · v1 (23 Dec 2026)
+
+Tomas, 15:41: "animate this, Vote for Cain campaign, Mike Cain and his wife Suzan Cain, a video made by Mr. Vale." **The names are canon now: Mike Cain, Suzan Cain.** The lines and the fire gag are proposals.
+Place: inside *The Fifth Floor* (Vale's first job for him), or alone as a 20 s film. The picture itself holds the gag: a candle under his hair, a glass of water at her hand.
+
+| # | s | Picture | Line |
+|---|---|---|---|
+| 1 | 4.0 | both at the table, in the campaign's frame; HE SAYS YES. | Vale: "Meet Mike Cain. And his lovely wife, Suzan." |
+| 2 | 4.7 | Mike turns blue / turns red | Vale: "Mike listens to both sides." Mike: "Yes." / "Yes!" |
+| 3 | 2.2 | Suzan, the smile | Suzan: "He says yes to everyone." |
+| 4 | 3.4 | the hair smokes, then burns; he smiles on | Vale: "Mike Cain. On fire, for you." |
+| 5 | 2.7 | both: she smiles at us; water crosses the picture; he drips and smiles; the music is dead | none |
+| 6 | 3.5 | VOTE FOR CAIN. YES. a film by Mr. Vale | Vale: "Vote for Cain." Suzan: "Please." |
+
+Rules: D104 (no party, country, flag, real slogan or person). Draft voices: Vale bm_george (picked), Mike am_michael, Suzan ef_dora (**both to be picked by Tomas's ear**).
+Code: `wom_cain_ad_v1.py` (animatic on his picture). Missing for the film: her hand taking the glass and throwing (Runway, 1 take), lip sync, a vertical picture of the table.
