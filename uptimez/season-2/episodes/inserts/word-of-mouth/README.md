@@ -5,6 +5,7 @@ Start with **`wom-process-v1.md`**: state, changes, clashes, order of work, open
 | File | What |
 |---|---|
 | `wom-canon-review-v1.md` | the scripts against STORYLINE, the ledger, the locked sets and E03–E13 |
+| `scripts/wom-01-otto-script-v2.md` | **#1 as it is being made** (short, with the bagel side story); board `wom_01_board_v2.py`, Gemini order 39 |
 | `scripts/wom-0N-*-script-v1.md` | the six scripts (generated) |
 | `wom-lines-v1.md` | every line on one sheet, for picking (generated) |
 | `wom-orders-v1.md` | hands and rooms, counted (generated) |
