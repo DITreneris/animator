@@ -1,7 +1,7 @@
 """E05 Mentioned: the first stills of script v1 (23 Dec): 7 the forehead, 8 in love with the 1, 10c "Great lighting.", 10d the robot's frozen recording.
 Hall split D and its marks; Don S2 (code rig, Gemini faces of the season plan: 57, 47, 96); the recording is E02's (e02_cctv_v1); lines in the series' bubbles.
   python3 e05_stills_v1.py <out dir>        needs a DITreneris/uptimez checkout (UPTIMEZ_CANON) and E02's folder"""
-import json, os, sys
+import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/e2/e05"; S2 = os.path.join(HERE, "..", "..")
 sys.argv = [sys.argv[0], "/tmp/e2/sk"]; sys.path[:0] = [os.path.join(HERE, "..", "02-risen"), os.path.join(S2, "characters"), os.path.join(S2, "episodes/04-first-contract"), os.path.join(S2, "location-pack/dentist")]
 import e02_sketches_v2 as E
@@ -13,7 +13,7 @@ NF = os.path.join(S2, "characters/new_faces_library/bodies_v2")
 speech.series_look(); SP, CU, W, H = E.SP, E.CU, E.W, E.H; BS.KNEES[0] = BS.GRIP[0] = True
 CUT = os.path.join(os.environ.get("UPTIMEZ_CANON", "/home/claude/uptimez"), "the-blueprint/rough_work/pic_hands/don_gemini/library_v2/faces/cut")
 TV = SP.LAYOUTS["D"]["tv"]; HEAD = {}
-AT, ZM = (372, 1050), 1.36      # the frozen screen: the bag and the banknotes
+AT, ZM = (360, 1050), 1.62      # the frozen screen: the bag and the banknotes
 RED = (.80, .10, .14)
 
 
@@ -48,7 +48,11 @@ def robot(u=None, look=(-.6, -.3), at=(360, 560), zoom=1.0, pose="rest"):
     return layer
 
 
+MUTE = [False]                                                       # True: the pictures without their lines (the cold test)
+
+
 def bubble(im, line, tip, row="below", dx=0):
+    if MUTE[0]: return im
     a = np.dstack([im, np.full((H, W), 255, np.uint8)]).copy(); f = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_RGB24, W, H); c = cairo.Context(f); c.scale(2, 2); k = kit.Ctx(c, 0); mono = row == "antenna"; t = line.upper() if mono else line
     rows, size, font, bw, bh = speech._metrics(k, t, mono); x = min(max(tip[0] - bw / 2 + dx, 20), 466 - bw); y = tip[1] + 15 if row == "below" else tip[1] - 14 - bh; speech._paint(k, (x, y, x + bw, y + bh), tip, rows, size, font, mono); f.flush(); return a[..., :3].copy()
 
@@ -62,8 +66,8 @@ def stills():
     R["8"] = SP.render((158, 362, 4.6), TV, [don(47, pose="heart")])
     C2 = (199, 352, 3.55); im = SP.render(C2, TV, [robot(1.5, (-1, 0), (372, 900), 1.0), don(96, x=166)]); hx, hy, r = HEAD["at"]; q = to540((hx, hy + .90 * r), C2); R["10c"] = bubble(im, "Great lighting.", q)
     C3 = (236, 356, 4.2); im = SP.render(C3, TV, [robot(1.6, at=AT, zoom=ZM, pose="shrug")]); q = to540(HEAD["antenna"], C3); R["10d"] = bubble(im, "Recipient: unknown.", q, "antenna")
-    R["4"] = found(); R["8b"] = mention(); R["12"] = downstairs()
-    R["1"] = thump(); R["2"] = door(); R["3"] = phone(); R["5"] = sticker(); R["6"] = blank(); R["9"] = looks_down(); R["11"] = again(); R["8a"] = tap()
+    R["4"] = found(); R["8b"] = mention(); R["12a"], R["12b"], R["12c"] = downstairs()
+    R["1"] = thump(); R["2"] = door(); R["3"] = phone(); R["5"] = sticker(); R["6"] = blank(); R["9"] = looks_down(); R["11"] = again(); R["7a"] = hit(); R["6b"] = blank_cu(); R["8a"] = tap()
     im = SP.render(C2, TV, [robot(None, (-1, 0)), don(119, x=166)]); hx, hy, r = HEAD["at"]; R["10a"] = bubble(im, "Any more?", to540((hx, hy + .90 * r), C2)); R["10b"] = cv2.resize(CC.cctv(1.6, BS), (W, H), interpolation=cv2.INTER_CUBIC)
     return R
 
@@ -132,13 +136,13 @@ def phone():
 
 def find_tooth(c, h):
     U = F.U; U._base(c, h); U.status(c); U.txt(c, "FIND", 50, 23, 7.2, U.TXT, True, .5); c.set_source_rgb(*U.LINE); c.rectangle(0, 28, 100, .5); c.fill(); U.card(c, 8, 35, 84, 50, 8)
-    p = cv2.imread(os.path.join(S2, "location-pack/dentist/props/tooth_model.png"), -1); p = p[:int(p.shape[0] * .56)]; p = np.ascontiguousarray(np.dstack([(p[..., :3] * (p[..., 3:] / 255.)).astype(np.uint8), p[..., 3]])); im = cairo.ImageSurface.create_for_data(p, cairo.FORMAT_ARGB32, p.shape[1], p.shape[0]); z = 42 / p.shape[0]
-    c.save(); c.translate(50 - p.shape[1] * z / 2, 39); c.scale(z, z); c.set_source_surface(im, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore(); U.txt(c, "0", 50, 135, 42, U.RED, True, .5); U.txt(c, "RESULTS", 50, 157, 15, U.TXT, True, .5)
+    p = cv2.imread(os.path.join(S2, "location-pack/dentist/props/poster_tooth.png"), -1); q_ = p.shape; p = p[int(q_[0] * .16):int(q_[0] * .87), int(q_[1] * .105):int(q_[1] * .895)]; p = np.ascontiguousarray(np.dstack([(p[..., :3] * (p[..., 3:] / 255.)).astype(np.uint8), p[..., 3]])); im = cairo.ImageSurface.create_for_data(p, cairo.FORMAT_ARGB32, p.shape[1], p.shape[0]); z = 46 / p.shape[0]
+    c.save(); c.translate(50 - p.shape[1] * z / 2, 37); c.scale(z, z); c.set_source_surface(im, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore(); U.txt(c, "0", 50, 135, 42, U.RED, True, .5); U.txt(c, "RESULTS", 50, 157, 15, U.TXT, True, .5)
 
 
 def sticker():
     """5: the FIND sticker onto his scrubs, under Don's finger"""
-    C = (196, 311, 4.0); tv = (TV[0], TV[1] - 200, TV[2]); bare = SP.render(C, tv, []); full = SP.render(C, tv, [don(76, x=152, mark=False, pose="rest/press")]); im = bare.copy(); img, al = otto(27, sticker=True); z = 1.75; F.paste(im, img, al, 752, H + 6 - img.shape[0] * z, z)
+    C = (196, 311, 4.0); tv = (TV[0], TV[1] - 200, TV[2]); bare = SP.render(C, tv, []); full = SP.render(C, tv, [don(76, x=152, mark=False, pose="rest/press")]); im = bare.copy(); img, al = otto(27, sticker=True); z = 1.75; F.paste(im, img, al, 796, H + 6 - img.shape[0] * z, z)
     m = (np.abs(full.astype(int) - bare).max(2) > 6).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); im[m > 0] = full[m > 0]; return im
 
 
@@ -158,7 +162,7 @@ def tap():
 
 def wood_stamp(c, x, y, s):
     c.save(); c.translate(x, y); c.scale(s, s); c.set_line_join(1); c.set_line_width(2.4)
-    for pts, col in (([(-20, 0), (20, 0), (18, -11), (-18, -11)], (.55, .33, .18)), ([(-5, -11), (5, -11), (5, -30), (-5, -30)], (.72, .46, .26))): c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.stroke()
+    for pts, col in (([(-18, 5), (18, 5), (18, 0), (-18, 0)], (.80, .10, .14)), ([(-20, 0), (20, 0), (18, -11), (-18, -11)], (.55, .33, .18)), ([(-5, -11), (5, -11), (5, -30), (-5, -30)], (.72, .46, .26))): c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.stroke()
     c.arc(0, -34, 8, 0, 7); c.set_source_rgb(.72, .46, .26); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.stroke(); c.restore()
 
 
@@ -169,11 +173,40 @@ def looks_down():
     b = lambda k: GA.armless_only(k, "robot", x, f, s, None, (.8, .95), head_rot=.16, head_dx=8); return SP.render(C, (TV[0], TV[1] - 200, TV[2]), [b, pg, lambda k: GA.lay(k, "robot", "rest/sheet", x, f, s)])
 
 
-def again():
-    """11: for luck: the stamp comes up to his forehead again"""
+def fist(k, X, Y, ang, s):
+    """Don's own Gemini fist (signing sheet, the stamp cell), its middle at (X, Y), the forearm coming in along ang"""
+    (two, (cx, cf, cs), _) = GA.arms("don", "fist"); a = two[0].copy(); w_ = (a[..., :3].min(2) > 225).astype(np.uint8); w_ = cv2.dilate(w_, np.ones((9, 9), np.uint8)); a[w_ > 0] = 0; fx, fy, R = 137 * 8, 212 * 8, 30 * 8; im = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, a.shape[1], a.shape[0]); z = s / cs; c = k.c
+    c.save(); c.translate(X, Y); c.rotate(ang - .278); c.scale(z, z); c.arc(0, 0, R, 0, 7); c.clip(); c.set_source_surface(im, -fx, -fy); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint(); c.restore()
+
+
+def stamp_hit(face, mark, x=158, feet=500, s=.60, burst=True, tip=(-22, -327)):
+    """7a and 11: the stamp hits his forehead; the arm is the rig's sleeve on two bones, the hand Gemini's"""
     def layer(k):
-        don(104, pose="none/rest")(k); c = k.c; c.save(); c.translate(157, 307); c.rotate(3.1416); wood_stamp(c, 0, 0, .78); c.restore(); GA.lay(k, "don", "fist/none", 158, 500, .60, turn=(TURN, 0))
-    return SP.render((158, 352, 5.0), (TV[0], TV[1] - 200, TV[2]), [layer])
+        c = k.c; don(face, x=x, feet=feet, s=s, mark=mark, pose="none/rest")(k); P = lambda p: (x + p[0] * s, feet + p[1] * s); d = .24; F0 = (tip[0] - 24 * math.cos(d), tip[1] - 24 * math.sin(d)); S0 = (-40, -238); ln = 52
+        vx, vy = F0[0] - S0[0], F0[1] - S0[1]; D = min(math.hypot(vx, vy), 2 * ln - .5); base = math.atan2(vy, vx); q = math.acos(D / (2 * ln)); E0 = (S0[0] + ln * math.cos(base - q), S0[1] + ln * math.sin(base - q)); fa = math.atan2(F0[1] - E0[1], F0[0] - E0[0])
+        W0 = (F0[0] - 17 * math.cos(fa), F0[1] - 17 * math.sin(fa)); pts = [P(S0), P(E0), P(W0)]
+        for w, col in ((21.5, kit.INK), (17.5, (.98, .985, .96))): c.set_line_width(w * s); c.set_line_cap(1); c.set_line_join(1); c.set_source_rgb(*col); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.stroke()
+        T = P(tip); c.save(); c.translate(*T); c.rotate(d - math.pi / 2); wood_stamp(c, 0, -2, .62); c.restore(); X, Y = P(F0); fist(k, X, Y, fa, s)
+        if burst:
+            c.set_line_cap(1)
+            for i in range(7): t = -2.5 + i * .37; c.move_to(T[0] + 15 * math.cos(t) + 3, T[1] - 4 + 13 * math.sin(t)); c.line_to(T[0] + 23 * math.cos(t) + 3, T[1] - 4 + 21 * math.sin(t)); c.set_source_rgb(.90, .16, .14); c.set_line_width(1.7); c.stroke()
+    return layer
+
+
+def hit(): return SP.render((150, 350, 4.9), (TV[0], TV[1] - 200, TV[2]), [stamp_hit(31, False)])
+def again(): return SP.render((150, 350, 4.9), (TV[0], TV[1] - 200, TV[2]), [stamp_hit(104, True)])
+
+
+def blank_cu():
+    """6b: from above: the stamp lifts, the box is still empty"""
+    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(sf); c.scale(2, 2); k = kit.Ctx(c, 0); c.set_source_rgb(.93, .89, .80); c.paint(); c.set_source_rgb(.88, .83, .73); c.set_line_width(2)
+    for i in range(6): c.move_to(0, 90 + i * 170); c.curve_to(180, 80 + i * 170, 360, 104 + i * 170, 540, 88 + i * 170); c.stroke()
+    c.save(); c.translate(424, 232); c.rotate(.06); laptop(c, 0, 0, 3.1, "MENTIONS", "0"); c.restore()
+    c.save(); c.translate(182, 330); c.rotate(-.05); c.set_source_rgba(0, 0, 0, .16); c.rectangle(8, 10, 300, 400); c.fill(); contract(c, 0, 0, 300, 400); u = 7.5; bx, by = 20 * u, 400 - 11.5 * u
+    for i in range(12):
+        t = i * math.pi / 6; ex, ey = math.cos(t), math.sin(t); c.move_to(bx + 104 * ex, by + 62 * ey); c.line_to(bx + 126 * ex, by + 78 * ey); c.set_source_rgb(*kit.INK); c.set_line_width(3.4); c.set_line_cap(1); c.stroke()
+    c.restore(); X, F1, z = -78, 640, 2.05; c.save(); c.translate(186, 452); c.rotate(-.16); wood_stamp(c, 0, 0, 2.7); c.restore(); c.save(); c.translate(-70, 392); c.rotate(-.02); c.scale(3.0, 3.0); c.translate(-46, 147); GA.lay(k, "robot", "none/~point", 0, 0, 1.0); c.restore(); sf.flush()
+    return np.ndarray((H, W, 4), np.uint8, sf.get_data())[..., :3].copy()
 
 
 TURN = -2.15
@@ -222,7 +255,14 @@ def mention():
 
 def downstairs():
     """12: Dr. Otto's surgery, one THUMP later: the first crack, the diploma, his sticker; he looks up"""
-    b = cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA); img, al = otto(17, sticker=True); F.paste(b, img, al, 300, H + 6 - img.shape[0] * 1.5, 1.5); return b
+    R = []; put = DP.put; n = [0]
+    for face, crack in ((29, 0), (25, 0), (17, 1)):
+        n[0] = 0
+        def put2(base, rgba, quad):
+            n[0] += 1
+            if n[0] > 1 or crack: put(base, rgba, quad)                # the first thing DP.build lays is the ceiling crack: it is born with the THUMP
+        DP.put = put2; b = cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA); DP.put = put; img, al = otto(face, sticker=True); F.paste(b, img, al, 300, H + 6 - img.shape[0] * 1.5, 1.5); R.append(b)
+    return R
 
 
 if __name__ == "__main__":

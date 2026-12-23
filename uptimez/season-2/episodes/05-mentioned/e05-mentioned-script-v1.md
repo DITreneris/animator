@@ -42,3 +42,12 @@ On the robot's screen: A BODYGUARD, THE CLIENT, FATHER (E02's recording). Not in
 - Cold question for 10a–10d: "What did the robot show him? What did he think of it? What do you want to know now?" Pass: 2 of 3 ask who
   the money is for.
 - If the film runs over 29 s: shot 5, then shot 9. 10a–10d are protected.
+
+## Board v2 (23 Dec, after the outside review; Tomas: "tobulinam", "proceed")
+
+Lesson kept for the season: **the customer buys visibility; the salesman becomes visible.**
+- 6b (new insert, from above): the stamp lifts, the box is still empty. 7a (new): the stamp hits Don's forehead; the mark exists only after it. 11: the same stamp, the same hit, a blissful face.
+- 12 in three beats: Dr. Otto smiles at the TV (UPTIMEZ: FIRST MENTION), looks at his own sticker, THUMP: the first ceiling crack. No phone, no second 0 RESULTS (that is E04's ending).
+- Shot 1 is cut to about 1.2 s, so 0 RESULTS comes by the third second. The film still opens on the THUMP (first joke physical; E04 opens on the phone).
+- Not taken: a facepalm in 11 (it would lose the THUMP that closes the loop), 0 RESULTS first, explaining "Recipient: unknown.", 35 s.
+- If it runs long: shot 9 goes first (6b already shows the empty box).
