@@ -120,3 +120,10 @@ pays him" and the last line; the funniest for both: the unbothered flick, then "
 
 Music: only the show's own, through the TV, until the crash. **20.1 s**, 1080x1920, 30 fps; lines heard right in the mix, -16.0 LUFS, -1.9 dBTP, seam 0.
 Not checked: people with sound on; truly fresh viewers. Order: `wom_00_ruby_v1.py`, `wom_00_ruby_v2.py`, `wom_00_tv_v1.py`, `wom_00_lips.py`, `wom_00_cut_v4.py A`.
+
+## v5: the pause and the idea (his note, 23 Dec, 13:16)
+
+"It can find you" was lost: the wall fell on "you". Now Don says it to the end (the show's theme stops with him), **one second of silence**, Vale blinks, his eyes
+fly open toward the TV and the brow goes up (a soft ting): the idea. **Only then** the big crack and the fall; his face drops back to flat. The smirk after
+the flick is the decision. `wom_00_cut_v5.py`, 21.7 s; lines heard right, "it can find you" whole; the silence measures about -57 dB against -15 for the line;
+-16.0 LUFS, -1.9 dBTP, seam 0. Build order as in v4, with `wom_00_cut_v5.py A` last.
