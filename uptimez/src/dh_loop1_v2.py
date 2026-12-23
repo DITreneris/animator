@@ -47,7 +47,7 @@ def film(sid, i):
 
 
 # ---- the cut: film shots as [shot: its drawings]; the sound runs on from the first one's place
-S1 = [("0.3", 11), ("0.4", 18), ("0.5a", 24), ("0.5b", 23), ("0.6", 12), ("0.7a", 13), ("0.7b", 6)]
+S1 = [("0.6", 12), ("0.7a", 13), ("0.7b", 6)]
 # 5.2 (the three of them, 0.5 s, no beat) is out after the audits of v3; 5.4, 5.4', 5.4'' (Pam sees the COFFEE SERVICE card) are out: Tomas, 23 Dec
 S4 = [("5.1", [1] + list(range(3, 23)), 2), ("5.3", 25), ("6.1''", list(range(16)) + [15] * 3, 0, 16), ("6.2", 22), ("6.3", 20), ("6.4", 5)]
 S5a = [("7.1a", 7), ("7.1a'", 9, 0, 5), ("7.1b", [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14]), ("7.1c", 5)]
@@ -82,11 +82,33 @@ class Cut:
             x[:240] *= e; x[-240:] *= e[::-1]; self.audio.append((t0, x)); print(sid, len(pics), flush=True)
 
 
+def call(c):
+    """the call in Tomas's order and with his pauses (23 Dec): "My men go in first." . "I arrive at five." . . "Dad!" . "Great timing!" ."""
+    S = L.SAY; first = lambda sid: L.T0(sid); up = lambda sid: int(math.ceil(first(sid) * 12 - 1e-6)); w1 = c.wav[1]
+
+    def say(t0, a, n):
+        x = w1[int(a * SR):int(a * SR) + int(round(n / 12.0 * SR))].copy(); e = np.linspace(0, 1, 240); x[:240] *= e; x[-240:] *= e[::-1]; c.audio.append((t0, x))
+    L.BUB[0] = True; m = len(S.CHECKS); k = 0
+    for sid, pics in (("0.3", list(range(11))), ("0.5a", list(range(24)) + [23] * 7)):                      # one booth, one slow lean over all of it
+        say(c.t, up(sid) / 12.0, 11 if sid == "0.3" else 24)
+        for i in pics:
+            FX.LEAN[0] = k / 12.0 * 1.6 / 3.5; k += 1; c.add(sid, P.arr(F.insert(1, sid, up(sid) + i, 2)))
+    FX.LEAN[0] = None; say(c.t, first("0.5b"), 23)
+    for i in list(range(23)) + [22, 22, 22, 18, 18, 22, 22, 22, 22]:                                        # he hears it, blinks, and it sinks in
+        c.add("0.5b", P.arr(L.frame("0.5b", i, 2)[0]))
+    keep = S.LINES["0.4"]
+    for text, pics, hold, n in (("Dad!", range(6), 0, 7), ("Great timing!", range(6, 17), 16, 7)):
+        S.LINES["0.4"] = ("don", lambda tt, q=text: q); say(c.t, first("0.4") + pics[0] / 12.0, len(pics))
+        for i in list(pics) + [hold] * n:                    # the pause: the same grin, the line still up
+            c.add("0.4", P.arr(L.frame("0.4", i, 2)[0]))
+    S.LINES["0.4"] = keep; c.bad += [q for q in S.CHECKS[m:] if q[3]]
+
+
 def build(c):
     a = c.at
     for n, p, s in OP.build(c.takes["open"]):
         c.add(n, p, s)
-    c.shots(1, S1); c.shots(4, S4); c.shots(5, S5a); L.BUB[0] = False
+    call(c); c.shots(1, S1); c.shots(4, S4); c.shots(5, S5a); L.BUB[0] = False
     pop = P.Take(c.takes["pop"])
     for b in (34, 22, 10):
         c.add("tap", P.tap(b, False, "7.2a"))

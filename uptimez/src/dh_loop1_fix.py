@@ -117,7 +117,11 @@ def held_line():
 
 
 # ---- Father's tablet: its back is its front's own rectangle
+LEAN = [None]                                                # the booth's camera on its own clock, when two of its shots run together
+
+
 def booth(t, tap=0.0, down=False, jolt=0.0, turn=None):
+    t = t if LEAN[0] is None else LEAN[0]
     if turn is None and not down:
         return old_booth(t, tap, down, jolt, turn)
 
@@ -152,7 +156,13 @@ def black_cuff():
 
 def setup():
     global old_booth
-    black_cuff(); FL.DRIPS[0] = False
+    dc0 = L.A1.d_call
+
+    def d_call(t, tt, *a, key=None, drop=None, **k):          # the sweat runs on "I arrive at five." now, and is down by "Dad!"
+        if key is not None:
+            k["key"] = key
+        return dc0(t, tt, *a, drop=1.0 if key == "0.4" else min(1.0, t / 1.3) if L.GH.SHOT[0] == "0.5b" else drop, **k)
+    L.A1.d_call = d_call; black_cuff(); FL.DRIPS[0] = False
     dp.coffee_run = coffee_run; old_booth = A.d_booth; A.d_booth = booth; fr = L.frame
 
     def frame(sid, *a, **k):                                 # 7.7: the drop off his jaw is the same coffee
