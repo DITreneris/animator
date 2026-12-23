@@ -11,7 +11,7 @@ Start with **`wom-process-v1.md`**: state, changes, clashes, order of work, open
 | `wom_scenes.py` | **the one source** for those pages |
 | `wom_build.py` | checks the source and writes the pages; `validate` plants 12 faults |
 | `word-of-mouth-spinoff-v1.md` | the format, F1–F6 |
-| `concepts/wom-00-get-me-this-client-concept-v1.md` | **#0 "Get me this client"**, the prologue before E03: final v5, 21.7 s (`wom_00_cut_v5.py`; the build order is at the end of the page) |
+| `concepts/wom-00-get-me-this-client-concept-v1.md` | **#0 "Get me this client"**, the prologue before E03: final, 21.7 s: master `wom_00_master_v1.py` of `wom_00_cut_v5.py`, cover `covers/cover_wom00_A_v2.png` (; the build order is at the end of the page) |
 | `concepts/` | the six concepts, the index, the grill G1–G6 |
 | `word-of-mouth-concept-v1/v2.md`, `word-of-mouth-script-v1.md` | episode 1's history (its script is replaced by `scripts/wom-01-otto-script-v1.md`) |
 | `wom_board_v1.py`, `wom_sting_v1.py` | the rough board of episode 1 and the sting; output in `board/` (not committed) |

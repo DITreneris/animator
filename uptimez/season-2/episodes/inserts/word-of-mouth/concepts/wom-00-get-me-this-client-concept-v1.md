@@ -129,3 +129,6 @@ the flick is the decision. `wom_00_cut_v5.py`, 21.7 s; lines heard right, "it ca
 -16.0 LUFS, -1.9 dBTP, seam 0. Build order as in v4, with `wom_00_cut_v5.py A` last.
 
 **Accepted: v5** ("tinka", 23 Dec, 13:19). Covers v1: `cover_wom00_v1.py`, `covers/` (A GET ME THIS CLIENT., B WHO'S PAYING? (proposed), C FOUND YOU.); the pick is open.
+**Final (23 Dec, 13:23, "A finalize, need film 1080"):** cover **A v2** (`cover_wom00_v2.py`: warmer wall, bigger title, the TV drawn in and its junk room paler). Master:
+`wom_00_master_v1.py`, the frames and sound of v5 with the room, the TV and Vale composed at 2160x3840; 1080x1920, 30 fps, 651 frames, 21.7 s, BT.709, -16.0 LUFS,
+-1.9 dBTP, seam 0.08; against v5 no frame under 32.9 dB (sharper lines, nothing moved); every line heard right.
