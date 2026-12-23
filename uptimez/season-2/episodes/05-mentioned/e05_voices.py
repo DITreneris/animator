@@ -1,0 +1,35 @@
+"""E05 Mentioned: the five picked lines of script v1, voiced dry the series' way (as E02's e02_voices.py).
+  KOKORO_DIR=... python3 e05_voices.py   -> voices/<id>.wav, voices/takes.json"""
+import os, sys, json
+import numpy as np, soundfile as sf
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "01-breaking"))
+import e01_voices as V
+rv, bc, SR = V.rv, V.bc, V.SR
+OUT = os.path.join(HERE, "voices")
+LINES = [("4_don", "don", "Want to be found?", ["Want to be found?", "Want, to be found?", "Want to be found!?"], "found"),
+         ("8_robot", "robot", "Mentioned: Don.", ["Mentioned: Don.", "Mentioned... Don.", "Mentioned. Dawn."], "mentioned"),
+         ("10a_don", "don", "Any more?", ["Any more?", "Any, more?", "Any more!?"], "more"),
+         ("10c_don", "don", "Great lighting.", ["Great lighting.", "Great, lighting!", "Great lighting!"], "lighting"),
+         ("10d_robot", "robot", "Recipient: unknown.", ["Recipient: unknown.", "Recipient... unknown.", "Recipient. Unknown."], "unknown")]
+
+
+def voice(who, g):
+    if who == "mom": return bc.norm(rv.tight(bc.mom_shout(g)))
+    if who == "mom_talk": return bc.norm(rv.tight(bc.mom(g)))
+    if who == "robot": return bc.norm(rv.tight(bc.robot(g)))
+    return V.voice(who, g)
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True); r = rv.recognizer(); meta = {}; gap = np.zeros(int(.6 * SR))
+    for lid, who, text, gives, key in LINES:
+        if sys.argv[1:] and lid not in sys.argv[1:]: continue
+        best = None; want = " ".join(V.sfs._words(text.replace("—", "")))
+        for g in gives:
+            a = voice(who, g); h = rv.heard3(r, a) + rv.heard3(r, np.concatenate([a, gap])); h2 = [x.replace("C.E.O", "CEO").replace("Donny", "Donnie").replace("Donni!", "Donnie") for x in h]
+            ok = sum(bool(V.sfs._match(x, want, key)) for x in h2); print("%-10s %4.2fs %d/6 %-36s | %s" % (lid, len(a) / SR, ok, g, " | ".join(h[:4])), flush=True)
+            if best is None or ok > best[0]: best = (ok, a, g, h)
+            if ok == 6: break
+        ok, a, g, h = best; sf.write("%s/%s.wav" % (OUT, lid), a.astype(np.float32), SR); meta[lid] = dict(who=who, text=text, give=g, len=round(len(a) / SR, 2), ok=ok, asr=h)
+    if sys.argv[1:]: old = json.load(open(OUT + "/takes.json")); old.update(meta); meta = old
+    json.dump(meta, open(OUT + "/takes.json", "w"), indent=1, ensure_ascii=False)

@@ -1,0 +1,77 @@
+{
+ "4_don": {
+  "who": "don",
+  "text": "Want to be found?",
+  "give": "Want to be found?",
+  "len": 1.12,
+  "ok": 6,
+  "asr": [
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?"
+  ]
+ },
+ "8_robot": {
+  "who": "robot",
+  "text": "Mentioned: Don.",
+  "give": "Mentioned: Don.",
+  "len": 1.0,
+  "ok": 6,
+  "asr": [
+   "mentioned Don.",
+   "mentioned Don",
+   "mentioned Don.",
+   "mentioned Don.",
+   "mentioned Don",
+   "mentioned Don."
+  ]
+ },
+ "10a_don": {
+  "who": "don",
+  "text": "Any more?",
+  "give": "Any more?",
+  "len": 0.74,
+  "ok": 6,
+  "asr": [
+   "Any more.",
+   "Any more?",
+   "Any more?",
+   "Any more?",
+   "Any more?",
+   "Any more?"
+  ]
+ },
+ "10c_don": {
+  "who": "don",
+  "text": "Great lighting.",
+  "give": "Great lighting.",
+  "len": 1.0,
+  "ok": 6,
+  "asr": [
+   "great lighting.",
+   "Great lighting.",
+   "great lighting.",
+   "great lighting.",
+   "Great lighting.",
+   "great lighting."
+  ]
+ },
+ "10d_robot": {
+  "who": "robot",
+  "text": "Recipient: unknown.",
+  "give": "Recipient: unknown.",
+  "len": 1.21,
+  "ok": 6,
+  "asr": [
+   "recipient unknown.",
+   "recipient unknown",
+   "recipient unknown.",
+   "recipient unknown.",
+   "recipient unknown",
+   "recipient unknown."
+  ]
+ }
+}

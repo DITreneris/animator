@@ -2,7 +2,7 @@
 
 From concept v4. 12 shots, about 29 s, 9:16, a loop led by sound. Times are drafts until the voices are recorded.
 
-**Status of the words:** PICKED = Tomas's; DRAFT = Claude's proposal, not voiced until he picks it.
+**Status of the words:** every line is picked (Tomas, 23 Dec).
 
 **Cast.** HALL (split D): DON, PAM, THE ROBOT, DR. OTTO. DOWNSTAIRS: DR. OTTO's practice. On the TV: RUBY (a still state, her crawl).
 On the robot's screen: A BODYGUARD, THE CLIENT, FATHER (E02's recording). Not in E05: Sofía, Mom.
@@ -25,7 +25,7 @@ On the robot's screen: A BODYGUARD, THE CLIENT, FATHER (E02's recording). Not in
 | 10a | 21–21.8 | Don, robot | DON, hungry for another one | DON: "Any more?" | PICKED (23 Dec) |
 | 10b | 21.8–23.5 | The robot's screen, full | CAM 06: the bodyguard lowers the green bag with the lion, a hundred in the zip (`../02-risen/e02_cctv_v1.py`) | screen: CAM 06 ● | made |
 | 10c | 23.5–24.5 | Don at the screen | He leans in, MENTIONED on his forehead, like a man watching his own showreel | DON: "Great lighting." | PICKED (23 Dec) |
-| 10d | 24.5–25.7 | The screen, behind him | The picture freezes on the bag. DON has already turned away. **Only we see it** | ROBOT: "Recipient: unknown." | **DRAFT** |
+| 10d | 24.5–25.7 | The screen, behind him | The picture freezes on the bag. DON has already turned away. **Only we see it** | ROBOT: "Recipient: unknown." | PICKED (23 Dec) |
 | 11 | 25.7–27.4 | Don, close | For luck he stamps his forehead again; cut on the impact | — | |
 | 12 | 27.4–29 | Downstairs | THUMP through the ceiling: the drill jumps, the lamp swings. DR. OTTO looks at his sticker, then up → frame 0 | — | |
 
@@ -34,7 +34,7 @@ On the robot's screen: A BODYGUARD, THE CLIENT, FATHER (E02's recording). Not in
 - E05 only **asks** the question. Don does not ask it: he does not understand (his pick A stands). The robot states what it does not know,
   and the viewer is the detective. It is true in its own terms: it found a payment without a recipient.
 - **Who it is for (Tomas, 23 Dec):** everything. Don's buyers, Ruby's show, the ring the Client has to build in the club, bribes. **The viewer
-  may never learn the whole of it.** Each later clue shows one true piece; nobody in the film adds them up.
+  may never learn the whole of it.** Each later clue shows one true piece; the plan is `../../gags/money-thread-v1.md`.
 - So 10d promises a question, not an answer: "unknown" stays the truest word the robot has.
 
 ## Checks before the board
