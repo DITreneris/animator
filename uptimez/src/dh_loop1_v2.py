@@ -40,6 +40,8 @@ def setup():
             front = [lambda k_: RW.sheet_on_floor(k_, *P.FLOOR)] + list(front)
         return room0(k, name, behind=behind, front=front, **kw)
     O.room = room
+    import dh_loop1_talk as TK
+    TK.setup(sys.modules[__name__])
 
 
 def film(sid, i):
