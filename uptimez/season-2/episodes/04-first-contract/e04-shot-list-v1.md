@@ -1,5 +1,7 @@
 # E04 *The First Contract*: shot list v1 (G2), 22 Dec 2026
 
+> **Changed 22 Dec (Tomas, "A"): in 2.1 DON holds the phone up to Benny (FIND, the bagel, 0 RESULTS), from behind, setup IC; passer-by #1 is cut from beat 2.** Painted frame: `set/set_gemini/ic/30a_ic_don_picked.jpg`. The "Invisible Customer" look-through (2.2) goes with him: rework beat 2 around Don's demonstration before the board.
+
 Source of truth: `e04-first-contract-concept-v2.md` (10 beats, protect list). Sets: `set/kiosk-staging-v1.md` (v2
 marks), `split/ceo-office-set-v1.md` (locked V1), `split/split-hall-set-v1.md` (locked D), the twist cut from
 `split/eyes-plan-v1.md` §9–10 (v5, PASS 3/3). Canon: D66, D68, D81 (no badges), D85, D86, D88 (1, 5), D90 (1, 2, 6).
