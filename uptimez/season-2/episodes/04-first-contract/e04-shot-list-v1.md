@@ -1,6 +1,13 @@
 # E04 *The First Contract*: shot list v1 (G2), 22 Dec 2026
 
 > **Changed 22 Dec (Tomas, "A"): in 2.1 DON holds the phone up to Benny (FIND, the bagel, 0 RESULTS), from behind, setup IC; passer-by #1 is cut from beat 2.** Painted frame: `set/set_gemini/ic/30a_ic_don_picked.jpg`. The "Invisible Customer" look-through (2.2) goes with him: rework beat 2 around Don's demonstration before the board.
+> **Beat 2 regrilled 23 Dec (Tomas):** (1) the Invisible Customer stays, in the BACKGROUND of 2.1: while Don shows
+> Benny the phone, the Gen Z waitress walks past, eyes on her phone; Benny waves; she never looks. The stopping wave
+> returns in beat 9. (2) "Want to be found?" moves to 2.2: the wave drops, Don turns the phone to Benny and asks; 3.1
+> (Don steps into the gap) is cut and its ~1.8 s goes to the Sales Bubble. (3) The queue bubble "Did you hear about
+> UptimeZ?" moves into the Sales Bubble's imagined queue (3, 0.9–1.55 s). (4) The passer-by comes from a reusable NPC
+> walk sheet (order 31: the Gen Z waitress of the vegan café Downtimes, a nervous yoga teacher of 35, a quiet man in a
+> mustard jacket). Open: who passes in beat 9; their names.
 
 Source of truth: `e04-first-contract-concept-v2.md` (10 beats, protect list). Sets: `set/kiosk-staging-v1.md` (v2
 marks), `split/ceo-office-set-v1.md` (locked V1), `split/split-hall-set-v1.md` (locked D), the twist cut from

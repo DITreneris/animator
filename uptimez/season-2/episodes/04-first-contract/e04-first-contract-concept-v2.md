@@ -81,6 +81,12 @@ v1's rows stand. Additions:
 | the baker | a wave that slows to a stop | `quiet` / `palm`, a pose hold |
 | the passer-by | phone upright, read | `phone_grip` v4c |
 
+## Changed 23 Dec (Tomas)
+
+Don holds the phone in beat 2 (shows Benny he is not found); the Invisible Customer becomes a background walk-by
+(the Gen Z waitress from the NPC sheet, order 31); "Want to be found?" is said in 2.2; the queue bubble moves into the
+Sales Bubble. Details: `e04-shot-list-v1.md`, top.
+
 ## Closed (Tomas, 22 Dec)
 
 1. The queue line "Did you hear about UptimeZ?" stays, as a bubble in the queue in beat 2's background: the season's first word of mouth (the spin-off's theme, planted here).

@@ -1,0 +1,16 @@
+ORDER 31 — Neighbourhood NPC walk sheet (reusable; first use E04 2.1, the Invisible Customer)
+Attach: characters/new_faces_library/bodies_v2/benny_01-08.jpg (style and line only, do NOT paint Benny).
+
+"One sheet, 3 rows x 4 columns, plain light lavender ground, every figure full body head to shoes, the same size and
+the same ground line in every cell, a thin gap between cells, no text, no numbers, no logos, no badges.
+Flat paper cut-out cartoon, thick dark-brown outlines, soft flat colour, the same style as the attached sheet.
+Every row is ONE person walking to the LEFT of the picture in side view, four frames of one step cycle: contact,
+down, passing, up. In every frame they hold a phone up in front of their face in one hand and look at its screen,
+never at the viewer; the other arm swings a little. One hand per arm, five fingers, every finger joined to the hand.
+Row 1: a Gen Z waitress, about 22: dyed short hair, a nose ring and a row of ear piercings, a green apron over a
+black t-shirt, white sneakers, a tote bag on her shoulder.
+Row 2: a yoga teacher, about 35, tense and in a hurry: hair in a high bun, a lilac sports jacket over leggings, a rolled
+yoga mat under her free arm, a frown at the phone.
+Row 3: a quiet man, about 45: a mustard-yellow zip jacket, grey trousers, a flat cap, plain and forgettable."
+Check: 12 cells; the same person in each row; all walk left; phones in front of faces; no logos or words; cells don't
+touch.
