@@ -81,11 +81,33 @@
      "He never pays for anything.",
      "He never pays for anything."
     ]
+   },
+   "D": {
+    "speed": 1.12,
+    "len": 2.19,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "He never pays for anything.",
+     "He never pays for anything.",
+     "He never pays for anything."
+    ]
+   },
+   "E": {
+    "speed": 1.2,
+    "len": 2.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "He never pays for anything.",
+     "He never pays for anything.",
+     "He never pays for anything."
+    ]
    }
   },
-  "pick": "B",
+  "pick": "D",
   "by_ear": true,
-  "len": 2.87
+  "len": 2.19
  },
  "2.1_don": {
   "shot": "2.1",
@@ -152,6 +174,50 @@
   "pick": "E16",
   "by_ear": false,
   "len": 1.42
+ },
+ "4.1_sofia": {
+  "shot": "4.1",
+  "who": "SOFIA",
+  "text": "I can approve that.",
+  "note": "level, sure of her card; offering, not asking (20 Dec)",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 1.07,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I can approve that.",
+     "I can approve that.",
+     "I can approve that."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 1.06,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I can approve that.",
+     "I can approve that.",
+     "I can approve that."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.92,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "I can approve that.",
+     "I can approve that.",
+     "I can approve that."
+    ]
+   }
+  },
+  "pick": "B",
+  "by_ear": false,
+  "len": 1.06
  },
  "5.1_client": {
   "shot": "5.1",
@@ -334,5 +400,93 @@
   "pick": "C",
   "by_ear": true,
   "len": 1.74
+ },
+ "2.3_client": {
+  "shot": "2.3",
+  "who": "CLIENT",
+  "text": "Sign here.",
+  "note": "flat, pushing the page at him; he has done this a thousand times",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 0.91,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Sign here.",
+     "Sign here.",
+     "sign here."
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.81,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "sign here",
+     "Sign here.",
+     "sign here."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.79,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "sign here",
+     "Sign here.",
+     "sign here."
+    ]
+   }
+  },
+  "pick": "C",
+  "by_ear": false,
+  "len": 0.79
+ },
+ "7.1_don": {
+  "shot": "7.1",
+  "who": "DON",
+  "text": "Done.",
+  "note": "pleased, a flourish with the pen; a man finishing a job",
+  "takes": {
+   "A": {
+    "speed": 0.9,
+    "len": 0.54,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "done",
+     "Done",
+     "Done"
+    ]
+   },
+   "B": {
+    "speed": 0.96,
+    "len": 0.55,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Done.",
+     "Done",
+     "Done."
+    ]
+   },
+   "C": {
+    "speed": 1.02,
+    "len": 0.5,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "done",
+     "Done.",
+     "done"
+    ]
+   }
+  },
+  "pick": "C",
+  "by_ear": false,
+  "len": 0.5
  }
 }

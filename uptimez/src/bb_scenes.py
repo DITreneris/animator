@@ -103,7 +103,7 @@ sh("2.1", 2.0, "W", "In the room, Father unfolding his chair at the back: **Don 
 sh("2.2", 1.6, "E", "Background, nobody watching: **the machine puffs a jet of steam at the Client and he leans "
    "out of its line without looking**, mid-step (E16's reflex)", sound="a hiss",
    gag="the Client dodges the steam without looking (D19)")
-sh("2.3", 2.2, "T", "**The Client hands Don the offer.** The robot at Don's shoulder, its screen lit",
+sh("2.3", 2.2, "T", "**The Client hands Don his repair quote for the machine: REPAIR $80** (the unpaid $80 of 1.1; 20 Dec, Tomas A: the robot cannot spend money, so the fix waits for Don). The robot at Don's shoulder, its screen lit",
    lines=[("ROBOT", "Human approval required.", 0.6)], sound="a polite chime",
    gag="Don takes the page with both hands, like a diploma",
    hands=[("Client", "the offer handed over", "sheet_hold"), ("Don", "the offer held", "sheet_hold (canon)")],
@@ -128,7 +128,8 @@ act("IV · the card")
 sh("4.1", 2.4, "R", "**Sofía holds up her HR card** to the robot; the robot leans in, **examines it, straightens "
    "and turns back to Don.** Sofía, card still up, alone", sound="a scanner beep; servo",
    gag="the robot inspects her authority while the machine screams, then turns away from it",
-   hands=[("Sofía", "the card held up", "sofia_hands (canon)")])
+   hands=[("Sofía", "the card held up", "sofia_hands (canon)")],
+   lines=[("SOFIA", "I can approve that.", 0.3)])   # 20 Dec, Tomas: "I can approve that." (people test: 4.1 read nothing)
 
 act("V · unplug it")
 sh("5.1", 1.8, "E", "**The Client walks up to the tape and stops at it** — the machine's wall socket is on Don's "
@@ -323,7 +324,7 @@ def build(total, results):
     L += ["", "## G0 · Series check", "",
           "| Check | Here |", "|---|---|",
           "| Two wants collide | Don wants to be seen reading by his father; the Client wants an answer before the machine goes |",
-          "| One comic mechanism | **Everyone solves the wrong problem at the same time**; the approval that would sign the offer would also stop the machine |",
+          "| One comic mechanism | **Everyone solves the wrong problem at the same time**; Don reads the $80 repair quote instead of approving it; the approval would have saved the machine (20 Dec: the page is the repair, REPAIR $80) |",
           "| One iconic image | **9.1: the untouched gold throne in the blackened room, the APPROVED page landing on its seat** |",
           "| The image loops, the story advances | T0 → T0: the same two men at the rail; at the end the smoke rises behind them, at frame 0 it is gone (the jump back) |",
           "| Status moves | Don falls out of the story; the Client rises (he saves the money); Pam acts; Sofía's card is worth nothing; the robot stays procedure |",

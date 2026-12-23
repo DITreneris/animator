@@ -352,7 +352,7 @@ MOUTH = [None]   # lip sync: 0..1 open (opt-in); None draws every face's own mou
 def face_draw(k, x, y, face, look, glasses=False, seed=0):
     c = k.c
     lx, ly = look
-    big = face in ("shock", "panic")
+    big = face in ("shock", "panic", "frozen")     # "grin"/"frozen" (21 Dec, E17 7.2, opt-in new names): eyes open + smile
     if face in ("happy", "pleased", "smug"):
         for sx in (-17, 17):
             c.set_source_rgb(*INK)
@@ -392,7 +392,7 @@ def face_draw(k, x, y, face, look, glasses=False, seed=0):
     if face in ("panic", "confused"):
         c.move_to(-26, y - 20); c.line_to(-9, y - 15); c.stroke()
         c.move_to(9, y - 15); c.line_to(26, y - 24); c.stroke()
-    elif face == "smug" or face == "pleased":
+    elif face == "smug" or face == "pleased" or face == "grin":
         c.move_to(-26, y - 16); c.line_to(-9, y - 18); c.stroke()
         c.move_to(9, y - 18); c.line_to(26, y - 16); c.stroke()
     elif face == "hard":                                         # down hard toward the nose, level, heavy
@@ -415,7 +415,7 @@ def face_draw(k, x, y, face, look, glasses=False, seed=0):
         ellipse(k, 0, my, 14, 9, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
     elif face == "shock":
         ellipse(k, 0, my, 9, 12, (0.35, 0.08, 0.08), seed + 5, shadow=False, lw=2)
-    elif face in ("happy", "pleased"):
+    elif face in ("happy", "pleased", "grin", "frozen"):
         c.arc(0, my - 6, 13, 0.15 * math.pi, 0.85 * math.pi)
         c.stroke()
     elif face == "smug":

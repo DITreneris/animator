@@ -29,6 +29,8 @@ TABLE, TABLE_D = (0.20, 0.12, 0.08), (0.12, 0.07, 0.05)
 
 
 NO_RAG = [False]  # opt-in (Tomas 28 Nov, episode 15: "nereikia skuduro"): with CLEAN, no rag on his shoulder either
+ARMS_SKIN = [False]   # opt-in (E17 V4.5b, Tomas 20 Dec: "rankos juodos nuo riešų iki alkūnių, nėra gerai"): the oily
+                      # look keeps its shirt, face and rag, but the forearms and hands are skin, dirty, with grease smears
 CLEAN = [False]   # opt-in (Tomas 28 Nov, episode 15 /grill-me): the base canon's garage owner, "oil in the creases" only
                   # (client_ob): skin-coloured hands with dark crease lines, no grease on the sleeves, shirt or face, the
                   # rag clean. Default False draws episode 14's filthy booth Client exactly as before.
@@ -51,7 +53,13 @@ def oily(hands=None, aim=None, k=None):
     def limb(k, sx, sy, a1, a2, ln1, ln2, w1, w2, col1, col2, skin, hand_r, seed, *a, **kw):
         side = -1 if sx < 0 else 1
         _STYLE["now"] = (hands or {}).get(side, "fist")
-        if not CLEAN[0]:
+        if not CLEAN[0] and ARMS_SKIN[0]:
+            dirty = co.SKIN                    # one skin from sleeve to wrist (a darker one left a pale band)
+            if col2 == co.SKIN:
+                col2 = dirty
+            if skin == co.SKIN:
+                skin = dirty
+        elif not CLEAN[0]:
             if col2 == co.SKIN:
                 col2 = OIL
             if skin == co.SKIN:

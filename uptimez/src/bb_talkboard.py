@@ -35,10 +35,14 @@ WORK = "/tmp/bb_talkboard"
 VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bb_voices", "takes")
 SR, FPS = 48000, 30          # the takes are 48 kHz (sound_bc.SR); v1 mixed them as 24 kHz: half speed (Tomas: "super lėtai")
 TAG = "SKETCH · hands not final"
-NAMES = {"Don": "DON", "Father": "FATHER", "Client": "CLIENT", "robot": "ROBOT"}
-RAD = {"Don": 30.0, "Father": 50 * 0.581672, "Client": 28.0, "robot": 50 * 0.48 * 1.16}
-WHO = {"CLIENT": "Client", "FATHER": "Father", "DON": "Don", "ROBOT": "robot"}
+NAMES = {"Don": "DON", "Father": "FATHER", "Client": "CLIENT", "robot": "ROBOT", "Sofía": "SOFÍA"}
+RAD = {"Don": 30.0, "Father": 50 * 0.581672, "Client": 28.0, "robot": 50 * 0.48 * 1.16, "Sofía": 28.0}
+WHO = {"CLIENT": "Client", "FATHER": "Father", "DON": "Don", "ROBOT": "robot", "SOFIA": "Sofía"}
 OFF_FRAME = {"2.3"}                               # the robot speaks from its station (shot plan v2, closed 19 Dec)
+KEY_MOUTHS = {}           # opt-in (21 Dec, P7b.4): line id -> ((x, y), w, h) at 540: on a still key, the speaker's mouth
+                         # opens by the take's loudness (bb_shot13's mouth and envelope), frame by frame over the line
+PEAK_CAP = [0.89]         # the mix's sample-peak cap; opt-in lower when the true peak (AAC) goes past -1 dBTP
+ON_FRAME_LINES = set()   # opt-in (21 Dec, P7b.2): lines in an OFF_FRAME shot whose speaker is in the picture get a bubble
 
 
 # ---- props as sketches (world coordinates of the shot's camera) ---------------------------------------------------
@@ -67,6 +71,20 @@ DROP = ["1.1b"]   # Tomas 19 Dec: the opening is one action (light the cigar fro
 RW_FRAMES = {}
 STAMP_AT = [None]
 PHASE = ["fire"]
+NO_SYNTH = set()       # opt-in (board v3): {"bang", "ring"} when a clip carries its own sound there
+PROPS_EXTRA = []       # opt-in (board v3b): callables f(c, sid, heads) drawn after a shot's sketch props
+LEN_OVERRIDE = {}      # opt-in (board v3b): a shot's new length; later shots move by the change
+CAM_OVERRIDE = {}      # opt-in (board v3b): a tighter camera for a shot, the same set and marks
+LINE_AT = {}           # opt-in (board v4): a line's new start in its shot (id -> s)
+CLIP_OVERLAY = {}       # opt-in (board v4): sid -> (RGBA png, (x, y) on the 540 frame, on, off) laid on a clip's frames
+AVOID = {}              # opt-in (20 Dec): sid -> fn(heads, cam) giving screen rects a bubble keeps off (a held card)
+CARD_OWN = {}           # opt-in (20 Dec): a shot whose card the cast draws in the hand (no sketch card)
+CUR_SID = [None]
+SPLIT_W = {}            # opt-in (V4.5): a split shot's phase lengths as weights (default: even)
+CLIP_LINES = {}        # opt-in (board v3b): sid -> (who, text, (x, y) of the head on the 540 frame, on, off) in the clip:
+                       # one bubble placed on the window's first frame, its layer laid on every frame of the window
+TIMES_OUT = [None]     # opt-in (board v3): write each shot's (start, length) as the board placed it
+SOUND_EXTRA = []       # opt-in (board v3): callables f(mix, st, SR) adding a clip's sound or a bed
 SPLIT = {"1.2": ["drop", "fire", "out"]}          # 1.2's three keys: the bill falls from his hand, the hem on fire, stamped out (review 19 Dec: show the cause)
 
 
@@ -129,7 +147,7 @@ def props(sid, heads):
             _paper(c, (lx + rx) / 2, (ly + ry) / 2 - 6, 26, 32, text="OFFER\nUptimeZ" if sid != "7.1" else "APPROVED")
         if sid == "2.3" and "Client" in h:
             hx, hy = h["Client"]["hands"][1]; _paper(c, hx + 6, hy - 6, 22, 28, 0.2, text="OFFER")
-        if sid == "4.1" and "Sofía" in h:
+        if sid == "4.1" and "Sofía" in h and not CARD_OWN.get("4.1"):
             hx, hy = h["Sofía"]["hands"][1]
             c.set_source_rgb(0.95, 0.95, 1); c.rectangle(hx - 4, hy - 26, 18, 12); c.fill()
             c.select_font_face(kit.FONT, 0, 1); c.set_font_size(5); c.set_source_rgb(0.1, 0.2, 0.6); c.move_to(hx - 2, hy - 18); c.show_text("HR")
@@ -147,6 +165,8 @@ def props(sid, heads):
             _burst(c, 802, 330)
         if MACHINE_STATE[sid] == "destroyed" and sid not in ("8.1", "8.2"):
             _smoke(c, 0.18)
+        for f_ in PROPS_EXTRA:
+            f_(c, sid, h)
     return draw
 
 
@@ -156,7 +176,7 @@ MACHINE_STATE = {}
 def room_key(sid):
     """the shot plan's room still, cast in colour (not silhouettes), sketch props over them."""
     cam_name, _, cast, _ = P.SH[sid]
-    cam = P.CAMS[cam_name][0]
+    cam = CAM_OVERRIDE.get(sid, P.CAMS[cam_name][0])
     keep, kv2, kst = S.pam, S.PROPS_V2[0], dict(S.PROPS_STATE)
     S.pam = lambda k: None
     needle = {"ok": "green", "amber": "orange", "red": "red", "destroyed": "red", "—": "green"}[MACHINE_STATE[sid]]
@@ -256,6 +276,7 @@ def bubble(img, text, who, heads, cam):
     hx, hy, r = head
     tries = ([(None, False), (None, True)] if who not in ("Don", "robot") else []) + [((hx, hy - r * 1.05), True)]
     faults = []
+    av = [speech_gate.RAIL] + (AVOID[CUR_SID[0]](heads, cam) if CUR_SID[0] in AVOID else [])
     for above, top in tries:
         im = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
         cc = cairo.Context(im); cc.set_source_surface(img, 0, 0); cc.paint()
@@ -264,10 +285,10 @@ def bubble(img, text, who, heads, cam):
         speech.ROBOT[0] = mono; speech.TOP_FIRST[0] = top
         try:
             box, tip = speech.draw(k, text, head, above=above, mono=mono, name=NAMES[who], others=others,
-                                   avoid=[speech_gate.RAIL])
+                                   avoid=av)
         finally:
             speech.ROBOT[0] = False; speech.TOP_FIRST[0] = False
-        faults = speech_gate.check(im, box, tip, others + [head], above=above, before=before, avoid=[speech_gate.RAIL],
+        faults = speech_gate.check(im, box, tip, others + [head], above=above, before=before, avoid=av,
                                    fill=speech.TINT if mono else None) if tip is not None else []
         if not faults:
             return im, []
@@ -315,13 +336,17 @@ def sound(tm, total):
     b0 = int(st["8.1"]["t"] * SR); nb = int(0.9 * SR)
     rng = np.random.default_rng(17)
     bang = rng.normal(0, 1, nb) * np.exp(-np.arange(nb) / (0.18 * SR)) * 0.55
-    mix[b0:b0 + nb] += bang.astype(np.float32)
+    if "bang" not in NO_SYNTH:
+        mix[b0:b0 + nb] += bang.astype(np.float32)
     r0 = int(st["9.1"]["t"] * SR); nr = int(2.0 * SR)
     ring = 0.025 * np.sin(2 * np.pi * 3200 * np.arange(nr) / SR) * np.exp(-np.arange(nr) / (0.9 * SR))
-    mix[r0:r0 + nr] += ring.astype(np.float32)
+    if "ring" not in NO_SYNTH:
+        mix[r0:r0 + nr] += ring.astype(np.float32)
+    for f_ in SOUND_EXTRA:
+        f_(mix, st, SR)
     peak = np.abs(mix).max()
-    if peak > 0.89:
-        mix *= 0.89 / peak
+    if peak > PEAK_CAP[0]:
+        mix *= PEAK_CAP[0] / peak
     return mix
 
 
@@ -329,6 +354,17 @@ def main():
     speech.series_look()
     os.makedirs(WORK, exist_ok=True)
     tm = json.load(open(TIMING))
+    for x in tm["shots"]:
+        for ln_ in x["lines"]:
+            if ln_["id"] in LINE_AT:
+                ln_["at"] = LINE_AT[ln_["id"]]
+    for sid_, new in LEN_OVERRIDE.items():
+        sh_ = next(x for x in tm["shots"] if x["shot"] == sid_)
+        d_ = new - sh_["len"]
+        for x in tm["shots"]:
+            if x["t"] > sh_["t"] + 1e-6:
+                x["t"] += d_
+        sh_["len"] = new; tm["total"] += d_
     import bb_scenes as b
     b.times()
     P.SCRIPT_CAM.update({s["id"]: s["cam"] for s in b.S})
@@ -368,6 +404,36 @@ def main():
             STAMP_AT[0] = sh["t"] + (stamp - a_)
     for s in tm["shots"]:
         sid, t0, ln = s["shot"], s["t"], s["len"]
+        if sid in RW_FRAMES and sid in CLIP_LINES:          # a line said in a clip: its bubble on those frames
+            who, text, (hx_, hy_), on_, off_ = CLIP_LINES[sid][:5]
+            others_ = CLIP_LINES[sid][5] if len(CLIP_LINES[sid]) > 5 else {}
+            fr_ = RW_FRAMES[sid]
+            i0, i1 = int(on_ * FPS), min(len(fr_), int(off_ * FPS))
+            first = cairo.ImageSurface.create_from_png(fr_[i0])
+            hd_ = {who: {"screen": (hx_, hy_), "head": None}}
+            hd_.update({w: {"screen": xy, "head": None} for w, xy in others_.items()})
+            im_, fb = bubble(first, text, who, hd_, None)
+            report.append((sid, who, text, "ok (clip)" if not fb else fb))
+            if fb:
+                faults += [(sid, x) for x in fb]
+            else:
+                import numpy as _np
+                from PIL import Image as _I
+                a0 = _np.asarray(_I.open(fr_[i0]).convert("RGB")).astype(int)
+                im_.write_to_png(os.path.join(WORK, "cb_%s.png" % sid))
+                b0 = _np.asarray(_I.open(os.path.join(WORK, "cb_%s.png" % sid)).convert("RGB")).astype(int)
+                m_ = _np.abs(b0 - a0).max(axis=2) > 6
+                for j in range(i0, i1):
+                    fj = _np.asarray(_I.open(fr_[j]).convert("RGB")).copy()
+                    fj[m_] = b0[m_]
+                    _I.fromarray(fj.astype(_np.uint8)).save(fr_[j])
+        if sid in RW_FRAMES and sid in CLIP_OVERLAY:
+            from PIL import Image as _I
+            png_, (ox_, oy_), on_, off_ = CLIP_OVERLAY[sid]
+            card_ = _I.open(png_).convert("RGBA")
+            for j in range(int(on_ * FPS), min(len(RW_FRAMES[sid]), int(off_ * FPS))):
+                fj = _I.open(RW_FRAMES[sid][j]).convert("RGBA"); fj.alpha_composite(card_, (int(ox_), int(oy_)))
+                fj.convert("RGB").save(RW_FRAMES[sid][j])
         if sid in RW_FRAMES:                                 # the take's own frames, one per board frame
             for p_ in RW_FRAMES[sid]:
                 segs.append((p_, 1.0 / FPS))
@@ -379,28 +445,46 @@ def main():
         plains = []
         for ph in phases:
             PHASE[0] = ph or "fire"
+            CUR_SID[0] = sid
             img, heads, cam = key_image(sid)
             tag(img)
             plains.append(os.path.join(WORK, "%s%s.png" % (sid, "_" + ph if ph else "")))
             img.write_to_png(plains[-1])
-        plain = plains[0]
-        cuts = [(t0 + i * ln / len(plains), p_) for i, p_ in enumerate(plains)]
+        # the shot's phases (its eye keys) split it evenly; a line's bubble is drawn on whichever phase is showing,
+        # so a bubble and the keys run together (one phase: exactly the old cut list)
+        n_ = len(plains)
+        w_ = SPLIT_W.get(sid) if len(SPLIT_W.get(sid, ())) == n_ else [1.0] * n_   # opt-in: uneven keys
+        starts = [t0 + ln * sum(w_[:i]) / sum(w_) for i in range(n_)]
+        spans = []                                   # (on, off, [bubbled image per phase])
         for line in s["lines"]:
             who = WHO[line["who"]]
             on = t0 + line["at"]; off = min(t0 + ln, on + max(line["len"] + 0.4, 1.0))
-            if sid in OFF_FRAME:
+            if sid in OFF_FRAME and line["id"] not in ON_FRAME_LINES:
                 report.append((sid, who, line["text"], "off frame, no bubble")); continue
-            im, fb = bubble(cairo.ImageSurface.create_from_png(cuts[-1][1]), line["text"], who, heads, cam)
-            report.append((sid, who, line["text"], "ok" if not fb else fb))
-            if fb:
-                faults += [(sid, x) for x in fb]; continue
-            hb = os.path.join(WORK, "%s_%s.png" % (sid, line["id"])); im.write_to_png(hb)
-            cuts = [c_ for c_ in cuts if c_[0] < on] + [(on, hb)] + ([(off, plain)] if off < t0 + ln - 1e-3 else [])
-            # (a shot split into phases carries no line: 1.2 is silent)
-        for i, (ta, p_) in enumerate(cuts):
-            tb = cuts[i + 1][0] if i + 1 < len(cuts) else t0 + ln
-            if tb - ta > 1e-3:
-                segs.append((p_, tb - ta))
+            ims, bad = [], []
+            for pi, p0 in enumerate(plains):
+                im, fb = bubble(cairo.ImageSurface.create_from_png(p0), line["text"], who, heads, cam)
+                bad += [x for x in fb if x not in bad]
+                hb = os.path.join(WORK, "%s_%s%s.png" % (sid, line["id"], "" if n_ == 1 else "_%d" % pi))
+                im.write_to_png(hb); ims.append(hb)
+            report.append((sid, who, line["text"], "ok" if not bad else bad))
+            if bad:
+                faults += [(sid, x) for x in bad]; continue
+            spans.append((on, off, ims))
+        marks = sorted(set(starts + [a for a, _, _ in spans] + [b for _, b, _ in spans if b < t0 + ln - 1e-3]))
+        for i, ta in enumerate(marks):
+            tb = marks[i + 1] if i + 1 < len(marks) else t0 + ln
+            if tb - ta <= 1e-3:
+                continue
+            pi = max(j for j, st_ in enumerate(starts) if st_ <= ta + 1e-6)
+            img_ = plains[pi]
+            for on, off, ims in spans:               # the later line wins where two overlap
+                if on <= ta + 1e-6 and ta < off - 1e-6:
+                    img_ = ims[pi]
+            if segs and segs[-1][0] == img_:
+                segs[-1] = (img_, segs[-1][1] + tb - ta)
+            else:
+                segs.append((img_, tb - ta))
     for r in report:
         print("  %-5s %-7s %-30s %s" % r)
     if faults:
@@ -408,11 +492,17 @@ def main():
             print("FAIL", *f)
         return False
     total = tm["total"]
+    if TIMES_OUT[0]:
+        d_ = {x["shot"]: (x["t"], x["len"]) for x in tm["shots"]}
+        d_["_total"] = (total, 0)
+        json.dump(d_, open(TIMES_OUT[0], "w"))
     wav = os.path.join(WORK, "sound.wav")
     mix = sound(tm, total)
     with wave.open(wav, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(mix[:int(total * SR)], -1, 1) * 32767).astype(np.int16).tobytes())
+    if KEY_MOUTHS:
+        segs = _key_mouths(segs, tm)
     lst = os.path.join(WORK, "list.txt")
     with open(lst, "w") as f:
         acc, frames = 0.0, 0
@@ -425,6 +515,37 @@ def main():
                     "-c:a", "aac", "-b:a", "160k", "-shortest", OUT], check=True)
     print("wrote", OUT, "| %d segments, %.1f s" % (len(segs), total))
     return True
+
+
+def _key_mouths(segs, tm):
+    """the segments as frames; over each KEY_MOUTHS line, its frame again with the mouth open by the take's loudness"""
+    import bb_shot13 as S13
+    frames, acc = [], 0.0
+    for p_, dur in segs:
+        acc += dur
+        frames += [p_] * max(0, round(acc * FPS) - len(frames))
+    for x in tm["shots"]:
+        for ln in x["lines"]:
+            if ln["id"] not in KEY_MOUTHS:
+                continue
+            (mx, my), mw, mh = KEY_MOUTHS[ln["id"]]
+            i0 = int(round((x["t"] + ln["at"]) * FPS)); n = int(round((ln["len"] + 0.2) * FPS))
+            env = S13.envelope(os.path.join(VOX, "%s_%s.wav" % (ln["id"], ln["take"])), n, 0.0)
+            for j in range(n):
+                k = i0 + j
+                if k >= len(frames) or env[j] <= 0:
+                    continue
+                im = cairo.ImageSurface.create_from_png(frames[k]); c = cairo.Context(im)
+                S13.MOUTH["_k"] = ((mx, my), mw, mh)
+                S13.mouth(c, "_k", float(env[j]))
+                q = os.path.join(WORK, "km_%s_%03d.png" % (ln["id"], j)); im.write_to_png(q); frames[k] = q
+    out = []
+    for p_ in frames:
+        if out and out[-1][0] == p_:
+            out[-1] = (p_, out[-1][1] + 1.0 / FPS)
+        else:
+            out.append((p_, 1.0 / FPS))
+    return out
 
 
 if __name__ == "__main__":
