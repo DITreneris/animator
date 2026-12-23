@@ -5,7 +5,7 @@ Start with **`wom-process-v1.md`**: state, changes, clashes, order of work, open
 | File | What |
 |---|---|
 | `wom-canon-review-v1.md` | the scripts against STORYLINE, the ledger, the locked sets and E03–E13 |
-| `scripts/wom-01-otto-script-v3.md` | **#1 as it is being made** (short, with the bagel side story); board `wom_01_board_v3.py`, Gemini order 39 |
+| `scripts/wom-01-otto-script-v4.md` | **#1 as it is being made** (short, with the bagel side story); board `wom_01_board_v3.py`, Gemini order 39 |
 | `scripts/wom-0N-*-script-v1.md` | the six scripts (generated) |
 | `wom-lines-v1.md` | every line on one sheet, for picking (generated) |
 | `wom-orders-v1.md` | hands and rooms, counted (generated) |
@@ -19,3 +19,5 @@ Start with **`wom-process-v1.md`**: state, changes, clashes, order of work, open
 
 Known faults of board v1: the Client wears the badge (D81); Ruby on the phone has a closed mouth; the drill, the
 Client's phone and the hand on the jar are not drawn; one sparkle sits on Otto's face, not his teeth.
+
+**The House** (Tomas 23 Dec): Otto's drill brings down the ceilings; "Friday. Or I sue." again; an interview, a pipe, a politician. Concept, not yet approved in full: [`concepts/wom-house-arc-concept-v1.md`](concepts/wom-house-arc-concept-v1.md).
