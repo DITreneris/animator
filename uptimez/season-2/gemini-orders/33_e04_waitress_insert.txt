@@ -1,0 +1,21 @@
+Order 33 — E04 2.1 insert: over the waitress's shoulder, her phone (0.6 s)
+Work frame: s2-e04/33_insert_waitress_work.png (1080x1920). Reference: characters/npc_walkers/waitress/sheet_32a_picked.jpg
+Attach both images. Script: episodes/04-first-contract/e04_insert_waitress_v1.py
+
+PROMPT
+Edit the first image. Keep the frame exactly: 1080x1920 vertical, same camera, same composition.
+Repaint the girl in the foreground in the same flat cartoon style as the second image (same character: short messy teal
+hair, several small ear hoops and a cartilage ring in her right ear, black T-shirt, green apron strap over the shoulder).
+We see her from behind, over her right shoulder: back of her head and her right ear on the left, her shoulder and back
+below. Her right hand holds the phone up in front of her face: palm and fingers BEHIND the phone, four fingertips
+curling round the phone's right edge, thumb along the left edge low down, below the "0"; the wrist and forearm come up
+from the bottom of the frame into the heel of the hand under the phone. Exactly one hand, five fingers.
+Do NOT change the phone screen at all: keep the bagel picture, the big red "0" and "RESULTS" exactly as they are, same
+size and place, nothing drawn over them.
+Keep the background exactly: the blurred bagel kiosk with the BAGELS sign. No new text, no badges, no logos.
+
+CHECK
+- the phone screen pixel-identical (bagel, 0, RESULTS), not covered by a finger
+- one right hand, fingers behind the phone, thumb low on the left edge
+- her hair and ear hoops match the sheet; we never see her face
+- background still blurred, BAGELS sign readable, nothing added
