@@ -111,7 +111,10 @@ def build(c):
     a = c.at
     for n, p, s in OP.build(c.takes["open"]):
         c.add(n, p, s)
-    call(c); c.shots(1, S1); c.shots(4, S4); c.shots(5, S5a); L.BUB[0] = False
+    call(c); c.shots(1, S1); c.at["hours"] = c.t; c.run = []
+    for p, m in FX.later():                                  # Tomas, 23 Dec: time has to pass before the man is at the door
+        c.run.append((c.t, m)); c.add("hours", p)
+    c.shots(4, S4); c.shots(5, S5a); L.BUB[0] = False
     pop = P.Take(c.takes["pop"])
     for b in (34, 22, 10):
         c.add("tap", P.tap(b, False, "7.2a"))
@@ -156,6 +159,10 @@ def sound(c, wav):
         put(w, t)
     i = int(a["11.7"] * SR); x[i:] = 0
     put(fx.tap(260.0), a["0.5a"] + 26 / 12.0, 0.45)      # one finger, while Don waits
+    for t, m in c.run:                                       # the wall clock: a tick, the ratchet of the hours, the last tock
+        for j in range(3 if m > 4 else 0):
+            put(fx.tap(1500.0), t + j / 36.0, 0.30)
+    put(fx.tap(1100.0), a["hours"] + 0.02, 0.45); put(fx.whirr(0.7), a["hours"] + 0.25, 0.22); put(fx.tap(700.0), a["hours"] + 1.0, 0.75)
     put(fx.beep(880.0, 0.10), a["8.1"] + 0.03, 0.30); put(fx.tap(1200.0), a["8.1"] + 0.25, 0.35); put(fx.beep(880.0, 0.10), a["8.1"] + 0.50, 0.30)      # the clock
     put(fx.ring(0.71), a["11.7"] + 0.02, 0.35)      # over before the seam: ringing across it clicked in the file
     put(fx.ring(0.40), 0.03, 0.30); put(fx.ring(0.40), a["zoom"] + 0.62, 0.22); put(fx.ring(0.40), a["up"] + 0.02, 0.26); h = a["drop"] + 6.5 / 12          # the opening

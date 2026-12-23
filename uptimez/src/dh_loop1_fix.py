@@ -145,6 +145,33 @@ def clock(i):
     return p
 
 
+# ---- the office's own wall clock (canon mark (612, 118), bp_set._clock), in one close-up only: the walls of the wide shots stay bare (Tomas, 9 Dec)
+
+
+def wall_clock(k, m, swept=0.0):
+    """canon's case and face; for the close-up twelve ticks, a short thick hour hand and a long thin minute hand. swept: the minutes the long hand has just run over"""
+    c = k.c; x, y = 612, 118; tau = 2 * math.pi; ink = (0.149, 0.102, 0.078)
+    c.save(); c.set_source_rgba(0.1, 0.08, 0.06, 0.10); c.arc(x + 3, y + 4, 22, 0, tau); c.fill(); c.set_source_rgb(*ink); c.arc(x, y, 24.5, 0, tau); c.fill(); c.set_source_rgb(0.97, 0.96, 0.92); c.arc(x, y, 20.5, 0, tau); c.fill()
+    ang = lambda turns: turns * tau - math.pi / 2; c.set_line_cap(1)
+    if swept > 0:                                            # the long hand is too fast to see: the part of the dial it crossed
+        a1 = ang(m / 60.0); a0 = a1 - min(swept / 60.0, 0.62) * tau; c.set_source_rgba(*ink, 0.22); c.move_to(x, y); c.arc(x, y, 15.5, a0, a1); c.close_path(); c.fill()
+    c.set_source_rgb(*ink)
+    for h in range(12):
+        q = ang(h / 12.0); big = h % 3 == 0; c.set_line_width(1.7 if big else 1.0); r0 = 15.8 if big else 17.2; c.move_to(x + math.cos(q) * r0, y + math.sin(q) * r0); c.line_to(x + math.cos(q) * 18.6, y + math.sin(q) * 18.6); c.stroke()
+    for turns, r, w in ((m / 720.0, 9.6, 2.7), (m / 60.0, 14.8, 1.7)):
+        q = ang(turns); c.set_line_width(w); c.move_to(x, y); c.line_to(x + math.cos(q) * r, y + math.sin(q) * r); c.stroke()
+    c.arc(x, y, 1.9, 0, tau); c.fill(); c.restore()
+
+
+def later(t0=120.0, t1=285.0, lead=3, spin=9, rest=4):
+    """the hours go by: [(picture, minutes run in this drawing)]"""
+    O = WP.O; O.CAMS["CLOCK"] = ((610.5, 121, 8.7), "later"); out = []; u = lambda q: q * q * (3 - 2 * q); last = t0
+    for i in range(lead + spin + rest):
+        m = t0 + (t1 - t0) * u(min(1.0, max(0.0, (i - lead + 1) / float(spin)))); ran = m - last if m - last > 4 else 0.0
+        s = cairo.ImageSurface(cairo.FORMAT_RGB24, 1080, 1920); c = cairo.Context(s); c.scale(2, 2); O.room(kit.Ctx(c, 0), "CLOCK", behind=[lambda k: wall_clock(k, m, ran)]); out.append((P.arr(s), m - last)); last = m
+    return out
+
+
 def black_cuff():
     """the repairman's hand on the brush: his sleeve is black to the wrist; the paint's white shirt cuff read as somebody else's hand"""
     import json
