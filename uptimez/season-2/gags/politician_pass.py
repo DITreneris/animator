@@ -30,9 +30,20 @@ def frames(before, after, feet=1640, k=1.2, front=None, on=3, beat=0):
             yield bg[..., :3]
 
 
-def passes(before, after, out, size=(720, 1280), **q):
+def turns(before, after, feet=1640, k=1.2, stop=540, front=None, on=4, hold=(2, 1, 3, 9, 6, 2, 1, 2)):
+    """the second gag, "Caught": he comes in blue, stops at x = stop, turns through the half and half (teeth), goes back out red. hold = drawings each of the turn's eight poses stays."""
+    rd = lambda n: (lambda i: cv2.resize(np.dstack([i[..., :3] * (i[..., 3:] / 255.), i[..., 3]]).astype(np.float32), None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC))(cv2.imread(os.path.join(D, n + ".png"), -1)); R, L = [[rd("smile_%s_%02d" % (s, n)) for n in range(1, 7)] for s in "RL"]; T = [rd("turn_%02d" % n) for n in range(1, 9)]
+    h, w = T[0].shape[:2]; W, HH = before.shape[1], before.shape[0]; st = 75 * k; N = int((stop + w / 2) // st) + 1; fr = None if front is None else np.dstack([front[..., :3] * (front[..., 3:] / 255.), front[..., 3]]).astype(np.float32)
+    Q = [(R[(j - N) % 6], stop - (N - j) * st, before) for j in range(N)] + [(T[i], stop, before if i < 3 else after) for i in range(8) for _ in range(hold[i])] + [(L[j % 6], stop - j * st, after) for j in range(1, N + 1)]
+    for c, cx, bg in Q:
+        im = bg[..., :3].astype(np.float32).copy(); sh = np.zeros((HH, W), np.uint8); cv2.ellipse(sh, (int(cx), feet - 6), (int(150 * k), int(16 * k)), 0, 0, 360, 90, -1); im *= 1 - cv2.GaussianBlur(sh, (0, 0), 8)[..., None] / 255.; over(im, c, int(cx - w / 2), int(feet - h + 6 * k)); im = im if fr is None else over(im, fr, 0, 0); im = np.clip(im, 0, 255).astype(np.uint8)
+        for _ in range(on):
+            yield im
+
+
+def passes(before, after, out, size=(720, 1280), how=None, **q):
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "%dx%d" % (before.shape[1], before.shape[0]), "-r", "30", "-i", "-", "-vf", "scale=%d:%d:out_color_matrix=bt709" % size, "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE); n = 0
-    for f in frames(before, after, **q):
+    for f in (how or frames)(before, after, **q):
         p.stdin.write(np.ascontiguousarray(f).tobytes()); n += 1
     p.stdin.close(); p.wait(); return n / 30
 
@@ -40,6 +51,7 @@ def passes(before, after, out, size=(720, 1280), **q):
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(H, "..", "episodes", "inserts", "word-of-mouth")); sys.argv = sys.argv[:1]; import wom_toothgate_board_v1 as T
     print("kiosk", passes(T.street([], 9), T.street([], 15), "/tmp/pol/pass_kiosk.mp4"))
+    print("kiosk, caught", passes(T.street([], 9), T.street([], 15), "/tmp/pol/caught_kiosk.mp4", how=turns, stop=300))
     A, P = T.A, T.P; y = 1330
 
     def room(cell, face):

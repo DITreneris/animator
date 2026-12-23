@@ -25,6 +25,9 @@ Consequences: he is no longer an extra. In the Invisible Customer gag (E06) the 
 
 **SOT (Tomas, 15:14): `politician/SOT_politician_v1.png`** (`politician_sot.py`): the one picture attached to every generation of him. The faces and colours come from all of it; the body's drawing only from the two walking figures (the standing bodies are stiff). When the turn sheet is picked, its bodies replace the standing ones: SOT v2.
 
+**SOT v2 (Tomas, 15:24: "we have plenty of politician"): `politician/SOT_politician_v2.png`** (`politician_sot2.py`): attach this one, v1 is history. The front and the turned bodies are now drawn like the walking ones; the back and the bathrobe are still the old stiff drawing. No more Gemini sheets of him unless a script needs a pose.
+**Library** (`politician_turn.py`, from his five sheets of 15:24): `turn_01..08` (body sheet 41a b; all heads are the SOT man, because Gemini gave him blue eyes, grey brows and a smaller wave; its mixed-up sleeves and trouser legs recoloured), `smile_{L,R}_01..06` (empty hands, public smile; R is the mirror of L with the colours exchanged). Not used: `41_smile_walk_R_rejected_hair` (another hair, both legs red in one pose), `41_phone_walk_16` (three arms in three poses; the phone walk we have is enough), `41a_turn_a`.
+
 **His age: 62** (Tomas, 15:06: "too young, an infantile face from the front"). Picked sheet: `politician/gemini/40a_sheet_62_picked.jpg` (15:10; the other one lost the smile and the look at the ceiling; its two calm faces are kept). `politician_age.py` lays the older head on the walk.
 
 ## The flat, 5th floor

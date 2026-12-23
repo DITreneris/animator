@@ -13,4 +13,6 @@ The politician crosses the picture blue; seconds later he comes back red. Whoeve
 | 4 | the UptimeZ hall | the robot | prints "1 PERSON. 2 VOTES." |
 | pay | *The Third Camera* | a third camera, straight on | he stops in the middle: half and half |
 
+**Second form, "Caught" (23 Dec, 5.6 s, `turns()` in the same file):** he comes in blue, stops beside the witness, turns to us half and half with clenched teeth, one tired beat, turns on and leaves red with the same smile. Use it where the viewer has already seen one pass; never both in one film.
+
 **Rules:** once per film, in the background or as the last beat; the witness never speaks of it later; no party words (D104). Open: which episodes carry runs 3 and 4 (the load rule, D88).

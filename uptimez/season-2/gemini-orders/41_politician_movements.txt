@@ -1,4 +1,5 @@
 ORDER 41 - The politician: movements to multiply (23 Dec)
+STATUS 23 Dec 15:24: 41a is done; 41b-41g are ON HOLD (Tomas: we have plenty of politician), only when a script needs one.
 7 sheets, 8 frames each (4 x 2). A NEW Gemini chat for each. Two takes each. The attachment is his SOT sheet, the same for all seven.
 Add to every prompt: copy the soft drawing of the two walking figures, not the stiff standing bodies.
 
