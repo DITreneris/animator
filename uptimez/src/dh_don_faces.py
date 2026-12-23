@@ -27,6 +27,9 @@ SHOTS = {"0.2a": [(0, 111, 0)], "SIT": [(0, 111, 0)], "0.2a'": [(0, 114, 0)], "0
          "5.2": [(0, 118, 0)], "5.3": [(0, EAGER, 1)], "6.1": [(0, PROUD, 0)], "6.1'": [(0, PROUD, 0)], "6.1''": [(0, INVEST, 0)], "6.3": [(0, EAGER, 0)],
          "7.1a'": [(0, 99, 0)], "7.3": [(0, 117, 0)], "7.5": [(0, FAKE, 0)], "7.7": [(0, 69, 0)],
          "8.2": [(0, 50, 0)], "8.2'": [(0, MOMLEFT, 0)], "8.2''": [(0, MOMUP, 0)], "8.2'''": [(0, 38, 0)]}
+# a face held 1 s or more, off its lines: shut eyes for two drawings (E16's grill): shot -> (second, the blink's eyes)
+BLINKS = {"0.5b": (1.5, 104), "7.3": (0.66, 103), "6.3": (1.58, 105)}
+BLINK_LEN = 2 / 12.0 - 1e-3
 T = [0.0]
 SHOT = [None]
 _M, _S, _LAST = {}, {}, []
@@ -54,6 +57,9 @@ def build():
                 for x in {e, m}:
                     im = cv2.imread(os.path.join(E16, "%d.png" % x), -1); E_, M_ = _split(im, src[str(x)])
                     cv2.imwrite(os.path.join(DIR, "%d_eyes.png" % x), E_); cv2.imwrite(os.path.join(DIR, "%d_mouth.png" % x), M_); out["box%d" % x] = src[str(x)]
+    for _t, x in BLINKS.values():
+        im = cv2.imread(os.path.join(E16, "%d.png" % x), -1); out[x] = dict(e=x, m=x); out["box%d" % x] = src[str(x)]
+        cv2.imwrite(os.path.join(DIR, "%d_eyes.png" % x), _split(im, src[str(x)])[0])
     json.dump({str(k): v for k, v in out.items()}, open(os.path.join(DIR, "faces.json"), "w"), indent=1); _M.clear(); _S.clear()
 
 
@@ -89,7 +95,11 @@ def install(shot):
 
         def fd(k_, fx, fy, *fa, **fk):
             talk = isinstance(face, tuple); _LAST[:] = [(k_.c.get_matrix(), fx, fy, face, mir)] if talk else [None]
-            _paste(k_.c, fx, fy, face[0] if talk else face, mir, ("eyes",) if talk else ("eyes", "mouth"))
+            f0 = face[0] if talk else face; b = BLINKS.get(SHOT[0])
+            if b and b[0] - 1e-6 <= T[0] < b[0] + BLINK_LEN:
+                _paste(k_.c, fx, fy, b[1], mir, ("eyes",)); talk or _paste(k_.c, fx, fy, f0, mir, ("mouth",))
+            else:
+                _paste(k_.c, fx, fy, f0, mir, ("eyes",) if talk else ("eyes", "mouth"))
         a = list(a)
         if len(a) > 1:
             a[1] = "neutral"

@@ -37,6 +37,7 @@ LABELS = [(543, 318, 590, 338), (543, 364, 592, 382)]       # FILES, LOST FILES:
 CUP = [(784, 303, 812, 332)]                                # the coffee running into its cup: the proof of "All clear."
 HEADS = {}
 PIN = {}
+TOPS = {}                                                   # an antenna's box holds still for its line; the nod is under 4 px
 CHECKS = []
 
 
@@ -110,7 +111,7 @@ def draw(k, sid, tt, n, cam, extra=()):
             places = ["over"]
         else:
             places = PLACE.get(sid, ["left", "right"] if hx > 270 else ["right", "left"])
-        mkt = lambda p: (dict(above=_top(before, hx, hy, hi), mono=who == "robot") if p == "over" else dict(below=True, chin=_chin(before, hx, my, hi, r(who), who), mouth=(hx, my)) if p == "below"
+        mkt = lambda p: (dict(above=TOPS.setdefault(key, _top(before, hx, hy, hi)), mono=who == "robot") if p == "over" else dict(below=True, chin=_chin(before, hx, my, hi, r(who), who), mouth=(hx, my)) if p == "below"
                          else dict(aim=(_cheek(before, hx, my, -1 if p == "left" else 1, hi, r(who), who) + (1 if p == "left" else -1), my), mouth=(hx, my)))
         fill = speech.TINT if who == "robot" else None
         todo = [(PIN[key][1], PIN[key][2], PIN[key][0])] if key in PIN else []

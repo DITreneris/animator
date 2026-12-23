@@ -32,8 +32,8 @@ Po kiekvieno žingsnio parodau paveikslus ir laukiu „tinka“. Video tik 6 ži
 | 3 | **Gatavos Gemini rankos (patvirtinta; `src/dh_gem_hands.py`).** Mama (7 kadrai), Donas (4 pozos iš E16) | senos ir naujos rankos greta | viena ranka vienam riešui, spalva ir linija kaip Dono |
 | 3b | **Dono veidai (patvirtinta; `src/dh_don_faces.py`).** 23 kadrai, veidai iš bibliotekos v2 | veidų lapas | žvilgsnis į tą pačią pusę kaip filme, kalbant juda burna |
 | 4 | **Trūkstamos rankos (padaryta).** Darbo kadras ir promptas, po vieną; tu generuoji, aš iškerpu ir uždedu | 13 pozų, 5 skyrius | „tinka“ kiekvienai pozai |
-| 5 | **Burbulai ir smulkmenos (padaryta, laukia „tinka“; `src/dh_loop1_say.py`, `src/dh_loop1_film.py`).** Vietos iš naujo, garai, filtro skrydis, „POP!“ | visa lenta su burbulais | burbulų patikra be klaidų, etiketės neuždengtos |
-| 6 | **540 video su garsu.** Skambutis ir kambario fonas per sujungimą | kilpa mp4 | sujungimas švarus vaizdu ir garsu |
+| 5 | **Burbulai ir smulkmenos (patvirtinta; `src/dh_loop1_say.py`, `src/dh_loop1_film.py`).** Vietos iš naujo, garai, filtro skrydis, „POP!“ | visa lenta su burbulais | burbulų patikra be klaidų, etiketės neuždengtos |
+| 6 | **540 video su garsu (v1 padarytas, laukia „tinka“).** Skambutis ir kambario fonas per sujungimą | kilpa mp4 | sujungimas švarus vaizdu ir garsu |
 | 7 | **Du nematę žiūrovai be garso**, tada pataisymai | jų atpasakojimas | abu supranta bent 4 iš 5 įvykių |
 | 8 | **1080 originalas**, šaka `animator` repo | galutinis failas | garsumas, spalvos ir kadrų skaičius pagal standartą |
 
