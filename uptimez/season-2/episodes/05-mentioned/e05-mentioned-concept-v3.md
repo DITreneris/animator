@@ -31,7 +31,7 @@ Wants collide (quiet vs a customer, then a mention) · iconic image: Don, MENTIO
 | # | ~s | Picture (action → reaction) |
 |---|---|---|
 | 1 | 0–2 | **The mugs.** Desk level, Pam behind with her mustard mug at her lips. Held 0.4 s. THUMP: every mug jumps but hers |
-| 2 | 2–4 | **The complaint.** Dr. Otto in the glass door, mid-step, pointing at the floor. Don lights up |
+| 2 | 2–4 | **The complaint.** Dr. Otto in the glass door, mid-step, pointing at the floor. Don lights up (he has the Client's "Sell him." from Word of Mouth #1) |
 | 3 | 4–7.5 | **Perfect Demo.** Don snaps him: his thumbnail, **0 RESULTS**, the man beside the phone in one frame. He looks at the screen, then at Don |
 | 4 | 7.5–10 | **"Want to be found?"** Two-shot, Don's kind hand on his shoulder. He nods |
 | 5 | 10–12 | **The close.** One insert: the FIND sticker pressed onto his waistcoat; the second gold mark on Don's sheet. He leaves |
@@ -77,7 +77,7 @@ No twist (D53): nobody learns a secret.
 | Seam, 5 s | Describe what happened | no jump cut reported |
 | **Full cut, 27 s (D91 (8))** | What was the funniest moment? Who did you feel sorry for? Who made the worst decision? What do you think happens next? | 2/3 feel sorry for Dr. Otto or Pam; 2/3 name Don or Dr. Otto's purchase as worst |
 
-Stop: phone read as finding him → bigger thumbnail. Don read as seeing the tap → turn him further. The robot's look missed → let the card fill its frame. Tailor not placed downstairs → dust from the ceiling on the THUMP.
+Stop: phone read as finding him → bigger thumbnail. Don read as seeing the tap → turn him further. The robot's look missed → let the card fill its frame. Dr. Otto not placed downstairs → dust from the ceiling on the THUMP.
 
 ## Sets and cast (changes only)
 
@@ -91,9 +91,11 @@ New 1.5 s plate: **the dentist's room below** (the chair, the lamp on its arm, a
 | the robot | looking at the card | none: head tilt |
 | Dr. Otto | the drill held at the chair (pen grip) | NEW ROW (was: Dr. Otto guiding cloth) |
 
-## Open (Tomas)
+## Closed (Tomas, 22 Dec)
 
-1. ~~Dr. Otto's look and name~~ Dr. Otto, the dentist (22 Dec); his room from the kit or a new plate.
-2. Wording: "Mentioned: Don." and the crawl.
-3. The laptop on Pam's desk written into `split-hall-set-v1.md` (from v2): yes?
-4. From v2: E07 must say whether Pam or Father taps the laptop.
+1. Dr. Otto, the dentist. His room is the dentist set (`location-pack/dentist/`): beat 11 on plate 27d2, props in state E05 (crack 1), his drill at the chair.
+2. Wording: the robot says "Mentioned: Don."; Ruby's crawl reads "UPTIMEZ: FIRST MENTION" (`location-pack/dentist/tv/tv_ruby_mention.png`).
+3. The laptop on Pam's desk goes into `split-hall-set-v1.md`.
+4. Pam taps the laptop (E07 closed the same way).
+5. Word of Mouth #1 plays before E05: the Client's "Sell him." is why Don lights up at Dr. Otto in beat 2.
+

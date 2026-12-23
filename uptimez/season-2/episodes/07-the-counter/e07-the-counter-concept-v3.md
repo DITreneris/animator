@@ -28,7 +28,7 @@ Tier L. **~26 s** (target 25–27).
 | 6 | 12.5–18 | Pam sets the mug down; Don takes both her hands: **"You're the reason I'm successful."** … **"Can you do ten thousand?"** She nods; one hand slips free, back on the trackpad | The cost asked |
 | 7 | 18–21 | Father, face unmoved, taps beside her, faster. Insert: purple sleeve, suit cuff, digits climbing (push 2 of 2) | Complicity |
 | 8 | 21–26 | **Button (recommended).** Father taps faster still. Pam withdraws her hand and, for the first time, lifts the mug uninterrupted: 1 s at her lips. One tap rhythm drops out; **Father's eyes go to her idle trackpad, never the mug**; he slides the laptop back to her, lid to camera. She lowers the mug. Close, level: her fingertip lands on the trackpad, tap → cut into frame 0 | Cost paid; G1 kept (no sip) |
-| 8-alt | 21–24.5 | **Two-finger ending** (v2 beat 8): Pam's eyes as the mug rises, laptop and Father out of frame, two rhythms heard; cut on the motion. ~24.5 s | Fallback |
+| 8-alt | 21–24.5 | **(Not used, 22 Dec.) Two-finger ending** (v2 beat 8): Pam's eyes as the mug rises, laptop and Father out of frame, two rhythms heard; cut on the motion. ~24.5 s | Fallback |
 
 Lines: 7 (laptop 1, caption 1, Don 3, Father 1, robot 1); bank L3, L9, pattern B.
 
@@ -87,9 +87,9 @@ Stops: v2's four (dots read as milk; laptop counts sales; Father scolds; robot a
 
 Other v2 rows unchanged (Don holding both her hands is still a new row, silhouettes first).
 
-## Open (Tomas)
+## Closed (Tomas, 22 Dec)
 
-1. **Ending:** the button (recommended) or the two-finger ending.
-2. **Ledger S2 wording:** "asking the robot" / "taps the robot" → the office laptop; add the laptop as a knower.
-   Recommended: change it.
-3. Final wording of the seven lines (v2's set).
+1. Ending: the button (beat 8). 8-alt, the two-finger ending, is kept only as history.
+2. Pam taps the laptop. The season ledger's S2 now says "the office laptop"; the laptop is a knower.
+3. The seven lines, v2's set unchanged: laptop "Mentioned." · Ruby LIVE "One thousand mentions!" · Don "You're welcome." · Father "How many people?" · robot "One." · Don "You're the reason I'm successful." … "Can you do ten thousand?"
+

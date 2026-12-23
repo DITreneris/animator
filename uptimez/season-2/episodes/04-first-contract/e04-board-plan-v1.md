@@ -7,7 +7,7 @@ Made from three parallel drafts (none decided): `e04-shot-list-v1.md` (G2: 29 sh
 Kiosk plate A + staging v2; the locked CEO office V1 and its TV; the locked split hall; the twist cut
 (`e04_motion_test_v5`, PASS 3/3); Father's close-ups (`reaction_library_v2`); the series pen (`sale.pen()`).
 
-## Decisions that block the board (grill these first; recommendations from the drafts)
+## Decisions that block the board (closed 22 Dec: Tomas took all ten recommendations)
 | # | Decision | Recommended | Blocks |
 |---|---|---|---|
 | D1 | Frame 0: a flash-forward cold open (the wrap from beat 5) or continuous? | flash-forward: frame 0 = beat 5's wrap, the loop closes through the crop | beats 1–5, the loop |

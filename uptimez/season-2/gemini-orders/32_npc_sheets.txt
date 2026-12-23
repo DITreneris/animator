@@ -1,0 +1,12 @@
+ORDER 32 — one character sheet per neighbourhood NPC (after order 31's walk library). One person per image.
+Attach for each: characters/npc_walkers/src/ref_<name>.png (two of her/his walk frames) as the design to keep.
+
+Common text: "Character sheet of this exact person (same face, hair, clothes and colours as the attached frames),
+plain light lavender ground, flat paper cut-out cartoon, thick dark-brown outlines. Top row, full body, the same size
+and ground line: front, three-quarter front, side facing left, back. Bottom row, head and shoulders: neutral, smiling,
+annoyed, surprised. No text, no numbers, no logos, no badges, no name tags."
+32a waitress: + "Keep the teal hair, nose ring and ear piercings, green apron over a black t-shirt, white sneakers,
+     tote bag."
+32b yoga_teacher: + "Keep the high bun, lilac sports jacket, dark leggings, purple sneakers, the rolled purple mat
+     under her arm in the full-body poses."
+32c mustard_man: + "Keep the flat cap, mustard zip jacket with a brown collar, grey trousers, brown shoes."

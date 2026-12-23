@@ -24,12 +24,12 @@ over D85–D90 and lesson 306; D91 was not in concept v4 yet, so this page follo
 
 | # | ~s | Picture |
 |---|---|---|
-| 1 | 0–3 | **0:01:** Don and the baker mid-handshake, Pam at his shoulder. Hard cuts on the registered grip: neighbour #2 at the hall's glass door, then the florist, sign crooked |
+| 1 | 0–3 | **0:01:** Don and Benny (the baker) mid-handshake, Pam at his shoulder. Hard cuts on the registered grip: Dr. Otto (neighbour #2) at the hall's glass door, then Flora, the florist, sign crooked |
 | 2 | 3–5.5 | **Pam steps away** to straighten the sign; only she moves |
 | 3 | 5.5–8.5 | **The slip:** Pam small at the sign, back to us; the florist's hand gone, Don gripping air. Smile fades. Held |
 | 4 | 8.5–11 | **Pam back, it holds.** Relief, no look at Pam. "Want to be found?" (L10, bubble) |
 | 5 | 11–13 | **Close:** FIND sticker on the straight sign; insert, the **third gold mark** lands, 0.8 s |
-| 6 | 13–15.5 | **Hall (split D).** Ruby's TV: beat 4 as a still under her strap. Under it Don, beaming, **pencils seventeen marks below the three** (sales he is sure are coming). Insert: 3 gold, 17 grey |
+| 6 | 13–15.5 | **Hall (split D).** Ruby's TV: beat 4 as a still under her strap **"DON NEVER LETS GO"**. Under it Don, beaming, **pencils seventeen marks below the three** (sales he is sure are coming). Insert: 3 gold, 17 grey |
 | 7 | 15.5–20 | **ACTION** (hall + glass wide). The Client alone behind the glass. Don holds out sheet and **gold pen**: **"Just make them official."** She takes it; Don smiles. **One neat gold line under the three**, full size; sheet and pen back |
 | 8 | 20–22.6 | **NOTICE → EVIDENCE → JUDGMENT** (hard cuts, silent). The Client's pupils drop; eyeline 0.8 s: **the line under three gold marks, the pencil marks below, her hand and pen leaving** (forearm from the elbow, red manicure); pupils back, **half smile, held** |
 | 9 | 22.6–26 | **Misread + loop.** Don studies the line, nods, **holds the sheet up proudly**. His free hand goes out to shake on it: she's gone. Empty hand, match cut to frame 0's grip |
@@ -88,8 +88,10 @@ thicker line, greyer pencil, wider EVIDENCE; "loose hand" → more arm; half smi
 | Don | offering / displaying the sheet | `sheet_hold` (+ `pinch` for the pen), never a top-edge clutch |
 | removed | throne ride; the turn-over | — |
 
-## Open (Tomas)
+## Closed (Tomas, 22 Dec)
 
-1. The florist: look and name.
-2. Ruby's strap: "THE HANDSHAKE THAT SELLS" / "DON NEVER LETS GO" / "SAME AGAIN!".
-3. The asset plan's E06 block (pre-D88) and D91's wording: align to this page on his word.
+1. The florist is Flora (`characters/new-faces-v1.md`; sign FLOWERS).
+2. Ruby's strap: "DON NEVER LETS GO" (technically true, an ad and a threat).
+3. Still open: aligning the asset plan's E06 block (pre-D88) and D91's wording to this page.
+4. Word of Mouth #2 plays before E06: its "Sell her." points Don at Flora.
+

@@ -27,7 +27,7 @@ Length: 32 s.
 | # | ~s | Picture |
 |---|---|---|
 | 1 | 0–3 | **0:01:** tight on Don's shoes. One is wrapped; the paper takes the other. Don offers the pen, unblinking |
-| 2 | 3–6 | Invisible Customer: the sign with the bagel icon, and the phone with the same icon showing 0 RESULTS, in one frame. The baker leans in; the passer-by looks through him and leaves; the baker waves after him |
+| 2 | 3–6 | Invisible Customer: the sign with the bagel icon, and the phone with the same icon showing 0 RESULTS, in one frame. The baker leans in; the passer-by looks through him and leaves; the baker waves after him. In the queue behind, a bubble: "Did you hear about UptimeZ?" |
 | 3 | 6–9 | Don steps into the gap: **"Want to be found?"** |
 | 4 | 9–11 | The Sales Bubble, four states |
 | 5 | 11–14 | The baker signs; the contract trails out after Don and keeps sliding when he has gone (N20) |
@@ -81,11 +81,18 @@ v1's rows stand. Additions:
 | the baker | a wave that slows to a stop | `quiet` / `palm`, a pose hold |
 | the passer-by | phone upright, read | `phone_grip` v4c |
 
-## Open (Tomas)
+## Changed 23 Dec (Tomas)
 
-1. The queue line "Did you hear about UptimeZ?": later in beat 2's background (recommended, as a bubble in the queue) / dropped.
-2. The baker: his look and a name for the Gemini sheet.
-3. Where the laptop stands: Pam's desk in the hall (recommended: the robot and Pam are there, and in E07 Pam taps it) / Don's desk.
+Don holds the phone in beat 2 (shows Benny he is not found); the Invisible Customer becomes a background walk-by
+(the Gen Z waitress from the NPC sheet, order 31); "Want to be found?" is said in 2.2; the queue bubble moves into the
+Sales Bubble. Details: `e04-shot-list-v1.md`, top.
+
+## Closed (Tomas, 22 Dec)
+
+1. The queue line "Did you hear about UptimeZ?" stays, as a bubble in the queue in beat 2's background: the season's first word of mouth (the spin-off's theme, planted here).
+2. The baker is Benny (board plan D3; the new-faces library paints him).
+3. The laptop stands on Pam's desk in the hall (D8).
+4. Board plan D1–D10 taken as recommended (`e04-board-plan-v1.md`).
 
 ## Audit triage (22 Dec), E04 points
 

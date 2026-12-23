@@ -28,12 +28,12 @@ Tier M. Length 30 s.
 |---|---|---|---|
 | 1 | 0–3 | **0:01:** Ruby smiles into the operator's lens (LIVE tally red) and pours. The wine runs over the Client's hand and onto his shoe. He keeps smiling at her | Hook (N13) |
 | 2 | 3–6 | Sofía, at the table already, opens the contract in front of the Client. He doesn't look | Conflict |
-| 3 | 6–9 | Ruby lays her card beside it: "I have a friend." The Client pushes the contract aside with one finger and takes the card in both hands. Sofía looks at the card | Motive (D89) |
+| 3 | 6–9 | Ruby lays her card beside it (Vale's scarf mark in its corner): "I have a friend." The Client pushes the contract aside with one finger and takes the card in both hands. Sofía looks at the card | Motive (D89) |
 | 4 | 9–12 | Sofía picks up her spoon. **Her napkin is already unfolding in her other hand** | Suspense (the S4 plant) |
 | 5 | 12–15 | Insert: the spoon taps the glass. The glass tips and the wine goes over the champagne dress. **The dress changes**: soaked and dark (lesson 146). Runway P8 for the arc, from our frames | Climax |
 | 5b | ~1 | **Cutaway: Father in the CEO office, the dinner on the TV, the wine mid-flight.** His face doesn't move | The seed of D66 |
 | 6 | 15–18 | The napkin is already there. LIVE goes OFF. Ruby's face cools while Sofía looks down at the napkin and the Client is bent over his shoe. Ruby looks at the napkin, then at Sofía's hands | She knows (S4); nobody sees her face switch |
-| 7 | 18–23 | LIVE is ON and the smile is back. Ruby dabs the dress and soaks the napkin. Poses A–D: the napkin laid in Sofía's palm, covered, one squeeze | Retaliation |
+| 7 | 18–23 | LIVE is ON and the smile is back. Ruby dabs the dress and soaks the napkin. Poses A–D: the napkin laid in Sofía's palm, covered, one squeeze. Ruby: **"How thoughtful."** | Retaliation |
 | 8 | 23–26 | **E:** wine runs between Sofía's fingers down her white cuff. She looks at it; her smile holds. Ruby is already back on the lens | Punchline |
 | 9 | 26–30 | The Client holds his glass out under the stream. Ruby pours without looking and misses again. He smiles. This leads back to frame 0 | Loop with escalation |
 
@@ -82,13 +82,11 @@ Each proof first asks the open question (describe what happened), and only then 
 | the operator | shoulder camera | new row |
 | Father | still at mark 2 (cutaway) | the rig's hanging hands, no job |
 
-## Open (Tomas)
+## Closed (Tomas, 22 Dec)
 
-1. The Father cutaway (5b): keep it (recommended: it closes the audit's P0.1 with no new place), or move the proof of
-   his knowledge to E04 in another way.
-2. Lines: Ruby's "I have a friend." is fixed. Candidates for one more Ruby line at the return: "How thoughtful."
-   (recommended: sincere on first watch, pointed on rewatch) / "Lovely." / none.
-3. Vale's card mark: a small scarf-shaped logo, readable again after E09 (recommended) / plain card.
+1. The Father cutaway (5b) stays: it closes the audit's P0.1 with no new place.
+2. Ruby's second line, at the return (beat 7): "How thoughtful." (sincere on first watch, pointed on rewatch).
+3. Vale's card carries a small scarf-shaped mark, readable again in Word of Mouth's podcast sting.
 
 ## Audit triage (22 Dec), E03 points
 
