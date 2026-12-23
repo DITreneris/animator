@@ -23,7 +23,7 @@ Order 1 first: it unblocks every Sofía shot. 3-7 can wait until the episode tha
 | 30 | **Mr. Vale's two rooms** (7 pictures: the podcast for one and two guests, the living room in five states) | *Word of Mouth*; `location-pack/vale/vale-studio-grill-v1.md` | the work frames in `s2-vale/`, one per request | `30_vale_rooms.txt` |
 | 31 | **Vale, Flora and Otto at the table + the small things** (5 sheets) | the people of Vale's rooms and his four Runway stings; clean crown, hands on the table | `s2-vale/31_*.png`, one per sheet | `31_vale_people_props.txt` |
 | 39 | `39_wom01_otto_client.txt` | Word of Mouth #1: Otto blinded and with the drill, the Client's CRACK, cheek and chair (37-38 are E04's, on `uptimez-s2-act-1`) | open, 23 Dec |
-| 40 | `40_wom_politician_benny.txt` | Word of Mouth *Crisis Management*: the politician (a new face, 8 cells) and Benny at Vale's table | open, 23 Dec |
+| 40 | `40_wom_politician_benny.txt` | Word of Mouth *Crisis Management*: the politician, his wife and son (from our work sheet) and Benny at Vale's table | open, 23 Dec |
 
 **Status (22 Dec):** in and cut: 1, 2 (hands 201-248), 3 (CEO 1-8), 4 (Don club manager), 5 (Client ring), 8 + 12 (seated, SEAT2),
 9, 10, 11 (faces; set B 300-371 + 500-510 picked over set A). Still to order: **6** (Ruby Fight Night, before E16), **7** (Pam, before E18).

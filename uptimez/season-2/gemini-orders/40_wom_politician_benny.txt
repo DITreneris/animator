@@ -1,24 +1,40 @@
-ORDER 40 - Word of Mouth, "Crisis Management": the politician + Benny at the table (23 Dec)
-2 pictures. A NEW Gemini chat for each one. Attach ONLY the one file named. Two takes each, keep both.
-Do 40a first: he is a new face and Tomas picks him before anything else is drawn.
+ORDER 40 - Word of Mouth: the politician, his wife and son, Benny at the table (23 Dec, v2)
+3 pictures. A NEW Gemini chat for each one. Attach ONLY the one file named. Two takes each, keep both.
+Do 40a first: he is the new lead face.
 
 The folder of the files to attach: gemini-orders/s2-wom02/
 
-======================================================================== 40a  THE POLITICIAN (a new face)
-Attach: 40_style_sheet.jpg        Horizontal, 16:9        Save: 40a_politician_A.png / _B.png
+======================================================================== 40a  THE POLITICIAN
+Attach: 40_politician_work.png        Horizontal, 16:9        Save: 40a_politician_A.png / _B.png
 
-Use the attached sheet ONLY for the drawing style: flat paper cut-out cartoon, thick dark-brown outlines, flat colours, big
-round eyes, a plain pale lavender ground, 2 rows x 4 columns with thin lines between the cells. Do NOT paint the dentist.
-Paint a completely new, invented man eight times; he must not look like any real person. About 60, tall, long narrow face,
-long chin. One big smooth wave of silver hair. A tan. A wide smile with a row of perfect teeth that never changes, even when
-his eyes are frightened. White shirt, dark blue tie, and over them a burgundy silk bathrobe with a cord. No party colours,
-no pin, no flag, no words, no numbers, no logo. The same man, the same size, from the waist up, except the last cell.
-Row 1: 1 facing us, arms down, the smile. 2 the same, eyes rolled up to the ceiling, the smile stays. 3 a plain black phone
-at his ear, the smile, frightened eyes. 4 one hand stretched out to shake a hand that is not there.
-Row 2: 5 a white builder's helmet on top of the hair, thumbs up. 6 big scissors open in both hands in front of him, proud.
-7 a spoon in one hand, looking down in front of him, the smile stays. 8 full figure, head to slippers, bathrobe, standing.
+Edit this image. It is a work sheet: the same invented cartoon man four times, full figure. Redraw it cleanly in a flat
+paper cut-out cartoon style: thick dark-brown outlines, flat colours, big round eyes. Keep his face, long narrow head, the
+size, the place and the order of the four figures. He is about 60 and must not look like any real person.
+His hair is one huge smooth silver wave, combed forward, that sticks out far over his forehead like a shelf: keep its shape
+and its silver colour, make it beautiful and a little ridiculous. His wide smile with perfect teeth is the same in all four.
+His suit is cut down the middle: one half blue, the other half red, the tie purple. Keep exactly how much blue and how much
+red each figure shows: left figure almost all blue, second figure half and half, third figure almost all red.
+Fourth figure: at home, a purple silk bathrobe with a cord over a white shirt and the purple tie, white pyjama trousers,
+purple slippers, eyes rolled up to the ceiling, the same smile.
+Redraw the hands properly: one left and one right hand, five fingers each, hanging relaxed.
+The ground stays plain. No words, no numbers, no pin, no flag, no badge, no logo.
 
-CHECK: the same face, hair and robe in all eight; one left and one right hand, five fingers each; no resemblance to anyone.
+CHECK: the same face and hair four times; the colours stay on the side they were; the hair is silver, not yellow.
+
+======================================================================== 40c  HIS WIFE AND SON
+Attach: 40_family_work.png        Horizontal, 4:3        Save: 40c_family_A.png / _B.png
+
+Edit this image. It is a work sheet: an elegant woman of about 45 and a boy of 9, full figures. Redraw them cleanly in a flat
+paper cut-out cartoon style: thick dark-brown outlines, flat colours, big round eyes. Keep the faces, clothes, sizes and
+places. The woman is a glamorous Latin American lady with long dark wavy hair, gold hoop earrings and an elegant
+knee-length emerald dress with long sleeves and a gold belt; proud and calm; her eyes look up at the ceiling, one eyebrow
+raised, she has had enough. One hand holds the handle of a packed brown suitcase, the other hangs relaxed.
+The boy wears a yellow hoodie, jeans and big headphones, one front tooth missing; he holds a plain dark game controller in
+both hands and stares at us, thrilled.
+Redraw the hands properly: one left and one right hand each, five fingers. The ground stays plain. No words, no numbers, no
+badge, no logo, no brand on the controller or the headphones.
+
+CHECK: the suitcase handle is inside her hand; the boy is a child and stays child-sized; nothing is cut by the edge.
 
 ======================================================================== 40b  BENNY AT THE TABLE
 Attach: 40_benny_table.png        Square, 1:1        Save: 40b_benny_table_A.png / _B.png
