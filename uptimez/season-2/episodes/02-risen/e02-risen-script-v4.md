@@ -7,15 +7,14 @@ Scripts v1 to v3 are kept.
 DOWNTIME café; the café, Pam's wait, the ladder and Ruby's push on the wrist are out of 7a. Ruby and Don sit in the
 armchairs. The bag is received once, in Mom's view (6b). No line was added or reworded.
 
-**Open:** Q11 who receives the bag · Q12 the laptop · Q15 the halo sliding over to Ruby (3b). The script takes the
-recommended answer for each and marks it.
+**Status.** Every line and every on-screen word is picked; Q11, Q12 and Q15 closed 23 Dec. Nothing is open.
 
 **Cast.** STUDIO: RUBY and DON in the armchairs (Don with the headset, the open vest), A TECHNICIAN (cap, checked shirt).
 CEO OFFICE (E01 as built): THE CLIENT (the CEO chair), FATHER (left of the desk), A BODYGUARD. HALL (split D): MOM, THE
 ROBOT. Not in E02: Sofía, Pam.
 
 **Voices** (dry). Ruby `af_sarah` 1.05 (fast TV pacing) · Don `am_onyx` · the Client `am_fenrir` −4, flat · Father the
-voice bank's voice · Mom voice F (aged, shouting) · the laptop `af_nicole` 1.0, small speaker. None is in the bank yet.
+voice bank's voice · Mom voice F (aged, shouting). None is in the bank yet.
 
 **Places.** STUDIO = Ruby's set in the storeroom. CEO OFFICE = the locked V1 room. HALL = split D. They meet only through
 the TVs (every TV shows the crop) and the office glass.
@@ -64,7 +63,7 @@ DON answers, proud, from his chair.
 
 Before his last word RUBY turns from him to the lens.
 
-## 3b · 9.0–11.2 · ST-2 (MS Ruby): *the saint* · Q15
+## 3b · 9.0–11.2 · ST-2 (MS Ruby): *the saint*
 
 The halo slides through the picture and stops behind **her** head, a little late, a little crooked. She keeps it, and the
 smile. DON's voice is still going, unheard.
@@ -108,7 +107,7 @@ how RESTORED reads on mute.)
 
 Her eyes leave the TV for the office glass: the pupils drop to screen right.
 
-## 6b · 20.0–21.8 · H-DOOR (her eyeline): *evidence* · Q11
+## 6b · 20.0–21.8 · H-DOOR (her eyeline): *evidence*
 
 Through the raised blinds: Father's back, the CEO chair's back with the Client's head over it; the BODYGUARD brings the
 green bag (`props/bag_sheet_v3.py`, `GLASS_CAM`) in at the height of the window and sets it down at the Client's feet. The
@@ -118,7 +117,7 @@ Client does not look. One hundred sticks out of the zip. The back of Mom's head 
 
 Mom's lids lower. She looks to the robot. A small nod.
 
-## 6d · 23.2–24.6 · H-B: *the coalition* · Q12
+## 6d · 23.2–24.6 · H-B: *the coalition*
 
 The robot's screen switches: **RECORDING ●**. The laptop is out ("Followers: up." falls with it; the first cut on v3's
 list).
