@@ -1,14 +1,9 @@
 {
   "note": "Season 2 reusable music beds. Measured 21 Dec 2026 (ebur128, silencedetect). 'body' is the span without the fade-in and the fade-out: loop or cut inside it. 'use' is Tomas's to write: nobody has picked these for a film yet.",
   "beds": [
-    {"id": "e17-bed-1", "file": "e17/e17-bed-1.mp3", "source": "Runway, made for E17 (uploaded as runway-E17_bed_.mp3)",
-     "length_s": 45.04, "lufs_i": -19.5, "lra": 8.5, "peak_dbfs": -1.9, "body": [0.2, 44.0], "fade_out_from": 44.36,
-     "shape": "the quietest and most dynamic of the three (LRA 8.5): starts high, sinks over the first ~20 s, then rises slowly", "use": null},
-    {"id": "e17-bed-2", "file": "e17/e17-bed-2.mp3", "source": "Runway, made for E17 (uploaded as runway-E17_bed_2.mp3)",
-     "length_s": 45.04, "lufs_i": -16.3, "lra": 4.1, "peak_dbfs": -1.4, "body": [0.3, 42.6], "fade_out_from": 43.12,
-     "shape": "the loudest and steadiest: one level all the way", "use": null},
-    {"id": "e17-bed-3", "file": "e17/e17-bed-3.mp3", "source": "Runway, made for E17 (uploaded as runway-E17_bed_3.mp3)",
-     "length_s": 45.04, "lufs_i": -17.5, "lra": 4.0, "peak_dbfs": -1.5, "body": [0.3, 43.3], "fade_out_from": 43.80,
-     "shape": "steady after an opening that sinks over the first ~15 s", "use": null}
+    {"id": "e17-bed-1", "file": "e17/e17-bed-1.mp3", "source": "Runway, made for E17 (uploaded as runway-E17_bed_.mp3)", "length_s": 45.04, "lufs_i": -19.5, "lra": 8.5, "peak_dbfs": -1.9, "body": [0.2, 44.0], "fade_out_from": 44.36, "shape": "the quietest and most dynamic of the three (LRA 8.5): starts high, sinks over the first ~20 s, then rises slowly", "use": null},
+    {"id": "e17-bed-2", "file": "e17/e17-bed-2.mp3", "source": "Runway, made for E17 (uploaded as runway-E17_bed_2.mp3)", "length_s": 45.04, "lufs_i": -16.3, "lra": 4.1, "peak_dbfs": -1.4, "body": [0.3, 42.6], "fade_out_from": 43.12, "shape": "the loudest and steadiest: one level all the way", "use": null},
+    {"id": "e17-bed-3", "file": "e17/e17-bed-3.mp3", "source": "Runway, made for E17 (uploaded as runway-E17_bed_3.mp3)", "length_s": 45.04, "lufs_i": -17.5, "lra": 4.0, "peak_dbfs": -1.5, "body": [0.3, 43.3], "fade_out_from": 43.8, "shape": "steady after an opening that sinks over the first ~15 s", "use": null},
+    {"id": "ruby-theme-a", "file": "ruby/good-morning-ruby-theme-a.mp3", "source": "Runway, eleven-music, 19 Dec 2026 (Good Morning Ruby - breaking news theme A)", "length_s": 24.03, "lufs_i": -14.0, "lra": 11.5, "peak_dbfs": 0.6, "body": [4.0, 22.0], "fade_out_from": 22.3, "shape": "an opening hit and its tail (0-3.7 s), the groove at 120 BPM, 4 bars of 2.0 s (4.0-12.0 s, loops on the bar), then a softer half", "use": "Ruby's show: HERO SAVES TWO, E01, E02 (Tomas's pick, 20 Dec; E02 confirmed 23 Dec)"}
   ]
 }

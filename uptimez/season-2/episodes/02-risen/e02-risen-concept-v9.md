@@ -105,7 +105,7 @@ line is PICKED (E2-16, E2-21, E2-24). Open decisions are in §6; nothing is buil
 | E2-56 | **Gag: the microphone.** Don leans in until his headset meets Ruby's microphone; the squeal blows her hair straight back; he notices nothing; a cut, her hair is perfect, she asks. It reads on mute by the hair. **Place: the opening**, instead of 1a and 1b (Tomas 23 Dec). Runway take R1; the blast at 0.5 s of the cut | Tomas's comic |
 | E2-57 | **Pam does not wait in the reveal** (E2-38 falls with the café behind the set); she can get her own café shot. The technician has a face (Tomas's design), not the faceless stagehand of E2-44 | follows from E2-54 and his frames |
 | E2-58 | **The halo is our own layer.** The Gemini keys and the Runway takes of the two gags are made without it; it is laid over the finished takes, behind Don, always in one place (that of the approved 29-5). Clean until the board falls, then with tape and the broomstick | Tomas 22 Dec |
-| E2-59 | **PROPOSED: slip 2 with the halo on its stick.** Ruby and Don now sit in fixed armchairs, so the halo cannot be "left behind her head" (3b, E2 beat 3) by his leaning out. Instead the halo itself slides over behind Ruby as she turns to the lens: somebody is moving it, and 7a shows who. Our own layer, no new picture; the one exception to "one place" in E2-58 | open, Q15 |
+| E2-59 | **Slip 2 with the halo on its stick.** Ruby and Don now sit in fixed armchairs, so the halo cannot be "left behind her head" (3b, E2 beat 3) by his leaning out. Instead the halo itself slides over behind Ruby as she turns to the lens: somebody is moving it, and 7a shows who. Our own layer, no new picture; the one exception to "one place" in E2-58 | Tomas 23 Dec |
 
 **Kept against the reviews** (they undo earlier picks): the Client does not open the bag or look at it (E2-22); nobody in
 the office looks at the window or learns that Mom saw (D68, S13); Father does not handle the money.
@@ -183,15 +183,15 @@ is beat 6's laptop (the count can ride on the robot's shot).
 | Q9 | The robot's screen wording (RESTORED ✔ · DEFAULT SETTINGS) | DRAFT |
 | Q10 | Father's and the Client's new lines voiced from the bank's voices ("Keep him?", "He sells.") | after the script |
 | Q8 | Ledger S13 written into `secrets-ledger-v1.md` | **closed** E2-45 |
-| Q11 | Who receives the bag | open: at the Client's feet, he never looks (as script v3) · Father takes it |
-| Q12 | The laptop ("Followers: up."), now that no desk stands under the TV | open: cut it (already the first cut, E2-41) · its own shot at the hall's existing desk |
+| Q11 | Who receives the bag | closed 23 Dec: it is set down at the Client's feet, he never looks |
+| Q12 | The laptop ("Followers: up.") | closed 23 Dec: cut |
 
 | Q13 | Does Don say "Almost there…" before the squeal? | no line: half a second before the blast, and it reads without it (recommended 22 Dec, the cut approved without it) |
 | Q14 | The places of the two gags (E2-55, E2-56) | closed 23 Dec: the opening and 7a |
-| Q15 | The halo slides over to Ruby in 3b (E2-59)? | open, recommended |
+| Q15 | The halo slides over to Ruby in 3b (E2-59)? | closed 23 Dec: yes |
 
 ## 7. When E02 is picked up again
 
-1. Q11, Q12, Q15.
+1. Nothing is open (Q11, Q12, Q15 closed 23 Dec).
 2. Script v4 is written (23 Dec); shot list v3 from it; the E02 table in `split/s2_cams.py`; ledger S13's wording.
 3. Staging stills, then voices and the talking board, before any Gemini paint.
