@@ -16,3 +16,5 @@ Tomas, 17:30: the ad runs for a few seconds, Mr. Vale interrupts: he is editing 
 | 10 | "Please.": his screen again, her tired face; he smiles; back to frame 0 | "Please." | 2 |
 
 Next film: Suzan in Ruby's armchair ("How to Be a Politician's Wife").
+
+**Prop (Tomas, 17:35: "we need an editing machine"):** `wom_edit_machine.py`, for every film where he cuts. Two reels, the strip with the ad's frames, a jog wheel under his hand, a play lever, a red CUT button, a taped corner. Reels turn and the lamp is lit while he cuts; both stop for the call. In 2 he hits CUT (the ad freezes), in 9 he pushes the lever.
