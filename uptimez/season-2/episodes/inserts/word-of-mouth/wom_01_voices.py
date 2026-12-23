@@ -9,6 +9,6 @@ if sys.argv[1:] == ["client"]:
 else:
     from kokoro_onnx import Kokoro
     d = os.environ.get("KOKORO_DIR", "/tmp/kkm"); k = Kokoro(os.path.join(d, "kokoro-v1.0.int8.onnx") if os.path.exists(os.path.join(d, "kokoro-v1.0.int8.onnx")) else "/tmp/kk/kokoro-v1.0.onnx", os.path.join(d, "voices-v1.0.bin"))
-    ot = os.environ.get("OTTO", "am_puck")
-    for n, t, v, s, l in (("ruby_teeth", "Everyone's asking about my teeth.", "af_sarah", 1.05, "en-us"), ("ruby_changed", "This man changed my life!", "af_sarah", 1.05, "en-us"), ("vale_empty_chair", "Less than an empty chair.", "bm_george", .92, "en-gb"), ("otto_how_much", "How much?", ot, 1.0, "en-us")):
+    import shutil; shutil.copy(os.path.join(H, "voices00", "otto_how_much_am_puck.wav"), os.path.join(O, "otto_how_much.wav"))      # the very take he heard
+    for n, t, v, s, l in (("ruby_teeth", "Everyone's asking about my teeth.", "af_sarah", 1.05, "en-us"), ("ruby_changed", "This man changed my life!", "af_sarah", 1.05, "en-us"), ("vale_empty_chair", "Less than an empty chair.", "bm_george", .92, "en-gb")):
         a, sr = k.create(t, voice=v, speed=s, lang=l); sf.write(os.path.join(O, n + ".wav"), a, sr)
