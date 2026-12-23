@@ -1,3 +1,5 @@
+> **1-a kilpa uždaryta 23 gruodžio (v10, 46,9 s, 1080).** Toliau: `daddys-home-loop2-reuse-v1.md`. Žemiau planas, koks jis buvo darbo pradžioje.
+
 # Daddy's Home, 1-a kilpa: planas į mūsų biurą su Gemini rankomis (v1, 22 gruodžio)
 
 Kilpa „ne tas žmogus“, 44,5 s, 46 kadrai. 2-os kilpos neliečiam, kol ši nebaigta. Vaizdas: `daddys_home_loop1_office_cameras_v1.png` (vietos ir 10 kamerų, veikėjai siluetais).
