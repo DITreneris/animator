@@ -23,6 +23,8 @@ his right half blue, his left half red, a purple tie. Walking right he shows blu
 Consequences: he is no longer an extra. In the Invisible Customer gag (E06) the "businessman, anniversary" becomes him, flowers for his wife, or another extra takes the place. In *Toothgate*'s queue the hipster stands instead.
 
 
+**SOT (Tomas, 15:14): `politician/SOT_politician_v1.png`** (`politician_sot.py`): the one picture attached to every generation of him. The faces and colours come from all of it; the body's drawing only from the two walking figures (the standing bodies are stiff). When the turn sheet is picked, its bodies replace the standing ones: SOT v2.
+
 **His age: 62** (Tomas, 15:06: "too young, an infantile face from the front"). Picked sheet: `politician/gemini/40a_sheet_62_picked.jpg` (15:10; the other one lost the smile and the look at the ceiling; its two calm faces are kept). `politician_age.py` lays the older head on the walk.
 
 ## The flat, 5th floor
