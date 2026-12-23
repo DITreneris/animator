@@ -28,3 +28,6 @@ at y 718 of 960.
 - The 0 RESULTS gag: both. PASS. The contract: both read it at 540; at 270 one reads only "a man in paper".
 - Shared notes, open: the ankle loop reads as a flat pasted ring (both); the plate's case shows donuts, frame 2 shows
   bagels (both); the headset reads odd on the bald head (both); the phone large and crisp (one).
+
+**23 Dec, edit 30b7: CURRENT `30b7_frame0_bagels_wrap.jpg`** (1512x2688): the case now holds sesame bagels (not
+donuts), the contract twists round his legs in depth (behind one, across the other); no badge; seal and signature kept.
