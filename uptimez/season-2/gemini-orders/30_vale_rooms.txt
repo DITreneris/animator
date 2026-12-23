@@ -1,0 +1,145 @@
+ORDER 30 — Mr. Vale's two rooms (Word of Mouth): 7 pictures, 3 work frames
+Season 2 "On the House". Rooms only: no people, no screens, no words. The TV, the neon, ON AIR, the microphones, the
+sponsors' gifts and the people are laid on afterwards in code, so the walls and the tables must come back EMPTY.
+
+HOW
+- Always attach ONE picture only, the one named in the step. Portrait 9:16. Two takes of each, keep both.
+- 30a, 30c and 30e start from our work frames (gemini-orders/s2-vale/).
+- 30b, 30d, 30f and 30g start from YOUR OWN picked picture of the step before. Pick it first, then go on.
+
+  podcast:      30a (work frame) -> 30b
+  living room:  30c (work frame) -> 30d
+                30e (work frame) -> 30f -> 30g
+
+
+======================================================================== 30a  THE PODCAST, one guest
+Attach: s2-vale/30a_podcast.png     Save as: 30a_podcast_A.png / _B.png
+
+Repaint this drawing as a finished cartoon background. It is a measured film set: keep the camera, the flat front view
+and the exact position, size and outline of everything: the walnut walls left and right, the purple brick wall in the
+middle, the two shelves, the glass door on the right, the two armchairs and the desk. The top edge of the desk must stay
+at exactly the same height.
+
+Style: flat 2D paper cut-out cartoon, thick dark-brown outlines, solid colours, soft controlled shadows. A luxury
+late-night podcast studio. Not photorealistic, not 3D.
+
+Materials: the side walls are dark walnut slats with thin brass edges and warm amber light hidden behind them. The
+middle wall is deep purple brick, lit from above by two soft amber spotlights. On the upper shelf stands a shiny golden
+sculpture of a pair of lips on a small black base; on the lower shelf a few books and one brass ball. The armchairs are
+dark teal leather with brass studs and deep, comfortable backs. The desk is polished dark walnut with rounded corners
+and one thin brass line. Through the glass door on the right a dark blue living room with a brass lamp and a green sofa
+shows, softly.
+
+Leave the brick wall completely empty: no screen, no sign, no picture, no lamp on it. Leave the desk top completely
+empty. No people, no microphones, no cables. No words, letters, numbers or logos anywhere.
+
+CHECK: the desk's top edge has not moved; the brick wall and the desk are empty; the lips read as gold at phone size.
+
+
+======================================================================== 30b  THE PODCAST, two guests
+Attach: your picked 30a             Save as: 30b_podcast_two_A.png / _B.png
+
+Edit this image. Change only the armchairs. The left armchair stays exactly as it is. Replace the right armchair with
+two armchairs of the same teal leather and brass studs, a little smaller, standing close together side by side behind
+the desk: one just right of the middle of the picture, the other to the right of it. Everything else stays exactly the
+same: the walls, the light, the shelves, the golden lips, the glass door and the desk. Nothing on the desk. No people,
+no words.
+
+CHECK: outside the right armchair the picture is the same as 30a.
+
+
+======================================================================== 30c  THE LIVING ROOM, bare (episode 1)
+Attach: s2-vale/30c_living_bare.png Save as: 30c_living_1_A.png / _B.png
+
+Repaint this drawing as a finished cartoon background. It is a measured film set: keep the camera, the flat front view
+and the exact position, size and outline of everything: the strip of glass on the left, the narrow window on the right,
+the hanging bulb, the one chair, and the table made of moving boxes. The top edge of the table must stay at exactly the
+same height.
+
+Style: flat 2D paper cut-out cartoon, thick dark-brown outlines, solid colours, soft controlled shadows. Not
+photorealistic, not 3D.
+
+What it is: a man has just moved into an empty flat, in the evening. The wall is bare grey-beige plaster with a crack
+and a few patches of filler. One cheap white plastic chair with thin metal legs. The table is a plain wooden board lying
+on three cardboard moving boxes with packing tape. One bare light bulb hangs on a wire. In the narrow window: a dark
+blue evening city with small yellow windows. Behind the glass on the left: a dark purple room with a soft pink glow.
+It should look poor and a little sad, but clean.
+
+Leave the wall completely empty: no screen, no picture, no poster. Leave the table top completely empty. No people. No
+words, letters, numbers or logos, not even on the boxes.
+
+CHECK: the table's top edge has not moved; the boxes have no print; only one chair.
+
+
+======================================================================== 30d  THE LIVING ROOM, three chairs (episodes 2 and 3)
+Attach: your picked 30c             Save as: 30d_living_3_A.png / _B.png
+
+Edit this image. Add two more cheap chairs in a row to the right of the white one, behind the table: first an orange
+one, then a grey-blue one. The same height, the same thin metal legs, clearly different old chairs that do not match.
+The white chair stays exactly where it is. Everything else stays exactly the same: the wall, the crack, the bulb, the
+window, the glass, the boxes and the board. Nothing on the table. No people, no words.
+
+CHECK: outside the two new chairs the picture is the same as 30c. (Episode 2 uses the orange chair only: we cut it.)
+
+
+======================================================================== 30e  THE LIVING ROOM, first money (episode 4)
+Attach: s2-vale/30e_living_sofa.png Save as: 30e_living_4_A.png / _B.png
+
+Repaint this drawing as a finished cartoon background. It is a measured film set: keep the camera, the flat front view
+and the exact position, size and outline of everything: the strip of glass on the left with its brass edge, the green
+curtain and the narrow window on the right, the brass lamp, the wide green sofa, the low table and the rug. The top edge
+of the low table must stay at exactly the same height.
+
+Style: flat 2D paper cut-out cartoon, thick dark-brown outlines, solid colours, soft controlled shadows. Not
+photorealistic, not 3D.
+
+What it is: the same man's flat after his first real money, in the evening. The wall is freshly painted deep midnight
+blue. ONE single wide sofa in emerald-green velvet, a high back with vertical stitched channels, round arms with a brass
+button: it must read as one sofa, never as separate chairs. A brass Art Deco floor lamp with two round milk-glass globes
+gives warm light. An emerald velvet curtain. A low, solid dark walnut table with a thin brass line. A round cream rug.
+
+Leave the blue wall completely empty: no screen, no picture. Leave the table top completely empty. No people, no
+cushions. No words, letters, numbers or logos.
+
+CHECK: one sofa; the table's top edge has not moved; the wall and the table are empty.
+
+
+======================================================================== 30f  THE LIVING ROOM, marble and brass (episode 5)
+Attach: your picked 30e             Save as: 30f_living_5_A.png / _B.png
+
+Edit this image. Change only two things.
+1. The low table becomes ivory-white marble with fine grey veins and a gold edge. Exactly the same shape, size and place.
+2. On the blue wall, low, just above the middle of the sofa, add a thin brass Art Deco ornament set into the wall: five
+   half circles one inside another, like a rising sun, with two thin straight brass lines running left and right of it.
+   The wall above the ornament stays empty.
+Everything else stays exactly the same: the sofa, the lamp, the curtain, the window, the glass and the rug. Nothing on
+the table. No people, no words.
+
+CHECK: the table has the same outline as in 30e; the ornament stays below the middle of the picture; the wall above is empty.
+
+
+======================================================================== 30g  THE LIVING ROOM, the penthouse (episode 6)
+Attach: your picked 30f             Save as: 30g_living_6_A.png / _B.png
+
+Edit this image. Change only the wall behind the sofa. The whole blue wall between the glass on the left and the right
+edge of the picture becomes one huge panoramic window with thin brass bars, from near the ceiling down to a brass sill a
+little above the sofa. The brass ornament is gone. Outside: a wide night skyline of a big city seen from high up,
+buildings of different heights, hundreds of small warm yellow windows, a dark blue to violet sky, one full moon near the
+top centre. No sign, no advert and no famous building in the city. A second emerald curtain hangs at the left end of the
+window, like the one on the right.
+Everything else stays exactly the same: the sofa, the lamp, the marble table, the rug and the glass on the left. Nothing
+on the table. No people, no words.
+
+CHECK: with everything else covered, the room must look rich at first glance; the sofa and the table have not moved.
+
+
+AFTER
+Send back all takes, also the bad ones. We measure each against its work frame (the table line, the seats, what moved)
+and lay the people, the TV and the gifts on the picked ones.
+Not in this order: the microphones, the gifts and the gold mouth as separate props, and Vale, Flora and Otto at the table.
+
+
+======================================================================== ROUND 2 (22 Dec): closed
+
+30d and 30g came back with the wrong picture attached; their good parts were moved into the right rooms in code:
+location-pack/vale/vale_chairs_v1.py (30d_living_2 / _3) and vale_room6_v1.py (30g_living_6). Nothing left to order.
