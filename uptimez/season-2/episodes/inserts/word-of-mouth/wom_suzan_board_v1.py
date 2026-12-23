@@ -29,7 +29,7 @@ def empty(im, live=True):
 
 
 def put(im, i, cx, foot, h):
-    P = 700; g = cv2.copyMakeBorder(im, P, P, P, P, cv2.BORDER_REPLICATE).astype(np.float32); PS.on(g, i, cx + P, foot + P, h); return np.clip(g[P:-P, P:-P], 0, 255).astype(np.uint8)
+    P = 1300; g = cv2.copyMakeBorder(im, P, P, P, P, cv2.BORDER_REPLICATE).astype(np.float32); PS.on(g, i, cx + P, foot + P, h); return np.clip(g[P:-P, P:-P], 0, 255).astype(np.uint8)
 
 
 def trim(i):

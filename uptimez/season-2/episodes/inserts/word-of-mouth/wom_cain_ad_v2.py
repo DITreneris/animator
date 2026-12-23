@@ -150,7 +150,7 @@ def frame(f):
     im = ink(o, fn); return sub(im, "suzan", tx) if i == "6b" and on else im
 
 
-def mix():
+def mix(mus=None):
     a = np.zeros(int(N / FPS * SR) + SR, np.float32); r = np.random.default_rng(3); tt = lambda d: np.arange(int(d * SR)) / SR; bp = lambda x, lo, hi: sg.sosfilt(sg.butter(2, (lo, hi), "band", fs=SR, output="sos"), x).astype(np.float32); nz = lambda x: r.normal(0, 1, len(x)); m = np.zeros_like(a)
 
     def at(b, t, x, g=1.):
@@ -159,11 +159,12 @@ def mix():
     for n in range(int(N / FPS / beat) + 1):                          # a campaign piano, too warm; it stops dead at the water
         for j, s in enumerate(chord[n // 4 % 4] if n % 4 == 0 else (chord[n // 4 % 4][n % 3] + 12,)):
             x = tt(1.4); q = 261.6 * 2 ** (s / 12) / (2 if n % 4 == 0 else 1); at(m, n * beat, sum(np.sin(2 * np.pi * q * h * x) / h ** 2 for h in (1, 2, 3)) * np.exp(-x * 3.2) * np.minimum(1, x * 200), .030)
-    s5, s6 = T["5"][0] / FPS + .92, T["6"][0] / FPS; m[int(s5 * SR):int(s6 * SR)] *= 0
+    m = m if mus is None else mus[:len(m)]                            # the film's own music (v3)
+    s5, s6 = T["5"][0] / FPS + .92, T["6"][0] / FPS; m[int(s5 * SR):int(s6 * SR)] = 0
     env = np.ones_like(a)
     for i, (t0, d, l0, l) in T.items():
         if l:
-            at(a, l0 / FPS, VO[l]); env[int((l0 / FPS - .1) * SR):int(l0 / FPS * SR) + len(VO[l])] = .5
+            at(a, l0 / FPS, VO[l]); env[int((l0 / FPS - .1) * SR):int(l0 / FPS * SR) + len(VO[l])] = .5 if mus is None else .34
     a += m * sg.sosfiltfilt(sg.butter(1, 6, fs=SR, output="sos"), env).astype(np.float32)
     t4, d4 = T["4"][0] / FPS, T["4"][1] / FPS; x = tt(d4 * .85 + .95); at(a, t4 + .45, bp(nz(x), 200, 3500) * (.4 + .6 * (r.random(len(x)) > .9995)) * np.minimum(1, x * 1.2), .05); x = tt(.3); at(a, t4 + .10, bp(nz(x), 100, 1200) * np.sin(np.pi * x / .3), .25)
     x = tt(.7); at(a, s5, bp(nz(x), 300, 6000) * np.exp(-x * 6), .55); x = tt(1.1); at(a, s5 + .18, bp(nz(x), 4000, 12000) * np.exp(-x * 3), .16)

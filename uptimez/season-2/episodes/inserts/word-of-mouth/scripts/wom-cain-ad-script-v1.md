@@ -16,3 +16,9 @@ Rules: D104 (no party, country, flag, real slogan or person). Draft voices: Vale
 Code: `wom_cain_ad_v1.py` (animatic on his picture). Missing for the film: her hand taking the glass and throwing (Runway, 1 take), lip sync, a vertical picture of the table.
 
 **v2 (15:58):** `wom_cain_ad_v2.py`, 21.6 s: shots 4 and 5 are the two Runway takes (`runway_cain/README.md`). Still a draft: lip sync, voices of Mike and Suzan not picked, the paintings on the wall differ between shots 1-3 and the takes.
+
+**v3 (Tomas, 16:11-16:13): the voices (Mike am_michael, Suzan ef_dora) and the text are approved; "music by Runway, fix the animation, titles as in Ruby's show".** `wom_cain_ad_v3.py`, 1080, 21.6 s.
+- Music: `music/vote_for_cain_A.mp3` (Runway task d30c345f-075b-41e5-b9a2-1db98cdfec3a, 96 BPM); dead at the water, its own last bars under the end card.
+- Titles: the strap of *Good Morning, Ruby!* (cream, a red edge, Inter).
+- Animation: one set in all shots (r1's picture without fire); mouths warped from the drawing by the voice, 12 shapes a second; nods, tilts, blinks, the candle; a whip turn between his two sides; the card's words land one by one, confetti; Suzan comes up tired for "Please.".
+- Checks: Whisper hears every line in the mix ("On fire for youth", "A plea is" for "Please."); the level is measured, nobody listened yet; no cold mute test.
