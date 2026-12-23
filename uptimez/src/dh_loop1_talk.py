@@ -1,5 +1,5 @@
 """DADDY'S HOME loop 1, v8 (Tomas, 23 Dec: "reikia judinti ir kitu zmoniu lupas"; "0:27 kazkas blogai su rankomis"):
-  the mouths of Father and the repairman (docs/rules-lipsync.md: the Day One shapes, each line's own sounds over the take's voiced span)
+  the mouths of Father, the repairman and (v9: "roboto burna irgi turi judeti") the robot (docs/rules-lipsync.md: the Day One shapes, each line's own sounds over the take's voiced span)
   the repairman's closed fist (his Gemini hand from the brush insert) wherever he holds a thing: the case, the brush, the invoice.
       hands table: "gripping" -> the painted fist; the thing first, then the fingers over it; a sheet goes between fingers and thumb"""
 import math
@@ -45,6 +45,23 @@ def father_mouth(k, z, jolt=0.0):
     c.set_source_rgb(*dc.SKIN_F); c.rectangle(-14, -3.2, 28, 6.4); c.fill(); im.mouth(k, 0, 0, CODE[0], dc.SKIN_F, erase=(1, 1), seed=7700); c.restore()
 
 
+BOT = [0.0]                                                  # the robot's mouth in this drawing: 0 is its smile, else the canon's open box
+
+
+def bot_talk(sid, sc, tt):
+    """the canon robot's own talking mouth (waiter_kit.screen_face): the box is as tall as the voice is loud, the smile is back in the gaps"""
+    a = np.abs(np.asarray(sc.WAV[sid], float)); sr = len(a) / BOT_LEN(sc, sid); i0 = int((tt - sc.AT[sid]) * sr); w = a[max(i0, 0):max(i0 + int(sr / 12), 0)]
+    if len(w) < sr / 60:
+        return 0.0
+    n = int(sr / 25); top = max(np.sqrt((a[j:j + n] ** 2).mean()) for j in range(0, len(a) - n, n)); q = np.sqrt((w ** 2).mean()) / top
+    return 0.0 if q < 0.14 else 0.2 if q < 0.36 else 0.6 if q < 0.66 else 1.0
+
+
+def BOT_LEN(sc, sid):
+    import dh_anim
+    return len(sc.WAV[sid]) / float(dh_anim.SR)
+
+
 # ---- the fist
 FIST = dict(p=(520, 250), d=(-1.0, 0.0), w=400.0, at=(0, 0))
 WRIST = 772                                                  # px: the painted sleeve is cut off here, the rig's own sleeve takes over
@@ -83,14 +100,16 @@ def setup(V):
         if kind == "repair" and GH.SHOT[0] in ("7.1a", "7.1c", "7.4", "7.6"):
             pose = tuple(SIDE) + tuple(pose[2:])             # the idle arm hangs closer, or the frame cuts its hand
         return hv(k, x, feet, s, kind, pose, look, seed, flip, CODE[0] if kind == "repair" and CODE[0] else mouth, case)
-    dc._heavy = heavy; fr, ins, bo = L.frame, F.insert, V.FX.A.d_booth; SC = {"5.1": F.MODS[4].sc, "7.4": F.MODS[5].sc, "7.6": F.MODS[5].sc}
+    dc._heavy = heavy; import robot_mf as rm; rs = rm.screen
+    rm.screen = lambda k, state, look=(0, 0), talk=0.0, side=1, seed=0, t=0.0: rs(k, state, look, BOT[0] or talk, side, seed, t)
+    BS = {"6.2": F.MODS[4].sc, "7.3b": F.MODS[5].sc}; fr, ins, bo = L.frame, F.insert, V.FX.A.d_booth; SC = {"5.1": F.MODS[4].sc, "7.4": F.MODS[5].sc, "7.6": F.MODS[5].sc}
 
     def frame(sid, i, *a, **k):
-        CODE[0] = code(sid, SC[sid], L.T0(sid) + i / 12.0) if sid in SC else None
+        CODE[0] = code(sid, SC[sid], L.T0(sid) + i / 12.0) if sid in SC else None; BOT[0] = bot_talk(sid, BS[sid], L.T0(sid) + i / 12.0) if sid in BS else 0.0
         try:
             return fr(sid, i, *a, **k)
         finally:
-            CODE[0] = None
+            CODE[0] = None; BOT[0] = 0.0
 
     def insert(n, sid, i, hi):
         CODE[0] = code(sid, F.MODS[1].V7, i / 12.0) if n == 1 else None
