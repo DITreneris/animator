@@ -33,6 +33,7 @@ def cell(sheet, r, c, n=4, up=6, seeds=((6, 6),), colours=14):
 
 
 _KEEP = []
+KNEES = [False]                                    # True from e02_rough_v4.py on
 
 
 def surf(a):
@@ -80,8 +81,17 @@ def room(q, sway):
     c.save(); c.rectangle(0, 0, 1080, yf - 8); c.clip(); dc.guard(k_(c), GX, GF + d, GS, seed=1600); c.restore()      # all of him ...
     for sg in (-1, 1):
         c.save(); c.translate(GX + sg * 78, yf); c.scale(74, 24); c.arc(0, 0, 1, math.pi, 0); c.close_path(); c.restore(); c.set_source_rgb(.12, .11, .13); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+    if GRIP[0]:                                                                                                        # the old folded hands go under his jacket
+        c.set_source_rgb(.105, .105, .12); c.rectangle(GX - 150, hy - 116, 300, 188); c.fill()
+    if KNEES[0]:                                                                                                       # 23 Dec, mute test (4 of 4: "he sinks into the floor"): the knees come up and out, a squat
+        kq = min(1, max(0, q)); ky = 1340 - 130 * kq; o = 78 + 150 * kq ** .8
+        for sg in (-1, 1):
+            K = lambda x: GX + sg * x
+            shape(c, [(K(40), yf - 6), (K(30), yf - 120, K(o - 78), ky + 90, K(o - 62), ky + 16), (K(o - 50), ky - 40 * kq, K(o + 44), ky - 40 * kq, K(o + 56), ky + 24), (K(o + 60), ky + 130, K(124), yf - 110, K(118), yf - 6)], (.215, .22, .255), 7)
+            c.set_source_rgb(.33, .34, .39); c.set_line_width(4); c.move_to(K(o), ky + 4); c.curve_to(K(o), ky + 80, K(84), yf - 120, K(80), yf - 20); c.stroke()
     note(c, GX, by, bz, sway); BG.bag(k_(c), GX, by, bz, "closed", "green")
-    c.save(); c.rectangle(GX - 130, hy - 130, 260, 190); c.clip(); HANDS(c, d); c.restore()                              # ... and his hands again, over the handles
+    if GRIP[0]: fists(c, hy, by)
+    else: c.save(); c.rectangle(GX - 130, hy - 130, 260, 190); c.clip(); HANDS(c, d); c.restore()                              # ... and his hands again, over the handles
     # the Client: his chair's back, the back of his head over it, one white sleeve on the armrest
     shape(c, [(270, 1240), (360, 1210, 405, 1290, 392, 1390), (380, 1450), (270, 1450)], (.95, .94, .90)); shape(c, [(260, 1440), (412, 1440), (412, 1490), (260, 1490)], (.16, .12, .10))
     put(c, CS, -150, 745, 640)
@@ -99,6 +109,28 @@ def k_(c):
 _h = cv2.imread(os.path.join(CB.G, "guard_clasp_cut.png"), -1); _hs = surf(_h)
 def HANDS(c, d):
     x, f, s = CB.GUARD_AT; z = GS / s; c.save(); c.translate(GX - x * z, GF + d - f * z); c.scale(z, z); c.set_source_surface(_hs, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore()
+
+
+GRIP = [False]                                     # True: a fist on each handle (Tomas 23 Dec: "rankas, laikancias krepsi"), from the guard's own library sheet D, cell 15 (the door bar), turned
+_F = []
+
+
+def fist():
+    """the library fist round a bar, its cuff, without the bar and the sleeve"""
+    if not _F:
+        up = 8; k = up * 1254 / 1400.; m = 5 * up; c = cell("big_men_gemini/library_v1/guard_library_D_basic.png", 3, 2, up=up)
+        h = c[int(195 * k - m):int(280 * k - m), int(250 * k - m):int(350 * k - m - 40)].copy(); mk = np.zeros(h.shape[:2], np.uint8)
+        P = [(118, 330), (128, 225), (150, 208), (186, 206), (215, 150), (250, 114), (296, 98), (335, 108), (362, 134), (430, 138), (480, 134), (520, 150), (536, 205), (528, 252), (542, 310), (524, 370), (526, 420), (505, 470), (440, 490), (360, 482), (300, 462), (268, 474), (205, 482), (168, 468), (140, 420)]
+        cv2.fillPoly(mk, [np.int32(P)], 255, cv2.LINE_AA); h[..., 3] = np.minimum(h[..., 3], cv2.GaussianBlur(mk, (0, 0), 1.2)); _F.append(surf(h))
+    return _F[0]
+
+
+def fists(c, hy, by):
+    """two straight arms down to the two handles, a fist round the top of each"""
+    for sg in (-1, 1):
+        X = lambda x: GX + sg * x
+        shape(c, [(X(178), hy - 250), (X(196), hy - 170, X(170), hy - 90, X(118), hy - 22), (X(26), hy - 30), (X(40), hy - 110, X(72), hy - 170, X(84), hy - 230)], (.105, .105, .12), 6)
+        c.save(); c.translate(X(68), hy + 34); c.scale(sg, 1); c.rotate(math.pi / 2 + .16); c.scale(.33, .33); c.translate(-400, -310); c.set_source_surface(fist(), 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore()
 
 
 def mom(im):

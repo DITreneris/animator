@@ -11,7 +11,7 @@ FPS = 24; LEAD = 2 / FPS; MODELS = os.environ.get("KOKORO_DIR", "/home/claude/mo
 MAP = {"a": "A", "æ": "A", "ɐ": "A", "ɑ": "A", "ʌ": "A", "ə": "C", "ɛ": "E", "e": "E", "ɪ": "E", "i": "E", "ɜ": "E", "o": "O", "ɔ": "O", "u": "U", "ʊ": "U", "w": "U", "ɹ": "U", "p": "M", "b": "M", "m": "M", "f": "F", "v": "F"}
 VOW = set("aæɐɑʌəɛeɪiɜoɔuʊ"); SKIP = set("ˈˌ.?!, —…")
 # what is said, in stretches: a list has one entry per stretch between audible pauses
-SAID = {"1a_ruby": ["Don.", "Was it.", "A miracle?", "What do you"], "2_ruby": ["How were you found?"], "3a_don": ["The robot restored me from backup"], "3b_ruby": ["Risen."], "4a_don": ["Uptime Zee found me."], "4b_don": ["It can find your business."],
+SAID = {"1a_ruby": ["Don.", "Was it a miracle? What do you"], "2_ruby": ["How were you found?"], "3a_don": ["The robot restored me from backup"], "3b_ruby": ["Risen."], "4a_don": ["Uptime Zee found me."], "4b_don": ["It can find your business."],
         "2a_client": ["Keep him?"], "2b1_father": ["Of course."], "2b2_father": ["He sells."], "4b_father": ["I run the business."], "4b_client": ["Fine."], "5a_mom": ["Donnie!"], "7_mom1": ["Did you see that?"], "7_robot1": ["A bag was delivered."],
         "7_mom2": ["It's money!"], "7_robot2": ["Is there a receipt?"], "7_mom3": ["Just", "record."], "7a_ruby": ["We'll be right back."]}
 # source px (1080 wide): mouth centre, width, height, lips (None: ink lips)
