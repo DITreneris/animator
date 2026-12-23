@@ -7,11 +7,12 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); DST = sys.argv[1]; TK = os.environ.get("E02_TAKES", "/tmp/e2"); sys.argv = [sys.argv[0], "/tmp/e2/sk"]; sys.path.insert(0, HERE)
 import e02_sketches_v2 as E
 import e02_lips as LP
+import e02_don_face_v1 as DF
 import e02_show_look as LK                     # E01's show dressing (Tomas 23 Dec: "trūksta E01 vaibo" -> "perdarom")
 import cv2, cairo
-from PIL import Image, ImageDraw, ImageFont
 THEME = os.path.join(HERE, "../../music-bank/ruby/good-morning-ruby-theme-a.mp3")
-W, H, FPS, SR = 720, 1280, 24, 48000
+MASTER = os.environ.get("E02_MASTER") == "1"       # the release: 1080x1920, 30 fps, every graphic drawn at that size; else the 720 / 24 draft
+W, H, FPS, SR = (1080, 1920, 30, 48000) if MASTER else (720, 1280, 24, 48000); Z = W / 720; TF = 24      # TF: the takes' own frame rate
 CUTS = [("1a", 0), ("1b", 4), ("3a", 5.5), ("3b", 7.6), ("tv", 10), ("2a", 13.25), ("2b", 14.35), ("4a", 17.15), ("4b", 20.35), ("5a", 22.8), ("6a", 25.1), ("6b", 27.1), ("m1", 28.9), ("b1", 30.5), ("m2", 32.1), ("b2", 33.5), ("m3", 35.1), ("6d", 37.7), ("7a", 39.1), ("gl", 43.35), ("8", 43.95), ("end", 44.85)]      # gl: the signal breaks after the backdrop, and the show is back as if nothing (Tomas 23 Dec)
 AT = dict(CUTS); DUR = AT["end"]; BLAST = 2.38; LEAN = (1.68, 2.00)                # he leans in to answer; the squeal cuts her second question
 SAY = [("1a_ruby", 0.06, "Don, was it a miracle?", None), ("2_ruby", 4.25, "How were you found?", None), ("3a_don", 5.6, "The robot restored me from backup—", None), ("3b_ruby", 8.55, "Risen.", None),
@@ -23,29 +24,51 @@ SAY = [("1a_ruby", 0.06, "Don, was it a miracle?", None), ("2_ruby", 4.25, "How 
 TVIN = .50
 MUG = (80, 330)                               # the mug in her raised hand (world units)
 FLIP = 9.18                                   # the wall screen: DECEASED -> RISEN, just after her word
-ft = lambda z: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", z)
+# the video lines, in the series' one drawer (docs/rules-bubbles.md): row, the tip in 540 space (on the chin's skin / the antenna)
+sys.path.insert(0, os.path.join(HERE, "../../../src"))
+import speech, kit as KIT
+speech.series_look()
+PLACE = {"2a_client": ("below", (281, 495)), "2b1_father": ("below", (250, 517)), "2b2_father": ("below", (250, 517)), "4a_father": ("card", None), "4b_father": ("below", (76, 426)), "4b_client": ("below", (414, 366)),
+         "5a_mom": ("shout", (241, 611)), "7_mom1": ("below", (174, 493)), "7_robot1": ("antenna", (234, 211)), "7_mom2": ("below", (238, 545)), "7_robot2": ("antenna", (202, 193)), "7_mom3": ("below", (238, 545))}
+HD2 = (165, 288.5, 1.75)                         # 5a, the wide: the canon hall camera H-D a little lower, so the shout has its place under her chin
+E.CM.SETUPS["K5b"] = ("OFFICE", (282, 475, 3.2), "E02 4a: the Client close, lifted for the off-screen line's card", "")
+LP.EYES["client_k5"] = tuple((x, y + 200, a + 2, b + 14) for x, y, a, b in LP.EYES["client_k5"])
+_BUB = {}
+
+
+def bubble(im, n, line, u):
+    """one line, one box, drawn once and held; u = seconds into the line (the off-screen card says its code word by word)"""
+    row, tip = PLACE[n]; part = None if row != "card" else 0 if u < 1.50 else 1 if u < 2.06 else 2
+    if (n, part) not in _BUB:
+        sf_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(sf_); c.scale(W / 540, W / 540); k = KIT.Ctx(c, 0)
+        if row == "card":
+            t = 'DAD: "%s"' % line; rows, size, font, bw, bh = speech._metrics(k, t, False, 330); box = (24, 104, 24 + bw, 104 + bh); speech._paint(k, box, None, rows, size, font)
+            if part < 2:                                          # the words not said yet: blank paper
+                said = rows[-1][:rows[-1].index("Echo" if part == 0 else "Oscar")]; c.select_font_face(font, 0, speech._weight(font)); c.set_font_size(size); full = c.text_extents(rows[-1]).x_advance; x = (box[0] + box[2]) / 2 - full / 2 + c.text_extents(said).x_advance - 1
+                c.set_source_rgb(1, 1, 1); c.rectangle(x, box[3] - 9 - size * 1.15, box[2] - x - 5, size * 1.15 + 3); c.fill()
+        elif row == "antenna":
+            t = line.upper(); rows, size, font, bw, bh = speech._metrics(k, t, True); x = min(max(tip[0] - bw / 2, 20), 520 - bw); speech._paint(k, (x, tip[1] - 14 - bh, x + bw, tip[1] - 14), tip, rows, size, font, True)
+        else:
+            speech.SHOUT[0] = row == "shout"; rows, size, font, bw, bh = speech._metrics(k, line, False); x = min(max(tip[0] - bw / 2 - (24 if row == "shout" else 0), 16), 466 - bw); y = tip[1] + (15 if row == "below" else 8); speech._paint(k, (x, y, x + bw, y + bh), tip, rows, size, font); speech.SHOUT[0] = False
+        sf_.flush(); a = np.ndarray((H, W, 4), np.uint8, sf_.get_data()).copy(); ys, xs = np.nonzero(a[..., 3]); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; _BUB[n, part] = (y0, y1, x0, x1, a[y0:y1, x0:x1, :3].astype(np.float32), 1 - a[y0:y1, x0:x1, 3:] / 255.)
+    y0, y1, x0, x1, a, t = _BUB[n, part]; im = im.copy(); im[y0:y1, x0:x1] = np.clip(im[y0:y1, x0:x1] * t + a, 0, 255).astype(np.uint8); return im
+
+
 rs = lambda im: cv2.resize(im[..., :3], (W, H), interpolation=cv2.INTER_AREA)
 ease = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, x)))
 
 
 CAP = {}
-CODE = lambda u: "You'll be the Charlie." if u < 1.50 else "You'll be the Charlie. Echo." if u < 2.06 else None      # the code word by word, in one still bubble
 
 
 def text(im, line, box, shown=None):
     if box is None and shown == 0:                      # her pauses: the whole strap stands still, the words not said yet are blank
-        full = text(im, line, None); y0, y1, x0, x1, a, t = CAP[line]; x = x0 + int((x1 - x0) * .303); full[y0 + 5:y1 - 5, x:x1 - 5] = full[y0 + 7, x1 - 9]; return full
+        full = text(im, line, None); y0, y1, x0, x1, a, t = CAP[line]; x = x0 + int((x1 - x0) * .303); e = int(round(5 * Z)); full[y0 + e:y1 - e, x:x1 - e] = full[y0 + int(7 * Z), x1 - int(9 * Z)]; return full
     if box is None:                                          # live: the show's caption, drawn once per line
         if line not in CAP:
             a, b = (rs(LK.caption(np.full((E.H, E.W, 3), g, np.uint8), line)).astype(np.float32) for g in (0, 255)); ys, xs = np.nonzero((b - a).max(2) < 254); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
             CAP[line] = (y0, y1, x0, x1, a[y0:y1, x0:x1], (b - a)[y0:y1, x0:x1] / 255)
         y0, y1, x0, x1, a, t = CAP[line]; im = im.copy(); im[y0:y1, x0:x1] = np.clip(im[y0:y1, x0:x1] * t + a, 0, 255).astype(np.uint8); return im
-    P = Image.fromarray(im[..., ::-1]); d = ImageDraw.Draw(P)
-    if True:
-        x, y, tx, ty = box; f = ft(34); w = d.textlength(line, font=f) / 2 + 24; x = min(max(x, w + 14), W - w - 14); s = 1 if ty > y else -1
-        bx = min(max(tx, x - w + 40), x + w - 40); d.polygon([(bx - 16, y + s * 30), (bx + 16, y + s * 30), (tx, ty)], fill="white", outline="black")
-        d.rounded_rectangle((x - w, y - 34, x + w, y + 34), 22, fill="white", outline="black", width=4); d.polygon([(bx - 13, y + s * 28), (bx + 13, y + s * 28), (bx, y + s * 36)], fill="white"); d.text((x - w + 24, y), line if shown is None else shown, font=f, fill="black", anchor="lm")
-    return np.array(P)[..., ::-1].copy()
 
 
 def push(im, u, z=0.035):
@@ -71,14 +94,14 @@ def glitch(a, b, p, i):
     g = np.random.default_rng(900 + i // 2); H_, W_ = a.shape[:2]; o = (a if p < .45 else b).copy(); other = b if p < .45 else a; k = 1 - abs(p - .45) / .55
     y = 0
     while y < H_:
-        h = int(g.integers(14, 150)); r = g.random()
+        h = int(g.integers(14, 150) * Z); r = g.random()
         if r < .30 * k + .12: o[y:y + h] = other[y:y + h]
-        if r < .75 * k + .10: o[y:y + h] = np.roll(o[y:y + h], int(g.normal(0, 95 * k + 4)), 1)
+        if r < .75 * k + .10: o[y:y + h] = np.roll(o[y:y + h], int(g.normal(0, 95 * k + 4) * Z), 1)
         y += h
-    d = int(4 + 16 * k); o = np.dstack([np.roll(o[..., 0], d, 1), o[..., 1], np.roll(o[..., 2], -d, 1)])
+    d = int((4 + 16 * k) * Z); o = np.dstack([np.roll(o[..., 0], d, 1), o[..., 1], np.roll(o[..., 2], -d, 1)])
     for _ in range(int(2 + 5 * k)):                                     # bands of snow
-        y = int(g.integers(0, H_ - 60)); h = int(g.integers(6, 54)); n = cv2.resize(g.integers(30, 215, (max(1, h // 3), W_ // 5), np.uint8), (W_, h), interpolation=cv2.INTER_NEAREST); o[y:y + h] = (o[y:y + h] * .35 + n[..., None] * .65).astype(np.uint8)
-    o[::4] = (o[::4] * .82).astype(np.uint8); return np.roll(o, int(46 * k * np.sin(i * 1.9)), 0)
+        y = int(g.integers(0, 1220) * Z); h = int(g.integers(6, 54) * Z); n = cv2.resize(g.integers(30, 215, (max(1, h // 3), W_ // 5), np.uint8), (W_, h), interpolation=cv2.INTER_NEAREST); o[y:y + h] = (o[y:y + h] * .35 + n[..., None] * .65).astype(np.uint8)
+    o[::4] = (o[::4] * .82).astype(np.uint8); return np.roll(o, int(46 * Z * k * np.sin(i * 1.9)), 0)
 
 
 SHOES = {}
@@ -103,7 +126,7 @@ def zig(c, P, w=5, col=(1, .95, .70)):
 
 
 def draw(im, fn):
-    b = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]).copy(); f = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_RGB24, W, H); fn(cairo.Context(f)); f.flush(); return b[..., :3].copy()
+    b = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]).copy(); f = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_RGB24, W, H); q = cairo.Context(f); q.scale(Z, Z); fn(q); f.flush(); return b[..., :3].copy()
 
 
 def squeal(im, t):
@@ -166,17 +189,17 @@ def picture():
         if key not in C: C[key] = fn()
         return C[key]
     LK.set_tv("deceased"); LK.set_tv("risen"); A, soft = E.office(), E.office(face="warm"); D = LK.dress(E.calm); room = E.hall(PC); rp = E.CU.rp; keep = rp.HEAD_ROT[0]
-    K = {"2a": E.K_(A, "K1"), "2b": E.K_(A, "K4"), "4a0": E.K_(A, "K5"), "4a": E.K_(soft, "K5"), "4b": E.K_(soft, "K2"), "b1": E.hall(RC, rlook=(-1.0, -.1)), "6d0": E.hall(H6, "smug", feet=503), "6d": E.hall(H6, "smug", state="RECORDING", feet=503)}
+    K = {"2a": E.K_(A, "K1"), "2b": E.K_(A, "K4"), "4a0": E.K_(A, "K5b"), "4a": E.K_(soft, "K5b"), "4b": E.K_(soft, "K2"), "b1": E.hall(RC, rlook=(-1.0, -.1)), "6d0": E.hall(H6, "smug", feet=503), "6d": E.hall(H6, "smug", state="RECORDING", feet=503)}
     rp.HEAD_ROT[0] = -.14; K["b2"] = E.hall(RC, rlook=(-1.0, -.3)); rp.HEAD_ROT[0] = keep
     N2 = E.K_(A, "K2"); m = np.zeros((E.H, E.W), np.float32); cv2.ellipse(m, (828, 690), (112, 56), 0, 0, 360, 1, -1); m = cv2.GaussianBlur(m, (0, 0), 7)[..., None]; K["4b_open"] = (K["4b"][..., :3] * (1 - m) + N2[..., :3] * m).astype(np.uint8)      # to speak, his smile lets go: the plain mouth's own skin and stubble
     r1, r2 = take("R1_halo_v1.mp4"), take("R2_line_v1.mp4"); rm = E.ruby_mask(E.K[2]); empty = E.nohalo; up = lambda f: cv2.resize(f, (E.W, E.H), interpolation=cv2.INTER_CUBIC)
-    BLINK = {"1a": ("don", .62), "1b": ("ruby", 5.22), "3a": ("don", 7.22), "3b": ("ruby", 8.12), "2b": ("father_k4", 15.65), "4a": ("client_k5", 19.85)}
+    BLINK = {"1a": ("don", DF.BLINK), "1b": ("ruby", 5.22), "3a": ("don", 7.22), "3b": ("ruby", 8.12), "2b": ("father_k4", 15.65), "4a": ("client_k5", 18.05)}
 
     def face(im, who, lid, t, sid=None):
         """a source picture with the speaker's mouth (and the shot's blink) at time t; returns it and its cache key"""
-        code, jaw = LN[lid].at(t) if lid else ("", 1.0); b = sid in BLINK and BLINK[sid][1] <= t < BLINK[sid][1] + 3 / FPS; im = LP.say(im, who, code, jaw) if code else im
+        code, jaw = LN[lid].at(t) if lid else ("", 1.0); b = sid in BLINK and BLINK[sid][1] <= t < BLINK[sid][1] + 3 / TF; im = LP.say(im, who, code, jaw) if code else im
         return (LP.blink(im, BLINK[sid][0]) if b else im), (code, jaw, b)
-    key = lambda who, lid, t, sid=None: (LN[lid].at(t) if lid else ("", 1.0)) + (sid in BLINK and BLINK[sid][1] <= t < BLINK[sid][1] + 3 / FPS,)
+    key = lambda who, lid, t, sid=None: (LN[lid].at(t) if lid else ("", 1.0)) + (sid in BLINK and BLINK[sid][1] <= t < BLINK[sid][1] + 3 / TF,)
 
     def tvshot(t):
         lid, line = ("4a_don", "UptimeZ found me.") if t < 11.7 else ("4b_don", "It can find your business."); line = line if t >= 10.15 else ""; code = LN[lid].at(t)[0]
@@ -187,9 +210,9 @@ def picture():
         t = i / FPS; s = [n for n, a in CUTS if a <= t + 1e-6][-1]; u = t - AT[s]; nx = CUTS[[n for n, _ in CUTS].index(s) + 1][1]; p = u / (nx - AT[s])
         if s == "1a":
             v = (t - LEAN[0]) / (LEAN[1] - LEAN[0]); q = "1a_ruby" if t < BLAST - .04 else None
-            if v <= 0: f = memo(("1a",) + key("ruby", q, t, s), lambda: rs(LK.dress(face(E.calm, "ruby", q, t, s)[0])))
+            if v <= 0: f = memo(("1a", DF.at(t)) + key("ruby", q, t, s), lambda: rs(LK.dress(face(DF.draw(E.calm, *DF.at(t)), "ruby", q, t, s)[0])))      # Don acts too
             elif v < 1: f = rs(LK.dress(face(lean(1 - (1 - v) ** 2), "ruby", q, t)[0]))
-            else: f = rs(LK.dress(face(up(r1[(lambda j: 21 if 21 < j < 26 else min(j, 61))(24 - int((BLAST - t) * FPS + .5))]), "ruby_lean", q, t)[0]))
+            else: f = rs(LK.dress(face(up(r1[(lambda j: 21 if 21 < j < 26 else min(j, 61))(24 - int((BLAST - t) * TF + .5))]), "ruby_lean", q, t)[0]))
         elif s == "1b": f = push(memo(("1b",) + key("ruby", "2_ruby", t, s), lambda: rs(E.crop(LK.dress(face(E.calm_lens, "ruby", "2_ruby", t, s)[0]), 350, 867, 1.54))), p)
         elif s == "3a": f = push(memo(("3a",) + key("don", "3a_don", t, s), lambda: rs(E.crop(LK.dress(face(E.calm, "don", "3a_don", t, s)[0]), 800, 1073, 1.62))), p)
         elif s == "3b":                                       # the halo slides over from his chair and stops, a little late
@@ -200,29 +223,29 @@ def picture():
         elif s == "2b":
             q = "2b1_father" if t < 15.75 else "2b2_father"; f = push(memo(("2b",) + key("", q, t, s), lambda: rs(face(K["2b"], "father_k4", q, t, s)[0])), p)
         elif s == "4a":
-            w = ease((u - 1.80) / .25); g = memo(("4a",) + key("", None, t, s), lambda: rs(face(K["4a"], "client_k5", None, t, s)[0])); f = push(cv2.addWeighted(memo("4a0", lambda: rs(K["4a0"])), 1 - w, g, w, 0), p)
+            w = ease((u - 1.80) / .25); g = memo(("4a",) + key("", None, t, s), lambda: rs(face(K["4a"], "client_k5", None, t, s)[0])); g0 = memo(("4a0",) + key("", None, t, s), lambda: rs(face(K["4a0"], "client_k5", None, t, s)[0])); f = push(cv2.addWeighted(g0, 1 - w, g, w, 0), p, .05)
         elif s == "4b":
             q, r = LN["4b_father"].at(t), LN["4b_client"].at(t); f = push(memo(("4b", q, r), lambda: rs(LP.say(LP.say(K["4b_open" if r[0] else "4b"], "father_k2", *q), "client_k2", *r))), p)
         elif s == "5a" and u < TVIN:                          # Mom's eyes: the hall TV, close; then a hard cut back to her, wide, on the shout (Tomas 23 Dec)
             def tvin(): LK.set_tv("risen"); z = HD[2] * 1.65; return rs(E.hall((HD[0] + (560 - 540) / (2 * HD[2]), HD[1] + (500 - 880) / (2 * HD[2]), z)))
             f = push(memo("tvin", tvin), u / TVIN, .045)
         elif s == "5a":
-            q = LN["5a_mom"].at(t)[0]; g = memo(("5a", q), lambda: (LK.set_tv("risen"), E.hall(HD, "shout:" + q, feet=503))[1]); v = max(0, u - TVIN - .15); w = min(v, .575)                        # out of her palm, up a little, past her sleeve to the floor
-            y = min(MUG[1] - 60 * v + 620 * v * v, 497); f = rs(mug(g, HD, MUG[0] - 26 * w, y, -.25 - 3.9 * w))
+            q = LN["5a_mom"].at(t)[0]; g = memo(("5a", q), lambda: (LK.set_tv("risen"), E.hall(HD2, "shout:" + q, feet=503))[1]); v = max(0, u - TVIN - .15); w = min(v, .575)                        # out of her palm, up a little, past her sleeve to the floor
+            y = min(MUG[1] - 60 * v + 620 * v * v, 497); f = rs(mug(g, HD2, MUG[0] - 26 * w, y, -.25 - 3.9 * w))
         elif s == "6a": f = rs(WG.at(u))
         elif s == "6b": f = rs(BS.at(u))
         elif s == "m1": q = LN["7_mom1"].at(t)[0]; f = push(memo(("m1", q), lambda: rs(E.hall(H6, "see:" + q, feet=503, rlook=(-1.0, -.2)))), p)
         elif s in ("m2", "m3"): n, q = {"m2": ("money:", "7_mom2"), "m3": ("rec:", "7_mom3")}[s]; q = LN[q].at(t)[0]; f = push(memo((s, q), lambda: rs(MS.place(room, PC, n + q))), p, .06 if s == "m2" else .035)
         elif s in ("b1", "b2"): q = LN["7_robot1" if s == "b1" else "7_robot2"].at(t); f = push(memo((s,) + q, lambda: rs(LP.led(K[s], *q))), p)
         elif s == "6d": f = push(memo("6d" + str(u > .45), lambda: rs(K["6d" if u > .45 else "6d0"])), p)
-        elif s == "7a": f = last7 = rs(LK.dress(face(up(r2[min(int(u * FPS), 100)]), "ruby", "7a_ruby", t)[0], "risen")); f = last7 = crack(f, u)
-        elif s == "gl": f = glitch(last7, rs(D), p, i)
+        elif s == "7a": f = last7 = rs(LK.dress(face(up(r2[min(int(u * TF + 1e-6), 100)]), "ruby", "7a_ruby", t)[0], "risen")); f = last7 = crack(f, u)
+        elif s == "gl": f = glitch(last7, rs(D), p, int(t * TF + 1e-6))
         else: f = memo("8", lambda: rs(D))
         if s == "1a": f = squeal(f, t)
         if s == "1a" and .08 <= t < BLAST: f = text(f, *(("What do you—", None) if t >= 1.85 else ("Don... was it a miracle?", None, 0 if t < .87 else 1)))      # her pauses: the strap waits, the words come with her
         for n, a, line, box in SAY[1:]:
             if not line: continue
-            if a - .05 <= t <= max(a + L[n] + .3, a + .8) and t < min([c for _, c in CUTS if c > a]): f = text(f, line, box, CODE(t - a) if n == "4a_father" else None)
+            if a - .05 <= t <= max(a + L[n] + .3, a + .8) and t < min([c for _, c in CUTS if c > a]): f = bubble(f, n, line, t - a) if box else text(f, line, None)
         yield f
 
 
@@ -275,10 +298,11 @@ def sound():
 if __name__ == "__main__":
     sf.write("/tmp/e2/mix.wav", sound().astype(np.float32), SR)
     m = subprocess.run("ffmpeg -hide_banner -i /tmp/e2/mix.wav -af loudnorm=I=-15.5:TP=-1.7:LRA=11:print_format=json -f null -".split(), capture_output=True, text=True).stderr; j = json.loads(m[m.rindex("{"):])
-    af = "loudnorm=I=-15.5:TP=-1.7:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s,aresample=48000" % (j["input_i"], j["input_tp"], j["input_lra"], j["input_thresh"], j["target_offset"])
+    if MASTER: af = "volume=%.2fdB,alimiter=limit=0.80:level=disabled:attack=3:release=60,aresample=48000" % (-13.9 - float(j["input_i"]))
+    else: af = "loudnorm=I=-15.5:TP=-1.7:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s,aresample=48000" % (j["input_i"], j["input_tp"], j["input_lra"], j["input_thresh"], j["target_offset"])
     if os.environ.get("E02_PICTURE"):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.environ["E02_PICTURE"], "-i", "/tmp/e2/mix.wav", "-map", "0:v", "-map", "1:a", "-af", af, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", DST], check=True); sys.exit()
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "720x1280", "-r", "24", "-i", "-", "-i", "/tmp/e2/mix.wav", "-af", af, "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-", "-i", "/tmp/e2/mix.wav", "-af", af, "-c:v", "libx264", "-crf", "16" if MASTER else "18", "-preset", "slow" if MASTER else "medium", "-pix_fmt", "yuv420p",
                           "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", DST], stdin=subprocess.PIPE)
     n = 0
     for f in picture(): p.stdin.write(f.tobytes()); n += 1
