@@ -1,5 +1,5 @@
 ORDER 39 - Word of Mouth #1 "Dr. Otto": the missing hands (23 Dec)
-5 pictures. A NEW Gemini chat for each one. Attach ONLY the one file named. Two takes each, keep both.
+4 pictures. A NEW Gemini chat for each one. Attach ONLY the one file named. Two takes each, keep both.
 Do 39b and 39c first: they carry the Client's side story.
 
 The folder of the files to attach: gemini-orders/s2-wom01/
@@ -23,20 +23,22 @@ eyes joins the shoulder.
 ======================================================================== 39b  THE CLIENT BITES
 Attach: 39_client_bagel.png        Vertical, 9:16        Save: 39b_client_crack_A.png / _B.png
 
-Edit this image. Keep everything exactly as it is: the man, his jacket, both hands, the watch, the bagel with its bite,
-the kiosk behind him, the light and the camera. Change ONLY his face: he has just bitten on something very hard and
-frozen. Both eyes are wide open and round with tiny pupils, looking straight at us; the eyebrows are high; the cheeks
-are still full; the mouth is a tight, crooked, closed line. No tears, no blood, no tooth, no words, no effect lines.
+Edit this image. Keep everything exactly as it is: the man, his jacket, both hands, the watch, the kiosk behind him, the
+light and the camera. Change ONLY two things. 1) His face: he has just bitten on something very hard and frozen. Both eyes
+are wide open and round with tiny pupils, looking straight at us; the eyebrows are high; the cheeks are still full; the
+mouth is a tight, crooked, closed line. 2) One small clean white cartoon tooth is stuck in the bitten edge of the bagel,
+easy to see. No blood, no tears, no words, no effect lines.
 
-CHECK: put it over the attached picture: only the face moved.
+CHECK: put it over the attached picture: only the face and the tooth in the bagel are new.
 
 ======================================================================== 39c  THE CLIENT SEES THE AD
 Attach: 39_client_office.png        Vertical, 9:16        Save: 39c_client_cheek_A.png / _B.png
 
 Edit this image. Keep the man, his face shape, white shirt, chair, office and camera exactly as they are. Change only
-this: the hand on the left side of the picture is now pressed flat against his own cheek on the same side, and that
-cheek is a little swollen; the other hand, with the watch, rests on his lap. His eyes look up, full of hope; the mouth is
-a small painful smile, slightly open. No words, no badge, no logo, no other objects.
+this: the hand on the left side of the picture is pressed flat against his own cheek on the same side, and that cheek is
+swollen. The eye on that side is squeezed half shut; the other eye is wide open and looks up, desperate and full of hope.
+The mouth is a crooked, painful grimace, slightly open. The other hand, with the watch, rests on his lap. No blood, no
+words, no badge, no logo, no other objects.
 
 CHECK: one left and one right hand, five fingers each; the raised arm joins its shoulder and bends once at the elbow.
 
@@ -51,20 +53,3 @@ No blood, no words added, no badge, no logo, no second person.
 
 CHECK: the head lies on the head rest and does not float; one hand only, five fingers; the picture on the screen is
 unchanged.
-
-======================================================================== 39e  VALE AND THE SWEET
-Attach: 39_vale_table.png        Square, 1:1        Save: 39e_vale_sweet_A.png / _B.png
-
-Edit this image. It is a 2 x 2 sheet: the same man four times behind the same table. Redraw it cleanly in the same flat
-cartoon style: thick dark outlines, flat colours. He keeps exactly the same face, clothes, size and place in all four
-cells. The whole top of his slicked-back black hair is visible, with empty space above it. The hand on the left side of
-the picture stays flat on the table edge in every cell. The arm on the right side of the picture does this:
-top left: the hand reaches out to the right at chest height, thumb and one finger ready to pinch something.
-top right: he holds one small sweet in a pink and yellow striped twist wrapper between thumb and finger, in front of his
-face, and looks at it, bored.
-bottom left: the same, but one eyebrow is up: he has just understood something about that sweet.
-bottom right: the hand is out to the right again at chest height and lets the sweet go, just below the open fingers.
-The grey background stays plain. The table edge stays a straight line at the same height in every cell. No jar, no words,
-no numbers, no badge, no logo.
-
-CHECK: the sweet is the same in all cells; five fingers on each hand; nothing is cut by the cell's edge.
