@@ -1,0 +1,16 @@
+ORDER 46 — E04 6.1: the door shot with no paper (clean plate) (23 Dec)
+Code inpainting of the ribbon left smears on the floor (the same fault as the pasted Zoe in 38: that was solved by an
+empty plate from Gemini, order 38b). This plate is laid where the paper has gone as the roll travels to the gap, and
+replaces Gemini's ribbon tail right of the roll.
+Attach:
+ 1. episodes/04-first-contract/set/set_gemini/hall/45_take1.jpg   (6.1, picked)
+
+PROMPT
+"Edit this image. Keep everything exactly as it is (the camera, the door standing a little open with its dark gap,
+the frame, the wall, the baseboard, the table, the floor and its one diagonal line), except: remove the paper ribbon
+and the paper roll completely, with their shadows. Where they were, show the plain beige floor continuing as it does
+around them, and the floor's diagonal line continuing straight. No new objects, no text."
+
+CHECK
+- no trace of the paper or its shadow; the diagonal floor line straight through where the paper lay
+- registers to 45_take1 (same door, same table)

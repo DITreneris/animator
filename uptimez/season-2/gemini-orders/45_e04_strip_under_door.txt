@@ -1,0 +1,22 @@
+ORDER 45 — E04 6.1: the contract's end slides in under the CEO door (23 Dec)
+Work frame: the locked hall (canon room, bp_set via e04_twist_proof_v1.render) framed low on the CEO door,
+cam (880, 380, zoom 3.0): the door's sign "DON · CEO" is above the frame (canon question avoided). The strip moves
+screen-left, as it left the kiosk (5.2 -> 6.1 same direction). Code then slides the painted end toward the gap.
+Attach, in this order:
+ 1. episodes/04-first-contract/s2-e04/61_door_work.png        (code work frame, 1080x1920)
+ 2. episodes/04-first-contract/set/set_gemini/ic/44_take2.jpg (the ribbon's look and its rolled end)
+
+PROMPT
+"Repaint the first image in the cartoon style of the second image (thick dark outlines, flat warm colours, clean
+shapes), keeping its composition exactly: the same camera, the dark wooden office door standing a little open with a
+dark gap on its left side, the frame around it, the wall, the baseboard, the small table on the left, the beige floor.
+Add only this: the same long cream paper ribbon as in the second image (same width, colour, outline), lying flat on
+the floor. It comes in from the RIGHT edge of the picture low on the floor, runs left toward the door in one loose
+wave, and disappears into the dark gap at the bottom of the open door, as if pulled inside. Its rolled-up end is
+still on the floor, about halfway between the right edge and the door. Its soft shadow on the floor. No people, no
+text, no sign, no logos."
+
+CHECK
+- the door, frame and table where the work frame has them (registers to 61_door_work)
+- the ribbon enters the door's dark gap at floor level; the rolled end inside the frame, right of the door
+- nothing of the ribbon below y 1440 at 1080 if it can be helped (captions); nothing past x 940 between y 760-1720

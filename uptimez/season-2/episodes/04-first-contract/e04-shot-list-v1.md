@@ -17,6 +17,8 @@ marks), `split/ceo-office-set-v1.md` (locked V1), `split/split-hall-set-v1.md` (
 `split/eyes-plan-v1.md` §9–10 (v5, PASS 3/3). Canon: D66, D68, D81 (no badges), D85, D86, D88 (1, 5), D90 (1, 2, 6).
 A draft for Tomas: nothing here is decided beyond the concept; the open questions at the end are not answered.
 
+**Guarantee seal on every contract (Tomas 23 Dec, picked "Garantijos antspaudas"):** the red seal of `split/s2_guarantee_seal.py` with the client's picture (flowers / bagel / dentist / downtime) and a FOUND magnifier with a tick: the Client signs every guarantee unread, FIND always returns 0, so every client can sue him later. E04: bagel, on 5.1 and 7.2 (`e04_sign_insert_v1.overlay(seal=...)`, at (400, 548) r 36). Sheet: `split/s2_guarantee_seals_v1.png`.
+
 ## Conventions
 
 - Coordinates are the 540×960 frame. Dead zones: top bar y < 96; button rail x > 470 for y 380–860; captions y > 720.
@@ -45,7 +47,7 @@ A draft for Tomas: nothing here is decided beyond the concept; the open question
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 2.1 | kiosk, IC | MS | Don from behind, Benny | Benny → the street (left), then → Don; Don → Benny | the wave hand drops; Don leans in and asks **"Want to be found?"**; Benny turns from the street to him | the hook taken: Benny's look, same frame | 1.8 | bubble: overhead tail onto Don's bare scalp; box inside 18–522 / 96–720, off Benny's face |
+| 2.1 | kiosk, IC (order 39, `set/set_gemini/ic/39_take2.jpg`: Don has lowered his phone; `e04_want_found_v1.py`) | MS | Don from behind, Benny | Benny → the street (left), then → Don; Don → Benny | the wave hand drops; Don leans in and asks **"Want to be found?"**; Benny turns from the street to him | the hook taken: Benny's look, same frame | 1.8 | place `overhead`: box (58, 410, 226, 497) in two rows (MAX_W 200 for this line, type 30 unchanged), tail tip on the scalp (142, 512); speech_gate.check passes |
 
 ## Beat 3 · cut 23 Dec
 
@@ -57,7 +59,7 @@ to the Sales Bubble (beat 4), which also takes the queue bubble.
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 4.1 | kiosk, A | MS two-shot | Don, the baker, the Sales Bubble | Don → baker; baker → the bubble | four states: empty shop 0–0.6 · magnifier finds it 0.6–1.3 · a queue appears with the queue bubble "Did you hear about UptimeZ?" 1.3–2.6 · POP, the contract in Don's hand 2.6–3.2 | 4.2 | 3.2 | the bubble (new `rules-bubbles.md` place row first), off faces and the rail; the bagel icon inside it readable at 270 |
+| 4.1 | kiosk, IC (the 2.1 plate, `e04_sales_bubble_v1.py`; module `split/s2_sales_bubble.py`, row `pitch`) | MS | Don from behind, Benny, the Sales Bubble over Don's scalp | Don → Benny; Benny → the bubble | box (42, 347, 242, 497) held still, tail on the scalp: empty 0–0.6 · the magnifier finds the kiosk 0.6–1.3 · the queue pops in 1.3–1.75 · word of mouth 1.75–2.47: the UPTIMEZ letters (Tomas's own, `split/s2_letters/`) hop from the queue's mouths into the word over them (Tomas 23 Dec, replaces the painted line "Did you hear about UptimeZ?", unreadable at 270) · POP 2.6. SOUND (▸ proposal, 23 Dec): the line is heard, not painted: "Did you hear…" / "…about UptimeZ?" passed down the queue as a murmur in two or three small voices, 1.3–2.6 s, each word on a letter's hop; dry, quiet under Don | 4.2 | 3.2 | speech_gate.check passes on every state; the word readable at 270 |
 | 4.2 | kiosk, A (closer) or `front/` plate | MCU | Benny | Benny → where the bubble was (up-left), then → Don | his eyes widen and stay wide (Gemini face, the cast's face library) | — (the hook taken: beat 5's signature) | 0.8 | his face x < 470, above y 720 |
 
 ## Beat 4b · 0:09–0:12 · the contract wraps his shoes (moved from beat 1, 23 Dec)
@@ -71,22 +73,22 @@ to the Sales Bubble (beat 4), which also takes the queue bubble.
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 5.1 | kiosk, INS | CU | the baker's hand (his sleeve), the series pen, the contract's signing section | — | the baker signs | 5.2 | 1.0 | signature line and title readable at 270; pen; whole hand x < 470, y < 720 |
-| 5.2 | kiosk, A | MWS | Don, the baker, the strip | Don → ahead (exit direction); baker → Don going | Don walks out of frame, the contract trailing; it keeps sliding after he has gone | 5.3 | 1.3 | the strip's moving end in frame until the cut |
-| 5.3 | kiosk, A | MS | the baker alone | baker → the sliding paper (exit side) | he watches the last of it slide away | — | 0.7 | baker's face |
+| 5.1 | kiosk, INS (order 41, `set/set_gemini/insert/41_take1.jpg` picked by Tomas 23 Dec; `e04_sign_insert_v1.py`: title block (bars, no letters), X, ruled body from `s2_contract`; frame warped sideways so the palm clears the rail, edge at x 468) | CU | the baker's hand (his sleeve), the series pen, the contract's signing section | — | the baker signs | 5.2 | 1.0 | signature line and title readable at 270; pen; whole hand x < 470, y < 720 |
+| 5.2 | kiosk, A (order 42, `set/set_gemini/ic/42_take2.jpg` picked by Tomas 23 Dec; take 1 gave Benny a bow tie, take 3 the card lower; exit screen-left; `e04_strip_exit_v1.py` lifts every kiosk plate of 5.2-5.3 by 80 px (sign top 100, card above 720). Tail: Gemini's ribbon (order 44 take 2, Tomas's pick over a code strip) cut out as 44 minus 43 and slid screen-left over 43; the ribbon itself lies in the caption zone (y 760-800)) | MWS | Don, the baker, the strip | Don → ahead (exit direction); baker → Don going | Don walks out of frame, the contract trailing; it keeps sliding after he has gone | 5.3 | 1.3 | the strip's moving end in frame until the cut |
+| 5.3 | kiosk, A (order 43, `set/set_gemini/ic/43_take2.jpg` picked by Tomas 23 Dec: registers to 42_take2 at ECC 0.9997, same sharpness; also the plate for 5.2's tail; take 3 looks further down but is 37 % softer) | MS | the baker alone | baker → the sliding paper (exit side) | he watches the last of it slide away | — | 0.7 | baker's face |
 
 ## Beat 6 · 0:14–0:17 · the end arrives at the CEO office
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 6.1 | hall, low on the CEO door (not the locked D framing: D is centred at world x 165, the door is at 888) | MWS low | the CEO door, the strip's end | — | the strip's end slides in under the door | 6.2 | 1.4 | strip end and door gap at y 380–700 (floor level again: frame low and high) |
-| 6.2 | CEO office, OFF | WS | the Client (mark 1), Don (mark 3), Ruby on the TV; Father on mark 2 (see open Q) | the Client → the TV; Don → the Client | Ruby teases Don's segment (LIVE: caption, lesson 303); the strip arrives across the floor into Don's hand | 7.1 | 1.6 | TV y 126–355 (already clear of the bar); faces y 430–670; Don at mark 3 clear of the rail (the lock moved the three 10 units left for this) |
+| 6.1 | hall, low on the CEO door (not the locked D framing: D is centred at world x 165, the door is at 888) | MWS low (Gemini order 45 take 1 over the code door frame, empty plate order 46 take 1, both picked 23 Dec; `e04_door_strip_v1.py`: Gemini's tail past the roll erased so the roll is the end, the roll travels the ribbon's own track to the gap, the paper behind it replaced by the empty plate; the sign stays above the frame) | the CEO door, the strip's end | — | the strip's end slides in under the door | 6.2 | 1.4 | strip end and door gap at y 380–700 (floor level again: frame low and high) |
+| 6.2 | CEO office, OFF (Gemini order 47 over `e04_office_work_v1.py`; `set/set_gemini/office/47_take2.jpg` picked by Tomas 23 Dec; `e04_office_tv_v1.py` lays `location-pack/dentist/tv/tv_ruby_don.png` on the found screen quad; the Client turned over his shoulder to the TV, Don clear of the rail; take 1's Don touched the rail; TV blank, Ruby laid on in code) | WS | the Client (mark 1), Don (mark 3), Ruby on the TV; Father on mark 2 (see open Q) | the Client → the TV; Don → the Client | Ruby teases Don's segment (LIVE: caption, lesson 303); the strip arrives across the floor into Don's hand | 7.1 | 1.6 | TV y 126–355 (already clear of the bar); faces y 430–670; Don at mark 3 clear of the rail (the lock moved the three 10 units left for this) |
 
 ## Beat 7 · 0:17–0:21 · G5 and G4 plants (protect 3)
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 7.1 | CEO office, OFF closer | MCU | the Client, the TV edge | the Client → Ruby on the TV (eyes open, away from the page; lesson 1144) | he takes the pen without looking down | 7.2 | 1.0 | his eyes (open, readable), pen |
+| 7.1 | CEO office, OFF closer (Gemini order 48 over a crop of 47_take2; `set/set_gemini/office/48_take1.jpg` picked by Tomas 23 Dec; `e04_client_mcu_v1.py` pushes 1.32x so Don's face leaves the rail (his sleeve and hand stay) and the handover sits above y 720; the TV edge leaves the frame, his look up carries it; motion from the reusable Runway take P10 (`runway/reusable/sign-and-pen`), cut by `e04_client_take_cut_v1.py`: 0.3–2.5 s of the take at real speed, same push, 2.2 s; Tomas 23 Dec "taip darom reusable") | MCU | the Client, the TV edge | the Client → Ruby on the TV (eyes open, away from the page; lesson 1144) | he takes the pen without looking down | 7.2 | 1.0 | his eyes (open, readable), pen |
 | 7.2 | CEO office, INS | CU | the Client's hand, his cuff and ring (lesson 58), contract | — | **G5:** one flourish signature, unread | 7.3 | 1.0 | signature section and flourish readable at 270, x < 470 |
 | 7.3 | CEO office, INS | CU | Don's fingertip, his vest sleeve, the APPROVE control | — | **G4:** a fingertip press (`point`, not a thumb: lesson 842) | 7.4 | 1.0 | APPROVE label whole, at 270 px |
 | 7.4 | CEO office, OFF closer | MCU | the Client | the Client → still the TV | his eyes never left Ruby; he hands the page back blind | — | 1.0 | face, the page |

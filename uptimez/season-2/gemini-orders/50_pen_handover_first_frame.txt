@@ -1,0 +1,15 @@
+ORDER 50 — reusable P10 (pen handover), first frame (23 Dec)
+Runway's first frame for the handover (last frame = order 48 take 1, E04 7.1, picked). Everything as in 48 except the
+Client's hand has not moved yet: Runway then draws the reach and the take between the two frames.
+Attach:
+ 1. episodes/04-first-contract/set/set_gemini/office/48_take1.jpg
+
+PROMPT
+"Edit this image. Keep everything exactly as it is (the camera, the office, the chair, the desk, both men, their
+faces, where they look, their clothes), except: the big man's near hand is not on the pen yet; it rests on the chair's
+armrest, relaxed, like his other hand. The bald man still holds out the same dark pen toward him in the same hand, at
+the same place, the pen's top end free in the air. One hand per arm, five fingers. No text, no logos."
+
+CHECK
+- registers to 48_take1 everywhere but the Client's near arm and hand
+- the pen in Don's fingers at 48's place; the Client's hand on the armrest

@@ -34,3 +34,17 @@ replaced by the studio plate (`../split/studio_downtime_s2.py`, variant C, no fu
 take's furniture (its own soft shadows land on it). The news screen shows UptimeZ HQ (the canon building, day, roof
 terrace and top floors: `studio_downtime_s2.uptimez_hq`; Tomas: "TV kadras turi rodyti kažką iš UptimeZ").
 Stills: `p5_studio_v1_trio.png`, `p5_studio_v2_f0.png`. The scene needs nothing more (Tomas).
+
+## P1 the signature (reusable, `reusable/sign-and-pen/`) — 23 Dec
+
+| Take | Keys | Prompt | Credits | Result |
+|---|---|---|---|---|
+| p1 v1 | first `p1_first.jpg` (49_take1 with the ink taken off, `keys_v1.py`), last `p1_last.jpg` (Gemini order 49 take 1) | flourish signed left to right from 0.8 s, pen stops 3.2 s; seedance-2.6, 4 s, 720p, 9:16, no audio | 128 (Tomas "paleisk"; 2728 before) | task fdc6ffea-90ea-4fb6-8e43-afbb0b005e22, `p1_take_v1.mp4` (720x1280, 24 fps, 4.04 s), grid `rw_p1_v1_grid.png`: 0-0.8 s hold, 0.8-1.4 the pen moves to the line's left end, 1.45-2.85 the flourish left to right with the ink behind the tip, 2.85-4.0 hold; five fingers and the pen in every frame. Used: E04 7.2 (`e04_client_sign_cut_v1.py`, 1.45-2.85 s sped to 1.0 s) |
+
+## P10 — pen handover (reusable, E04 7.1)
+
+- Take p10 v1, 23 Dec, 128 credits, task `2120099d-256a-4da4-8ecd-52753f58dad4`.
+- seedance-2.6, 4 s, 720p, 9:16, no audio. First = Gemini order 50 (`reusable/sign-and-pen/p10_first.jpg`, Runway `take_0.jpeg`, asset e0f3ad89); last = `48_take1` (`p10_last.jpg`, asset 6ab62f5e).
+- Prompt: Client keeps looking up at the TV; ~1 s near hand leaves armrest, reaches blind; ~2 s fingers close on the pen's upper part; Don still, smiling; from 2.5 s hold.
+- Result (read from grid `reusable/sign-and-pen/rw_p10_v1_grid.png` and full-size crops at 1.0/1.4/1.8/2.2/2.6 s): OK. 0–0.5 s hold; 0.5–1.2 s the near hand leaves the armrest and reaches blind (eyes stay on the TV); 1.6–1.9 s fingers close round the pen's upper part, Don holds the lower end; from ~2.4 s still. One hand per arm, no new people.
+- Watch: frame 0 is framed a touch wider than frame 1 (jump 12.5 vs ~0.5 mean); the last 4 frames (93–96) snap toward the end key. Use frames 1–92 (0.04–3.83 s). File `reusable/sign-and-pen/p10_take_v1.mp4` (not committed).

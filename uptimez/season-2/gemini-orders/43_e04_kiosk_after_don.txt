@@ -1,0 +1,21 @@
+ORDER 43 — E04 5.2 tail + 5.3: the kiosk after Don has gone (23 Dec)
+One plate for the end of 5.2 (the strip keeps sliding out screen-left after Don has left) and 5.3 (MS, a crop of the
+same plate: Benny alone watches the last of it go). The sliding strip is code (split/s2_contract.py), drawn on this
+plate, so the plate has NO paper and NO Don.
+Attach:
+ 1. episodes/04-first-contract/set/set_gemini/ic/42_take2.jpg   (5.2, picked)
+
+PROMPT
+"Edit this image. Keep the camera, the kiosk, the BAGELS sign, the shelves, the glass case, the counter, the counter's
+front panels and the floor tiles exactly as they are, except:
+1. Remove the bald man with the headset completely, and remove the long paper ribbon on the floor completely. Where
+they were, show the kiosk's red front panels, the glass case and the blue floor tiles continuing as they do around them.
+2. The baker stays behind the counter in the same place, same clothes and red neckerchief. He turns his head a little
+further to the LEFT and looks DOWN to the left, at the floor near the left edge of the picture, eyebrows raised,
+mouth a small open 'o'. Both hands on the counter.
+No new people, no text, no logos."
+
+CHECK
+- no trace of Don or the paper (look at the glass case and the panels where Don stood, and the floor tiles' lines)
+- the floor's tile lines continue straight; the plate registers to 42_take2 (same kiosk, same place)
+- Benny's eyes down-left, face above y 1440 and left of x 940 at 1080

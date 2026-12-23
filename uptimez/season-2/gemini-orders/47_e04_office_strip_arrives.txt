@@ -1,0 +1,27 @@
+ORDER 47 — E04 6.2: the contract arrives in the CEO office (23 Dec)
+Tomas 23 Dec: "Gemini perpiešia" — the locked code office (V1) is the composition; Gemini repaints it in the kiosk's
+style so Don looks as he does in 4.4-5.2. Ruby's picture goes back on the TV in code (the screen is left blank here).
+Work frame: episodes/04-first-contract/e04_office_work_v1.py -> s2-e04/62_office_work.png (Client mark 1, Don mark 3
+standing, no Father: board plan D7).
+Attach, in this order:
+ 1. episodes/04-first-contract/s2-e04/62_office_work.png       (composition)
+ 2. episodes/04-first-contract/set/set_gemini/ic/42_take2.jpg  (style; Don's look; the paper ribbon's look)
+
+PROMPT
+"Repaint the first image in the cartoon style of the second image (thick dark outlines, flat warm colours, clean
+shapes), keeping its composition exactly: the same camera, the office wall, the window with the blinds raised, the TV
+hanging from the ceiling, the tall dark office chair, the wooden desk with two drawers, the big man in the white shirt
+sitting in the chair, and the bald man with the headset standing at the desk's right.
+Change only this:
+1. The TV's screen is a plain, empty, dark grey screen (nothing on it).
+2. The big man in the chair has turned his head up and back over his shoulder, looking at the TV behind him.
+3. The bald man is the same man as the bald man in the second image (same headset, navy vest, white shirt, beige
+trousers), no badge. He holds a small rolled-up paper roll at chest height in both hands, proudly, looking at the big
+man; the same cream paper ribbon as in the second image runs from the roll down to the floor and off the right edge of
+the picture.
+One hand per arm, five fingers. No text, no letters, no logos anywhere."
+
+CHECK
+- composition registers to the work frame (window, TV, chair, desk); the TV screen blank (Ruby goes on in code)
+- the Client's head turned to the TV; Don's eyes on the Client; Don's face and the roll left of x 940 (at 1080)
+- the roll in his fingers, the ribbon unbroken to the right edge; no badge

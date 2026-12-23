@@ -1,0 +1,23 @@
+ORDER 49 — E04 7.2: the Client signs, unread (insert, G5 plant) (23 Dec)
+Shot list 7.2: CU, the Client's hand, the contract; one flourish signature, unread; the signature section readable at
+270, x < 470. Built like 5.1 (Benny signs, 41_take1 + code paper words, e04_sign_insert_v1.py) so the two signings
+rhyme, but it must read as ANOTHER man at ANOTHER table: the office desk's darker wood, the Client's thick hairy
+forearm, a big looping flourish instead of Benny's small scribble, and he is not looking (no head in frame anyway).
+The paper's words are laid on in code afterwards (D81): Gemini paints the paper blank.
+Attach, in this order:
+ 1. episodes/04-first-contract/set/set_gemini/insert/41_take1.jpg    (5.1: the camera and the composition)
+ 2. episodes/04-first-contract/set/set_gemini/office/48_take1.jpg    (the Client's arm and the office desk's wood)
+
+PROMPT
+"Make a new close-up with exactly the camera and composition of the first image (looking down at a sheet of cream
+paper on a table, one thin dark horizontal line across the middle of the sheet, two hands coming in from the top),
+but in the office of the second image: the table is the darker wooden office desk of the second image, and the two
+hands and forearms are the big man's from the second image (thick, hairy forearms, the short white T-shirt sleeves).
+His right hand holds the same dark pen and signs on the line with one big, fast, looping flourish that runs past both
+ends of the line; his left hand rests flat on the paper. The pen's tip on the paper at the flourish's end.
+One hand per arm, five fingers. No text, no letters, no logos on the paper or anywhere."
+
+CHECK
+- reads as the office desk and the Client (darker wood, thicker arms) next to 5.1, not as Benny again
+- the pen in the fingers, tip on the paper; the flourish big and unmistakable at 270
+- the signing hand left of x 940 between y 760-1720 at 1080, the line above y 1440
