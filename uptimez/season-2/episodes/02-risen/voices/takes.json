@@ -1,0 +1,302 @@
+{
+ "1b_ruby": {
+  "who": "ruby",
+  "text": "Don, was it a miracle?",
+  "give": "Don, was it a miracle?",
+  "len": 1.27,
+  "ok": 6,
+  "asr": [
+   "Don was it a miracle.",
+   "Don was it a miracle.",
+   "Don was it a miracle.",
+   "Don was it a miracle.",
+   "Dawn was it a miracle.",
+   "Don was it a miracle."
+  ]
+ },
+ "2a_client": {
+  "who": "client",
+  "text": "Keep him?",
+  "give": "Keep him?",
+  "len": 0.67,
+  "ok": 6,
+  "asr": [
+   "Keep him.",
+   "Keep him",
+   "Keep him.",
+   "Keep him.",
+   "Keep him",
+   "Keep him"
+  ]
+ },
+ "2b_father": {
+  "who": "father",
+  "text": "Of course, he sells.",
+  "give": "Of course. He sells.",
+  "len": 1.94,
+  "ok": 5,
+  "asr": [
+   "Of course he sells.",
+   "Of course he sells.",
+   "Of course he sells.",
+   "Of of of of of of of course of of course of course of course",
+   "Of course he sells.",
+   "Of course he sells."
+  ]
+ },
+ "3a_don": {
+  "who": "don",
+  "text": "The robot restored me from backup—",
+  "give": "The robot restored me, from back-up,",
+  "len": 2.06,
+  "ok": 6,
+  "asr": [
+   "The robot restored me from back up.",
+   "The robot restored me from back up.",
+   "The robot restored me from backup.",
+   "The robot restored me from backup.",
+   "The robot restored me from backup.",
+   "The robot restored me from backup."
+  ]
+ },
+ "3b_ruby": {
+  "who": "ruby",
+  "text": "Risen.",
+  "give": "Risen.",
+  "len": 0.55,
+  "ok": 6,
+  "asr": [
+   "Risen",
+   "Risen",
+   "Risen",
+   "Risen",
+   "Risen",
+   "Risen"
+  ]
+ },
+ "4a_father": {
+  "who": "father",
+  "text": "You'll be the Charlie Echo Oscar.",
+  "give": "You'll be the Charlie... Echo... Oscar.",
+  "len": 3.4,
+  "ok": 0,
+  "asr": [
+   "You'll be the Charlie Echo Oscar. (buzzer)",
+   "You'll be the Charlie Echo Oscar.",
+   "You'll be the Charlie Echo Oscar.",
+   "You'll be the Charlie Echo Oscar.",
+   "You'll be the Charlie Echo Oscar.",
+   "You'll be the Charlie Echo Oscar."
+  ]
+ },
+ "4a_client": {
+  "who": "client",
+  "text": "Fine.",
+  "give": "Fine.",
+  "len": 0.56,
+  "ok": 6,
+  "asr": [
+   "Fine",
+   "Fine",
+   "Fine",
+   "Fine",
+   "Fine",
+   "Fine"
+  ]
+ },
+ "4b_father": {
+  "who": "father",
+  "text": "I run the business.",
+  "give": "I run the business.",
+  "len": 1.96,
+  "ok": 5,
+  "asr": [
+   "I run the business",
+   "I run the business",
+   "I run the business",
+   "I",
+   "I run the business.",
+   "I run the business."
+  ]
+ },
+ "4b_client": {
+  "who": "client",
+  "text": "Fine.",
+  "give": "Fine.",
+  "len": 0.56,
+  "ok": 6,
+  "asr": [
+   "Fine",
+   "Fine",
+   "Fine",
+   "Fine",
+   "Fine",
+   "Fine"
+  ]
+ },
+ "5a_mom": {
+  "who": "mom",
+  "text": "DONNIE!",
+  "give": "Donnie!",
+  "len": 0.78,
+  "ok": 6,
+  "asr": [
+   "Donnie",
+   "Donnie",
+   "Donnie",
+   "Donnie",
+   "Donnie",
+   "Donnie"
+  ]
+ },
+ "7a_ruby": {
+  "who": "ruby",
+  "text": "We'll be right back.",
+  "give": "We'll be right back.",
+  "len": 0.93,
+  "ok": 6,
+  "asr": [
+   "We'll be right back",
+   "We'll be right back.",
+   "We'll be right back.",
+   "We'll be right back.",
+   "We'll be right back.",
+   "We'll be right back."
+  ]
+ },
+ "1a_ruby": {
+  "who": "ruby",
+  "text": "Don, was it a miracle? What do you—",
+  "give": "Don... was it... a miracle? What do you",
+  "len": 1.91,
+  "ok": 6,
+  "asr": [
+   "Don's was it a miracle what do you?",
+   "Dawn's was it a miracle what do you?",
+   "Don's was it a miracle what do you?",
+   "Don's was it a miracle what do you?",
+   "Dawn's was it a miracle what do you?",
+   "Don's was it a miracle what do you?"
+  ]
+ },
+ "2_ruby": {
+  "who": "ruby",
+  "text": "How were you found?",
+  "give": "How were you found?",
+  "len": 0.91,
+  "ok": 6,
+  "asr": [
+   "How were you found?",
+   "How were you found?",
+   "How were you found?",
+   "How were you found?",
+   "How were you found?",
+   "How were you found?"
+  ]
+ },
+ "4a_don": {
+  "who": "don",
+  "text": "UptimeZ found me.",
+  "give": "Uptime Zee found me.",
+  "len": 1.48,
+  "ok": 6,
+  "asr": [
+   "Uptime Z found me.",
+   "Uptime Z found me.",
+   "Uptime Z found me.",
+   "Uptime Z found me.",
+   "Uptime Z found me",
+   "Uptime Z found me."
+  ]
+ },
+ "4b_don": {
+  "who": "don",
+  "text": "It can find your business.",
+  "give": "It can find, your business.",
+  "len": 1.46,
+  "ok": 6,
+  "asr": [
+   "It can find your business.",
+   "It can find your business.",
+   "It can find your business.",
+   "It can find your business.",
+   "It can find your business.",
+   "It can find your business."
+  ]
+ },
+ "7_mom1": {
+  "who": "mom_talk",
+  "text": "Did you see that?!",
+  "give": "Did you see that?!",
+  "len": 1.22,
+  "ok": 6,
+  "asr": [
+   "Did you see that?",
+   "Did you see that?",
+   "Did you see that?",
+   "Did you see that?",
+   "Did you see that?",
+   "Did you see that?"
+  ]
+ },
+ "7_robot1": {
+  "who": "robot",
+  "text": "A bag was delivered.",
+  "give": "A bag was delivered.",
+  "len": 1.19,
+  "ok": 6,
+  "asr": [
+   "A bag was delivered.",
+   "A bag was delivered.",
+   "A bag was delivered.",
+   "A bag was delivered.",
+   "A bag was delivered.",
+   "A bag was delivered."
+  ]
+ },
+ "7_mom2": {
+  "who": "mom",
+  "text": "It's MONEY!",
+  "give": "It's money!",
+  "len": 1.03,
+  "ok": 6,
+  "asr": [
+   "It's money!",
+   "It's money",
+   "It's money.",
+   "It's money.",
+   "It's money",
+   "It's money."
+  ]
+ },
+ "7_robot2": {
+  "who": "robot",
+  "text": "Is there a receipt?",
+  "give": "Is there a receipt?",
+  "len": 0.98,
+  "ok": 6,
+  "asr": [
+   "Is there a receipt?",
+   "Is there a receipt?",
+   "Is there a receipt?",
+   "Is there a receipt?",
+   "Is there a receipt?",
+   "Is there a receipt?"
+  ]
+ },
+ "7_mom3": {
+  "who": "mom_talk",
+  "text": "Just record.",
+  "give": "Just, record.",
+  "len": 1.28,
+  "ok": 6,
+  "asr": [
+   "Just record.",
+   "Just record",
+   "Just record.",
+   "Just record.",
+   "Just record.",
+   "Just record."
+  ]
+ }
+}

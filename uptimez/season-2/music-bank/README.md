@@ -3,9 +3,9 @@
 Music beds kept for reuse across season 2, like the voice bank (`../voice-bank`): ask the bank before making a new
 bed. `index.json` holds each bed's source, loudness, peak and **body** (the span without the fade-in and fade-out).
 
-- **None of these loops as it is**: each fades to silence in its last 0.7-1.9 s. Loop or cut inside `body`, with a
+- **None of the E17 beds loops as it is**: each fades to silence in its last 0.7-1.9 s. Loop or cut inside `body`, with a
   crossfade at the join; check the join by ear and in the film's own mix.
-- Levels differ (-19.5 to -16.3 LUFS): match them in the mix, not here. The files stay as uploaded.
+- Levels differ (-19.5 to -14.0 LUFS): match them in the mix, not here. The files stay as uploaded.
 - The mix rules hold (CLAUDE.md): the bed ducks under speech, the final AAC at -14 to -16 LUFS, true peak at most
   -1 dBTP.
 - `use` in `index.json` is empty until Tomas picks a bed for a film or a moment.
@@ -15,3 +15,4 @@ bed. `index.json` holds each bed's source, loudness, peak and **body** (the span
 | e17-bed-1 | Runway, E17 | 45 s | -19.5 | quietest, most dynamic: sinks, then rises slowly |
 | e17-bed-2 | Runway, E17 | 45 s | -16.3 | loudest, one level throughout |
 | e17-bed-3 | Runway, E17 | 45 s | -17.5 | steady after a sinking opening |
+| ruby-theme-a | Runway, 19 Dec | 24 s | -14.0 | Ruby's show theme: an opening hit, then a 120 BPM groove (4.0-12.0 s loops on the bar), then softer. Peaks at +0.6 dBTP: turn it down before mixing |

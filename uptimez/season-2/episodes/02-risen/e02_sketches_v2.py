@@ -45,7 +45,7 @@ def ruby_mask(im):
     y0, y1, x0, x1 = 520, 900, 20, 420; q = g[y0:y1, x0:x1].copy()
     cv2.grabCut(im[y0:y1, x0:x1, :3].copy(), q, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
     m = np.zeros((H, W), np.uint8); m[y0:y1, x0:x1] = np.where((q == 1) | (q == 3), 255, 0); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    m[860:] = 255
+    m[860:] = 255; m[860:896, 310:] = 0          # the halo ends round, not cut at the window's ledge
     return cv2.GaussianBlur(m, (3, 3), 0)
 
 
@@ -55,7 +55,9 @@ def crop(im, cx, cy, z):
 
 
 K = {n: rd("29-%d_kept.png" % n) for n in range(1, 6)}
-calm = halo(K[2], np.maximum(don_mask(871, 713, -17), curl(K[2], 846, 545, 54, 56)))
+import e02_head_v1 as HD
+_c2 = curl(K[2], 846, 545, 54, 56); K[2] = HD.clean(K[2][..., :3], *HD.UP)          # his head line whole (23 Dec)
+calm = halo(K[2], np.maximum(HD.mask(*HD.UP), _c2))
 calm_lens = calm.copy(); y0, y1, x0, x1 = 640, 800, 175, 352   # her face to the lens (from 29-5)
 fm = np.zeros((H, W), np.uint8); cv2.ellipse(fm, (262, 722), (80, 66), 0, 0, 360, 255, -1); fm = cv2.GaussianBlur(fm, (9, 9), 0)[..., None] / 255.
 calm_lens = (calm * (1 - fm) + K[5] * fm).astype(np.uint8)
