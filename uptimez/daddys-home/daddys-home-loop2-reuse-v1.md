@@ -1,6 +1,6 @@
 # Daddy's Home, loop 2 "find my money": what loop 1 already solved (v1, 23 Dec)
 
-Loop 1 is closed at v10 (46.9 s, 1080). This page is the start of loop 2: use these first, draw new only what is in the last table. Loop 2 shots are named as in `daddys-home-script-v2.md`; the 540 test cut and the board are from 22 Dec.
+Loop 1 is closed at v10 (46.9 s, 1080). This page is the start of loop 2: use these first, draw new only what is in the last list. Loop 2 shots are named as in `daddys-home-script-v2.md`; the 540 test cut and the board are from 22 Dec.
 
 ## Taken as it is
 
@@ -15,9 +15,9 @@ Loop 1 is closed at v10 (46.9 s, 1080). This page is the start of loop 2: use th
 | Joining, sound, one gain, the 540 and 1080 files | `src/dh_loop1_v2.py` (`Cut`, `sound`, `join`; `ceil` starts and the assert) | the whole loop |
 | Runway takes over our own drawing | uptimez `src/gags.py`, `docs/gags-library-v1.md` | only if a gag is bought |
 
-## Where the new acting goes
+## Where the new acting could go (Claude's draft, Tomas has not picked)
 
-| Shot | Now | With `acting.py` |
+| Shot | Old film (from the script, not yet checked on the frames) | With `acting.py` |
 |---|---|---|
 | 9.1b, 9.2 the guards step apart | two boards slide | `rocked` a half step each, one two drawings late |
 | 9.2' Father's one slow step | he slides | `rocked`, slower than `WALK`, no arm swing: he is calm |
