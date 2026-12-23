@@ -61,3 +61,11 @@ Pictures: `wom_don_podcast_audit_v5.py`.
 - Father: lids only (STORYLINE comedy rule 9), no eyebrow twitch.
 - After "Double.": SILENCE FEE $26,600 (2 x 13,300), then PAID. Vale presses the button that started the meter: the lamp and all sound go off. No cable: that needs a new hand.
 - Target 32-34 s; 30 only if a line goes (first: 10 joined to 9).
+
+## Benny in the opening (Tomas, 23 Dec 19:36: he has already bought from Don, now Vale wants to sell to him too), a proposal
+Pictures: `wom_don_podcast_benny_v6.py`. Replaces pictures 1-2; "I was on TV!" goes.
+1 (0:00-0:01) Don's finger up, Vale drops a bagel on it · 2 Vale to Benny (the camera is Benny): "You need an ad." · 3 Benny, the FIND sticker on his sign: "He already found me." (then his eyes go to Don: cells 03/04) · 4 Vale turns to Don: "Be my guest."
+- **Why it helps:** Vale now has a reason to invite Don: he took his customer. In E04 the audience has seen Benny search for himself and get 0 RESULTS, so his line is a joke Vale does not get: S1/D101 is kept (nobody searches here; Vale and Ruby learn in #5).
+- **Place in the season:** after E04, before *Bagels* (#3), where Benny does buy an ad from Vale: here he says no first. The "Benny must not be seen" note in v3 falls.
+- Cost: about +2.5 s, so 35-36 s in all; back to 32-34 without "Who is?".
+- Open: the sticker's look (E04's own is not drawn yet; whichever is drawn first is used in both). Benny's voice: not chosen.
