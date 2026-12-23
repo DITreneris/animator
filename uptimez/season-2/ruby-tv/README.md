@@ -6,7 +6,7 @@ Tomas, 23 Dec 19:42: "now we separate Ruby TV into a new path, two episodes: one
 
 | Folder | Film | State |
 |---|---|---|
-| `01-otto/` | *Two Teeth*: Ruby sells Dr. Otto, about 18 s | board v1, text not approved |
+| `01-otto/` | Dr. Otto's commercial, a pharma-ad satire, about 20 s | script v2: five ideas, the pick is open; board v1 shows the replaced v1 |
 | `02-suzan/` | *How to Be a Politician's Wife*, about 25 s | board v2, text not approved |
 | `ruby_tv_hero_*`, `ruby_tv_bigbang_*` | the older Ruby TV: the Big Bang, *Hero Saves Two* | unchanged |
 
