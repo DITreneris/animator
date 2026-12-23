@@ -90,3 +90,59 @@ if __name__ == "__main__":
         sh.paste(im.resize((540, 960)), (i * 540, 0))
     p = os.path.join(os.path.dirname(__file__), "..", "customer-success", "stage5", "B_3.2_step_try.png")
     sh.save(p); print(p)
+
+
+# V33 (Tomas 23 Dec, "A"): the walk-in. He comes up behind the glass, the door slides open by itself, he walks
+# through toward the lens (lower on the floor = bigger, as the room scales him) and stops. Opt-in: os32_anim.s3.
+WALK_IN = dict(n=36, feet0=-16.0, feet1=26.0, x0=86.0, x1=76.0, move=(0, 30), door=(3, 13), cross=11)
+
+
+def _leaf(cam, open_):
+    """the moving glass pane alone, laid over him while he is still outside (set_ob.door's pane)"""
+    import os32_stop3 as S
+    import pt_room as R
+    import set_ob as st
+    s_, c, k = S._surf()
+    c.save(); R.view(c, *cam)
+    x, y, w, h = R.st.DOOR if hasattr(R, "st") else st.DOOR
+    x, y, w, h = (18, R.F - 214, 116, 214)
+    c.save(); c.rectangle(x, y, w, h); c.clip()
+    px = x - w * 0.92 * open_
+    c.set_source_rgba(*st.GLASS, 0.62); c.rectangle(px, y, w, h); c.fill()
+    c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(7)
+    for dx in (26, 44):
+        c.move_to(px + dx, y + h - 20); c.line_to(px + dx + 54, y + 20); c.stroke()
+    c.set_source_rgb(*st.INK); c.set_line_width(2.2); c.rectangle(px, y, w, h); c.stroke()
+    c.restore(); c.restore()
+    return S._img(s_)
+
+
+def walk_in(i, day=None):
+    import math
+    import os32_stop3 as S
+    import os32_set as O
+    import pt_room as R
+    W = WALK_IN
+    sm = lambda a, b, v: 0.0 if v <= a else 1.0 if v >= b else (lambda u: u * u * (3 - 2 * u))((v - a) / (b - a))
+    u = sm(*W["move"], i)
+    op = 0.85 * sm(*W["door"], i)
+    walking = i < W["move"][1]
+    frac = ((i / 30.0) * 2.0) % 1.0 if walking else 0.0
+    cam = O.CAMS["DOOR"][0]
+    keep_m, keep_d = O.MARKS["client_door"], R.DOOR_OPEN[0]
+    O.MARKS["client_door"] = (W["x0"] + (W["x1"] - W["x0"]) * u, O.F + W["feet0"] + (W["feet1"] - W["feet0"]) * u,
+                              keep_m[2])
+    R.DOOR_OPEN[0] = op
+    try:
+        s_, c, k = S._surf()
+        c.save(); R.view(c, *cam); O.room(k, day=day); c.restore()
+        im = S._img(s_)
+        for lay in S.person("sofia", "OS-S1", cam):
+            im.alpha_composite(lay)
+        for lay in walking_person("client_door", "OS-C8", cam, "confident", frac):
+            im.alpha_composite(lay)
+        if i < W["cross"]:
+            im.alpha_composite(_leaf(cam, op))
+    finally:
+        O.MARKS["client_door"], R.DOOR_OPEN[0] = keep_m, keep_d
+    return im

@@ -45,6 +45,9 @@ def laptop_back(k, x, y, w):
     c.set_source_rgb(0.20, 0.78, 0.45); c.arc(x, y - h / 2, w * 0.06, 0, 2 * math.pi); c.fill()
 
 
+DOOR_OPEN = [0.85]      # opt-in (One Star V33, 23 Dec): the front door slides open as the Client walks in
+
+
 def room(k, behind=(), on_desk=(), front=(), chairs=(True, True)):
     """behind / on_desk / front: lists of callables(k), drawn in those planes."""
     saved_door = st.DOOR
@@ -53,7 +56,7 @@ def room(k, behind=(), on_desk=(), front=(), chairs=(True, True)):
         x0, w = bs._span()
         k.c.set_source_rgb(*bs.WALL); k.c.rectangle(x0, -40, w, F + 40); k.c.fill()
         bs._wall_band(k); bs._floor(k); bs._ambience(k)
-        st.door(k, 0.85); bs._glass_cool(k)
+        st.door(k, DOOR_OPEN[0]); bs._glass_cool(k)
         if bs.DOOR_BLINDS[0]:
             bs.blinds.draw(k, st.DOOR, bs.DOOR_BLINDS[0], tone=bs._day_tone, seed=4900, cord=2)
         bs._mat(k); bs._ficus(k)

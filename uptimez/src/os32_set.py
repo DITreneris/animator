@@ -124,11 +124,17 @@ CAMS = {
     "SOFIA": ((345.0, 366.5, 4.092), "FS: Sofía (6.5)"),
     "PAM_ROBOT": ((368.0, 443.0, 2.0), "FS: Pam, the Client and the robot one step forward (4.4: FOUND BY: HUMAN, its "
                   "arrow at Pam; Tomas 22 Dec 06:37 '1': the robot rolls to robot_step, at its own mark the Client hid it)"),
-    "DON_PRINT": ((432.0, 370.0, 2.70), "FS: Don, the robot and its printout on the floor; headroom over the robot for its "
+    "DON_PRINT": ((432.0, 362.0, 3.02), "FS: Don, the robot and its printout on the floor; headroom over the robot for its "
                   "line (3.1p, grill 22 Dec: the robot prints the plan)"),
     "DON_LOW": ((455.3, 372.0, 3.188), "FS: DON 17 down: headroom for 2.1's line over his crown (beside him it sat on the robot); 12 right so his phone hand is whole (22 Dec)"),
     "DESK_LOW": ((730.0, 278.0, 3.693), "FS: DESK 39 down: headroom for Pam's line over her head (6.3b, Tomas's 4.2b way)"),
-    "SOFIA_MS": ((362.0, 334.0, 5.0), "M: Sofía showing the clipboard toward Don (6.5, review 22 Dec 1e); headroom for her line over her head (Tomas 10:19)"),
+    "SOFIA_MS": ((350.0, 328.0, 4.2), "M: Sofía showing the clipboard toward Don (6.5, review 22 Dec 1e; 4.2 and 12 left on 22 Dec 17:39: never cut in half); headroom for her line over her head (Tomas 10:19)"),
+    "AT_DOOR_51": ((363.5, 337.3, 1.86), "AT_DOOR out to 1.86 and right for 5.1 V33: the Client's palm-up hand (OS-C6c) "
+                   "whole and off the button rail, Pam whole on the left (Tomas 23 Dec)"),
+    "PAM_ROBOT_SAFE": ((376.8, 443.0, 1.69), "PAM_ROBOT out to 1.69 and right: the robot's HUMAN visor left of the "
+                       "TikTok/Shorts button column (x <= 960), Pam's back still whole (dead zones, Tomas 23 Dec)"),
+    "SOFIA_MS_SAFE": ((359.8, 328.0, 3.94), "SOFIA_MS out to 3.94 and right: the 1/5 clipboard left of the button "
+                      "column, her hair whole (dead zones, Tomas 23 Dec)"),
     "CLIENT_STOP": ((372.0, 384.0, 3.139), "FS: the Client at client_stop (6.1, phone at his chest; CLIENT is his act-3 "
                     "mark and cut him at x 372)"),
     "CLIENT_PIECE": ((321.3, 356.2, 3.376), "M: the Client with the 7 up (4.3a, 4.3s): OS-C5's frame, Tomas's 4.3a "

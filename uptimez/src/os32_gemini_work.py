@@ -80,10 +80,16 @@ def _rig(who, k, x, feet, sc, p):
     import don_ps, pam_mf, client_ob
     if who == "don":
         return don_ps.don(k, x, feet, sc, pose=p["pose"], face=p.get("face", "neutral"), hands=p.get("hands"))
+    if who == "pam" and p.get("mouth"):                    # opt-in (22 Dec, lip sync): the rig's own talking mouth
+        return pam_mf.pam(k, x, feet, sc, pose=p["pose"], face=p.get("face", "neutral"), badge=False,
+                          look=p.get("look", (0, 0)), mouth=p["mouth"])
     if who == "pam":
         if "look" in p:                                    # opt-in (22 Dec, review 4: Pam's eyes to his pocket)
             return pam_mf.pam(k, x, feet, sc, pose=p["pose"], face=p.get("face", "neutral"), badge=False, look=p["look"])
         return pam_mf.pam(k, x, feet, sc, pose=p["pose"], face=p.get("face", "neutral"), badge=False)
+    if p.get("mouth"):                                     # opt-in (22 Dec, lip sync): the rig's own talking mouth
+        return client_ob.client(k, x, feet, sc, pose=p["pose"], face=p.get("face", "plain"), badge=False,
+                                look=p.get("look", (0, 0)), mouth=p["mouth"])
     if "look" in p:                                        # opt-in (22 Dec): the Client's eyes
         return client_ob.client(k, x, feet, sc, pose=p["pose"], face=p.get("face", "plain"), badge=False, look=p["look"])
     return client_ob.client(k, x, feet, sc, pose=p["pose"], face=p.get("face", "plain"), badge=False)

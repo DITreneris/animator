@@ -27,7 +27,7 @@ LINES = {   # board row -> (who, text, place)
     "3.5": ("client", "Is this a joke?", "lowL"),     # Tomas 10:20: down, off his raised hand (the wall on his left)
     "4.1": ("pam", "Wait.", "side"),
     "4.2b": ("pam", "Check your pocket.", "over"),    # Tomas 10:20: over her head, off the Client's face
-    "4.4": ("robot", "The result was obtained by a h-human.", "over"),
+    "4.4": ("robot", "The result was obtained by a human.", "over"),          # Tomas 22 Dec 17:19: no stutter
     "5.1": ("client", "Your number.", "over"),        # Tomas 10:20: over his head, off Pam's face
     "5.4d": ("don", "Customer success.", "over"),
     "6.3b-b": ("pam", "Some post. Others find.", "over"),  # beside her: 4 rows in a narrow wall; over, as Tomas's 4.2b
@@ -46,6 +46,7 @@ def _faces(heads):
 
 
 PIN_W = {}          # opt-in: the widest row of a pinned box (540)
+PIN_AT = {}         # opt-in (23 Dec, 3.1 from below: no room over his crown): {line: (left x, top y) (540)}
 PIN_TOP = {}        # opt-in (22 Dec, stage 8, review: 4.4's box covered the Client's hands): {line: top y (540)}
 
 
@@ -84,7 +85,13 @@ def bubble(name, im, heads):
     speech.TOP_FIRST[0] = place == "over"
     before = gate.snapshot(s)
     pin = None
-    if PIN_TOP.get(name) is not None:                # opt-in (22 Dec, stage 8): left of the speaker, its top at y
+    if PIN_AT.get(name) is not None:
+        rows, size, font, bw, bh = speech._metrics(k, text, mono, speech.MAX_W[0])
+        bw += 8
+        x0, y0 = PIN_AT[name]
+        pin = (x0, y0, x0 + bw, y0 + bh)
+        aim = (x0 + bw + speech.TAIL_MIN + 12, y0 + bh * 0.6)   # the tail points in at his crown
+    elif PIN_TOP.get(name) is not None:                # opt-in (22 Dec, stage 8): left of the speaker, its top at y
         hx, hy, r = head
         tx = (sp["screen"][0] if mono and sp.get("screen") else hx) - 0.82 * r
         room = tx - speech.GAP - gate.SAFE[0]
@@ -105,7 +112,8 @@ def bubble(name, im, heads):
             rows, size, font, bw, bh = speech._metrics(k, text, mono, min(speech.MAX_W[0], room - 28))
             pin = (tx - speech.GAP - bw, my - 10, tx - speech.GAP, my - 10 + bh)
     try:
-        box, tip = speech.draw(k, text, head, above=above, mono=mono, others=others, avoid=[gate.RAIL], pin=pin)
+        box, tip = speech.draw(k, text, head, above=above, mono=mono, others=others, avoid=[gate.RAIL], pin=pin,
+                               aim=aim if PIN_AT.get(name) is not None else None)
     finally:
         speech.TOP_FIRST[0] = keep
     s.flush()

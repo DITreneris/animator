@@ -263,6 +263,37 @@ B2 = {
                    what=("his hand on the left of the image holds his phone out toward the woman at chest height, the "
                          "screen toward us, palm behind, thumb on the edge; the other hand hangs relaxed.")),
                    # 5.1 (22 Dec 10:06): OS-C6 held it out to the right, away from Pam and off the frame
+    "OS-C6c": dict(on_top=True, prop_first=True, prop_in_cut=True, cut_r=30, who="client", mark="client_stop",
+                   others=["pam_door"], pose=(-20, -110, 35, 60), face="warm", prop=p_phone_left_out, job="palm",
+                   prop_name="phone",
+                   ref=("client_gemini/library_v1/client_library_D_basic.png", 8, "client_D8_ref.png"),
+                   what=("his hand on the left of the image holds his phone out toward the woman at chest height, the "
+                         "screen toward us, palm behind, thumb on the edge; his other hand, on the right of the image, "
+                         "is open and offered palm UP at waist height, the fingers together and pointing out to the "
+                         "right, the thumb up, as in the reference picture: 'your number, please'.")),
+                   # 5.1 V33 (grill 23 Dec, Tomas "darom"): his free hand asks, from his pose library D8
+    # V33 gestures from the pose libraries D (grill 23 Dec; Tomas 09:57 "proceed"): pose to pose, one Gemini job each
+    "OS-C8f": dict(who="client", mark="client_stop", others=[], pose=(-35, 110, 35, -110), face="plain", prop_name="jacket",
+                   job="quiet", ref=("client_gemini/library_v1/client_library_D_basic.png", 2, "client_D2_ref.png"),
+                   what=("his two hands meet in front of his belly: the fingers of one hand wrapped round the other "
+                         "hand's fist, impatient, as in the reference picture.")),        # 4.1 "Wait."
+    "OS-C8k": dict(who="client", mark="client_stop", others=[], pose=(-8, 0, -5, -60), face="plain", prop_name="jacket",
+                   job="quiet", ref=("client_gemini/library_v1/client_library_D_basic.png", 3, "client_D3_ref.png"),
+                   what=("his hand on the right of the image goes INTO his jacket pocket at the hip: we see only the "
+                         "back of the hand and the wrist with the gold watch going in at the pocket's opening, the "
+                         "fingers hidden inside; his other hand hangs relaxed.")),       # 4.2b "Check your pocket."
+    "OS-C8h": dict(who="client", mark="client_stop", others=[], pose=(-8, 0, -20, -100), face="plain", prop_name="jacket",
+                   job="palm", ref=("client_gemini/library_v1/client_library_D_basic.png", 9, "client_D9_ref.png"),
+                   what=("his hand on the right of the image lies flat on his chest, palm on his shirt, the fingers "
+                         "together and pointing across his chest ('me?'), as in the reference picture; his other "
+                         "hand hangs relaxed.")),                                         # 4.4 "...by a human."
+    "OS-D1p": dict(half_from=("right", "OS-D1"), skin_only_left=196, cut_r=24, on_top=True, prop_first=True, who="don", mark="don", others=["robot"],
+                   pose=(-35, -60, 48, 118), face="neutral", prop=p_phone_right, job="palm", prop_name="phone",
+                   ref=("don_gemini/library_v1/don_library_D_basic.png", 8, "don_D8_ref.png"),
+                   what=("the hand on the right of the image holds the phone upright at his chest, palm behind it, the "
+                         "thumb over its near edge; his other hand, on the left of the image, is open and offered "
+                         "palm UP toward the small robot, the fingers together, the thumb up, as in the reference "
+                         "picture ('together').")),                                       # 2.1 "Let's fix this together."
     "OS-P5": dict(who="pam", mark="pam_door", others=[], pose=(-8, 0, 8, 0), face="neutral", prop_name="cardigan",
                   job="quiet", frame_h=0.85,
                   ref=("pam_gemini/library_v1/pam_library_D_basic.png", 1, "pam_D1_ref.png"),
@@ -285,7 +316,7 @@ B2 = {
                   ref=("sofia_gemini/library_v1/sofia_library_A_phone_docs.png", 16, "sofia_A16_ref.png"),
                   what=("both hands hang relaxed at her sides, the clipboard pressed under her arm on the right of the "
                         "image.")),
-    "OS-S3": dict(on_top=True, prop_first=True, prop_in_cut=True, cut_r=48, who="sofia", mark="sofia", others=[],
+    "OS-S3": dict(face_clear=(470, 880, 200, 160), on_top=True, prop_first=True, prop_in_cut=True, cut_r=48, who="sofia", mark="sofia", others=[],
                   pose=(-8, 0, 40, 115), face="deadpan", tablet=None, prop=p_clip_show, job="clutch",
                   prop_name="clipboard", frame_h=0.6,
                   ref=("sofia_gemini/library_v1/sofia_library_A_phone_docs.png", 14, "sofia_A14_ref.png"),
@@ -305,6 +336,14 @@ def _rig(who, k, x, feet, sc, p):
             for mod in (sofia_ob, sofia_bc, sofia_ss):   # each layer of sofia_cs reads its own POSES
                 mod.POSES.setdefault(name, pose)
             p = dict(p, pose=name)
+        if p.get("mouth"):                              # opt-in (22 Dec, lip sync): the rig's own talking mouth
+            import sofia_ss
+            sofia_ss.MOUTH_ERASE[0] = (26, 14)          # her closed lips are wider than the talking mouth's skin
+            try:
+                return sofia_cs.sofia(k, x, feet, sc, p["pose"], p.get("face", "smile"), badge=False,
+                                      tablet_kind=p.get("tablet", "auto"), mouth=p["mouth"])
+            finally:
+                sofia_ss.MOUTH_ERASE[0] = (19, 10)
         return sofia_cs.sofia(k, x, feet, sc, p["pose"], p.get("face", "smile"), badge=False,
                               tablet_kind=p.get("tablet", "auto"))
     return G._rig_orig(who, k, x, feet, sc, p)

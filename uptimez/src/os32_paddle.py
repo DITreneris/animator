@@ -48,6 +48,31 @@ def _paddle(c, k, x, y, s, flip, top):
     c.restore()
 
 
+VISOR_ON = [True]   # opt-in (22 Dec, grill 5/5: the robot's first defeat): its smile freezes, thinks, admits, sags
+VISOR = ((1.1, None), (1.5, "frozen"), (1.9, "dots"), (2.3, "HUMAN"), (99, "sad"))   # (until t, kind); None = its smile
+
+
+def _visor(c, sx, sy, r, kind):
+    import robot_ps as RP
+    c.save()
+    c.set_source_rgb(*RP.VISOR); c.arc(sx, sy, 0.86 * r, 0, 2 * math.pi); c.fill()
+    c.set_source_rgb(*RP.CYAN); c.set_line_cap(1); c.set_line_width(0.08 * r)
+    if kind in ("frozen", "sad"):
+        for ex in (-0.28, 0.28):                                  # the eyes: round as its smile's, the same place
+            c.arc(sx + ex * r, sy - 0.12 * r, 0.12 * r, 0, 2 * math.pi); c.fill()
+        if kind == "frozen":                                      # the mouth stops: a flat line
+            c.move_to(sx - 0.22 * r, sy + 0.26 * r); c.line_to(sx + 0.22 * r, sy + 0.26 * r); c.stroke()
+        else:                                                     # the smile turned over
+            c.arc_negative(sx, sy + 0.50 * r, 0.24 * r, -0.35, -math.pi + 0.35); c.stroke()
+    elif kind == "dots":
+        for dx in (-0.30, 0.0, 0.30):
+            c.arc(sx + dx * r, sy + 0.02 * r, 0.09 * r, 0, 2 * math.pi); c.fill()
+    elif kind == "HUMAN":
+        c.select_font_face("Lilita One"); c.set_font_size(0.40 * r)
+        e = c.text_extents("HUMAN"); c.move_to(sx - e.x_advance / 2 - e.x_bearing, sy + e.height / 2); c.show_text("HUMAN")
+    c.restore()
+
+
 def layer(cam, t):
     import robot_ps
     s_, c, k = GG._surf()
@@ -59,6 +84,10 @@ def layer(cam, t):
     ul = _ease(_u(t, LIFT))
     arms = ((-8, 0), (8 + 27 * ul, 160 * ul))                 # the screen-right claw: away from the Client
     o = robot_ps.robot(k, x, rf, rs, arms=arms, tilt=tilt, look=(-1, 0))
+    if VISOR_ON[0]:
+        kind = next((kd for t1, kd in VISOR if t < t1), VISOR[-1][1])
+        if kind:
+            _visor(c, *o["screen"], 50 * rs, kind)
     if ul > 0:
         hx, hy = o["hands"][1]
         _paddle(c, k, hx, hy, rs, _u(t, FLIP), o["head"][1] - 50 * rs)

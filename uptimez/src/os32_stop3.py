@@ -92,6 +92,24 @@ def _moved_cut(pid, cam, mark=None):
     """the cut from its work camera into cam; mark (opt-in, 22 Dec): a pose cut on another mark of the same person
     is moved and scaled about the feet as the rig is (r = the marks' scale ratio)"""
     cut = Image.open(os.path.join(GEM, "" if pid in B1 else "batch2", "%s_cut.png" % pid)).convert("RGBA")
+    fc = G.POSES[pid].get("face_clear")              # opt-in (22 Dec, lip sync): the face is the rig's, so the hand's
+    if fc:                                           # hull must not carry Gemini's closed lips over a talking mouth
+        import numpy as np
+        a = np.asarray(cut).copy()
+        yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+        a[((xx - fc[0]) / fc[2]) ** 2 + ((yy - fc[1]) / fc[3]) ** 2 < 1, 3] = 0
+        cut = Image.fromarray(a, "RGBA")
+    so = G.POSES[pid].get("skin_only_left")          # opt-in (V33g, Tomas 23 Dec "0:15 robot ženkliukas plaukioja"):
+    if so:                                           # left of x (work frame px) keep only the hand's skin and its ink,
+        import numpy as np                           # not the robot's chest, bow and badge Gemini painted round it
+        from scipy import ndimage
+        a = np.asarray(cut).copy(); g = a[..., :3].astype(int)
+        skin = (g[..., 0] > 200) & (g[..., 1] > 150) & (g[..., 2] > 110) & (g[..., 0] - g[..., 2] > 45)
+        skin = ndimage.binary_fill_holes(ndimage.binary_closing(skin, iterations=3))
+        keep = ndimage.binary_dilation(skin, iterations=5)
+        zone = np.zeros(skin.shape, bool); zone[:, :so] = True
+        a[zone & ~keep, 3] = 0
+        cut = Image.fromarray(a, "RGBA")
     c1x, c1y, z1 = _work_cam(pid)
     c2x, c2y, z2 = cam
     pm = G.POSES[pid]["mark"]
@@ -105,18 +123,39 @@ def _moved_cut(pid, cam, mark=None):
         k = z2 * r / z1
         bx = HI * 270 + HI * z2 * (xm - xp * r - c2x) + HI * z2 * r * (c1x - 270 / z1)
         by = HI * 480 + HI * z2 * (fm - fp * r - c2y) + HI * z2 * r * (c1y - 480 / z1)
-    return cut.transform((W, H), Image.AFFINE, (1 / k, 0, -bx / k, 0, 1 / k, -by / k), Image.BICUBIC)
+    out = cut.transform((W, H), Image.AFFINE, (1 / k, 0, -bx / k, 0, 1 / k, -by / k), Image.BICUBIC)
+    hf = G.POSES[pid].get("half_from")              # opt-in (V33, 23 Dec): one side of the picture from another pose's
+    if hf:                                          # approved cut (the arm that did not change), the other from this one
+        import numpy as np
+        side, other = hf
+        sx = HI * (270 + (O.MARKS[pm][0] - c2x) * z2)
+        a = np.asarray(out).copy(); b = np.asarray(_moved_cut(other, cam, mark)).copy()
+        xx = np.arange(a.shape[1])[None, :]
+        keep_b = (xx >= sx) if side == "right" else (xx < sx)
+        a[np.broadcast_to(keep_b, a.shape[:2])] = b[np.broadcast_to(keep_b, a.shape[:2])]
+        out = Image.fromarray(a, "RGBA")
+    return out
+
+
+MOUTH = {}                                        # opt-in (22 Dec, lip sync): who -> the rig's own mouth code
+
+
+PID_OVER = {}                                     # opt-in (V33, 23 Dec): mark -> another pose pid for this draw
 
 
 def person(mark, pid, cam, face=None, look=None):
     import contextlib
     import os32_don_faces as DF
-    if _who(mark) in ("client", "pam") and pid and (isinstance(face, str) or look is not None):
+    pid = PID_OVER.get(mark, pid)
+    mo = MOUTH.get(_who(mark))
+    if _who(mark) in ("client", "pam", "sofia") and pid and (isinstance(face, str) or look is not None or mo):
         p = G.POSES[pid]; keep = dict(p)                 # opt-in (22 Dec, review 4-5): the rig's face and eyes
         if isinstance(face, str):
             p["face"] = face
         if look is not None:
             p["look"] = look
+        if mo:
+            p["mouth"] = mo
         try:
             return _person(mark, pid, cam)
         finally:
