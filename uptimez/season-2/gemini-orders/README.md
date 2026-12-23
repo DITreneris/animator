@@ -17,6 +17,7 @@ to `DITreneris/uptimez` `the-blueprint/rough_work/pic_hands/<who>_gemini/` (shee
 | 9 | **Sofía's faces F1** (300-311): her register, the season plan's faces | held close-ups (looks grill pick 4) | `sofia_head_ref.png` (here) | `09_sofia_faces_F1.txt` |
 | 10 | **Sofía's faces F2** (312-323): two talking triples (her voice, the CEO voice), two blinks, gaze | as 9 | `sofia_head_ref.png` | `10_sofia_faces_F2.txt` |
 | 7 | **Pam, E18 driving** (sunglasses on her head, a silk scarf) | D80 | `pam_gemini/library_v2/pam_library_T_turn.png` | `07_pam_e18_drive.txt` |
+| 29 | **E02, the two studio gags** (five 9:16 keys, no halo) | script v4, 1a and 7a | the work frames named in it | `29_e02_two_gags.txt` (done 22 Dec; keys in `../runway/e02-gags/`) |
 
 Order 1 first: it unblocks every Sofía shot. 3-7 can wait until the episode that first needs each look.
 

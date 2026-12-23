@@ -10,6 +10,11 @@ the marks and the check, then Tomas's "Lock".
 | Code | studio v3 "C" (`studio_downtime_s2.py`, `V3`, approved, unchanged), drawn with `studio_sun_panel_v1.studio_with_sun` |
 | Cameras | the map in `s2_cams.py` |
 
+**Where it is (Tomas, 22 Dec):** a storeroom **behind** the DOWNTIME café. The set is a painted city board and furniture on
+a red carpet; behind the board are bare concrete, pipes, coffee sacks, crates and stacked chairs (E02 key 29-5). The café
+is a separate place and is not seen here. The broadcast crop does not change. ST-BTS (the café behind the set) is
+superseded for E02.
+
 ## The room (frame units 540 × 960; a flat set, so cameras are crops)
 
 | Piece | Where | Note |
