@@ -127,3 +127,5 @@ Not checked: people with sound on; truly fresh viewers. Order: `wom_00_ruby_v1.p
 fly open toward the TV and the brow goes up (a soft ting): the idea. **Only then** the big crack and the fall; his face drops back to flat. The smirk after
 the flick is the decision. `wom_00_cut_v5.py`, 21.7 s; lines heard right, "it can find you" whole; the silence measures about -57 dB against -15 for the line;
 -16.0 LUFS, -1.9 dBTP, seam 0. Build order as in v4, with `wom_00_cut_v5.py A` last.
+
+**Accepted: v5** ("tinka", 23 Dec, 13:19). Covers v1: `cover_wom00_v1.py`, `covers/` (A GET ME THIS CLIENT., B WHO'S PAYING? (proposed), C FOUND YOU.); the pick is open.
