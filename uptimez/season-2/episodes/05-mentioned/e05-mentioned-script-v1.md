@@ -16,7 +16,7 @@ On the robot's screen: A BODYGUARD, THE CLIENT, FATHER (E02's recording). Not in
 | 1 | 0–2 | Desk level | THUMP: every mug jumps but PAM's, already at her lips | — | |
 | 2 | 2–4 | The glass door | DR. OTTO, mid-step, points at the floor: the banging. DON sees a customer and lights up | — | |
 | 3 | 4–7.5 | Over the phone | DON snaps him. **0 RESULTS**, the man beside the phone. He looks at the screen, then at Don | screen: 0 RESULTS | PICKED |
-| 4 | 7.5–10 | Two-shot | DON's kind hand on his shoulder. He nods | DON: "Want to be found?" | PICKED (L10) |
+| 4 | 7.5–10 | Two-shot | DON offers him an open palm (Tomas, 23 Dec: the palm, not a hand on the shoulder). He nods | DON: "Want to be found?" | PICKED (L10) |
 | 5 | 10–11.3 | Insert | The FIND sticker onto his scrubs; the second gold mark on Don's sheet | sticker: FIND | PICKED |
 | 6 | 11.3–13.5 | Pam's desk | THE ROBOT stamps the contract: THUMP, mugs jump. The page stays blank | laptop: MENTIONS 0 | PICKED |
 | 7 | 13.5–16.8 | Don, close | He looks into the rubber, presses it to his forehead: **MENTIONED** | forehead: MENTIONED | PICKED |

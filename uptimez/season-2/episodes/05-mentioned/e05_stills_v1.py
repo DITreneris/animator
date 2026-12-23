@@ -63,7 +63,120 @@ def stills():
     C2 = (199, 352, 3.55); im = SP.render(C2, TV, [robot(1.5, (-1, 0), (372, 900), 1.0), don(96, x=166)]); hx, hy, r = HEAD["at"]; q = to540((hx, hy + .90 * r), C2); R["10c"] = bubble(im, "Great lighting.", q)
     C3 = (236, 356, 4.2); im = SP.render(C3, TV, [robot(1.6, at=AT, zoom=ZM, pose="shrug")]); q = to540(HEAD["antenna"], C3); R["10d"] = bubble(im, "Recipient: unknown.", q, "antenna")
     R["4"] = found(); R["8b"] = mention(); R["12"] = downstairs()
+    R["1"] = thump(); R["2"] = door(); R["3"] = phone(); R["5"] = sticker(); R["6"] = blank(); R["9"] = looks_down(); R["11"] = again(); R["8a"] = tap()
+    im = SP.render(C2, TV, [robot(None, (-1, 0)), don(119, x=166)]); hx, hy, r = HEAD["at"]; R["10a"] = bubble(im, "Any more?", to540((hx, hy + .90 * r), C2)); R["10b"] = cv2.resize(CC.cctv(1.6, BS), (W, H), interpolation=cv2.INTER_CUBIC)
     return R
+
+
+def contract(c, x, y, w, h, stamped=False):
+    """the contract card: a title, lines, and an empty dashed box where a stamp should be"""
+    import s2_contract as K
+    c.save(); c.translate(x, y); c.set_source_rgb(*K.FRONT); c.rectangle(0, 0, w, h); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(1.3); c.stroke(); u = w / 40
+    c.select_font_face("Inter", 0, 1); c.set_font_size(5.6 * u); e = c.text_extents("CONTRACT"); c.move_to(w / 2 - e.width / 2, 9 * u); c.show_text("CONTRACT"); c.set_source_rgb(*K.TEXT); c.set_line_width(1.2 * u)
+    for i, l in enumerate((30, 26, 30)): c.move_to(5 * u, (15 + 5 * i) * u); c.line_to((5 + l) * u, (15 + 5 * i) * u); c.stroke()
+    c.set_source_rgb(*kit.INK); c.set_line_width(.8 * u); c.set_dash([2 * u, 1.6 * u]); c.rectangle(9 * u, h - 17 * u, 22 * u, 11 * u); c.stroke(); c.set_dash([]); c.restore()
+
+
+def mug(c, x, y, s, col, rot=0.0, spill=True):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.set_line_join(1); c.set_line_width(1.6)
+    c.arc(9, -8, 4.4, 0, 7); c.set_source_rgb(*kit.INK); c.set_line_width(4.4); c.stroke_preserve(); c.set_source_rgb(*col); c.set_line_width(1.8); c.stroke()
+    c.move_to(-8, -17); c.line_to(8, -17); c.line_to(7, 0); c.line_to(-7, 0); c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(1.6); c.stroke()
+    if spill:
+        for dx, dy, r in ((-3, -25, 2.6), (3, -30, 2.0), (7, -23, 1.5)): c.arc(dx, dy, r, 0, 7); c.set_source_rgb(.36, .20, .10); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(.9); c.stroke()
+    c.restore()
+
+
+def laptop(c, x, y, s, line, n, col=(.86, .12, .14)):
+    c.save(); c.translate(x, y); c.scale(s, s); c.set_line_join(1); c.rectangle(-27, -36, 54, 36); c.set_source_rgb(.16, .17, .21); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(1.8); c.stroke(); c.rectangle(-24, -33, 48, 30); c.set_source_rgb(.97, .98, 1); c.fill()
+    c.move_to(-27, 0); c.line_to(27, 0); c.line_to(33, 7); c.line_to(-33, 7); c.close_path(); c.set_source_rgb(.55, .58, .64); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.stroke(); c.select_font_face("Inter", 0, 1)
+    for t, z, yy, k in ((line, 7.0, -24.5, (.2, .2, .26)), (n, 20, -7, col)): c.set_font_size(z); e = c.text_extents(t); c.move_to(-e.width / 2 - e.x_bearing, yy); c.set_source_rgb(*k); c.show_text(t)
+    c.restore()
+
+
+DESK = 326                                                          # the desk top's middle line in the hall
+
+
+def behind(cam, tv, back, front):
+    return SP.render(cam, tv, front, behind=back)
+
+
+def pam_at_desk(pose, x=708, face="stare", look=(0, 0)):
+    s, f = .62, SP.bs.BACK; b = lambda k: (GA.armless_only(k, "pam", x, f, s, face, look), GA.lay(k, "pam", "none/rest", x, f, s)); return b, (lambda k: GA.lay(k, "pam", pose, x, f, s))
+
+
+def thump():
+    """1: THUMP: every mug on the desk jumps; Pam's does not"""
+    C = (706, 296, 3.5); b, a = pam_at_desk("mug/none")
+    def jump(k):
+        for x, up, col, rot in ((642, 21, (.86, .20, .20), -.28), (668, 12, (.98, .82, .30), .22), (756, 25, (.30, .62, .56), .30)):
+            c = k.c; c.save(); c.translate(x, DESK + 2); c.scale(1, .28); c.arc(0, 0, 8, 0, 7); c.restore(); c.set_source_rgba(0, 0, 0, .22); c.fill(); mug(c, x, DESK - up, 1.15, col, rot)
+    return behind(C, (TV[0], TV[1] - 200, TV[2]), [b], [a, jump])
+
+
+def door():
+    """2: Dr. Otto in the glass door, both fists up: what is this banging? Don sees a customer"""
+    C = (186, 322, 3.3); im = SP.render(C, (TV[0], TV[1] - 200, TV[2]), [don(118, x=226, feet=500, s=.60, mark=False, pose="rest")]); img, al = otto(sheet="otto_09-16_A.jpg", cell=7); z = 1.5; F.paste(im, img, al, 372, H + 6 - img.shape[0] * z, z); return im
+
+
+def phone():
+    """3: over the phone: FIND finds nobody, and the nobody stands beside it. Don's hand: E04's Gemini take 36a"""
+    t = cv2.resize(cv2.imread(os.path.join(HERE, "src_img/don_phone_hand_e04_36a.jpg")), (W, H), interpolation=cv2.INTER_AREA); L = cv2.GaussianBlur(cv2.cvtColor(t, cv2.COLOR_BGR2GRAY), (0, 0), 1.2); n, lab = cv2.connectedComponents((L > 92).astype(np.uint8), connectivity=4); hand = np.zeros((H, W), np.uint8)
+    for x, y in ((640, 1800), (640, 1610), (600, 1440), (230, 860), (264, 996), (276, 1104), (290, 1204), (812, 960), (700, 1740)):
+        if lab[y, x]: hand |= (lab == lab[y, x]).astype(np.uint8)
+    TL, TR, BL = np.float32([(246.6, 436), (684, 380), (356, 1340)]); BR = TR + BL - TL; q = np.int32([TL + (-26, -22), TR + (18, -30), BR + (26, 22), BL + (-18, 30)]); sb, cb = F.surf(); wb, hb = np.hypot(*(TR - TL)), np.hypot(*(BL - TL)); cb.transform(cairo.Matrix((TR[0] - TL[0]) / wb, (TR[1] - TL[1]) / wb, (BL[0] - TL[0]) / hb, (BL[1] - TL[1]) / hb, TL[0], TL[1])); F.U.rr(cb, -27, -27, wb + 54, hb + 54, 62); cb.set_source_rgb(1, 1, 1); cb.fill(); sb.flush(); body = (np.ndarray((H, W, 4), np.uint8, sb.get_data())[..., 3] > 127).astype(np.uint8)
+    hand[:, 900:] = 0; hand = cv2.dilate(hand, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))); hand = cv2.morphologyEx(hand, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)); a = np.maximum(hand, body)
+    C = (190, 330, 3.0); im = SP.render(C, (TV[0], TV[1] - 90, TV[2]), []); img, al = otto(27); z = 1.9; F.paste(im, img, al, 850, H + 6 - img.shape[0] * z, z)
+    al = cv2.GaussianBlur((a * 255).astype(np.uint8), (0, 0), 1.2)[..., None] / 255.; im = (t * al + im * (1 - al)).astype(np.uint8)
+    s, c = F.surf(); w, h = np.hypot(*(TR - TL)), np.hypot(*(BL - TL)); c.transform(cairo.Matrix((TR[0] - TL[0]) / w, (TR[1] - TL[1]) / w, (BL[0] - TL[0]) / h, (BL[1] - TL[1]) / h, TL[0], TL[1])); F.U.rr(c, 8, 8, w - 16, h - 16, 30); c.clip(); F.U.full(c, 3, 3, w - 6, h - 6, find_tooth); im = F.over(im, s); return im
+
+
+def find_tooth(c, h):
+    U = F.U; U._base(c, h); U.status(c); U.txt(c, "FIND", 50, 23, 7.2, U.TXT, True, .5); c.set_source_rgb(*U.LINE); c.rectangle(0, 28, 100, .5); c.fill(); U.card(c, 8, 35, 84, 50, 8)
+    p = cv2.imread(os.path.join(S2, "location-pack/dentist/props/tooth_model.png"), -1); p = p[:int(p.shape[0] * .56)]; p = np.ascontiguousarray(np.dstack([(p[..., :3] * (p[..., 3:] / 255.)).astype(np.uint8), p[..., 3]])); im = cairo.ImageSurface.create_for_data(p, cairo.FORMAT_ARGB32, p.shape[1], p.shape[0]); z = 42 / p.shape[0]
+    c.save(); c.translate(50 - p.shape[1] * z / 2, 39); c.scale(z, z); c.set_source_surface(im, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore(); U.txt(c, "0", 50, 135, 42, U.RED, True, .5); U.txt(c, "RESULTS", 50, 157, 15, U.TXT, True, .5)
+
+
+def sticker():
+    """5: the FIND sticker onto his scrubs, under Don's finger"""
+    C = (196, 311, 4.0); tv = (TV[0], TV[1] - 200, TV[2]); bare = SP.render(C, tv, []); full = SP.render(C, tv, [don(76, x=152, mark=False, pose="rest/press")]); im = bare.copy(); img, al = otto(27, sticker=True); z = 1.75; F.paste(im, img, al, 752, H + 6 - img.shape[0] * z, z)
+    m = (np.abs(full.astype(int) - bare).max(2) > 6).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); im[m > 0] = full[m > 0]; return im
+
+
+def blank():
+    """6: the robot stamps the contract: THUMP. The page stays blank. MENTIONS 0"""
+    C = (696, 318, 2.4); x, f, s = 612, 418, .68; b, a = pam_at_desk("mug/none", 790); rb = lambda k: GA.armless_only(k, "robot", x, f, s, None, (.8, .8), head_rot=.10, head_dx=6)
+    def top(k):
+        c = k.c; laptop(c, 731, DESK - 1, .80, "MENTIONS", "0"); c.save(); c.translate(680, DESK - 13); c.transform(cairo.Matrix(1, 0, -.30, .60, 0, 0)); contract(c, 0, 0, 34, 42); c.restore()
+    return behind(C, (TV[0], TV[1] - 200, TV[2]), [b], [top, lambda k: wood_stamp(k.c, 696, DESK - 15, .55), rb, lambda k: GA.lay(k, "robot", "rest/~point", x, f, s), a])
+
+
+def tap():
+    """8a: Pam's fingertip makes the 1; nobody looks"""
+    C = (716, 300, 3.3); x, f, s = 690, SP.bs.BACK, .62; b = lambda k: GA.armless_only(k, "pam", x, f, s, "stare", (.7, .6))
+    return behind(C, (TV[0], TV[1] - 200, TV[2]), [b], [lambda k: laptop(k.c, 768, DESK + 2, .92, "MENTIONS", "1", (.10, .62, .38)), lambda k: GA.lay(k, "pam", "mug/press", x, f, s, turn=(0, .34))])
+
+
+def wood_stamp(c, x, y, s):
+    c.save(); c.translate(x, y); c.scale(s, s); c.set_line_join(1); c.set_line_width(2.4)
+    for pts, col in (([(-20, 0), (20, 0), (18, -11), (-18, -11)], (.55, .33, .18)), ([(-5, -11), (5, -11), (5, -30), (-5, -30)], (.72, .46, .26))): c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.stroke()
+    c.arc(0, -34, 8, 0, 7); c.set_source_rgb(.72, .46, .26); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.stroke(); c.restore()
+
+
+def looks_down():
+    """9: the robot holds the contract and looks at the empty box"""
+    C = (256, 366, 5.0); x, f, s = CU.ROBOT
+    def pg(k): contract(k.c, x + 37, f - 60, 29, 37)
+    b = lambda k: GA.armless_only(k, "robot", x, f, s, None, (.8, .95), head_rot=.16, head_dx=8); return SP.render(C, (TV[0], TV[1] - 200, TV[2]), [b, pg, lambda k: GA.lay(k, "robot", "rest/sheet", x, f, s)])
+
+
+def again():
+    """11: for luck: the stamp comes up to his forehead again"""
+    def layer(k):
+        don(104, pose="none/rest")(k); c = k.c; c.save(); c.translate(157, 307); c.rotate(3.1416); wood_stamp(c, 0, 0, .78); c.restore(); GA.lay(k, "don", "fist/none", 158, 500, .60, turn=(TURN, 0))
+    return SP.render((158, 352, 5.0), (TV[0], TV[1] - 200, TV[2]), [layer])
+
+
+TURN = -2.15
 
 
 def shown(img, tv=TV):
@@ -72,9 +185,9 @@ def shown(img, tv=TV):
     return keep
 
 
-def otto(face=None, cell=0, sticker=False):
+def otto(face=None, cell=0, sticker=False, sheet="otto_01-08.jpg"):
     """a body cell of Dr. Otto; face: another library head laid exactly on his own (fitted on head 01, which is the cell's face)"""
-    img, al = F.cell(os.path.join(NF, "otto_01-08.jpg"), cell); img, al = img.copy(), al.copy(); al = cv2.erode(al, np.ones((3, 3), np.uint8))          # the sheet's grey rim off
+    img, al = F.cell(os.path.join(NF, sheet), cell); img, al = img.copy(), al.copy(); al = cv2.erode(al, np.ones((3, 3), np.uint8))          # the sheet's grey rim off
     if face:
         lib = lambda n: cv2.imread(os.path.join(NF, "../otto/%02d.png" % n), -1); h1 = lib(1); best = (-1,); top = img[:330]
         for w in range(230, 330, 2):
@@ -84,9 +197,9 @@ def otto(face=None, cell=0, sticker=False):
             if q > best[0]: best = (q, w, at)
         q, w, (x, y) = best; t = cv2.resize(lib(face), (w, w), interpolation=cv2.INTER_AREA); a = t[..., 3:] / 255.; img[y:y + w, x:x + w] = (t[..., :3] * a + img[y:y + w, x:x + w] * (1 - a)).astype(np.uint8); print("otto head fit %.3f w %d" % (q, w), at)
     if sticker:
-        s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, img.shape[1], img.shape[0]); c = cairo.Context(s_); c.translate(img.shape[1] * .66, 400); c.rotate(.14)      # DRAFT of the season's FIND sticker (D9)
+        s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, img.shape[1], img.shape[0]); c = cairo.Context(s_); c.translate(img.shape[1] * .43, 392); c.rotate(.14)      # DRAFT of the season's FIND sticker (D9)
         c.arc(0, 0, 47, 0, 7); c.set_source_rgb(.98, .80, .25); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(4.5); c.stroke(); c.arc(0, 0, 40, 0, 7); c.set_source_rgba(1, 1, 1, .7); c.set_line_width(2); c.stroke()
-        c.select_font_face("Lilita One"); c.set_font_size(34); e = c.text_extents("FIND"); c.move_to(-e.width / 2 - e.x_bearing, e.height / 2); c.set_source_rgb(.15, .11, .10); c.show_text("FIND"); s_.flush(); img = F.over(img, s_)
+        c.select_font_face("Lilita One"); c.set_font_size(34); e = c.text_extents("FIND"); c.move_to(-e.width / 2 - e.x_bearing, e.height / 2 - 5); c.set_source_rgb(.15, .11, .10); c.show_text("FIND"); c.set_source_rgb(.10, .62, .38); c.set_line_width(4); c.set_line_join(1); c.move_to(-24, 24); [c.line_to(*q) for q in ((-9, 24), (-4, 15), (3, 32), (8, 24), (24, 24))]; c.stroke(); s_.flush(); img = F.over(img, s_)
     return img, al
 
 
@@ -94,7 +207,7 @@ def found():
     """4: Don's kind hand on Dr. Otto's shoulder"""
     C = (208, 296, 3.0); tv = (TV[0], TV[1] - 60, TV[2]); layer = [don(82, x=150, mark=False, pose="rest/~palm")]; bare = SP.render(C, tv, []); full = SP.render(C, tv, layer)       # tv: a cheat, just above this closer frame
     hx, hy, r = HEAD["at"]
-    im = bare.copy(); img, al = otto(); z = 1.6; F.paste(im, img, al, 872, H + 6 - img.shape[0] * z, z)
+    im = bare.copy(); img, al = otto(); z = 1.6; F.paste(im, img, al, 842, H + 6 - img.shape[0] * z, z)
     m = (np.abs(full.astype(int) - bare).max(2) > 6).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); im[m > 0] = full[m > 0]
     return bubble(im, "Want to be found?", to540((hx + .35 * r, hy - .86 * r), C), "over", dx=40)
 
