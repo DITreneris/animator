@@ -1,0 +1,23 @@
+ORDER 37 — E04 2.1b as Zoe's first-person view (Tomas 23 Dec: "cut the girl out, her front as a first-person view;
+four frames with the same phone is not good")
+Attach, in this order:
+ 1. gemini-orders/s2-e04/37_zoe_pov_work.png  (the work frame, 1080x1920)
+ 2. characters/new_faces_library/bodies_v2/benny_01-08.jpg  (Benny)
+Script: episodes/04-first-contract/e04_pov_zoe_v1.py
+
+PROMPT
+"Edit the first image. Keep the frame exactly: 1080x1920 vertical, the same bagel kiosk, the BAGELS sign, the shelves
+and the counter, nothing moved.
+This is a first-person view: we are a young woman walking past the kiosk, looking down at her phone.
+1. The baker (the same man as in the second image) waves happily STRAIGHT AT US with his raised right hand, open
+palm, big hopeful smile, eyes looking into the camera. His other hand rests on the counter.
+2. In the lower left, HER right hand holds the phone up in front of us: palm and fingers behind the phone, four
+fingertips round its right edge, the thumb low on the left edge; a slim young woman's forearm comes up from the bottom
+edge of the frame. One hand, five fingers.
+Do NOT change the phone screen: the bagel picture, the big red "0" and "RESULTS" stay exactly as they are.
+No new text, no badges, no logos."
+
+CHECK
+- Benny waves at the camera, eyes to us, one wave hand
+- her hand: canon phone grip, the forearm from the bottom edge, nothing over the screen
+- screen unchanged; phone above y 1440 and left of x 940 (re-registered in code if moved)

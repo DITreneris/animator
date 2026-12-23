@@ -1,0 +1,9 @@
+ORDER 38b — the Benny POV take with the hall empty (Zoe walks through it in code, Tomas 23 Dec "A")
+Attach: episodes/04-first-contract/set/set_gemini/pov/38_take1.jpg
+
+PROMPT
+"Edit this image: remove the young woman with the green apron from the hall completely. Fill the space where she
+stood with the same blue floor tiles and grout lines and the same navy wall, continuing their lines exactly.
+Change nothing else: the same frame, the awning, the posts, the counter, the hand, the phone and its screen stay
+exactly as they are."
+CHECK: no trace of her (feet, shadow, phone); the grout lines continue straight; the phone untouched.

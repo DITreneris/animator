@@ -9,6 +9,7 @@
 > walk sheet (order 31: the Gen Z waitress of the vegan café Downtimes, a nervous yoga teacher of 35, a quiet man in a
 > mustard jacket). Closed 23 Dec: beat 10 is the same waitress coming back; names are working names in the docs only (Zoe, Mira, Mr. Mustard).
 
+> **Opening rebuilt 23 Dec (Tomas):** the film opens in ZOE'S POV. She photographs the BAGELS kiosk with FIND's photo search, uploads it, gets **0 RESULTS** and walks past while Benny waves straight at her (at us). Don sees it all and that is why he sells. Screens are code on the POV take (`e04_pov_screens_v1.py`): 1.1 camera mode, 1.2 her photo as the query + 0 RESULTS. The END mirrors it: Benny's POV from behind the counter, his own phone in the same place (order 38), 0 RESULTS, Zoe walking away in the street. Don's phone close-up (36a) is no longer frame 0.
 > **Opening and loop changed 23 Dec (Tomas, after the A/B cold test `cold-tests/opening-ab-v1.md`, 3/3 viewers for B):** the film OPENS on Don's phone in close-up (FIND, the bagel, 0 RESULTS) and ENDS on Benny's phone in close-up: the same screen at the same place, size and angle (`e04_phone_cu_v1.py`, order 36), only the hand changes. The shoe wrap moves after the Sales Bubble (the contract POPs into Don's hand, unrolls and wraps his shoes, then the pen). Frame 0 is no longer the thumbnail: a separate cover (the wrapped shoes) is made with `/cover`. Net +1.0 s against the 32 s plan, to be absorbed at the board.
 
 Source of truth: `e04-first-contract-concept-v2.md` (10 beats, protect list). Sets: `set/kiosk-staging-v1.md` (v2
@@ -32,19 +33,19 @@ A draft for Tomas: nothing here is decided beyond the concept; the open question
   down, TO looks down-left.
 - Eyeline arrows: "→ X" = looks at X. Sizes: ECU, CU, MCU, MS, MWS, WS.
 
-## Beat 1 · 0:00–0:01 · the phone (frame 0) and the pull-back (23 Dec)
+## Beat 1 · 0:00–0:02 · Zoe's POV: the photo search (protect 1) · rebuilt 23 Dec
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 1.1 | kiosk, IC, close (order 36a) | CU → MS | Don's hand and phone (FIND, the bagel, **0 RESULTS**), the bagel shelves behind; Zoe's hair at the right edge | — | frame 0 complete, held 0.4 s; 0.4–1.0 the camera pulls back and lands exactly on 2.1's framing (one shot, no cut); Zoe already walking | 2.1 | 1.0 | screen at 540 x 110–390, y 175–680 (`e04_phone_cu_v1.TARGET`), off the rail and above the caption line |
+| 1.1 | kiosk, POV (order 37, `set/set_gemini/pov/pov_1_1_camera.png`) | MS POV | the kiosk, Benny waving straight at us, her hand with the phone in CAMERA mode (the live kiosk in it) | Benny → us; she → her screen | frame 0 complete, held 0.4 s; the shutter: the screen flashes white for 2 frames | 1.2 | 0.7 | phone at 540 x 86–242, y 464–708; Benny's wave hand x < 470 |
+| 1.2 | kiosk, POV (`pov_1_2_result.png`) | MS POV | the same, the screen now FIND with her photo of the kiosk as the query card → **0 RESULTS** | Benny → us, still waving | the result lands while the man in her photo waves at her for real | 1.3 | 1.0 | 0 RESULTS readable at 270 |
+| 1.3 | kiosk, IC (`set/set_gemini/ic/30a4_ic_don_tilt.jpg` + `e04_ic_walkby_v1`) | MS | Don from behind at the counter, Benny, Zoe walking screen-left between them, eyes on her phone | Benny → Zoe (screen-left), waving; Don → Zoe, then → Benny | she walks past without looking up; Benny's wave slows and stops; Don has seen it all | 2.1 | 1.6 | Don's phone not shown; the wave hand x < 470 |
 
-## Beat 2 · 0:01–0:05 · Invisible Customer #1 + "Want to be found?" (protect 1, 5) · rewritten 23 Dec
+## Beat 2 · 0:03–0:05 · "Want to be found?" (protect 5) · rebuilt 23 Dec
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 2.1 | kiosk, IC (`set/set_gemini/ic/30a4_ic_don_tilt.jpg`) | MS, phone in FG | Don from behind holding his phone up to Benny (FIND, the bagel, **0 RESULTS**), Benny behind the counter, the BAGELS sign; in the BACKGROUND the waitress walks screen-left between Don and the counter, eyes on her own phone (`characters/npc_walkers/waitress/walk_L_*`, 1000 px tall, x 266–471 at 540) | Don → Benny; Benny → Don's phone, then → the waitress (screen-left); waitress → her phone | Benny sees a customer, looks past Don and waves at her (`quiet`→`palm`, his screen-left hand); she never looks up. Her pass over Benny's face takes a few frames only; his look after her comes once she is past | 2.1b | 1.4 | Don's screen readable at 270; her phone and his wave out of the rail; her feet in the caption zone are allowed (not a story prop) |
-| 2.1b | kiosk, insert over her right shoulder (23 Dec, Tomas: "proceed") | CU, phone in FG | the waitress from behind (hair, ear hoops, shoulder, right hand), her phone, the BAGELS sign behind | her → her phone | her screen: the sign's bagel icon → **0 RESULTS** while she stands in front of the sign itself: the Invisible Customer's rule, shown once in the season (E05, E06, E09 rely on it) | 2.2: she is gone, the wave dies | 0.6 | screen at 540 x 265-462, y 388-720 (shifted 30 px left, `set/set_gemini/insert/33_insert_waitress_shifted.png`); RESULTS above the caption line; Benny is behind the phone |
-| 2.2 | kiosk, IC (same plate) | MS | Don from behind, Benny; the waitress's last step as she passes behind Don's back (she is hidden by him, not cut by the frame edge) | Benny → the street (left), then → Don; Don → Benny | the wave slows and stops (pose hold), his hand drops; Don turns his phone round to Benny (screen away from us) and asks **"Want to be found?"** (line picked by Tomas 23 Dec); Benny turns from the street to Don | the hook taken: Benny's look, same frame | 2.0 | bubble: Don is seen from behind, so the overhead tail onto his bare scalp (`rules-bubbles.md` row, both speakers in frame, lesson 266); box inside 18–522 / 96–720, off Benny's face; the wave hand x < 470 |
+| 2.1 | kiosk, IC | MS | Don from behind, Benny | Benny → the street (left), then → Don; Don → Benny | the wave hand drops; Don leans in and asks **"Want to be found?"**; Benny turns from the street to him | the hook taken: Benny's look, same frame | 1.8 | bubble: overhead tail onto Don's bare scalp; box inside 18–522 / 96–720, off Benny's face |
 
 ## Beat 3 · cut 23 Dec
 
