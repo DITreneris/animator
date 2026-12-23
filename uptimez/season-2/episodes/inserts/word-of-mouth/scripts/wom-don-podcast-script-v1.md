@@ -1,0 +1,40 @@
+# Word of Mouth: "Be My Guest" · v1 (23 Dec 2026)
+
+Tomas, 18:20: a film about Don and Mr. Vale: how they met, how Vale asked him to his podcast, what happened there. **Everything below is a proposal, every line too.** About 30 s, 9:16. Board: `wom_don_podcast_board_v1.py` (finished assets, no credits).
+
+**Place: E03 → E04.** In #0 Vale wants "the one who pays him"; at E03's dinner the Client gets Vale's card and does not call. So Vale goes through the man he saw on TV. Don is a star since E02 and has not sold anything yet: he is sold to one film before his own first sale (E04). It is also the podcast's first day: the boxes in the lift are the studio.
+
+**Two wants.** Vale wants the name behind Don's money. Don wants to be asked about himself (and to sell FIND). **The mechanism: a raised finger is a bid.** Don lifts a finger whenever he has something to say; Vale takes it as an auctioneer would. One finger, $1,000; an open palm, $5,000. **The picture:** Don, finger up, beaming, under his own price. **Status:** star → guest → sponsor. **0:01, physical:** he lifts a finger to speak, and Vale, not looking, hangs his headphones on it.
+
+| # | Picture | Line | s |
+|---|---|---|---|
+| 1 | the lift stops at 2; Vale and his boxes. Don lifts a finger: at 0.8 s the headphones hang on it | | 2.0 |
+| 2 | Vale looks at him at last | "The bald one." (Ruby's words in #0) | 1.6 |
+| 3 | Don, delighted | "You know me!" | 1.2 |
+| 4 | Vale | "Be my guest." | 1.4 |
+| 5 | Don, a finger again | "For free?" | 1.2 |
+| 6 | Vale | "Guests never pay." | 1.8 |
+| 7 | the podcast, ON AIR; the screen: Today's guest: DON. His finger goes up; Vale presses a button without looking; **$1,000** appears over Don's head. He does not see it | "It finds everyone!" | 3.0 |
+| 8 | Vale, dry | "Can it find me?" | 1.6 |
+| 9 | the finger; ding: **$2,000** | "You're right there!" | 2.0 |
+| 10 | Don turns round: Today's **sponsor**: UPTIMEZ. He waves it away with an open palm: ding ×5, **$7,000**. Vale looks at the palm | "No, no, no!" | 3.2 |
+| 11 | the palm again: **$12,000**. Vale's finger stays on the button | "My boss pays!" | 2.2 |
+| 12 | Vale already has the phone at his ear; the crooked smile. Beside him Don has thought of one more thing: the finger; ding, **$13,000** | Vale, to Ruby: "Found him." | 3.0 |
+| → | the finger up = frame 0: the finger in the lift, and the headphones land on it | | |
+
+**Sound:** the lift's ding is the auction's ding. Vale's podcast theme (`location-pack/vale/music`), cut on "sponsor".
+
+## Against the canon
+- **S1/D101 kept:** Ruby and Vale learn only in #5 that FIND finds nothing. Here nobody searches: "Can it find me?" gets "You're right there!". It plants #5, where Vale's own name gives 0 RESULTS.
+- "Found him.": the man FIND never finds is found by asking Don.
+- D89 kept: the Client becomes Vale's customer after E09. The bill for $13,000 lies unanswered until then ("He never pays for anything.").
+- D81: no badge. D61: no new face. S14, S15: untouched.
+- **Clash:** *Golden Lion* (#4, script, not picked) has the same device: Don orders with one finger, two fingers, the whole hand, and gets a bill. One of the two must change; proposal: keep it here, and there he only says "Same as him.".
+- *Crisis Management* uses the same button to mute Benny: here it is planted as the money button.
+- Vale's boxes: his living room 1 has stood since #0; these are the podcast's.
+
+## Have / need
+Have: Don point, calm, worry, shock (`don_seat_cut.py`, from order 29), Vale's mouths, the button hand, the phone, the plates, the voices (`am_onyx`, `bm_george`).
+Need for motion: Don's hand on its way (table → finger → palm). One Gemini sheet, then code:
+
+> Attach: `location-pack/dentist/tv/29_ruby_don_gemini.jpg` and `location-pack/vale/gemini/people/31d_otto_table.jpg`. "Keep the bald man with the headset from picture 1 exactly: his face, the one curl of hair, the grey headset, the open navy vest, the white shirt, no badge, no tie. Draw him four times in a 2 × 2 grid in the framing of picture 2: seated behind a wooden table edge, seen from the waist up, turned a little to the left, plain light background, thick dark outlines, flat colours. The same size and place in every cell; only the arm on the left of the picture and the face change. 1: both hands resting on the table, a happy open smile. 2: that arm half raised, the index finger beginning to lift, mouth closed, eager. 3: the index finger straight up beside his head, mouth open, smiling. 4: the open palm with five fingers held up towards the left, eyebrows worried, mouth open. Every hand has exactly four fingers and a thumb. No text, no other people."
