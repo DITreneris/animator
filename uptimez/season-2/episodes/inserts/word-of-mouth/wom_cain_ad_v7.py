@@ -2,7 +2,7 @@
 Suzan's earrings on springs (at the end she waits for them, then "Please."), a fire that lights the room and one guest who leans away, and every face, line and flame out of the apps' zones.
     RW=/tmp/rw python3 wom_cain_ad_v7.py [out.mp4 | sheet | sound]"""
 import os, sys, math, subprocess, cv2, numpy as np, soundfile as sf
-import wom_cain_ad_v6 as X
+import wom_cain_ad_v6 as X, wom_cain_suzan_lips as SL
 from scipy.interpolate import PchipInterpolator
 P, A, V, Q = X.P, X.A, X.V, X.Q; W, HH, FPS, SR = P.W, P.HH, P.FPS, P.SR; text = X._text; INK = A.INK
 TOP, LOW, RAIL = 192, 1440, 940                                    # the apps' zones at 1080x1920: under the top bar, the description, the buttons (x > 940 from y 760)
@@ -63,6 +63,8 @@ class Hoops:
         return o
 
 
+# she talks with her own drawn lips (20:15), not with the shared mouths
+P.lips_on = lambda im, x, y, w, h, z, c, *a, **k: SL.close(im, c, 60); P.BUST = {c: SL.tired(A.TIRED, c) for c in "CEAOUF"}
 HOLD0, HI0 = P.HOLD.copy(), P.HI.copy(); EH = Hoops(HOLD0, [((520, 308, 590, 392), (560, 326)), ((700, 318, 760, 392), (735, 336))], 3); EI = Hoops(HI0, [((694, 420, 790, 524), (759, 440)), ((932, 430, 1020, 524), (985, 452))], 4)
 EB = {k: Hoops(b, [((48, 226, 124, 312), (86, 243)), ((250, 226, 326, 312), (288, 243))], 3, True) for k, b in dict(P.BUST, _=A.TIRED).items()}; BUST0 = dict(P.BUST, _=A.TIRED)
 
