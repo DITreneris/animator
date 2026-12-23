@@ -1,0 +1,57 @@
+ORDER 40 - Word of Mouth: the politician, his wife and son, Benny at the table (23 Dec, v5)
+STATUS 23 Dec 15:42: 40c is done (Suzan and the boy picked).
+The politician is our passer-by with the phone (Tomas). 3 pictures. A NEW Gemini chat for each one. Attach ONLY the one
+file named. Two takes each, keep both. Do 40a first.
+
+The folder of the files to attach: gemini-orders/s2-wom02/
+
+======================================================================== 40a  THE POLITICIAN, MODEL SHEET
+Attach: 40a_politician.png        Horizontal, 16:9        Save: 40a_politician_sheet_1.png / _2.png
+
+The attached board has two parts. LEFT of the grey line: one invented cartoon man, walking right and walking left. This is the
+man: copy his face, age, hair, body and the drawing style exactly (thin dark-brown outlines, soft flat shading, natural folds, almond
+eyes, thick dark straight eyebrows). RIGHT of the line: rough sketches of nine poses. Redraw the nine poses, in the same
+places and sizes, as the man on the left. Leave out the left part and the line. He must not look like any real person.
+HIS AGE (Tomas 23 Dec, 15:06: "too young, an infantile face from the front"): a man of 62. Long narrow face, about 1.5 times as high as it is wide; high
+forehead with three lines; small narrow eyes, each no wider than a fifth of the face, heavy upper lids, bags, crow's feet; a long strong nose; deep folds from the nose to the
+corners of the mouth; hollow cheeks, a square jaw, slight jowls, a lined neck. The head is one seventh of his height. No big round eyes, no round cheeks, no button nose.
+His suit is ONE suit made of two halves: the half on HIS right side is blue (jacket, sleeve, trouser leg), the half on HIS left
+side is red; the seam runs down the middle, in front and on the back. Purple tie, white shirt, brown shoes. The colours never
+change sides: keep them as in the sketches. The hair is one big smooth silver wave out over the forehead.
+Top row: 1 front. 2 turned to the right, mostly blue. 3 turned to the left, mostly red. 4 back. 5 at home: purple silk bathrobe
+over the shirt and tie, white pyjama trousers, purple slippers. Bottom row, four heads: 1 wide perfect public smile. 2 the same
+smile, eyes rolled up to the ceiling. 3 clenched teeth, eyes wide, caught. 4 off air: no smile, tired half-shut eyes.
+Whole soles under all the shoes, nothing cut. Plain light lavender ground, no words, no numbers, no pin, no flag, no logo.
+
+CHECK: figures 1 and 4 have the colours on opposite sides; the same face and hair nine times; one left and one right hand, five
+fingers each.
+
+======================================================================== 40c  HIS WIFE AND SON
+Attach: 40c_family.png        Horizontal, 16:9        Save: 40c_family_1.png / _2.png
+
+The attached picture has three figures. The man on the right shows ONLY the drawing style: thin dark-brown outlines, soft flat
+shading, natural folds, natural proportions, almond eyes with dark irises. Redraw the woman and the boy in exactly his style,
+and leave the man out. Keep who they are and what they wear:
+The woman, about 45, a glamorous Latin American lady: long dark wavy hair, gold hoop earrings, an elegant knee-length emerald
+dress with long sleeves and a gold belt; proud and calm; she looks up at the ceiling with one eyebrow raised, she has had
+enough. One hand holds the handle of a packed brown suitcase.
+The boy, 9, up to her elbow: yellow hoodie, jeans, big blue headphones, one front tooth missing, the same thick dark eyebrows as
+the man; he holds a plain dark game controller in both hands and stares at us, thrilled.
+Full figures, one ground line, plain light lavender ground. No words, no numbers, no badge, no logo, no brand.
+
+CHECK: only two people; the suitcase handle is inside her hand; the boy is a child and stays child-sized; five fingers.
+
+======================================================================== 40b  BENNY AT THE TABLE
+Attach: 40_benny_table.png        Square, 1:1        Save: 40b_benny_table_A.png / _B.png
+
+Edit this image. It is a 2 x 2 sheet: the same baker four times behind the same table. Redraw it cleanly in the same flat
+cartoon style: thick dark outlines, flat colours. In all four cells he keeps exactly the same head, white cap, moustache, red
+neckerchief, apron, size and place. His forearms rest on the table, both hands lie on the table edge. Only this changes:
+top left: mouth closed, worried, guilty eyebrows.
+top right: mouth open, talking, very sorry, big wet eyes.
+bottom left: mouth wide open but nothing comes out: he looks down in front of him, shocked.
+bottom right: he waves happily at us with the hand on the right side of the picture, the other hand stays on the table.
+The grey background stays plain. The table edge stays a straight line at the same height in every cell. No words, no
+numbers, no badge, no logo, no other objects.
+
+CHECK: the heads are the same size and in the same place; one left and one right hand, five fingers each; the cap is not cut.

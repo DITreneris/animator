@@ -1,0 +1,48 @@
+ORDER 42 - The politician's flat, 5th floor, and the family's movements (23 Dec)
+5 pictures. A NEW Gemini chat for each one. Two takes each. 42a first. 42c-42e wait for the family sheet of order 40c.
+
+The folder: gemini-orders/s2-wom03/
+
+======================================================================== 42a  THE FLAT
+Attach: 42_flat.png        Vertical, 9:16        Save: 42a_flat_1.png / _2.png
+
+Edit this image. Redraw this room cleanly as a cartoon background: thin dark-brown outlines, flat colours with soft light and a little
+texture. Keep the camera, the layout and the place of everything, above all the front edge of the table: a straight line across the
+whole picture at the same height. It is a flat that pretends: on the left a blue stage wall with blue books, a blue chair, a camera
+and a ring light on a stand; on the right the same in red; both are thin wooden stage walls and we see their bare plywood edges.
+Between them is the real home: old purple wallpaper, a tired purple sofa, a hanging lamp, a crack that comes from the ceiling, an
+empty gold picture frame. In front a long table with a white cloth. Warm lamp light in the middle, cold ring light at the sides.
+The picture frame stays empty, a plain pale surface. No people, no flags, no party signs, no words, no numbers, no logo.
+
+CHECK: the table edge did not move; the frame is empty; one side blue, one side red, the middle purple.
+
+======================================================================== 42b  THE FLAT, LATER
+Attach: your picked 42a        Vertical, 9:16        Save: 42b_flat_crack_1.png / _2.png
+
+Edit this image. Keep everything exactly as it is. Change only this: the crack is three times as big and reaches the gold frame, which
+now hangs crooked; a hole in the ceiling with broken plaster edges; plaster lumps and dust on the sofa and on the white cloth; a blue
+bucket on the left half of the table and a red bucket on the right half, a drop of water over each.
+CHECK: the table edge did not move.
+
+======================================================================== 42c  THE WIFE
+Attach: your picked sheet of 40c        Horizontal, 16:9        Save: 42c_wife_1.png / _2.png
+
+Draw one sheet of 8 animation frames, 4 across and 2 down, of the woman in the attached picture, from the waist up, the same size and
+place in every frame, the same face, dress, earrings and drawing style, plain light lavender ground, no words. 1 calm, looks at us.
+2 looks up at the ceiling. 3 one eyebrow up. 4 slowly moves her cup one hand to the side; plaster falls where it stood. 5 drinks. 6 mouth
+half open, talking. 7 mouth open, talking, a hand gesture. 8 the handle of the suitcase in her hand, ready to go.
+
+======================================================================== 42d  THE SON
+Attach: your picked sheet of 40c        Horizontal, 16:9        Save: 42d_son_1.png / _2.png
+
+The same kind of sheet of the boy, 9 years old, from the waist up, headphones, a plain game controller in both hands. 1 stares ahead,
+plays. 2 leans left. 3 leans right. 4 mouth open, thrilled. 5 looks up for a moment. 6 mouth half open, talking, eyes still on the game. 7
+mouth open, talking. 8 a gap-toothed grin at us. No brand on anything.
+
+======================================================================== 42e  DINNER
+Attach: your picked 42a and your picked sheets of 40a and 40c        Vertical, 9:16        Save: 42e_dinner_1.png / _2.png
+
+Put the three people of the sheets behind the table of this room, cut at the waist by the table edge: the man in the middle in the
+purple bathrobe, the public smile, eyes rolled up; the woman on the left, looking up; the boy on the right, playing. Three bowls of orange
+soup. Keep the room, the camera and the drawing style exactly. The picture frame stays empty. No words.
+CHECK: only three people; five fingers on every hand we see.
