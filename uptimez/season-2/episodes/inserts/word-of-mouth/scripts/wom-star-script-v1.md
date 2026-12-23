@@ -18,3 +18,8 @@ Tomas, 17:30: the ad runs for a few seconds, Mr. Vale interrupts: he is editing 
 Next film: Suzan in Ruby's armchair ("How to Be a Politician's Wife").
 
 **Prop (Tomas, 17:35: "we need an editing machine"):** `wom_edit_machine.py`, for every film where he cuts. Two reels, the strip with the ad's frames, a jog wheel under his hand, a play lever, a red CUT button, a taped corner. Reels turn and the lamp is lit while he cuts; both stop for the call. In 2 he hits CUT (the ad freezes), in 9 he pushes the lever.
+
+## v3 after the outside audit (17:39), proposals until Tomas says yes
+Board: `wom_star_board_v3.py`, 12 pictures. **New ending:** 10 "Please.", her tired face, he looks without a smile (0.9 s) · 11 close: his hand presses CUT, a click (0.4 s) · 12 the tired face is gone, the smile of picture 1 is back, he smiles (0.9 s) -> frame 0. He cuts the truth out: the same rule as the red LIVE lamp in Suzan's interview.
+Taken: Ruby smiles at the favour (7), "Obviously." calm (8; #0's annoyed one stays in #0), CUT also freezes the ad in 2, turning reels and a blinking lamp, the screen's light on him, a wrist move on the phone, a look at the screen before 3.
+Not taken: speech bubbles moved to the lower third (rules-bubbles.md: under the speaker's mouth, clear of the app's buttons).

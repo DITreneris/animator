@@ -1,5 +1,5 @@
-"""Word of Mouth "A star for you" (Tomas, 23 Dec 17:30): Vote for Cain stops on Suzan; it is Mr. Vale's edit; he sells her to Ruby by phone and cuts on. The board, all from finished assets (#0's room, phones and Ruby; the ad v5).
-    RW=/tmp/rw E02_CUT=... AD=/tmp/Vote_for_Cain_v5.mp4 python3 wom_star_board_v1.py -> /tmp/A_star_for_you_lenta_v2.png"""
+"""Word of Mouth "A star for you" (Tomas, 23 Dec 17:30; v3 after the outside audit of 17:39: the button cuts the truth out): Vote for Cain stops on Suzan; it is Mr. Vale's edit; he sells her to Ruby by phone and cuts on. The board, all from finished assets (#0's room, phones and Ruby; the ad v5).
+    RW=/tmp/rw E02_CUT=... AD=/tmp/Vote_for_Cain_v5.mp4 python3 wom_star_board_v1.py -> /tmp/A_star_for_you_lenta_v3.png"""
 import os, sys, math, cv2, numpy as np
 sys.argv = sys.argv[:1]; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import wom_00_cut_v5 as C, wom_cain_ad_v5 as B, wom_edit_machine as EM
@@ -38,9 +38,22 @@ SUZ = B.hold(T["1"][1] - 12, 9999, 0)[60:700, 60:1140]; TB = B.TK(4, 60)[40:1040
 tight = lambda im: C.crop(im, 92, 118, 930); face = lambda w: (257, 275, 115 * 640 / w); at = lambda y, w: 275 + (y - 275) * 640 / w
 vale = lambda n, mouth, txt, w, angry=0: C.bubble(n, C.vale_close(mouth, 0, angry, w), txt, face(w), (257, at(364, w)), (258, at(384, w)))
 ruby = lambda n, art, txt, d: C.bubble(n, C.ruby(art, d), txt, C.RF, C.RM, C.RC); star = edit(SUZ, HEAD, (.33, .03, .67, .86))
-P = [("1", ad(T["1"][1] - 6)), ("2", on_tv(edit(SUZ, HEAD))), ("3", vale("a", "open", "Ruby. I have a star for you.", 600)), ("4", ruby("b", "base_O", "Who?", 3)), ("5", tight(on_tv(star, (C.SMIRK[3],) + tuple(C.flat[1:])))),
-     ("6", vale("c", "mid", "You'll see.", 540)), ("7", ruby("d", "onair_E", "I'll return the favor.", -1.5)), ("8", vale("e", "open", "Obviously.", 480, 1)), ("9", (ST.update(run=.31, jog=2.2, play=True), on_tv(edit(TB, HEAD + .10, play=True)), ST.update(play=False))[1]), ("10", tight(on_tv(edit(END, .985), (C.SMIRK[2],) + tuple(C.flat[1:]))))]
-O = os.path.join(H, "board", "star_v1"); os.makedirs(O, exist_ok=True); G = []
+
+
+def glow(im, L, R_, a=.20):
+    """the screen's light on him, the wall and the table: its left colour and its right colour."""
+    y, x = np.mgrid[0:1920, 0:1080].astype(np.float32); m = np.exp(-((x - 560) / 520) ** 2 - ((y - 860) / 620) ** 2) * (y > 720) * a; u = np.clip((x - 300) / 420, 0, 1)[..., None]; col = np.float32(L) * (1 - u) + np.float32(R_) * u; m = m[..., None]; return np.clip(im * (1 - m * .45) + col * m, 0, 255).astype(np.uint8)
+
+
+def shot(scr, body=C.flat[0], **k):
+    ST.update(dict(run=0., jog=.4, play=False, cut=False, reach=0)); ST.update(k); im = on_tv(scr, (body,) + tuple(C.flat[1:])); ST.update(dict(run=0., jog=.4, play=False, cut=False, reach=0)); return im
+
+
+BLU, RDD, WARM = (190, 80, 30), (35, 32, 216), (120, 190, 235); insert = lambda im: C.crop(im, 388, 1050, 460)
+P = [("1", ad(T["1"][1] - 6)), ("2", glow(shot(edit(SUZ, HEAD), cut=True, reach=84), WARM, WARM)), ("3", vale("a", "open", "Ruby. I have a star for you.", 600)), ("4", ruby("b", "base_O", "Who?", 4)), ("5", glow(tight(shot(star, C.SMIRK[3], jog=2.4)), WARM, WARM)),
+     ("6", vale("c", "mid", "You'll see.", 540)), ("7", ruby("d", "onair_X", "I'll return the favor.", -4)), ("8", vale("e", "mid", "Obviously.", 480)), ("9", glow(shot(edit(TB, HEAD + .10, play=True), play=True, run=.31, jog=1.2), WARM, WARM)), ("10", tight(glow(shot(edit(END, .985)), BLU, RDD, .34))),
+     ("11", insert(glow(shot(edit(END, .985), cut=True, reach=84), BLU, RDD, .30))), ("12", tight(glow(shot(edit(SUZ, .985), C.SMIRK[3], reach=84), WARM, WARM, .30)))]
+O = os.path.join(H, "board", "star_v3"); os.makedirs(O, exist_ok=True); G = []
 for n, i in P:
     cv2.imwrite(os.path.join(O, n + ".png"), i); t = cv2.copyMakeBorder(cv2.resize(i, (400, 711), interpolation=cv2.INTER_AREA), 54, 10, 8, 8, cv2.BORDER_CONSTANT, value=(255, 255, 255)); cv2.putText(t, n, (12, 42), 0, 1.2, (20, 20, 20), 3, cv2.LINE_AA); G.append(t)
-cv2.imwrite("/tmp/A_star_for_you_lenta_v2.png", np.vstack([np.hstack(G[:5]), np.hstack(G[5:])]))
+cv2.imwrite("/tmp/A_star_for_you_lenta_v3.png", np.vstack([np.hstack(G[:6]), np.hstack(G[6:])]))
