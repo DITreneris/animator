@@ -82,6 +82,9 @@ class Cut:
             x[:240] *= e; x[-240:] *= e[::-1]; self.audio.append((t0, x)); print(sid, len(pics), flush=True)
 
 
+EASE = [u * u * (3 - 2 * u) for u in np.linspace(0, 1, 101)]     # undone below: the booth's lean goes at one speed, so his pause is not a frozen picture
+
+
 def call(c):
     """the call in Tomas's order and with his pauses (23 Dec): "My men go in first." . "I arrive at five." . . "Dad!" . "Great timing!" ."""
     S = L.SAY; first = lambda sid: L.T0(sid); up = lambda sid: int(math.ceil(first(sid) * 12 - 1e-6)); w1 = c.wav[1]
@@ -91,9 +94,9 @@ def call(c):
     L.BUB[0] = True; m = len(S.CHECKS); k = 0
     for sid, pics in (("0.3", list(range(11))), ("0.5a", list(range(24)) + [23] * 7)):                      # one booth, one slow lean over all of it
         say(c.t, up(sid) / 12.0, 11 if sid == "0.3" else 24)
-        for i in pics:
-            FX.LEAN[0] = k / 12.0 * 1.6 / 3.5; k += 1; c.add(sid, P.arr(F.insert(1, sid, up(sid) + i, 2)))
-    FX.LEAN[0] = None; say(c.t, first("0.5b"), 23)
+        for j, i in enumerate(pics):
+            FX.TAP[0] = {26: 1.0, 27: 0.5}.get(j, 0.0) if sid == "0.5a" else 0.0; FX.LEAN[0] = 1.6 * float(np.interp(k / 41.0, EASE, np.linspace(0, 1, 101))); k += 1; c.add(sid, P.arr(F.insert(1, sid, up(sid) + i, 2)))
+    FX.LEAN[0] = None; FX.TAP[0] = 0.0; say(c.t, first("0.5b"), 23)
     for i in list(range(23)) + [22, 22, 22, 18, 18, 22, 22, 22, 22]:                                        # he hears it, blinks, and it sinks in
         c.add("0.5b", P.arr(L.frame("0.5b", i, 2)[0]))
     keep = S.LINES["0.4"]
@@ -152,6 +155,7 @@ def sound(c, wav):
     for t, w in c.audio:
         put(w, t)
     i = int(a["11.7"] * SR); x[i:] = 0
+    put(fx.tap(260.0), a["0.5a"] + 26 / 12.0, 0.45)      # one finger, while Don waits
     put(fx.beep(880.0, 0.10), a["8.1"] + 0.03, 0.30); put(fx.tap(1200.0), a["8.1"] + 0.25, 0.35); put(fx.beep(880.0, 0.10), a["8.1"] + 0.50, 0.30)      # the clock
     put(fx.ring(0.71), a["11.7"] + 0.02, 0.35)      # over before the seam: ringing across it clicked in the file
     put(fx.ring(0.40), 0.03, 0.30); put(fx.ring(0.40), a["zoom"] + 0.62, 0.22); put(fx.ring(0.40), a["up"] + 0.02, 0.26); h = a["drop"] + 6.5 / 12          # the opening

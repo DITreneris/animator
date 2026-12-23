@@ -117,11 +117,12 @@ def held_line():
 
 
 # ---- Father's tablet: its back is its front's own rectangle
+TAP = [0.0]                                                  # his ring hand on the tablet, once, in the pause
 LEAN = [None]                                                # the booth's camera on its own clock, when two of its shots run together
 
 
 def booth(t, tap=0.0, down=False, jolt=0.0, turn=None):
-    t = t if LEAN[0] is None else LEAN[0]
+    t = t if LEAN[0] is None else LEAN[0]; tap = max(tap, TAP[0])
     if turn is None and not down:
         return old_booth(t, tap, down, jolt, turn)
 
