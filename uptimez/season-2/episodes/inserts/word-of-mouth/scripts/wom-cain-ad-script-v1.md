@@ -22,3 +22,6 @@ Code: `wom_cain_ad_v1.py` (animatic on his picture). Missing for the film: her h
 - Titles: the strap of *Good Morning, Ruby!* (cream, a red edge, Inter).
 - Animation: one set in all shots (r1's picture without fire); mouths warped from the drawing by the voice, 12 shapes a second; nods, tilts, blinks, the candle; a whip turn between his two sides; the card's words land one by one, confetti; Suzan comes up tired for "Please.".
 - Checks: Whisper hears every line in the mix ("On fire for youth", "A plea is" for "Please."); the level is measured, nobody listened yet; no cold mute test.
+
+**v4, decided in the grill (Tomas, 16:25-16:28):** more drawn frames, closer lip sync, a gag that touches: **"The hand"** (order 43): she reaches for his hand, he shakes the voters' on both sides; it replaces shots 2, 2b, 2c, the words stay. The swaying on the blue and red line is put aside.
+Lip sync: v3's mouths follow loudness and never close; v4 takes them from the phonemes (E02's `e02_lips.py`) with drawn shapes, closed lips included.
