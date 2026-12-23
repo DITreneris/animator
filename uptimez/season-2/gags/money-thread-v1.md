@@ -29,4 +29,4 @@ was sincere in every sale.
 **Risks.** E18 already pays several things (the arrest, the throne, the car, the counter). The receipt needs about 4 s: it should *carry* the arrest
 (the same paper is the evidence), not stand beside it. E12's ring needs its own look at the load, since the sign and the car pitch are there.
 
-**Open for Tomas:** what Don says when he has read it. Drafts: "Dad?" · "He kept the receipt." · nothing, he straightens his vest.
+**Picked (Tomas, 23 Dec): the receipt in E18 is how Don finds out.** **Open for Tomas:** what Don says when he has read it. Drafts: "Dad?" · "He kept the receipt." · nothing, he straightens his vest.
