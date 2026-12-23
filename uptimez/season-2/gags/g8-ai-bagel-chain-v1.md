@@ -41,6 +41,8 @@ D13 the car, now a hole: S13's dirty cash goes into nothing).
 5. Dr. Otto's link: invests, or launches "AI check-ups" (a second hole).
 
 
+> The table above is v1's. Its L2 (the empty dome in E09's background) is out: the dome is full until E10 (D94).
+
 ## v2: the chain moves into inserts (Tomas, 22 Dec: "we can expand the series plan, make inserts, they can be shorter")
 
 The links leave the episodes' slots (no more collisions with Ruby's slot, the load rule untouched) and become their
@@ -49,9 +51,9 @@ the image that the next insert opens from. The episodes keep only Don's FIND lin
 
 | Insert | Released after | The link | Cast | Set |
 |---|---|---|---|---|
-| **AI-1** The Ad | E08 | Vale sells Benny an ad, right after Don sold him Premium: two salesmen, one baker | Vale, Benny | kiosk A |
-| **AI-2** The Hole | E09 | Benny lifts the glass dome on nothing, proudly: the AI bagel | Benny | kiosk A (close) |
-| **AI-3** Breaking | E10 | Ruby's report; three TVs at once: the hall (Sofía, Pam), the office (the Client), the club (Father) | Ruby, Sofía, Pam, the Client, Father | studio + three TV corners |
+| **AI-1** The Ad = ***Word of Mouth* #3 BAGELS** (D98: one film) | E08 | Vale sells Benny an ad, right after Don sold him Premium: two salesmen, one baker | Vale, Benny | kiosk A |
+| **AI-2** The Hole | **E10** (was E09; D94) | the dome the Client emptied in E10's cold open: Benny lifts it on nothing, proudly: the AI bagel | Benny | kiosk A (close) |
+| **AI-3** Breaking | E10, after AI-2 | Ruby's report; three TVs at once: the hall (Sofía, Pam), the office (the Client), the club (Father) | Ruby, Sofía, Pam, the Client, Father | studio + three TV corners |
 | **AI-4** The Queue | E11 | everyone meets in the queue (the library's queue frames) | Father, Vale, Flora / the Client, Sofía, Pam, Benny | kiosk EST, 3q, front, top |
 | **AI-5** Sold | E12 | Father buys the hole (front/3q payment clips) | Father, Benny | kiosk |
 | **AI-6** The Investor | E13–E14 | Ruby's studio interview: Father invests in AI | Ruby, Father | studio |

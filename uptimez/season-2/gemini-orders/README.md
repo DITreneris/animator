@@ -20,6 +20,8 @@ to `DITreneris/uptimez` `the-blueprint/rough_work/pic_hands/<who>_gemini/` (shee
 | 29 | **E02, the two studio gags** (five 9:16 keys, no halo) | script v4, 1a and 7a | the work frames named in it | `29_e02_two_gags.txt` (done 22 Dec; keys in `../runway/e02-gags/`) |
 
 Order 1 first: it unblocks every Sofía shot. 3-7 can wait until the episode that first needs each look.
+| 30 | **Mr. Vale's two rooms** (7 pictures: the podcast for one and two guests, the living room in five states) | *Word of Mouth*; `location-pack/vale/vale-studio-grill-v1.md` | the work frames in `s2-vale/`, one per request | `30_vale_rooms.txt` |
+| 31 | **Vale, Flora and Otto at the table + the small things** (5 sheets) | the people of Vale's rooms and his four Runway stings; clean crown, hands on the table | `s2-vale/31_*.png`, one per sheet | `31_vale_people_props.txt` |
 
 **Status (22 Dec):** in and cut: 1, 2 (hands 201-248), 3 (CEO 1-8), 4 (Don club manager), 5 (Client ring), 8 + 12 (seated, SEAT2),
 9, 10, 11 (faces; set B 300-371 + 500-510 picked over set A). Still to order: **6** (Ruby Fight Night, before E16), **7** (Pam, before E18).

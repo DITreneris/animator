@@ -1,10 +1,12 @@
-# UptimeZ Inc. — STORYLINE (series bible, v4.0)
+# UptimeZ Inc. — STORYLINE (series bible, v4.1)
 
 **99.9% uptime. 0% findability.**
 
 v3 took in three outside reviews (17 Nov) and Tomas's decisions on each. **v3.1** rebuilds Act B around the strongest thing we already have, the Client's **blueprint** from *The Onboarding* concept, instead of rewriting episode 9 to fit the plan. **v3.2** brings Act B in line with episode 9 as built (animation v10) and episode 10's concept v2. v1–v3 are kept in [`series/`](series/). **v3.3** (22 Nov) takes in an outside review, *Civil War*, and Tomas's decisions on it: Act C is episode 12, and **Act D, Civil War (13–17)**, splits the company into two camps, with Sofía and the robot as the swing votes and a coffee-machine explosion as the finale; The Demonstration, The Refund, Permission to Succeed and Renewal Day are replaced or folded in. **v3.4** (23 Nov, Tomas's /grill-me after the episode 14 reviews): corporate words were too sophisticated for mute viewers, so **Civil War is physical. Power is the gold CEO throne** (its $49,999 price tag from 12); **the two camps are a tape line on the office floor** (from 14); 15–17 keep their stories with physical mechanisms; **the first joke of every episode is physical and lands by 0:01.** **v3.5** (28 Nov, Tomas's /grill-me on episode 16 concept v7.1): **only the sitting CEO can hand over the throne** (the money is Father's, the chair is not); row 16 now describes *Approved.*; the Client's survival is planted in 16. Rows 11–13 now describe the films as built. **v3.6** (16 Dec, Tomas's /grill-me before E17's script): row 17 describes *The Big Bang* as concept v5 + v6 (the terrace frame, "He's finished.", the throne untouched gold, the Client saves Father); the two repos' copies are one text again (KEVIN, THE CLOUD and the KEVIN note came back from the canon repo). v3.3 is kept in [`series/`](series/).
 
 **v4.0** (21 Dec 2026): **season 2, *On the House*,** enters the bible as planned (concept v4, D1–D78, and the season sheet v2 in animator `uptimez/season-2/` on `uptimez-season-2-concept-v3`): the premise, the new face (Ruby), the sets, the 18 episodes in one line each, the running gags, the secrets, and the twist cut (rule 9). E01 *Breaking* is released (tag `uptimez-s2e01-v1`); E02–E18 are paper. Where this page and the season sheet differ, the sheet is the newer plan and this page is corrected.
+
+**v4.1** (22 Dec 2026, Tomas): the shorts between the season 2 episodes enter the bible, with their people: **Mr. Vale** and the neighbours **Benny**, **Dr. Otto** and **Flora**, the spin-off ***Word of Mouth***, and Father's club by its name, **the Golden Lion**. Mom's "once" is lifted.
 
 ## In one line
 
@@ -176,15 +178,28 @@ the club, and "the house always wins", except the one time Pam does.
 human's approval (in the ring it asks APPROVAL REQUIRED before every blow and Don presses Approve); Sofía never fakes
 a record (the Client hands her the throne himself); Pam loves Don unrequited (Don calls her his lucky charm: deals
 close when she is near; she reads it as love; he never knows). The Client is not an idiot: he fights because he is in
-love and insulted. Father cannot dethrone the Client as CEO.
+love and insulted. He knows Find found him nothing (*First Search*) and orders it sold anyway: he is a businessman who
+can sell anything, even his own garages. Father cannot dethrone the Client as CEO.
 
 **The new face: Ruby**, host of *GOOD MORNING, RUBY!* ("Your morning. Her version."): a prestige morning show, chaos
 under a perfect smile; the LIVE light is a comic switch. Her love for the Client is for the ratings; men who repair
 cars draw her; Don fascinates her like a rare insect; she melts for Father's money. She asks leading questions and
-never listens to Don's answers. In every episode (her show is how the season recaps itself). Mom appears once (E02).
+never listens to Don's answers. In every main episode (her show is how the season recaps itself); the shorts between
+them don't need her.
+
+**Mr. Vale**, ad man and Ruby's friend from TV: a silk scarf, a tablet, a hand that brushes off dust that isn't there. He
+sells being noticed, and nobody can find his agency. He wraps the Client round his finger through vanity. His private
+life is his own and never the joke; only Ruby knows, and she covers for him.
+
+**The neighbours**, Don's first clients. Each has one wish, to be noticed, and one tic. **Benny** (bagels) waves at people who
+don't see him; **Dr. Otto** (dentist, on the building's ground floor) looks at your teeth, not your eyes; **Flora**
+(flowers) straightens everything but her own curl. Their names stay in the documents: on screen a shop is one picture
+and one word.
+
+**Mom** appears as often as a story needs her (E02, E18 and the shorts). "DONNIE!" is still said once, in E02.
 
 **Where it plays:** the hall split D, the CEO office split V1 (the S2 throne is Don's brown executive chair D;
-Sofía's ordinary chair is chair L), Ruby's studio (DOWNTIME re-dressed), Father's club (warm, and noir as Pam-Cat),
+Sofía's ordinary chair is chair L), Ruby's studio (DOWNTIME re-dressed), Father's club (**the Golden Lion**: warm, a lion + CLUB; from E12 noir, as Pam-Cat),
 the press room, the terrace, the ring (in the Pam-Cat room), the cell and the car. Sets and props: `CANON.md`.
 
 | # | Title | The one mechanism |
@@ -198,7 +213,7 @@ the press room, the terrace, the ring (in the Pam-Cat room), the cell and the ca
 | 07 | *The Counter* | *THE CUSTOMER*: a thousand mentions, one person |
 | 08 | *Good Judgement* | the CEO mirror: his throne up, her chair down |
 | 09 | *Popular* | Father sees Don play Father, then bow alone to the empty hall |
-| 10 | *Pity* | the VIP rope opens for Father, shuts on Don, opens after the keys |
+| 10 | *Pity* | the VIP rope opens for Father, shuts on Don (he never paid *Word of Mouth* #4's bill), opens after the keys |
 | 11 | *The Best Candidate, Again* | Sofía's CV as Father's coaster; she sees Father give Ruby her orders |
 | 12 | *Pam-Cat* | the sign falls around Pam, untouched; the car pitch |
 | 13 | *Fight Night* | the approval delay: three blows, then Don's pat rolls the robot off; Pam's first bet |
@@ -207,6 +222,22 @@ the press room, the terrace, the ring (in the Pam-Cat room), the cell and the ca
 | 16 | *All In* | the Client learns to read Don's thumb; Pam's mug on his chip (live, part 1) |
 | 17 | *The House Loses* | he oils the robot's squeaking wheel, Don approves his own defeat; Pam wins the car (live, part 2) |
 | 18 | *Approved* | the arrest on air; the throne to Sofía; Pam drives off; the counter stops |
+
+**The shorts between the episodes** (about 8–32 s, one mechanism each): *Don Sells*, *The Ad*, *Sofía Sells* (from E10, honest,
+her sheet stays at 0), the AI bagel chain, and ***Word of Mouth***.
+
+***Word of Mouth*** (six shorts, 28–32 s): Ruby and Vale turn one business after another into money. Ruby tries it, Vale sells the
+owner an ad, Ruby airs it, someone believes it and pays a physical price, the Client orders "Sell him." or "Sell her.", and Vale
+hands Ruby an envelope, thicker every time. From E10 it is Sofía who carries out the order, honestly.
+
+| # | Title | Place | Who believes the ad | The price |
+|---|---|---|---|---|
+| 1 | *Dr. Otto* | E04 → E05 | the Client | a tooth cracked on the dentist's own sweet |
+| 2 | *Flora* | E05 → E06 | Sofía | a sneeze strips her bouquet onto the Client |
+| 3 | *BAGELS* | E08 → *Don Sells #3* | Mom | a dozen bagels up one arm |
+| 4 | *Golden Lion* | E09 → E10 | Don | a bill across the club floor, pinned by a guard's shoe |
+| 5 | *Found.* | E11 → E12 | the city; Pam pays | her cheek pressed to the FIND sticker |
+| 6 | *Lucky Cat* | E12 → E13 | Ruby and Vale | the cat falls; only their money holds it up |
 
 **Running gags** (plant → pay): G1 Pam's coffee, never an uninterrupted sip (05 → 18); G2 Ruby's LIVE love (01 → 15);
 G3 Sofía's height against the throne (08 → 18); G4 Don's thumb, Approve (04 → 17); G5 the Client's signature (04 →
@@ -255,7 +286,7 @@ what they shouldn't, and acting on it only at its payoff. The Client never sees 
 
 ## Don't develop
 
-- New recurring characters.
+- New recurring characters (season 2's Ruby, Mr. Vale and the three neighbours are the exception).
 - Character biographies.
 - Lore about why Find fails.
 - Making the robot human.

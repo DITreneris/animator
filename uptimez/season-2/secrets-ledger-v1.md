@@ -10,7 +10,7 @@ written here.** The audience's column says when the viewer learns it. Source: co
 
 | # | Secret (the truth) | Viewer learns | Who knows, from | May do with it | Must not | Payoff |
 |---|---|---|---|---|---|---|
-| S1 | **UptimeZ Find finds nothing** (0 RESULTS; MENTIONED is the robot saying a name) | S1 canon | Pam, Sofía (S1); the robot (always) | Pam keeps the counter going by hand (G1); Sofía never fakes it (D63) | Don never knows (he believes his pitch) | E18: the counter stops when Pam leaves |
+| S1 | **UptimeZ Find finds nothing** (0 RESULTS; MENTIONED is the robot saying a name) | S1 canon | Pam, Sofía (S1); the robot (always); **the Client** (*First Search*, D97); **Ruby and Vale** (*Word of Mouth* #5, D99) | Pam keeps the counter going by hand (G1); Sofía never fakes it (D63); the Client sells it anyway, because it sells (D97); Ruby and Vale keep quiet because it pays (D99) | Don never knows (he believes his pitch) | E18: the counter stops when Pam leaves |
 | S2 | **The counter is Pam** (one person tapping the office laptop; D92) | E05 (G1 plant) | Pam; the laptop; Don and Father from E07 (*THE CUSTOMER*); the robot states it only when asked ("One.") | Father taps the laptop himself, then slides it back to her (E07): complicity, not exposure; Don learns it as success, never as fraud | nobody outside the company learns it | E18 |
 | S3 | **Sofía never fakes a record** | E06 | the Client, E06 (D63) | he hands her the throne in E18 | he never says why before E18 | E18 |
 | S4 | **The wine was on purpose** | E03 (the napkin ready too early) | Ruby, E03 (her soaked-napkin return); Father, E04 (D66) | Ruby answers in kind, politely (E03); Father's verdict on Sofía: useful, not hireable | Father never uses it against her openly | E11: the CV coaster |
@@ -30,7 +30,7 @@ written here.** The audience's column says when the viewer learns it. Source: co
 |---|---|---|---|
 | **Don** | S2 (E07), S7 (E15), S9 (E13) | S1 (he believes), S3, S4, S5 (he thinks the club is a reward), S6, S8, S11 | Don never acts as if he knew he was pitied or that the product is empty |
 | **Father** | S2 (E07), S4 (E04), S5 (E09), S6 (D16), S9 (E13), S12 (his own) | S3, S8, S11 | his reactions stay one small gesture; he never explains |
-| **The Client** | S3 (E06), S9 (E13), S10 (E13) | **S6, S12 (never)**, S7 (until E18), S8 is his own, S11 | he must not look at Ruby off air; he must not read the papers |
+| **The Client** | S1 (*First Search*, D97), S3 (E06), S9 (E13), S10 (E13) | **S6, S12 (never)**, S7 (until E18), S8 is his own, S11 | he must not look at Ruby off air; he must not read the papers |
 | **Sofía** | S1, S4 (her own), S12 (E11), S6 (E15), S7 (guesses, E15) | S5, S8, S11 | her silence in E15 is chosen, not ignorance |
 | **Mom** | S13 (E02, through the office glass) | everything else | the coalition with the robot (D83): "Just record." (E02); she returns for E18 |
 | **Pam** | S1, S2 (her own), S8 (E14), S11 (her own) | S3, S4, S5, S6 | strategic silence: she never tells |
