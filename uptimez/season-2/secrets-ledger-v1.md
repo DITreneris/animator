@@ -22,7 +22,7 @@ written here.** The audience's column says when the viewer learns it. Source: co
 | S10 | **The robot's wheel squeaks and it has an oil can** (D31) | E13 (seen, not only heard) | the Client notices in **E13** (D75: the crowd), reads it in E16, uses it in E17 | he oils the wheel | — | E17 |
 | S12 | **Ruby takes orders from Father** (his LIVE CALL assignments) | E10–E11 | Father; Sofía, E11 (D74) | Sofía stays silent; in E15 she knows what she sees | the Client never knows (D68) | E15, E18 |
 | S11 | **Pam's chip is under her mug, on the Client's side** (D30) | E17 (the lift) | Pam only (D67: nobody else) | — | nobody sees it before E17 | E17 |
-| S13 | **Father's money is dirty** (the club's banded cash; D83, E02) | E02 (the bag slid under the CEO desk at the Client's feet) | Mom and the robot, E02 (Mom sees it through the office glass; "It's MONEY!" / "Is there a receipt?" / "Just record." → RECORDING ●); **Don, E04 or E05: the robot shows him the recording (D94)** | the coalition: the human approves, the machine records; the recording is in the robot's memory | nobody but Don sees it before E18; the Client never looks at the bag | E04 or E05 (Don sees it), E18 (the arrest) |
+| S13 | **Father's money is dirty** (the club's banded cash; D83, E02) | E02 (the bag slid under the CEO desk at the Client's feet) | Mom and the robot, E02 (Mom sees it through the office glass; "It's MONEY!" / "Is there a receipt?" / "Just record." → RECORDING ●); **Don, E05: the robot shows him the recording (D94)** | the coalition: the human approves, the machine records; the recording is in the robot's memory | nobody but Don sees it before E18; the Client never looks at the bag | E04 or E05 (Don sees it), E18 (the arrest) |
 
 ## 2. Per character: what they know, by episode
 
@@ -35,7 +35,7 @@ written here.** The audience's column says when the viewer learns it. Source: co
 | **Mom** | S13 (E02, through the office glass) | everything else | the coalition with the robot (D83): "Just record." (E02); she returns for E18 |
 | **Pam** | S1, S2 (her own), S8 (E14), S11 (her own) | S3, S4, S5, S6 | strategic silence: she never tells |
 | **Ruby** | S4 (E03), S6 (her own), S12 (her own), S7 (E15) | S3, S5, S8, S11 | on air she never shows what she knows |
-| **The robot** | S1, S2 (it counts), S9 (it waits), S13 (E02, it records on Mom's word; it shows Don the recording in E04 or E05, D94) | — | technically true in every statement: it may say a fact nobody asked for, never a lie |
+| **The robot** | S1, S2 (it counts), S9 (it waits), S13 (E02, it records on Mom's word; it shows Don the recording in E05, D94) | — | technically true in every statement: it may say a fact nobody asked for, never a lie |
 
 ## 3. Check before any new beat
 

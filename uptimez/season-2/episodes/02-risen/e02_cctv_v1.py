@@ -1,5 +1,5 @@
 """The robot's recording of the bag handover: a season 2 asset, NOT in E02 (Tomas 23 Dec). E02 loads it (RECORDING), and the robot shows it to Don
-in E04 or E05: the office's ceiling camera, CAM 06, about 1.7 s.      python3 e02_cctv_v1.py <out.png>      cctv(u, e02_bag_shot_v1) -> 720x1280"""
+in E05: the office's ceiling camera, CAM 06, about 1.7 s.      python3 e02_cctv_v1.py <out.png>      cctv(u, e02_bag_shot_v1) -> 720x1280"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2, numpy as np
