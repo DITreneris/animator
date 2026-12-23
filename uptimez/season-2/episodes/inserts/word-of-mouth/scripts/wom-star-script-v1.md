@@ -23,3 +23,6 @@ Next film: Suzan in Ruby's armchair ("How to Be a Politician's Wife").
 Board: `wom_star_board_v3.py`, 12 pictures. **New ending:** 10 "Please.", her tired face, he looks without a smile (0.9 s) · 11 close: his hand presses CUT, a click (0.4 s) · 12 the tired face is gone, the smile of picture 1 is back, he smiles (0.9 s) -> frame 0. He cuts the truth out: the same rule as the red LIVE lamp in Suzan's interview.
 Taken: Ruby smiles at the favour (7), "Obviously." calm (8; #0's annoyed one stays in #0), CUT also freezes the ad in 2, turning reels and a blinking lamp, the screen's light on him, a wrist move on the phone, a look at the screen before 3.
 Not taken: speech bubbles moved to the lower third (rules-bubbles.md: under the speaker's mouth, clear of the app's buttons).
+
+## Cut v1 (Tomas, 18:17: "darom": the ending, the calm "Obviously.", "I'll return the favor."; Ruby adds that her show goes on air)
+`wom_star_cut_v1.py`, 34.3 s, voices `wom_star_voices.py`. New shot after "Obviously.": the ON AIR lamp on her wall lights, a blink, the show's smile snaps on, **"I'm on air."**, she hangs up. In and out of the screen by matched pictures; the last frames run into frame 0. Not heard by a person yet.
