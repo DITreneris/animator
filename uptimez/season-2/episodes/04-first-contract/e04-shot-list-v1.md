@@ -37,22 +37,21 @@ A draft for Tomas: nothing here is decided beyond the concept; the open question
 | 1.1 | kiosk, A low (Don on Q1) | CU (feet) | Don's shoes, the paper | — | frame 0 complete, held 0.4 s: one shoe wrapped, paper heaped; 0.5–0.9 the paper curls over the second shoe | 1.2 | 1.6 | both shoes and the wrap at y 380–700, x < 470 (frame the floor high: shoes in the caption zone is the main risk) |
 | 1.2 | kiosk, A | MS two-shot | Don (Q1), the baker | Don → baker (screen-right), unblinking; baker → the paper at Don's feet (down-left) | Don offers the pen across the counter, forearm visibly into the hand (lesson 1162) | the baker's stare down at the paper, same frame | 1.4 | the pen, the tiny card, Don's face, the paper's edge; baker's face x < 470 |
 
-## Beat 2 · 0:03–0:06 · Invisible Customer #1 (protect 1)
+## Beat 2 · 0:03–0:07 · Invisible Customer #1 + "Want to be found?" (protect 1, 5) · rewritten 23 Dec
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 2.1 | kiosk, IC | MS, phone in FG | passer-by #1 (Q1, phone upright, `phone_grip` v4c), the baker, the sign with the orange bagel icon | passer-by → his phone; baker → passer-by (screen-left) | the phone shows the bagel icon query → **0 RESULTS**; the baker leans across the counter into his line of sight | 2.2 | 1.8 | phone screen (icon + 0 RESULTS) readable at 270 px; the sign's icon whole and under y 96; baker's lean stays x < 470 |
-| 2.1b | kiosk, insert over her right shoulder (23 Dec, Tomas: "proceed") | CU, phone in FG | the waitress from behind (hair, ear hoops, shoulder, right hand), her phone, the BAGELS sign behind | her → her phone | her screen: the sign's bagel icon → **0 RESULTS** while she stands in front of the sign itself: the Invisible Customer's rule, shown once in the season (E05, E06, E09 rely on it) | cut back to the kiosk: she walks on, 2.2 | 0.6 | screen at 540 x 265-462, y 388-720 (shifted 30 px left, `set/set_gemini/insert/33_insert_waitress_shifted.png`); RESULTS above the caption line; Benny is behind the phone |
-| 2.2 | kiosk, A | MS | passer-by #1, the baker | passer-by → straight through the baker, then away; baker → passer-by leaving (screen-left) | the passer-by walks out screen-left without looking up | the baker's wave after him (`quiet`/`palm`), same frame | 1.2 | the waving hand (baker's screen-left hand: his right would reach the rail) |
+| 2.1 | kiosk, IC (`set/set_gemini/ic/30a4_ic_don_tilt.jpg`) | MS, phone in FG | Don from behind holding his phone up to Benny (FIND, the bagel, **0 RESULTS**), Benny behind the counter, the BAGELS sign; in the BACKGROUND the waitress walks screen-left between Don and the counter, eyes on her own phone (`characters/npc_walkers/waitress/walk_L_*`, 1000 px tall, x 266–471 at 540) | Don → Benny; Benny → Don's phone, then → the waitress (screen-left); waitress → her phone | Benny sees a customer, looks past Don and waves at her (`quiet`→`palm`, his screen-left hand); she never looks up. Her pass over Benny's face takes a few frames only; his look after her comes once she is past | 2.1b | 1.4 | Don's screen readable at 270; her phone and his wave out of the rail; her feet in the caption zone are allowed (not a story prop) |
+| 2.1b | kiosk, insert over her right shoulder (23 Dec, Tomas: "proceed") | CU, phone in FG | the waitress from behind (hair, ear hoops, shoulder, right hand), her phone, the BAGELS sign behind | her → her phone | her screen: the sign's bagel icon → **0 RESULTS** while she stands in front of the sign itself: the Invisible Customer's rule, shown once in the season (E05, E06, E09 rely on it) | 2.2: she is gone, the wave dies | 0.6 | screen at 540 x 265-462, y 388-720 (shifted 30 px left, `set/set_gemini/insert/33_insert_waitress_shifted.png`); RESULTS above the caption line; Benny is behind the phone |
+| 2.2 | kiosk, IC (same plate) | MS | Don from behind, Benny; the waitress's last step as she passes behind Don's back (she is hidden by him, not cut by the frame edge) | Benny → the street (left), then → Don; Don → Benny | the wave slows and stops (pose hold), his hand drops; Don turns his phone round to Benny (screen away from us) and asks **▸ "Want to be found?"**; Benny turns from the street to Don | the hook taken: Benny's look, same frame | 2.0 | bubble: Don is seen from behind, so the overhead tail onto his bare scalp (`rules-bubbles.md` row, both speakers in frame, lesson 266); box inside 18–522 / 96–720, off Benny's face; the wave hand x < 470 |
 
-## Beat 3 · 0:06–0:09 · "Want to be found?" (protect 5)
+## Beat 3 · cut 23 Dec
 
-| # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
-|---|---|---|---|---|---|---|---|---|
-| 3.1 | kiosk, A | MS two-shot | Don, the baker | Don → baker (right); baker still → the street (left) | Don steps into the gap at Q1, caught mid-step from screen-left, card in hand, pen out; bubble **"Want to be found?"** (both speakers in frame, lesson 266) | 3.2 | 1.8 | bubble inside 18–522 / 96–720, off both faces; card, pen |
-| 3.2 | kiosk, A (closer) or `front/` plate | MCU | the baker (Don's shoulder edge-left only if it is not a cut shoulder) | baker → Don (screen-left) | the waving hand drops; he turns from the street to Don | — (the hook taken) | 1.2 | baker's face and hand x < 470 |
+3.1 (Don steps into the gap) and 3.2 (the wave drops, Benny turns to Don) are folded into 2.2: Don is already at the
+counter from 2.1, and "Want to be found?" is asked there. Beats 2–3 took 6.0 s and now take 4.0 s; the 2.0 s freed go
+to the Sales Bubble (beat 4), which also takes the queue bubble.
 
-## Beat 4 · 0:09–0:11 · the Sales Bubble (protect 5)
+## Beat 4 · 0:07–0:11 · the Sales Bubble (protect 5) · 4.0 s from 23 Dec (was 2.0); the four states to be re-timed with the queue bubble
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
