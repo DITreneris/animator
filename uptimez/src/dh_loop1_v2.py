@@ -52,7 +52,7 @@ def film(sid, i):
 S1 = [("0.6", 12), ("0.7a", 13), ("0.7b", 6)]
 # 5.2 (the three of them, 0.5 s, no beat) is out after the audits of v3; 5.4, 5.4', 5.4'' (Pam sees the COFFEE SERVICE card) are out: Tomas, 23 Dec
 S4 = [("5.1", [1] + list(range(3, 23)), 2), ("5.3", 25), ("6.1''", list(range(16)) + [15] * 3, 0, 16), ("6.2", 22), ("6.3", 20), ("6.4", 5)]
-S5a = [("7.1a", 7), ("7.1a'", 9, 0, 5), ("7.1b", [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14]), ("7.1c", 5)]
+S5a = [("7.1a", 7), ("7.1a'", 9, 0, 5), ("7.1b", [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14]), ("7.1c", 13, 0, 5)]
 S5b = [("7.4", 11), ("7.5", 12), ("7.6", 16), ("7.7", 6), ("7.8", 25)]
 LAND = list(range(2, 28, 2)) + [40, 58, 76, 88]
 FALLS = [22, 26, 32, 46, 52, 58, 64, 70, 76]
@@ -116,7 +116,10 @@ def build(c):
     call(c); c.shots(1, S1); c.at["hours"] = c.t; c.run = []
     for p, m in FX.later():                                  # Tomas, 23 Dec: time has to pass before the man is at the door
         c.run.append((c.t, m)); c.add("hours", p)
-    c.shots(4, S4); c.shots(5, S5a); L.BUB[0] = False
+    import dh_loop1_talk as TK
+    for j in range(len(TK.STEPS)):                           # v10: he walks in, then the line
+        TK.WALK[0] = j; c.add("in", P.arr(L.frame("5.1", 1, 2)[0]))
+    TK.WALK[0] = None; c.shots(4, S4); c.shots(5, S5a); L.BUB[0] = False
     pop = P.Take(c.takes["pop"])
     for b in (34, 22, 10):
         c.add("tap", P.tap(b, False, "7.2a"))
@@ -169,6 +172,10 @@ def sound(c, wav):
     put(fx.ring(0.71), a["11.7"] + 0.02, 0.35)      # over before the seam: ringing across it clicked in the file
     put(fx.ring(0.40), 0.03, 0.30); put(fx.ring(0.40), a["zoom"] + 0.62, 0.22); put(fx.ring(0.40), a["up"] + 0.02, 0.26); h = a["drop"] + 6.5 / 12          # the opening
     put(fx.whoosh(0.5), h - 0.42, 0.6); put(fx.sweep(900.0, 180.0, 0.32), h - 0.30, 0.18); put(fx.step(), h, 1.0); put(fx.tap(95.0), h + 0.02, 0.8); put(fx.tap(140.0), h + 0.17, 0.35); put(fx.rustle(0.3), a["up"] + 0.1, 0.4)
+    for j in (0, 3, 6):                                      # the walk-in: a big man's feet
+        put(fx.step(), a["in"] + j / 12.0, 0.42)
+    for j in range(5):                                       # the brush on the dead machine
+        put(fx.scratch(0.10), a["7.1c"] + (3 + 2 * j) / 12.0, 0.20)
     put(fx.tap(400.0), a["tap"] + 3.2 / 12, 0.5); put(fx.whirr(0.4), a["tap"] + 0.3, 0.25); put(fx.pop(), a["pop"], 1.0); put(fx.whoosh(0.4), a["pop"] + 0.05, 0.5); put(fx.whoosh(0.85), a["pan"] + 0.1, 0.9)       # the POP
     h = a["land"] + 7.5 / 12; put(fx.whoosh(0.35), h - 0.4, 0.45); put(fx.step(), h, 1.0); put(fx.rustle(0.25), h, 0.9)
     put(fx.rustle(0.5), a["note"] + 0.15, 0.35); put(fx.rustle(0.2), a["lamp"] - 0.15, 0.5); put(fx.key(), a["lamp"], 0.8)
