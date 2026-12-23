@@ -15,3 +15,4 @@ him too. It opens a line of its own: `concepts/wom-house-arc-concept-v1.md`. Bea
 Out: v3's 6c (Otto beaming after the order); his face in 6b and 6c does that work.
 Kept for later: the crack is number 1, because E05 starts from it. Otto believes he drilled well; he says so in *The Interview*.
 Needs: Gemini order 39 as sent (39a's drill, 39b, 39c, 39d). Nothing new to order.
+**Voices:** Ruby `af_sarah`, Vale `bm_george`, the Client as in E01, **Dr. Otto A, `am_puck` 1.0** (Tomas, 23 Dec 14:54; the same voice in *At Three*). The rough v1 already has it.

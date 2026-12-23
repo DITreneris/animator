@@ -1,4 +1,4 @@
-"""WoM #1: the dry lines (Ruby af_sarah, Vale bm_george, Otto = OTTO env, provisional am_puck until Tomas picks; the Client by e01_voices).   KOKORO_DIR=/tmp/kkm python3 wom_01_voices.py [client]"""
+"""WoM #1: the dry lines (Ruby af_sarah, Vale bm_george, Otto am_puck = A, Tomas's pick by ear, 23 Dec 14:54; the Client by e01_voices).   KOKORO_DIR=/tmp/kkm python3 wom_01_voices.py [client]"""
 import os, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "voices01"); os.makedirs(O, exist_ok=True)
 if sys.argv[1:] == ["client"]:
