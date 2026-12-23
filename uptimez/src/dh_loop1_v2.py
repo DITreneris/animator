@@ -50,7 +50,7 @@ def film(sid, i):
 S1 = [("0.3", 11), ("0.4", 18), ("0.5a", 24), ("0.5b", 23), ("0.6", 12), ("0.7a", 13), ("0.7b", 6)]
 # 5.2 (the three of them, 0.5 s, no beat) is out after the audits of v3; 5.4, 5.4', 5.4'' (Pam sees the COFFEE SERVICE card) are out: Tomas, 23 Dec
 S4 = [("5.1", [1] + list(range(3, 23)), 2), ("5.3", 25), ("6.1''", list(range(16)) + [15] * 3, 0, 16), ("6.2", 22), ("6.3", 20), ("6.4", 5)]
-S5a = [("7.1a", 7), ("7.1a'", 5), ("7.1b", [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14]), ("7.1c", 5)]
+S5a = [("7.1a", 7), ("7.1a'", 9, 0, 5), ("7.1b", [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14]), ("7.1c", 5)]
 S5b = [("7.4", 11), ("7.5", 12), ("7.6", 16), ("7.7", 6), ("7.8", 25)]
 LAND = list(range(2, 28, 2)) + [40, 58, 76, 88]
 FALLS = [22, 26, 32, 46, 52, 58, 64, 70, 76]
@@ -160,9 +160,10 @@ def join(c, film):
     open(c.out + "/list.txt", "w").write("".join("file '%s'\nduration %.6f\n" % (c.items[min(k, len(c.items) - 1)][0], 1 / 30.0) for k in idx))
     r = subprocess.run(["ffmpeg", "-i", w, "-af", "loudnorm=I=-15:TP=-2.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; m = json.loads(r[r.rindex("{"):]); gain = -15.0 - float(m["input_i"])
     af = "volume=%.2fdB,aresample=192000,alimiter=limit=0.70:attack=1:release=30:level=false,aresample=48000" % (gain + 1.7)
-    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-r", "30", "-f", "concat", "-safe", "0", "-i", c.out + "/list.txt", "-i", w, "-vf", "scale=540:960:flags=area:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-af", af, "-r", "30",
+    for film, size in ((film, "540:960"), (film.replace(".mp4", "_1080.mp4"), "1080:1920")):       # the check film and the master, from the same 1080 drawings
+      subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-r", "30", "-f", "concat", "-safe", "0", "-i", c.out + "/list.txt", "-i", w, "-vf", "scale=" + size + ":flags=area:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-af", af, "-r", "30",
                            "-frames:v", str(n), "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", film])
-    print(film, n, "frames", round(n / 30.0, 2), "s; loudness in", m["input_i"], "bubble faults", c.bad)
+    print(c.out, n, "frames", round(n / 30.0, 2), "s; loudness in", m["input_i"], "bubble faults", c.bad)
 
 
 if __name__ == "__main__" and sys.argv[1] == "cut":

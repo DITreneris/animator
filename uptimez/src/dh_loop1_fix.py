@@ -49,6 +49,9 @@ class Land(FL.Land):
 
     def __call__(self, i):
         self.after = self.none
+        if i < 17:                                           # on its way: no drips on its rim, they read as little legs (both cold viewers)
+            p = super().__call__(i); q = p.astype(int); m = (np.abs(q - np.array([30, 56, 92])).max(2) < 26).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+            m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))); w = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0)[..., None]; return (p * (1 - w) + self.before * w).round().astype(np.uint8)
         if i < 28:
             return super().__call__(i)
         GROW[0] = float(np.interp(i, [40, 88], [0.0, 1.0]))
@@ -137,8 +140,19 @@ def clock(i):
     return p
 
 
+def black_cuff():
+    """the repairman's hand on the brush: his sleeve is black to the wrist; the paint's white shirt cuff read as somebody else's hand"""
+    import json
+    import dh_gem_tool as GT
+    a = cv2.imread(GT.OUT + ".png", cv2.IMREAD_UNCHANGED); lum = a[..., :3].astype(float).mean(2); flat = np.ptp(a[..., :3].astype(int), axis=2) < 40; m = (lum > 60) & flat
+    m[:, :a.shape[1] // 2] = False; t = np.clip((lum - 60) / 180.0, 0, 1)[..., None]; dark = np.array([38, 30, 28.0]); a[..., :3] = np.where(m[..., None], dark * t + np.array([20, 26, 38.0]) * (1 - t), a[..., :3]).astype(np.uint8)
+    al = a[..., 3:].astype(float) / 255; a[..., :3] = (a[..., :3] * al).round(); buf = np.ascontiguousarray(a); h, w = a.shape[:2]
+    GT._S[:] = [cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, w, h), json.load(open(GT.OUT + ".json"))]; GT._S.append(buf)
+
+
 def setup():
     global old_booth
+    black_cuff(); FL.DRIPS[0] = False
     dp.coffee_run = coffee_run; old_booth = A.d_booth; A.d_booth = booth; fr = L.frame
 
     def frame(sid, *a, **k):                                 # 7.7: the drop off his jaw is the same coffee

@@ -17,6 +17,7 @@ RW, L, dp, O = P.RW, P.L, P.dp, P.L.O
 A5 = P.A5
 Z, CY, X0, N = 3.1, 349.0, 365.0, 4                          # the wide picture: N tiles of 540/Z units
 TW = 540 / Z
+DRIPS = [True]
 PEOPLE_DX = 45                                               # Sofía and Mom step aside: between the throne and the desk
 none = lambda *a, **k: None
 
@@ -116,7 +117,7 @@ def pan(pop, w):
         W = base.shape[1]; o = cv2.warpAffine(p, M, (W, 1920), flags=cv2.INTER_AREA); k = cv2.warpAffine(np.full(p.shape[:2], 255, np.uint8), M, (W, 1920)); base[k > 250] = o[k > 250]
         if FLY[j]:
             x, y, a = FLY[j]; su = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, 1920); c = cairo.Context(su); c.scale(s, s); c.translate(-X0, -(CY - 480 / Z))
-            dp.wet_filter(Ctx(c, 0), x, y, FS[j], a, drips=True)
+            dp.wet_filter(Ctx(c, 0), x, y, FS[j], a, drips=DRIPS[0])
             su.flush(); g = np.ndarray((1920, W, 4), np.uint8, su.get_data()); al = g[..., 3:].astype(np.float32) / 255; base = (g[..., :3] + base * (1 - al)).round().astype(np.uint8)
         layers.append(base)
     n = int(round(len(IDX) * 30 / 12.0)); prev = None
