@@ -1,5 +1,7 @@
 # Good Morning, Ruby: "How to Be a Politician's Wife" · v1 (23 Dec 2026)
 
+> **Moved (23 Dec, 19:42):** this film is now Ruby TV 2: `../../../../ruby-tv/02-suzan/suzan-script-v2.md`.
+
 Tomas, 15:42: "in the armchair Suzan gives Ruby's morning show an interview, how to be a politician's wife?" Everything below is a proposal. About 24 s. Ruby's studio of E02; the screen behind her runs Vale's ad.
 **Mechanism:** the red LIVE lamp. On: she smiles. Off: the truth. **First joke (0:01, no sound):** the lamp lights and her tired face jumps into a smile.
 
