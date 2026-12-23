@@ -33,8 +33,9 @@ On the robot's screen: A BODYGUARD, THE CLIENT, FATHER (E02's recording). Not in
 
 - E05 only **asks** the question. Don does not ask it: he does not understand (his pick A stands). The robot states what it does not know,
   and the viewer is the detective. It is true in its own terms: it found a payment without a recipient.
-- From here each clue shows one thing about the money, and nobody in the film adds them up before E18.
-- **Open, Tomas's pick: who the money is really for.** Until it is picked no later clue is written.
+- **Who it is for (Tomas, 23 Dec):** everything. Don's buyers, Ruby's show, the ring the Client has to build in the club, bribes. **The viewer
+  may never learn the whole of it.** Each later clue shows one true piece; nobody in the film adds them up.
+- So 10d promises a question, not an answer: "unknown" stays the truest word the robot has.
 
 ## Checks before the board
 
