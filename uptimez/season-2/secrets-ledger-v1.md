@@ -23,13 +23,14 @@ written here.** The audience's column says when the viewer learns it. Source: co
 | S12 | **Ruby takes orders from Father** (his LIVE CALL assignments) | E10–E11 | Father; Sofía, E11 (D74) | Sofía stays silent; in E15 she knows what she sees | the Client never knows (D68) | E15, E18 |
 | S11 | **Pam's chip is under her mug, on the Client's side** (D30) | E17 (the lift) | Pam only (D67: nobody else) | — | nobody sees it before E17 | E17 |
 | S13 | **Father's money is dirty** (the club's banded cash; D83, E02) | E02 (the bag slid under the CEO desk at the Client's feet) | Mom and the robot, E02 (Mom sees it through the office glass; "It's MONEY!" / "Is there a receipt?" / "Just record." → RECORDING ●); **Don, E05: the robot shows him the recording (D94)** | the coalition: the human approves, the machine records; the recording is in the robot's memory | nobody but Don sees it before E18; the Client never looks at the bag | E05 (Don sees it), E18 (the arrest) |
+| S14 | **Who the bomb was for** (D103): the politician on the 5th floor; the guards left it on the 6th, behind the coffee machine (*Coming to the Meeting* 3.4a) | *Word of Mouth*, the finale (*The Wrong Floor*) | Father and his guards (always); the politician and Vale from the finale | Father stays silent and calm; the plaster, the crack and a "5" may be planted | **Don, the Client, Pam, Sofía, Mom, Ruby and the robot never learn it**; everyone goes on believing in the $80 repair | *The Wrong Floor*: "Five." |
 
 ## 2. Per character: what they know, by episode
 
 | Who | Knows (from) | Doesn't know | Watch for |
 |---|---|---|---|
 | **Don** | S2 (E07), S7 (E15), S9 (E13) | S1 (he believes), S3, S4, S5 (he thinks the club is a reward), S6, S8, S11 | Don never acts as if he knew he was pitied or that the product is empty |
-| **Father** | S2 (E07), S4 (E04), S5 (E09), S6 (D16), S9 (E13), S12 (his own) | S3, S8, S11 | his reactions stay one small gesture; he never explains |
+| **Father** | S14 (his own), S2 (E07), S4 (E04), S5 (E09), S6 (D16), S9 (E13), S12 (his own) | S3, S8, S11 | his reactions stay one small gesture; he never explains |
 | **The Client** | S1 (*First Search*, D97), S3 (E06), S9 (E13), S10 (E13) | **S6, S12 (never)**, S7 (until E18), S8 is his own, S11 | he must not look at Ruby off air; he must not read the papers |
 | **Sofía** | S1, S4 (her own), S12 (E11), S6 (E15), S7 (guesses, E15) | S5, S8, S11 | her silence in E15 is chosen, not ignorance |
 | **Mom** | S13 (E02, through the office glass) | everything else | the coalition with the robot (D83): "Just record." (E02); she returns for E18 |

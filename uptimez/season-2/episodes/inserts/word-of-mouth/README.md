@@ -21,3 +21,7 @@ Known faults of board v1: the Client wears the badge (D81); Ruby on the phone ha
 Client's phone and the hand on the jar are not drawn; one sparkle sits on Otto's face, not his teeth.
 
 **The series' own story** (Tomas 23 Dec): the tooth, the scandal, crisis management, the politician on the 5th floor, the bomb that was one floor off: [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (v1: `wom-house-arc-concept-v1.md`).
+
+| | |
+|---|---|
+| `scripts/wom-02-toothgate-script-v1.md`, `scripts/wom-03-crisis-management-script-v1.md` | the next two films; boards `wom_toothgate_board_v1.py`; Gemini order 40 |

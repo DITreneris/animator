@@ -86,6 +86,8 @@ Checked against: animator `uptimez-season-2-concept-v3` at `001b424` (concept v3
 | D99 | **Why the Client orders FIND sold** (Tomas 22 Dec: "Client can sell his garages", then "A"): he knows it found him nothing (*First Search*, *The Offer*), but he is a businessman who can sell anything, even his own garages. He sells what sells. It is his motive, not a plot turn: he keeps the garages | *Word of Mouth* canon review R4 | every "Sell him."; ledger S1 |
 | D100 | ***Word of Mouth* #3 BAGELS is AI-1** (Tomas 22 Dec, /grill-me): one film of Vale selling Benny an ad, after E08. The bagel chain goes on with AI-2 after E10 (D96) | *Word of Mouth* grill 2 | G8; *Word of Mouth* #3 |
 | D101 | **Ruby and Vale know from *Word of Mouth* #5 that FIND finds nothing, and stay quiet because it pays** (Tomas 22 Dec, /grill-me) | *Word of Mouth* grill 2 | ledger S1; *Word of Mouth* #5 |
+| D102 | ***Word of Mouth* has a storyline of its own** (Tomas 23 Dec): the Client's tooth, Ruby's scandal, Vale's crisis management, the politician on the 5th floor, the house that falls. Heroes overlap; UptimeZ's story does not change. Vale lives on the 2nd floor, above Dr. Otto; UptimeZ is on the 6th | *Word of Mouth* series arc v2 | inserts between the episodes |
+| D103 | **The bomb was meant for the politician on the 5th floor, not for Don** (Tomas 23 Dec, "leidžiu"): Father's men left it one floor too high. Known only in *Word of Mouth*'s finale. It lifts the 16 Dec pick that nobody ever learns whether the blast was planned, for the viewer only; no finished film changes. The end, taken as recommended: Father, calmly, "Five." | *Word of Mouth* series arc v2 | ledger S14 |
 
 ## 1. Triage of the audit
 

@@ -67,8 +67,11 @@ row: *who the bomb was for*; known by Father and the guards; by the politician a
 - The bomb is never shown working or explained: a hand, a lift button, a number.
 - "Friday. Or I sue." twice so far; a third time only if it pays.
 
-## Open (Tomas)
+## Decided (Tomas, 23 Dec 14:34, "proceed, leidžiu")
 
-1. The end: Father says "Five." (it goes on), or the politician pays and lives?
-2. Does Vale tell anyone, or does he sell the silence to Father?
-3. When it is released: the finale after E17/E18, or before.
+The order of the films; the reveal (D102, D103; ledger S14); the end as recommended: Father says "Five.". Scripts: `scripts/wom-02-toothgate-script-v1.md`, `scripts/wom-03-crisis-management-script-v1.md`.
+
+## Open
+
+1. Does Vale tell anyone, or does he sell the silence to Father?
+2. Whether the finale is released before or after E17-E18 of season 2.
