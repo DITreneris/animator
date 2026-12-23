@@ -12,4 +12,4 @@
   re-tested; motion gate holds and silence OK (28 frames at most), its mouth check not run; seam 0.44/255; loop gate fails only
   L5 (44.87 s is not a whole number of bars; no jump in the sound at the seam); speech recognition reads every line except "Keep him?".
 - **Known:** a thin line by the armchair for about 0.1 s as Don leans (about 1.8 s).
-- **For E04/E05 (D94):** `e02_cctv_v1.py` draws the camera's picture of the bag handover.
+- **For E05 (D94):** `e02_cctv_v1.py` draws the camera's picture of the bag handover.

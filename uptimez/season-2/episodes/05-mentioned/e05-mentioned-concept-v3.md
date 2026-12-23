@@ -8,6 +8,12 @@
 > down at his sticker, then up. The hand row is the drill held (a new row, in place of "guiding cloth"). A patient in the chair
 > would be funnier but is a second person on a 1.5 s plate (load rule): Tomas's pick, not done.
 
+> **23 Dec (Tomas, D94): the robot shows Don the recording from E02 here** (the bag of club money handed over; the shot is ready,
+> `../02-risen/e02_cctv_v1.py`, CAM 06, 1.7 s). This replaces "No twist (D53): nobody learns a secret" below for S13. **Open, Tomas's
+> pick:** where it sits and what Don does with it. Draft (Claude): inside beat 9, on the robot's face screen, about 2 s; Don sees a
+> picture and not a crime ("Great lighting."), so the secret still holds until E18. At 27 s the target of 28 is tight: something from the
+> bottom of the protect list gives way.
+
 v1 and v2 are kept. v3 applies Tomas's "improve" on the outside script coverage and D91 (2), (5)–(8). Everything else is v2: the laptop on Pam's desk counts MENTIONS; SALES = the FIND sticker + the second gold mark on Don's sheet; Dr. Otto is neighbour #2; "Want to be found?". Tier L. **27 s** (target 26–28).
 
 ## What changed from v2, and why
