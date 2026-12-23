@@ -14,3 +14,5 @@ Place: inside *The Fifth Floor* (Vale's first job for him), or alone as a 20 s f
 
 Rules: D104 (no party, country, flag, real slogan or person). Draft voices: Vale bm_george (picked), Mike am_michael, Suzan ef_dora (**both to be picked by Tomas's ear**).
 Code: `wom_cain_ad_v1.py` (animatic on his picture). Missing for the film: her hand taking the glass and throwing (Runway, 1 take), lip sync, a vertical picture of the table.
+
+**v2 (15:58):** `wom_cain_ad_v2.py`, 21.6 s: shots 4 and 5 are the two Runway takes (`runway_cain/README.md`). Still a draft: lip sync, voices of Mike and Suzan not picked, the paintings on the wall differ between shots 1-3 and the takes.

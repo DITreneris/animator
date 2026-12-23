@@ -8,3 +8,6 @@ Seedance 2.6, 720p asked (1080p delivered), 24 fps, no sound. **Real price: 200 
 | r3 wet, green | not made | starts from r2's last frame: task 3370241f-4114-4185-bc60-c48954386543 | waits for Tomas's yes to the price |
 
 Start frames: `k1`, `k2`. The .mp4 files are in his Runway library (this workspace cannot download them): he sends them.
+
+**Tomas, 15:58: both takes are good ("one a medium shot, the other a wide").** In the ad v2: r2 = the medium of "On fire, for you", r1 = the wide with the water, then r1 cropped to Mike wet. The first two seconds of r1 carry r2's flames on his hair, so the fire does not shrink at the cut.
+**Ready to use anywhere:** `mike_burning.webm` (5 s, clear ground) and `mike_burning_loop.webm` (0.75 s, repeats), made by `../cain_burning_key.py`. The wet one exists only seated at the table (r1 from 3.3 s).
