@@ -8,8 +8,8 @@ searching, all walking past.
 
 | Run | Episode | Owner, sign icon | Passers-by (library `characters/npc_walkers/`) |
 |---|---|---|---|
-| 1 | E04 | Benny, the bagel | 1: the waitress (background of 2.1) |
-| 2 | E05 | Dr. Otto, the tooth | 2: the yoga teacher (nervous, toothache) and the mustard man |
+| 1 | E04 | Benny, the bagel | 1: Zoe the waitress, background of 2.1, her screen once in the 2.1b insert; she comes back the other way in beat 10 (still one person) |
+| 2 | E05 | Dr. Otto, the tooth | 2: Mira the yoga teacher (nervous, toothache) and Mr. Mustard |
 | 3 | E06 | Flora, the flower | a crowd of 6: businessman (anniversary), red-coat woman, hipster, baby mom, biker (flowers for his mum), and last the burglar with his loot bag, also searching for flowers (the button) |
 | End | E09 *Popular* | Don's standee | the same crowd comes again and STOPS, at Don's standee, all photographing it; behind them Benny, Otto and Flora wave at nobody. Only Don is ever found (canon: FIND always returns 0) |
 

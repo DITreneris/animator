@@ -7,7 +7,7 @@
 > (Don steps into the gap) is cut and its ~1.8 s goes to the Sales Bubble. (3) The queue bubble "Did you hear about
 > UptimeZ?" moves into the Sales Bubble's imagined queue (3, 0.9–1.55 s). (4) The passer-by comes from a reusable NPC
 > walk sheet (order 31: the Gen Z waitress of the vegan café Downtimes, a nervous yoga teacher of 35, a quiet man in a
-> mustard jacket). Open: who passes in beat 9; their names.
+> mustard jacket). Closed 23 Dec: beat 10 is the same waitress coming back; names are working names in the docs only (Zoe, Mira, Mr. Mustard).
 
 Source of truth: `e04-first-contract-concept-v2.md` (10 beats, protect list). Sets: `set/kiosk-staging-v1.md` (v2
 marks), `split/ceo-office-set-v1.md` (locked V1), `split/split-hall-set-v1.md` (locked D), the twist cut from
@@ -43,7 +43,7 @@ A draft for Tomas: nothing here is decided beyond the concept; the open question
 |---|---|---|---|---|---|---|---|---|
 | 2.1 | kiosk, IC (`set/set_gemini/ic/30a4_ic_don_tilt.jpg`) | MS, phone in FG | Don from behind holding his phone up to Benny (FIND, the bagel, **0 RESULTS**), Benny behind the counter, the BAGELS sign; in the BACKGROUND the waitress walks screen-left between Don and the counter, eyes on her own phone (`characters/npc_walkers/waitress/walk_L_*`, 1000 px tall, x 266–471 at 540) | Don → Benny; Benny → Don's phone, then → the waitress (screen-left); waitress → her phone | Benny sees a customer, looks past Don and waves at her (`quiet`→`palm`, his screen-left hand); she never looks up. Her pass over Benny's face takes a few frames only; his look after her comes once she is past | 2.1b | 1.4 | Don's screen readable at 270; her phone and his wave out of the rail; her feet in the caption zone are allowed (not a story prop) |
 | 2.1b | kiosk, insert over her right shoulder (23 Dec, Tomas: "proceed") | CU, phone in FG | the waitress from behind (hair, ear hoops, shoulder, right hand), her phone, the BAGELS sign behind | her → her phone | her screen: the sign's bagel icon → **0 RESULTS** while she stands in front of the sign itself: the Invisible Customer's rule, shown once in the season (E05, E06, E09 rely on it) | 2.2: she is gone, the wave dies | 0.6 | screen at 540 x 265-462, y 388-720 (shifted 30 px left, `set/set_gemini/insert/33_insert_waitress_shifted.png`); RESULTS above the caption line; Benny is behind the phone |
-| 2.2 | kiosk, IC (same plate) | MS | Don from behind, Benny; the waitress's last step as she passes behind Don's back (she is hidden by him, not cut by the frame edge) | Benny → the street (left), then → Don; Don → Benny | the wave slows and stops (pose hold), his hand drops; Don turns his phone round to Benny (screen away from us) and asks **▸ "Want to be found?"**; Benny turns from the street to Don | the hook taken: Benny's look, same frame | 2.0 | bubble: Don is seen from behind, so the overhead tail onto his bare scalp (`rules-bubbles.md` row, both speakers in frame, lesson 266); box inside 18–522 / 96–720, off Benny's face; the wave hand x < 470 |
+| 2.2 | kiosk, IC (same plate) | MS | Don from behind, Benny; the waitress's last step as she passes behind Don's back (she is hidden by him, not cut by the frame edge) | Benny → the street (left), then → Don; Don → Benny | the wave slows and stops (pose hold), his hand drops; Don turns his phone round to Benny (screen away from us) and asks **"Want to be found?"** (line picked by Tomas 23 Dec); Benny turns from the street to Don | the hook taken: Benny's look, same frame | 2.0 | bubble: Don is seen from behind, so the overhead tail onto his bare scalp (`rules-bubbles.md` row, both speakers in frame, lesson 266); box inside 18–522 / 96–720, off Benny's face; the wave hand x < 470 |
 
 ## Beat 3 · cut 23 Dec
 
@@ -51,11 +51,12 @@ A draft for Tomas: nothing here is decided beyond the concept; the open question
 counter from 2.1, and "Want to be found?" is asked there. Beats 2–3 took 6.0 s and now take 4.0 s; the 2.0 s freed go
 to the Sales Bubble (beat 4), which also takes the queue bubble.
 
-## Beat 4 · 0:07–0:11 · the Sales Bubble (protect 5) · 4.0 s from 23 Dec (was 2.0); the four states to be re-timed with the queue bubble
+## Beat 4 · 0:07–0:11 · the Sales Bubble (protect 5) · 4.0 s, grilled 23 Dec (A: bubble + reaction cut)
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 4.1 | kiosk, A | MS two-shot | Don, the baker, the Sales Bubble | Don → baker; baker → the bubble | four states: empty shop 0–0.45 · magnifier finds it 0.45–0.9 · a queue appears 0.9–1.55 · POP, the contract in Don's hand 1.55–1.9 | the baker's eyes widen at the queue state, same frame (no time for a cut) | 2.0 | the bubble (new `rules-bubbles.md` place row first), off faces and the rail; the bagel icon inside it readable at 270 |
+| 4.1 | kiosk, A | MS two-shot | Don, the baker, the Sales Bubble | Don → baker; baker → the bubble | four states: empty shop 0–0.6 · magnifier finds it 0.6–1.3 · a queue appears with the queue bubble "Did you hear about UptimeZ?" 1.3–2.6 · POP, the contract in Don's hand 2.6–3.2 | 4.2 | 3.2 | the bubble (new `rules-bubbles.md` place row first), off faces and the rail; the bagel icon inside it readable at 270 |
+| 4.2 | kiosk, A (closer) or `front/` plate | MCU | Benny | Benny → where the bubble was (up-left), then → Don | his eyes widen and stay wide (Gemini face, the cast's face library) | — (the hook taken: beat 5's signature) | 0.8 | his face x < 470, above y 720 |
 
 ## Beat 5 · 0:11–0:14 · the signature and the trailing exit (N20)
 
@@ -100,12 +101,14 @@ to the Sales Bubble (beat 4), which also takes the queue bubble.
 
 Silence after the splash; no sound effect on his reaction (§10).
 
-## Beat 10 · 0:28–0:32 · Invisible Customer #2, the stopping hand (protect 1), the loop
+## Beat 10 · 0:28–0:32 · the Invisible Customer comes back (grilled 23 Dec: the same waitress, back the other way), the stopping hand (protect 1), the loop
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
-| 10.1 | kiosk, A | MS | passer-by #2 (Q1), the baker, the sign with the FIND sticker | passer-by → phone; baker → passer-by (left), waving hopefully | hard cut; passer-by #2 caught mid-step, the search sound | 10.2 | 1.3 | sticker and sign whole; the waving hand x < 470 |
-| 10.2 | kiosk, IC (2.1's frame reused: D88 5) | MS, phone in FG | phone, sign + sticker, the baker | passer-by → phone, then away; baker → him leaving | **0 RESULTS** with the same icon; he walks off screen-left; the baker's wave slows and stops (pose hold); hold on 0 RESULTS as the last image | the loop: hard cut to frame 0 (1.1), the sign out of 1.1's crop | 2.7 | phone screen, sign, sticker, the stopping hand |
+| 10.1 | kiosk, A | MS | the waitress again (Zoe), now walking screen-RIGHT, back the way she came, a takeaway cup in her other hand, eyes on her phone; the baker; the sign with the FIND sticker | Zoe → phone; baker → her (right), waving hopefully | hard cut; she is caught mid-step (walk_R + cup, new sheet), the search sound | 10.2 | 1.3 | sticker and sign whole; the waving hand x < 470; her cup and phone out of the rail |
+| 10.2 | kiosk, A (the plate without Don: `set/set_gemini/bagel_kiosk_gemini_picked.jpg`) | MS | the baker, the sign with the FIND sticker, Zoe leaving | baker → her leaving (right) | she walks off screen-right without looking up (no insert: 2.1b showed her screen once); the baker's wave slows and stops (pose hold); the last image is the stopped hand under the sign with the sticker | the loop: hard cut to frame 0 (1.1), the sign out of 1.1's crop | 2.7 | sign, sticker, the stopping hand x < 470 |
+
+> **Open (23 Dec):** with Don gone there is no phone in the foreground at the end, so the film no longer closes on 0 RESULTS. Tomas to pick: the stopped hand as the last image, or the 2.1b insert once more with the sticker added.
 
 ## Timing
 
@@ -146,7 +149,7 @@ Sofía appears only in 9.1/9.3; Father must be placed in 6.2–7.4 if he is in t
     in 9.1's background instead of its own 0.5 s insert. Pick needed.
 11. **The baker's name and look:** concept open 2, but the kiosk library already paints a baker called **Benny** at
     this kiosk (`kiosk-pay-library/`, with Father, Vale and Flora). Is the E04 baker Benny?
-12. **Beat 4 has no reaction cut:** the Sales Bubble takes 1.9 of 2 s, so the baker's reaction is in the same frame.
+12. ~~Beat 4 has no reaction cut~~ (closed 23 Dec: 4.0 s gives 4.2, Benny's reaction CU).
     Accept, or take time from another beat?
 13. **The link shot** (eyes plan §4: over-the-shoulder, both in one frame) is not in v5's four-shot canon and has no
     time here; confirm it stays out.

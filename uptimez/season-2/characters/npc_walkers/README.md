@@ -32,3 +32,11 @@ Twelve more passers-by, drawn walking both ways (cells 1–4 left, 5–8 right; 
 `cap_guy`, `burglar` (mask, loot bag), `mobster` (pinstripe, briefcase: keep apart from Father's bodyguards),
 `pink_sweater_girl`, `green_coat_woman`, `red_coat_woman`, `blonde_trench`, `gym_guy`, `baby_mom`, `businessman`,
 `hipster`, `biker`.
+
+## Working names (Tomas 23 Dec: in the docs only, never on screen)
+
+| Folder | Name | Who |
+|---|---|---|
+| `waitress/` | **Zoe** | Gen Z waitress of the vegan café Downtimes; E04 2.1 and beat 10 (back the other way, a takeaway cup: needs a walk_R sheet with the cup) |
+| `yoga_teacher/` | **Mira** | the nervous yoga teacher of 35; E05 run 2 |
+| `mustard_man/` | **Mr. Mustard** | the quiet man in the mustard jacket; E05 run 2 |
