@@ -11,3 +11,14 @@ Start frames: `k1`, `k2`. The .mp4 files are in his Runway library (this workspa
 
 **Tomas, 15:58: both takes are good ("one a medium shot, the other a wide").** In the ad v2: r2 = the medium of "On fire, for you", r1 = the wide with the water, then r1 cropped to Mike wet. The first two seconds of r1 carry r2's flames on his hair, so the fire does not shrink at the cut.
 **Ready to use anywhere:** `mike_burning.webm` (5 s, clear ground) and `mike_burning_loop.webm` (0.75 s, repeats), made by `../cain_burning_key.py`. The wet one exists only seated at the table (r1 from 3.3 s).
+
+## The hand (v4, shots 2 and 6-7), 23 Dec, 4 s each, 160 credits each (320)
+
+Judged on still frames only; motion not yet seen, the mp4s are not in yet.
+
+| Take | Task | Frames | What happens when | Verdict |
+|---|---|---|---|---|
+| R4 the hand | `2be8b0b5-5143-4d10-b07d-ae60070a80a4` | `43_a_holding` -> `43_b_empty_sad` | 0.8 s the stranger's hand comes in from below, he still holds hers; 1.6 s he shakes the grey sleeve, her palm open and empty, she still smiles; 2.6 s both strangers' hands, she looks at him; last: she looks down, sad | usable |
+| R5 the kiss | `551172c1-dc01-44e8-b6da-61375117e1fc` | from `43_b_empty_sad` | 1.0 s she blows, one heart; 1.9 s the heart is in the candle's flame; 2.7 s it lands on his hair tip; last: a flame on the hair, he smiles on, her eyes wide | usable; the candle's flame is bigger and redder at 1.0 s, before the heart gets there |
+
+1920x1080, 24 fps, 4.04 s (R4 measured; R5 frames are 1920x1080 too).
