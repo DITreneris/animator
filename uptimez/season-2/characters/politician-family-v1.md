@@ -23,6 +23,8 @@ his right half blue, his left half red, a purple tie. Walking right he shows blu
 Consequences: he is no longer an extra. In the Invisible Customer gag (E06) the "businessman, anniversary" becomes him, flowers for his wife, or another extra takes the place. In *Toothgate*'s queue the hipster stands instead.
 
 
+**His age: 62** (Tomas, 15:06: "too young, an infantile face from the front"). Picked sheet: `politician/gemini/40a_sheet_62_picked.jpg` (15:10; the other one lost the smile and the look at the ceiling; its two calm faces are kept). `politician_age.py` lays the older head on the walk.
+
 ## The flat, 5th floor
 `location-pack/politician-flat/flat_work_v1.png` (order 42). A blue corner for camera 1, a red corner for camera 2; between them the purple home nobody films. The same table line as Vale's rooms, so everybody cut at the waist sits in it. The gold frame is always painted empty: the family picture (S15) is laid in by us, never by Gemini.
 Movements: order 41 (seven sheets). The gag: `episodes/running-gags/two-of-him-v1.md`.
