@@ -1,0 +1,12 @@
+SUZAN WALKS - reusable Runway clip (24 Dec 2026)
+Model Seedance 2.6, 9:16, 720p, 5 seconds, sound off.
+First frame: suzan_walk_first.png      Last frame: suzan_walk_last.png  (the same drawing, so the walk loops)
+Upload one, wait until it shows, then upload the other.
+
+PROMPT
+Flat 2D cartoon, clean dark outlines, flat colours, soft simple shading, exactly the drawing style of the given frame. Locked static camera: no zoom, no pan, no cut.
+The woman walks on the spot, as on a treadmill, seen from the side, facing right. She stays in the middle of the frame, at the same size, for the whole clip. A calm, confident, steady walk, two steps per second, all steps equal: heel first, the legs pass each other under the skirt, the far leg and the near leg take turns. The body rises and sinks a little with each step. Her hair and her gold hoop earring swing softly with the steps. Her free arm swings forward and back, relaxed, the elbow almost straight. Her other hand holds the suitcase handle all the time; the brown suitcase rolls behind her, its wheels turn, it trembles a little. She looks straight ahead with a small satisfied smile, the mouth closed. She blinks once at about 2 seconds. The clip ends in exactly the pose it began with.
+Keep her face, hair, hands, green dress, gold belt, green shoes and the suitcase exactly as drawn. The background stays one plain flat magenta colour: no floor, no shadow, no other people, no words.
+
+THE CHECK WHEN IT COMES BACK
+Two legs that really change places; the hand never leaves the handle; two hands with the same fingers; the magenta stays flat; first and last picture the same.
