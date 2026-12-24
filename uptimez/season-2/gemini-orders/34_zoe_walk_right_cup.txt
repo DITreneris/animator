@@ -1,0 +1,21 @@
+ORDER 34 — Zoe (the waitress) walks back to the RIGHT with a takeaway cup: E04 beat 10 (10.1, 10.2)
+Attach, in this order:
+ 1. gemini-orders/s2-npc/34_zoe_walk_R_ref.png  (her four walk frames, already facing right: pose and size reference)
+ 2. characters/npc_walkers/waitress/sheet_32a_picked.jpg  (her character sheet)
+
+PROMPT
+"Redraw the first image as ONE row of four frames of the same girl walking to the RIGHT of the picture, side view,
+same four step poses, same size, same ground line, plain light lavender ground, a thin gap between frames, no text,
+no numbers, no logos, no badges. Flat cartoon style with thick dark-brown outlines, exactly the character of the
+second image: short messy teal hair, ear hoops, nose ring, black t-shirt, green apron, dark rolled jeans, white
+sneakers, the cream tote bag on her shoulder.
+Change only this: her free hand (the one that held the tote strap) now holds a plain white takeaway coffee cup with a
+brown sleeve and a lid, no logo, at waist height, swinging a little with the step. The other hand still holds the
+phone up in front of her face and she looks at its screen, never at the viewer. One hand per arm, five fingers, every
+finger joined to the hand, fingers wrapped round the cup."
+
+CHECK
+- 4 frames, all walking right, the same step cycle as the reference
+- the cup in her hand in every frame, plain (no logo, no text)
+- phone in front of her face, eyes on the screen
+- the same Zoe as the sheet (hair, hoops, apron, tote)

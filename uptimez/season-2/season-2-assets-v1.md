@@ -1,5 +1,7 @@
 # Season 2: what canon we reuse, and what is missing (assets v1, 16 Dec 2026)
 
+> **22 Dec:** the cast's season 2 looks and libraries (Sofía's hands and faces, Don's faces 120-123, the CEO, seated, club manager and ring looks) are listed in plan v4 §1 and uptimez `docs/sofia-library-v3.md`; the wardrobe is D80.
+
 For people and agents about to draw anything for season 2. Read against [`season-2-concept-v2.md`](season-2-concept-v2.md). Checked against the freshest canon: `DITreneris/uptimez` `main` at `741467b` (PR #55 merged: the big hands and the cast pose libraries) and `animator` `main` after #253 (*Coming to the Meeting*: the building is drawn) and #254 (the concept).
 
 **Rule (CANON.md, process v2 rule 9):** nothing marked **missing** below is drawn straight into a shot. A new place gets a set page, a new prop gets a prop sheet (the thing, its black silhouette, at full size and 270 px), a new person gets a character sheet, a new hand job gets a row in `uptimez/docs/rules-hands-and-phones.md`, each approved by Tomas first.

@@ -1,0 +1,1 @@
+Repaint only the robot's white hand on its chest: it points at its own chest with one short rounded finger. Same white robot mitt, flat style, thick dark outlines. Everything else unchanged.

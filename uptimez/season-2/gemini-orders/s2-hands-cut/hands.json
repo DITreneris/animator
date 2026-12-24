@@ -1,0 +1,669 @@
+{
+ "W1_rest": {
+  "sheet": "A",
+  "cell": 1,
+  "x": 540,
+  "pose": "stand",
+  "face": "smile",
+  "jobs": [
+   "relaxed, hanging at her side",
+   "relaxed, hanging at her side"
+  ],
+  "wrists": [
+   [
+    328.8874520198141,
+    1586.146155221662
+   ],
+   [
+    751.1125479801859,
+    1586.146155221662
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W2_mug": {
+  "sheet": "A",
+  "cell": 2,
+  "x": 540,
+  "pose": [
+   5,
+   0,
+   20,
+   140
+  ],
+  "face": "better",
+  "jobs": [
+   "relaxed, hanging",
+   "holds a white coffee mug by its handle at chest height"
+  ],
+  "wrists": [
+   [
+    418.51367412807264,
+    1588.4931004443313
+   ],
+   [
+    831.4399767569648,
+    1182.723688550569
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W3_spoon": {
+  "sheet": "A",
+  "cell": 3,
+  "x": 540,
+  "pose": [
+   -20,
+   -140,
+   -5,
+   0
+  ],
+  "face": "smile",
+  "jobs": [
+   "holds a silver teaspoon up between thumb and index, bowl up",
+   "relaxed, hanging"
+  ],
+  "wrists": [
+   [
+    248.56002324303518,
+    1182.723688550569
+   ],
+   [
+    661.4863258719274,
+    1588.4931004443313
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W4_sheet": {
+  "sheet": "A",
+  "cell": 4,
+  "x": 680,
+  "pose": [
+   -35,
+   -35,
+   -5,
+   0
+  ],
+  "face": "deadpan",
+  "jobs": [
+   "holds a blank white A4 sheet out, thumb on its front, fingers behind",
+   "relaxed, hanging"
+  ],
+  "wrists": [
+   [
+    222.17602958027385,
+    1421.0493017419228
+   ],
+   [
+    801.4863258719274,
+    1588.4931004443313
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W5_point": {
+  "sheet": "A",
+  "cell": 5,
+  "x": 440,
+  "pose": [
+   5,
+   0,
+   30,
+   40
+  ],
+  "face": "sideeye",
+  "jobs": [
+   "relaxed, hanging",
+   "points with the index finger, the other fingers curled"
+  ],
+  "wrists": [
+   [
+    318.51367412807264,
+    1588.4931004443313
+   ],
+   [
+    883.6972946403253,
+    1430.0489867650485
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W6_palm": {
+  "sheet": "A",
+  "cell": 6,
+  "x": 700,
+  "pose": [
+   -30,
+   -50,
+   -5,
+   0
+  ],
+  "face": "charm",
+  "jobs": [
+   "palm up, open, offering",
+   "relaxed, hanging"
+  ],
+  "wrists": [
+   [
+    247.09921838550957,
+    1395.7011057706661
+   ],
+   [
+    821.4863258719274,
+    1588.4931004443313
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W7_napkin": {
+  "sheet": "B",
+  "cell": 1,
+  "x": 680,
+  "pose": [
+   -35,
+   -35,
+   -5,
+   0
+  ],
+  "face": "charm",
+  "jobs": [
+   "holds a folded white napkin out by one corner, between thumb and index",
+   "relaxed, hanging"
+  ],
+  "wrists": [
+   [
+    222.17602958027385,
+    1421.0493017419228
+   ],
+   [
+    801.4863258719274,
+    1588.4931004443313
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W8_tap": {
+  "sheet": "B",
+  "cell": 2,
+  "x": 540,
+  "pose": [
+   -20,
+   -110,
+   25,
+   -115
+  ],
+  "face": "better",
+  "jobs": [
+   "raised, taps the rim of the wine glass with a silver teaspoon held between thumb and index",
+   "holds a stemmed wine glass of red wine by its stem at her chest"
+  ],
+  "wrists": [
+   [
+    162.05906608520007,
+    1243.2923108148404
+   ],
+   [
+    573.1427062542143,
+    1368.0110951110369
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W9_soaked": {
+  "sheet": "B",
+  "cell": 3,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   5,
+   0
+  ],
+  "face": "freeze",
+  "jobs": [
+   "relaxed, hanging",
+   "a closed fist squeezing a soaked napkin, a corner of the napkin showing, drips"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    730.5136741280726,
+    1588.4931004443313
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W10_glass": {
+  "sheet": "B",
+  "cell": 4,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   20,
+   140
+  ],
+  "face": "smile",
+  "jobs": [
+   "relaxed, hanging",
+   "holds a stemmed glass of red wine up by its stem, toasting"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    831.4399767569648,
+    1182.723688550569
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W11_cv": {
+  "sheet": "B",
+  "cell": 5,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   -115
+  ],
+  "face": "deadpan",
+  "jobs": [
+   "relaxed, hanging",
+   "holds a one-page CV flat against her chest, the palm on its back, the thumb on its front edge"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    573.1427062542143,
+    1368.0110951110369
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W12_pen": {
+  "sheet": "B",
+  "cell": 6,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   -115
+  ],
+  "face": "sideeye",
+  "jobs": [
+   "relaxed, hanging",
+   "holds a black pen with a gold clip at her chest, nib down, ready to sign"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    573.1427062542143,
+    1368.0110951110369
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W13_hip": {
+  "sheet": "C",
+  "cell": 1,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   40,
+   -60
+  ],
+  "face": "sideeye",
+  "jobs": [
+   "relaxed, hanging",
+   "on her hip: the knuckles forward, the back of the hand toward us"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    749.6431118213791,
+    1532.7778277191692
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W14_hips": {
+  "sheet": "C",
+  "cell": 2,
+  "x": 540,
+  "pose": [
+   -40,
+   60,
+   40,
+   -60
+  ],
+  "face": "better",
+  "jobs": [
+   "on her hip, knuckles forward",
+   "on her hip, knuckles forward"
+  ],
+  "wrists": [
+   [
+    330.3568881786209,
+    1532.7778277191692
+   ],
+   [
+    749.6431118213791,
+    1532.7778277191692
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W15_one": {
+  "sheet": "C",
+  "cell": 3,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   140
+  ],
+  "face": "fake",
+  "jobs": [
+   "relaxed, hanging",
+   "index finger up beside her shoulder: 'one moment', the other fingers curled"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    829.9417914551286,
+    1170.9622265480668
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W16_thumb": {
+  "sheet": "C",
+  "cell": 4,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   140
+  ],
+  "face": "resigned",
+  "jobs": [
+   "relaxed, hanging",
+   "a thumb up beside her shoulder, the four fingers curled"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    829.9417914551286,
+    1170.9622265480668
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W17_chest": {
+  "sheet": "C",
+  "cell": 5,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   -115
+  ],
+  "face": "contempt",
+  "jobs": [
+   "relaxed, hanging",
+   "her palm flat on her chest: 'me?'"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    573.1427062542143,
+    1368.0110951110369
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W18_lapel": {
+  "sheet": "C",
+  "cell": 6,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   -115
+  ],
+  "face": "better",
+  "jobs": [
+   "relaxed, hanging",
+   "pinches the edge of her jacket's lapel between thumb and index, straightening it"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    573.1427062542143,
+    1368.0110951110369
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W19_button": {
+  "sheet": "D",
+  "cell": 1,
+  "x": 440,
+  "pose": [
+   -5,
+   0,
+   40,
+   40
+  ],
+  "face": "sideeye",
+  "jobs": [
+   "relaxed, hanging",
+   "presses a round button on a small grey wall panel with the index fingertip"
+  ],
+  "wrists": [
+   [
+    249.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    920.316002674306,
+    1376.5047613228976
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W20_phone": {
+  "sheet": "D",
+  "cell": 2,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   -115
+  ],
+  "face": "deadpan",
+  "jobs": [
+   "relaxed, hanging",
+   "holds a phone upright at her chest, the screen toward her: palm behind, thumb at its lower edge"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    573.1427062542143,
+    1368.0110951110369
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W21_wave": {
+  "sheet": "D",
+  "cell": 3,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   25,
+   140
+  ],
+  "face": "charm",
+  "jobs": [
+   "relaxed, hanging",
+   "a small wave: palm toward us, fingers together"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    829.9417914551286,
+    1170.9622265480668
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W22_stop": {
+  "sheet": "D",
+  "cell": 4,
+  "x": 540,
+  "pose": [
+   -25,
+   -140,
+   -5,
+   0
+  ],
+  "face": "contempt",
+  "jobs": [
+   "palm out toward us, fingers together: stop",
+   "relaxed, hanging"
+  ],
+  "wrists": [
+   [
+    250.05820854487138,
+    1170.9622265480668
+   ],
+   [
+    661.4863258719274,
+    1588.4931004443313
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W23_bag": {
+  "sheet": "D",
+  "cell": 5,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   5,
+   0
+  ],
+  "face": "smile",
+  "jobs": [
+   "holds a small burgundy handbag down by its handle",
+   "relaxed, hanging"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    730.5136741280726,
+    1588.4931004443313
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ },
+ "W24_shush": {
+  "sheet": "D",
+  "cell": 6,
+  "x": 540,
+  "pose": [
+   -5,
+   0,
+   15,
+   160
+  ],
+  "face": "better",
+  "jobs": [
+   "relaxed, hanging",
+   "an index finger to her lips: shush"
+  ],
+  "wrists": [
+   [
+    349.48632587192736,
+    1588.4931004443313
+   ],
+   [
+    763.4730281802063,
+    1176.234040236785
+   ]
+  ],
+  "feet": 2050,
+  "s": 4.0
+ }
+}

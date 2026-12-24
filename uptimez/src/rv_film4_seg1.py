@@ -72,9 +72,10 @@ def spec_11c(u):
     return sp
 
 
-def spec_11b1(u):
+def spec_11b1(u, v_fn=None):
     sp = A1.s11b1()
-    v = 0.56 + 0.44 * ease_out(u)                    # v1b: the cut lands mid-throw (from 0 his head was cut by L's edge)
+    v = 0.56 + 0.44 * ease_out(u) if v_fn is None else v_fn(u)   # v1b: the cut lands mid-throw (from 0 his head was cut
+                                                     # by L's edge); v_fn: opt-in (E16 v11) another throw curve
     lean = A1.LEAN_B * ease_out(0.5 + 0.5 * u)
     sp["state"] = dict(sp["state"], throne_lean=lean)
     sp["behind"] = [lambda k: A1.gripper(k, lean, press=3)]
@@ -93,7 +94,8 @@ def spec_11b1(u):
     return sp
 
 
-def spec_11b2(u):
+def spec_11b2(u, warp=None):
+    """warp: opt-in (E16 v11): fn(k, draw) drawing Don's landing through a smooth vertical warp (head and legs late)"""
     sp = A1.s11b()
     lean = A1.LEAN_B * math.exp(-4.0 * u) * math.cos(9.0 * u)   # the seat rocks back toward level
     sp["state"] = dict(sp["state"], throne_lean=lean)
@@ -101,6 +103,10 @@ def spec_11b2(u):
     bounce = -7 * math.sin(math.pi * seg(u, 0.0, 0.45))
 
     def draw(k):
+        if warp is not None:
+            p2.report(k, B.DON_FLOOR[0] + 70, B.DON_FLOOR[1] + 4, 0.45, u=0.0)
+            return warp(k, lambda k_: {"don": rpo.don_on_back(k_, *B.DON_FLOOR, 0.60, "B", cup=False,
+                                                                arm=(-8, 0, 8, 0))["head"]})
         k.c.save(); k.c.translate(0, bounce)
         try:
             p2.report(k, B.DON_FLOOR[0] + 70, B.DON_FLOOR[1] + 4, 0.45, u=0.0)

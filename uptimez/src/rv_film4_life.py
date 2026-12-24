@@ -50,10 +50,15 @@ def drift_image(im, t, dur):
     u = min(1.0, max(0.0, t / max(dur, 1e-6)))
     e = u * u * (3 - 2 * u)
     f = 1 + DRIFT * e
-    w, h = im.size
+    import rv_scale
+    q = rv_scale.S[0]                                    # 21 Dec, the 1080 master: the 540 crop box (as PIL rounds it)
+    w, h = im.size[0] // q, im.size[1] // q              # times q, so both builds frame the key the same
     cw, ch = w / f, h / f
     x0, y0 = (w - cw) / 2 + 1.5 * e, (h - ch) / 2
-    return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((w, h), Image.LANCZOS)
+    if q == 1:
+        return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((w, h), Image.LANCZOS)
+    box = tuple(int(round(v)) * q for v in (x0, y0, x0 + cw, y0 + ch))
+    return im.crop(box).resize((w * q, h * q), Image.LANCZOS)
 
 
 def _breathe(fn, phase, t, who, blink=False):

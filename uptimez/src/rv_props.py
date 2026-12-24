@@ -368,6 +368,9 @@ SCREENS = {"POSITION VACANT": ["POSITION", "VACANT"], "NOTED.": ["NOTED."], "UPT
            "APPROVER: CEO": ["APPROVER:", "CEO"]}
 
 
+CEO_FACE = [1.0]     # opt-in: the scale of Don's face on APPROVER: CEO (1.0 draws as before)
+
+
 def screen(k, x, y, r, kind, shape="round", face_fn=None, pad=1.55):
     """Every screen of the episode in one drawing: the robot's face (round) and the machine's panel (rect). The type
     fills the screen so it reads at 270 px (cold round 4: "unreadable", "covers its face")."""
@@ -392,10 +395,13 @@ def screen(k, x, y, r, kind, shape="round", face_fn=None, pad=1.55):
         for t, fs, yy in (("SALARY", r * 0.26, y - r * 0.38), ("$0", r * 0.95, y + r * 0.40)):
             c.set_font_size(fs); e = c.text_extents(t); c.move_to(x - e.width / 2 - e.x_bearing, yy); c.show_text(t)
         c.restore(); return
-    ty = y - (r * 0.30 if face else 0)
+    fb = CEO_FACE[0] if face else 1.0                       # 21 Dec, opt-in (outside review 2: Don's face +35 %)
+    ty = y - (r * 0.30 if face else 0) - (r * 0.12 * (fb - 1.0) / 0.35 if face else 0)
     c.select_font_face("Inter", 0, 1); c.set_source_rgb(*SCREEN_INK)
     width = (pad if shape == "round" else 2.2) * r          # pad: opt-in (props v2, 14 Dec: 1.40, wider margins)
     size = r * (0.58 if len(lines) == 1 else 0.40 if len(lines) == 2 else 0.31)
+    if face and fb != 1.0:
+        size *= 0.80
     c.set_font_size(size)
     wmax = max(c.text_extents(t).width for t in lines)
     if wmax > width:
@@ -406,8 +412,9 @@ def screen(k, x, y, r, kind, shape="round", face_fn=None, pad=1.55):
         c.show_text(t)
     if face:
         if face_fn:                                          # v2 (both reviews: the pictogram "a baby's head"): Don's
-            c.save(); c.arc(x, y + r * 0.45, r * 0.36, 0, 2 * math.pi); c.clip()        # rig head, clipped
-            face_fn(k, x, y + r * 0.45, r * 0.36); c.restore()
+            fy, fr = y + r * (0.45 - 0.08 * (fb - 1.0) / 0.35), r * 0.36 * fb
+            c.save(); c.arc(x, fy, fr, 0, 2 * math.pi); c.clip()        # rig head, clipped
+            face_fn(k, x, fy, fr); c.restore()
         else:
             _don_face(c, x, y + r * 0.45, r * 0.30)
     c.restore()

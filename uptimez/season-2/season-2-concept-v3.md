@@ -39,6 +39,8 @@ Restored from backup at the bottom of a company the Client now runs, Don sells *
 | D17 | Her show is **GOOD MORNING, RUBY!** ("Your morning. Her version."): a prestige American morning show, chaos under a perfect smile. Ruby red, champagne gold, warm cream; the city at sunrise; the LIVE light is a comic switch (ON AIR / OFF AIR) |
 | D18 | Her look and hands are built: look v7 (B) + Ruby v2 (smile, six faces, three shots); the gold watch always on; 25 hand poses in `characters/ruby_library/` |
 | D19 | Recaps of earlier events are her broadcasts, 2–3 s on the office TV, after the 0:01 joke |
+| D30 | **Sofía's season 2 look** (21 Dec, Tomas: she competes with Ruby; no pearls): the Gemini library look (`uptimez/the-blueprint/rough_work/pic_hands/sofia_gemini/library_v1`, `library_v2` D/S/T/W): charcoal suit, high ponytail, red drop earrings, pendant; her hands from those libraries. The rig's pearls are not used in season 2 |
+| D29 | **How Ruby asks** (21 Dec, Tomas): she asks questions, but she is not curious. They are leading questions that already hold the answer she wants for her story; the joke is a guest's answer that doesn't fit her version, and the smile stays. **Ruby never asks Don anything**: her questions go only to people who fit her story |
 
 ### The first three episodes (16 Dec grill)
 
@@ -162,3 +164,9 @@ Missing and existing in full: [`season-2-assets-v1.md`](season-2-assets-v1.md); 
 1. Tomas's picks on O15–O17 (the ring, the first opponent, the papers), then the rest when their episodes come.
 2. The STORYLINE rows of §6.
 3. One outside coverage of v3, triaged (process v2, stage 0.5).
+
+## Parked ideas (not decisions)
+
+| Since | Idea | For |
+|---|---|---|
+| 21 Dec, Tomas | **The Client fixes Ruby's tilting camera.** R3's E01 gag, kept for later: live on air her studio camera slowly tilts 15–20°; the Client takes his screwdriver, one turn on the camera mount, *click*, the picture is level; Ruby's real smile for half a second | the episode where the Client comes to Ruby's show (D22) |

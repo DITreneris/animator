@@ -115,10 +115,15 @@ CUP_BILL_DX = 6                                                                 
 
 CUP_P4 = [False]                                                                                      # stage 9 audit 4: 10 % wider, a dark inner rim, the coin 15 % bigger
 
+CUP_ROT = [0.0]; CUP_PIVOT = [(0.0, 0.0)]                                                   # v6 P2 shot 9 (opt-in): the cup's turn (rad) about a point (parent px)
+
+
 def cup(c, x, y, k=1.0, state='empty'):
     """A worn paper cup, no logo (G2 audit: Hoody's world poor and used): a dented rim, a crease, a coffee ring.
     (x, y) = the bottom middle. state: empty / coin (tilted in the mouth) / bill (folded, standing out of it)."""
-    c.save(); c.translate(x, y); c.scale(k * (1.1 if CUP_P4[0] else 1), k)
+    c.save()
+    if CUP_ROT[0]: c.translate(*CUP_PIVOT[0]); c.rotate(CUP_ROT[0]); c.translate(-CUP_PIVOT[0][0], -CUP_PIVOT[0][1])   # v6 P2 shot 9 (opt-in): the cup turned over about the fist
+    c.translate(x, y); c.scale(k * (1.1 if CUP_P4[0] else 1), k)
     body = lambda: (c.move_to(-56, -150), c.line_to(-30, -147), c.line_to(-18, -140), c.line_to(-4, -148), c.line_to(56, -150),
                     c.line_to(42, 0), c.line_to(-42, 0), c.close_path())
     ell(c, 0, -150, 58, 13 * (1.35 if CUP_P4[0] else 1)); fs(c, hx('3b3330'), 5)                         # the dark mouth (behind); audit 4: its ellipse more open
@@ -139,10 +144,13 @@ def cup(c, x, y, k=1.0, state='empty'):
     c.restore()
 
 
+SIGN_DY = [0.0]                                                                             # v6 opt-in (round 2, Tomas Q2 A): the sign raised (px) out of the apps' caption zone; v5: 0
+
+
 def sign(c, x, y, k=1.0):
     """ANYTHING HELPS on a torn cardboard flap: hand lettered in marker, a fold line, a torn corner, a water stain.
     (x, y) = the bottom middle, leaning on his knee."""
-    c.save(); c.translate(x, y); c.scale(k, k); c.rotate(-.05)
+    y = y - SIGN_DY[0]; c.save(); c.translate(x, y); c.scale(k, k); c.rotate(-.05)
     c.move_to(-150, 0); c.line_to(-156, -150); c.line_to(-120, -158); c.line_to(-80, -150); c.line_to(-20, -160); c.line_to(60, -152)
     c.line_to(118, -160); c.line_to(132, -140); c.line_to(156, -146); c.line_to(150, -60); c.line_to(158, -4); c.line_to(100, 6); c.line_to(40, -2); c.close_path()
     fs(c, hx('c3925a'), 6)

@@ -1,0 +1,17 @@
+Make ONE sheet of 12 heads, 4 across and 3 down, exactly like the attached don_faces_30-41.png: the same paper background, the same head, headset, curl, navy vest, flag tie and badge in every cell, the same size and framing per cell, and a short red label in each cell's top-left corner (the number and the name given below). Only the face (eyes, eyebrows, mouth, and tears or blush where named) changes from cell to cell. The face style is his own, as in don_faces_30-41.png: white eyes with a thick dark outline and round dark pupils, short thick dark brows, a simple mouth, no nose. Where a face says 'same', it keeps the eyes and brows of the cell before it EXACTLY and changes only the mouth. Where a face names a gaze, both pupils look that way (left and right as you look at the picture).
+
+The 12 cells, left to right, top to bottom:
+1. "90 GLANCE AT MUG": neutral, a little puzzled; mouth closed. Gaze: both pupils DOWN and to the LEFT.
+2. "91 BUSTED LOOKING DOWN": caught: wide round eyes, brows raised high, teeth clenched to one side. Gaze: both pupils DOWN.
+3. "92 ENVY LEFT": envy: brows angled down to the nose, lower lids raised, clenched teeth. Gaze: both pupils to the LEFT of the image.
+4. "93 BUSTED LEFT": caught: wide round eyes, brows raised high, teeth clenched to one side. Gaze: both pupils to the LEFT of the image.
+5. "94 SUSPICION DOWN RIGHT": half-lidded eyes, one brow raised high, the other flat; mouth closed. Gaze: both pupils DOWN and to the RIGHT.
+6. "95 SUSPICION UP": half-lidded eyes, one brow raised high, the other flat; mouth closed. Gaze: both pupils straight UP.
+7. "96 RELIEF WATCHING": relief: soft raised brows, a relaxed open smile, the eyes open. Gaze: both pupils to the RIGHT of the image.
+8. "97 PLEASED DOWN": pleased: soft brows, a closed smile. Gaze: both pupils DOWN.
+9. "98 PLEASED UP": pleased: soft brows, a closed smile. Gaze: both pupils straight UP.
+10. "99 SHOCK READING": eyes wide but with brows up and small pupils, mouth a small 'o' (not a scream). Gaze: both pupils UP and to the RIGHT.
+11. "100 CONCENTRATE DOWN": concentrating: the tip of the tongue out at one corner of the mouth, brows level (NOT down to the nose). Gaze: both pupils DOWN and to the LEFT.
+12. "101 THAT'S ME?": amazed: brows up, mouth a small 'o'. Gaze: both pupils straight UP.
+
+Return one picture the size and layout of don_faces_30-41.png.

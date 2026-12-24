@@ -24,6 +24,8 @@ ON = [True]
 RUN_SIGN = -1                    # a run of shots on one setup drifts as ONE shot (a slow pull out over the run): a drift
                                  # per shot ended each at another size than the next began (a jump at every cut)
 _RUNS = {}
+RUN_LEN = {}                     # opt-in (E16 v11): sid -> its old length, so a re-timed shot leaves its run's drift (and
+                                 # every other shot in the run) as before
 
 
 def runs():
@@ -34,7 +36,7 @@ def runs():
     order = []
     for a in range(1, 8):
         m = importlib.import_module("rv_film4_act%d" % a)
-        order += [(sid, dur) for sid, dur, _ in m.SHOTS]
+        order += [(sid, RUN_LEN.get(sid, dur)) for sid, dur, _ in m.SHOTS]
     i = 0
     while i < len(order):
         j = i
@@ -61,6 +63,8 @@ def drift(L, sp, sid, t, dur):
         return L.drift(sp, sid, t, dur)
     keep = L.SIGN.get(sid)
     L.SIGN[sid] = RUN_SIGN
+    if sid in RUN_LEN:                                    # a shot re-timed inside its run plays the run's old stretch
+        t = t * RUN_LEN[sid] / max(dur, 1e-6)
     try:
         return L.drift(sp, sid, r[0] + t, r[1])
     finally:

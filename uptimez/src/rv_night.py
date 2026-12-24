@@ -102,7 +102,8 @@ def _shape_alpha(cam, draw, day=None):
     """One shape alone on a transparent frame, for its rim. day (v4, opt-in): the finished day frame's rgb; then only
     the part of the shape still seen in it counts (v4's first stills: the rim was drawn over Don standing in front of
     the throne)."""
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
+    import rv_scale
+    s = rv_scale.surf()
     c = cairo.Context(s); k = kit.Ctx(c, 0)
     c.save(); sb.view(c, *cam); draw(k); c.restore()
     a = _arr(s)
@@ -128,13 +129,15 @@ GLASS_HI = [0.22]    # v4: the door glass highlights (0.22 as v3; the review: "t
 
 def _falloff(cam, lights, shape):
     """1 at a light source, falling to 1 - FALLOFF far from every one. lights: [(world x, world y, world radius, k)]."""
+    import rv_scale
+    q = rv_scale.S[0]
     fx, fy, z = cam
     h, w = shape
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
     L = np.zeros((h, w))
     for x, y, r, kk in lights:
-        sx, sy = 270 + (x - fx) * z, 480 + (y - fy) * z
-        L = L + kk * np.exp(-(((xx - sx) ** 2 + (yy - sy) ** 2) / (2 * (r * z) ** 2)))
+        sx, sy = (270 + (x - fx) * z) * q, (480 + (y - fy) * z) * q
+        L = L + kk * np.exp(-(((xx - sx) ** 2 + (yy - sy) ** 2) / (2 * (r * z * q) ** 2)))
     return 1.0 - FALLOFF[0] * (1.0 - np.clip(L, 0, 1))
 
 
@@ -155,11 +158,13 @@ def moon_patch(c, cam, door=(22, 392, 150, 408), floor=800, length=260, col=(0.6
 def grade(s, cam, floor_y, glows=(), rim=None, lights=(), after=None, people=None):
     """The night grade on a finished 540x960 day frame (in place). floor_y: the floor line's y in this frame.
     glows: [(world x, world y, rx, ry, colour, alpha)]; rim: a draw(k) whose shape keeps a warm rim."""
+    import rv_scale
+    q = rv_scale.S[0]
     a = _arr(s)
     rgb = _rgb(a)
     rim_al = _shape_alpha(cam, rim, rgb) if (rim is not None and RIM_SEEN[0]) else None
     wall = _near(rgb, kit.WALL)
-    yy = np.arange(rgb.shape[0])[:, None]
+    yy = np.arange(rgb.shape[0])[:, None] / float(q)           # rows in 540-frame pixels
     floor = np.maximum(_near(rgb, DAY_FLOOR), wall * (yy >= floor_y + 2))   # below the stage's floor the paint is WALL
     wall = wall * (yy < floor_y)
     floor = floor * (yy >= floor_y - 1)
@@ -178,7 +183,8 @@ def grade(s, cam, floor_y, glows=(), rim=None, lights=(), after=None, people=Non
         FALLOFF[0] = keep
         sh = (cl["shade"] * Lmap * fg)[..., None]
         out = out * (1 - sh) + out * np.array(COOL) * (1 - 0.35) * sh / (1 - 0.35) * 0.80 + 0 * sh
-        dx, dy = cl["key"]                                   # the rim: fg edges whose neighbour toward the key is not fg
+        dx, dy = cl["key"]
+        dx, dy = dx * q, dy * q                                   # the rim: fg edges whose neighbour toward the key is not fg
 
         def shifted(a, sx, sy):
             n = np.zeros_like(a)
@@ -199,9 +205,9 @@ def grade(s, cam, floor_y, glows=(), rim=None, lights=(), after=None, people=Non
             col = np.array(cl["rim"])
             out = 1 - (1 - out) * (1 - col * lit)                # screen: it brightens, never darkens
         out = out * (1 - rim[..., None]) + np.array(cl["rim"]) * rim[..., None]
-    end = int(round(480 + (s4.F + 160 - cam[1]) * cam[2]))   # below the stage's last floor row: plain night floor
+    end = int(round((480 + (s4.F + 160 - cam[1]) * cam[2]) * q))   # below the stage's last floor row: plain night floor
     if FLOOR_END[0] and 0 < end < rgb.shape[0]:
-        out[end - 2:] = np.array(NIGHT_FLOOR)
+        out[end - 2 * q:] = np.array(NIGHT_FLOOR)
     a[:, :, 2] = (out[:, :, 0] * 255).round().astype(np.uint8)
     a[:, :, 1] = (out[:, :, 1] * 255).round().astype(np.uint8)
     a[:, :, 0] = (out[:, :, 2] * 255).round().astype(np.uint8)
@@ -226,9 +232,10 @@ def grade(s, cam, floor_y, glows=(), rim=None, lights=(), after=None, people=Non
     c.restore()
     if rim is not None:
         al, seen = rim_al if rim_al is not None else (_shape_alpha(cam, rim), 1.0)
-        sh = np.zeros_like(al); sh[3:, 3:] = al[:-3, :-3]
+        o3 = 3 * q
+        sh = np.zeros_like(al); sh[o3:, o3:] = al[:-o3, :-o3]
         edge = np.clip(al - sh, 0, 1) * 0.85 * seen             # the shape's own edge, kept only where it is seen
-        r = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960); ra = _arr(r)
+        r = rv_scale.surf(); ra = _arr(r)
         w = bp.NIGHT_WARM
         for i, v in ((2, w[0]), (1, w[1]), (0, w[2])):
             ra[:, :, i] = (edge * v * 255).round().astype(np.uint8)  # premultiplied

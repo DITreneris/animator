@@ -22,13 +22,14 @@ import rv_board4_act5 as A5
 import rv_board4_act2 as A2
 import rv_board4 as B
 
-V = "v8"
+V = "v9"
 ease, seg = F.ease, F.seg
 
-SHOTS = [("5.1", 1.07, []), ("5.2", 1.20, []), ("5.3", 1.20, []), ("5.4", 1.00, []), ("5.6", 0.80, []),
-         ("5.8", 0.80, []), ("5.8b", 1.82, [("5.8b_don", 0.15, "don")]), ("5.9", 0.80, []),
+SHOTS = [("5.1", 1.07, []), ("5.2", 1.20, []), ("5.3", 1.00, []), ("5.4", 1.00, []), ("5.6", 0.80, []),
+         ("5.8", 0.80, []), ("5.8b", 1.55, [("5.8b_don", 0.15, "don")]), ("5.9", 0.80, []),
          ("5.10", 2.20, [("5.10_don", 0.15, "don")])]
 THRONE_PIVOT = (430, 478)
+DON_58B_DX = 12.0                 # v9 (outside review 2: the lever's red knob "out of his hip"): covered by him
 ROLL_FROM = 330.0               # 5.2 v6: it enters at the W frame's left edge (361): half of it already in
 ROLL_T = 0.55                   # the roll, then the brake
 OVERSHOOT = 4.0                 # v7: it runs past its mark and back (world units)
@@ -199,6 +200,7 @@ def beats(sid, t, dur):
         ctx.append(patch(A5, "_gemini_54", wrap))
         return None, ctx
     if sid == "5.8b":                                         # v2: the look to the robot, "Excellent" (a small nod), a pause,
+        ctx.append(patch(A5, "DON_T", lambda keep: (keep[0] + DON_58B_DX, keep[1])))   # v9: his hip over the knob
         if t < 0.15:                                          # "margins" (a slower, bigger nod), then the smug reward
             face, nod = "neutral", 0.0
         elif t < 1.35:

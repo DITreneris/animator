@@ -1,0 +1,23 @@
+ORDER 35 — E04 10.2, the film's last image: Benny searches for himself (Tomas 23 Dec)
+Attach, in this order:
+ 1. gemini-orders/s2-e04/35_benny_self_search_work.png  (the work frame, 1080x1920)
+ 2. characters/new_faces_library/bodies_v2/benny_01-08.jpg  (Benny's sheet: style and character)
+Script: episodes/04-first-contract/e04_benny_self_search_v1.py
+
+PROMPT
+"Edit the first image. Keep the frame exactly: 1080x1920 vertical, the same kiosk, the BAGELS sign, the shelves, the
+counter and the floor, nothing moved, nothing added.
+Repaint only the baker (the same man as in the second image, same white cap, apron and red neckerchief):
+he holds HIS OWN phone up in his right hand at the height of his face, the screen turned towards us, exactly where the
+phone is now. His hand holds it properly: palm and fingers behind the phone, four fingertips curling round its far
+edge, the thumb along the near edge, low, below the red "0". His other hand rests on his chest. He looks DOWN at the
+phone screen with a deflated face: eyebrows raised in the middle, mouth a small flat line, the smile gone. He is not
+looking at the viewer.
+Do NOT change the phone screen at all: keep the bagel picture, the big red "0" and "RESULTS" exactly as they are, same
+size and place, nothing drawn over them. No new text, no badges, no logos."
+
+CHECK
+- the screen pixel-identical, not covered by a finger
+- one right hand round the phone (fingers behind, thumb low), the other hand on his chest
+- his eyes on the phone, a deflated face, not smiling
+- the sign, kiosk and floor unchanged; nothing new on the sign (the FIND sticker is added later in code)

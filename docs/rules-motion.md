@@ -40,7 +40,7 @@ Two characters, or two limbs of one, never start on the same frame: 2–4 frames
 - The sound on the contact frame or one frame after, never before ([`rules-sound.md`](rules-sound.md)).
 - Do not cut on the contact frame: contact, hit-stop, then the cut in the settle, or the reaction 4–8 frames later.
 
-## 7. Life in a hold is never a loop (One Star V33m, lesson 303)
+## 7. Life in a hold is never a loop (One Star V33m, lesson 309)
 
 - People: no hand-held camera, no sway cycle. The speaker moves on the loud syllables of the take and is calm between words; breath is slow (~3.5 s) and in the chest only.
 - Camera: still on people; a motivated move only (a snap on a hit, a push on a reveal). An insert gets one slow push one way, 5–6 % over its length; 3 % reads as frozen to `motion_gate.py`.

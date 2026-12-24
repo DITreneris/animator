@@ -1,4 +1,4 @@
-# The Big Bang (E17): working process v1.1 (16 Dec; v1.1 19 Dec)
+# The Big Bang (E17): working process v1.3 (16 Dec; v1.1 19 Dec; v1.2 20 Dec: §7, board v4; v1.3 20 Dec: §8, P7b motion)
 
 This file governs the work on E17 *The Big Bang* from today until the master. It is written on the
 series process ([`../series/production-process-v2.md`](../series/production-process-v2.md)) and on E16's
@@ -134,6 +134,7 @@ terrace's numbers (D17, **locked 16 Dec**) and B1's three stages if the script k
 | R8 | Father stays deniable | "Did Father plan it?" → *uncertain* is the pass; *yes* is a fail | the line is changed, not the staging |
 | R9 | Dark comedy, not slapstick | "What was the funniest moment?" — if everyone names the explosion, the film has failed | back to the script |
 | R11 | **P10 the Client chooses Father** | "Who did the Client go to after the blast, and why?" → *Father: the money* | his head-turn from Don's shoes to Father, held |
+| | *20 Dec, Tomas: R11 dropped as a must (failed with 2 AI viewers; the exit already shows the Client leading Father out). P7 starts with segment 1 while S3 (people with sound) runs alongside; P5 only for the shots that need new sets or props* | | |
 | R10 | Pace | "Where did it get slow?" | trim at the script |
 
 ## 5. What every stop sends
@@ -149,3 +150,73 @@ terrace's numbers (D17, **locked 16 Dec**) and B1's three stages if the script k
 A master that passes every gate, read correctly by three cold viewers on the protect list (P1–P9), judged
 funny at the end by the talking-board people, with the ledger showing every over-budget version's reason,
 every picture made for it in the repo, and nothing approved broken on the way.
+
+## 7. P4b: board v4 (20 Dec; Tomas: "įžanga užsitęsia ... plan detailed, įtrauk į procesą")
+
+Source: outside audit 2 of board v3 (7.2/10, "Reikalinga V4") and Tomas's own read: the opening drags. Triage in
+the chat of 20 Dec (OK / partial / fail / disagree). The causes behind most points: (1) **no state is kept per shot**
+(the page, the Client's soot, the room after the bang are drawn shot by shot), (2) **the opening and the cause chain
+run long and unclear**, (3) **15 shots are still still keys** (that is P5/P6 work, not this pass). Board budget: 2;
+v3 was the third, v4 is the fourth (over budget: the reason is this audit and the shots made on 19 Dec).
+
+Order: each step is built, shown as stills or a strip, and waits for his word before the next.
+
+| # | Step | What changes | Output (shown first) | Pass | Stop |
+|---|---|---|---|---|---|
+| **V4.1** | The opening, ~12.8 → ~7.5 s | 1.1a starts with the bill already burning, the cigar lit within 1.0 s (cut 2.4 → 1.0); 1.2's take sped up between its beats (×1.8–2): the bill let go → the hem catches → **one** stamp (the second cut); a 4-frame punch-in (×1.3) on the stamp with a hit; 1.3 the gap between "I will kill him." and "He never pays for anything." 0.5 → 0.15 s, the shot ends on the line. No smoke at the start (it would give the ending away) | a 10 fps strip and the 8 s clip with sound | the first physical action in frame by 0.3 s and the bill on the shoe by ~1.5 s (lesson: the first joke by 0:01); 2 cold agents on the strip tell back "the old man burns the bill, drops it, the other stamps it out"; the takes are never cut inside a word | **S3a** |
+| **V4.2** | One STATE per shot, and a gate | `bb_state.py`: per shot the page (`offer` / `offer_signed`), the Client (`clean` / `soot`), the room (`whole` / `blown`), Don (`there` / `shoes`); every key and clip lists the state it shows; `state_gate` fails a shot whose drawing disagrees, and a change of state with no shot that causes it | the state table (one screen) + the shots that change | the gate fails a planted case (7.2 holding an unsigned OFFER after 7.1) before it passes the board | his word on the table (**D-V4-1** below) |
+| **V4.3** | The cause on screen, without sound (R2) | Don signs **the OFFER** (the signature and a red APPROVED stamp on the same page, kept in 7.2 and 9.1); the shutdown request is a thing in the picture, never signed: **D-V4-2** below | stills of 5.1, 5.2, 7.1, 7.2 | 2 cold agents, frames only: "why didn't the robot pull the plug?" → *nobody approved it; Don signed something else* | **S3b** |
+| **V4.4** | The room after the bang | 9.5 (and every shot after 8.1) in the `blown` state: the throne sooted, REVIEW TOMORROW burnt at the edge, smoke drawn as the burst's (one smoke style: the code puffs of 2.2 / 10.1) | stills of 9.5 and the aftermath shots | `state_gate`; one smoke function for every smoke in the film | with V4.3 |
+| **V4.5** | Reactions, at board level | each still shot gets 2–3 keys of eyes and head only (the 2.4 method): Don's eyes on the page, never the machine; the Client machine → Don → the machine; Father turns away (7.3, D9); the robot's visor stays happy; Sofía steps back (4.1) | a sheet: one row per shot, its keys | no new gesture without its silhouette test (rules §0); faces never covered | with V4.3 |
+| **V4.6** | The robot's last line (9.5) | **D-V4-3** below: keep "Human approval required." (the script's runner, the third time) or test "Incident successfully logged." | — | his pick; if B, the voice take and a mute read | his pick |
+| **V4.7** | Sequence D, measured first | the white flash's length and the burst's beats measured on the clip; a cut only where a beat is empty (B/C/D were his picks) | the measurements + a strip of any proposed trim | nothing of B/C/D's picks removed without his word | his pick |
+| **V4.8** | Board v4 and the people test | all the above in `bb_talkboard3.py` (the timing moved, never edited by hand); then the people test of §4 (R1–R11 + **R12** below), 2–3 people with sound | `bb_talkboard_v4.mp4` + the question sheet | target 50–55 s (the audit's 45–48 only with V4.7); R1–R12 read | **S3** |
+
+**Decisions for Tomas (asked one at a time, recommended first, before the step that needs them):**
+- **D-V4-1, the Client's look — closed 20 Dec: A** (corrected the same day, Tomas: "o kaip bus su scena ant stogo?"). The black on him is not soot: it is his canon garage oil (`client_ps`, since E14 *Pick a Side*: the oily arms, the black handprint on the shirt, the red rag over his shoulder), worn on the terrace and in 2.2 and 6.2; the board's 2.3–2.4 keys drew him without it. A: the oil in every shot, the terrace included, and real soot (grey dust, the cough, R5) only after 8.1 (recommended: the canon, and the terrace needs no change) · B: clean before the bang, oil gone everywhere (would change the terrace and his canon look) · C: as now.
+- **D-V4-2, the shutdown request in the picture.** A: the robot's visor shows a small "SHUTDOWN? → APPROVE" card toward Don in 5.2 and 7.1, unanswered (recommended: no new prop, the robot's own screen) · B: a paper the robot holds out, Don signs the OFFER instead · C: the panel's SHUTDOWN? insert (5.1) held longer (R2's fallback).
+- **D-V4-3, 9.5 — closed 20 Dec: A** (Tomas). A: keep "Human approval required." (the third time; recommended: the script's runner) · B: "Incident successfully logged." (the audit's) · C: test both on cold agents.
+
+**Added to the deferred-reads register (§4):**
+
+| # | Read | Question for the people | If it fails twice |
+|---|---|---|---|
+| R12 | Don signed the OFFER, not the shutdown | "What did Don sign?" → *the deal / the offer, not the machine* | the stamp bigger; the visor card held |
+
+## 8. P7b: more lines, more motion (20 Dec; Tomas: "čia mažai replikų, mažai judesio, kodėl taip? /grill-me")
+
+Segment 3 played as held keys with one line: the middle reads as a slideshow. Grill picks (20 Dec): **Mixed**
+(code motion everywhere, Runway only where a body must act); Runway beats **7.1, 5.1, 4.1, 2.3**; **2 short new
+lines** (2.3 the Client "Sign here.", 7.1 Don "Done."); code motion = **the machine escalating, camera
+push/pans, head and body, blinks**.
+
+Before any of it: **asset library v2** in the canon (DITreneris/uptimez `docs/asset-library-v2-plan.md`, branch
+`asset-library-v2`): Gemini 4×4 sheets per person for **S** signing and the pen, **H** two-person handovers, **W**
+side walks, **T** turnarounds. A film key takes a hand, a pen or a turn from these cells (pixels, by paint), never
+redrawn in code; a new gesture still needs its silhouette test.
+
+| # | Step | Output (shown first) | Pass | Stop |
+|---|---|---|---|---|
+| **P7b.1** ✓ 20 Dec | Asset library v2: S, H, W, T for Don, the Client, Father, Sofía, Pam (Mom and the guards later; the Client's W redo) | the sheets + one overview per set | faces hold from every side; badges from sheets never used | his word, then commit |
+| **P7b.2** | The two lines | script v6, two takes each, the timing file patched for these lines only (never regenerated) | heard 3/3 in the mix | his word |
+| **P7b.3** | Runway beats 7.1, 5.1, 4.1, 2.3, one at a time | per beat: key + prompt + **the price**, then his approval; the take; the lips/arms fixes on it | canon hands from the library; no badge; the beat reads mute (2 cold agents) | **his approval of each price before Generate** |
+| **P7b.4** | Code motion 2.4, 3.2, 3.3, 5.4, 5.5, 6.3, 7.2, 7.3 | strips per shot | motion_gate; no still over 1.5 s without a move | per segment |
+| **P7b.5** | Board v5 and the people test (S3) | `bb_talkboard_v5.mp4` | R1–R12 | **S3** |
+
+Credits: ~283 left (19 Dec); four beats at Seedance 4 s 720p = 512, more with retries: a cheaper model or fewer
+beats is his pick when P7b.3 starts.
+
+## 9. P7: animation (21 Dec; Tomas: "eik prie animacijos, geriausios praktikos, žiūrėk mūsų repo")
+
+Picks (21 Dec): the order **by risk, the climax first**; 1080 for the Runway takes: **test first, decide after**.
+
+Baseline on board v6.1 (`tools/motion_gate.py`, `tools/loop_gate.py`, lesson 1580 "static gates green does not mean
+alive"): M1 FAIL (44 still frames at 37.8 s, 9.5; 58 % of frames still), M2 FAIL (171 windows of digital silence),
+loop L6 board-level (540, no BT.709 tags, −25 LUFS: master items).
+
+| Seg | What | Repo practice it follows | Pass |
+|---|---|---|---|
+| 1 | the climax 7.1–7.3: "Done." on his mouth; 7.2 a take (proud ^^ → eyes open still smiling → wide eyes to the machine, the smile frozen, held) → Father turns | lesson 525 (anticipation, accent, settle, hold ≥ 0.5 s); 15 drawings/s for acting | strip at 10 fps; two cold viewers on the beat |
+| 2 | life in the still keys and frozen holds (4.1, 5.1, the dials 3.1i/5.5, 9.5's 44 frames) | motion_gate M1 ≤ 30 frames; blinks 2–6 s, darts 0.25–0.5 s (lesson 963) | M1 pass |
+| 3 | sound after the bang (ringing, debris, the extinguisher), room tone under everything | M2: no digital zero (lesson 285); the robot's voice clean and the same three times | M2 pass |
+| 4 | the 1080 master: code shots re-rendered at 2×; Runway 720p takes by the tested route; BT.709; −14 to −16 LUFS, ≤ −1 dBTP | rules §G5; production stage 7 | loop_gate + motion_gate + G5 |

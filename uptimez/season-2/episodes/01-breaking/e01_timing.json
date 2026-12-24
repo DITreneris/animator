@@ -1,0 +1,332 @@
+{
+ "fps": 30,
+ "length_s": 40.05,
+ "frames": 1269,
+ "beats": [
+  {
+   "beat": 1,
+   "start": 0,
+   "end": 2.5
+  },
+  {
+   "beat": "1b",
+   "start": 2.5,
+   "end": 3.3
+  },
+  {
+   "beat": 2,
+   "start": 3.3,
+   "end": 5.6
+  },
+  {
+   "beat": 3,
+   "start": 5.6,
+   "end": 9.3
+  },
+  {
+   "beat": 4,
+   "start": 9.3,
+   "end": 11.8
+  },
+  {
+   "beat": 5,
+   "start": 11.8,
+   "end": 13.9
+  },
+  {
+   "beat": "5b",
+   "start": 13.9,
+   "end": 14.5,
+   "note": "full-screen obituary card, MISSING -> DECEASED (Tomas 21 Dec), taken from the silent head of beat 6"
+  },
+  {
+   "beat": 6,
+   "start": 14.5,
+   "end": 18.3
+  },
+  {
+   "beat": 7,
+   "start": 18.3,
+   "end": 23.8
+  },
+  {
+   "beat": 8,
+   "start": 23.8,
+   "end": 30.8
+  },
+  {
+   "beat": 9,
+   "start": 30.8,
+   "end": 39.55
+  },
+  {
+   "beat": 10,
+   "start": 39.55,
+   "end": 40.05
+  }
+ ],
+ "lines": [
+  {
+   "id": "01b_sofia",
+   "who": "sofia",
+   "text": "Eww.",
+   "beat": "1b",
+   "start": 2.65,
+   "len": 0.45,
+   "end": 3.1
+  },
+  {
+   "id": "01_ruby",
+   "who": "ruby",
+   "text": "Yesterday, UptimeZ exploded.",
+   "beat": 2,
+   "start": 3.3,
+   "len": 2.25,
+   "end": 5.55
+  },
+  {
+   "id": "02_ruby",
+   "who": "ruby",
+   "text": "Pam, how did you save two lives?",
+   "beat": 3,
+   "start": 5.8,
+   "len": 1.67,
+   "end": 7.47
+  },
+  {
+   "id": "03_pam",
+   "who": "pam",
+   "text": "It was on my way out.",
+   "beat": 3,
+   "start": 7.7,
+   "len": 1.45,
+   "end": 9.15
+  },
+  {
+   "id": "04_sofia",
+   "who": "sofia",
+   "text": "Next week she'll want a raise.",
+   "beat": 4,
+   "start": 9.7,
+   "len": 1.41,
+   "end": 11.11
+  },
+  {
+   "id": "05_ruby",
+   "who": "ruby",
+   "text": "Who could replace him?",
+   "beat": 5,
+   "start": 12.8,
+   "len": 1.01,
+   "end": 13.81
+  },
+  {
+   "id": "06b_father",
+   "who": "father",
+   "text": "Good photo.",
+   "beat": 6,
+   "start": 16.85,
+   "len": 1.38,
+   "end": 18.23
+  },
+  {
+   "id": "06_don",
+   "who": "don",
+   "text": "You can keep my chair.",
+   "beat": 7,
+   "start": 18.6,
+   "len": 1.39,
+   "end": 19.99
+  },
+  {
+   "id": "06c_client",
+   "who": "client",
+   "text": "I know.",
+   "beat": 7,
+   "start": 20.25,
+   "len": 0.64,
+   "end": 20.89
+  },
+  {
+   "id": "07_don",
+   "who": "don",
+   "text": "You're welcome.",
+   "beat": 7,
+   "start": 21.4,
+   "len": 0.94,
+   "end": 22.34
+  },
+  {
+   "id": "07b_client",
+   "who": "client",
+   "text": "Sit down, Don.",
+   "beat": 7,
+   "start": 22.6,
+   "len": 1.03,
+   "end": 23.63
+  },
+  {
+   "id": "08_ruby",
+   "who": "ruby",
+   "text": "Joining us live, the new CEO!",
+   "beat": 8,
+   "start": 24.0,
+   "len": 2.29,
+   "end": 26.29
+  },
+  {
+   "id": "08b_ruby",
+   "who": "ruby",
+   "text": "Is everything under control?",
+   "beat": 8,
+   "start": 26.6,
+   "len": 1.55,
+   "end": 28.15
+  },
+  {
+   "id": "08c_client",
+   "who": "client",
+   "text": "Now.",
+   "beat": 8,
+   "start": 29.4,
+   "len": 0.6,
+   "end": 30.0
+  },
+  {
+   "id": "09a_don",
+   "who": "don",
+   "text": "Hi, Dad!",
+   "beat": 9,
+   "start": 31.4,
+   "len": 0.82,
+   "end": 32.22
+  },
+  {
+   "id": "09b_father",
+   "who": "father",
+   "text": "Not now.",
+   "beat": 9,
+   "start": 32.42,
+   "len": 1.15,
+   "end": 33.57
+  },
+  {
+   "id": "09_ruby",
+   "who": "ruby",
+   "text": "A little tighter, please.",
+   "beat": 9,
+   "start": 33.6,
+   "len": 1.28,
+   "end": 34.88
+  },
+  {
+   "id": "10_ruby",
+   "who": "ruby",
+   "text": "Perfect.",
+   "beat": 9,
+   "start": 35.8,
+   "len": 0.65,
+   "end": 36.45
+  },
+  {
+   "id": "10b_client",
+   "who": "client",
+   "text": "Keep it there.",
+   "beat": 9,
+   "start": 36.65,
+   "len": 0.81,
+   "end": 37.46
+  },
+  {
+   "id": "11_father",
+   "who": "father",
+   "text": "Better.",
+   "beat": 9,
+   "start": 37.65,
+   "len": 0.72,
+   "end": 38.37
+  }
+ ],
+ "cues": [
+  {
+   "what": "nameplate tap",
+   "t": 20.4
+  },
+  {
+   "what": "TV breaks up",
+   "t": 26.4
+  },
+  {
+   "what": "P4 remote fix in",
+   "t": 28.2
+  },
+  {
+   "what": "click",
+   "t": 29.4
+  },
+  {
+   "what": "Ruby real smile",
+   "t": 30.0
+  },
+  {
+   "what": "Don leans in",
+   "t": 31.1
+  },
+  {
+   "what": "Ruby holds on Don",
+   "t": 32.3
+  },
+  {
+   "what": "zoom crops Don",
+   "t": 34.8
+  },
+  {
+   "what": "9c Father watches the TV",
+   "t": 36.8
+  },
+  {
+   "what": "last foam drops",
+   "t": 39.1
+  },
+  {
+   "what": "held frame 0 from",
+   "t": 41.9
+  }
+ ],
+ "note": "dry lengths from voices/takes.json; placed 21 Dec, gaps >= 0.2 s, every line inside its beat (01 is V.O. over beat 2 and ends 0.05 s into 3); 21 Dec: 1b inserted (Sof\u00eda \"Eww.\" in the hall, 2.5-3.3 s, Tomas), everything after shifted 0.8 s",
+ "insert": {
+  "at": 2.5,
+  "len": 0.8,
+  "what": "DOWNTIME -> HQ pan (grill 21 Dec); story times stay, the film runs 0.8 s longer from 2.5 s",
+  "note": "kept for old readers; the list is inserts"
+ },
+ "film_length_s": 44.57,
+ "ending": "21 Dec (R7/R8, Tomas 'tvarkysim pabaiga'): the push lands at 35.35 on the Client; Don's hand held at the edge 0.8 s, lowered at 36.15; Perfect./Keep it there./Better. on the split; 9e 0.8 s; 10a frame 0 held 0.5 s",
+ "inserts": [
+  {
+   "at": 2.5,
+   "len": 0.8,
+   "what": "DOWNTIME -> HQ pan (grill 21 Dec); story times stay, the film runs 0.8 s longer from 2.5 s"
+  },
+  {
+   "at": 23.8,
+   "len": 3.02,
+   "what": "Ruby in the studio, LIVE \u00b7 UPTIMEZ HQ on the wall screen (Tomas 21 Dec 'A'): she says where the call goes before 'Joining us live'",
+   "lines": [
+    {
+     "id": "07c_ruby",
+     "who": "ruby",
+     "text": "We're going live to UptimeZ HQ!",
+     "rel": 0.15,
+     "len": 2.62
+    }
+   ]
+  },
+  {
+   "at": 30.9,
+   "len": 0.7,
+   "kind": "hold",
+   "what": "Tomas 21 Dec: the call holds on Dad and the Client alone ~1 s before Don pops in (a slow breath of the frame, story time stopped)"
+  }
+ ]
+}

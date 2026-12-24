@@ -14,6 +14,8 @@ const char* heavy="Open Sans Extrabold";
 double e(double t,double a,double b){return smooth((t-a)/(b-a));}
 double mv(double f,double a,double b,double x,double y){return mix(x,y,e(f,a,b));}
 double arc(double f,double a,double b){return sin(pi*sat((f-a)/(b-a)));}
+// v7: her AI and its safe sit 6 % of the frame further left on her table.
+static const double V7RX=V7?-32.:0.;
 struct V{
  double x,y;
  V operator+(V b) const {return {x+b.x,y+b.y};}
@@ -95,12 +97,21 @@ V reachPoint(V shoulder,V palm,double upper,double lower){
  V d=palm-shoulder;double dist=vlen(d),limit=upper+lower-.1;
  return dist>limit?shoulder+unit(d)*limit:palm;
 }
+// v7: a sleeve as one soft tube: round shoulder, round elbow, narrower toward the wrist, one outline.
+void armSoft(V a,V j,V p,double w0,double w1,color c,double o){
+ M(a.x,a.y);L(j.x,j.y);line(w0+2*o,ink);
+ M(j.x,j.y);L(p.x,p.y);line(w1+2*o,ink);
+ M(a.x,a.y);L(j.x,j.y);line(w0,c);
+ M(j.x,j.y);L(p.x,p.y);line(w1,c);
+}
 V armIK(V shoulder,V palm,double upper,double lower,double w,color c=blue,double o=3.6){
  V target=reachPoint(shoulder,palm,upper,lower);
  arm(shoulder,ik2(shoulder,target,upper,lower),target,w,c,o);
  return target;
 }
+inline bool coverNoTitle=false;   // the cover draws its own bar once, unzoomed
 void titlebar(){
+ if(coverNoTitle)return;
  rr(20,110,500,71,20,light,4);rr(30,127,99,37,18,0x1c2442,1.5);
  M(36,156);L(36,144);C(36,128,56,128,56,144);L(56,156);Z();paint(light,0);oval(47,144,6.2,6.2,peach,0);
  label("HOODYZ",91,146,59,12,light,heavy,1);
@@ -217,7 +228,7 @@ void robot(V p,double tilt,int eyes,double lookDown=0,bool talk=false,double bre
  rr(-36,46,72,76,22,light,4.5);oval(3,83,15.8,16,0xd4e1f4,3);
  // head
  R(tilt);T(0,breathe);
- stripe(-9,-47,-9,-78,5,ink);oval(-9,-79,talk?12:9,talk?12:9,talk?yellow:cy,4.5);
+ stripe(-9,-47,-9,-78,5,ink);oval(-9,-79,talk?12:9,talk?12:9,talk?yellow:eyes==3?0x7d8aa0:cy,4.5);
  oval(-56,0,13,20,0xaabdd0,4);oval(56,0,12,20,0xb6c5dc,4);
  rr(-59,-51,118,101,40,light,4.5);
  T(-4*lookDown,11*lookDown);
@@ -227,6 +238,8 @@ void robot(V p,double tilt,int eyes,double lookDown=0,bool talk=false,double bre
   if(eyes==0)oval(h,0,6.2,11.3,cy,0);
   if(eyes==1){M(h-10,2);C(h-8,-10,h+7,-10,h+10,2);line(5.5,cy);}
   if(eyes==2)stripe(h-7,1,h+7,1,5,cy);
+  // v7: asleep, closed lids curving down, screen dimmed
+  if(eyes==3){M(h-9,-1);C(h-6,7,h+6,7,h+9,-1);line(4.5,0x3f7fa8);}
  }
  rest();
 }

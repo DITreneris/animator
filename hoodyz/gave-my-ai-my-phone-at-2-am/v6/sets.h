@@ -1,4 +1,6 @@
 #include "art.h"
+#include "v7hands.h"
+#include <functional>
 void desktop(){
  box(0,685,540,121,0xd78c5d);stripe(0,685,540,685,5);
  box(0,690,540,10,0xbf7056);box(0,796,540,8,0xf4b564);rr(-10,804,560,35,3,0x9b5145,5);
@@ -37,8 +39,10 @@ void phoneShot(int f){
  // the near silhouette of his sleeve
  double t=e(f,34,48);save();T(278-50*t,534+12*t+1.5*sin(f*.19));R(-.018-.085*t);
  stroke2({-222,451},{-154,220},129,blue,7);
+ if(!V7){   // v7: the A1/A2 keys draw his hand and thumb
  M(-153,295);C(-228,255,-236,118,-211,32);L(-96,38);L(-30,236);Z();paint(peach,6);
  for(int i:{0,1,2})rr(-215-i*2,-26+66*i,92,60,27,peach,5.5);
+ }
  rr(-176,-223,356,508,41,0x394467,8);
  rr(-160,-209,324,475,29,0xf8f8ff,5.5);
  box(-154,-118,312,252,0xe6eafa);
@@ -66,10 +70,17 @@ void phoneShot(int f){
  double angle=.70+.046*jitter*sin(1.07*f);
  V thumb=move({252,262},V{99,127}+polar(angle,max(88.5,distance)),touch);
  stroke2({318,420},{261+76*(1-touch),286+103*(1-touch)},133,blue,7);
- stroke2({273+110*(1-touch),306+102*(1-touch)},thumb,100,peach,7);
+ if(!V7)stroke2({273+110*(1-touch),306+102*(1-touch)},thumb,100,peach,7);
  rest();
+ if(V7){
+   // v7 (D1): his head peeks in at the right edge (hood, eye, cheek), the tail ends on his cheek inside x 480
+   const double hx=530, hs=.45;
+   save();clipbox(462,250,78,330);drawHood(hx,430,hs);boy(hx,430,hs,-.12,ANX,-9,2);rest();
+   bubble(88,202,362,105,max(470.,hx-70*hs),400,.90);
+ }else{
  save();clipbox(500,300,60,190);drawHood(558,421,.28);oval(507,392,6,8,peach,2.4);rest();
  bubble(88,202,362,105,500,392,.90);
+ }
  label("DON’T LET ME",269,235,268,26,ink,heavy,1);
  label("TEXT HER AGAIN.",269,272,310,27,ink,heavy,1);
 }
@@ -81,11 +92,21 @@ void courier(double x,double y,double sc,double tilt,double air,double ph,bool s
  M(-15,-175);C(-14,-190,13,-190,15,-175);L(1,-162);Z();paint(0xffa52a,3.6);stripe(-13,-175,13,-175,2.4);
  rest();
 }
+inline bool v7herRoom=false;
+void casePadlock(){   // v7: the same yellow padlock as the safe close-up, small, over the front plate
+ rr(60,716,45,40,8,0x485680,0);
+   save();T(82,733);S(.17,.17);
+   M(-47,4);L(-47,-38);C(-47,-103,47,-103,47,-38);L(47,4);line(33,ink);
+   M(-47,4);L(-47,-38);C(-47,-103,47,-103,47,-38);L(47,4);line(22,0xe3ebfb);
+   rr(-79,-35,158,115,15,0xffca31,5.6*1.6);oval(0,13,17,17,ink,0);polygon({-7,18,7,18,13,51,-13,51},ink,0);rest();
+}
 void casebox(double lid){
  // desktop safe, sliding lid
  rr(5,688,153,79,9,0x485680,4);rr(14,707,135,51,5,0x6074a4,2.7);
+ if(V7&&!v7herRoom)casePadlock();else{
  rr(62,722,41,23,7,0xd2dcf1,2);
  oval(82,731,4,4,ink,0);stripe(82,733,82,737,2);
+ }
  rr(5,681,154,17,5,0x20243f,4);
  rr(2-145*lid,682,159,18,4,0x97aada,4);
 }
@@ -113,7 +134,9 @@ void sceneDesk(int f){
  V h={final?290.:285.,final?487.:486+3*cos(.14*f)+2*arc(f,67,86)};double hs=.67;
  drawHood(h.x,h.y,hs);
  Em feel=receive?ANX:final?FLAT:(f>=132?SHY:f>=123?FLAT:WAIT);
- boy(h.x,h.y,hs,receive?-.045:final?-.018:.071*g0-.098*check,feel,eyedir,receive?6-9*arc(f,62,81):final?-3:8-8*g0,closed,(f>=46 && f<=51)?.83*arc(f,45,52):0,final?1.:receive?0.:-.94*check+.84*g0);
+ std::function<void()> drawBirdFn, noteFn;
+ auto drawBoy=[&]{boy(h.x,h.y,hs,receive?-.045:final?-.018:.071*g0-.098*check,feel,eyedir,receive?6-9*arc(f,62,81):final?-3:8-8*g0,closed,(f>=46 && f<=51)?.83*arc(f,45,52):0,final?1.:receive?0.:-.94*check+.84*g0);};
+ drawBoy();
  desktop();
  // sleeping pigeon at ledge, delivery pose and departure
  double fly=e(f,156,178);
@@ -122,11 +145,17 @@ void sceneDesk(int f){
  double bx=451+213*fly,by=505-147*fly+dip;
  if(!final){
   oval(451,608,39*(1-fly)+.03,6,0x975351,0,ink,.45*(1-fly));
-  courier(bx,by,.577,.01*sin(.2*f)-.17*fly,e(f,153,159),(f-154)*.69,receive||f<134,1,f>=134&&f<148?f-133:0,dip/.577);
+  drawBirdFn=[&]{
+    // v7 (outside audit): the courier looks at the note, winks at him, looks at the note again, then takes it
+    if(V7&&!receive&&((f>=134&&f<138)||(f>=148&&f<153))){v7gx=-3.5;v7gy=5.5;}
+    courier(bx,by,.577,.01*sin(.2*f)-.17*fly,e(f,153,159),(f-154)*.69,receive||f<134,1,f>=134&&f<148?f-133:0,dip/.577);
+    v7gx=1e9;v7gy=0;};
+  drawBirdFn();
  }
  V a={87,548};
  double inspect=(!receive&&!final)?1.-.25*e(f,149,164):0;
- oval(83,711,60,10,0x834340,0,ink,.4);robot(a,-.08+.19*e(f,51,60)-.18*e(f,74,84)+.29*inspect,final?0:receive?(f>64&&f<91?1:0):2,inspect,receive&&f>=AI_LINE&&f<91,.9*sin(f*.11));
+ oval(83,711,60,10,0x834340,0,ink,.4);if(V7&&receive){a.y+=4*arc(f,74,80);}   // v7: a small proud nod as it hands the pencil over
+ robot(a,-.08+.19*e(f,51,60)-.18*e(f,74,84)+.29*inspect-(V7&&receive?.07*arc(f,74,80):0),final?0:receive?(f>64&&f<91?1:0):2,inspect,receive&&f>=AI_LINE&&f<91,.9*sin(f*.11));
  V railPalm={32,679};
  if(final){
   double reach=e(f,422,434),open=e(f,435,441);
@@ -154,14 +183,18 @@ void sceneDesk(int f){
   V grip=V{mx,my}+polar(ang,-w*.538)+polar(ang+pi/2,w*.29);
   V hp=move(grip,{370,677},release);
   if(f>156)hp=move({390.5,542.5},{371,676},release);
-  hp=armIK(armR,hp,46,40,28);
-  profileNote({mx,my},ang,w,true);
-  pinchHand(hp,14.4,peach,3.5,ang);
-  if(f>=153){
-   save();T(mx,my);R(-.17*fly);S(.577,.577);
-   M(-15,-2);C(-14,-17,13,-17,15,-2);L(1,11);Z();paint(0xf9a52d,3.8);
-   rest();
-  }
+  if(!(V7&&f>=153))hp=armIK(armR,hp,46,40,28);
+  auto noteInBeak=[=]{
+   profileNote({mx,my},ang,w,true);
+   if(f>=153){
+    save();T(mx,my);R(-.17*fly);S(.577,.577);
+    M(-15,-2);C(-14,-17,13,-17,15,-2);L(1,11);Z();paint(0xf9a52d,3.8);
+    rest();
+   }
+  };
+  noteInBeak();
+  if(!(V7&&f>=153))pinchHand(hp,14.4,peach,3.5,ang);
+  if(V7&&f>=153)noteFn=noteInBeak;   // v7: the note goes back on top of the redrawn pigeon, in its beak
  }
  // phone surrender, pencil handover, last surrender
  V pa,ha,j,ja={142,651};
@@ -221,6 +254,7 @@ void sceneDesk(int f){
   pa=aiReach-V{-10,2};
   ha=armIK(armL,ha,46,40,28);
   save();clipbox(0,0,540,704);
+  if(V7)cairo_rectangle(g,0,0,0,0),cairo_clip(g);   // v7: the B5 key draws these hands and the pencil
   waitingHand(pa,1-.19*pinch,pinch,-.05-.04*pinch);
   pencil(tip,ang,104,5.1);
   if(pinch>0){
@@ -233,7 +267,27 @@ void sceneDesk(int f){
     C(8,top-5,12,top+3,8,top+9);line(2.9);
     rest();
   }
-  rest();palmHand(ha,14.6);
+  rest();if(!V7)palmHand(ha,14.6);
   casebox(e(f,435,441));palmHand(railPalm,12,light);
+ }
+ // v7: the Gemini key of this pose over the hands, then his head and the pigeon again on top (they animate)
+ const char* k=!V7?nullptr:receive?(f<56?"B1":f<70?"B2":"B3"):final?"B5":(f>=122&&f<153)?"B4":(f>=153)?"B4n":nullptr;
+ if(V7&&final){   // outside audit: he doesn't give the pencil up: tug of war (Gemini), then it's gone, fingers still pinched
+   int t=(int)f-411; int i=t<3?1:t<19?t:0;
+   char nm[32]; snprintf(nm,32,"tugplate_%02d.png",i);
+   save();T(0,280);S(.5,.5);cairo_set_source_surface(g,v7layer(nm),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);rest();   // the padlock is in the plates (the box moves)
+   k=nullptr;
+ }
+ if(k){
+   save();T(0,280);S(.5,.5);
+   // pose to pose, but each change dissolves over 3 frames so the robot doesn't jump (people jump less)
+   const char* kp=nullptr; double ka=1;
+   if(receive&&f>=56&&f<59){kp="B1";ka=(f-55)/4.;} else if(receive&&f>=70&&f<73){kp="B2";ka=(f-69)/4.;}
+   if(kp){cairo_set_source_surface(g,v7layer(std::string("key_")+kp+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint(g);}
+   cairo_set_source_surface(g,v7layer(std::string("key_")+k+".png"),0,0);cairo_pattern_set_filter(cairo_get_source(g),2);cairo_paint_with_alpha(g,ka);rest();
+   casePadlock();
+   drawBoy();
+   if(drawBirdFn&&(k[1]!='4'||k[2]=='n'))drawBirdFn();
+   if(noteFn)noteFn();
  }
 }
