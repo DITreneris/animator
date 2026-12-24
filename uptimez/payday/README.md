@@ -67,6 +67,7 @@ Dad is caught counting, the doors snap shut, he is drinking coffee (a banknote f
 | `pov_sound.py` | the lift's speaker, the drop on her doors, the effects |
 | `cover_pov.py` | the cover, `covers/cover_payday_pov_up.png`, **GOING UP.** (spares in code: `busy`, `coffee`) |
 | `art/nagai/` | Tomas's Gemini paints of her hand; the film uses `ranka_v3.jpg`, the nail colours are laid over it |
+| `pov_release.md` | YouTube title, description, pinned comment |
 | `voice/going_up_sofia.wav` | her line, take B (`af_bella`, speed 0.8) |
 
 Decided by Tomas: the three see the camera and stop; no thumbs-up at the end, she just sits like a queen; line B; cover A. Not in git: the mp4 and the song. Her seated sheet and faces come from the uptimez branch `sofia-s2-hands-looks` (not merged there yet).
