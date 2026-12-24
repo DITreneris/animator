@@ -137,6 +137,8 @@ def hold(name, length, face, push=0.04, blinks=(), blink_face=108, talk=None, sa
     n = int(round(length * FPS))
     fr, lb = [], []
     spans = [sway] if sway else ([talk] if talk else [])
+    if name in M_SHOTS and face is not None and not blinks and length >= 0.6:
+        blinks = (0.13,)                                           # V33m: a blink just after the cut
     for i in range(n):
         t = i / FPS
         f, tag = (face[0] if isinstance(face, tuple) else face), ""
@@ -182,13 +184,27 @@ def hold(name, length, face, push=0.04, blinks=(), blink_face=108, talk=None, sa
             br = math.sin(2 * math.pi * (tt / PERIOD + phase + 0.37 * j))
             sy, rot = 1.0 + BREATH * br * ((1.0 - i / max(1, n - 1)) if fade_out else 1.0), 0.0   # fade_out: the
             # last drawing exactly as drawn (6.6a's is frame 0's)
-            if mark == speaker:
+            mm = name in M_SHOTS
+            if mm:
+                sy = 1.0
+            if mark == speaker and not mm:
                 sy += 0.012 * _beat(t, beats)
                 rot = SWAY * _env(t, spans) * math.sin(2 * math.pi * t / 0.9)
             if acts and mark in acts:                              # V33 acting (grill 23 Dec), opt-in per shot
                 import os32_act as ACT
                 hh = [h for h in heads if h["who"] == WHO.get(mark)]
                 lay = ACT.body(lay, t, feet, hh[0] if hh else None, **acts[mark])
+            if mm and feet is not None:                                # V33m: chest breath + the beat on words
+                import os32_act as ACT
+                hh = [h for h in heads if h["who"] == WHO.get(mark)]
+                if hh:
+                    fx, fy = feet; hy, r = hh[0]["y"] * 2, hh[0]["r"] * 2
+                    hip_y = fy - (fy - hy) * 0.48; neck_y = hy + 0.95 * r
+                    cb = math.sin(2 * math.pi * (tt / CHEST[1] + phase + 0.37 * j))
+                    lay = ACT.bend(lay, (fx, hip_y), 0.0, hip_y, neck_y, stretch=CHEST[0] * (cb + 1.0) * 0.5)
+                    e = _nod(lips, WHO.get(mark), t) if mark == speaker or speaker is None else 0.0
+                    if e > 0.01:
+                        lay = ACT.body(lay, 0.0, feet, hh[0], head_k=[(0.0, -2.2 * e)], lift=[(0.0, -0.010 * e)])
             im.alpha_composite(_move(lay, feet, sy, rot))
             for h in hs:
                 if h["who"] == WHO.get(mark):
@@ -245,8 +261,10 @@ def s1():
                 robot=(0.25, 2.62), faces=((1.3, 90),), beats=(2.82,), t0=6.0,
                 lips=[("1.4d", 2.82, "don", "triple"), ("1.4r", 0.25, "robot", "robot")]); fr += a; lb += b
     for i in range(30):
-        fr.append(IN.reply_14b_a(i / FPS)); lb.append("%.2f 1.4b-a" % (i / FPS))
-    a, b = hold("1.4b-b", 0.9, 93, 0.0, (0.6,), 103, None, (0.0, 0.9), robot=(9, 9), t0=10.7); fr += a; lb += b
+        fr.append(_push1(IN.reply_14b_a(i / FPS), i / FPS, 1.0, 0.04)); lb.append("%.2f 1.4b-a" % (i / FPS))   # V33m
+    import os32_act as ACT
+    a, b = hold("1.4b-b", 0.9, 93, 0.0, (0.6,), 103, None, (0.0, 0.9), robot=(9, 9), t0=10.7, acts=ACT.A14BB)
+    fr += a; lb += b
     _, _, heads = _split("1.4b-b", 93, 0.0)
     K = os.path.join(ST.CS, "gemini32", "keys14")
     k1 = Image.open(os.path.join(K, "K14_1_gemini_1.png")).convert("RGB").resize((1080, 1920))
@@ -363,6 +381,37 @@ def _hand(im, t, seed=0.0, push=0.025, length=1.0, amp=1.0):
                                           borderMode=cv2.BORDER_REPLICATE))
 
 
+def _mix(a, b, w):
+    """V33m in-between of two Gemini keys: one frame, b over a at w (with the smear lines it reads as motion)"""
+    import cv2
+    a_ = np.asarray(a.convert("RGB").resize((1080, 1920))); b_ = np.asarray(b.convert("RGB").resize((1080, 1920)))
+    return Image.fromarray(cv2.addWeighted(a_, 1.0 - w, b_, w, 0))
+
+
+def _push1(im, t, length, push=0.04, cx=540, cy=960):
+    """V33m (grill 24 Dec, camera: inserts only, one push): a slow push one way, no drift, no sway"""
+    u = min(1.0, max(0.0, t / max(1e-6, length)))
+    return _zoom(im, 1.0 + push * (u * u * (3 - 2 * u)), cx, cy)
+
+
+# V33m (grill 24 Dec): the holds that get beat nods (no 0.9 s sway) and a slow chest-only breath; 6.5 (Gemini pen
+# arm over her) and 6.6a (its last drawing is frame 0) stay as they were
+M_SHOTS = {"1.2b", "1.4", "1.4b-b", "2.1", "2.2b", "3.1p", "3.2w", "3.4b", "4.1", "4.2b", "4.4", "5.1", "5.2a", "5.4d",
+           "6.3b-b"}
+CHEST = (0.007, 3.5)                  # V33m: shoulders up by this fraction of the hip-neck span, period s
+
+
+def _nod(lips, who, t):
+    """V33m beat: 0..1, up on the loud syllables of `who`'s take, easing back between words (no cycle)"""
+    import os32_lips as LP
+    e = 0.0
+    for key, tl, w, mode in lips:
+        if w == who and t - tl >= 0:
+            a = max(LP.level(key, t - tl - 0.03), 0.6 * LP.level(key, t - tl - 0.10))
+            e = max(e, min(1.0, max(0.0, (a - 0.30) / 0.60)))
+    return e
+
+
 def _safe(im, sc=0.90, ax=60, ay=1920):
     """dead zones (Tomas 23 Dec): a painted key out by sc about (ax, ay), so what he holds up on the right comes left of
     the TikTok/Shorts button column; the edges it opens are its own edge pixels stretched (as 4.3s's 6 % before)"""
@@ -412,6 +461,29 @@ def low31(length=1.12):
 RW_WALKIN = dict(path=os.path.join(ST.CS, "runway32", "rw_walkin_v1.mp4"), t_in=0.2, t_out=3.2, n=45)
 
 
+def _rw_frames(path, ts):
+    """V33m: the Runway take's frames at times ts (720 px). mp4s are not in git, so the frames actually used are kept
+    beside it as PNGs (<take>_used/fNN.png, written from the mp4 the first time); the mp4 wins when present.
+    Takes: rw_walkin_v1 = Runway task 46003a4b, rw_c61_v1 = Runway task ef2f4668 (Tomas's Runway library)"""
+    import cv2
+    d = os.path.splitext(path)[0] + "_used"     # not *_frames/ (ignored as work frames)
+    if os.path.exists(path):
+        c = cv2.VideoCapture(path); fps = c.get(5); V = []
+        while True:
+            ok, f = c.read()
+            if not ok:
+                break
+            V.append(f)
+        out = [V[min(len(V) - 1, int(round(t * fps)))] for t in ts]
+        os.makedirs(d, exist_ok=True)
+        for i, f in enumerate(out):
+            fp = os.path.join(d, "f%02d.png" % i)
+            if not os.path.exists(fp):
+                cv2.imwrite(fp, f)
+        return out
+    return [cv2.imread(os.path.join(d, "f%02d.png" % i)) for i in range(len(ts))]
+
+
 RW_C61 = dict(path=os.path.join(ST.CS, "runway32", "rw_c61_v1.mp4"), t_in=0.5, t_out=2.0, n=30)
 
 
@@ -420,16 +492,12 @@ def c61_rw():
     first = last frame): t 0.5-2.0, where the frown builds, squeezed to 1.0 s. The take is not in git (*.mp4)"""
     import cv2
     R = RW_C61
-    c = cv2.VideoCapture(R["path"]); fps = c.get(5); V = []
-    while True:
-        ok, f = c.read()
-        if not ok:
-            break
-        V.append(f)
+    ts = [R["t_in"] + (R["t_out"] - R["t_in"]) * i / max(1, R["n"] - 1) for i in range(R["n"])]
+    V = _rw_frames(R["path"], ts)
     fr, lb = [], []
     for i in range(R["n"]):
-        t = R["t_in"] + (R["t_out"] - R["t_in"]) * i / max(1, R["n"] - 1)
-        f = cv2.resize(V[min(len(V) - 1, int(round(t * fps)))], (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
+        t = ts[i]
+        f = cv2.resize(V[i], (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
         fr.append(Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))); lb.append("%.2f 6.1 rw %.2f" % (i / FPS, t))
     return fr, lb
 
@@ -440,17 +508,12 @@ def walkin_rw(n=None):
     frames (2x), scaled 720 -> 1080. The take is not in git (*.mp4): rw_walkin_v1.mp4 in runway32/, kept for reuse"""
     import cv2
     R = RW_WALKIN; n = n or R["n"]
-    c = cv2.VideoCapture(R["path"]); fps = c.get(5); V = []
-    while True:
-        ok, f = c.read()
-        if not ok:
-            break
-        V.append(f)
+    ts = [R["t_in"] + (R["t_out"] - R["t_in"]) * i / max(1, n - 1) for i in range(n)]
+    V = _rw_frames(R["path"], ts)
     fr, lb = [], []
     for i in range(n):
-        t = R["t_in"] + (R["t_out"] - R["t_in"]) * i / max(1, n - 1)
-        f = V[min(len(V) - 1, int(round(t * fps)))]
-        f = cv2.resize(f, (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
+        t = ts[i]
+        f = cv2.resize(V[i], (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
         fr.append(Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))); lb.append("%.2f 3.2 walk-in rw %.2f" % (i / FPS, t))
     return fr, lb
 
@@ -489,18 +552,18 @@ def s3():
     for i in range(15):
         fr.append(_zoom(ots, 1.0 + 0.03 * i / 14, 700, 1100)); lb.append("%.2f 3.3 OTS handover" % (0.9 + i / FPS))
     a, b = _file(os.path.join(ST.GEM, "inserts", "I-3.4_check.png"), 1.8, "3.4 plan", 0.03); fr += a; lb += b   # V33: +0.3 s on the plan
-    a, b = hold("3.4b", 0.5, None, 0.0, ()); fr += a; lb += b
+    a, b = hold("3.4b", 0.3, None, 0.02, ()); fr += a; lb += b       # V33l: 0.5 -> 0.3, the brow comes sooner
     K = os.path.join(ST.GEM, "keys34b")
     kk = {n: Image.open(os.path.join(K, n + "_gemini_1.png")).convert("RGB").resize((1080, 1920))
           for n in ("K34b_1", "K34b_c0", "K34b_c1")}
     for i in range(12):                                              # the tilt held
-        fr.append(kk["K34b_1"]); lb.append("%.2f 3.4b tilt" % (0.5 + i / FPS))
+        fr.append(kk["K34b_1"] if i < 11 else _jitter(kk["K34b_c0"], 3, 0)); lb.append("%.2f 3.4b tilt" % (0.3 + i / FPS))
     for i in range(9):                                               # crumpling: the hands work the paper
         dx, dy = ((3, 0), (-3, 2), (2, -2))[i % 3]
         fr.append(_jitter(kk["K34b_c0"], dx, dy)); lb.append("%.2f 3.4b crumple" % (0.9 + i / FPS))
     for i in range(15):                                              # the ball: a squeeze, then still
         z = 1.0 + (0.012 if i < 2 else 0.0)
-        fr.append(_zoom(kk["K34b_c1"], z, 540, 1250)); lb.append("%.2f 3.4b ball" % (1.2 + i / FPS))
+        fr.append(_zoom(kk["K34b_c1"], z, 540, 1250)); lb.append("%.2f 3.4b ball" % (1.0 + i / FPS))
     # 3.5: as the rough cut (Tomas 15:14: the throw we have is the best one): K0 with the line, K1, K2, the hit
     import os32_cams as OC; OC._measure(); OC.hands_setup()
     import os32_gemini_batch2 as B; B.install()
@@ -529,7 +592,7 @@ def s3():
         bgc, lyc = byc[cd]
         im = bgc.copy().convert("RGBA"); im.alpha_composite(ACT.client35(lyc, i / FPS))
         k0s.append(SAY.bubble("3.5", im.convert("RGB"), hd)[0])
-    plan = [(k0s[i], "K0 line") for i in range(33)] + [(k1, "K1 release")] * 6 + [(k2, "K2 follow")] * 15
+    plan = [(k0s[i], "K0 line") for i in range(33)] + [(k1, "K1 release")] * 6 + [(_smear(k2.copy(), (940, 744), (940, 1124)), "K2 follow")] + [(k2, "K2 follow")] * 14   # V33m: in-betweens
     fd = os.path.join(ST.GEM, "throw", "clip35")
     bb = [Image.open(os.path.join(fd, f)).convert("RGB") for f in sorted(x for x in os.listdir(fd) if x.startswith("b"))]
     bb += [bb[-1]] * (46 - len(bb))                                 # 46: the scene ends where the rough cut's does
@@ -548,7 +611,12 @@ def s3():
             bb[j] = fl[n]
     plan += [(_out(im.resize((1080, 1920))), "3.5b hit") for im in bb]
     for i, (im, tag) in enumerate(plan):
-        fr.append(im.resize((1080, 1920))); lb.append("%.2f 3.5 %s" % (i / FPS, tag))
+        im = im.resize((1080, 1920))
+        if tag == "3.5b hit":                                         # V33m: a motivated snap on the hit, then still
+            k = i - [x[1] for x in plan].index("3.5b hit")
+            if k < 6:
+                im = _zoom(im, 1.0 + 0.05 * (1.0 - k / 6.0) ** 2, 540, 760)
+        fr.append(im); lb.append("%.2f 3.5 %s" % (i / FPS, tag))
     return fr, lb
 
 
@@ -563,8 +631,10 @@ def s4():
     a, b = hold("4.1", 1.5, None, 0.0, (), say=(0.3, 1.2), movers=mv, speaker="pam_door", beats=(0.3,),
                 sway=(0.3, 0.9), t0=30.5, lips=[("4.1p", 0.3, "pam", "rig")],
                 poses=((0.55, "client_stop", "OS-C8f"),)); fr += a; lb += b   # V33: he clasps his hands, impatient
-    a = clip(BD.V31, 35.9, 37.3)[:42]; fr += a; lb += ["%.2f 4.2 v31" % (i / FPS) for i in range(len(a))]
-    base42 = a[-1]
+    a = clip(BD.V31, 35.9, 37.3)[:42]
+    base42 = a[-1]                                                    # 4.3w's strip sits on the plan as drawn
+    a = [_push1(im, i / FPS, 1.4, 0.04) for i, im in enumerate(a)]   # V33m: one slow push
+    fr += a; lb += ["%.2f 4.2 v31" % (i / FPS) for i in range(len(a))]
     a, b = hold("4.2b", 1.3, None, 0.0, (), say=(0.1, 1.3), looks=((0.4, (1.0, 0.1)), (1.0, (1.0, 0.6)), (9, (1.0, 0.1))),
                 movers=mv, speaker="pam_door", beats=(0.1,), sway=(0.1, 1.2), t0=33.4, lips=[("4.2p", 0.1, "pam", "rig")],
                 poses=((0.85, "client_stop", "OS-C8k"),)); fr += a; lb += b   # V33: on "pocket" his hand goes in
@@ -609,7 +679,8 @@ def s5():
     a, b = hold("5.1", 1.4, None, 0.0, (), say=(0.3, 1.4), movers=mv, speaker="client_stop", beats=(0.3,),
                 sway=(0.3, 1.1), t0=40.8, lips=[("5.1", 0.3, "client", "rig")],
                 poses=((0.62, "client_stop", "OS-C6c"),)); fr += a; lb += b   # V33: on "number" the free hand opens, palm up
-    a, b = hold("5.2a", 0.6, None, 0.0, (), movers=("pam_door",), t0=42.2); fr += a; lb += b
+    import os32_act as ACT
+    a, b = hold("5.2a", 0.6, None, 0.0, (), movers=("pam_door",), t0=42.2, acts=ACT.A52A); fr += a; lb += b   # V33l
     import os32_write52 as WR                                       # V33i (Tomas 23 Dec): the clean plan, the tape,
     a, b = WR.frames(); fr += a; lb += b                            # the pen writes where the letters come in
     im0 = Image.open(os.path.join(ST.GEM, "inserts", "I-5.3_check.png")).convert("RGB").resize((1080, 1920))
@@ -652,10 +723,10 @@ def sofia_marks(length):
     for i in range(n):
         t = i / FPS
         im = blank.copy()
-        if t >= 0.12:                                            # the star
+        if t >= 0.06:                                            # the star (V33l: sooner)
             im.paste(full.crop((x0, y0, x1, ys)), (x0, y0))
-        if t >= 0.22:                                            # the 1/5, written
-            u = min(1.0, (t - 0.22) / 0.20); xr = int(x0 + (x1 - x0) * u)
+        if t >= 0.14:                                            # the 1/5, written
+            u = min(1.0, (t - 0.14) / 0.24); xr = int(x0 + (x1 - x0) * u)
             if xr > x0:
                 im.paste(full.crop((x0, ys, xr, y1)), (x0, ys))
         br = math.sin(2 * math.pi * ((44.7 + 1.04 + t) / PERIOD))
@@ -673,7 +744,9 @@ def s6():
     a, b = c61_rw(); fr += a; lb += b                                 # V33k: Runway, he types with his thumbs
     import os32_type6 as TY                                           # V33j (grill 23 Dec): the update is typed
     a, b = _frames_push(TY.s62(os.path.join(ST.GEM, "inserts", "I-6.2_check.png")), "6.2 update", 0.04); fr += a; lb += b
-    a, b = _file(os.path.join(ST.INS, "I-6.3i_gemini_1.png"), 1.0, "6.3i 1/5", 0.03); fr += a; lb += b
+    i63 = Image.open(os.path.join(ST.INS, "I-6.3i_gemini_1.png")).convert("RGB").resize((1080, 1920))
+    for i in range(30):                                               # V33l: her hand holds it, it moves with her
+        fr.append(_push1(i63, i / FPS, 1.0, 0.05, 540, 1100)); lb.append("%.2f 6.3i 1/5" % (i / FPS))   # V33m
     k0, kv, k2 = [Image.open(os.path.join(ST.INS, f)).convert("RGB").resize((1080, 1920))
                   for f in ("I-6.3k0_gemini_1.png", "I-6.3v_gemini_1.png", "I-6.3k2_gemini_1.png")]
     for i in range(12):
@@ -691,8 +764,9 @@ def s6():
     a, b = _frames_push(TY.s63ba(v), "6.3b-a v31 61.7", 0.04); fr += a; lb += b
     a, b = hold("6.3b-b", 1.0, None, 0.0, (), say=(0.0, 1.0), movers=("pam",), speaker="pam", beats=(0.05,),
                 sway=(0.0, 0.8), t0=52.2, lips=[("6.3p", -0.72, "pam", "rig")]); fr += a; lb += b
+    import os32_act as ACT
     a, b = hold("6.5", 1.7, None, 0.0, (), say=(0.1, 1.2), movers=("sofia",), speaker="sofia", beats=(0.1,),
-                t0=53.2, lips=[("6.5", 0.1, "sofia", "rig")])                 # V33j: no sway, the pen arm stays put
+                t0=53.2, lips=[("6.5", 0.1, "sofia", "rig")], acts=ACT.A65)   # V33l: head only, the pen arm stays                 # V33j: no sway, the pen arm stays put
     a = [_tap65(im, i / FPS) for i, im in enumerate(a)]; fr += a; lb += b
     a, b = glances(); fr += a; lb += b
     import os32_act as ACT

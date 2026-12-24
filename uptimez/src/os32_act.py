@@ -78,12 +78,13 @@ def client35(layer, t):
     return bend(l2, (nx2, ny2), head, ny2 + 20, ny2 - 240)
 
 
-def body(layer, t, feet, head, body=None, head_k=None, lift=None, dx=None, whole=False):
+def body(layer, t, feet, head, body=None, head_k=None, lift=None, dx=None, whole=False, lag=0.0):
     """generic acting for any rig layer: feet (x, y) in 1080 px from _split, head dict in 540 units (x, y, r).
     body/head_k/lift/dx are ease() key lists (degrees, fraction, px). whole=True turns the whole layer about its feet
     (the robot rolls and rocks on its wheel); otherwise the bend is from the hips up and the head turns about the neck."""
     k = lambda keys: ease(t, keys) if keys else 0.0
-    b, hd, lf, sx = k(body), k(head_k), k(lift), k(dx)
+    b, lf, sx = k(body), k(lift), k(dx)
+    hd = ease(t - lag, head_k) if head_k else 0.0          # V33m: the head follows the body `lag` s late (overlap)
     fx, fy = feet
     if whole:
         return bend(layer, (fx, fy), b, fy + 2, fy - 2, stretch=0.0, dx=sx)
@@ -105,12 +106,16 @@ def body(layer, t, feet, head, body=None, head_k=None, lift=None, dx=None, whole
 A44 = {
     "robot_step": dict(whole=True,                       # rolls up half a step, rocks, proud on HUMAN, droops on sad
                        dx=[(0.0, 18.0), (0.25, -6.0), (0.40, 0.0), (2.6, 0.0)],
-                       body=[(0.0, 0.0), (0.18, 4.0), (0.32, -2.0), (0.45, 0.0), (1.85, 0.0), (2.0, -3.0),
+                       body=[(0.0, 0.0), (0.18, 4.0), (0.32, -2.0), (0.45, 0.0), (0.9, 1.5), (1.3, -1.5), (1.7, 1.0),
+                             (1.85, 0.0), (2.0, -3.0),
                              (2.25, -3.0), (2.40, 3.5), (2.6, 3.5)]),
-    "client_stop": dict(body=[(0.0, 0.0), (1.95, 0.0), (2.12, 5.0), (2.25, 4.0), (2.6, 4.0)],   # 'human': recoils
+    "client_stop": dict(body=[(0.0, 0.0), (0.6, 0.0), (1.0, -1.5), (1.6, -1.5), (1.92, -2.2), (2.08, 5.8), (2.2, 3.6),
+                              (2.32, 4.2), (2.6, 4.0)], lag=0.08,   # V33m: dips (anticipation), recoils past, settles
                         lift=[(0.0, 0.0), (1.95, 0.0), (2.10, 0.025), (2.3, 0.015)],
-                        head_k=[(0.0, 0.0), (2.0, 0.0), (2.2, -4.0), (2.6, -4.0)]),
-    "pam_door": dict(body=[(0.0, 0.0), (0.9, 0.0), (1.2, -1.5), (2.6, -1.5)],                  # leans in, then
+                        head_k=[(0.0, 0.0), (0.7, 0.0), (1.05, 3.0), (1.6, 3.0), (1.9, 0.0), (2.0, 0.0), (2.2, -4.0),
+                                (2.6, -4.0)]),
+    "pam_door": dict(lag=0.08, body=[(0.0, 0.0), (0.9, 0.0), (1.15, -1.9), (1.28, -1.3), (1.6, -0.5), (1.9, -1.8),
+                                     (2.6, -1.5)],  # leans in (past, settles), then
                      head_k=[(0.0, 0.0), (2.2, 0.0), (2.35, -5.0), (2.5, -1.0), (2.6, -1.5)]),  # one knowing nod
 }
 
@@ -120,3 +125,15 @@ A66 = {"don": dict(body=[(0.0, 0.0), (1.2, 0.0)],     # V33g (Tomas "0:59 nenat≈
                    # the slump is the drop (lift) and the head only
                    lift=[(0.0, 0.0), (0.12, 0.0), (0.45, -0.035), (0.80, -0.035), (1.12, 0.0), (1.2, 0.0)],
                    head_k=[(0.0, 0.0), (0.20, 0.0), (0.55, 3.0), (0.80, 3.0), (1.10, 0.0), (1.2, 0.0)])}
+
+
+# V33l (Tomas 24 Dec "what frames are not moving?"): 5.2a Pam (0.6 s) leans in and tilts her head
+A52A = {"pam_door": dict(lag=0.08, body=[(0.0, 0.0), (0.15, 0.0), (0.38, -2.3), (0.48, -1.6), (0.6, -1.8)],
+                         head_k=[(0.0, 0.0), (0.2, 0.0), (0.40, 4.8), (0.50, 3.4), (0.6, 3.8)])}   # V33m: past, settle
+# 6.5 Sof√≠a after "Still one star." (1.7 s): head only (the pen arm is a Gemini cut laid over her), a dry little nod
+A65 = {"sofia": dict(head_k=[(0.0, 0.0), (1.15, 0.0), (1.32, -3.0), (1.48, 1.0), (1.62, -1.0), (1.7, -1.0)])}
+
+# V33m 1.4b-b (0.9 s before the snatch): Don stares, then pulls back a hair (anticipation) as the robot reads out
+A14BB = {"don": dict(lag=0.08, body=[(0.0, 0.0), (0.55, 0.0), (0.82, -2.0), (0.9, -2.2)],
+                     head_k=[(0.0, 0.0), (0.6, 0.0), (0.85, 2.5), (0.9, 2.5)],
+                     lift=[(0.0, 0.0), (0.6, 0.0), (0.85, 0.012), (0.9, 0.012)])}
