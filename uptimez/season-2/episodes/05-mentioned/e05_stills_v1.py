@@ -108,13 +108,44 @@ def pam_at_desk(pose, x=708, face="stare", look=(0, 0)):
     s, f = .62, SP.bs.BACK; b = lambda k: (GA.armless_only(k, "pam", x, f, s, face, look), GA.lay(k, "pam", "none/rest", x, f, s)); return b, (lambda k: GA.lay(k, "pam", pose, x, f, s))
 
 
-def thump():
-    """1: THUMP: every mug on the desk jumps; Pam's does not"""
-    C = (706, 296, 3.5); b, a = pam_at_desk("mug/none")
+# The house's own mugs (Tomas, 23 Dec: "puodelių rig turim labai daug įvairių"): Don's CEO (on4_props), Mom's #1 MOM (mom_on), the blue one (da_cups). Pam's is the mustard one.
+MUGS = (("mom", 699, 33, -.30), ("ceo", 795, 43, .20), ("blue", 821, 27, .36))      # who, x on the desk top (667..845), height at the top of the jump, tilt
+
+
+def house_mug(k, who, x, y, rot):
+    c = k.c; c.save(); c.translate(x, y); c.rotate(rot)
+    if who == "ceo": import on4_props as P; P.don_mug(k, 0, 0, .50)
+    elif who == "mom": import mom_on as M; c.translate(0, -11.5); M._mug(k, 0, 0, .64)
+    else: import da_cups as D; D.mug(k, 0, 0, .74, kind="blue")
+    c.restore()
+
+
+def splash(c, x, y, rot, seed):
+    """coffee thrown up out of the mouth: one tongue and its drops"""
+    g = np.random.default_rng(seed); c.save(); c.translate(x, y); c.rotate(rot * .6)
+    c.move_to(-6, 1); c.curve_to(-7, -6, -4, -8, -3, -13); c.curve_to(-1, -8, 1, -9, 2, -5); c.curve_to(4, -11, 6, -10, 7, -8); c.curve_to(5, -5, 7, -2, 6, 1); c.close_path(); c.set_source_rgb(.42, .24, .12); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(1.1); c.set_line_join(1); c.stroke()
+    for dx, dy, r in ((-7, -14, 1.7), (3, -17, 2.1), (9, -13, 1.4)): c.arc(dx + g.uniform(-1, 1), dy, r, 0, 7); c.set_source_rgb(.42, .24, .12); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(1); c.stroke()
+    c.restore()
+
+
+def thump(up=1.0):
+    """1: THUMP: every mug on the desk jumps; Pam's does not. The fall and the shatter are Runway's, from this key"""
+    C = (756, 296, 2.95); b, a = pam_at_desk("mug/none", 752); TOP = {"ceo": 25, "mom": 23, "blue": 24}
     def jump(k):
-        for x, up, col, rot in ((642, 21, (.86, .20, .20), -.28), (668, 12, (.98, .82, .30), .22), (756, 25, (.30, .62, .56), .30)):
-            c = k.c; c.save(); c.translate(x, DESK + 2); c.scale(1, .28); c.arc(0, 0, 8, 0, 7); c.restore(); c.set_source_rgba(0, 0, 0, .22); c.fill(); mug(c, x, DESK - up, 1.15, col, rot)
+        for i, (who, x, h, rot) in enumerate(MUGS):
+            c = k.c; y = DESK + 6 - h * up; c.new_path(); c.save(); c.translate(x, DESK + 6); c.scale(1, .28); c.arc(0, 0, 9, 0, 7); c.restore(); c.set_source_rgba(0, 0, 0, .22); c.fill()
+            if up > .3: splash(c, x + TOP[who] * math.sin(rot * up), y - TOP[who] * math.cos(rot * up), rot, i)
+            house_mug(k, who, x, y, rot * up)
     return behind(C, (TV[0], TV[1] - 200, TV[2]), [b], [a, jump])
+
+
+SMASH = None
+def shards(k):
+    """what the Runway take left on Pam's desk (its last frame, cut out), laid at the same place on the desk top"""
+    global SMASH
+    if SMASH is None:
+        q = cv2.imread(os.path.join(HERE, "src_img/mugs_shards_desk.png"), -1).astype(np.uint32); al = q[..., 3:]; q[..., :3] = q[..., :3] * al // 255; b = q.astype(np.uint8).copy(); SMASH = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_ARGB32, b.shape[1], b.shape[0]), b
+    c = k.c; z = .75 / 2.95; c.save(); c.translate(756 - 270 / 2.95, 296 + (670 * .75 - 480) / 2.95); c.scale(z, z); c.set_source_surface(SMASH[0], 0, 0); c.paint(); c.restore()
 
 
 def door():
@@ -129,7 +160,7 @@ def phone(up=0, zero=True, face=27):
         if lab[y, x]: hand |= (lab == lab[y, x]).astype(np.uint8)
     TL, TR, BL = np.float32([(246.6, 436), (684, 380), (356, 1340)]); BR = TR + BL - TL; q = np.int32([TL + (-26, -22), TR + (18, -30), BR + (26, 22), BL + (-18, 30)]); sb, cb = F.surf(); wb, hb = np.hypot(*(TR - TL)), np.hypot(*(BL - TL)); cb.transform(cairo.Matrix((TR[0] - TL[0]) / wb, (TR[1] - TL[1]) / wb, (BL[0] - TL[0]) / hb, (BL[1] - TL[1]) / hb, TL[0], TL[1])); F.U.rr(cb, -27, -27, wb + 54, hb + 54, 62); cb.set_source_rgb(1, 1, 1); cb.fill(); sb.flush(); body = (np.ndarray((H, W, 4), np.uint8, sb.get_data())[..., 3] > 127).astype(np.uint8)
     hand[:, 900:] = 0; hand = cv2.dilate(hand, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))); hand = cv2.morphologyEx(hand, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)); a = np.maximum(hand, body)
-    C = (190, 330, 3.0); im = SP.render(C, (TV[0], TV[1] - 90, TV[2]), []); img, al = otto(face); z = 1.9; F.paste(im, img, al, 850, H + 6 - img.shape[0] * z, z)
+    C = (190, 330, 3.0); im = SP.render(C, (TV[0], TV[1] - 90, TV[2]), []); img, al = dusty(*otto(face)); z = 1.9; F.paste(im, img, al, 850, H + 6 - img.shape[0] * z, z)
     
     t = t.copy(); room = im; im = t
     s, c = F.surf(); w, h = np.hypot(*(TR - TL)), np.hypot(*(BL - TL)); c.transform(cairo.Matrix((TR[0] - TL[0]) / w, (TR[1] - TL[1]) / w, (BL[0] - TL[0]) / h, (BL[1] - TL[1]) / h, TL[0], TL[1])); F.U.rr(c, 8, 8, w - 16, h - 16, 30); c.clip(); F.U.full(c, 3, 3, w - 6, h - 6, lambda c_, h_: find_tooth(c_, h_, zero)); im = F.over(im, s)
@@ -237,6 +268,38 @@ def otto(face=None, cell=0, sticker=False, sheet="otto_01-08.jpg"):
         c.arc(0, 0, 47, 0, 7); c.set_source_rgb(.98, .80, .25); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(4.5); c.stroke(); c.arc(0, 0, 40, 0, 7); c.set_source_rgba(1, 1, 1, .7); c.set_line_width(2); c.stroke()
         c.select_font_face("Lilita One"); c.set_font_size(34); e = c.text_extents("FIND"); c.move_to(-e.width / 2 - e.x_bearing, e.height / 2 - 5); c.set_source_rgb(.15, .11, .10); c.show_text("FIND"); c.set_source_rgb(.10, .62, .38); c.set_line_width(4); c.set_line_join(1); c.move_to(-24, 24); [c.line_to(*q) for q in ((-9, 24), (-4, 15), (3, 32), (8, 24), (24, 24))]; c.stroke(); s_.flush(); img = F.over(img, s_)
     return img, al
+
+
+def chunk(c, x, y, r, seed, lw=5):
+    """a piece of the ceiling's plaster"""
+    g = np.random.default_rng(seed); c.new_path()
+    for i in range(7): a = 2 * math.pi * i / 7 + g.uniform(-.25, .25); q = r * g.uniform(.75, 1.15); c.line_to(x + q * math.cos(a), y + q * .72 * math.sin(a))
+    c.close_path(); c.set_source_rgb(.93, .92, .89); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(lw); c.set_line_join(1); c.stroke()
+
+
+def dusty(img, al):
+    """his ceiling stays on Dr. Otto's head: from the surgery to the sticker"""
+    P = 70; img = cv2.copyMakeBorder(img, P, 0, 0, 0, cv2.BORDER_REPLICATE); al = cv2.copyMakeBorder(al, P, 0, 0, 0, cv2.BORDER_CONSTANT, value=0); h, w = al.shape[:2]; m = al if al.ndim == 2 else al[..., 0]; hi = m.max(); top = int(np.argmax((m > hi * .6).sum(1) > 20)); xs = np.where(m[top + 45] > hi * .6)[0]
+    xs = max(np.split(xs, np.where(np.diff(xs) > 3)[0] + 1), key=len); cx, hw = (xs[0] + xs[-1]) / 2, (xs[-1] - xs[0]) / 2; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s); c.new_path()
+    for a, b in ((-.80, 34), (-.62, 4), (-.40, -12), (-.12, -20), (.15, -14), (.42, -18), (.66, 2), (.84, 34), (.62, 30), (.50, 48), (.30, 32), (.08, 42), (-.16, 30), (-.34, 50), (-.52, 32)): c.line_to(cx + hw * a, top + b)
+    c.close_path(); c.set_source_rgb(.94, .93, .90); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(4.2); c.set_line_join(1); c.stroke(); chunk(c, cx + hw * .10, top - 20, 27, 3, 4.2); s.flush()
+    a = np.ndarray((h, w, 4), np.uint8, s.get_data())[..., 3]; add = (a / 255. * hi).astype(al.dtype); return F.over(img.copy(), s), np.maximum(al, add if al.ndim == 2 else add[..., None])
+
+
+SEQ = os.path.join(HERE, "../../../the-big-bang/gemini/blast_seq_src_%02d.jpg"); NEWS = {}
+def news(i):
+    """his surgery (no crack) with Ruby's report on the TV: The Big Bang's own blast sequence, picture i (15 quiet .. 0 the blast)"""
+    if i not in NEWS:
+        sys.path.insert(0, os.path.join(HERE, "../../location-pack/dentist/tv")); import tv_stills_v1 as TS
+        pic = TS.bg.copy(); f = cv2.imread(SEQ % i)[150:1250, 1060:2464]; pic[:470, 480:1080] = cv2.resize(f, (600, 470), interpolation=cv2.INTER_AREA); w = TS.ruby.shape[1]; pic[:470, 14:14 + w] = TS.ruby; cv2.rectangle(pic, (472, -10), (479, 470), (92, 184, 219), -1); pic = TS.band(pic, "EXPLOSION AT UPTIMEZ", 470)
+        put, still, n = DP.put, DP.ruby_still, [0]
+        def put2(*a):
+            n[0] += 1
+            if n[0] > 1: put(*a)
+        DP.put, DP.ruby_still = put2, lambda ep: pic
+        try: NEWS[i] = cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA)
+        finally: DP.put, DP.ruby_still = put, still
+    return NEWS[i]
 
 
 def found():

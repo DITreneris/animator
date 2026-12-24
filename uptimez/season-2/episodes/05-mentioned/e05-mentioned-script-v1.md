@@ -2,6 +2,8 @@
 
 From concept v4. 12 shots, about 29 s, 9:16, a loop led by sound. Times are drafts until the voices are recorded.
 
+> **Shots and times as built:** `e05-mentioned-process-v1.md` §1 (draft v3). The table below is the first plan; the words still stand.
+
 **Status of the words:** every line is picked (Tomas, 23 Dec).
 
 **Cast.** HALL (split D): DON, PAM, THE ROBOT, DR. OTTO. DOWNSTAIRS: DR. OTTO's practice. On the TV: RUBY (a still state, her crawl).

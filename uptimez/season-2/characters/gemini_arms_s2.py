@@ -17,8 +17,9 @@ ROBOT = {"rest": (0, 0), "wide": (0, 1), "hips": (0, 3), "shrug": (1, 0), "point
 START = {"don": (154.5, 511.0, 1.50), "robot": (157.5, 339.0, .96), "pam": (155.0, 422.0, 1.27)}
 HEADY = {"don": 302, "robot": 228, "pam": 272}; TABLE = {"don": DON, "robot": ROBOT, "pam": PAM}
 # a prop that belongs to the hand (its own colours kept): box in the cell (0..1) and what is its colour
-PROP = {("pam", "mug"): ((.44, .50, .665, .675), lambda R, G, B: (np.minimum(np.minimum(R, G), B) > 205)), ("don", "stamp"): ((.36, .58, .60, .86), lambda R, G, B: (R - B > 40) & (R < 215) & (R > 122) & (G > R * .52))}      # the figure in a cell: x, feet, scale (then fitted)
+PROP = {("pam", "mug"): ((.44, .50, .625, .675), lambda R, G, B: (np.minimum(np.minimum(R, G), B) > 205)), ("don", "stamp"): ((.36, .58, .60, .86), lambda R, G, B: (R - B > 40) & (R < 215) & (R > 122) & (G > R * .52))}      # the figure in a cell: x, feet, scale (then fitted)
 SHX = {"don": (40, -236), "robot": (46, -147), "pam": (38, -208)}; UP = 8; _C = {}
+TINT = {("pam", "mug"): (42 / 250, 168 / 250, 219 / 250)}      # BGR: her own mug is the mustard one (da_set.MUG), Gemini painted it white
 
 
 def _noarm(k, sx, sy, a1, a2, col, skin, seed, ln=48, w=17):
@@ -91,7 +92,7 @@ def arms(who, pose):
         reg = cv2.dilate(reg, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (line, line))); sm = lambda a, z: np.clip((cv2.GaussianBlur(a.astype(np.float32), (0, 0), z) - .5) * 2.2 + .5, 0, 1)
         A = sm(reg, 2.2); F = sm(got, 1.6); H = sm(cls["hand"] & (got > 0), 1.6) if who != "robot" else F * 0
         ink = np.array(kit.INK[::-1]) * 255; skin = np.array(DS.SKIN[::-1]) * 255; white = np.array([.96, .985, .98]) * 255; steel = np.array(WK.STEEL[::-1]) * 255; c0 = {"don": white, "pam": np.array([148, 70, 104]), "robot": steel}[who]; skin = np.array([170, 220, 255]) if who == "pam" else skin
-        H = np.maximum(H, 0)[..., None]; F = F[..., None]; base_c = c0 * (1 - (H > .5)) + skin * (H > .5); base_c = np.where(raw[..., None] > 0, cv2.GaussianBlur(u.astype(np.float32), (0, 0), 3), base_c); rgb = ink * (1 - F) + base_c * F; out.append(np.ascontiguousarray(np.dstack([rgb * A[..., None], A * 255]).clip(0, 255).astype(np.uint8)))
+        H = np.maximum(H, 0)[..., None]; F = F[..., None]; base_c = c0 * (1 - (H > .5)) + skin * (H > .5); base_c = np.where(raw[..., None] > 0, cv2.GaussianBlur(u.astype(np.float32), (0, 0), 3) * TINT.get((who, pose), (1, 1, 1)), base_c); rgb = ink * (1 - F) + base_c * F; out.append(np.ascontiguousarray(np.dstack([rgb * A[..., None], A * 255]).clip(0, 255).astype(np.uint8)))
     _C[who, pose] = (out, (x * UP, f * UP, s * UP), cc); return _C[who, pose]
 
 
