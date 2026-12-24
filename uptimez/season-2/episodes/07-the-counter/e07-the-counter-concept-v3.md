@@ -93,3 +93,7 @@ Other v2 rows unchanged (Don holding both her hands is still a new row, silhouet
 2. Pam taps the laptop. The season ledger's S2 now says "the office laptop"; the laptop is a knower.
 3. The seven lines, v2's set unchanged: laptop "Mentioned." · Ruby LIVE "One thousand mentions!" · Don "You're welcome." · Father "How many people?" · robot "One." · Don "You're the reason I'm successful." … "Can you do ten thousand?"
 
+
+## D94 (Tomas 23 Dec): Father's twist arrives from E04
+
+Father's reveal of S4 (Sofía rehearses the E03 spoon flick on her cup, smiles; he sees it through the office glass; stone face, D66) moves here from E04. Its four-shot device (ACTION / NOTICE / EVIDENCE / JUDGMENT) and its frames wait in E04's shot list, beat 9 (`e04_motion_test_v5`, `father_close_v2`). It needs its own beat and its own eyeline, apart from S2 (Father taps the laptop): two secrets, two eyelines (D90 3). Open: which beat, and that Sofía and Father are drawn from Gemini hands and faces, not the code rigs (Tomas 23 Dec).

@@ -1886,3 +1886,26 @@ Rough v3–v4 (`uptimez/season-2/episodes/01-breaking/e01_bubbles.py`, `e01_cut.
 5. **Read the take's edges, not just the middle.** P10 frame 0 was framed wider (mean jump 12.5 against 0.5) and frames 93–96 snapped toward the end key. The per-frame difference finds both; the usable span (0.04–3.83 s) is written next to the take and enforced by its reader (`takes.py` refuses a span outside it).
 6. **A reusable take is a folder with its reader, not a file.** `runway/reusable/sign-and-pen/`: keys, `takes.py` (spans and marks), README (what happens when, what to watch), and a builder that renders the piece per client. The client-specific part (the seal) is a code overlay on the take, so one paid take serves every episode.
 7. **Leave a reused piece's end open.** The signing piece stops on its last frame, kept as a PNG, so whatever follows (Ruby's show, Mr. Vale's podcast) is glued on later without re-rendering it.
+
+## 308. Follow the Money, the street beats: Gemini's two-picture limit, a camera that drifts, a man who must never show his face (24 Dec)
+
+**What happened.** The insert *Follow the Money* (after E03) follows E02's club bag to the politician Mike Cain. Its street beats were made in one day from five Gemini orders (FTM-01 to FTM-04 plus a tidy pass), every take picked by Tomas.
+
+1. **Gemini takes two pictures per order.** An order that needs a plate, a character and a prop is split into steps (A: the plate and the man; B: the result and the prop), or the prop is cut out of its sheet as one small reference picture (`work/ref_bag_closed.png`, `ref_bag_note.png`). Write the order that way from the start.
+2. **Register every take to the plate before judging it.** In FTM-04, four of seven takes had the camera moved (scale 1.07–1.09, shifts up to 100 px): they look fine alone and do not cut with the beat before. ECC with the figure masked out finds them in a second (`scale 1.000, shift 0` passes).
+3. **A two-coloured costume is one physical object.** Cain's suit is right half blue, left half red: from behind the viewer's left is red, trousers included. Two of three walk takes swapped the trouser colours; check the legs as well as the jacket, in every take.
+4. **"No face" is checked on a head crop, not on the board.** A lost profile (ear, cheek line) passes; a brow, an eye or the nose's edge fails. Crop the head of every take at full size before picking.
+5. **Perspective sells a hiding place.** The board was first painted in the foreground and the hair above it looked huge; cut from the take, scaled to 60 % and stood against the wall, it hides a standing man and the hair wave reads. A Gemini tidy pass then repaired the pavement the move left behind.
+6. **Gemini edits can paint in front of what should hide them.** In the handle CU, take 2's sleeve started on the board's frame (the arm came from in front of the board); take 1's started past it. Look where a limb enters.
+7. **Small Gemini errors are cleaned in code, once, and logged** (a stray mark on the wall, inpainted 133 px).
+
+## 309. The Dad report: one reusable move through the club TV, a second way out through the glass, and takes that were meant to differ (24 Dec)
+
+- A running gag at one set is built once as a tool (`season-2/episodes/running-gags/dad_report_tv.py`): A (constant gag) -> zoom into the TV -> the TV gag full frame -> zoom out -> B (variant). The zoom hides a pose change that a cut on one camera would show as a jump.
+- A zoom into a picture inside the frame: the destination is the full-size picture from the first frame, the move grows from one fixed point (so the screen never leaves the frame), and the glass sheen is measured against what the plate's own TV shows, not the live clip, or the old picture ghosts on the way out.
+- The TV plays live through the whole report when the clip is cut to land its key frame on the zoom (FtM: the ad from 11.2 s so the 14 s handshake starts the zoom).
+- A second variant reuses the tool with a lens: out through Father's wine glass (bulge and wine tint while small, an ellipse that becomes the full frame), then a push-in pair for his word and one pull back to the wide. Picked for E14.
+- Lines must end inside their own space: the Client's two lines set A's length (2.8 s), not the default.
+- Mouths from Gemini edits: take only the mouth box, so the picked eyes stay; three shapes are enough for "Good." (open, round, shut).
+- A take that does not register is not automatically a reject: Tomas makes zoomed and pushed takes on purpose. Sort them into a close-up set with names (`club/closeups/`) and ask before calling anything a reject.
+- Every change to the shared tool is checked against the approved cut (the strip byte-identical) before it is used again.

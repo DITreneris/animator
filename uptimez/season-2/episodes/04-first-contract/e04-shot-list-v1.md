@@ -101,7 +101,7 @@ to the Sales Bubble (beat 4), which also takes the queue bubble.
 | 8.2 | CEO office, INS | CU | Don's sales sheet, his hand (vest) | — | the first gold mark, 0 → 1 | 8.3 | 0.7 | the sheet's column and mark readable at 270 |
 | 8.3 | hall, INS (still) | CU | the office laptop, MENTIONS 0 | — | nothing moves: it stays 0 | — (the joke is the stillness) | 0.5 | the count readable at 270; the laptop x < 470 |
 
-## Beat 9 · 0:23–0:28 · the twist, the four-shot device (D66; protect 4)
+## Beat 9 · 0:23–0:28 · ~~the twist, the four-shot device (D66)~~ → **moved to E07 (D94, Tomas 23 Dec)**; here: **"Sell him."** The Client, eyes still on the office TV, sees Ruby air Dr. Otto's ad, hands Don the signed page and points at the screen; Don leaves with a new strip (protect 4; Word of Mouth #1 ends on this shot). The rows below are kept for E07.
 
 | # | Set / setup | Size | In frame | Eyeline | Action | Answered by | s | Props clear |
 |---|---|---|---|---|---|---|---|---|
