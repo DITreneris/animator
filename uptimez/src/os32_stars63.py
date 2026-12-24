@@ -42,6 +42,8 @@ def base(c, stuck=1, sheet_left=3, pop=1.0):
     c.set_source_rgb(*CASE); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke()
     c.rectangle(x0 + 30, y0 + 30, 90, 90); c.set_source_rgb(0.15, 0.12, 0.2); c.fill()       # the camera bump
     c.arc(x0 + 75, y0 + 75, 28, 0, 2 * math.pi); c.set_source_rgb(0.05, 0.05, 0.08); c.fill()
+    import brand                                                   # V33m (cold test: whose rating?): the case is
+    brand.lockup(c, x0 + 150, y0 + 38, 64, ink=(0.97, 0.96, 0.92))     # UptimeZ's, so the stars are the firm's 1/5
     for i, (x, y) in enumerate(SLOTS):
         if i < stuck:
             sticker(c, x, y, pop if i == stuck - 1 and i > 0 else 1.0)

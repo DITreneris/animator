@@ -551,7 +551,7 @@ def s3():
     ots = Image.open(os.path.join(ST.CS, "gemini32", "keys33", "K33_A.png")).convert("RGB")
     for i in range(15):
         fr.append(_zoom(ots, 1.0 + 0.03 * i / 14, 700, 1100)); lb.append("%.2f 3.3 OTS handover" % (0.9 + i / FPS))
-    a, b = _file(os.path.join(ST.GEM, "inserts", "I-3.4_check.png"), 1.8, "3.4 plan", 0.03); fr += a; lb += b   # V33: +0.3 s on the plan
+    a, b = _file(os.path.join(ST.GEM, "inserts", "I-3.4_check.png"), 1.8, "3.4 plan", 0.06); fr += a; lb += b   # V33: +0.3 s on the plan
     a, b = hold("3.4b", 0.3, None, 0.02, ()); fr += a; lb += b       # V33l: 0.5 -> 0.3, the brow comes sooner
     K = os.path.join(ST.GEM, "keys34b")
     kk = {n: Image.open(os.path.join(K, n + "_gemini_1.png")).convert("RGB").resize((1080, 1920))
