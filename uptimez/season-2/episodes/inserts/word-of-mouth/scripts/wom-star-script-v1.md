@@ -28,6 +28,6 @@ Not taken: speech bubbles moved to the lower third (rules-bubbles.md: under the 
 `wom_star_cut_v1.py`, 34.3 s, voices `wom_star_voices.py`. New shot after "Obviously.": the ON AIR lamp on her wall lights, a blink, the show's smile snaps on, **"I'm on air."**, she hangs up. In and out of the screen by matched pictures; the last frames run into frame 0. Not heard by a person yet.
 
 ## v4 board (Tomas, 24 Dec 07:18: more dynamics; five points, "ok")
-`wom_star_board_v4.py`, 15 pictures, about 23 s instead of 34.3. Measured in v1: the call (4.3-13.3 s) had almost no motion, the ad filled 17 s of 34.
+`wom_star_board_v4.py`, 17 pictures, about 23 s instead of 34.3. Measured in v1: the call (4.3-13.3 s) had almost no motion, the ad filled 17 s of 34.
 1. The ad is the final v8, run fast, at normal speed only on the hand, the fire, the water and "Vote for Cain.". 2. The call is a split screen: Ruby above, Suzan's smile looping on his screen, Vale below; one talks, the other reacts. 3. Before the call he turns the jog wheel and she smiles back and forth; Ruby puts on her lipstick while he talks (`ruby_lipstick.py`), the lamp lights and the show's smile snaps on. During the call the machine loops by itself: his free hand is on the far side of the table. No lipstick across the cheek here: that joke belongs to "Be My Guest". 4. "Please." -> CUT close -> the piece of film with her tired face drops -> the smile again. 5. On the blow the bulb swings, dust runs out of the crack, the camera jolts.
-The film waits for his "tinka" on the board.
+The first line stands in two bubbles, "Ruby." and "I have a star for you.": one row each fits above the description zone. The film waits for his "tinka" on the board.

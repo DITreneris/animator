@@ -13,16 +13,16 @@ def ad(t):
 
 
 # ---- the call: Ruby above, his screen between them (her smile loops), Vale below
-SH_ = 66; YA, YB = 742, 1052                                                  # the screen's band; the seams are the ink lines of a cut
+SH_ = 48; YA, YB = 652, 882                                                  # the screen's band; the seams are the ink lines of a cut
 
 
 def cutout(im, x, y, w, h_out):
     k = W / w; return cv2.warpAffine(im, np.float32([[k, 0, -x * k], [0, k, -y * k]]), (W, h_out), flags=cv2.INTER_AREA if w > W else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
-def call(ruby, mouth, smile, head, sel=None, shut=0, line=None, who=None, lit=None, ry=122):
-    o = np.zeros((HH, W, 3), np.uint8); r = cutout(ruby, 40, ry, 1000, YA); v = C.vale_close(mouth, shut, 0, 600); v = cutout(v, 30, 292, 1020, HH - YB); q = BD.edit(smile, head, sel, play=True); TH, TW = q.shape[:2]
-    b = np.full((YB - YA, W, 3), (38, 30, 28), np.uint8); h = YB - YA; b[:h - SH_] = cutout(smile, 0, 40, 1225, h - SH_); strip = q[int(TH * .74):]; b[h - SH_:] = cv2.resize(strip, (W, SH_), interpolation=cv2.INTER_AREA)
+def call(ruby, mouth, smile, head, sel=None, shut=0, line=None, who=None, lit=None, ry=184):
+    o = np.zeros((HH, W, 3), np.uint8); r = cutout(ruby, 0, ry, W, YA); v = C.vale_close(mouth, shut, 0, 860); v = cutout(v, 0, VY, W, HH - YB); q = BD.edit(smile, head, sel, play=True); TH, TW = q.shape[:2]
+    b = np.full((YB - YA, W, 3), (38, 30, 28), np.uint8); h = YB - YA; b[:h - SH_] = cutout(smile, 0, 74, 1225, h - SH_); strip = q[int(TH * .74):]; b[h - SH_:] = cv2.resize(strip, (W, SH_), interpolation=cv2.INTER_AREA)
     o[:YA], o[YA:YB], o[YB:] = r, b, v
 
     def fn(c):
@@ -39,12 +39,15 @@ def call(ruby, mouth, smile, head, sel=None, shut=0, line=None, who=None, lit=No
             c.rectangle(806, 214, 232, 94); c.set_source_rgb(*((.90, .10, .12) if lit else (.34, .13, .14))); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke(); A.text(c, "ON AIR", 922, 280, 54, (1, .97, .90) if lit else (.60, .42, .40))
         o = A.ink(o, sign)
     if line:                                                        # px / 2: speech works at 540
-        f, m, ch = ((232, 162, 140), (240, 269), (238, 306)) if who == "r" else ((257, 600, 105), (257, 672), (258, 690)); o = C.bubble("b4" + line, o, line, f, m, ch)
+        f, m, ch = ((240, 124, 130), (246, 220), (245, 276)) if who == "r" else ((257, 562, 74), (257, 597), (258, 625)); o = C.bubble("b4" + line, o, line, f, m, ch)
     return o
 
 
+VY = 366
+
+
 def smile(k):
-    return S.hold(k)[98:547, 60:1390]
+    return S.hold(k)[98:547, 0:1330]
 
 
 # ---- the ad runs: torn lines, the mark, the strip of clips racing underneath
@@ -104,13 +107,15 @@ def jolt(im, dx, dy, deg=0., z=1.03):
 
 
 if __name__ == "__main__":
-    r = S.room; e = BD.edit; hd = S.HEAD; end = e(END, .985); B1, B2 = C.ART["base_O"], C.ART["onair_E"]; f1 = S.AT["1"][1]; s1, s2, s3 = smile(f1 - 1), smile(f1 - 28), smile(f1 - 52); SEL = (365, 12, 695, 236)
+    r = S.room; e = BD.edit; hd = S.HEAD; end = e(END, .985); B1, B2 = C.ART["base_O"], C.ART["onair_E"]; f1 = S.AT["1"][1]; s1, s2, s3 = smile(f1 - 1), smile(f1 - 28), smile(f1 - 52); SEL = (420, 8, 745, 172)
     P = [("0.0", "Reklama", "Galutinė versija.", ad(2.9)),
          ("2.6", "CUT!", "Lempa siūbuoja, byra dulkės.", jolt(dust(lamp(r(e(S.P1, hd), light=S.WARM, cut=True, reach=84), 4.5), .62), -8, 14, -.6)),
-         ("3.2", "Suka ratuką", "Suzan šypsosi pirmyn ir atgal.", r(e(s2, hd - .03), light=S.WARM, reach=14, jog=3.2, run=.2, play=True, cam=(0, 40, 1040))),
-         ("4.0", "Ekranas dalinasi", "Jis kalba, ji dažosi lūpas.", call(LIP, "open", s1, hd, line="Ruby. I have a star for you.", who="v")),
+         ("3.2", "Suka ratuką", "Suzan šypsosi pirmyn ir atgal.", r(e(s2[:, 60:1140], hd - .03), light=S.WARM, reach=14, jog=3.2, run=.2, play=True, cam=(0, 40, 1040))),
+         ("4.0", "Ekranas dalinasi", "Jis kalba, ji dažosi lūpas.", call(LIP, "open", s1, hd, line="I have a star for you.", who="v")),
          ("6.0", "„Who?“", "Lūpdažis nuleistas, Vale žiūri.", call(C.ruby("base_O", 4), "closed", s2, hd - .03, SEL, line="Who?", who="r")),
          ("6.8", "„You'll see.“", "Ruby vėl dažosi.", call(LIP, "mid", s3, hd - .05, SEL, line="You'll see.", who="v")),
+         ("7.6", "„I'll return the favor.“", "Šypsosi. Skolos ji nepalieka.", call(C.ruby("onair_E", -4), "closed", s2, hd - .03, SEL, line="I'll return the favor.", who="r")),
+         ("8.8", "„Obviously.“", "Ramiai. Ji taisosi lūpas.", call(LIP, "mid", s3, hd - .05, SEL, line="Obviously.", who="v")),
          ("9.4", "„I'm on air.“", "Per akimirką TV šypsena.", call(C.ruby("onair_E", 0), "closed", s1, hd, SEL, shut=1, line="I'm on air.", who="r", lit=True)),
          ("10.6", "Prasuka", "Reklama lekia, garsas cypia.", fast(8.4, .42)),
          ("11.2", "Stop: ranka", "Tik juokai rodomi normaliai.", fast(7.12, .30, 0)),
@@ -120,7 +125,7 @@ if __name__ == "__main__":
          ("18.6", "CUT stambiai", "Mygtukas įspaustas.", BD.insert(r(end, light=S.COLD, cut=True, reach=84))),
          ("18.9", "Veidas iškrenta", "Lekia žemyn nuo stalo.", film(BD.insert(r(e(S.P1, .985), light=S.WARM, cut=True, reach=84)), 520, 1290, 860, -13, 1.)),
          ("20.0", "Vėl šypsena", "Pabaiga susijungia su pradžia.", r(e(S.P1, .985), body=C.SMIRK[3], cam=S.TIGHT, light=S.WARM))]
-    f_ = lambda q, bb=True: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if bb else ""), q); n = 5; G = Image.new("RGB", (n * 446 + 26, 3 * 850 + 20), "white"); D = ImageDraw.Draw(G); O = os.path.join(H, "board", "star_v4"); os.makedirs(O, exist_ok=True)
+    f_ = lambda q, bb=True: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if bb else ""), q); n = 6; G = Image.new("RGB", (n * 446 + 26, 3 * 850 + 20), "white"); D = ImageDraw.Draw(G); O = os.path.join(H, "board", "star_v4"); os.makedirs(O, exist_ok=True)
     for i, (t, a, b, im) in enumerate(P):
         cv2.imwrite(os.path.join(O, "%02d.png" % (i + 1)), im); x, y = 26 + i % n * 446, 20 + i // n * 850; G.paste(Image.fromarray(cv2.resize(im, (420, 747), interpolation=cv2.INTER_AREA)[..., ::-1]), (x, y)); D.text((x, y + 755), "%d. %s" % (i + 1, a), font=f_(23), fill=(20, 20, 20)); D.text((x, y + 788), b, font=f_(18, False), fill=(90, 90, 90))
     G.save("/tmp/A_star_for_you_lenta_v4.png")
