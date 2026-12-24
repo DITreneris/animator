@@ -27,3 +27,8 @@ After that word two technical fixes only: loudness (-18.6 -> -15.6 LUFS, G5) and
 - **Walk:** `../../../runway/reusable/suzan-walk/`.
 - **Movement:** pose to pose, no endless swaying; only a small breath in the tired shots.
 - `ruby_tv_*_boards_v*.py` hold the drawing helpers and the boards of Ruby TV 1, 3, 4, 5 too.
+
+## Cover
+`python3 cover_suzan_v1.py <season-2> <uptimez repo> <work dir>` -> `../covers/cover_suzan_A_v2.png`. Tomas picked A, *SMILE!*, 24 Dec (B *DON'T TOUCH.* and C *NEVER MINE.* stay in the script as `b()` and `c()`).
+Outside audit, 9.2/10. Done: the right half 13 % lighter, the split line 30 % thinner, the show's name 21 % bigger. Not done: OFF AIR on the right lamp; at 120 px it is a smudge, and in the film the same LIVE lamp goes dark.
+Our own check: the title moved down, the profile grid (y 240-1680) was cutting its top.
