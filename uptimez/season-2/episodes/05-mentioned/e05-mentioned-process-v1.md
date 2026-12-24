@@ -95,3 +95,84 @@ The drafts are spent. Next: his word on v5, then the gates and the 1080 master. 
 
 **Times of draft v5** (they replace §1's): 1 0 · 1b 1.2 · **1c 3.1 (DENTIST, the lift, 1 to 6)** · 2 3.75 · 3 4.85 · 4 6.5 · 5 8.2 · 6 9.2 · 6b 10.3 · 7a 11.5 · 7 12.4 · 8a 13.4 · 8 14.6 · 8b 15.5 · 9 17.1 · 10a 17.75 ·
 10b 18.85 · 10c 20.65 · 10d 22.25 · 12a 23.8 · 12b 24.9 · 11 25.9 · 12c 26.5 · end 28.0. Closed: P1, P2, P3, P4 (the lift), P5. Not tested again: whether the drill now reads as the cause.
+
+## 7. Draft v6: why a sixth (24 Dec)
+
+Tomas, 10:07: the story is tangled, it is cut like a Ruby TV report and needs another beat. Measured on v5: 23 shots, 1.2 s each on average, the first word at 6.8 s, three jokes with three mechanisms. All three mute viewers
+called the recording "a different story". **His pick, A:** E05 stays an office story, one thread (*Don sells visibility; only he becomes visible*); shots 9 and 10a-d leave for a short of their own, straight after E05.
+The time goes to pauses: want, try, silence, reaction.
+
+| # | s | Shot | Change |
+|---|---|---|---|
+| 1 | 0 | the mugs | |
+| 1b | 1.2 | the drill, the ceiling | |
+| 1c | 3.1 | the lift | 0.65 to 0.8 |
+| 2 | 3.9 | he storms in | +0.2 |
+| 3 | 5.2 | 0 RESULTS | +0.55: he takes the 0 in |
+| 4 | 7.4 | "Want to be found?" | +0.2 |
+| 5 | 9.3 | the sticker | +0.2 |
+| 6 | 10.5 | the robot stamps | |
+| 6b | 11.7 | the empty box | +0.4 |
+| **6c** | 13.3 | **new:** the robot holds the page up, proud; Don looks down at the box; nobody says anything | replaces 9 |
+| **7s** | 14.6 | **new:** Don alone, looks at the stamp in his hand | |
+| 7a | 15.7 | he hits his own forehead | |
+| 7 | 16.6 | dizzy | +0.2 |
+| **8p** | 17.8 | **new:** Pam looks at his forehead, then at the 0 | |
+| 8a | 18.7 | she makes it 1, one blink | |
+| 8, 8b | 19.9 | in love; "Mentioned: Don." | |
+| 12a, 12b | 22.5 | Otto and his sticker | +0.3 |
+| 11 | 24.9 | Don stamps again | +0.5 |
+| 12c | 26.0 | the ceiling, the grin | +0.5, end 28.0 |
+
+18 of the 21 shots already exist or change only in length; three are new. Mean shot 1.22 to 1.33 s; the first word moves from 6.8 to about 7.7 s (the cost of this version). The recording: its lines, voices and pictures are done (v5, 17.75-23.8). **Season plan to change on his word:** where Don sees the recording (E05 to the short), `secrets-ledger-v1.md`, `gags/money-thread-v1.md`.
+
+**Draft v6 rendered (24 Dec, his "Taisom").** 336 drawings, 672 frames, -16.6 LUFS, -1.9 dBFS peak. Music and effects stop from the lifted stamp to the slap (about 12.5 to 15.5 s): the pause is silent on purpose, to be judged by ear. The recording's shots (9, 10a-d), its lines and sounds are out of `e05_rough_v1.py`; they live in commit `983e82b2` for the short of its own. Next: his notes, then a mute re-test (is the drill read as the cause, does the one thread read), then the gates.
+
+## 8. Draft v7: the turn (24 Dec, his idea at 11:16, his picks "visi a" at 11:26)
+
+Dr. Otto storms in to complain, sees the hall TV replaying E02's interview (DON · RISEN) and the same Don under it: his eyes light up and he flatters. Don sells: his problem is that nobody finds him; with FIND he will be like Don.
+The end pays it off: the ceiling comes down on a man who bought "be like me", and he grins.
+
+- Lines: Otto "You're Don!" (`am_puck`, his voice A of 23 Dec), Don "Your problem? Nobody finds you." / "Buy FIND. Be like me." The season pitch "Want to be found?" is not in E05 any more.
+- Benny (E04) stays the first contract; Dr. Otto is the first who buys because of Don's fame. E04 unchanged.
+- Shots: 2 and 2t (hall TV, `src_img/tv_don_risen_replay.png`, E02's broadcast frame tagged REPLAY), 2e (faces 49-51 = 43's shining eyes on 08, 07, 09: `STAR`), 2f, 3 (the 0 comes on "Nobody"), 4.
+- 30 s = 15 bars, 360 drawings, 720 frames, -16.5 LUFS, -2.1 dBFS. First word at 6.4 s (v6: 7.7).
+- Open: Whisper hears "You're done" 6/6 in every take of "You're Don!" and "By find" for "Buy FIND": to be judged by ear. Then the mute re-test, the gates.
+
+## 9. Master 1080 v1 (24 Dec, his "daryk")
+
+`E05_MASTER=1`: 1080x1920, 30 fps, 15 drawings a second, 450 drawings, 900 frames, BT.709, -16.0 LUFS, -1.4 dBFS. Loop gate PASS (15 bars). Shot 1: Pam, the desk and the room are our own drawing at full size (`smash`, `desk`), only the mugs, the pieces and the coffee come from the 720p take.
+Mute test: `e05-mute-test-v7.md`. Not run: the mouth and hand gates; the sound has not been heard by the maker. Left to do on his word: cover, release notes, commit, push.
+
+## 10. After master v1 (24 Dec, 11:53): too many stamps, shorten
+
+Tomas: a bit too many stamps, show part of it through screens; then "sutrumpinam, o kitus kadrus perkeliam i reusable kitai serijai". Cut shots: `../../reusable/e05-cut-shots/`.
+New cut, 26 s = 13 bars (waits for his "tinka" on the TV still): 6 at 12.9 | 6b 14.1 | 7s 15.3 (0.6) | 7a 15.9 | 7 16.8 (0.8) | 8p 17.6 | 8a 18.5 | 8 19.7 | 8b 20.6 | 12a 22.3 | 12c 23.8, end 26.0.
+6c out. 11 and 12b out: Don's second blow plays LIVE on Dr. Otto's TV in 12, and the ceiling falls in the same picture.
+
+## 11. Master 1080 v2, 26 s, and the dead zones (24 Dec, his "Perziurek visus kadrus nuo dead zone")
+
+Zones (540x960): top 0-96, button rail x > 470 at y 380-860, bottom y > 720. Every shot looked at under them; the whole film again after the fixes (49 frames).
+
+| Shot | Was | Now |
+|---|---|---|
+| 1b | DRRR ran under the buttons; the crack touched the top bar | DRRR inside, the room 20 px lower |
+| 2f, 4 | half of Otto's face under the rail | camera 3.0 to 2.6, he stands further in |
+| 3 | his shock hidden by the phone and the rail; the line near the top bar | phone 14 % smaller and left, his face beside it, the line lower |
+| 5, 12 | the FIND sticker in the caption zone | higher on his chest; Otto larger in 12 |
+| 8p, 8a | MENTIONS under the rail | camera 15 units right |
+| 8b | the robot's mouth in the caption zone, its bubble under the rail | the robot stands further back, the bubble left |
+
+Left on purpose: the blue mug (1) and Pam's mug (6) are partly under the rail, nothing depends on them; TV frames' top edge is under the top bar, their words are not; in 12 the sticker's lower edge is at the line.
+Loop gate PASS, 780 frames, -16.0 LUFS, -1.4 dBFS.
+
+## 12. Better animation (/grill-me, 24 Dec; "Proceed" 12:45)
+
+v2 measured: 28 % of drawings stand still; stillest 2t (84 %), 8b (76 %), 8p (61 %): only faces changed. Five picks, all A: bodies act, no Runway | 2t-2e the fists melt (TV, man, TV; then palms) | 7 the blow flat on his forehead, wind-up, hold, the stamp peels off the word, he reels |
+the end: a third blow, on Dr. Otto's TV only, throws shot 1's mugs | 8b Don rises, sways, sighs; the robot turns, says it, freezes. Pam stays still on purpose.
+Code: `S.whack` (the hand is Don's own Gemini fist, signing sheet; no new hand), `S.act`, `take`, `put`. Pose sheet first; no render before his word.
+
+**Master v3 (24 Dec, "Proceed" 13:10).** Still drawings 28 % to 9 % (2t 84 to 7, 8b 76 to 0; 8p 61, 8a 41 and 6b 41 stay: Pam's calm, the empty box). Dead zones looked at again: same as v2. Loop gate PASS, -16.2 LUFS, -1.8 dBFS. The last blow's sound runs over the seam into shot 1 (`add` wraps; the limiter runs on three copies, the middle one is kept).
+Reads the lines in the mix except "You're Don!", heard as "done". Not run: the mute test on v2/v3, the mouth and hand gates.
+
+**Master v4 (24 Dec, his "A" 14:02).** Otto's line is "You're Don! From TV!" (1.41 s; the mix reads "You're Don, from TV" 3/3). 2f 1.1 to 1.6 s, taken from 5, 6, 6b and 8p; still 26 s. Loop gate PASS, -16.2 LUFS, -2.0 dBFS. Covers v1: `covers/`, A BE LIKE ME. (recommended), B NOBODY FINDS YOU., C MENTIONED.; his pick open.

@@ -73,5 +73,44 @@
    "recipient unknown",
    "recipient unknown."
   ]
+ },
+ "2_otto": {
+  "who": "otto",
+  "text": "You're Don! From TV!",
+  "give": "You're Don!|From TV!",
+  "len": 1.41,
+  "ok": 6,
+  "asr": [
+   "You're Don, from TV.",
+   "You're Don, from TV.",
+   "You're Don, from TV."
+  ]
+ },
+ "3_don": {
+  "who": "don",
+  "text": "Your problem? Nobody finds you.",
+  "give": "Your problem?|Nobody finds you.",
+  "len": 2.61,
+  "ok": 6,
+  "asr": [
+   "Your problem. Nobody finds you.",
+   "Your problem nobody finds you",
+   "Your problem, nobody finds you.",
+   "Your problem, nobody finds you.",
+   "Your problem nobody finds you",
+   "Your problem, nobody finds you."
+  ]
+ },
+ "4b_don": {
+  "who": "don",
+  "text": "Buy FIND. Be like me.",
+  "give": "Buy Find. Be like me.",
+  "len": 1.41,
+  "ok": 2,
+  "asr": [
+   "By find be like me.",
+   "By find be like me.",
+   "By find be like me."
+  ]
  }
 }

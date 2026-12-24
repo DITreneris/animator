@@ -6,7 +6,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import e01_voices as V
 rv, bc, SR = V.rv, V.bc, V.SR
 OUT = os.path.join(HERE, "voices")
-LINES = [("4_don", "don", "Want to be found?", ["Want to be found?", "Want, to be found?", "Want to be found!?"], "found"),
+LINES = [("2_otto", "otto", "You're Don! From TV!", ["You're Don!|From TV!"], "tv"),                  # 24 Dec, his "visi a"; Otto's voice A (Tomas, 23 Dec)
+         ("3_don", "don", "Your problem? Nobody finds you.", ["Your problem?|Nobody finds you.", "Your problem...|Nobody finds you."], "finds"),
+         ("4b_don", "don", "Buy FIND. Be like me.", ["Buy Find. Be like me."], "like"),
+         ("4_don", "don", "Want to be found?", ["Want to be found?", "Want, to be found?", "Want to be found!?"], "found"),
          ("8_robot", "robot", "Mentioned: Don.", ["Mentioned: Don.", "Mentioned... Don.", "Mentioned. Dawn."], "mentioned"),
          ("10a_don", "don", "Any more?", ["Any more?", "Any, more?", "Any more!?"], "more"),
          ("10c_don", "don", "Great lighting.", ["Great lighting.", "Great, lighting!", "Great lighting!"], "lighting"),
@@ -14,6 +17,8 @@ LINES = [("4_don", "don", "Want to be found?", ["Want to be found?", "Want, to b
 
 
 def voice(who, g):
+    if "|" in g: q = [voice(who, x) for x in g.split("|")]; return np.concatenate([q[0], np.zeros(int(.20 * SR)), q[1]])          # each sentence voiced alone, a set pause between
+    if who == "otto": return bc.norm(rv.tight(rv.sx.best_take(g, "am_puck", 1.0, "en-us")))
     if who == "mom": return bc.norm(rv.tight(bc.mom_shout(g)))
     if who == "mom_talk": return bc.norm(rv.tight(bc.mom(g)))
     if who == "robot": return bc.norm(rv.tight(bc.robot(g)))

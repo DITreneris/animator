@@ -1,18 +1,19 @@
-"""E05 Mentioned: the moving draft (720x1280, 24 fps, 12 drawings a second, 28 s = 14 bars at 120). Board v2, voices/, Ruby's theme A.
+"""E05 Mentioned: the moving draft (720x1280, 24 fps, 12 drawings a second, 26 s = 13 bars at 120). Board v2, voices/, Ruby's theme A.
 The ending is intercut (Dr. Otto with his TV and his sticker, then Don's stamp, then the THUMP on his ceiling), so cause and effect meet in one cut.
-  python3 e05_rough_v1.py <out.mp4>        E05_FRAMES=<dir>: drawings only, a list in E05_ONLY"""
+  python3 e05_rough_v1.py <out.mp4>        E05_FRAMES=<dir>: drawings only, a list in E05_ONLY; E05_MASTER=1: the release, 1080x1920, 30 fps, 15 drawings a second"""
 import os, sys, math, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); DST = sys.argv[1] if len(sys.argv) > 1 else "/tmp/e2/E05.mp4"; sys.argv = ["x"]; sys.path.insert(0, HERE)
 import e05_stills_v1 as S, cv2, numpy as np, soundfile as sf
-GA, SP, F, TV, H, W = S.GA, S.SP, S.F, S.TV, S.H, S.W; FPS, TF, SR = 24, 12, 48000; THEME = os.path.join(HERE, "../../music-bank/ruby/good-morning-ruby-theme-a.mp3")
-CUTS = [("1", 0), ("1b", 1.2), ("1c", 3.1), ("2", 3.75), ("3", 4.85), ("4", 6.5), ("5", 8.2), ("6", 9.2), ("6b", 10.3), ("7a", 11.5), ("7", 12.4), ("8a", 13.4), ("8", 14.6), ("8b", 15.5), ("9", 17.1), ("10a", 17.75), ("10b", 18.85), ("10c", 20.65), ("10d", 22.25), ("12a", 23.8), ("12b", 24.9), ("11", 25.9), ("12c", 26.5)]; BANG, LAND, RUN = .6, .85, 1.6
-DUR = 28.0; AT = dict(CUTS); SAY = {"4_don": AT["4"] + .30, "8_robot": AT["8b"] + .35, "10a_don": AT["10a"] + .18, "10c_don": AT["10c"] + .35, "10d_robot": AT["10d"] + .16}
+GA, SP, F, TV, H, W = S.GA, S.SP, S.F, S.TV, S.H, S.W; MASTER = os.environ.get("E05_MASTER") == "1"; FPS, TF, SR = (30, 15, 48000) if MASTER else (24, 12, 48000); THEME = os.path.join(HERE, "../../music-bank/ruby/good-morning-ruby-theme-a.mp3")
+CUTS = [("1", 0), ("1b", 1.2), ("1c", 3.1), ("2", 3.8), ("2t", 4.6), ("2e", 5.5), ("2f", 6.2), ("3", 7.8), ("4", 10.5), ("5", 12.2), ("6", 13.25), ("6b", 14.3), ("7", 15.4), ("8p", 17.7), ("8a", 18.5), ("8", 19.7), ("8b", 20.6), ("12", 22.3)]; BANG, LAND, RUN = .6, .85, 1.6; TV2 = 0.70; NOB = 1.12          # NOB: the 0 comes on "Nobody"
+DUR = 26.0; BLOW = 1.06; AT = dict(CUTS); WHACK = .95; AGAIN = 3.50; AT.update({"7a": AT["7"] + WHACK - .42, "7z": AT["7"] + 1.30, "12a": AT["12"], "11": AT["12"] + BLOW, "12c": AT["12"] + BLOW + .40});          # BLOW: when shot 11 starts on Dr. Otto's TV
+SAY = {"2_otto": AT["2f"] + .16, "3_don": AT["3"] + .02, "4b_don": AT["4"] + .14, "8_robot": AT["8b"] + .35}
 V = {n: sf.read(os.path.join(HERE, "voices", n + ".wav")) for n in SAY}; NOTV = (TV[0], TV[1] - 200, TV[2]); BARE = {}
 ease = lambda x: (lambda q: q * q * (3 - 2 * q))(min(1, max(0, x))); snap = lambda x: 1 - (1 - min(1, max(0, x))) ** 3
 
 
 sys.path.insert(0, os.path.join(HERE, "../02-risen")); import e02_lips as LP
-LP.HERE = HERE; LP.SAID = {"4_don": ["Want to be found?"], "10a_don": ["Any more?"], "10c_don": ["Great lighting."], "8_robot": ["Mentioned Don."]}; LN = {}
+LP.HERE = HERE; LP.SAID = {"4b_don": ["Buy Find. Be like me."], "8_robot": ["Mentioned Don."]}; LN = {}
 def lips(n, t):
     """(shape, jaw) from the take's phonemes, 2 frames ahead of the sound"""
     if n not in LN: LN[n] = LP.Line(n, SAY[n])
@@ -41,15 +42,37 @@ def once(k, fn):
     return ONCE[k]
 
 
+RISEN = cv2.imread(os.path.join(HERE, "src_img/tv_don_risen_replay.png"))          # E02's own broadcast frame (e02_show_look.broadcast, "risen"), tagged REPLAY
+def hall(C, who):
+    keep = S.shown(RISEN)
+    try: return SP.render(C, TV, [who])
+    finally: SP.ruby_16x9 = keep
+def offcard(im, line, at=None, tip=None):
+    """Don speaks from behind the camera: a box without a tail on the empty wall over the phone (rules-bubbles: card)"""
+    if S.MUTE[0]: return im
+    a = np.dstack([im, np.full((H, W), 255, np.uint8)]).copy(); f = S.cairo.ImageSurface.create_for_data(a, S.cairo.FORMAT_RGB24, W, H); c = S.cairo.Context(f); c.scale(2, 2); k = S.kit.Ctx(c, 0); two = isinstance(line, tuple); rows, size, font, bw, bh = S.speech._metrics(k, line[0] if two else line, False)
+    if two: rows = list(line); bh += size * 1.15
+    x, y = at or (240 - bw / 2, 196); S.speech._paint(k, (x, y, x + bw, y + bh), tip, rows, size, font, False); f.flush(); return a[..., :3].copy()
+
+
+def smash(f):
+    """the take moves only the mugs, the pieces and the coffee: Pam, the desk and the room are our own drawing at full size"""
+    q = cv2.imread(os.path.join(HERE, "src_img/mugs_smash_runway/f%03d.jpg" % f)); b = once("desk", desk); d = np.abs(cv2.GaussianBlur(q, (0, 0), 1).astype(int) - cv2.GaussianBlur(cv2.resize(b, (720, 1280), interpolation=cv2.INTER_AREA), (0, 0), 1)).max(2)
+    m = cv2.morphologyEx((d > 34).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); n, lb, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((9, 9), np.uint8))); m = np.isin(lb, [i for i in range(1, n) if st[i, 4] > 160]).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    a = cv2.GaussianBlur(cv2.resize(m * 255, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 2)[..., None] / 255.; g = cv2.resize(q, (W, H), interpolation=cv2.INTER_LANCZOS4); g = cv2.addWeighted(g, 1.5, cv2.GaussianBlur(g, (0, 0), 1.6), -.5, 0); return (g * a + b * (1 - a)).astype(np.uint8)
+def desk(): b, a = S.pam_at_desk("mug/none", 752); return S.behind((756, 296, 2.95), NOTV, [b], [a])
+
+
+def low(im): return cv2.warpAffine(im, np.float32([[1, 0, 0], [0, 1, 40]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
 def debris(c, w, land, hx, hy, k0=0):
     """plaster out of the crack above the TV: one slab onto his head at `land`, the rest past the TV to the floor; dust where it breaks and where it hits"""
     if w < 0: return
     for j in range(13):
-        g = np.random.default_rng(j + 40 + k0); v = w - .035 * j; fl = 1500 + g.integers(0, 300); vl = (-180 + math.sqrt(180 ** 2 + 4 * 2300 * (fl - 205))) / 4600; vx = g.uniform(70, 650); r_ = int(g.integers(11, 23)); q = min(v, vl)
-        if v > 0: S.chunk(c, 545 + g.integers(-12, 26) + vx * q, 205 + 180 * q + 2300 * q * q, r_, j + 5, 6, g.uniform(-6, 6) * q)
+        g = np.random.default_rng(j + 40 + k0); v = w - .035 * j; fl = 1500 + g.integers(0, 300); vl = (-180 + math.sqrt(180 ** 2 + 4 * 2300 * (fl - 245))) / 4600; vx = g.uniform(70, 650); r_ = int(g.integers(11, 23)); q = min(v, vl)
+        if v > 0: S.chunk(c, 545 + g.integers(-12, 26) + vx * q, 245 + 180 * q + 2300 * q * q, r_, j + 5, 6, g.uniform(-6, 6) * q)
     p = w / land
-    if p < .97: S.chunk(c, 545 + (hx - 545) * p, 215 + (hy - 215) * p * (.35 + .65 * p), 54, 5, 6, -.9 * p)
-    S.puff(c, 548, 215, 95, w / .45, 1); S.puff(c, hx, hy, 135, (w - land) / .5 if w >= land else -1, 2)
+    if p < .97: S.chunk(c, 545 + (hx - 545) * p, 255 + (hy - 255) * p * (.35 + .65 * p), 54, 5, 6, -.9 * p)
+    S.puff(c, 548, 255, 95, w / .45, 1); S.puff(c, hx, hy, 135, (w - land) / .5 if w >= land else -1, 2)
 
 
 SMASH = (0, 12, 22, 27, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 53); HIT = 4 / 12        # Runway take 4362c2a9: its frames (24 a second); the fall is sped up, the break is every drawing of the take
@@ -57,6 +80,10 @@ def otto(face=None, sticker=False, dust=False, **k):
     q = (face, sticker, k.get("cell", 0), k.get("sheet"), dust, k.get("wink", False))
     if q not in OT: OT[q] = S.otto(face, sticker=sticker, **k); OT[q] = S.dusty(*OT[q]) if dust else OT[q]
     return OT[q]
+def take(u, a=.07, d=9, w=15):
+    """squash and stretch of a reaction, u seconds after its accent: down, up, settle"""
+    e = 0 if u < 0 else -a * math.exp(-u * d) * math.cos(u * w); return 1 - e * .6, 1 + e
+def put(im, o, x, z, sx=1.0, sy=1.0, sh=0.0, dy=6): o = S.act(o, sx, sy, sh); F.paste(im, o[0], o[1], x, H + dy - o[0].shape[0] * z, z); return im
 def over(im, C, tv, layer):
     b = bare(C, tv); f = SP.render(C, tv, layer); m = (np.abs(f.astype(int) - b).max(2) > 6).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); im[m > 0] = f[m > 0]; return im
 
@@ -67,10 +94,10 @@ def pam(k_pose, x, turn=(0, 0), look=(0, 0)):
 
 def draw(n, u, t):
     if n == "1":
-        i = min(len(SMASH) - 1, int(u * TF + .01)); im = cv2.resize(cv2.imread(os.path.join(HERE, "src_img/mugs_smash_runway/f%03d.jpg" % SMASH[i])), (W, H), interpolation=cv2.INTER_CUBIC)
+        i = min(len(SMASH) - 1, int(u * 12 + .01)); im = smash(SMASH[i])
         return shake(im, u + .07) if u < HIT - .01 else shake(im, u - HIT, 10)
     if n == "1b":                                                            # he tries his drill; Ruby's REPLAY of the blast and his own ceiling come in one instant, so he blames UptimeZ
-        i = int(u * TF + .01); im = S.news((14, 11, 11, 9, 8, 6, 6, 4, 3, 1, 0)[min(10, i)]).copy(); w = u - BANG; sh = dict(cell=5, sheet="otto_09-16_A.jpg"); out = snap((u - RUN) / .26) if u > RUN else 0; cx, dy = 300, 34
+        i = int(u * 12 + .01); im = S.news((14, 11, 11, 9, 8, 6, 6, 4, 3, 1, 0)[min(10, i)]); im = low(im); w = u - BANG; sh = dict(cell=5, sheet="otto_09-16_A.jpg"); out = snap((u - RUN) / .26) if u > RUN else 0; cx, dy = 300, 34
         if w < -.01: o = once(("dr", i % 2), lambda: S.drilling(None, i)); cx = 345
         elif u < LAND - .01: o = otto(19, **sh); cx, dy = 430, 34 + 50 * w / (LAND - BANG)
         elif u < LAND + .25: o = once("cow", lambda: S.dusty(*S.cower(*S.otto(30, **sh)))); cx, dy = 430, 95
@@ -79,28 +106,45 @@ def draw(n, u, t):
         def dr(c):                                                          # the drill leaves his hand, turns once, lies on the floor (behind him when he runs)
             q = min(1, w / .42); c.save(); c.translate(700 + 85 * q, 1060 - 260 * q + 890 * q * q - 60 * math.sin(math.pi * min(1, max(0, (w - .42) / .2)))); c.rotate(.4 + (1.75 - .4) * q); c.scale(1.5, 1.5); S.drill(c, 0, True); c.restore()
         if w >= .42: s_, c = F.surf(); dr(c); out and debris(c, w, LAND - BANG, 400, 905); s_.flush(); im = F.over(im, s_)
-        if out < .85: F.paste(im, o[0], o[1], cx + 1150 * out, H + dy - o[0].shape[0] * 1.5, 1.5)
+        if out < .85: put(im, o, cx + 1150 * out, 1.5, *(take(w, .09) if 0 <= w < LAND - BANG else take(u - LAND - .33, .06)), sh=.10 * (out > 0), dy=dy)
         s_, c = F.surf(); None if out else debris(c, w, LAND - BANG, 400, 905)
         if w < 0:                                                           # while he drills, the crack above runs on and sheds: his drill does it
-            S.puff(c, 552, 232, 46 + 5 * i, .55 + .1 * (i % 3), i)
+            S.puff(c, 552, 272, 46 + 5 * i, .55 + .1 * (i % 3), i)
             for j in range(2 + 2 * i):
-                g = np.random.default_rng(j + 9); v = (u * 1.5 + g.random()) % .8; S.chunk(c, 548 + g.uniform(-34, 60) + 130 * v * g.uniform(-.2, 1), 200 + 1500 * v * v + 120 * v, g.uniform(9, 17), j, 5, 5 * v)
-            for a_ in (-2.75, -2.35, -.75, -.35): d_ = 7 * (i % 2); c.move_to(556 + (92 + d_) * math.cos(a_), 168 + (60 + d_) * math.sin(a_)); c.line_to(556 + (128 + d_) * math.cos(a_), 168 + (84 + d_) * math.sin(a_)); c.set_line_width(7); c.set_line_cap(1); c.set_source_rgb(.15, .11, .10); c.stroke()
-        if w < 0: c.save(); c.translate(760 + 5 * (i % 2), 960); c.rotate(-.10); c.select_font_face("Lilita One"); c.set_font_size(92); c.move_to(0, 0); c.text_path("DRRR"); c.set_line_join(1); c.set_source_rgb(.13, .09, .09); c.set_line_width(15); c.stroke_preserve(); c.set_source_rgb(.95, .93, .88); c.fill(); c.restore()
+                g = np.random.default_rng(j + 9); v = (u * 1.5 + g.random()) % .8; S.chunk(c, 548 + g.uniform(-34, 60) + 130 * v * g.uniform(-.2, 1), 240 + 1500 * v * v + 120 * v, g.uniform(9, 17), j, 5, 5 * v)
+            for a_ in (-2.75, -2.35, -.75, -.35): d_ = 7 * (i % 2); c.move_to(556 + (92 + d_) * math.cos(a_), 208 + (60 + d_) * math.sin(a_)); c.line_to(556 + (128 + d_) * math.cos(a_), 208 + (84 + d_) * math.sin(a_)); c.set_line_width(7); c.set_line_cap(1); c.set_source_rgb(.15, .11, .10); c.stroke()
+        if w < 0: c.save(); c.translate(690 + 5 * (i % 2), 900); c.rotate(-.10); c.select_font_face("Lilita One"); c.set_font_size(92); c.move_to(0, 0); c.text_path("DRRR"); c.set_line_join(1); c.set_source_rgb(.13, .09, .09); c.set_line_width(15); c.stroke_preserve(); c.set_source_rgb(.95, .93, .88); c.fill(); c.restore()
         elif w < .42: dr(c)
         s_.flush(); return shake(F.over(im, s_), w, 24, 7)
     if n == "1c":                                                            # up from the ground floor: DENTIST, the lift, 1 to 6
-        if u > .29: return S.lobby(min(6, 2 + int((u - .29) * TF * 1.3 + .01)))
+        if u > .29: return S.lobby(min(6, 2 + int((u - .29) * 12 * 1.3 + .01)))
         o = otto(23, dust=True, sheet="otto_09-16_A.jpg", cell=7); im = S.lobby(); F.paste(im, o[0], o[1], 250 + 620 * u / .29, H + 60 - o[0].shape[0] * 1.8 - 34 * abs(math.sin(u * 17)), 1.8); return im
-    if n == "2":
-        C = (186, 322, 3.3); im = SP.render(C, NOTV, [S.don(99 if u < .62 else 118, x=226, mark=False, wink=bl(u, .54))]); img, al = otto(23, dust=True, sheet="otto_09-16_A.jpg", cell=7); x = 372 - 620 * (1 - snap(u / .4)); F.paste(im, img, al, x, H + 6 - img.shape[0] * 1.5 + abs(math.sin(u * 15)) * 22 * (u > .3), 1.5); return im
+    if n in ("2", "2t"):                                                     # he storms in under the hall TV; it replays E02's interview, and the man on it stands right below
+        C = (163, 243, 2.18); im = once(("hall", n), lambda: hall(C, S.don(99 if n == "2" else 96, x=88, mark=False))).copy()
+        fists = dict(cell=7, sheet="otto_09-16_A.jpg", dust=True)
+        if n == "2": return put(im, otto(23, **fists), 610 - 900 * (1 - snap(u / .4)), 1.35, 1, 1 + .025 * math.sin(u * 24), .05 * (1 - snap((u - .35) / .2)), 6 + abs(math.sin(u * 15)) * 20 * (u > .3))
+        look = [(-9, 23), (.10, 17), (.40, 27), (.66, 17)]; a, f = [q for q in look if q[0] <= u][-1]; sx, sy = take(u - a, .085) if a > 0 else (1, 1); return put(im, otto(f, **fists), 610, 1.35, sx, sy, {17: .07, 27: -.10}.get(f, 0) * snap((u - a) / .12))          # the TV, the man, the TV again; the fists forgotten in the air
+    if n == "2e":                                                            # it is him: the fists open, the eyes light up
+        im = once("blur", lambda: cv2.GaussianBlur(bare((208, 296, 3.0), NOTV), (0, 0), 9)).copy(); melt = u >= .20; o = otto(49 if melt else 47, dust=True, cell=5 if melt else 7, sheet="otto_09-16_A.jpg"); sx, sy = take(u - .20, .10, 8, 14) if melt else (1 + .10 * ease((u - .07) / .13), 1 - .09 * ease((u - .07) / .13)); z = 1.75 + .20 * ease((u - .2) / .5); put(im, o, 540, z, sx, sy)
+        if melt:
+            s_, c = F.surf(); q = (u - .2) / .42; tp = H - o[0].shape[0] * z
+            for x, y, a in ((200, tp - 40, 0), (870, tp - 70, .12), (905, tp + 210, .22)):
+                v = min(1, max(0, (q - a) / .3)); r_ = 62 * math.sin(math.pi / 2 * v); c.new_path()
+                if r_ < 2: continue
+                for i in range(8): b = i * math.pi / 4; k_ = r_ * (1 if i % 2 == 0 else .26); c.line_to(x + k_ * math.sin(b), y - k_ * math.cos(b))
+                c.close_path(); c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(6); c.set_line_join(1); c.stroke()
+            s_.flush(); im = F.over(im, s_)
+        return im
+    if n == "2f":                                                            # he flatters; Don lets him
+        C = (219, 296, 2.6); tv = NOTV; im = SP.render(C, tv, [S.don(75, x=150, mark=False, turn=(0, 0))]); q = snap(u / .22); o = otto(mouth("2_otto", t, (49, 51, 50)), dust=True, cell=2); sx, sy = take(u - .14, .06, 5, 16) if u < .16 + TV2 else take(u - .16 - TV2, .08, 5, 16); put(im, o, 676 + 260 * (1 - q), 1.4, sx, sy, -.05 * math.exp(-max(0, u - .14) * 5))
+        return offcard(im, (("You're", "Don!") if t < SAY["2_otto"] + TV2 - .05 else ("From", "TV!")), (196, 594), (330, 634)) if SAY["2_otto"] - .06 <= t else im          # rules-bubbles: side, the tail on his cheek
     if n == "3":
-        q = 1 - snap(u / .35); im = S.phone(up=int(1100 * q), zero=u > .85, face=22 if u < .94 else 41); return im
+        q = 1 - snap(u / .35); im = S.phone(up=int(1100 * q), zero=u > NOB, face=49 if u < NOB + .09 else 41, pose=(*take(u - NOB - .09, -.09, 5, 11), 0) if u >= NOB + .09 else (1, 1 - .012 * abs(math.sin(u * 8)), 0)); z = 1 + .035 * ease((u - NOB - .1) / 1.4); im = cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR); return offcard(im, "Your problem?" if u < NOB - .06 else "Nobody finds you.") if u > .04 else im
     if n == "4":
-        C = (208, 296, 3.0); tv = (TV[0], TV[1] - 60, TV[2]); im = bare(C, tv); img, al = otto(1 if u < 1.35 else 32, dust=True, wink=bl(u, .42)); F.paste(im, img, al, 842, H + 6 - img.shape[0] * 1.6 + 26 * math.sin(min(1, max(0, (u - 1.3) / .35)) * math.pi), 1.6)
-        im = over(im, C, tv, [S.don(81, say=lips("4_don", t), wink=bl(u, 1.5), x=150, mark=False, pose="rest/~palm", turn=(0, .75 * (1 - snap(u / .35))))]); return said(im, "4_don", t, "Want to be found?", S.to540((150 + .35 * 24.15, 318.8 - .86 * 24.15), C), "over", 40)
+        C = (219, 296, 2.6); tv = NOTV; im = bare(C, tv); img, al = otto(20 if u < .78 else 49, dust=True); sx, sy = (1.02, 1 - .045 * ease(u / .4)) if u < .78 else take(u - .78, .09, 5, 13); put(im, (img, al), 780, 1.4, sx, sy)
+        im = over(im, C, tv, [S.don(81, say=lips("4b_don", t), wink=bl(u, 1.52), x=150, mark=False, pose="rest/~palm", turn=(0, .75 * (1 - snap(u / .35))))]); return said(im, "4b_don", t, "Buy FIND. Be like me.", S.to540((150 + .35 * 24.15, 318.8 - .86 * 24.15), C), "over", 40)
     if n == "5":
-        C = (196, 311, 4.0); hit = u > .33; im = bare(C, NOTV); img, al = otto(8 if u < .5 else 27, sticker=hit, dust=True); F.paste(im, img, al, 796 + (12 if .33 < u < .45 else 0), H + 6 - img.shape[0] * 1.75, 1.75); return over(im, C, NOTV, [S.don(75, x=152 - 14 * (1 - snap(u / .33)), mark=False, pose="rest/press", turn=(0, .35 * (1 - snap(u / .33)) + .25 * ease((u - .6) / .3)))])
+        C = (201, 321, 4.0); hit = u > .33; im = bare(C, NOTV); img, al = otto(8 if u < .5 else 27, sticker=hit, dust=True); put(im, (img, al), 756, 1.75, *(take(u - .33, .05, 7) if hit else (1, 1)), sh=.06 * math.exp(-(u - .33) * 7) if hit else 0); return over(im, C, NOTV, [S.don(75, x=152 - 14 * (1 - snap(u / .33)), mark=False, pose="rest/press", turn=(0, .35 * (1 - snap(u / .33)) + .25 * ease((u - .6) / .3)))])
     if n == "6":
         C = (696, 318, 2.4); x, f, s = 612, 418, .68; b, a = pam("mug/none", 790); q = -.55 * ease(u / .55) if u < .7 else -.55 * (1 - snap((u - .7) / .2)); down = u > .9
         def arm(k):
@@ -109,45 +153,48 @@ def draw(n, u, t):
             c = k.c; S.laptop(c, 731, S.DESK - 1, .80, "MENTIONS", "0"); c.save(); c.translate(680, S.DESK - 13); c.transform(S.cairo.Matrix(1, 0, -.30, .60, 0, 0)); S.contract(c, 0, 0, 34, 42); c.restore()
         return shake(SP.render(C, NOTV, [S.shards, top, lambda k: GA.armless_only(k, "robot", x, f, s, None, (.8, .8), head_rot=.10, head_dx=6), arm, a], behind=[b]), u - .88)
     if n == "6b": return shake(S.blank_cu(lift=ease((u - .33) / .35), lines=u > .42), u, 14)
-    if n in ("7a", "11"):
-        h = .42 if n == "7a" else .36; q = 1 - snap((u - h + .16) / .16) if u > h - .16 else 1; d = (-22 - 44 * q, -327 + 20 * q) if n == "11" else (-9 - 57 * q, -331 + 24 * q); sq = 1 - .07 * math.exp(-max(0, u - h) * 11) if u >= h else 1; on = u >= h
-        im = SP.render((150, 350, 4.9), NOTV, [S.stamp_hit((31 if on else 116) if n == "7a" else 104, n == "11", burst=on and u < h + .3, tip=d, sq=sq)]); return shake(im, u - h, 12)
-    if n in ("7", "8"):
-        C = (158, 352, 5.4) if n == "7" else (158, 362, 4.6); a = .035 * math.sin(u * 9) * (n == "7"); z = 1 + (.02 * abs(math.sin(u * 7)) if n == "8" else 0)
-        def L(k): c = k.c; c.save(); c.translate(158, 500); c.rotate(a); c.scale(z, z); c.translate(-158, -500); S.don(57 if n == "7" else 47, pose="rest" if n == "7" else "heart/rest", turn=(0, 0))(k); c.restore()
-        return SP.render(C, TV if n == "8" else TV, [L])
     if n == "8a":
-        C = (716, 300, 3.3); one = u > .55; q = -.12 + .46 * snap((u - .3) / .25) - .10 * ease((u - .75) / .3); b, a = pam("mug/press", 690, turn=(0, q), look=(.7, .6) if .15 < u < 1.0 else (0, 0))
+        C = (731, 300, 3.3); one = u > .55; q = -.12 + .46 * snap((u - .3) / .25) - .10 * ease((u - .75) / .3); b, a = pam("mug/press", 690, turn=(0, q), look=(.7, .6) if .15 < u < 1.0 else (0, 0))
         im = SP.render(C, NOTV, [S.shards, lambda k: S.laptop(k.c, 768, S.DESK + 2, .92, "MENTIONS", "1" if one else "0", (.10, .62, .38) if one else (.86, .12, .14)), a], behind=[b])
         if bl(u, .92):                                                       # one slow blink after the 1: that is all she gives it
-            for x in (246, 385): cv2.rectangle(im, (x, 617), (x + 106, 672), (173, 219, 254), -1, cv2.LINE_AA); cv2.line(im, (x + 9, 656), (x + 97, 656), (26, 30, 40), 14, cv2.LINE_AA)
+            for x in (147, 286): cv2.rectangle(im, (x, 617), (x + 106, 672), (173, 219, 254), -1, cv2.LINE_AA); cv2.line(im, (x + 9, 656), (x + 97, 656), (26, 30, 40), 14, cv2.LINE_AA)
         return im
     if n == "8b":
-        C = (163, 243, 2.18); keep = S.shown(S.DP.ruby_still("E05"))
-        try: im = SP.render(C, TV, [S.robot(None, (-1, -.5), pose="point" if u > .25 else "rest"), S.don(98, x=88, pose="heart/rest", wink=bl(u, .16, 1.38))])
+        C = (163, 243, 2.18); keep = S.shown(S.DP.ruby_still("E05")); up = ease(u / .55); sigh = ease((u - 1.12) / .22)
+        def melt(k): c = k.c; c.save(); c.translate(82, 500 - 9 * up * (1 - sigh)); c.rotate(.035 * math.sin(u * 4.4) * up); c.scale(1 - .012 * up + .03 * sigh, 1 + .03 * up - .06 * sigh); c.translate(-88, -500); S.don(98, x=88, pose="heart/rest", wink=bl(u, .16) or u > 1.12)(k); c.restore()
+        try: im = SP.render(C, TV, [S.robot(None, (-1, -.5) if .12 < u < 1.35 else (0, 0), pose="point" if .25 < u < 1.35 else "rest", back=18), melt])
         finally: SP.ruby_16x9 = keep
         
-        im = LP.led(im, *lips("8_robot", t)) if lips("8_robot", t)[0] else im; return said(im, "8_robot", t, "Mentioned: Don.", S.to540((236, 308.2), C), "antenna", 30)
-    if n == "9":
-        q = ease((u - .15) / .3); x, f, s = S.CU.ROBOT; return SP.render((256, 366, 5.0), NOTV, [lambda k: GA.armless_only(k, "robot", x, f, s, None, (.8 * q, .95 * q), head_rot=.18 * q, head_dx=8 * q), lambda k: S.contract(k.c, x + 37, f - 49, 29, 35, head=11), lambda k: GA.lay(k, "robot", "rest/sheet", x, f, s)])
-    if n in ("10a", "10c"):
-        C = (199, 352, 3.55); v = n + "_don"; ro = S.robot(None, (-1, 0)) if n == "10a" else S.robot(1.5, (-1, 0), (372, 900), 1.0); lean = 7 * ease(u / .4) if n == "10c" else 0; dn = t > SAY[v] + len(V[v][0]) / V[v][1]; f = (114 if dn else 96) if n == "10a" else (98 if dn else 99); im = SP.render(C, TV, [ro, S.don(f, x=160 + lean, say=lips(v, t), wink=bl(u, .94) if n == "10a" else bl(u, .10))])
-        return said(im, v, t, "Any more?" if n == "10a" else "Great lighting.", S.to540((160 + lean, 318.8 + .90 * 24.15), C))
-    if n == "10b":
-        im = cv2.resize(S.CC.cctv(min(u, 1.68), S.BS), (W, H), interpolation=cv2.INTER_LINEAR)
-        if u < .17 or .98 < u < 1.08:                                        # the signal catches: rows slip, a pale bar
-            g = np.random.default_rng(int(t * TF)); y = 0
-            while y < H: h = int(g.integers(24, 170)); im[y:y + h] = np.roll(im[y:y + h], int(g.integers(-110, 110)), axis=1); y += h
-        return im
-    if n == "10d":
-        C3 = (236, 356, 4.2); im = SP.render(C3, TV, [S.robot(1.6, at=S.AT, zoom=S.ZM, pose="shrug" if u > .16 else "rest")]); z = 1 + .10 * ease(u / 1.5); im = cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * 540], [0, z, (1 - z) * 760]]), (W, H), flags=cv2.INTER_AREA); q = S.to540(S.HEAD["antenna"], C3); return said(im, "10d_robot", t, "Recipient: unknown.", ((q[0] - 270) * z + 270, (q[1] - 380) * z + 380), "antenna")
-    if n[:2] == "12":
-        if "OTTO" not in BARE: BARE["OTTO"] = S.rooms()
-        im = BARE["OTTO"][1 if n == "12c" else 0].copy(); s_, c = F.surf(); debris(c, 5, .25, 300, 905); c.translate(785, 1690); c.rotate(1.75); c.scale(1.5, 1.5); S.drill(c, 0, True); s_.flush(); im = F.over(im, s_)          # he has not swept: the first ceiling and the drill still lie there
-        if n == "12c":                                                      # the same blow as in 1b, on a customer who has paid: he grins
-            o = otto(19, sticker=True) if u < .24 else once("cow2", lambda: S.dusty(*S.cower(*S.otto(30, sticker=True)))) if u < .5 else otto(1, sticker=True, dust=True, wink=bl(u, 1.0)); dy = 34 + (54 if u < .5 else 54 * max(0, 1 - (u - .5) / .1)) * (u >= .24) - 26 * math.sin(min(1, u / .22) * math.pi)
-            F.paste(im, o[0], o[1], 300, H + dy - o[0].shape[0] * 1.5, 1.5); s_, c = F.surf(); debris(c, u, .25, 300, 905, 60); s_.flush(); return shake(F.over(im, s_), u, 26, 6)
-        img, al = otto({"12a": 29 if u > .15 else 28, "12b": 26 if u < .5 else 31}[n], sticker=True, wink=n == "12a" and bl(u, .62)); F.paste(im, img, al, 300, H + 34 - img.shape[0] * 1.5, 1.5); return im
+        im = LP.led(im, *lips("8_robot", t)) if lips("8_robot", t)[0] else im; return said(im, "8_robot", t, "Mentioned: Don.", S.to540((236, 290.2), C), "antenna", -10)
+    if n == "7":                                                             # Don alone: he looks at the stamp, winds up, hits his own forehead; it peels off and leaves the word; he reels
+        C = (143, 350, 4.55); h = u - WHACK; mix = lambda a, b, q: tuple(x + (y - x) * q for x, y in zip(a, b)); w = ease((u - .45) / .30)
+        if h < -.14: L = S.whack(90 if u < .14 else 118 if u < .45 else 116, 0, mix(mix((-70, -232), (-74, -262), ease(u / .16)), (-86, -296), w), lean=-.085 * w, sq=1 + .035 * w)
+        elif h < -.07: L = S.whack(31, 0, (-46, -340), lean=-.02, sq=1.03)
+        elif h < .28: L = S.whack(31, 0, (-2, -327), front=True, lean=.055 if h < .10 else .035, sq=1 - .10 * math.exp(-max(0, h) * 9), burst=0 <= h < .20)
+        else: v = h - .28; L = S.whack(57, 1, mix((-40, -318), (-76, -286), snap(v / .14)) if v < .22 else mix((-76, -286), (-64, -238), ease((v - .22) / .4)), lean=-.085 * math.exp(-v * 1.0) * math.cos(v * 6.2), sq=1 + .03 * math.exp(-v * 3) * math.cos(v * 12))
+        return shake(SP.render(C, NOTV, [L]), h, 20, 7)
+    if n in ("11", "11b"):                                                   # again, blissfully: on Dr. Otto's TV; 11b: once more, the blow that throws the mugs of shot 1
+        h = u - .36; m = 1 if n == "11" else 2; w = ease(u / .28) if h < 0 else 0
+        if h < -.06: L = S.whack(104, m, (-70 - 20 * w, -270 - 20 * w), lean=-.05 * w, sq=1 + .02 * w)
+        elif h < .26: L = S.whack(104, m, (-2, -327), front=True, lean=.04, sq=1 - .08 * math.exp(-max(0, h) * 9), burst=0 <= h < .20)
+        else: q = snap((h - .26) / .2); L = S.whack(104, 2, (-40 - 38 * q, -318 + 44 * q), lean=-.03 * math.exp(-(h - .26) * 3))
+        return shake(SP.render((146, 350, 4.7), NOTV, [L]), h, 34, 6)
+    if n == "8":
+        z = 1 + .02 * abs(math.sin(u * 7))
+        def L(k): c = k.c; c.save(); c.translate(158, 500); c.scale(z, z); c.translate(-158, -500); S.don(47, pose="heart/rest", turn=(0, 0))(k); c.restore()
+        return SP.render((158, 362, 4.6), TV, [L])
+    if n == "8p":                                                            # Pam: his forehead, the 0, and a thought
+        b, a = pam("mug/none" if u < .66 else "mug/press", 690, turn=(0, 0) if u < .66 else (0, -.12 + .5 * (1 - snap((u - .6) / .3))), look=(-.9, -.7) if u < .5 else (.8, .6)); return SP.render((731, 300, 3.3), NOTV, [S.shards, lambda k: S.laptop(k.c, 768, S.DESK + 2, .92, "MENTIONS", "0", (.86, .12, .14)), a], behind=[b])
+    if n == "12":                                                            # his TV carries Don's second blow LIVE; the ceiling comes down in the same picture; he is like Don now, and grins
+        v = min(1.04, max(0, u - BLOW)); w = u - BLOW - .40; b2 = u - AGAIN; nm = "11b" if b2 > -.36 else "11"; key = int(round((b2 + .36 if nm == "11b" else v) * TF)); im = once(("tv", nm, key, w >= 0, b2 >= 0), lambda: S.surgery(S.on_air(draw(nm, key / TF, 0)), 3.4 if b2 >= 0 else 2.9 if w >= 0 else 1.9)); im = low(im); z = 1.6
+        s_, c = F.surf(); debris(c, 5, .25, 300, 837); c.translate(785, 1690); c.rotate(1.75); c.scale(1.5, 1.5); S.drill(c, 0, True); s_.flush(); im = F.over(im, s_)          # he has not swept
+        if w < 0: o = otto(28 if u < .30 else 29, sticker=True, wink=bl(u, .72)); return put(im, o, 300, z, 1, 1 + .014 * math.sin(u * 9), .02 * math.sin(u * 4.5), 34)
+        o = otto(19, sticker=True) if w < .24 else once("cow2", lambda: S.dusty(*S.cower(*S.otto(30, sticker=True)))) if w < .5 else otto(29 if b2 >= 0 else 1, sticker=True, dust=True, wink=bl(w, 1.0)); dy = 34 + (54 if w < .5 else 54 * max(0, 1 - (w - .5) / .1)) * (w >= .24)
+        put(im, o, 300, z, *(take(w, -.08) if w < .24 else (1, 1) if w < .5 else take(b2, .07) if b2 >= 0 else take(w - .5, .09, 6, 14)), dy=dy); s_, c = F.surf(); debris(c, w, .25, 300, 837, 60); debris(c, b2, .25, 300, 837, 90) if b2 >= 0 else None
+        for j, (x, a_) in enumerate(((585, .95), (520, 1.22), (610, 1.5))):          # the ceiling is not done: a crumb, and another
+            q = w - a_
+            if 0 < q < .85: S.chunk(c, x + 30 * q * (j - 1), 250 + 2300 * q * q, (15, 11, 18)[j], j + 3, 5, 5 * q)
+        s_.flush(); im = shake(shake(F.over(im, s_), w, 26, 6), b2, 34, 5); q = 1 + .06 * ease((w - .85) / 1.3); return cv2.warpAffine(im, np.float32([[q, 0, (1 - q) * 300], [0, q, (1 - q) * 1000]]), (W, H), flags=cv2.INTER_LINEAR) if q > 1 else im
 
 
 def at(t): n, a = [(n, a) for n, a in CUTS if t >= a - 1e-6][-1]; return n, t - a
@@ -156,10 +203,11 @@ def at(t): n, a = [(n, a) for n, a in CUTS if t >= a - 1e-6][-1]; return n, t - 
 # ---- sound
 def sound():
     N = int(DUR * SR); rng = np.random.default_rng(5); fx, vo = np.zeros(N), np.zeros(N); tt = lambda d: np.arange(int(d * SR)) / SR; lp = lambda x, n: np.convolve(x, np.ones(n) / n, mode="same"); db = lambda x, v: x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 10 ** (v / 20)
-    def add(b, x, t, g=1.0): i = int(t * SR); n = min(len(x), N - i); b[i:i + n] += x[:n] * g
+    def add(b, x, t, g=1.0): i = int(t * SR); n = min(len(x), N - i); b[i:i + n] += x[:n] * g; b[:len(x) - n] += x[n:] * g
     thud = lambda f=70, d=.5: (np.sin(2 * np.pi * np.cumsum(f * (1 + .8 * np.exp(-tt(d) * 40))) / SR) + .5 * lp(rng.standard_normal(int(d * SR)), 20) * 3) * np.exp(-tt(d) * 9)
     beep = lambda f, d: np.sin(2 * np.pi * f * tt(d)) * np.minimum(1, tt(d) / .005) * np.minimum(1, (d - tt(d)) / .02); clink = lambda f: sum(np.sin(2 * np.pi * f * m * tt(.25)) * np.exp(-tt(.25) * e) for m, e in ((1, 28), (2.3, 40), (3.9, 60)))
     wh = lambda d, v=-30: db(lp(rng.standard_normal(int(d * SR)), 12) * np.sin(np.pi * tt(d) / d) ** 2, v); clap = lambda: (rng.standard_normal(int(.09 * SR)) - lp(rng.standard_normal(int(.09 * SR)), 5)) * np.exp(-tt(.09) * 60)
+    sys.path.insert(0, os.path.join(HERE, "../../ruby-tv")); import ruby_tv_hero_sound_v1 as S1
     add(fx, thud(58, .6), 0, .50); add(fx, thud(105, .22), HIT, .34)
     for i, f in enumerate((2100, 1650, 2450)):                              # three mugs break: a crack, ringing pieces, the pieces landing, coffee
         a = HIT + .018 * i; x = tt(.16); n_ = rng.standard_normal(len(x)); add(fx, (n_ - lp(n_, 7)) * np.exp(-x * 34), a, .15)
@@ -173,20 +221,21 @@ def sound():
     for i, d in enumerate((0, .16, .27)): add(fx, clink(900 + 260 * i), AT["1b"] + BANG + .42 + d, .05 - .013 * i)                # it hits the floor
     add(fx, clap(), AT["12c"] + .25, .13); add(fx, thud(150, .12), AT["12c"] + .25, .16)
     [add(fx, beep(620 + 90 * i, .05), AT["1c"] + .29 + i / 15, .022) for i in range(5)]; add(fx, beep(1568, .3), AT["1c"] + .60, .05)          # the floors, the ding
-    a = AT["2"]; add(fx, wh(.35), a); [add(fx, thud(95, .12), a + .35 + .21 * i, .07) for i in range(5)]
-    a = AT["3"]; add(fx, wh(.3), a); add(fx, beep(330, .12), a + .85, .06); add(fx, beep(247, .22), a + .99, .06)
+    a = AT["2"]; add(fx, wh(.35), a); [add(fx, thud(95, .12), a + .10 + .13 * i, .08) for i in range(5)]; add(fx, S1.chime(), AT["2e"] + .17, .05); add(fx, wh(.2, -34), AT["2f"])
+    a = AT["3"]; add(fx, wh(.3), a); add(fx, beep(330, .12), a + NOB, .05); add(fx, beep(247, .22), a + NOB + .14, .05)
     add(fx, clap(), AT["5"] + .33, .20); add(fx, beep(1320, .08), AT["5"] + .36, .03)
     a = AT["6"]; add(fx, wh(.22), a + .68); add(fx, thud(58, .6), a + .88, .50); [add(fx, clink(f), a + 1.0 + .05 * i, .03) for i, f in enumerate((1900, 2300))]; add(fx, wh(.3, -36), AT["6b"] + .33)
+    add(fx, lp(thud(50, .8), 30), AT["11"] + .36, .45)
+    a = AT["12"] + AGAIN; add(fx, lp(thud(50, .8), 30), a, .60); add(fx, clap(), a, .30); add(fx, db(lp(rng.standard_normal(int(.3 * SR)), 30) * np.exp(-tt(.3) * 5), -28), a + .02)
     for n, h, g in (("7a", .42, 1.0), ("11", .36, 1.1)): a = AT[n] + h; add(fx, wh(.18), a - .17); add(fx, thud(130, .25), a, .38 * g); add(fx, clap(), a, .32 * g)
-    x = tt(1.0); add(fx, np.sin(2 * np.pi * np.cumsum(520 + 160 * np.sin(2 * np.pi * 5 * x)) / SR) * np.exp(-x * 2.2) * np.minimum(1, x / .02), AT["7"], .045)          # the dizzy
+    x = tt(1.0); add(fx, np.sin(2 * np.pi * np.cumsum(520 + 160 * np.sin(2 * np.pi * 5 * x)) / SR) * np.exp(-x * 2.2) * np.minimum(1, x / .02), AT["7z"], .045)          # the dizzy
     a = AT["8a"]; add(fx, clap(), a + .54, .07); add(fx, beep(1047, .10), a + .60, .06); add(fx, beep(1568, .22), a + .70, .06)
-    sys.path.insert(0, os.path.join(HERE, "../../ruby-tv")); import ruby_tv_hero_sound_v1 as S1; add(fx, S1.chime(), AT["8b"], .04)
-    a = AT["10b"]; nz = rng.standard_normal(int(.16 * SR)); add(fx, nz, a, .05); add(fx, nz[:int(.1 * SR)], a + .98, .04); hum = np.sin(2 * np.pi * 100 * tt(1.8)) + .4 * np.sin(2 * np.pi * 200 * tt(1.8)); add(fx, hum, a, .012); add(fx, beep(1175, .07), a + 1.0, .04); add(fx, beep(880, .10), AT["10d"] + .05, .04)
+    add(fx, S1.chime(), AT["8b"], .04)
     a = AT["12c"]; add(fx, lp(thud(44, 1.0), 60), a, 1.0); x = tt(.8); add(fx, db(lp(rng.standard_normal(len(x)), 40) * np.exp(-x * 4), -30), a + .08); [add(fx, clink(f), a + .1 + .09 * i, .025) for i, f in enumerate((2900, 3300, 2700, 3100))]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", THEME, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; m = np.frombuffer(raw, np.float32).astype(float); n1 = lambda x: x / np.sqrt(np.mean(x ** 2)); q = n1(m[12 * SR:20 * SR]); g = n1(m[4 * SR:12 * SR]); t = np.arange(N) / SR; I = np.arange(N); d = lambda v: 10 ** (v / 20); on = lambda t0, t1: np.clip((t - t0) / .04, 0, 1) * np.clip((t1 - t) / .04, 0, 1); duck = np.ones(N); fd = np.ones(N)
     for n, t0 in SAY.items():
         v, r = V[n]; v = np.interp(np.arange(int(len(v) * SR / r)) / SR, np.arange(len(v)) / r, v); add(vo, db(v, -20), t0); i, j = int((t0 - .06) * SR), int((t0 + len(v) / SR + .1) * SR); duck[i:j] = d(-7); fd[i:j] = .5
-    mus = q[I % len(q)] * d(-26) * (on(.0, AT["3"] + .82) + on(AT["4"], AT["6"] + .86) + on(AT["7"] + .1, AT["8b"]) + on(AT["8b"] + .02, AT["9"]) * 0 + on(AT["10a"], AT["10b"]) + on(AT["10c"], AT["10d"]) + on(AT["12a"], AT["11"] + .34)) + g[I % len(g)] * d(-27) * on(AT["8b"], AT["9"]) + q[I % len(q)] * d(-26) * on(DUR - .5, DUR + 1)
+    mus = q[I % len(q)] * d(-26) * (on(.0, AT["2t"] + .10) + on(AT["2f"], AT["3"] + NOB - .03) + on(AT["4"], AT["6"] + .86) + on(AT["7z"] + .1, AT["8b"]) + on(AT["12a"], AT["11"] + .34) + on(AT["12"] + 2.3, AT["12"] + AGAIN)) + g[I % len(g)] * d(-27) * on(AT["8b"], AT["12a"])
     return vo + mus * lp(duck, 2400) + fx * lp(fd, 1200) + db(lp(rng.standard_normal(N), 30), -58)
 
 
@@ -194,7 +243,9 @@ if __name__ == "__main__":
     fd = os.environ.get("E05_FRAMES")
     if fd:
         os.makedirs(fd, exist_ok=True); a, b = map(int, os.environ.get("E05_ONLY", "0:%d" % (DUR * TF)).split(":")); st = int(os.environ.get("E05_STEP", 1))
-        for i in range(a, b, st): n, u = at(i / TF); cv2.imwrite("%s/%04d.png" % (fd, i), cv2.resize(draw(n, u, i / TF), (720, 1280), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+        for i in range(a, b, st): n, u = at(i / TF); im = draw(n, u, i / TF); cv2.imwrite("%s/%04d.png" % (fd, i), im if MASTER else cv2.resize(im, (720, 1280), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_PNG_COMPRESSION, 1])
         sys.exit()
     sf.write("/tmp/e2/e05mix.wav", sound().astype(np.float32), SR); m = subprocess.run("ffmpeg -hide_banner -i /tmp/e2/e05mix.wav -af loudnorm=I=-15.5:TP=-1.7:LRA=11:print_format=json -f null -".split(), capture_output=True, text=True).stderr; j = json.loads(m[m.rindex("{"):])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(TF), "-i", os.environ["E05_DRAWN"] + "/%04d.png", "-i", "/tmp/e2/e05mix.wav", "-r", str(FPS), "-af", "volume=%.2fdB,alimiter=limit=0.66:level=disabled:attack=3:release=60" % (-11.6 - float(j["input_i"])), "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart", DST], check=True)
+    # the limiter hears the film three times over and the middle one is kept: its gain runs through the loop's seam
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "2", "-i", "/tmp/e2/e05mix.wav", "-af", "volume=%.2fdB,alimiter=limit=0.61:level=disabled:attack=3:release=60" % (-10.0 - float(j["input_i"])), "-c:a", "pcm_f32le", "/tmp/e2/e05x3.wav"], check=True); x3 = sf.read("/tmp/e2/e05x3.wav")[0]; n = int(DUR * SR); sf.write("/tmp/e2/e05lim.wav", x3[n:2 * n].astype(np.float32), SR, subtype="FLOAT")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(TF), "-i", os.environ["E05_DRAWN"] + "/%04d.png", "-i", "/tmp/e2/e05lim.wav", "-r", str(FPS), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", str(DUR), "-movflags", "+faststart", DST], check=True)
