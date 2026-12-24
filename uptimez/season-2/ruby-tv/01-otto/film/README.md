@@ -1,5 +1,5 @@
 # Ruby TV 1: *Dr. Otto*, the smile that won't turn off
-Approved by Tomas ("tinka"), 24 Dec 2026 19:44, at rough cut v3. 20.2 s, 1080x1920, 30 fps, a loop: LIVE goes on again at 0:00.
+**Not approved.** Rough cut v3; Tomas, 24 Dec 2026 19:45: better lip sync and more work on the animation (v4 in progress). 20.2 s, 1080x1920, 30 fps, a loop: LIVE goes on again at 0:00.
 
     sh build.sh <uptimez repo> [work dir]        # -> Ruby_TV_1_Otto.mp4 (not committed)
 

@@ -6,7 +6,7 @@ Tomas, 23 Dec 19:42: "now we separate Ruby TV into a new path, two episodes: one
 
 | Folder | Film | State |
 |---|---|---|
-| `01-otto/` | Dr. Otto's commercial, a pharma-ad satire, about 20 s | **film approved 24 Dec** (`film/`, `build.sh`); cover open |
+| `01-otto/` | Dr. Otto's commercial, a pharma-ad satire, about 20 s | rough cut v3 (`film/`, `build.sh`), **not approved**: lip sync and animation in work |
 | `02-suzan/` | *How to Be a Politician's Wife*, 29.8 s | **film approved 24 Dec** (`film/`, `build.sh`); cover A *SMILE!* (`covers/cover_suzan_A_v2.png`) |
 | `ruby_tv_hero_*`, `ruby_tv_bigbang_*` | the older Ruby TV: the Big Bang, *Hero Saves Two* | unchanged |
 
