@@ -39,3 +39,6 @@ Not taken: a new slogan in each ad shot (he burns and it still reads HE SAYS YES
 ## Cut v2 (24 Dec, after Tomas's "Tinka" on board v5 at 07:36)
 `wom_star_ad_seq.py` (the ad's frames and sound, v8) + `wom_star_cut_v2.py`, 27.8 s (v1: 34.3). Voices as in v1. -15.5 LUFS, peak -1.7 dB, last frame = frame 0. Whisper hears every line except "You'll see.", "Who?", "for you" and "Please.", which it gets wrong. Not heard by a person yet, no cold mute test.
 In the campaign frame the hand scene has no caption: the slogan's YES. jumps with his voice instead.
+
+## Final and covers (Tomas, 24 Dec 08:30: "daryk galutini 1080 /cover")
+Final 1080x1920, 27.8 s, 833 frames, BT.709, -15.5 LUFS, peak -1.7 dB: cut v2 in higher quality, nothing changed. `cover_star_v1.py`: A "A STAR FOR YOU." (recommended), B "JUST SMILE.", C "WHO?"; his pick open.
