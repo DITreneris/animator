@@ -1,0 +1,467 @@
+{
+ "film": "One Star rough v31 (src/cs_film_v31.py), reference for v32",
+ "render": "1080x1920 30 fps, 807 drawings at 12/s, 67.25 s; md5 d9a4d5e395545a37c1ab457ec6311ce4 (built 21 Dec through a read-only compat for client_ob's LIMB44 indentation, see one-star-plan-v32.md F1)",
+ "gates_at_render": {
+  "speech_gate": "1 fault: 2.1 BUBBLE outside the safe area (6, 382, 164, 504)",
+  "hand": 0,
+  "insert": 0,
+  "flat_band": 0,
+  "phone": 0
+ },
+ "insert_seconds": 25.33,
+ "room_seconds": 41.92,
+ "shots": [
+  {
+   "scene": 1,
+   "shot": "1.1",
+   "drawings": 26,
+   "t0": 0.0,
+   "t1": 2.167,
+   "kind": "room"
+  },
+  {
+   "scene": 1,
+   "shot": "1.2",
+   "drawings": 46,
+   "t0": 2.167,
+   "t1": 6.0,
+   "kind": "insert"
+  },
+  {
+   "scene": 1,
+   "shot": "1.4",
+   "drawings": 55,
+   "t0": 6.0,
+   "t1": 10.583,
+   "kind": "room"
+  },
+  {
+   "scene": 1,
+   "shot": "1.4b",
+   "drawings": 26,
+   "t0": 10.583,
+   "t1": 12.75,
+   "kind": "insert"
+  },
+  {
+   "scene": 2,
+   "shot": "2.1a",
+   "drawings": 6,
+   "t0": 12.75,
+   "t1": 13.25,
+   "kind": "insert"
+  },
+  {
+   "scene": 2,
+   "shot": "2.1",
+   "drawings": 26,
+   "t0": 13.25,
+   "t1": 15.417,
+   "kind": "room"
+  },
+  {
+   "scene": 2,
+   "shot": "2.2",
+   "drawings": 28,
+   "t0": 15.417,
+   "t1": 17.75,
+   "kind": "insert"
+  },
+  {
+   "scene": 3,
+   "shot": "3.1",
+   "drawings": 44,
+   "t0": 17.75,
+   "t1": 21.417,
+   "kind": "room"
+  },
+  {
+   "scene": 3,
+   "shot": "3.1b",
+   "drawings": 12,
+   "t0": 21.417,
+   "t1": 22.417,
+   "kind": "room"
+  },
+  {
+   "scene": 3,
+   "shot": "3.2a",
+   "drawings": 10,
+   "t0": 22.417,
+   "t1": 23.25,
+   "kind": "insert"
+  },
+  {
+   "scene": 3,
+   "shot": "3.2",
+   "drawings": 24,
+   "t0": 23.25,
+   "t1": 25.25,
+   "kind": "room"
+  },
+  {
+   "scene": 3,
+   "shot": "3.3",
+   "drawings": 17,
+   "t0": 25.25,
+   "t1": 26.667,
+   "kind": "room"
+  },
+  {
+   "scene": 3,
+   "shot": "3.4",
+   "drawings": 26,
+   "t0": 26.667,
+   "t1": 28.833,
+   "kind": "insert"
+  },
+  {
+   "scene": 3,
+   "shot": "3.4b",
+   "drawings": 15,
+   "t0": 28.833,
+   "t1": 30.083,
+   "kind": "room"
+  },
+  {
+   "scene": 3,
+   "shot": "3.5",
+   "drawings": 22,
+   "t0": 30.083,
+   "t1": 31.917,
+   "kind": "room"
+  },
+  {
+   "scene": 3,
+   "shot": "3.5b",
+   "drawings": 18,
+   "t0": 31.917,
+   "t1": 33.417,
+   "kind": "room"
+  },
+  {
+   "scene": 4,
+   "shot": "4.1",
+   "drawings": 24,
+   "t0": 33.417,
+   "t1": 35.417,
+   "kind": "room"
+  },
+  {
+   "scene": 4,
+   "shot": "4.2",
+   "drawings": 32,
+   "t0": 35.417,
+   "t1": 38.083,
+   "kind": "insert"
+  },
+  {
+   "scene": 4,
+   "shot": "4.2b",
+   "drawings": 18,
+   "t0": 38.083,
+   "t1": 39.583,
+   "kind": "room"
+  },
+  {
+   "scene": 4,
+   "shot": "4.3a",
+   "drawings": 18,
+   "t0": 39.583,
+   "t1": 41.083,
+   "kind": "room"
+  },
+  {
+   "scene": 4,
+   "shot": "4.3s",
+   "drawings": 10,
+   "t0": 41.083,
+   "t1": 41.917,
+   "kind": "room"
+  },
+  {
+   "scene": 4,
+   "shot": "4.3w",
+   "drawings": 14,
+   "t0": 41.917,
+   "t1": 43.083,
+   "kind": "insert"
+  },
+  {
+   "scene": 4,
+   "shot": "4.4",
+   "drawings": 34,
+   "t0": 43.083,
+   "t1": 45.917,
+   "kind": "room"
+  },
+  {
+   "scene": 5,
+   "shot": "5.1",
+   "drawings": 27,
+   "t0": 45.917,
+   "t1": 48.167,
+   "kind": "room"
+  },
+  {
+   "scene": 5,
+   "shot": "5.2a",
+   "drawings": 11,
+   "t0": 48.167,
+   "t1": 49.083,
+   "kind": "room"
+  },
+  {
+   "scene": 5,
+   "shot": "5.2",
+   "drawings": 30,
+   "t0": 49.083,
+   "t1": 51.583,
+   "kind": "insert"
+  },
+  {
+   "scene": 5,
+   "shot": "5.3",
+   "drawings": 33,
+   "t0": 51.583,
+   "t1": 54.333,
+   "kind": "insert"
+  },
+  {
+   "scene": 5,
+   "shot": "5.4c",
+   "drawings": 16,
+   "t0": 54.333,
+   "t1": 55.667,
+   "kind": "room"
+  },
+  {
+   "scene": 6,
+   "shot": "6.1",
+   "drawings": 12,
+   "t0": 55.667,
+   "t1": 56.667,
+   "kind": "room"
+  },
+  {
+   "scene": 6,
+   "shot": "6.2",
+   "drawings": 25,
+   "t0": 56.667,
+   "t1": 58.75,
+   "kind": "insert"
+  },
+  {
+   "scene": 6,
+   "shot": "6.3",
+   "drawings": 30,
+   "t0": 58.75,
+   "t1": 61.25,
+   "kind": "room"
+  },
+  {
+   "scene": 6,
+   "shot": "6.3b",
+   "drawings": 28,
+   "t0": 61.25,
+   "t1": 63.583,
+   "kind": "insert"
+  },
+  {
+   "scene": 6,
+   "shot": "6.5",
+   "drawings": 20,
+   "t0": 63.583,
+   "t1": 65.25,
+   "kind": "room"
+  },
+  {
+   "scene": 6,
+   "shot": "6.6a",
+   "drawings": 14,
+   "t0": 65.25,
+   "t1": 66.417,
+   "kind": "room"
+  },
+  {
+   "scene": 6,
+   "shot": "6.6",
+   "drawings": 10,
+   "t0": 66.417,
+   "t1": 67.25,
+   "kind": "room"
+  }
+ ],
+ "lines": [
+  {
+   "shot": "1.2",
+   "line": {
+    "key": "1.2",
+    "who": "CLIENT",
+    "text": "Paid $999. They lost my blueprint. My lawyer will call.",
+    "t0": 1.42,
+    "t1": 6.236
+   }
+  },
+  {
+   "shot": "1.4r",
+   "line": {
+    "key": "1.4r",
+    "who": "ROBOT",
+    "text": "Reply drafted. Human approval required.",
+    "t0": 6.25,
+    "t1": 8.618
+   }
+  },
+  {
+   "shot": "1.4d",
+   "line": {
+    "key": "1.4d",
+    "who": "DON",
+    "text": "Approved.",
+    "t0": 8.818,
+    "t1": 9.536
+   }
+  },
+  {
+   "shot": "1.4b",
+   "line": {
+    "key": "1.4b",
+    "who": "DON",
+    "text": "Stupid human.",
+    "t0": 11.0,
+    "t1": 12.169
+   }
+  },
+  {
+   "shot": "2.1",
+   "line": {
+    "key": "2.1",
+    "who": "DON",
+    "text": "Let's fix this together.",
+    "t0": 13.5,
+    "t1": 14.999
+   }
+  },
+  {
+   "shot": "2.2",
+   "line": {
+    "key": "2.2",
+    "who": "CLIENT",
+    "text": "Nine o'clock. Your office.",
+    "t0": 15.517,
+    "t1": 17.213
+   }
+  },
+  {
+   "shot": "3.1r",
+   "line": {
+    "key": "3.1r",
+    "who": "ROBOT",
+    "text": "Blueprint generated. Human approval required.",
+    "t0": 17.85,
+    "t1": 20.289
+   }
+  },
+  {
+   "shot": "3.1d",
+   "line": {
+    "key": "3.1d",
+    "who": "DON",
+    "text": "Approved.",
+    "t0": 20.45,
+    "t1": 21.168
+   }
+  },
+  {
+   "shot": "3.3",
+   "line": {
+    "key": "3.3",
+    "who": "DON",
+    "text": "Recovered.",
+    "t0": 25.5,
+    "t1": 26.335
+   }
+  },
+  {
+   "shot": "3.5",
+   "line": {
+    "key": "3.5",
+    "who": "CLIENT",
+    "text": "Is this a joke?",
+    "t0": 30.333,
+    "t1": 31.407
+   }
+  },
+  {
+   "shot": "4.1p",
+   "line": {
+    "key": "4.1p",
+    "who": "PAM",
+    "text": "Wait.",
+    "t0": 33.667,
+    "t1": 34.245
+   }
+  },
+  {
+   "shot": "4.2p",
+   "line": {
+    "key": "4.2p",
+    "who": "PAM",
+    "text": "Check your pocket.",
+    "t0": 38.203,
+    "t1": 39.283
+   }
+  },
+  {
+   "shot": "4.4",
+   "line": {
+    "key": "4.4",
+    "who": "ROBOT",
+    "text": "The result was obtained by a h-human.",
+    "t0": 43.333,
+    "t1": 45.513
+   }
+  },
+  {
+   "shot": "5.1",
+   "line": {
+    "key": "5.1",
+    "who": "CLIENT",
+    "text": "Your number.",
+    "t0": 46.917,
+    "t1": 47.73
+   }
+  },
+  {
+   "shot": "5.4d",
+   "line": {
+    "key": "5.4d",
+    "who": "DON",
+    "text": "Customer success.",
+    "t0": 54.583,
+    "t1": 55.94
+   }
+  },
+  {
+   "shot": "6.3p",
+   "line": {
+    "key": "6.3p",
+    "who": "PAM",
+    "text": "Some post. Others find.",
+    "t0": 61.67,
+    "t1": 63.357
+   }
+  },
+  {
+   "shot": "6.5",
+   "line": {
+    "key": "6.5",
+    "who": "SOFIA",
+    "text": "Still one star.",
+    "t0": 63.883,
+    "t1": 64.758
+   }
+  }
+ ]
+}
