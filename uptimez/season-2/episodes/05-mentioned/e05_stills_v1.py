@@ -22,11 +22,30 @@ def face_on(c, hx, hy, r, n):
     c.save(); c.translate(hx - b["cx"] * z, hy - b["cy"] * z); c.scale(z, z); c.set_source_surface(im, 0, 0); c.paint(); c.restore()
 
 
-def don(face, x=158, feet=500, s=.60, pose="rest", mark=True, turn=(0, 0)):
+# lips and blinks (rules-lipsync, E02's method: Kokoro's phonemes over the take, the Day One mouth set), measured on the library faces, in head radii
+LIPS = {81: (.03, .57, .80, .44), 96: (.04, .69, .86, .46), 99: (.01, .70, .36, .38), 114: (.04, .65, .66, .20)}                              # mouth centre, the old mouth to clear
+EYE = {81: (-.36, .39, .19, .345), 96: (-.33, .44, .08, .31), 98: (-.36, .39, .04, .31), 99: (-.365, .39, .11, .31), 114: (-.34, .41, .135, .31), 118: (-.45, .42, .08, .34)}      # two eyes: x, x, y, radius
+
+
+def speak(k, hx, hy, r, face, code, jaw):
+    import iwry_mouths as IM
+    c = k.c; x, y, w, h = LIPS[face]; c.save(); c.translate(hx + x * r, hy + y * r); c.save(); c.scale(w / 2 * r, h / 2 * r); c.new_path(); c.arc(0, 0, 1, 0, 7); c.restore(); c.set_source_rgb(*DS.SKIN); c.fill()
+    z = .0165 * r; c.scale(z, z * (jaw * (.80 if code in ("A", "O") else 1.0) if code != "M" else 1.0)); IM.mouth(k, 0, 0, code, DS.SKIN, lip_col=None, inner=(.40, .07, .08), erase=(8, 3), seed=11); c.restore()
+
+
+def shut(c, hx, hy, r, face):
+    x0, x1, y, a = EYE[face]
+    for x in (x0, x1):
+        c.new_path(); c.arc(hx + x * r, hy + y * r, a * r, 0, 7); c.set_source_rgb(*DS.SKIN); c.fill(); c.save(); c.translate(hx + x * r, hy + (y + .02) * r); c.scale(1, .55); c.new_path(); c.arc(0, 0, a * .82 * r, .30, math.pi - .30); c.restore(); c.set_source_rgb(*kit.INK); c.set_line_width(.062 * r); c.set_line_cap(1); c.stroke()
+
+
+def don(face, x=158, feet=500, s=.60, pose="rest", mark=True, turn=(0, 0), say=None, wink=False):
     def layer(k):
         SP.R.contact(k, x, feet, 30 * s / .6); c = k.c; o = GA.don(k, x, feet, s, pose, face, CUT, turn); hx, hy = o["head"]; r = DS.HEAD_R * s; HEAD["at"] = (hx, hy, r)
         c.save(); c.translate(hx, hy + .70 * r); c.scale(1, .42); c.arc(0, 0, .46 * r, 0, 7); c.restore(); c.set_source_rgb(*DS.SKIN); c.fill()     # the rig's own mouth line under the library face
         face_on(c, hx, hy, r, face)
+        if say and say[0]: speak(k, hx, hy, r, face, *say)
+        if wink: shut(c, hx, hy, r, face)
         if mark:                                                    # the stamp: a red frame and the word, pressed a little crooked, following the skull
             c.save(); c.translate(hx, hy - .74 * r); c.rotate(-.05); w, h = 1.10 * r, .27 * r; c.set_source_rgb(*RED); c.set_line_width(.035 * r)
             c.move_to(-w / 2, -h / 2 + .05 * r); c.curve_to(-w / 4, -h / 2 - .02 * r, w / 4, -h / 2 - .02 * r, w / 2, -h / 2 + .05 * r); c.line_to(w / 2, h / 2 + .04 * r); c.curve_to(w / 4, h / 2 - .03 * r, -w / 4, h / 2 - .03 * r, -w / 2, h / 2 + .04 * r); c.close_path(); c.stroke()
@@ -72,13 +91,14 @@ def stills():
     return R
 
 
-def contract(c, x, y, w, h, stamped=False):
+def contract(c, x, y, w, h, stamped=False, head=0.0):
     """the contract card: a title, lines, and an empty dashed box where a stamp should be"""
     import s2_contract as K
-    c.save(); c.translate(x, y); c.set_source_rgb(*K.FRONT); c.rectangle(0, 0, w, h); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(1.3); c.stroke(); u = w / 40
+    c.save(); c.translate(x, y); c.set_source_rgb(*K.FRONT); c.rectangle(0, -head, w, h + head); c.fill_preserve(); c.set_source_rgb(*kit.INK); c.set_line_width(1.3); c.stroke(); u = w / 40
     c.select_font_face("Inter", 0, 1); c.set_font_size(5.6 * u); e = c.text_extents("CONTRACT"); c.move_to(w / 2 - e.width / 2, 9 * u); c.show_text("CONTRACT"); c.set_source_rgb(*K.TEXT); c.set_line_width(1.2 * u)
     for i, l in enumerate((30, 26, 30)): c.move_to(5 * u, (15 + 5 * i) * u); c.line_to((5 + l) * u, (15 + 5 * i) * u); c.stroke()
-    c.set_source_rgb(*kit.INK); c.set_line_width(.8 * u); c.set_dash([2 * u, 1.6 * u]); c.rectangle(9 * u, h - 17 * u, 22 * u, 11 * u); c.stroke(); c.set_dash([]); c.restore()
+    c.set_source_rgb(*kit.INK); c.set_line_width(.8 * u); c.set_dash([2 * u, 1.6 * u]); c.rectangle(9 * u, h - 17 * u, 22 * u, 11 * u); c.stroke(); c.set_dash([])
+    import s2_guarantee_seal as GS; GS.seal(c, 33.6 * u, 25.6 * u, 5.6 * u, "dentist"); c.restore()          # the season's guarantee: his tooth, FOUND
 
 
 def mug(c, x, y, s, col, rot=0.0, spill=True):
@@ -145,6 +165,7 @@ def shards(k):
     global SMASH
     if SMASH is None:
         q = cv2.imread(os.path.join(HERE, "src_img/mugs_shards_desk.png"), -1).astype(np.uint32); al = q[..., 3:]; q[..., :3] = q[..., :3] * al // 255; b = q.astype(np.uint8).copy(); SMASH = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_ARGB32, b.shape[1], b.shape[0]), b
+    if k is None: return
     c = k.c; z = .75 / 2.95; c.save(); c.translate(756 - 270 / 2.95, 296 + (670 * .75 - 480) / 2.95); c.scale(z, z); c.set_source_surface(SMASH[0], 0, 0); c.paint(); c.restore()
 
 
@@ -231,15 +252,25 @@ def hit(): return SP.render((150, 350, 4.9), (TV[0], TV[1] - 200, TV[2]), [stamp
 def again(): return SP.render((150, 350, 4.9), (TV[0], TV[1] - 200, TV[2]), [stamp_hit(104, True)])
 
 
+def spilt(c):
+    """the same coffee and a piece of the CEO mug (the Runway cut-out), seen in the insert too"""
+    for g_ in (((10, 790, 92), (92, 762, 58), (150, 800, 40), (70, 862, 48), (178, 838, 13)), ((540, 720, 74), (500, 786, 42), (548, 640, 34), (462, 812, 12))):
+        for d, col in ((5, kit.INK), (0, (.42, .27, .16))):
+            for x, y, r in g_: c.save(); c.translate(x, y); c.scale(1.25, .8); c.arc(0, 0, r + d, 0, 7); c.restore(); c.set_source_rgb(*col); c.fill()
+    shards(None) if SMASH is None else None; b = SMASH[1][38:118, 412:506].copy(); sf = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_ARGB32, b.shape[1], b.shape[0], b.strides[0]) if b.flags["C_CONTIGUOUS"] else None
+    c.save(); c.translate(26, 742); c.rotate(-.2); c.scale(1.35, 1.35); c.set_source_surface(sf, 0, 0); c.paint(); c.restore()
+
+
 def blank_cu(lift=1.0, lines=True):
     """6b: from above: the stamp lifts, the box is still empty"""
     sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(sf); c.scale(2, 2); k = kit.Ctx(c, 0); c.set_source_rgb(.93, .89, .80); c.paint(); c.set_source_rgb(.88, .83, .73); c.set_line_width(2)
     for i in range(6): c.move_to(0, 90 + i * 170); c.curve_to(180, 80 + i * 170, 360, 104 + i * 170, 540, 88 + i * 170); c.stroke()
+    spilt(c)
     c.save(); c.translate(424, 232); c.rotate(.06); laptop(c, 0, 0, 3.1, "MENTIONS", "0"); c.restore()
     c.save(); c.translate(182, 330); c.rotate(-.05); c.set_source_rgba(0, 0, 0, .16); c.rectangle(8, 10, 300, 400); c.fill(); contract(c, 0, 0, 300, 400); u = 7.5; bx, by = 20 * u, 400 - 11.5 * u
     for i in range(12 if lines else 0):
         t = i * math.pi / 6; ex, ey = math.cos(t), math.sin(t); c.move_to(bx + 104 * ex, by + 62 * ey); c.line_to(bx + 126 * ex, by + 78 * ey); c.set_source_rgb(*kit.INK); c.set_line_width(3.4); c.set_line_cap(1); c.stroke()
-    c.restore(); dx, dy = 152 * (1 - lift), 176 * (1 - lift); c.save(); c.translate(186 + dx, 452 + dy); c.rotate(-.16 * lift); wood_stamp(c, 0, 0, 2.7); c.restore(); c.save(); c.translate(-70 + dx, 392 + dy); c.rotate(-.02); c.scale(3.0, 3.0); c.translate(-46, 147); GA.lay(k, "robot", "none/~point", 0, 0, 1.0); c.restore(); sf.flush()
+    c.restore(); dx, dy = 152 * (1 - lift) - 44 * lift, 176 * (1 - lift); c.save(); c.translate(186 + dx, 452 + dy); c.rotate(-.16 * lift); wood_stamp(c, 0, 0, 2.7); c.restore(); c.save(); c.translate(-70 + dx, 392 + dy); c.rotate(-.02); c.scale(3.0, 3.0); c.translate(-46, 147); GA.lay(k, "robot", "none/~point", 0, 0, 1.0); c.restore(); sf.flush()
     return np.ndarray((H, W, 4), np.uint8, sf.get_data())[..., :3].copy()
 
 
@@ -252,11 +283,16 @@ def shown(img, tv=TV):
     return keep
 
 
-def otto(face=None, cell=0, sticker=False, sheet="otto_01-08.jpg"):
+def otto(face=None, cell=0, sticker=False, sheet="otto_01-08.jpg", wink=False):
     """a body cell of Dr. Otto; face: another library head laid exactly on his own (fitted on head 01, which is the cell's face)"""
     img, al = F.cell(os.path.join(NF, sheet), cell); img, al = img.copy(), al.copy(); al = cv2.erode(al, np.ones((3, 3), np.uint8))          # the sheet's grey rim off
+    a1 = al if al.ndim == 2 else al[..., 0]; bg = np.abs(img.astype(int) - (224, 211, 208)).max(2) < 20; o_ = cv2.copyMakeBorder((bg | (a1 < a1.max() * .1)).astype(np.uint8), 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=1); _, lb = cv2.connectedComponents(o_); al[(lb[1:-1, 1:-1] == lb[0, 0]) & bg] = 0
     if face:
-        lib = lambda n: cv2.imread(os.path.join(NF, "../otto/%02d.png" % n), -1); h1 = lib(1); best = (-1,); top = img[:330]
+        def lib(n):
+            q_ = cv2.imread(os.path.join(NF, "../otto/%02d.png" % n), -1)
+            if wink and n == face: z_ = cv2.imread(os.path.join(NF, "../otto/05.png"), -1); h_ = q_.shape[0]; q_[int(.43 * h_):int(.645 * h_), int(.14 * h_):int(.86 * h_)] = cv2.resize(z_, q_.shape[1::-1])[int(.43 * h_):int(.645 * h_), int(.14 * h_):int(.86 * h_)]      # a blink: face 05's shut eyes, his own mouth
+            return q_
+        lib_ = lambda n: cv2.imread(os.path.join(NF, "../otto/%02d.png" % n), -1); h1 = lib(1); best = (-1,); top = img[:330]
         for w in range(230, 330, 2):
             t = cv2.resize(h1, (w, w), interpolation=cv2.INTER_AREA)
             if w >= min(top.shape[:2]): break
@@ -265,41 +301,104 @@ def otto(face=None, cell=0, sticker=False, sheet="otto_01-08.jpg"):
         q, w, (x, y) = best; t = cv2.resize(lib(face), (w, w), interpolation=cv2.INTER_AREA); a = t[..., 3:] / 255.; img[y:y + w, x:x + w] = (t[..., :3] * a + img[y:y + w, x:x + w] * (1 - a)).astype(np.uint8); print("otto head fit %.3f w %d" % (q, w), at)
     if sticker:
         s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, img.shape[1], img.shape[0]); c = cairo.Context(s_); c.translate(img.shape[1] * .43, 392); c.rotate(.14)      # DRAFT of the season's FIND sticker (D9)
+        c.arc(5, 8, 47, 0, 7); c.set_source_rgba(.10, .20, .36, .45); c.fill()
         c.arc(0, 0, 47, 0, 7); c.set_source_rgb(.98, .80, .25); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(4.5); c.stroke(); c.arc(0, 0, 40, 0, 7); c.set_source_rgba(1, 1, 1, .7); c.set_line_width(2); c.stroke()
-        c.select_font_face("Lilita One"); c.set_font_size(34); e = c.text_extents("FIND"); c.move_to(-e.width / 2 - e.x_bearing, e.height / 2 - 5); c.set_source_rgb(.15, .11, .10); c.show_text("FIND"); c.set_source_rgb(.10, .62, .38); c.set_line_width(4); c.set_line_join(1); c.move_to(-24, 24); [c.line_to(*q) for q in ((-9, 24), (-4, 15), (3, 32), (8, 24), (24, 24))]; c.stroke(); s_.flush(); img = F.over(img, s_)
+        c.select_font_face("Lilita One"); c.set_font_size(34); e = c.text_extents("FIND"); c.move_to(-e.width / 2 - e.x_bearing, e.height / 2 - 5); c.set_source_rgb(.15, .11, .10); c.show_text("FIND"); c.set_source_rgb(.10, .62, .38); c.set_line_width(4); c.set_line_join(1); c.move_to(-24, 24); [c.line_to(*q) for q in ((-9, 24), (-4, 15), (3, 32), (8, 24), (24, 24))]; c.stroke()
+        c.new_path(); c.move_to(45, 13); c.line_to(13, 45); c.curve_to(14, 32, 18, 22, 22, 20); c.curve_to(28, 16, 36, 13, 45, 13); c.close_path(); c.set_source_rgb(1, .93, .66); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(3.4); c.stroke(); s_.flush(); img = F.over(img, s_)          # the edge peels: it is stuck on, not printed
     return img, al
 
 
-def chunk(c, x, y, r, seed, lw=5):
-    """a piece of the ceiling's plaster"""
-    g = np.random.default_rng(seed); c.new_path()
-    for i in range(7): a = 2 * math.pi * i / 7 + g.uniform(-.25, .25); q = r * g.uniform(.75, 1.15); c.line_to(x + q * math.cos(a), y + q * .72 * math.sin(a))
-    c.close_path(); c.set_source_rgb(.93, .92, .89); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(lw); c.set_line_join(1); c.stroke()
+def chunk(c, x, y, r, seed, lw=5, rot=0.0):
+    """a broken piece of the ceiling's plaster: a hard-edged slab, its thick side in shade"""
+    g = np.random.default_rng(seed); n = 4 + seed % 2; P = []
+    for i in range(n): a = 2 * math.pi * i / n + g.uniform(-.34, .34) + .4 * seed; q = r * g.uniform(.72, 1.22); P.append((q * math.cos(a), q * .74 * math.sin(a)))
+    c.save(); c.translate(x, y); c.rotate(rot); d = r * .30; c.set_line_join(1); c.set_source_rgb(.15, .11, .10); c.set_line_width(min(lw, 1.6 + r * .13))
+    for i in range(n):
+        p, q = P[i], P[(i + 1) % n]
+        if p[0] > q[0]: c.new_path(); c.move_to(*p); c.line_to(*q); c.line_to(q[0], q[1] + d); c.line_to(p[0], p[1] + d); c.close_path(); c.set_source_rgb(.70, .68, .64); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.stroke()
+    c.new_path(); [c.line_to(*p) for p in P]; c.close_path(); c.set_source_rgb(.93, .92, .89); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.stroke(); c.restore()
+
+
+def puff(c, x, y, r, q, seed=0):
+    """a small flat cloud of plaster dust, q 0..1: born, spread, gone"""
+    if not 0 <= q < 1: return
+    g = np.random.default_rng(seed); al = .85 * (1 - q) ** .7
+    c.push_group()
+    for i in range(9): a = 2 * math.pi * i / 9 + g.uniform(-.2, .2); d = r * (.35 + .9 * q) * g.uniform(.7, 1.1); c.arc(x + d * 1.25 * math.cos(a), y + d * .55 * math.sin(a), r * g.uniform(.28, .46) * (1 - .35 * q), 0, 7); c.set_source_rgb(.90, .88, .84); c.fill()
+    c.pop_group_to_source(); c.paint_with_alpha(al)
 
 
 def dusty(img, al):
-    """his ceiling stays on Dr. Otto's head: from the surgery to the sticker"""
-    P = 70; img = cv2.copyMakeBorder(img, P, 0, 0, 0, cv2.BORDER_REPLICATE); al = cv2.copyMakeBorder(al, P, 0, 0, 0, cv2.BORDER_CONSTANT, value=0); h, w = al.shape[:2]; m = al if al.ndim == 2 else al[..., 0]; hi = m.max(); top = int(np.argmax((m > hi * .6).sum(1) > 20)); xs = np.where(m[top + 45] > hi * .6)[0]
-    xs = max(np.split(xs, np.where(np.diff(xs) > 3)[0] + 1), key=len); cx, hw = (xs[0] + xs[-1]) / 2, (xs[-1] - xs[0]) / 2; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s); c.new_path()
-    for a, b in ((-.80, 34), (-.62, 4), (-.40, -12), (-.12, -20), (.15, -14), (.42, -18), (.66, 2), (.84, 34), (.62, 30), (.50, 48), (.30, 32), (.08, 42), (-.16, 30), (-.34, 50), (-.52, 32)): c.line_to(cx + hw * a, top + b)
-    c.close_path(); c.set_source_rgb(.94, .93, .90); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(4.2); c.set_line_join(1); c.stroke(); chunk(c, cx + hw * .10, top - 20, 27, 3, 4.2); s.flush()
-    a = np.ndarray((h, w, 4), np.uint8, s.get_data())[..., 3]; add = (a / 255. * hi).astype(al.dtype); return F.over(img.copy(), s), np.maximum(al, add if al.ndim == 2 else add[..., None])
+    """his ceiling stays on Dr. Otto's head: from the surgery to the sticker. Broken slabs, not a cap (the outside review: "an egg")"""
+    P = 90; img = cv2.copyMakeBorder(img, P, 0, 0, 0, cv2.BORDER_REPLICATE); al = cv2.copyMakeBorder(al, P, 0, 0, 0, cv2.BORDER_CONSTANT, value=0); h, w = al.shape[:2]; m = al if al.ndim == 2 else al[..., 0]; hi = m.max(); top = int(np.argmax((m > hi * .6).sum(1) > 20)); xs = np.where(m[top + 45] > hi * .6)[0]
+    xs = max(np.split(xs, np.where(np.diff(xs) > 3)[0] + 1), key=len); cx, hw = (xs[0] + xs[-1]) / 2, (xs[-1] - xs[0]) / 2; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s); g = np.random.default_rng(4)
+    for i in range(16): u = g.uniform(-.8, .85); c.arc(cx + hw * u, top + 12 + 34 * abs(u) + g.uniform(0, 26), g.uniform(2, 5), 0, 7); c.set_source_rgb(.90, .88, .84); c.fill()          # powder in his hair
+    for dx, dy, r, sd, ro in ((.50, 12, 25, 8, .30), (-.42, 8, 24, 3, -.25), (.02, -4, 41, 5, -.10), (.20, -36, 24, 9, .55)): chunk(c, cx + hw * dx, top + dy, r, sd, 4.2, ro)
+    s.flush(); a = np.ndarray((h, w, 4), np.uint8, s.get_data())[..., 3]; add = (a / 255. * hi).astype(al.dtype); return F.over(img.copy(), s), np.maximum(al, add if al.ndim == 2 else add[..., None])
 
 
-SEQ = os.path.join(HERE, "../../../the-big-bang/gemini/blast_seq_src_%02d.jpg"); NEWS = {}
+def cower(img, al, q=1.0, neck=None):
+    """the blow: his head goes down between his shoulders and tilts. The whole head moves over his own body, nothing is redrawn"""
+    m = al if al.ndim == 2 else al[..., 0]; hi = m.max(); wd = (m > hi * .6).sum(1); top = int(np.argmax(wd > 20)); cut = top + 288 if neck is None else neck; h, w = m.shape; xs = np.where(m[top + 60] > hi * .6)[0]; cx = float(xs.mean())
+    hd = m.copy(); hd[cut:] = 0; body = m.copy(); body[:cut - 40] = 0; hw = (xs[-1] - xs[0]) / 2; hd[cut - 48:, :int(cx - .70 * hw)] = 0; hd[cut - 48:, int(cx + .70 * hw):] = 0; M = cv2.getRotationMatrix2D((cx, cut), 7 * q, 1.0); M[1, 2] += 30 * q; H_ = cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); A_ = cv2.warpAffine(hd, M, (w, h)); a = (A_.astype(np.float32) / hi)[..., None]
+    out = (H_ * a + img * (1 - a)).astype(np.uint8); na = np.maximum(body, A_); return out, (na if al.ndim == 2 else np.dstack([na] * al.shape[2]))
+
+
+def drill(c, spin=0, loose=False):
+    """the drill, its grip at 0,0, the bit up; loose: out of his hand, its handle whole"""
+    ink = (.15, .11, .10); c.set_line_join(1); c.set_line_cap(1)
+    def part(pts, col): c.new_path(); [c.line_to(*p) for p in pts]; c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*ink); c.set_line_width(3.2); c.stroke()
+    part(((-8, -92), (8, -92), (11, -176), (0, -204), (-11, -176)), (.90, .93, .96)); [(c.move_to(-9.5, y), c.line_to(9.5, y - 13), c.set_line_width(3.4), c.stroke()) for y in range(-98 - 5 * (spin % 4), -176, -20)]
+    if loose: part(((-10, 0), (10, 0), (9, 46), (-9, 46)), (.72, .77, .82)); part(((-15, 40), (15, 40), (15, 50), (-15, 50)), (.90, .93, .96))
+    part(((-14, 4), (14, 4), (14, -26), (25, -36), (25, -80), (12, -96), (-12, -96), (-25, -80), (-25, -36), (-14, -26)), (.98, .78, .20)); part(((-25, -52), (25, -52), (25, -66), (-25, -66)), (.13, .55, .55)); c.set_source_rgba(1, 1, 1, .8); c.set_line_width(4); c.move_to(-16, -40); c.line_to(-16, -48); c.stroke(); c.set_source_rgb(*ink); c.set_line_width(4)
+    for sd in () if loose else (-1, 1):
+        for j, r in enumerate((24, 38)): d = 4 * (spin % 2); c.move_to(sd * (r + d), -128 - 8 * j); c.curve_to(sd * (r + d + 9), -146, sd * (r + d + 9), -162, sd * (r + d), -180 + 8 * j); c.stroke()
+
+
+def drilling(face=None, spin=0):
+    """he tries his drill, up: Gemini cell 15's own hand; its syringe becomes the drill (barrel and needle only)"""
+    img, al = otto(face, cell=6, sheet="otto_09-16_A.jpg"); P = 60; img = cv2.copyMakeBorder(img, P, 0, P, P, cv2.BORDER_REPLICATE); al = cv2.copyMakeBorder(al, P, 0, P, P, cv2.BORDER_CONSTANT, value=0); h, w = img.shape[0] - P, img.shape[1]; k = DR; hi = al.max()
+    a1 = al if al.ndim == 2 else al[..., 0]; bg = (np.abs(img.astype(int) - (224, 211, 208)).max(2) < 17); _, lb = cv2.connectedComponents((bg | (a1 < hi * .1)).astype(np.uint8)); al[(lb == lb[0, 0]) & bg] = 0          # what is left of the sheet's grey
+    cut = np.zeros((h + P, w), np.uint8); cv2.fillPoly(cut, [np.int32([k(*p) for p in ((478, 520), (512, 425), (585, 300), (612, 310), (582, 455), (532, 545), (497, 580), (470, 572))])], 1); keep = (cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[..., 0] < 18) & (img[..., 2] > 200) & (img[..., 0] < 190); al[(cut > 0) & ~keep] = 0
+    sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h + P); c = cairo.Context(sf); c.translate(*k(480, 583)); c.rotate(.385); ink = (.15, .11, .10); c.set_line_join(1); c.set_line_cap(1)
+    drill(c, spin)
+    sf.flush(); a = np.ndarray((h + P, w, 4), np.uint8, sf.get_data())[..., 3]; m = a / 255.
+    # his fingers stay in front of the barrel
+    fr = np.zeros((h + P, w), np.uint8); cv2.fillPoly(fr, [np.int32([k(*p) for p in ((499, 578), (516, 566), (560, 570), (566, 660), (515, 660), (514, 612), (500, 600))])], 1); src = img.copy(); out = F.over(img.copy(), sf); out[fr > 0] = src[fr > 0]; add = (m * hi).astype(al.dtype); add[fr > 0] = 0; return out, np.maximum(al, add if al.ndim == 2 else add[..., None])
+
+
+DR = lambda x, y: (x / 2 + 192, y / 2 + 32)          # cell 15's own pixels
+SEQ = os.path.join(HERE, "../../../the-big-bang/gemini/blast_seq_src_%02d.jpg"); NEWS = {}; CRACK = {14: 1.0, 11: 1.15, 9: 1.35, 8: 1.55, 6: 1.75}          # his own drill does it, before the blast on the TV
 def news(i):
     """his surgery (no crack) with Ruby's report on the TV: The Big Bang's own blast sequence, picture i (15 quiet .. 0 the blast)"""
     if i not in NEWS:
         sys.path.insert(0, os.path.join(HERE, "../../location-pack/dentist/tv")); import tv_stills_v1 as TS
         pic = TS.bg.copy(); f = cv2.imread(SEQ % i)[150:1250, 1060:2464]; pic[:470, 480:1080] = cv2.resize(f, (600, 470), interpolation=cv2.INTER_AREA); w = TS.ruby.shape[1]; pic[:470, 14:14 + w] = TS.ruby; cv2.rectangle(pic, (472, -10), (479, 470), (92, 184, 219), -1); pic = TS.band(pic, "EXPLOSION AT UPTIMEZ", 470)
+        sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1080, 608); c = cairo.Context(sf); c.rectangle(496, 16, 236, 66); c.set_source_rgb(1, 1, 1); c.fill(); c.select_font_face("Inter", 0, 1); c.set_font_size(46); e = c.text_extents("REPLAY"); c.set_source_rgb(.68, .06, .15); c.move_to(614 - e.width / 2 - e.x_bearing, 65); c.show_text("REPLAY"); sf.flush(); pic = F.over(pic, sf)
         put, still, n = DP.put, DP.ruby_still, [0]
-        def put2(*a):
+        def put2(base, rgba, quad):
             n[0] += 1
-            if n[0] > 1: put(*a)
+            if n[0] == 1: m = np.mean(quad, 0); quad = [m + (np.float32(p) - m) * CRACK.get(i, 1.9) + (0, 60) for p in quad]
+            put(base, rgba, quad)
         DP.put, DP.ruby_still = put2, lambda ep: pic
         try: NEWS[i] = cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA)
         finally: DP.put, DP.ruby_still = put, still
     return NEWS[i]
+
+
+LOB = {}
+def lobby(lit=0):
+    """the ground floor: 0: his DENTIST door and the lift; 1-6: the lift's floor lights, close"""
+    if not LOB:
+        q = cv2.imread(os.path.join(HERE, "../../location-pack/dentist/gemini/27a_lobby_door_glass_lit.jpg")); k = q.shape[1] / 700.
+        for n, (x, y, w) in ((0, (128, 400, 512)), (1, (436, 440, 250))): LOB[n] = cv2.resize(q[int(y * k):int((y + w * 16 / 9) * k), int(x * k):int((x + w) * k)], (W, H), interpolation=cv2.INTER_CUBIC)
+    if not lit: return LOB[0].copy()
+    s, c = F.surf(); c.translate(540, 330); c.rotate(-.055); c.scale(1.9, 1.9); c.rectangle(-226, -56, 452, 112); c.set_source_rgb(.12, .10, .11); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(6); c.stroke(); c.select_font_face("Inter", 0, 1); c.set_font_size(62)
+    for i in range(1, 7):
+        x = -186 + 74.5 * (i - 1); e = c.text_extents(str(i))
+        if i == lit: c.rectangle(x - 34, -44, 68, 88); c.set_source_rgb(1, .80, .30); c.fill()
+        c.set_source_rgb(*((.12, .10, .11) if i == lit else (.62, .60, .60))); c.move_to(x - e.width / 2 - e.x_bearing, 23); c.show_text(str(i))
+    s.flush(); return F.over(LOB[1].copy(), s)
 
 
 def found():
@@ -320,14 +419,14 @@ def mention():
 
 
 def rooms():
-    """his surgery at 1080 without him: [no crack, the first crack]"""
+    """his surgery at 1080 without him: [the small crack Word of Mouth #1 left, the crack grown]"""
     R = []; put = DP.put; n = [0]
     for crack in (0, 1):
         n[0] = 0
         def put2(base, rgba, quad):
             n[0] += 1
-            if n[0] == 1: m = np.mean(quad, 0); quad = [m + (np.float32(p) - m) * 2.3 + (0, 60) for p in quad]      # cold test: 3 of 3 nearly missed it at phone size
-            if n[0] > 1 or crack: put(base, rgba, quad)
+            if n[0] == 1: m = np.mean(quad, 0); quad = [m + (np.float32(p) - m) * (1.9, 2.9)[crack] + (0, 60) for p in quad]      # cold test: 3 of 3 nearly missed it at phone size
+            put(base, rgba, quad)
         DP.put = put2; R.append(cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA)); DP.put = put
     return R
 
@@ -339,7 +438,7 @@ def downstairs():
         n[0] = 0
         def put2(base, rgba, quad):
             n[0] += 1
-            if n[0] == 1: m = np.mean(quad, 0); quad = [m + (np.float32(p) - m) * 2.3 + (0, 60) for p in quad]      # cold test: 3 of 3 nearly missed it at phone size
+            if n[0] == 1: m = np.mean(quad, 0); quad = [m + (np.float32(p) - m) * (1.9, 2.9)[crack] + (0, 60) for p in quad]      # cold test: 3 of 3 nearly missed it at phone size
             if n[0] > 1 or crack: put(base, rgba, quad)                # the first thing DP.build lays is the ceiling crack: it is born with the THUMP
         DP.put = put2; b = cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA); DP.put = put; img, al = otto(face, sticker=True); F.paste(b, img, al, 300, H + 6 - img.shape[0] * 1.5, 1.5); R.append(b)
     return R

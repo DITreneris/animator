@@ -9,7 +9,7 @@ Branch `uptimez-s2-e05`. Last pushed commit `6295c837` (draft v1); everything af
 | # | s | Shot | What it is for | Line |
 |---|---|---|---|---|
 | 1 | 0–1.2 | Pam's desk, three mugs fall and break (Runway take `4362c2a9`), Pam still | the 0:01 joke; the loop's effect | |
-| **1b** | 1.2–2.7 | Dr. Otto's surgery: Ruby's TV shows the blast, his ceiling drops on his head in the same instant, he runs out | **why he comes** (Tomas, 23 Dec) | TV: EXPLOSION AT UPTIMEZ |
+| **1b** | 1.2–2.7 | Dr. Otto's surgery: he tries his drill (DRRR); Ruby's TV replays the blast, his ceiling drops on his head in the same instant; he looks at the TV, not at the drill, and runs out | **why he comes** (Tomas, 23 Dec) | TV: EXPLOSION AT UPTIMEZ |
 | 2 | 2.7–3.9 | the hall, he storms in, plaster on his head; Don sees a customer | the misunderstanding | |
 | 3 | 3.9–5.7 | the phone over his face | why he buys | 0 RESULTS |
 | 4 | 5.7–7.4 | two-shot, open palm | the pitch | "Want to be found?" |
@@ -30,7 +30,7 @@ Branch `uptimez-s2-e05`. Last pushed commit `6295c837` (draft v1); everything af
 |---|---|---|---|
 | P1 | **The crack is born twice.** *Word of Mouth* #1 ends with Otto's ceiling falling and leaves crack 1 "because E05 starts from it"; in E05 1b the ceiling is whole and the first crack comes at the end | branch `uptimez-s2-wom-00`, `scripts/wom-01-otto-script-v4.md` | crack 1 is there from 1b (small), and 12c makes it grow. The film still works alone |
 | P2 | **The contract has no guarantee seal.** Tomas picked it for every contract (23 Dec): for Otto, the tooth and the FOUND magnifier | branch `uptimez-s2-act-1`, `split/s2_guarantee_seal.py`, client `dentist` | take the module, seal in 6, 6b, 9. In 6b the seal must not fill the empty box |
-| P3 | The blast is old news by E05 (E01: "Yesterday, UptimeZ exploded.") | E01's picked line | **pick for Tomas:** a small REPLAY tag on the TV |
+| P3 | The blast is old news by E05 (E01: "Yesterday, UptimeZ exploded.") | E01's picked line | **closed (Tomas, 24 Dec):** REPLAY on the TV. **Dr. Otto does not know that his own drill brings the ceiling down** (*Word of Mouth* #1). The report is being repeated just as it falls, so he blames UptimeZ. 1b shows the drill first |
 | P4 | "He ran up from downstairs" is not shown, only a run out and a run in | draft v3 | the mute test decides (question 2). If 2 of 3 miss it: 0.5 s at the lift, from the building set |
 | P5 | Don's mouth is three shapes by loudness; nobody blinks | `mouth()` in `e05_rough_v1.py` | stage 3 |
 | P6 | Shot 1 is a 720p take; at 1080 it would be softer than its neighbours | the clip's size | keep our own 1080 key (Pam, wall, desk) and take only the mugs, shards and coffee from the clip |
@@ -85,4 +85,13 @@ Pass for 1: 3 of 3. It was the note that opened this round.
 | 23 Dec | draft | v2 | the smash; shards stay on the desk | Tomas | |
 | 23 Dec | draft | v3 | 1b: why Otto comes | Tomas | 3 of 5 |
 
-Left: two drafts (v4 after stages 1–2, v5 after stages 3–4). A sixth needs its reason written here first. No Runway spend is planned.
+| 24 Dec | stage 1 stills | v1 | the drill (Gemini cell 15's hand, its syringe redrawn), REPLAY, the small crack from the start, the tooth seal | Tomas | waits for S1 |
+| 24 Dec | stage 1 stills | v2 | an outside audit of five stills (7.5): plaster in slabs out of the crack, he drops the drill and ducks, he grins at the end | "tobulina" | approved |
+| 24 Dec | draft | v4 | the stills above in motion | "tinka" | 4 of 5 |
+| 24 Dec | mute test | 2 | three viewers on v4: `e05-mute-test-v4.md`; why he is angry 3/3, that his own drill does it 0/3 | | |
+| 24 Dec | draft | v5 | the crack runs on while he drills; angry until the 0; the lobby and the lift (1c); proud of the sticker before the last blow; lips from phonemes, blinks | "proceed" | **5 of 5** |
+
+The drafts are spent. Next: his word on v5, then the gates and the 1080 master. A sixth draft needs its reason written here first.
+
+**Times of draft v5** (they replace §1's): 1 0 · 1b 1.2 · **1c 3.1 (DENTIST, the lift, 1 to 6)** · 2 3.75 · 3 4.85 · 4 6.5 · 5 8.2 · 6 9.2 · 6b 10.3 · 7a 11.5 · 7 12.4 · 8a 13.4 · 8 14.6 · 8b 15.5 · 9 17.1 · 10a 17.75 ·
+10b 18.85 · 10c 20.65 · 10d 22.25 · 12a 23.8 · 12b 24.9 · 11 25.9 · 12c 26.5 · end 28.0. Closed: P1, P2, P3, P4 (the lift), P5. Not tested again: whether the drill now reads as the cause.
