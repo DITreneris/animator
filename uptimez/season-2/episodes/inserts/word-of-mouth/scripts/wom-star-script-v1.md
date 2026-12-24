@@ -35,3 +35,7 @@ The first line stands in two bubbles, "Ruby." and "I have a star for you.": one 
 ## v5 board after the outside audit (24 Dec 07:27), waits for Tomas's word
 `wom_star_board_v5.py` + `wom_star_ad_panels.py`, 21 pictures. Taken: no third picture in the call, one fixed line at y 806 (192-806 and 806-1440 are free of the apps, so both get the same height), Ruby's and Vale's heads in one scale (his face stays about a sixth narrower, or his bubble falls under the description), every bubble right under its speaker's chin, no progress bar, one campaign frame for the four fast shots, a push through the screen at the end. He picks Suzan with the yellow frame BEFORE the call, so "a star" is known without her picture in it.
 Not taken: a new slogan in each ad shot (he burns and it still reads HE SAYS YES.: the same line is the joke); more in the blue under the slogan (y > 1440 is under the app's description); the last push goes to Mike, not to Suzan, because the film's frame 0 is Mike.
+
+## Cut v2 (24 Dec, after Tomas's "Tinka" on board v5 at 07:36)
+`wom_star_ad_seq.py` (the ad's frames and sound, v8) + `wom_star_cut_v2.py`, 27.8 s (v1: 34.3). Voices as in v1. -15.5 LUFS, peak -1.7 dB, last frame = frame 0. Whisper hears every line except "You'll see.", "Who?", "for you" and "Please.", which it gets wrong. Not heard by a person yet, no cold mute test.
+In the campaign frame the hand scene has no caption: the slogan's YES. jumps with his voice instead.
