@@ -52,7 +52,8 @@ def layers(f=62):
     don = np.zeros((H, W, 4), np.uint8)
     from PIL import Image
     d = Image.fromarray(don, "RGBA")
-    for l in GG.don_layers(g_, cam):
+    lays = GG.don_layers(g_, cam)
+    for l in lays:
         d.alpha_composite(l)
     don = np.asarray(d).copy()
     for q in (don, rob):                                         # no soft shadows on the rays: solid drawing only
@@ -60,6 +61,45 @@ def layers(f=62):
     wall = cv2.imread(os.path.join(S1, "f0060.png"))[8, 540][::-1].astype(int)      # the room seen inside his arms
     near = np.abs(don[..., :3].astype(int) - wall).sum(2) < 36
     don[near, 3] = 0
+    # (after the clean-ups below, which ate pupil pixels of the wall's colour)
+    # Tomas 24 Dec ("kodėl tokia bloga akis"): the D4 hands (a Gemini cut, lays[1:]) lie over the eyes; on the cover
+    # the eyes go back on top: the whites of the face under the hands (lays[0]), their pupils and rims with them
+    from scipy import ndimage
+    body = np.asarray(lays[0].convert("RGBA"))
+    white = (body[..., :3].min(2) > 232) & (body[..., 3] > 200)
+    lab, n = ndimage.label(white); sz = ndimage.sum(white, lab, range(1, n + 1))
+    ys, xs = np.nonzero(don[..., 3] > 128); top = ys.min()
+    keep = np.zeros_like(white)
+    for i in range(n):                                   # the two eye whites: big, high on the head
+        cy = np.nonzero(lab == i + 1)[0].mean()
+        yy_, xx_ = np.nonzero(lab == i + 1)
+        w_, h_ = np.ptp(xx_) + 1, np.ptp(yy_) + 1
+        if 2000 < sz[i] < 10000 and 0.7 < w_ / h_ < 1.4:             # round and eye-sized (not a sleeve)
+            keep |= lab == i + 1
+    kl, kn = ndimage.label(keep)                          # the two highest round whites are the eyes (not teeth)
+    if kn > 2:
+        cy_ = [ndimage.center_of_mass(kl == i)[0] for i in range(1, kn + 1)]
+        top2 = np.argsort(cy_)[:2] + 1
+        keep = np.isin(kl, top2)
+    eyes = np.zeros(keep.shape, np.uint8)                 # each eye a filled ellipse over its white's box plus the
+    kl, kn = ndimage.label(keep)                          # rim: the pupil touches the rim, so it is no hole to fill
+    for i in range(1, kn + 1):
+        yy_, xx_ = np.nonzero(kl == i)
+        cv2.ellipse(eyes, ((float(xx_.min() + xx_.max()) / 2, float(yy_.min() + yy_.max()) / 2),
+                           (float(np.ptp(xx_) + 22), float(np.ptp(yy_) + 22)), 0), 1, -1)
+    eyes = eyes.astype(bool)
+    don[eyes] = body[eyes]
+    # the left eye is notched by the arm's own line even under the hands: it gets a copy of the right eye (same
+    # shape, the pupil looks the same way), moved onto its centre
+    lab2, n2 = ndimage.label(eyes)
+    if n2 == 2:
+        cs = [ndimage.center_of_mass(lab2 == i) for i in (1, 2)]
+        (li, (ly, lx)), (ri, (ry, rx)) = sorted(zip((1, 2), cs), key=lambda e: e[1][1])
+        m = lab2 == ri
+        yy, xx = np.nonzero(m)
+        ty, tx = (yy + int(round(ly - ry))), (xx + int(round(lx - rx)))
+        ok = (ty >= 0) & (ty < H) & (tx >= 0) & (tx < W)
+        don[ty[ok], tx[ok]] = don[yy[ok], xx[ok]]
     return don, rob
 
 
