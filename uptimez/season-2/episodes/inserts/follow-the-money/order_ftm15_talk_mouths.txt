@@ -1,0 +1,17 @@
+Follow the Money, order FTM-15: talk triples (closed / half / open) for the office lines and Mom's shout
+The series' practice (docs/rules-lipsync.md, Don's faces in E16): a spoken line is three mouths of the same picture,
+picked per frame by the line's visemes (running-gags/gemini_talk.py). Each picture already has one of the three;
+order the two it lacks. One image per order.
+
+Prompt: "Edit this image. Change only the mouth of <who>; everything else stays exactly as it is (the camera, the room,
+every person, the eyes and eyebrows, the hands, the bag, the TV). <mouth>. Flat 2D cartoon, thick dark outlines.
+No new text. Please generate 2 takes."
+
+<who> Father = "the grey-haired man in the dark-red jacket (left)"; Mom = "the old lady in the teal suit".
+<mouth> closed = "Mouth closed, a flat dry line"; half = "Mouth half open mid-word, small, teeth just showing";
+        open = "Mouth open on a vowel, round and wider, no tongue out".
+
+15a  office/ftm08_take5.jpg            Father  has: half   order: closed, open
+15b  office/08_talk_to_him_picked.png  Father  has: closed order: half, open
+15c  office/02_be_polite_lifted.png    Father  has: closed order: half, open
+15d  (dropped 24 Dec: Mom talks with the canon library mouths M065-M080, hall/ftm_mom_talk_v1.py)

@@ -128,3 +128,17 @@ Proposed build (code, only the changed area taken from each take):
   Several redrew the eyes (Father to camera), so only the mouth boxes are taken: Client lips together = take 3,
   Father "G-" = take 11, "-ood" (round) = take 7. Client talks on his voice (open = the picked smile), listens with lips
   together in B. No FTM-13 takes yet: no blinks.
+
+## Whole insert board (24 Dec)
+
+`ftm_board_v1.py` → one board of every still in order, ~26 s: office 1a/1b (FTM-08 1, 5, 8+eyes, 2) → hall 0 (Mom "RECORD!") → 0b (RECORDING) → **1 missing** → street 2a (06a, 06b) → 3 (grip → release) → 4 → 4b → Zoe (hook) → club Dad report (7.8 s).
+**Beat 1 (picked by Tomas, 24 Dec): Gemini in the hall** (`hall/order_ftm14_client_leaves.txt`, reference `hall/ref_client_walk_bag.png`): the Client steps out of the glass door behind Mom with the bag, eyes ahead (S13), while she shouts at the TV and the robot records.
+- **FTM-14 takes (24 Dec):** on the plate camera 1, 4, 6; close-ups/push-ins 2, 3, 5 kept in `hall/closeups/` (5 = the bag in his hand walking: a ready robot's-eye insert). **Proposed take 1** → `hall/hall_1_client_leaves_picked.png` (only his area): he walks right behind the robot, face to us, eyes ahead (S13), the bag low with the watch on the same wrist. Take 4 shows his back going *into* the door and lowered Mom's arm; take 6 has him looking back over his shoulder and Mom's hair roller on his chest. Note: on the street (06a) the bag is in the other hand.
+
+## Insert cut v1 (24 Dec, Tomas: "proceed")
+
+`ftm_insert_v1.py` → 27.9 s draft: the board's stills as hard cuts, then the animated Dad report. Father's office lines each with ~0.5 s pause after (shots 1.8 / 2.2 / 2.0 s), Mom's "RECORD!" (voice F shout), the ad low under the office, a synthesised beep on RECORDING and a synthesised shutter on Zoe. Open: no lip-sync in the office and hall yet (Father and Mom hold one mouth), the Client's 100 px lower seat in "Be polite." is still a jump at that cut, no street ambience or steps.
+- **"Be polite." lift (24 Dec):** `office/ftm_office_lift_v1.py` → `office/02_be_polite_lifted.png`: the Client's head and torso warped up 70 px (fading to nothing at his hand on the desk and toward the handshake), the room behind him from the empty office plate; now level with takes 1/5/8. Swapped into `ftm_insert_v1.py`.
+- **FTM-15 talk mouths** (`order_ftm15_talk_mouths.txt`): Father's closed mouth for take 5 and open mouths for "Talk to him." and "Be polite."; Mom's closed mouth for after "RECORD!". Mouth boxes only, as FTM-12.
+- **Talk mouths, the series' way (24 Dec, Tomas: "we have lip-sync practice and expressions"; canon uptimez `docs/mom-faces-library-v1.md`, `docs/rules-lipsync.md`):** `running-gags/gemini_talk.py` gives per-frame visemes from the take (Kokoro phonemes over the voiced span, 12 fps grid, 2 frames lead) and the closed/half/open key for Gemini talk triples. **Mom** now talks with the canon library mouths M065-M080 (`hall/ftm_mom_talk_v1.py`: laid by her glasses, turned with her head, her painted shout covered with her cheek's skin), in the insert. **Father** has no faces library in the canon yet, so FTM-15a-c (talk triples for the office) stand; 15d dropped. Note: Kokoro says "RECORD!" as the noun (REC-ord).
+- **Father talks (24 Dec):** the new Father faces library (`gemini-orders/father-faces/`, talk sheet FT01-FT16) gives his office mouths by viseme (`office/ftm_father_talk_v1.py`); FTM-15 a-c no longer needed.
