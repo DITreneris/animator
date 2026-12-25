@@ -1,7 +1,7 @@
 # The money thread: "Dad pays for everything" (v1, 23 Dec 2026)
 
 **Tomas, 23 Dec:** Father pays for everything (Don's success, Ruby's show, the ring the Client has to build, bribes); we may never learn all
-of it; the remaining pieces are spread over the season so that **Don is surprised that his father pays for everything** (D96).
+of it; the remaining pieces are spread over the season so that **Don is surprised that his father pays for everything** (D105).
 The table below is Claude's draft for his pick. Each clue is a prop or a state inside a shot the episode already has: no clue gets a beat of
 its own (the load rule), except where the row says so.
 

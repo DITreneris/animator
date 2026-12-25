@@ -34,3 +34,7 @@ a declared cut (54.6). ECU chew steps 3–7. Mouth and chin stay above the capti
   pixels; background 0 %). The close-up now ends: chew ×4 → the cheek goes in (warp, 2) → the swallowed key with a
   0.25 s gulp (chin dips 10 px and back) → 0.33 s smug hold. The step into the key (18 at 270) is the swallow beat.
   Cold open v2: 53 frames = 4.42 s.
+
+## Continuity (22 Dec, Tomas)
+- **D94:** the dome this scene empties is the one Benny sells as the AI bagel afterwards (AI-2, after E10). Until this scene it holds the Premium bagel.
+- **D95:** at the club, the rope shuts on Don because of *Word of Mouth* #4's unpaid bill: its end is in the guard's hand.

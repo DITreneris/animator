@@ -1,0 +1,19 @@
+# Ruby TV: *Good Morning, Ruby!* as its own shorts
+
+Tomas, 23 Dec 19:42: "now we separate Ruby TV into a new path, two episodes: one where she advertises Otto, one where she interviews Suzan." Branch `uptimez-s2-ruby-tv`, cut from `uptimez-s2-wom-00` (it needs Suzan, the Cain ad and the kiosk work from there).
+
+**What makes it Ruby TV, not Word of Mouth:** we never leave the broadcast. No phone calls, no Vale, no bubbles: the show's header, the LIVE lamp, captions. Word of Mouth shows how an ad is made; Ruby TV is what goes on air. A Word of Mouth film may show a second of it on a TV.
+
+| Folder | Film | State |
+|---|---|---|
+| `01-otto/` | Dr. Otto's commercial, a pharma-ad satire, 23.9 s | **film approved 25 Dec** (`film/`, `build.sh`); cover A *HELP.* (`covers/cover_otto_A_v2.png`); text `otto-release.md` |
+| `02-suzan/` | *How to Be a Politician's Wife*, 29.8 s | **film approved 24 Dec** (`film/`, `build.sh`); cover A *SMILE!* (`covers/cover_suzan_A_v2.png`) |
+| `ruby_tv_hero_*`, `ruby_tv_bigbang_*` | the older Ruby TV: the Big Bang, *Hero Saves Two* | unchanged |
+
+**Reusable:** the shelf is [`../runway/reusable/README.md`](../runway/reusable/README.md): look there before drawing or ordering anything.
+
+**Release texts:** `01-otto/otto-release.md`.
+
+**Next:** *The Debate* (the first use of `ruby-mic/`), then *Now the Weather*, *Nothing*.
+
+`tv_kit.py`: the shared frame (header, LIVE, Ruby with her studio, captions, name strip, board sheet).

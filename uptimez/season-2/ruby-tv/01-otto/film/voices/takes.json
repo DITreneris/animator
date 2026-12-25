@@ -1,0 +1,106 @@
+{
+ "star": {
+  "text": "I smile for a living.",
+  "voice": "af_sarah",
+  "dur": 1.26,
+  "speed": 0.97,
+  "heard": "I smile for a living.",
+  "match": 1.0
+ },
+ "trust": {
+  "text": "So I trust Doctor Otto.",
+  "voice": "af_sarah",
+  "dur": 1.52,
+  "speed": 0.97,
+  "heard": "So I trust Doctor Otto.",
+  "match": 1.0
+ },
+ "life": {
+  "text": "This man changed my life!",
+  "voice": "af_sarah",
+  "dur": 1.49,
+  "speed": 1.02,
+  "heard": "This man changed my life.",
+  "match": 1.0
+ },
+ "right": {
+  "text": "Is Dr. Otto right for you?",
+  "voice": "af_sarah",
+  "dur": 1.64,
+  "speed": 1.14,
+  "heard": "Is Dr. Otto right for you?",
+  "match": 1.0
+ },
+ "am": {
+  "text": "I am.",
+  "voice": "am_puck",
+  "dur": 0.56,
+  "speed": 0.9,
+  "heard": "I am",
+  "match": 1.0
+ },
+ "off": {
+  "text": "It won't turn off.",
+  "voice": "af_sarah",
+  "dur": 1.17,
+  "speed": 0.9,
+  "heard": "It won't turn off.",
+  "match": 1.0
+ },
+ "smile_A": {
+  "text": "Side effects may include smiling,",
+  "voice": "bm_george",
+  "dur": 2.0,
+  "speed": 1.22,
+  "heard": "Side effects may include smiling.",
+  "match": 1.0
+ },
+ "fun_A": {
+  "text": "smiling at funerals,",
+  "voice": "bm_george",
+  "dur": 1.29,
+  "speed": 1.22,
+  "heard": "smiling at funerals",
+  "match": 1.0
+ },
+ "smile_B": {
+  "text": "Side effects may include smiling,",
+  "voice": "am_adam",
+  "dur": 1.43,
+  "speed": 1.3,
+  "heard": "Side effects may include smiling.",
+  "match": 1.0
+ },
+ "fun_B": {
+  "text": "smiling at funerals,",
+  "voice": "am_adam",
+  "dur": 1.04,
+  "speed": 1.3,
+  "heard": "smiling at funerals",
+  "match": 1.0
+ },
+ "ceil_B": {
+  "text": "ceiling loss,",
+  "voice": "am_adam",
+  "dur": 0.79,
+  "speed": 1.25,
+  "heard": "ceiling loss,",
+  "match": 1.0
+ },
+ "candy_B": {
+  "text": "and coming back.",
+  "voice": "am_adam",
+  "dur": 0.78,
+  "speed": 1.2,
+  "heard": "and coming back.",
+  "match": 1.0
+ },
+ "ad": {
+  "text": "The new Otto Smile! Clean! Cheap! Book now!",
+  "voice": "am_adam",
+  "dur": 1.98,
+  "speed": 1.3,
+  "heard": "The new Otto Smile! Clean! Cheap! Book now!",
+  "match": 1.0
+ }
+}

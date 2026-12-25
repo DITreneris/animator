@@ -1,0 +1,22 @@
+# The reusable shelf (season 2)
+Look here before ordering or drawing a shot. Every folder has a README with sizes, frames and what to watch. Clips are webm on clear ground; mp4 stays out of git.
+
+| Folder | What | Made by | Used in |
+|---|---|---|---|
+| `ruby-mic/` | Ruby holds the microphone out to a guest and takes it back; any guest height, any length of answer | code rig + four clips | not yet; meant for live interviews (*The Debate*) |
+| `ruby-otto-hero/` | Ruby showing a guest with her palm; Otto with crossed arms | Gemini picture, cut in two | *Ruby TV 1* |
+| `otto-mask/` | Otto pulls his mask down, grins, thumb up | Runway | *Ruby TV 1* |
+| `suzan-walk/` | Suzan walks with the suitcase, a loop, both ways | Runway | *Ruby TV 2* |
+| `throne-ride/` | Pam and the robot ride the gold throne (key frames) | Runway | the bloopers |
+
+## In a film's folder, ready to import
+| Where | What |
+|---|---|
+| `ruby-tv/01-otto/film/lips.py`, `times.py` | lips from the voice's own sound lengths: 12 drawn mouths; `Say(...).pose(t)` |
+| `ruby-tv/01-otto/film/moves.py` | warps, springs, blinks, brows |
+| `ruby-tv/01-otto/film/otto_props.py` | the ceiling slab, its hole and halves, crumbs, the coffin, the broken lens |
+| `ruby-tv/01-otto/film/film.py`, `smile_`, `LAMP` | the loop's end: LIVE goes on again, she blinks, frame 0 |
+| `ruby-tv/01-otto/film/ad/` | Tomas's Gemini pictures: Otto waves, brushes, hands up; BOOK NOW; Benny with and without the smile |
+
+## Adding one
+Tomas's yes first. Then a folder, a README, a row here.

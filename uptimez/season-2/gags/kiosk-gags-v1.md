@@ -14,7 +14,7 @@ Tomas: "make a few gags for reuse". Built only from `kiosk-pay-library/` pieces 
 ### K5 placed (grill 22 Dec, Tomas)
 | Decision | Pick | What it changes |
 |---|---|---|
-| What it says | **On the House**: the CEO takes what nobody offered and does not pay; the season title in one act | not tied to G8 / K2: the empty dome here means "he took it", not the AI hole |
+| What it says | **On the House**: the CEO takes what nobody offered and does not pay; the season title in one act | not tied to G8 / K2: the empty dome here means "he took it"; the AI hole comes AFTER it (D94: AI-2 follows E10) |
 | Where | **a cold open, E10 *Pity*** (load L, B column empty) | E10's B = K5; it opens before Father's LIVE CALL; E09's 0:01 (G5) untouched |
 | The coat boil in 05–12 | **left as is** (steps 2.3–3.0, no spike over the set's median; the body growth is visible on the sheet) | watch for it in E10's cold mute test; if a viewer names it, the fix is one Gemini edit per frame from 01 |
 Open on purpose: the bagel leaving his hand at the cut (if E10 cuts on to the queue); whether the cold open ends on the empty dome or on him biting. First step: an E10 0:01 still sheet (frame 0, the lift, the empty dome) at 540 and 270 px.

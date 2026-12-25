@@ -6,6 +6,10 @@ From *Prompt Telephone* loop v3 (lesson 285): every line was voiced and no mouth
 
 - Before any shot in which a character with a visible mouth speaks.
 
+## 0. The table first (23 Dec, lesson 311)
+
+Before the first video, list every line of the film: who, which shot, which function moves the mouth. An empty cell is a fault. The robot is in the list: its screen mouth follows the loudness (`acting.loud` into `robot_mf`'s `talk`), the smile is back in the gaps. `acting.code` spreads a line's sounds over its voiced spans for any rig that takes the codes below.
+
 ## 1. The shapes: the Day One set, never a new mouth
 
 `uptimez/src/iwry_mouths.py`: `mouth(k, x, my, code, skin, ...)` draws over the face's own mouth (an erase in skin, then the shape). Per character only the skin, the lip colour and the erase size change (lesson 273): `don_mouth`, `sof_mouth`, `pam_mf.pam(..., mouth=code)`; a new speaker gets a two-line wrapper, not a new drawing.

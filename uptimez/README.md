@@ -350,7 +350,9 @@ python3 gates_os.py collect && python3 gates_os.py depth && python3 gates_os.py 
 
 ### Daddy's Home — [`daddys-home/`](daddys-home/)
 
-Episode 12, **animation v7 (23 Nov), 540; in the fix pass.** The one-star post goes viral and Don's father sees it: a nightclub kingpin and the company's majority investor, coming today at five, his people first. The office mistakes the coffee-machine repairman for Father's man and shows him everything; then the real Father walks in, and the robot looks at the chair. Frame 0 is Don in the gold CEO throne ($49,999 price tag), his phone ringing DAD; the loop ends on the same call.
+**25 Dec: the episode is two seamless loops, both closed.** **Loop 1 "the wrong man" is closed: v10, 46.9 s, 1080** (canon office, Gemini hands and faces, four Runway gags, everybody's lips; no video in the repo). Build from `uptimez/src`: `dh_loop1_v2.py cut OUT TAKES WAVS FILM.mp4`; acting in `acting.py`; lessons 310 and 311. **Loop 2 "find my money" is closed: 59.8 s, 1080** (two Runway shots); build, files and what it taught in [`daddys-home-loop2-notes.md`](daddys-home/daddys-home-loop2-notes.md), lesson 312. Covers in [`covers/`](daddys-home/covers/) (*I'M THE CEO.*, *FIND MY MONEY.*), YouTube text in [`daddys-home-release.md`](daddys-home/daddys-home-release.md). The table below is the old 97 s film.
+
+Episode 12, the old 97 s film: **animation v7 (23 Nov), 540.** The one-star post goes viral and Don's father sees it: a nightclub kingpin and the company's majority investor, coming today at five, his people first. The office mistakes the coffee-machine repairman for Father's man and shows him everything; then the real Father walks in, and the robot looks at the chair. Frame 0 is Don in the gold CEO throne ($49,999 price tag), his phone ringing DAD; the loop ends on the same call.
 
 | File | Notes |
 |---|---|
