@@ -225,3 +225,5 @@ Master v8 (25 Dec, his "ok"): drawings 94-243 new, the rest from v7 (eight drawi
 Master v9 (25 Dec, his "proceed"): §17's TVs and framing, plus three motion fixes: `flash` (the blast lights the room, 1.80-2.3), Don leans in on "me" (12.8; a lean, the head cannot tilt alone on this rig), 6b the robot looks at the empty box, blinks (`blink6`), looks up at us. Redrawn 17-54, 60-98, 186-244, 320-390; seven drawings outside checked identical. Loop gate PASS, 780 frames, -16.0 LUFS, -2.4 dBFS; every big step between frames is a cut or an impact.
 
 Cover A v2, LIKE ME. (25 Dec, `cover_e05_v2.py`): the headline follows Don's new line; Don whole in the frame, arms down (a cropped stamp at the edge read as scrap); face, sticker and title clear of the app. B and C stay as v1.
+
+Cover A v2 polished after an outside review (8.4/10; his "darom", 25 Dec): the stamp 18% bigger (`big=`, cover only), Don and Dr. Otto 30 px left (both his eyes off the buttons), title 25 px up. Refused: the red on Don's shirt (canon ketchup), the rubble (the story), the plain wall. The cover is not touched again.

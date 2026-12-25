@@ -55,7 +55,7 @@ def shut(c, hx, hy, r, face):
         c.new_path(); c.arc(hx + x * r, hy + y * r, a * r, 0, 7); c.set_source_rgb(*DS.SKIN); c.fill(); c.save(); c.translate(hx + x * r, hy + (y + .02) * r); c.scale(1, .55); c.new_path(); c.arc(0, 0, a * .82 * r, .30, math.pi - .30); c.restore(); c.set_source_rgb(*kit.INK); c.set_line_width(.062 * r); c.set_line_cap(1); c.stroke()
 
 
-def don(face, x=158, feet=500, s=.60, pose="rest", mark=True, turn=(0, 0), say=None, wink=False):
+def don(face, x=158, feet=500, s=.60, pose="rest", mark=True, turn=(0, 0), say=None, wink=False, big=1.0):          # big: the stamp's size (the cover only)
     def layer(k):
         SP.R.contact(k, x, feet, 30 * s / .6); c = k.c; o = GA.don(k, x, feet, s, pose, face, CUT, turn); hx, hy = o["head"]; r = DS.HEAD_R * s; HEAD["at"] = (hx, hy, r)
         c.save(); c.translate(hx, hy + .70 * r); c.scale(1, .42); c.arc(0, 0, .46 * r, 0, 7); c.restore(); c.set_source_rgb(*DS.SKIN); c.fill()     # the rig's own mouth line under the library face
@@ -63,7 +63,7 @@ def don(face, x=158, feet=500, s=.60, pose="rest", mark=True, turn=(0, 0), say=N
         if say and say[0]: speak(k, hx, hy, r, face, *say)
         if wink: shut(c, hx, hy, r, face)
         for j_ in range(int(mark)):                                                    # the stamp: a red frame and the word, pressed a little crooked, following the skull
-            c.save(); c.translate(hx + .16 * r * j_, hy - (.74 - .06 * j_) * r); c.rotate(-.05 + .30 * j_); w, h = 1.10 * r, .27 * r; c.set_source_rgb(*RED); c.set_line_width(.035 * r)
+            c.save(); c.translate(hx + .16 * r * j_, hy - (.74 - .06 * j_) * r); c.rotate(-.05 + .30 * j_); big != 1 and c.scale(big, big); w, h = 1.10 * r, .27 * r; c.set_source_rgb(*RED); c.set_line_width(.035 * r)
             if j_: c.rectangle(-w / 2, -h / 2, w, h); c.set_source_rgb(*DS.SKIN); c.fill(); c.set_source_rgb(*RED)          # the second blow prints over the first
             c.move_to(-w / 2, -h / 2 + .05 * r); c.curve_to(-w / 4, -h / 2 - .02 * r, w / 4, -h / 2 - .02 * r, w / 2, -h / 2 + .05 * r); c.line_to(w / 2, h / 2 + .04 * r); c.curve_to(w / 4, h / 2 - .03 * r, -w / 4, h / 2 - .03 * r, -w / 2, h / 2 + .04 * r); c.close_path(); c.stroke()
             c.select_font_face("Inter", 0, 1); c.set_font_size(.19 * r); e = c.text_extents("MENTIONED"); c.scale(.97 * r / e.width, 1); c.move_to(-e.width / 2 - e.x_bearing, 0.07 * r); c.show_text("MENTIONED"); c.restore()

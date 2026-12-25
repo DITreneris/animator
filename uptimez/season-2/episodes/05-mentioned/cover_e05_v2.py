@@ -7,8 +7,8 @@ S, F, HC, H, W = V.S, V.F, V.HC, V.H, V.W; OUT = os.path.join(V.HERE, "covers")
 
 
 def cover():
-    im = V.ground(); o = S.act(S.dusty(*S.otto(49, cell=0, sticker=True)), 1, 1, .02); F.paste(im, o[0], o[1], 822, H + 6 - o[0].shape[0] * 1.72, 1.72)
-    im = V.figure(im, (176, 312, 4.75), [S.don(57, x=158, pose="rest")]); return HC.title(im, "LIKE ME.", size=250, y=500)
+    im = V.ground(); o = S.act(S.dusty(*S.otto(49, cell=0, sticker=True)), 1, 1, .02); F.paste(im, o[0], o[1], 792, H + 6 - o[0].shape[0] * 1.72, 1.72)
+    im = V.figure(im, (179.2, 312, 4.75), [S.don(57, x=158, pose="rest", big=1.18)]); return HC.title(im, "LIKE ME.", size=250, y=475)
 
 
 if __name__ == "__main__":
