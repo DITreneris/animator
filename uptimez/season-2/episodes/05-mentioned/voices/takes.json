@@ -1,0 +1,237 @@
+{
+ "4_don": {
+  "who": "don",
+  "text": "Want to be found?",
+  "give": "Want to be found?",
+  "len": 1.12,
+  "ok": 6,
+  "asr": [
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?",
+   "Want to be found?"
+  ]
+ },
+ "8_robot": {
+  "who": "robot",
+  "text": "Mentioned: Don.",
+  "give": "Mentioned: Don.",
+  "len": 1.0,
+  "ok": 6,
+  "asr": [
+   "mentioned Don.",
+   "mentioned Don",
+   "mentioned Don.",
+   "mentioned Don.",
+   "mentioned Don",
+   "mentioned Don."
+  ]
+ },
+ "10a_don": {
+  "who": "don",
+  "text": "Any more?",
+  "give": "Any more?",
+  "len": 0.74,
+  "ok": 6,
+  "asr": [
+   "Any more.",
+   "Any more?",
+   "Any more?",
+   "Any more?",
+   "Any more?",
+   "Any more?"
+  ]
+ },
+ "10c_don": {
+  "who": "don",
+  "text": "Great lighting.",
+  "give": "Great lighting.",
+  "len": 1.0,
+  "ok": 6,
+  "asr": [
+   "great lighting.",
+   "Great lighting.",
+   "great lighting.",
+   "great lighting.",
+   "Great lighting.",
+   "great lighting."
+  ]
+ },
+ "10d_robot": {
+  "who": "robot",
+  "text": "Recipient: unknown.",
+  "give": "Recipient: unknown.",
+  "len": 1.21,
+  "ok": 6,
+  "asr": [
+   "recipient unknown.",
+   "recipient unknown",
+   "recipient unknown.",
+   "recipient unknown.",
+   "recipient unknown",
+   "recipient unknown."
+  ]
+ },
+ "2_otto": {
+  "who": "otto",
+  "text": "You are Don?! From TV!",
+  "give": "You are... Don?!|From TV!",
+  "len": 1.41,
+  "ok": 6,
+  "asr": [
+   "You're Don, from TV.",
+   "You're Don, from TV.",
+   "You're Don, from TV."
+  ],
+  "note": "pitch lifted: e05_otto_lift_v1.py"
+ },
+ "3_don": {
+  "who": "don",
+  "text": "Your problem? Nobody finds you.",
+  "give": "Your problem?|Nobody finds you.",
+  "len": 2.61,
+  "ok": 6,
+  "asr": [
+   "Your problem. Nobody finds you.",
+   "Your problem nobody finds you",
+   "Your problem, nobody finds you.",
+   "Your problem, nobody finds you.",
+   "Your problem nobody finds you",
+   "Your problem, nobody finds you."
+  ]
+ },
+ "4b_don": {
+  "who": "don",
+  "text": "Buy FIND. Be like me.",
+  "give": "Buy Find. Be like me.",
+  "len": 1.41,
+  "ok": 2,
+  "asr": [
+   "By find be like me.",
+   "By find be like me.",
+   "By find be like me."
+  ]
+ },
+ "1b_otto": {
+  "who": "otto",
+  "text": "UptimeZ!",
+  "give": "Uptime Z!",
+  "len": 0.78,
+  "ok": 4,
+  "asr": [
+   "uptime Z",
+   "Up time Z",
+   "Uptime Z.",
+   "Uptime Z.",
+   "Up time Z.",
+   "Uptime Z."
+  ]
+ },
+ "2_angry": {
+  "who": "otto",
+  "text": "You broke my ceiling!",
+  "give": "You broke my ceiling!",
+  "len": 0.96,
+  "ok": 6,
+  "asr": [
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling."
+  ]
+ },
+ "6r_ruby": {
+  "who": "ruby",
+  "text": "We mentioned Don.",
+  "give": "We mentioned Don.",
+  "len": 0.94,
+  "ok": 6,
+  "asr": [
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn."
+  ]
+ },
+ "6s_ruby": {
+  "who": "ruby",
+  "text": "And now, the weather.",
+  "give": "And now, the weather.",
+  "len": 0.88,
+  "ok": 6,
+  "asr": [
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather."
+  ]
+ },
+ "3a_don": {
+  "who": "don",
+  "text": "You have a problem.",
+  "give": "You have a problem.",
+  "len": 1.18,
+  "ok": 6,
+  "asr": [
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem."
+  ]
+ },
+ "3b_don": {
+  "who": "don",
+  "text": "Nobody finds you.",
+  "give": "Nobody finds you.",
+  "len": 1.43,
+  "ok": 5,
+  "asr": [
+   "Nobody finds you.",
+   "Nobody finds you.",
+   "Nobody finds you.",
+   "Nobody finds you.",
+   "Nobody Nobody Nobody Nobody Nobody Nobody Nobody",
+   "Nobody finds you."
+  ]
+ },
+ "4a_don": {
+  "who": "don",
+  "text": "Get FIND.",
+  "give": "Get Find.",
+  "len": 0.86,
+  "ok": 0,
+  "asr": [
+   "Get fined",
+   "Get fined",
+   "Get fined.",
+   "Get fined.",
+   "Get fined",
+   "Get fined"
+  ]
+ },
+ "4c_don": {
+  "who": "don",
+  "text": "Like me.",
+  "give": "Like me.",
+  "len": 0.75,
+  "ok": 6,
+  "asr": [
+   "like me",
+   "Like me",
+   "like me",
+   "like me.",
+   "Like me",
+   "like me."
+  ]
+ }
+}
