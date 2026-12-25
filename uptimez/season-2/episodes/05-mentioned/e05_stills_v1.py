@@ -17,20 +17,36 @@ AT, ZM = (360, 1050), 1.62      # the frozen screen: the bag and the banknotes
 RED = (.80, .10, .14)
 
 
+CALM = {75: (-.12, .13), 81: (-.12, .13)}; CALMED = {}
+
+
+def calm(n, b):
+    """the two heavy-lidded faces are painted squeezed: eyes and brows go up, the mouth down, to where his other faces have them (Tomas, 25 Dec); the library file stays as it is"""
+    im = cairo.ImageSurface.create_from_png(os.path.join(CUT, "%d.png" % n))
+    if n not in CALM: return im
+    if n not in CALMED:
+        o = cairo.ImageSurface(cairo.FORMAT_ARGB32, im.get_width(), im.get_height()); q = cairo.Context(o); q.set_source_surface(im, 0, 0); q.paint(); o.flush(); a = np.ndarray((o.get_height(), o.get_stride() // 4, 4), np.uint8, o.get_data()); R = b["w"] / 2; sk = np.array([round(v * 255) for v in DS.SKIN][::-1], int); up, dn = CALM[n]
+        for y0, y1, x0, x1, d in ((.455, .78, -.45, .52, dn), (-.47, .445, -.72, .74, up)):
+            i0, i1, j0, j1 = int(b["cy"] + y0 * R), int(b["cy"] + y1 * R), int(b["cx"] + x0 * R), int(b["cx"] + x1 * R); d = int(round(d * R)); p = a[i0:i1, j0:j1].copy(); m = ((np.abs(p[..., :3].astype(int) - sk).max(2) > 14) & (p[..., 3] > 200)).astype(np.uint8); m = cv2.dilate(m, np.ones((3, 3), np.uint8)) > 0
+            w = a[i0:i1, j0:j1]; w[m] = (*sk, 255); w = a[i0 + d:i1 + d, j0:j1]; w[m[:len(w)]] = p[:len(w)][m[:len(w)]]
+        o.mark_dirty(); CALMED[n] = o
+    return CALMED[n]
+
+
 def face_on(c, hx, hy, r, n):
-    b = json.load(open(os.path.join(CUT, "faces.json")))[str(n)]["box"]; im = cairo.ImageSurface.create_from_png(os.path.join(CUT, "%d.png" % n)); z = 2 * r / b["w"]
+    b = json.load(open(os.path.join(CUT, "faces.json")))[str(n)]["box"]; im = calm(n, b); z = 2 * r / b["w"]
     c.save(); c.translate(hx - b["cx"] * z, hy - b["cy"] * z); c.scale(z, z); c.set_source_surface(im, 0, 0); c.paint(); c.restore()
 
 
 # lips and blinks (rules-lipsync, E02's method: Kokoro's phonemes over the take, the Day One mouth set), measured on the library faces, in head radii
-LIPS = {81: (.03, .57, .80, .44), 96: (.04, .69, .86, .46), 99: (.01, .70, .36, .38), 114: (.04, .65, .66, .20)}                              # mouth centre, the old mouth to clear
-EYE = {81: (-.36, .39, .19, .345), 96: (-.33, .44, .08, .31), 98: (-.36, .39, .04, .31), 99: (-.365, .39, .11, .31), 114: (-.34, .41, .135, .31), 118: (-.45, .42, .08, .34)}      # two eyes: x, x, y, radius
+LIPS = {81: (.03, .70, .80, .36), 96: (.04, .69, .86, .46), 99: (.01, .70, .36, .38), 114: (.04, .65, .66, .20)}                              # mouth centre, the old mouth to clear
+EYE = {81: (-.36, .39, .09, .30), 96: (-.33, .44, .08, .31), 98: (-.36, .39, .04, .31), 99: (-.365, .39, .11, .31), 114: (-.34, .41, .135, .31), 118: (-.45, .42, .08, .34)}      # two eyes: x, x, y, radius
 
 
 def speak(k, hx, hy, r, face, code, jaw):
     import iwry_mouths as IM
     c = k.c; x, y, w, h = LIPS[face]; c.save(); c.translate(hx + x * r, hy + y * r); c.save(); c.scale(w / 2 * r, h / 2 * r); c.new_path(); c.arc(0, 0, 1, 0, 7); c.restore(); c.set_source_rgb(*DS.SKIN); c.fill()
-    z = .0165 * r; c.scale(z, z * (jaw * (.80 if code in ("A", "O") else 1.0) if code != "M" else 1.0)); IM.mouth(k, 0, 0, code, DS.SKIN, lip_col=None, inner=(.40, .07, .08), erase=(8, 3), seed=11); c.restore()
+    z = .0265 * r; c.scale(z, z * (jaw * (.62 if code in ("A", "O") else 1.0) if code != "M" else 1.0)); IM.mouth(k, 0, 0, code, DS.SKIN, lip_col=None, inner=(.40, .07, .08), erase=(8, 3), seed=11); c.restore()
 
 
 def shut(c, hx, hy, r, face):
@@ -330,7 +346,7 @@ def otto(face=None, cell=0, sticker=False, sheet="otto_01-08.jpg", wink=False):
             if q > best[0]: best = (q, w, at)
         q, w, (x, y) = best; t = cv2.resize(lib(face), (w, w), interpolation=cv2.INTER_AREA); a = t[..., 3:] / 255.; img[y:y + w, x:x + w] = (t[..., :3] * a + img[y:y + w, x:x + w] * (1 - a)).astype(np.uint8); print("otto head fit %.3f w %d" % (q, w), at)
     if sticker:
-        s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, img.shape[1], img.shape[0]); c = cairo.Context(s_); c.translate(img.shape[1] * .43, 345); c.rotate(.14)      # DRAFT of the season's FIND sticker (D9)
+        s_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, img.shape[1], img.shape[0]); c = cairo.Context(s_); c.translate(img.shape[1] * .43, 327); c.rotate(.14)      # DRAFT of the season's FIND sticker (D9)
         c.arc(5, 8, 47, 0, 7); c.set_source_rgba(.10, .20, .36, .45); c.fill()
         c.arc(0, 0, 47, 0, 7); c.set_source_rgb(.98, .80, .25); c.fill_preserve(); c.set_source_rgb(.15, .11, .10); c.set_line_width(4.5); c.stroke(); c.arc(0, 0, 40, 0, 7); c.set_source_rgba(1, 1, 1, .7); c.set_line_width(2); c.stroke()
         c.select_font_face("Lilita One"); c.set_font_size(34); e = c.text_extents("FIND"); c.move_to(-e.width / 2 - e.x_bearing, e.height / 2 - 5); c.set_source_rgb(.15, .11, .10); c.show_text("FIND"); c.set_source_rgb(.10, .62, .38); c.set_line_width(4); c.set_line_join(1); c.move_to(-24, 24); [c.line_to(*q) for q in ((-9, 24), (-4, 15), (3, 32), (8, 24), (24, 24))]; c.stroke()
@@ -399,27 +415,29 @@ def drilling(face=None, spin=0):
 
 DR = lambda x, y: (x / 2 + 192, y / 2 + 32)          # cell 15's own pixels
 SEQ = os.path.join(HERE, "../../../the-big-bang/gemini/blast_seq_src_%02d.jpg"); NEWS = {}; CRACK = {14: 1.0, 11: 1.15, 9: 1.35, 8: 1.55, 6: 1.75}          # his own drill does it, before the blast on the TV
-def news(i):
+def news(i, say=""):
     """his surgery (no crack) with Ruby's report on the TV: The Big Bang's own blast sequence, picture i (15 quiet .. 0 the blast)"""
-    if i not in NEWS:
+    key = (i, say)
+    if key not in NEWS:
         sys.path.insert(0, os.path.join(HERE, "../../location-pack/dentist/tv")); import tv_stills_v1 as TS
-        pic = TS.bg.copy(); f = cv2.imread(SEQ % i)[150:1250, 1060:2464]; pic[:470, 480:1080] = cv2.resize(f, (600, 470), interpolation=cv2.INTER_AREA); w = TS.ruby.shape[1]; pic[:470, 14:14 + w] = TS.ruby; cv2.rectangle(pic, (472, -10), (479, 470), (92, 184, 219), -1); pic = TS.band(pic, "EXPLOSION AT UPTIMEZ", 470)
-        sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1080, 608); c = cairo.Context(sf); c.rectangle(496, 16, 236, 66); c.set_source_rgb(1, 1, 1); c.fill(); c.select_font_face("Inter", 0, 1); c.set_font_size(46); e = c.text_extents("REPLAY"); c.set_source_rgb(.68, .06, .15); c.move_to(614 - e.width / 2 - e.x_bearing, 65); c.show_text("REPLAY"); sf.flush(); pic = F.over(pic, sf)
+        import e05_tv_v1 as TV2; f = cv2.imread(SEQ % i)[150:1250, 1060:2464]; w = TS.ruby.shape[1]; rb = TS.ruby.copy()
+        if say: m_ = cv2.imread(os.path.join(HERE, "src_img/ruby_paid/mouth_%s.png" % say), -1).astype(np.float32); z_ = w / 1080; m_ = cv2.warpAffine(m_, np.float32([[z_, 0, 120 * z_], [0, z_, -300 * z_]]), (w, 470), flags=cv2.INTER_AREA); rb = (rb * (1 - m_[..., 3:] / 255) + m_[..., :3] * m_[..., 3:] / 255).astype(np.uint8)          # she says her line on his TV too
+        pic = TV2.blast(f, rb)
         put, still, n = DP.put, DP.ruby_still, [0]
         def put2(base, rgba, quad):
             n[0] += 1
             if n[0] == 1: m = np.mean(quad, 0); quad = [m + (np.float32(p) - m) * CRACK.get(i, 1.9) + (0, 60) for p in quad]
             put(base, rgba, quad)
         DP.put, DP.ruby_still = put2, lambda ep: pic
-        try: NEWS[i] = cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA)
+        try: NEWS[key] = cv2.resize(DP.build(DP.STATES[0]), (W, H), interpolation=cv2.INTER_AREA)
         finally: DP.put, DP.ruby_still = put, still
-    return NEWS[i]
+    return NEWS[key]
 
 
 def on_air(im):
     """Don in the hall, on Ruby's show: her half and the red band as in news(), LIVE"""
     sys.path.insert(0, os.path.join(HERE, "../../location-pack/dentist/tv")); import tv_stills_v1 as TS
-    pic = TS.bg.copy(); w = TS.ruby.shape[1]; pic[:470, 480:1080] = cv2.resize(im[130:976], (600, 470), interpolation=cv2.INTER_AREA); pic[:470, 14:14 + w] = TS.ruby; cv2.rectangle(pic, (472, -10), (479, 470), (92, 184, 219), -1); pic = TS.band(pic, "UPTIMEZ: FIRST MENTION", 470)
+    pic = TS.bg.copy(); w = TS.ruby.shape[1]; pic[:470, 480:1080] = cv2.resize(im[130:976], (600, 470), interpolation=cv2.INTER_AREA); pic[:470, 14:14 + w] = TS.ruby; cv2.rectangle(pic, (472, -10), (479, 470), (92, 184, 219), -1); pic = TS.band(pic, "PAID MENTION", 470)
     sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1080, 608); c = cairo.Context(sf); c.rectangle(496, 16, 140, 66); c.set_source_rgb(.78, .06, .15); c.fill(); c.select_font_face("Inter", 0, 1); c.set_font_size(46); e = c.text_extents("LIVE"); c.set_source_rgb(1, 1, 1); c.move_to(566 - e.width / 2 - e.x_bearing, 65); c.show_text("LIVE"); sf.flush(); return F.over(pic, sf)
 def surgery(pic, crack):
     """his surgery without him, any picture on the TV, the crack at any size"""

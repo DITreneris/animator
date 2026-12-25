@@ -6,7 +6,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import e01_voices as V
 rv, bc, SR = V.rv, V.bc, V.SR
 OUT = os.path.join(HERE, "voices")
-LINES = [("2_otto", "otto", "You're Don! From TV!", ["You're Don!|From TV!"], "tv"),                  # 24 Dec, his "visi a"; Otto's voice A (Tomas, 23 Dec)
+LINES = [("3a_don", "don", "You have a problem.", ["You have a problem.", "You, have a problem."], "problem"),          # 25 Dec 07:11, his rewrite, his "A"
+         ("3b_don", "don", "Nobody finds you.", ["Nobody finds you."], "finds"),
+         ("4a_don", "don", "Get FIND.", ["Get Find.", "Get Find!", "Get, Find."], "find"),
+         ("4c_don", "don", "Like me.", ["Like me.", "Like, me."], "like"),
+         ("6r_ruby", "ruby", "Don.", ["Don.", "Don!", "Donn.", "Dawn."], "don"),                                    # 24 Dec 20:10 grill: the paid mention
+         ("6s_ruby", "ruby", "And now, the weather.", ["And now, the weather.", "And now,|the weather."], "weather"),
+         ("1b_otto", "otto", "UptimeZ!", ["Uptime Z!", "Uptime Zee!"], "uptime"),                  # 24 Dec 19:35, his "tinka"; 1_ruby.wav is E01's 01_ruby, a copy
+         ("2_angry", "otto", "You broke my ceiling!", ["You broke my ceiling!", "You broke, my ceiling!"], "ceiling"),
+         ("2_otto", "otto", "You're Don! From TV!", ["You're Don!|From TV!"], "tv"),                  # 24 Dec, his "visi a"; Otto's voice A (Tomas, 23 Dec)
          ("3_don", "don", "Your problem? Nobody finds you.", ["Your problem?|Nobody finds you.", "Your problem...|Nobody finds you."], "finds"),
          ("4b_don", "don", "Buy FIND. Be like me.", ["Buy Find. Be like me."], "like"),
          ("4_don", "don", "Want to be found?", ["Want to be found?", "Want, to be found?", "Want to be found!?"], "found"),

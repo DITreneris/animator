@@ -176,3 +176,52 @@ Code: `S.whack` (the hand is Don's own Gemini fist, signing sheet; no new hand),
 Reads the lines in the mix except "You're Don!", heard as "done". Not run: the mute test on v2/v3, the mouth and hand gates.
 
 **Master v4 (24 Dec, his "A" 14:02).** Otto's line is "You're Don! From TV!" (1.41 s; the mix reads "You're Don, from TV" 3/3). 2f 1.1 to 1.6 s, taken from 5, 6, 6b and 8p; still 26 s. Loop gate PASS, -16.2 LUFS, -2.0 dBFS. Covers v1: `covers/`, A BE LIKE ME. (recommended), B NOBODY FINDS YOU., C MENTIONED.; his pick open.
+
+## 13. Master v5: the opening talks (24 Dec)
+
+Tomas, 18:59: nobody speaks until when, nothing is clear. First word was at 6.4 s, five places before it. He kept the mugs first (19:06, "B") and took both new lines (19:35, "tinka").
+Now: 0.08 Ruby over the mugs "Yesterday, UptimeZ exploded." (E01's take, copied to `voices/1_ruby.wav`), ends on her own picture on his TV | 2.4 Otto "UptimeZ!" | 4.4 "You broke my ceiling!" | 7.3 "You're Don! From TV!".
+0.9 s for it taken from 6b, 7, 8p, 8a, 8, 8b and 12; still 26 s. Loop gate PASS, -16.2 LUFS, -2.3 dBFS; lines read back 3/3 except "Buy FIND" (heard as "Bye"). Dead zones looked at on 56 frames.
+AI viewers are not cold here (their context holds notes on this film): the next test should be a person.
+
+## 14. After v5: three notes and a grill (24 Dec, evening)
+
+Notes: 0:05 Otto covers Don; 0:15 the robot's hand walks alone (hands page: the owner is in the frame); 0:20 the mention needs Ruby.
+Drawn, waiting for his "tinka": Otto passes behind Don and stops at the right, the tail tucked behind his head (no such row in rules-bubbles yet); the robot stamps at the desk, then holds the empty page (reusable shot 9, camera (258, 392, 4.5)).
+Grill, all A: (1) the mention opens the money thread; (2) the club's lion on the band, Don never notices; (3) "Don." ... "And now, the weather."; (4) 26 s stays: 8p and 8 go to reusable, about 0.9 s more from the blow and the ending.
+Ruby: library R04, the bundle of `props/bag_sheet_v3.py` with the full lion, standing on her palm (`e05_ruby_money_v1.py`, then `e05_ruby_paid_v1.py`; both still write to /tmp/rw/n). The TVs' FIRST MENTION becomes PAID MENTION.
+To write into the season plan when E05 closes: mention 1 was bought, the rest up to 1,000 are Pam (E07).
+
+Tomas, 21:05: the hand and the money read as separate. Cause: R04 was painted empty and the bundle stood behind it, no finger touches it (hands page: held = fingers on its front). Grill, all A: (1) she grips the bottom third in her fist, the lion above the fingers; (2) the bundle DROPS into her hand from above, the arm dips, the fingers shut, then "Don." (like a slot machine; who threw it is not shown); (3) two Gemini paints (grip, impact) on our work frame, the drop and the dip timed by us, her face and lips ours. Order: Ruby_pinigai_Gemini.txt.
+
+21:29, three Gemini grips from Tomas (`src_img/ruby_paid/grip_0..2`: squeezed, settled, rigid). They sit on our frame to the pixel, so the IMPACT paint is not needed: the empty hand (R04) catches, then rigid at 13 deg down, squeezed at 9, up at -2, settled at 2, the arm turned about the elbow (`e05_ruby_drop_v1.py`). Voices: "And now, the weather." 6/6; "Don." reads Don/Dawn/Done, the caption carries it.
+
+21:32, a fourth grip (`grip_3`, crushed, the notes fanned out): the hardest squeeze. v6 wired in the film's code, not rendered: 6b is the robot with the page, R 17.95-20.5 (`e05_ruby_paid_v1.py`), 8a, 8b, 12 from 22.95; 7 is 1.85 s, WHACK .85, BLOW .80, AGAIN 2.85; 8p and 8 out of the cut (still in `draw`). Every fifth drawing looked at.
+
+Master v6 rendered 22:03 on his "proceed": 390 drawings, loop gate PASS, -16.0 LUFS, -2.4 dBFS, 780 frames; lines read back right except "Buy FIND" (Bye-bye) and "Don." (Dawn/Don). Changed spans looked at in the encoded file. Open: his note on v6, a test with one person who knows nothing, the cover pick, then commit.
+
+## 15. Lip sync (25 Dec, 06:06: "need to sync lips")
+
+Causes on v6: Otto had three whole faces picked by loudness (no closed lips on b, m, p; a shout on every sound); Don's and the robot's sounds were spread evenly over the line, over its pauses; Ruby on Otto's TV never moved while her line ran; Don's mouth was too small for his head.
+Now: `e05_align.py` reads Kokoro's own sound durations (second output of the model) and lays them on each take by the loudness curve (fit 0.99-1.00, the robot 0.87) -> `voices/phones.json`; `visemes()` gives one mouth per drawing, 2 frames ahead, every m, b, p, f, v its own drawing. Otto: the Day One mouths on his shut face, his painted shout only on a loud A. Ruby speaks on the TV (`news(i, say)`). Don's mouth 1.6x. Ruby's speaking mouths redrawn without a stray gloss dash.
+109 drawings change (18-339), drawn in 1080; the video waits for his word. "3_don" is said over the phone insert, no face in the frame.
+
+06:22-06:41, Tomas: Don's mouth lower, or the eyes and brows up, "something is wrong with the face". Measured: the two heavy-lidded faces (75, 81) are painted squeezed against his others. `calm()`: eyes and brows up .12 of the head's radius, the mouth down .13; the library files unchanged. His "ok" 06:41. Seen in 2f, 4 and 5.
+Master v7 rendered: 134 drawings differ from v6, loop gate PASS, -16.0 LUFS, 780 frames, the file against the drawings 38 dB or better.
+
+## 16. The sale rewritten (25 Dec, 07:10, his lines; "A" 07:11)
+
+"You have a problem." (pause: Otto looks up at the plaster) "Nobody finds you." / "Get FIND." (pause: he gets it) "Like me." Four takes (3a, 3b, 4a, 4c), each placed on its own. "Get FIND" reads "get fined" 6/6: find and fined are the same sound; the bubble carries it.
+Cuts moved, still 26 s: 2f 7.0, 3 8.6, 4 11.35, 5 13.35, 6 14.25, 6b 15.3; NOB 1.42. 5 is .9 s (was 1.05), 6b .8 (was .9). Drawings 94-243 are in 1080 in /tmp/rw/v8; the film waits for his word. Cover A's "BE LIKE ME." needs his pick again ("LIKE ME.").
+
+Master v8 (25 Dec, his "ok"): drawings 94-243 new, the rest from v7 (eight drawings beside the range redrawn as a control: identical). Loop gate PASS, 780 frames, -16.0 LUFS, -2.4 dBFS. Speech check: every line right except "Get FIND" (get fined) and "Don" (Dawn).
+
+## 17. TV, dead zones, motion (25 Dec, 07:22, his ask; stills only, film not rendered)
+
+- `e05_tv_v1.py`: one TV look (red tag, Lilita One strap). Office TV 4.1-6.4: E02's own interview, Don alone, running from u 1.5 (`src_img/tv_replay`, from E02's master); 21.45-26: Ruby with shot R's money and a blink, Don's live forehead.
+- Dead zones: hall camera lower (REPLAY tag clear of the top), shot 6 wider (Pam and her mug), sticker up 18 px and Otto up 40 px in shot 12.
+- Motion measured on v8 (share of the picture moving, longest near-still): weakest 6b (.40 s), 8a, 4 (.53 s, the pause).
+
+Master v9 (25 Dec, his "proceed"): §17's TVs and framing, plus three motion fixes: `flash` (the blast lights the room, 1.80-2.3), Don leans in on "me" (12.8; a lean, the head cannot tilt alone on this rig), 6b the robot looks at the empty box, blinks (`blink6`), looks up at us. Redrawn 17-54, 60-98, 186-244, 320-390; seven drawings outside checked identical. Loop gate PASS, 780 frames, -16.0 LUFS, -2.4 dBFS; every big step between frames is a cut or an impact.
+
+Cover A v2, LIKE ME. (25 Dec, `cover_e05_v2.py`): the headline follows Don's new line; Don whole in the frame, arms down (a cropped stamp at the edge read as scrap); face, sticker and title clear of the app. B and C stay as v1.

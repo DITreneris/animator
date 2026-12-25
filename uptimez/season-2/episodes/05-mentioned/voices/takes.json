@@ -112,5 +112,125 @@
    "By find be like me.",
    "By find be like me."
   ]
+ },
+ "1b_otto": {
+  "who": "otto",
+  "text": "UptimeZ!",
+  "give": "Uptime Z!",
+  "len": 0.78,
+  "ok": 4,
+  "asr": [
+   "uptime Z",
+   "Up time Z",
+   "Uptime Z.",
+   "Uptime Z.",
+   "Up time Z.",
+   "Uptime Z."
+  ]
+ },
+ "2_angry": {
+  "who": "otto",
+  "text": "You broke my ceiling!",
+  "give": "You broke my ceiling!",
+  "len": 0.96,
+  "ok": 6,
+  "asr": [
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling.",
+   "You broke my ceiling."
+  ]
+ },
+ "6r_ruby": {
+  "who": "ruby",
+  "text": "Don.",
+  "give": "Dawn.",
+  "len": 0.47,
+  "ok": 4,
+  "asr": [
+   "Don",
+   "Don",
+   "Dawn",
+   "Dawn",
+   "Don",
+   "Don"
+  ]
+ },
+ "6s_ruby": {
+  "who": "ruby",
+  "text": "And now, the weather.",
+  "give": "And now, the weather.",
+  "len": 0.88,
+  "ok": 6,
+  "asr": [
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather.",
+   "And now the weather."
+  ]
+ },
+ "3a_don": {
+  "who": "don",
+  "text": "You have a problem.",
+  "give": "You have a problem.",
+  "len": 1.18,
+  "ok": 6,
+  "asr": [
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem.",
+   "You have a problem."
+  ]
+ },
+ "3b_don": {
+  "who": "don",
+  "text": "Nobody finds you.",
+  "give": "Nobody finds you.",
+  "len": 1.43,
+  "ok": 5,
+  "asr": [
+   "Nobody finds you.",
+   "Nobody finds you.",
+   "Nobody finds you.",
+   "Nobody finds you.",
+   "Nobody Nobody Nobody Nobody Nobody Nobody Nobody",
+   "Nobody finds you."
+  ]
+ },
+ "4a_don": {
+  "who": "don",
+  "text": "Get FIND.",
+  "give": "Get Find.",
+  "len": 0.86,
+  "ok": 0,
+  "asr": [
+   "Get fined",
+   "Get fined",
+   "Get fined.",
+   "Get fined.",
+   "Get fined",
+   "Get fined"
+  ]
+ },
+ "4c_don": {
+  "who": "don",
+  "text": "Like me.",
+  "give": "Like me.",
+  "len": 0.75,
+  "ok": 6,
+  "asr": [
+   "like me",
+   "Like me",
+   "like me",
+   "like me.",
+   "Like me",
+   "like me."
+  ]
  }
 }
