@@ -1,6 +1,6 @@
 """E05: one look for every TV in the film (Tomas, 25 Dec: "how to improve video on TV screen").   1080x608 pictures.
 One tag (red, top left), one strap (Lilita One, as in shot R); the picture moves.
-replay(u): E02's own interview, Don alone, smiling while Otto shouts (his mouth must not say Otto's line), talking from u 1.5, when Otto looks up (src_img/tv_replay, cut from E02's master)
+replay(u): E02's own interview, Don alone, smiling while Otto shouts (his mouth must not say Otto's line), talking from u 1.4, when Otto looks up (src_img/tv_replay, cut from E02's master)
 paid(u, don, tag): Ruby with the club's money from shot R, and Don's forehead     blast(pic, ruby): her report of the explosion"""
 import os, cv2, numpy as np, cairo
 import e05_ruby_paid_v1 as RP
@@ -19,7 +19,10 @@ def dress(im, tag, strap=None, name=None, x0=0):
     return _over(im, s)
 
 
-def replay(u): return dress(cv2.imread(HERE + "/src_img/tv_replay/%02d.jpg" % max(0, min(30, int((u - 1.5) * 15 + 1.01)))), "REPLAY", name=("DON", "RISEN"))
+def replay(u):
+    im = dress(cv2.imread(HERE + "/src_img/tv_replay/%02d.jpg" % max(0, min(30, int((u - 1.4) * 15 + 1.01)))), "REPLAY", name=("DON", "RISEN") if u < 1.4 - 1e-6 else None)
+    if u < 1.4 - 1e-6: return im
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.rectangle(0, 484, W, H - 484); c.set_source_rgb(.99, .96, .89); c.fill(); c.rectangle(0, 484, 16, H - 484); c.set_source_rgb(.78, .06, .15); c.fill(); _word(c, "The robot restored me\u2026", 84, W / 2 + 8, 545, (.13, .09, .09)); return _over(im, s)          # the show's own caption, inside its picture
 
 
 def ruby(u, code=""):

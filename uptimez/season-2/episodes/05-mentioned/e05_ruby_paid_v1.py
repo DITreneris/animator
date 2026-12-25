@@ -1,4 +1,4 @@
-"""E05 shot R, the paid mention (Tomas, 24 Dec, grill): the club's bundle drops into Ruby's open hand, the arm dips under it, the fingers shut, then "Don." ... "And now, the weather."
+"""E05 shot R, the paid mention (Tomas, 24 Dec, grill): the club's bundle drops into Ruby's open hand, the arm dips under it, the fingers shut, then "We mentioned Don." ... "And now, the weather."
 Pictures in src_img/ruby_paid: empty.png (library R04 on the studio plate), plate.png, bundle.png (props/bag_sheet_v3 with the full lion), grip_0..3 (his Gemini paints on our frame: squeezed, settled, rigid, crushed),
 mouth_*/lid_* (the rig's own, redrawn at this framing), band and captions. Built by e05_ruby_paid_layers_v1.py.   draw(u, code, cap): 1080x1920"""
 import os, math, cv2, numpy as np
@@ -22,7 +22,7 @@ def setup():
     if C: return
     C["plate"] = rd("plate.png"); C["empty"] = rd("empty.png"); C["bundle"] = rd("bundle.png", -1); P = {"e": C["empty"], **{i: rd("grip_%d.jpg" % i) for i in range(4)}}; C["arm"] = {k: (g, cut(g)) for k, g in P.items()}
     k = cv2.GaussianBlur((cv2.dilate(C["arm"]["e"][1], np.ones((9, 9), np.uint8)) & fill(POLY)).astype(np.float32), (0, 0), 1)[..., None]; C["body"] = (C["empty"] * (1 - k) + C["plate"] * k).astype(np.uint8); C["slv"] = cv2.GaussianBlur(fill(SLV).astype(np.float32), (0, 0), .8)[..., None]
-    C["lay"] = {n: rd(n + ".png", -1) for n in ["mouth_" + v for v in "MAEOUFCL"] + ["lid_half", "lid_shut", "band", "cap_don", "cap_weather"]}
+    C["lay"] = {n: rd(n + ".png", -1) for n in ["mouth_" + v for v in "MAEOUFCL"] + ["lid_half", "lid_shut", "band", "cap_mentioned", "cap_weather"]}
 
 
 def lay(im, n): q = C["lay"][n]; a = q[..., 3:] / 255.; return (im * (1 - a) + q[..., :3] * a).astype(np.uint8)

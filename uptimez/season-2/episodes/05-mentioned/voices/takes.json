@@ -76,15 +76,16 @@
  },
  "2_otto": {
   "who": "otto",
-  "text": "You're Don! From TV!",
-  "give": "You're Don!|From TV!",
+  "text": "You are Don?! From TV!",
+  "give": "You are... Don?!|From TV!",
   "len": 1.41,
   "ok": 6,
   "asr": [
    "You're Don, from TV.",
    "You're Don, from TV.",
    "You're Don, from TV."
-  ]
+  ],
+  "note": "pitch lifted: e05_otto_lift_v1.py"
  },
  "3_don": {
   "who": "don",
@@ -145,17 +146,17 @@
  },
  "6r_ruby": {
   "who": "ruby",
-  "text": "Don.",
-  "give": "Dawn.",
-  "len": 0.47,
-  "ok": 4,
+  "text": "We mentioned Don.",
+  "give": "We mentioned Don.",
+  "len": 0.94,
+  "ok": 6,
   "asr": [
-   "Don",
-   "Don",
-   "Dawn",
-   "Dawn",
-   "Don",
-   "Don"
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn.",
+   "We mentioned Dawn."
   ]
  },
  "6s_ruby": {

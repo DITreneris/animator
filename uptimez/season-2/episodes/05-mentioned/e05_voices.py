@@ -10,7 +10,7 @@ LINES = [("3a_don", "don", "You have a problem.", ["You have a problem.", "You, 
          ("3b_don", "don", "Nobody finds you.", ["Nobody finds you."], "finds"),
          ("4a_don", "don", "Get FIND.", ["Get Find.", "Get Find!", "Get, Find."], "find"),
          ("4c_don", "don", "Like me.", ["Like me.", "Like, me."], "like"),
-         ("6r_ruby", "ruby", "Don.", ["Don.", "Don!", "Donn.", "Dawn."], "don"),                                    # 24 Dec 20:10 grill: the paid mention
+         ("6r_ruby", "ruby", "We mentioned Don.", ["We mentioned Don.", "We mention Don."], "mentioned"),          # 25 Dec 10:20, his idea, his "A" (was "Don.")
          ("6s_ruby", "ruby", "And now, the weather.", ["And now, the weather.", "And now,|the weather."], "weather"),
          ("1b_otto", "otto", "UptimeZ!", ["Uptime Z!", "Uptime Zee!"], "uptime"),                  # 24 Dec 19:35, his "tinka"; 1_ruby.wav is E01's 01_ruby, a copy
          ("2_angry", "otto", "You broke my ceiling!", ["You broke my ceiling!", "You broke, my ceiling!"], "ceiling"),

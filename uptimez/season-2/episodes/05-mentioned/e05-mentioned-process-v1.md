@@ -227,3 +227,11 @@ Master v9 (25 Dec, his "proceed"): §17's TVs and framing, plus three motion fix
 Cover A v2, LIKE ME. (25 Dec, `cover_e05_v2.py`): the headline follows Don's new line; Don whole in the frame, arms down (a cropped stamp at the edge read as scrap); face, sticker and title clear of the app. B and C stay as v1.
 
 Cover A v2 polished after an outside review (8.4/10; his "darom", 25 Dec): the stamp 18% bigger (`big=`, cover only), Don and Dr. Otto 30 px left (both his eyes off the buttons), title 25 px up. Refused: the red on Don's shirt (canon ketchup), the rubble (the story), the plain wall. The cover is not touched again.
+
+## 18. The TV speaks (25 Dec, 09:42 "neaisku", his pick A 09:56; stills and sound, film not rendered)
+
+v9 moved Don's mouth on the hall TV with no sound under it (5.8-6.6 s): it read as a fault. Now E02's own take, "The robot restored me", runs from 5.60 to 7.02 through a small speaker (`e05_tv_voice_v1.py`, `2t_tv`), with the show's caption inside the screen; Otto looks up because he hears it. The replay is cropped wider so the caption never covers the mouth; Otto's mouth is shut from the cut. Rule: a mouth that moves on a screen has its sound, or it does not move.
+
+Master v10 (25 Dec, his "proceed, gal daugiau emocijos reikia YOU ARE DON?"): §18's TV line, and the recognition replayed. Measured: Otto's old take fell on "Don" (125 to 80 Hz). New "You are... Don?!" / "From TV!" climbs into the name (`e05_otto_lift_v1.py`, pyworld); he is 16% bigger, crouches, jumps on DON, his painted shout holds, the camera pushes in, the name gets its own big bubble (`offcard(big=)`). Cuts: 2t 5.5, 2e 6.3, 2f 6.9, still 26 s. Loop gate PASS, 780 frames, -15.8 LUFS, -2.7 dBFS. "Don" is heard as "done"/"Dawn"; the bubble carries it.
+
+Master v11 (25 Dec, his idea 10:14, his "A" 10:20): Ruby says "We mentioned Don." (was "Don.") at 18.49, .2 s after the money lands, then "And now, the weather." at 19.57. The word goes Ruby (sold), Pam (0 to 1), robot (MENTIONED: DON.). Only drawings 269-307 changed. Caption: `e05_cap_mentioned_v1.py`.

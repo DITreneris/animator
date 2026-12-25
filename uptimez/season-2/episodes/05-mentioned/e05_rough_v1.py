@@ -5,15 +5,15 @@ import os, sys, math, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); DST = sys.argv[1] if len(sys.argv) > 1 else "/tmp/e2/E05.mp4"; sys.argv = ["x"]; sys.path.insert(0, HERE)
 import e05_stills_v1 as S, e05_ruby_paid_v1 as RP, e05_tv_v1 as TVL, cv2, numpy as np, soundfile as sf
 GA, SP, F, TV, H, W = S.GA, S.SP, S.F, S.TV, S.H, S.W; MASTER = os.environ.get("E05_MASTER") == "1"; FPS, TF, SR = (30, 15, 48000) if MASTER else (24, 12, 48000); THEME = os.path.join(HERE, "../../music-bank/ruby/good-morning-ruby-theme-a.mp3")
-CUTS = [("1", 0), ("1b", 1.2), ("1c", 3.5), ("2", 4.1), ("2t", 5.6), ("2e", 6.4), ("2f", 7.0), ("3", 8.6), ("4", 11.35), ("5", 13.35), ("6", 14.25), ("6b", 15.3), ("7", 16.1), ("R", 17.95), ("8a", 20.5), ("8b", 21.45), ("12", 22.95)]; BANG, LAND, RUN = .6, .85, 2.02; TV2 = 0.70; NOB = 1.42          # NOB: the 0 comes on "Nobody"
+CUTS = [("1", 0), ("1b", 1.2), ("1c", 3.5), ("2", 4.1), ("2t", 5.5), ("2e", 6.3), ("2f", 6.9), ("3", 8.6), ("4", 11.35), ("5", 13.35), ("6", 14.25), ("6b", 15.3), ("7", 16.1), ("R", 17.95), ("8a", 20.5), ("8b", 21.45), ("12", 22.95)]; BANG, LAND, RUN = .6, .85, 2.02; TV2 = 0.93; NOB = 1.42          # NOB: the 0 comes on "Nobody"
 DUR = 26.0; BLOW = .80; AT = dict(CUTS); WHACK = .85; AGAIN = 2.85; AT.update({"7a": AT["7"] + WHACK - .42, "7z": AT["7"] + 1.15, "12a": AT["12"], "11": AT["12"] + BLOW, "12c": AT["12"] + BLOW + .40});          # BLOW: when shot 11 starts on Dr. Otto's TV
-SAY = {"1_ruby": .08, "1b_otto": AT["1b"] + 1.24, "2_angry": AT["2"] + .26, "2_otto": AT["2f"] + .16, "3a_don": AT["3"] + .04, "3b_don": AT["3"] + 1.36, "4a_don": AT["4"] + .06, "4c_don": AT["4"] + 1.16, "6r_ruby": AT["R"] + .92, "6s_ruby": AT["R"] + 1.58, "8_robot": AT["8b"] + .35}
+SAY = {"1_ruby": .08, "1b_otto": AT["1b"] + 1.24, "2_angry": AT["2"] + .26, "2t_tv": AT["2t"], "2_otto": AT["2f"] + .05, "3a_don": AT["3"] + .04, "3b_don": AT["3"] + 1.36, "4a_don": AT["4"] + .06, "4c_don": AT["4"] + 1.16, "6r_ruby": AT["R"] + .54, "6s_ruby": AT["R"] + 1.62, "8_robot": AT["8b"] + .35}
 V = {n: sf.read(os.path.join(HERE, "voices", n + ".wav")) for n in SAY}; NOTV = (TV[0], TV[1] - 200, TV[2]); BARE = {}
 ease = lambda x: (lambda q: q * q * (3 - 2 * q))(min(1, max(0, x))); snap = lambda x: 1 - (1 - min(1, max(0, x))) ** 3
 
 
 sys.path.insert(0, os.path.join(HERE, "../02-risen")); import e02_lips as LP
-LP.HERE = HERE; LP.SAID = {"6r_ruby": ["Don."], "6s_ruby": ["And now the weather."], "8_robot": ["Mentioned Don."]}; LN = {}
+LP.HERE = HERE; LP.SAID = {"6r_ruby": ["We mentioned Don."], "6s_ruby": ["And now the weather."], "8_robot": ["Mentioned Don."]}; LN = {}
 PHON = json.load(open(os.path.join(HERE, "voices/phones.json")))          # e05_align.py: Kokoro's own durations laid on each take
 def visemes(n):
     """one mouth per drawing: [code, jaw] by drawing number, the picture 2 frames ahead of the sound; every m, b, p, f, v owns its drawing"""
@@ -79,10 +79,10 @@ def hall(C, who, pic=None):
     keep = S.shown(RISEN if pic is None else pic)
     try: return SP.render(C, TV, [who])
     finally: SP.ruby_16x9 = keep
-def offcard(im, line, at=None, tip=None):
+def offcard(im, line, at=None, tip=None, big=1.0):
     """Don speaks from behind the camera: a box without a tail on the empty wall over the phone (rules-bubbles: card)"""
     if S.MUTE[0]: return im
-    a = np.dstack([im, np.full((H, W), 255, np.uint8)]).copy(); f = S.cairo.ImageSurface.create_for_data(a, S.cairo.FORMAT_RGB24, W, H); c = S.cairo.Context(f); c.scale(2, 2); k = S.kit.Ctx(c, 0); two = isinstance(line, tuple); rows, size, font, bw, bh = S.speech._metrics(k, max(line, key=len) if two else line, False)
+    a = np.dstack([im, np.full((H, W), 255, np.uint8)]).copy(); f = S.cairo.ImageSurface.create_for_data(a, S.cairo.FORMAT_RGB24, W, H); c = S.cairo.Context(f); c.scale(2 * big, 2 * big); k = S.kit.Ctx(c, 0); two = isinstance(line, tuple); at, tip = [q and (q[0] / big, q[1] / big) for q in (at, tip)]; rows, size, font, bw, bh = S.speech._metrics(k, max(line, key=len) if two else line, False)
     if two: rows = list(line); bh += size * 1.15 * (len(line) - 1)
     x, y = at or (240 - bw / 2, 196); S.speech._paint(k, (x, y, x + bw, y + bh), tip, rows, size, font, False); f.flush(); return a[..., :3].copy()
 
@@ -173,7 +173,7 @@ def draw(n, u, t):
         if n == "2":
             if u > .20: im = offcard(im, ("You broke", "my ceiling!"), (262, 396), (338, 584))          # overhead, the tail tucked behind his head
             return don_(put(im, talk("2_angry", t, cell=7, sheet="otto_09-16_A.jpg") if u > .19 else otto(23, **fists), 700 - 1130 * (1 - snap(u / .3)), 1.3, 1, 1 + .025 * math.sin(u * 24), .05 * (1 - snap((u - .35) / .2)), 54 + abs(math.sin(u * 15)) * 16 * (.24 < u < 1.3)))
-        look = [(-9, 23), (.10, 17), (.36, 27), (.58, 17)]; a, f = [q for q in look if q[0] <= u][-1]; sx, sy = take(u - a, .085) if a > 0 else (1, 1); return don_(put(im, otto(f, **fists), 700, 1.3, sx, sy, {17: .07, 27: -.10}.get(f, 0) * snap((u - a) / .12), 54))          # the TV, the man, the TV again; the fists forgotten in the air
+        look = [(-9, 23), (.10, 17), (.36, 27), (.58, 17)]; a, f = [q for q in look if q[0] <= u][-1]; sx, sy = take(u - a, .085) if a > 0 else (1, 1); return don_(put(im, otto(f, **fists) if u >= .10 else talk("2_angry", t, cell=7, sheet="otto_09-16_A.jpg"), 700, 1.3, sx, sy, {17: .07, 27: -.10}.get(f, 0) * snap((u - a) / .12), 54))          # the TV, the man, the TV again; the fists forgotten in the air
     if n == "2e":                                                            # it is him: the fists open, the eyes light up
         im = once("blur", lambda: cv2.GaussianBlur(bare((208, 296, 3.0), NOTV), (0, 0), 9)).copy(); melt = u >= .20; o = otto(49 if melt else 47, dust=True, cell=5 if melt else 7, sheet="otto_09-16_A.jpg"); sx, sy = take(u - .20, .10, 8, 14) if melt else (1 + .10 * ease((u - .07) / .13), 1 - .09 * ease((u - .07) / .13)); z = 1.75 + .20 * ease((u - .2) / .5); put(im, o, 540, z, sx, sy)
         if melt:
@@ -186,8 +186,11 @@ def draw(n, u, t):
             s_.flush(); im = F.over(im, s_)
         return im
     if n == "2f":                                                            # he flatters; Don lets him
-        C = (219, 296, 2.6); tv = NOTV; im = SP.render(C, tv, [S.don(75, x=150, mark=False, turn=(0, 0))]); q = snap(u / .22); o = talk("2_otto", t, cell=2); sx, sy = take(u - .14, .06, 5, 16) if u < .16 + TV2 else take(u - .16 - TV2, .08, 5, 16); put(im, o, 676 + 260 * (1 - q), 1.4, sx, sy, -.05 * math.exp(-max(0, u - .14) * 5))
-        return offcard(im, (("You're", "Don!") if t < SAY["2_otto"] + TV2 - .05 else ("From", "TV!")), (196, 594), (330, 634)) if SAY["2_otto"] - .06 <= t else im          # rules-bubbles: side, the tail on his cheek
+        C = (219, 296, 2.6); im = SP.render(C, NOTV, [S.don(75, x=150, mark=False, turn=(0, 0))]); v = t - SAY["2_otto"]; q = snap(u / .16); hop = lambda a, h: h * math.sin(math.pi * min(1, max(0, (v - a) / .26)))
+        o = otto(50, dust=True, cell=2) if .46 <= v < .80 or .98 <= v < 1.08 else otto(49, dust=True, cell=2) if v >= 1.52 else talk("2_otto", t, cell=2)          # his painted shout holds through "DON"
+        sx, sy = (1 + .05 * ease((v - .34) / .08), 1 - .07 * ease((v - .34) / .08)) if v < .42 else take(v - .44, -.11, 5, 14) if v < TV2 else take(v - TV2 - .04, -.08, 5, 15); put(im, o, 688 + 300 * (1 - q), 1.62, sx, sy, -.06 * math.exp(-max(0, u - .10) * 5) - .035 * ease((v - .42) / .1), 6 - hop(.42, 62) - hop(TV2 + .02, 34))
+        z = 1 + .085 * snap((v - .42) / .14); im = cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * 500], [0, z, (1 - z) * 1180]]), (W, H), flags=cv2.INTER_LINEAR) if z > 1 else im
+        return (offcard(im, "You are\u2026", (296, 262), (352, 352)) if v < .40 else offcard(im, "DON?!", (262, 176), (352, 326), 1.9) if v < TV2 - .04 else offcard(im, "From TV!", (272, 214), (352, 346), 1.35)) if v >= -.06 else im          # rules-bubbles: side, the tail on his cheek
     if n == "3":
         q = 1 - snap(u / .35); im = S.phone(up=int(1100 * q), zero=u > NOB, face=49 if u < .92 else 17 if u < NOB + .09 else 41, pose=(*take(u - NOB - .09, -.09, 5, 11), 0) if u >= NOB + .09 else (1, 1 - .012 * abs(math.sin(u * 8)), 0)); z = 1 + .035 * ease((u - NOB - .1) / 1.4); im = cv2.warpAffine(im, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR); return offcard(im, "You have a problem." if u < NOB - .06 else "Nobody finds you.") if u > .04 else im
     if n == "4":
@@ -207,7 +210,7 @@ def draw(n, u, t):
     if n == "6b":                                                            # the robot looks at the empty box itself (reusable shot 9; a hand alone in the frame has no owner)
         q = ease((u - .06) / .20) * (1 - ease((u - .50) / .14)); x, f, z = S.CU.ROBOT; im = SP.render((258, 392, 4.5), NOTV, [lambda k: GA.armless_only(k, "robot", x, f, z, None, (.8 * q, .95 * q), head_rot=.18 * q, head_dx=8 * q), lambda k: S.contract(k.c, x + 37, f - 49, 29, 35, head=11), lambda k: GA.lay(k, "robot", "rest/sheet", x, f, z)]); return blink6(im) if .40 <= u < .52 else im          # the empty box, a blink, and up at us
     if n == "R":                                                             # the paid mention
-        a = "6r_ruby" if t < SAY["6s_ruby"] - .1 else "6s_ruby"; end = SAY[a] + len(V[a][0]) / V[a][1]; c = lips(a, t)[0]; return RP.draw(u, c, {"6r_ruby": "cap_don", "6s_ruby": "cap_weather"}[a] if SAY[a] - .06 <= t and (a == "6s_ruby" or t < end + .15) else None)
+        a = "6r_ruby" if t < SAY["6s_ruby"] - .1 else "6s_ruby"; end = SAY[a] + len(V[a][0]) / V[a][1]; c = lips(a, t)[0]; return RP.draw(u, c, {"6r_ruby": "cap_mentioned", "6s_ruby": "cap_weather"}[a] if SAY[a] - .06 <= t and (a == "6s_ruby" or t < end + .15) else None)
     if n == "8a":
         C = (731, 300, 3.3); one = u > .55; q = -.12 + .46 * snap((u - .3) / .25) - .10 * ease((u - .75) / .3); b, a = pam("mug/press", 690, turn=(0, q), look=(.7, .6) if .15 < u < 1.0 else (0, 0))
         im = SP.render(C, NOTV, [S.shards, lambda k: S.laptop(k.c, 768, S.DESK + 2, .92, "MENTIONS", "1" if one else "0", (.10, .62, .38) if one else (.86, .12, .14)), a], behind=[b])
@@ -290,7 +293,7 @@ def sound():
     a = AT["12c"]; add(fx, lp(thud(44, 1.0), 60), a, 1.0); x = tt(.8); add(fx, db(lp(rng.standard_normal(len(x)), 40) * np.exp(-x * 4), -30), a + .08); [add(fx, clink(f), a + .1 + .09 * i, .025) for i, f in enumerate((2900, 3300, 2700, 3100))]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", THEME, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; m = np.frombuffer(raw, np.float32).astype(float); n1 = lambda x: x / np.sqrt(np.mean(x ** 2)); q = n1(m[12 * SR:20 * SR]); g = n1(m[4 * SR:12 * SR]); t = np.arange(N) / SR; I = np.arange(N); d = lambda v: 10 ** (v / 20); on = lambda t0, t1: np.clip((t - t0) / .04, 0, 1) * np.clip((t1 - t) / .04, 0, 1); duck = np.ones(N); fd = np.ones(N)
     for n, t0 in SAY.items():
-        v, r = V[n]; v = np.interp(np.arange(int(len(v) * SR / r)) / SR, np.arange(len(v)) / r, v); add(vo, db(v, -20), t0); i, j = int((t0 - .06) * SR), int((t0 + len(v) / SR + .1) * SR); duck[i:j] = d(-7); fd[i:j] = .5
+        v, r = V[n]; v = np.interp(np.arange(int(len(v) * SR / r)) / SR, np.arange(len(v)) / r, v); add(vo, db(v, -23 if n == "2t_tv" else -20), t0); i, j = int((t0 - .06) * SR), int((t0 + len(v) / SR + .1) * SR); duck[i:j] = d(-7); fd[i:j] = .5
     mus = q[I % len(q)] * d(-26) * (on(.0, AT["2t"] + .10) + on(AT["2f"], AT["3"] + NOB - .03) + on(AT["4"], AT["6"] + .86) + on(AT["7z"] + .1, AT["8b"]) + on(AT["12a"], AT["11"] + .34) + on(AT["12"] + 1.8, AT["12"] + AGAIN)) + g[I % len(g)] * d(-27) * on(AT["8b"], AT["12a"])
     return vo + mus * lp(duck, 2400) + fx * lp(fd, 1200) + db(lp(rng.standard_normal(N), 30), -58)
 
