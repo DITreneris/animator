@@ -53,8 +53,8 @@ def shut(im, eyes, a, b, lw, skin_at):
     def f(c):
         c.set_line_cap(1)
         for i, (ex, ey) in enumerate(eyes):
-            c.save(); c.translate(ex, ey); c.scale(a * 1.16, b * 1.14); c.arc(0, 0, 1, 0, 7); c.restore(); c.set_source_rgb(*sk); c.fill(); c.save(); c.translate(ex, ey - b * .1); c.scale(a, b * .62); c.arc(0, 0, 1, .18, math.pi - .18); c.restore(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
-            d = -1 if i == 0 else 1
+            c.save(); c.translate(ex, ey); c.scale(a * 1.42, b * 1.42); c.arc(0, 0, 1, 0, 7); c.restore(); c.set_source_rgb(*sk); c.fill(); c.save(); c.translate(ex + (a * .72 if ex > skin_at[0] else -a * .72), ey - b * .6); c.scale(a * .85, b * .8); c.arc(0, 0, 1, 0, 7); c.restore(); c.fill(); c.save(); c.translate(ex, ey - b * .1); c.scale(a, b * .62); c.arc(0, 0, 1, .18, math.pi - .18); c.restore(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
+            d = -1 if ex < skin_at[0] else 1
             for q in (.30, .62, .95): px, py = ex + d * a * math.cos(q), ey - b * .1 + b * .62 * math.sin(q); c.move_to(px, py); c.line_to(px + d * a * .2, py + b * .2); c.set_line_width(lw * .8); c.stroke()
     q = ink(o, f)[..., :3]; return np.dstack([q, im[..., 3]]) if im.shape[2] == 4 else q
 class Mouth:

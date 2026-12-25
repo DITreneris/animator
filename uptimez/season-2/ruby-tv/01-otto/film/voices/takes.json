@@ -1,18 +1,18 @@
 {
  "star": {
-  "text": "I'm a TV star.",
+  "text": "I smile for a living.",
   "voice": "af_sarah",
-  "dur": 1.16,
+  "dur": 1.26,
   "speed": 0.97,
-  "heard": "I'm a TV star.",
+  "heard": "I smile for a living.",
   "match": 1.0
  },
  "trust": {
-  "text": "And I trust my dentist.",
+  "text": "So I trust Doctor Otto.",
   "voice": "af_sarah",
-  "dur": 1.49,
+  "dur": 1.52,
   "speed": 0.97,
-  "heard": "And I trust my dentist.",
+  "heard": "So I trust Doctor Otto.",
   "match": 1.0
  },
  "life": {
@@ -63,22 +63,6 @@
   "heard": "smiling at funerals",
   "match": 1.0
  },
- "ceil_A": {
-  "text": "loose ceilings,",
-  "voice": "bm_george",
-  "dur": 0.93,
-  "speed": 1.22,
-  "heard": "loose ceilings",
-  "match": 1.0
- },
- "candy_A": {
-  "text": "and free candy!",
-  "voice": "bm_george",
-  "dur": 1.04,
-  "speed": 1.22,
-  "heard": "and free candy.",
-  "match": 1.0
- },
  "smile_B": {
   "text": "Side effects may include smiling,",
   "voice": "am_adam",
@@ -96,19 +80,27 @@
   "match": 1.0
  },
  "ceil_B": {
-  "text": "loose ceilings,",
+  "text": "ceiling loss,",
   "voice": "am_adam",
-  "dur": 0.7,
-  "speed": 1.3,
-  "heard": "loose ceilings",
+  "dur": 0.79,
+  "speed": 1.25,
+  "heard": "ceiling loss,",
   "match": 1.0
  },
  "candy_B": {
-  "text": "and free candy!",
+  "text": "and coming back.",
   "voice": "am_adam",
-  "dur": 0.82,
+  "dur": 0.78,
+  "speed": 1.2,
+  "heard": "and coming back.",
+  "match": 1.0
+ },
+ "ad": {
+  "text": "The new Otto Smile! Clean! Cheap! Book now!",
+  "voice": "am_adam",
+  "dur": 1.98,
   "speed": 1.3,
-  "heard": "and free candy.",
+  "heard": "The new Otto Smile! Clean! Cheap! Book now!",
   "match": 1.0
  }
 }
