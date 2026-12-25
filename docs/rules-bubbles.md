@@ -73,7 +73,7 @@ The Offer set size 30, mono 28, and `MAX_W` 300 for itself; One Star v15 and Pic
 
 Aim at the head and the mouth the rig drew in that frame. An audit head (feet minus a drop) can sit on the coat. On Blueprint shot 02, Sofía's drawn head is `sofia_fs.HY` and the charm mouth is 33 local units under the head centre.
 
-The box is measured once per picture and held still. Only the tail follows the mouth. The bubble is on from the first syllable and gone one drawing after the last word. Pass signs, story props, and hands as `avoid`. On 9:16, pass `speech_gate.RAIL` in `avoid` as well: the drawer's second pass may cross a sign.
+The box is measured once per picture and held still. Only the tail follows the mouth. The bubble is on from the first syllable and gone one drawing after the last word. One exception (lesson 309): a sentence the action cuts in half keeps its first bubble until the second half comes. Pass signs, story props, and hands as `avoid`. On 9:16, pass `speech_gate.RAIL` in `avoid` as well: the drawer's second pass may cross a sign.
 
 ## Before drawing
 

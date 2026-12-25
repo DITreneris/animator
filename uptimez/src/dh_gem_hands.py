@@ -168,7 +168,7 @@ def lay(k, who, name, hx, hy, w, d, arm):
         key = "%s_%s_%s" % (who, name, "R" if side == "L" else "L")
     e = _BANK[key]
     if key not in _SF:
-        _SF[key] = cairo.ImageSurface.create_from_png(os.path.join(OUT, key + ".png"))
+        _SF[key] = cairo.ImageSurface.create_from_png(os.path.join(OUT, e.get("file", key) + ".png"))
     c = k.c; L = math.hypot(*d); a1 = math.atan2(d[1], d[0]); a0 = math.atan2(e["d"][1], e["d"][0]); q = w / e["w"] * SIZE.get(who, 1.0)
     m = c.get_matrix(); mir = m.xx * m.yy - m.xy * m.yx < 0
     c.save(); c.translate(hx, hy); c.rotate(a1); c.translate(FWD.get((who, name), FWD.get(who, 0.0)) * w, 0)
