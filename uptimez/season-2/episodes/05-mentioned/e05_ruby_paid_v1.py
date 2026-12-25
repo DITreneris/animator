@@ -4,7 +4,7 @@ mouth_*/lid_* (the rig's own, redrawn at this framing), band and captions. Built
 import os, math, cv2, numpy as np
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src_img/ruby_paid/"); H, W = 1920, 1080; rd = lambda n, f=1: cv2.imread(D + n, f)
 PIV = (579, 1320); INK = (22, 28, 40); C = {}
-POLY = np.int32([(524, 1282), (609, 1228), (626, 1190), (640, 1150), (660, 760), (1080, 760), (1080, 1420), (519, 1420)]); SLV = np.int32([(495, 1070), (597, 1064), (618, 1222), (524, 1281), (495, 1296)])
+POLY = np.int32([(524, 1282), (609, 1228), (626, 1190), (640, 1150), (660, 690), (1080, 690), (1080, 1420), (519, 1420)]); SLV = np.int32([(495, 1070), (597, 1064), (618, 1222), (524, 1281), (495, 1296)])
 FALL, HIT = .17, .34                                                        # the bundle leaves the band, touches the palm
 
 
