@@ -10,4 +10,6 @@ Tomas, 23 Dec 19:42: "now we separate Ruby TV into a new path, two episodes: one
 | `02-suzan/` | *How to Be a Politician's Wife*, 29.8 s | **film approved 24 Dec** (`film/`, `build.sh`); cover A *SMILE!* (`covers/cover_suzan_A_v2.png`) |
 | `ruby_tv_hero_*`, `ruby_tv_bigbang_*` | the older Ruby TV: the Big Bang, *Hero Saves Two* | unchanged |
 
+**Reusable for the next films** (`../runway/reusable/`): `ruby-mic/` Ruby holds the microphone out to a guest and takes it back (live interviews, any guest, any length of answer; not used in a film yet) · `otto-mask/` · `suzan-walk/`.
+
 `tv_kit.py`: the shared frame (header, LIVE, Ruby with her studio, captions, name strip, board sheet).
