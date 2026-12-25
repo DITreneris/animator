@@ -74,7 +74,7 @@ class Cut:
             pics = list(range(pics)) if isinstance(pics, int) else pics; t0 = self.t; base = int(math.ceil(first[sid] * 12 - 1e-6)); m = len(L.SAY.CHECKS)
             for i in pics:
                 own = max((v, k) for k, v in first.items() if v <= (base + i) / 12.0 + 1e-6)[1]
-                assert sid in L.SETUP or own == sid, (sid, i, "draws", own)         # lesson 309: a leftover of the shot before
+                assert sid in L.SETUP or own == sid, (sid, i, "draws", own)         # lesson 310: a leftover of the shot before
                 L.BUB[0] = True; self.add(sid, P.arr(L.frame(sid, i, 2)[0] if sid in L.SETUP else F.insert(n, sid, base + i, 2)))
             self.bad += [c for c in L.SAY.CHECKS[m:] if c[3]]
             top = a[1] / 12.0 if len(a) > 1 else 99; a0 = (first[sid] if sid in L.SETUP else base / 12.0) + (a[0] if a else pics[0]) / 12.0; x = self.wav[n][int(a0 * SR):int(a0 * SR) + int(round((self.t - t0) * SR))].copy()

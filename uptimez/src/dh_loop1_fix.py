@@ -1,4 +1,4 @@
-"""DADDY'S HOME loop 1, the pass after the two audits of v3 (lesson 309, Tomas "darom" 23 Dec): the coffee reads as coffee and not
+"""DADDY'S HOME loop 1, the pass after the two audits of v3 (lesson 310, Tomas "darom" 23 Dec): the coffee reads as coffee and not
 as hair (in our drawings and over the two Runway takes), Father's tablet keeps its size when it turns, 16:59 holds and blinks
 whole, "Mom! I'm..." stays until "...the CEO!", Don's head gives a little under her thumb."""
 import math

@@ -135,6 +135,8 @@ def install():
     for mod, name, who in ((dc, "father", "father"), (dq, "don_zipped", "don"), (A7, "_dz", "don"), (ds.sb, "don", "don"), (ds.sb.mfs, "mom", "mom"), (ds.pb, "pam", "pam")):
         figure(mod, name, who)                              # A7._dz: thumb_don draws Don by it, and only his body leaned: the zip and the collar stayed upright (Tomas, 24 Dec)
     later(V8a, "father_mouth", "father"); later(A3.A, "mouth", "don"); later(ds, "_hand_sticker", "pam")
+    import dh_anim6 as A6a
+    A6a._hs0 = ds._hand_sticker                             # 8.4b puts back the one it kept at its import: drawn after it, 11.4's label no longer leaned with Pam
 
 
 if __name__ == "__main__":

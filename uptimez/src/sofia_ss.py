@@ -34,6 +34,7 @@ GLOSS = [True]                                             # opt-in off (season 
 NECK = [0.0]                                               # opt-in (season 2, the TV host): the head this much higher (a longer
                                                            # neck, drawn by the caller); 0 draws exactly as before
 SWEPT = [False]                                            # v2, opt-in: all her hair swept over her right shoulder (screen-left)
+MOUTH_ERASE = [(19, 10)]                              # the skin under a talking mouth (rx, ry)
                                                            # in Hollywood waves; her left ear (screen-right) shows
 NOTE_COVER = sm.NOTE_COVER
 CRYSTAL = (0.86, 0.94, 1.0)
@@ -226,7 +227,8 @@ def sofia(k, x, feet, s=1.0, pose="stand", face_kind="neutral", look=(0, 0), lag
         c.move_to(-4, hy + 4 + 31); c.line_to(2, hy + 4 + 31); c.stroke()
     if mouth:                                             # v2: 20 % smaller: she barely moves her lips
         import iwry_mouths as im
-        ellipse(k, 1, hy + 4 + 28, 19, 10, SKIN, seed + 66, shadow=False, outline=False)
+        ex, ey = MOUTH_ERASE[0]                           # opt-in (One Star v32 lip sync): wider, for wide closed lips
+        ellipse(k, 1, hy + 4 + 28, ex, ey, SKIN, seed + 66, shadow=False, outline=False)
         c.save(); c.translate(0, hy + 4 + 29); c.scale(0.8, 0.8)
         im.mouth(k, 0, 0, mouth, SKIN, lip_col=RED, inner=(0.45, 0.06, 0.08), erase=(1, 1), seed=seed + 67)
         c.restore()

@@ -27,7 +27,7 @@ Loop 1 is closed at v10 (46.9 s, 1080). This page is the start of loop 2: use th
 | 8.3 Mom zips him up | sleeve and fist | `squashed` on Don as the zip stops |
 | 10.5b–10.6d Don hides the price tag | poses swapped | wind-up and overshoot on each throw; the hip leads |
 
-## Before the first video (lesson 310)
+## Before the first video (lesson 311)
 
 1. A table of all lines and what moves each mouth. No empty cell.
 2. A table of all held things and the painted hand that grips each one, looked at in pairs at full size.

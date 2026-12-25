@@ -1,0 +1,42 @@
+ORDER 43 - Vote for Cain: the gag "The hand" (Tomas, 23 Dec 16:28, pick 1 of the top five)
+Suzan reaches for Mike's hand. He shakes everybody else's. Under the line "Mike listens to both sides." / "Yes." / "Yes!"
+1 drawing, 16:9, two takes. Attach: s2-wom04/43_the_hand_16x9.png      Save: 43_hand_A.png / _B.png
+
+------------------------------------------------------------------ GEMINI
+Edit this image. It is a cartoon restaurant scene; the arms are only rough placeholders that show where every arm and hand goes. Redraw the
+arms and hands properly, in exactly the drawing style of the two people: clean dark outlines, flat colours with soft shading, natural folds.
+Keep everything else exactly as it is: the camera, the room, the table, the glass of water, the candle, both faces, hair and clothes.
+
+The woman: her arm on the right side of the picture lies on the table behind the glass and reaches towards the man. The hand rests on the
+cloth between the glass and the candle, palm up, open, waiting. Nobody holds it. Nothing touches it. She still smiles, but smaller, and
+her eyes look down at her own empty hand.
+
+The man: he does not see her hand. He turns to the front with his big public smile and looks at the people he greets. Both his arms are
+stretched out over the front edge of the table. With the hand of the blue sleeve he shakes the hand of a person in a grey sleeve; with the
+hand of the red sleeve he shakes the hand of a person in a mustard sleeve. Two firm, normal handshakes. Of these two people we see only the
+forearm and the hand, coming in from the bottom edge of the picture. His old folded hands on the table are gone; there is only the cloth
+and the napkin.
+
+His suit stays blue on the left of the picture and red on the right. The man has exactly two arms, the woman has exactly two arms, every
+hand has five fingers. No new faces, no words, no logo.
+
+CHECK: her open hand is empty and easy to see; the glass is full; the candle burns; two handshakes; six hands in all.
+
+------------------------------------------------------------------ RUNWAY (after his pick; about 200 credits, his yes first)
+First frame: s2-wom04/cain_table_start.png. Last frame: the picked drawing. 5 s, no sound.
+Flat 2D cartoon comedy, clean dark outlines, flat colours. Locked static camera, no zoom, no pan, no cuts.
+0.0-1.0 s: the woman looks at the man and slowly slides her hand across the table towards him, behind the glass; it opens, palm up, and waits.
+At about 1.0 s: the man begins to reach out too, straight past her hand, and turns to the front with a big public smile.
+At about 1.6 s: a hand in a grey sleeve comes in from the bottom edge; he shakes it warmly, two shakes.
+At about 2.8 s: a hand in a mustard sleeve comes in from the bottom edge on the right; he shakes it with his other hand, two shakes.
+3.5-5.0 s: he goes on shaking both hands. The woman's open hand stays where it is, empty; her eyes go down to it; her smile gets smaller.
+Nobody touches her hand. Faces, clothes, the glass, the candle and the room stay exactly as drawn. No new faces, no text.
+
+STATUS 23 Dec 16:36: done; b (43_b_empty_sad) picked for the empty hand, a (holding hands) opens the film, d is the kiss.
+
+------------------------------------------------------------------ 43e  THE RALLY WITHOUT A COUNTRY (if he agrees)
+Attach: episodes/inserts/word-of-mouth/gemini_cain/43_e_rally.jpg   16:9
+Edit this image. Keep the man, the crowd, the camera, the hall and the drawing style exactly as they are. Change only this: every flag, hanging
+banner and half-round bunting becomes plain cloth, half blue and half red, with no stars and no stripes. Every sign people hold is white with
+the single word YES. in thick blue letters. The small man at the speaker's desk on the stage is gone; the desk stands empty under the lights.
+No other words, no logo, no country's flag.

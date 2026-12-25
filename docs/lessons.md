@@ -1890,8 +1890,22 @@ Tomas: "čia yra blogos rankos ir Don ir Client" (the board's medium shots 2.3, 
 - **Gemini in Chrome:** a long prompt typed key by key timed out half way and was sent cut short (5.3 lost its finger); `document.execCommand("insertText")` into the editor sends it whole. A 576×1024 image on the page is the upload's thumbnail, the paint is 756×1344.
 - **(20 Dec, the same board) A gesture's silhouette test can kill it, and the beat survives in the eyes.** "The Client checks his watch" drawn front-on (elbow out, wrist folded to the chest) read to both cold viewers as "holding a card or a phone": in front view the forearm foreshortens into a slab, and without a head tilt nothing points at the wrist. Tomas kept the beat with the eyes (watch, Don, watch) over the hanging hand that already wears the watch. A Gemini paint that redraws the whole frame (6.2: the bodies moved) is still usable: cut each hand alone and lay it at the rig's wrist.
 - **(20 Dec) Cut a paint's hand as pixels, never as a redrawn outline.** The vector redraw made for the library cells (largest skin area, smoothed contour, one finger line) turned Gemini's relaxed hands into claws: the fingers are separate skin areas between ink lines, and "largest area" threw them away. A paint of the shot's own frame also gives the size: its px to the film's px, no guessed scale.
+## 309. *One Star* V33l→V33m: the cure for frozen shots was a cheap sway (24 Dec)
 
-## 309. *Daddy's Home* loop 1, v2–v3: Runway gags inside our own drawing, and two one-drawing leftovers no gate and no reviewer saw (23 Dec)
+**What happened.** A motion audit of V33k found eleven frozen stretches (up to 0.8 s). V33l "fixed" them with `_hand`, a hand-held camera of two sines each (5 px drift, 0.25° roll), put on inserts and on people alike. Tomas: "iš kur atsirado tas pigus lingavimas". A second, older source was the speaker `SWAY`: the talking body rocked on a 0.9 s cycle whatever the words. Both are loops with no cause; neither lands on a pose.
+
+**What V33m did** (grill 24 Dec, every fix opt-in by shot, each render checked frame by frame against V33l: 25 shots identical, 20 changed on purpose):
+1. Camera on people stands still; only motivated moves (a 5 % snap on the hit that settles in 0.2 s). Inserts get one slow push one way (`_push1`), never a drift. A push of 3 % over 1.8 s is still a still to the motion gate; 6 % passed.
+2. No sway cycle: the speaker's head and shoulders dip on the loud syllables of their own take (`_nod`, from `os32_lips` levels) and are calm between words.
+3. Breath is slow (3.5 s) and in the chest only (`CHEST`, a bend between hips and neck); feet and head stay.
+4. Pose changes get anticipation and overshoot with a settle (1.4b-b, 4.4, 5.2a in `os32_act`), the head `lag` 0.08 s behind the body; Don blinks just after a cut.
+5. A 50 % blend between two Gemini keys is not an in-between: at 30 fps it showed see-through arms and two phones on every frame-by-frame check. Smears (speed lines) on the real key do the job; between two cameras, a cut stays a cut.
+
+**Rules.** (1) Never fix a frozen shot with a cycle: move into a pose and hold it (rules-motion §1–2). (2) Camera motion on characters needs a reason in the story. (3) Before any new motion pass, read `rules-motion.md` and run `tools/motion_gate.py`: it was there all along and would have caught both V33k's holds and the cure's cost. (4) Opt-in plus a frame-by-frame diff against the last approved version is what lets "max scope" and "no regression" coexist.
+
+**Cold test (V33m, 2 viewers, 2 fps sheets).** 4 of 5 beats read by both; both misread Pam's sticker insert the same way ("whose phone, what is she rating?") and fixed by the UptimeZ lockup on the case back; both asked who Sofía is (no setup before 0:49).
+
+## 310. *Daddy's Home* loop 1, v2–v3: Runway gags inside our own drawing, and two one-drawing leftovers no gate and no reviewer saw (23 Dec)
 
 **What happened.** Loop 1 moved into the canon office with Gemini hands, then got four Runway gags (640 credits, five takes, one redone), a flight across the office drawn by us, and a cut from 47.5 to 41.3 s. Two outside audits of v3 followed (one scored it 8.0). Checking their points on the frames turned up a fault neither had named.
 
@@ -1908,7 +1922,7 @@ Tomas: "čia yra blogos rankos ir Don ir Client" (the board's medium shots 2.3, 
 11. **Length is summed from the cut list, never guessed** (said about 44 s, was 47.5).
 12. **Advice that contradicts itself or undoes a pick is refused with the reason.** The same audit asked for finger taps on Father's tablet and for less movement to make him threatening: stillness wins. "Too much floor, 10–15 % bigger" fails where the two-shot already fills the width (chair edge to lever); it is open only where there is room at the sides.
 
-## 310. *Daddy's Home* loop 1, v5–v10: a finished film that still looked stiff (23 Dec)
+## 311. *Daddy's Home* loop 1, v5–v10: a finished film that still looked stiff (23 Dec)
 
 **What happened.** v5 had passed two outside audits, two cold viewers (5 of 5 beats) and every gate. Tomas then found six things by watching: the pace of the call, a man who arrives too soon, mouths that stand still, a broken hand at 0:27, the robot's mouth, and a stiff repairman. Each one is something no gate asks. v10 closed the loop (46.9 s).
 
@@ -1921,3 +1935,18 @@ Tomas: "čia yra blogos rankos ir Don ir Client" (the board's medium shots 2.3, 
 7. **The mouth gate's 60 % cannot be met at 12 drawings a second.** 12 changes in 30 frames is 40 % at most. Read 35–40 % as "nearly every drawing". Crop boxes for the gate must be even numbers, or it stops without a verdict and prints nothing: check that the verdict line is there.
 8. **A plant that only counts pixels can pass.** The self-test of the bow compared the hand's area: a hand cut in two and shifted has the same area. Compare the shape.
 9. **Ask the film's questions one version earlier.** Six rounds after "master ready" is the price of checking the story and the hands and never the acting. Before a first video: who speaks and does the mouth move, who works and does the hip move, who holds and does the hand grip, who arrives and has time passed.
+
+## 312. *Daddy's Home* loop 2, its cuts, its cameras and both covers (24–25 Dec)
+
+**What happened.** *Find my money* (59.8 s) moved into the canon office with two Runway shots (288 credits). Every gate was green when Tomas called it "a slide show, not an animation", then a cut to Mom "strange", then a finger in the robot's face and Don "coming out of his vest". Notes: `uptimez/daddys-home/daddys-home-loop2-notes.md`.
+
+1. **Mouths alone read as a slide show.** Every spoken shot also gets one move of the body, pose to pose, then a hold.
+2. **A lean takes the whole figure.** The wrapper that bent Don caught `don_zipped`, but the raised-hand poses draw him through another name (`A7._dz`): the body leaned, the zip and collar stood still. **Rule:** after wrapping a drawing function, find every other name it is reached by, and look at each acted shot at full size.
+3. **A press needs a target the arm can reach.** In the new room Father's finger landed on the robot's face. Choose the target at the height of his hand (the antenna's ball), then: the arm over several drawings, contact, the robot goes down, springs back, and only then the green.
+4. **The camera carries a new scene in.** Mom appeared from nowhere and spoke in 0.2 s. The camera now goes to her, she is already at work, and only then speaks.
+5. **Two shots of one person need one camera or a clear change of size** (about x1.3). A shot made closer can spoil the next cut: compare it with both neighbours.
+6. **A bent sheet is cut at its own edge.** Father's lean is drawn on a sheet as wide as the frame; a closer cover camera sliced his head along a slant. `dh_act2.MARGIN` widens it (0 for the film). Look for straight cuts through a figure after every closer camera.
+7. **Runway: ask the price with the take's own arguments.** With an end frame a 720p request was made, and charged, at 1080p: 160 credits, 128 approved.
+8. **A shared file changed for a new film: redraw the closed one and compare.** Loop 1's 538 drawings were byte-identical after the hand banks grew. Heavy renders one at a time: two in parallel ran out of memory.
+9. **A cover's empty top has a floor.** A reviewer asked for 40–50 % less space above the title; the app's controls and the profile grid take the top 240 px, so the title went up 35 px and the camera came a tenth closer. Canon details he took for faults (the ketchup, Father's lean) stay.
+10. **Draw the whole film in one process before merging.** 8.4b put back a label's drawing function it had kept at import, so 11.4's "HAND OF THE CEO" lost its lean, but only when both were drawn in one run; the approved film had been drawn in parts. A shot that patches a function restores what it found at the call, not what it saw at import.
