@@ -1,5 +1,5 @@
 # Ruby TV 1: *Dr. Otto*, the smile that won't turn off
-**Film approved** by Tomas, 25 Dec 2026 (rough cut v7). Cover not picked yet. 23.4 s, 1080x1920, 30 fps, a loop: LIVE goes on again at 0:00.
+**Film approved** by Tomas, 25 Dec 2026 (rough cut v7). Cover A, *HELP.* (`../covers/cover_otto_A_v2.png`, `cover_otto.py`); TRUST ME. with the ceiling was turned down: it does not fit the story. 23.4 s, 1080x1920, 30 fps, a loop: LIVE goes on again at 0:00.
 
     sh build.sh <uptimez repo> [work dir]        # -> Ruby_TV_1_Otto.mp4 (not committed)
 
