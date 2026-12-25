@@ -18,6 +18,11 @@ sys.path.insert(0, os.path.join(HERE, "hall")); sys.path.insert(0, os.path.join(
 sys.path.insert(0, os.path.join(HERE, "..", "..", "running-gags"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "src"))
 import ftm_insert_v1 as V1, ftm_ruby_v1 as R, ftm_handle_shake_v1 as HS, ftm_bubbles_v1 as B
+import ftm_walkers_v1 as WK, ftm_blinks_v1 as BL, robot_screen as RS, ftm_mom_alive_v1 as MA, ftm_alive_v2 as AV
+ALIVE = os.environ.get("FTM_ALIVE", "1") == "1"     # 25 Dec grill A/A/A: the glass, Father's look at 5,000, the office
+WALK_V2 = os.environ.get("FTM_WALK_V2", "1") == "1"     # 25 Dec: the Client's walks on the Runway cycles
+if WALK_V2:
+    import ftm_walkers_v2 as WK2
 
 # the bubbles (rules-bubbles places measured 25 Dec on the stills, 1080 px; see ftm_bubbles_v1)
 TV_RECT = (154, 264, 926, 699)
@@ -53,18 +58,80 @@ LINE1 = os.environ.get("FTM_LINE1", "Visit him.")           # Tomas 25 Dec: "vis
 PUSH_T, LINE_T = 0.45, 0.5                               # the push in, then the line (the box is measured on a still frame)
 OFFICE = [
     ("office/ftm08_take1.jpg", 1.2, []),                 # the zoom out lands here (0.6 s move + 0.6 s hold)
-    ("office/ftm08_take5.jpg", 2.3, [(LINE_T, "father", LINE1)]),     # 2.3: the slower voice (1.56 s line)
+    ("office/ftm08_take5.jpg", 2.3, [(LINE_T, "father", LINE1)]),     # 2.3: the slower voice (1.56 s line); TIGHT below
     # "Talk to him." cut (Tomas 24 Dec, "trumpinam")
     ("office/02_be_polite_lifted.png", 2.3, [(LINE_T, "father", "Be polite.")]),
+    # 25 Dec grill: "handshake -> bag": he shakes the Client's hand, then pushes the bag into that hand (FTM-08, the
+    # still of the cut "Talk to him." line); same camera and push as "Be polite."
+    ("office/08_talk_to_him_picked.png", 0.8, []),
 ]
+# 25 Dec, outside review + Tomas "proceed": the office was 90 % still for 5 s; with his own lines (1.41 / 1.21 s) the
+# shots no longer need the Kokoro length. FTM_TIGHT=1: office -1.2 s, the hall walk +0.9 s (he reaches the door side),
+# the hall pushed in ~25 % with a punch on Mom's shout, and a 0.4 s cold open on the counter before Suzan.
+TIGHT = os.environ.get("FTM_TIGHT", "1") == "1"
+if TIGHT:
+    OFFICE[0] = ("office/ftm08_take1.jpg", 0.9, [])      # 0.6 s move + 0.3 s hold
+    OFFICE[1] = ("office/ftm08_take5.jpg", 2.0, [(LINE_T, "father", LINE1)])
+    OFFICE[2] = ("office/02_be_polite_lifted.png", 1.8, [(LINE_T, "father", "Be polite.")])
+HALL_REG = (100, 240, 900, 1600)                         # the hall at 1.2x: Mom, the robot, the whole TV, the door side
+MOM_REG = (90, 576, 756, 1344)                           # Mom's shout at 1.43x
+PUNCH_T = (0.10, 0.20)                                   # the punch lands as RECORD! starts (0.2 s)
+COLD_T, COLD_LEN = 21.4, 0.4                             # the cold open: the montage with its counter, double speed
+if os.environ.get("FTM_CAIN_PUMP", "0") == "1":     # review gag: Cain walks off, his free hand still pumps a handshake
+    WK.WALK["work/04_walk_picked.jpg"]["pump"] = dict(at=(432, 1226), amp=34, n=3, sigma=62)
+
+
+# 25 Dec (Tomas "A"): the hall TV plays the show too, not a painted still: Cain's hand still out on 4,999, slowly,
+# through Mom's shout and the walk (the show does not reach 5,000 before the bag does).
+HALL_TV = (166, 276, 750, 420)                           # the screen inside the hall plate's TV frame (1080)
+HALL_TV_T0, HALL_TV_RATE = R.T_4999, 0.15                # clip time = T0 + 0.15 x hall time: 4.1 s of hall reach 25.42 s, 5,000 is at 25.6
+_hall_tv_cache = {}
+
+
+def hall_tv_pic(th):
+    """the show's frame for hall time th, fitted to the hall TV: the portrait picture in the middle, blurred wings."""
+    k = int(round((HALL_TV_T0 + HALL_TV_RATE * th) * FPS))
+    if k not in _hall_tv_cache:
+        pic = R.frame_at(k / FPS)
+        x, y, w, h = HALL_TV
+        wing = cv2.resize(pic, (w, int(round(pic.shape[0] * w / pic.shape[1]))), interpolation=cv2.INTER_AREA)
+        y0 = (wing.shape[0] - h) // 2
+        bg = cv2.GaussianBlur(wing[y0:y0 + h], (0, 0), 9)
+        mid = cv2.resize(pic, (int(round(pic.shape[1] * h / pic.shape[0])), h), interpolation=cv2.INTER_AREA)
+        x0 = (w - mid.shape[1]) // 2
+        bg[:, x0:x0 + mid.shape[1]] = mid
+        sheen = np.zeros((h, w), np.float32)               # a soft diagonal sheen, as a screen under room light
+        cv2.line(sheen, (int(w * 0.55), 0), (int(w * 0.25), h), 1.0, int(w * 0.10))
+        sheen = cv2.GaussianBlur(sheen, (0, 0), 25)[..., None] * 22
+        _hall_tv_cache[k] = np.clip(bg.astype(np.float32) + sheen, 0, 255).astype(np.uint8)
+    return _hall_tv_cache[k]
+
+
+def with_hall_tv(img, th):
+    x, y, w, h = HALL_TV
+    out = img.copy(); out[y:y + h, x:x + w] = hall_tv_pic(th)
+    return out
+
+
+def _tight_rest():
+    if TIGHT:
+        for k, (f, sec, ev) in enumerate(REST):
+            if f == "hall/hall_1_client_leaves_picked.png":
+                REST[k] = (f, 2.2, ev)
+BLINKS = {"office/ftm08_take5.jpg": 1.25, "office/02_be_polite_lifted.png": 1.05}   # the Client, while Father speaks
+REC_DOT = (412, 929, 111, 111)                           # (the old painted close-up; replaced 25 Dec, see below)
+ROBOT_FACE_T = 0.2                                       # 25 Dec: his smile 0.2 s, then RECORDING with the dot blinking
+                                                         # (running-gags/robot_screen.py on the Gemini blank screen)                           # the robot's REC dot in hall_0b: on/off every 0.2 s
+LAMP_WIDE, LAMP_MS = (340, 1220, 480, 1400), (300, 1000, 560, 1180)
 # 25 Dec (Tomas: "zoom in when dad talking", bubbles): push-in regions (x, y, w, h at 1080, 1.35x) and bubbles
-PUSH = {"office/ftm08_take5.jpg": (0, 160, 800, 1422), "office/02_be_polite_lifted.png": (0, 280, 800, 1422)}
+PUSH = {"office/ftm08_take5.jpg": (0, 160, 800, 1422), "office/02_be_polite_lifted.png": (0, 280, 800, 1422),
+        "office/08_talk_to_him_picked.png": (0, 280, 800, 1422)}
 CLUB_PUSH = (0, 533, 771, 1371)
 GOOD_REG = (40, 150, 1000, 1778)                        # the lamp medium shot, the TV's old picture cropped off                          # 1.4x on the Client for his two lines, then into the TV
 TICK_GAIN = 0.35
 REST = [
     ("hall/hall_0_mom_record_picked.png", 1.2, [(0.2, "mom", "RECORD!")]),     # the hall cut to 3.2 s (was 4.5)
-    ("hall/hall_0b_recording.png", 0.7, [(0.1, "beep", None)]),
+    ("hall/hall_0b_recording.png", 0.7, [(ROBOT_FACE_T, "beep", None)]),   # the beep on the switch to REC
     ("hall/hall_1_client_leaves_picked.png", 1.3, []),
     ("work/06a_client_walk_picked.png", 1.0, []),        # street trimmed 25 Dec (was 1.5 / 1.0 / 1.5)
     ("work/06b_client_at_poster_picked.png", 0.6, []),
@@ -73,6 +140,7 @@ REST = [
     # the kiosk (Cain at Benny's counter, the bag on the pavement) and Zoe's photo go to the next episode
     # (Tomas 24 Dec: "Zoe viską perkeliam į kitą seriją"); the walk-off ends the street here
 ]
+_tight_rest()
 ZOOM_N = 18
 
 
@@ -81,6 +149,29 @@ def tick():
     n = int(0.035 * SR); t = np.arange(n) / SR
     rng = np.random.default_rng(5)
     return (np.sin(2 * np.pi * 2400 * t) * np.exp(-t / 0.008) + 0.6 * rng.normal(0, 1, n) * np.exp(-t / 0.003))
+
+
+def flicker(img, rect, k):
+    """the lit lamp: its warm, bright pixels breathe a few per cent (k: frame index); the shade and its glow only."""
+    x0, y0, x1, y1 = rect
+    reg = img[y0:y1, x0:x1].astype(np.float32)
+    warm = (reg[..., 2] > reg[..., 1]) & (reg[..., 1] > reg[..., 0]) & (reg.sum(2) > 420)
+    f = 1 + 0.05 * np.sin(k * 1.9) + 0.03 * np.sin(k * 4.7 + 1.0)
+    out = img.copy()
+    reg[warm] = np.clip(reg[warm] * f, 0, 255)
+    out[y0:y1, x0:x1] = reg.astype(np.uint8)
+    return out
+
+
+def rec_dot(img, on):
+    if on:
+        return img
+    x, y, w, h = REC_DOT
+    out = img.copy(); reg = out[y:y + h, x:x + w].astype(np.float32)
+    red = (reg[..., 2] > 180) & (reg[..., 1] < 100)
+    reg[red] *= 0.35
+    out[y:y + h, x:x + w] = reg.astype(np.uint8)
+    return out
 
 
 def put(mix, a, t, g=1.0):
@@ -101,6 +192,9 @@ def build(sink):
     # dh_voices and every earlier film keep B as it was.
     dv.FATHER["B2"] = (dv.FATHER["B"][0], 0.76, -4.0, "B slower and lower (FtM v2)")
     dv.FATHER_VOICE = "B2"
+    if os.environ.get("FTM_FATHER_REC", "1") == "1":     # 25 Dec: Tomas records Father himself (office/father_rec/)
+        import ftm_father_rec as FR
+        FR.install(dv)
     import ftm_mom_talk_v1 as MT, gemini_talk as GT, ftm_father_talk_v1 as FT, ftm_street_sfx_v1 as SX
     FSHOT = {"office/ftm08_take5.jpg": "take5", "office/08_talk_to_him_picked.png": "talk",
              "office/02_be_polite_lifted.png": "polite"}
@@ -114,6 +208,13 @@ def build(sink):
 
     # 1 Ruby's show
     op, op_snd = R.opening()
+    cold_snd = None
+    if TIGHT:                                            # 0:00 a counter and handshakes, then Suzan's promise
+        cold = R.clip_frames(COLD_T, COLD_T + 2 * COLD_LEN)[::2]
+        cold_snd = R.clip_audio(COLD_T, COLD_T + COLD_LEN)
+        f8 = int(0.008 * SR); cold_snd = cold_snd.copy(); cold_snd[-f8:] *= np.linspace(1, 0, f8)
+        emit(cold); marks.append(("1 cold open: the counter", 0))
+    t_op = cnt[0] / FPS
     marks.append(("1 Ruby: the promise", 0)); marks.append(("1 Ruby: In shaking hands", int(3.5 * FPS)))
     marks.append(("1 Ruby: 4,999", len(op) - 1))
     emit(op); del op
@@ -126,6 +227,9 @@ def build(sink):
         if k == 0:
             shot = R.zoom_out(L(f), tv, ZOOM_N, n - ZOOM_N)
             marks.append(("2 out of the TV", cnt[0] + ZOOM_N // 2)); marks.append(("2 office, watching", cnt[0] + n - 1))
+        elif f in PUSH and not ev:                       # the bag push: held on the "Be polite." push
+            shot = [B.push(FT.mouth_v2(img, "talk", "M"), PUSH[f], 1.0)] * n
+            marks.append(("2 the bag into his hand", cnt[0] + n // 2))
         else:
             shot = [img] * n
         for t, kind, txt in ev:
@@ -135,9 +239,15 @@ def build(sink):
                 codes = GT.viseme_codes(take, txt, t, n)
                 reg, ln = PUSH[f], B.Line(txt, **BUB[f])
                 t_off = t + len(take) / SR + 1 / FPS
+                bl = BL.Blink(img, None, BLINKS[f], BL.EYES[f]) if f in BLINKS else None
                 shot = []
                 for i, c in enumerate(codes):            # push in (0-0.45 s), then the line with its bubble
-                    fr = B.push(FT.mouth_v2(img, FSHOT[f], c), reg, (i / FPS) / PUSH_T)
+                    base = FT.mouth_v2(img, FSHOT[f], c)
+                    if bl:                               # the Client blinks while Father speaks
+                        base = bl.apply(base, i / FPS)
+                    if ALIVE:                            # both breathe; the Client nods / looks at the bag
+                        base = AV.office(base, FSHOT[f], i / FPS, t)
+                    fr = B.push(base, reg, (i / FPS) / PUSH_T)
                     if t <= i / FPS <= t_off:
                         fr = ln.draw(fr, reg, 1.0)
                     shot.append(fr)
@@ -145,7 +255,7 @@ def build(sink):
                 marks.append(("2 " + txt, cnt[0] + int(round((t + 0.3) * FPS))))
         emit(shot)
     t_hall = cnt[0] / FPS
-    starts["hall_leave_len"] = 1.3
+    starts["hall_leave_len"] = 2.2 if TIGHT else 1.3
 
     # 3-4 the hall and the street
     for f, sec, ev in REST:
@@ -156,7 +266,25 @@ def build(sink):
             starts["work/03_handle_v2_picked.png"] = starts[f] + HS.PUMPS * HS.PUMP_T
             marks.append(("4 the handle shake", cnt[0] + 2)); marks.append(("4 released", cnt[0] + len(shot) - 1))
         else:
-            n = int(round(sec * FPS)); shot = [img] * n
+            n = int(round(sec * FPS))
+            if WALK_V2 and f in WK2.WALK:                # the Runway walk cycles, footsteps on their footfalls
+                shot = WK2.frames(L, f, n)
+                if TIGHT and f.startswith("hall"):
+                    t_in = starts[f] - starts["hall/hall_0_mom_record_picked.png"]
+                    plate = L("hall/hall_0_mom_record_picked.png")
+                    a0 = starts[f] - starts["mom_alive_t0"]
+                    shot = [B.push(with_hall_tv(MA.alive(fr, plate, a0 + i / FPS), t_in + i / FPS), HALL_REG, 1.0)
+                            for i, fr in enumerate(shot)]
+                key = "hall_steps" if f.startswith("hall") else ("cain_steps" if "04_walk" in f else "client_steps")
+                starts[key] = WK2.footfalls(f, n)
+            elif f in WK.WALK:                           # 25 Dec grill: the walkers slide with a step bob
+                shot = WK.frames(L, f, n)
+            elif f == "hall/hall_0b_recording.png":      # he sees the Client and switches to REC; the dot blinks
+                rec_on, rec_off = RS.frame("RECORDING", dot=True), RS.frame("RECORDING", dot=False)
+                nf = int(round(ROBOT_FACE_T * FPS))
+                shot = [RS.face()] * nf + [rec_on if ((i - nf) // 6) % 2 == 0 else rec_off for i in range(nf, n)]
+            else:
+                shot = [img] * n
             marks.append((os.path.basename(f), cnt[0] + n // 2))
         for t, kind, txt in ev:
             events.append((starts[f] + t, kind, txt))
@@ -164,8 +292,26 @@ def build(sink):
                 take = np.asarray(V1.mom_line(txt), np.float64)
                 codes = GT.viseme_codes(take, txt, t, len(shot), V1.IPA.get(txt))
                 ln = B.Line(txt, **BUB[f]); t_off = t + len(take) / SR + 1 / FPS
-                shot = [ln.draw(MT.mouth(img, c)) if t <= i / FPS <= t_off else MT.mouth(img, c)
-                        for i, c in enumerate(codes)]
+                if TIGHT:                                # the hall at 1.25x, a punch to Mom on the shout, a short shake
+                    shot = []
+                    for i, c in enumerate(codes):
+                        tt = i / FPS
+                        u = B.ease(np.clip((tt - PUNCH_T[0]) / (PUNCH_T[1] - PUNCH_T[0]), 0, 1))
+                        reg = tuple(a + (b - a) * u for a, b in zip(HALL_REG, MOM_REG))
+                        if PUNCH_T[1] <= tt < PUNCH_T[1] + 0.25:
+                            k = (tt - PUNCH_T[1]) / 0.25
+                            reg = (reg[0] + 7 * (1 - k) * np.sin(tt * 90), reg[1] + 5 * (1 - k) * np.cos(tt * 110), reg[2], reg[3])
+                        mo = MT.mouth(img, c)
+                        if tt > t_off:                   # after the line she keeps going (an excited bounce)
+                            mo = MA.alive(mo, mo, tt - t_off)
+                        fr = B.push(with_hall_tv(mo, tt), reg, 1.0)
+                        if t <= tt <= t_off:
+                            fr = ln.draw(fr, reg, 1.0)
+                        shot.append(fr)
+                    starts["mom_alive_t0"] = starts[f] + t_off
+                else:
+                    shot = [ln.draw(MT.mouth(img, c)) if t <= i / FPS <= t_off else MT.mouth(img, c)
+                            for i, c in enumerate(codes)]
                 FAULTS[txt] = ln.faults
         emit(shot)
 
@@ -178,6 +324,14 @@ def build(sink):
     c1, c2, _f1 = RA.takes()
     club_lines = [(B.Line("He was polite.", **BUB["club"]), rinfo["t_c1"], rinfo["t_c1"] + len(c1) / SR + 1 / FPS),
                   (B.Line("Very polite.", **BUB["club"]), rinfo["t_c2"], rinfo["t_c2"] + len(c2) / SR + 1 / FPS)]
+    n_zo = int(round(RA.TIMING["zout"] * FPS)); i_b = n_a + n_zi + n_tv + n_zo
+    fbl = BL.Blink(L("club/05_report_picked.png"), None, 1.5, BL.EYES["club/05_report_picked.png"])   # Father, listening
+    cbl = BL.Blink(L("club/06_good_glass_picked.png"), None, i_b / FPS + 0.02, BL.EYES["club/06_good_glass_picked.png"])
+    for i in range(len(rep)):
+        if i < n_a:
+            rep[i] = flicker(fbl.apply(rep[i], i / FPS), LAMP_WIDE, i)
+        elif i >= i_b:
+            rep[i] = flicker(cbl.apply(rep[i], i / FPS), LAMP_WIDE, i)
     for i in range(len(rep)):                            # push in on the Client for his lines; the zoom into the TV
         tt = i / FPS                                     # starts from there (one move), so the push ends with it
         u = min(1.0, tt / 0.35) if i < n_a else (1 - (i - n_a + 1) / n_zi if i < n_a + n_zi else 0.0)
@@ -193,8 +347,21 @@ def build(sink):
     gl = B.Line("Good.", **BUB["good"])
     ms_b = gl.draw(ms, GOOD_REG, 1.0); FAULTS["Good."] = gl.faults
     t_f1 = rinfo["t_f1"]; f_end = t_f1 + len(_f1) / SR + 1 / FPS
-    for i in range(int((t_f1 - 0.15) * FPS), len(rep)):
-        rep[i] = ms_b if t_f1 <= i / FPS <= f_end else ms
+    ms_raw = L("club/closeups/ms_table_lamp_father_oo.jpg")
+    i0 = int((t_f1 - 0.15) * FPS); dur_ms = (len(rep) - i0) / FPS
+    for i in range(i0, len(rep)):
+        if ALIVE:                                        # the toast: the glass up on the word, a slow push in
+            src = AV.glass(flicker(ms_raw, LAMP_MS, i), i / FPS, t_f1)
+            reg = AV.good_region(GOOD_REG, (i - i0) / FPS, dur_ms)
+        else:
+            src, reg = flicker(ms_raw, LAMP_MS, i), GOOD_REG
+        lit = B.push(src, reg, 1.0)
+        rep[i] = gl.draw(lit, reg, 1.0) if t_f1 <= i / FPS <= f_end else lit
+    if ALIVE:                                            # 5,000 lands, then Father's look (0.4 s), back to the confetti
+        cu = L(AV.CU); k0 = int(round((R.T_5000 - CLUB_TV_T0 + AV.CU_AT) * FPS)); nk = int(round(AV.CU_LEN * FPS))
+        for j in range(nk):
+            rep[k0 + j] = B.push(cu, (40, 60, 1000, 1778), 0.3 + 0.7 * j / max(1, nk - 1))
+        starts["clink_t"] = t_f1 + AV.RAISE_T
     for ln, _, _ in club_lines:
         FAULTS[ln.text] = ln.faults
     starts["cain_walk_len"] = 1.0; starts["client_walk_len"] = 1.0
@@ -211,7 +378,9 @@ def build(sink):
     # --- the mix --------------------------------------------------------------------------------------------------
     N = int(cnt[0] / FPS * SR) + SR
     mix = np.zeros(N)
-    put(mix, op_snd, 0.0, 0.9)                                            # the show, full frame: its own sound
+    if cold_snd is not None:
+        put(mix, cold_snd, 0.0, 0.9)
+    put(mix, op_snd, t_op, 0.9)                                           # the show, full frame: its own sound
     room_tv = dull(R.clip_audio(R.T_MONTAGE, R.T_MONTAGE + (t_hall - t_office)))  # the office TV, low and dull
     voice = np.zeros(N)
     for t, kind, txt in events:
@@ -244,6 +413,8 @@ def build(sink):
     for k in range(HS.PUMPS):                            # a counter's click at the top of each pump (synthesised)
         put(mix, tick(), starts["work/03_handle_v2_grip.png"] + k * HS.PUMP_T + HS.PUMP_T / 4, TICK_GAIN)
     put(mix, rep_mix, t_rep)
+    if ALIVE and "clink_t" in starts:
+        put(mix, AV.clink(), t_rep + starts["clink_t"], 0.35)
     t_freeze = t_rep + CLUB_TV_LEN                       # the club TV stops: the club's own bed carries on (was silence)
     bed = dull(R.clip_audio(R.T_MONTAGE, R.T_MONTAGE + (t_end - t_freeze) + 0.3))
     f_in = int(0.25 * SR); bed[:f_in] *= np.linspace(0, 1, f_in); bed[-f_in:] *= np.linspace(1, 0, f_in)

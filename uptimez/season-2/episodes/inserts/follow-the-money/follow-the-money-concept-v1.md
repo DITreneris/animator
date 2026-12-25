@@ -190,3 +190,33 @@ ends on Cain walking off with the bag. Board 35.5 s. Still open: "Talk to him." 
   (0.76, -4 st), set in this insert only (dh_voices unchanged). The office shots go to 2.3 s so each line ends in
   its own shot. Render `ftm_insert_v2.mp4`: 936 frames (31.2 s), -15.9 LUFS, peak -1.7 dB after a sound-only remux
   (the first mix measured -16.5). The street now -18..-27 dB (was -29..-36), no dead spots in the club.
+
+## Animation pass (25 Dec, grill picks: walkers slide + bob, handshake -> bag, rig blinks, small motions)
+- `ftm_walkers_v1.py`: the street walkers (the Client to the poster, Cain to the kiosk) cut from their stills (the
+  silhouette filled from its outline) and slid with a step bob on the footstep gaps. **The hall walker is OPEN:** the
+  robot stands in front of his leg; a plain cut leaves a notch that travels, a hull drags the robot; two tries failed,
+  he stays as the approved still until Tomas picks.
+- "Be polite." then the bag push (FTM-08, the cut "Talk to him." still), 0.8 s on the same push.
+- `ftm_blinks_v1.py`: rig blinks (Tomas: "eye blink can come from a rig"; FTM-13 dropped): lids in each painting's
+  skin (the cheek under the eye) with the lash line in its ink, half/shut/shut/half; eyes measured by hand (EYES).
+  On the listener only: the Client during both office lines, Father while the Client reports, the Client in the club wide.
+- The REC dot blinks (0.2 s), the club lamp's warm light breathes a few per cent (wide and the lamp shot).
+- Board 32.0 s, all six bubbles pass. Stills sheet before video.
+
+## Pass 3 (25 Dec): Runway walks, Father in Tomas's voice, the last stills alive (v5, his "tinka")
+
+- **Walks** (running-gags/client_walks, `client-walks-v1.md`): the Client's three Runway walk cycles (side, back
+  diagonal, front diagonal) and Cain's (back diagonal), keyed off magenta, 384 + 128 credits. The hall: the Client
+  walks away diagonally to the glass door behind the robot and Mom (masks `hall/ftm_robot_mask_v1.png`,
+  `ftm_mom_mask_v1.png`), the same walk as the street, so the two join. The street: to the poster. Cain: off to the
+  kiosk. Footsteps on each cycle's own footfalls. `ftm_walkers_v2.py`.
+- **Father's lines in Tomas's own voice** (`office/father_rec/`: Visit him take 3, Be polite take 2, Good take 1;
+  `ftm_father_rec.py`): the Kokoro B2 voice was pitched by resampling, which also slowed it to ~60 % and dulled it.
+- **Tighter** (outside review + "proceed"): a 0.4 s cold open on the counter before Suzan; the office -1.1 s; the
+  hall pushed in 1.2x with a punch on Mom's shout; the hall walk 2.2 s; the hall TV plays the show (4,999, slowed so
+  it never reaches 5,000 before the bag does).
+- **Alive** (grill A/A/A, `ftm_alive_v2.py`, `ftm_mom_alive_v1.py`): Mom bounces and jabs after RECORD!; both breathe
+  in the office, the Client nods on "Visit him." and looks at the bag on "Be polite."; Father's close-up with the
+  glass after 5,000 (over the club TV's freeze); "Good." with the glass raised, a slow push and a clink.
+- Switches FTM_WALK_V2, FTM_FATHER_REC, FTM_TIGHT, FTM_ALIVE now default 1 (0 gives the earlier cut). v5: 32.2 s,
+  966 frames, -15.9 LUFS, peak -2.3 dB, all six bubbles pass. Not heard by anyone; no cold mute test yet.

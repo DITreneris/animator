@@ -1,0 +1,23 @@
+ORDER ROBOT-CU (25 Dec, Tomas: "redo the robot close-up with RECORDING in Gemini, reuse it in the future")
+Reusable: the robot's close-up with a BLANK screen; the words and the dot are added in code (RECORDING, REC,
+0 RESULTS, ERROR...), so one painting serves every episode. Two images per order (Gemini's limit).
+
+Attach:
+  image 1: ref1_robot_from_hall.png   (the robot as he is: the character to copy)
+  image 2: ref2_current_cu_layout.png (the framing to copy: head and chest, low angle, hall wall behind)
+
+--- R1: blank screen (the reusable one) ---
+Redraw the robot from image 1 as a close-up, framed like image 2: vertical 9:16, the head and the top of the white
+body, the camera slightly below, looking up at him. Keep his exact design from image 1: the dark navy round screen
+head with a thick dark-brown outline and a cream rim, the thin antenna with the yellow ball on top, the grey neck,
+the red bow tie with a round knot, the cream egg-shaped body, the grey stick arms. Flat 2D cartoon, paper cut-out
+style, thick dark-brown outlines, no shading gradients, no texture. The screen is EMPTY: plain dark navy, no eyes,
+no mouth, no text, no symbols, no reflections. Behind him the same beige hall wall as image 2, with the plant's
+leaves at the top left. No other people, no hands, no text anywhere in the picture.
+
+--- R2: the same frame with his normal face (optional, for a cut from face to REC) ---
+The same picture as R1, same framing and pose, but the screen shows his usual face from image 1: two light-cyan
+round eyes and a light-cyan smile, nothing else.
+
+Check before use: the screen empty and flat (R1), the head round and centred, the antenna whole in frame, the bow
+tie red with the round knot, the outline dark brown (not black-blue), the frame 9:16.

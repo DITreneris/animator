@@ -38,6 +38,20 @@ def steps(n, gap, g0, g1=None, tone=1.0):
     return out
 
 
+def steps_at(times, g0, g1=None, tone=1.0):
+    """Steps on given times (s, from 0): the footfalls of a walk cycle (opt-in, Runway walks 25 Dec)."""
+    g1 = g0 if g1 is None else g1
+    out = np.zeros(int(((max(times) if times else 0) + 0.3) * SR))
+    n = len(times)
+    for i, t in enumerate(times):
+        a = fx.step()
+        if tone != 1.0:
+            a = np.interp(np.arange(0, len(a) - 1, tone), np.arange(len(a)), a)
+        g = (g0 + (g1 - g0) * i / max(1, n - 1)) * (0.85 + 0.15 * (i % 2))
+        _put(out, a, t, g)
+    return out
+
+
 def city(dur):
     """A far city: low traffic rumble, a soft hiss, one car passing at the middle (a swell, a slight pitch fall)."""
     n = int(dur * SR); t = np.arange(n) / SR
@@ -74,17 +88,26 @@ def layer(N, starts):
     S = lambda k: starts[k]
     # the hall: he walks out with the bag (2.0 s shot), steps on the hall floor, close then off
     n_hall = 4 if "hall_leave_len" not in starts else max(2, int((starts["hall_leave_len"] - 0.3) / 0.42) + 1)
-    _put(buf, steps(n_hall, 0.42, 0.30, 0.18), S("hall/hall_1_client_leaves_picked.png") + 0.25, 1.0)
+    if "hall_steps" in starts:      # the Runway walk: steps on its own footfalls
+        _put(buf, steps_at(starts["hall_steps"], 0.30, 0.18), S("hall/hall_1_client_leaves_picked.png"), 1.0)
+    else:
+        _put(buf, steps(n_hall, 0.42, 0.30, 0.18), S("hall/hall_1_client_leaves_picked.png") + 0.25, 1.0)
     # the street: the city from the first street shot to the end of Zoe's
     t0 = S("work/06a_client_walk_picked.png")
     t1 = starts.get("street_end") or (S("work/05_zoe_photo_picked.png") + 1.2)   # v2 passes where the street ends
     _put(buf, city(t1 - t0), t0, 0.2 * starts.get("city_gain", 1.0))   # v2: x2 (the street measured -31.9 LUFS)
     n_cl = 3 if "client_walk_len" not in starts else max(2, int((starts["client_walk_len"] - 0.2) / 0.45) + 1)
-    _put(buf, steps(n_cl, 0.45, 0.26, 0.30), t0 + 0.15, 1.0)                       # he comes to the poster
+    if "client_steps" in starts:
+        _put(buf, steps_at(starts["client_steps"], 0.30, 0.24), t0, 1.0)            # he goes away to the poster
+    else:
+        _put(buf, steps(n_cl, 0.45, 0.26, 0.30), t0 + 0.15, 1.0)                   # he comes to the poster
     _put(buf, creak(), S("work/03_handle_v2_grip.png") + 0.12, 0.30)              # the hand behind the poster takes it
     _put(buf, fx.rustle(0.35), S("work/03_handle_v2_picked.png") + 0.05, 0.10)    # the bag lifts away
     n_cn = 3 if "cain_walk_len" not in starts else max(2, int((starts["cain_walk_len"] - 0.25) / 0.5) + 1)
-    _put(buf, steps(n_cn, 0.5, 0.30, 0.14, tone=0.8), S("work/04_walk_picked.jpg") + 0.1, 1.0)   # Cain goes, heavier
+    if "cain_steps" in starts:                                                    # his Runway walk's footfalls
+        _put(buf, steps_at(starts["cain_steps"], 0.30, 0.14, tone=0.8), S("work/04_walk_picked.jpg"), 1.0)
+    else:
+        _put(buf, steps(n_cn, 0.5, 0.30, 0.14, tone=0.8), S("work/04_walk_picked.jpg") + 0.1, 1.0)   # Cain goes, heavier
     if "work/04b_kiosk_picked.jpg" in starts:                                     # v1 only (v2 moved the kiosk out)
         _put(buf, set_down(), S("work/04b_kiosk_picked.jpg") + 0.08, 0.28)        # the bag on the pavement
     return buf * GAIN

@@ -1,0 +1,21 @@
+ORDER CAIN-WALK (25 Dec, Tomas: Cain takes the money at the poster and walks to the bagel kiosk; the old still
+slid with a bob and read weak. Same road as the Client's walks: a Gemini key on magenta, then Runway walking in
+place, cut into running-gags as a reusable cycle (Cain comes back as the politician).
+Background flat magenta #FF00FF (his suit is red and blue, the bag green: magenta keys cleanly). Gemini takes 2 images.
+
+--- C1: diagonal away from the camera, toward the kiosk ---
+Attach image 1: ref1_cain_walk_bag.png (his walk, the pose and view), image 2: ref2_cain_front.png (his face, hair,
+the suit: one half blue, the other red, purple tie)
+Prompt:
+The man from image 2 (Mike Cain: tall white quiffed hair, suit split down the middle, one half blue and the other
+half red, white shirt, purple tie, red trousers), full body, in the pose and view of image 1: seen from behind and a
+little to the side, walking away from the camera diagonally to the upper right, mid-stride, carrying the green bag
+with the yellow lion badge from image 1 in his hand by its handle, at his side, his free arm swinging. Flat 2D
+cartoon, paper cut-out style, thick dark-brown outlines, no shading gradients, the same drawing style as image 1.
+The whole figure in frame with room around him, his feet at the lower third. Vertical 9:16. The background is one
+flat solid magenta colour (#FF00FF), no floor, no shadow, no other objects, no text.
+
+Check before Runway: the white quiff and the split suit (blue and red halves) as image 1, the bag green with the
+lion, held by the handle in ONE hand (five fingers round the handle), the free hand open, flat magenta with no
+shadow, the whole figure inside the frame. Then Runway: 4 s Seedance 2.6 720p, walk in place, locked camera,
+128 credits (Tomas said yes to the price on 25 Dec).
