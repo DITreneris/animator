@@ -63,6 +63,10 @@ The test before anything is drawn, in one line each:
 11. **A cover's colour is its biggest mass.** Before recolouring the title, name the largest colour area at 120 px;
     a new title colour does not change a green cover.
 
+12. **"Too much empty space on top" has a limit.** The app's controls and the grid crop take the top 240 px. Lift the title to just under that line, and win the rest with a closer camera, not a higher title (lesson 312).
+13. **After a closer camera, look for straight cuts through a figure.** A bent or turned figure is drawn on its own sheet; a sheet as wide as the film's frame slices a head at the new edge.
+14. **Two parts, two pictures.** One cover per part in the same title type and place, but a different number of people, so the pair is not taken for one film on the channel.
+
 ## 2. Measure before showing
 
 Every cover ships with a checks sheet next to it:
@@ -93,4 +97,5 @@ Every cover ships with a checks sheet next to it:
 
 Code: `uptimez/src/yt_banner.py` (`--guides`), `uptimez/src/thumb_ss3.py` (Secret Santa covers),
 `uptimez/remix/cover_staff_v2.py` (Meet the staff, on the remix branch), `uptimez/src/thumb_bc_v4.py`
-(*The Best Candidate* v4: a title swapped over an unchanged picture, the ban sign).
+(*The Best Candidate* v4: a title swapped over an unchanged picture, the ban sign), `uptimez/src/thumb_dh_loops.py`
+(*Daddy's Home*, two loops: any shot of the film through a cover camera, with the checks sheet).
