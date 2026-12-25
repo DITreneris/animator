@@ -23,7 +23,7 @@ One drawing of Ruby (`ruby_mic_listen.png`, from a Gemini take of 24 Dec 2026) a
 - A guest much lower than her: the microphone brushes his cheek for about 2 frames on the way.
 
 - The four clips join without a jump in this order: idle (any number of times), extend, hold (any number of times), retract, idle. Checked on the pixels 25 Dec: the breath is at the same point at every join.
-- `lips` needs `lips.py`, `moves.py` and `voices/times.json` of the Dr. Otto film; without them she keeps the closed smile and the arm works the same.
+- `lips` needs `lips.py`, `moves.py` and `voices/times.json` of the Dr. Otto film (on `main` since 25 Dec); without them she keeps the closed smile and the arm works the same.
 
 ## The gag: a live interview
 Tomas, 25 Dec: keep it as a reusable gag for live interviews. Not used in a film yet; the demo had Otto and Benny as guests.
