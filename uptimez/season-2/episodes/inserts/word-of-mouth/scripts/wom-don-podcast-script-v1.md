@@ -138,3 +138,6 @@ Cover B after the outside audit (25 Dec 07:47): `cover_guest_v2.py`, one receipt
 
 ## Final (25 Dec 07:56: cover B yes, the hand A): `wom_guest_cut_v13.py`
 v12 with Don's library palm in the "worry" and "high" cells (`wom_guest_hand_v1.py`), turned a little away from Vale's cheek. 1080x1920, 42.4 s, 1273 frames, -15.8 LUFS, peak -1.4 dB, loop gate PASS. Cover: `covers/cover_guest_B_v2.png`, "I'M NOT PAYING!".
+
+### Rebuild
+From a clean checkout: `wom_00_ruby_v1.py`, then `wom_00_ruby_v2.py` (they make `board/ruby/`, not committed), then `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4> python3 wom_guest_cut_v13.py out.mp4` (a name with "final" in it gives the higher quality). Checked on 25 Dec in a clean copy with `board/` lent to it: every scene's picture is the delivered one. Some scripts name `/home/claude/animator` in full, so the checkout has to be there. Render it alone: drawn beside another job it ran out of memory and left a short file.
