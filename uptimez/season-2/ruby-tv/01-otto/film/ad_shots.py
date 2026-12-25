@@ -1,7 +1,7 @@
 """The commercial inside the show: Ruby presents Dr. Otto (hero.png), then a burst of three ad pictures and the BOOK NOW card. Pictures: Gemini, picked by Tomas 24 Dec 2026; hero.png with its headline taken off and the hair under it put back.
 Everything moves on our own layers; the lips are lips.py."""
 import sys; F_ = sys.modules.get('film') or sys.modules['__main__']; globals().update({k: v for k, v in vars(F_).items() if not k.startswith('__')})
-AD = os.path.join(HERE_, 'ad') + '/'; CUTS = (0, 27 / 30, 36 / 30, 44 / 30); CARD = 36 / 30; AD_LEN = CUTS[3] + CARD; PRESS = .72
+AD = os.path.join(HERE_, 'ad') + '/'; CUTS = (0, 27 / 30, 41 / 30, 54 / 30); CARD = 36 / 30; AD_LEN = CUTS[3] + CARD; PRESS = .72
 def afr(im, M): return cv2.warpAffine(im, np.float32(M), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 def rot_(cx, cy, deg, sx=1., sy=1., dx=0, dy=0): a = math.radians(deg); c, s = math.cos(a), math.sin(a); return [[c * sx, -s * sy, cx - c * sx * cx + s * sy * cy + dx], [s * sx, c * sy, cy - s * sx * cx - c * sy * cy + dy]]
 def oshut(c, eyes, r, sk):
