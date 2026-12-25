@@ -5,7 +5,7 @@ Start with **`wom-process-v1.md`**: state, changes, clashes, order of work, open
 | File | What |
 |---|---|
 | `wom-canon-review-v1.md` | the scripts against STORYLINE, the ledger, the locked sets and E03–E13 |
-| `scripts/wom-01-otto-script-v4.md` | **#1 as it is being made** (short, with the bagel side story); board `wom_01_board_v3.py`, Gemini order 39 |
+| `scripts/wom-01-otto-script-v6.md` | **#1 "Dr. Otto" as it is being made**: board `wom_01_board_v6.py` (24 pictures; the surgery in `wom_01_surgery_v1.py`), rough cut `wom_01_cut_v1.py` (28.8 s, 720p, waiting for Tomas's notes; lips from `wom_01_lips.py`), Gemini orders 39-40, the mouth on the shelf `runway/reusable/otto-mouth/`; v4 and v5 are history |
 | `scripts/wom-0N-*-script-v1.md` | the six scripts (generated) |
 | `wom-lines-v1.md` | every line on one sheet, for picking (generated) |
 | `wom-orders-v1.md` | hands and rooms, counted (generated) |
