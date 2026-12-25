@@ -34,3 +34,8 @@ MASTER=1 python3 dh_loop2_film.py join OUT OUT/film.mp4 # 540 and 1080
 3. **Making one shot closer can spoil the next cut.** The new 9.4' looked like 9.5 with Father gone. After a camera change, compare it with both neighbours: the same size of the same person needs one camera or x1.3.
 4. **Mouths alone read as a slide show.** Shots where only the mouth moved were called that. Each spoken shot gets one move of the body.
 5. **The camera carries a new scene in.** Mom had appeared from nowhere and spoken in 0.2 s; the camera now goes to her, she is already at work, and only then speaks.
+
+## Covers (both loops, 25 Dec)
+
+`covers/`, drawn by `src/thumb_dh_loops.py OUT 1|2 D` (one loop a process). Picked: loop 1 `dh_loop1_cover_D.png` *I'M THE CEO.*, loop 2 `dh_loop2_cover_D.png` *FIND MY MONEY.*; in reserve `dh_loop2_cover_C.png` *DADDY'S HOME.* D is A after an outside review: the camera a tenth closer, the title up to the app's own controls, nothing redrawn. The `_checks` sheets show the first A, B, C.
+A camera closer than the film's cut Father's leaning head along a slant: the sheet he is bent on was as wide as the frame. `dh_act2.MARGIN` widens it, 0 for the film.

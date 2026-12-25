@@ -41,6 +41,7 @@ KEYS = {
 SHIVER = {("10.4a'", "don"): (1.1, 9, 2.2), ("11.1", "don"): (0, 9, 2.5), ("11.2", "don"): (0.16, 9, 2.0)}          # (from, to, degrees): each drawing the other way
 IN, AT = [None], {}                                         # the figure being drawn; who -> its bend in this drawing, for what is laid on later
 SAY = [None]                                                # dh_loop1_say's heads
+MARGIN = [0]                                                # a cover's closer camera: the sheet wider than the frame by this much each side
 
 
 def pose(who, t):
@@ -82,7 +83,7 @@ class Bend:
 
 
 def sheet(k, draw):
-    c = k.c; t = c.get_target(); P = 200 if GH.SHOT[0] == "4.1" else 0; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, t.get_width() + 2 * P, t.get_height()); s.set_device_offset(P, 0); d = cairo.Context(s); d.set_matrix(c.get_matrix()); k.c = d
+    c = k.c; t = c.get_target(); P = 200 if GH.SHOT[0] == "4.1" else MARGIN[0]; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, t.get_width() + 2 * P, t.get_height()); s.set_device_offset(P, 0); d = cairo.Context(s); d.set_matrix(c.get_matrix()); k.c = d
     try:
         return draw(), s
     finally:
