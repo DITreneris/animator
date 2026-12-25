@@ -8,6 +8,7 @@ CAM, BK, BX = (85, 330, 830), 1.42, 650                       # camera on E04's 
 HY, FY = 730 - 1112, 1112                                      # the head cell's top over the counter's edge, the edge
 
 
+STK = [0.]                                                      # the sticker's wobble
 def put(p, r, x, y):
     """an RGBA layer on a picture of any size (V.blit stops at 1080 px)."""
     h, w = r.shape[:2]; a = r[..., 3:] / 255.; p[y:y + h, x:x + w] = (p[y:y + h, x:x + w] * (1 - a) + r[..., :3] * a).astype(np.uint8)
@@ -23,7 +24,7 @@ def benny(face):
     o = C0.crop(p, *[int(v * Q) for v in CAM])
 
     def st(c):
-        c.save(); c.translate(505, 236); c.rotate(-.13); V.rr(c, -122, -52, 244, 104, 52); V.fs(c, (.16, .62, .60), 8); txt(c, "FIND", 0, 24, 68, (1, 1, 1)); c.restore()
+        c.save(); c.translate(505, 236); c.rotate(-.13 + STK[0]); V.rr(c, -122, -52, 244, 104, 52); V.fs(c, (.16, .62, .60), 8); txt(c, "FIND", 0, 24, 68, (1, 1, 1)); c.restore()
     return paint(o, st)
 
 
