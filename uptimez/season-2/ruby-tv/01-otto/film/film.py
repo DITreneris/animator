@@ -150,16 +150,20 @@ def one(t, line, tt):
 def fig(r, k, cx, top, deg=0): r = tilt(r, deg) if deg else r; return cv2.warpAffine(r, np.float32([[k, 0, cx - r.shape[1] * k / 2], [0, k, top]]), (W, H), flags=cv2.INTER_CUBIC)
 be = lambda n: clean(nf("benny_09-16.jpg", n - 8))
 from passport import *
+def breaths(a, sr):
+    """five frames of silence after 'Clean!' and after 'Cheap!', where the take is silent already: each word gets its picture for .45 s, not .28."""
+    i, j, z = int(1.21 * sr), int(1.48 * sr), np.zeros(sr // 6); return np.concatenate([a[:i], z, a[i:j], z, a[j:]])
+RAIL = 60                                                                                # Benny (funeral) and Otto (candy) stand this much further left: the apps' buttons sat on their faces
 FBG = np.zeros((H, W, 3), np.uint8); FBG[:] = (104, 92, 88); FBG = ink(FBG, lambda c: [(c.rectangle(x, 238, 150, 924), c.set_source_rgb(.45, .47, .52), c.fill()) for x in (60, 470, 880)])
-FB, FR, FC = fig(be(13), 1.55, 830, 560), fig(peel(cutout(hurt()), 2), .86, 340, 290), cairo_layer(lambda c: (coffin2(c, 1030), flowers(c, 700, 1040, .92)))
+FB, FR, FC = fig(be(13), 1.55, 830 - RAIL, 560), fig(peel(cutout(hurt()), 2), .86, 340, 290), cairo_layer(lambda c: (coffin2(c, 1030), flowers(c, 700, 1040, .92)))
 def gray(im, k): g = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); return cv2.addWeighted(im, 1 - k, g, k, 0)
 TG = .58
 def funeral(t):
     """everybody weeps; her teeth go TING."""
-    sob = abs(math.sin(t * 13)) * 9; im = over_(FBG, aff(FB, rot(830, 1300, 1.2 * math.sin(t * 6.5), dy=-sob))); w = Warp(); g = gauss(330, 560, 250, 250); w.turn(math.radians(-2.5 + 4.5 * sm((t - .42) / .14)), 340, 900, g); d = 9 * sm((t - .75) / .08) - 18 * sm((t - 1.05) / .08); [w.shift(d, 0, gauss(x, y, 24, 22)) for x, y in ((294, 614), (450, 614))]
+    sob = abs(math.sin(t * 13)) * 9; im = over_(FBG, aff(FB, rot(830 - RAIL, 1300, 1.2 * math.sin(t * 6.5), dy=-sob))); w = Warp(); g = gauss(330, 560, 250, 250); w.turn(math.radians(-2.5 + 4.5 * sm((t - .42) / .14)), 340, 900, g); d = 9 * sm((t - .75) / .08) - 18 * sm((t - 1.05) / .08); [w.shift(d, 0, gauss(x, y, 24, 22)) for x, y in ((294, 614), (450, 614))]
     gg = sm((t - .95) / .1) * abs(math.sin((t - .95) * 19)); im = over_(over_(im, aff(warpfig(FR, w), rot(340, 1300, .8 * math.sin(t * 5), dy=-11 * gg, sy=1 + .008 * gg))), FC)
     def tr(c):
-        for i, (x, y) in enumerate(((775, 775), (895, 805))):
+        for i, (x, y) in enumerate(((775 - RAIL, 775), (895 - RAIL, 805))):
             for j in range(3): v = (t * 1.5 + j / 3 + i * .17) % 1; tears(c, ((x + (6 if i else -6) * v, y + 210 * v * v - sob),)) if v < .9 else None
     im = gray(ink(im, tr), .5); u = t - TG
     if 0 <= u < .5: fl = .55 * math.exp(-u * 9); m = np.exp(-((xx - 455) ** 2 + (yy - 775) ** 2) / (2 * 520. ** 2)) * fl; im = cv2.convertScaleAbs(im * (1 - m[..., None]) + np.float32((225, 250, 255)) * m[..., None])
@@ -210,7 +214,7 @@ def ceil(t):
             z = v - .80
             if 0 < z: y = 300 + 1500 * z * z; b_ = z - .365; crumbs(c, ((560 if b_ < 0 else 560 + 330 * b_, y if b_ < 0 else 500 - 420 * b_ + 1500 * b_ * b_, 21, 1 + 5 * z),))                # one last crumb: tk
     im = ink(im, f); im = cam(im, 1.02, 545, 700, *(shake(u, 2.1) if u >= 0 else (0, 0))); return star(im, 668, 915, 88, t - 1.62, .6)
-JAR = cv2.imread(S2 + "/location-pack/dentist/props/jar_half.png", -1); CB14, CB15, CO = fig(be(14), 2.45, 300, H - be(14).shape[0] * 2.45), fig(be(15), 2.45, 300, H - be(15).shape[0] * 2.45), olay(9, 2.2, 790, 0); CRK = .98
+JAR = cv2.imread(S2 + "/location-pack/dentist/props/jar_half.png", -1); CB14, CB15, CO = fig(be(14), 2.45, 300, H - be(14).shape[0] * 2.45), fig(be(15), 2.45, 300, H - be(15).shape[0] * 2.45), olay(9, 2.2, 790 - RAIL, 0); CRK = .98
 JARL = cv2.warpAffine(JAR, np.float32([[.55, 0, 640 - JAR.shape[1] * .275], [0, .55, 1010]]), (W, H), flags=cv2.INTER_AREA)
 def counter(c):
     """the surgery's own worktop, close to us: the jar stands on it."""
@@ -227,7 +231,7 @@ def sweet(c, x, y, k, a):
 IN = .52; LAND = .52
 def candy(t):
     """free candy: the lid lifts, a sweet hops into Benny's mouth; CRACK; his tooth comes out and lands on the counter. Otto beams."""
-    u = t - CRK; ot = aff(CO, rot(790, 1920, 0, sx=1 - .03 * spring(u - .1, 2.6, 4), sy=1 + .05 * spring(u - .1, 2.6, 4))) if u > 0 else CO; ot = oact(ot, ECO, (62, 85, 28), -12 * (sm((t - .12) / .07) - sm((t - CRK - .62) / .07)), sm((u - .06) / .06) * (1 - sm((u - .5) / .1)) if u > 0 else 0, lid(t, .75) < .5 or lid(u, .66) < .5, 53); im = over_(SUR, ot)
+    u = t - CRK; ot = aff(CO, rot(790 - RAIL, 1920, 0, sx=1 - .03 * spring(u - .1, 2.6, 4), sy=1 + .05 * spring(u - .1, 2.6, 4))) if u > 0 else CO; ot = oact(ot, [(x - RAIL, y) for x, y in ECO], (62, 85, 28), -12 * (sm((t - .12) / .07) - sm((t - CRK - .62) / .07)), sm((u - .06) / .06) * (1 - sm((u - .5) / .1)) if u > 0 else 0, lid(t, .75) < .5 or lid(u, .66) < .5, 53); im = over_(SUR, ot)
     if u < 0: z = max(0, t - IN); gulp = spring(z, 5, 9) if t > IN else 0; be_ = aff(CB14, rot(300, 1500, 1.8 * math.sin(z * 21) * (z > .06), dy=9 * abs(math.sin(z * 21)) + 16 * gulp))
     else: s_ = 1 + .10 * math.exp(-u * 9) * math.cos(u * 26); be_ = aff(CB15, rot(300, 1920, 0, sx=2 - s_, sy=s_, dx=4 * math.sin(u * 62) * sm((u - .2) / .1) * math.exp(-u * 1.2)))
     im = over_(over_(im, be_), COUNT); lift = sm((t - .05) / .1) * (1 - sm((t - .42) / .12)); im = over_(im, GLASS); im = over_(im, aff(LID, rot(590, LIDY, -38 * lift, dy=-16 * lift)))
@@ -238,21 +242,24 @@ def candy(t):
             z = 1.25 * sm(u / .08) - .25 * sm((u - .08) / .1); c.save(); c.translate(300, 500); c.rotate(-.10); c.scale(z, z); text(c, "CRACK!", 0, 30, 132, (1, .85, .25), line=18); c.restore()
             q = u / LAND; x, y, a = (300 + 190 * q, 1150 + (1246 - 1150) * q - 4 * 330 * q * (1 - q), 9 * q) if q < 1 else (490 + 26 * sm((q - 1) / .5), 1246 - 46 * abs(math.sin(min(1, (q - 1) / .42) * math.pi)) * (q < 1.42), 9 + .35 * sm((q - 1) / .4))
             c.save(); c.translate(x, y); c.rotate(a - 9); tooth(c, 0, 0, 1.25); c.new_path(); [c.line_to(*p) for p in ((-10, -40), (6, -18), (-8, -2), (8, 16))]; c.set_source_rgb(*INK); c.set_line_width(7); c.stroke(); c.restore()
-    return star(cam(ink(im, f), 1.01, 540, 900, *shake(u, 1.3)), 950, 905, 95, u - .62, .55)
+    return star(cam(ink(im, f), 1.01, 540, 900, *shake(u, 1.3)), 950 - RAIL, 905, 95, u - .62, .55)
 
 # ---------------------------------------------------------------- the cut
 T0 = 0.; SH = []; L = {}
 def shot(name, d): global T0; SH.append((name, T0, d)); T0 = round(T0 + round(d * FPS) / FPS, 5); return SH[-1][1]
 CR = .60
 a = shot('flash', 1.05); a = shot('star', 1.5); L['star'] = Say('star', a + .05); a = shot('trust', 1.75); L['trust'] = Say('trust', a + .08); a = shot('two', 2.6); L['life'] = Say('life', a + .08); a = shot('one', 2.8); L['right'] = Say('right', a + .05); L['am'] = Say('am', L['right'].end + .06)
-a = shot('ad', AD_LEN); L['ad'] = Say('ad', a + .02); a = shot('photo', 2.0); L['smile_B'] = Say('smile_B', a + .04); a = shot('funeral', 1.6); L['fun_B'] = Say('fun_B', a + .04); a = shot('ceil', 2.4); L['ceil_B'] = Say('ceil_B', a + .02); a = shot('candy', 2.2); L['candy_B'] = Say('candy_B', a + CRK + .10); a = shot('off', .95); a = shot('wont', 1.95); L['off'] = Say('off', a + .42); END = T0
+a = shot('ad', AD_LEN); L['ad'] = Say('ad', a + .02); L['ad'].a = breaths(L['ad'].a, L['ad'].sr); a = shot('photo', 2.0); L['smile_B'] = Say('smile_B', a + .04); a = shot('funeral', 1.6); L['fun_B'] = Say('fun_B', a + .04); a = shot('ceil', 2.4); L['ceil_B'] = Say('ceil_B', a + .02); a = shot('candy', 2.2); L['candy_B'] = Say('candy_B', a + CRK + .10); a = shot('off', .95); a = shot('wont', 2.10); L['off'] = Say('off', a + .42); END = T0; LAMP, SNAPB = END - .50, END - .21      # LIVE comes on again, she blinks, and it is frame 0's smile: the seam is the last joke
 
 
+def smile_(t, eyes=1.):
+    """the opening: her TV smile and the star. It also closes the film (t < 0), so the last frame runs into the first."""
+    im = ruby(F1, LIP, t, tilt=1.2 * sm(t / .5), ear=10 * spring(t, 2.2, 2.4), nod=-7 * spring(t, 2.4, 5), push=1.02, eyes=eyes); return star(im, 520, 790, 70 + 150 * sm(t / .5), .10 + t, .85) if t < CR else im
 def frame(g):
     t_ = g / FPS; name, a, d = next(s for s in SH[::-1] if t_ >= s[1] - 1e-6); t = t_ - a; C = lambda im, who, s: cap(im, who, s)
     if name == 'flash':
-        u = t - CR; im = ruby(F1, LIP, t, tilt=1.2 * sm(t / .5), ear=10 * spring(t, 2.2, 2.4), nod=-7 * spring(t, 2.4, 5), push=1.02)
-        if u < 0: im = star(im, 520, 790, 70 + 150 * sm(t / .5), .10 + t, .85)
+        u = t - CR; im = smile_(t)
+        if u < 0: pass
         else: im = glass2(im, stage=1 if u < .07 else 2 if u < .14 else 3); im = bulge(im, .34 * math.exp(-u * 16) * math.cos(u * 60)); im = cam(im, 1.02, 540, 900, *shake(u, 1.6)); fl = max(0, 1 - u / .16); im = cv2.addWeighted(im, 1 - fl, np.full_like(im, 255), fl, 0)
         if -.10 <= u < 0: k = 1 + u / .10; m = np.exp(-((xx - 520) ** 2 + (yy - 790) ** 2) / (2 * (120 + 500 * k) ** 2)) * k; im = cv2.convertScaleAbs(im * (1 - m[..., None]) + 255 * m[..., None])
         return live_(im)
@@ -261,7 +268,7 @@ def frame(g):
     if name == 'trust':                                        # another camera, whole glass; the palm pats twice, on 'trust' and on 'Otto'
         q = [L['trust'].beats[1], L['trust'].beats[3]]; P = sum(max(0, sm((t_ - b + .15) / .09) - sm((t_ - b + .02) / .05)) for b in q); im = ruby(F24, LIP24, t, L['trust'], t_, tilt=-1.6 + 3.6 * sm((t - .62) / .16), nod=8 * spring(t, 2.4, 4), ear=12 * spring(t, 2.2, 2.2), eyes=lid(t, .62, 1.52), pat=P, push=1.2 + .05 * sm(t / 1.7)); return C(live_(im), None, "So I trust Dr. Otto.")
     if name == 'two':
-        im = two(t, L['life'], t_); im = star(im, 925, 868, 84, t - 1.65, .6); im = live_(im); return C(im, None, "This man|changed my life!") if t_ < L['life'].end + .12 else fine(im, "Two teeth.")
+        im = two(t, L['life'], t_); im = star(im, 925, 868, 84, t - 1.65, .6); im = live_(im); return C(im, None, "This man|changed my life!") if t_ < L['life'].end + .12 else im
     if name == 'ad': return live_(advert(t))
     if name == 'one':
         im = live_(one(t, L['am'], t_)); q = 190                                               # his answer stands clear of the thumb
@@ -274,9 +281,10 @@ def frame(g):
     if name == 'off':                                          # she presses it shut with both hands; it fights back
         p = sm((t - .16) / .1); w = Warp(); w.squeeze(462, 780, 1010, 190, 1 - .055 * p - .03 * p * math.sin(t * 46), anchor=.5, give=.5); im = w.do(ruby(R25, None, t, nod=16 * spring(t, 2.4, 5) + 3 * p * math.sin(t * 52), tilt=1.1 * p * math.sin(t * 40), dart=-9 * sm((t - .3) / .07) + 18 * sm((t - .6) / .07), ear=16 * spring(t, 2.4, 2.4), ey=EYH, worry=1.2 * p, push=1.03 + .05 * sm(t))); return live_(im, False)
     if name == 'wont':                                         # the hands go: the smile springs back, wider than before
-        v = t_ - L['off'].t0; q = 1 - math.exp(-t * 7) * math.cos(t * 34); im = ruby(FHU, LIPH, t, L['off'], t_, grip=True, wide=.62 + .44 * min(1.1, q), tall=.70 + .45 * min(1.15, q), worry=1.2, nod=10 * spring(t, 2.6, 4), tilt=-1.5 * sm((v + .05) / .15) + 2.7 * sm((t - 1.55) / .15), ear=14 * spring(t, 2.2, 2.2), dart=-9 + 18 * sm((t - .2) / .07) - 18 * sm((t - 1.42) / .07) + 9 * sm((t - 1.75) / .07), ey=EYH, push=1.03, amp=1.15)
+        if t_ >= SNAPB: return live_(smile_(t_ - END, 0. if t_ < SNAPB + .07 else 1.))
+        lp = LAMP - a; on = t_ >= LAMP and not .03 < t_ - LAMP < .07; v = t_ - L['off'].t0; q = 1 - math.exp(-t * 7) * math.cos(t * 34); im = ruby(FHU, LIPH, t, L['off'], t_, grip=True, wide=.62 + .44 * min(1.1, q), tall=.70 + .45 * min(1.15, q), worry=1.2, nod=10 * spring(t, 2.6, 4) - 16 * spring(t - lp - .04, 2.4, 6), tilt=-1.5 * sm((v + .05) / .15) + 1.5 * sm((t - 1.55) / .15), ear=14 * spring(t, 2.2, 2.2), dart=-9 + 18 * sm((t - .2) / .07) - 9 * sm((t - 1.42) / .07) - 13 * sm((t - lp - .05) / .06), ey=EYH, push=1.03 - .01 * sm((t - lp) / .25), amp=1.15, eyes=0. if t_ > SNAPB - .05 else 1.)
         def sweat(c): z = (t - .35) / 1.5; tears(c, ((655, 560 + 190 * z * z),)) if 0 < z < 1 else None
-        im = ink(im, sweat); im = star(im, 520, 790, 62, t - (END - SH[-1][1] - .1), .85); im = live_(im, False); return C(im, None, "It won't turn off.") if L['off'].t0 - .05 <= t_ < END - .12 else im
+        im = ink(im, sweat); im = live_(im, on); return C(im, None, "It won't turn off.") if L['off'].t0 - .05 <= t_ < LAMP + .03 else im
 
 
 def sound():
@@ -285,11 +293,11 @@ def sound():
     def tone(f, d, dec, f2=None): z = np.arange(int(d * SR)) / SR; f_ = f if f2 is None else f + (f2 - f) * z / d; return np.sin(2 * np.pi * np.cumsum(np.broadcast_to(f_, z.shape)) / SR) * np.exp(-z * dec)
     def noise(d, dec, lo, hi): z = np.arange(int(d * SR)) / SR; return sg.sosfilt(sg.butter(2, [lo, hi], 'band', fs=SR, output='sos'), rng.normal(size=len(z))) * np.exp(-z * dec)
     for k, l in L.items(): add(vo, l.t0, sg.resample_poly(l.a, 2, 1) * {"am": 1.1, "ceil_B": 1.25}.get(k, 1.))
-    m = subprocess.run(['ffmpeg', '-v', 'error', '-i', S2 + '/music-bank/ruby/good-morning-ruby-theme-a.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout; m = np.frombuffer(m, np.float32).astype(float); m = np.tile(m, int(np.ceil((n + SR) / len(m))))[:n + SR]; m /= np.sqrt((m ** 2).mean()); low = sg.sosfilt(sg.butter(2, 420, 'low', fs=SR, output='sos'), m)
-    on = np.ones(n + SR); on[int(A['off'][0] * SR):] = 0; on[n:] = 1; fu = np.zeros(n + SR); fu[int(A['funeral'][0] * SR):int(A['funeral'][1] * SR)] = 1; k = np.ones(1200) / 1200; on, fu = np.convolve(on, k, 'same'), np.convolve(fu, k, 'same'); env = np.convolve((np.abs(vo) > .01).astype(float), np.ones(9600) / 9600, 'same'); duck = 1 - .55 * np.clip(env * 1.6, 0, 1)
+    m = subprocess.run(['ffmpeg', '-v', 'error', '-i', S2 + '/music-bank/ruby/good-morning-ruby-theme-a.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout; m = np.frombuffer(m, np.float32).astype(float); m = m / np.sqrt((m ** 2).mean()); m_ = m; m = np.tile(m, int(np.ceil((n + SR) / len(m))))[:n + SR]; low = sg.sosfilt(sg.butter(2, 420, 'low', fs=SR, output='sos'), m)
+    on = np.ones(n + SR); on[int(A['off'][0] * SR):int(LAMP * SR)] = 0; th = len(m_); m[int(LAMP * SR):n] = m_[th - (n - int(LAMP * SR)):]; m[n:] = m_[:len(m) - n]; fu = np.zeros(n + SR); fu[int(A['funeral'][0] * SR):int(A['funeral'][1] * SR)] = 1; k = np.ones(1200) / 1200; on, fu = np.convolve(on, k, 'same'), np.convolve(fu, k, 'same'); env = np.convolve((np.abs(vo) > .01).astype(float), np.ones(9600) / 9600, 'same'); duck = 1 - .55 * np.clip(env * 1.6, 0, 1)
     music = (m * on * (1 - fu) * .032 + low * (1 - on) * .016) * duck; ting_ = lambda g=1.: g * (tone(2637, .7, 7) + .6 * tone(3951, .7, 9) + .3 * tone(5274, .7, 12)); add(music, 0, np.zeros(1))
     z = np.arange(int(1.6 * SR)) / SR; org = sum(np.sin(2 * np.pi * f * z) + .4 * np.sin(4 * np.pi * f * z) for f in (146.8, 174.6, 220.)) * np.minimum(1, z * 12) * np.minimum(1, (1.6 - z) * 12); add(au, A['funeral'][0], .022 * org)
-    click = lambda up: np.concatenate([.5 * tone(2300 if up else 1500, .02, 160), .35 * tone(900 if up else 520, .05, 70)]); add(au, 0, .4 * click(1)); add(au, A['off'][0], .6 * click(0)); add(au, A['off'][0] + .03, .10 * noise(.12, 40, 300, 2500))
+    click = lambda up: np.concatenate([.5 * tone(2300 if up else 1500, .02, 160), .35 * tone(900 if up else 520, .05, 70)]); add(au, LAMP, .5 * click(1)); add(au, LAMP + .03, .06 * tone(420, .4, 1.5, 1500)); add(au, SNAPB + .03, .10 * tone(700, .06, 40, 1500)); add(au, A['off'][0], .6 * click(0)); add(au, A['off'][0] + .03, .10 * noise(.12, 40, 300, 2500))
     add(au, .04, ting_(.10)); add(au, .30, .05 * tone(1800, .3, 1, 4200)); [add(au, CR + d, g * noise(.16, 34, 1800, 9000)) for d, g in ((0, .55), (.07, .4), (.14, .35))]; add(au, CR, .35 * tone(190, .1, 40)); [add(au, CR + .2 + i * .06, .05 * tone(f, .12, 40)) for i, f in enumerate((4100, 5200, 3700, 4600))]
     add(au, A['two'][0] + 1.65, ting_(.05)); o_ = A['one'][0]; add(au, o_ + 1.50, .20 * noise(.14, 20, 900, 6000)); add(au, o_ + 1.62, .14 * tone(300, .08, 40, 150)); add(au, o_ + THUMB, .13 * tone(520, .1, 28, 980)); add(au, o_ + THUMB + .12, ting_(.09)); b = A['photo'][0]; [(add(au, b + d, .30 * tone(2600, .03, 120)), add(au, b + d + .02, .34 * noise(.09, 34, 1500, 9000)), add(au, b + d + .05, .05 * tone(3200, .5, 5, 900))) for d in (SNAP, POP, SNAP3)]; add(au, b + POP - .28, .05 * tone(180, .28, 1, 420)); add(au, b + POP, .30 * tone(260, .22, 10, 760) + .12 * tone(520, .22, 12, 1500)); [add(au, b + POP + .34 + i * .15, .26 * tone(700, .05, 70)) for i in range(3)]; add(au, b + SNAP3 + .05, ting_(.08))
     q = A['ad'][0]; [(add(au, q + CUTS[i], .16 * noise(.10, 30, 900, 7000)), add(au, q + CUTS[i] + .03, .22 * tone(f, .12, 24, f * 1.5))) for i, f in enumerate((520, 660, 780))]; q += CUTS[3]; add(au, q - .06, .09 * noise(.08, 40, 2500, 9000)); [add(au, q + .22 + d, g * tone(f, .5, 9)) for d, f, g in ((0, 1568, .10), (.09, 2093, .12))]; add(au, q + PRESS, .5 * click(1)); add(au, q + PRESS + .05, ting_(.06))
