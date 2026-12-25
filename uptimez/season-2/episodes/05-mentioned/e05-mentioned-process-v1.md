@@ -235,3 +235,5 @@ v9 moved Don's mouth on the hall TV with no sound under it (5.8-6.6 s): it read 
 Master v10 (25 Dec, his "proceed, gal daugiau emocijos reikia YOU ARE DON?"): §18's TV line, and the recognition replayed. Measured: Otto's old take fell on "Don" (125 to 80 Hz). New "You are... Don?!" / "From TV!" climbs into the name (`e05_otto_lift_v1.py`, pyworld); he is 16% bigger, crouches, jumps on DON, his painted shout holds, the camera pushes in, the name gets its own big bubble (`offcard(big=)`). Cuts: 2t 5.5, 2e 6.3, 2f 6.9, still 26 s. Loop gate PASS, 780 frames, -15.8 LUFS, -2.7 dBFS. "Don" is heard as "done"/"Dawn"; the bubble carries it.
 
 Master v11 (25 Dec, his idea 10:14, his "A" 10:20): Ruby says "We mentioned Don." (was "Don.") at 18.49, .2 s after the money lands, then "And now, the weather." at 19.57. The word goes Ruby (sold), Pam (0 to 1), robot (MENTIONED: DON.). Only drawings 269-307 changed. Caption: `e05_cap_mentioned_v1.py`.
+
+Master v12 (25 Dec, his "Tvarkom"): the crushed bundle's top edge was cut off by our own mask for two drawings (277, 278; 18.47-18.6 s); the mask goes up to y 690. Nothing else changed.
