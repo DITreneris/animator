@@ -1950,3 +1950,20 @@ Tomas: "čia yra blogos rankos ir Don ir Client" (the board's medium shots 2.3, 
 8. **A shared file changed for a new film: redraw the closed one and compare.** Loop 1's 538 drawings were byte-identical after the hand banks grew. Heavy renders one at a time: two in parallel ran out of memory.
 9. **A cover's empty top has a floor.** A reviewer asked for 40–50 % less space above the title; the app's controls and the profile grid take the top 240 px, so the title went up 35 px and the camera came a tenth closer. Canon details he took for faults (the ketchup, Father's lean) stay.
 10. **Draw the whole film in one process before merging.** 8.4b put back a label's drawing function it had kept at import, so 11.4's "HAND OF THE CEO" lost its lean, but only when both were drawn in one run; the approved film had been drawn in parts. A shot that patches a function restores what it found at the call, not what it saw at import.
+
+---
+
+## 313. *Ruby TV 1* (Dr. Otto): "final" three times, and every fault after the first was in a frame I had looked at (24–25 Dec)
+
+The film was sent as final and Tomas found the rest: Ruby's arm running into Otto's coat (0:06), then two blue fingers in my own "fixed" still, then a line of small print nobody could explain. Film: `uptimez/season-2/ruby-tv/01-otto/film/`.
+
+1. **A cut-out is checked against its source, not by eye in the shot.** Two of Ruby's fingers had been marked as gaps, so the coat showed through. Lay every cut figure on a flat magenta ground, zoom the hands, and list every place where the source has skin or cloth and the cut is empty.
+2. **What stood behind a figure is drawn, never filled in by inpainting.** The fill looked fine while she stood still; when her arm moved it uncovered smears and the stubs of his fingers.
+3. **Lips come from the voice's own sound lengths** (`times.py`), not from loudness or guessed times, and from drawn mouths, not a squashed grin.
+4. **Two people in one frame are sized by their heads**, hair or hat to chin. By eye and by full height both failed.
+5. **The script is read aloud as one text before the voices are made.** "I trust my dentist." / "I am." did not answer each other; nobody noticed until the film was cut.
+6. **A joke in small print needs its star in the line above it and time on screen.** "*Two teeth." came after its line had gone. It was taken out.
+7. **A loop seam is a story beat, not a cross-fade.** LIVE goes on again, she sees the lamp, blinks, and is frame 0's smile; the last frames are drawn by the opening's own function with negative time. Measure it: last to first frame no bigger than a normal step, and no silence before the join.
+8. **A word cut to a picture needs about 0.45 s.** 0.28 s was too short to read. The pause goes into silence the take already has.
+9. **Faces count in the dead zones too**, not only captions: two of them stood under the app's buttons.
+10. **"Tinka" can be for another thing.** Ask which one before writing "approved" and pushing.
