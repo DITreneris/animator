@@ -17,10 +17,11 @@ TALK_KEY = {"M": 0, "F": 1, "U": 1, "C": 1, "E": 1, "A": 2, "O": 2}   # as rv_do
 LEAD = 2                                                              # frames the mouth leads the sound
 
 
-def phones(text):
+def phones(text, ipa=None):
+    """ipa: the line's own phonemes when the engine's reading is wrong (RECORD! as the verb)."""
     import sound_iwry as si
     out = []
-    for ch in si.K.tokenizer.phonemize(text, "en-us"):
+    for ch in (ipa or si.K.tokenizer.phonemize(text, "en-us")):
         if ch == "ː" and out:
             out[-1][1] += 1.0
         elif ch not in SKIP:
@@ -40,13 +41,13 @@ def talk_keys(take, text, t0, n_frames):
     return np.array([TALK_KEY.get(c, 0) for c in viseme_codes(take, text, t0, n_frames)])
 
 
-def viseme_codes(take, text, t0, n_frames):
+def viseme_codes(take, text, t0, n_frames, ipa=None):
     """per-frame viseme code ("" = rest, M C E A O U F), for a library of mouths (Mom M065-M080)."""
     keys = [""] * n_frames
     ts, te = voiced_span(take)
     ts += t0; te += t0
     s0, s1 = int(round(ts * GRID)), max(int(round(te * GRID)), int(round(ts * GRID)) + 1)
-    ph = phones(text); total = sum(w for _, w in ph)
+    ph = phones(text, ipa); total = sum(w for _, w in ph)
     bounds, acc = [], 0.0
     for code, w in ph:
         bounds.append((acc / total, (acc + w) / total, code)); acc += w

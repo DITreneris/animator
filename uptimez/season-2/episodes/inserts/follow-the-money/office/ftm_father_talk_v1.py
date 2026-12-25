@@ -43,6 +43,62 @@ def mouth(img, shot, code):
     return (out * (1 - a) + lay[..., :3] * a).clip(0, 255).astype(np.uint8)
 
 
+# ---- v2 (25 Dec, Tomas: "dad is talking not good"): the library's purple outline and pink lips read as stuck on;
+# at the push-in they are 1.35x bigger. Opt-in: mouth_v2(); mouth() above is unchanged.
+SCALE_V2 = 1.35
+
+
+def _paint_colours(img, shot):
+    """the painted mouth's own colours on this still: its line ink (the darkest 3%) and its inside (the next band)."""
+    s = SHOTS[shot]
+    x, y = s["c"]; ex, ey = s["erase"]
+    reg = img[y - ey - 4:y + ey + 4, x - ex - 6:x + ex + 6].reshape(-1, 3).astype(np.float32)
+    lum = reg.sum(1); o = np.argsort(lum)
+    ink = np.median(reg[o[:max(3, len(o) // 30)]], 0)
+    inside = np.median(reg[o[len(o) // 30:len(o) // 8]], 0)
+    inside = np.minimum(inside, ink + 35)               # a closed painted mouth has no dark inside to sample
+    return ink, inside
+
+
+def _recolour(lay, ink, inside, skin):
+    """purple outline -> the painting's ink, maroon inside -> its inside, pink lips -> a shaded lip of its skin;
+    teeth (near white) stay."""
+    b, g, r, a = [lay[..., i].astype(np.float32) for i in range(4)]
+    out = lay[..., :3].astype(np.float32).copy()
+    white = (b > 170) & (g > 170) & (r > 170)
+    dark = (b + g + r) < 170
+    pink = (r > 180) & (g > 90) & ~white
+    line = ~white & ~dark & ~pink
+    out[line] = ink; out[dark] = inside
+    out[pink] = skin * np.array([0.78, 0.74, 0.86])
+    return np.dstack([out, a]).clip(0, 255)
+
+
+def mouth_v2(img, shot, code):
+    s = SHOTS[shot]
+    out = img.astype(np.float32)
+    cx, cy = s["cheek"]; skin = np.median(img[cy - 2:cy + 3, cx - 2:cx + 3].reshape(-1, 3), 0).astype(np.float32)
+    ink, inside = _paint_colours(img, shot)
+    zone = np.zeros(img.shape[:2], np.uint8)
+    cv2.ellipse(zone, s["c"], (s["erase"][0] + 7, s["erase"][1] + 4), -s["ang"], 0, 360, 1, -1)
+    dark = (np.abs(img.astype(np.float32) - skin).sum(2) > 90).astype(np.uint8) * zone
+    e = cv2.dilate(dark, np.ones((7, 7), np.uint8)).astype(np.float32)
+    e = cv2.GaussianBlur(e, (0, 0), 2)[..., None]
+    out = out * (1 - e) + skin * e
+    k = (TALK.get(code, 2), shot, "v2")
+    if k not in _C:
+        im = cv2.imread(os.path.join(LIB, "FT%02d_mouth.png" % TALK.get(code, 2)), cv2.IMREAD_UNCHANGED)
+        im = _recolour(im, ink, inside, skin).astype(np.uint8)
+        c0, c1 = CELL_MOUTH; sx, sy = s["sx"] * SCALE_V2, s["sy"] * SCALE_V2
+        M = np.float32([[sx, 0, s["c"][0] - sx * c0], [0, sy, s["c"][1] - sy * c1]])
+        R = cv2.getRotationMatrix2D(s["c"], s["ang"], 1.0)
+        M3 = np.vstack([R, [0, 0, 1]]) @ np.vstack([M, [0, 0, 1]])
+        _C[k] = cv2.warpAffine(im, M3[:2].astype(np.float32), (1080, 1920), flags=cv2.INTER_AREA)
+    lay = _C[k].astype(np.float32)
+    a = lay[..., 3:4] / 255
+    return (out * (1 - a) + lay[..., :3] * a).clip(0, 255).astype(np.uint8)
+
+
 if __name__ == "__main__":
     L = lambda f: cv2.resize(cv2.imread(os.path.join(HERE, f)), (1080, 1920), interpolation=cv2.INTER_AREA)
     rows = []

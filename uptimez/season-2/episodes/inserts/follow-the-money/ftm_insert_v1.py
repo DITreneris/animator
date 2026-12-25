@@ -41,21 +41,40 @@ def shutter():
     return np.concatenate([a, np.zeros(int(0.03 * SR)), b]) * 0.08
 
 
+# "RECORD!" is an order: the verb, re-CORD. Kokoro reads the lone word as the noun (REC-ord), so the line is given
+# as phonemes, the British verb the engine itself gives in "We must record!" (Mom is voice F, en-gb).
+IPA = {"RECORD!": "ɹɪkˈɔːd!"}
+
+
+def mom_line(txt):
+    import sound_bc as bc, sound_on as so, sound_iwry as si
+    if txt not in IPA:
+        return bc.mom_shout(txt)
+    fem, male, share, sp, lang, _ = so.MOMS2["F"]
+    a, sr = si.K.create(IPA[txt], voice=so.blend(fem, male, share), speed=sp * 0.9, lang=lang, is_phonemes=True)
+    a = np.asarray(a, np.float64)
+    a = np.interp(np.linspace(0, len(a) - 1, int(len(a) * SR / sr)), np.arange(len(a)), a)
+    idx = np.where(np.abs(a) > 0.01)[0]
+    a = a[max(0, idx[0] - 600):idx[-1] + 2400]
+    return so.shout_hard(so.age(a), drive=5.5, strain=1.2)
+
+
 def build():
     import sound_bc as bc, dh_voices as dv, ftm_report_anim_v1 as RA
     sys.path.insert(0, P("hall")); sys.path.insert(0, os.path.join(HERE, "..", "..", "running-gags"))
     sys.path.insert(0, P("office"))
     import ftm_mom_talk_v1 as MT, gemini_talk as GT, ftm_father_talk_v1 as FT
     FSHOT = {"office/ftm08_take5.jpg": "take5", "office/08_talk_to_him_picked.png": "talk", "office/02_be_polite_lifted.png": "polite"}
-    frames, events = [], []
+    frames, events, starts = [], [], {}
     t0 = 0.0
     for f, sec, ev in SHOTS:
+        starts[f] = t0
         img = L(f); n = int(round(sec * FPS)); shot = [img] * n
         for t, kind, txt in ev:
             events.append((t0 + t, kind, txt, sec))
             if kind == "mom":                                 # her mouth from the canon library, by the take's visemes
-                take = np.asarray(bc.mom_shout(txt), np.float64)
-                codes = GT.viseme_codes(take, txt, t, n)
+                take = np.asarray(mom_line(txt), np.float64)
+                codes = GT.viseme_codes(take, txt, t, n, IPA.get(txt))
                 shot = [MT.mouth(img, c) for c in codes]
             if kind == "father" and f in FSHOT:               # his mouth from the Father faces library (talk sheet)
                 take = np.asarray(dv.father_line(txt), np.float64)
@@ -72,7 +91,7 @@ def build():
         if kind == "father":
             a = np.asarray(dv.father_line(txt), np.float64) * 1.6
         elif kind == "mom":
-            a = np.asarray(bc.mom_shout(txt), np.float64) * 1.3
+            a = np.asarray(mom_line(txt), np.float64) * 1.3
         elif kind == "beep":
             a = beep()
         elif kind == "shutter":
@@ -83,6 +102,9 @@ def build():
             a = np.convolve(np.frombuffer(raw, np.float64), np.ones(24) / 24, "same") * 0.12
         s = int(t * SR); e = min(N, s + len(a)); mix[s:e] += a[:e - s]
     s = int(t_rep * SR); mix[s:s + len(rep_mix)] += rep_mix[:N - s]
+    if os.environ.get("FTM_SFX", "1") == "1":                  # hall and street effects, synthesised (ftm_street_sfx_v1)
+        import ftm_street_sfx_v1 as SX
+        mix += SX.layer(N, starts)
     mix += np.random.default_rng(11).normal(0, 0.002, N)        # room tone
     return frames, mix[:int(len(frames) / FPS * SR)], t_rep
 

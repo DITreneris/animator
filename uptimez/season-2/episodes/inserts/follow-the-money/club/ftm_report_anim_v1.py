@@ -84,7 +84,12 @@ def env_open(a, at, fr):
     return o
 
 
-def build():
+def build(tv_src=None, tv_t0=None, tv_len=None):
+    """tv_src/tv_t0: another clip on the club TV (v2: Ruby's show); tv_len: seconds of it, then its last frame holds
+    and its sound stops (opt-in; the defaults draw and mix exactly as v1)."""
+    src = AD if tv_src is None else tv_src
+    t0 = AD_T0 if tv_t0 is None else tv_t0
+    nf = TOTAL if tv_len is None else int(round(tv_len * FPS))
     c1, c2, f1 = takes()
     t_c1 = 0.25; t_c2 = t_c1 + len(c1) / SR + 0.35
     b0 = (N["a"] + N["zin"] + N["tv"] + N["zout"]) / FPS; t_f1 = b0 + 0.35
@@ -117,7 +122,7 @@ def build():
         if BLINK[0] and g in blink_c:
             f = over(f, *BLINK[0])
         B.append(f)
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(AD_T0), "-i", AD, "-frames:v", str(TOTAL), "-f", "rawvideo",
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-i", src, "-frames:v", str(nf), "-f", "rawvideo",
                           "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
     tv = list(np.frombuffer(raw, np.uint8).reshape(-1, 1920, 1080, 3))
     plate = cv2.imread(P("../office/ad_14s.png"))
@@ -126,9 +131,12 @@ def build():
 
     # mix: the ad's sound as a TV in the room (low, dull) except while it fills the frame; voices dry on top
     L = int(TOTAL / FPS * SR)
-    adw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(AD_T0), "-i", AD, "-t", str(TOTAL / FPS), "-vn", "-ac", "1",
+    adw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-i", src, "-t", str(nf / FPS), "-vn", "-ac", "1",
                           "-ar", str(SR), "-f", "f64le", "-"], capture_output=True).stdout
-    ad = np.frombuffer(adw, np.float64)[:L]; ad = np.pad(ad, (0, L - len(ad)))
+    ad = np.frombuffer(adw, np.float64)[:L].copy()
+    if tv_len is not None:                                   # the TV's sound stops with its picture
+        k = min(len(ad), int(0.05 * SR)); ad[len(ad) - k:] *= np.linspace(1, 0, k)
+    ad = np.pad(ad, (0, L - len(ad)))
     dull = np.convolve(ad, np.ones(24) / 24, "same")         # a room's TV: the highs gone
     t = np.arange(L) / SR
     za, zb = TIMING["a"], TIMING["a"] + TIMING["zin"]

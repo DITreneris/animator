@@ -142,3 +142,51 @@ Proposed build (code, only the changed area taken from each take):
 - **FTM-15 talk mouths** (`order_ftm15_talk_mouths.txt`): Father's closed mouth for take 5 and open mouths for "Talk to him." and "Be polite."; Mom's closed mouth for after "RECORD!". Mouth boxes only, as FTM-12.
 - **Talk mouths, the series' way (24 Dec, Tomas: "we have lip-sync practice and expressions"; canon uptimez `docs/mom-faces-library-v1.md`, `docs/rules-lipsync.md`):** `running-gags/gemini_talk.py` gives per-frame visemes from the take (Kokoro phonemes over the voiced span, 12 fps grid, 2 frames lead) and the closed/half/open key for Gemini talk triples. **Mom** now talks with the canon library mouths M065-M080 (`hall/ftm_mom_talk_v1.py`: laid by her glasses, turned with her head, her painted shout covered with her cheek's skin), in the insert. **Father** has no faces library in the canon yet, so FTM-15a-c (talk triples for the office) stand; 15d dropped. Note: Kokoro says "RECORD!" as the noun (REC-ord).
 - **Father talks (24 Dec):** the new Father faces library (`gemini-orders/father-faces/`, talk sheet FT01-FT16) gives his office mouths by viseme (`office/ftm_father_talk_v1.py`); FTM-15 a-c no longer needed.
+
+## Sound pass, 24 Dec (after the whole cut v1)
+
+- "RECORD!" is the verb (re-CORD): Kokoro reads the lone word as the noun, so `ftm_insert_v1.IPA` gives the line as
+  phonemes `ɹɪkˈɔːd!` (the engine's own British verb from "We must record!"); her mouths follow the same phonemes
+  (`gemini_talk.viseme_codes(..., ipa=)`; other callers unchanged). Tomas: "tinka".
+- Hall and street effects, all SYNTHESISED (`ftm_street_sfx_v1.py`, steps and rustle from `cs_sfx`): the Client's
+  steps out of the hall, a far city bed with one passing car under the street and Zoe, his steps to the poster, the
+  handle's creak in the hidden hand, a rustle as the bag lifts, Cain's heavier steps going away, the bag set down at the
+  kiosk. Each effect 12-22 dB over the bed; the layer at GAIN 0.45 (at 1.0 the mix fell to -16.8 LUFS).
+  Switch: `FTM_SFX=0`. Real recordings by Tomas would replace them by the same names.
+- Not checked: no speech recognition (its model host is not reachable here); nobody has heard the mix.
+
+## v2 (24 Dec evening): Ruby's show as the spine (`ftm_insert_v2.py`, board first)
+
+Tomas: open on Ruby's show (Suzan: Cain wants a handshake record), Father watches it and gives the order, back to the
+show later. Clip `ruby/ruby_tv_2_suzan.mp4` (his `Ruby_TV_2_Suzan_final.mp4`), times in `ftm_ruby_v1.py`. Cut at
+4,999: the handle handshake behind the poster is the 5,000th; the club TV lands on 5,000 and confetti; the end is Suzan
+"He never shakes mine." Built: the opening, the office TV showing the show (all four office shots), the zoom out of the
+TV (dad-report move backwards), the handle shake in code (`street/ftm_handle_shake_v1.py`), the club report on the
+show (`ftm_report_anim_v1.build(tv_src=, tv_t0=, tv_len=)`, defaults unchanged).
+**Picked (Tomas 24 Dec): the kiosk shot and Zoe's photo move to the next episode** (Zoe "is already shot"); the street
+ends on Cain walking off with the bag. Board 35.5 s. Still open: "Talk to him." and the hall's length (trim proposals).
+**Trim (Tomas 24 Dec, "trumpinam"):** "Talk to him." cut (office: "Meet him." then "Be polite."); the hall 4.5 -> 3.2 s
+(Mom 1.2, the robot 0.7, the Client leaving 1.3; his steps fit the shot). Board 32.0 s. Mom's "RECORD!" tail runs
+0.06 s into the robot shot (same hall).
+
+## v2 pass 2 (25 Dec): close-ups, bubbles, sound (Tomas: "dad is talking not good, no bubbles, zoom in, long frames without talking and sound")
+- **Father's first line is "Visit him."** (Tomas picked option 3 of 4; "Meet him." did not come out clean in the voice).
+- Office: push in 1.35x on Father for each line (0.45 s, then the line); mouths `ftm_father_talk_v1.mouth_v2`
+  (the library layers recoloured to the painting's own ink and inside, 1.35x; v1 mouth() unchanged).
+- Bubbles (`ftm_bubbles_v1.py`, speech.draw + speech_gate): Father x2, Mom, the Client x2 all `below`
+  (no wall beside any face; measured), all pass the gate. The club: push 1.4x on the Client for his lines, then one
+  move from him into the TV. **Father's "Good." has no place** (glass and money on his chest, the glass and the
+  Client's shoulder on his left, the bodyguard on his right): open, options to Tomas.
+- Sound: the office TV 0.12 -> 0.35; the show's montage music (no words) as a score under the hall and the street,
+  rising to the shake; a counter click on each pump (synthesised); the club bed after the TV stops (was silence).
+- Street trimmed 1.5/1.0/1.5 -> 1.0/0.6/1.0. Board 30.4 s.
+- Father's voice: four versions sent (father_voices.mp4), pick open.
+- **"Good." gets its bubble (Tomas 25 Dec "make a bubble good"):** a cut from the club wide to the medium shot at
+  the lamp (`club/closeups/ms_table_lamp_father_oo`, FTM-12 take 8, used nowhere else; his painted mouth is the round
+  "oo"), cropped (40, 150, 1000, 1778) so the TV's old ad at the top is out; `below`, the head measured on the frame
+  (the gate's circle was too small for his long face). The close-up of the glass stays E14's (variant B).
+  All six bubbles pass speech_gate. Board 30.4 s.
+- **Father's voice (25 Dec, Tomas "choose the best voice"): version 2**, his Daddy's Home voice B slower and lower
+  (0.76, -4 st), set in this insert only (dh_voices unchanged). The office shots go to 2.3 s so each line ends in
+  its own shot. Render `ftm_insert_v2.mp4`: 936 frames (31.2 s), -15.9 LUFS, peak -1.7 dB after a sound-only remux
+  (the first mix measured -16.5). The street now -18..-27 dB (was -29..-36), no dead spots in the club.
