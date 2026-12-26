@@ -5,7 +5,7 @@ Start with **`wom-process-v1.md`**: state, changes, clashes, order of work, open
 | File | What |
 |---|---|
 | `wom-canon-review-v1.md` | the scripts against STORYLINE, the ledger, the locked sets and E03–E13 |
-| `scripts/wom-01-otto-script-v7.md` | **#1 "Dr. Otto", finished film** (37.9 s loop, approved 26 Dec): `wom_01_cut_v2.py`, covers `cover_otto_v1.py`; `wom_01_alive.py` moves parts of a finished drawing (heads, lamp, fingers, pupils, blinks) and is reusable; the mouth and the bagel sale are on the shelf `runway/reusable/`; v4-v6 are history, `wom_01_cut_v1.py` is the first rough |
+| `scripts/wom-01-otto-script-v7.md` | **#1 "Dr. Otto", finished film** (37.9 s loop, approved 26 Dec): `wom_01_cut_v2.py`, cover A "OPEN WIDE." (`cover_otto_v1.py`), YouTube text `scripts/wom-01-otto-release-v1.md`, reusables in DITreneris/uptimez `docs/reuse-dr-otto-v1.md`; `wom_01_alive.py` moves parts of a finished drawing (heads, lamp, fingers, pupils, blinks) and is reusable; the mouth and the bagel sale are on the shelf `runway/reusable/`; v4-v6 are history, `wom_01_cut_v1.py` is the first rough |
 | `scripts/wom-0N-*-script-v1.md` | the six scripts (generated) |
 | `wom-lines-v1.md` | every line on one sheet, for picking (generated) |
 | `wom-orders-v1.md` | hands and rooms, counted (generated) |
