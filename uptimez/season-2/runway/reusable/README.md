@@ -19,6 +19,9 @@ Look here before ordering or drawing a shot. Every folder has a README with size
 | `ruby-tv/01-otto/film/otto_props.py` | the ceiling slab, its hole and halves, crumbs, the coffin, the broken lens |
 | `ruby-tv/01-otto/film/film.py`, `smile_`, `LAMP` | the loop's end: LIVE goes on again, she blinks, frame 0 |
 | `ruby-tv/01-otto/film/ad/` | Tomas's Gemini pictures: Otto waves, brushes, hands up; BOOK NOW; Benny with and without the smile |
+| `ruby-tv/03-dad/money_tower.py` | a tower of banknotes that leans, slides and falls into a pile of the same notes; single notes; `LOOSE`, `SHADE` |
+| `ruby-tv/03-dad/sheet_money.py` | the Golden Lion table on air: booth wall, table with the carved lion front, Dad's eyes and brow |
+| `ruby-tv/03-dad/gemini/` | Tomas's Gemini pictures: Dad lays a note, holds one, sweeps, holds the microphone out; Ruby lays a note, pushes with one finger |
 
 ## Adding one
 Tomas's yes first. Then a folder, a README, a row here.
