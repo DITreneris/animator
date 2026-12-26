@@ -1,0 +1,7 @@
+Dr. Otto 4a, the bagel sale. Runway, Seedance 2.6, 720p, 4 s, no audio = 128 credits. First frame: board/wom01/08_4a.png. Run 25 Dec 17:53 on his "paleisk" (task 41dadee2-7f54-4cca-a981-d6b4dacdf6a7); the take is good, on the shelf: runway/reusable/bagel-sale/
+
+Flat 2D cartoon, paper cut-out style, thick dark-brown outlines, flat colours, no shading. Locked static camera, no zoom, no pan.
+From 0 s the man in the green jacket closes his raised hand on the bagel that lies on the counter, lifts it and brings it down to his mouth in one smooth move, done by about 1.2 s. His head tips a little toward it.
+At about 1.0 s the baker in the white cap looks down at his own open, empty palm, then up at the man, and keeps the palm out. From 2 s he wiggles his fingers once, waiting to be paid. The man does not notice and goes on eating.
+The hanging lamp sways slightly. The woman with the blonde ponytail taps one foot, her ponytail moves a little. The woman in purple leans to the side once to look at the counter.
+Everybody stays where they stand. Keep all faces, hands with their fingers, clothes, the watch, the kiosk, the sign and its letters exactly as drawn. Only one bagel leaves the counter; the bagels in the glass case and on the shelves stay. No new people, no new objects, no text changes.
