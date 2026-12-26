@@ -40,9 +40,34 @@ Two characters, or two limbs of one, never start on the same frame: 2–4 frames
 - The sound on the contact frame or one frame after, never before ([`rules-sound.md`](rules-sound.md)).
 - Do not cut on the contact frame: contact, hit-stop, then the cut in the settle, or the reaction 4–8 frames later.
 
+## 7. Life in a hold is never a loop (One Star V33m, lesson 309)
+
+- People: no hand-held camera, no sway cycle. The speaker moves on the loud syllables of the take and is calm between words; breath is slow (~3.5 s) and in the chest only.
+- Camera: still on people; a motivated move only (a snap on a hit, a push on a reveal). An insert gets one slow push one way, 5–6 % over its length; 3 % reads as frozen to `motion_gate.py`.
+- In-betweens between two painted keys are smears on a real key, never a 50 % blend (it shows two limbs). No in-between across a camera cut.
+- A motion pass is opt-in per shot and checked frame by frame against the last approved render: untouched shots must stay identical.
+
 ## 5. Twos and ones (open: Tomas picks on a motion test)
 
 Characters stepped on twos (`f - f % 2`), the camera, shakes and strikes on ones. Smooth 30 fps interpolation of flat puppets reads as motion graphics; stepped poses read as a cartoon. Not decided for this series.
+
+## 5b. The body, not the arm (23 Dec, lesson 311)
+
+A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squashed`, `sleeve`; tables `BOW`, `WALK`, `HIT`), written up in DITreneris/uptimez `docs/acting-v1.md`. A front-view figure that slides in is walked in instead. A bow needs about 1 s to read as a gag.
+
+## 5c. Every spoken shot gets one move, and the whole figure makes it (25 Dec, lesson 312)
+
+- A shot where only the mouth moves reads as a slide show. One move of the body per spoken shot: pose to pose, then a hold (section 7: never a cycle).
+- `uptimez/src/dh_act2.py` bends a finished figure from the hip, the head later: `KEYS` per shot, `MARGIN` for a camera closer than the film's. For any other film: DITreneris/uptimez `src/lean.py`, with six ready curves, and `src/cams.py` for the camera.
+- Clothes, collar, zip, face and anything stuck on the figure take the same bend. After wrapping a drawing function, find every other name it is reached by, and look at each acted shot at full size.
+- A press: a target at the height of his hand, the arm over several drawings, contact, the thing gives way and springs back, and only then its answer (`dh_press2.py`).
+
+## 5d. Cuts and cameras (24 Dec, lesson 312)
+
+- The same person on both sides of a cut: one camera, or a move of it instead of the cut. Another person: at least ×1.3 closer or wider.
+- A changed camera is compared with both neighbours, not only looked at alone.
+- A new scene in the same room is carried in by the camera (a pan of about 0.7 s). Whoever is there is already at work, and speaks only after the camera arrives.
+- A shot whose camera moves is drawn 30 a second, its people still 12 (`dh_cam2.py`).
 
 ## 6. Checking
 
@@ -50,7 +75,8 @@ Characters stepped on twos (`f - f % 2`), the camera, shakes and strikes on ones
 2. A motion test of the hardest bar at 540 px before the full render (on "render").
 3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths.
 4. The cold mute test, as before.
+5. The whole film drawn once in one process and compared with the approved drawings before a merge: a shot can leave a changed function behind for a later one.
 
 ## Where this was learned
 
-Lesson 285. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
+Lessons 285, 309, 311, 312. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).

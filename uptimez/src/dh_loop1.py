@@ -53,6 +53,10 @@ DF.install(GH.SHOT)
 import dh_loop1_say as SAY
 SAY.install()
 BUB = [True]
+HOLD82 = [True]                                              # 8.2'': the filter in her other hand (False: the hand hangs)
+PUSH = {"6.2": 0.035, "7.3b": 0.03}                         # a slow push in while the robot talks (share of the frame over 2 s)
+_bob = lambda tt: -0.9 * abs(math.sin(2 * math.pi * 1.7 * tt))  # its nod on the words: the film's jumped 2-3 units every drawing, too much this close
+A4.robot_bob = lambda tt, n: _bob(tt) if A4.sc.speaking("6.2", tt) else 0
 
 
 def _welcome(k, o, t, tt, n):
@@ -249,7 +253,7 @@ def frame(sid, i, hi=1, setup=None):
     n = i if sid == "SIT" else int(round(T0(sid) * E.DPS)) + i
     tt = n / float(E.DPS); t = i / float(E.DPS)
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, 540 * hi, 960 * hi); c = cairo.Context(s); c.scale(hi, hi); k = Ctx(c, 0)
-    GH.SHOT[0] = sid; DF.T[0] = t; SAY.HEADS.clear(); del KEEP_OFF[:]; GH._AT.clear(); MF.FACE[0] = MF.SHOTS.get(sid); MH.use(sid); T.HOLD[0] = True; dp.TAG_ANG[0] = TAG_SWING.get(sid, 0.0); ds.ARM_PHONE[0] = sid[0] != "0"
+    GH.SHOT[0] = sid; DF.T[0] = t; SAY.HEADS.clear(); del KEEP_OFF[:]; GH._AT.clear(); MF.FACE[0] = MF.SHOTS.get(sid); MH.use(sid); T.HOLD[0] = HOLD82[0]; dp.TAG_ANG[0] = TAG_SWING.get(sid, 0.0); ds.ARM_PHONE[0] = sid[0] != "0"
     T.RUB[0] = (0, 3, -2, 3, -2, 2, 0, 0, 0, 0)[min(9, i)] if sid == "8.2''" else 0.0
     name = setup or SETUP[sid]; dx, dy = OFF.get(sid, (DX, DY)); box = {}; del _SH[:]
     front = []; E.NOBUB[0] = True
@@ -259,7 +263,9 @@ def frame(sid, i, hi=1, setup=None):
         def fn(k_):
             k_.c.save(); k_.c.translate(dx, dy); PEOPLE[0] = True
             try:
-                people(sid)(k_, box, t, tt, 4 if sid == "8.2''" else n)
+                if sid == "7.3b" and A5.sc.speaking("7.3b", tt):
+                    k_.c.translate(0, _bob(tt))
+                people(sid)(k_, box, t, tt, 4 if sid == "8.2''" else n & ~1 if sid == "7.3b" else n)
             finally:
                 k_.c.restore(); PEOPLE[0] = False
             if _SH:
@@ -269,6 +275,8 @@ def frame(sid, i, hi=1, setup=None):
     state = "ok" if any(sid.startswith(p) for p in OK_MACHINE) and sid not in ("7.3b",) or sid == "7.3b" else "broken"
     kit.HAND[0] = hp.hand; hp.reset("relax", "relax")
     try:
+        if sid in PUSH:
+            z = 1 + PUSH[sid] * t / 2.0; c.translate(270, 480); c.scale(z, z); c.translate(-270, -480)
         O.room(k, name, behind=behind, front=front, machine=state, throne=sid not in PEOPLE_THRONE, t=tt)
         cam = O.CAMS[name][0]; c.identity_matrix(); c.scale(hi, hi)
         if sid in FG:

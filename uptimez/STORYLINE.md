@@ -131,7 +131,7 @@ People who are exceptionally good at one thing, disastrously bad at another, and
 
 | # | Episode | Pressure |
 |---|---|---|
-| 12 | **Daddy's Home** (animated, about 96.8 s at 540; fix plan and trim under 90 s pending) | The one-star post reaches **Father, the investor**, through his bodyguard: "My men go in first. I arrive at five." "Brace yourselves. Dad is coming." Don hasn't stolen anything ("The money was invested." "Into what?"): it is in the gold throne, **$49,999** on its tag. The office takes the coffee-machine repairman for Father's man and shows him everything; a wet filter lands on Don's head; "All clear." "The company?" "The coffee machine." (**$80, unpaid**). Pam: "Some inspect. Others drink." Father walks in and takes Don's word: "Approved." "I prefer green in cash." "You said it finds anything." "Good. Find my money." The robot's FOUND locks on the throne's price tag. Sofía's CV goes into a bodyguard's pocket; DAD rings again: "Answer it." |
+| 12 | **Daddy's Home** (two seamless loops, closed 25 Dec: "the wrong man" 46.9 s and "find my money" 59.8 s; *Answer it.* is in neither, kept for a recap) | The one-star post reaches **Father, the investor**, through his bodyguard: "My men go in first. I arrive at five." "Brace yourselves. Dad is coming." Don hasn't stolen anything ("The money was invested." "Into what?"): it is in the gold throne, **$49,999** on its tag. The office takes the coffee-machine repairman for Father's man and shows him everything; a wet filter lands on Don's head; "All clear." "The company?" "The coffee machine." (**$80, unpaid**). Pam: "Some inspect. Others drink." Father walks in and takes Don's word: "Approved." "I prefer green in cash." "You said it finds anything." "Good. Find my money." The robot's FOUND locks on the throne's price tag. Sofía's CV goes into a bodyguard's pocket; DAD rings again: "Answer it." |
 
 **Act D: Civil War (episodes 13–17, decided 22 Nov, made physical 23 Nov).** Father found his money in Don's throne (12); he goes to the man whose one-star post brought him (11), and the company splits into two camps: **Don's** (Don, Pam by love, Mom by blood) and **Father's** (Father, the Client). **Sofía and the robot are the swing votes:** Sofía takes whoever gives her real authority; the robot obeys both the CEO and the majority owner. Each episode is 60–90 s with one comic mechanism. Lines are drafts.
 
@@ -294,7 +294,7 @@ what they shouldn't, and acting on it only at its payoff. The Client never sees 
 
 ## Next
 
-1. Release in order: 11 One Star, 12 Daddy's Home (fix plan, then under 90 s), 13 The Offer.
+1. Release in order: 11 One Star, 12 Daddy's Home (two parts: the wrong man, then find my money), 13 The Offer.
 2. Episode 14 *Pick a Side*: script v9 and board v4 (38 shots, 43 key frames, 66.3 s, all checks 0 faults) with the 25 Nov picks (HR? on the CV, the oil can, the bodyguards' noses); voices, layouts, outside review round 1, motion tests A–K and a 540 animatic are done. Board v4's changed frames are not cold-tested as a whole board yet; Don's tired-arm gag (3.4) is a motion test. Next the animation (stage 7, `pick-a-side-animation-plan-v1.md`), after 12's fix plan.
 3. Before 17: plant why the Client survives.
 4. Around 17: Pam tells what happened to KEVIN, the intern behind the DOWNLOADS door (sheet `characters/uptimez-kevin-v3-sheet.png`).

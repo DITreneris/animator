@@ -10,7 +10,7 @@
 
 > **v4 (23 Dec, D94).** The robot shows Don the recording from E02: the bag of club money handed over (CAM 06, `../02-risen/e02_cctv_v1.py`).
 > **Tomas's picks:** it plays in E05; Don does not understand it and says **"Great lighting."** **Draft (Claude), waiting for Tomas:** its place
-> (beat 10), its cue "Any more?", and the cuts that pay for it. v3 is kept; everything not named here is v3.
+> (beat 10) and the cuts that pay for it. v3 is kept; everything not named here is v3.
 
 v1 and v2 are kept. v3 applies Tomas's "improve" on the outside script coverage and D91 (2), (5)–(8). Everything else is v2: the laptop on Pam's desk counts MENTIONS; SALES = the FIND sticker + the second gold mark on Don's sheet; Dr. Otto is neighbour #2; "Want to be found?". Tier L. **27 s** (target 26–28).
 
@@ -43,7 +43,7 @@ Wants collide (quiet vs a customer, then a mention) · iconic image: Don, MENTIO
 | 7 | 13.5–16.8 | **The forehead (N12).** Don takes the stamp, peers into the rubber, presses it to his forehead: **MENTIONED**, whole. DIZZY (57) → delight |
 | 8 | 16.8–20 | **0 → 1.** As v3; Ruby's crawl plays on the TV behind, with no time of its own |
 | 9 | 20–21 | **The robot's look** at the blank card, 1 s |
-| 10 | 21–24.5 | **The recording (D94).** Don, to the robot, greedy for another mention: "Any more?" (draft). Its face screen turns to CAM 06: the guard lowers the bag, 1.7 s. Don leans in, MENTIONED on his forehead, reads it like a showreel: **"Great lighting."** The robot's screen goes back to its smile |
+| 10 | 21–24.5 | **The recording (D94).** Don, to the robot, greedy for another mention: "Any more?" (picked). Its face screen turns to CAM 06: the guard lowers the bag, 1.7 s. Don leans in, MENTIONED on his forehead, reads it like a showreel: **"Great lighting."** The robot's screen goes back to its smile |
 | 11 | 24.5–26.5 | **For luck.** Don stamps his forehead again; cut on the impact |
 | 12 | 26.5–28 | **Downstairs.** THUMP through the ceiling: the drill jumps in his hand, the dental lamp swings. Dr. Otto looks down at his sticker, then up → frame 0 |
 

@@ -25,10 +25,10 @@ bg = cv2.imread(os.path.join(H, "..", "..", "..", "split", "studio_downtime_C_v3
 still = bg.copy(); x0 = 120
 still[0:470, x0:x0 + ruby.shape[1]] = ruby
 cv2.rectangle(still, (x0 - 4, -10), (x0 + ruby.shape[1] + 3, 470), (92, 184, 219), 8)   # a gold-framed panel: a deliberate split
-cv2.imwrite(os.path.join(H, "tv_ruby_mention.png"), band(still, "UPTIMEZ: FIRST MENTION", 470))
+if __name__ == "__main__": cv2.imwrite(os.path.join(H, "tv_ruby_mention.png"), band(still, "UPTIMEZ: FIRST MENTION", 470))
 
 # tv_ruby_don: E13/E16 — Gemini order 29 (Ruby interviews Don, both seated), its plain red foot replaced by the crawl
 # with Don's own line (E05 "Want to be found?").
 g = cv2.imread(os.path.join(H, "29_ruby_don_gemini.jpg"))
 g = cv2.resize(g, (1080, 608), interpolation=cv2.INTER_AREA)
-cv2.imwrite(os.path.join(H, "tv_ruby_don.png"), band(g, "WANT TO BE FOUND?", 486))
+if __name__ == "__main__": cv2.imwrite(os.path.join(H, "tv_ruby_don.png"), band(g, "WANT TO BE FOUND?", 486))

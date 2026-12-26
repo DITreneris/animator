@@ -1,0 +1,5 @@
+Edit the attached image OS-S2_work.png: one frame of a bright day office in a flat paper cut-out cartoon style. Change ONLY the two hands of the woman with long blonde hair, red lips, gold triangle earrings and a wine-red blazer and dress. Her blazer sleeves end at the wrist: keep them; the hand starts at the cuff. Keep everything else exactly as it is: the same flat paper cut-out style, the same thick dark-brown outlines, no shading, the same skin colour as her face, her head, hair, face and expression, her clothes and sleeves, the clipboard, every other figure and object, the wall, the floor, the framing and the size. No new objects, no text.
+
+Her hands: Slim elegant women's hands, fingers of four lengths, short neat nails.
+
+The pose: Do NOT move or bend her arms: each hand goes exactly where that arm ends now. Both hands hang relaxed at her sides, the clipboard pressed under her arm on the right of the image. Use the attached sofia_A16_ref.png only for the hands' shape and size; keep everything else from OS-S2_work.png. Return one picture the size and framing of OS-S2_work.png.
