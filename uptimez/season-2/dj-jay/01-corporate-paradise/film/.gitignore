@@ -1,0 +1,6 @@
+rw/
+an/
+local/*
+!local/README.md
+virselis/
+*.mp4

@@ -1,0 +1,32 @@
+DJ JAY, GEMINI ORDER 6: TURNAROUND AND 3/4. MAKE THIS ONE FIRST.
+New chat. Attach two pictures: jay_herojus.png and jay_israiskos.png
+Format 1:1, two takes. Save as: jay_T_1 / jay_T_2. Rename the better one jay_T_OK.png
+
+---------------- PROMPT
+Make a sheet of 4 rows and 4 columns of the same character, DJ Jay: a long friendly face with a narrow flat jaw, round white eyes with plain dark pupils and no shine, two thick dark eyebrows free of the hair, a straight nose, a small moustache in two halves, a big bush of dark-brown curls that is fuller on his right side, big headphones with a navy headband and rounded orange ear cups, one plain oval green leaf stuck in the headband on his left side, an open dark bottle-green work shirt with a collar and one chest pocket on his left, a plain cream T-shirt, light brown trousers, brown shoes. The picture jay_herojus.png shows him full length and close up; the picture jay_israiskos.png shows how his face moves. Keep him exactly like that from every side. The same flat paper cut-out cartoon style: thick dark-brown outlines, flat solid colours, at most one flat shadow shape per area, no gradients, no gloss. Plain light lavender-grey background, the same in every cell; plain white gaps between the cells, no cell borders, no ground line, no shadow on the ground, nothing touching the edge of a cell. No words, letters, numbers or logos anywhere. Hands: simple closed shapes with four fingers and a thumb, one hand at the end of each arm, one continuous outline from the sleeve into the hand.
+
+ROWS 1 AND 2: the WHOLE figure, head to shoes, standing at rest, arms relaxed, the same size and the same foot height in all eight cells, turning step by step:
+1. Front.
+2. Three-quarter, turned to the right edge of the picture.
+3. Side profile, facing the right edge.
+4. Three-quarter from behind, facing away to the right.
+5. Back.
+6. Three-quarter from behind, facing away to the left.
+7. Side profile, facing the left edge.
+8. Three-quarter, turned to the left edge of the picture.
+The leaf and the shirt pocket stay on his left side in every view: when he faces the right edge the pocket is hidden and only the tip of the leaf shows above the headband; when he faces the left edge both are in full view.
+
+ROW 3: head and shoulders, large, three-quarter turned to the RIGHT edge, eyes looking to the right at a screen we do not see:
+9. Calm closed smile, leaf standing up.
+10. Talking, mouth open in the middle of a word.
+11. Delighted, a wide open smile, both brows up.
+12. Sorry, the inner ends of the brows pulled up, a small sad mouth, the leaf limp and olive green.
+
+ROW 4: head and shoulders, large, three-quarter turned to the LEFT edge, eyes looking up to the left at a screen we do not see:
+13. No feeling at all: awake eyes, level brows, a small straight mouth, leaf standing up.
+14. Talking, mouth open in the middle of a word.
+15. Horrified: very wide eyes with small pupils, a tall round open mouth, the leaf hanging limp and olive green.
+16. Calm closed smile, leaf standing up.
+
+---------------- CHECK
+The same height in cells 1-8; one leaf, on his left side; the pocket never jumps to the other side; the eyes have no shine.
