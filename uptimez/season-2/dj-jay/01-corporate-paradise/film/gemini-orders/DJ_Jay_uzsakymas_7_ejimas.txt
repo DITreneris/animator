@@ -1,0 +1,30 @@
+DJ JAY, GEMINI ORDER 7: WALKING. After order 6.
+New chat. Attach two pictures: jay_T_OK.png (the chosen turnaround) and jay_herojus.png
+Format 1:1, two takes. Save as: jay_W_1 / jay_W_2
+
+---------------- PROMPT
+Make a sheet of 4 rows and 4 columns of the same character, DJ Jay: a long friendly face with a narrow flat jaw, round white eyes with plain dark pupils and no shine, two thick dark eyebrows free of the hair, a straight nose, a small moustache in two halves, a big bush of dark-brown curls that is fuller on his right side, big headphones with a navy headband and rounded orange ear cups, one plain oval green leaf stuck in the headband on his left side, an open dark bottle-green work shirt with a collar and one chest pocket on his left, a plain cream T-shirt, light brown trousers, brown shoes. The picture jay_T_OK.png shows him from every side; the picture jay_herojus.png shows his face and clothes in detail. Keep him exactly like that. The same flat paper cut-out cartoon style: thick dark-brown outlines, flat solid colours, at most one flat shadow shape per area, no gradients, no gloss. Plain light lavender-grey background, the same in every cell; plain white gaps between the cells, no cell borders, no ground line, no shadow on the ground, nothing touching the edge of a cell. No words, letters, numbers or logos anywhere. Hands: simple closed shapes with four fingers and a thumb, one hand at the end of each arm, one continuous outline from the sleeve into the hand. No motion lines.
+
+Show the WHOLE figure, head to shoes, the same size and the same foot height in every cell.
+
+ROWS 1 AND 2: ONE walk cycle seen exactly from the SIDE, walking toward the RIGHT edge. A loose, cheerful walk, a little bouncy, as if he hears music. Eight frames that can be played in order as a loop. The arms swing opposite to the legs; the curls and the leaf bounce a little.
+1. Contact: the heel of his right foot touches the ground in front, legs apart, left arm forward.
+2. Down: the right foot flat, the body at its lowest.
+3. Passing: the left leg swings past the standing right leg, arms close to the body.
+4. Up: on the ball of the right foot, the body at its highest.
+5. Contact on the other side: the heel of his left foot in front, right arm forward.
+6. Down on the left foot.
+7. Passing: the right leg swings past the standing left leg.
+8. Up on the ball of the left foot.
+
+ROW 3: side view, walking toward the RIGHT edge, carrying a round-bellied green metal watering can with a very long thin spout by its top handle in his right hand; the can stays level and that arm does not swing:
+9. Contact. 10. Down. 11. Passing. 12. Up.
+
+ROW 4:
+13. Walking toward us, front view, mid-step, a warm smile.
+14. Walking away from us, back view, mid-step.
+15. Tiptoeing in side view toward the RIGHT edge, back bent, looking guiltily back over his shoulder at us, hugging a small terracotta pot with a drooping plant that has a few plain oval leaves.
+16. Standing in side view, facing the RIGHT edge, at rest after the walk.
+
+---------------- CHECK
+In cells 1-8 the front leg really changes; the arm opposite to the front leg is forward; the same height of the feet; one hand per arm; the leaves are plain ovals, never a fan of pointed leaves.

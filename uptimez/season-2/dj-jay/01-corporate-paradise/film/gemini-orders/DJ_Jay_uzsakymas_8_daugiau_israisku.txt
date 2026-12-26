@@ -1,0 +1,35 @@
+DJ JAY, GEMINI ORDER 8: MORE FACES AND TALKING MOUTHS. Can be made at any time.
+New chat. Attach two pictures: jay_israiskos.png and jay_herojus.png
+Format 1:1, two takes. Save as: jay_E_1 / jay_E_2
+
+---------------- PROMPT
+Make a sheet of 4 rows and 4 columns: sixteen new head-and-shoulders pictures of the same character, DJ Jay: a long friendly face with a narrow flat jaw, round white eyes with plain dark pupils and no shine, two thick dark eyebrows free of the hair, a straight nose, a small moustache in two halves, a big bush of dark-brown curls that is fuller on his right side, big headphones with a navy headband and rounded orange ear cups, one plain oval green leaf stuck in the headband on his left side, an open dark bottle-green work shirt with a collar and one chest pocket on his left, a plain cream T-shirt, light brown trousers, brown shoes. The picture jay_israiskos.png shows eight of his faces; draw new ones in exactly the same way. The picture jay_herojus.png shows him close up. The same flat paper cut-out cartoon style: thick dark-brown outlines, flat solid colours, at most one flat shadow shape per area, no gradients, no gloss. Plain light lavender-grey background, the same in every cell; plain white gaps between the cells, no cell borders, no ground line, no shadow on the ground, nothing touching the edge of a cell. No words, letters, numbers or logos anywhere.
+
+Every cell: front view, the head at the same place and the same size, the same shoulders, no hands. Between the cells only the eyes, brows, eyelids, mouth and leaf change. The brows stay below the hair. The leaf stands up fresh green unless a cell says otherwise.
+
+ROWS 1 AND 2: TALKING. The same friendly brows and the same eyes looking at us in all eight cells; ONLY the mouth changes:
+1. Lips closed and pressed together, as in M, B, P.
+2. Slightly open, relaxed, a thin strip of upper teeth.
+3. Half open, as in E.
+4. Wide open, as in A.
+5. Round and medium, as in O.
+6. Small and round, pushed forward, as in OO and W.
+7. Upper teeth on the lower lip, as in F and V.
+8. Wide and flat, upper and lower teeth together, as in EE and S.
+
+ROW 3:
+9. A blink: both eyes closed with calm curved lids, a closed smile.
+10. Laughing: eyes closed in happy arches, mouth wide open.
+11. Proud of himself: chin a little up, closed smile, one brow high.
+12. Listening closely: eyes looking to the right edge, brows level, lips together.
+
+ROW 4:
+13. In love: soft brows, eyes looking up, a dreamy closed smile, a light flat blush.
+14. Embarrassed: eyes looking to the left edge, a tight wavy mouth, the leaf leaning.
+15. Hurt that nobody listens: the inner ends of the brows up, eyes at us, a small wobbly mouth, the leaf limp and olive green.
+16. A sudden idea: both brows high, eyes wide, a small open smile.
+
+Never sleepy, never red-eyed. No sweat drops, hearts or symbols.
+
+---------------- CHECK
+In cells 1-8 the eyes and brows are identical; the head does not change size; 9 is a clean blink.
