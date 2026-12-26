@@ -1967,3 +1967,18 @@ The film was sent as final and Tomas found the rest: Ruby's arm running into Ott
 8. **A word cut to a picture needs about 0.45 s.** 0.28 s was too short to read. The pause goes into silence the take already has.
 9. **Faces count in the dead zones too**, not only captions: two of them stood under the app's buttons.
 10. **"Tinka" can be for another thing.** Ask which one before writing "approved" and pushing.
+
+---
+
+## 314. *DJ Jay 1* (Corporate Paradise): the hand that held nothing, a joke that was not in the film, and thirty minutes to a commit (25–26 Dec)
+
+Film: `uptimez/season-2/dj-jay/01-corporate-paradise/film/`.
+
+1. **The hand and the thing it holds are cut as one piece.** A fist from one sheet laid on a watering can from another "looks idiotic: who holds a can like that?" (Tomas), first on the cover, and the same fist was in the film's first shot. Find the sheet where he already holds it, cut hand, sleeve and can together, paint out only what does not belong (`rankagab.py`). When a hold is wrong in one place, search the film for the same piece.
+2. **Water is one stream:** out of the rose's holes, falling in an arc, a splash where it lands, a thin dark-blue outline, light strands running down it (`laisto.py`). "Three thicker streams" from a review, taken literally, came out stiff; Tomas's one stream was better.
+3. **A generated clip gives the motion, not the picture.** From the Runway take only the popping button is left; hand, can and water were redrawn over it with no new spend. Tie the redrawn water to the spout: when the can jumped, the stream first stayed where it was.
+4. **Titles, descriptions and covers use only what this film says or shows.** "He did the whole show off air" was built on a line that had been moved to film 2 ("there was no such gag"). Before writing, list the film's spoken lines and its visible events; a joke cut or moved goes out of the texts and the cover too.
+5. **A sung word under a sound effect is not heard.** "You chew" sat under the closing boing, and its caption came up early. Speech recognition on the final mix, not on the jingle alone, shows it; the fix was a pause in place of "you", so the boing lands by itself.
+6. **Every still picture over about 0.5 s is measured, not felt.** Count the share of pixels that change over 3 frames; "0:06 says nothing" was one of five such places. A pause may stand only when it is the joke.
+7. **A mouth laid over generated video is wide and tracked:** the patch covers moustache, mouth and chin, follows the nose, is smoothed in time, and is checked frame by frame. Single stills hid the jump.
+8. **The film's code lives on its branch from the first day.** This one stayed in a scratch folder with fixed paths, so "commit and push" took more than twenty minutes of collecting and rewriting. When he says commit: commit and push first, check afterwards, and do not re-render an approved film for it.
