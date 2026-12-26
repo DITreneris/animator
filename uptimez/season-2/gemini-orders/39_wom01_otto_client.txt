@@ -53,3 +53,65 @@ No blood, no words added, no badge, no logo, no second person.
 
 CHECK: the head lies on the head rest and does not float; one hand only, five fingers; the picture on the screen is
 unchanged.
+
+======================================================================== BACK
+39b (25 Dec): both takes in s2-wom01/back/, both fit the attached picture to the pixel (only the face and the tooth are new).
+Use both as one gag: A first (he looks at us, frozen), then B's eyes and mouth (he looks at the tooth). The tooth stays the
+same through the shot: A's place in the bite, clear of his cheek; B's is bigger but lies over the cheek.
+39c sent again with a cleaner prompt: whole arms, dot pupils as in 39b, the stray red lines at the bottom left out.
+39c (25 Dec): not takes but a sequence, five pictures in s2-wom01/back/ (39c_1 .. 39c_5): scream, both hands, teeth, one eye
+opens, hope. 2-5 fit each other to the pixel (chair, hair; 3-5 the hands too). 1 sits 15 px to the right, has other cuffs and
+drawn bolts and drops: use it only as the short blow, behind a cut or a shake. The sleeves are still rough at the shoulders:
+crop them out or mend them on 3 and carry over to all.
+39a (25 Dec): three sheets in s2-wom01/back/, the heads fit the attached sheet to the pixel (only sheet 2's blinded head leans, on
+purpose). Main: sheet 2 (the lean, the toothy grin, the drill's bit points the same way in both cells). Sheet 3's upright
+blinded head is the picture before the lean; sheet 1's open mouth is for talking. Sheets 2 and 3: the hanging hand is
+yellower than the working one: give it the face's skin in code.
+39d is changed for script v4: no cotton (he speaks), first without a phone (shot 6c), then the phone added to that picture in
+the same chat (6d). The plaster and the lump go on in code; the screen is pasted back from the attached picture.
+CORRECTION (25 Dec 09:17, Tomas: "our dentist's drill was already drawn, and it is different"): the canon drill is pose 3 of
+characters/new_faces_library/bodies/otto_pov_16.jpg: thick grey hand-piece, round head, small button, a collar at the bottom
+and a grey cable; he works in light blue gloves. Crop: s2-wom01/39_drill_canon.png. The bottom row of 39a is ordered again on
+sheet 2 (s2-wom01/39_otto_drill_sheet.png). Also: the set's dental chair is white and light grey (27c), not teal as the first
+39d prompt of today said; only the stool is teal.
+39d, second frame (25 Dec 09:20, Gemini refused the first one, most likely over the people on the TV): attach
+s2-wom01/39_client_chair_v2.png (wom_01_chair_key_v1.py): the set's own white chair and head rest, his head from 39b, a plain
+light blue screen that code swaps for the show. The prompt has no "blood", "swollen", "dentist" or names in it.
+BACK (25 Dec 09:23): 39d A and B in back/, room unchanged. B is the picture (on his back, straight mouth); A lies on his side, kept.
+39a's bottom row again: 2b (teal gloves, as in otto_pov) is the picture; 2c's gloves melt into the tunic, kept.
+Open: the phone added to B (shot 6d).
+
+======================================================================== 39e  FROM INSIDE THE MOUTH (Tomas, 25 Dec 09:25: clean, then Runway, then the reusable shelf)
+Attach: runway/reusable/otto-mouth/otto_mouth_work.png + s2-wom01/39_drill_canon.png     Vertical, 9:16     Save: 39e_mouth_A.png / _B.png
+Prompt: s2-wom01/39e_prompt.txt. All teeth whole, so any patient fits; the Client's missing tooth goes on in code.
+BACK (25 Dec 09:35): 11 pictures, back/39e_mouth_01..11.jpg (01 = as sent first). Three sequences, measured against each other:
+A, the drill: 02 (up), 03 (down, he looks at it), 04 (in the mouth), 05 (finger on the tooth, sparks, panic). Room and teeth on the
+same pixels; from 02 to 04 only the arm, the drill and the pupils change.
+B, the mouth shuts: 10 (open), 11 (upper teeth down), 01 (he tilts his head, puzzled). 10 and 11 differ only by the teeth and the lip,
+11 and 01 only by Otto. 06 and 07 are the same step with a smaller drop, spare.
+C, the mirror: 09, 08. Another room, lamp on the other side, another Otto (spiky hair, green mask), the two do not fit each other.
+BACK (25 Dec 09:40): six more; three are 04, 05, 03 again. New: back/39e_mouth_12, 13, 14.jpg.
+12 and 13 (square canon head; room and upper teeth on the same pixels): two gaps in the lower row on the left. The gaps do not match: 12 lacks
+a front tooth and a molar, 13 has the front tooth back and lacks the small one beside the molar. 14: one gap, on the right.
+The Client lost ONE tooth and his cheek is swollen on his right (39c). The camera looks out of his mouth, so his right is the
+picture's right: 14 is his mouth, 12 and 13 are not. 12 and 13 stay for another patient, after the gaps are made equal in code.
+======================================================================== 39f  THE CLIENT'S MOUTH, THE DRILL IN THE GAP
+Attach: s2-wom01/back/39e_mouth_14.jpg     Vertical, 9:16     Save: 39f_gap_drill_A.png / _B.png     Prompt: s2-wom01/39f_prompt.txt
+BACK (25 Dec 09:59): 39f, back/39f_gap_drill_A.jpg, on top of 14. Keys for Runway: runway/reusable/otto-mouth/client_first.png and client_last.png,
+prompt client_runway.txt. Not run: waits for Tomas's yes (4 s, 720p, 128 credits).
+RUN (25 Dec 10:02, Tomas: "paleisk"): task d2186aef-eaf6-4521-96ff-42f8a82a9c3b, Seedance 2.6, 4 s, 720p, 128 credits.
+TAKE 1 (25 Dec, seen on frames at 1.6, 2.0, 2.4, 2.8, 3.4 s): room, mouth, teeth and the left hand look still. 0-1.6 he looks; by 2.0 the grin; 2.4 the
+drill is up in the air in front of the open hand; 2.8 caught, but the cable is a loose hoop with a free end, in front of his face; 3.4 = the last key.
+Mend 2.8 in code (cable) or skip those frames. The mp4 has to come from Tomas: this workspace cannot reach Runway's files.
+MENDED (25 Dec 10:12): the mp4 came from Tomas. runway/reusable/otto-mouth/ (client_toss.webm, mouth_client.png, README). The loose cable is out.
+BACK (25 Dec 10:20): 39d with the phone, back/39d_phone_A.jpg, _B.jpg. B is the picture (the watch shows its dial). All pictures of the film are in.
+======================================================================== 40  THE SURGERY DRAWN ANEW (outside audit of board v5: 7.3; Tomas 25 Dec 10:55: "proceed")
+Bodies and room in one picture, a small TV in the wide shot, big only in its own insert. Work frames: wom_01_surgery_key_v1.py. One prompt at a time:
+40a Ruby and Otto blinded (then his half grin on the same picture) | 40b the Client and Otto with the drill, looking up | 40c the Client close | 40d the same with the phone
+40a: attach s2-wom01/40a_ruby_otto.png, prompt s2-wom01/40a_prompt.txt. Dark, light, star: in code.
+BACK (25 Dec 11:02): 40a, back/40a_ruby.jpg. Ruby, her shoulders, the chair and the sheet are the picture. Otto stayed sunk behind the sheet with a hand without an arm: he is taken
+from his own sheets 39a instead, whole (wom_01_surgery_v1.py `scene`), the small TV is raised 215 px off his head. So no more pictures with Otto are needed.
+40b: attach s2-wom01/40b_client.png, prompt s2-wom01/40b_prompt.txt. Nobody at the wall: Otto goes in by code.
+BACK (25 Dec 11:08): 40b, back/40b_client_A.jpg, _B.jpg. B is the picture (the warmer shirt, the longer neck). Otto with the drill and the TV go in by code; the close shot is a crop of it.
+40c (the last one): the phone. Attach s2-wom01/40c_close.png, prompt s2-wom01/40c_prompt.txt. Its clean parts also serve 6c. The planned separate close-up is not needed.
+BACK (25 Dec 11:11): 40c, back/40c_phone_A.jpg, _B.jpg: the face of A (crisper), the arm and the watch of B, the dial darkened in code. All pictures are in; board v6.

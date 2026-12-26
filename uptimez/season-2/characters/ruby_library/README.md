@@ -37,6 +37,8 @@ pose (looking down, wide eyes, a kiss, behind a hand), kept because it reads and
 
 Sharpness: variance of the Laplacian at 640x1050; our own rig frame measures about 925. All 25 are 800-1045.
 
+**Moving:** `runway/` - Ruby on the phone with her lipstick, one Runway take in loopable parts (24 Dec).
+
 ## Still to paint (only for E3, when it is planned)
 
 R15 the wine on the terrace in the champagne dress, and R10 the stain on the champagne dress (work frames in

@@ -7,6 +7,8 @@ Look here before ordering or drawing a shot. Every folder has a README with size
 | `ruby-otto-hero/` | Ruby showing a guest with her palm; Otto with crossed arms | Gemini picture, cut in two | *Ruby TV 1* |
 | `otto-mask/` | Otto pulls his mask down, grins, thumb up | Runway | *Ruby TV 1* |
 | `suzan-walk/` | Suzan walks with the suitcase, a loop, both ways | Runway | *Ruby TV 2* |
+| `bagel-sale/` | the Client takes a bagel, eats and never pays; Benny's palm stays out; a zoomed version for the end of the season | Runway | Word of Mouth #1 *Dr. Otto*, 4a |
+| `otto-mouth/` | Otto seen from inside a patient's mouth, he tosses the drill; the mouth alone, see-through | Runway | Word of Mouth #1 *Dr. Otto*, 6a |
 | `throne-ride/` | Pam and the robot ride the gold throne (key frames) | Runway | the bloopers |
 
 ## In a film's folder, ready to import
