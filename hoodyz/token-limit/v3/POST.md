@@ -1,12 +1,23 @@
 # Token Limit v3: post
 
-**Title (YouTube):** My AI Used All My Tokens
+**Title (YouTube):** My AI Used All My Tokens 🧻 #shorts
 
-**Caption (TikTok, Reels, Shorts):** I asked for toilet paper. It wanted the perfect square. 🧻
+**Description (YouTube):**
+
+    I asked my AI for toilet paper. It wanted the perfect square.
+    100 tokens later, I've reached my limit.
+
+    ME + MY AI is a cartoon series about Hoody and the robot that only wants to help.
+
+    What did your AI waste your tokens on? 👇
+
+    #hoodyz #meandmyai #aihumor #tokenlimit #animation
+
+**Caption (TikTok, Reels):** I asked for toilet paper. It wanted the perfect square. 🧻 #hoodyz #meandmyai #aihumor #aimemes #tokenlimit #animation
 
 **Pinned comment:** 100 squares. How many did he actually get?
 
-**Hashtags:** #hoodyz #meandmyai #aihumor #aimemes #tokenlimit #animation #shorts
+**Spare title:** I Asked My AI for Toilet Paper
 
 **Cover:** `cover.png`, "NOT NOW!" (`cover.py`).
 
