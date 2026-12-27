@@ -60,7 +60,7 @@ Sources:
 | 5 | **The empty hall** | The cheer cut dead. The hall wide, empty. The operator's camera on a tripod, the tally dark, the call's green dot lit (the feed goes only to the club). Don, alone, bows to the empty hall. Then again, deeper | 4 |
 | 6 | **ACTION: the selfies** (D64, part 2) | Push in. Don under his own memorial portrait with the black ribbon: phone up at arm's length, a grin; a second pose, thumb up beside the ribbon. Held | 3.5 |
 | 7 | **NOTICE → EVIDENCE → JUDGMENT** (the proven cut) | NOTICE: Father's close-up, eyes up to the TV, then the pupils drop (4 frames, a held beat). EVIDENCE: the TV's picture, framed by its bezel (a view he has): the portrait with the ribbon centred, and a piece of Don (his shoulder, arm and phone, the back of his head). JUDGMENT: Father's close-up, the pupils back, the upper lids 12 % lower, held. Stone face, no sound effect | 4.5 |
-| 8 | **The loop** (G5 + the D89 seed) | The office. The stack, one page taller. On the office TV, Ruby (LIVE, smiling) and Don's numbers. The Client's hand stops signing for one beat and slides out a small card tucked into the stack (Ruby's card from E03: "I have a friend."), then goes on with the flourish. Leads back into frame 0 | 3.5 |
+| 8 | **The loop** (G5 + the D89 seed) | The office. The stack, one page taller. On the office TV, Ruby (LIVE, smiling) and Don's numbers. The Client's hand stops signing for one beat and slides out a small card tucked into the stack (Ruby's card from E03, VALE ADS: "Sign my friend instead."), then goes on with the flourish. Leads back into frame 0 | 3.5 |
 
 Total ~32.5 s.
 

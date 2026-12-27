@@ -6,7 +6,7 @@ client. I want him!" Ruby promises to bring him, and that is why she goes on the
 **Place:** after E02 *Risen* (Ruby interviews Don), before E03 *The Terrace*. A prologue to the six episodes, about 14 s.
 It keeps none of the eight beats: there is no podcast yet, only the bare room.
 
-**What it gives the season.** In E03 Ruby lays a card by Sofía's contract, "I have a friend." (D89), and that card starts
+**What it gives the season.** In E03 Ruby lays a card by Sofía's contract, "Sign my friend instead." (D89, changed 27 Dec; the card says VALE ADS), and that card starts
 the spoon and the wine. Until now nothing said why she carries it. Now the dinner is a job for Vale. E03 itself does not
 change.
 

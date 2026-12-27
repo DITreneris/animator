@@ -79,6 +79,18 @@ The test before anything is drawn, in one line each:
     the bald skin under it, it was a wig (lesson 319).
 22. **No face and no limb is drawn or bent by code for a cover.** First the character sheet, then the library: Cain's smile
     with his eyes up was already on `SOT_politician_v2.png`, Ruby with whole arms is R01 (lesson 319).
+23. **The painted set goes, the people stay.** Figures cut from a Gemini painting onto a plain wall: the evening colours, rails, windows and glows go by colour, an outline stays only beside what it outlines, dark hair gets its own box. Look at every edge at 2x: my trimming box had cut Ruby's elbow (`cover_e03_v1.py`, `matte`; lesson 320).
+
+## 1b. Title and description (YouTube, TikTok)
+
+Written after *Follow the Money* (27 Dec) and left on its branch, so *The Terrace* broke it the same evening (lesson 320).
+
+- The first ~100–150 characters are all a Short shows: the hook with the keywords, in words a stranger knows (who, what, the genre: "animated office comedy"). One or two main words stand in the title and in the description.
+- **Every "he", "his", "she", "they" has its person named before it, in the same text.** "Then his employee sits down": whose? Read the text as someone who has seen neither the film nor the cover. "The boss is on a romantic date, live on TV. Then an employee shows up with a contract."
+- Accurate to the film as cut, for people first; no dialogue (one quoted line at most, only if it is the hook), and no invented line; no spoiler of the last beat.
+- Shape: hook (1–2 lines), one line of context with the genre, one link (season playlist) and a subscribe line, then 2–3 hashtags; no `#Shorts` (Tomas's rule; a vertical film under 3 min is a Short by its format).
+- The title: a few words that sum up and make curious; never the cover's headline again. Best when it answers the cover: PERFECT. over *Worst Date on Live TV*.
+- Kept in `<film>-release-vN.md` with the pinned comment, TikTok line and two spare titles.
 
 ## 2. Measure before showing
 
