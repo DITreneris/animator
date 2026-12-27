@@ -16,3 +16,5 @@ bed. `index.json` holds each bed's source, loudness, peak and **body** (the span
 | e17-bed-2 | Runway, E17 | 45 s | -16.3 | loudest, one level throughout |
 | e17-bed-3 | Runway, E17 | 45 s | -17.5 | steady after a sinking opening |
 | ruby-theme-a | Runway, 19 Dec | 24 s | -14.0 | Ruby's show theme: an opening hit, then a 120 BPM groove (4.0-12.0 s loops on the bar), then softer. Peaks at +0.6 dBTP: turn it down before mixing |
+| terrace-romance-b | Runway, 27 Dec | 16 s | -13.8 | E03's love theme (Tomas's pick): over-sweet strings and Spanish guitar, 120 BPM, loops at 16.0 s |
+| terrace-romance-a | Runway, 27 Dec | 16 s | -13.8 | reusable, not used yet: accordion waltz, 90 BPM in 3/4, 8 bars, the last bar quieter |
