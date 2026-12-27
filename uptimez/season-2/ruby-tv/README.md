@@ -19,3 +19,5 @@ Tomas, 23 Dec 19:42: "now we separate Ruby TV into a new path, two episodes: one
 **Next:** *The Debate* (the first use of `ruby-mic/`), then *Now the Weather*, *Nothing*.
 
 `tv_kit.py`: the shared frame (header, LIVE, Ruby with her studio, captions, name strip, board sheet).
+
+**Captions:** not `tv_kit.cap`. The approved films use `02-suzan/film/ruby_tv_1_2_boards_v4.py` `cap` (cream card, red bar, Inter bold 52, foot at y 1436); the host never has a name, the guest has one in film 2 and none in film 3. App zones: `src/speech_gate.py` (`SAFE`, `RAIL`) and `CLAUDE.md` G3 (lesson 315).
