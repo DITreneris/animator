@@ -1,0 +1,21 @@
+BUG IN MY SOBRIETY: Gemini užsakymai (2026-12-26)
+Vienam užsakymui vienas kadras ir vienas naujas pokalbis. Musės, prožektoriaus šviesos ir teksto Gemini neduodam: juos dedam patys.
+Vaizdo įrašams formatas 9:16. Jei Gemini duoda gulsčią, generuoti iš naujo.
+
+=== G1 VAIZDO ĮRAŠAS · kadras Bug_G1_sofia_uodega.png ===
+Animate the attached cartoon drawing. Vertical 9:16, locked camera. The blonde woman sings calmly with a bored face, small mouth movements. After two seconds she snaps her head once to the left and back, and her ponytail whips up in a big arc over her head and falls back into place. Then she is still, looking at us with the same bored face. Her eyelids stay exactly as drawn, no blinking. Her body, dress, gloves and jewellery stay exactly as drawn. Flat 2D cartoon, thick dark outlines, flat colours. Plain background, unchanged. No text, no new objects, no extra hands.
+
+=== G2 VAIZDO ĮRAŠAS · kadras Bug_G2_sofia_suknele.png ===
+Animate the attached cartoon drawing. Vertical 9:16, locked camera, the whole figure always in frame. A strong wind suddenly blows from the left. The skirt of the black gown opens like a sail to the right and shows its red lining, and the ponytail flies out almost horizontally to the right. They flutter in the wind for the rest of the shot. Her face and mouth do not move at all: completely bored. Her body, arms and feet stay still. Flat 2D cartoon, thick dark outlines, flat colours. Plain background, unchanged. No text, no new objects.
+
+=== G3 VAIZDO ĮRAŠAS · kadras Bug_G3_klientas_vejas.png ===
+Animate the attached cartoon drawing. Vertical 9:16, locked camera. A strong wind suddenly blows from the left. The man's chest hair grows a little longer and flutters to the right like a tiny flag, and his jacket lapels flap. The red rose shakes but stays pinned to the lapel. His face stays completely serious, and he slowly raises one eyebrow because he believes he looks wonderful. Head, body, arms and hands stay still. Flat 2D cartoon, thick dark outlines, flat colours. Plain background, unchanged. No text, no new objects, no extra hands.
+
+=== G4 PIEŠINYS · kadras Bug_G4_pam_ventiliatorius.png ===
+Edit the attached cartoon drawing. Replace the stack of paper with a black electric desk fan with a round wire cage and a short round base. She hugs it against her body with both arms, the fan facing to the right side of the picture, its blades blurred because it is running. Her hands hold it the same way she holds the paper now: fingers in front of the base, five fingers on each hand. Remove the green cord at her neck. Keep her face, glasses, hair, purple cardigan, size and position exactly the same. Flat 2D cartoon, thick dark outlines, flat colours. Same plain background. Vertical 9:16. No text, no wind lines.
+
+=== G5 PIEŠINYS · kadras Bug_G5_donas_laikrastis.png ===
+Edit the attached cartoon drawing. In the raised hand on the left side of the picture he now grips a rolled-up newspaper, held up like a fly swatter, ready to hit. His fist closes around the lower end: four fingers across the front of the roll, the thumb on the side nearest his head, the roll sticking out above the fist. His elbow stays bent exactly as it is. His eyes look up to the left and his mouth is a small determined line. Remove the name badge from his vest. Keep his bald head, headset, navy vest, white shirt, the red ketchup stain, his other arm, size and position exactly the same. Flat 2D cartoon, thick dark outlines, flat colours. Same plain background. Vertical 9:16. No readable text on the newspaper.
+
+=== G6 PIEŠINYS · kadras Bug_G6_robotas_prozektorius.png ===
+Edit the attached cartoon drawing. Replace the light bulb and the yellow rays with a small black theatre spotlight with a handle. The robot holds the handle in the same raised grey gripper, and the lamp points down to the left side of the picture. The lamp is switched off: no beam, no glow, no rays. Keep the robot's screen face, antenna, red bow tie, HR card, arms, size and position exactly the same. Flat 2D cartoon, thick dark outlines, flat colours. Same plain background. Vertical 9:16. No new text.

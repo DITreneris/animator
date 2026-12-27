@@ -6,6 +6,7 @@ A season 2 spin-off (Tomas, 25 Dec 2026): DJ Jay, Flora's boyfriend, hosts a mid
 |---|---|---|
 | `01-corporate-paradise/` | the premiere of "UPTIMEZ – CORPORATE PARADISE", 41.2 s, a loop | **film approved 26 Dec** (`film/build.sh`); cover B v5 *WORLD PREMIERE.*; text `dj-jay-release.md` |
 | `02-bug-in-my-sobriety/` | Jay reviews Sofía's "Bug in My Sobriety"; Flora is jealous and snips a flower at every compliment, then his leaf; the score falls from five cans to one; 40.4 s, a loop | **film approved 27 Dec** (v7) (`film/build.sh`); cover A v2 *WHAT A DIVA!*; text `dj-jay-release.md` |
+| `sofia-bug-in-my-sobriety/` | Sofía's own music video, a fly steals her light, 25.25 s, a loop (Jay is not in it) | film exported 26 Dec (`film/build.sh`); cover A v2 *NEW DIVA.* approved 27 Dec |
 
 **Rules for Jay**
 - The off-air line ("Jay. You were never on air.") is in neither film: film 2 was redefined on 26 Dec. No title or cover uses it.

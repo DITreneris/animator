@@ -1,0 +1,25 @@
+BUG IN MY SOBRIETY: scena 16:9 (Gemini)
+
+Kiekvienam promptui prisek tik VIENĄ paveikslą. Formatas 16:9, didžiausia raiška, kokią leidžia (geriausia 4K).
+
+
+=== SC1. SCENA (prisek Bug_SC1_scena.png) ===
+
+Repaint the attached picture as a finished, beautiful cartoon background. Wide 16:9, highest resolution. Keep the same camera, the same layout, and every object exactly where it is and at the same size.
+
+What it shows: a cheap office at night that is pretending to be a glamorous pop music video set. In the left half, a big sheet of paper is taped to the office wall with three strips of yellow masking tape and runs down onto the floor. Large flat concentric circles are painted on it, from dark plum at the edge to warm burgundy pink in the middle. A studio lamp on a tripod stands on each side of it. A small X of tape marks the spot on the floor in front. Around it is the ordinary office: a glass door and blinds on the far left, a rubber plant in a clay pot, a crooked framed portrait with a banner that reads OUR FIRST CLIENT, a grey filing cabinet with two drawers labelled FILES and LOST FILES, a paper shredder labelled ARCHIVE, a table with a red coffee machine in front of a window with closed blinds, and a wooden office door on the far right with a small brass sign above it, cut off by the edge of the picture.
+
+Style: flat adult-cartoon TV background, thick uneven dark brown outlines, flat colours with one simple shadow shape per object, slightly crooked hand-cut shapes. No gradients on objects, no 3D, no photo texture.
+
+Light and colour: night. Walls deep plum, floor dark aubergine wood with a soft reflection of the pink circles. The two lamps throw a warm cream glow onto the paper sheet only, so the sheet is the brightest thing in the picture. The office around it stays dark and quiet, but every object is still readable. A little cool violet moonlight comes through the blinds.
+
+Make it richer than the sketch: tape curling at one corner, one wrinkle in the paper, cables running from the lamps across the floor, a few thin strips of shredded white paper beside the shredder, a faint haze in the lamp light.
+
+Keep the floor in front of the paper sheet empty. No people, no animals, no insects, no musical instruments. No text except the labels listed above; leave the brass sign blank.
+
+
+=== SC2. TA PATI SCENA, ŠVIESOS IŠJUNGTOS (prisek SC1 rezultatą, kuris tau patiko) ===
+
+Edit the attached picture. Change only the light: both studio lamps are now switched off. Same camera, same objects, same positions, same outlines, same size, 16:9.
+
+The whole room is dark. Deep indigo and plum shadows cover everything. The painted circles on the paper sheet are still faintly visible as dark burgundy. The only light is thin cool violet moonlight through the blinds. The lamp glass is dark grey, with no glow. Nothing is added and nothing is moved. No people, no animals, no insects.
