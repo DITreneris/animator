@@ -1,27 +1,88 @@
-# Word of Mouth: Ruby and Vale's spin-off (six episodes, about 30 s each)
+# Word of Mouth: Ruby and Mr. Vale's spin-off (UptimeZ season 2)
 
-Start with **`wom-process-v1.md`**: state, changes, clashes, order of work, open picks.
+How a TV host and an ad man turn a falling house into money. Vertical loops, 20-42 s. **Five films are finished, all on main (26 Dec 2026).**
+New here? This page, then [`next/README.md`](next/README.md) (what comes now), then
+[`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (the story).
 
-| File | What |
+## Finished films
+
+| Film | Length | Master script | As filmed | Voices | Cover (picked) | Release text |
+|---|---|---|---|---|---|---|
+| *Get Me This Client* (#0, before E03) | 21.7 s | `wom_00_master_v1.py` (of `wom_00_cut_v5.py`) | `concepts/wom-00-get-me-this-client-concept-v1.md`, build order at its end | `voices00/` | `covers/cover_wom00_A_v2.png` | - |
+| *Vote for Cain* | 23.3 s | `wom_cain_ad_v7.py` | `scripts/wom-cain-ad-script-v1.md`, last part | `voices_cain/` | `covers/cover_cain_F_v3.png` | - |
+| *A Star for You* | 27.8 s | `wom_star_ad_seq.py`, then `wom_star_cut_v2.py` | `scripts/wom-star-script-v1.md`, last part | `voices_star/`, the ad's `voices_cain/` | `covers/cover_star_A_v1.png` | - |
+| *Be My Guest* (after E04) | 42.4 s | `wom_guest_cut_v13.py` | `scripts/wom-don-podcast-script-v1.md`, last part ("Rebuild") | `voices_guest/`, `voices_guest_v2/` | `covers/cover_guest_B_v2.png` | - |
+| *Dr. Otto* (#1, E04 to E05) | 37.9 s | `wom_01_cut_v2.py` | `scripts/wom-01-otto-script-v7.md` | `voices01/` | `covers/cover_otto_A_v1.png` | `scripts/wom-01-otto-release-v1.md` |
+
+The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
+first lines say how. `board/` is made by scripts and is not in git either.
+
+## Next films, in order
+
+*Toothgate* → *Crisis Management* → *BAGELS* (after E08, `scripts/wom-03-bagels-script-v1.md`) → *The Official Photo* (before E10) → *The Fifth Floor* (with *At Three*) →
+*The Wrong Floor* (after E18). Plans, state and what blocks each: [`next/README.md`](next/README.md).
+
+*Flora*, *Golden Lion*, *Found.*, *Lucky Cat* are Vale's other clients: scripts v1 in `scripts/`, no date.
+
+## The shelf: look here before drawing or ordering
+
+Paths from `uptimez/season-2/`; the last four rows are in this folder.
+
+| Where | What |
 |---|---|
-| `wom-canon-review-v1.md` | the scripts against STORYLINE, the ledger, the locked sets and E03–E13 |
-| `scripts/wom-01-otto-script-v7.md` | **#1 "Dr. Otto", finished film** (37.9 s loop, approved 26 Dec): `wom_01_cut_v2.py`, cover A "OPEN WIDE." (`cover_otto_v1.py`), YouTube text `scripts/wom-01-otto-release-v1.md`, reusables in DITreneris/uptimez `docs/reuse-dr-otto-v1.md`; `wom_01_alive.py` moves parts of a finished drawing (heads, lamp, fingers, pupils, blinks) and is reusable; the mouth and the bagel sale are on the shelf `runway/reusable/`; v4-v6 are history, `wom_01_cut_v1.py` is the first rough |
-| `scripts/wom-0N-*-script-v1.md` | the six scripts (generated) |
-| `wom-lines-v1.md` | every line on one sheet, for picking (generated) |
-| `wom-orders-v1.md` | hands and rooms, counted (generated) |
-| `wom_scenes.py` | **the one source** for those pages |
-| `wom_build.py` | checks the source and writes the pages; `validate` plants 12 faults |
-| `word-of-mouth-spinoff-v1.md` | the format, F1–F6 |
-| `concepts/wom-00-get-me-this-client-concept-v1.md` | **#0 "Get me this client"**, the prologue before E03: final, 21.7 s: master `wom_00_master_v1.py` of `wom_00_cut_v5.py`, cover `covers/cover_wom00_A_v2.png` (; the build order is at the end of the page) |
-| `concepts/` | the six concepts, the index, the grill G1–G6 |
-| `word-of-mouth-concept-v1/v2.md`, `word-of-mouth-script-v1.md` | episode 1's history (its script is replaced by `scripts/wom-01-otto-script-v1.md`) |
-| `wom_board_v1.py`, `wom_sting_v1.py` | the rough board of episode 1 and the sting; output in `board/` (not committed) |
+| `runway/reusable/README.md` | every Runway clip with sizes and frames: the bagel sale (Tomas: the zoomed version is for the end of the season), Otto's mouth, Ruby's microphone, Suzan's walk |
+| `characters/ruby_library/runway/` | Ruby on the phone with a lipstick |
+| `characters/new_faces_library/` | Vale, Otto, Benny, Flora: poses and heads |
+| `characters/politician/SOT_politician_v2.png`, `characters/politician-family-v1.md` | Mike Cain and his family |
+| DITreneris/uptimez, `docs/reuse-dr-otto-v1.md` | the reusables of *Dr. Otto* |
+| `wom_01_alive.py` | moves parts of a finished drawing: heads, lamp, fingers, pupils, blinks |
+| `wom_edit_machine.py` | Vale's editing machine |
+| `runway_cain/README.md` | Mike burning (clear ground, also a loop), the water, the hand, the kiss |
+| `music/vote_for_cain_A.mp3` | the campaign's music; Vale's podcast theme is `location-pack/vale/music/vale_podcast_theme.mp3` in the season folder |
 
-Known faults of board v1: the Client wears the badge (D81); Ruby on the phone has a closed mouth; the drill, the
-Client's phone and the hand on the jar are not drawn; one sparkle sits on Otto's face, not his teeth.
+## Voices (Kokoro, picked by Tomas)
 
-**The series' own story** (Tomas 23 Dec): the tooth, the scandal, crisis management, the politician on the 5th floor, the bomb that was one floor off: [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (v1: `wom-house-arc-concept-v1.md`).
+Vale `bm_george` · Ruby `af_sarah` · Otto `am_puck` · Benny `im_nicola` · Mike Cain `am_michael` · Suzan `ef_dora`.
+Don is `am_onyx`, Father is voice B of `uptimez/src/dh_voices.py`, the Client comes from `episodes/01-breaking/e01_voices.py`. **None yet:** Zoe, Flora.
+Speeds are in `wom_01_voices.py`, `wom_star_voices.py`, `wom_guest_voices_v2.py`, `wom_cain_ad_v2.py`.
 
-| | |
+## Sets (from `uptimez/season-2/`)
+
+| Place | Where |
 |---|---|
-| `scripts/wom-02-toothgate-script-v1.md`, `scripts/wom-03-crisis-management-script-v1.md` | the next two films; boards `wom_toothgate_board_v1.py`; Gemini order 40 |
+| Vale's podcast and living room, 2nd floor | `location-pack/vale/`, rules in `vale-studio-grill-v1.md` there |
+| Otto's surgery and front room, ground floor | `location-pack/dentist/`; the surgery as redrawn for the film: `wom_01_surgery_v1.py` here |
+| Benny's kiosk | `kiosk-pay-library/README.md` |
+| The Cains' flat, 5th floor | `location-pack/politician-flat/` (work frame only) |
+
+## Rules
+
+1. Read `uptimez/CLAUDE.md`, then `uptimez/season-2/secrets-ledger-v1.md`. **The Client never learns that Ruby does not love him.** The bomb is ledger row **S16** (S14 before 26 Dec).
+2. The opening and the cutting change with every film (Tomas: not templated). First joke physical, by 0:01. The last picture leads into the first.
+3. LIVE (studio, TV, call) speaks in the show's caption; rooms and streets in bubbles with tails.
+4. *Ruby TV* is a different line (`uptimez/season-2/ruby-tv/README.md`): it never leaves the broadcast.
+5. Covers: `docs/rules-covers.md`. Loops: `docs/rules-loops.md` (both from the repo's root).
+
+## Planning pages still in use
+
+| Page | What |
+|---|---|
+| `wom-process-v1.md` | state of the six v1 scripts, clashes, shared parts; the rest is history |
+| `wom-canon-review-v1.md` | those scripts against the canon, with Tomas's answers |
+| `wom_scenes.py` + `wom_build.py` | the one source of the v1 scripts, `wom-lines-v1.md` and `wom-orders-v1.md`; change it there, never in the pages |
+
+## History (kept, do not build from it)
+
+| Page | Replaced by |
+|---|---|
+| `word-of-mouth-concept-v1.md`, `word-of-mouth-concept-v2.md`, `word-of-mouth-script-v1.md`, `concepts/wom-01-otto-concept-v1.md`, `scripts/wom-01-otto-script-v1.md` to `v6` | `scripts/wom-01-otto-script-v7.md` (its rebuild still points to v6) |
+| `word-of-mouth-spinoff-v1.md` (the eight-beat skeleton) | loosened by rule 2; still behind *Flora* to *Lucky Cat* |
+| `concepts/wom-house-arc-concept-v1.md` | `concepts/wom-series-arc-concept-v2.md` |
+| `scripts/wom-02-toothgate-script-v1.md`, `scripts/wom-03-crisis-management-script-v1.md` | the plans in `next/` |
+| `scripts/wom-suzan-morning-script-v1.md` | *Ruby TV* 2: `ruby-tv/02-suzan/suzan-script-v2.md` in the season folder |
+| `wom_board_v1.py`, `wom_01_board_v2.py` to `v4`, `wom_01_rough_v1.py`, `wom_01_cut_v1.py` | `wom_01_cut_v2.py` (it still imports `wom_01_board_v4.py` to `v6`: keep them) |
+| `wom_sting_v1.py` | nothing: no finished film uses it |
+| lower versions of the other films' `*_cut_*`, `*_board_*`, `wom_cain_ad_*` and covers | the finished films' rows; newer scripts import older ones, so **delete none** |
+
+## Toothgate (Word of Mouth #2): how to rebuild the film
+`FINAL=1 RW=... E02_CUT=... KOKORO_DIR=... python3 wom_02_cut_v1.py <out.mp4>` (1080x1920, 819 frames, 27.3 s, a seamless loop; without `FINAL` 720p). `sheet <frame> ...` draws stills, `sound` only the wav. Voices: `wom_02_voices.py`, then `wom_02_picked.py` (always after it). Parts: `wom_02_board_v4.py` the kiosk, `wom_02_ruby.py` Ruby from library pose R01, `wom_02_bite.py` the bite and the gap in his teeth. All decisions: `next/2-toothgate-v3.md`.

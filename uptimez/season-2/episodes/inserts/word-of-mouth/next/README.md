@@ -1,43 +1,48 @@
-# Word of Mouth: the next films (24 Dec 2026)
+# Word of Mouth: the next films (24 Dec 2026, revised 26 Dec)
 
-Tomas: "plan next episodes for Word of mouth, give a tasks for 5 subagents". Five plans, one brief (`BRIEF.md`), joined here. **Proposals until he picks.**
+Finished since the first plan: *Be My Guest* (25 Dec) and *Dr. Otto* (26 Dec). Finished films: [`../README.md`](../README.md).
+The order is Tomas's. Every page here is a **proposal**, except what it quotes from him.
 
-| Order | Film | Plan | Slot | Length | Effort | Blocked by |
+| Order | Film | Newest page | Before it | Slot | Length | Blocked by |
 |---|---|---|---|---|---|---|
-| 1 | *Be My Guest* | `1-be-my-guest-v1.md` | after E04 | 30 s | M | his "tinka" on the board |
-| 2 | ***Dr. Otto*** (rough v1 exists) | `../scripts/wom-01-otto-script-v4.md` | E04-E05 | 25.5 s | M | order 39a-39d, written and ready |
-| 3 | *Toothgate* | `2-toothgate-v1.md` | E05-E06 | 26 s | M | 39b, 39c |
-| 4 | *Crisis Management* | `3-crisis-management-v1.md` | E06-E07 | 26 s | M | 40b (changed), 42a; "Follow the Money" out first, else the soup |
-| 5 | *The Official Photo* | `4-the-photo-v1.md` | before E10 | 28 s | M | Cain's back; the same photo as "Follow the Money" |
-| 6 | *The Fifth Floor* (with *At Three*) | `5-the-wrong-floor-v2.md`, outline | after 5 | 26 s | M | 42a, the old family picture |
-| 7 | *The Wrong Floor* | `5-the-wrong-floor-v2.md` | after E18 | 27.6 s | M | Gemini: Cain waving, Zoe, the finger, the handshake; Zoe's voice |
+| 1 | *Toothgate* | **`2-toothgate-v3.md`** | `2-toothgate-v2.md`, `-v1.md` | E05-E06 | 30 s | his "tinka" on v3; nothing to order |
+| 2 | *Crisis Management* | **`3-crisis-management-v2.md`** | `3-crisis-management-v1.md` | E06-E07 | 29.5 s | Gemini 40b (Benny at the table), 42a (the flat); *Follow the Money* out first |
+| - | *BAGELS* | `../scripts/wom-03-bagels-script-v1.md` | - | after E08 | 31 s | his pick of the lines |
+| 3 | *The Official Photo* | **`4-the-photo-v2.md`** | `4-the-photo-v1.md` | before E10 | 30 s | two pictures of *Follow the Money* from branch `uptimez-s2-act-1`; the lion painted out in code |
+| 4 | *The Fifth Floor* (with *At Three*) | **`5-the-fifth-floor-v1.md`** | outline in `5-the-wrong-floor-v2.md` | E14-E15 proposed, before the vote | 28.4 s | 42a, Cain with scissors, Suzan's hand |
+| 5 | *The Wrong Floor*, the finale | **`6-the-wrong-floor-v3.md`** | `5-the-wrong-floor-v2.md`; its sources and risks in `5-the-wrong-floor-v1.md` | after E18 | 28.8 s | the portrait of *The Fifth Floor*, 42a, Cain waving, Cain and Zoe with the strip, Zoe's voice |
 
-*BAGELS* stays at E08, between 4 and 5: Benny's last film before the Cain films.
+All five against each other and the canon: **`cross-check-v1.md`**. The map of plants and payoffs is at the end of `6-the-wrong-floor-v3.md`.
 
-## Revised 24 Dec, 09:18
-1. *Dr. Otto* was missing from the list although the whole chain hangs on its tooth. Back in, before *Toothgate*.
-2. The finale: 13 shots -> 11, 29 -> 25 s.
-3. *The Official Photo*: one falling-film close-up instead of two (it is *A Star for You*'s ending).
-4. *The Fifth Floor* was L with Zoe in it; without her it is M (below).
-5. Work goes in three waves, not film by film:
-   - **A, now:** *Be My Guest*, stills to rough cut. In parallel Tomas runs order 39 (four pictures).
-   - **B:** *Dr. Otto* final, then *Toothgate*. In parallel 40b, 42a, Cain's back.
-   - **C:** *Crisis Management*, *The Official Photo*. The last two are only written now, and drawn after E10.
+`BRIEF-2.md`: the rules of this round and what *Dr. Otto* really shows. It beats every v1 page.
 
-## His picks, 24 Dec 09:40
-1. Cain comes back to Vale as an old client with a worse problem (*Crisis Management*, option A).
-2. Zoe's secret and the bomb both come out in the finale. *The Fifth Floor* keeps only one teal lock at the edge of a picture.
+## His picks
+- 24 Dec 09:40: Cain comes back to Vale as an old client with a worse problem.
+- 24 Dec 09:40: Zoe's secret and the bomb both come out in the finale. *The Fifth Floor* keeps only one teal lock at the edge of a picture.
+- 24 Dec 09:46: Benny's voice is C, `im_nicola`, en-us, speed 1.0, in every film.
 
 ## Settled between the plans
-- Plan 4 had put itself after *The Fifth Floor*; plan 5 needs it before. Before wins: the scandal is why Cain wants a family portrait.
-- Cain is Vale's client since the ad ("Vote for Cain", in the finished films). The old "he hires him" becomes "he comes back with something worse".
+- *The Official Photo* comes before *The Fifth Floor*: the scandal is why Cain wants a family portrait.
+- Cain is Vale's client since the ad ("Vote for Cain", finished). The old "he hires him" becomes "he comes back with something worse".
 - Father: the bomb missed, so now he pays. One sentence joins E17, "Follow the Money" and the finale.
-- The three steps of *Crisis Management* (forehead on the table, wilted microphone, lump) are the pictures *The Official Photo* pays off.
+- The three steps of *Crisis Management* (be sorry, no comment, an opportunity) are the pictures *The Official Photo* pays off.
+- *The Official Photo* has no falling film: that is the ending of *A Star for You*.
+- The last two films are written now and drawn after E10.
+- No queue at Benny's kiosk from *Toothgate* to *BAGELS*; the queue is there again in E10. A lone customer is fine.
+- "Fix it by Friday" meant the tooth, and Otto did it off screen: the Client's teeth are whole from E06 and nobody says Friday again (**proposal**).
+- After *Crisis Management* Vale's room keeps a hole over the desk and the neon on one hook, in every later film.
+- Benny leaves *Toothgate* overjoyed, so he is a proud pupil in *Crisis Management*, not a sad one.
+- Zoe's lock is teal, from her sheet.
 
-## To repair in canon, on his word
-- `secrets-ledger-v1.md`: two rows are S14 (the bomb; Mr. Vale's private life). New row: Zoe and Ruby know of the handover, not whose money it is.
+## Canon
+- **Done 26 Dec:** the ledger's double S14. The bomb is now **S16**; S14 stays Mr. Vale's private life. New pages write S16 for the bomb.
+- **Waits for Tomas's word:** a ledger row that Zoe and Ruby know of the handover, not whose money it is.
 - "Follow the Money": the bag's lion must not be readable in Zoe's photo, or the photo names Father's club.
-- "E18: PAID: DAD" is written in no season file except the arc concept.
+- "E18: PAID: DAD" stands only in `gags/money-thread-v1.md` (season folder) and the arc concept: whoever writes E18 must take it in.
 
-## One key
-Benny's voice is C, `im_nicola`, en-us, speed 1.0 (Tomas, 24 Dec 09:46): *Be My Guest*, *Toothgate*, *Crisis Management*, and E04 if he speaks there.
+## History
+| Page | Replaced by |
+|---|---|
+| `1-be-my-guest-v1.md` | the finished film: `../scripts/wom-don-podcast-script-v1.md`, `../wom_guest_cut_v13.py` |
+| `BRIEF.md` (24 Dec) | `BRIEF-2.md`; its technical rules still hold |
+| `2-toothgate-v1.md`, `3-crisis-management-v1.md`, `4-the-photo-v1.md`, `5-the-wrong-floor-v1.md`, `5-the-wrong-floor-v2.md` | the pages in bold, once they are in |

@@ -17,6 +17,7 @@ One drawing of Ruby (`ruby_mic_listen.png`, from a Gemini take of 24 Dec 2026) a
 
 - MIC_EXTEND 11 frames, MIC_RETRACT 9 (at 24 fps; any fps works). Shoulder first, then elbow, wrist last; it slows into the guest and settles.
 - One hand all the way: she talks into the microphone with the same hand she holds it out with, so no cut is needed.
+- **Do not use the folded arm (idle, and the ends of extend / retract) where her hand is seen close** (Tomas, 27 Dec, Toothgate): to fold, the rig mirrors the hand, so a right hand sits on her left arm, the palm to the viewer. For Ruby talking into her own microphone take library pose R01 (`episodes/inserts/word-of-mouth/wom_02_ruby.py`: cut out, lips, gaze, blink). The stretched arm is right.
 - After a frame: `R.short` > 0 means the guest is that many px out of reach (raise her floor or `k`); `R.elbow` is the bend.
 - Phases as clips, for one guest height: `ruby_mic_idle / extend / hold / retract.webm`, 1920x1080, 30 fps; idle and hold loop. `python3 ruby_mic.py` rebuilds them; `export(target=...)` makes them for another height.
 - She ends at the skirt: keep that on the frame's edge or behind a desk. The guest stands to her right.
