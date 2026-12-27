@@ -1982,3 +1982,21 @@ Film: `uptimez/season-2/dj-jay/01-corporate-paradise/film/`.
 6. **Every still picture over about 0.5 s is measured, not felt.** Count the share of pixels that change over 3 frames; "0:06 says nothing" was one of five such places. A pause may stand only when it is the joke.
 7. **A mouth laid over generated video is wide and tracked:** the patch covers moustache, mouth and chin, follows the nose, is smoothed in time, and is checked frame by frame. Single stills hid the jump.
 8. **The film's code lives on its branch from the first day.** This one stayed in a scratch folder with fixed paths, so "commit and push" took more than twenty minutes of collecting and rewriting. When he says commit: commit and push first, check afterwards, and do not re-render an approved film for it.
+
+---
+
+## 315. *Ruby TV: Every Alpha Male Has a Mom*: my own captions in a series that had its own, an arm cut where Mom had stood, and one painted face held for a whole ending (26–27 Dec)
+
+Film v1–v9 and the cover ALPHA MAN; most of it is built from Tomas's Gemini pictures and season 1 clips, not from rigs. Every fault below was found by Tomas, not by a gate.
+
+1. **Captions come from the series' last approved film, by calling its function.** I drew my own in v1 and carried them to v7 ("ar sugalvojom savo bet kokius?"). `tv_kit.py` also has a caption, and it is not the approved one: trace what the finished film really calls (`02-suzan/film/ruby_tv_1_2_boards_v4.cap`: cream card, red bar, Inter bold 52, foot at y 1436; the host never has a name; film 2 names its guest, "SUZAN: ...", film 3 does not; this one follows film 2).
+2. **The app zones are our own standard; nobody looks them up on the web.** SAFE and RAIL are in `uptimez/src/speech_gate.py`, y > 720 (540x960) in `uptimez/CLAUDE.md` G3. A film without bubbles still gets a gate: list every text box (captions, tags, name plates), read the numbers from those two files, and prove first that it catches the old faults. It caught six captions, a name strip and a tag that had stood under the buttons and the app's text through seven versions.
+3. **One row under a close face.** Two rows at the same foot covered the mouth. If one row does not fit, pull the camera back a little; never let the card touch the chin.
+4. **No plate that says what a line has just said.** "MOM, MOTHER OF AN ALPHA" stood over "What's your secret?" right after "You raised an alpha male.": two texts in one second, over her hands. The prefix "MOM:" on her first line introduces her.
+5. **When a figure in a painted two-shot moves alone, look at every edge the other one covered.** Mom had stood over Don's arm; when he flinched, a straight cut showed. The missing arm came from another of Tomas's pictures with the same framing (`rub_01`), not from a brush.
+6. **Two pictures with the same framing are a set of layers.** Check the match by template (0 px here): the one without the hand is the clean plate for the one with it. The lick at 0:05 had been the whole picture warped a few pixels; hand, tongue and face on their own layers gave a lick that reads (thumb up, two strokes, a shine).
+7. **A painted head can use the face library too.** One held painting reads as a frozen face, however much the body moves. Take off the painted features (only ink that does not touch the outline), lay a library face under whatever stands in front of the head (hand, collar), and change it on each beat. Look at the lower edge at full size: face 43 has its lip and tears cut off by the library's hull.
+8. **Season 1 clips bring their old hands with them.** The coded ball hands of *First Search* came back inside an ending made of "found" shots. Check the hands before choosing a clip.
+9. **A reviewer's per cent is measured before it is agreed to.** "Characters +15–18 %" for the cover: I said 6–8 % would fit and at 3 % Mom's hair was already cut. Measure the pair's left and right edge first; the title size was the free gain.
+10. **Fetch main before reading the canon.** The working copy was 1,963 commits behind; two newer Ruby TV films, the reusable shelf and the current cover style were only on `origin/main`.
+11. **Gemini refused the first order** ("third-party content providers"). It went through as "Edit the attached picture ... my own original artwork", with no character name and no description of his trademark curl.

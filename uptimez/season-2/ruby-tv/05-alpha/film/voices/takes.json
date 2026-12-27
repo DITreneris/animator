@@ -1,0 +1,56 @@
+{
+ "r1": {
+  "text": "You raised an alpha male.",
+  "dur": 1.43,
+  "ok": 1.0,
+  "give": "You raised, an alpha male."
+ },
+ "r2": {
+  "text": "What's your secret?",
+  "dur": 1.0,
+  "ok": 1.0,
+  "give": "What's your secret?"
+ },
+ "m1": {
+  "text": "Never touch an alpha.",
+  "dur": 1.81,
+  "ok": 1.0,
+  "give": "Never touch, an alpha."
+ },
+ "m2": {
+  "text": "Let him get dirty.",
+  "dur": 1.53,
+  "ok": 1.0,
+  "give": "Let him, get dirty."
+ },
+ "m3": {
+  "text": "Let him breathe.",
+  "dur": 1.38,
+  "ok": 1.0,
+  "give": "Let him, breathe."
+ },
+ "r3": {
+  "text": "Does he still need you?",
+  "dur": 1.03,
+  "ok": 1.0,
+  "give": "Does he still need you?"
+ },
+ "m4": {
+  "text": "Of course not.",
+  "dur": 1.39,
+  "ok": 1.0,
+  "give": "Of course not."
+ },
+ "m5": {
+  "text": "Young man.",
+  "dur": 1.2945,
+  "ok": 0.96,
+  "give": "First Search v39 take 7.1"
+ },
+ "m6": {
+  "text": "Hold still.",
+  "dur": 1.18,
+  "ok": 1.0,
+  "give": "Hold still."
+ }
+}
