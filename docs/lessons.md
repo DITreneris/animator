@@ -1983,7 +1983,7 @@ Film: `uptimez/season-2/dj-jay/01-corporate-paradise/film/`.
 7. **A mouth laid over generated video is wide and tracked:** the patch covers moustache, mouth and chin, follows the nose, is smoothed in time, and is checked frame by frame. Single stills hid the jump.
 8. **The film's code lives on its branch from the first day.** This one stayed in a scratch folder with fixed paths, so "commit and push" took more than twenty minutes of collecting and rewriting. When he says commit: commit and push first, check afterwards, and do not re-render an approved film for it.
 
-## 315. *Ruby TV 3* (Lost Count): one hand fixed, five faults Tomas had to find, each in a frame I had looked at (27 Dec)
+## 316. *Ruby TV 3* (Lost Count): one hand fixed, five faults Tomas had to find, each in a frame I had looked at (27 Dec)
 
 The order was small: Ruby's microphone hand. It took seven renders, because each fix was checked for itself and not for what stood next to it.
 

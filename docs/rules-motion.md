@@ -69,7 +69,7 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - A new scene in the same room is carried in by the camera (a pan of about 0.7 s). Whoever is there is already at work, and speaks only after the camera arrives.
 - A shot whose camera moves is drawn 30 a second, its people still 12 (`dh_cam2.py`).
 
-## 5e. Props and hands from frame to frame (27 Dec, lesson 315)
+## 5e. Props and hands from frame to frame (27 Dec, lesson 316)
 
 - A held thing stays in the same hand until we see it change. No cut between two pictures of the same person holding it in different hands.
 - It changes owner on screen: half a second of the new owner holding it is enough.
