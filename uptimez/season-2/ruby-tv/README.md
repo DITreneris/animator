@@ -11,13 +11,14 @@ Tomas, 23 Dec 19:42: "now we separate Ruby TV into a new path, two episodes: one
 | `03-dad/` | *LOST COUNT*: Ruby interviews Dad in the Golden Lion, 19.5 s, a seamless loop | **film approved 26 Dec, v2 27 Dec** (one hand on the microphone, `build.sh`); cover C *WHOSE MONEY?* (`covers/cover_dad_C_v2.png`); text `lost-count-release.md` |
 | `04-door/` | *WHAT DOOR?*: Ruby's live ad for the Golden Lion, with Benny, 20.7 s | **film approved 27 Dec** (`build.sh`); cover B *NOT MY BIRTHDAY* (`covers/cover_door_B_v1.png`); text `what-door-release.md` |
 | `05-alpha/` | *Every Alpha Male Has a Mom*: Ruby interviews Mom, 20.5 s | **film approved 27 Dec** (`film/build.sh`); cover *ALPHA MAN* (`covers/cover_alpha_v2.png`); text `alpha-release.md` |
+| `06-debate/` | *The Debate*: politician Mike Cain says yes to everything, his wig jumps when he lies, 28.9 s, a loop | **final sent 27 Dec** (`draft.py`); cover *LOWER TAXES? YES.* (`covers/cover_debate_v2.png`); plays after *Follow the Money* |
 | `ruby_tv_hero_*`, `ruby_tv_bigbang_*` | the older Ruby TV: the Big Bang, *Hero Saves Two* | unchanged |
 
 **Reusable:** the shelf is [`../runway/reusable/README.md`](../runway/reusable/README.md): look there before drawing or ordering anything.
 
-**Release texts:** `01-otto/otto-release.md`, `03-dad/lost-count-release.md`, `04-door/what-door-release.md`, `05-alpha/alpha-release.md`.
+**Release texts:** `01-otto/otto-release.md`, `03-dad/lost-count-release.md`, `04-door/what-door-release.md`, `05-alpha/alpha-release.md`, `06-debate/the-debate-release.md`.
 
-**Next:** *The Debate* (the first use of `ruby-mic/`), then *Now the Weather*, *Nothing*.
+**Next:** *Now the Weather*, *Nothing*.
 
 `tv_kit.py`: the shared frame (header, LIVE, Ruby with her studio, captions, name strip, board sheet).
 

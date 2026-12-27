@@ -2050,3 +2050,18 @@ Film: `uptimez/season-2/dj-jay/02-bug-in-my-sobriety/film/`. 40.4 s, seven versi
 8. **Short names collide when scripts are run into one namespace.** `AK` in the new faces overwrote `AK` in the scissors and broke them. Search the chain for a name before using it.
 9. **The machine hears one word as another before a viewer does.** "I have an apron" came out as "Eyes have"; another take fixed it. Speech recognition is run on the final mix for every line, and what stays doubtful is named to Tomas, because nobody here hears it.
 10. **Lesson 314.4 broken again, by me.** For the cover I recommended "WRONG GIRL.", a line this film does not have, one day after writing that lesson. A headline from a review, or my own, is searched in the script before it is recommended, not after.
+
+## 319. *Ruby TV 6* (The Debate): a story nobody could follow, another woman's face, an arm that was already banned, and "HE" (27 Dec)
+
+Film: `uptimez/season-2/ruby-tv/06-debate/`. 28.9 s, a loop. Eight drafts; every fault below was found by Tomas.
+
+1. **At the start one story, and whoever speaks is in the picture.** Draft 1 opened with Cain kicking a bag nobody had explained while Ruby spoke off screen: "who talks and who kicks?" Greeting, what today is about, who the guest is; the prop's joke only after the question about the prop.
+2. **Two heads in one picture are measured in width as well.** Heights matched, and Ruby's head was 270 px wide against his 205.
+3. **A generated take gives the body and the movement, never our character's face.** Gemini drew Ruby other brows, eyes and hair. Our own head was laid on every picture (`herhead.py` measures its turn). Put the face of each shot next to the library's face before sending.
+4. **An action needs its consequence.** One kick in one second, then he hugged the bag: "the continuation is missing". Kick, it comes back, a harder kick, it stops at her shoes: that is why she asks for it.
+5. **Before asking Tomas for a new take, use what is there.** I asked for a kick video; the kick had been drawn two drafts earlier.
+6. **The strongest picture opens the film, and a gag gets a rule.** The wig stood at 0:14. Now frame 0 has it in the air, and it lifts a little at each lie before it flies.
+7. **When the end and the start are different places, let an object cover the picture.** The wig flies at the camera, fills the frame, and falls over frame 0.
+8. **I read the ban in the morning and broke it in the evening.** The folded arm of `ruby-mic` had been forbidden at 09:23 (lesson 316), and it was on the cover at 19:27. A ban written in a README does not hold; the arm is now deleted and the code raises an error. When Tomas forbids a drawing, make it impossible the same day.
+9. **The cover skill was not opened before the cover and the texts.** Three headlines were not in the film (*TRUST ME.*, *NOT A WIG.*, *NO COMMENT.*, against lessons 314 and 318), the grin was drawn by code, and the title began with "He". Rules-covers 20-22.
+10. **A shared module that changes is tested on the finished films that use it.** Deleting the arm moved the first two seconds of *Lost Count*; its own locked copy of the module brought every compared picture back to the same pixels.

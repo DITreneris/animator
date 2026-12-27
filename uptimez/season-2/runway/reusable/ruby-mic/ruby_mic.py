@@ -44,11 +44,12 @@ class Rig:
             for ex, ey in (C(262, 216), C(350, 215)): x, y = int(ex), int(ey); z = body[y - 40:y + 40, x - 70:x + 70].copy(); X, Y = np.meshgrid(np.arange(140, dtype=np.float32), np.arange(80, dtype=np.float32)); body[y - 40:y + 40, x - 70:x + 70] = cv2.remap(z, X + 10 * (1 - gaze) * np.exp(-((X - 68) / 25) ** 2 - ((Y - 40) / 17) ** 2).astype(np.float32), Y, cv2.INTER_LINEAR)
         if blink:
             for i, (ex, ey) in enumerate((C(257, 216), C(351, 215))): p = (int(ex), int(ey)); cv2.ellipse(body, p, (46, 27), 0, 0, 360, (*[int(v) for v in s.sk], 255), -1, cv2.LINE_AA); cv2.ellipse(body, (p[0], p[1] - 9), (45, 20), 0, 12, 168, (*INK, 255), 7, cv2.LINE_AA)
-        e = SH + L1 * np.array([math.cos(a1), math.sin(a1)]); w = e + L2 * np.array([math.cos(a2), math.sin(a2)]); UP = 420; W = lambda im, M: cv2.warpAffine(im, M + np.float32([[0, 0, 0], [0, 0, UP]]), (1920, 1080 + UP), flags=cv2.INTER_LINEAR); left = math.cos(a2) < 0
+        e = SH + L1 * np.array([math.cos(a1), math.sin(a1)]); w = e + L2 * np.array([math.cos(a2), math.sin(a2)]); UP = 420
+        if np.linalg.norm(w + s.reach * np.array([math.cos(mic), math.sin(mic)]) - MOUTH) < 220: raise ValueError('DELETED (Tomas, 27 Dec): no folded arm with the microphone at her own mouth. Take a whole drawing: characters/ruby_library R01, or ruby-talk.')
+        W = lambda im, M: cv2.warpAffine(im, M + np.float32([[0, 0, 0], [0, 0, UP]]), (1920, 1080 + UP), flags=cv2.INTER_LINEAR); left = math.cos(a2) < 0
         body = cv2.copyMakeBorder(body, UP, 0, 0, 0, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)); o = np.zeros_like(body); disc(o, SH + (0, UP - 1), 42, CLOTH, 7); fold = math.degrees(abs((a1 - a2 + math.pi) % (2 * math.pi) - math.pi)); fo = W(s.fore, turn(EL, e, a2 - s.a0[1], flip=left)); sl = W(s.sleeve, turn(SH, SH, a1 - s.a0[0])); hd = W(s.hand, turn(WR, w, (mic + s.a0[2]) if left else (mic - s.a0[2]), flip=left))
         for q in ((body, fo, sl, hd) if fold < 80 else (body, sl, fo, hd)): a = q[..., 3:].astype(np.float32) / 255; o = np.dstack([o[..., :3] * (1 - a) + q[..., :3] * a, 255 * (1 - (1 - o[..., 3:] / 255.) * (1 - a))]).clip(0, 255).astype(np.uint8)
         s.elbow = fold; s.w = w; s.mic = w + s.reach * np.array([math.cos(mic), math.sin(mic)]); return o if abs(lean) < .01 else cv2.warpAffine(o, turn(np.array([900., 1500.]), (900, 1500), math.radians(lean)), (1920, 1500), flags=cv2.INTER_LINEAR)
-    IDLE_MIC = MOUTH + (22, 98); IDLE_A = math.radians(-104)
     def wrist_for(s, mic, a): return np.array(mic) - s.reach * np.array([math.cos(a), math.sin(a)])
     def plan(s, target, at, k, mic_angle, elbow_bend, clear):
         """the hold: where the microphone stops, with what lean."""
@@ -66,18 +67,19 @@ class Rig:
             if best is None or q < best[0]: best = (q, x)
         return best[1], floor                                                           # out of reach even so: R.short after frame(); raise her floor or take a bigger k
     def frame(s, t, canvas, target, at=None, k=.68, talk=1.2, hold=3., mic_angle=None, elbow_bend=14, clear=(-74, 104), gaze='auto', lips=None, blinks=(), out=False):
-        at = at or s.place(target, k, clear=clear, mic_angle=mic_angle); w1, m1, ln = s.plan(target, at, k, mic_angle, elbow_bend, clear); p1 = s.solve(w1); m0 = s.IDLE_A; p0 = s.solve(s.wrist_for(s.IDLE_MIC, m0), -1); p0 = (p0[0], p0[1] - 2 * math.pi * (p0[1] > 0))
-        f = lambda d: soft((t - talk - d) / EXT) - soft((t - talk - EXT - hold - d) / RET); u = t - talk - EXT; v = u - hold; st = lambda q, h: math.sin(q * 15) * math.exp(-q * 8) * h if q > 0 else 0
+        at = at or s.place(target, k, clear=clear, mic_angle=mic_angle); w1, m1, ln = s.plan(target, at, k, mic_angle, elbow_bend, clear); p1 = s.solve(w1); m0, p0 = m1, p1
+        f = lambda d: 1.;                                      # the arm is always out: the folded start and end are deleted (Tomas, 27 Dec)
+        u = t - talk - EXT; v = u - hold; st = lambda q, h: math.sin(q * 15) * math.exp(-q * 8) * h if q > 0 else 0
         x = f(0); dip = math.sin(math.pi * min(1, x * 1.35) ** .75) if x < .74 else 0.; low = math.sin(math.pi * min(1, max(0, (x - .34) / .66))) ** .8;            # out first past her own face, then up to the guest from below
         a1 = lerp(p0[0], p1[0], f(0)) + (math.radians(16) - lerp(p0[0], p1[0], f(0))) * dip * .85 + math.radians(24) * low + math.radians(.5 * math.sin(t * 2.3)); a2 = lerp(p0[1], p1[1], f(.03)) + math.radians(34) * low + math.radians(st(u, 2.5) + .7 * math.sin(t * 2.3 + 1) * f(0)); m = lerp(m0, m1, f(.07)) + math.radians(42) * dip + math.radians(22) * low + math.radians(st(u - .05, 6) + 1.2 * math.sin(t * 6.9) * (1 - f(0)))      # shoulder, elbow, wrist: each a little later; the wrist settles
         g = {'guest': 1., 'camera': 0.}.get(gaze, sm((t - talk + .12) / .12) * (1 - sm((v - .1) / .12))); r = s.draw(a1, a2, m, g, lips(t) if lips else None, any(0 <= t - b < .13 for b in blinks), ln * f(0))
         M = np.float32([[k, 0, at[0]], [0, k, at[1] - 1500 * k]]); H, W = canvas.shape[:2]; q = cv2.warpAffine(r, M, (W, H), flags=cv2.INTER_AREA); return q if out else over(canvas, q)
 def export(target=(1560, 520), k=.9, fps=30, **kw):
-    """the four phases as clear-ground webm for a cutting program: idle and hold loop (2.73 s each)."""
+    """the hold as clear-ground webm for a cutting program (loops, 2.73 s)."""
     import subprocess
     R = Rig(); P = 2 * math.pi / 2.3; st = .6; talk, hold = 2 * P, 3 * P + st; at = R.place(target, k, 1080); G = np.zeros((1080, 1920, 3), np.uint8); t1 = talk + EXT + st + P; t2 = talk + EXT + hold      # hold starts and ends on the breath where extend stops and retract starts
-    for n, a, b in (('idle', 0, P), ('extend', talk, talk + EXT + st), ('hold', t1, t1 + P), ('retract', t2, t2 + RET + .1)):
+    for n, a, b in (('hold', t1, t1 + P),):
         p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', '1920x1080', '-r', str(fps), '-i', '-', '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-crf', '18', '-b:v', '0', D + 'ruby_mic_%s.webm' % n], stdin=subprocess.PIPE)
-        for i in range(round((b - a) * fps)): p.stdin.write(R.frame(a + i / fps, G, target, at=at, k=k, talk=talk, hold=hold, out=True, gaze='camera' if n == 'idle' else 'auto', **kw).tobytes())
+        for i in range(round((b - a) * fps)): p.stdin.write(R.frame(a + i / fps, G, target, at=at, k=k, talk=talk, hold=hold, out=True, gaze='auto', **kw).tobytes())
         p.stdin.close(); p.wait()
 if __name__ == '__main__': export()

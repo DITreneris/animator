@@ -1,6 +1,7 @@
 """Ruby TV 3, LOST COUNT: the film, 18 s, a loop with a hard cut ("Two." -> "Ninety-nine."). 1080x1920, 30 fps.
 python3 film.py <season-2> <uptimez repo> <work dir> [i n | sound | stills name t ...]"""
 import os, subprocess, json, soundfile as sf, scipy.signal as sg
+import sys, importlib.util as _iu; _sp = _iu.spec_from_file_location('ruby_mic', os.path.dirname(os.path.abspath(__file__)) + '/ruby_mic.py'); sys.modules['ruby_mic'] = _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)      # this film's own locked copy (27 Dec)
 exec(open(os.path.dirname(os.path.abspath(__file__)) + '/polish.py').read().split("\nif __name__")[0])
 import lips as LP; MT.LOOSE = MT.SHADE = True
 VO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/voices/'; LP.VOX = VO; LP.TIMES = json.load(open(VO + 'times.json')); FP = 30

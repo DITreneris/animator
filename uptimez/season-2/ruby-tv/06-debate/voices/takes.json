@@ -1,0 +1,100 @@
+{
+ "hi": {
+  "text": "Good morning!",
+  "voice": "af_sarah",
+  "speed": 1.1,
+  "dur": 0.72,
+  "heard": "Good morning."
+ },
+ "i1": {
+  "text": "Everybody complains about taxes!",
+  "voice": "af_sarah",
+  "speed": 1.08,
+  "dur": 1.88,
+  "heard": "Everybody complains about taxes."
+ },
+ "i2": {
+  "text": "Our guest today: politician Mike Cain!",
+  "voice": "af_sarah",
+  "speed": 1.08,
+  "dur": 2.21,
+  "heard": "Our guest today, politician Mike Kane."
+ },
+ "i3": {
+  "text": "He promises to fix everything. Before the election!",
+  "voice": "af_sarah",
+  "speed": 1.05,
+  "dur": 2.9,
+  "heard": "He promises to fix everything before the election."
+ },
+ "low": {
+  "text": "Lower taxes?",
+  "voice": "af_sarah",
+  "speed": 1.0,
+  "dur": 1.02,
+  "heard": "Lower taxes"
+ },
+ "high": {
+  "text": "Higher taxes?",
+  "voice": "af_sarah",
+  "speed": 1.0,
+  "dur": 1.03,
+  "heard": "higher taxes"
+ },
+ "bag": {
+  "text": "Is this your bag?",
+  "voice": "af_sarah",
+  "speed": 0.95,
+  "dur": 1.06,
+  "heard": "Is this your bag?"
+ },
+ "have": {
+  "text": "Can I have it?",
+  "voice": "af_sarah",
+  "speed": 0.98,
+  "dur": 0.98,
+  "heard": "Can I have it?"
+ },
+ "fin": {
+  "text": "Finally! Both sides agree.",
+  "voice": "af_sarah",
+  "speed": 1.02,
+  "dur": 1.65,
+  "heard": "Finally, both sides agree."
+ },
+ "no1": {
+  "text": "No.",
+  "voice": "am_michael",
+  "speed": 0.9974999999999999,
+  "dur": 0.51,
+  "heard": "No"
+ },
+ "no2": {
+  "text": "No!",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "dur": 0.52,
+  "heard": "No"
+ },
+ "yes3": {
+  "text": "Yes.",
+  "voice": "am_michael",
+  "speed": 0.8,
+  "dur": 0.71,
+  "heard": "Yes."
+ },
+ "yes1": {
+  "text": "Yes.",
+  "voice": "am_michael",
+  "speed": 0.9,
+  "dur": 0.6,
+  "heard": "Yes."
+ },
+ "yes2": {
+  "text": "Yes!",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "dur": 0.53,
+  "heard": "Yes"
+ }
+}

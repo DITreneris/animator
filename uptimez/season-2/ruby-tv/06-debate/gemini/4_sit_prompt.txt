@@ -1,0 +1,19 @@
+Redraw the attached vertical picture of a television studio: a woman with red-brown hair and a microphone sits in a cream armchair on the left, a man in a half blue, half red suit sits in a cream armchair on the right, a green bag stands on the floor beside him. It is my own original artwork.
+
+The other picture, the one on a light grey background, shows the same two people. Use it only to see the outline: how thick, dark and even it is. Do not copy its poses.
+
+The task is the outlines. Now they are thin, uneven and broken in places. Draw one bold, clean, closed dark-brown outline (#2A1810), the same thickness everywhere, about 10 pixels in this picture, around every shape:
+
+1. The woman: hair, face, ear-ring, blouse with the beige V-shaped collar and the zip, both arms, both hands and every finger, skirt, both legs, both shoes, the microphone, the watch.
+2. The man: hair, face, ear, jacket, collar, tie, both sleeves and cuffs, both hands and every finger, both trouser legs, both shoes.
+3. Both armchairs: backs, armrests, cushions, wooden legs. Both armchairs are the same size and the same shape.
+4. The green bag: body, black handle, banknote, round sticker.
+5. The room: the gold window frames, the gold rail, the edge of the red floor, the buildings outside the window. Here the outline is thinner, about 5 pixels.
+
+Lines inside the shapes (folds, eyelids, fingers) are half as thick as the outline. No line is broken, doubled or blurred. Flat colours with one simple flat shade. No gradients, no texture, no blur.
+
+The sizes are correct and must not change. The woman's face and the man's face are equally wide. Do not make her head bigger, do not make his head smaller. Every person and thing stays in the same place and in the same size.
+
+Clean the small faults of the collage: the end of her long hair rests smoothly on her elbow; the zip of the blouse is one straight line; the wall and the buildings behind them are even.
+
+Keep everything else as it is: both faces and smiles, the direction of their eyes, all colours, dark red nails, the microphone in her hand just below her mouth, her other hand on her lap, his two hands together on his lap, the left trouser leg blue and the right one red, the white round sticker with the word YES. fully visible, the banknote with 100, the empty red floor below and the window above. She has exactly two hands, he has exactly two hands, each with four fingers and a thumb. The same vertical framing. No new objects, no other text, no other people.

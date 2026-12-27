@@ -6,7 +6,7 @@ Look here before ordering or drawing a shot. Every folder has a README with size
 | Folder | What | Made by | Used in |
 |---|---|---|---|
 | `ruby-talk/` | Ruby talks into the microphone, right hand; 32 keyed pictures, our lips over hers | Gemini take | *Ruby TV 4*; its hand alone in *Ruby TV 3* |
-| `ruby-mic/` | Ruby holds the microphone out to a guest and takes it back; any guest height, any length of answer | code rig + four clips | *Ruby TV 3*; meant for live interviews (*The Debate*) |
+| `ruby-mic/` | Ruby holds the microphone out to a guest; any guest height. **Only the arm held out: the folded arm is deleted** (Tomas, 27 Dec) | code rig + one clip | *Ruby TV 3*; *The Debate* takes only her head from it |
 | `ruby-otto-hero/` | Ruby showing a guest with her palm; Otto with crossed arms | Gemini picture, cut in two | *Ruby TV 1* |
 | `otto-mask/` | Otto pulls his mask down, grins, thumb up | Runway | *Ruby TV 1* |
 | `suzan-walk/` | Suzan walks with the suitcase, a loop, both ways | Runway | *Ruby TV 2* |
@@ -29,6 +29,9 @@ Look here before ordering or drawing a shot. Every folder has a README with size
 | `ruby-tv/03-dad/money_tower.py` | a tower of banknotes that leans, slides and falls into a pile of the same notes; single notes; `LOOSE`, `SHADE` |
 | `ruby-tv/03-dad/work/film.py` | Ruby with one hand on the microphone, at her mouth and out (`talk_`), her empty arm (`arm_down`), her finger pushing things off the table (`push_off`) |
 | `ruby-tv/03-dad/sheet_money.py` | the Golden Lion table on air: booth wall, table with the carved lion front, Dad's eyes and brow |
+| `ruby-tv/06-debate/draft.py` | Mike Cain: bald, standing (`bald()`) and seated, his wig alone (`wig()`, `flyown`), a wig that covers the picture as a loop (`loop`); Ruby's own head on a seated or pulled body (`ruby_sit`, `pair`); the interview studio with an empty armchair (`empty()`); a kick and a sliding bag (`kick`) |
+| `ruby-tv/06-debate/covers.py` | Cain large and bald, his wig as a layer (`undress`), his smile with the eyes up (`acted`, from the character sheet); Ruby R01 cut out of her studio (`ruby()`) |
+| `ruby-tv/06-debate/take/` | Tomas's two takes as pictures: Ruby pulls the bag (32), both seated and the wig jumps (36) |
 | `ruby-tv/04-door/props_door.py` | party hat, cake with 99 candles (flames bend), the $99 bill, a door handle, a door, a coin |
 | `ruby-tv/04-door/gemini/` | Tomas's Gemini pictures: Benny held by the ankles, the guard's palm on the lens, Benny pointing |
 | `ruby-tv/03-dad/gemini/` | Tomas's Gemini pictures: Dad lays a note, holds one, sweeps, holds the microphone out; Ruby lays a note, pushes with one finger |
