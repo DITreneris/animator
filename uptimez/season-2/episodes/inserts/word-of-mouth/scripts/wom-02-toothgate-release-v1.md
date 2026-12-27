@@ -29,4 +29,4 @@ Would you go back for your tooth, or for another bagel? 🥯
 - Yesterday's bagel. Today's evidence.
 
 ## Cover
-`covers/cover_toothgate_A_v2.png` (WHOSE TOOTH?, `cover_toothgate_v2.py`); waits for his "tinka". The first three: `cover_toothgate_v1.py`.
+`covers/cover_toothgate_A_v2.png` (WHOSE TOOTH?, `cover_toothgate_v2.py`); picked by Tomas, 27 Dec. The first three: `cover_toothgate_v1.py`.

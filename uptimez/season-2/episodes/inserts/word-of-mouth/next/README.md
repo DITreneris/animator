@@ -5,7 +5,7 @@ The order is Tomas's. Every page here is a **proposal**, except what it quotes f
 
 | Order | Film | Newest page | Before it | Slot | Length | Blocked by |
 |---|---|---|---|---|---|---|
-| 1 | *Toothgate* | **`2-toothgate-v3.md`** | `2-toothgate-v2.md`, `-v1.md` | E05-E06 | 27.3 s | **the film is made** (27 Dec, 1080, a seamless loop); open: his word on cover A2 and the title (`../scripts/wom-02-toothgate-release-v1.md`) |
+| 1 | *Toothgate* | **`2-toothgate-v3.md`** | `2-toothgate-v2.md`, `-v1.md` | E05-E06 | 27.3 s | **the film is made** (27 Dec, 1080, a seamless loop); cover A2 picked; open: the title (`../scripts/wom-02-toothgate-release-v1.md`) |
 | 2 | *Crisis Management* | **`3-crisis-management-v2.md`** | `3-crisis-management-v1.md` | E06-E07 | 29.5 s | Gemini 40b (Benny at the table), 42a (the flat); *Follow the Money* out first |
 | - | *BAGELS* | `../scripts/wom-03-bagels-script-v1.md` | - | after E08 | 31 s | his pick of the lines |
 | 3 | *The Official Photo* | **`4-the-photo-v2.md`** | `4-the-photo-v1.md` | before E10 | 30 s | two pictures of *Follow the Money* from branch `uptimez-s2-act-1`; the lion painted out in code |
