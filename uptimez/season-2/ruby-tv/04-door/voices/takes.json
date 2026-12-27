@@ -1,0 +1,72 @@
+{
+ "r0": {
+  "text": "At the Golden Lion, the first one's on the house!",
+  "voice": "af_sarah",
+  "speed": 1.08,
+  "dur": 2.44,
+  "heard": "At the Golden Lion, the first one's on the house."
+ },
+ "r1": {
+  "text": "Today is Benny's birthday!",
+  "voice": "af_sarah",
+  "speed": 1.05,
+  "dur": 1.46,
+  "heard": "Today is Benny's birthday."
+ },
+ "b1": {
+  "text": "It's not my birthday.",
+  "voice": "im_nicola",
+  "speed": 1.0,
+  "dur": 1.37,
+  "heard": "It's not my birthday."
+ },
+ "d1": {
+  "text": "It is now.",
+  "voice": "dad",
+  "speed": 0.9408000000000001,
+  "dur": 1.26,
+  "heard": "It is it is it is now"
+ },
+ "r2": {
+  "text": "How old are you, Benny?",
+  "voice": "af_sarah",
+  "speed": 1.04,
+  "dur": 1.17,
+  "heard": "How old are you Benny?"
+ },
+ "b2": {
+  "text": "How old, am I?",
+  "voice": "im_nicola",
+  "speed": 1.0,
+  "dur": 1.17,
+  "heard": "How old am I?"
+ },
+ "d2": {
+  "text": "Ninety-nine.",
+  "voice": "dad",
+  "speed": 0.9408000000000001,
+  "dur": 1.27,
+  "heard": "99"
+ },
+ "b3": {
+  "text": "Is that the way out?",
+  "voice": "im_nicola",
+  "speed": 1.0,
+  "dur": 1.12,
+  "heard": "Is that the way out?"
+ },
+ "d3": {
+  "text": "What door?",
+  "voice": "dad",
+  "speed": 0.9072,
+  "dur": 0.98,
+  "heard": "What door?"
+ },
+ "r3": {
+  "text": "What Benny?",
+  "voice": "af_sarah",
+  "speed": 0.98,
+  "dur": 0.77,
+  "heard": "What Benny?"
+ }
+}
