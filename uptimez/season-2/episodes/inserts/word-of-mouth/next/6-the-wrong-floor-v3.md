@@ -41,7 +41,7 @@ Paper only. **His** = Tomas said it. All else is a **proposal**. Replaces the sh
 | Father | not written. So he appears here **only on the day of the blast** | `STORYLINE.md`, open questions |
 | Benny | at his kiosk, never paid | *Dr. Otto* |
 | Mr. Vale | 2nd floor, cracked ceiling, his machine | arc v2 |
-| Cain | 5th floor. No file says who won | none |
+| Cain | 5th floor. Won the election, he is the mayor (D107) | none |
 | Suzan | may have left: Mike's wife goes after the elections (his, 24 Dec, project memory). **She is not in the finale; both readings hold** | - |
 | Zoe | waitress at DOWNTIME, across the street | `est_wide_work.png`; S15 |
 
@@ -209,7 +209,7 @@ Cain's window x 200-800, y 700-1250; the blown pane above it y 260-640, whole un
 | Suzan's packed suitcase; she leaves | Ruby TV 2; his, 24 Dec | `season-2/runway/reusable/suzan-walk/` already walks: 2 s, anywhere after *The Fifth Floor* |
 | the boy, who saw the men in the lift | politician page | keep unused, or a last look after the finale |
 | Vale's tooth statuette | *Dr. Otto* | stands on his desk in the finale; the cut film lands on it |
-| who won the election | *Vote for Cain* | nobody has written it. One poster would do |
+| who won the election | *Vote for Cain* | Cain; he is the mayor by now (Tomas, 27 Dec, D107) |
 | the house itself: nobody repairs it | #0 on | deliberate. It stays open, like the $80 |
 
 **The older films** *Flora*, *Golden Lion*, *Found.* and *Lucky Cat* have scripts and rows in `STORYLINE.md`, but are not in his order of 26 Dec. Their thread, the envelope that grows from film to film, has no place on this map until he says whether they are made.
