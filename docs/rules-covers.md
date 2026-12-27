@@ -69,6 +69,9 @@ The test before anything is drawn, in one line each:
 
 15. **An object lost at 120 px: the wall first, its size second.** Measure the contrast of the object and the title against the wall. *Toothgate*: a white tooth on light blue 2.7, on deep blue 6.2; the yellow title 1.9 and 4.3 (lesson 317).
 16. **A story object grows together with what holds it** (hand, bagel and tooth, +25 %), as if it came nearer to the camera, and only as far as the joke stays true: a tooth that must fit his gap is not made absurdly big. Leave clear wall between it and the face, or the two melt at 120 px.
+17. **A face caught in the middle of a movement reads as a fault.** Flora's twitching eyelid is a joke in the film and a deformed eye on a still. A cover takes a face that is finished: a look, a smile, a shock (lesson 318).
+18. **A threat needs its target between the blades.** Scissors in front of headphones and a leaf melted into one shape. Turn the target so that it stands clear in the open tool, against the plain wall (*DJ Jay 2* A v1 → v2).
+19. **A headline is searched in the script before it is recommended,** also one that comes from a review or from me (lessons 314, 318).
 
 ## 2. Measure before showing
 

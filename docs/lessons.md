@@ -2033,3 +2033,20 @@ A 27 s film with green measurements. Tomas found six faults, each by watching it
 8. **A caption ends one frame before the next begins,** or two lie on each other for a frame.
 9. **A review's number is tested on the joke, not only on the pixels.** "The tooth 70-90 % bigger" for the cover: I agreed because it was small on a phone. Tomas asked whether it had to be absurd. The tooth is *his*: it has to fit the gap. A darker wall more than doubled its contrast, and hand, bagel and tooth grew 25 % together. `rules-covers.md` 1.15-1.16.
 10. **A module that reads `sys.argv` when imported** (`ruby_tv_next_boards_v1.py`, through `lips.py`) breaks when a new shot calls it first. Call the film's own loader (`rig()`) before it.
+
+---
+
+## 318. *DJ Jay 2* (Flora is jealous): he praised her eyes and we showed Flora, one note taken three times, and a headline that was not in the film (26–27 Dec)
+
+A 40.4 s film, seven versions. Most faults were found by Tomas watching it once.
+
+1. **What a line praises or names is shown at once, full screen; the answer comes after it.** Jay said "And that dress!" and the picture stayed on Jay and Flora ("we hardly see Sofía"). Now: the line, the thing on the whole screen for 2–3 s from the word that names it, then Flora's reply.
+2. **A note about one line is a note about every line like it.** The announcement was missing (v4), then the dress (v5), then the eyes (v6): one fault, three versions, three notes from Tomas. After the first one, list every spoken line that names a thing and write next to it when the viewer sees that thing.
+3. **A show says what it is about.** "Today: Sofía!" was not understood. "Today we are watching... Sofía's new hit!" was missing, and the plot (Flora hears whom he will praise) hangs on it.
+4. **A turn in a face is phases, not a swapped face.** After "...than Sofía!" eight faces over 30 frames (bliss, one eye, both, pupils shrink, the smile goes, a look at the scissors, the brow, a small smile) before the snip. An outside audit had marked her acting as the film's weakest point.
+5. **Finish the scale.** The score fell from five to two; Tomas took it down to one, with a second threat of the scissors as its cause.
+6. **Pieces cut from a finished clip carry a stray frame of the next shot.** Look at the first and last two frames of every piece at every joint; a sheet at one frame per second does not show them.
+7. **A line on the drawing may belong to the set.** The "thin line" by the scissors was a crack in the studio wall. Look at the empty set before cleaning the figure.
+8. **Short names collide when scripts are run into one namespace.** `AK` in the new faces overwrote `AK` in the scissors and broke them. Search the chain for a name before using it.
+9. **The machine hears one word as another before a viewer does.** "I have an apron" came out as "Eyes have"; another take fixed it. Speech recognition is run on the final mix for every line, and what stays doubtful is named to Tomas, because nobody here hears it.
+10. **Lesson 314.4 broken again, by me.** For the cover I recommended "WRONG GIRL.", a line this film does not have, one day after writing that lesson. A headline from a review, or my own, is searched in the script before it is recommended, not after.
