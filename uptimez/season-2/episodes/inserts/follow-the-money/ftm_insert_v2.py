@@ -19,6 +19,13 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "running-gags"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "src"))
 import ftm_insert_v1 as V1, ftm_ruby_v1 as R, ftm_handle_shake_v1 as HS, ftm_bubbles_v1 as B
 import ftm_walkers_v1 as WK, ftm_blinks_v1 as BL, robot_screen as RS, ftm_mom_alive_v1 as MA, ftm_alive_v2 as AV
+import ftm_suzan_end_v1 as SE
+SUZAN_END = os.environ.get("FTM_SUZAN_END", "1") == "1"   # 0 = the v5 ending
+V7_CUTS = os.environ.get("FTM_V7_CUTS", "1") == "1"
+RUBY_STILL = os.environ.get("FTM_RUBY_STILL", "1") == "1"   # 0 = the clip's own swaying Ruby
+import ftm_ruby_still_v1 as RS2   # 27 Dec grill: Gemini poses cut on action (0 = the v6 office/club)
+import ftm_v7_cuts as V7
+import ftm_mom_beats_v1 as MB
 ALIVE = os.environ.get("FTM_ALIVE", "1") == "1"     # 25 Dec grill A/A/A: the glass, Father's look at 5,000, the office
 WALK_V2 = os.environ.get("FTM_WALK_V2", "1") == "1"     # 25 Dec: the Client's walks on the Runway cycles
 if WALK_V2:
@@ -192,9 +199,12 @@ def build(sink):
     # dh_voices and every earlier film keep B as it was.
     dv.FATHER["B2"] = (dv.FATHER["B"][0], 0.76, -4.0, "B slower and lower (FtM v2)")
     dv.FATHER_VOICE = "B2"
-    if os.environ.get("FTM_FATHER_REC", "1") == "1":     # 25 Dec: Tomas records Father himself (office/father_rec/)
+    if os.environ.get("FTM_FATHER_REC", "0") == "1":     # 25 Dec: Tomas recorded Father himself (office/father_rec/)
         import ftm_father_rec as FR
         FR.install(dv)
+    elif os.environ.get("FTM_FATHER_KOKORO", "1") == "1":  # 26 Dec: back to his series voice B, lowered without slowing
+        import ftm_father_kokoro_v1 as FK
+        FK.install(dv)
     import ftm_mom_talk_v1 as MT, gemini_talk as GT, ftm_father_talk_v1 as FT, ftm_street_sfx_v1 as SX
     FSHOT = {"office/ftm08_take5.jpg": "take5", "office/08_talk_to_him_picked.png": "talk",
              "office/02_be_polite_lifted.png": "polite"}
@@ -208,6 +218,14 @@ def build(sink):
 
     # 1 Ruby's show
     op, op_snd = R.opening()
+    if RUBY_STILL:                                       # 27 Dec: "In marriage?" on a still body, face alive
+        i0 = int(round((RS2.T0 - R.T_PROMISE) * FPS)); i1 = i0 + 10
+        g = lambda f: cv2.cvtColor(cv2.resize(f, (135, 240)), cv2.COLOR_BGR2GRAY).astype(np.int16)
+        while i1 < len(op) - 1 and np.abs(g(op[i1 + 1]) - g(op[i1])).mean() < 25:
+            i1 += 1
+        i1 += 1                                          # op[i1] is Suzan again
+        spf = SR // FPS
+        op[i0:i1] = RS2.frames(i1 - i0, op_snd[i0 * spf:i1 * spf])
     cold_snd = None
     if TIGHT:                                            # 0:00 a counter and handshakes, then Suzan's promise
         cold = R.clip_frames(COLD_T, COLD_T + 2 * COLD_LEN)[::2]
@@ -221,7 +239,13 @@ def build(sink):
     t_office = cnt[0] / FPS
 
     # 2 the office: out of the TV, then the three lines; the TV holds 4,999
-    for k, (f, sec, ev) in enumerate(OFFICE):
+    if V7_CUTS:
+        ofr, oev, oflt = V7.office(L, R.office_with, R.zoom_out, tv, dv.father_line, LINE1, ZOOM_N)
+        events += [(t_office + t, k, x) for t, k, x in oev]; FAULTS.update(oflt)
+        marks.append(("2 out of the TV", cnt[0] + ZOOM_N // 2)); marks.append(("2 Visit him (16a)", cnt[0] + ZOOM_N + 20))
+        marks.append(("2 Be polite (16c)", cnt[0] + ZOOM_N + 80)); marks.append(("2 bag (16e)", cnt[0] + ZOOM_N + 130))
+        emit(ofr); del ofr
+    for k, (f, sec, ev) in enumerate([] if V7_CUTS else OFFICE):
         starts[f] = cnt[0] / FPS
         img = R.office_with(L(f), tv); n = int(round(sec * FPS))
         if k == 0:
@@ -269,7 +293,10 @@ def build(sink):
             n = int(round(sec * FPS))
             if WALK_V2 and f in WK2.WALK:                # the Runway walk cycles, footsteps on their footfalls
                 shot = WK2.frames(L, f, n)
-                if TIGHT and f.startswith("hall"):
+                if V7_CUTS and f == MB.SHOT:             # 27 Dec: Mom's M takes, no warp bounce
+                    t_in = starts[f] - starts["hall/hall_0_mom_record_picked.png"]
+                    shot = [B.push(with_hall_tv(fr, t_in + i / FPS), HALL_REG, 1.0) for i, fr in enumerate(MB.frames(n))]
+                elif TIGHT and f.startswith("hall"):
                     t_in = starts[f] - starts["hall/hall_0_mom_record_picked.png"]
                     plate = L("hall/hall_0_mom_record_picked.png")
                     a0 = starts[f] - starts["mom_alive_t0"]
@@ -357,10 +384,17 @@ def build(sink):
             src, reg = flicker(ms_raw, LAMP_MS, i), GOOD_REG
         lit = B.push(src, reg, 1.0)
         rep[i] = gl.draw(lit, reg, 1.0) if t_f1 <= i / FPS <= f_end else lit
+    if V7_CUTS:                                          # 27 Dec: the A part and "Good." on the Gemini poses
+        afr, aflt = V7.club_a(L, n_a, c1, c2, rinfo["t_c1"], rinfo["t_c2"])
+        rep[:n_a] = afr; FAULTS.update(aflt); club_lines = []
+        i_zo = i_b - n_zo                                # the old zoom out of the TV becomes a cut to 17f
+        gfr, gflt = V7.good(L, len(rep) - i_zo, t_f1 - i_zo / FPS, len(_f1) / SR)
+        rep[i_zo:] = gfr; FAULTS["Good."] = gflt
     if ALIVE:                                            # 5,000 lands, then Father's look (0.4 s), back to the confetti
         cu = L(AV.CU); k0 = int(round((R.T_5000 - CLUB_TV_T0 + AV.CU_AT) * FPS)); nk = int(round(AV.CU_LEN * FPS))
         for j in range(nk):
-            rep[k0 + j] = B.push(cu, (40, 60, 1000, 1778), 0.3 + 0.7 * j / max(1, nk - 1))
+            cuj = V7.wine_slosh(cu, j / FPS) if V7_CUTS else cu
+            rep[k0 + j] = B.push(cuj, (40, 60, 1000, 1778), 0.3 + 0.7 * j / max(1, nk - 1))
         starts["clink_t"] = t_f1 + AV.RAISE_T
     for ln, _, _ in club_lines:
         FAULTS[ln.text] = ln.faults
@@ -371,8 +405,11 @@ def build(sink):
 
     # 6 Ruby's show: "He never shakes mine."
     t_end = cnt[0] / FPS
-    end = R.clip_frames(R.T_SHAKES_MINE, R.T_END)
-    marks.append(("6 He never shakes mine", cnt[0] + 30))
+    if SUZAN_END:                                        # "Shaking hands. Never mine." from her own words (26 Dec)
+        end = SE.frames(); marks.append(("6 Shaking hands. Never mine.", cnt[0] + 30))
+    else:
+        end = R.clip_frames(R.T_SHAKES_MINE, R.T_END)
+        marks.append(("6 He never shakes mine", cnt[0] + 30))
     emit(end); del end
 
     # --- the mix --------------------------------------------------------------------------------------------------
@@ -419,7 +456,7 @@ def build(sink):
     bed = dull(R.clip_audio(R.T_MONTAGE, R.T_MONTAGE + (t_end - t_freeze) + 0.3))
     f_in = int(0.25 * SR); bed[:f_in] *= np.linspace(0, 1, f_in); bed[-f_in:] *= np.linspace(1, 0, f_in)
     put(mix, bed, t_freeze - 0.15, 0.22)
-    put(mix, R.clip_audio(R.T_SHAKES_MINE, R.T_END), t_end, 0.9)
+    put(mix, SE.audio() if SUZAN_END else R.clip_audio(R.T_SHAKES_MINE, R.T_END), t_end, 0.9)
     if os.environ.get("FTM_SFX", "1") == "1":
         mix += SX.layer(N, starts)
     mix += np.random.default_rng(11).normal(0, 0.002, N)

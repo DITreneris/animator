@@ -1,0 +1,37 @@
+Follow the Money, order FTM-17: the club report as poses cut on action (26 Dec /grill-me: version A)
+Five shots: He was polite. / the counting stops / Very polite. / the glass (have it) / Good. and the clink.
+One image per order, 2 takes each. Style line as FTM-16. Who: the Client = "the man in the olive-green jacket on
+the left"; Father = "the grey-haired man in the dark-red jacket in the middle"; the guard in sunglasses on the right
+never moves.
+
+17a  MS  "He was polite."   attach club/05_report_picked.png
+     Edit this image. Keep the camera, the room, the TV and its picture, the neon, the bench, the lamp, the glasses,
+     Father, the banknotes in his hands and the guard exactly as they are. Change only the Client: he leans in toward
+     Father, his right forearm on the table, his left hand raised palm up at chest height as he explains, pleased
+     with himself, eyebrows level, mouth half open mid-word.
+
+17b  CU  Father counting      attach club/05_report_picked.png
+     A close-up of Father's two hands from the first image, filling the frame: the left hand holds a fanned stack of
+     green banknotes, the right thumb and index finger pinch the top note mid-count. Dark-red velvet sleeves with
+     black cuffs and a gold ring enter from the bottom edge. The dark wooden table and the cash stack below,
+     a warm lamp glow at the left.
+
+17c  CU  the counting stops     attach 17b's picked take
+     Edit this image. Keep the hands, sleeves, notes and table exactly as they are, except the right hand: its thumb
+     and index finger have let go of the note and stay raised just above the stack, still, the note half-lifted
+     falling back onto the stack.
+
+17d  MS  "Very polite."   attach club/05_report_picked.png
+     Edit this image. As 17a, but the Client mimes a handshake: his right hand held out over the table toward Father,
+     palm side-on, fingers together, thumb up, as if shaking an invisible hand, a small proud grin, mouth half open.
+
+17e  —   the raised glass        have it: club/closeups/cu_father_glass_hand_open.jpg (AV.CU)
+
+17f  MS  "Good." and the clink   attach club/06_good_glass_picked.png
+     Edit this image. Keep the camera, the room, Father and his raised wine glass and the guard exactly as they are.
+     The Client now raises a short whisky glass in his right hand and touches it against Father's wine glass in the
+     middle of the frame, rims touching, a small star of light where they meet. The Client smiles with his mouth
+     closed. Father's mouth open on "Good." (short round open mouth, lower teeth not showing).
+
+Talk mouths (the FTM-15 prompt, <who> the Client = "the man in the olive-green jacket on the left"):
+17a has half -> order closed, open; 17d has half -> order closed, open; 17f Father has open -> order closed, half.

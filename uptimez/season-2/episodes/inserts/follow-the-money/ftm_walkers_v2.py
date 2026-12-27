@@ -25,7 +25,7 @@ WALK = {
     "hall/hall_1_client_leaves_picked.png": dict(        # 25 Dec v2: away from us, diagonally to the glass door
         plate="hall/hall_0_mom_record_picked.png", clip="back_diag", mirror=False,   # (the street's own walk: they join)
         start=(1010, 1650), end=(430, 1475), height=640, height_end=500, phase=20,
-        over=["hall/ftm_robot_mask_v1.png", "hall/ftm_mom_mask_v1.png"]),
+        over=["hall/ftm_robot_mask_v1.png", "hall/ftm_mom_mask_v2.png"]),   # 27 Dec: v2 is Mom alone (v1 held half the plant: he walked through it)
     "work/04_walk_picked.jpg": dict(                      # 25 Dec: Cain off to the kiosk with the bag (his Runway walk)
         plate="work/02_plate.png", clip="cain_back_diag", mirror=False,
         start=(500, 1565), end=(720, 1480), height=800, height_end=730, phase=0),

@@ -1,0 +1,19 @@
+D — Dad's beats in 16a and 16c (4 pictures, each an edit of its base)
+
+Attach to every order: the BASE named below + ftm16_ref_client_father_bag.png (who they are).
+
+Common text (first, then the variant line):
+Edit the first image only. Keep EVERYTHING exactly as drawn: the office, the TV, the window, the desk, the green bag,
+the camera, the framing, both men (from the second image), their clothes, sizes and places. Father's face stays
+exactly as drawn (same eyes, brows, closed mouth). Flat 2D cartoon, thick dark-brown outlines. Change ONLY what the
+line below says. No text, no new objects, no extra hands: each man has exactly two hands, the Father's gold ring on
+the same finger as in the image.
+
+D1 (base ftm16a_base_point.jpg): Father's raised right hand is LOWER, at his shoulder, the elbow bent, the index finger
+just starting to point up; the seated man looks at Father, not up.
+D2 (base ftm16a_base_point.jpg): Father's raised right arm is a little HIGHER and straighter than in the image, the
+index finger jabbing up toward the TV; everything else as drawn.
+E1 (base ftm16c_base_shake.jpg): the two shaking hands are a little HIGHER (about one hand's height), Father leans
+forward a little toward the seated man.
+E2 (base ftm16c_base_shake.jpg): the two shaking hands are a little LOWER (about one hand's height), Father sits back
+upright as in the image.
