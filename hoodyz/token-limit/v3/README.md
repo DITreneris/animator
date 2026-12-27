@@ -11,10 +11,12 @@ Hoody sits on the toilet, the tube is bare. MY AI brings a full roll and throws 
 | `film.py` | The whole film in motion: `python3 film.py [from to]` |
 | `sheet.py` | Stills of any frames on one sheet |
 | `gate_wrist.py` | Fails when a hand turns more than 35 degrees off its forearm |
+| `safe.py` | TikTok and Shorts dead zones on every frame: the line, the robot's visor, the scrap |
+| `cover.py`, `POST.md` | Cover ("NOT NOW!") and the post text |
 | `sound.py`, `finish.py` | Effects, music (119 BPM) and the one line; loudness and the mp4 |
 | `voice.py` | How `my_ai_limit.wav` was made (synthetic voice) |
 
-    python3 gate_wrist.py && python3 film.py && python3 sound.py && python3 finish.py
+    python3 gate_wrist.py && python3 safe.py && python3 film.py && python3 sound.py && python3 finish.py
     ASR_DIR=... python3 ../../qa.py build/token-limit-v3-film.mp4 524 lines.json
 
 Everything rendered lands in `build/` and is not committed.

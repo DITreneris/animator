@@ -36,7 +36,7 @@ def pile(c,p):
 def leaf(c,o):
     """door leaf, hinged on the right; o 0 closed .. 1 open"""
     if o>=.99: return
-    x0,y0,x1,y1=DOOR; H=x1+40; c.save(); c.translate(H,0); c.scale(1-o,1); c.translate(-H,0)
+    x0,y0,x1,y1=DOOR; H=x1+150; c.save(); c.translate(H,0); c.scale(1-o,1); c.translate(-H,0)
     c.rectangle(x0,y0,H-x0,y1-y0); fs(c,hx('3db3ad'),8); c.set_source_rgb(*hx('2f9a95')); c.set_line_width(8); rr(c,x0+40,y0+60,x1-x0-110,380,16); c.stroke(); rr(c,x0+40,y0+500,x1-x0-110,440,16); c.stroke()
     rr(c,x0+22,y0+440,30,86,12); fs(c,hx('dbe8ee'),6); limb(c,[(x0+38,y0+480),(x0+118,y0+480)],14,hx('dbe8ee')); c.rectangle(x0,y1-24,H-x0,24); c.set_source_rgb(*hx('274a55')); c.fill(); c.restore()
 def rm(c,p=0,o=1.,live=False,before=None):
@@ -66,7 +66,7 @@ def cyc(j,rel,first=-30):
     elif u<.86: A=TAKE
     else: A=P2(TAKE,THROWN,sm(u,.86,1.))
     return A,u
-def flights(c,j,rel,p,X=842,T=13):
+def flights(c,j,rel,p,X=828,T=13):
     q=random.Random(5)
     for n,a in enumerate(rel):
         x1=q.uniform(880,1050); h=q.uniform(230,330); r0=q.uniform(-.4,.4); u=(j-a)/T
@@ -84,7 +84,8 @@ A_=A
 def sweatdrop(c,x,y,j,t0,k=1.):
     u=(j-t0)/16.
     if 0<=u<1: sweat(c,x-6*u,y+120*u*u,k*min(1,u*5))
-W=(540,960,1.)
+W=(540,960,1.)                                                                  # close shots drawn straight on the screen
+WIDE=(15+540/.90,400+560/.90,.90)                                                 # the room, 10 % further back and held at its left edge: the robot's face stays clear of the apps' buttons
 # ---- shots: (name, frames, function(c,j,n) -> (label, camera))
 SK_=2.1                                                                         # the scrap, one size everywhere
 def s1(c,j,n):
@@ -102,7 +103,7 @@ def s2(c,j,n):
     k=out(j,0,n); g=L(16,0,sm(j,9,13)); BLUSH[0]=1+.4*sm(j,9,16); PH[0]=0
     rm(c,o=0,live=True); hoody(c,'aghast',(C0,PTR()),gaze=g,blink=j in(9,10)); BLUSH[0]=1.; sweatdrop(c,398,770,j,3); return None,(372,945,L(1.56,1.66,k))
 def s3(c,j,n):
-    o=out(j,2,8); hop=abs(sin(pi*min(1,max(0,(j-7)/8.))))*26*(j<15); X=L(980,872,out(j,4,11))
+    o=out(j,2,8); hop=abs(sin(pi*min(1,max(0,(j-7)/8.))))*26*(j<15); X=L(980,858,out(j,4,11))
     rm(c,o=o); BLUSH[0]=1+.45*exp(-.12*max(0,j-6))*(j>5)
     hoody(c,'shock' if 5<=j<14 else ('nervous' if j<5 else 'embarrassed'),(C0,PTR() if j<6 else C1),gaze=14,lean=-.05*sm(j,5,8)*(1-sm(j,14,20)),blink=j in(14,15)); BLUSH[0]=1.
     if j>3:
@@ -112,37 +113,37 @@ def s3(c,j,n):
     sweatdrop(c,86,690,j,7,.9); BW[0]=L(258,417,out(j,8,14)); lab=None if j<8 else f'{max(1,int(round(100*sm(j,13,21))))} TOKENS'; return lab,W
 def s4(c,j,n):
     u=spr(j-2,.5,.55); rm(c); hoody(c,'relieved',(C0,arm('palm',(478,L(1230,1140,u)),-.12+.06*sin(.9*max(0,j-10)),1,True,k_=L(.8,1,min(1,u)))),lean=.015*u)
-    h=10*abs(sin(.42*j)); c.save(); c.translate(0,-h); hug(c,872,6); c.restore(); return '100 TOKENS',W
+    h=10*abs(sin(.42*j)); c.save(); c.translate(0,-h); hug(c,858,6); c.restore(); return '100 TOKENS',W
 FL=(9,28)
 def flaw(c,j,n):
     """close on the same scene: its eyes narrow at one bent corner. The robot's own arm, nothing added"""
-    X=842; wall(c); doorway(c); sh=0 if j<11 else 9*sin((j-11)*1.1)*(1-sm(j,16,n))
+    X=828; wall(c); doorway(c); sh=0 if j<11 else 9*sin((j-11)*1.1)*(1-sm(j,16,n))
     robot(c,'wide' if j<4 else 'focus',(TAKE,HOLDP),turn=-.45,tilt=4+sh,x=X,look=(-17,-5)); p=rh(-1,TAKE,X); x,y,S=p[0]-34,p[1]-96,150
     sheet(c,x,y,S,pi-.06,.05,.26+.03*sin(1.1*j)*(j>3),6); mitt(c,p,-1)
     if j>=5:                                                                    # look: here
         k=out(j,5,8); cx,cy=x-S*.40,y-S*.36
-        for t in(-2.9,-2.3,-1.7): c.move_to(cx+cos(t)*26,cy+sin(t)*26); c.line_to(cx+cos(t)*(26+20*k),cy+sin(t)*(26+20*k)); c.set_source_rgb(*hx('d9483b')); c.set_line_width(5.5); c.stroke()
+        for t in(-2.35,-1.75,-1.15): c.move_to(cx+cos(t)*26,cy+sin(t)*26); c.line_to(cx+cos(t)*(26+20*k),cy+sin(t)*(26+20*k)); c.set_source_rgb(*hx('d9483b')); c.set_line_width(5.5); c.stroke()
 def s5(c,j,n):
     if FL[0]<=j<FL[1]: flaw(c,j-FL[0],FL[1]-FL[0]); return '100 TOKENS',W
     rel=[33]; rm(c,p=12*sm(j,39,42)); flights(c,j,rel,0,T=9); hoody(c,'confused' if j>14 else 'calm',(C0,reachA(.0,kind='palm') if j>3 else R_('palm',(478,1190),-.1,.9)),gaze=16,blink=j in(35,36))
-    rob(c,j,rel,842,88,first=-4); return f'{100 if j<33 else 99} TOKENS',W
+    rob(c,j,rel,828,88,first=-4); return f'{100 if j<33 else 99} TOKENS',W
 def s6(c,j,n):
-    X=842; a=.10*sm(j,5,9)-.02*sm(j,16,22); u=out(j,5,10); snap=j>=11; rm(c,p=60)
+    X=828; a=.10*sm(j,5,9)-.02*sm(j,16,22); u=out(j,5,10); snap=j>=11; rm(c,p=60)
     A=P2(DIP,(128,30),sm(j,0,5)) if j<10 else P2((128,30),(172,8),out(j,10,13)); 
-    hoody(c,'confused' if j<5 else 'determined',(C0,reachA(u,a,'palm' if j<6 else 'reach',B=((540,1088) if snap else (500,1120),-.50,.84))),gaze=16,lean=a)
+    hoody(c,'confused' if j<5 else 'determined',(C0,reachA(u,a,'palm' if j<6 else 'reach',B=((528,1088) if snap else (490,1120),-.50,.84))),gaze=16,lean=a)
     ell(c,X,RGY+4,110,16); c.set_source_rgba(.15,.3,.32,.25); c.fill(); A_.myai(c,X,RGY,RS,eye='happy',arms=(A,HOLDP),turn=.05,tilt=L(-4,9,sm(j,10,14)))
     p=rh(-1,A,X); sheet(c,p[0]+(34 if snap else -30),p[1]-88,118,.30 if snap else -.15,.10*cos(.8*j)); mitt(c,p,-1); right_roll(c,X,82)
-    if 11<=j<11: swish(c,((716,930),(722,900),(736,872),(756,850)),((690,915),(697,884),(712,856),(734,834)))
+    if 11<=j<11: swish(c,((716,930),(722,900),(736,858),(756,850)),((690,915),(697,854),(712,856),(734,834)))
     if 12<=j<12:                                                       # his fingers snap shut on air
         for t in(-1.2,-.5,.2): x,y=706+cos(t)*26,950+sin(t)*26; c.move_to(x,y); c.line_to(x+cos(t)*30,y+sin(t)*30); c.set_source_rgb(*hx('3d676d')); c.set_line_width(7); c.stroke()
     sweatdrop(c,120,680,j,12,.9); return '98 TOKENS',W
 RL=[7,13,19,24,28,32,35,38]
 def s7(c,j,n):
     g=min(1,j/(n-2)); p=60+680*g**1.25; a=.06+.10*sm(j,4,12)+.02*sin(.9*j); rm(c,p=p); flights(c,j,RL,p,T=11)
-    for q in(3,6): flights(c,j-q,[r for r in RL if r>18],p,X=870+q*6,T=10)
-    k=abs(sin(.36*j)); hoody(c,'desperate' if j<11 else 'panic',(C0,reachA(.55+.45*k,a,'reach',B=((528,1090),-.50,.84))),gaze=14,lean=a)
+    for q in(3,6): flights(c,j-q,[r for r in RL if r>18],p,X=846+q*6,T=10)
+    k=abs(sin(.36*j)); hoody(c,'desperate' if j<11 else 'panic',(C0,reachA(.55+.45*k,a,'reach',B=((508,1090),-.50,.84))),gaze=14,lean=a)
     for t in(3,13,23): sweatdrop(c,140 if t%2 else 110,650,j,t,.9)
-    rob(c,j,RL,862,L(82,30,g),eye=None if j<20 else 'wide',tilt=3); return f'{max(2,int(round(97-95*g**1.35)))} TOKENS',W
+    rob(c,j,RL,838,L(82,30,g),eye=None if j<20 else 'wide',tilt=2); return f'{max(2,int(round(97-95*g**1.35)))} TOKENS',W
 def s8(c,j,n):
     X=850; u=spr(j-1,.45,.5); rm(c,p=740); A=lift(sm(j,1,8)) if j<9 else P2(TAKE,(156,20),.6*exp(-.3*(j-8))*sin(1.1*(j-8))); robot(c,'happy',(A,HOLDP),turn=-.1,tilt=5*u,x=X); p=rh(-1,A,X); x,y=p[0]-20,p[1]-84
     if j>5: k=sm(j,5,9)*(1+.10*sin(.9*j)); rays(c,x,y,92,92+34*k)
@@ -150,20 +151,20 @@ def s8(c,j,n):
 def show_(c,X,A,j,talk=0,tilt=-4):
     robot(c,'happy',(A,(2,145)),turn=-.35,tilt=tilt,x=X,talk=talk); p=rh(-1,A,X); return p
 def s9(c,j,n):
-    X=884; rm(c,p=740); u=sm(j,4,n); a=.13*sm(j,2,14)-.02*sm(j,15,20); b=6*abs(sin(.45*j)); hoody(c,'starstruck',(C0,arm('palm',leaned((L(420,486,u),L(1300,1266,u)-b),a),-.10-a,1,True,k_=L(.62,.84,u))),gaze=0,lean=a)
+    X=854; rm(c,p=740); u=sm(j,4,n); a=.13*sm(j,2,14)-.02*sm(j,15,20); b=6*abs(sin(.45*j)); hoody(c,'starstruck',(C0,arm('palm',leaned((L(420,486,u),L(1300,1266,u)-b),a),-.10-a,1,True,k_=L(.62,.84,u))),gaze=0,lean=a)
     p=show_(c,X,SHOW,j); sheet(c,p[0]+2,p[1]-72,112,-.05+.02*sin(.5*j),.05); mitt(c,p,-1); tube_r(c,X); return '1 TOKEN',W
 def s10(c,j,n):
     layer(c,'wall',wall); k=1+.07*sin(.6*j); rays(c,820,960,330,400*k,13,20,.26); limb(c,[(1240,1420),(1010,1200)],120,WHITE); sheet(c,852,980,440,-.05,.05+.012*sin(.5*j),0,17)
     ell(c,985,1190,110,110); fs(c,WHITE,17); ell(c,905,1120,46,46); fs(c,WHITE,14); x=L(-150,8,out(j,0,n-3))+2.5*sin(1.9*j); hand(c,'point',(x,1010+1.5*sin(2.3*j)),.02,True,3.0); return '1 TOKEN',W
 def s11(c,j,n):
-    X=L(884,848,out(j,3,7)); u=out(j,3,6); rm(c,p=740); drop=j>=36
+    X=L(854,834,out(j,3,7)); u=out(j,3,6); rm(c,p=740); drop=j>=36
     a=.11*(1-sm(j,14,40)); d1,d2,d3=sm(j,15,19),sm(j,27,31),sm(j,39,44); q=(d1+d2+d3)/3; fc='starstruck' if j<5 else ('eager' if j<16 else ('hopeful' if j<28 else ('confused' if j<40 else 'disbelief')))
     hoody(c,fc,(C0,arm('palm',leaned((L(486,466,q),L(1266,1318,q)),a),L(-.10,.55,q)-a,1,True,k_=L(.84,.78,q))),gaze=0 if j<5 else 12,blink=j in(15,27,39),lean=a)
     A=P2(SHOW,TAKE,u) if j>=5 else P2(SHOW,(60,-20),sm(j,2,5)); tk=abs(sin(.95*(j-7)))*.8 if 7<=j<53 else 0
     robot(c,'happy',(A,(2,145)),turn=L(-.35,-.1,u),tilt=L(-4,6,u)+4*tk*(1 if (j//8)%2 else -1),talk=tk,x=X); p=rh(-1,A,X); sheet(c,p[0]+L(2,-22,u),p[1]-L(72,80,u),114,.10*u,.06+.05*exp(-.2*max(0,j-6))*sin(1.2*j)); mitt(c,p,-1); tube_r(c,X)
     if 3<=j<11: swish(c,((716,1300),(700,1270),(688,1240),(680,1200)),((744,1290),(730,1262),(716,1236),(708,1200)))
     if j>=7:
-        k=min(1.05,spr(j-6,.8,.55)); c.save(); c.translate(752,1040); c.scale(k,k); c.translate(-752,-1040); bubble(c,("YOU'VE REACHED","YOUR TOKEN LIMIT."),520,560,520,190,(752,1040),(738,0),50); c.restore()
+        k=min(1.05,spr(j-6,.8,.55)); c.save(); c.translate(752,1040); c.scale(k,k); c.translate(-752,-1040); bubble(c,("YOU'VE REACHED","YOUR TOKEN LIMIT."),508,556,540,200,(752,1040),(742,0),54); c.restore()
     return ('1 TOKEN' if j<4 else '0 TOKENS'),W
 def s12(c,j,n):
     layer(c,'wall',wall); lim=lambda a,b: (limb(c,[(-260+a,1420),(300+a,1142+b)],190,NAVY),c.save(),c.translate(312+a,1136+b),c.rotate(-.43),rr(c,-60,-118,96,236,34),fs(c,CUFF,17),c.restore())
@@ -176,7 +177,7 @@ def s12(c,j,n):
 def s13(c,j,n): w=(505,1140); rm(c,p=740); hoody(c,'deadpan',(C0,grab(w)),blink=j in(13,14)); pinch(c,w,-.8,1.); return '0 TOKENS',(362,972,1.5)
 def ev(expr,o,gaze=-14,blink=False): return lambda c: eva(c,expr,o,gaze) if o>.02 else None
 def wv(c,j):
-    W_=P2((88,56),(108,72),.5+.5*sin(1.05*j)); X=884; robot(c,'happy',(W_,(2,145)),turn=-.2,tilt=7+2*sin(1.05*j),x=X); tube_r(c,X); p=rh(-1,W_,X); sheet(c,p[0]-26,p[1]-74,104,-.25+.16*sin(1.05*j-.8),.10*cos(1.05*j),.2); mitt(c,p,-1)
+    W_=P2((88,56),(108,72),.5+.5*sin(1.05*j)); X=854; robot(c,'happy',(W_,(2,145)),turn=-.2,tilt=7+2*sin(1.05*j),x=X); tube_r(c,X); p=rh(-1,W_,X); sheet(c,p[0]-26,p[1]-74,104,-.25+.16*sin(1.05*j-.8),.10*cos(1.05*j),.2); mitt(c,p,-1)
 def s14(c,j,n): o=.84*out(j,8,17); rm(c,p=740,before=ev('notices',o)); hoody(c,'deadpan',(C0,C1),gaze=0,blink=j in(5,)); wv(c,j); return '0 TOKENS',W
 def s15(c,j,n):
     o=L(.84,1.,out(j,0,6))*(1-sm(j,24,30)); op=1-sm(j,29,34); X_=j>=3; rm(c,p=740,before=ev('notices' if j<3 else ('impressed' if j<20 else 'amused'),o)); BLUSH[0]=1+.6*sm(j,4,9)
@@ -255,10 +256,10 @@ def frame(n):
     s=cairo.ImageSurface(cairo.FORMAT_RGB24,1080,1920); c=cairo.Context(s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
     # the camera is known only after the shot function runs: ask it once on a throwaway 1x1 surface when it moves
     cam=CAM.get(fn)
-    if fn is s5 and FL[0]<=j<FL[1]: cam=lambda j,n:(738,985,L(2.35,2.5,out(j,FL[0],FL[1])))
-    cx,cy,z=cam(j,S[i][1]) if cam else W
+    if fn is s5 and FL[0]<=j<FL[1]: cam=lambda j,n:(788,1000,L(1.98,2.06,out(j,FL[0],FL[1])))
+    cx,cy,z=cam(j,S[i][1]) if cam else (W if fn in(s10,s12,s17) or (fn is s16 and j>=IN) else WIDE)
     c.translate(540,960); c.scale(z,z); c.translate(-cx,-cy); lab,_=fn(c,j,S[i][1]); bar(c,lab); return s
-CAM={s2:lambda j,n:(372,945,L(1.56,1.66,out(j,0,n))),s8:lambda j,n:(838,1160,L(1.5,1.64,out(j,0,n))),s13:lambda j,n:(362,972,1.5),s18:lambda j,n:(372,972,1.5),s19:lambda j,n:P2((372,945,1.62),(540,960,1.),sm(j,9,n-1))}
+CAM={s2:lambda j,n:(442,945,L(1.52,1.60,out(j,0,n))),s8:lambda j,n:(838,1160,L(1.5,1.64,out(j,0,n))),s13:lambda j,n:(440,972,1.46),s18:lambda j,n:(446,972,1.46),s19:lambda j,n:P2((442,945,1.60),WIDE,sm(j,9,n-1))}
 if __name__=='__main__':
     import multiprocessing as mp
     a,b=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,N); Q=O+'film.raw'
