@@ -5,6 +5,7 @@ A season 2 spin-off (Tomas, 25 Dec 2026): DJ Jay, Flora's boyfriend, hosts a mid
 | Folder | Film | State |
 |---|---|---|
 | `01-corporate-paradise/` | the premiere of "UPTIMEZ – CORPORATE PARADISE", 41.2 s, a loop | **film approved 26 Dec** (`film/build.sh`); cover B v5 *WORLD PREMIERE.*; text `dj-jay-release.md` |
+| `sofia-bug-in-my-sobriety/` | Sofía's own music video, a fly steals her light, 25.25 s, a loop (Jay is not in it) | film exported 26 Dec (`film/build.sh`); cover A v2 *NEW DIVA.* approved 27 Dec |
 | film 2 | the same evening from Flora's side ("Jay. You were never on air.") | not made |
 
 **Rules for Jay**
