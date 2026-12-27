@@ -80,6 +80,12 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - An action happens once across a cut: the wide shot ends before the bite that the close shot shows.
 - A rig's body drawn without its moving arm is a body with a stump: every shot has both arms, or the frame's edge or a table hides them.
 
+## 5f. A line and its picture (27 Dec, lesson 318)
+
+- A thing that a line praises or names fills the screen from that word, for 2–3 s; the other person's answer comes after it.
+- Before the stills, list every such line with the second at which the thing is seen. An empty cell is a missing shot.
+- A change of feeling is several faces in a row (about 30 frames for a big one), ending in the action it causes.
+
 ## 6. Checking
 
 1. The board of stills checks staging only.
@@ -90,4 +96,4 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 
 ## Where this was learned
 
-Lessons 285, 309, 311, 312. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
+Lessons 285, 309, 311, 312, 316, 317, 318. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
