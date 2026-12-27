@@ -1982,3 +1982,17 @@ Film: `uptimez/season-2/dj-jay/01-corporate-paradise/film/`.
 6. **Every still picture over about 0.5 s is measured, not felt.** Count the share of pixels that change over 3 frames; "0:06 says nothing" was one of five such places. A pause may stand only when it is the joke.
 7. **A mouth laid over generated video is wide and tracked:** the patch covers moustache, mouth and chin, follows the nose, is smoothed in time, and is checked frame by frame. Single stills hid the jump.
 8. **The film's code lives on its branch from the first day.** This one stayed in a scratch folder with fixed paths, so "commit and push" took more than twenty minutes of collecting and rewriting. When he says commit: commit and push first, check afterwards, and do not re-render an approved film for it.
+
+## 315. *Ruby TV 3* (Lost Count): one hand fixed, five faults Tomas had to find, each in a frame I had looked at (27 Dec)
+
+The order was small: Ruby's microphone hand. It took seven renders, because each fix was checked for itself and not for what stood next to it.
+
+1. **A held thing stays in its hand.** The right picture of a hand was cut against the right picture of the other hand, and the microphone jumped across in one frame. I saw it, wrote "watch this place" and sent the film. A fault I can name is fixed before sending, not announced.
+2. **Mirror the good hand before changing hands.** She holds the microphone out with her left. The approved take has the right hand at her mouth; mirrored onto the rig it is the same hand all the way, and nothing new was drawn.
+3. **A thing changes owner on screen.** The microphone was in her hand, and one frame later the hand held a banknote. Half a second of Dad holding it was enough. For every prop ask at every cut: who has it now, and did we see it go?
+4. **A rig's body without its arm is not a pose.** `RIG.body` has the arm cut away for the moving one. Drawn alone, she had a stump, in a new shot and in one approved the day before. Search the film for every use, not only the shot that was named.
+5. **A hand drawn behind a thing cannot put anything on it.** Dad's hand came down with the note and went behind the tower. Either it is drawn in front, or it waits above.
+6. **Nothing leaves a table by itself.** The heap was gone from one frame to the next under the same camera. Now her finger pushes it off.
+7. **"A loop" and "a seamless loop" are two claims.** The film had been called a loop with a hard cut and 0.2 s of silence at the end. Run the repo's own `uz_check.check_film` and say which of the two it is. How it became seamless: `rules-loops.md`, section 1.
+8. **Look at each shot asking five things:** both arms whole; which hand has the prop; is the prop where it was; does anything vanish under one camera; does the hand go where the story says. A sheet looked at for one fault does not show the others.
+9. **A file two films share:** *What Door?* runs on this film's `film.py`. After the change it was redrawn at 16 places and its sound rebuilt, and both matched the approved file.

@@ -81,6 +81,9 @@ a stretch, write down what it does for the story, not only what is wrong with it
   3 viewers read "it never lands"; v54 lands it with a burst, a thud and the car dipping, so frame 0's
   fist is the second blow.
 
+- **A film of several cameras: borrow its opening (*Lost Count*, 27 Dec, lesson 315).** When the last shot and the first have different cameras, draw the opening's own code for half a second before time 0 and put it at the end. The cut moves inside the film and the last picture runs into the first (from 41.7 to under 1, a normal step of this film). A caption that starts on frame 0 is a jump at the join: let it come two pictures early, at the end.
+- **The sound for that end** is the bar of the theme that leads into a downbeat, when the film starts on the theme's first beat. A theme's own ending leaves a silence at the join.
+
 ## 2. The seam in the sound
 
 - **The sound must loop too.** Render the music over three cycles and keep the middle one, so reverb

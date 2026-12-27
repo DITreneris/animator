@@ -8,7 +8,7 @@ Tomas, 23 Dec 19:42: "now we separate Ruby TV into a new path, two episodes: one
 |---|---|---|
 | `01-otto/` | Dr. Otto's commercial, a pharma-ad satire, 23.9 s | **film approved 25 Dec** (`film/`, `build.sh`); cover A *HELP.* (`covers/cover_otto_A_v2.png`); text `otto-release.md` |
 | `02-suzan/` | *How to Be a Politician's Wife*, 29.8 s | **film approved 24 Dec** (`film/`, `build.sh`); cover A *SMILE!* (`covers/cover_suzan_A_v2.png`) |
-| `03-dad/` | *LOST COUNT*: Ruby interviews Dad in the Golden Lion, 18.0 s | **film approved 26 Dec** (`build.sh`); cover C *WHOSE MONEY?* (`covers/cover_dad_C_v2.png`); text `lost-count-release.md` |
+| `03-dad/` | *LOST COUNT*: Ruby interviews Dad in the Golden Lion, 19.5 s, a seamless loop | **film approved 26 Dec, v2 27 Dec** (one hand on the microphone, `build.sh`); cover C *WHOSE MONEY?* (`covers/cover_dad_C_v2.png`); text `lost-count-release.md` |
 | `04-door/` | *WHAT DOOR?*: Ruby's live ad for the Golden Lion, with Benny, 20.7 s | **film approved 27 Dec** (`build.sh`); cover B *NOT MY BIRTHDAY* (`covers/cover_door_B_v1.png`); text `what-door-release.md` |
 | `ruby_tv_hero_*`, `ruby_tv_bigbang_*` | the older Ruby TV: the Big Bang, *Hero Saves Two* | unchanged |
 
