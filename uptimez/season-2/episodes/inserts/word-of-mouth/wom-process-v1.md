@@ -146,4 +146,7 @@ crowd). Ruby's bright teeth are a one-off sparkle; her rig doesn't change.
 
 
 ## Library first (Tomas, 27 Dec)
-Before a pose, hand or arm is drawn or taken from a rig: look in the pose libraries (`characters/ruby_library`, `ruby_library_v2`, the other cast libraries) and tell Tomas what was found. On every still check that each hand belongs to its arm: a hand at one's own mouth has its palm to oneself, its back to the viewer. Never mirror a hand to fit an arm.
+Before a pose, hand or arm is drawn or taken from a rig: look in the pose libraries (`characters/ruby_library`, `ruby_library_v2`, the other cast libraries) and tell Tomas what was found. On every still check that each hand belongs to its arm: a hand at one's own mouth has its palm to oneself, its back to the viewer. A whole arm with its hand may be mirrored (it becomes the other arm); a hand turned over on its own arm may not (animator lessons 316, 317). Look in `runway/reusable/` too: Ruby talking is there as a moving take (`ruby-talk`).
+
+## A story prop's path (Tomas, 27 Dec)
+Before the stills, write one line for each story prop: where it is, what moves it, where it is next, and what stays changed after it. *Toothgate*: whole bagel, he pulls, CRACK, the tooth in the bagel, the gap in his teeth to the end.

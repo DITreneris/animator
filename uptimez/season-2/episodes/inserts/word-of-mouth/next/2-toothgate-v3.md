@@ -101,3 +101,5 @@ Rough cut v5 (27 Dec 08:46): "I pay UptimeZ for FINDABILITY!", re-recorded slowe
 27 Dec 12:48 "proceed": the loop is in the film; the whistle starts when the bagel leaves his hands. 1080 delivered, 819 frames, 27.3 s.
 
 27 Dec 12:54 "commit and push, /cover": film committed e46b0e0c; three covers (`cover_toothgate_v1.py`): A "MY TOOTH?", B "WHOSE TOOTH?", C "MY TOOTH!". A recommended, his pick waits.
+
+27 Dec 13:11 "taip": cover A2 (`cover_toothgate_v2.py`): "WHOSE TOOTH?", deep blue, the hand with bagel and tooth +25 % together (Tomas 13:10: no absurdly big tooth). Waits for "tinka".

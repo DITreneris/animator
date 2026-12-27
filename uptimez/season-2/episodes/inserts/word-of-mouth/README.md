@@ -13,13 +13,14 @@ New here? This page, then [`next/README.md`](next/README.md) (what comes now), t
 | *A Star for You* | 27.8 s | `wom_star_ad_seq.py`, then `wom_star_cut_v2.py` | `scripts/wom-star-script-v1.md`, last part | `voices_star/`, the ad's `voices_cain/` | `covers/cover_star_A_v1.png` | - |
 | *Be My Guest* (after E04) | 42.4 s | `wom_guest_cut_v13.py` | `scripts/wom-don-podcast-script-v1.md`, last part ("Rebuild") | `voices_guest/`, `voices_guest_v2/` | `covers/cover_guest_B_v2.png` | - |
 | *Dr. Otto* (#1, E04 to E05) | 37.9 s | `wom_01_cut_v2.py` | `scripts/wom-01-otto-script-v7.md` | `voices01/` | `covers/cover_otto_A_v1.png` | `scripts/wom-01-otto-release-v1.md` |
+| *Toothgate* (#2, E05 to E06; a seamless loop) | 27.3 s | `wom_02_cut_v1.py` | `next/2-toothgate-v3.md` | `voices02/` | `covers/cover_toothgate_A_v2.png` (waits for his word) | `scripts/wom-02-toothgate-release-v1.md` |
 
 The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
 first lines say how. `board/` is made by scripts and is not in git either.
 
 ## Next films, in order
 
-*Toothgate* → *Crisis Management* → *BAGELS* (after E08, `scripts/wom-03-bagels-script-v1.md`) → *The Official Photo* (before E10) → *The Fifth Floor* (with *At Three*) →
+*Crisis Management* → *BAGELS* (after E08, `scripts/wom-03-bagels-script-v1.md`) → *The Official Photo* (before E10) → *The Fifth Floor* (with *At Three*) →
 *The Wrong Floor* (after E18). Plans, state and what blocks each: [`next/README.md`](next/README.md).
 
 *Flora*, *Golden Lion*, *Found.*, *Lucky Cat* are Vale's other clients: scripts v1 in `scripts/`, no date.
