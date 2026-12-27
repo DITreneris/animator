@@ -1,10 +1,14 @@
 # Word of Mouth against the canon and the other scenes (review v1, 22 Dec)
 
+> **Status 26 Dec:** checked the six v1 scripts. Tomas's answers (section 4) are canon (D96-D99). Rows about #1 were brought in line with the finished film
+> (`scripts/wom-01-otto-script-v7.md`). The films of the series' own story (Toothgate to The Wrong Floor) are not covered here: see `next/README.md`.
+
 Read for this: `STORYLINE.md` v4.0, `CANON.md`, season 2 decisions D80–D93, the secrets ledger, the latest E03–E09
 concepts, E10's cold open, the bagel chain (G8), the kiosk gags, the season map of the new faces, and the locked sets.
 The first pass changed nothing outside this folder; Tomas's answers (section 4) were then applied.
 
-**Order, confirmed: #1 is Otto**, between E04 and E05. Then Flora, BAGELS, GOLDEN LION, Found., Lucky Cat.
+**Order, confirmed: #1 is Otto**, between E04 and E05. Then Flora, BAGELS, GOLDEN LION, Found., Lucky Cat. (Since 23 Dec the series' own films
+stand between them: `next/README.md`.)
 
 ## 1. The chain, with its neighbours
 
@@ -37,7 +41,7 @@ The first pass changed nothing outside this folder; Tomas's answers (section 4) 
 | # | Was wrong | Now |
 |---|---|---|
 | #2 | Sofía came through a door that is not in the locked CEO office's frame | the bouquet comes in from the right edge to the visitor's mark |
-| #1 | the Client looked straight at a TV that hangs above and behind his chair | his chair a quarter turn, head up: the staging E08 already uses |
+| #1 | the Client looked straight at a TV that hangs above and behind his chair | the season's hanging TV, in its own shot (5a, 6d of the film) |
 | #3 | the Client stood in the hall while the ad played, a fourth body with nothing to do | he comes out of his office only to take the bagel; the TV replays the ad there |
 | #3, #5 | "the door" was unnamed | the hall's glass door under the TV, the one everybody bursts through |
 | #4 | Don left a turning chair; there is no chair on that mark | he is simply gone, and the Client hasn't noticed |
@@ -53,7 +57,7 @@ The first pass changed nothing outside this folder; Tomas's answers (section 4) 
 | R4 | **The Client knows FIND failed him** (*First Search*; *The Offer*: "It found nothing."), but the ledger's S1 row doesn't list him, and he orders it sold every episode | Add him to S1 with a reason: he sells what sells (E02: "He sells."). It also makes #5 sharper: he knows exactly what he is doing to Vale |
 | R5 | **Luck.** The canon's luck works for Don when Pam is beside him (E06, E12, E17). #6 lets it hold a sign over other people | Accept: it is Don's sign on Don's club. If a cold viewer of E17 has "seen it already", #6 is the one to change |
 
-The Client taking what nobody offered is now a clean line of three: the sweet (#1), the bagel (#3), the Premium bagel (E10).
+The Client taking what nobody offered is now a clean line of three: the bagel he never pays for (#1), the bagel (#3), the Premium bagel (E10).
 
 ### Tomas's answers (22 Dec)
 
@@ -62,7 +66,7 @@ The Client taking what nobody offered is now a clean line of three: the sweet (#
 | R1 | yes | D96: AI-2 moved after E10 (`gags/g8-ai-bagel-chain-v1.md`, the kiosk gags, E10's page) |
 | R2 | ok | D97: the rope shuts because of the bill (E10's page, STORYLINE row 10) |
 | R3 | "how it is needed" | D98: no limit on Mom; "DONNIE!" stays once |
-| R4 | "Client can sell his garages" then "A": it is his motive. D99, ledger S1, STORYLINE; the scripts stay as they are |
+| R4 | "Client can sell his garages" then "A" | it is his motive. D99, ledger S1, STORYLINE; the scripts stay as they are |
 | R5 | not asked | stays as recommended |
 
 ## 5. What STORYLINE.md was missing (first draft; the text applied in v4.1 is in STORYLINE itself)

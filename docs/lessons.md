@@ -2016,3 +2016,20 @@ The order was small: Ruby's microphone hand. It took seven renders, because each
 7. **"A loop" and "a seamless loop" are two claims.** The film had been called a loop with a hard cut and 0.2 s of silence at the end. Run the repo's own `uz_check.check_film` and say which of the two it is. How it became seamless: `rules-loops.md`, section 1.
 8. **Look at each shot asking five things:** both arms whole; which hand has the prop; is the prop where it was; does anything vanish under one camera; does the hand go where the story says. A sheet looked at for one fault does not show the others.
 9. **A file two films share:** *What Door?* runs on this film's `film.py`. After the change it was redrawn at 16 places and its sound rebuilt, and both matched the approved file.
+
+---
+
+## 317. *Toothgate* (Word of Mouth #2): the cause was missing, the library was not opened, the loop was not a loop (27 Dec)
+
+A 27 s film with green measurements. Tomas found six faults, each by watching it once as a viewer.
+
+1. **A result needs its cause on screen.** The tooth was in his mouth, and in the next picture in the bagel, which was nowhere near his mouth. Every picture was good alone. For each story prop write: where it is, what moves it, where it is next. Now he bites, the bagel holds, he pulls, CRACK, and it comes away with the tooth in it. The wait (which gives way, the bagel or the tooth?) is also the joke.
+2. **A change stays changed.** After the bite his teeth were whole again on the television. The gap went into every later picture that shows them, and "FOR MY TOOTH!" got funnier for it. After a story fix, list every later shot of the same thing.
+3. **One action, once.** The wide shot already had him eating; the close shot cut to a whole bagel and he bit again. Cut the wide before the action the close shot shows.
+4. **Open the library before a rig.** Ruby with her microphone was already in the library (pose R01). I took a moving arm and drew a sleeve and an elbow onto it: first the elbow read as broken, then the palm faced us. R01 fixed both.
+5. **Mirror an arm, never a hand on its own arm.** A right arm with its hand, mirrored, is a true left arm (lesson 316). The hand alone turned over on the same arm is the other hand. Test: a hand at one's own mouth or chest shows us its back.
+6. **A matched prop is not a seamless loop.** The bagel fell exactly onto its place in frame 0, and Ruby appeared from nowhere, Benny jumped, the counter moved. Before saying "loop", compare everybody and everything in the last and the first picture. `rules-loops.md`, section 1.
+7. **The sound of strain is quieter than the snap.** The creak peaked as high as the CRACK and the blow was lost. The build-up is turned down until the hit is clearly the loudest thing. A falling whistle starts when the thing leaves the hand.
+8. **A caption ends one frame before the next begins,** or two lie on each other for a frame.
+9. **A review's number is tested on the joke, not only on the pixels.** "The tooth 70-90 % bigger" for the cover: I agreed because it was small on a phone. Tomas asked whether it had to be absurd. The tooth is *his*: it has to fit the gap. A darker wall more than doubled its contrast, and hand, bagel and tooth grew 25 % together. `rules-covers.md` 1.15-1.16.
+10. **A module that reads `sys.argv` when imported** (`ruby_tv_next_boards_v1.py`, through `lips.py`) breaks when a new shot calls it first. Call the film's own loader (`rig()`) before it.

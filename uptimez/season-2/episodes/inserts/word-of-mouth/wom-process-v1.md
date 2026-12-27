@@ -1,24 +1,32 @@
 # Word of Mouth: how the six episodes get made (process v1, 22 Dec)
 
-The concepts and Tomas's grill picks (W, F and G rows) are the input. `wom-canon-review-v1.md` checks the scripts against STORYLINE and the neighbouring episodes. This page adds the stage after them: six scripts from
-one checked source, what had to change on the way, and the order of work up to the finished films. It uses
-`series/production-process.md` and changes only what a six-part format allows.
+> **Status 26 Dec: mostly history.** This was the plan for six films on one eight-beat skeleton. Five films are finished and none of them was made that
+> way: see [`README.md`](README.md). The order of the next films is in [`next/README.md`](next/README.md), the story in
+> [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md). The way of working is `uptimez/series/production-process.md`.
+
+| Section | Today |
+|---|---|
+| 1 | updated 26 Dec |
+| 2, 3, 6 | **hold for #2-#6 only.** *Dr. Otto* (#1) was filmed from `scripts/wom-01-otto-script-v7.md`: no sting, no star wipe, no envelope, no sweet |
+| 4 | holds: K1-K3 became D100, D97 and D101 |
+| 5 | history, except the table of shared parts (updated) |
+| 7 | holds |
+| 8 | Tomas's picks: closed. Row 5 is still open for #2-#6 |
 
 ## 1. Where it stands
 
-| Stage | State |
+| Part | State (26 Dec) |
 |---|---|
-| Format, concepts, grill | done (F1–F6, W1–W7, G1–G6) |
-| **Scripts v1, all six** | **done, waiting for Tomas**: `scripts/`, lines on one sheet in `wom-lines-v1.md` |
-| Hands and rooms counted | done: `wom-orders-v1.md` |
-| Board | only #1 has a rough one (`wom_board_v1.py`, seven stills, made before this script) |
-| Voices, orders, layouts, animation | not started |
+| Format, concepts, grill | done (F1-F6, W1-W7, G1-G6); the skeleton is loosened: Tomas wants no templated films |
+| #1 *Dr. Otto* | finished, from script v7 |
+| #3 *BAGELS* | script v1, stays after E08 in the order |
+| #2 *Flora*, #4 *Golden Lion*, #5 *Found.*, #6 *Lucky Cat* | scripts v1, proposals; Vale's other clients, no date |
+| Lines of #2-#6 | not picked: `wom-lines-v1.md` |
+| Hands and rooms of #2-#6 | counted: `wom-orders-v1.md` (its #1 row is history) |
 
-`wom_scenes.py` is the one source. `wom_build.py` checks it and writes the pages. `wom_build.py validate` plants 12
-faults and catches all 12. It checks: length 28–32 s, the physical gag by 1.0 s, no shot under 0.5 s, every line fits its shot, the
-speaker is in the frame, straps only on live pictures, no flat colour frames, the loop, the Client's order said once,
-and Tomas's series rules G1–G4 and F1. It checks the plan, not the drawings. The line times are estimates (2.6 words
-a second) until there are takes.
+`wom_scenes.py` is the one source of the six v1 scripts, the lines and the orders. `wom_build.py` checks it and writes the pages; run it after a change, never
+edit the pages. `wom_build.py validate` plants 12 faults and catches all 12 (run again 26 Dec). Its #1 is the old 18-shot script, not the film. It checks the
+plan, not the drawings. Line times are estimates (2.6 words a second).
 
 ## 2. The six at a glance
 
@@ -63,24 +71,23 @@ their ease shrinks.
 
 ### Step A: once for all six
 1. **Tomas: scripts and lines** (stop 1), all six together, because the lines share one rhythm.
-2. **Voices** (stop 2): auditions for Vale, Otto, Flora and Benny. Ruby, Pam, Don and the Client have voices; ask the
-   voice bank first. The real take lengths replace the estimates in `wom_scenes.py`.
+2. **Voices** (stop 2): only Flora has none yet (26 Dec); the others are in `README.md`. The real take lengths replace the estimates in `wom_scenes.py`.
 3. **Shared parts, each a still sheet first:**
 
 | Part | Used in | Exists? |
 |---|---|---|
-| Vale's sting with a slot for the gag and a card per sponsor | all | rough v1; the neon needs a real tube look, and his palm must not run behind the card |
+| Vale's sting with a slot for the gag and a card per sponsor | all | rough v1 (`wom_sting_v1.py`), used in no finished film. *Be My Guest* opens the podcast its own way (`wom_guest_cut_v7.py`) |
 | DOWNTIME's table | #1, #3, #4, #5 | yes: `location-pack/art/02_Downtime.png`; the studio panel moves out of frame |
 | The envelope in six thicknesses, and its hand-off | all | no: one prop sheet |
 | Handshake sheet | #1, #3, #6 | no: one Gemini order |
-| Vale: phone at his ear, the shoulder brush | #1–#6 | no: one order; the brush needs its row first |
-| The Client on the phone, "Sell him." | #2, #4, #5 | no: one order; #1 (lying back) and #3 (with a bagel) are their own |
+| Vale: phone at his ear, the shoulder brush | #1–#6 | **yes**: *Get Me This Client* (`wom_00_cut_v5.py`) |
+| The Client on the phone, "Sell him." | #2, #4, #5 | in the dentist's chair only: *Dr. Otto* 6e (`wom_01_cut_v2.py`); standing: no |
 | Split picture, office TV, sparkle | #1–#6 | yes |
 
 4. **Clean the badges** off the Client, Pam and Don sheets (orders 22–24) before any of their shots.
 
 ### Step B: episode by episode, in story order
-**#1 is the pilot.** It has the most finished rooms, it must be out before E05, and it tests the sting and the table for the rest.
+(History: #1, the pilot, is finished without the sting and the table.)
 
 | Stage | Output | Pass | Stop |
 |---|---|---|---|
@@ -132,9 +139,14 @@ fixed frames and hide the joins behind a pillar.
 | 2 | The first joke in #3, #5, #6 | inside Vale's opening, by 0.9 s |
 | 3 | Ruby and Vale after #5 | they know FIND finds nothing and stay quiet (D101) |
 | 4 | The last image of #6 | Pam comes back for her mug and the fallen cat lights up; freeze |
-| 5 | The lines | **open: Tomas marks `wom-lines-v1.md` himself.** No voices before that; stills don't wait |
+| 5 | The lines | **open for #2-#6: Tomas marks `wom-lines-v1.md` himself.** No voices before that; stills don't wait. #1's are closed (script v7) |
 
 Settled by existing rules, not asked: the queue in #5 is Flora, Otto and Benny (use the characters we have; no invented
 crowd). Ruby's bright teeth are a one-off sparkle; her rig doesn't change.
 
-First work, on his word: Vale's opening, the envelope and #1's dark surgery, as stills.
+
+## Library first (Tomas, 27 Dec)
+Before a pose, hand or arm is drawn or taken from a rig: look in the pose libraries (`characters/ruby_library`, `ruby_library_v2`, the other cast libraries) and tell Tomas what was found. On every still check that each hand belongs to its arm: a hand at one's own mouth has its palm to oneself, its back to the viewer. A whole arm with its hand may be mirrored (it becomes the other arm); a hand turned over on its own arm may not (animator lessons 316, 317). Look in `runway/reusable/` too: Ruby talking is there as a moving take (`ruby-talk`).
+
+## A story prop's path (Tomas, 27 Dec)
+Before the stills, write one line for each story prop: where it is, what moves it, where it is next, and what stays changed after it. *Toothgate*: whole bagel, he pulls, CRACK, the tooth in the bagel, the gap in his teeth to the end.
