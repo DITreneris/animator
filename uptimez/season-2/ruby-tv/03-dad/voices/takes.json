@@ -1,0 +1,79 @@
+{
+ "d99": {
+  "text": "Ninety-nine.",
+  "voice": "dad",
+  "speed": 0.9911999999999999,
+  "dur": 1.27,
+  "heard": "99"
+ },
+ "q": {
+  "text": "Where does your money come from?",
+  "voice": "af_sarah",
+  "speed": 1.04,
+  "dur": 1.27,
+  "heard": "Where does your money come from?"
+ },
+ "d1": {
+  "text": "One.",
+  "voice": "dad",
+  "speed": 0.84,
+  "dur": 0.63,
+  "heard": "1"
+ },
+ "what": {
+  "text": "One what?",
+  "voice": "af_sarah",
+  "speed": 1.0,
+  "dur": 0.72,
+  "heard": "1 what?"
+ },
+ "d2": {
+  "text": "Two.",
+  "voice": "dad",
+  "speed": 0.84,
+  "dur": 0.68,
+  "heard": "two two two two two two two two two"
+ },
+ "talk": {
+  "text": "You talk.",
+  "voice": "af_sarah",
+  "speed": 1.0,
+  "dur": 0.71,
+  "heard": "You talk"
+ },
+ "count": {
+  "text": "I'll count.",
+  "voice": "af_sarah",
+  "speed": 1.05,
+  "dur": 0.71,
+  "heard": "I'll count."
+ },
+ "skip": {
+  "text": "One, two, skip a few, ninety-nine!",
+  "voice": "af_sarah",
+  "speed": 1.08,
+  "dur": 1.79,
+  "heard": "1.2. Skip a few 99."
+ },
+ "money": {
+  "text": "And your money?",
+  "voice": "dad",
+  "speed": 0.9072,
+  "dur": 1.13,
+  "heard": "and your money"
+ },
+ "oops": {
+  "text": "Whoops.",
+  "voice": "af_sarah",
+  "speed": 1.0,
+  "dur": 0.59,
+  "heard": "Whoops."
+ },
+ "r1": {
+  "text": "One",
+  "voice": "af_sarah",
+  "speed": 1.0,
+  "dur": 0.51,
+  "heard": "One"
+ }
+}

@@ -1967,3 +1967,52 @@ The film was sent as final and Tomas found the rest: Ruby's arm running into Ott
 8. **A word cut to a picture needs about 0.45 s.** 0.28 s was too short to read. The pause goes into silence the take already has.
 9. **Faces count in the dead zones too**, not only captions: two of them stood under the app's buttons.
 10. **"Tinka" can be for another thing.** Ask which one before writing "approved" and pushing.
+
+---
+
+## 314. *DJ Jay 1* (Corporate Paradise): the hand that held nothing, a joke that was not in the film, and thirty minutes to a commit (25–26 Dec)
+
+Film: `uptimez/season-2/dj-jay/01-corporate-paradise/film/`.
+
+1. **The hand and the thing it holds are cut as one piece.** A fist from one sheet laid on a watering can from another "looks idiotic: who holds a can like that?" (Tomas), first on the cover, and the same fist was in the film's first shot. Find the sheet where he already holds it, cut hand, sleeve and can together, paint out only what does not belong (`rankagab.py`). When a hold is wrong in one place, search the film for the same piece.
+2. **Water is one stream:** out of the rose's holes, falling in an arc, a splash where it lands, a thin dark-blue outline, light strands running down it (`laisto.py`). "Three thicker streams" from a review, taken literally, came out stiff; Tomas's one stream was better.
+3. **A generated clip gives the motion, not the picture.** From the Runway take only the popping button is left; hand, can and water were redrawn over it with no new spend. Tie the redrawn water to the spout: when the can jumped, the stream first stayed where it was.
+4. **Titles, descriptions and covers use only what this film says or shows.** "He did the whole show off air" was built on a line that had been moved to film 2 ("there was no such gag"). Before writing, list the film's spoken lines and its visible events; a joke cut or moved goes out of the texts and the cover too.
+5. **A sung word under a sound effect is not heard.** "You chew" sat under the closing boing, and its caption came up early. Speech recognition on the final mix, not on the jingle alone, shows it; the fix was a pause in place of "you", so the boing lands by itself.
+6. **Every still picture over about 0.5 s is measured, not felt.** Count the share of pixels that change over 3 frames; "0:06 says nothing" was one of five such places. A pause may stand only when it is the joke.
+7. **A mouth laid over generated video is wide and tracked:** the patch covers moustache, mouth and chin, follows the nose, is smoothed in time, and is checked frame by frame. Single stills hid the jump.
+8. **The film's code lives on its branch from the first day.** This one stayed in a scratch folder with fixed paths, so "commit and push" took more than twenty minutes of collecting and rewriting. When he says commit: commit and push first, check afterwards, and do not re-render an approved film for it.
+
+---
+
+## 315. *Ruby TV: Every Alpha Male Has a Mom*: my own captions in a series that had its own, an arm cut where Mom had stood, and one painted face held for a whole ending (26–27 Dec)
+
+Film v1–v9 and the cover ALPHA MAN; most of it is built from Tomas's Gemini pictures and season 1 clips, not from rigs. Every fault below was found by Tomas, not by a gate.
+
+1. **Captions come from the series' last approved film, by calling its function.** I drew my own in v1 and carried them to v7 ("ar sugalvojom savo bet kokius?"). `tv_kit.py` also has a caption, and it is not the approved one: trace what the finished film really calls (`02-suzan/film/ruby_tv_1_2_boards_v4.cap`: cream card, red bar, Inter bold 52, foot at y 1436; the host never has a name; film 2 names its guest, "SUZAN: ...", film 3 does not; this one follows film 2).
+2. **The app zones are our own standard; nobody looks them up on the web.** SAFE and RAIL are in `uptimez/src/speech_gate.py`, y > 720 (540x960) in `uptimez/CLAUDE.md` G3. A film without bubbles still gets a gate: list every text box (captions, tags, name plates), read the numbers from those two files, and prove first that it catches the old faults. It caught six captions, a name strip and a tag that had stood under the buttons and the app's text through seven versions.
+3. **One row under a close face.** Two rows at the same foot covered the mouth. If one row does not fit, pull the camera back a little; never let the card touch the chin.
+4. **No plate that says what a line has just said.** "MOM, MOTHER OF AN ALPHA" stood over "What's your secret?" right after "You raised an alpha male.": two texts in one second, over her hands. The prefix "MOM:" on her first line introduces her.
+5. **When a figure in a painted two-shot moves alone, look at every edge the other one covered.** Mom had stood over Don's arm; when he flinched, a straight cut showed. The missing arm came from another of Tomas's pictures with the same framing (`rub_01`), not from a brush.
+6. **Two pictures with the same framing are a set of layers.** Check the match by template (0 px here): the one without the hand is the clean plate for the one with it. The lick at 0:05 had been the whole picture warped a few pixels; hand, tongue and face on their own layers gave a lick that reads (thumb up, two strokes, a shine).
+7. **A painted head can use the face library too.** One held painting reads as a frozen face, however much the body moves. Take off the painted features (only ink that does not touch the outline), lay a library face under whatever stands in front of the head (hand, collar), and change it on each beat. Look at the lower edge at full size: face 43 has its lip and tears cut off by the library's hull.
+8. **Season 1 clips bring their old hands with them.** The coded ball hands of *First Search* came back inside an ending made of "found" shots. Check the hands before choosing a clip.
+9. **A reviewer's per cent is measured before it is agreed to.** "Characters +15–18 %" for the cover: I said 6–8 % would fit and at 3 % Mom's hair was already cut. Measure the pair's left and right edge first; the title size was the free gain.
+10. **Fetch main before reading the canon.** The working copy was 1,963 commits behind; two newer Ruby TV films, the reusable shelf and the current cover style were only on `origin/main`.
+11. **Gemini refused the first order** ("third-party content providers"). It went through as "Edit the attached picture ... my own original artwork", with no character name and no description of his trademark curl.
+
+---
+
+## 316. *Ruby TV 3* (Lost Count): one hand fixed, five faults Tomas had to find, each in a frame I had looked at (27 Dec)
+
+The order was small: Ruby's microphone hand. It took seven renders, because each fix was checked for itself and not for what stood next to it.
+
+1. **A held thing stays in its hand.** The right picture of a hand was cut against the right picture of the other hand, and the microphone jumped across in one frame. I saw it, wrote "watch this place" and sent the film. A fault I can name is fixed before sending, not announced.
+2. **Mirror the good hand before changing hands.** She holds the microphone out with her left. The approved take has the right hand at her mouth; mirrored onto the rig it is the same hand all the way, and nothing new was drawn.
+3. **A thing changes owner on screen.** The microphone was in her hand, and one frame later the hand held a banknote. Half a second of Dad holding it was enough. For every prop ask at every cut: who has it now, and did we see it go?
+4. **A rig's body without its arm is not a pose.** `RIG.body` has the arm cut away for the moving one. Drawn alone, she had a stump, in a new shot and in one approved the day before. Search the film for every use, not only the shot that was named.
+5. **A hand drawn behind a thing cannot put anything on it.** Dad's hand came down with the note and went behind the tower. Either it is drawn in front, or it waits above.
+6. **Nothing leaves a table by itself.** The heap was gone from one frame to the next under the same camera. Now her finger pushes it off.
+7. **"A loop" and "a seamless loop" are two claims.** The film had been called a loop with a hard cut and 0.2 s of silence at the end. Run the repo's own `uz_check.check_film` and say which of the two it is. How it became seamless: `rules-loops.md`, section 1.
+8. **Look at each shot asking five things:** both arms whole; which hand has the prop; is the prop where it was; does anything vanish under one camera; does the hand go where the story says. A sheet looked at for one fault does not show the others.
+9. **A file two films share:** *What Door?* runs on this film's `film.py`. After the change it was redrawn at 16 places and its sound rebuilt, and both matched the approved file.

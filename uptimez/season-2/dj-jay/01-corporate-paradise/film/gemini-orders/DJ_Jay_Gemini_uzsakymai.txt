@@ -1,0 +1,40 @@
+DJ JAY, GEMINI ORDERS 1-3 (v3). One picture per new chat. Two takes of each, keep both.
+
+================ 1. THE EMPTY STUDIO
+Attach: 01_studija_darbinis.png          Save as: jay_studio_A / jay_studio_B
+
+Repaint this drawing as a finished cartoon background. It is a measured film set: keep the camera, the flat front view and the exact position, size and outline of everything: the wall, the shelf on the left, the six egg cartons on the right, the desk and its legs. The edges of the desk must stay at exactly the same height. Portrait 9:16.
+
+Style: flat 2D paper cut-out cartoon, thick dark-brown outlines of one even thickness, solid colours, at most one flat shadow inside each object. No gradients. Not photorealistic, not 3D.
+
+This is a very small, very poor local radio studio in the early morning. The wall is old peach paint with a few pale patches and one thin crack. On the right six plain grey cardboard egg cartons are glued to the wall instead of sound panels; the last one hangs crooked, and one cup in the top row still holds a real cream-coloured egg. They must read clearly as rough grey egg cartons, never as chocolate and never as a perforated board. The desk is an old teal wooden door with two panels and a small brass handle plate, laid flat on two wooden trestles. The peach wall and the cool grey cartons are clearly different colours.
+
+Leave the shelf, the desk top and the front of the egg cartons completely empty: nothing stands on them and nothing hangs in front of them. No people, no plants, no screens, no lamps, no microphones, no cables. No words, letters, numbers or logos anywhere.
+
+CHECK: the desk's edges have not moved; the shelf and desk are empty; the sixth carton is crooked; there is exactly one egg; no gold and no neon.
+
+================ 2. PROPS, SHEET A
+Attach: 02_rekvizitai_A_darbinis.png     Save as: jay_props_A1 / jay_props_A2
+
+Repaint these six objects as finished cartoon props. Keep every object in its own place, at the same size, with the same outline and the same direction. Do not add or remove any object. Keep the plain light background.
+
+Style: flat 2D paper cut-out cartoon, thick dark-brown outlines of one even thickness, solid colours, at most one flat shadow inside each object. No gradients. Not photorealistic, not 3D. No shadows on the background.
+
+Top row, from left to right: a fat-bellied green metal watering can with a spout that is much too long; a small old sound mixer with three tiny sliders, one crooked lever and one absurdly big red button; the same mixer with the red button popped up on a thick coiled spring that is firmly fixed to the mixer. Bottom row, from left to right: an old-fashioned radio microphone, a smooth orange foam capsule held in a dark metal fork on a straight stand; a healthy green house plant in a small cracked clay pot, with one woody stem and plain round-tipped leaves growing at different heights; the very same plant in the same pot, dying of thirst, its stem bent over and its leaves hanging down, dull yellow-green.
+
+The two mixers must be the same mixer, at the same size and angle. The two clay pots must be the same pot, at the same size. No water, no sparks, no smoke: they are added later. No people, no hands. No words, letters, numbers or logos anywhere.
+
+CHECK: six objects, none touching another; the red button is the biggest thing on the mixer; the spring touches both the mixer and the button; the foam is smooth, with no grid; the leaves are plain, smooth-edged and round at the tip, never in a fan from one point.
+
+================ 3. PROPS, SHEET B
+Attach: 03_rekvizitai_B_darbinis.png     Save as: jay_props_B1 / jay_props_B2
+
+Repaint these four objects as finished cartoon props. Keep every object in its own place, at the same size, with the same outline and the same direction. Do not add or remove any object. Keep the plain light background.
+
+Style: flat 2D paper cut-out cartoon, thick dark-brown outlines of one even thickness, solid colours, at most one flat shadow inside each object. No gradients. Not photorealistic, not 3D. No shadows on the background.
+
+Top row, from left to right: an absurdly perfect plastic plant, a straight stem with identical round shiny leaves in exact pairs, in a shiny white plastic pot with a visible mould seam and a big yellow price tag with a barcode; big headphones with oversized orange ear cups and one small green leaf stuck in the headband. Bottom row, from left to right: a small old wooden television with a bulging empty screen, one long antenna with a ball of foil on its tip and one short bent antenna; a thick old olive-green television turned on its side and held up by two strips of silver tape, so its knobs are at the bottom, its two feet stick out to the left and its bent antennas stick out to the right, with a tall bulging empty screen.
+
+Both screens stay empty. The barcode is only plain bars. No people, no hands. No words, letters, numbers or logos anywhere.
+
+CHECK: four objects, none touching another; the plastic plant's leaves are all identical and round; the leaf on the headphones is visible at phone size.

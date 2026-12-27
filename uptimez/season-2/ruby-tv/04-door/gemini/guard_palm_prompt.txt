@@ -1,0 +1,11 @@
+Edit the picture of the one big open hand on a flat magenta background. The other picture, with the briefcase and the folded hands, only shows how this man's hands are drawn: copy the style of the hands from it, nothing else.
+
+The picture is a rough collage. Turn it into one clean drawing. It is the palm of a strong bodyguard who holds his hand up in front of a camera to cover the lens. We look straight at his palm.
+
+Fix only these places:
+
+1. The hand. Keep its place, its size and its pose: the fingers point up, the thumb points to the left. A big, heavy man's hand: four thick fingers of different lengths, one thick thumb, a broad palm with two or three simple lines. The fingers are closed together. The two fingers on the right are separated by one clean line, like the other fingers. No ring, no fingernails, because we see the inside of the hand.
+
+2. The wrist. The palm goes naturally into a thick wrist, and the wrist goes into the white shirt cuff. Remove the hard line under the palm. The cuff and the black jacket sleeve keep their place, and the sleeve runs out of the bottom edge of the picture.
+
+Keep the framing and the size of the picture exactly as they are. Flat cartoon style: thick dark-brown outlines, flat colours, no shading, no gradients, sharp clean edges. The background stays one flat pure magenta (#FF00FF). Only this one hand: no face, no body, no camera, no other objects, no text.

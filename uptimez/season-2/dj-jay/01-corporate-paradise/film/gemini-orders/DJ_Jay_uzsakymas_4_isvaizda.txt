@@ -1,0 +1,25 @@
+DJ JAY, GEMINI ORDER 4 (v2): HIS LOOK. This replaces the older order with three haircuts.
+New chat. Attach two pictures: 04_jay_darbinis.png and 05_stilius_flora_vale.png
+Two takes. Save as: jay_look_1 / jay_look_2
+
+---------------- PROMPT
+Repaint the picture of the man with orange headphones as a finished cartoon character. Keep him in the same place, at the same size and angle, with the same framing and the same plain beige background.
+
+The picture with the woman in the pink headscarf and the man in the teal scarf shows the drawing style of the TV series he belongs to. Match that style exactly: flat 2D paper cut-out cartoon, thick dark-brown outlines of the same weight, flat solid colours, at most one flat shadow shape per area, the same eye construction with a white eye and a plain round dark pupil. Do not copy those two people, and do not add them to the picture. No gradients, no texture, no anime, no mobile-game gloss, no shine in the eyes.
+
+WHO HE IS: a local radio host of about thirty who loves plants. Sincere, hopeful, a little proud, completely unaware that nobody is listening. He is on the air right now, and his face says: "You are going to love this."
+
+FACE: a long friendly face with a narrow jaw. Wide open, honest eyes, fully awake, never sleepy, never red. Two thick dark eyebrows, completely free of the hair, with a clear strip of bare forehead above them; the brow on the right side of the picture is raised higher than the other. A straight medium nose. A small retro moustache in two separate halves, thin but clearly visible, dark brown. A warm crooked radio smile, slightly open, a strip of upper teeth showing.
+
+HAIR: a big overgrown bush of dark-brown round curls, like a garden shrub nobody has trimmed. It is a little uneven: fuller on the left side of the picture, flatter on the right. The curls stay above the forehead and never touch the eyebrows. Keep the outline of the hair as it is in the work picture, no bigger.
+
+HEADPHONES: big, with a navy headband and orange ear cups with rounded corners. Each cup has one darker orange side plane. One single plain oval green leaf is stuck in the headband.
+
+CLOTHES: an open dark bottle-green work shirt with a collar and one chest pocket, a plain cream T-shirt under it, light brown trousers. All clean, no stains.
+
+HANDS: both hands hang relaxed at his sides, open and empty, exactly where the round hands are now: a simple palm with four fingers and a thumb, one continuous outline from the sleeve into the hand.
+
+No beard, no hat, no glasses, no jewellery, no tattoos. Nothing in his hands or his mouth. No words, letters, numbers or logos anywhere.
+
+---------------- CHECK
+Bare forehead above both brows; two halves of the moustache; fingers on both hands; one leaf; no stains on the shirt.

@@ -1,0 +1,25 @@
+DJ JAY, GEMINI ORDER 5: EIGHT FACES. Only after the look from order 4 is chosen.
+New chat. Attach two pictures: 06_jay_emocijos_darbinis.png and the chosen look, renamed jay_look_OK.png
+Two takes. Save as: jay_faces_1 / jay_faces_2
+
+---------------- PROMPT
+Repaint the sheet of eight faces as finished cartoon drawings. Keep the grid of two rows and four columns, the thin dark lines between the cells, the plain beige background, and every head at the same place and the same size as in the sheet.
+
+All eight are the same man. The single picture of him, jay_look_OK.png, shows exactly how he looks: copy his face shape, hair, moustache, headphones, leaf, clothes and drawing style from it. Between the cells only the eyes, brows, mouth and the leaf change. The head, the hair and the headphones are identical in all eight. Flat 2D paper cut-out cartoon, thick dark-brown outlines, flat solid colours. No gradients, no texture, no shine in the eyes. The brows stay below the hair in every cell.
+
+TOP ROW, left to right:
+1. On the air: a crooked radio smile, slightly open, one brow raised. The leaf stands up, fresh green.
+2. Talking: the mouth open in the middle of a word, friendly brows. The leaf stands up.
+3. Loving what he sees: a wide open smile with upper teeth, both brows up, eyes wide. The leaf stands up.
+4. Sorry for a dry plant: the inner ends of the brows pulled up, eyes looking down, a small sad mouth. The leaf lies sideways, limp, olive green.
+
+BOTTOM ROW, left to right:
+5. Reading dull news: eyes open and awake, level brows, a small straight mouth, no feeling at all. The leaf stands up, fresh green.
+6. Horrified for a plant: very wide eyes with small pupils, both brows up, a tall round open mouth. The leaf hangs down, limp, olive green.
+7. The critic judging: one eye slightly narrowed, the other brow high, eyes looking to the right side of the picture, a small crooked closed smile. The leaf stands up.
+8. Caught out: the smile has frozen, half open, the brows uneven, eyes straight at us. The leaf leans a little.
+
+Never sleepy, never red-eyed. No sweat drops, no motion lines, no symbols. No words, letters or numbers anywhere.
+
+---------------- CHECK
+The same man eight times; 5 is awake, not sleepy; the leaf is limp only in 4 and 6.
