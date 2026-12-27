@@ -11,4 +11,4 @@ Ruby's live ad for the Golden Lion; Benny is the problem. 20.7 s, a loop, 1080x1
 | `gemini/` | his Gemini pictures, with the work frames and prompts |
 | `what-door-release.md` | title, description, comment |
 
-**Ruby's hand:** a microphone at her mouth is in her RIGHT hand, the back of the hand to us ([`ruby-talk`](../../runway/reusable/ruby-talk/), library R01). The `ruby-mic` rig is right only with the arm held out: at her mouth it mirrors that hand and shows us the palm. LOST COUNT still has it.
+**Ruby's hand:** a microphone at her mouth is in her RIGHT hand, the back of the hand to us ([`ruby-talk`](../../runway/reusable/ruby-talk/), library R01). The `ruby-mic` rig is right only with the arm held out: at her mouth it mirrors that hand and shows us the palm. LOST COUNT was fixed on 27 Dec another way: the same hand mirrored, because there she also holds the microphone out.

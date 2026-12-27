@@ -23,4 +23,4 @@ One, two, skip a few, ninety-nine 💵 #UptimeZ #money #parody #animation
 - Never interrupt a man counting money
 
 ## Files
-Cover `covers/cover_dad_C_v2.png` (WHOSE MONEY?). The film is not in git; `build.sh` rebuilds it (18.0 s, 1080x1920, a loop).
+Cover `covers/cover_dad_C_v2.png` (WHOSE MONEY?). The film is not in git; `build.sh` rebuilds it (19.5 s, 1080x1920, a seamless loop).

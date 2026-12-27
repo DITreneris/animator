@@ -3,8 +3,8 @@ Look here before ordering or drawing a shot. Every folder has a README with size
 
 | Folder | What | Made by | Used in |
 |---|---|---|---|
-| `ruby-talk/` | Ruby talks into the microphone, right hand; 32 keyed pictures, our lips over hers | Gemini take | *Ruby TV 4* |
-| `ruby-mic/` | Ruby holds the microphone out to a guest and takes it back; any guest height, any length of answer | code rig + four clips | not yet; meant for live interviews (*The Debate*) |
+| `ruby-talk/` | Ruby talks into the microphone, right hand; 32 keyed pictures, our lips over hers | Gemini take | *Ruby TV 4*; its hand alone in *Ruby TV 3* |
+| `ruby-mic/` | Ruby holds the microphone out to a guest and takes it back; any guest height, any length of answer | code rig + four clips | *Ruby TV 3*; meant for live interviews (*The Debate*) |
 | `ruby-otto-hero/` | Ruby showing a guest with her palm; Otto with crossed arms | Gemini picture, cut in two | *Ruby TV 1* |
 | `otto-mask/` | Otto pulls his mask down, grins, thumb up | Runway | *Ruby TV 1* |
 | `suzan-walk/` | Suzan walks with the suitcase, a loop, both ways | Runway | *Ruby TV 2* |
@@ -24,6 +24,7 @@ Look here before ordering or drawing a shot. Every folder has a README with size
 | `ruby-tv/01-otto/film/film.py`, `smile_`, `LAMP` | the loop's end: LIVE goes on again, she blinks, frame 0 |
 | `ruby-tv/01-otto/film/ad/` | Tomas's Gemini pictures: Otto waves, brushes, hands up; BOOK NOW; Benny with and without the smile |
 | `ruby-tv/03-dad/money_tower.py` | a tower of banknotes that leans, slides and falls into a pile of the same notes; single notes; `LOOSE`, `SHADE` |
+| `ruby-tv/03-dad/work/film.py` | Ruby with one hand on the microphone, at her mouth and out (`talk_`), her empty arm (`arm_down`), her finger pushing things off the table (`push_off`) |
 | `ruby-tv/03-dad/sheet_money.py` | the Golden Lion table on air: booth wall, table with the carved lion front, Dad's eyes and brow |
 | `ruby-tv/04-door/props_door.py` | party hat, cake with 99 candles (flames bend), the $99 bill, a door handle, a door, a coin |
 | `ruby-tv/04-door/gemini/` | Tomas's Gemini pictures: Benny held by the ankles, the guard's palm on the lens, Benny pointing |

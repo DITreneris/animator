@@ -1,6 +1,6 @@
 # Ruby holds the microphone out to a guest (reusable rig)
 
-**Use it only with the arm held out (Tomas, 27 Dec).** At her own mouth the rig mirrors that hand and shows us the palm, which a real hand cannot do. For Ruby talking into the microphone take [`../ruby-talk/`](../ruby-talk/).
+**Use it only with the arm held out (Tomas, 27 Dec).** At her own mouth the rig mirrors that hand and shows us the palm, which a real hand cannot do. For Ruby talking into the microphone take [`../ruby-talk/`](../ruby-talk/). For a film where she does both, use `talk_()` in `ruby-tv/03-dad/work/film.py`: one hand at her mouth and out. `Rig.body` on its own has no left arm; for an empty arm use `arm_down()` in the same file.
 
 One drawing of Ruby (`ruby_mic_listen.png`, from a Gemini take of 24 Dec 2026) and her arm in three pieces: sleeve, forearm, hand with the microphone. `ruby_mic.py` moves them; the lengths never change. Rebuilt 25 Dec after an outside audit (8.1/10: the microphone hid the guest's face, the elbow was stiff, the hold had a fixed length).
 
@@ -19,7 +19,7 @@ One drawing of Ruby (`ruby_mic_listen.png`, from a Gemini take of 24 Dec 2026) a
 | `lips`, `blinks` | a pose of `ruby-tv/01-otto/film/lips.py` by time; blink times |
 
 - MIC_EXTEND 11 frames, MIC_RETRACT 9 (at 24 fps; any fps works). Shoulder first, then elbow, wrist last; it slows into the guest and settles.
-- One hand all the way: she talks into the microphone with the same hand she holds it out with, so no cut is needed.
+- One hand all the way, but at her mouth this rig draws it wrong (above).
 - After a frame: `R.short` > 0 means the guest is that many px out of reach (raise her floor or `k`); `R.elbow` is the bend.
 - Phases as clips, for one guest height: `ruby_mic_idle / extend / hold / retract.webm`, 1920x1080, 30 fps; idle and hold loop. `python3 ruby_mic.py` rebuilds them; `export(target=...)` makes them for another height.
 - She ends at the skirt: keep that on the frame's edge or behind a desk. The guest stands to her right.
