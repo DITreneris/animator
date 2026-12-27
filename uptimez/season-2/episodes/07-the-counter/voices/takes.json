@@ -1,0 +1,122 @@
+{
+ "1_ruby": {
+  "who": "ruby",
+  "text": "A thousand people mentioned UptimeZ!",
+  "give": "A thousand people mentioned Uptime Z!",
+  "len": 2.05,
+  "ok": 6,
+  "asr": [
+   "A thousand people mentioned Uptime Z.",
+   "A thousand people mentioned Uptime Z.",
+   "A thousand people mentioned Uptime Z.",
+   "A thousand people mentioned Uptime Z.",
+   "A thousand people mentioned Uptime Z.",
+   "A thousand people mentioned Uptime Z."
+  ]
+ },
+ "2_don": {
+  "who": "don",
+  "text": "You're welcome.",
+  "give": "You're welcome.",
+  "len": 0.87,
+  "ok": 6,
+  "asr": [
+   "You're welcome.",
+   "You're welcome.",
+   "You're welcome.",
+   "You're welcome.",
+   "You're welcome.",
+   "You're welcome."
+  ]
+ },
+ "6a_don": {
+  "who": "don",
+  "text": "A thousand people love me!",
+  "give": "A thousand people love me!",
+  "len": 1.6,
+  "ok": 6,
+  "asr": [
+   "1,000 people love me.",
+   "A thousand people love me.",
+   "A thousand people love me.",
+   "A thousand people love me.",
+   "A thousand people love me.",
+   "A thousand people love me."
+  ]
+ },
+ "6b_don": {
+  "who": "don",
+  "text": "Can you do ten thousand?",
+  "give": "Can you do ten thousand?",
+  "len": 1.71,
+  "ok": 6,
+  "asr": [
+   "Can you do 10,000?",
+   "Can you do 10,000?",
+   "Can you do 10,000?",
+   "Can you do 10,000?",
+   "Can you do 10,000?",
+   "Can you do 10,000?"
+  ]
+ },
+ "4_laptop": {
+  "who": "laptop",
+  "text": "Mentioned.",
+  "give": "Mentioned.",
+  "len": 0.74,
+  "ok": 6,
+  "asr": [
+   "mentioned",
+   "mentioned",
+   "mentioned",
+   "mentioned",
+   "mentioned",
+   "mentioned"
+  ]
+ },
+ "5a_father": {
+  "who": "father",
+  "text": "Who are all these people?",
+  "give": "Who are, all these people?",
+  "len": 2.39,
+  "ok": 6,
+  "asr": [
+   "Who Are All These People",
+   "Who are all these people?",
+   "Who are all these people",
+   "Who are all these people?",
+   "Who are all these people?",
+   "Who are all these people?"
+  ]
+ },
+ "5b_robot": {
+  "who": "robot",
+  "text": "Pam.",
+  "give": "Pam.",
+  "len": 0.53,
+  "ok": 6,
+  "asr": [
+   "Pam",
+   "Pam",
+   "Pam",
+   "Pam",
+   "Pam",
+   "Pam"
+  ]
+ },
+ "7_father": {
+  "who": "father",
+  "text": "Move over.",
+  "give": "Move over.",
+  "len": 1.42,
+  "ok": 6,
+  "asr": [
+   "Move over.",
+   "Move over.",
+   "Move over.",
+   "Move over.",
+   "move over",
+   "Move over."
+  ]
+ }
+}

@@ -1,6 +1,9 @@
-# E07 *The Counter*: script page v1 (27 Dec 2026)
+# E07 *The Counter*: script page v2 (27 Dec 2026)
+
+> **The film as made (27 Dec, 24.6 s) differs from this page.** Order: cannon, "A thousand people mentioned UptimeZ!" / "You're welcome." · Pam alone presses MENTION · Don: "A thousand people love me!" "Can you do ten thousand?", Father sees them through the glass · "Who are all these people?" / "Pam." · "Move over." · she presses, the camera flies through her glasses into the first picture. Why: `e07-the-counter-process-v1.md`, 17:18 on.
 
 Text of record for the board. Story and lines: concept v3 (closed 22 Dec) + Tomas's picks of 27 Dec: **1A** the spoon flick is its own short after E07; **2B** the robot says "One person.".
+**v2, the opening (Tomas, 14:34-14:35, "A", "A"):** no desk and no coffee at the start, it looked like E05 again. The cannon now fires in Don's face under the TV, and nobody has seen yet who makes the number: we learn it with Father.
 Checked against E05 **as built** (three of its frames redrawn from this branch), the hall page and the camera map. *Changed* = differs from concept v3 because the built set says so; waits for his "tinka".
 
 ## 1. What E05's film changes
@@ -19,11 +22,10 @@ Checked against E05 **as built** (three of its frames redrawn from this branch),
 
 | # | s | Camera | Picture and action | Line |
 |---|---|---|---|---|
-| **1** | 0-1.4 | desk, waist up, a little high | Frame 0: Pam, mug at her lips, finger at the screen, MENTIONS **999**. 0.4 tap. 0.45 **1,000**. 0.5 the cannon pops. 0.95 paper dots fall into the mug. She does not start | laptop, 0.55: "Mentioned." |
-| **1b** | 1.4-2.5 | from above, into the mug | dots float on the coffee. She blinks at it; the finger taps again, tick, tick | |
-| **2** | 2.5-4.5 | hall D, the TV and Don | Ruby LIVE, bursting with joy. Don walks through under it, stops in mid-step, looks up | Ruby, caption on the TV: "One thousand mentions!" |
-| **3** | 4.5-6.5 | closer on Don, the TV's edge above | he takes it in, palm to his chest, modest. Tick, tick, from far away | Don: "You're welcome." |
-| **4** | 6.5-8 | through the office glass | Father's eyes go down to a tapping finger. The Client beside him smiles at his own TV | |
+| **1** | 0-1.6 | hall, the TV and Don, `CAM` in `e07_props_v2.py` | Frame 0: Don poses under the TV, hands on hips, the cannon at his ear; Ruby LIVE, **999 MENTIONS**. 0.45 **1,000**. 0.5 the cannon fires in his face. 0.9 he is still there, eyes shut, covered in paper | |
+| **2** | 1.6-4.2 | the same | Ruby bursts with joy. He opens his eyes and looks up at her; a scrap slides off his nose | Ruby, caption on the TV: "One thousand mentions!" |
+| **3** | 4.2-6.5 | closer on Don, the TV's edge above | palm to his chest, modest. Paper falls off his shoulder. Tick, tick, from far away; he does not notice | Don: "You're welcome." |
+| **4** | 6.5-8 | through the office glass | **first time we see her:** Father's eyes go down to a tapping finger, the laptop says 1,014. The Client beside him smiles at his own TV | laptop, small: "Mentioned." |
 | **5a** | 8-9.6 | the desk, wide: robot, Pam, laptop | Father walks in from the right, stops at the laptop. Don arrives from the left behind the robot | Father: "How many people?" |
 | **5b** | 9.6-12.5 | slow push to the robot and Pam | the robot looks at Father; its whole body turns to Pam. Everybody looks at her. Tick. Music out, one second of silence | robot: "One person." |
 | **6a** | 12.5-15.4 | two-shot, Don and Pam | she puts the mug down; Don takes both her hands, moved. The ticking stops | Don: "You're the reason I'm successful." |
@@ -33,7 +35,9 @@ Checked against E05 **as built** (three of its frames redrawn from this branch),
 | **8b** | 23.4-25.4 | the same | at her lips. One rhythm has gone: his eyes go to her empty place at the screen, never to the mug. He turns the laptop round to her with his palm, lid to us | |
 | **8c** | 25.4-26 | close, no digits | the mug is down; her fingertip lands: tick → 0.0 | |
 
-**Loop:** her last tap is the tap that makes 1,000. A story loop with a cut, not a seamless one. The last number seen is in 7.
+**The first 4 s, beat by beat** (sheet `e07_props_sheet_v2.png`; from an outside audit, 27 Dec; waits for his "tinka"): 0.0 proud, the fuse burns · 0.30 his eyes go up to the count · 0.45 1,000 · 0.50 the cannon fires and kicks back · 0.55-0.75 the body is thrown left, hands stay on the hips · 0.75-1.2 frozen, eyes shut · 1.2-1.6 the eyes open. **15:04, his "tinka": the shot is his second Gemini clip, no ribbon** (`e07_shot1_clip.py`): 0.42 the bang and 1,000 · 1.6-2.8 Ruby's line · 3.0 the eyes open · 3.5 a side look at the cannon · 4.5 he smiles at the TV · 4.62-5.5 "You're welcome.", eyes shut · 6.0 out.
+
+**Loop:** her last tap fires the cannon in Don's face again: cause and effect over the cut. A story loop, not a seamless one. The last number seen is in 7.
 **Never cut:** 1, 5a, 5b, 6a, 6b, 7. **Cut first:** 3.
 
 ## 3. The lines (seven)
@@ -48,15 +52,15 @@ Checked against E05 **as built** (three of its frames redrawn from this branch),
 | Don | "You're the reason I'm successful." | he means it | bubble |
 | Don | "Can you do ten thousand?" | just as warm | bubble, never in the same picture as the one before |
 
-"Mentioned." stays one word: the digits say it at the same time. The robot's voice rule (one word where one will do) gives way to his 24 Dec rule here.
+"Mentioned." stays one word: her tap and the digits say it at the same time. The robot's voice rule (one word where one will do) gives way to his 24 Dec rule here.
 
 ## 4. Every hand
 
 | Shot | Who | Job | Where from |
 |---|---|---|---|
-| 1, 1b | Pam R | mug at her lips by the handle | **order 3** |
-| 1, 5, 7, 8c | Pam L | fingertip at the screen's edge | have: `press` (E05 8a) |
-| 2 | Don | both hang, walking | have: walk sheet, `rest` |
+| 1, 2 | Don | both on his hips | have: `hips` |
+| 5a, 5b | Pam R | the mug in her hand, not at her lips | have: `mug` |
+| 4, 5, 7, 8c | Pam L | fingertip at the screen's edge | have: `press` (E05 8a) |
 | 3 | Don | palm on his chest | have: `heart` (E05 8b) |
 | 5a | Father | hang, walking; standing | have: sheet W |
 | 5b | robot | hang | have |
@@ -70,12 +74,12 @@ Checked against E05 **as built** (three of its frames redrawn from this branch),
 
 ## 5. The jokes, by time
 
-0.5 the cannon · 2.5 Don stops · 4.5 he thanks the television · 9.6 the robot turns, everybody looks at her · 12.5 the hands · 17 the hand slips out · 18 the second finger · 21 nobody stops her · 24 the laptop comes back. Longest stretch without one: 4.5 to 9.6 s, held by Father's walk and the question.
+0.5 the cannon in his face · 4.2 he thanks the television, still covered in paper · 9.6 the robot turns, everybody looks at her · 12.5 the hands · 17 the hand slips out · 18 the second finger · 21 nobody stops her · 24 the laptop comes back. Longest stretch without one: 4.5 to 9.6 s, held by Father's walk and the question.
 
 ## 6. What a viewer must be able to say, with no sound
 
-1. What landed in her cup, and why?  2. Who made the number?  3. Who knows it at the end?  4. What did the bald man want from her?  5. What did the man in the red coat do about it?  6. What did she want, what stopped her?  7. Who do you feel sorry for? What happens next?
-**Fails if:** anybody says milk, sales, "he scolds her", "she drank it", or "it started again from the beginning".
+1. What hit him, and is he glad?  2. Who made the number?  3. Who knows it at the end?  4. What did the bald man want from her?  5. What did the man in the red coat do about it?  6. What did she want, what stopped her?  7. Who do you feel sorry for? What happens next?
+**Fails if:** anybody knows before 6.5 s who makes the number; says sales, "he scolds her", "she drank it", or "it started again from the beginning".
 
 ## 7. Not in this film
 
