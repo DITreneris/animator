@@ -2,7 +2,7 @@
 
 Sofía's own music video, for the DJ Jay series (Tomas, 26 Dec 2026). A real fly steals her spotlight; the staff are her special effects. Jay is not in it. 25.25 s, 606 frames, 1080x1920, 24 fps, a loop, -15.1 LUFS.
 
-**State, 27 Dec:** film exported for release (`Bug_in_My_Sobriety_FINAL_1080.mp4`, not in git). Cover A v2 *NEW DIVA.* is waiting for Tomas's yes. No release text yet.
+**State, 27 Dec:** film exported for release (`Bug_in_My_Sobriety_FINAL_1080.mp4`, not in git). Cover A v2 *NEW DIVA.* approved by Tomas, 27 Dec. No release text yet.
 
     cd film && sh build.sh        # film and cover; `film` or `cover` for one of them. About 15 minutes, about 4 GB in film/rw/
 
