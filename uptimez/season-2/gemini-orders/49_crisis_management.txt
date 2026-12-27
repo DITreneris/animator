@@ -1,0 +1,61 @@
+WORD OF MOUTH #3, CRISIS MANAGEMENT: 27 Dec 2026
+A NEW Gemini chat for each picture. Two takes each. Order: 49a, 42a (in 42_politician_flat_family.txt, unchanged), then 49b, 49c.
+49b and 49c get their work frames after Tomas's picks.
+Replaces 40b of 40_wom_politician_benny.txt.
+
+======================================================================== 49a  BENNY BOWS
+Attach: s2-wom02/40_benny_table.png        Square, 1:1        Save: 49a_benny_bow_1.png / _2.png
+
+Edit this image. It is a 2 x 2 sheet: the same baker four times behind the same table. Redraw it cleanly in the same flat cartoon style:
+thick dark outlines, flat colours. In all four cells he is the same man: the same head, white cap, brown moustache, red neckerchief, white
+shirt and apron, the same size. In all four cells both his hands lie on the front edge of the table exactly where they are now. Only this changes:
+top left: he sits up straight, big shining eyes, raised eyebrows, a proud happy smile with the mouth closed, like a man who got a present.
+top right: he is bending forward, halfway down to the table: his head is lower and closer to us, eyes shut tight, mouth open.
+bottom left: his forehead rests on the table between his two hands. We see the top of his white cap, his back and shoulders behind it, no face.
+bottom right: he sits up again, the cap has slipped crooked over one eyebrow, a red mark on the forehead, he looks straight up, worried, mouth a little open.
+The grey background stays plain. The table edge stays a straight line at the same height in every cell. No words, no numbers, no badge,
+no logo, no other objects.
+
+CHECK: the same head size in the top left and bottom right; one left and one right hand, five fingers each; no arm crosses his body.
+
+======================================================================== 49c  CAIN BOWS
+Attach: s2-wom03/49c_cain_table.png        Square, 1:1        Save: 49c_cain_bow_1.png / _2.png
+
+Edit this image. It is a 2 x 2 sheet: the same smiling politician four times behind the same table with a white cloth. Redraw it cleanly in the same
+flat cartoon style: thick dark-brown outlines, flat colours. In all four cells he is the same man: the same head, the same giant silver hair wave that
+swings to the right side of the picture, the same suit, blue on the left side of the picture and red on the right side, white shirt, purple tie, the
+same size. Draw his arms naturally: the sleeves come down from the shoulders, white cuffs, both hands resting on the front edge of the table exactly
+where they are now, like in the picture, in all four cells. Only this changes:
+top left: he sits up straight and smiles his wide public smile with teeth, looking at us.
+top right: exactly the same smile, but his eyes look down and to the left side of the picture, at something on the table that worries him.
+bottom left: he is bending forward, halfway down to the table, his head lower and closer to us, eyes shut, still the same smile.
+bottom right: his forehead rests on the table between his hands, no face is seen; the giant silver hair wave has flopped forward and lies on the
+white cloth like a wave on a beach.
+The grey background stays plain. The table edge stays a straight line at the same height in every cell. No words, no numbers, no badge, no logo,
+no other objects.
+
+CHECK: one left and one right hand, five fingers each; blue on the left, red on the right in every cell; the smile is the same in three cells.
+
+======================================================================== 49b  VALE LAYS THE PHONE DOWN
+Attach: s2-wom03/49b_vale_phone.png        Square, 1:1        Save: 49b_vale_phone_1.png / _2.png        Better: 16 phases, as for Benny and Cain
+
+Edit this image. It is a 2 x 2 sheet: the same man four times behind the same brown table. Redraw it cleanly in the same flat cartoon style: thick dark outlines, flat colours. In all four cells he is the same man: the same head, slicked black hair with grey sides, tired heavy eyelids, black coat, teal scarf, the same size and place. In all four cells the hand on the left side of the picture lies on the table exactly where it is now. Only the other arm, the phone and the face change:
+top left: the phone at his ear as now, but his mouth is closed, calm.
+top right: he has taken the phone away from his ear and is lowering it; the same hand holds it in front of his shoulder, the elbow bent and close to his body; he looks sideways to the right side of the picture, mouth closed.
+bottom left: the same hand lays the phone flat on the table in front of him, his fingers still on top of it; he looks to the right side of the picture.
+bottom right: the phone lies flat on the table, screen up, dark; his hand rests on the table right beside it, palm down, the same way as the other hand; he looks at us, one eyebrow a little raised.
+The phone is the same black phone in every cell. The grey background stays plain. The table edge stays a straight line at the same height in every cell. No words, no numbers, no logo, no other objects.
+
+CHECK: one left and one right hand, five fingers each; the phone is always in the same hand; no arm crosses his body.
+
+======================================================================== 49d  THE CEILING FALLS (video, shot 7a-7b)
+Attach: s2-wom03/49d_ceiling_first.png (first frame), s2-wom03/49d_ceiling_last.png (last frame)      Video, 9:16      Save: 49d_ceiling_1.mp4 / _2.mp4
+The prompt was sent to Tomas in chat on 27 Dec. We cut about 1 s of the fall out of the clip and end on our own last frame.
+
+Flat 2D cartoon, cut-out animation, thick dark outlines, flat colours, no 3D, no realistic shading.
+Image 1 is the first frame. Image 2 is the last frame. Locked camera: no zoom, no pan, no shake, no cuts. One continuous shot.
+0 to 1 second: nothing moves, only a little white dust falls from above.
+At 1 second: one huge flat slab of white plaster ceiling, as wide as the whole picture, drops straight down very fast from above the top edge. It has a hole in it exactly over the man on the left. He passes through the hole untouched. The slab lands on the desk with one heavy hit and covers the baker on the right; only his white cap sticks out of a small second hole.
+After the hit: the slab bounces once, a little, cracks run across it, small white plaster chunks hop and settle, a low cloud of white dust rolls out to both sides and clears completely.
+Last 2 seconds: everything is still and looks exactly like image 2.
+The man on the left does not react at all: same face, same half-closed eyes, mouth closed, he does not move or blink. The white plaster shape on his head stays on. The wall, the screen with the number 3, the slanted sign, the shelves and the lamp stay exactly as drawn. No new people, no new objects, no new text. Nobody speaks. No music.

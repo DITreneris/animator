@@ -3,18 +3,12 @@ ORDER 42 - The politician's flat, 5th floor, and the family's movements (23 Dec)
 
 The folder: gemini-orders/s2-wom03/
 
-======================================================================== 42a  THE FLAT
-Attach: 42_flat.png        Vertical, 9:16        Save: 42a_flat_1.png / _2.png
+======================================================================== 42a  THE FLAT (v2, 27 Dec: after an outside audit)
+Attach: 42_flat_v2.png        Vertical, 9:16        Save: 42a_flat_1.png / _2.png
 
-Edit this image. Redraw this room cleanly as a cartoon background: thin dark-brown outlines, flat colours with soft light and a little
-texture. Keep the camera, the layout and the place of everything, above all the front edge of the table: a straight line across the
-whole picture at the same height. It is a flat that pretends: on the left a blue stage wall with blue books, a blue chair, a camera
-and a ring light on a stand; on the right the same in red; both are thin wooden stage walls and we see their bare plywood edges.
-Between them is the real home: old purple wallpaper, a tired purple sofa, a hanging lamp, a crack that comes from the ceiling, an
-empty gold picture frame. In front a long table with a white cloth. Warm lamp light in the middle, cold ring light at the sides.
-The picture frame stays empty, a plain pale surface. No people, no flags, no party signs, no words, no numbers, no logo.
+Edit this image. Redraw this room cleanly as a cartoon background: dark-brown outlines, flat colours with soft light and a little texture. Keep the camera, the layout and the place and size of everything, above all the front edge of the table: a straight line across the whole picture at the same height. It is the home of a vain politician who spends his money on his image while the flat falls apart. On the far left a narrow blue stage wall with blue books and a thin modern office chair; on the far right a narrow red stage wall with red books and a heavy old wing chair with brass buttons; in front of each wall one phone on a stand inside a small ring light. Both walls are only thin wooden scenery: we clearly see their bare plywood edges. The wide middle is the real home: old purple patterned wallpaper that has come off in the top left corner and hangs down, a worn purple sofa with wooden arms, a dead plant in a clay pot, a cheap gold chandelier with four candle bulbs, one of them dark, and a crack that starts at the chandelier in the ceiling and runs down the wall beside the frame. In the centre hangs a giant, pompous, cheaply gilded picture frame. The picture inside the frame stays empty, one plain pale grey-green surface. In front a long heavy dining table with a white cloth. Warm lamp light in the middle, cold ring light at the sides. No people, no flags, no party signs, no words, no numbers, no logo.
 
-CHECK: the table edge did not move; the frame is empty; one side blue, one side red, the middle purple.
+CHECK: the table edge did not move; the frame is empty; the middle is wider than both walls together; the plywood edges show; the crack does not cross the frame.
 
 ======================================================================== 42b  THE FLAT, LATER
 Attach: your picked 42a        Vertical, 9:16        Save: 42b_flat_crack_1.png / _2.png

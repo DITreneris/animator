@@ -1,6 +1,6 @@
 # Word of Mouth: Ruby and Mr. Vale's spin-off (UptimeZ season 2)
 
-How a TV host and an ad man turn a falling house into money. Vertical loops, 20-42 s. **Five films are finished, all on main (26 Dec 2026).**
+How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Seven films are finished (27 Dec 2026).**
 New here? This page, then [`next/README.md`](next/README.md) (what comes now), then
 [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (the story).
 
@@ -14,6 +14,7 @@ New here? This page, then [`next/README.md`](next/README.md) (what comes now), t
 | *Be My Guest* (after E04) | 42.4 s | `wom_guest_cut_v13.py` | `scripts/wom-don-podcast-script-v1.md`, last part ("Rebuild") | `voices_guest/`, `voices_guest_v2/` | `covers/cover_guest_B_v2.png` | - |
 | *Dr. Otto* (#1, E04 to E05) | 37.9 s | `wom_01_cut_v2.py` | `scripts/wom-01-otto-script-v7.md` | `voices01/` | `covers/cover_otto_A_v1.png` | `scripts/wom-01-otto-release-v1.md` |
 | *Toothgate* (#2, E05 to E06; a seamless loop) | 27.3 s | `wom_02_cut_v1.py` | `next/2-toothgate-v3.md` | `voices02/` | `covers/cover_toothgate_A_v2.png` | `scripts/wom-02-toothgate-release-v1.md` |
+| *Crisis Management* (#3, E06 to E07, after *Follow the Money*; a loop) | 50.0 s | `wom_03_film_v1.py` | `next/3-crisis-management-v3.md` | `voices03/` | `covers/cover_crisis_B_v1.png` | `scripts/wom-03-crisis-management-release-v1.md` |
 
 The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
 first lines say how. `board/` is made by scripts and is not in git either.
@@ -87,3 +88,8 @@ Speeds are in `wom_01_voices.py`, `wom_star_voices.py`, `wom_guest_voices_v2.py`
 
 ## Toothgate (Word of Mouth #2): how to rebuild the film
 `FINAL=1 RW=... E02_CUT=... KOKORO_DIR=... python3 wom_02_cut_v1.py <out.mp4>` (1080x1920, 819 frames, 27.3 s, a seamless loop; without `FINAL` 720p). `sheet <frame> ...` draws stills, `sound` only the wav. Voices: `wom_02_voices.py`, then `wom_02_picked.py` (always after it). Parts: `wom_02_board_v4.py` the kiosk, `wom_02_ruby.py` Ruby from library pose R01, `wom_02_bite.py` the bite and the gap in his teeth. All decisions: `next/2-toothgate-v3.md`.
+
+## Crisis Management (Word of Mouth #3): how to rebuild the film
+`CLIP=<frames> KOKORO_DIR=... python3 wom_03_film_v1.py part <a> <b> <dir>` draws frames a to b-1 (1080x1920, 1500 frames, 50.0 s; `W540=1` half size), `sound <out.wav>` the mix; then ffmpeg as in `next/3-crisis-management-v3.md`. **Draw 1070 to 1499 in one run**: Cain's TV keeps the last picture of Vale it was given.
+Not in git (`*.mp4`): `gemini_clips/49d_ceiling_1.mp4` (Tomas's Gemini clip of the ceiling, `gemini_generated_video_9807a0cd.mp4`; CLIP is its frames as files, the sound uses it too) and `Toothgate_1080.mp4` (TOOTH, the bite's sound).
+Parts: `wom_03_times.py` every time in the film, `wom_03_life_v1.py` breath, blinks and one move per line, `wom_03_wig_v1.py` Cain's wig, `wom_03_day_v1.py` day to evening, `wom_03_hello_v1.py` Benny's wave, `wom_03_guest_v1.py` his introduction, `wom_03_loop_v1.py` the ending, `wom_03_sound_v1.py` the sound, `wom_03_board_v1.py` and `wom_03_props_v1.py` the pictures under all of it.
