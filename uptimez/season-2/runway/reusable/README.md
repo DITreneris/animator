@@ -1,4 +1,6 @@
 # The reusable shelf (season 2)
+
+Everything we have, both repos, by character, room and job: [`REUSABLES.md`](../../REUSABLES.md). This page is only the clips and rigs on this shelf.
 Look here before ordering or drawing a shot. Every folder has a README with sizes, frames and what to watch. Clips are webm on clear ground; mp4 stays out of git.
 
 | Folder | What | Made by | Used in |

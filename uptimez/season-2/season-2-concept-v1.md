@@ -1,5 +1,7 @@
 # UptimeZ Inc. — Season 2: *On the House* (concept v1, 16 Dec 2026)
 
+> Superseded by [concept v4](season-2-concept-v4.md). Start at [README](README.md).
+
 Paper only. Nothing drawn. Built from Tomas's picks of 16 Dec (after the audit of the first 18-short outline) and checked against `STORYLINE.md` v3.5, `CANON.md`, `series/production-process-v2.md`, `series/building-set.md`. Rows marked **draft** are proposals, not picks.
 
 ## 1. In one line

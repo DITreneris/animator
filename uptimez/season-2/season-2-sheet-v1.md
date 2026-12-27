@@ -1,5 +1,7 @@
 # Season 2 · The season sheet v1 (21 Dec 2026): one row per episode, the load check
 
+> Superseded by [sheet v2](season-2-sheet-v2.md). Start at [README](README.md).
+
 **The one place to read what each episode is.** Built from concept v4 (D1–D68), the G3 plan, the dialogue matrix v2
 and `split/ruby-season-plan.json`; where they differ, concept v4 wins and this sheet is fixed. E01 runs on its own track
 and is listed only for continuity.

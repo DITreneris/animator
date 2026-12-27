@@ -1,5 +1,7 @@
 # Season 2 · The dialogue matrix v1 (21 Dec 2026)
 
+> Superseded by [matrix v2](dialogue-matrix-v2.md). Start at [README](../README.md).
+
 Paper only. For Tomas and any agent or person who writes season 2 lines. It takes in an outside proposal (*The dialogue
 matrix*, 21 Dec), **triaged against the canon**: STORYLINE v3.6 (the cast pages, "Relationships that work without
 Don"), concept v4, and the lines Tomas has already picked (E01, *HERO SAVES TWO*). Rows marked **draft** are proposals.
