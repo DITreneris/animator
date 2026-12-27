@@ -3,7 +3,7 @@ import sys, os, json, difflib, numpy as np, soundfile as sf, scipy.signal as sg
 R0 = __import__('os').path.abspath(__file__).split('season-2/')[0]; V = R0 + 'season-2/ruby-tv/04-door/voices/'; sys.path[:0] = [R0 + 'season-2/ruby-tv/01-otto/film', R0 + 'src']
 import importlib.util; sp = importlib.util.spec_from_file_location('ov', R0 + 'season-2/ruby-tv/01-otto/film/voices.py'); ov = importlib.util.module_from_spec(sp); sp.loader.exec_module(ov)
 os.chdir(R0 + 'src'); import dh_voices as dh
-N_ = 'im_nicola'; L = dict(r0=("At the Golden Lion, the first one's on the house!", 1.08), r1=("Today is Benny's birthday!", 1.05), b1=("It's not my birthday.", N_), d1=('It is now.', 'dad'), r2=('How old are you, Benny?', 1.04), b2=('How old, am I?', N_), d2=('Ninety-nine.', 'dad'), b3=('Is that the way out?', N_), d3=('What door?', 'dad'), r3=('What Benny?', .98)); out = {}
+N_ = 'im_nicola'; L = dict(r0=("At the Golden Lion, the first one's on the house!", 1.08), r1=("Today is Benny's birthday!", 1.05), b1=("It's not my birthday.", N_), d1=('It is now.', 'dad'), r2=('How old are you, Benny?', 1.04), b2=('How old, am I?', N_), d2=('Ninety-nine.', 'dad'), b3=('Is that the door out?', N_), d3=('What door?', 'dad'), r3=('What Benny?', .98)); out = {}
 for k, (t, v) in L.items():
     if v == 'dad': z = dh.FATHER[dh.FATHER_VOICE]; a, sr = dh.one((z[0], z[1] * {'d1': 1.12, 'd2': 1.12, 'd3': 1.08}.get(k, 1.), z[2], ''), t), 48000; a = sg.resample_poly(a, 1, 2); sr = 24000; best = (ov.tight(a, sr),)
     else:

@@ -59,7 +59,7 @@ def s12(tip=(702, 1262)):
     im = Z(bare); w = (np.array([(tip[0] - AT1[0]) / RK, 1080 + (tip[1] - AT1[1]) / RK]) - (np.array([FX, FY]) - RM.WR)); a = r2.solve(w); print('push', a); im = over_(im, pic(r2.draw(*a, r2.a0[2], 1.), AT1)); im = over_(im, lam(lambda c: (table(c)))) if False else im
     im = over_(im, lam(lambda c: (c.rectangle(0, TY - 28, W, H), c.clip(), table(c)))); return over_(im, lam(lambda c: (CS(c, 760, 862, TY - 2), AT_(c, 775, TY - 14, lambda c: P.hat(c, 118, 150, .16)))))
 if __name__ == '__main__':
-    CC = lambda im, t: C(live_(im), None, t) if t else live_(im); F = [('1', CC(s1(), "The first one's on the house!")), ('2', CC(s3(), "Today is Benny's birthday!")), ('3', CC(s9(), "Is that the way out?")), ('4', CC(s11(), "What door?")), ('5', CC(s12(), None))]
+    CC = lambda im, t: C(live_(im), None, t) if t else live_(im); F = [('1', CC(s1(), "The first one's on the house!")), ('2', CC(s3(), "Today is Benny's birthday!")), ('3', CC(s9(), "Is that the door out?")), ('4', CC(s11(), "What door?")), ('5', CC(s12(), None))]
     for t, f in F: cv2.imwrite(W_ + '/door_%s.png' % t, f)
     o = work(); m = np.zeros((2048, 2048, 3), np.uint8); m[:] = (255, 0, 255); a = o[..., 3:] / 255.; cv2.imwrite(W_ + '/benny_fists_work.png', (m * (1 - a) + o[..., :3] * a).astype(np.uint8))
     cv2.imwrite(W_ + '/door_board.png', np.hstack([cv2.copyMakeBorder(cv2.resize(f, (432, 768), interpolation=cv2.INTER_AREA), 6, 6, 6, 6, cv2.BORDER_CONSTANT, value=(244,) * 3) for _, f in F]))

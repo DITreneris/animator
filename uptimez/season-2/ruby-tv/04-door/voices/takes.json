@@ -49,11 +49,11 @@
   "heard": "99"
  },
  "b3": {
-  "text": "Is that the way out?",
+  "text": "Is that the door out?",
   "voice": "im_nicola",
   "speed": 1.0,
-  "dur": 1.12,
-  "heard": "Is that the way out?"
+  "dur": 1.21,
+  "heard": "Is that the door out?"
  },
  "d3": {
   "text": "What door?",

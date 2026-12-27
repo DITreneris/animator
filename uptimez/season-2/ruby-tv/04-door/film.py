@@ -8,7 +8,7 @@ L = {k: LP.Say(k, t) for k, t in START.items()}; A_ = {k: (l.a, l.sr) for k, l i
 CUT = [('house', 0.), ('party', 2.82), ('not', 4.78), ('now', 6.33), ('old', 7.90), ('ami', 9.24), ('bill', 11.0), ('door', 12.72), ('nodoor', 14.75), ('push', 16.98), ('benny', 18.83), ('loop', 20.43)]; AT = dict(CUT)
 PALMS = [(2.44, 2.72, 2.90, 3.14), (14.10, 14.38, 15.10, 15.34), (20.08, 20.34, 20.46, 20.66)]                    # comes, covers, leaves, gone
 HATT = 15.14                                                                                                       # the hat begins to fall
-TXT = dict(b1="It's not my birthday.", d1="It is now.", r2="How old are you, Benny?", b2="How old am I?", d2="Ninety-nine.", b3="Is that the way out?", d3="What door?", r3="What Benny?", r1="Today is Benny's birthday!")
+TXT = dict(b1="It's not my birthday.", d1="It is now.", r2="How old are you, Benny?", b2="How old am I?", d2="Ninety-nine.", b3="Is that the door out?", d3="What door?", r3="What Benny?", r1="Today is Benny's birthday!")
 mem = {}
 shut = lambda t, *b: max([0.] + [min(1., (t - a) / .05) if t - a < .05 else 1. if t - a < .10 else 1 - (t - a - .10) / .06 for a in b if 0 <= t - a < .16])          # a blink: down, shut, up
 sway = lambda t, f=1.: math.sin(t * 2.1 * f) * .6 + math.sin(t * 3.7 * f + 1) * .4
