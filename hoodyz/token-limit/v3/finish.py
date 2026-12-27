@@ -8,5 +8,5 @@ def go(g):
     return float(re.findall(r'I:\s+(-?[\d.]+)',e)[-1]),float(re.findall(r'Peak:\s+(-?[\d.]+)',e)[-1])
 g=12
 for _ in range(5): I,P=go(g); print(round(g,1),I,P); g+=-15-I if abs(I+15)>.2 else 0
-subprocess.run(f'ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i film.raw -i master.wav -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -preset veryfast -crf 15 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t {545/30:.6f} -movflags +faststart {out}'.split(),check=True)
-json.dump([dict(name='ai_limit',start=10.03,dur=1.55,text="You've reached your token limit.")],open('../lines.json','w'))
+subprocess.run(f'ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i film.raw -i master.wav -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -preset veryfast -crf 15 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t {524/30:.6f} -movflags +faststart {out}'.split(),check=True)
+json.dump([dict(name='ai_limit',start=9.33,dur=1.55,text="You've reached your token limit.")],open('../lines.json','w'))

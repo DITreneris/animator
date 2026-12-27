@@ -61,7 +61,7 @@ def f12(c):                                                                     
     bg(c); w=(330,1130); limb(c,[(-260,1420),(300,1142)],190,NAVY); c.save(); c.translate(312,1136); c.rotate(-.43); rr(c,-60,-118,96,236,34); fs(c,CUFF,17); c.restore(); pinch(c,w,-.30,3.1)
     for t in(-1.0,-.5,0,.5): x,y=742+cos(t)*70,1000+sin(t)*70; c.move_to(x,y); c.line_to(x+cos(t)*70,y+sin(t)*70); c.set_source_rgb(*hx('3d676d')); c.set_line_width(16); c.stroke()
 def grab(w,ang=-.75,z=1.):
-    def f(c,sh): sleeve(c,sh,w,1,True)
+    def f(c,sh): sleeve(c,sh,w,1,True,.70)
     return f
 def f13(c): w=(505,1140); room(c,pile=740); hoody(c,'deadpan',(C0,grab(w))); pinch(c,w,-.8,1.)
 import eva as EV

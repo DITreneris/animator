@@ -31,7 +31,10 @@ def png(f):
 def hand(c,k,at,ang,mir=False,z=1.):
     f,w,b,s=HD[k]; s*=z; c.save(); c.translate(*at); c.rotate(ang-((pi-b) if mir else b)); c.scale(-s if mir else s,s); c.translate(-w[0],-w[1])
     if k=='pinchB': c.rectangle(.240*2220,0,3000,3000); c.rectangle(0,.345*2220,.240*2220,3000); c.clip()      # no loose index tip
-    c.set_source_surface(png(f)); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore()
+    c.set_source_surface(png(f)); c.get_source().set_filter(cairo.FILTER_BEST); c.paint()
+    if k=='pinchF':                                                              # the index finger's tip, closed: the cut-out left it ragged
+        q=lambda x,y:((x-1000)*4.625,y*4.625); c.new_path(); c.move_to(*q(1113,186)); c.curve_to(*q(1103,166),*q(1108,146),*q(1127,143)); c.curve_to(*q(1140,141),*q(1152,148),*q(1163,156)); path=c.copy_path(); c.line_to(*q(1160,172)); c.line_to(*q(1126,182)); c.close_path(); c.set_source_rgb(*SK); c.fill(); c.append_path(path); c.set_source_rgb(*INK); c.set_line_width(36); c.stroke()
+    c.restore()
 def ik(a,b,l1,l2,side):
     dx,dy=b[0]-a[0],b[1]-a[1]; r=hypot(dx,dy); m=min(r,l1+l2-1); u=atan2(dy,dx); g=acos(max(-1,min(1,(l1*l1+m*m-l2*l2)/(2*l1*m)))); e=(a[0]+l1*cos(u+side*g),a[1]+l1*sin(u+side*g)); k=m/r; return e,(a[0]+dx*k,a[1]+dy*k)
 def sleeve(c,sh,wr,side,cuff=True,k=1.):
