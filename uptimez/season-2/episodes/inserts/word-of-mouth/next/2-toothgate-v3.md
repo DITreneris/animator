@@ -99,3 +99,5 @@ Rough cut v5 (27 Dec 08:46): "I pay UptimeZ for FINDABILITY!", re-recorded slowe
 27 Dec 12:45 "A": the loop closed (`home`): camera back to the first framing, Ruby (R01) comes in, Benny takes his face in his hands, last frame = the one before frame 0. 819 frames. Stills shown; the film waits for "tinka".
 
 27 Dec 12:48 "proceed": the loop is in the film; the whistle starts when the bagel leaves his hands. 1080 delivered, 819 frames, 27.3 s.
+
+27 Dec 12:54 "commit and push, /cover": film committed e46b0e0c; three covers (`cover_toothgate_v1.py`): A "MY TOOTH?", B "WHOSE TOOTH?", C "MY TOOTH!". A recommended, his pick waits.
