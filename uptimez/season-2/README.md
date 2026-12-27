@@ -1,6 +1,6 @@
 # Season 2, *On the House*: start here
 
-What each film's state is, what goes out before what, which page to trust, what is on branches. Checked 27 Dec 2026 against `main` (`0a2a43d1`), the pushed branches, the project docs and Tomas's picks. It decides nothing: *proposal* = not picked by him.
+What each film's state is, what goes out before what, which page to trust, what is on branches. Checked 27 Dec 2026 against `main` (`18efada6`), the pushed branches, the project docs and Tomas's picks. It decides nothing: *proposal* = not picked by him.
 
 **States:** *closed* = he approved the finished film · *in work* = a draft or board exists · *concept* = paper, latest version named · *idea*. Closed says nothing about posting: no page records what is public. Films (.mp4) are never in git.
 
@@ -17,7 +17,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 04 | *The First Contract* | **in work** (28 s draft, waits for his notes) | main has concept v2; newer frames on `uptimez-s2-act-1`; the draft is local |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
 | 06 | *Same Again* | concept | `06-same-again/`, concept v3 |
-| 07 | *The Counter* | concept | `07-the-counter/`, concept v3; plus Father's spoon-flick twist, moved here from E04 |
+| 07 | *The Counter* | concept closed; **next in line** (27 Dec), process `e07-the-counter-process-v1.md` | `07-the-counter/`, concept v3; plus Father's spoon-flick twist, moved here from E04 |
 | 08 | *Good Judgement* | concept | `08-good-judgement/`, concept v3 |
 | 09 | *Popular* | concept | `09-popular/`, concept **v4** (the standee, not the portrait) |
 | 10 | *Pity* | concept; cold open in stills | `10-pity/e10-cold-open-v1.md`; the rest is a sheet row |
@@ -27,8 +27,8 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | Film | State | Where |
 |---|---|---|
 | *Get Me This Client* (#0) · *Vote for Cain* · *A Star for You* · *Be My Guest* · *Dr. Otto* (#1) | **closed**, all five | its `README.md` and `scripts/` |
-| *Toothgate* | **in work**: film made, cover A/B/C not picked | branch `uptimez-s2-wom-toothgate` |
-| *Crisis Management* · *The Official Photo* · *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | newest pages on the same branch, `next/`; main's `next/` is one round older |
+| *Toothgate* (#2) | **closed** | its `README.md` |
+| *Crisis Management* · *The Official Photo* · *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | `next/` |
 | *BAGELS* | script v1 | `scripts/wom-03-bagels-script-v1.md` |
 | *Flora* · *Golden Lion* · *Found.* · *Lucky Cat* | script v1, **no place** in the new order | `scripts/wom-02-flora…`, `-04-…`, `-05-…`, `-06-…` |
 
@@ -38,7 +38,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | *Hero Saves Two* (the prequel to E01) | **closed** | `ruby-tv/ruby-tv-hero-plan-v1.md` |
 | 1 *Dr. Otto's commercial* · 2 *How to Be a Politician's Wife* · 3 *LOST COUNT* (v2) · 4 *WHAT DOOR?* · 5 *Every Alpha Male Has a Mom* | **closed**, all five | `ruby-tv/README.md`, `01-otto/` … `05-alpha/` |
 | The terrace, Ruby's version (ends on "I forgive her.") | **in work** (draft v2, waits for his notes) | local, not on GitHub |
-| *The Debate* | later (his pick) | no page |
+| *The Debate* | **in work** (board approved 27 Dec) | project doc `ruby-tv-the-debate-konceptas-v1.md`; local |
 | *Now the Weather* · *Nothing* | idea | one line in `ruby-tv/README.md` |
 
 ### Other shorts
@@ -97,13 +97,13 @@ A later pick by Tomas beats every page here. After that:
 | How the season is run | [`season-2-plan-v4.md`](season-2-plan-v4.md) + the eight rules in plan v3 §1; its "where we are" and order are done | plan v2 (its work packages WP2–WP8 stand), audit-and-plan v1 |
 | Bible | [`../STORYLINE.md`](../STORYLINE.md) v4.1 | the copy in DITreneris/uptimez is still v4.0 |
 | Line bank, voices of the cast | [`dialogue/dialogue-matrix-v2.md`](dialogue/dialogue-matrix-v2.md) | matrix v1 |
-| *Word of Mouth*: order and story | `concepts/wom-series-arc-concept-v2.md`, `next/README.md` (newest on the Toothgate branch) | STORYLINE's six-short table, `wom-process-v1.md` "where it stands", `wom-house-arc-concept-v1.md` |
+| *Word of Mouth*: order and story | `concepts/wom-series-arc-concept-v2.md`, `next/README.md` | STORYLINE's six-short table, `wom-process-v1.md` "where it stands", `wom-house-arc-concept-v1.md` |
 | Sets | `split/`, `location-pack/`; map in [`season-2-locations.md`](season-2-locations.md) | `location-kit/` (geometry only) |
 | What we already have | [`REUSABLES.md`](REUSABLES.md) | none |
 | How a film is made, step by step | [`FILM-PROCESS.md`](FILM-PROCESS.md) | none |
 | What is prepared next | [`episodes/e06-e09-ready-v1.md`](episodes/e06-e09-ready-v1.md), [`ruby-tv/ruby-tv-next-v1.md`](ruby-tv/ruby-tv-next-v1.md) (*proposals*) | none |
 
-**Rows on main that are out of date:** Father's spoon-flick twist is E07's, but concept v4 D66, sheet v2, the ledger (S4) and STORYLINE still put it in E04 · E03 now ends on the hug for the camera, not the wrung napkin · `dj-jay/README.md` describes the dropped film 2 · in the ledger S14 is both the bomb and Mr. Vale (the Toothgate branch makes the bomb S16).
+**Rows on main that are out of date:** Father's spoon-flick twist is E07's, but concept v4 D66, sheet v2, the ledger (S4) and STORYLINE still put it in E04 · E03 now ends on the hug for the camera, not the wrung napkin · `dj-jay/README.md` describes the dropped film 2.
 
 ## 4. Branches
 
@@ -112,7 +112,6 @@ Compared by content, not by commit count: a squash merge leaves an old branch lo
 | Branch | What main lacks | State |
 |---|---|---|
 | `uptimez-s2-act-1` | E04: POV opening and ending, beats 4.4–7.2, orders 37–50 · *Follow the Money* to v5 · Father's faces, the Client's and Cain's walks, the Dad report, sign-and-pen | **in work.** Conflicts: `docs/lessons.md`, concept v4, the ledger, the Runway ledger. Its D94 is another decision than main's D94, and its "Sell him." in E04 is dropped |
-| `uptimez-s2-wom-toothgate` | *Toothgate* (code, voices, covers), five newer plans, the cross-check, the S16 repair | one conflict, `runway/reusable/ruby-mic/README.md`; **waits for his cover pick and his "suliek"** |
 | `uptimez-s2-ruby-tv-mom-gags` | `runway/reusable/ruby-mom/`: gags, cut-outs, the empty studio | merges clean; **ready, waits for his "suliek"** |
 
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.

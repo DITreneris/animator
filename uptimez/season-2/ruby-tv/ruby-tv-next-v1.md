@@ -1,5 +1,7 @@
 # Ruby TV: the next three films (v1)
 
+> *The Debate* is now made in its own chat from another concept, with the money bag (Tomas, 27 Dec; branch `uptimez-s2-ruby-tv-debate`). §4 here is history; films 1 and 2 stand as proposals.
+
 Paper only. **Every title, line and beat here is a proposal** unless it says **his** (Tomas's pick). Nothing is drawn yet; the pictures named were looked at.
 Paths start at `uptimez/season-2/`. `R/` = `runway/reusable/`. `[MG]` = only on branch `origin/uptimez-s2-ruby-tv-mom-gags`. `[P]` = Project doc, folder `claude/`.
 

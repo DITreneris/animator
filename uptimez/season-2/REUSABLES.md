@@ -10,7 +10,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 
 **Short paths.** `S2/` = animator `uptimez/season-2/` · `A/` = animator `uptimez/` · `C/` = canon repo DITreneris/uptimez · `PH/` = `C/the-blueprint/rough_work/pic_hands/`. Unless marked, a file is on `main`. **Pull the canon first**: old checkouts lack `alive.py`, Otto's cut-outs and two gag takes.
 **Kinds.** **clip** moving pictures, ready · **cut** see-through still · **paint** whole Gemini picture or sheet, not cut · **code** a function · **sound**.
-**Branches used here.** `act-1` = animator `origin/uptimez-s2-act-1` · `mom-gags` = `origin/uptimez-s2-ruby-tv-mom-gags` · `toothgate` = `origin/uptimez-s2-wom-toothgate` · canon `sofia-s2-hands-looks`, `don-faces-120-123`.
+**Branches used here.** `act-1` = animator `origin/uptimez-s2-act-1` · `mom-gags` = `origin/uptimez-s2-ruby-tv-mom-gags` · canon `sofia-s2-hands-looks`, `don-faces-120-123`.
 
 **Four limits that apply to every row**
 - Takes as `.mp4` are not in animator git. A row that says "take with Tomas" needs his file first.
@@ -25,7 +25,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Talks into the microphone | clip | `S2/runway/reusable/ruby-talk/` | `ruby_talk.read()`; lips by `rp()` in `S2/ruby-tv/04-door/film.py` | pictures 0-31 only; cover her own lips |
 | Holds the microphone out, takes it back | code + clip | `S2/runway/reusable/ruby-mic/` | `Rig().frame(t, im, target=…, talk=…, hold=…, lips=…)` | **only with the arm out** (Tomas, 27 Dec): folded, the hand is mirrored |
 | Both in one hand; empty arm; a finger pushing | code | `S2/ruby-tv/03-dad/work/film.py` | `talk_`, `arm_down`, `push_off` | |
-| At her microphone, cut from pose R01 | code | `S2/episodes/inserts/word-of-mouth/wom_02_ruby.py` @toothgate | `place(canvas, at, k, gaze, p, blink)` | **not in main** |
+| At her microphone, cut from pose R01 | code | `S2/episodes/inserts/word-of-mouth/wom_02_ruby.py` | `place(canvas, at, k, gaze, p, blink)` | |
 | On the phone with a lipstick, the slip, the shock | clip | `S2/characters/ruby_library/runway/` | `ruby_phone.wide(i, room)`, `frame(i)`, `PARTS` | mouth always shut |
 | Palm showing a guest | cut | `S2/runway/reusable/ruby-otto-hero/ruby_palm.png`, `ruby_palm_no_mouth.png` | lay after the guest | cut by the frame at left and bottom |
 | Fist round a bundle of money | cut | `PH/ruby_gemini/money_grip_v1/cut/` | five states, same place, pivot (579, 1320) | |
@@ -70,7 +70,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Walks into the office; types with both thumbs | clip | `C/the-blueprint/rough_work/gags/library_v1/client_walk_in/`, `client_thumbs_typing/` there | `gags.Take("client_walk_in")` | season 1 look; the first only whole |
 | Lifts the dome, eats, chews | paint | `S2/kiosk-pay-library/client_grab/`, `client_chew/` there | code `S2/episodes/10-pity/client_chew_v1.py` | promised to E10's cold open |
 | Toothache: five faces, tooth in the bagel, on the phone | paint | `PH/client_gemini/toothache_v1/` | 1-5 are one shot | rooms included |
-| Bites, crack, furious | paint + code | `S2/episodes/inserts/word-of-mouth/wom_02_bite.py` @toothgate | `clench`, `crack`, `stare` | **not in main** |
+| Bites, crack, furious | paint + code | `S2/episodes/inserts/word-of-mouth/wom_02_bite.py` | `clench`, `crack`, `stare` | |
 | Rest hands, basics, pen, walk, turn, in-shot cuts | cut + paint | `PH/big_men_gemini/client_hands_cut.png`, `PH/client_gemini/library_v1/`, `PH/client_gemini/library_v2/` | `s2_hands.install` | walk sheet: his face drifts; ring gear **not in main**: `library_v3`, branch as Don's |
 ### Sofía
 | Need | Kind | Where | How to call | Limit |
@@ -132,7 +132,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Party hat, cake with 99 candles, $99 bill, door, handle, coin | code | `S2/ruby-tv/04-door/props_door.py` |
 | Falling ceiling, crumbs, lens, coffin | code | `S2/ruby-tv/01-otto/film/otto_props.py` |
 | Otto's 26 small things: jar, diploma, cracks, forceps, teeth | cut | `S2/location-pack/dentist/props/` |
-| Bagel icon; bagel, tooth, EVIDENCE tag | code | `S2/location-code/s02_locations/shared.py` `bagel`; `S2/episodes/inserts/word-of-mouth/wom_02_props_v1.py` @toothgate, **not in main** |
+| Bagel icon; bagel, tooth, EVIDENCE tag | code | `S2/location-code/s02_locations/shared.py` `bagel`; `S2/episodes/inserts/word-of-mouth/wom_02_props_v1.py` |
 | Throne chair D and L; the gold throne; Vale's editing machine; phone screens | code | `S2/props/throne_height_sheet_v1.py`; `A/src/dh_props.py`; `S2/episodes/inserts/word-of-mouth/wom_edit_machine.py`; `A/src/of_ui.py` |
 
 ## 4. Gags and actions
