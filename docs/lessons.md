@@ -2038,7 +2038,7 @@ A 27 s film with green measurements. Tomas found six faults, each by watching it
 
 ## 318. *DJ Jay 2* (Flora is jealous): he praised her eyes and we showed Flora, one note taken three times, and a headline that was not in the film (26–27 Dec)
 
-A 40.4 s film, seven versions. Most faults were found by Tomas watching it once.
+Film: `uptimez/season-2/dj-jay/02-bug-in-my-sobriety/film/`. 40.4 s, seven versions. Most faults were found by Tomas watching it once.
 
 1. **What a line praises or names is shown at once, full screen; the answer comes after it.** Jay said "And that dress!" and the picture stayed on Jay and Flora ("we hardly see Sofía"). Now: the line, the thing on the whole screen for 2–3 s from the word that names it, then Flora's reply.
 2. **A note about one line is a note about every line like it.** The announcement was missing (v4), then the dress (v5), then the eyes (v6): one fault, three versions, three notes from Tomas. After the first one, list every spoken line that names a thing and write next to it when the viewer sees that thing.

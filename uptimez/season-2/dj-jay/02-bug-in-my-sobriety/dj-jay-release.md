@@ -27,7 +27,7 @@ He praised another woman. She had scissors. ✂️ #UptimeZ #DJJay #comedy #anim
 - Five out of five. Then she walked in.
 
 ## Files
-The film (v7, 40.4 s, 1080x1920, 24 fps, a loop, -16.7 LUFS) is not in git, and its code is not in the repo yet. Cover: WHAT A DIVA! (A v2), waiting for Tomas's word.
+The film (v7, 40.4 s, 1080x1920, 24 fps, a loop, -16.7 LUFS) is not in git; `film/build.sh` rebuilds it. Cover `covers/cover_dj_jay_2_A_v2.png` (WHAT A DIVA!).
 
 ## Open
 - The rights to the song "Bug in My Sobriety".
