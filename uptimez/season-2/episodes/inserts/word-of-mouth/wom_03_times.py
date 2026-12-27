@@ -1,0 +1,10 @@
+"""Crisis Management: how long every picture stays and when each line starts (Tomas 27 Dec 17:28 "A": 35.2 s could not be read; slowed to about 42 s, nothing cut; 19:22 "down to 50 s", 19:24 "A": pauses shorter, Benny's "Your ceiling..." and "Still sorry!" out). The only place with times."""
+DUR = [("1", .3), ("1a", .85), ("2a", 0.9), ("1b", 1.6), ("2b", 1.8), ("2b1", 2.2), ("2b2", 1.2), ("2c", 2.9), ("2d", 1.7), ("2e", 0.6), ("2f1", 1.7), ("2g", 1.85), ("2f3", 1.9), ("3a", 1.75), ("3b", 1.3), ("3c", .65), ("5a", 0.4), ("5b", .5), ("5c", 2.2), ("6a", 1.15), ("6b", .45), ("6", 2.05),
+       ("7a", .25), ("7b", 0.8), ("7b2", .55), ("7c", 2.25), ("8a", 1.0), ("8b", .4), ("8c", 1.4), ("9a", 1.8), ("9b", 1.3), ("10a", 1.3), ("10b", 0.9), ("10c", 1.5), ("10d", 0.85), ("10e", 1.45), ("10f", 0.9), ("11a", 1.65), ("11b", .3), ("11c", .6), ("12a", .45), ("12b", .4)]
+AT, T0, _t = {}, {}, 0.
+for _k, _d in DUR: T0[_k] = round(_t, 3); _t = round(_t + _d, 3); AT[_k] = _t
+LINE = {"vale_benny": ("1a", 0.), "vale_crisis": ("1b", .05), "vale_invite": ("2b", .03), "vale_evening": ("2b2", .08), "vale_tonight": ("2c", .05), "vale_hello": ("2d", .12), "vale_help": ("2g", .1), "benny_hello": ("2f1", .05), "benny_another": ("2f3", .02), "vale_one": ("3a", .1), "benny_so_sorry": ("3b", .05), "vale_two": ("5c", .1), "vale_tip3": ("6a", .1), "vale_three": ("6", .05),
+        "vale_opportunity": ("7c", .05), "vale_next": ("8c", .25), "cain_friend": ("9a", .12), "cain_bag": ("9b", .2), "vale_is_he": ("10a", .08), "cain_no": ("10b", .2), "vale_know": ("10c", .12), "cain_no2": ("10d", .15), "vale_air": ("10e", .2), "vale_now": ("11a", .2)}
+BLINK = {'vale': (('1a', 0.82), ('2b', 1.23), ('2c', 2.55), ('3a', 0.35), ('5c', 1.39), ('9a', 0.37), ('10b', 0.34), ('11c', 0.08)), 'benny': (('2b2', 0.75), ('2c', 1.61), ('2e', 0.75), ('3a', 0.68), ('3a', 1.23), ('5a', 0.08), ('5c', 0.44), ('5c', 1.07), ('6', 0.43))}
+TIMES = {n: round(T0[k] + o, 3) for n, (k, o) in LINE.items()}
+if __name__ == "__main__": print(_t, AT)

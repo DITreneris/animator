@@ -2082,3 +2082,19 @@ Film: `uptimez/season-2/episodes/03-the-terrace/` (v8, 34 s; `e03-the-terrace-as
 6. **Eight good clips made a presentation.** Clips and stills held one after another scored 4/10. What helped: one clear pose per line with the listener's reaction, the camera close on whoever speaks, the mess staying on the table to the end.
 7. **Music belongs to the scene, not to the character.** Ruby's morning theme on a date was wrong. Every speaking person gets a voice before the film is called whole.
 8. **"His employee": whose?** The description had a pronoun with nobody before it. The rule for descriptions existed, on another film's branch and in memory, and I wrote first and looked second. Now `rules-covers.md` 1b. **Rule:** a rule learned on a film's branch goes to `docs/` on main with that film, not later.
+
+---
+
+## 321. *Crisis Management* (Word of Mouth #3): too fast to read, everything said three times, a man out of nowhere, and a film that stood still (27 Dec)
+
+Film: `uptimez/season-2/episodes/inserts/word-of-mouth/`, `wom_03_*`. 50.0 s, a loop. A first "final" of 35.2 s was thrown away; every fault below was found by Tomas, with green gates.
+
+1. **Read the film once, alone, at full speed.** 35.2 s passed every check and nobody could read it. All times now sit in one file (`wom_03_times.py`), so pace is one edit.
+2. **The board, the bubble and the voice never say the same thing.** TONIGHT: BUSINESS IN CRISIS stood over a man saying it. Now the board has the fact, the voice the talk.
+3. **A host talks like a host.** "Tip one. Say sorry." is a slide read aloud. The tip is on the board; he asks the guest a question, and the answer comes at once.
+4. **Every caller needs a reason to call.** Cain confessed to Vale for nothing. He watches the show on his TV and phones in.
+5. **A thing keeps the shape it had when it was first seen.** The plaster on Vale's head had three shapes in one second.
+6. **Nobody appears in a place the camera is looking at.** The chair was empty, one frame later Benny sat in it: "that does not happen". He walks in, or the camera looks away first (Vale close, then the guest introduced).
+7. **Measure what moves, not only what is wrong.** In 52 % of the frames nothing moved, in 61 % nothing or a mouth; the rules (`rules-motion.md` 2, 5c) were there and no gate counted it. Breath, blinks and one move per line brought it to 24 % and 34 %. **The move stops**: no spring, no drift, no bobbing with the voice; Tomas calls that wobbling.
+8. **A bubble's box stays still while the head moves;** it is measured from the lowest place the chin takes during the line, and only the tail follows (`speech.draw(pin=)`).
+9. **A rule made in another chat the same evening applies too.** Cain's wig (D106) was decided at 20:01, my final began at 20:11 without it. Before the final render, read what changed on main and in the canon today.
