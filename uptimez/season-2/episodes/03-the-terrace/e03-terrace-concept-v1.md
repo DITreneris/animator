@@ -1,5 +1,7 @@
 # E03 *The Terrace*: concept v1 (22 Dec 2026)
 
+> The film was built differently: see `e03-the-terrace-as-built-v1.md` (27 Dec 2026).
+
 Sources:
 
 - the season (concept v4): D20 (E03: the dinner, the spoon, the wine on the dress), D45 / N13 (Ruby pours to camera),

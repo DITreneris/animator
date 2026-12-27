@@ -1,5 +1,7 @@
 # E03 *The Terrace*: concept v2 (22 Dec 2026)
 
+> The film was built differently: see `e03-the-terrace-as-built-v1.md` (27 Dec 2026).
+
 v1 is kept. v2 applies the outside deep audit of E03–E04 (Tomas: "improve", 22 Dec). Its triage is at the end of this
 page.
 

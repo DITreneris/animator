@@ -2051,6 +2051,8 @@ Film: `uptimez/season-2/dj-jay/02-bug-in-my-sobriety/film/`. 40.4 s, seven versi
 9. **The machine hears one word as another before a viewer does.** "I have an apron" came out as "Eyes have"; another take fixed it. Speech recognition is run on the final mix for every line, and what stays doubtful is named to Tomas, because nobody here hears it.
 10. **Lesson 314.4 broken again, by me.** For the cover I recommended "WRONG GIRL.", a line this film does not have, one day after writing that lesson. A headline from a review, or my own, is searched in the script before it is recommended, not after.
 
+---
+
 ## 319. *Ruby TV 6* (The Debate): a story nobody could follow, another woman's face, an arm that was already banned, and "HE" (27 Dec)
 
 Film: `uptimez/season-2/ruby-tv/06-debate/`. 28.9 s, a loop. Eight drafts; every fault below was found by Tomas.
@@ -2065,3 +2067,18 @@ Film: `uptimez/season-2/ruby-tv/06-debate/`. 28.9 s, a loop. Eight drafts; every
 8. **I read the ban in the morning and broke it in the evening.** The folded arm of `ruby-mic` had been forbidden at 09:23 (lesson 316), and it was on the cover at 19:27. A ban written in a README does not hold; the arm is now deleted and the code raises an error. When Tomas forbids a drawing, make it impossible the same day.
 9. **The cover skill was not opened before the cover and the texts.** Three headlines were not in the film (*TRUST ME.*, *NOT A WIG.*, *NO COMMENT.*, against lessons 314 and 318), the grin was drawn by code, and the title began with "He". Rules-covers 20-22.
 10. **A shared module that changes is tested on the finished films that use it.** Deleting the arm moved the first two seconds of *Lost Count*; its own locked copy of the module brought every compared picture back to the same pixels.
+
+---
+
+## 320. *The Terrace* (S2 E03): the story was cut out of its own film, a head moved without its hair, and a line only we understood (25–27 Dec)
+
+Film: `uptimez/season-2/episodes/03-the-terrace/` (v8, 34 s; `e03-the-terrace-as-built-v1.md`). Tomas gave the 26 s draft 4/10. Every gate was green.
+
+1. **A review's fix can remove the premise.** Concept v1: a date for two, Sofía comes with a folder. After an outside audit v2 had her "at the table already" to save time, and four versions of the film were built on it. Tomas: when did she come, what does she want, is this a date? **Rule:** before the first drawing, and after every audit, read the first concept again and answer in one line each: who are they to each other, who comes in, what does she want, what changes at the end. An answer the picture does not show is a missing shot.
+2. **A line that needs another episode says nothing.** "I have a friend." was planted for Mr. Vale (E09). He is not in this film, the card showed a scarf that looked like a gun in close-up, and right after "Or dinner." the line sounded like matchmaking. Now: "Sign my friend instead." and a card with VALE ADS. **Rule:** next to every line write what a viewer of only this film understands; a seed works here first and there second.
+3. **A changed scene reopens every old line.** The line was right for a business dinner and wrong for a date. When the premise changes, read the whole script again in order.
+4. **A head moves with all of its hair.** The face moved and the hair behind it stood; the terrace showed between the locks; then features slid over a still face. Three angry notes on the first second. **Rule:** cut a painting into head (face, all hair, lock, earring), body and clean set; the lock follows a drawing later; a feature never slides alone. `e03_hair_gate_v7.py` measures nose, fringe, lock, earring and set per shot.
+5. **Nobody passes through furniture.** Sofía's body was behind the chair and her hand in front of it. For every moving shot decide one side for the whole person and look at every drawing where she crosses the prop.
+6. **Eight good clips made a presentation.** Clips and stills held one after another scored 4/10. What helped: one clear pose per line with the listener's reaction, the camera close on whoever speaks, the mess staying on the table to the end.
+7. **Music belongs to the scene, not to the character.** Ruby's morning theme on a date was wrong. Every speaking person gets a voice before the film is called whole.
+8. **"His employee": whose?** The description had a pronoun with nobody before it. The rule for descriptions existed, on another film's branch and in memory, and I wrote first and looked second. Now `rules-covers.md` 1b. **Rule:** a rule learned on a film's branch goes to `docs/` on main with that film, not later.
