@@ -1,4 +1,7 @@
 # Ruby holds the microphone out to a guest (reusable rig)
+
+**Use it only with the arm held out (Tomas, 27 Dec).** At her own mouth the rig mirrors that hand and shows us the palm, which a real hand cannot do. For Ruby talking into the microphone take [`../ruby-talk/`](../ruby-talk/).
+
 One drawing of Ruby (`ruby_mic_listen.png`, from a Gemini take of 24 Dec 2026) and her arm in three pieces: sleeve, forearm, hand with the microphone. `ruby_mic.py` moves them; the lengths never change. Rebuilt 25 Dec after an outside audit (8.1/10: the microphone hid the guest's face, the elbow was stiff, the hold had a fixed length).
 
     from ruby_mic import Rig
