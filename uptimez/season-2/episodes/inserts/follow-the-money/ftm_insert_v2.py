@@ -18,6 +18,9 @@ sys.path.insert(0, os.path.join(HERE, "hall")); sys.path.insert(0, os.path.join(
 sys.path.insert(0, os.path.join(HERE, "..", "..", "running-gags"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "src"))
 import ftm_insert_v1 as V1, ftm_ruby_v1 as R, ftm_handle_shake_v1 as HS, ftm_bubbles_v1 as B
+BAG_CLIP = os.environ.get("FTM_BAG_CLIP", "1") == "1"   # 27 Dec: Tomas's own handshake / give-wait / bag clips + Cain's legs
+if BAG_CLIP:
+    import ftm_bag_clip_v1 as BC
 import ftm_walkers_v1 as WK, ftm_blinks_v1 as BL, robot_screen as RS, ftm_mom_alive_v1 as MA, ftm_alive_v2 as AV
 import ftm_suzan_end_v1 as SE
 SUZAN_END = os.environ.get("FTM_SUZAN_END", "1") == "1"   # 0 = the v5 ending
@@ -285,7 +288,13 @@ def build(sink):
     for f, sec, ev in REST:
         starts[f] = cnt[0] / FPS
         img = L(f)
-        if sec is None:
+        if sec is None and BAG_CLIP:
+            shot = BC.frames()
+            starts["bag_clip_t"] = starts[f]
+            starts[f] = starts["bag_clip_t"] + BC.GRAB_T                          # Cain takes the bag
+            starts["work/03_handle_v2_picked.png"] = starts["bag_clip_t"] + BC.PULL_T   # it goes behind the poster
+            marks.append(("4 the handshake", cnt[0] + 12)); marks.append(("4 Cain takes it", cnt[0] + int(BC.GRAB_T * FPS)))
+        elif sec is None:
             shot = HS.frames(img, L("work/03_handle_v2_picked.png"))
             starts["work/03_handle_v2_picked.png"] = starts[f] + HS.PUMPS * HS.PUMP_T
             marks.append(("4 the handle shake", cnt[0] + 2)); marks.append(("4 released", cnt[0] + len(shot) - 1))
@@ -295,7 +304,10 @@ def build(sink):
                 shot = WK2.frames(L, f, n)
                 if V7_CUTS and f == MB.SHOT:             # 27 Dec: Mom's M takes, no warp bounce
                     t_in = starts[f] - starts["hall/hall_0_mom_record_picked.png"]
-                    shot = [B.push(with_hall_tv(fr, t_in + i / FPS), HALL_REG, 1.0) for i, fr in enumerate(MB.frames(n))]
+                    m_sw = [int(round(bt * FPS)) for bt, bf in MB.BEATS if bt > 0]   # 27 Dec: the camera nudges as
+                    mfr = MB.frames(n, plate_fx=lambda pl, tt: V7.A3.alive(pl, "mom", t_in + tt))
+                    shot = [B.push(with_hall_tv(fr, t_in + i / FPS), V7.nudge(HALL_REG, i, m_sw), 1.0)
+                            for i, fr in enumerate(mfr)]
                 elif TIGHT and f.startswith("hall"):
                     t_in = starts[f] - starts["hall/hall_0_mom_record_picked.png"]
                     plate = L("hall/hall_0_mom_record_picked.png")
@@ -310,9 +322,12 @@ def build(sink):
                 rec_on, rec_off = RS.frame("RECORDING", dot=True), RS.frame("RECORDING", dot=False)
                 nf = int(round(ROBOT_FACE_T * FPS))
                 shot = [RS.face()] * nf + [rec_on if ((i - nf) // 6) % 2 == 0 else rec_off for i in range(nf, n)]
+                shot = [V7.A3.alive(fr, "robot", i / FPS) for i, fr in enumerate(shot)]   # 27 Dec: never dead still
             else:
                 shot = [img] * n
             marks.append((os.path.basename(f), cnt[0] + n // 2))
+            if BAG_CLIP and f in ("work/06a_client_walk_picked.png", "work/06b_client_at_poster_picked.png"):
+                shot = [BC.LEGS.wide(fr) for fr in shot]  # Cain's legs under the poster in the wides too
         for t, kind, txt in ev:
             events.append((starts[f] + t, kind, txt))
             if kind == "mom":
@@ -328,7 +343,7 @@ def build(sink):
                         if PUNCH_T[1] <= tt < PUNCH_T[1] + 0.25:
                             k = (tt - PUNCH_T[1]) / 0.25
                             reg = (reg[0] + 7 * (1 - k) * np.sin(tt * 90), reg[1] + 5 * (1 - k) * np.cos(tt * 110), reg[2], reg[3])
-                        mo = MT.mouth(img, c)
+                        mo = V7.A3.alive(MT.mouth(img, c), "hall0", tt)
                         if tt > t_off:                   # after the line she keeps going (an excited bounce)
                             mo = MA.alive(mo, mo, tt - t_off)
                         fr = B.push(with_hall_tv(mo, tt), reg, 1.0)
@@ -389,9 +404,11 @@ def build(sink):
         rep[:n_a] = afr; FAULTS.update(aflt); club_lines = []
         i_zo = i_b - n_zo                                # the old zoom out of the TV becomes a cut to 17f
         gfr, gflt = V7.good(L, len(rep) - i_zo, t_f1 - i_zo / FPS, len(_f1) / SR)
-        rep[i_zo:] = gfr; FAULTS["Good."] = gflt
+        rep[i_zo:] = gfr; FAULTS["Good."] = gflt; starts["v7_good_t"] = i_zo / FPS
     if ALIVE:                                            # 5,000 lands, then Father's look (0.4 s), back to the confetti
         cu = L(AV.CU); k0 = int(round((R.T_5000 - CLUB_TV_T0 + AV.CU_AT) * FPS)); nk = int(round(AV.CU_LEN * FPS))
+        if V7_CUTS:
+            V7.SFX.append(("cu", 0.0, "slosh", nk / FPS)); starts["v7_cu_t"] = k0 / FPS
         for j in range(nk):
             cuj = V7.wine_slosh(cu, j / FPS) if V7_CUTS else cu
             rep[k0 + j] = B.push(cuj, (40, 60, 1000, 1778), 0.3 + 0.7 * j / max(1, nk - 1))
@@ -443,12 +460,16 @@ def build(sink):
         score[pos:pos + len(seg)] += seg; pos += len(seg) - xf
     score = score[:n_s]
     tt = np.arange(n_s) / SR
-    t_shake = starts["work/03_handle_v2_grip.png"] - t_hall; t_rel = starts["work/03_handle_v2_picked.png"] - t_hall
+    t_shake = (starts["bag_clip_t"] if BAG_CLIP else starts["work/03_handle_v2_grip.png"]) - t_hall; t_rel = starts["work/03_handle_v2_picked.png"] - t_hall
     gain = np.interp(tt, [0, t_shake, t_rel, t_rel + 0.3, span - 0.25, span], [0.22, 0.45, 0.5, 0.28, 0.28, 0.0])
     sc_bed = np.zeros(N); put(sc_bed, score * gain, t_hall)
     mix += sc_bed * (1 - 0.65 * np.clip(duck * 3, 0, 1))
-    for k in range(HS.PUMPS):                            # a counter's click at the top of each pump (synthesised)
-        put(mix, tick(), starts["work/03_handle_v2_grip.png"] + k * HS.PUMP_T + HS.PUMP_T / 4, TICK_GAIN)
+    if BAG_CLIP:                                         # the counter clicks on Tomas's handshake drawings
+        for tk in BC.TICKS:
+            put(mix, tick(), starts["bag_clip_t"] + tk, TICK_GAIN)
+    else:
+        for k in range(HS.PUMPS):                        # a counter's click at the top of each pump (synthesised)
+            put(mix, tick(), starts["work/03_handle_v2_grip.png"] + k * HS.PUMP_T + HS.PUMP_T / 4, TICK_GAIN)
     put(mix, rep_mix, t_rep)
     if ALIVE and "clink_t" in starts:
         put(mix, AV.clink(), t_rep + starts["clink_t"], 0.35)
@@ -459,6 +480,10 @@ def build(sink):
     put(mix, SE.audio() if SUZAN_END else R.clip_audio(R.T_SHAKES_MINE, R.T_END), t_end, 0.9)
     if os.environ.get("FTM_SFX", "1") == "1":
         mix += SX.layer(N, starts)
+        if V7_CUTS and os.environ.get("FTM_V7_SFX", "1") == "1":   # 27 Dec: sounds for the new movement
+            import ftm_v7_sfx as V7S
+            base = dict(office=t_office, club=t_rep, good=t_rep + starts.get("v7_good_t", 0), cu=t_rep + starts.get("v7_cu_t", 0))
+            mix += V7S.layer(N, [(base[b] + t, k, a) for b, t, k, a in V7.SFX])
     mix += np.random.default_rng(11).normal(0, 0.002, N)
     return marks, mix[:int(cnt[0] / FPS * SR)], dict(t_office=t_office, t_hall=t_hall, t_rep=t_rep, t_end=t_end, faults=FAULTS)
 

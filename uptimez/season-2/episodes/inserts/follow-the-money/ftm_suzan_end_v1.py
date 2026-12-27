@@ -5,7 +5,8 @@
 Her mouth: "shaking hands" plays the clip's talking frames 27.60-28.93 resampled to its length; "never" and "mine"
 play their own frames. The baked caption is covered by a new box drawn in the clip's own style.
 """
-import os, numpy as np, cv2
+import os
+import ftm_alive_v3 as A3, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 import ftm_ruby_v1 as R
 
@@ -23,6 +24,8 @@ FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 LINES = ("SUZAN: Shaking hands.", "Never mine.")
 CREAM, DARK, RED = (249, 236, 215), (42, 26, 20), (171, 15, 38)
 FADE = int(0.008 * SR)
+CLEAN_BED = os.environ.get("FTM_SUZAN_CLEAN", "1") == "1"
+BED_PROFILE = (18.62, 18.84)
 
 
 def plan():
@@ -37,8 +40,11 @@ def plan():
 def audio():
     segs, length = plan()
     out = np.zeros(int(round(length * SR)))
-    for t, a0, a1, _ in segs:
+    for k, (t, a0, a1, _) in enumerate(segs):
         a = R.clip_audio(a0 - 0.01, a1 + 0.01)
+        if k == 0 and CLEAN_BED:                         # 27 Dec: the show's music sits under "shaking hands" only
+            import noisereduce as nr                     # (-28.7 dB): take it out with its own profile (18.62-18.84)
+            a = nr.reduce_noise(y=a, sr=SR, y_noise=R.clip_audio(*BED_PROFILE), stationary=True, prop_decrease=0.9)
         a[:FADE] *= np.linspace(0, 1, FADE); a[-FADE:] *= np.linspace(1, 0, FADE)
         i = int(round((t - 0.01) * SR)); out[i:i + len(a)] += a[:len(out) - i]
     return out
@@ -108,6 +114,7 @@ def frames_faces(push=0.06):
             if s0 <= t <= s0 + (a1 - a0):
                 ct = f0 + (t - s0) / (a1 - a0) * (f1 - f0)
                 fr = _paste(face, mouth_at(ct), MOUTH)
+        fr = A3.alive(fr, "suzan", t)                     # 27 Dec: she breathes, her head is never dead still
         u = i / max(1, n - 1); u = u * u * (3 - 2 * u); sc = 1 + push * u
         M = np.float32([[sc, 0, 540 * (1 - sc)], [0, sc, 950 * (1 - sc)]])
         fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)

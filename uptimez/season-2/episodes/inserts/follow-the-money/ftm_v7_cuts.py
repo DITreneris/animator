@@ -12,6 +12,7 @@ import ftm_bubbles_v1 as B
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "running-gags"))
 import client_walks as CW
+import ftm_alive_v3 as A3
 
 FPS, SR, W, H = 30, 48000, 1080, 1920
 O, C = "office/ftm16/", "club/ftm17/"
@@ -37,6 +38,7 @@ OFFICE = [
                         avoid=[(290, 1150, 560, 1300), (120, 1280, 460, 1400), TV_RECT], others=[(540, 950, 100)])),
     ("16d", O + "16d_pick.jpg", None, None, FULL, 0.6, None, None),
 ]
+SFX = []          # (base, t, kind, arg): base "office" | "club" | "good" | "cu", t in s from that base (27 Dec sound pass)
 LINE_AT = 0.35                                   # the line starts this far into its shot
 # 27 Dec, Tomas's D/E takes: Father's arm rises and jabs on "VI-sit", the handshake pumps on "Be polite."
 # (t0, t1, file, whole): whole=True shows the take as drawn (no line then); otherwise only where it differs from the
@@ -45,6 +47,15 @@ DAD_FACE = (110, 920, 275, 1105)
 BEATS = {"16a": [(0.00, 0.20, "16a_D1_take2.jpg", False), (0.38, 0.62, "16a_D2_take1.jpg", False)],
          "16c": [(0.00, 0.27, "16c_E1_take1_lean.jpg", True), (0.55, 0.75, "16c_E2_take1.jpg", False),
                  (0.95, 1.15, "16c_E2_take1.jpg", False)]}
+# 27 Dec (Tomas: "Dad and the Client shake hands twice in 0.5 s"): ONE handshake. The lean-in clasp at the start and
+# the clasp-release-clasp on "Be polite." made three; now the hands reach (the shot's own drawing), clasp once at
+# 0.55 s and hold it into the hands insert (16d), which carries the same clasp.
+if os.environ.get("FTM_RHYTHM", "1") == "1":
+    BEATS["16c"] = [(0.55, 9.0, "16c_E2_take1.jpg", False)]
+    # 27 Dec (Tomas: "why is the office still 43 % frozen?"): after "Visit him." the shot held Father's raised arm
+    # and the Client looking up for 0.5 s with only breathing. Now Father lowers his arm and the Client turns his
+    # eyes from the TV to him (his D1 drawing), as a beat, not a hold.
+    BEATS["16a"] = BEATS["16a"] + [(1.02, 9.0, "16a_D1_take2.jpg", False)]
 TV_SHOTS = {"16a", "16b", "16c", "16e", "16f", "16g", "16h"}
 # measured on /tmp/faces_grid.png (27 Dec): the Client's face, Father's face, the hands/lamp/money under them
 CLUB_BUB = dict(head=(214, 1111, 120), mouth=(228, 1159), place="below", chin=(232, 1189),
@@ -68,6 +79,7 @@ def office(L, office_with, zoom_out, tv, father_line, line1, zoom_n):
     """frames, events [(t, 'father', text)], faults {text: faults}."""
     frames, events, faults = [], [], {}
     t0 = 0.0
+    SFX[:] = [e for e in SFX if e[0] != "office"]
     for k, (sid, fc, fh, fo, region, sec, line, bub) in enumerate(OFFICE):
         n = int(round(sec * FPS))
         pics = [L(p) for p in (fc, fh, fo) if p]
@@ -93,20 +105,42 @@ def office(L, office_with, zoom_out, tv, father_line, line1, zoom_n):
                             imt = office_with(im, tv) if sid in TV_SHOTS else im
                             bcache[key] = imt if whole else over_plate(pic, imt, keep=DAD_FACE)
                         pic = bcache[key]
+                pic = A3.alive(pic, "office", t0 + i / FPS, nods=(t0 + LINE_AT + 0.1,))   # breathing, sway, his nod
                 fr = B.push(pic, region, 1.0)
                 if LINE_AT <= i / FPS <= t_off:
                     fr = ln.draw(fr, region, 1.0)
                 frames.append(fr)
             events.append((t0 + LINE_AT, "father", txt)); faults[txt] = ln.faults
         else:
-            fr = B.push(pics[0], region, 1.0)
-            frames += [fr] * n
+            if A3.ON and sid != "16d":                   # the held wide (16b) breathes too; 16d is the hands insert
+                frames += [B.push(A3.alive(pics[0], "office", t0 + i / FPS), region, 1.0) for i in range(n)]
+            elif A3.ON and sid == "16d":                 # the one handshake: the clasped hands pump down and up once
+                frames += [B.push(A3.pump(pics[0], (540, 990, 330, 170), 16.0, i / max(1, n - 1)), region, 1.0)
+                           for i in range(n)]
+            else:
+                fr = B.push(pics[0], region, 1.0)
+                frames += [fr] * n
+            if sid == "16d":
+                SFX.append(("office", t0 + 0.04, "slap", None))
         t0 += n / FPS
+    a_t = [0.0]
+    for _, k in ACTION:
+        a_t.append(a_t[-1] + k / FPS)
+    SFX.append(("office", t0 + a_t[0] + 0.03, "push", None))      # the bag slides across the desk
+    SFX.append(("office", t0 + a_t[1] + 0.02, "grab", None))      # his fist on the handle
+    SFX.append(("office", t0 + a_t[2] + 0.05, "chair", None))     # the chair as he rises
+    walk0 = t0 + a_t[-1]
+    for ft in walk_footfalls(EXIT_N):
+        SFX.append(("office", walk0 + ft, "step", None))
     frames += action(L, office_with, tv)               # 27 Dec: push, grab, rise, walk out as one animated shot
     return frames, events, faults
 
 
-CLIENT_FACE = (120, 1000, 320, 1215)     # his face in 17a/17d: the talking mouths stay, his arm comes from the takes
+CLIENT_FACE = (120, 1000, 320, 1215)
+# 27 Dec (Tomas: "0:27 the Client's frames doubled"): keeping only his face from the talking drawing let the gesture
+# takes bring their own head, hair and ear around it, a little off: two heads. Now his whole head, body and the
+# table left of x 370 stay the talking drawing's; the takes bring only the gesturing arm and hand on the right.
+CLIENT_KEEP = (0, 0, 370, 1920)     # his face in 17a/17d: the talking mouths stay, his arm comes from the takes
 GESTURE = ["17a_take1", "17a_take3", "17a_take4", "17a_take3"]   # his hand while he reports, a drawing every 5 frames
 COUNT = ["17b_take2", "17b_take1", "17b_take3", "17b_take1"]     # Father counting: a drawing every 4 frames
 
@@ -120,6 +154,57 @@ def reg_to(ref, img):
     except cv2.error:
         return img
     return cv2.warpAffine(img, w, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+
+
+GEST_SEQ = [(0, 12), (1, 3), (2, 12), (1, 3)]   # RHYTHM: (gesture drawing, frames): keys held, the turns on 3s
+NUDGE = 7                                        # px: the camera nudges as the drawing changes (alternating sides)
+
+
+def gest_index(i):
+    if not RHYTHM:
+        return (i // 5) % len(GESTURE), False
+    cyc = sum(k for _, k in GEST_SEQ); j = i % cyc
+    for g, k in GEST_SEQ:
+        if j < k:
+            return g, False
+        j -= k
+
+
+def swaps_of(n, idx):
+    """frames where the drawing index changes."""
+    return [i for i in range(1, n) if idx(i) != idx(i - 1)]
+
+
+def nudge(region, i, swaps):
+    """shift the crop a few px around each change, eased over 4 frames centred on it, alternating left and right."""
+    if not RHYTHM:
+        return region
+    dx = 0.0
+    for k, sw in enumerate(swaps):
+        u = max(0.0, min(1.0, (i - sw + 2) / 4)); u = u * u * (3 - 2 * u)
+        dx += (NUDGE if k % 2 == 0 else -NUDGE) * u
+    return (int(round(region[0] + dx)),) + tuple(region[1:])
+
+
+_FLICK = {}
+
+
+def count_flick(img, i, i0, i1):
+    """RHYTHM: Father counting on one held painting: a slow push in, and the hands with the bills flick up and down
+    on 3s (a vertical displacement, full on the hands, fading to nothing at the frame's edges and the lamp)."""
+    if "w" not in _FLICK:
+        w = np.zeros((H, W), np.float32)
+        cv2.ellipse(w, (540, 1000), (400, 340), 0, 0, 360, 1.0, -1)
+        _FLICK["w"] = cv2.GaussianBlur(w, (0, 0), 60)
+        _FLICK["yy"], _FLICK["xx"] = np.mgrid[0:H, 0:W].astype(np.float32)
+    k = (i - i0) // 3
+    dy = (7.0 if k % 2 == 0 else -3.0) * _FLICK["w"]
+    fr = cv2.remap(img, _FLICK["xx"], _FLICK["yy"] + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    u = (i - i0) / max(1, i1 - i0)
+    z = 1.0 + 0.05 * u
+    cw, ch = W / z, H / z
+    reg = (int((W - cw) / 2), int((H - ch) * 0.6), int(cw), int(ch))
+    return B.push(fr, reg, 1.0)
 
 
 def club_a(L, n_a, c1, c2, t_c1, t_c2):
@@ -137,20 +222,30 @@ def club_a(L, n_a, c1, c2, t_c1, t_c2):
     k1 = GT.viseme_codes(c1, "He was polite.", t_c1, n_a)
     k2 = GT.viseme_codes(c2, "Very polite.", t_c2, n_a)
     l1, l2 = B.Line("He was polite.", **CLUB_BUB), B.Line("Very polite.", **CLUB_BUB_D)
+    SFX[:] = [e for e in SFX if e[0] not in ("club", "good", "cu")]
+    SFX.append(("club", cut1, "riffle", cut2 - cut1))
+    SFX.append(("club", cut3 + 0.03, "tap", None))                  # the counting stops: the stack set down
     out, cache = [], {}
+    # no nudge while his bubble is up: the box must stay still for the whole line
+    g_swaps = [sw for sw in swaps_of(n_a, lambda i: gest_index(i)[0])
+               if sw / FPS < cut1 and not (t_c1 - 0.1 <= sw / FPS <= e1 + 0.1)]
     for i in range(n_a):
         t = i / FPS
         if t < cut1:                                 # he talks and his hand works: mouths x gesture drawings
-            mk, gk = mouth_of(k1[i]), (i // 5) % len(gest)
+            mk, gk = mouth_of(k1[i]), gest_index(i)[0]
             if (mk, gk) not in cache:
-                cache[(mk, gk)] = over_plate(p17a[mk], gest[gk], keep=CLIENT_FACE)
-            fr = B.push(cache[(mk, gk)], R17A, 1.0)
+                cache[(mk, gk)] = over_plate(p17a[mk], gest[gk], keep=CLIENT_KEEP)
+            rg = nudge(R17A, i, g_swaps)
+            fr = B.push(A3.alive(cache[(mk, gk)], "club_a", t), rg, 1.0)
             if t_c1 <= t <= e1 + 1 / FPS:
-                fr = l1.draw(fr, R17A, 1.0)
+                fr = l1.draw(fr, rg, 1.0)
         elif t < cut2:
-            fr = count[(i // 4) % len(count)]
+            if RHYTHM:                               # one painting held (the three takes are framed differently:
+                fr = count_flick(count[0], i, int(cut1 * FPS), int(cut2 * FPS))   # swapping them strobed)
+            else:
+                fr = count[(i // 4) % len(count)]
         elif t < cut3:
-            fr = B.push(p17d[mouth_of(k2[i])], R17D, 1.0)
+            fr = B.push(A3.alive(p17d[mouth_of(k2[i])], "club_d", t, nods=(t_c2 + 0.1,), nod_who=1), R17D, 1.0)
             if t <= e2 + 1 / FPS:
                 fr = l2.draw(fr, R17D, 1.0)
         else:
@@ -178,13 +273,14 @@ def good(L, n, t_line, line_len, push_t=0.8):
     sip1 = paste_rect(raw, L(C + "17f_F1_take1.jpg"), SIP_RECT)
     sip2 = paste_rect(raw, L(C + "17f_F2_from_sheet.png"), SIP_RECT)
     gl = B.Line("Good.", **GOOD_BUB)
+    SFX.append(("good", t_line + line_len + 0.40, "sip", None))
     out = []
     for i in range(n):
         t = i / FPS; u = min(1.0, t / push_t); u = u * u * (3 - 2 * u)
         rg = tuple(int(round(a + (b - a) * u)) for a, b in zip(FULL, R17F))
         e = t_line + line_len
         pic = pre if t < t_line + 0.35 else (raw if t < e + 0.12 else (sip1 if t < e + 0.37 else sip2))
-        fr = B.push(pic, rg, 1.0)
+        fr = B.push(A3.alive(pic, "good", t), rg, 1.0)
         if t_line <= t <= t_line + line_len + 1 / FPS:
             fr = gl.draw(fr, R17F, 1.0)
         out.append(fr)
@@ -197,6 +293,14 @@ def good(L, n, t_line, line_len, push_t=0.8):
 # camera pulls out from the medium shot as he rises so the walk out stays in frame.
 ACTION = [("16e_take1", 6), ("16e_take2", 5), ("16f_take4", 5), ("16f_take7", 4), ("16f_take3", 4),
           ("16f_take6", 6), ("16f_take2", 6), ("16h_exit_pick", 4)]
+# 27 Dec (Tomas: "lauzyti kadrai", picks 1 + 2): one rhythm. Key poses held >= 0.4 s, the action between them on 3s
+# (as his own street clips), and the camera moves fast exactly while the drawings change, so the eye reads motion
+# instead of jumps. FTM_RHYTHM=0 draws as before.
+RHYTHM = os.environ.get("FTM_RHYTHM", "1") == "1"
+if RHYTHM:
+    ACTION = [("16e_take1", 12), ("16e_take2", 3), ("16f_take4", 3), ("16f_take7", 3), ("16f_take3", 3),
+              ("16f_take6", 3), ("16f_take2", 3), ("16h_exit_pick", 3)]   # (27 Dec: no freeze before the walk)
+ACTION_CAM = (11, 34) if RHYTHM else None   # the pull-out runs over the drawing changes, not over the whole shot
 EXIT_N = 40                      # then he walks out on the right on the side cycle
 WALK_START, WALK_H, DESK_Y = (815, 1450), 655, 1280   # 16h: head 150 px wide (cycle 170 at 742 tall); belt at 1160 as 16f take6 (Tomas: he walked raised over the desk at 1400)
 EMPTY_RECT = (560, 600, 1080, 1280)   # the empty room above the desk: 16f_take5's chair + 16c's bare wall
@@ -245,7 +349,13 @@ def action(L, office_with, tv):
     n = len(draws)
     out = []
     for i, im in enumerate(draws):
-        u = max(0.0, min(1.0, (i - 10) / (n - 22))); u = u * u * (3 - 2 * u)
+        if i < ACTION[0][1]:                             # 27 Dec: the first key pose breathes while it is held
+            im = A3.alive(im, "office", i / FPS)
+        if ACTION_CAM:
+            u = max(0.0, min(1.0, (i - ACTION_CAM[0]) / (ACTION_CAM[1] - ACTION_CAM[0])))
+        else:
+            u = max(0.0, min(1.0, (i - 10) / (n - 22)))
+        u = u * u * (3 - 2 * u)
         rg = tuple(int(round(a + (b - a) * u)) for a, b in zip(ACTION_REG0, ACTION_REG1))
         out.append(B.push(im, rg, 1.0))
     return out
@@ -281,3 +391,20 @@ def wine_slosh(img, t, amp=16.0, period=0.45, decay=0.6):
     out[m_e] = EMPTY_C; out[m_w] = WINE_C; out[m_s] = SURF_C
     res = img.copy(); res[y0:y1, x0:x1] = out.astype(np.uint8)
     return res
+
+
+def walk_footfalls(n):
+    """footfall times (s) of the side walk cycle over n frames (where its lowest point jumps to the other shoe)."""
+    fr = CW.frames("side"); low = []
+    for im in fr:
+        ys, xs = np.where(im[..., 3] > 128); sel = ys > ys.max() - 20
+        low.append(xs[sel][np.argmax(ys[sel])])
+    k = len(low)
+    hits = [i for i in range(k) if abs(int(low[i]) - int(low[i - 1])) > 40]
+    out = []
+    for c in range(int(n / FPS * CW.FPS / k) + 2):
+        for h in hits:
+            t = (c * k + h) / CW.FPS
+            if t < n / FPS - 0.05:
+                out.append(round(t, 3))
+    return sorted(out)

@@ -1,0 +1,32 @@
+Follow the Money – FTM_Bag greeting in-betweens (Gemini), 27 Dec 2026
+
+Each order: attach the two key drawings named (A first, B second) and the reference
+ftm16_ref_client_father_bag.png. One image back per order. Save as tw_<A>_<B>.png.
+
+Common prompt (paste with every order, then the line for that order):
+
+  These two images are two consecutive drawings of the same cartoon animation, same camera.
+  Draw the single frame exactly halfway between the first and the second.
+  Keep EVERYTHING exactly as drawn: the poster, the wall, the bricks, the framing, the size
+  and place of the camera, the colours, the dark-blue suit sleeve on the left (from behind the
+  poster) and the olive jacket sleeve with white cuff on the right. Flat 2D cartoon, thick
+  dark-brown outlines, no shading changes. Hands have four fingers and a thumb, same size as drawn.
+  No new objects, no text, no extra hands.
+
+Orders (priority: the shake first, then the slides):
+
+ 1  key_09 + key_12   handshake: the clasped hands halfway between the two heights.
+ 2  key_12 + key_15   handshake: the clasped hands halfway between the two heights.
+ 3  key_15 + key_18   handshake: the clasped hands halfway between the two heights.
+ 4  key_18 + key_21   handshake: the clasped hands halfway between the two heights.
+ 5  key_06 + key_09   the open palms closing into the handshake: palms touching, fingers starting
+                      to wrap around the other hand.
+ 6  key_00 + key_03   both arms halfway into the frame, open palms.
+ 7  key_03 + key_06   both open palms halfway to touching.
+ 8  key_21 + key_24   the handshake opening: fingers letting go, palms still close.
+ 9  key_24 + key_27   both open palms halfway apart.
+10  key_27 + key_30   the left (dark sleeve) hand halfway from open palm to one raised index
+                      finger; the right (olive) hand halfway out to the right.
+
+Checklist on each image back: same framing (poster edge, bricks line up), one hand per sleeve,
+four fingers and a thumb, no second pair of hands, cuffs where the sleeves are.

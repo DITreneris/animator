@@ -1909,3 +1909,43 @@ Rough v3–v4 (`uptimez/season-2/episodes/01-breaking/e01_bubbles.py`, `e01_cut.
 - Mouths from Gemini edits: take only the mouth box, so the picked eyes stay; three shapes are enough for "Good." (open, round, shut).
 - A take that does not register is not automatically a reject: Tomas makes zoomed and pushed takes on purpose. Sort them into a close-up set with names (`club/closeups/`) and ask before calling anything a reject.
 - Every change to the shared tool is checked against the approved cut (the strip byte-identical) before it is used again.
+
+## 310. *Follow the Money* v7 polish: eleven rounds of "it is still a slideshow", and why spot fixes never moved the number (27 Dec)
+
+**What happened.** Tomas asked eleven times for the film to animate instead of reading as a slideshow of his ~50 Gemini paintings. Each round fixed the one spot in front of us (a jump, the legs, a mask), and the measured share of frozen frames went from 28.5 % (v7 commit) to 33.5 %. Only when one mechanism was applied to every held shot at once did it fall (35 → 14.5 %).
+
+1. **Read `rules-motion.md` §2 ("No hold is frozen") before touching a painted film.** The rule (breath, blink, eyes, drift on every hold) was already written; it was never applied to the Gemini paintings. Swapping paintings and moving the camera is not animation: the people must breathe, blink and nod themselves.
+2. **Measure the whole film first, every round, and report the number.** Per second: the share of frames whose mean change at 270×480 grey is under 0.15. Fix by one mechanism across all scenes, not by the spot the person names; his complaints were general every time, the narrowing was ours.
+3. **Size life in phone pixels.** In a wide shot people are small: 6 px of breath at 1080 is under 1 px per frame on a phone and reads (and measures) as frozen. Scale by how big the figure is in the final crop (office wide ×1.6–2.6).
+4. **Life on a painting:** displacement fields on the still before the crop (`ftm_alive_v3.py`): chest breath, head sway, a nod on the stressed word, blinks found from the eye whites (only when both eyes are found, or it reads as a wink), a single pump on a held handshake. Apply it to a figure's own plate *before* anyone walks past, or the walker bends with the breath. `cv2.remap` maps must both be float32: a float64 map gave a blank wall.
+5. **Redrawn Gemini paintings do not in-between in code.** Optical flow ghosted; per-layer shifts failed (every drawing is redrawn, err 20–110). Two tries, then order ONE in-between from Gemini where it matters (the handshake pump), not ten.
+6. **Paintings framed differently strobe.** The three counting takes differed by 20–30 mean on the whole frame: hold one painting and move the hands in code.
+7. **Take only the part that changes.** Keeping only the face from the talking drawing let the gesture takes bring their own head and shoulders a few px off: double outlines (0:27). Keep the whole figure from one painting; take only the moving arm.
+8. **A figure mask must hold the figure only.** Mom's mask carried a thin window-jamb strip that cut the Client walking past ("through the door frame"): a horizontal opening (15 px) and the largest component.
+9. **Count the gesture across the shots.** A lean-in clasp, clasp-release-clasp on the line and a handshake insert read as "two handshakes in 0.5 s": one reach, one clasp held into the insert.
+10. **A "rhythm" pass must not add freezes.** Holding the exit pose 10 frames before the walk made a soldier's quarter turn; a turn needs a turn drawing.
+11. **Legs under a sign:** centre them under the body the shot shows (the hair over the board), take the costume from the shot where he walks out (split red/blue suit, brown shoes), and put them in every shot that shows the hiding place, wides included (`rules-legs.md` row `behind a sign`).
+12. **Tomas's own clips cut in cleanly** when the camera matches (< 1 px): match the wall's colour, drop a clip's exit that would re-enter, cut on like poses.
+
+## 311. *Follow the Money* YouTube title and description: three drafts rejected, then the rule from the web (27 Dec)
+
+**What happened.** Draft 1 retold the plot in names the viewer does not know ("the Client", "Dad"). Draft 2 copied DJ Jay's pattern and filled the description with lines of dialogue in quotes; Tomas: "why so many quotes, must the whole dialogue be in the description?" He sent me to the web. What the guides say (vidIQ, Sprout Social, Hollyland, 2026):
+
+1. **Only ~100–150 characters show before "show more" on a Short.** The first line is the hook and holds the keywords: what happens and to whom, in words a stranger knows (a nightclub boss, a politician, a bag of cash), plus the genre (animated office comedy).
+2. **The description says accurately what is in the video**, for people first; keywords woven in, not stuffed.
+3. **Shape:** a 1–2 line hook, one more line of context if needed, one link (the season playlist) and a subscribe line, then 2–3 hashtags. **No `#Shorts`** (Tomas's rule stands): YouTube files a vertical film under 3 min as a Short by its format, so the tag adds nothing. One web guide said to add it; I changed his rule on that and was wrong: a standing rule of his is not overturned by one article.
+4. **No dialogue in the description.** One quoted line at most, and only if it is the hook. The film's lines belong to the film and the cover.
+5. **The title** summarises the video and sparks curiosity in a few words; it does not repeat the cover's headline and does not give away the ending.
+6. Still true from `rules-covers` and the cover skill: every claim is in the film as cut (search the script), no spoiler of the last beat, and the release file (`<film>-release-vN.md`) keeps title, description, pinned comment, TikTok and spare titles together.
+
+Approved shape (FtM, draft 3):
+```
+A nightclub boss sends a bag of cash to a politician with one rule: be polite. 💼 An animated office comedy from UptimeZ Inc.
+
+The bag travels from the club, through the office, to a man hiding behind his own election poster, while a morning TV show counts his 5,000th handshake.
+
+▶ UptimeZ season 2: [playlist link]
+🔔 Subscribe for new episodes.
+
+#UptimeZ #AnimatedComedy
+```

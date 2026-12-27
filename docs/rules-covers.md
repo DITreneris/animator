@@ -63,6 +63,14 @@ The test before anything is drawn, in one line each:
 11. **A cover's colour is its biggest mass.** Before recolouring the title, name the largest colour area at 120 px;
     a new title colour does not change a green cover.
 
+## 1b. Title and description (YouTube, TikTok) (lesson 311)
+
+- The first ~100–150 characters are all a Short shows: the hook with the keywords, in words a stranger knows (who, what, the genre: "animated office comedy").
+- Accurate to the film as cut, for people first; no dialogue (one quoted line at most, only if it is the hook); no spoiler of the last beat.
+- Shape: hook (1–2 lines), one line of context, one link (season playlist) and a subscribe line, then 2–3 hashtags; no `#Shorts` (a vertical film under 3 min is a Short by its format).
+- The title: a few words that sum up and make curious; never the cover's headline again.
+- Kept in `<film>-release-vN.md` with the pinned comment, TikTok line and two spare titles.
+
 ## 2. Measure before showing
 
 Every cover ships with a checks sheet next to it:

@@ -45,6 +45,14 @@ def pose(take):
         m = (body | added).astype(np.uint8)
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         plate = new_plate
+    # 27 Dec (Tomas: at 0:18 the Client walks "through the door frame"): the masks carried a thin vertical strip of the
+    # window's frame (x ~456, above her hair) and a sliver at the floor's edge; Mom is never thinner than 15 px, so
+    # thin vertical runs come out (a horizontal opening), and only what is connected to her body stays.
+    m = m.astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (15, 1)))
+    n_c, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    if n_c > 1:
+        m = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
     robot = cv2.imread(P("hall/ftm_robot_mask_v1.png"), 0).astype(np.float32) / 255.0
     a = np.maximum(m.astype(np.float32), robot)
     a = cv2.GaussianBlur(a, (0, 0), 1.0)[..., None]
@@ -60,12 +68,16 @@ def take_at(t):
     return cur
 
 
-def frames(n):
+def frames(n, plate_fx=None):
+    """plate_fx(plate, t): optional, applied to Mom's plate before the walker goes behind her (her breathing must
+    not bend the Client walking past)."""
     w = WK2.WALK[SHOT]; CW = WK2.CW
     dur = n / FPS; out = []
     for i in range(n):
         t = i / FPS
         plate, over = pose(take_at(t))
+        if plate_fx:
+            plate = plate_fx(plate, t)
         img = plate.copy()
         foot = CW.path(w["clip"], t, w["start"], end=w["end"], dur=dur)
         CW.over(img, w["clip"], t, foot, w["height"], w["mirror"], w.get("phase", 0), height_end=w["height_end"], dur=dur)
