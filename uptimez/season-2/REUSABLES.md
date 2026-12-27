@@ -23,7 +23,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Need | Kind | Where | How to call | Limit |
 |---|---|---|---|---|
 | Talks into the microphone | clip | `S2/runway/reusable/ruby-talk/` | `ruby_talk.read()`; lips by `rp()` in `S2/ruby-tv/04-door/film.py` | pictures 0-31 only; cover her own lips |
-| Holds the microphone out, takes it back | code + clip | `S2/runway/reusable/ruby-mic/` | `Rig().frame(t, im, target=…, talk=…, hold=…, lips=…)` | **only with the arm out** (Tomas, 27 Dec): folded, the hand is mirrored |
+| Holds the microphone out | code + clip | `S2/runway/reusable/ruby-mic/` | `Rig().frame(t, im, target=…, talk=…, hold=…, lips=…)` | **only with the arm out**: the folded arm is deleted (Tomas, 27 Dec), the code refuses it |
 | Both in one hand; empty arm; a finger pushing | code | `S2/ruby-tv/03-dad/work/film.py` | `talk_`, `arm_down`, `push_off` | |
 | At her microphone, cut from pose R01 | code | `S2/episodes/inserts/word-of-mouth/wom_02_ruby.py` | `place(canvas, at, k, gaze, p, blink)` | |
 | On the phone with a lipstick, the slip, the shock | clip | `S2/characters/ruby_library/runway/` | `ruby_phone.wide(i, room)`, `frame(i)`, `PARTS` | mouth always shut |

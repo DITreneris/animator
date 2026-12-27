@@ -72,6 +72,13 @@ The test before anything is drawn, in one line each:
 17. **A face caught in the middle of a movement reads as a fault.** Flora's twitching eyelid is a joke in the film and a deformed eye on a still. A cover takes a face that is finished: a look, a smile, a shock (lesson 318).
 18. **A threat needs its target between the blades.** Scissors in front of headphones and a leaf melted into one shape. Turn the target so that it stands clear in the open tool, against the plain wall (*DJ Jay 2* A v1 → v2).
 19. **A headline is searched in the script before it is recommended,** also one that comes from a review or from me (lessons 314, 318).
+20. **A headline or title stands alone for a stranger.** No "he", "she" or "it" without a name for them, no half of a
+    sentence. *HE PROMISES.* was a true piece of a line and meant nothing; *LOWER TAXES? YES.* is a whole question and answer
+    from the film (lesson 319).
+21. **The object of the joke is where people know it.** A wig in the air was a grey shape; on his head with one side up and
+    the bald skin under it, it was a wig (lesson 319).
+22. **No face and no limb is drawn or bent by code for a cover.** First the character sheet, then the library: Cain's smile
+    with his eyes up was already on `SOT_politician_v2.png`, Ruby with whole arms is R01 (lesson 319).
 
 ## 2. Measure before showing
 
