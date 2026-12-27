@@ -1,5 +1,7 @@
 # Season 2, Act I (E03–E09): concept index v1 (22 Dec 2026)
 
+> Superseded by [index v2](act-1-concepts-index-v2.md). Start at [README](../README.md).
+
 One page to read the act. Each episode has its own files, the latest being v2:
 
 - `<ep>/<ep>-concept-v2.md`, the concept;

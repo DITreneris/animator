@@ -1,5 +1,7 @@
 # UptimeZ Inc.: rules for agents and workers
 
+**Season 2 starts at [`season-2/README.md`](season-2/README.md)** (state, order, current pages); before drawing or ordering anything, [`season-2/REUSABLES.md`](season-2/REUSABLES.md); the stages, [`season-2/FILM-PROCESS.md`](season-2/FILM-PROCESS.md).
+
 These rules apply to the UptimeZ episodes in `uptimez/` only, not to Hoodyz (`../hoodyz/`, which has its own `CLAUDE.md`) or the repo's other videos. Start with [`INDEX.md`](INDEX.md) (where everything is), then [`STORYLINE.md`](STORYLINE.md) (canon).
 
 ## Hands first (do not skip)

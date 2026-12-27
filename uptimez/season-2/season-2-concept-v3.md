@@ -1,5 +1,7 @@
 # UptimeZ Inc. — Season 2: *On the House* (concept v3, 19 Dec 2026)
 
+> Superseded by [concept v4](season-2-concept-v4.md); only its decisions D1-D28 still stand. Start at [README](README.md).
+
 Paper only. **v3** takes in Tomas's picks since v2: the host Ruby and her show (16 Dec), the first three episodes (16 Dec grill), and the club's fights (19 Dec grill). v1 and v2 are kept. Rows marked **draft** are proposals, not picks. Checked against `STORYLINE.md` v3.5, `CANON.md`, and the Ruby pages in `characters/`.
 
 ## 1. In one line
