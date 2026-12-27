@@ -75,6 +75,9 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - It changes owner on screen: half a second of the new owner holding it is enough.
 - Under one camera nothing vanishes or appears: it is pushed, taken, or the camera changes.
 - A hand that puts a thing down is drawn in front of what it puts it on. If it is behind, it waits above.
+- A thing gets from A to B on screen, and we see what moved it. A tooth in his mouth and then in a bagel is a mistake to the viewer (lesson 317).
+- What the story changed stays changed in every later picture (the gap in his teeth, on the television too).
+- An action happens once across a cut: the wide shot ends before the bite that the close shot shows.
 - A rig's body drawn without its moving arm is a body with a stump: every shot has both arms, or the frame's edge or a table hides them.
 
 ## 6. Checking

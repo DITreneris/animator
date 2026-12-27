@@ -1,6 +1,6 @@
 # Ruby holds the microphone out to a guest (reusable rig)
 
-**Use it only with the arm held out (Tomas, 27 Dec).** At her own mouth the rig mirrors that hand and shows us the palm, which a real hand cannot do. For Ruby talking into the microphone take [`../ruby-talk/`](../ruby-talk/). For a film where she does both, use `talk_()` in `ruby-tv/03-dad/work/film.py`: one hand at her mouth and out. `Rig.body` on its own has no left arm; for an empty arm use `arm_down()` in the same file.
+**Use it only with the arm held out (Tomas, 27 Dec).** At her own mouth the rig mirrors that hand and shows us the palm, which a real hand cannot do. For Ruby talking into the microphone take [`../ruby-talk/`](../ruby-talk/) (a moving take), or library pose R01 as a still body with our lips, gaze and blink: `episodes/inserts/word-of-mouth/wom_02_ruby.py` (*Toothgate*). For a film where she does both, use `talk_()` in `ruby-tv/03-dad/work/film.py`: one hand at her mouth and out. `Rig.body` on its own has no left arm; for an empty arm use `arm_down()` in the same file.
 
 One drawing of Ruby (`ruby_mic_listen.png`, from a Gemini take of 24 Dec 2026) and her arm in three pieces: sleeve, forearm, hand with the microphone. `ruby_mic.py` moves them; the lengths never change. Rebuilt 25 Dec after an outside audit (8.1/10: the microphone hid the guest's face, the elbow was stiff, the hold had a fixed length).
 

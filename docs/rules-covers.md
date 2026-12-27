@@ -67,6 +67,9 @@ The test before anything is drawn, in one line each:
 13. **After a closer camera, look for straight cuts through a figure.** A bent or turned figure is drawn on its own sheet; a sheet as wide as the film's frame slices a head at the new edge.
 14. **Two parts, two pictures.** One cover per part in the same title type and place, but a different number of people, so the pair is not taken for one film on the channel.
 
+15. **An object lost at 120 px: the wall first, its size second.** Measure the contrast of the object and the title against the wall. *Toothgate*: a white tooth on light blue 2.7, on deep blue 6.2; the yellow title 1.9 and 4.3 (lesson 317).
+16. **A story object grows together with what holds it** (hand, bagel and tooth, +25 %), as if it came nearer to the camera, and only as far as the joke stays true: a tooth that must fit his gap is not made absurdly big. Leave clear wall between it and the face, or the two melt at 120 px.
+
 ## 2. Measure before showing
 
 Every cover ships with a checks sheet next to it:
