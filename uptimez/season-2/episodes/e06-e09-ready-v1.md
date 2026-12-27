@@ -1,5 +1,7 @@
 # E06-E09: what each needs before its board (v1)
 
+> **27 Dec: E07 is finished** ([release](07-the-counter/e07-the-counter-release-v1.md)). Its section and its rows in the lists below are history. The spoon flick became its own short; only picture 6 may still be needed, for it.
+
 Paper only. The concepts stand (`06-same-again/…-v3.md`, `07-the-counter/…-v3.md`, `08-good-judgement/…-v3.md`, `09-popular/…-v4.md`); this page lists what changed after 22 Dec and what is missing.
 **Closed** = Tomas picked it. *Proposal* = mine. **Mem** = his picks in memory (file name). **[A1]** = only on branch `origin/uptimez-s2-act-1`. **[SL]** = only on the canon repo's unmerged branch `sofia-s2-hands-looks`. **PH** = canon `the-blueprint/rough_work/pic_hands/`. A cell "D r4c2" = sheet D, row 4, column 2. Paths start at `uptimez/season-2/`.
 

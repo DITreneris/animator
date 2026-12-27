@@ -3,7 +3,7 @@
 > *The Debate* is now made in its own chat from another concept, with the money bag (Tomas, 27 Dec; branch `uptimez-s2-ruby-tv-debate`). §4 here is history; films 1 and 2 stand as proposals.
 
 Paper only. **Every title, line and beat here is a proposal** unless it says **his** (Tomas's pick). Nothing is drawn yet; the pictures named were looked at.
-Paths start at `uptimez/season-2/`. `R/` = `runway/reusable/`. `[MG]` = only on branch `origin/uptimez-s2-ruby-tv-mom-gags`. `[P]` = Project doc, folder `claude/`.
+Paths start at `uptimez/season-2/`. `R/` = `runway/reusable/`. `[MG]` = in `R/ruby-mom/`, on main since 27 Dec. `[P]` = Project doc, folder `claude/`.
 
 **Order proposed:** 1 *Mom Is Leaving* → 2 *But.* → 3 *The Debate*.
 
@@ -51,7 +51,7 @@ Paths start at `uptimez/season-2/`. `R/` = `runway/reusable/`. `[MG]` = only on 
 **Loop:** she stands up because she is offended, and frame 0 is that walk-out. A narrative loop with a hard cut: say so in its README, not "seamless".
 **The turn:** the one who cannot leave stays; the one who had to stay has gone. And Mom won.
 **Have:**
-- `[MG] R/ruby-mom/`: `gags.py` (`isejimas`, `buciniai`, `rankos`), cut-outs 01-18, `studio_empty.png`, sheet. Merge that branch first (his word).
+- `[MG] R/ruby-mom/`: `gags.py` (`isejimas`, `buciniai`, `rankos`), cut-outs 01-18, `studio_empty.png`, sheet.
 - `ruby-tv/05-alpha/film/film.py`: lips for Mom and Ruby on these same takes; `film/set/`.
 - `characters/ruby_library/ruby_R17.png` (the call); another way for that beat: `characters/ruby_library/runway/ruby_phone_lipstick.webm`.
 - `R/live-captions/`.

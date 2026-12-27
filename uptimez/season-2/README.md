@@ -17,7 +17,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 04 | *The First Contract* | **in work** (28 s draft, waits for his notes) | main has concept v2; newer frames on `uptimez-s2-act-1`; the draft is local |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
 | 06 | *Same Again* | concept | `06-same-again/`, concept v3 |
-| 07 | *The Counter* | concept closed; **next in line** (27 Dec), process `e07-the-counter-process-v1.md` | `07-the-counter/`, concept v3; plus Father's spoon-flick twist, moved here from E04 |
+| 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
 | 08 | *Good Judgement* | concept | `08-good-judgement/`, concept v3 |
 | 09 | *Popular* | concept | `09-popular/`, concept **v4** (the standee, not the portrait) |
 | 10 | *Pity* | concept; cold open in stills | `10-pity/e10-cold-open-v1.md`; the rest is a sheet row |
@@ -50,7 +50,8 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | DJ Jay 1, *Corporate Paradise* | **closed** | `dj-jay/01-corporate-paradise/` |
 | DJ Jay 2, Flora is jealous | **in work** (draft v6, polish) | project doc `dj-jay-2-flora-pavydi-v1.md`; local |
 | Sofía's clip, *Bug in My Sobriety* | **in work**: 1080 exported, cover A waits for his "tinka" | project doc `sofia-klipas-koncepcija-v1.md`; local |
-| Ruby and Mom: four gags, blooper reel | made; for the season's second half | branch `uptimez-s2-ruby-tv-mom-gags` |
+| Ruby and Mom: four gags, blooper reel | made; for the season's second half | `runway/reusable/ruby-mom/` |
+| Father sees Sofía's spoon flick (~8 s) | plan; Tomas took it out of E07 into its own short | `07-the-counter/e07-the-counter-process-v1.md` |
 | *Don Sells* #1–#3 · *Make it pop.* + *The Ad* #1–#3 · *Sofía Sells* #1–#3 · the AI bagel | concept | concept v4 D86–D96; `gags/g8-ai-bagel-chain-v1.md` |
 | *Don Sells: Open.* (Don in Dr. Otto's chair) | paper, older than the finished E05 and *Dr. Otto* | `inserts/don-sells-open-v1.md` |
 | 14 February at Flora's (R1) | stills, board v4 | `episodes/inserts/r1-roses/` |
@@ -66,7 +67,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | E04, then | *Be My Guest*, *Dr. Otto* | *Dr. Otto* E04–E05: Tomas; *Be My Guest*: plan |
 | E05, then | the money recording, *Toothgate* | recording: Tomas; *Toothgate*: plan |
 | E06, then | *Don Sells #1*, *Crisis Management* | plan |
-| E07, then | *Don Sells #2* | plan |
+| E07, then | the spoon flick, *Don Sells #2* | plan |
 | E08, then | *BAGELS*, *Don Sells #3* | Tomas (*BAGELS* after E08, D100) / plan |
 | E09, then | *Make it pop.*, *The Ad*, *The Official Photo* | D89, D95 / plan |
 | E10, then | the AI bagel (AI-2, AI-3), *Sofía Sells* | D87, D96 |
@@ -103,7 +104,7 @@ A later pick by Tomas beats every page here. After that:
 | How a film is made, step by step | [`FILM-PROCESS.md`](FILM-PROCESS.md) | none |
 | What is prepared next | [`episodes/e06-e09-ready-v1.md`](episodes/e06-e09-ready-v1.md), [`ruby-tv/ruby-tv-next-v1.md`](ruby-tv/ruby-tv-next-v1.md) (*proposals*) | none |
 
-**Rows on main that are out of date:** Father's spoon-flick twist is E07's, but concept v4 D66, sheet v2, the ledger (S4) and STORYLINE still put it in E04 · E03 now ends on the hug for the camera, not the wrung napkin · `dj-jay/README.md` describes the dropped film 2.
+**Rows on main that are out of date:** Father's spoon flick is its own short after E07, but concept v4 D66, sheet v2, the ledger (S4) and STORYLINE still put it in E04 · E03 now ends on the hug for the camera, not the wrung napkin · `dj-jay/README.md` describes the dropped film 2.
 
 ## 4. Branches
 
@@ -111,8 +112,7 @@ Compared by content, not by commit count: a squash merge leaves an old branch lo
 
 | Branch | What main lacks | State |
 |---|---|---|
-| `uptimez-s2-act-1` | E04: POV opening and ending, beats 4.4–7.2, orders 37–50 · *Follow the Money* to v5 · Father's faces, the Client's and Cain's walks, the Dad report, sign-and-pen | **in work.** Conflicts: `docs/lessons.md`, concept v4, the ledger, the Runway ledger. Its D94 is another decision than main's D94, and its "Sell him." in E04 is dropped |
-| `uptimez-s2-ruby-tv-mom-gags` | `runway/reusable/ruby-mom/`: gags, cut-outs, the empty studio | merges clean; **ready, waits for his "suliek"** |
+| `uptimez-s2-act-1` | E04: POV opening and ending, beats 4.4–7.2, orders 37–50 · *Follow the Money* to v5 · Father's faces (his talking mouths are in main), the Client's and Cain's walks, the Dad report, sign-and-pen | **in work.** Conflicts: `docs/lessons.md`, concept v4, the ledger, the Runway ledger. Its D94 is another decision than main's D94, and its "Sell him." in E04 is dropped |
 
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.
 Every other `uptimez-s2-*` and `uptimez-season-2*` branch, and `uptimez-payday*`, is fully in main.
