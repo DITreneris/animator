@@ -10,6 +10,7 @@ Look here before ordering or drawing a shot. Every folder has a README with size
 | `suzan-walk/` | Suzan walks with the suitcase, a loop, both ways | Runway | *Ruby TV 2* |
 | `bagel-sale/` | the Client takes a bagel, eats and never pays; Benny's palm stays out; a zoomed version for the end of the season | Runway | Word of Mouth #1 *Dr. Otto*, 4a |
 | `otto-mouth/` | Otto seen from inside a patient's mouth, he tosses the drill; the mouth alone, see-through | Runway | Word of Mouth #1 *Dr. Otto*, 6a |
+| `ruby-mom/` | Ruby and Mom in the studio: four gags, the blooper reel, every pose on clear ground, the empty studio | Gemini pictures, code | not yet; for when Ruby invites Mom again |
 | `throne-ride/` | Pam and the robot ride the gold throne (key frames) | Runway | the bloopers |
 | `mom-don/` | Mom rubs Don's bump (loop), licks her thumb; Don alone with his whole arm | Gemini pictures, cut in layers | *Ruby TV 5* |
 | `don-faces-on-paint/` | any face of Don's library on a painted head, under the hand or collar in front of it | code + face library v2 | *Ruby TV 5* |
