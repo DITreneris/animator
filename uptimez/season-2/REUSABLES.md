@@ -105,6 +105,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Mike Cain walks (8), smiles (6), turns (8) | cut | `S2/characters/politician/` | gag: `S2/gags/politician_pass.py` | walking right is blue, left is red |
 | Mike burning, also as a loop | clip | `S2/episodes/inserts/word-of-mouth/runway_cain/mike_burning.webm`, `mike_burning_loop.webm` there | | wet Mike exists only at the table |
 | Mike walks away with the bag | clip | `S2/episodes/running-gags/client_walks/cain_back_diag/` @act-1 | as the Client's walks | **not in main** |
+| Mike Cain bald, hugging the bag; his wig alone; the bag with YES. | cut | `PH/cain_gemini/debate_v1/` | `C/src/cain_gags.py` `cut(name)`, `put(…)` | bald only with the bag in his arms, cut at the shins |
 | Suzan walks with the suitcase, both ways | clip | `S2/runway/reusable/suzan-walk/` | ground moves 12.27 px a frame at 720 wide | no stop, no turn; Suzan seated and the voters: `S2/ruby-tv/02-suzan/film/gemini/` |
 | DJ Jay: poses, faces, mouths, set, props | paint + code | `S2/dj-jay/01-corporate-paradise/film/` | list in its README; comments are Lithuanian | his moving clips are with Tomas |
 | Passers-by: Zoe, the yoga teacher, Mr. Mustard, 12 more | cut | `S2/characters/npc_walkers/` | `walk_L_01..04`, `walk_R_01..04`, feet on the last row | Zoe with a cup: `waitress/cup_walk_*` |
@@ -153,6 +154,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Bow, front walk, blow, lean of the whole figure | code | `C/docs/acting-v1.md`; `A/src/acting.py`, `C/src/lean.py` | |
 | Handing over a page: how to order the take | recipe | `C/docs/handover-runway-recipe.md` | price to Tomas first |
 | The cannon in Don's face; Don takes Pam's hands; Father gives the laptop back | clip | `C/the-blueprint/rough_work/gags/library_v1/` `cannon_face`, `hands_plea`, `laptop_back` | season 2 look; takes are in git |
+| Mike's wig jumps; the tug over the money bag; he kicks the bag twice; the wig as a wipe | clip + code | `C/the-blueprint/rough_work/gags/library_v1/` `wig_jump`, `bag_tug`; `C/src/cain_gags.py` `bag_kick`, `wig_wipe`, `tug` | in both clips lay our own Ruby's head on; the wig jumps only at a lie |
 | Loop through a pair of glasses; a button that is felt; confetti, curls, smoke | code | `C/src/tricks.py` `through`, `button`, `spray`, `flake`, `curl`, `puff` | |
 
 ## 5. Words and mouths

@@ -12,6 +12,8 @@ must come out only later." Everything else here is a proposal. **Sheet now: `pol
 
 **The hair.** Tomas's reference is the size and the shape nobody can explain; the man himself is not in it: silver, not gold; no tan; a purple tie, not a red one; his own long face. So he stays an invented
 man and the joke stays ours. Its gag: plaster falls into the wave and is gone; in the last film he shakes his head once and it all comes out.
+**The hair is a wig (Tomas, 27 Dec, D106).** Under it he is bald, in every film from now on. **It jumps when he lies**, so not at every "Yes.". Proposed, not yet his pick: small lifts for small lies, one big jump per film at the most,
+and nobody in the film remarks on it. The plaster gag stays: what fell into the wave is still under the wig. Bald pictures, the wig alone and his gags: canon `the-blueprint/rough_work/pic_hands/cain_gemini/debate_v1/`, `docs/gags-library-v1.md`, `src/cain_gags.py`. First seen in Ruby TV *The Debate*.
 **Two cameras.** Camera 1 sees blue, camera 2 sees red; between them he spins. Facing us he is half and half, and quiet.
 **The game** is invented: a car, a city, no title, no brand, no real game's name on screen.
 **The wife** is glamorous and dry; the joke is never her body or where she is from.
