@@ -13,7 +13,7 @@ Sofía rehearses E03's "accident" alone in the hall: she flicks coffee, plays in
 1. `python3 spoon_film_v4.py <work dir> <silent.mp4>` (`SPOON_MUTE=1`: no bubbles)
 2. `python3 spoon_sound_v4.py <work dir> <silent.mp4> <film.mp4>`
 
-**Not in git:** Tomas's own Gemini clip of Father walking in and spilling (`gemini/dad_spill/dad_spill.mp4`); without it the film does not build. His 32 poses of her are in `gemini/oops_seq/`.
+**Not in this repo:** Tomas's Gemini clip of Father walking in and spilling. It is in DITreneris/uptimez, branch `reuse-spoon-flick` (`gags/library_v1/dad_spill/take.mp4`); copy it to `gemini/dad_spill/dad_spill.mp4` before building. What else can be reused: `docs/reuse-spoon-flick-v1.md` there. His 32 poses of her are in `gemini/oops_seq/`.
 
 ## What Tomas decided
 - The story is built for the viewer: what is not on the screen is not in the story.
