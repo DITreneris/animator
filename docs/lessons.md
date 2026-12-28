@@ -2098,3 +2098,19 @@ Film: `uptimez/season-2/episodes/inserts/word-of-mouth/`, `wom_03_*`. 50.0 s, a 
 7. **Measure what moves, not only what is wrong.** In 52 % of the frames nothing moved, in 61 % nothing or a mouth; the rules (`rules-motion.md` 2, 5c) were there and no gate counted it. Breath, blinks and one move per line brought it to 24 % and 34 %. **The move stops**: no spring, no drift, no bobbing with the voice; Tomas calls that wobbling.
 8. **A bubble's box stays still while the head moves;** it is measured from the lowest place the chin takes during the line, and only the tail follows (`speech.draw(pin=)`).
 9. **A rule made in another chat the same evening applies too.** Cain's wig (D106) was decided at 20:01, my final began at 20:11 without it. Before the final render, read what changed on main and in the canon today.
+
+## 322. *Stuck at 99.9%* (New Year 2027): nine covers for one figure and a headline, and a crotch reported fixed that was not (28 Dec)
+
+Film: `uptimez/season-2/episodes/inserts/new-year-2027/`, covers `cover_ny2027_v1.py`. Nine sends in 75 minutes for one cover; eight of the nine faults were found by Tomas, and every one was visible in the picture before it was sent.
+
+1. **A cover is one sentence: who does what.** Write it before drawing. If the sentence needs the film to be understood ("she holds him up by the vest after pulling him out"), the frame is rejected. A fist on a vest, a man held in the air and a woman who "does nothing" were all the same fault: a film frame, not a cover.
+2. **List everything in the picture and say why it is there.** A fallen chair, confetti on the floor and a green piece of confetti on Pam's glasses came with the film's renderer and said nothing on a cover; on her face the confetti read as dirt. The film's props and effects are off on a cover until one is needed (`still(clean=True, chair=False)`).
+3. **One fault named means the whole kind is checked.** "The confetti on her glasses" was removed and the chair stayed; both were film leftovers. A character who has no action goes out as well, not last.
+4. **The main object is never cut by the frame.** "2027" stood with its 2 against the left edge because the camera came in for bigger faces. The whole screen with air on both sides sets how close the camera can come; faces at 18-20 % are the price.
+5. **Measure the margins.** The group sat left of the middle with an empty strip on the right. Take the content's box (`FGA`), make left and right equal, then look.
+6. **Look at 3-4x at every joint and every edge before sending.** Legs turned at the hips further than the cut allows came off the body (A2); a small sheet hid it. Hips, neck, hands, the crotch, each frame edge.
+7. **For a still, the character is the whole drawing, not the cut rig.** Don's legs are cut from Tomas's drawing so they can swing, and the gap is covered with a khaki patch that has no outline. Two drawn lines and a reshaped patch all failed; `Don.draw(whole=True)` lays his drawing as he drew it, with his own crotch. In the film the patch is still there.
+8. **"Fixed" is said after looking at the place, enlarged.** The crotch mark was promised three times, then reported as removed: the line was gone and a bare notch was left. Two failed tries at one spot: stop, put it back, give options.
+9. **A greeting is a greeting.** "HAPPY NEW YEAR?" got its question mark from the rule that a headline should question the picture; on a greeting it is wrong. The joke is under it: the bar stuck at 67 % with his head in it.
+10. **An outside review is not the eye.** It scored the 99.9 % frame 8.6 and I dropped my own pick at once; Tomas saw "a hanging rag, not a man". A squashed drawing that works in motion does not work as a still.
+11. **The first sentence is the verdict.** "Ready" over a list of faults at the bottom is how weak work was passed off as good; "recommended" is written only after the picture was looked at in full size.
