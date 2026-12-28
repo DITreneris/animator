@@ -56,6 +56,9 @@ Movements: order 41 (seven sheets). The gag: `episodes/running-gags/two-of-him-v
 **Mike Cain, Suzan Cain.** Suzan: `politician/gemini/suzan_sheet_picked.jpg` (six faces, walk with the suitcase, turns, bathrobe), `suzan_armchair.jpg`; the thin gold necklace belongs to the look (the dinner picture has none: small, to fix in the film). The boy: `family_front_picked.jpg` (no name yet; the missing tooth is gone in the painting). Not used: `suzan_sheet_a`, `family_front_a`.
 Films: `scripts/wom-cain-ad-script-v1.md`, `scripts/wom-suzan-morning-script-v1.md` (word-of-mouth).
 
+## The end of the marriage (Tomas, 27 Dec, D107, D108)
+He wins the election and becomes mayor. The same night Suzan leaves, because he cut their daughter out of the family photograph and does not notice that she is missing: "Count again." Notes: `ruby-tv/election-night-notes-v1.md`.
+
 ## Open (Tomas)
 1. Why the wrong floor? **A (recommended):** the guards asked the waitress "Which floor?", and she said "Six." She saved her father, and nobody knows. **B:** the boy pressed all the buttons. **C:** the guard misread.
 2. The boy's name.

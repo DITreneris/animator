@@ -13,7 +13,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 |---|---|---|---|
 | 01 | *Breaking* | **closed**, frozen | `01-breaking/e01-breaking-production-v1.md` |
 | 02 | *Risen* | **closed** | `02-risen/e02-risen-release-v1.md` |
-| 03 | *The Terrace* | **in work** (draft v3, waits for his word) | main has only concept v2; the draft is local, not on GitHub |
+| 03 | *The Terrace* | **closed** (27 Dec, 34 s) | `03-the-terrace/`: `e03-the-terrace-as-built-v1.md`, `e03-the-terrace-release-v1.md` |
 | 04 | *The First Contract* | **in work** (28 s draft, waits for his notes) | main has concept v2; newer frames on `uptimez-s2-act-1`; the draft is local |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
 | 06 | *Same Again* | concept | `06-same-again/`, concept v3 |
@@ -38,7 +38,8 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | *Hero Saves Two* (the prequel to E01) | **closed** | `ruby-tv/ruby-tv-hero-plan-v1.md` |
 | 1 *Dr. Otto's commercial* · 2 *How to Be a Politician's Wife* · 3 *LOST COUNT* (v2) · 4 *WHAT DOOR?* · 5 *Every Alpha Male Has a Mom* | **closed**, all five | `ruby-tv/README.md`, `01-otto/` … `05-alpha/` |
 | The terrace, Ruby's version (ends on "I forgive her.") | **in work** (draft v2, waits for his notes) | local, not on GitHub |
-| *The Debate* | **in work** (board approved 27 Dec) | project doc `ruby-tv-the-debate-konceptas-v1.md`; local |
+| 6 *The Debate* | **closed** (27 Dec, 28.9 s loop) | `ruby-tv/06-debate/the-debate-release.md` |
+| Election night (working title *One Vote*) | idea, his picks written down | `ruby-tv/election-night-notes-v1.md` |
 | *Now the Weather* · *Nothing* | idea | one line in `ruby-tv/README.md` |
 
 ### Other shorts
@@ -71,7 +72,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | E08, then | *BAGELS*, *Don Sells #3* | Tomas (*BAGELS* after E08, D100) / plan |
 | E09, then | *Make it pop.*, *The Ad*, *The Official Photo* | D89, D95 / plan |
 | E10, then | the AI bagel (AI-2, AI-3), *Sofía Sells* | D87, D96 |
-| E14–E15 | *The Fifth Floor* | *proposal* |
+| E14–E15 | *The Fifth Floor*, then election night on Ruby TV | Tomas (D107) |
 | after E18 | *The Wrong Floor* | plan |
 
 **Must be out first:**
@@ -91,7 +92,7 @@ A later pick by Tomas beats every page here. After that:
 
 | Question | Current | Superseded, kept as history |
 |---|---|---|
-| What a decision says (D numbers) | [`season-2-concept-v4.md`](season-2-concept-v4.md) §0, D31–D105 | concept v1, v2. **v3: only its D1–D28 still stand** |
+| What a decision says (D numbers) | [`season-2-concept-v4.md`](season-2-concept-v4.md) §0, D31–D108 | concept v1, v2. **v3: only its D1–D28 still stand** |
 | One episode in one row | [`season-2-sheet-v2.md`](season-2-sheet-v2.md); the newest episode concept wins over its row | sheet v1 |
 | E03–E09 at a glance | [`episodes/act-1-concepts-index-v2.md`](episodes/act-1-concepts-index-v2.md) (behind on E04, E05, E09: use §1) | index v1 |
 | Who knows what | [`secrets-ledger-v1.md`](secrets-ledger-v1.md) | none |
