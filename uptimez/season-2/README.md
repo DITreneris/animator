@@ -52,7 +52,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | DJ Jay 2, Flora is jealous | **in work** (draft v6, polish) | project doc `dj-jay-2-flora-pavydi-v1.md`; local |
 | Sofía's clip, *Bug in My Sobriety* | **in work**: 1080 exported, cover A waits for his "tinka" | project doc `sofia-klipas-koncepcija-v1.md`; local |
 | Ruby and Mom: four gags, blooper reel | made; for the season's second half | `runway/reusable/ruby-mom/` |
-| Father sees Sofía's spoon flick (~8 s) | plan; Tomas took it out of E07 into its own short | `07-the-counter/e07-the-counter-process-v1.md` |
+| *The spoon flick* (Sofía, Father; after E07) | **made** (28 Dec, 22.1 s); title not confirmed | `inserts/spoon-flick/spoon-flick-release-v1.md` |
 | *Don Sells* #1–#3 · *Make it pop.* + *The Ad* #1–#3 · *Sofía Sells* #1–#3 · the AI bagel | concept | concept v4 D86–D96; `gags/g8-ai-bagel-chain-v1.md` |
 | *Don Sells: Open.* (Don in Dr. Otto's chair) | paper, older than the finished E05 and *Dr. Otto* | `inserts/don-sells-open-v1.md` |
 | 14 February at Flora's (R1) | stills, board v4 | `episodes/inserts/r1-roses/` |
@@ -68,7 +68,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | E04, then | *Be My Guest*, *Dr. Otto* | *Dr. Otto* E04–E05: Tomas; *Be My Guest*: plan |
 | E05, then | the money recording, *Toothgate* | recording: Tomas; *Toothgate*: plan |
 | E06, then | *Don Sells #1*, *Crisis Management* | plan |
-| E07, then | the spoon flick, *Don Sells #2* | plan |
+| E07, then | the spoon flick (made), *Don Sells #2* | plan |
 | E08, then | *BAGELS*, *Don Sells #3* | Tomas (*BAGELS* after E08, D100) / plan |
 | E09, then | *Make it pop.*, *The Ad*, *The Official Photo* | D89, D95 / plan |
 | E10, then | the AI bagel (AI-2, AI-3), *Sofía Sells* | D87, D96 |
