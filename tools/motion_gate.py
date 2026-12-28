@@ -2,7 +2,7 @@
 """Motion and silence gate for a rendered film (lesson 285, Prompt Telephone loop, 9 Dec: every static gate was
 green and the film was dead: no mouths, frozen holds, 5.6 s of digital silence after the punchline).
 
-  python3 tools/motion_gate.py FILM.mp4 [--max-still 30] [--silence-db -60] [--voice t0,t1,x,y,w,h ...]
+  python3 tools/motion_gate.py FILM.mp4 [--cuts shots.json] [--hold NAME ...] [--max-still 30] [--silence-db -60] [--voice t0,t1,x,y,w,h ...]
 
 M1 holds     the longest run of frames in which nothing moves (grain and line boil ignored: a boiling outline
              on a frozen pose is still a frozen pose). FAIL over --max-still frames
@@ -10,10 +10,20 @@ M1 holds     the longest run of frames in which nothing moves (grain and line bo
 M2 silence   no 100 ms window under --silence-db (digital zero reads as a dropout). FAIL on any.
 M3 mouths    for each --voice (a line's start and end in seconds and its speaker's mouth box in 1080x1920 px):
              the box must change in at least 60 % of the line's frames. FAIL under. No --voice: reported as NOT RUN.
-Exit 1 on any FAIL. Validate on a known failure: uptimez_pt_loop_v3.mp4 fails M1 and M2."""
+M4 acting    shot by shot, the camera's move taken out: how much of the time somebody ACTS, how much is only a WRIGGLE
+             (a mouth, eyes, breath, a bob), how much is a pose that JUMPS with nothing between, how much is STILL.
+             FAIL a shot of 1 s or more in which nobody acts for longer than 0.25 s, and a film that acts under 40 % of
+             its time. --cuts [[name, start s, end s], ...] names the shots (without it they are found);
+             --hold NAME lets one shot stand still because Tomas chose the pause: it is printed, never silent.
+             It joins the per-shot check of hoodyz/motion.py (18 Nov) and two that were written in chats and lost
+             (25 and 28 Dec). A green M1 is not animation: a film with 32 % acting passed it six times (lesson 323).
+Exit 1 on any FAIL. Self-test: python3 tools/motion_gate_test.py. Validate on a known failure: uptimez_pt_loop_v3.mp4 fails M1 and M2."""
 import subprocess
 import sys
 import numpy as np
+
+ACT_PX, ACT_AREA, JUMP_AREA = 9, 1.0, 1.5              # px of 1080 in 1/6 s; per cent of the picture; per cent of the picture
+SHOT_MIN, ACT_RUN, FILM_ACT = 1.0, .25, .40                 # s; s (one changed drawing alone already reads as .17); of the film
 
 
 def frames(path, vf, w, h):
@@ -22,9 +32,70 @@ def frames(path, vf, w, h):
     return np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(np.int16)
 
 
+def _shots(g, cuts):
+    """the shots: from --cuts JSON ([[name, start s, end s], ...]), else found: a frame where a third of the picture changes at once and stays changed"""
+    if cuts:
+        import json
+        return [(str(n), int(round(a * 30)), min(len(g), int(round(b * 30)))) for n, a, b in json.load(open(cuts, encoding="utf-8"))]
+    at = [0] + [i for i in range(1, len(g)) if (np.abs(g[i].astype(int) - g[i - 1]) > 18).mean() > .34] + [len(g)]
+    at = [at[0]] + [b for a, b in zip(at, at[1:]) if b - a > 4 or b == len(g)]
+    return [("%02d" % (k + 1), a, b) for k, (a, b) in enumerate(zip(at, at[1:]))]
+
+
+def acting(path, cuts=None):
+    """M4: what each frame does, shot by shot, with the camera's own move taken out (against 1/6 s earlier, so 12, 15 or 30 drawings a second read the same):
+    ACT      a body, an arm, a head goes somewhere: more than ACT_AREA of the picture travels more than ACT_PX
+    WRIGGLE  only something small: a mouth, eyes, breath, a bob, a pen
+    JUMP     one picture replaced by another in a single drawing, nothing between them (a pose that snaps)
+    STILL    nothing"""
+    import cv2
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "fps=30,scale=270:480:flags=area", "-pix_fmt", "bgr24", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    c = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270, 3); g = [cv2.GaussianBlur(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY), (0, 0), .8) for x in c]
+    white = [cv2.morphologyEx(np.uint8((x.min(2) > 222)) * 255, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)) > 0 for x in c]                    # bubbles and captions are not acting
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+
+    def unmoved(p, q):
+        k = cv2.goodFeaturesToTrack(p, 260, .01, 6)
+        if k is None: return p
+        w, s, _ = cv2.calcOpticalFlowPyrLK(p, q, k, None); ok = s[:, 0] == 1
+        if ok.sum() < 12: return p
+        M, _ = cv2.estimateAffinePartial2D(k[ok], w[ok], ransacReprojThreshold=.6)
+        return p if M is None or abs(M[0, 0] - 1) > .12 else cv2.warpAffine(p, M, (270, 480), borderMode=cv2.BORDER_REPLICATE)
+
+    def change(i, j, th=13):
+        r = unmoved(g[i], g[j]); d = cv2.morphologyEx(np.uint8(cv2.absdiff(r, g[j]) > th), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); d[:5] = d[-5:] = 0; d[:, :5] = d[:, -5:] = 0; d[white[i] | white[j]] = 0
+        return r, d
+    rows = []
+    for name, a, b in _shots(g, cuts):
+        one = np.array([0.] + [change(i - 1, i)[1].mean() * 100 for i in range(a + 1, b)]); n = b - a; kind = np.zeros(n, int); jumps = []
+        for i in range(1, n):
+            near = np.r_[one[max(1, i - 5):i], one[i + 1:i + 6]]
+            if one[i] > JUMP_AREA and (not len(near) or near.max() < .3 * one[i]): jumps.append(i)
+        for i in range(1, n):
+            p = max(0, i - 5); r, d = change(a + p, a + i); f = dis.calc(r, g[a + i], None); m = np.hypot(f[..., 0], f[..., 1]); go = ((m > ACT_PX * 270 / 1080) & (cv2.dilate(d, np.ones((5, 5), np.uint8)) > 0)).mean() * 100
+            kind[i] = 3 if any(p < j <= i for j in jumps) else 2 if go > ACT_AREA else 1 if d.mean() * 100 > .05 else 0
+        if n > 1: kind[0] = kind[1]
+        run = best = 0
+        for k in kind: run = run + 1 if k == 2 else 0; best = max(best, run)
+        rows.append((name, a, b, [float((kind == k).mean()) for k in range(4)], best, [(a + j) / 30 for j in jumps]))
+    return rows
+
+
+def acting_report(rows, holds=()):
+    """FAIL a shot of SHOT_MIN s or more whose longest stretch of ACT is under ACT_RUN s; FAIL the film when ACT is under FILM_ACT of it"""
+    bad = []; tot = sum(b - a for _, a, b, *_ in rows); S = [sum(r[3][k] * (r[2] - r[1]) for r in rows) / tot for k in range(4)]
+    print("M4_acting   shot        time            act  wriggle  jump  still   longest act")
+    for name, a, b, s, run, jumps in rows:
+        f = (b - a) / 30 >= SHOT_MIN and run / 30 < ACT_RUN; held = f and name in holds; f = f and not held; bad += [name] * f
+        print("            %-10s %5.2f-%5.2f s  %4.0f %%  %4.0f %%  %3.0f %%  %3.0f %%   %.2f s%s%s" % (name, a / 30, b / 30, 100 * s[2], 100 * s[1], 100 * s[3], 100 * s[0], run / 30, "  FAIL nobody moves" if f else "  HELD on his word" if held else "", "  snaps at " + ", ".join("%.2f" % j for j in jumps) if jumps else ""))
+    film = S[2] >= FILM_ACT; ok = film and not bad
+    print("M4_acting   %s  the film: act %.0f %% (%.0f needed), wriggle %.0f %%, jumps %.0f %%, still %.0f %%; %d of %d shots fail" % ("OK  " if ok else "FAIL", 100 * S[2], 100 * FILM_ACT, 100 * S[1], 100 * S[3], 100 * S[0], len(bad), len(rows)))
+    return ok
+
+
 def main(argv):
     path = argv[0]
-    max_still, sil_db, voices = 30, -60.0, []
+    max_still, sil_db, voices, cuts, holds = 30, -60.0, [], None, []
     i = 1
     while i < len(argv):
         if argv[i] == "--max-still":
@@ -33,6 +104,10 @@ def main(argv):
             sil_db = float(argv[i + 1]); i += 2
         elif argv[i] == "--voice":
             voices.append([float(v) for v in argv[i + 1].split(",")]); i += 2
+        elif argv[i] == "--cuts":
+            cuts = argv[i + 1]; i += 2
+        elif argv[i] == "--hold":
+            holds.append(argv[i + 1]); i += 2
         else:
             raise SystemExit("unknown argument " + argv[i])
     fps = 30.0
@@ -57,15 +132,18 @@ def main(argv):
     fail |= not ok
     print("M1_holds    %s  longest still run %d frames at %.2f s (limit %d); %.0f %% of all frames still"
           % ("OK  " if ok else "FAIL", best, at / fps, max_still, 100 * still.mean()))
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
-                         capture_output=True, check=True).stdout
-    a = np.frombuffer(raw, np.float32)
-    w = 4800
-    lv = np.array([20 * np.log10(np.sqrt((a[j:j + w] ** 2).mean()) + 1e-9) for j in range(0, len(a) - w, w // 2)])
-    n = int((lv < sil_db).sum())
-    fail |= n > 0
-    print("M2_silence  %s  %d of %d windows under %.0f dB; quietest %.1f dB at %.2f s"
-          % ("OK  " if n == 0 else "FAIL", n, len(lv), sil_db, lv.min(), lv.argmin() * 0.05))
+    if not subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", path], capture_output=True).stdout.strip():
+        print("M2_silence  NOT RUN (no sound track)")
+    else:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        a = np.frombuffer(raw, np.float32)
+        w = 4800
+        lv = np.array([20 * np.log10(np.sqrt((a[j:j + w] ** 2).mean()) + 1e-9) for j in range(0, len(a) - w, w // 2)])
+        n = int((lv < sil_db).sum())
+        fail |= n > 0
+        print("M2_silence  %s  %d of %d windows under %.0f dB; quietest %.1f dB at %.2f s"
+              % ("OK  " if n == 0 else "FAIL", n, len(lv), sil_db, lv.min(), lv.argmin() * 0.05))
     if not voices:
         print("M3_mouths   NOT RUN (no --voice given)")
     for t0, t1, x, y, bw, bh in voices:
@@ -75,6 +153,7 @@ def main(argv):
         fail |= not ok
         print("M3_mouths   %s  %.2f-%.2f s: the mouth box changes in %.0f %% of frames (60 needed)"
               % ("OK  " if ok else "FAIL", t0, t1, ch))
+    fail |= not acting_report(acting(path, cuts), holds)
     print("MOTION GATE:", "FAIL" if fail else "PASS")
     return 1 if fail else 0
 
