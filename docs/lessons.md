@@ -2114,3 +2114,16 @@ Film: `uptimez/season-2/episodes/inserts/new-year-2027/`, covers `cover_ny2027_v
 9. **A greeting is a greeting.** "HAPPY NEW YEAR?" got its question mark from the rule that a headline should question the picture; on a greeting it is wrong. The joke is under it: the bar stuck at 67 % with his head in it.
 10. **An outside review is not the eye.** It scored the 99.9 % frame 8.6 and I dropped my own pick at once; Tomas saw "a hanging rag, not a man". A squashed drawing that works in motion does not work as a still.
 11. **The first sentence is the verdict.** "Ready" over a list of faults at the bottom is how weak work was passed off as good; "recommended" is written only after the picture was looked at in full size.
+
+## 323. *Her Version* (S2 insert): a film that was offered as final three times while two thirds of it did not move (28 Dec)
+
+Film: `uptimez/season-2/episodes/inserts/her-version/`, 32.8 s. Tomas: "animation is not just wriggling".
+
+1. **A PASS was quoted as proof of something the gate never measured.** M1 fails only when the whole picture stands for a second. One blink resets it. The film passed on every draft; measured shot by shot, somebody acts 32 % of the time, 41 % is a mouth, eyes or a pen, 6 % is a pose that snaps, 21 % stands. Say what a gate measures when its result is quoted.
+2. **The right check was in the repo since 18 Nov** (`hoodyz/motion.py`, per shot, "frozen?") and was not in the season 2 process, so nobody ran it. Two better ones were written in chats (25 Dec, 28 Dec) in a temp folder and lost. **A check that found something is committed the same day**, and the process page names it.
+3. **"We have no such gate" was said without searching.** The answer to "do we have" is a search of the repo, the lessons and the past chats, then the answer.
+4. **A pose change without in-betweens is a jump, not acting.** The glass is at the chest, one drawing later at the lips. Raise, sip, lower are painted phases, or the shot is not ready.
+5. **An arm is taken from the library, not drawn in code.** The Client's signing hand was a cut sleeve sliding over the paper; the painted signing pose had been in `characters/gemini_hand_examples/client_S_signing.png` all along. The cuff stays, the hand bends from the wrist.
+6. **A line needs its cause in the film.** "She's talking." was said before anyone on the TV had spoken.
+
+Reference numbers (M4, act / wriggle / jump / still): *Mentioned* final 58 / 30 / 1 / 11; *The Terrace* 37 / 42 / 1 / 19 (five shots fail); *Her Version* draft 6: 32 / 41 / 6 / 21 (it fails).

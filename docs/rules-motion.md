@@ -5,7 +5,7 @@ From *Prompt Telephone* loop v3 (lesson 285) and the practice research of 9 Dec.
 ## Read this
 
 - Before animating any bar, and before calling a board "ready to render".
-- Run `python3 tools/motion_gate.py FILM.mp4` on every render.
+- Run `python3 tools/motion_gate.py FILM.mp4 --cuts shots.json` on every render, the first draft included, and read its **M4** table shot by shot: act / wriggle / jump / still. M4 FAIL stops the film: no "final", no 1080, no cover, and the final is not even offered (Tomas, 28 Dec, lesson 323). A pause he chose is named with `--hold NAME`.
 
 ## 1. A pose change is four phases, never one lerp
 
@@ -90,7 +90,7 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 
 1. The board of stills checks staging only.
 2. A motion test of the hardest bar at 540 px before the full render (on "render").
-3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths.
+3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths; M4 somebody acts in every shot and in 40 % of the film.
 4. The cold mute test, as before.
 5. The whole film drawn once in one process and compared with the approved drawings before a merge: a shot can leave a changed function behind for a later one.
 
