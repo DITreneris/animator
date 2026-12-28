@@ -1,0 +1,107 @@
+{
+ "dress": {
+  "who": "sofia",
+  "text": "Oops! Your dress!",
+  "give": "Oops!|Your dress!",
+  "len": 1.17,
+  "ok": 6,
+  "asr": [
+   "Oops, your dress.",
+   "Oops, your dress.",
+   "Oops, your dress.",
+   "Oops, your dress.",
+   "Oops, your dress.",
+   "Oops, your dress."
+  ]
+ },
+ "fake": {
+  "who": "sofia",
+  "text": "Too fake. Again.",
+  "give": "Too fake.|Again.",
+  "len": 1.13,
+  "ok": 6,
+  "asr": [
+   "Too fake, again.",
+   "Too fake, again",
+   "Too fake, again.",
+   "Too fake, again.",
+   "Too fake, again.",
+   "Too fake, again."
+  ]
+ },
+ "dad": {
+  "who": "father",
+  "text": "I'm so sorry.",
+  "give": "Aym so sorry.",
+  "len": 1.36,
+  "ok": 6,
+  "asr": [
+   "I'm so sorry.",
+   "I'm so sorry",
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry",
+   "I'm so sorry"
+  ]
+ },
+ "sorry": {
+  "who": "sofia",
+  "text": "I'm so sorry!",
+  "give": "I'm so sorry!",
+  "len": 0.86,
+  "ok": 6,
+  "asr": [
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry."
+  ]
+ },
+ "perfect": {
+  "who": "sofia",
+  "text": "Perfect.",
+  "give": "Perfect.",
+  "len": 0.57,
+  "ok": 6,
+  "asr": [
+   "Perfect",
+   "Perfect",
+   "Perfect",
+   "Perfect",
+   "Perfect",
+   "Perfect"
+  ]
+ },
+ "dadfake": {
+  "who": "father",
+  "text": "Too fake. Again.",
+  "give": "Two, fake. Again!",
+  "len": 1.33,
+  "ok": 4,
+  "asr": [
+   "Too fake again.",
+   "Too Too Too Too Too Too Too Too Too",
+   "Too fake again.",
+   "Too fake again",
+   "Too Fake again",
+   "Too Too Too Too Too Too Too Too Too Too Too Too Too"
+  ]
+ },
+ "cry": {
+  "who": "sofia",
+  "text": "I'm so sorry!",
+  "give": "I'm... so sorry...",
+  "len": 1.52,
+  "ok": 6,
+  "asr": [
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry.",
+   "I'm so sorry."
+  ]
+ }
+}
