@@ -56,7 +56,7 @@ class Don:
             s.right = r
             if kind == 'T': a = thin(a, s.top); s.lx = 705
         lx, ly = 655, int(k * 655 + b - 330); K = key(a, (640, 760, 760, 880)); al = (K[..., 3] > 90).astype(np.uint8); n_, l_, s_, _c = cv2.connectedComponentsWithStats(al); bad = [j for j in range(1, n_) if s_[j, 4] < 1500]; K[cv2.dilate(np.isin(l_, bad).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0] = 0; low = (YY > k * XX + b + 6) & (XX > 612) & (XX < 912)
-        hand = cv2.dilate(cv2.morphologyEx((near(a, (168, 197, 246), 45) & (YY > 1000) & (YY < 1260)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((17, 17), np.uint8)), np.ones((25, 25), np.uint8)) > 0; low &= ~hand; s.up = K.copy(); s.up[low] = 0; L = K * low[..., None].astype(np.uint8)
+        hand = cv2.dilate(cv2.morphologyEx((near(a, (168, 197, 246), 45) & (YY > 1000) & (YY < 1260)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((17, 17), np.uint8)), np.ones((25, 25), np.uint8)) > 0; low &= ~hand; s.full = K.copy(); s.up = K.copy(); s.up[low] = 0; L = K * low[..., None].astype(np.uint8)
         cr = 765; s.legs = [(L * (XX <= cr)[..., None].astype(np.uint8)).copy(), (L * (XX > cr)[..., None].astype(np.uint8)).copy()]; s.hip = [(712., k * 712 + b + 2), (826., k * 826 + b + 2)]; s.khaki = (132, 178, 197)
     def flat(s, q, sy=1.):
         """his upper layer with the whole head (hair and all) pressed narrow (q) or pulled tall (sy) about its own middle and the chin: 1 = as drawn; under the chin nothing moves"""
@@ -67,8 +67,9 @@ class Don:
         """his head half way into a gap too small for it: above the row ye (his drawing's own pixels) pressed to qt of its width, below it bulging to qb; under the chin nothing moves"""
         u = np.clip((YY - (ye - 16)) / 32., 0, 1); u = u * u * (3 - 2 * u); sc = qt + (qb - qt) * u; w = np.clip((s.neck - 14 - YY) / 34., 0, 1) * np.clip((1.55 * s.hw - np.abs(XX - s.head[0])) / (.25 * s.hw), 0, 1); f = 1 + (1 / sc - 1) * w
         return cv2.remap(s.up, (s.head[0] + (XX - s.head[0]) * f).astype(np.float32), YY.astype(np.float32), cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
-    def draw(s, M, dl, dr, out=None, bend=0., q=1.):
+    def draw(s, M, dl, dr, out=None, bend=0., q=1., whole=False):
         hq = q
+        if whole: return over(np.zeros((H_, W_, 4), np.uint8) if out is None else out, cv2.warpAffine(s.full, np.float32(M)[:2], (W_, H_), flags=cv2.INTER_LINEAR))   # his drawing as he drew it, not cut at the hips: for a still, where the legs need not swing
         """M: 2x3 native -> film pixels; dl, dr: the legs' angles out from the hips (degrees), bend: both together"""
         out = np.zeros((H_, W_, 4), np.uint8) if out is None else out; M3 = np.vstack([M, [0, 0, 1]]); sc = math.hypot(M[0][0], M[1][0]); pt = lambda x, y: (M3 @ [x, y, 1])[:2]
         def lay(src, A): over(out, cv2.warpAffine(src, A[:2].astype(np.float32), (W_, H_), flags=cv2.INTER_AREA if False else cv2.INTER_LINEAR))
@@ -76,7 +77,8 @@ class Don:
         for l, h, d in ((s.legs[0], s.hip[0], -dl + bend), (s.legs[1], s.hip[1], dr + bend)):
             A = np.vstack([cv2.getRotationMatrix2D(h, d, 1), [0, 0, 1]]); A[1, 2] -= 8; lay(l, M3 @ A); P.append((A @ [765, s.k * 765 + s.b + 28, 1])[:2])
         f = np.zeros_like(out); kb = lambda x, e: (x, s.k * x + s.b + e); a_, b_ = P; m_ = ((a_[0] + b_[0]) / 2, min(a_[1], b_[1], s.k * 765 + s.b + 22) - 2 if abs(bend) < 20 else (a_[1] + b_[1]) / 2)
-        q = [kb(s.hip[0][0] - 34, -14), kb(s.hip[1][0] + 34, -14), kb(s.hip[1][0] + 24, 16), tuple(b_), m_, tuple(a_), kb(s.hip[0][0] - 24, 16)]; Q = np.int32([pt(*z) * 16 for z in q]); cv2.fillPoly(f, [Q], s.khaki + (255,), cv2.LINE_AA, 4); over(out, f); lay(hq if isinstance(hq, np.ndarray) else s.flat(hq), M3); return out
+        q = [kb(s.hip[0][0] - 34, -14), kb(s.hip[1][0] + 34, -14), kb(s.hip[1][0] + 24, 16), tuple(b_), m_, tuple(a_), kb(s.hip[0][0] - 24, 16)]; Q = np.int32([pt(*z) * 16 for z in q]); cv2.fillPoly(f, [Q], s.khaki + (255,), cv2.LINE_AA, 4)
+        over(out, f); lay(hq if isinstance(hq, np.ndarray) else s.flat(hq), M3); return out
 def over(b, t):
     y, x = np.where(t[..., 3].any(1))[0], np.where(t[..., 3].any(0))[0]
     if len(y) == 0: return b
