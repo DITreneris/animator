@@ -82,6 +82,9 @@ The test before anything is drawn, in one line each:
 23. **The painted set goes, the people stay.** Figures cut from a Gemini painting onto a plain wall: the evening colours, rails, windows and glows go by colour, an outline stays only beside what it outlines, dark hair gets its own box. Look at every edge at 2x: my trimming box had cut Ruby's elbow (`cover_e03_v1.py`, `matte`; lesson 320).
 24. **A headline the face denies.** I AM SMILING. over grinding teeth: a stranger gets the joke without the film. Look among the script's lines for the one the picture contradicts, before thinking of a new one (lesson 324).
 25. **A thing on a cover stands on something.** A money bag laid over a table's front floats. Put it on the table top or on the floor, and take away what it would cut in half.
+26. **Censorship on a cover is dark.** Squares in the colour of the skin vanish at 120 px; near-black ones with a little of the skin's variation read at once. The rest of the face, the hair and the gesture stay whole: the joke is that everyone knows her (*Anonymous* A v1 → D v2, lesson 325).
+27. **An innocent gesture beats a loud picture.** The witness who waves hello was picked over the shouting headline and over the money. Keep the waving hand whole when the figure grows.
+28. **A figure off its painted room:** flood the room's own colours from the edges up to the ink, and take the chair, the ears and the hands by the ink alone; two methods joined left no holes where one did (`cover_zoe_v1.py`, `cut`, `inked`).
 
 ## 1b. Title and description (YouTube, TikTok)
 
