@@ -26,7 +26,7 @@ MOVES = {   # ps_life.K for the new shots: one move each, never two on one drawi
     "2.5N": {"don": [(.05, 0, .98), (.25, 1.4, 1.015), (.5, 1.1, 1), (1.0, 1.1, .988), (1.2, 2.0, 1.01), (1.8, 1.8, 1), (1.92, .6, .985), (2.1, 0, 1), (2.35, 0, 1), (2.55, -.8, .985)], "pam": [(1.15, 0, 1), (1.4, 1.4, 1.006), (1.9, 1.2, 1), (2.3, .8, .996), (2.6, 1.2, 1.003)]},
     "2.10R": {"mom": [(.3, 0, 1), (.45, 0, .985), (.65, -1.0, 1.01), (.9, -.8, 1)], "don": [(.7, 0, 1), (.82, 0, .985), (1.0, -1.4, 1.01), (1.2, -1.1, 1)]},
     "3.1R": {"mom": [(1.3, 0, 1), (1.42, 0, .985), (1.62, -1.8, 1.012), (1.9, -1.5, 1), (2.15, -1.5, .99), (2.35, -.6, 1.004)], "don": [(.9, 0, 1), (1.05, 1.2, 1.006), (1.4, .9, 1), (2.0, .9, .994), (2.2, 1.8, 1.004)]},
-    "3.2P": {"don": [(.05, 0, .985), (.22, -1.6, 1.012), (.45, -1.3, 1)], "mom": [(.3, 0, 1), (.42, 0, .988), (.6, .8, 1.006)], "sofia": [(.45, 0, 1), (.58, 0, .988), (.74, 1.4, 1.006)], "pam": [(.15, 0, 1), (.3, 0, .988), (.5, -1.0, 1.006)]},
+    "3.2P": {"don": [(0, 5.5, .95), (.10, 6.0, .935), (.28, -2.4, 1.05), (.45, -1.3, 1)], "mom": [(0, -2.2, .985), (.22, -2.6, .97), (.42, 2.6, 1.025), (.6, .8, 1.006)], "sofia": [(0, -4.5, .985), (.36, -5.0, .965), (.56, 2.4, 1.03), (.74, 1.4, 1.006)], "pam": [(0, 4.5, .98), (.16, 5.0, .96), (.34, -3.6, 1.035), (.5, -1.0, 1.006)]},      # v25: they pull themselves up for the picture, one after another (gate M4: nobody moved); the pose at the flash is the old one
     "5.4C": {"don": [(.12, 0, 1), (.25, -1.2, 1), (.4, -1.0, 1), (.55, 0, 1), (2.95, 0, .97), (3.12, -1.6, 1.01), (3.3, -1.3, 1)], "robot": [(1.45, 0, 1), (1.6, -1.4, .99), (2.0, -1.0, 1.006), (2.5, -1.6, 1)]},
     "6.1E": {"don": [(.15, 0, .985), (.35, -1.2, 1.012), (.7, -.9, 1), (1.2, -.9, .988), (1.45, 1.0, 1.006), (1.8, .8, 1), (2.6, .8, .97), (2.75, 0, 1.015), (3.0, 0, 1), (3.7, 0, .98), (3.9, 1.6, 1.012), (4.2, 1.3, 1), (4.8, 1.3, 1), (5.4, .6, .985), (5.6, 0, .965)],
              "pam": [(.9, 0, 1), (1.1, 1.2, 1.004), (1.6, .9, 1), (3.0, .9, .992), (3.3, -.6, 1.004), (4.4, -.4, 1), (4.7, .8, 1.004), (5.4, .6, 1)], "sofia": [(.6, 0, 1), (.8, -1.2, 1.006), (1.2, -.9, 1), (2.9, -.9, .99), (3.1, .6, 1.004), (5.0, .4, 1), (5.2, 1.2, 1.004)],
@@ -45,6 +45,8 @@ DON_44 = (92, 430, 3.1)
 THUMBS = (-34, 122, 8, 0)                                      # his thumb up: one, at his chest, the other arm down: library D, cell 12
 SLIDE_51 = (.55, .80)                                       # the glass slides
 FLASH_P, TAP_A, HEART_L = 0.80, 0.67, 0.55
+SCROLL_L = 56                                              # v25, 3.5L: the feed pushed up once and let go: still one heart
+LEAN_43 = [(1.22, 0, 1), (1.36, -.08, 1), (1.64, 1, 1), (2.05, .85, 1), (2.36, 1.0, 1), (2.65, .5, 1)]     # v25, 4.3: he leans in over the table to say it: nearer, lower
 E = dict(turn=1.95, drop=(2.45, 2.80), back=(3.05, 3.50), claw=(3.60, 3.80), give=(3.90, 4.12), dip=(4.45, 4.62), reel=(4.66, 5.10), away=(5.55, 6.02))      # v12: hope, his hand out, the line instead
 PIC = [None]
 FLOOR_13 = (.722, .635, .502)
@@ -225,7 +227,7 @@ def install():
     # 3.5L: posted; one heart; his own
     def liked(t):
         """one heart, his own: straight in on that one line, and it stays (v12: nobody read it)"""
-        pic(); up = r_(t, 0, .22); hb = 0.0 if t < HEART_L else 1 + .45 * math.exp(-9 * (t - HEART_L)) * math.cos(16 * (t - HEART_L)); on = t >= HEART_L + .13; d = phone(270, 470, .92 + .04 * r_(t, .2, .8), None, on, heart=hb, bg=(.20, .20, .24)); u = r_(t, .72, 1.0)
+        pic(); up = r_(t, 0, .22); hb = 0.0 if t < HEART_L else 1 + .45 * math.exp(-9 * (t - HEART_L)) * math.cos(16 * (t - HEART_L)); on = t >= HEART_L + .13; d = phone(270, 470, .92 + .04 * r_(t, .2, .8), None, on, heart=hb, bg=(.20, .20, .24), up=SCROLL_L * (r_(t, 1.12, 1.36) - r_(t, 1.44, 1.70)) if 1.12 < t < 1.69 else 0.0); u = r_(t, .72, 1.0)
 
         def draw(k):
             c = k.c; c.set_source_rgb(.20, .20, .24); c.paint(); c.save(); z = 1 + .27 * u + .02 * r_(t, 1.0, 2.0); c.translate(270 - 6 * u, 470 + 130 * u); c.scale(z, z); c.translate(-(270 - 50 * u), -(470 + 370 * u)); c.translate(0, 960 * (1 - up)); d(k); c.restore(); return {}
@@ -489,7 +491,7 @@ def install():
     def father(*a, **kw):                                     # 4.3, 4.3h (v19): his head goes with his words, one slow blink after them
         if PG.SID[0] != "4.3" or NOD[0]:                      # the rig calls itself twice for the nod: only the outer call sets it
             return fa0(*a, **kw)
-        NOD[0] = True; d = 3.4 * TK.OPEN.get("father", 0.0); c = a[0].c; c.save(); c.translate(0, d)      # v20: the whole of him, behind the table (the rig's own nod cut his chin flat)
+        NOD[0] = True; d = 3.4 * TK.OPEN.get("father", 0.0); c = a[0].c; c.save(); u_, h_ = ps_life.ev(LEAN_43, PG.T[0], LEN["4.3"]) if PG.T[0] >= LEAN_43[0][0] else (0.0, 1.0); fx_, fy_ = a[1], a[2]; py_ = fy_; c.translate(fx_, py_ + 66 * u_); c.rotate(.012 * u_); c.scale(1 + .07 * u_, 1 + .07 * u_); c.translate(-fx_, -py_); c.translate(0, d)      # v20: the whole of him, behind the table (the rig's own nod cut his chin flat)
         try:
             return fa0(*a, **kw)
         finally:

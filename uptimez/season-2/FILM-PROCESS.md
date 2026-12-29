@@ -75,7 +75,7 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 - First and last drawing of every shot on one sheet; a time grid misses leftovers (L310.1, 2).
 - Runway: he approves the key frame and the exact price first; ask it with the take's own arguments (L312.7).
 - **Run first, on the first draft:** `python3 tools/motion_gate.py FILM.mp4 --cuts shots.json`, its M4 table: how much of every shot is acting, how much only a wriggle, where a pose jumps. **While M4 fails, the final 1080 is not offered** (Tomas, 28 Dec, L323). Send its worst shots with the draft.
-- **Run:** `python3 tools/motion_gate.py FILM.mp4 --voice t0,t1,x,y,w,h` (even box sizes; it assumes 30 fps; at 12–15 drawings a second its 60 % mouth limit cannot be met, so read the number, L303, L311.7).
+- **Run:** `python3 tools/motion_gate.py FILM.mp4 --voice t0,t1,x,y,w,h` (even box sizes; it assumes 30 fps; at 12–15 drawings a second its 60 % mouth limit cannot be met: draw the spoken parts at 30, L326; L303, L311.7).
 - Before each send, read the film page's own list of known faults: each is mended or named to him (L324.8).
 - **Mute test:** people who have not seen it, no sound, open question first; 4 of 5 beats. Agents who saw project notes are a weak pass: say so.
 

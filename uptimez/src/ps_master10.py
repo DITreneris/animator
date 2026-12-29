@@ -1,8 +1,8 @@
-"""PICK A SIDE (episode 14), the film v24 (29 Dec): the whole build in one file. Nothing is drawn here; ps_frame.install() chains the film's modules.
+"""PICK A SIDE (episode 14), the film v25 (29 Dec): the whole build in one file. Nothing is drawn here; ps_frame.install() chains the film's modules.
   python3 ps_master10.py draw 0 & python3 ps_master10.py draw 1; wait     scenes 1-2 / 3-6 at native 1080 -> OUT/m/%05d.jpg (30 a second where somebody speaks,
                                                                           15 doubled elsewhere). In film order: a shot's camera is cached at its first drawing
   python3 ps_master10.py sound                                            OUT/mix.wav (the voices are the takes in ps_voices/takes)
-  python3 ps_master10.py mux                                              OUT/pick_a_side_v24_1080.mp4 (not committed)
+  python3 ps_master10.py mux                                              OUT/pick_a_side_v25_1080.mp4 (not committed)
   python3 ps_master10.py still SID:T [SID:T ...]                          stills in OUT
 PS_OUT = the output folder (/tmp/ps_master10); UPTIMEZ_LIB = the canon's the-blueprint/rough_work/pic_hands (DITreneris/uptimez), UPTIMEZ = that repo's root.
 uptimez/src/models (Kokoro, not committed) must be there: older sound modules load it on import.
@@ -48,7 +48,7 @@ def mux():
     subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", OUT + "/m/%05d.jpg", "-i", OUT + "/mix.wav", "-vf",
         "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-frames:v", str(FRAMES), "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-aac_tns", "0", "-b:a", "256k", "-movflags", "+faststart",
-        OUT + "/pick_a_side_v24_1080.mp4"])
+        OUT + "/pick_a_side_v25_1080.mp4"])
 
 
 def still(jobs):
