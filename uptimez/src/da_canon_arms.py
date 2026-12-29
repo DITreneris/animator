@@ -412,6 +412,17 @@ def _out(S_, el, hd, side, l1, l2):
     return el
 
 
+def _keep(S_, el, hd, side, ln):
+    """(29 Dec) an elbow a hair past the line (15b 6.4 0.73 s: -11, the limit -10): the whole arm turned at the shoulder by
+    that hair, the hand with it. More than a hair is left as it is: the gate stops the build"""
+    u = ln / 48.0; r = side * (el[0] - S_[0]) / u; lim = IN_BODY + 0.8
+    if not (IN_BODY - 4 < r < lim) or el[1] <= S_[1]:
+        return el, hd
+    x, y = el[0] - S_[0], el[1] - S_[1]; a = math.asin(side * lim * u / math.hypot(x, y)) - math.atan2(x, y); ca, sa = math.cos(a), math.sin(a)
+    t = lambda p: (S_[0] + (p[0] - S_[0]) * ca + (p[1] - S_[1]) * sa, S_[1] + (p[1] - S_[1]) * ca - (p[0] - S_[0]) * sa)
+    return t(el), t(hd)
+
+
 NO_TOP = ("palm", "hang", "wave")                           # a thing stands ON these: nothing goes over it
 
 
@@ -498,6 +509,7 @@ def install():
                     d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a))); u, f = d(a1), d(a1 + a2); fl = f[0] > 0; q_ = -1 if fl else 1
                     E_ = (u[0] * ln * q_, u[1] * ln); W_ = (E_[0] + f[0] * (ln - 6) * q_, E_[1] + f[1] * (ln - 6))
                     e_ = (E_[0] * q_, E_[1]) if AS_HELD.get((GH.SHOT[0], side)) else _out((0, 0), (E_[0] * q_, E_[1]), (W_[0] * q_, W_[1]), side, ln, ln - 6); E_ = (e_[0] * q_, e_[1])
+                    e_, w_ = _keep((0, 0), e_, (W_[0] * q_, W_[1]), side, ln); E_, W_ = (e_[0] * q_, e_[1]), (w_[0] * q_, w_[1])
                     fn_ = lambda k_, over=False: M.bent(k_, "sheet", fl, sx, sy, col, skin, W=W_, E=E_, over=over)
                 fn_(k); q = k.c.get_matrix()
                 if p == "SHEET":
@@ -516,6 +528,7 @@ def install():
                     hd = (hd[0] + m_[0], hd[1] + m_[1]); el = _elbow((sx, sy), hd, ln, ln + PALM, el if p != "grip" else (sx + side * 60, sy + 40))   # (on the armrest: the elbow out, never in)
                 if p not in ("finger", "wave"):
                     el = _out((sx, sy), el, hd, side, ln, ln + PALM)
+                el, hd = _keep((sx, sy), el, hd, side, ln)
                 nm = "%s_%s_%s" % (who, "rest" if p == "hang" else p, "L" if n < 0 else "R"); fl = n != side
                 lay_to(k, nm, fl, sx, sy, el, hd, col, skin); q = k.c.get_matrix()
                 TOP.append((q.transform_point(*hd), q, (nm, fl, sx, sy, el, hd, col, skin))); 
