@@ -23,7 +23,7 @@ AT = {("1.3", "Who invited you?"): [(9, ["Who invited", "you?"], 170, 586, "belo
       ("3.1R", "Chin up, Donnie."): [(9, ["Chin up,", "Donnie."], 274, 326, "side")],
       ("3.3", "Public post? Human approval required."): [(.90, ["PUBLIC POST?"], 203, 128, "up"), (9, ["HUMAN APPROVAL", "REQUIRED."], 168, 98, "up")],
       ("3.4", "Approved."): [(9, ["Approved."], 73, 256, "up")],
-      ("4.3", "That one."): [(9, ["That", "one."], 364, 486, "side")], ("4.3", "Invite her."): [(9, ["Invite her."], 268, 452, "side")], ("4.3", "Her too."): [(9, ["Her too."], 272, 434, "side")],
+      ("4.3", "That one."): [(9, ["That", "one."], 364, 486, "side")], ("4.3", "Invite her."): [(9, ["Invite her."], 286, 502, "side")], ("4.3", "Her too."): [(9, ["Her too."], 272, 434, "side")],
       ("5.3G", "Access denied."): [(9, ["ACCESS", "DENIED."], 332, 296, "up")], ("5.3G", "Welcome."): [(9, ["WELCOME."], 188, 506, "side")],
       ("5.4C", "Border breach. One CEO."): [(9, ["BORDER BREACH.", "ONE CEO."], 234, 139, "up")],
       ("6.1E", "Everyone's with me."): [(9, ["Everyone's", "with me."], 18, 268, "up")]}
@@ -145,6 +145,10 @@ def install():
         elif how == "below":
             tip = (hx, hy + .93 * r)
         else:
-            side = 1 if (box[0] + box[2]) / 2 > hx else -1; dx, dy = TIP.get((PG.SID[0], text), (0, 0)); tip = (hx + side * r * .84 + dx, my + dy)
+            side = 1 if (box[0] + box[2]) / 2 > hx else -1; dx, dy = TIP.get((PG.SID[0], text), (0, 0)); 
+            if (PG.SID[0], text) == ("4.3", "Invite her."):          # v25: he leans in, the tail stays at his cheek
+                import ps_cut10 as C10, ps_life as PL; u_ = PL.ev(C10.LEAN_43, PG.T[0], C10.LEN["4.3"])[0]; dx, dy = 2 + 4 * u_, 18 + 56 * u_
+            tip = (hx + side * r * .84 + dx, my + dy)
+            if (PG.SID[0], text) == ("4.3", "Invite her."): tip = (tip[0], max(tip[1], box[1] + 16))      # never above the box: no tail was painted
         speech._paint(kk, box, tip, rows, size, font, mono); return box, tip
     speech._draw = _draw
