@@ -122,6 +122,12 @@ def s31_cast(t):
 
 
 # ---- 3.2 -------------------------------------------------------------------------------------------------------------------
+def _canon():
+    """the canon's painted arms (28 Dec), when the canon build has them on"""
+    import sys as _s
+    CA = _s.modules.get("da_canon_arms"); return CA if CA and CA.gem() else None
+
+
 def s32_parts(t):
     td = drawn(t)
     px, pf = 662, F - 128                                              # (a step back from the jug: the arm out, not folded)
@@ -135,8 +141,18 @@ def s32_parts(t):
         T = (mug[0] - 50 - 4 * (1 - tilt), mug[1] - 84)
         declare((("pam", "R", "pinch_pinky", "CUP_GRIP: the jug by its handle"), ("pam", "L", "quiet", "quiet")), k_)
         got = {}
-        o = rig_hands(k_, lambda kk, a4: pam_held(kk, px, pf, SC["pam"], a4, "neutral", (1, 0.9), mug=False), SC["pam"],
-                      {1: cu.by_handle(T, 0.75, kind="jug", tilt_jug=tilt, got=got, out=1)}, sex="f", skin=L.FEMALE)
+        CA = _canon()
+        if CA:                                                         # (28 Dec) D14's hand on the jug's handle, the screen-left arm
+            hx, hy = mug[0] - 47 - 4 * (1 - tilt), mug[1] - 78         # across as H10 (her own mug's hold), the jug drawn at it
+            CA.want(k_, -1, None)
+            CA.want(k_, 1, "PMUG", at=(hx, hy), on="handle", kind="bare", turn=22 * (tilt - 0.25), flip=False)
+            o = rig_hands(k_, lambda kk, a4: pam_held(kk, px - 40, pf, SC["pam"], a4, "neutral", (1, 0.9), mug=False), SC["pam"],
+                          {}, sex="f", skin=L.FEMALE)
+            got["lip"] = cu.jug(k_, hx, hy, 0.75, tilt, handle=-1)
+            CA.top(k_, hx, hy, "pam")
+        else:
+            o = rig_hands(k_, lambda kk, a4: pam_held(kk, px, pf, SC["pam"], a4, "neutral", (1, 0.9), mug=False), SC["pam"],
+                          {1: cu.by_handle(T, 0.75, kind="jug", tilt_jug=tilt, got=got, out=1)}, sex="f", skin=L.FEMALE)
         L.STREAM[0] = got.get("lip")
         return {"pam": _head(o, "pam")}
 
@@ -230,9 +246,22 @@ def s33_parts(t):
         pj[1] = cu.by_handle(pT, ms, out=-1, name="mug", got=hold) if not got else \
             dict(T=pT, pose="PALM", out=1, reach=True)
         c.save(); c.translate(0, bob); c.translate(x, f); c.rotate(lean); c.translate(-x, -f)
+        CA = _canon()
+        if CA:                                                         # (28 Dec) her mug in the hand that took it (D14), his cup and
+            import da_canon_mug as CM, da_set as ds_                   # saucer on her other palm (D8)
+            CA.want(k_, 1, None); CA.want(k_, -1, "palm", at=(x - 49, f - 73))
+            if not got:
+                CA.want(k_, 1, "PMUG", mug=ds_.MUG, inside=CM.COFFEE, gift=None)
+            else:
+                CA.want(k_, 1, "palm", at=(x + 60, f - 84))
+            pj = {}
         o = rig_hands(k_, lambda kk, a4: pam_held(kk, x, f, SC["pam"], a4, "doubt" if td < 1.27 else "shock",
                                                  (1, -0.2), mug=False), SC["pam"], pj, sex="f", skin=L.FEMALE)
+        if CA:
+            cu.cup_saucer(k_, x - 51, f - 75, cu.CUP_FLOOR, state="held")
         c.restore()
+        if CA and not got:
+            hold["base"] = c.device_to_user(*CM.LAST["pmug"]["base"])
         h["pam"] = _head(o, "pam")
         if "base" in hold:
             _S33["base"] = hold["base"]
@@ -249,6 +278,17 @@ def s33_parts(t):
             else:
                 end = (B0[0] + 6 * ms + 0.86 * cw, B0[1] - 15 * ms)
                 HT = (cx_ + 6 - (cx_ + 6 - end[0]) * reach, end[1])
+            if CA:                                                     # (28 Dec) his canon cells: D8 comes out for it, D14 has it by
+                import client_ob as co_                                # its handle (Pam's side let go of it)
+                k_.c.save(); k_.c.rectangle(cx_ - 400, 0, 400 + 30 * max(crack, 0.3), 2000); k_.c.clip()
+                if got:
+                    CA.big(k_, "cmug", (B[0], B[1]), 180, 0.55, co_.SKIN, co_.SKIN, base=True, mug=ds_.MUG, gift=None)
+                else:
+                    end = (B0[0] + 30, B0[1] + 3)
+                    CA.big(k_, "cpalm", (cx_ + 40 + (end[0] - cx_ - 40) * reach, end[1]), 180, 0.55, co_.SKIN, co_.SKIN)
+                k_.c.restore()
+                h["mug"] = (mx0, my0 - 14, 16)
+                return h
             k_.c.save(); k_.c.rectangle(cx_ - 300, 0, 300 + 30 * max(crack, 0.3), 2000); k_.c.clip()
             kit.cut(k_, [(cx_ + 40, HT[1] - 12), (HT[0] - 4, HT[1] - 10), (HT[0] - 4, HT[1] + 10), (cx_ + 40, HT[1] + 12)],
                     skin, lw=2.2)                                     # the wrist into the hand: no gap to the cuff
@@ -263,7 +303,7 @@ def s33_parts(t):
             hl.draw_lr(k_, "GRAB" if (take or got) else "PALM", HT[0], HT[1], (-1, 0.0 if (take or got) else -0.4), cw,   # (retest: fingers up, clear of the crack)
                        skin, 1)
             if B:                                                      # the mug after his fingers: they're behind it
-                cu.mug(k_, B[0], B[1], ms, handle=-1, state="held", name="mug")
+                cu.mug(k_, B[0], B[1], ms * (0.84 if CA else 1), handle=1 if CA else -1, state="held", name="mug")
             if take or B:
                 cu.thumb_on_body(k_, grip[0], grip[1], ms, 1, cw, skin)
         h["mug"] = (mx0, my0 - 14, 16)
@@ -285,8 +325,12 @@ def s33r_cast(t):
         declare((("don", "L", "pinch_pinky", "CUP_GRIP: the empty cup by its handle, sagging"), ("don", "R", "quiet", "quiet")), k_)
         T = (x - (70 + 10 * sag) * s_, f - (250 - 70 * sag) * s_)
         face = "confused" if td < 0.13 else "shock"
+        import sys
+        CA, GH = sys.modules.get("da_canon_arms"), sys.modules.get("da_gem_hands"); gem = bool(CA and GH and GH.ON[0])
+        if gem:                                                        # (28 Dec) the canon's mug cell: his empty mug sinks in his hand
+            CA.MUG.update(turn=16 * sag, u=0.0, inside=None)
         o = rig_hands(k_, lambda kk, a4: dp.don(kk, x, f, s_, a4, face, (1, -0.2), chin=0, hands=False), s_,
-                      {-1: cu.by_handle(T, 0.9 * cu.CUP_FLOOR, kind="cup", out=-1)})
+                      {} if gem else {-1: cu.by_handle(T, 0.9 * cu.CUP_FLOOR, kind="cup", out=-1)})
         return {"don": _head(o, "don")}
     return cast
 

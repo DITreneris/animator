@@ -63,6 +63,10 @@ def still(t, zoom=6.0, w=86.0, off=(-14, 26), hand=True):
         hs = HS[0]                                               # (the hand in the shot's own scale, so its outline is as
         ax, ay = math.cos(0.5), math.sin(0.5)                    # heavy as his: drawn at 1x it read as pasted on)
         tx, ty = sx - TIP[0] * ax * SEEN["s"], sy - TIP[0] * ay * SEEN["s"]   # the index pad on the strip's near third
+        CA = sys.modules.get("da_canon_arms")
+        if CA and CA.gem():                                      # (28 Dec) S63: made for this shot, her fingertip on the star
+            CA.big(k, "pstar", (tx, ty), 14, 3.7, S6.CARDI, dl.FEMALE)
+            return surf
         c.scale(hs, hs)
         on10_press.press_from_left(k, (tx / hs, ty / hs), dl.FEMALE, pam_xmas.CARDIGAN, w=w / hs)
     return surf

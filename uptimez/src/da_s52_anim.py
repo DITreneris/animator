@@ -129,6 +129,8 @@ def _scene(k, WR, WL, reachL, cup_pose, look, jig=(0, 0), slop=0.0, cup_on_sauce
     body_left = 1 if Y1[0] < Hh[0] else -1
     cup_s = 1.1 * HW / 26.0
     def cup(k_):
+        if END[0] and END[0].get("aside"):                   # (28 Dec) the mug is the canon cell's own
+            return
         c.save(); c.translate(*Hh); c.rotate(-body_left * tip); c.translate(-Hh[0], -Hh[1])    # tipped about its handle
         hs.big_cup(k_, Hh[0], Hh[1], cup_s, body_left, HW, s)
         c.restore()
@@ -143,6 +145,9 @@ def _scene(k, WR, WL, reachL, cup_pose, look, jig=(0, 0), slop=0.0, cup_on_sauce
         hl.draw_lr(k, "SAUCER_SUPPORT", WL[0], WL[1], dL, HW, S.SKIN, -1, reach=reachL, obj=saucer)
     hl.LWS[0] = 1.0
     return o, Hh, Sp
+
+
+SIP = (-20, -31)                                              # the mug from his chest to his mouth (rig units, D14 as painted)
 
 
 def frame(t, scale=1):
@@ -186,6 +191,7 @@ def _frame2(t):
     Hh0 = (Sp0[0] + bw / 2 + 0.80 * r, Sp0[1] - 10 * ss - 1.35 * r)
     WR0 = _wrist_for(SR, r1, Hh0)
     lift = _ease(_seg(td, 0.80, 1.27))
+    aside = bool(END[0] and END[0].get("aside"))               # (28 Dec) the saucer out at his side from the first frame: no arm over the other
     mouth = (hx, hy + 0.56 * hr)                               # kit's mouth: 28 of the head's 50 below its middle
     Hm = (hx + bw / 2 + 0.80 * r - 4, mouth[1] + 1.25 * r)      # the cup's rim at his lower lip, its body over his mouth
     Hc = (Hm[0] + 14, Hm[1] + 1.7 * hr)                         # after: lowered to his chest, the elbow down (cold
@@ -196,7 +202,8 @@ def _frame2(t):
     WR = _lerp(WR0, _lerp(WRm, WRc, down), lift)
     WR = (WR[0], WR[1] - 14 * math.sin(math.pi * lift))       # an arc up to the cheek, not a straight line
     WL = _lerp(WL0, sol["WL"], _ease(_seg(td, 0.87, 1.27)))
-    reachL = 1 if td < 1.0 else -1                             # the saucer hand turns out as it goes (a smear drawing)
+    WL = sol["WL"] if aside else WL
+    reachL = 1 if td < 1.0 and not aside else -1                             # the saucer hand turns out as it goes (a smear drawing)
     rattle = td < 0.80
     n = int(round(td * 15))
     jig = ((1.6 if n % 2 else -1.6), (-1.0 if n % 2 else 0.6)) if rattle else (0, 0)
@@ -207,7 +214,7 @@ def _frame2(t):
     pose = "CUP_GRIP" if td >= 2.0 else "CUP_GRIP_TUCK"
     tip = 0.45 * math.sin(math.pi * _seg(td, 1.27, 1.93))      # the sip: the cup tips up and back down
     face = "smug" if td >= 2.13 else "neutral"
-    on_s = lift < 0.5
+    on_s = lift < 0.5 and not aside
     if END[0]:
         r_ = END[0].get("rest", 0.0)
         if r_ > 0:
@@ -219,6 +226,10 @@ def _frame2(t):
                                                                # the saucer and hid his other hand)
             on_s = r_ > 0.85
             slop = 0.0
+    if aside:
+        import da_canon_arms as CA
+        u_ = lift * (1 - down)
+        CA.MUG.update(turn=-(12 + 6 * tip) * u_, u=u_, up=SIP, inside=COFFEE)
     _scene(k, WR, WL, reachL, pose, look, jig=jig, slop=slop, cup_on_saucer=on_s, tip=tip, face=face)   # (the saucer under the cup till it's clear)
     c.restore()
     return surf

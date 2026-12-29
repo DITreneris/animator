@@ -87,6 +87,17 @@ def rig_hands(k, draw, scale, jobs, sex="m", skin=dl.MALE):
         jobs[1] = dict(T=kR["wrist"], pose="PINCH", out=1, reach=True, contact="tip", behind=True, near=True,
                        obj=lambda k_, P, w_: medal0(k_, mx, my, ang=0.0))
         INFO["R"] = (round(kR["short"]), round(kR["angle"]))
+    CA = sys.modules.get("da_canon_arms"); CA = CA if CA and CA.gem() else None
+    if CA:                                                       # (28 Dec) S63's hand takes the star off herself
+        CA.want(k, 1, None); jobs.pop(1, None)
+        if CS_.MINUTES[0]:
+            CA.want(k, -1, "PSHEET", at=(sol["centre"][0] + 40 * S6.PS - 3, sol["centre"][1] - 8))   # H1 on the page's near edge
+        if MODE[0] == "pick":
+            mx, my = S6.medal_at(px, pf); CA.want(k, 1, "PSTAR", at=(mx + 9, my)); g.arms_ok("7.2: the star on her own cardigan")
+            try:
+                r_ = rig0(k, draw, scale, jobs, sex=sex, skin=skin); medal0(k, mx, my, ang=0.0); CA.top(k, mx + 9, my, who="pam"); return r_
+            finally:
+                pass
     with g.arms_ok_ctx("7.2: hands on her own body (the mask at her face, the star on her cardigan)") if hasattr(g, "arms_ok_ctx") else _null():
         return rig0(k, draw, scale, jobs, sex=sex, skin=skin)
 

@@ -20,16 +20,21 @@ DY = [0.0]
 LEFT = [(-190.0, 14.0)]              # his resting hand, from the plan's middle
 ON = [False]
 MODE = ["close"]
+SEVEN = [6.0, -8.0, 16.0]                    # (28 Dec) the painted finger is shorter: its tip into the ring round 7
 REST = [(-142.0, 24.0)]            # wide: his right hand at rest, from the plan's middle
 CAM_DX = [-20.0]
 CAM_Z = [1.50]                       # close: a little wider (1.6), so her face stays whole on the right                     # close: the camera goes left with him
 cod0 = s8.client_over_desk
 
 
+def _gem():
+    CA = sys.modules.get("da_canon_arms"); return bool(CA and CA.gem())
+
+
 def client_over_desk(k):
     if not ON[0]:
         return cod0(k)
-    px, py, _ = s8.PLAN_AT
+    px, py, _ = s8.PLAN_AT; u_ = max(0.0, min(1.0, 1 - (226 - px) / 96.0))   # how far the plan has slid to her
     gl = cof.client.__globals__
     limb0, cut0 = gl["limb"], gl["cut"]
     st = {}
@@ -46,12 +51,12 @@ def client_over_desk(k):
     gl["limb"], gl["cut"] = limb, cut
     try:
         if MODE[0] == "close":                                   # (Tomas 13 Dec, "A") close: he sits 40 px further from the
-            o = cps.cast_client(k, 62 + DX[0], 712 + DY[0] - co3.HIP * 0.70, 0.70, look=(1.0, 1.0),   # plan, the arm opens,
-                                targets=[(px + LEFT[0][0] + DX[0], py + LEFT[0][1]), (px - 74, py + 20)],   # the finger on bay 7
-                                clip_hip=True, hands={1: "point"}, aim=(px - 50, py + 18))
+            o = cps.cast_client(k, 62 + DX[0] + (SEVEN[2] * u_ if _gem() else 0), 712 + DY[0] - co3.HIP * 0.70, 0.70, look=(1.0, 1.0),   # plan, the arm opens,
+                                targets=[(px + LEFT[0][0] + DX[0], py + LEFT[0][1] - (14 if _gem() else 0)), ((px - 74 + 17 * u_ + SEVEN[0], py + 16 - 9 * u_ + SEVEN[1]) if _gem() else (px - 74, py + 20))],   # the finger on bay 7
+                                clip_hip=True, hands={1: "point"}, aim=(px - 42, py + 14) if _gem() else (px - 50, py + 18))
         else:                                                    # wide: v21's place, no pointing: both hands at rest on the
             o = cps.cast_client(k, 62, 712 - co3.HIP * 0.70, 0.70, look=(1.0, 1.0),   # desk (`quiet`), clear of the plan
-                                targets=[(px + LEFT[0][0], py + LEFT[0][1]), (px + REST[0][0], py + REST[0][1])],
+                                targets=[(px + LEFT[0][0] - (14 if _gem() else 0), py + LEFT[0][1] - (14 if _gem() else 0)), (px + REST[0][0] + (22 if _gem() else 0), py + REST[0][1] - (24 if _gem() else 0))],
                                 clip_hip=True)
     finally:
         gl["limb"], gl["cut"] = limb0, cut0

@@ -67,6 +67,9 @@ def _hair_nohat(curler):
 LID = [None]   # opt-in: the glare's upper lids lowered, 0..1 (None draws as before)
 
 
+TALK_GLARE = [False]                                                # opt-in: the lips move on the glare (off: shut, as before)
+
+
 def _faces(inner_eyes, inner_brows, inner_mouth):
     """mom_bc's sweet, plus the glare."""
     sweet_eyes, sweet_brows, sweet_mouth = mb._sweet(inner_eyes, inner_brows, inner_mouth)
@@ -108,6 +111,8 @@ def _faces(inner_eyes, inner_brows, inner_mouth):
             return sweet_mouth(c, "sweet", m, turn)
         if face != "glare":
             return sweet_mouth(c, face, m, turn)
+        if TALK_GLARE[0] and m not in (None, "M"):                       # opt-in (29 Dec, ep15b): the glare speaks too
+            return inner_mouth(c, "stern", m, turn)
         inner_mouth(c, "stern", "M", turn)
         my = HY + 30
         c.set_source_rgb(*mo.SKIN); c.rectangle(turn - 18, my - 5, 36, 12); c.fill()

@@ -29,9 +29,33 @@ BL = (0.22, 0.42, 0.72)
 INFO = {}
 
 
+def _roll_hands(k, x, feet, s, face, look, seed, turn):
+    """(28 Dec) D16: the roll lies before him and both his hands lie on it, as on a desk"""
+    a, b = co._ik(-1, *TWO[0]), co._ik(1, *TWO[1])
+    import client_of as cof
+    gl = cof.client.__globals__; limb0 = gl["limb"]; done = []
+
+    def limb(k_, sx, sy, *r, **kw):
+        if not done:
+            done.append(1); roll(k_, ROLL_C[0][0], ROLL_C[0][1], 0.0, 0)
+        return limb0(k_, sx, sy, *r, **kw)
+    gl["limb"] = limb
+    try:
+        return client0(k, x, feet, s, tuple(a) + tuple(b), face, look=look, seed=seed, turn=turn, hands={1: "roll", -1: "roll"})
+    finally:
+        gl["limb"] = limb0
+
+
+TWO = [(-104.0, co.BT + 86.0), (106.0, co.BT + 86.0)]
+ROLL_C = [(90.0, co.BT + 108.0)]
+
+
 def client(k, x, feet, s=1.0, pose="open", face="bored", look=(0, 0), seed=900, turn=0.0, hands=None):
     if not (ON[0] and pose == "open"):
         return client0(k, x, feet, s, pose, face, look=look, seed=seed, turn=turn, hands=hands)
+    CA = sys.modules.get("da_canon_arms")
+    if CA and CA.gem():
+        return _roll_hands(k, x, feet, s, face, look, seed, turn)
     import client_of as cof
     import hands_ps as hp
     a = co._ik(1, *TGT[0])
@@ -97,6 +121,9 @@ TITLE_K = [0.88]
 
 
 def hand(k, hx, hy, w, skin, seed, d, side):
+    CA = sys.modules.get("da_canon_arms")
+    if CA and CA.gem():                                          # (28 Dec) D16: his hand lies on the roll
+        return CA.chand(k, hx, hy, w, skin, seed, d, side)
     if ON[0] and cps._STYLE.get("now") == "roll":
         if skin == cps.OIL:
             skin = cps.HAND_OIL
@@ -117,7 +144,8 @@ def inside(k, st, x, y, w, h, cx, heads):
 
 
 def still(t, on):
-    ON[0] = on
+    global hand0
+    ON[0] = on; hand0 = cps.hand                                 # (whoever draws his hands now, not at import)
     cps.client, cps.hand, ds._inside_state = client, hand, inside
     try:
         with ds.no_badges(), dl.don_legs(), dl.sofia_lib_hands(), dl.face_guard():

@@ -18,13 +18,24 @@ PAM_DX, PAM_DY = 24.0, 4.0                                         # her grip mo
 sys.path.insert(0, HERE)
 
 
-def main(step, tmp, plain=False, canon=False, desk=False):
+def _gem_on(D):
+    import da_canon15
+    import da_gem_hands as GH
+    import da_hand_gate; da_hand_gate.install()             # (its wrap goes under the painted hands, not round them)
+    da_canon15.setup(); GH.install(); GH.ON[0] = True; GH.staging(); GH.frame("8")
+    __import__("da_canon_arms").install()
+
+
+def main(step, tmp, plain=False, canon=False, desk=False, gem=False):
     import da_split as D
     os.makedirs(tmp, exist_ok=True)
     wrap = contextlib.nullcontext() if plain else D.review_front()
     with wrap:
         if step == "s8r":
             import da_s8r as R8
+            if gem:                                                # (28 Dec) frame 0 with the painted hands, as the film draws
+                D.CANON15[0] = True                                # its first shot now (the seam)
+                _gem_on(D)
             assert R8.still(tmp, badges=False), "S8r: start and end differ"
             return
         import da_s8 as s8
@@ -37,12 +48,30 @@ def main(step, tmp, plain=False, canon=False, desk=False):
         if canon:                                                  # (13 Dec, Tomas "A": the hands canon, da_canon15)
             import da_canon15
             da_canon15.setup()
+        if gem:
+            _gem_on(D)
         if desk:                                                   # (13 Dec, Tomas's picks: the desk on the canon) Pam's
             import da_layouts as dl_                               # mug out to her side by its handle, the Client's hands
             import da_81_mug_test as M_                            # at rest (da15_canon_shots)
             import da_73_test as T73_
             M_.ON[0] = True; dl_.rig_hands = M_.rig_hands
             T73_.ON[0] = True; T73_.MODE[0] = "wide"; s8.client_over_desk = T73_.client_over_desk
+        if gem:                                                    # (28 Dec: those imports set the hands' edition again)
+            import client_ob
+            import hands_ps as hp
+            import da_canon_arms as CA
+            cod = s8.client_over_desk
+
+            def his(k):                                            # (the meeting before him puts hands_ps.draw back bare: his row
+                cur = hp.draw                                      # is painted here, round his own drawing only)
+                hp.draw = lambda k_, g_, x, y, w, skin, d=(1.0, 0.0), arm=1, *a_, **kw: (
+                    CA.chand(k_, x, y, w, skin, 0, d, arm) if g_ == "client" else cur(k_, g_, x, y, w, skin, d, arm, *a_, **kw))
+                try:
+                    return cod(k)
+                finally:
+                    hp.draw = cur
+            s8.client_over_desk = his
+            client_ob.CANON_HANDS[0] = ("client", "client")
         if step == "pam":                                          # (13 Dec, Tomas /grill-me: "Pam owns the last line") the
             import kit                                             # held still again with her mug lowered from her chin,
             import da_cups as cu                                   # her mouth shut and open, Father's lids open and shut
@@ -74,4 +103,4 @@ def main(step, tmp, plain=False, canon=False, desk=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], "plain" in sys.argv[3:], "canon" in sys.argv[3:], "desk" in sys.argv[3:])
+    main(sys.argv[1], sys.argv[2], "plain" in sys.argv[3:], "canon" in sys.argv[3:], "desk" in sys.argv[3:], "gem" in sys.argv[3:])

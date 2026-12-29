@@ -629,6 +629,21 @@ def _pam_lib(k, kw):
             T_, pose_r = PAM_RIGHT[0]
             jobs[1] = dict(T=T_, pose=pose_r, out=1, elbow="down", near=True, reach=True)
 
+    CA = __import__("sys").modules.get("da_canon_arms"); CA = CA if CA and CA.gem() else None
+    if CA and PAM_CORNERS[0]:                                  # (28 Dec) her canon cells: H1's four fingers over the plan's top
+        import da_canon_mug as CM_                             # edge, the open palm on the way, D14 on her mug's handle
+        CA.want(k, -1, "PSHEET", at=(max(px - 64, x - 82), PLAN_AT[1] - 30), whole=True); r_ = PAM_RIGHT[0]
+        if isinstance(r_, dict):
+            HOLD_GOT["base"] = HOLD_CANON; HOLD_GOT["handle"] = -1
+            CA.want(k, 1, "PMUG", at=HOLD_CANON, flip=False, mug=ds.MUG, inside=CM_.COFFEE, gift=None, grow=1.25)
+        elif r_ and r_[1] == "CUP_GRIP":
+            CA.want(k, 1, "PMUG", at=r_[0], on="handle", kind="bare", flip=False)
+        elif r_:
+            CA.want(k, 1, "palm", at=(r_[0][0] - 8, r_[0][1] + 4))
+        else:
+            CA.want(k, 1, "PSHEET", at=(px + 62, PLAN_AT[1] - 37), whole=True)
+        jobs = {}
+
     def draw(kk, a4):
         cur, orig = kit.HAND[0], hp_.hand
         hp_.hand = cur
@@ -646,6 +661,7 @@ PAM_LIB_HANDS = [None]
 V16_MUG = (334, 662)   # v16: the big mug at her side of the desk (7.3 ends with it there)
 HOLD_AT = (236, 630)   # v17: her right fist's grip, the mug held up before her chest
 HOLD_GOT = {}
+HOLD_CANON = (331, 646)   # (28 Dec) the mug's base in her painted hand, clear of the plan
 PAM_FACE = [None]   # opt-in (29 Nov): (face, look) for her in the PAM_V4 drawing
 PAM_HOLD = [False]   # opt-in (29 Nov): her right hand holds the big mug up before her (PAM_RIGHT a da_cups job)
 PAM_RIGHT = [None]   # opt-in: ((x, y) wrist, pose) for her right hand (the mug)
@@ -684,6 +700,10 @@ def _pam_forearms_over(k, hands):
     plus a small round the hand, drawn again over the plan."""
     import math as m_
     import acts_ob as ac
+    import sys as sys_
+    GH = sys_.modules.get("da_gem_hands")
+    if GH is not None and GH.ON[0]:                            # (28 Dec, opt-in: the painted hands) her arms stay behind
+        return GH.over_plan(k, hands, PAM_AT, bool(PAM_HOLD[0] or PAM_RIGHT[0]))   # the plan, her fingers over its top edge
     segs = []
     olds = (kit.arm, ac.arm)
 

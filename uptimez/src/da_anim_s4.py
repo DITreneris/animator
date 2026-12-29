@@ -67,6 +67,7 @@ def _mom_folded(k_, look):
 
 import da_anim_s5 as S5                                            # noqa: E402 (5.1 plays here)
 
+DOOR43 = 48
 TX = [-6, 24]                                                      # (cold test v2: at chest height his arm folded into a "<")
 
 
@@ -87,6 +88,9 @@ def s41_parts(t):
         x = (x1 - 36) + 110 * (1 - ease_out(walk))                     # mid-step over the tape (x 574): her lead foot across                     # ending just over it, on his side (the layout's mark
         back = ease(seg(td, 1.2, 1.6))                                 # stopped her short of it); then a step back to it
         x += 30 * back
+        import sys as _s
+        CA = _s.modules.get("da_canon_arms"); CA = CA if CA and CA.gem() else None
+        x += 26 - 10 * back if CA else 0                               # (28 Dec) an arm's length from him: his elbow has room
         step = math.sin(math.pi * 2 * walk) if walk < 1 else 0
         bob = -4 * abs(step)
         T = (x - 30 + TX[0], f - 92 + TX[1])                                         # her wrist: the cup held out at waist height, between them
@@ -123,11 +127,18 @@ def s41_parts(t):
             pj = {-1: dict(T=P_, pose="PALM", out=-1, reach=True, elbow="down")}
         else:
             pj = {}
+        if CA:                                                         # (28 Dec) D8: the saucer on her level palm till he has it
+            CA.want(k_, 1, None); CA.want(k_, -1, None)
+            if td < give + 0.2:
+                CA.want(k_, -1, "palm", at=(x - 49, f - 73 + (18 * ease(seg(td, give, give + 0.2)) if mine else 0)))
+            pj = {}
         face = "neutral" if td < 1.07 else "doubt"
         look = (-1, 0.3) if td < 1.13 else (1, -0.1)                   # then her eyes go to the office door
         k_.c.save(); k_.c.translate(0, bob)
         op = rig_hands(k_, lambda kk, a4: pam_held(kk, x, f, sp, a4, face, look, mug=False), sp, pj,
                        sex="f", skin=L.FEMALE)
+        if CA and not mine:
+            cu.cup_saucer(k_, x - 51, f - 75, CS, state="held"); hold["base"] = (x - 51, f - 75)
         k_.c.restore()
         h["pam"] = _head(op, "pam")
         if "base" in hold:
@@ -158,7 +169,17 @@ def s41_parts(t):
         dlook = (1, 0.2)
         if td >= 1.33:                                                 # (fix A) his eyes open and go up to the office glass:
             dface, dlook = "confused", (1, -0.7)                       # what he sees is 5.1, the next shot
+        if CA:                                                         # (28 Dec) his D8 palm comes under the saucer, then has it
+            CA.DON_AT.pop(("4.1", 1), None); dj = {}; r = ease(seg(td, 0.33, meet))
+            if mine:
+                off_ = -13 + 13 * home; at_ = (base[0] + off_, base[1] + 4)
+            else:
+                at_ = (dx + 46 + (B0[0] - 13 - dx - 46) * r, df - 62 + (B0[1] + 4 - df + 62) * r)
+            if r > 0.15:
+                CA.DON_AT[("4.1", 1)] = k_.c.user_to_device(*at_)
         od = rig_hands(k_, don_rig(dx, df, dface, dlook), sd, dj)
+        if CA and mine:
+            cu.cup_saucer(k_, base[0], base[1], CS, state="held")
         h["don"] = _head(od, "don")
         h["cup"] = (B0[0], B0[1] - 14, 16)
         return h
@@ -326,6 +347,10 @@ def s42b_cast(t):
 
 
 # ---- 4.3 -------------------------------------------------------------------------------------------------------------------
+def _gem43():
+    CA = __import__("sys").modules.get("da_canon_arms"); return bool(CA and CA.gem())
+
+
 def s43_parts(t):
     td = drawn(t)
     back_look = 0.6 <= td < 1.0                                        # (fix D: Pam chooses) at the door she looks back at
@@ -339,7 +364,7 @@ def s43_parts(t):
         h = {}
         c = k_.c
         tick = int(td * DRAW) % 2                                      # the needles tick on her counter
-        k_.c.save(); k_.c.translate(mx - 66, F - 190); k_.c.rotate(0.05 * (1 if tick else -1))
+        k_.c.save(); k_.c.translate(mx - 66, F - 190); k_.c.rotate(0.0 if _gem43() else 0.05 * (1 if tick else -1))   # (29 Dec: her hands are folded, nobody knits: it lies still)
         L.dpr.knitting_v2(k_, 0, 0, 0.85)
         k_.c.restore()
         h["knit"] = (mx - 66, F - 180, 28)
@@ -366,6 +391,14 @@ def s43_parts(t):
         ca, sa = math.cos(-lean), math.sin(-lean)                      # the lean turns her after the arm is solved
         Tl = (px_ + hx_ * ca - hy_ * sa, pf_ + hx_ * sa + hy_ * ca)
         jobs = {1: dict(T=Tl, pose="GRAB", out=1, reach=True)} if on else {}
+        import sys as _s
+        CA = _s.modules.get("da_canon_arms")
+        if CA and CA.gem():                                        # (28 Dec) D15: her fist round the leaf's free edge
+            CA.want(k_, 1, None)
+            if on:
+                jobs = {}
+            if on and handle[0] - px_ > DOOR43:                    # (nearer, her elbow would fold across her chest: she lets go)
+                CA.want(k_, 1, "grip", at=(handle[0] - 5, handle[1] - 14))
         c.save()
         if deep > 0:
             c.rectangle(896, 0, 56, F + 4); c.clip()                   # inside: the jambs and the wall hide her

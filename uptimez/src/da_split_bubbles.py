@@ -156,7 +156,7 @@ def reframed():
 
 # each line's take (for how long its bubble stays): the picks as played (sp_takes, runner) or v21's take B
 TAKE_OF = {"L1": "r1a_DON", "L2": "r1b_ROBOT", "L3": "a1", "L4": "a2", "L5": "a3", "L6": "a4", "L7": "a5", "L8": "a6",
-           "L9": "a7", "L10": "3.1_B", "L11": "3.3_B", "L12": "a8", "L13": "3.4_B", "L14": "a9", "L15": "b1", "L16": "b2",
+           "L9": "a7", "L10": "3.1_B", "L11": "3.3_B", "L12": "a8", "L13": "3.4_A", "L14": "a9", "L15": "b1", "L16": "b2",
            "L17": "b3", "L18": "6.2_B", "L19": "b4", "L20": "7.2_B", "L21": "7.3a_B", "L22": "7.3b_B", "L23": "r3a_ROBOT",
            "L24": "c3", "L25": "8.1_B", "L26": "c1", "L27": "c2", "L28": "c4",
            "L29": "d1", "L30": "d2"}

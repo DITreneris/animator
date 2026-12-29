@@ -481,6 +481,11 @@ def father_walk(k, cam, u):
         c.new_path(); c.move_to(t_ + sx * 140, 100); c.curve_to(t_ + sx * 148, 140, t_ + sx * 144, 180, t_ + sx * 132, 206)
         c.stroke()
     c.set_line_cap(0)
+    CA = __import__("sys").modules.get("da_canon_arms")
+    if CA and CA.gem():                                        # (29 Dec) his own hanging arms, D1, against the legs' swing
+        import da_canon_father as CF
+        c.rectangle(-400, 88, 1400, 400); c.clip(); sw = (-3, -2, 0, 2, 3, 2, 1, 0)[n]
+        CF.walk(k, t_ - 6, 212, sw)
     c.restore()
 
 
@@ -517,6 +522,9 @@ def _lid(c, ex, ey, er):
 
 
 # ---- 1.3b ----------------------------------------------------------------------------------------------------------------
+TAG_EDGE = [22.0, 24.0, 0.42, 0.0]
+
+
 def s13b_cast(t):
     td = drawn(t)
     TX, TS = L.TX, L.TS
@@ -539,7 +547,12 @@ def s13b_cast(t):
         L.tag_on_back(k_)
         c.restore()
         declare("1.3b", k_, t, [("tag knot", (hx0 - 14, hy0, 28, 34) if hang else (hx - 14, hy, 28, 34))])
-        if td < 0.80:                                                  # Father's ringed hand (the hands canon, 28 Nov):
+        CA = __import__("sys").modules.get("da_canon_arms")
+        if td < 0.80 and CA and CA.gem():                              # (29 Dec) A1: he holds the card by its edge; B6: lets go
+            import da_canon_father as CF
+            ex, ey = (hx0 if hang and td < 0.47 else hx) + TAG_EDGE[0], (hy0 if hang and td < 0.47 else hy) + TAG_EDGE[1]
+            CF.reach(k_, "tag" if td < 0.47 else "leave", ex, ey, TAG_EDGE[2], rot=TAG_EDGE[3], far=(200, 40))
+        elif td < 0.80:                                                  # Father's ringed hand (the hands canon, 28 Nov):
             import hand_lib_v4 as hl                                   # the library's PINCH at the knot, his velvet sleeve
             px, py = (hx0, hy0 + 12) if (hang and td < 0.47) else (hx, hy + 12)
             if td >= 0.47:                                             # it has let go: the hand open, leaving
@@ -600,7 +613,7 @@ def s14_cast(t):
         sd.ss.LEGS[0] = tuple(legs)
         try:
             o = sd.with_board(k_, bx, bf, SC["sofia"], "box", face_kind="smile", look=(1, 0),
-                              full=0.5 * (1 - seg(td, catch, catch + 0.5)))
+                              full=(1.0 if sd.canon_box() else 0.5) * (1 - seg(td, catch, catch + 0.5)))
         finally:
             sd.ss.LEGS[0] = None
         c.restore()
@@ -613,12 +626,14 @@ def s14_cast(t):
         old = sd.CLIPS_V2[0]; sd.CLIPS_V2[0] = True                    # the clips in the air: from the box's corner
         try:
             src = (bx - 24 + jerk, bf - 120 * SC["sofia"] - bob)   # the box's tipped corner
+            if "box" in o:                                              # (29 Dec: the rim's corner on the armrest's side)
+                src = (o["box"][0] + 4 - jerk, o["box"][1] - bob)
             for i, (x, y, a) in enumerate(spots):
                 t0 = catch + 0.02 * (i % 8)
                 if t0 <= td < land[i]:
                     u = (td - t0) / (land[i] - t0)
                     px = src[0] + (x - src[0]) * u
-                    py = src[1] + (y - src[1]) * u * u - 40 * math.sin(math.pi * u)
+                    py = src[1] + (y - src[1]) * u * u - (12 if "box" in o else 40) * math.sin(math.pi * u)
                     sd.paperclip(k_, px, py, CLIP_S, a + 8 * u)
         finally:
             sd.CLIPS_V2[0] = old
