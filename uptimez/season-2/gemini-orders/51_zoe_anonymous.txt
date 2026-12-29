@@ -1,0 +1,18 @@
+WORD OF MOUTH, THE ZOE FILM ("ANONYMOUS"): 28 Dec 2026 (Tomas 07:16: the board is picked)
+A NEW Gemini chat. Two takes.
+
+======================================================================== 51a  ZOE SITS IN RUBY'S STUDIO
+Attach: s2-zoe/51a_zoe_chair.png        Vertical, 9:16        Save: 51a_zoe_1.png / _2.png        Better: 16 phases
+
+Edit this image. It is a 2 x 2 sheet: the same young woman and the same armchair in a TV studio, four times. In the picture she stands in front of the armchair. Redraw her SITTING in it: her hips on the seat cushion, her back a little away from the backrest, her knees bent towards us, both feet flat on the red floor. Redraw everything cleanly in the same flat cartoon style: thick dark outlines, flat colours, no shading, no 3D.
+In all four cells she is the same person: short messy teal hair, thick straight dark eyebrows, brown eyes, small rings in both ears and one in her nose, black T-shirt, green apron, dark jeans with rolled cuffs, cream sneakers. Her head has the same size as now and stays at the same place in every cell. The cream armchair, the window, the wall and the red floor are the same in all four cells and stay exactly where they are. The camera does not move.
+Only her pose and her face change:
+top left: she sits stiff and small, shoulders pulled up, both hands pressed together between her knees. Mouth closed. She looks straight at us.
+top right: the same pose, but her head is turned a little down and her eyes look away to the side. Lips pressed together: she knows something and does not want to say it.
+bottom left: she looks at us again, her mouth open as she speaks, both hands lifted a little from her knees with the palms up, a small helpless shrug.
+bottom right: shocked. Eyebrows high, mouth fallen open, both hands gripping the front ends of the chair's arms.
+Every hand has five fingers. Nothing covers her face. No bag, no microphone, no table, no other people, no words, no numbers, no logo. The dark lines between the cells stay.
+
+CHECK: she sits, the feet are on the floor; the head is the same size in every cell; no bag; the chair stands still.
+
+RESULTS (Tomas 28 Dec 07:48): results/51a_1.jpg, 51a_2.jpg, 51a_3.jpg, all three usable. In the film (wom_zoe_studio_v1.py): 2 top-left (still), 2 top-right (sad mouth), 1 bottom-left (shrug, the line), 1 bottom-right (shock).

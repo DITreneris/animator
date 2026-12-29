@@ -52,6 +52,16 @@ Before the first video, list every line of the film: who, which shot, which func
 
 The 2-frame lead in section 2 is new to this repo (the old films placed mouths on the voiced span itself): try it on one bar's motion test before it becomes the rule.
 
+## 3b. A talking clip under our voice (29 Dec, lesson 325)
+
+A generated clip speaks the line with its own voice and timing. Keep our voice and re-time the clip's pictures:
+
+1. In the prompt the character says **our exact words**, so both recordings hold the same sounds.
+2. `python3 tools/clip_lips.py OURS.wav CLIP.mp4 --clip <start>,<end>` gives the table "at second u of our line show second c of the clip"; the film reads it with `np.interp`.
+3. `--check "<table>"` on what the film uses: 60 ms on average, 150 ms at worst. An even stretch from the first word to the last is not enough: *Anonymous* was 0.39 s off that way.
+4. The table may slow the clip to about a third and speed it up 2.5 times, no more: beyond that the head and hands move strangely. Then order the line again.
+5. It measures timing, not looks, and it is not a listen: Tomas judges the lips with the sound on.
+
 ## 4. Checking
 
 - `tools/motion_gate.py --voice t0,t1,x,y,w,h` per line: the mouth box changes in 60 % of the line's frames or more.

@@ -1,6 +1,6 @@
 # Word of Mouth: Ruby and Mr. Vale's spin-off (UptimeZ season 2)
 
-How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Seven films are finished (27 Dec 2026).**
+How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Eight films are finished (29 Dec 2026).**
 New here? This page, then [`next/README.md`](next/README.md) (what comes now), then
 [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (the story).
 
@@ -15,13 +15,14 @@ New here? This page, then [`next/README.md`](next/README.md) (what comes now), t
 | *Dr. Otto* (#1, E04 to E05) | 37.9 s | `wom_01_cut_v2.py` | `scripts/wom-01-otto-script-v7.md` | `voices01/` | `covers/cover_otto_A_v1.png` | `scripts/wom-01-otto-release-v1.md` |
 | *Toothgate* (#2, E05 to E06; a seamless loop) | 27.3 s | `wom_02_cut_v1.py` | `next/2-toothgate-v3.md` | `voices02/` | `covers/cover_toothgate_A_v2.png` | `scripts/wom-02-toothgate-release-v1.md` |
 | *Crisis Management* (#3, E06 to E07, after *Follow the Money*; a loop) | 50.0 s | `wom_03_film_v1.py` | `next/3-crisis-management-v3.md` | `voices03/` | `covers/cover_crisis_B_v1.png` | `scripts/wom-03-crisis-management-release-v1.md` |
+| *Anonymous* (Zoe; after *Follow the Money*, before *The Official Photo*; a loop) | 34.0 s | `wom_zoe_film_v1.py` | "Anonymous" below | `voices_zoe/` | `covers/cover_zoe_D_v2.png` | `scripts/wom-zoe-anonymous-release-v1.md` |
 
 The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
 first lines say how. `board/` is made by scripts and is not in git either.
 
 ## Next films, in order
 
-*Crisis Management* → *BAGELS* (after E08, `scripts/wom-03-bagels-script-v1.md`) → *The Official Photo* (before E10) → *The Fifth Floor* (with *At Three*) →
+*Crisis Management* → *Anonymous* (finished) → *BAGELS* (after E08, `scripts/wom-03-bagels-script-v1.md`) → *The Official Photo* (before E10) → *The Fifth Floor* (with *At Three*) →
 *The Wrong Floor* (after E18). Plans, state and what blocks each: [`next/README.md`](next/README.md).
 
 *Flora*, *Golden Lion*, *Found.*, *Lucky Cat* are Vale's other clients: scripts v1 in `scripts/`, no date.
@@ -45,7 +46,7 @@ Paths from `uptimez/season-2/`; the last four rows are in this folder.
 ## Voices (Kokoro, picked by Tomas)
 
 Vale `bm_george` · Ruby `af_sarah` · Otto `am_puck` · Benny `im_nicola` · Mike Cain `am_michael` · Suzan `ef_dora`.
-Don is `am_onyx`, Father is voice B of `uptimez/src/dh_voices.py`, the Client comes from `episodes/01-breaking/e01_voices.py`. **None yet:** Zoe, Flora.
+Don is `am_onyx`, Father is voice B of `uptimez/src/dh_voices.py`, the Client comes from `episodes/01-breaking/e01_voices.py`. Zoe `af_nova` (Tomas, 28 Dec). **None yet:** Flora.
 Speeds are in `wom_01_voices.py`, `wom_star_voices.py`, `wom_guest_voices_v2.py`, `wom_cain_ad_v2.py`.
 
 ## Sets (from `uptimez/season-2/`)
@@ -93,3 +94,15 @@ Speeds are in `wom_01_voices.py`, `wom_star_voices.py`, `wom_guest_voices_v2.py`
 `CLIP=<frames> KOKORO_DIR=... python3 wom_03_film_v1.py part <a> <b> <dir>` draws frames a to b-1 (1080x1920, 1500 frames, 50.0 s; `W540=1` half size), `sound <out.wav>` the mix; then ffmpeg as in `next/3-crisis-management-v3.md`. **Draw 1070 to 1499 in one run**: Cain's TV keeps the last picture of Vale it was given.
 Not in git (`*.mp4`): `gemini_clips/49d_ceiling_1.mp4` (Tomas's Gemini clip of the ceiling, `gemini_generated_video_9807a0cd.mp4`; CLIP is its frames as files, the sound uses it too) and `Toothgate_1080.mp4` (TOOTH, the bite's sound).
 Parts: `wom_03_times.py` every time in the film, `wom_03_life_v1.py` breath, blinks and one move per line, `wom_03_wig_v1.py` Cain's wig, `wom_03_day_v1.py` day to evening, `wom_03_hello_v1.py` Benny's wave, `wom_03_guest_v1.py` his introduction, `wom_03_loop_v1.py` the ending, `wom_03_sound_v1.py` the sound, `wom_03_board_v1.py` and `wom_03_props_v1.py` the pictures under all of it.
+
+## Anonymous (Zoe): how to rebuild the film
+The story: Ruby's show promises a scandal, a politician for sale. Zoe photographed Cain with the bag at the bagel kiosk (0 views) and sold the picture to Ruby at DOWNTIME. On air only her eyes are hidden; Ruby thanks her by name. Cain asks at home who she is; Suzan and the boy know and say nothing. "I know who he is. And I'll tell you on the next show!"
+
+1. `python3 wom_zoe_clips.py <folder with the clips>` makes `wom_zoe/ruby_green/` and `wom_zoe/cain_clip/` from Tomas's four Gemini clips (not in git: `gemini_generated_video_9dbcb6e8`, `fe06abb5`, `0fe90b87`, `4bb79d85.mp4`).
+2. `CLIP=<frames> KOKORO_DIR=... python3 wom_zoe_film_v1.py part <a> <b> <dir>` draws frames a to b-1 (1080x1920, 1019 frames; `W540=1` half size), `sound <out.wav>` the mix; then ffmpeg, +9.5 dB with a limiter at 0.76.
+   It needs the same surroundings as *Crisis Management*: its `CLIP` frames, `RW`, the canon repo beside this one, and `board/` made by the older scripts. The stills come from `wom_04_board_v1.py` and `wom04/`, the paused *Official Photo*: keep them.
+3. Cover: `cover_zoe_v2.py` (it uses `cover_zoe_v1.py`, the three first ideas).
+
+Parts: `wom_zoe_board_v1.py` the stills, `wom_zoe_studio_v1.py` Zoe in the armchair, `wom_zoe_voices.py` the voices, `wom_zoe_green.py` Ruby's R01 on green for the next clip, `wom_zoe_plate.py` the empty studio. Pictures in `wom_zoe/`: `kiosk/`, `studio/`, `shrug/`, `family/` (Gemini drawings), `handover/` (Tomas's clip of the DOWNTIME scene).
+**Reusable:** `ruby_green_poses_tomas.jpg` and the clip method (`docs/rules-motion.md` 5g), Zoe in the armchair, the Cains at breakfast.
+**Known:** M4 fails one shot, "Who is he?" (17.1–18.3 s: the mouth and the camera only); the film as a whole acts 48 %. Approved by Tomas 29 Dec 07:35, before that gate was run. Zoe's "I don't know." has held, drawn mouths (27 % in M3).
