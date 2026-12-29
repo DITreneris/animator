@@ -2127,3 +2127,19 @@ Film: `uptimez/season-2/episodes/inserts/her-version/`, 32.8 s. Tomas: "animatio
 6. **A line needs its cause in the film.** "She's talking." was said before anyone on the TV had spoken.
 
 Reference numbers (M4, act / wriggle / jump / still): *Mentioned* final 58 / 30 / 1 / 11; *The Terrace* 37 / 42 / 1 / 19 (five shots fail); *Her Version* draft 6: 32 / 41 / 6 / 21 (it fails).
+
+## 324. *The Next Table* (S2 insert): drawn mouths on a nose, a face that moved under still hair, and faults I had been carrying since the first draft (27–29 Dec)
+
+Film: `uptimez/season-2/episodes/inserts/next-table/`, 29.9 s, a loop, from Tomas's Gemini pictures and five clips. The faults in 1–6 were found by Tomas; 8 only when he asked "what else can be polished?".
+
+1. **A drawn mouth hangs under the nose, not from the corners of the smile.** My mouths were placed by the grin they replaced. A grin's corners are high, so every narrow or round shape climbed onto the nose, in all five of Mike's lines and one of Suzan's. I had looked at a few frames of the wide shapes. **Rule:** measure the gap from the nose to the mouth's upper edge in every frame of every line, and look at the o, the u and the shut mouth first (`heads.py`, `NOSE`; `rules-lipsync.md` 1b).
+2. **Before cutting between generated pictures of one person, compare the outlines.** In his 32 pictures Suzan's hair is the same to the pixel and only the face turns, so two of them in a row read as a face sliding under a wig. One picture per shot; the head then nods as one piece, hair and earring with it.
+3. **One clear cause per movement, and each lie has its own sign.** "Without swaying" left few moves, and they were the good ones: the wine trembles at the first lie, sweat runs at the second, the kick makes the glasses hop. Two signs at once hide each other.
+4. **Sweat runs on the temple.** Under the eyes the same drop is a tear.
+5. **A cut can be the blow.** No picture of a raised fist existed: the shot starts with the thump, her glass already in the air. No new hand was needed.
+6. **A shot that only hides a fault is asked about.** I put 0.4 s of the couple over a walk that turned round; "what is it for?" had no answer. Cut the bad frames out instead.
+7. **A part seen in close-up is read as a place.** A hand at the edge of the frame whose owner is not in the shot (Ruby's, 0:26) is a hand from nowhere, even when she stood there a second ago.
+8. **A known fault is a task, not a note.** "Known: scribbled fingers in 26–28" stood in the process page from the first evening, through every send. A closer shot of his face took it out in one line. Before each send, read the page's own list of known faults.
+9. **After a closer camera, step through the clip at its new size.** White streaks on Mike's trousers (V2b, 27–29) came with Gemini's clip and were seen only at 1.2x.
+10. **The headline that the face denies.** I AM SMILING. over grinding teeth needs no film to be understood. It is her own line, whole, with nobody unnamed in it.
+11. **The final went out before the newest gate was run.** M4 came to main at 19:07 on 28 Dec; the final was sent on 29 Dec from an older checkout (lesson 321.9, again). Measured after: the film acts 49 % of its time (40 needed), and six lines of Mike and Suzan fail, their nod lasts 0.17–0.20 s where 0.25 is asked.

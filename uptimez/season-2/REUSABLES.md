@@ -105,6 +105,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Mike Cain walks (8), smiles (6), turns (8) | cut | `S2/characters/politician/` | gag: `S2/gags/politician_pass.py` | walking right is blue, left is red |
 | Mike burning, also as a loop | clip | `S2/episodes/inserts/word-of-mouth/runway_cain/mike_burning.webm`, `mike_burning_loop.webm` there | | wet Mike exists only at the table |
 | Mike walks away with the bag | clip | `S2/episodes/running-gags/client_walks/cain_back_diag/` @act-1 | as the Client's walks | **not in main** |
+| Mike and Suzan at the terrace table: 32 emotions, any Suzan with any Mike (01–24); Ruby's hand on his shoulder (C1–C4); his foot and the bag (B1–B6) | paint | `S2/episodes/inserts/next-table/` `emotions/`, `c/`, `b/` | `pic('E20')` in `film.py` there | never two Suzans in a row in one shot (her hair does not turn); 26–28 have scribbled fingers |
+| A table that reacts: glasses hop at a kick or a fist, wine trembles, a drop on Mike's temple | code | the same folder, `heads.py` `shake`, `thump`, `wine`, `sweat` | on those pictures | places are typed for this table |
 | Mike Cain bald, hugging the bag; his wig alone; the bag with YES. | cut | `PH/cain_gemini/debate_v1/` | `C/src/cain_gags.py` `cut(name)`, `put(…)` | bald only with the bag in his arms, cut at the shins |
 | Suzan walks with the suitcase, both ways | clip | `S2/runway/reusable/suzan-walk/` | ground moves 12.27 px a frame at 720 wide | no stop, no turn; Suzan seated and the voters: `S2/ruby-tv/02-suzan/film/gemini/` |
 | DJ Jay: poses, faces, mouths, set, props | paint + code | `S2/dj-jay/01-corporate-paradise/film/` | list in its README; comments are Lithuanian | his moving clips are with Tomas |
@@ -165,6 +167,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Name strap on a live call or a TV in a room | `S2/episodes/01-breaking/e01_bubbles.py` | `strap`, `tv_caption`; live pictures only |
 | Lips by drawn shapes | `A/src/iwry_mouths.py`; `docs/rules-lipsync.md` | shapes M C E A O U F |
 | Lips from the voice's own sound times, Ruby and Otto | `S2/ruby-tv/01-otto/film/lips.py`, `times.py` beside it | `Say(…).pose(t)` |
+| Mike and Suzan speak on Tomas's pictures: 13 mouths in their style, a nod of head and hair, blinks | `S2/episodes/inserts/next-table/heads.py` | `speak(k, picture, Line(…), t)`; pictures S1 S4 S26, M1 M2 M20 only; a new picture needs its `G`, `NOSE`, `EYES` |
+| Ruby's head nods with hair and earring | the same, `turn_ruby` | her terrace pictures (RC) only |
 | Mouths on a painted still | `S2/episodes/01-breaking/e01_lips.py`; `S2/episodes/running-gags/gemini_talk.py` @act-1 | the second **not in main** |
 | Gates | `A/src/speech_gate.py`, `A/src/set_gate.py`, `A/src/hand_gate.py`, `A/src/phone_gate.py`, `S2/runway/reusable/live-captions/zonegate.py`, `S2/split/ruby_season_gate.py`; animator `tools/motion_gate.py`, `tools/loop_gate.py` | a fault is a stop |
 

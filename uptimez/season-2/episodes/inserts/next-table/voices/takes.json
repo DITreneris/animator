@@ -1,0 +1,107 @@
+{
+ "mayor": {
+  "voice": "af_sarah",
+  "speed": 1.05,
+  "text": "Mike Cain! Our next mayor!",
+  "dur": 1.51,
+  "heard": "Mike Kane, our next mayor."
+ },
+ "show": {
+  "voice": "af_sarah",
+  "speed": 0.95,
+  "text": "Come on my show.",
+  "dur": 1.01,
+  "heard": "Come on my show"
+ },
+ "prob": {
+  "voice": "af_sarah",
+  "speed": 0.92,
+  "text": "Bring your problems.",
+  "dur": 1.21,
+  "heard": "Bring your problems."
+ },
+ "none": {
+  "voice": "am_michael",
+  "speed": 1.05,
+  "text": "I have no problems!",
+  "dur": 1.33,
+  "heard": "I have no problems."
+ },
+ "wife": {
+  "voice": "ef_dora",
+  "speed": 0.836,
+  "text": "I'm his wife.",
+  "dur": 0.91,
+  "heard": "I'm his wife."
+ },
+ "smile": {
+  "voice": "am_michael",
+  "speed": 1.0,
+  "text": "Smile, honey.",
+  "dur": 0.92,
+  "heard": "Smile honey."
+ },
+ "am": {
+  "voice": "ef_dora",
+  "speed": 0.92,
+  "text": "I AM smiling.",
+  "dur": 0.99,
+  "heard": "I am smiling."
+ },
+ "vote": {
+  "voice": "am_michael",
+  "speed": 1.05,
+  "text": "Yes! Vote for me!",
+  "dur": 1.16,
+  "heard": "Yes, vote for me."
+ },
+ "know": {
+  "voice": "af_sarah",
+  "speed": 1.05,
+  "text": "You two know each other?",
+  "dur": 1.13,
+  "heard": "You two know each other."
+ },
+ "no_c": {
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "text": "No!",
+  "dur": 0.55,
+  "heard": "No"
+ },
+ "no_m": {
+  "voice": "am_michael",
+  "speed": 1.0,
+  "text": "No!",
+  "dur": 0.54,
+  "heard": "No"
+ },
+ "tip": {
+  "voice": "af_sarah",
+  "speed": 0.9309999999999999,
+  "text": "Ooh! A big tipper!",
+  "dur": 1.06,
+  "heard": "Oolabig Tipper"
+ },
+ "windy": {
+  "voice": "am_michael",
+  "speed": 1.0,
+  "text": "It's windy!",
+  "dur": 0.79,
+  "heard": "It's windy."
+ },
+ "her": {
+  "voice": "af_sarah",
+  "speed": 1.05,
+  "text": "Bring her too!",
+  "dur": 0.83,
+  "heard": "Bring her two."
+ },
+ "smile2": {
+  "voice": "ef_dora",
+  "speed": 0.88,
+  "text": "Smile, honey.",
+  "dur": 0.99,
+  "heard": "Smile, honey."
+ }
+}
