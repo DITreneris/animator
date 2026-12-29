@@ -2,7 +2,7 @@
 
 Film v25: 68.5 s, 1080×1920, a loop, approved by Tomas 29 Dec ("tinka"). Built by `src/ps_master10.py`; the mp4 is not committed. Cover: `covers/ps_14_cover_B_v2.png` (`src/thumb_ps14.py`).
 
-Texts below: proposed 29 Dec, after two titles Tomas refused (whose boss? is the line the news?); his word is still needed.
+Texts below: approved with the merge, 29 Dec, after two titles Tomas refused (whose boss? is the line the news?).
 
 ## Title
 The Boss Told Everyone to Pick a Side. Bad Idea.
