@@ -80,6 +80,8 @@ The test before anything is drawn, in one line each:
 22. **No face and no limb is drawn or bent by code for a cover.** First the character sheet, then the library: Cain's smile
     with his eyes up was already on `SOT_politician_v2.png`, Ruby with whole arms is R01 (lesson 319).
 23. **The painted set goes, the people stay.** Figures cut from a Gemini painting onto a plain wall: the evening colours, rails, windows and glows go by colour, an outline stays only beside what it outlines, dark hair gets its own box. Look at every edge at 2x: my trimming box had cut Ruby's elbow (`cover_e03_v1.py`, `matte`; lesson 320).
+24. **A headline the face denies.** I AM SMILING. over grinding teeth: a stranger gets the joke without the film. Look among the script's lines for the one the picture contradicts, before thinking of a new one (lesson 324).
+25. **A thing on a cover stands on something.** A money bag laid over a table's front floats. Put it on the table top or on the floor, and take away what it would cut in half.
 
 ## 1b. Title and description (YouTube, TikTok)
 

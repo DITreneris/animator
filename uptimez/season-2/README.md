@@ -47,7 +47,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 |---|---|---|
 | *Follow the Money* | **in work** (being reworked past the pushed cut) | up to v5 on `uptimez-s2-act-1`, `episodes/inserts/follow-the-money/`; later cuts local |
 | The money recording (own short after E05) | **in work** (14 s draft, waits for his notes) | its frames and voices: `reusable/e05-cut-shots/`; the draft is local |
-| *The Next Table* (Suzan and Cain on the terrace) | script; the film and one line are his, the shots a *proposal* | project doc `kaimyninis-staliukas-scenarijus-v1.md` |
+| *The Next Table* (Suzan and Cain on the terrace) | **closed** (29 Dec, 29.9 s loop, cover A); out after *Follow the Money*, before *The Debate* | `episodes/inserts/next-table/next-table-release-v1.md` |
 | DJ Jay 1, *Corporate Paradise* | **closed** | `dj-jay/01-corporate-paradise/` |
 | DJ Jay 2, Flora is jealous | **in work** (draft v6, polish) | project doc `dj-jay-2-flora-pavydi-v1.md`; local |
 | Sofía's clip, *Bug in My Sobriety* | **in work**: 1080 exported, cover A waits for his "tinka" | project doc `sofia-klipas-koncepcija-v1.md`; local |
@@ -80,6 +80,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 - E04 before *Be My Guest*, where Benny has already paid Don.
 - *Vote for Cain* and Ruby TV 2 before *Follow the Money*, which shows both on a TV.
 - *Follow the Money* before *Crisis Management* (the open bag), *The Next Table* and *The Official Photo*.
+- *The Next Table* before *The Debate*: Ruby invites Mike to her show there (Tomas, 27 Dec).
 - *Dr. Otto* before *Toothgate* (the tooth); *The Official Photo* before *The Fifth Floor*; that before *The Wrong Floor*.
 - *Hero Saves Two* before DJ Jay 1 (its blast is on his TV); Sofía's clip before DJ Jay 2, which reviews it.
 - *LOST COUNT* and *WHAT DOOR?* before E12, while the club is still the Golden Lion (plan).

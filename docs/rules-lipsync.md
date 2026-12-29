@@ -28,6 +28,13 @@ Before the first video, list every line of the film: who, which shot, which func
 - The moving mouth is drawn AFTER any face wrapper, or a stock expression paints over it (lesson 272). Test every face a speaker uses: one that ignores the spoken mouth hides for months (lesson 352's "smug").
 - The listener's mouth is shut: a static open "panic" mouth reads as talking (lesson 173).
 
+## 1b. Where a drawn mouth sits (29 Dec, lesson 324)
+
+- Its upper edge keeps a gap under the nose, its lower edge stays above the chin's fold. The corners of the grin it replaces are no anchor: they are high, and a narrow or round shape hung from them climbs onto the nose.
+- Per picture, three numbers: the nose's lower edge, the gap, the chin (`NOSE` in `uptimez/season-2/episodes/inserts/next-table/heads.py`). If a wide-open shape does not fit between them, the opening shrinks, not the gap.
+- Check every frame of every line, not a sample: print the smallest gap per line, then look at o, u and the shut mouth at full size beside the original picture.
+- The head nods with all of its hair and its earrings, or it does not nod.
+
 ## 2. Timing (30 fps)
 
 - The mouth leads the sound by 2 frames; 3–4 on a stressed word (BOLD, VIRAL, NO). Picture early is the safe side: sound early is noticed from about 45 ms, sound late only from about 125 ms (ITU-R BT.1359).
