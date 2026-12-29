@@ -86,6 +86,8 @@ The test before anything is drawn, in one line each:
 27. **An innocent gesture beats a loud picture.** The witness who waves hello was picked over the shouting headline and over the money. Keep the waving hand whole when the figure grows.
 28. **A figure off its painted room:** flood the room's own colours from the edges up to the ink, and take the chair, the ears and the hands by the ink alone; two methods joined left no holes where one did (`cover_zoe_v1.py`, `cut`, `inked`).
 
+29. **After the last change to the film, rebuild the cover and compare it with the approved picture.** It is drawn from the film's shot, so a later lean or face changes it too (lesson 326).
+
 ## 1b. Title and description (YouTube, TikTok)
 
 Written after *Follow the Money* (27 Dec) and left on its branch, so *The Terrace* broke it the same evening (lesson 320).
@@ -94,6 +96,8 @@ Written after *Follow the Money* (27 Dec) and left on its branch, so *The Terrac
 - **Every "he", "his", "she", "they" has its person named before it, in the same text.** "Then his employee sits down": whose? Read the text as someone who has seen neither the film nor the cover. "The boss is on a romantic date, live on TV. Then an employee shows up with a contract."
 - Accurate to the film as cut, for people first; no dialogue (one quoted line at most, only if it is the hook), and no invented line; no spoiler of the last beat.
 - Shape: hook (1–2 lines), one line of context with the genre, one link (season playlist) and a subscribe line, then 2–3 hashtags; no `#Shorts` (Tomas's rule; a vertical film under 3 min is a Short by its format).
+- **First write the news in one line: who does what, and what does it cost him?** The title says that, not the tool it is done with. *Pick a Side*: the news is that a boss makes everyone choose and loses them; the tape on the floor is only the tool (lesson 326).
+- **No "my", "I" or "our" unless somebody in the film tells it.** *My Boss Taped a Line…*: "whose boss?". A pinned comment may say "your boss": it speaks to the viewer.
 - The title: a few words that sum up and make curious; never the cover's headline again. Best when it answers the cover: PERFECT. over *Worst Date on Live TV*.
 - Kept in `<film>-release-vN.md` with the pinned comment, TikTok line and two spare titles.
 

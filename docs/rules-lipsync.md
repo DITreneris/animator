@@ -65,6 +65,7 @@ A generated clip speaks the line with its own voice and timing. Keep our voice a
 ## 4. Checking
 
 - `tools/motion_gate.py --voice t0,t1,x,y,w,h` per line: the mouth box changes in 60 % of the line's frames or more.
+- At 12–15 doubled drawings a second that cannot be met (about 50 % at best). Draw the spoken parts at 30 a second and leave the rest: `spoken()` in `uptimez/src/ps_talk10.py`, used by `ps_master10.py` (lesson 326).
 - Mute test: it reads as speech, not flapping.
 
 ## Where this was learned

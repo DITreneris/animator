@@ -6,6 +6,7 @@ From *Prompt Telephone* loop v3 (lesson 285) and the practice research of 9 Dec.
 
 - Before animating any bar, and before calling a board "ready to render".
 - Run `python3 tools/motion_gate.py FILM.mp4 --cuts shots.json` on every render, the first draft included, and read its **M4** table shot by shot: act / wriggle / jump / still. M4 FAIL stops the film: no "final", no 1080, no cover, and the final is not even offered (Tomas, 28 Dec, lesson 323). A pause he chose is named with `--hold NAME`.
+- The gate is the one on `origin/main` now, not the one in this checkout: `git fetch`, `git show origin/main:tools/motion_gate.py`. `--cuts` holds the film's own cut list; run it once more without, since a flash or a camera jump read as a cut hides one shot and names another (lesson 326).
 
 ## 1. A pose change is four phases, never one lerp
 

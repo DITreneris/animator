@@ -75,6 +75,8 @@ Aim at the head and the mouth the rig drew in that frame. An audit head (feet mi
 
 The box is measured once per picture and held still. Only the tail follows the mouth. The bubble is on from the first syllable and gone one drawing after the last word. One exception (lesson 309): a sentence the action cuts in half keeps its first bubble until the second half comes. Pass signs, story props, and hands as `avoid`. On 9:16, pass `speech_gate.RAIL` in `avoid` as well: the drawer's second pass may cross a sign.
 
+When the figure is moved by a transform outside its rig (a lean, a push), the tail's tip gets the same move, and the tip's height stays inside the box's: above or below it no tail is painted (lesson 326, `ps_talk10.py`, "Invite her.").
+
 ## Before drawing
 
 1. Name the place from the table.
