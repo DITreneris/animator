@@ -244,6 +244,9 @@ def s53(t):
 
 
 # --- 5.5b: her step over the tape; his shoe stays -----------------------------------------------------------------------
+LEG_55B = [False]
+
+
 def s55b(t):
     lift = ease((t - 0.25) / 0.25) * (1 - ease((t - 0.55) / 0.25))   # her far foot steps on, away from his side
     def draw(k):
@@ -258,12 +261,15 @@ def s55b(t):
             c.save(); c.translate(x + 10 * lift * (j == 0), y + dy); c.scale(-1, 1)
             sp.heel(k, 0, 0, s, tape=False)
             c.restore()
-        e.cut(k, [(150, -10), (470, -10), (480, 120), (420, 140), (330, 150), (230, 140), (160, 120)], (0.97, 0.95, 0.90), lw=2.6)
+        if LEG_55B[0]:                                       # opt-in (28 Dec): her near leg runs on up under the skirt (it began in the air)
+            e.cut(k, [(432, 40), (497, 40), (508, 216), (441, 208)], (0.17, 0.16, 0.19), shadow=False, lw=2.4)
+            c.set_source_rgb(0.17, 0.16, 0.19); c.new_path(); c.move_to(441, 200); c.line_to(504, 206); c.line_to(506, 224); c.line_to(442, 216); c.close_path(); c.fill()
+        e.cut(k, [(150, -10), (512 if LEG_55B[0] else 470, -10), (528 if LEG_55B[0] else 480, 124 if LEG_55B[0] else 120), (420, 140), (330, 150), (230, 140), (160, 120)], (0.97, 0.95, 0.90), lw=2.6)
         c.set_source_rgb(0.80, 0.76, 0.66); c.set_line_width(2); c.move_to(320, 0); c.line_to(318, 146); c.stroke()
         e.don_foot_55b(k)
         e.kit.text(k, "DON", 60, 600, 30, e.INK)
         if pss.DAD_MARK[0]:                                  # her side named: she is on DAD's
-            e.kit.text(k, "DAD", 440, 600, 30, e.INK)
+            e.kit.text(k, "DAD", 314 if LEG_55B[0] else 440, 600, 30, e.INK)
         return {}
     return ps.S("5.5b", "screen", draw=draw)
 

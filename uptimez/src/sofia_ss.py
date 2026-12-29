@@ -27,6 +27,7 @@ PULLED = [False]                                           # v3, opt-in (Daddy's
 PENCIL = [False]                                           # v4, opt-in (Daddy's Home): a longer, narrower skirt. sofia_ss_v3.py is pinned
 STILETTO = [None]                                          # v5, opt-in (Pick a Side): a heel colour -> black patent stilettos with that heel; sofia_ss_v4.py is pinned
 SLEEK = [False]                                            # v5, opt-in (Pick a Side): pulled-back hair with one long shine, not three strokes
+SHOE_PAIR = [False]
 LEGS = [None]                                              # v6, opt-in (Pick a Side, motion test K): ((dx, lift), (dx, lift)) per leg,
                                                            # screen-left leg first, set by the caller (a planted-foot gait); None as before
 GLOSS = [True]                                             # opt-in off (season 2, the TV host): no white gloss stroke on the lips;
@@ -131,7 +132,8 @@ def sofia(k, x, feet, s=1.0, pose="stand", face_kind="neutral", look=(0, 0), lag
         if STILETTO[0]:                                    # v5: a thin heel in its colour, a patent shine on the toe
             cut(k, [(sx_ - o * 8.5, -12), (sx_ - o * 3.0, -12), (sx_ - o * 5.0, 1), (sx_ - o * 7.2, 1)], STILETTO[0],
                 shadow=False, lw=1.4)                      # taller and wider than a pump's heel, so the gold glints
-            cut(k, [(sx_ - 6, -14), (sx_ + 6, -14), (sx_ + 6 + o * 12, 0), (sx_ + o * 2, 0), (sx_ - 6, -7)], PUMPS,
+            m_ = o if SHOE_PAIR[0] else 1                      # opt-in: the left shoe is the right one mirrored (it was a broken wedge)
+            cut(k, [(sx_ - m_ * 6, -14), (sx_ + m_ * 6, -14), (sx_ + m_ * 6 + o * 12, 0), (sx_ + o * 2, 0), (sx_ - m_ * 6, -7)], PUMPS,
                 shadow=False, lw=1.8)
             c.set_source_rgba(1, 1, 1, 0.75); c.set_line_width(1.6); c.set_line_cap(1)
             c.move_to(sx_ + o * 4, -9); c.line_to(sx_ + o * 9, -4); c.stroke()

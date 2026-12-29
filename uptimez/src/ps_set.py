@@ -146,14 +146,17 @@ def behind_glass(k, x=100, lit=False):
     c.restore()
 
 
+TORN_ROT = [0.55]                                           # the torn rail's hang; opt-in (28 Dec, ps_frame): steeper, off the guard's head
+
+
 def blinds(k, state="up", u=1.0, seed=4900, cords=True):
     c = k.c
     top = GY0 - 10
     if state == "torn":                                       # the rail hangs from its left bracket; no slats
-        c.save(); c.translate(GX0 - 6, top); c.rotate(0.55)
+        c.save(); c.translate(GX0 - 6, top); c.rotate(TORN_ROT[0])
         for i, (dx, dy, a) in enumerate(((30, 14, 0.10), (62, 26, -0.18), (96, 16, 0.30))):   # 3 crooked slats left on it
-            c.save(); c.translate(dx, dy); c.rotate(a - 0.55)
-            rect(k, -26, -3, 52, 7, SLAT, seed + 20 + i, shadow=False, lw=1.4)
+            c.save(); c.translate(dx, dy if TORN_ROT[0] < 1 else -12); c.rotate(a - TORN_ROT[0])
+            rect(k, -26 if TORN_ROT[0] < 1 else -15, -3, 52 if TORN_ROT[0] < 1 else 30, 7, SLAT, seed + 20 + i, shadow=False, lw=1.4)
             c.restore()
         rect(k, 0, 0, GW + 12, 11, RAIL, seed, shadow=False, lw=2)
         c.restore()
@@ -256,6 +259,9 @@ DAD_AT = [(46, 105, 0.8)]                                    # (dx from the tape
 SPIN = [None]                                                # opt-in (the film, 2.2): 0..1 the spin; None = as the board
 
 
+SPIN_ARCS = []                                               # opt-in (Pick a Side v9): the spin's strokes, off his pushing hand
+
+
 def throne(k, spun=False, card=False):
     """spun: seen from behind (2.2 on), the price tag's blank back, the robot's card on the back (card: from 2.1b)."""
     x, feet, s = THRONE
@@ -271,7 +277,7 @@ def throne(k, spun=False, card=False):
         if 0.05 < u < 0.95:
             c.set_source_rgb(*INK); c.set_line_width(2.6); c.set_line_cap(1)
             for i, yy in enumerate((feet - 300 * s, feet - 200 * s, feet - 100 * s)):
-                c.new_path(); c.arc(x, yy, 120 * s, math.pi * (0.15 + 0.1 * i), math.pi * (0.55 + 0.1 * i)); c.stroke()
+                a0, a1 = SPIN_ARCS[i] if SPIN_ARCS else (0.15 + 0.1 * i, 0.55 + 0.1 * i); c.new_path(); c.arc(x, yy, 120 * s, math.pi * a0, math.pi * a1); c.stroke()
             c.set_line_cap(0)
         price_tag(k, x + 56 * s * sx, feet - 432 * s, s * 2.4, back=u >= 0.5, swing=0.18 + 0.45 * math.sin(math.pi * u))
         return o
