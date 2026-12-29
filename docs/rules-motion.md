@@ -86,6 +86,15 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - Before the stills, list every such line with the second at which the thing is seen. An empty cell is a missing shot.
 - A change of feeling is several faces in a row (about 30 frames for a big one), ending in the action it causes.
 
+## 5g. Figures from drawings and clips (29 Dec, lesson 325)
+
+- No code bends a painted arm, elbow, neck or head. Movement comes from another drawing or from a clip; code only shows, moves or scales a whole figure.
+- After a sway or a wobble is taken out, check that the head still lives. A head that stands over a moving hand reads as glued on.
+- **A clip on green:** the library's own pose (short sleeves, both hands whole) on one flat green, one picture and one short prompt; "head, hair and arms move together, the feet stay, the background stays flat green". Our set goes behind her in code, sharp and still.
+- The key: smooth the green difference before cutting (a clip's colour is half size), take the green out of the edges, keep only the largest figure, clear the specks between fingers. Look at the hands, the hair and every join at 1080.
+- Step through the whole clip first and list the bad frames (a broken palm, a smear, an arm that drops). They are not shown.
+- For a loop, let one clip say the film's last line and then its first.
+
 ## 6. Checking
 
 1. The board of stills checks staging only.
@@ -96,4 +105,4 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 
 ## Where this was learned
 
-Lessons 285, 309, 311, 312, 316, 317, 318. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
+Lessons 285, 309, 311, 312, 316, 317, 318, 325. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
