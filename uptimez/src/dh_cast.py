@@ -306,6 +306,8 @@ AIM_LOG = []
 FRONT_HAND_ROT = [0.0]                                       # opt-in: the front hand bent at the wrist (radians, in rig space)
 
 
+CUFF_AT = [None]                                             # opt-in (Pick a Side, 28 Dec): the cuff at the sleeve's very end, this far from the hand's point, and no coded finger strokes: a painted hand follows it
+
 def _rot(d, a):
     return (d[0] * math.cos(a) - d[1] * math.sin(a), d[0] * math.sin(a) + d[1] * math.cos(a)) if a else d
 
@@ -394,10 +396,10 @@ def _heavy(k, x, feet, s, kind, pose, look, seed, flip, mouth, case):
         if kind == "guard":                                                                  # a white cuff
             ex, ey = sx_ + _d(u)[0] * LN1, sy_ + _d(u)[1] * LN1
             ux, uy = (hx - ex) / LN2, (hy_ - ey) / LN2; px, py = -uy, ux
-            wx, wy = hx - ux * (co.HAND + 1), hy_ - uy * (co.HAND + 1)
+            q_ = co.HAND + 1 if CUFF_AT[0] is None else CUFF_AT[0]; wx, wy = hx - ux * q_, hy_ - uy * q_
             cut(k, [(wx + px * 19 - ux * 6, wy + py * 19 - uy * 6), (wx + px * 18, wy + py * 18), (wx - px * 18, wy - py * 18),
                     (wx - px * 19 - ux * 6, wy - py * 19 - uy * 6)], co.SHIRT, shadow=False, lw=1.8)
-        if kind == "guard" and side == 1 and not hook:                                       # v3: the gripping hand has fingers (not on a
+        if kind == "guard" and side == 1 and not hook and CUFF_AT[0] is None:                                       # v3: the gripping hand has fingers (not on a
                                                              # hands_ps hand: the three strokes crossed every shape at the nose, review 26 Nov)
             c.set_source_rgb(*INK); c.set_line_width(1.8); c.set_line_cap(1)
             for i in (-1, 0, 1):

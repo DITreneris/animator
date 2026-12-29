@@ -95,6 +95,7 @@ def _cap(c, pts, t, col, lw=2.0):
 
 ROLL_GRIP = [0]                                              # opt-in: rig units the roll hangs under the fist (0 = round it)
 LEG = [None]
+LEG_SHOE = [None]                                           # opt-in (Pick a Side v10): both shoes in don_v4's own brown
 
 
 def _legs(k, x, feet, s, u):
@@ -103,9 +104,22 @@ def _legs(k, x, feet, s, u):
     c = k.c
     c.save(); c.translate(x, feet); c.scale(s, s)
     w = WAIST_Y
-    cut(k, [(-45, w), (2, w), (-2, -10), (-47, -10)], dv.KHAKI, shadow=False, lw=2)          # the planted leg
-    e_ = 3 if LEG[0] and LEG[0].get("wide") else 0        # opt-in: the standing shoe 10 % wider (the weight is on it)
-    cut(k, [(-50 - e_, -12), (2 + e_, -12), (4 + e_, 2), (-52 - e_, 2)], (0.24, 0.18, 0.13), shadow=False, lw=2)   # its shoe
+    if not (LEG[0] and LEG[0].get("box")):
+        cut(k, [(-45, w), (2, w), (-2, -10), (-47, -10)], dv.KHAKI, shadow=False, lw=2)          # the planted leg
+        e_ = 3 if LEG[0] and LEG[0].get("wide") else 0        # opt-in: the standing shoe 10 % wider (the weight is on it)
+        cut(k, [(-50 - e_, -12), (2 + e_, -12), (4 + e_, 2), (-52 - e_, 2)], LEG_SHOE[0] or (0.24, 0.18, 0.13), shadow=False, lw=2)   # its shoe
+    if LEG[0] and LEG[0].get("box"):                         # opt-in (Pick a Side v17, three cold viewers of three: "a sausage, come off the hip"): his own box
+        th = math.radians(LEG[0]["box"]) * u; L = -23 - w; cx, cy = 25 + L * math.sin(th), w + L * math.cos(th)      # trouser leg, swung out whole from the hip, his own shoe on its end
+        px, py = math.cos(th), -math.sin(th)
+        c.set_source_rgba(0, 0, 0, 0.12); c.save(); c.translate(cx + 6, 3); c.scale(1, 0.2); c.new_path(); c.arc(0, 0, 30, 0, 2 * math.pi); c.restore(); c.fill()
+        cut(k, [(0, w), (50, w), (cx + 25 * px, cy + 25 * py), (cx - 25 * px, cy - 25 * py)], dv.KHAKI, shadow=False, lw=2)
+        cut(k, [(-50, w), (1, w), (-3, -23), (-48, -20)], dv.KHAKI, shadow=False, lw=2)
+        sh_ = LEG_SHOE[0] or (0.24, 0.18, 0.13); cut(k, [(-47, -21), (-5, -24), (-4, -1), (-53, 0)], sh_, shadow=False, lw=2)      # the shoes he stands in
+        c.save(); c.translate(cx, cy); c.rotate(-th); cut(k, [(-22, -3), (21, 0), (28, 21), (-22, 22)], sh_, shadow=False, lw=2); c.restore()
+        c.set_source_rgb(*dv.KHAKI); c.rectangle(-48.6, w - 4, 97, 16); c.fill()              # one pair of trousers: no seam under the belt
+        c.set_source_rgb(*INK); c.set_line_width(2); c.set_line_cap(1)
+        c.move_to(-50, w - 4); c.line_to(-50, w + 14); c.move_to(50, w - 4); c.line_to(50, w); c.stroke(); c.set_line_cap(0)
+        c.restore(); return
     lift = 44 * u
     kx, ky = 30 + 34 * u, w + 30 - 8 * u                                                      # the knee
     ax, ay = kx + 16 * u, -16 - lift                                                          # the ankle
@@ -124,7 +138,7 @@ def _legs(k, x, feet, s, u):
     c.new_path()                                                                              # the shoe, side on, toes right
     c.move_to(ax - 18, ay - 6); c.line_to(ax + 14, ay - 8); c.curve_to(ax + 40, ay - 6, ax + 52, ay + 4, ax + 50, ay + 14)
     c.line_to(ax - 20, ay + 14); c.close_path()
-    c.set_source_rgb(0.24, 0.18, 0.13); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2); c.stroke()
+    c.set_source_rgb(*(LEG_SHOE[0] or (0.24, 0.18, 0.13))); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(2); c.stroke()
     if not (L_ and L_.get("nohem")):                       # (review 26 Nov: the hem's own shape read as "an extra joint")
         _cap(c, [(ax - 18, ay - 10), (ax + 16, ay - 12)], 10, dv.KHAKI)                      # the hem over it
     if L_:

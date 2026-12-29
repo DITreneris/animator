@@ -395,6 +395,9 @@ def face_draw(k, x, y, face, look, glasses=False, seed=0):
     elif face == "smug" or face == "pleased" or face == "grin":
         c.move_to(-26, y - 16); c.line_to(-9, y - 18); c.stroke()
         c.move_to(9, y - 18); c.line_to(26, y - 16); c.stroke()
+    elif face == "crushed":                                      # opt-in (Pick a Side v10): white eyes, the brows' inner ends up, the mouth down
+        c.move_to(-29, y - 15); c.line_to(-10, y - 23); c.stroke()
+        c.move_to(10, y - 23); c.line_to(29, y - 15); c.stroke()
     elif face == "hard":                                         # down hard toward the nose, level, heavy
         c.set_line_width(5)
         c.move_to(-27, y - 20); c.line_to(-8, y - 13); c.stroke()
@@ -420,6 +423,8 @@ def face_draw(k, x, y, face, look, glasses=False, seed=0):
         c.stroke()
     elif face == "smug":
         c.move_to(-12, my); c.curve_to(-4, my + 4, 6, my + 2, 14, my - 6); c.stroke()
+    elif face == "crushed":
+        c.arc(0, my + 9, 12, 1.18 * math.pi, 1.82 * math.pi); c.stroke()
     elif face == "confused":
         c.move_to(-12, my + 2); c.curve_to(-4, my - 4, 4, my + 6, 12, my); c.stroke()
     else:

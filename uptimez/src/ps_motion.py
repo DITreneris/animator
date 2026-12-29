@@ -203,6 +203,7 @@ def tape_part(c, d):
     c.set_source_rgb(*pss_.TAPE); c.fill_preserve(); c.set_source_rgb(0.30, 0.22, 0.02); c.set_line_width(2.4); c.stroke()
 
 
+RIP_LINES = [True]                                           # Pick a Side v9: off (they ran over Pam's and Mom's hands)
 DD = 300                                                     # v1b: Don this far forward, so the floor between shows the rip
 
 
@@ -237,7 +238,7 @@ def shot_D(t):
             for col, w in ((INK, 11), (pss.TAPE, 8)):
                 c.set_source_rgb(*col); c.set_line_width(w); c.new_path(); c.move_to(hx, hy)
                 c.curve_to(hx + 4, hy + 40, fx_ - 4, fy_ - 20, fx_, fy_); c.stroke()
-            if 0.25 < t < 0.75:                              # it rips: speed lines behind the front, along the tape
+            if 0.25 < t < 0.75 and RIP_LINES[0]:             # it rips: speed lines behind the front, along the tape
                 c.set_source_rgb(*INK); c.set_line_width(2.6); c.set_line_cap(1)
                 for dx in (-30, 30):
                     c.move_to(ps.tape_x(front - 50) + dx, F + front - 50); c.line_to(fx_ + dx * 1.2, fy_ - 8); c.stroke()
