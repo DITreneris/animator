@@ -62,11 +62,27 @@ A generated clip speaks the line with its own voice and timing. Keep our voice a
 4. The table may slow the clip to about a third and speed it up 2.5 times, no more: beyond that the head and hands move strangely. Then order the line again.
 5. It measures timing, not looks, and it is not a listen: Tomas judges the lips with the sound on.
 
+## 3c. A clip's own mouths, one per sound (30 Dec, lesson 333)
+
+When the clip says other words, or its mouths are wrong for ours, keep its body and change only the mouth:
+
+1. A letter for every film frame of the line (`SAY`), from the phoneme times and the sound: hiss, hum, burst, silence.
+2. For each letter one frame of the same character's clip in the same mood (`LIB`); for a held vowel two to seven neighbouring frames (`RUN`): it opens, holds, closes.
+3. Only the mouth is taken, laid by the nose. The patch is as big as the widest mouth it has to cover, clear of the chin line and the nose.
+4. Lips shut on m, b, p, and in every frame without a line (`hush`).
+
+Code: `uptimez/season-2/episodes/inserts/word-of-mouth/wom_04_mouths.py`.
+
 ## 4. Checking
 
 - `tools/motion_gate.py --voice t0,t1,x,y,w,h` per line: the mouth box changes in 60 % of the line's frames or more.
 - At 12–15 doubled drawings a second that cannot be met (about 50 % at best). Draw the spoken parts at 30 a second and leave the rest: `spoken()` in `uptimez/src/ps_talk10.py`, used by `ps_master10.py` (lesson 326).
 - Mute test: it reads as speech, not flapping.
+
+## 4b. The grid, before any draft goes out (30 Dec, lesson 333)
+
+The gate says that a mouth moves, not that it speaks. One sheet per character: every frame of every line plus two before and five after, cut to the mouth, numbered, with a loudness bar under it. Look for: an open mouth over an empty bar, m, b, p that are not shut, one shape held over several bars, a shadow of the old mouth. Tool: `python3 tools/mouth_grid.py`.
+The 60 % is judged on the film's own frame rate: 30 fps made from 24 costs about a fifth of it.
 
 ## Where this was learned
 

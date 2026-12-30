@@ -2272,3 +2272,25 @@ The bag travels from the club, through the office, to a man hiding behind his ow
 
 #UptimeZ #AnimatedComedy
 ```
+
+## 333. *The Official Photo* (Word of Mouth #4): mouths that moved and did not speak, "no fault found" with half the check not run, and what a close shot showed (28–30 Dec)
+
+**What happened.** The mouth gate was green and Tomas wrote "fix ALL the mouths, look at them again with a grid, pixel by pixel". He was right: Cain's mouth stood wide open through whole lines and in the silences, Ruby's was shut during "politician", Vale had no b in "Obviously". Later the same morning I called the final "no errors found" with the mouths and the jumps not checked; the full run opened two real faults.
+
+1. **The mouth gate counts movement, not speech.** Before a draft goes out: one contact sheet per character, every film frame of every line, the frame number and a loudness bar under it (rules-lipsync 4b). The faults were visible in the first look.
+2. **One letter per film frame.** A table per line, written from the phoneme times and the sound itself, and per letter one frame of the character's OWN clip. The mouth is laid by the nose. No drawn mouth, no new clip (`wom_04_mouths.py`).
+3. **Shut on m, b, p, and shut in silence,** also between two lines and in the close-up of the loop: a clip goes on talking when our line is over.
+4. **The patch covers the mouth that was there, not the one that comes.** A shut mouth over a wide one left its lower lip as a red shadow. Try the patch on every base frame, at 2x.
+5. **A held vowel opens, holds and closes** through neighbouring frames of the clip. One frame held for six is a hole in the face.
+6. **`animation_check.py` with a part NOT RUN is not a result.** Give it `--voice` for every line and `--cuts` with the real shots, open every place it names, then speak. Its FAIL can be right and harmless (bubbles, a wig in the air); say which ones were opened.
+7. **30 fps out of a 24 fps film** repeats every fourth frame, so a line loses about a fifth of its mouth changes (71 % to 59 %). Judge the mouths on the 24 fps film and say so. A camera move is drawn anew at 30.
+8. **Declare the shots.** Undeclared, a 24 s take hid a first 3.5 s in which nobody moved. With the real shots in `--cuts` it showed at once, and the opening became a close-up of Ruby.
+9. **A close shot shows what the wide hid:** a man who only moved his mouth, the white of another frame's eye by his ear, a ragged wrist. After every new close shot, go through its frames as if they were new drawings.
+10. **A shout is a body.** "Not the hair!": a small squash, then he stretches up from the desk on the stressed word and settles; the hand and the desk line stay (`YELL`).
+11. **Where to go close:** on the first word of the joke, and out of it on the act (the wig flies in the wide, and looks bigger). Not where the joke needs two things in the picture (LIVE, the name and the man).
+12. **A pose jump between two clip frames has its in-betweens in the clip.** Twice they were there and I had skipped them.
+13. **A request gets an answer on screen.** "Clear my name, Vale!" was followed by painting; Tomas missed an "OK." It took 0.9 s and gave Cain his grin over the money.
+14. **The loop through a face:** the film starts and ends on the same close picture, so the join is one picture and the first second is a person who speaks.
+15. **A cover's test: cover the words with a hand.** My first one had a neat wig a little raised: with the words away, a man touching a man's temple. In the second the wig is off, its lining shows and the bald man looks up at it (rules-covers 33).
+16. **Memory:** two render workers were killed near frame 412 and the pool hung in silence. `maxtasksperchild=12`; after a crash count the frames.
+

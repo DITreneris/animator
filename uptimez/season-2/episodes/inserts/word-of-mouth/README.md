@@ -1,6 +1,6 @@
 # Word of Mouth: Ruby and Mr. Vale's spin-off (UptimeZ season 2)
 
-How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Eight films are finished (29 Dec 2026).**
+How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Nine films are finished (30 Dec 2026).**
 New here? This page, then [`next/README.md`](next/README.md) (what comes now), then
 [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (the story).
 
@@ -16,13 +16,14 @@ New here? This page, then [`next/README.md`](next/README.md) (what comes now), t
 | *Toothgate* (#2, E05 to E06; a seamless loop) | 27.3 s | `wom_02_cut_v1.py` | `next/2-toothgate-v3.md` | `voices02/` | `covers/cover_toothgate_A_v2.png` | `scripts/wom-02-toothgate-release-v1.md` |
 | *Crisis Management* (#3, E06 to E07, after *Follow the Money*; a loop) | 50.0 s | `wom_03_film_v1.py` | `next/3-crisis-management-v3.md` | `voices03/` | `covers/cover_crisis_B_v1.png` | `scripts/wom-03-crisis-management-release-v1.md` |
 | *Anonymous* (Zoe; after *Follow the Money*, before *The Official Photo*; a loop) | 34.0 s | `wom_zoe_film_v1.py` | "Anonymous" below | `voices_zoe/` | `covers/cover_zoe_D_v2.png` | `scripts/wom-zoe-anonymous-release-v1.md` |
+| *The Official Photo* (#4, after *Anonymous*; a loop) | 33.6 s | `wom_04_film.py`, then `wom_04_sound.py`, `wom_04_master_v1.py` | "The Official Photo" below | `voices04/` | `covers/cover_photo_A_v1.png` or `_v2.png`: Tomas has not picked | `scripts/wom-04-the-official-photo-release-v1.md` |
 
 The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
 first lines say how. `board/` is made by scripts and is not in git either.
 
 ## Next films, in order
 
-*Crisis Management* → *Anonymous* (finished) → *BAGELS* (after E08, `scripts/wom-03-bagels-script-v1.md`) → *The Official Photo* (before E10) → *The Fifth Floor* (with *At Three*) →
+*Crisis Management* → *Anonymous* (finished) → *BAGELS* (after E08, `scripts/wom-03-bagels-script-v1.md`) → *The Official Photo* (finished) → *The Fifth Floor* (with *At Three*) →
 *The Wrong Floor* (after E18). Plans, state and what blocks each: [`next/README.md`](next/README.md).
 
 *Flora*, *Golden Lion*, *Found.*, *Lucky Cat* are Vale's other clients: scripts v1 in `scripts/`, no date.
@@ -106,3 +107,19 @@ The story: Ruby's show promises a scandal, a politician for sale. Zoe photograph
 Parts: `wom_zoe_board_v1.py` the stills, `wom_zoe_studio_v1.py` Zoe in the armchair, `wom_zoe_voices.py` the voices, `wom_zoe_green.py` Ruby's R01 on green for the next clip, `wom_zoe_plate.py` the empty studio. Pictures in `wom_zoe/`: `kiosk/`, `studio/`, `shrug/`, `family/` (Gemini drawings), `handover/` (Tomas's clip of the DOWNTIME scene).
 **Reusable:** `ruby_green_poses_tomas.jpg` and the clip method (`docs/rules-motion.md` 5g), Zoe in the armchair, the Cains at breakfast.
 **Known:** M4 fails one shot, "Who is he?" (17.1–18.3 s: the mouth and the camera only); the film as a whole acts 48 %. Approved by Tomas 29 Dec 07:35, before that gate was run. Zoe's "I don't know." has held, drawn mouths (27 % in M3).
+
+## The Official Photo (Word of Mouth #4): how to rebuild the film
+The story as filmed (it replaces the plans in `next/4-the-photo-*`): Ruby, close: "This politician took the money. His name? After the break." On the photo a man with a bag; in front of it the same man, Mike Cain, with the same bag. "That's not me!" (the wig hops: it does only when he lies) "Clear my name, Vale!" "OK." Vale paints over the suit without looking: "Too red." "Too blue." "Not the hair!" "Something forgettable.": his own scarf. "Nice wig." "It's REAL!": the wig flies onto Vale. Bald Cain pushes the bag to him and slips away. LIVE: "His name is... Mr. Vale?!" "Obviously." The camera goes into Ruby, and she begins again.
+
+| Step | Command (in this folder) |
+|---|---|
+| 1. Clips to frames | Tomas's three Gemini clips, not in git, as `%04d.png`: Vale 54b in `/tmp/v54/f`, Cain 54c in `/tmp/v54c/f`, bald Cain with the bag 54d in `/tmp/v54d/f` (`gemini_generated_video_fa718e93`, `_f5977316`, `_3ba6678d.mp4`); orders and results in `../../../gemini-orders/50_official_photo.txt` |
+| 2. Voices | `wom_04_voices.py`, `wom_04_phones.py`; the wavs in `voices04/` are the picked ones |
+| 3. Pictures | `CLIP=<Crisis Management clip frames> python3 wom_04_film.py`: 805 frames, 24 fps, in `/tmp/v54/film`; `--only 10,11` some of them; `JOBS=1` if memory runs out |
+| 4. Sound | `MUSIC=both python3 wom_04_sound.py DRAFT.mp4` |
+| 5. Final | `python3 wom_04_film.py --master`, `python3 wom_04_master_v1.py OUT.mp4`: 1080x1920, 30 fps, 1008 frames |
+| 6. Covers | `cover_photo_v1.py` (the wig raised), `cover_photo_v2.py` (the wig off) |
+
+Parts: `wom_04_mouths.py` a mouth for every sound from the clips' own frames, `wom_04_dive.py` the camera into and out of Ruby, `wom_04_hop.py` the wig, `wom_04_strip.py` the news strip and LIVE, `wom_04_scene.py` and `wom_04_vale_*.py` the painting shot, `wom_04_bag_clip.py` the bag, `wom_04_open.py` the room with the TV.
+**Reusable:** clip 54d, bald Cain pushes a bag and slips away (good frames 1–36, 40–60, 98–127, 146–160; between them the arms and the bag grow); Vale paints (54b); Cain frightened, relieved, offended, his wig flies off, bald (54c); `wom_04_mouths.py` as a method (`docs/rules-lipsync.md` 3c).
+**Known:** `tools/animation_check.py` ends in FAIL: F2 on bubbles and the wig's flight (opened, no fault), M3 on 2 of 14 lines only at 30 fps, M4 on 1.2–3.5 s (Ruby talks small, Cain starts). Not tested on anyone who has not seen it.
