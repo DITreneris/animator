@@ -503,8 +503,11 @@ def install():
                 if p == "GIVE":
                     import da_set as ds
                     fn_ = lambda k_: M.whole(k_, "give", side < 0, sx, sy, col, skin, mug=ds.MUG, inside=M.COFFEE, gift=True)
+                elif p == "MUG" and GH.SHOT[0] == "5.2" and __import__("da_frame15").ON[0]:     # (30 Dec) the small cup Pam gave him
+                    import da_cup15 as C15_
+                    fn_ = lambda k_, m_=dict(MUG): C15_.arm(k_, side > 0, sx, sy, col, skin, u=m_["u"], tip=min(0.0, m_["turn"] + 12) if m_["u"] else 0.0)
                 elif p == "MUG":
-                    fn_ = lambda k_, m_=dict(MUG): M.bent(k_, "mug", side > 0, sx, sy, col, skin, turn=m_["turn"], up=m_["up"], u=m_["u"], inside=ins)
+                    fn_ = lambda k_, m_=dict(MUG): M.bent(k_, "mug", side > 0, sx, sy, col, skin, turn=m_["turn"], up=m_["up"], u=m_["u"], drop=m_.get("drop", 0.0), inside=ins)
                 else:
                     d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a))); u, f = d(a1), d(a1 + a2); fl = f[0] > 0; q_ = -1 if fl else 1
                     E_ = (u[0] * ln * q_, u[1] * ln); W_ = (E_[0] + f[0] * (ln - 6) * q_, E_[1] + f[1] * (ln - 6))

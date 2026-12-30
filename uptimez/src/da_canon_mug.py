@@ -171,7 +171,7 @@ def whole(k, n, flip, sx, sy, col, skin, mug=WHITE, inside=CHINA, gift=False):
     c = k.c; c.save(); c.translate(sx, sy); c.scale(-1 if flip else 1, 1); _place(k, n, "whole", _surf(n, "whole", col, skin, mug, inside), gift); c.restore()
 
 
-def bent(k, n, flip, sx, sy, col, skin, turn=0.0, up=(0, 0), u=0.0, W=None, E=None, over=False, mug=WHITE, inside=CHINA, gift=False, kind="unit", behind=None, grow=1.0):
+def bent(k, n, flip, sx, sy, col, skin, turn=0.0, up=(0, 0), u=0.0, drop=0.0, W=None, E=None, over=False, mug=WHITE, inside=CHINA, gift=False, kind="unit", behind=None, grow=1.0):
     """the same hand and mug in one piece, moved by the elbow and the shoulder: `turn` degrees about the elbow, `up` (rig
     units) the hand lifted, u 0..1 how far; or W, E: the wrist and the elbow given (a sheet, an insert). over: no sleeve"""
     import kit, da_canon_arms as CA
@@ -182,13 +182,16 @@ def bent(k, n, flip, sx, sy, col, skin, turn=0.0, up=(0, 0), u=0.0, W=None, E=No
     if W is None:
         l1 = math.hypot(E0[0] - Sd[0], E0[1] - Sd[1]); l2 = math.hypot(W0[0] - E0[0], W0[1] - E0[1])
         if u > 0:
-            W = (W0[0] + up[0] * u, W0[1] + up[1] * u); t_ = math.radians(e["ang"] + turn); l2 += (38 - l2) * u; E = (W[0] - l2 * math.cos(t_), W[1] - l2 * math.sin(t_))   # the forearm always straight into the painted cuff
+            W = (W0[0] + up[0] * u, W0[1] + up[1] * u); t_ = math.radians(e["ang"] + turn + drop * u); l2 += (38 - l2) * u; E = (W[0] - l2 * math.cos(t_), W[1] - l2 * math.sin(t_))   # the forearm always straight into the painted cuff
         else:
             dx, dy = W0[0] - E0[0], W0[1] - E0[1]; W = (E0[0] + dx * math.cos(a) - dy * math.sin(a), E0[1] + dx * math.sin(a) + dy * math.cos(a)); E = E0
     else:
         Sd = (0, 0); a = math.atan2(W[1] - E[1], W[0] - E[0]) - math.radians(e["ang"])
     if not over:
         CA.sleeve(k, Sd if math.hypot(*E) < 200 else (2 * E[0], 2 * E[1]), E, W, e["wide"] * z * grow, col, crease=False)
+        if drop and u > 0:                                  # the bent wrist: the sleeve's end round, no gap at the cuff
+            for r_, q_ in ((e["wide"] * z * grow / 2, kit.INK), (e["wide"] * z * grow / 2 - CA.LW, col)):
+                c.new_path(); c.arc(W[0], W[1], r_, 0, 2 * math.pi); c.set_source_rgb(*q_[:3]); c.fill()
     c.translate(*W); c.rotate(a); c.scale(grow, grow); c.translate(-W0[0], -W0[1]); behind(k, W0) if behind else None; _place(k, n, kind, _surf(n, kind, col, skin, mug, inside), gift)
     c.translate(*W0); c.rotate(math.radians(e["ang"])); h = e["wide"] * z / 2 - CA.LW / 2 / grow; c.set_source_rgb(*kit.INK); c.set_line_width(CA.LW / grow); c.set_line_cap(1)
     for v in (-h, h):                                       # the sleeve's two lines run whole into the painted cuff

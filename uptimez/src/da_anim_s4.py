@@ -263,7 +263,8 @@ def _don_street(k_, td, face, look, chin, hair, cup_up, rows_extra=(), cup_in=0,
             c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
         if crown > 0 and len(done) > 1:
             c.set_line_cap(1); c.set_line_join(1)
-            for op, col, lw in ((cairo.OPERATOR_OVER, (0.42, 0.55, 0.66, 0.95), 6.4),
+            near = __import__("da_frame15").ON[0]                          # (30 Dec: "a faint decal": a darker wet rim)
+            for op, col, lw in ((cairo.OPERATOR_OVER, (0.12, 0.27, 0.45, 1.0) if near else (0.42, 0.55, 0.66, 0.95), 8.0 if near else 6.4),
                                 (cairo.OPERATOR_CLEAR, (0, 0, 0, 1), 3.4)):   # a wet rim, then the wiped-clear channel
                 c.set_operator(op); c.set_source_rgba(*col); c.set_line_width(lw)
                 c.new_path(); c.move_to(*done[0])
@@ -337,7 +338,7 @@ def s42b_cast(t):
         # a rehearsal under his crown: Father's hard face, back to his grin, the hard face again, held
         hard = 0.2 <= td < 0.47 or td >= 0.6
         face = "hard" if hard else "smug"
-        REFLECT[0] = 0.40
+        REFLECT[0] = 0.24 if __import__("da_frame15").ON[0] else 0.40   # (30 Dec: "a second Don")
         try:
             return _don_street(k_, td, face, (-1, 0.0), 1 if hard else 0, None, 0.0, cup_in=22, fog=1.0, crown=1.0,
                                lean=LEAN)

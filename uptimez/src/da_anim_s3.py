@@ -192,6 +192,7 @@ def s32b_surface(t):
 
 
 # ---- 3.3 -------------------------------------------------------------------------------------------------------------------
+SLEEVE33 = (.66, 13)                                                # where the sleeve ends on his arm (share of its reach), its half height
 _S33 = {}                                                          # 3.3's drawings render in order
 
 
@@ -286,6 +287,13 @@ def s33_parts(t):
                 else:
                     end = (B0[0] + 30, B0[1] + 3)
                     CA.big(k_, "cpalm", (cx_ + 40 + (end[0] - cx_ - 40) * reach, end[1]), 180, 0.55, co_.SKIN, co_.SKIN)
+                import da_frame15 as FR
+                if FR.ON[0]:                                           # (29 Dec, cold test 2 of 2: "the boss's arm?") the Client's
+                    hx_ = B[0] + 30 if got else cx_ + 40 + (B0[0] + 30 - cx_ - 40) * reach   # white T-shirt sleeve, moving with it
+                    hy_ = B[1] - 12 if got else B0[1] + 3
+                    sx_ = hx_ + SLEEVE33[0] * (cx_ - B0[0] - 30)
+                    kit.cut(k_, [(sx_, hy_ - SLEEVE33[1]), (sx_ + 300, hy_ - SLEEVE33[1] - 3), (sx_ + 300, hy_ + SLEEVE33[1] + 3), (sx_ + 1, hy_ + SLEEVE33[1])],
+                            (.97, .97, .96), shadow=False, lw=2.2)
                 k_.c.restore()
                 h["mug"] = (mx0, my0 - 14, 16)
                 return h

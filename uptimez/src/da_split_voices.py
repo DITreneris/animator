@@ -43,6 +43,10 @@ LINES = [
     # 13 Dec (Tomas /grill-me, pick A): the silent Don-and-Mom shot gets an exchange
     ("d1", "15b", "5.4", "DON", "Pam is my double agent.", None, 1.0),
     ("d2", "15b", "5.4", "MOM", "Double means two, sweetheart.", None, 1.0),
+    # 30 Dec (Tomas, 15a in two parts): the rule Mom hands back to him, said first
+    ("n1", "15a2", "0.2", "DON", "Nobody crosses this line.", None, 1.0),
+    ("n2", "15a2", "0.2", "ROBOT", "Nobody?", None, 1.0),
+    ("n3", "15a2", "0.2", "DON", "Nobody!", None, 1.0),
 ]
 SPEEDS = dv.SPEEDS
 

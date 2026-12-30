@@ -33,6 +33,7 @@ _out[_i:_i + 5] = [(0.92, -0.44), (0.97, -0.40)]
 hl.POSES.setdefault("CUP_GRIP_TUCK", dict(outline=_out, lines=_cg["lines"], contacts=_cg["contacts"]))
 
 COFFEE = (0.36, 0.22, 0.12)
+DROP = 0.0     # (29 Dec) degrees the forearm hangs steeper than the hand at the sip (E10, the hand at his mouth: the elbow down by his side)
 END = [None]   # opt-in (12 Dec, the split's loop): dict(rest=0..1 the cup back on its saucer at his belt, knee=his step,
                # cam=f(cam) the camera's drop to his feet); None draws exactly as before
 
@@ -229,7 +230,7 @@ def _frame2(t):
     if aside:
         import da_canon_arms as CA
         u_ = lift * (1 - down)
-        CA.MUG.update(turn=-(12 + 6 * tip) * u_, u=u_, up=SIP, inside=COFFEE)
+        CA.MUG.update(turn=-(12 + 6 * tip) * u_, u=u_, up=SIP, inside=COFFEE, drop=DROP)
     _scene(k, WR, WL, reachL, pose, look, jig=jig, slop=slop, cup_on_saucer=on_s, tip=tip, face=face)   # (the saucer under the cup till it's clear)
     c.restore()
     return surf

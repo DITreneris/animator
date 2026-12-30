@@ -73,7 +73,12 @@ def frame(cast, cam, office=None, tag=True, clips=12, dutch=0.0, back=(), haze=0
     L.floor_world(k, cast=cast, tag=tag, clips=clips, office=office, back=back, haze=haze, throne_dx=throne_dx)
     c.restore()
     if near:
+        FR = __import__("sys").modules.get("da_frame15")            # (29 Dec) The Double Agent's closer framing: the near layer too
+        c.save()
+        if FR and FR.NOW[0]:
+            c.transform(FR.matrix(FR.NOW[0]))
         near(k, cam)
+        c.restore()
     return surf
 
 
