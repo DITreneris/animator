@@ -718,5 +718,17 @@
   },
   "angry_brows": false,
   "talk": null
+ },
+ "1161": {
+  "name": "FAKE CONFIDENCE, one eye twitching",
+  "sheet": "don_faces_extra_114-117.png",
+  "box": {
+   "cx": 226.5,
+   "cy": 238.5,
+   "w": 405.0,
+   "h": 429.0
+  },
+  "angry_brows": false,
+  "talk": null
  }
 }

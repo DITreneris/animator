@@ -60,7 +60,7 @@ BUBBLES = {
     "N3": ("DON", "Nobody!", (110, 245, 72), (112, 275), (124, 165), [(372, 455, 55)], False, None, None),
     "L2": ("ROBOT", "He pays you.", (355, 450, 28), None, (350, 412), [(92, 375, 40)], True, None, None),          # 1.3
     "L2b": ("ROBOT", "He pays you.", (552, 350, 26), None, None, [], True, (512, 350), None),                      # 1.3b
-    "L11": ("CLIENT", "Pam. We need you.", (446, 330, 34), None, None, [(152, 325, 62)], False, (396, 330), (206, 294, 380, 372)),
+    "L11": ("CLIENT", "Pam. We need you.", (500, 318, 26), None, None, [(212, 322, 62)], False, (470, 318), (280, 276, 454, 354)),     # (v17: off her face, at the door it comes from)
 }
 
 KEEP = {"15a1": ("1.1h", "s1 1.1 from 0.6 s - 1.3", "s1 1.3b-1.3b", "s2 2.1-2.1", "2.2"),
@@ -84,7 +84,15 @@ def episodes(all15a):
            "0.2": ("new", "0.2", LEN02, "s02_surface", [(TOE[0][0] + 0.18, "tik", 0.4), (TOE[1][0] + 0.2, "tik", 0.4),
                                                         (TOE[2][0] + 0.17, "tik", 0.5)], AT02)}
     h = by["1.1h"]; new["1.1h loop"] = h[:4] + ([(0.22, "tag flick", 0.35)],) + h[5:]   # (30 Dec) the ticket spins to the price
-    return {ep: [new.get("2.2 loop") if (ep, l) == ("15a1", "2.2") else new["1.1h loop"] if (ep, l) == ("15a1", "1.1h") else new.get(l) or by[l] for l in labs] for ep, labs in KEEP.items()}
+    B15 = __import__("da_beat15"); q = by["3.4"]; a = B15.ADD34                             # (30 Dec, v16) the wall, the small cup
+    new["3.4 wall"] = ("new", "3.4", q[2] + a, q[3], [(0.40, "quiet steps", 0.6), (B15.HIT, "boing", 0.9), (0.42, "skid", 0.35), (q[4][-1][0] + a, "needles", 0.4)],
+                       {k: v + a for k, v in q[5].items()})
+    new["4.1 cup"] = ("new", "4.1", B15.LEN41, "s41_surface", [(0.05, "quiet steps", 0.5), (0.87, "cup on saucer", 0.7)], {})
+    SN = __import__("da_snatch15"); q = by["2.4"]                                             # (30 Dec) Pam is taken; one mug in the gift
+    new["3.3 snatch"] = ("new", "3.3", SN.LEN, "s33_surface", SN.CUES, {"s3:3.3": 0.45})
+    new["2.4 one"] = q[:4] + ([],) + q[5:]
+    v16 = {"3.3": "3.3 snatch", "2.4": "2.4 one"}
+    return {ep: [new[v16[l]] if ep == "15a2" and l in v16 else new["3.4 wall"] if (ep, l) == ("15a2", "3.4") else new["4.1 cup"] if (ep, l) == ("15a2", "4.1") else new.get("2.2 loop") if (ep, l) == ("15a1", "2.2") else new["1.1h loop"] if (ep, l) == ("15a1", "1.1h") else new.get(l) or by[l] for l in labs] for ep, labs in KEEP.items()}
 
 
 def windows(ep, marks):
@@ -110,6 +118,8 @@ def windows(ep, marks):
                 out += [(row("L2"), c - (g3 - f0), c - 1), (row("L2b"), c, c + f1 - g3)]
             continue
         if lab in new:
+            d = int(round(__import__("da_beat15").ADD34 * 30)) if (ep, lab) == ("15a2", "3.4") else 0
+            f0, f1 = f0 + d, f1 + d
             out.append((row("L11") if r[0] == "L11" else r, new[lab] + f0 - g, new[lab] + f1 - g))
     if "0.2" in new:
         g = new["0.2"]

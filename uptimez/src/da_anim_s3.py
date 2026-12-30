@@ -146,12 +146,12 @@ def s32_parts(t):
             hx, hy = mug[0] - 47 - 4 * (1 - tilt), mug[1] - 78         # across as H10 (her own mug's hold), the jug drawn at it
             CA.want(k_, -1, None)
             CA.want(k_, 1, "PMUG", at=(hx, hy), on="handle", kind="bare", turn=22 * (tilt - 0.25), flip=False)
-            o = rig_hands(k_, lambda kk, a4: pam_held(kk, px - 40, pf, SC["pam"], a4, "neutral", (1, 0.9), mug=False), SC["pam"],
+            o = rig_hands(k_, lambda kk, a4: pam_held(kk, px - 40, pf, SC["pam"], a4, "neutral", __import__("da_pour15").look(td), mug=False), SC["pam"],
                           {}, sex="f", skin=L.FEMALE)
             got["lip"] = cu.jug(k_, hx, hy, 0.75, tilt, handle=-1)
             CA.top(k_, hx, hy, "pam")
         else:
-            o = rig_hands(k_, lambda kk, a4: pam_held(kk, px, pf, SC["pam"], a4, "neutral", (1, 0.9), mug=False), SC["pam"],
+            o = rig_hands(k_, lambda kk, a4: pam_held(kk, px, pf, SC["pam"], a4, "neutral", __import__("da_pour15").look(td), mug=False), SC["pam"],
                           {1: cu.by_handle(T, 0.75, kind="jug", tilt_jug=tilt, got=got, out=1)}, sex="f", skin=L.FEMALE)
         L.STREAM[0] = got.get("lip")
         return {"pam": _head(o, "pam")}
@@ -292,8 +292,12 @@ def s33_parts(t):
                     hx_ = B[0] + 30 if got else cx_ + 40 + (B0[0] + 30 - cx_ - 40) * reach   # white T-shirt sleeve, moving with it
                     hy_ = B[1] - 12 if got else B0[1] + 3
                     sx_ = hx_ + SLEEVE33[0] * (cx_ - B0[0] - 30)
-                    kit.cut(k_, [(sx_, hy_ - SLEEVE33[1]), (sx_ + 300, hy_ - SLEEVE33[1] - 3), (sx_ + 300, hy_ + SLEEVE33[1] + 3), (sx_ + 1, hy_ + SLEEVE33[1])],
-                            (.97, .97, .96), shadow=False, lw=2.2)
+                    B15 = __import__("da_beat15")
+                    if B15.ON[0]:
+                        B15.sleeve(k_, sx_, hy_, SLEEVE33[1], cx_)
+                    else:
+                        kit.cut(k_, [(sx_, hy_ - SLEEVE33[1]), (sx_ + 300, hy_ - SLEEVE33[1] - 3), (sx_ + 300, hy_ + SLEEVE33[1] + 3), (sx_ + 1, hy_ + SLEEVE33[1])],
+                                (.97, .97, .96), shadow=False, lw=2.2)
                 k_.c.restore()
                 h["mug"] = (mx0, my0 - 14, 16)
                 return h

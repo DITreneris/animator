@@ -16,8 +16,9 @@ FILMS = {
     "15a1": dict(bars=6, cells=[("D", 0, 2), ("A", 2, 4), ("C", 4, 5.25), ("E", 5.25, 6)],
                  talk=[(.1, 1.78), (1.78, 3.0), (5.25, 6.2), (6.2, 7.5), (8.85, 9.85), (9.85, 11.0)]),
     # ... and here at the door's stop: nothing but the room under "That's for THEM!" and "Your rule, sweetheart."
-    "15a2": dict(bars=14, cells=[("A", 0, 2), ("B", 2, 4), ("A", 4, 6), ("C", 6, 8), ("E", 8, 10), ("A", 10, 12), ("B", 12, 14)],
-                 talk=[(.7, 2.7), (2.7, 4.35), (5.25, 6.95), (6.95, 7.95), (7.95, 9.4), (9.7, 11.1), (13.65, 14.9), (17.15, 19.95), (27.3, 28.6)]),
+    # (v16) the bed breaks off on the chord as his shoe hits the wall on his own line
+    "15a2": dict(lift=1.4, bars=14, cells=[("A", 0, 2), ("B", 2, 4), ("A", 4, 6), ("C", 6, 7.6), ("E", 7.6, 10), ("A", 10, 12), ("B", 12, 14)],
+                 talk=[(.7, 2.7), (2.7, 4.35), (5.25, 6.95), (6.95, 7.95), (7.95, 9.4), (9.43, 10.83), (13.0, 14.1), (16.82, 19.62), (27.27, 28.57)]),
 }
 UNDER, GAP = -12.0, -8.0                                     # dB against the voices, on a phone's band: under talk, between lines
 
@@ -74,7 +75,7 @@ def main(th, film, mp4, mix, dst):
     m = x * 10 ** (g / 20); full = v + m
     raw = dst[:-4] + ".f32"; full.astype(np.float32).tofile(raw)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", raw, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", "loudnorm=I=-15:TP=-2:LRA=11,alimiter=limit=0.82:level=false", "-ar", str(SR), "-c:a", "aac", "-b:a", "160k", dst], check=True)
+                    "-af", "loudnorm=I=-15:TP=-2:LRA=11,volume=%.1fdB,alimiter=limit=0.82:level=false" % FILMS[film].get("lift", 0), "-ar", str(SR), "-c:a", "aac", "-b:a", "160k", dst], check=True)
     print(film, "bar %.4f s, stretch %+.1f %%" % (n / FILMS[film]["bars"] / SR, 100 * (n / FILMS[film]["bars"] / SR / 2 - 1)))
     pm = band(m, 250, 6000)
     print("  s     mix   music (phone band)  talk")
