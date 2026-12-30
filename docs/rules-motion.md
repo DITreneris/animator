@@ -101,6 +101,7 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 1. The board of stills checks staging only.
 2. A motion test of the hardest bar at 540 px before the full render (on "render").
 3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths; M4 somebody acts in every shot and in 40 % of the film.
+   `python3 tools/animation_check.py FILM.mp4 --cuts cuts.json --out DIR` (30 Dec) runs it together with the file, the one-frame jumps, and every text on every frame against the TikTok and Shorts dead zones, and writes the sheets to look at. It does not see hands, bubble tails or faces under the buttons.
 4. The cold mute test, as before.
 5. The whole film drawn once in one process and compared with the approved drawings before a merge: a shot can leave a changed function behind for a later one.
 
