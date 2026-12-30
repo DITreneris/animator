@@ -59,7 +59,7 @@ Paper only. The concepts stand (`06-same-again/…-v3.md`, `07-the-counter/…-v
 | Out of date | Now | Source |
 |---|---|---|
 | "No twist" (v3, first page; sheet v2; concept index) | Father sees Sofía's spoon flick here. It needs its own beat and its own eyeline, apart from the laptop. Which beat is open | Mem first-contract, 23 Dec; [A1] `07-the-counter/…-v3.md`, last section |
-| [A1] calls that row D94; main's D94 is the robot's recording | renumber at the merge; main's ledger still says "Father, E04" | both `season-2-concept-v4.md` |
+| [A1] calls that row D94; main's D94 is the robot's recording | done at the merge, 30 Dec: the branch's row is D109, the ledger is corrected | both `season-2-concept-v4.md` |
 | 0 to 1 was Pam's tap | the first mention was paid for on Ruby's show; the rest are Pam's | Mem e05-mentioned; `05-mentioned/e05-mentioned-process-v1.md` §14 |
 | Father's "suit cuff" in the insert | burgundy sleeve, red ring | PH `father_gemini/library_v1/` |
 | Don's faces 38 DENIAL, 33 SUSPICION | Don suspects nothing here; he needs a talking triple (the plan gives E07 none). *Proposal:* PROUD 75-77, then 47 or SMITTEN 78-80 | E07 v3; `don-faces-season-plan-v1.md` |

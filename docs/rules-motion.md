@@ -29,6 +29,14 @@ Every frame is a function of its number, so the spring is the closed-form underd
 - A still screen in an insert needs its own life: a cursor, a blink of the face on it, a slow push-in.
 - The engine's line boil is not life (lesson 285).
 
+## 2b. Held paintings (Gemini stills): the same rule, on the picture (lesson 331)
+
+- §2 applies to every held painting with people, not only to rigs: breath, head sway, blinks, a nod on the stressed word, all as displacement fields on the still before the crop (`uptimez/season-2/episodes/inserts/follow-the-money/ftm_alive_v3.py`).
+- Size it in phone pixels in the final crop: at least ~1 px per frame on a 540 screen at the fastest point; wide shots get more (×1.6–2.6).
+- Blinks are found from the eye whites inside the eye band of each head; paint them only when both eyes are found.
+- A figure's breath goes on its plate before a passer-by is drawn over it.
+- Measure before and after on the whole film: per-second share of frames under 0.15 mean change (270×480 grey). Report it every round.
+
 ## 3. Not everything at once
 
 Two characters, or two limbs of one, never start on the same frame: 2–4 frames apart. The head follows the torso by 2–3 frames; a tie or hair by 3–5 (a looser spring, 0.3–0.5).

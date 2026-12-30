@@ -14,7 +14,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 01 | *Breaking* | **closed**, frozen | `01-breaking/e01-breaking-production-v1.md` |
 | 02 | *Risen* | **closed** | `02-risen/e02-risen-release-v1.md` |
 | 03 | *The Terrace* | **closed** (27 Dec, 34 s) | `03-the-terrace/`: `e03-the-terrace-as-built-v1.md`, `e03-the-terrace-release-v1.md` |
-| 04 | *The First Contract* | **in work** (28 s draft, waits for his notes) | main has concept v2; newer frames on `uptimez-s2-act-1`; the draft is local |
+| 04 | *The First Contract* | **in work** (28 s draft, waits for his notes) | main has concept v2 and beats 4.4–7.2; the draft's code on `uptimez-s2-e04-board` |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
 | 06 | *Same Again* | concept | `06-same-again/`, concept v3 |
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
@@ -45,7 +45,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 ### Other shorts
 | Film | State | Where |
 |---|---|---|
-| *Follow the Money* | **in work** (being reworked past the pushed cut) | up to v5 on `uptimez-s2-act-1`, `episodes/inserts/follow-the-money/`; later cuts local |
+| *Follow the Money* | **closed** (v7, 27 Dec, 37.9 s; Tomas 30 Dec) | `episodes/inserts/follow-the-money/follow-the-money-release-v1.md` |
 | The money recording (own short after E05) | **in work** (14 s draft, waits for his notes) | its frames and voices: `reusable/e05-cut-shots/`; the draft is local |
 | *The Next Table* (Suzan and Cain on the terrace) | **closed** (29 Dec, 29.9 s loop, cover A); out after *Follow the Money*, before *The Debate* | `episodes/inserts/next-table/next-table-release-v1.md` |
 | DJ Jay 1, *Corporate Paradise* | **closed** | `dj-jay/01-corporate-paradise/` |
@@ -106,7 +106,7 @@ A later pick by Tomas beats every page here. After that:
 | How a film is made, step by step | [`FILM-PROCESS.md`](FILM-PROCESS.md) | none |
 | What is prepared next | [`episodes/e06-e09-ready-v1.md`](episodes/e06-e09-ready-v1.md), [`ruby-tv/ruby-tv-next-v1.md`](ruby-tv/ruby-tv-next-v1.md) (*proposals*) | none |
 
-**Rows on main that are out of date:** Father's spoon flick is its own short after E07, but concept v4 D66, sheet v2, the ledger (S4) and STORYLINE still put it in E04 · E03 now ends on the hug for the camera, not the wrung napkin · `dj-jay/README.md` describes the dropped film 2.
+**Rows on main that are out of date:** Father's spoon flick is its own short after E07, but concept v4 D66, sheet v2, and STORYLINE still put it in E04 (the ledger is corrected) · E03 now ends on the hug for the camera, not the wrung napkin · `dj-jay/README.md` describes the dropped film 2.
 
 ## 4. Branches
 
@@ -114,7 +114,7 @@ Compared by content, not by commit count: a squash merge leaves an old branch lo
 
 | Branch | What main lacks | State |
 |---|---|---|
-| `uptimez-s2-act-1` | E04: POV opening and ending, beats 4.4–7.2, orders 37–50 · *Follow the Money* to v5 · Father's faces (his talking mouths are in main), the Client's and Cain's walks, the Dad report, sign-and-pen | **in work.** Conflicts: `docs/lessons.md`, concept v4, the ledger, the Runway ledger. Its D94 is another decision than main's D94, and its "Sell him." in E04 is dropped |
+| `uptimez-s2-act-1` | E04 beats 4.4–7.2, *Follow the Money* v7, the walks, the Dad report, sign-and-pen | **merged** 30 Dec; its lessons 307–311 are now 328–332, its D94 is D109 |
 
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.
 Every other `uptimez-s2-*` and `uptimez-season-2*` branch, and `uptimez-payday*`, is fully in main.

@@ -1,0 +1,22 @@
+ORDER 41 — E04 5.1: Benny signs (insert, close-up) (23 Dec)
+After 4.4 (Don offers the pen, 40_take2): Benny takes the pen and signs the contract card on the counter.
+The paper's words (title, signature line label) are laid on in code afterwards (D81): Gemini paints the paper blank.
+Attach, in this order:
+ 1. episodes/04-first-contract/set/set_gemini/ic/40_take2.jpg       (4.4: the counter, Benny's sleeve and hands, the pen, the paper)
+ 2. characters/gemini_hand_examples/don_S_signing.png              (how a hand holds the series pen to sign)
+
+PROMPT
+"Make a close-up of the first image, same cartoon style, same colours. Vertical frame. The camera looks down at the
+wooden counter top from just above it. On the counter lies a sheet of cream paper (the same paper as the ribbon in the
+first image), its lower end running off the bottom edge of the frame. Near the middle of the sheet is one thin dark
+horizontal line. The baker's right hand comes in from the top right of the frame, his short white sleeve and hairy
+forearm visible, and he signs on that line with the pen from the first image, held like in the second image: pen
+between thumb and index finger, the tip touching the line, a short wavy ink signature already drawn on the line to the
+left of the tip. His other hand flat on the paper, holding it still, coming in from the top left. One hand per arm,
+five fingers. No text, no letters, no logos on the paper or anywhere."
+
+CHECK
+- the pen held by the fingers, tip on the line (not floating), the hand round it like don_S_signing
+- his sleeve and forearm read as Benny (short white sleeve), no third hand
+- the line and the blank space above it free of hands, so code can lay the title and the label there
+- the whole signing hand left of x 940 and above y 1440 at 1080 (rail, captions): the line in the frame's middle third

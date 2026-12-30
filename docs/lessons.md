@@ -2195,3 +2195,80 @@ Film: `uptimez/season-2/episodes/inserts/her-version/`, two loops of 23.5 s and 
 What went to uptimez for the next film: `docs/reuse-her-version-v1.md` there (Ruby and Mr. Vale on the sofa, the terrace, two checks).
 
 Reference numbers (M4, act / wriggle / jump / still): *Her Version* 51 / 24 / 8 / 17; *Good Aim* 39 / 34 / 8 / 19 (it fails), after the two drawings 41 / 35 / 7 / 18.
+
+(Lessons 328–332 were written on `uptimez-s2-act-1` as 307–311 and renumbered at the merge, 30 Dec.)
+
+## 328. S2 E04 beats 4.4–7.2 and the reusable signing piece: empty plates, a "before" key painted from the "after", and one take for every client (23 Dec)
+
+**What happened.** The kiosk middle and the CEO office were built one Gemini order at a time (orders 40–50), each take picked by Tomas. Two Runway takes (P1 signing, P10 handover, 128 credits each) became one 3.2 s piece rendered for all four season 2 clients, each contract carrying its own guarantee seal (the micro-gag Tomas asked for: every client can later sue over the FIND badge on the seal).
+
+1. **Ask Gemini for the empty plate instead of inpainting.** Code inpainting under the strip (6.1) and the ribbon (5.2) smeared twice. "The same picture with X removed" (orders 43, 46) registered at ECC 0.9997–0.9999, and take minus plate gave a clean cut-out of the thing removed (ribbon, paper).
+2. **Two failed code tries at one prop: stop and ask.** The code-drawn ribbon failed twice (thin lines, then hatching and a seam); Tomas picked Gemini's ribbon at once.
+3. **For a first + last take, paint the first key as an edit of the last.** P10's end key was an approved still (order 48: hand on the pen); order 50 asked Gemini for the same picture with the hand back on the armrest. It registered at ECC 0.987 with 0 px shift, so Runway only had the hand to move.
+4. **Uploads and downloads go through Tomas.** This session cannot PUT to Runway's upload host or GET its file host (proxy 403). The upload picker card (or Runway Assets) takes the keys; the library card shows what landed; the take comes back as an attachment. Check the keys by name and time in the library before spending, and say plainly what could not be checked.
+5. **Read the take's edges, not just the middle.** P10 frame 0 was framed wider (mean jump 12.5 against 0.5) and frames 93–96 snapped toward the end key. The per-frame difference finds both; the usable span (0.04–3.83 s) is written next to the take and enforced by its reader (`takes.py` refuses a span outside it).
+6. **A reusable take is a folder with its reader, not a file.** `runway/reusable/sign-and-pen/`: keys, `takes.py` (spans and marks), README (what happens when, what to watch), and a builder that renders the piece per client. The client-specific part (the seal) is a code overlay on the take, so one paid take serves every episode.
+7. **Leave a reused piece's end open.** The signing piece stops on its last frame, kept as a PNG, so whatever follows (Ruby's show, Mr. Vale's podcast) is glued on later without re-rendering it.
+
+## 329. Follow the Money, the street beats: Gemini's two-picture limit, a camera that drifts, a man who must never show his face (24 Dec)
+
+**What happened.** The insert *Follow the Money* (after E03) follows E02's club bag to the politician Mike Cain. Its street beats were made in one day from five Gemini orders (FTM-01 to FTM-04 plus a tidy pass), every take picked by Tomas.
+
+1. **Gemini takes two pictures per order.** An order that needs a plate, a character and a prop is split into steps (A: the plate and the man; B: the result and the prop), or the prop is cut out of its sheet as one small reference picture (`work/ref_bag_closed.png`, `ref_bag_note.png`). Write the order that way from the start.
+2. **Register every take to the plate before judging it.** In FTM-04, four of seven takes had the camera moved (scale 1.07–1.09, shifts up to 100 px): they look fine alone and do not cut with the beat before. ECC with the figure masked out finds them in a second (`scale 1.000, shift 0` passes).
+3. **A two-coloured costume is one physical object.** Cain's suit is right half blue, left half red: from behind the viewer's left is red, trousers included. Two of three walk takes swapped the trouser colours; check the legs as well as the jacket, in every take.
+4. **"No face" is checked on a head crop, not on the board.** A lost profile (ear, cheek line) passes; a brow, an eye or the nose's edge fails. Crop the head of every take at full size before picking.
+5. **Perspective sells a hiding place.** The board was first painted in the foreground and the hair above it looked huge; cut from the take, scaled to 60 % and stood against the wall, it hides a standing man and the hair wave reads. A Gemini tidy pass then repaired the pavement the move left behind.
+6. **Gemini edits can paint in front of what should hide them.** In the handle CU, take 2's sleeve started on the board's frame (the arm came from in front of the board); take 1's started past it. Look where a limb enters.
+7. **Small Gemini errors are cleaned in code, once, and logged** (a stray mark on the wall, inpainted 133 px).
+
+## 330. The Dad report: one reusable move through the club TV, a second way out through the glass, and takes that were meant to differ (24 Dec)
+
+- A running gag at one set is built once as a tool (`season-2/episodes/running-gags/dad_report_tv.py`): A (constant gag) -> zoom into the TV -> the TV gag full frame -> zoom out -> B (variant). The zoom hides a pose change that a cut on one camera would show as a jump.
+- A zoom into a picture inside the frame: the destination is the full-size picture from the first frame, the move grows from one fixed point (so the screen never leaves the frame), and the glass sheen is measured against what the plate's own TV shows, not the live clip, or the old picture ghosts on the way out.
+- The TV plays live through the whole report when the clip is cut to land its key frame on the zoom (FtM: the ad from 11.2 s so the 14 s handshake starts the zoom).
+- A second variant reuses the tool with a lens: out through Father's wine glass (bulge and wine tint while small, an ellipse that becomes the full frame), then a push-in pair for his word and one pull back to the wide. Picked for E14.
+- Lines must end inside their own space: the Client's two lines set A's length (2.8 s), not the default.
+- Mouths from Gemini edits: take only the mouth box, so the picked eyes stay; three shapes are enough for "Good." (open, round, shut).
+- A take that does not register is not automatically a reject: Tomas makes zoomed and pushed takes on purpose. Sort them into a close-up set with names (`club/closeups/`) and ask before calling anything a reject.
+- Every change to the shared tool is checked against the approved cut (the strip byte-identical) before it is used again.
+
+## 331. *Follow the Money* v7 polish: eleven rounds of "it is still a slideshow", and why spot fixes never moved the number (27 Dec)
+
+**What happened.** Tomas asked eleven times for the film to animate instead of reading as a slideshow of his ~50 Gemini paintings. Each round fixed the one spot in front of us (a jump, the legs, a mask), and the measured share of frozen frames went from 28.5 % (v7 commit) to 33.5 %. Only when one mechanism was applied to every held shot at once did it fall (35 → 14.5 %).
+
+1. **Read `rules-motion.md` §2 ("No hold is frozen") before touching a painted film.** The rule (breath, blink, eyes, drift on every hold) was already written; it was never applied to the Gemini paintings. Swapping paintings and moving the camera is not animation: the people must breathe, blink and nod themselves.
+2. **Measure the whole film first, every round, and report the number.** Per second: the share of frames whose mean change at 270×480 grey is under 0.15. Fix by one mechanism across all scenes, not by the spot the person names; his complaints were general every time, the narrowing was ours.
+3. **Size life in phone pixels.** In a wide shot people are small: 6 px of breath at 1080 is under 1 px per frame on a phone and reads (and measures) as frozen. Scale by how big the figure is in the final crop (office wide ×1.6–2.6).
+4. **Life on a painting:** displacement fields on the still before the crop (`ftm_alive_v3.py`): chest breath, head sway, a nod on the stressed word, blinks found from the eye whites (only when both eyes are found, or it reads as a wink), a single pump on a held handshake. Apply it to a figure's own plate *before* anyone walks past, or the walker bends with the breath. `cv2.remap` maps must both be float32: a float64 map gave a blank wall.
+5. **Redrawn Gemini paintings do not in-between in code.** Optical flow ghosted; per-layer shifts failed (every drawing is redrawn, err 20–110). Two tries, then order ONE in-between from Gemini where it matters (the handshake pump), not ten.
+6. **Paintings framed differently strobe.** The three counting takes differed by 20–30 mean on the whole frame: hold one painting and move the hands in code.
+7. **Take only the part that changes.** Keeping only the face from the talking drawing let the gesture takes bring their own head and shoulders a few px off: double outlines (0:27). Keep the whole figure from one painting; take only the moving arm.
+8. **A figure mask must hold the figure only.** Mom's mask carried a thin window-jamb strip that cut the Client walking past ("through the door frame"): a horizontal opening (15 px) and the largest component.
+9. **Count the gesture across the shots.** A lean-in clasp, clasp-release-clasp on the line and a handshake insert read as "two handshakes in 0.5 s": one reach, one clasp held into the insert.
+10. **A "rhythm" pass must not add freezes.** Holding the exit pose 10 frames before the walk made a soldier's quarter turn; a turn needs a turn drawing.
+11. **Legs under a sign:** centre them under the body the shot shows (the hair over the board), take the costume from the shot where he walks out (split red/blue suit, brown shoes), and put them in every shot that shows the hiding place, wides included (`rules-legs.md` row `behind a sign`).
+12. **Tomas's own clips cut in cleanly** when the camera matches (< 1 px): match the wall's colour, drop a clip's exit that would re-enter, cut on like poses.
+
+## 332. *Follow the Money* YouTube title and description: three drafts rejected, then the rule from the web (27 Dec)
+
+**What happened.** Draft 1 retold the plot in names the viewer does not know ("the Client", "Dad"). Draft 2 copied DJ Jay's pattern and filled the description with lines of dialogue in quotes; Tomas: "why so many quotes, must the whole dialogue be in the description?" He sent me to the web. What the guides say (vidIQ, Sprout Social, Hollyland, 2026):
+
+1. **Only ~100–150 characters show before "show more" on a Short.** The first line is the hook and holds the keywords: what happens and to whom, in words a stranger knows (a nightclub boss, a politician, a bag of cash), plus the genre (animated office comedy).
+2. **The description says accurately what is in the video**, for people first; keywords woven in, not stuffed.
+3. **Shape:** a 1–2 line hook, one more line of context if needed, one link (the season playlist) and a subscribe line, then 2–3 hashtags. **No `#Shorts`** (Tomas's rule stands): YouTube files a vertical film under 3 min as a Short by its format, so the tag adds nothing. One web guide said to add it; I changed his rule on that and was wrong: a standing rule of his is not overturned by one article.
+4. **No dialogue in the description.** One quoted line at most, and only if it is the hook. The film's lines belong to the film and the cover.
+5. **The title** summarises the video and sparks curiosity in a few words; it does not repeat the cover's headline and does not give away the ending.
+6. Still true from `rules-covers` and the cover skill: every claim is in the film as cut (search the script), no spoiler of the last beat, and the release file (`<film>-release-vN.md`) keeps title, description, pinned comment, TikTok and spare titles together.
+
+Approved shape (FtM, draft 3):
+```
+A nightclub boss sends a bag of cash to a politician with one rule: be polite. 💼 An animated office comedy from UptimeZ Inc.
+
+The bag travels from the club, through the office, to a man hiding behind his own election poster, while a morning TV show counts his 5,000th handshake.
+
+▶ UptimeZ season 2: [playlist link]
+🔔 Subscribe for new episodes.
+
+#UptimeZ #AnimatedComedy
+```

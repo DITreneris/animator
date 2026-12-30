@@ -93,7 +93,7 @@ The test before anything is drawn, in one line each:
 
 ## 1b. Title and description (YouTube, TikTok)
 
-Written after *Follow the Money* (27 Dec) and left on its branch, so *The Terrace* broke it the same evening (lesson 320).
+Written after *Follow the Money* (27 Dec, lesson 332) and left on its branch until 30 Dec, so *The Terrace* broke it the same evening (lesson 320).
 
 - The first ~100–150 characters are all a Short shows: the hook with the keywords, in words a stranger knows (who, what, the genre: "animated office comedy"). One or two main words stand in the title and in the description.
 - **Every "he", "his", "she", "they" has its person named before it, in the same text.** "Then his employee sits down": whose? Read the text as someone who has seen neither the film nor the cover. "The boss is on a romantic date, live on TV. Then an employee shows up with a contract."
