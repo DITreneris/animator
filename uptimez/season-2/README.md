@@ -1,8 +1,8 @@
 # Season 2, *On the House*: start here
 
-What each film's state is, what goes out before what, which page to trust, what is on branches. Checked 27 Dec 2026 against `main` (`18efada6`), the pushed branches, the project docs and Tomas's picks. It decides nothing: *proposal* = not picked by him.
+What each film's state is, what goes out before what, which page to trust, what is on branches. Checked 30 Dec 2026, evening, against `main` (`62713dd0`), the pushed branches and Tomas's picks. It decides nothing: *proposal* = not picked by him.
 
-**States:** *closed* = he approved the finished film · *in work* = a draft or board exists · *concept* = paper, latest version named · *idea*. Closed says nothing about posting: no page records what is public. Films (.mp4) are never in git.
+**States:** *closed* = he approved the finished film · *in work* = a draft or board exists · *concept* = paper, latest version named · *idea*. Closed says nothing about posting. Nothing of season 2 was public on 30 Dec (Tomas); only the New Year greeting was up. Films (.mp4) are never in git.
 
 Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secrets-ledger-v1.md`](secrets-ledger-v1.md). One film, one branch.
 
@@ -14,9 +14,9 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 01 | *Breaking* | **closed**, frozen | `01-breaking/e01-breaking-production-v1.md` |
 | 02 | *Risen* | **closed** | `02-risen/e02-risen-release-v1.md` |
 | 03 | *The Terrace* | **closed** (27 Dec, 34 s) | `03-the-terrace/`: `e03-the-terrace-as-built-v1.md`, `e03-the-terrace-release-v1.md` |
-| 04 | *The First Contract* | **in work** (28 s draft, waits for his notes) | main has concept v2 and beats 4.4–7.2; the draft's code on `uptimez-s2-e04-board` |
+| 04 | *The First Contract* | **closed** (30 Dec, film v2, 43.5 s loop, cover B) | `04-first-contract/e04-first-contract-release-v1.md` |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
-| 06 | *Same Again* | concept | `06-same-again/`, concept v3 |
+| 06 | *Same Again* | **in work** in its own chat: Flora cuts pieces off Don; an animatic exists, not in git | the folder holds only concepts v1–v3; **v3 was rejected by Tomas on 28 Dec**, do not build from it |
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
 | 08 | *Good Judgement* | concept | `08-good-judgement/`, concept v3 |
 | 09 | *Popular* | concept | `09-popular/`, concept **v4** (the standee, not the portrait) |
@@ -28,6 +28,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 |---|---|---|
 | *Get Me This Client* (#0) · *Vote for Cain* · *A Star for You* · *Be My Guest* · *Dr. Otto* (#1) | **closed**, all five | its `README.md` and `scripts/` |
 | *Toothgate* (#2) | **closed** | its `README.md` |
+| *Good Investment* (Dad and his marionettes, 18.5 s loop) | **closed** (30 Dec, cover A), **not on main yet**: PR #357 | branch `uptimez-s2-good-investment`, `good-investment-release.md` in this folder there |
 | *Crisis Management* (#3) · *Anonymous* · *The Official Photo* (#4) | **closed** (30 Dec; the last one with cover A2) | its `README.md` |
 | *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | `next/` |
 | *BAGELS* | script v1 | `scripts/wom-03-bagels-script-v1.md` |
@@ -38,8 +39,9 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 |---|---|---|
 | *Hero Saves Two* (the prequel to E01) | **closed** | `ruby-tv/ruby-tv-hero-plan-v1.md` |
 | 1 *Dr. Otto's commercial* · 2 *How to Be a Politician's Wife* · 3 *LOST COUNT* (v2) · 4 *WHAT DOOR?* · 5 *Every Alpha Male Has a Mom* | **closed**, all five | `ruby-tv/README.md`, `01-otto/` … `05-alpha/` |
-| *Her Version* (the terrace, Ruby's version) and *Good Aim*, two loops of 23.5 s and 20.2 s | finals and covers made (30 Dec); both pass the acting gate, 51 % and 41 %; the last 18 changed frames of *Good Aim* wait for his look | `episodes/inserts/her-version/README.md` |
+| *Her Version* and *Good Aim* (the terrace, Ruby's version), two loops of 23.5 s and 20.2 s | **closed**, both (30 Dec, covers I STAYED CALM. and I FORGIVE HER.) | `episodes/inserts/her-version/README.md` |
 | 6 *The Debate* | **closed** (27 Dec, 28.9 s loop) | `ruby-tv/06-debate/the-debate-release.md` |
+| 7 *Mom Is Leaving* | **closed** (30 Dec, 24.1 s loop, cover A) | `ruby-tv/07-mom-leaving/mom-leaving-release.md` |
 | Election night (working title *One Vote*) | idea, his picks written down | `ruby-tv/election-night-notes-v1.md` |
 | *Now the Weather* · *Nothing* | idea | one line in `ruby-tv/README.md` |
 
@@ -47,15 +49,17 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | Film | State | Where |
 |---|---|---|
 | *Follow the Money* | **closed** (v7, 27 Dec, 37.9 s; Tomas 30 Dec) | `episodes/inserts/follow-the-money/follow-the-money-release-v1.md` |
-| The money recording (own short after E05) | **in work** (14 s draft, waits for his notes) | its frames and voices: `reusable/e05-cut-shots/`; the draft is local |
+| The money recording (own short after E05) | **in work** (14 s draft, waits for his notes) | code: `episodes/inserts/money-recording/` (`money_film_v1.py`); frames and voices: `reusable/e05-cut-shots/` |
 | *The Next Table* (Suzan and Cain on the terrace) | **closed** (29 Dec, 29.9 s loop, cover A); out after *Follow the Money*, before *The Debate* | `episodes/inserts/next-table/next-table-release-v1.md` |
 | DJ Jay 1, *Corporate Paradise* | **closed** | `dj-jay/01-corporate-paradise/` |
-| DJ Jay 2, Flora is jealous | **in work** (draft v6, polish) | project doc `dj-jay-2-flora-pavydi-v1.md`; local |
-| Sofía's clip, *Bug in My Sobriety* | **in work**: 1080 exported, cover A waits for his "tinka" | project doc `sofia-klipas-koncepcija-v1.md`; local |
+| DJ Jay 2, Flora is jealous | **closed** (27 Dec, v7, 40.4 s loop, cover A v2) | `dj-jay/02-bug-in-my-sobriety/`, text `dj-jay-release.md` there |
+| Sofía's clip, *Bug in My Sobriety* | **closed** (27 Dec, 25.25 s loop, cover A v2); no release text yet | `dj-jay/sofia-bug-in-my-sobriety/README.md` |
 | Ruby and Mom: four gags, blooper reel | made; for the season's second half | `runway/reusable/ruby-mom/` |
-| *The spoon flick* (Sofía, Father; after E07) | **made** (28 Dec, 22.1 s); title not confirmed | `inserts/spoon-flick/spoon-flick-release-v1.md` |
+| *The spoon flick* (Sofía, Father; after E07) | **made** (28 Dec, 22.1 s); title not confirmed | `episodes/inserts/spoon-flick/spoon-flick-release-v1.md` |
 | *Don Sells* #1–#3 · *Make it pop.* + *The Ad* #1–#3 · *Sofía Sells* #1–#3 · the AI bagel | concept | concept v4 D86–D96; `gags/g8-ai-bagel-chain-v1.md` |
 | *Don Sells: Open.* (Don in Dr. Otto's chair) | paper, older than the finished E05 and *Dr. Otto* | `inserts/don-sells-open-v1.md` |
+| *Stuck at 99.9%* (New Year 2027 greeting, not season story) | **closed** and posted (v15, 28 Dec) | `episodes/inserts/new-year-2027/` (`ny_film_v15.py`, `ny_sound_v15.py`, `covers/`); no release page |
+| Four season teasers | **closed** (30 Dec, 16–22 s); known gate faults are in its README | [`../bloopers/s2-teasers/`](../bloopers/s2-teasers/) |
 | 14 February at Flora's (R1) | stills, board v4 | `episodes/inserts/r1-roses/` |
 | *Payday* (two versions) and *Payday POV* | *Payday POV* **closed**; *Payday* films and covers made | [`../payday/`](../payday/). **Not season story**: its README calls the POV an insert outside the canon; *Payday*'s slot between E01 and E02 was only a draft |
 
@@ -86,7 +90,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 - *Hero Saves Two* before DJ Jay 1 (its blast is on his TV); Sofía's clip before DJ Jay 2, which reviews it.
 - *LOST COUNT* and *WHAT DOOR?* before E12, while the club is still the Golden Lion (plan).
 
-E05 is closed before E03 and E04 are: finished order is not release order.
+Finished order is not release order.
 
 ## 3. Which page to trust
 
@@ -99,7 +103,7 @@ A later pick by Tomas beats every page here. After that:
 | E03–E09 at a glance | [`episodes/act-1-concepts-index-v2.md`](episodes/act-1-concepts-index-v2.md) (behind on E04, E05, E09: use §1) | index v1 |
 | Who knows what | [`secrets-ledger-v1.md`](secrets-ledger-v1.md) | none |
 | How the season is run | [`season-2-plan-v4.md`](season-2-plan-v4.md) + the eight rules in plan v3 §1; its "where we are" and order are done | plan v2 (its work packages WP2–WP8 stand), audit-and-plan v1 |
-| Bible | [`../STORYLINE.md`](../STORYLINE.md) v4.1 | the copy in DITreneris/uptimez is still v4.0 |
+| Bible | [`../STORYLINE.md`](../STORYLINE.md) v4.1; DITreneris/uptimez holds a copy | v4.0 and older |
 | Line bank, voices of the cast | [`dialogue/dialogue-matrix-v2.md`](dialogue/dialogue-matrix-v2.md) | matrix v1 |
 | *Word of Mouth*: order and story | `concepts/wom-series-arc-concept-v2.md`, `next/README.md` | STORYLINE's six-short table, `wom-process-v1.md` "where it stands", `wom-house-arc-concept-v1.md` |
 | Sets | `split/`, `location-pack/`; map in [`season-2-locations.md`](season-2-locations.md) | `location-kit/` (geometry only) |
@@ -107,7 +111,7 @@ A later pick by Tomas beats every page here. After that:
 | How a film is made, step by step | [`FILM-PROCESS.md`](FILM-PROCESS.md) | none |
 | What is prepared next | [`episodes/e06-e09-ready-v1.md`](episodes/e06-e09-ready-v1.md), [`ruby-tv/ruby-tv-next-v1.md`](ruby-tv/ruby-tv-next-v1.md) (*proposals*) | none |
 
-**Rows on main that are out of date:** Father's spoon flick is its own short after E07, but concept v4 D66, sheet v2, and STORYLINE still put it in E04 (the ledger is corrected) · E03 now ends on the hug for the camera, not the wrung napkin · `dj-jay/README.md` describes the dropped film 2.
+**Known differences:** concept v4 D66 (the spoon flick in E04) is amended by D109: it is a short of its own after E07 · E03 now ends on the hug for the camera, not the wrung napkin · pages written before 30 Dec may use old numbers from `uptimez-s2-act-1`: its lessons 307–311 are now 328–332, its D94 is D109.
 
 ## 4. Branches
 
@@ -115,11 +119,11 @@ Compared by content, not by commit count: a squash merge leaves an old branch lo
 
 | Branch | What main lacks | State |
 |---|---|---|
-| `uptimez-s2-act-1` | E04 beats 4.4–7.2, *Follow the Money* v7, the walks, the Dad report, sign-and-pen | **merged** 30 Dec; its lessons 307–311 are now 328–332, its D94 is D109 |
+| `uptimez-s2-good-investment` | *Good Investment* | finished, PR #357, waits for Tomas's word |
 
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.
 Every other `uptimez-s2-*` and `uptimez-season-2*` branch, and `uptimez-payday*`, is fully in main.
 
-**Local only, not on GitHub:** `uptimez-s2-e03-board`, `uptimez-s2-e04-board`, `uptimez-s2-money-recording` (names from the project doc `trys-agentai-kiti-filmai-v1.md`), and the DJ Jay 2 and Sofía clip code. If that workspace is lost, so are they.
+**Local only, not on GitHub:** E06's animatic (its own chat).
 
 **Keep this page true:** when a film closes or a branch merges, change its row here in the same commit.

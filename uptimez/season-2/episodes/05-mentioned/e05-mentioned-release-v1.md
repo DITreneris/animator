@@ -18,7 +18,7 @@ And watch the forehead.
 UptimeZ Inc., season 2, episode 5: Mentioned.
 Corporate life. System failure.
 
-#UptimeZ #AIcomedy #officecomedy #animation #shorts
+#UptimeZ #AIcomedy #officecomedy #animation
 
 ## Pinned comment
 How much would you pay to be mentioned on TV? Ruby takes cash. 💵

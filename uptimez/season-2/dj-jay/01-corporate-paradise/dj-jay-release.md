@@ -13,7 +13,7 @@ DJ Jay reviews "Corporate Paradise", the new UptimeZ song.
 The Lunch Break with DJ Jay · from the world of UptimeZ Inc.
 Corporate life. System failure.
 
-#UptimeZ #DJJay #officecomedy #animation #shorts
+#UptimeZ #DJJay #officecomedy #animation
 
 ## Pinned comment
 Jay gave it 2 watering cans out of 5. What's your score? 🌿

@@ -10,7 +10,7 @@ One. Two. Skip a few. Ninety-nine.
 Good Morning, Ruby! · from the world of UptimeZ Inc.
 Corporate life. System failure.
 
-#UptimeZ #money #parody #animation #shorts
+#UptimeZ #money #parody #animation
 
 ## Pinned comment
 How much was on the table? Wrong answers only. 💵

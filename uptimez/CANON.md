@@ -42,10 +42,10 @@ The earlier sheets stay as history: `bp_hand_classes.png` (v1), `_v2.png`, and `
 
 ## Bubbles
 
-- **Rules and the place table:** [`../docs/rules-bubbles.md`](../docs/rules-bubbles.md). Name the place (`side`, `reframe`, `overhead`, `above`, `card`) before drawing. A new place is a new row on that page. An episode does not get its own bubble file.
+- **Rules and the place table:** [`../docs/rules-bubbles.md`](../docs/rules-bubbles.md). Name the place (`side`, `reframe`, `overhead`, `above`, `below`, `strap`, `card`, `shout`, `pitch`) before drawing. A new place is a new row on that page. An episode does not get its own bubble file.
 - **The picture of the table:** [`the-blueprint/rough_work/canon/bp_canon_sheet_v1.png`](the-blueprint/rough_work/canon/bp_canon_sheet_v1.png). Side, overhead, the antenna, the card, reframe, and above. Open that sheet. The side tip is on cheek skin and the earring hangs below the tail. If the sheet disagrees with the rules page, the page wins.
 - **Where to check:** [`../docs/bubbles-where-to-check.md`](../docs/bubbles-where-to-check.md). A map of the drawer, the gate, and the 27 Nov outside sources. The rules page wins.
-- **The drawer for a new episode:** `src/speech.py` `speech.draw`. The check is `src/speech_gate.py`. Tail 10–20 user pixels, type Lilita One at size 26, widest row 220.
+- **The drawer for a new episode:** `src/speech.py` `speech.draw`. The check is `src/speech_gate.py`. Tail 10–20 user pixels, type Lilita One. A new film calls `speech.series_look()` first: size 30, widest row 300. The bare defaults (26, 220) are for films already shipped.
 - **Films already shipped** keep `bc_sb.bubble`, `kit.bubble`, `fs_animatic.speech`, or `xmas_bubbles`. Do not point them at `speech.draw`.
 
 ## Legs

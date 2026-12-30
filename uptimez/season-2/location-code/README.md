@@ -2,7 +2,7 @@
 
 **Season 2 location code · v1.0.0**
 
-Open [the set board](previews/Locations.png) or [the silent 16-second motion test](previews/Location_Tests.mp4). All six locations are drawn from editable Python paths. The previews can be deleted without affecting rendering.
+Open [the set board](previews/Locations.png) or the silent 16-second motion test (`Location_Tests.mp4`, not in git). All six locations are drawn from editable Python paths. The previews can be deleted without affecting rendering.
 
 ## Use the artwork now
 
