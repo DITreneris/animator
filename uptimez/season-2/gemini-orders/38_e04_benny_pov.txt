@@ -1,0 +1,23 @@
+ORDER 38 — E04 last frame: Benny's POV from behind his counter (the mirror of Zoe's POV in frame 0, 23 Dec)
+Attach, in this order:
+ 1. gemini-orders/s2-e04/38_benny_pov_work.png  (the work frame, 1080x1920)
+ 2. characters/new_faces_library/bodies_v2/benny_01-08.jpg  (Benny: his arm and hand)
+ 3. characters/npc_walkers/waitress/sheet_32a_picked.jpg  (Zoe)
+Script: episodes/04-first-contract/e04_pov_benny_v1.py
+
+PROMPT
+"Redraw the first image sharp and clean in flat cartoon style, exactly the same composition, 1080x1920 vertical.
+This is a first-person view from INSIDE a small bagel kiosk, looking out over its counter into an indoor shopping hall:
+the underside of the red and cream striped awning along the top, the two red kiosk posts at the sides, the cream
+counter top across the bottom. In the hall, a little way off, the young woman from the third image walks away to the
+right with a takeaway cup, looking at her phone, never back.
+In the lower left, the baker's own hand (the man from the second image: a thick forearm, rolled white chef sleeve)
+holds his phone up in front of us: palm and fingers behind the phone, four fingertips round its right edge, the thumb
+low on the left edge. One hand, five fingers, the forearm coming up from the bottom edge over the counter.
+Do NOT change the phone screen at all: the bagel picture, the big red "0" and "RESULTS" stay exactly as they are,
+same size and place. No new text, no logos."
+
+CHECK
+- the phone at the same place as in Zoe's POV (re-registered in code to e04_pov_screens_v1.CORNERS)
+- one hand, canon phone grip, the screen untouched
+- Zoe small, walking away, the cup; the kiosk's awning and posts frame the view

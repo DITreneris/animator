@@ -1,0 +1,20 @@
+ORDER 44 — E04 5.2 tail: the contract's last stretch on the floor, Don gone (23 Dec)
+Tomas picked "Gemini ribbon" (23 Dec) after two code strips did not match the ribbon Gemini painted in 42 (style, seam
+at Don's fist). Code only translates this painted ribbon screen-left: its left part goes out of the left edge, its END
+must lie inside the frame so the slide ends with the end leaving. Plate stays 43_take2 (registers to 42).
+Attach, in this order:
+ 1. episodes/04-first-contract/set/set_gemini/ic/43_take2.jpg   (the kiosk without Don, picked)
+ 2. episodes/04-first-contract/set/set_gemini/ic/42_take2.jpg   (the ribbon's look: width, colour, outline, curls)
+
+PROMPT
+"Edit the first image. Keep everything exactly as it is (camera, kiosk, sign, shelves, glass case, counter, the baker,
+the floor tiles), and add only this: the same long paper ribbon as in the second image (same width, same cream colour,
+same dark outline, same loose curls), lying flat on the blue floor in front of the counter. It comes in from the LEFT
+edge of the picture, low on the floor, runs to the right in two or three loose waves, and ENDS on the floor a little
+right of the middle of the picture with a small curled-up end. Nothing of the ribbon touches the right edge. Its soft
+shadow on the floor like in the second image. No man, no hands, no text, no logos."
+
+CHECK
+- the ribbon's left part leaves the left edge; its end inside the frame, right of the middle; nothing at the right edge
+- same look as 42's ribbon (width, colour, outline)
+- the kiosk and the baker unchanged (register to 43_take2)

@@ -1,0 +1,21 @@
+WORD OF MOUTH, THE ZOE FILM: 28 Dec 2026 (Tomas 18:33: "why are Suzan and the child without hands?": they were busts from the library behind the table)
+A NEW Gemini chat. Two takes.
+
+======================================================================== 53a  SUZAN AND THE BOY AT THE TABLE, WITH THEIR ARMS
+Attach: s2-zoe/53a_family_table.png        Landscape, 4:3        Save: 53a_1.png / _2.png
+
+Edit this image. It is a 2 x 2 sheet: the same room and the same two people, four times. A woman with long wavy dark brown hair sits on the left behind a long table with a white cloth; a boy with headphones sits on the right; the big purple chair between them is empty. Now they are only heads and shoulders behind the table. Give both of them their whole arms and hands, resting on the table, and redraw them cleanly in the same flat cartoon style: thick dark outlines, flat colours, no shading, no 3D.
+Their heads stay exactly where they are and exactly as big as they are. The table, the white cloth, the edge of the table, the purple chair, the wallpaper, the shelves and the lamps are the same in all four cells and do not move. The camera does not move. The chair in the middle stays empty in every cell, and nobody reaches in front of it.
+The woman: long wavy dark brown hair, gold hoop earrings, green dress with long sleeves and a yellow belt, a thin necklace. The boy: short dark brown hair, blue headphones, yellow hoodie with long sleeves, a black game controller.
+top left: the woman's forearms lie on the table, one hand on top of the other; she looks to the side at the empty chair with a small knowing smile. The boy holds his game controller with both hands on the table, looks at us with wide eyes and smiles.
+top right: the woman's arms are the same, her lips are pressed together and she looks down at the table. The boy still holds the controller with both hands on the table and looks down at it, mouth closed.
+bottom left: the woman has lifted one hand half way to her face, the other hand still lies on the table; her eyes are closed. The boy is the same as in the top right cell, but he looks sideways at the empty chair.
+bottom right: the woman covers her eyes with one hand, her elbow on the table, the other hand lies on the table. The boy looks sideways at the empty chair with raised eyebrows, his hands still on the controller.
+Each person has exactly two arms and two hands; every hand has five fingers. The hands lie ON the white cloth, not behind the table. Long sleeves to the wrists. No other people, no cups, no papers, no words, no numbers, no logo. The dark lines between the cells stay.
+
+CHECK: two arms each, on the table; the heads did not move or grow; the chair is empty; the table edge is in the same place in all four.
+
+DONE (Tomas 28 Dec 18:35 "one frame at a time, short prompts", 18:45 "dek"): made in his Gemini in Chrome, chat "Woman's Arms Edit", three pictures: arms on the table / looks down / hand over the eyes and the boy looks at the controller. Cuts: episodes/inserts/word-of-mouth/wom_zoe/family.
+
+======================================================================== 54  ZOE SAYS "I DON'T KNOW" WITH HER ARMS (28 Dec 18:54, his Gemini in Chrome, chat "Nervous Character Edit", one frame at a time)
+Tomas 18:51: the animation is bad. Measured: 0 % of the line had real movement. Five frames from her sitting picture (51a take 2, cell 1): hand on the back of her neck / half way up / palms up at the chest / top of the shrug / arms dropped. Cuts: episodes/inserts/word-of-mouth/wom_zoe/shrug.

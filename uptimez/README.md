@@ -379,16 +379,18 @@ Built from `src/` (`of_scenes.py`, `of_film.py`, `of_set.py`, `of_cast.py`, `cli
 
 ### Pick a Side — [`pick-a-side/`](pick-a-side/)
 
-Episode 14, *Civil War* 2 of 5, **board and motion tests (23 Nov); not animated yet.** A secret loyalty meeting: Don tapes a line across the office floor, DON on the tape. The robot fights him over the blinds (the 0:01 joke), Father learns of it from a team photo post (#TeamDon), and the loop ends with Sofía on Father's side. Don, alone in front: "Everyone's with me." Pam: "Some draw lines. Others cross them."
+Episode 14, *Civil War* 2 of 5, **the film v25 (29 Dec), 68.5 s, a loop.** A secret loyalty meeting: Don tapes a line across the office floor, DON on the tape. The robot fights him over the blinds (the 0:01 joke), Father learns of it from a team photo post (#TeamDon), and the loop ends with Sofía on Father's side. Don, alone in front: "Everyone's with me."
 
 | File | Notes |
 |---|---|
-| `pick-a-side-script-v7.md` | **Current script** (about 61 s), with the blocking of 1.1–1.3; v1–v6 kept |
+| `src/ps_master10.py` | **The film**: draws, mixes and joins v25 (the mp4 is not committed) |
+| `pick-a-side-release-v1.md`, `covers/ps_14_cover_B_v2.png` | Title, description, checks; the cover |
+| `pick-a-side-script-v7.md` | An earlier script (about 61 s), with the blocking of 1.1–1.3; v1–v6 kept |
 | `pick-a-side-spoken-lines-v4.md`, `ps_voices_v2.mp4` | The 19 approved lines and their recorded voices |
 | `pick-a-side-concept-v3.2.md`, `pick-a-side-plan-v1.md` | The approved concept and the production plan |
 | `ps_motion_A/B/C_v*.mp4`, `ps_hands_v1.png` | Motion tests; the series hand (`src/hands_ps.py`) was first drawn here |
 
-Built from `src/ps_scenes.py`. **Still open:** animation (waits for episode 12's fix plan).
+The cut is `src/ps_cut10.py`; the set and the first drawings `src/ps_scenes.py`. Hands and faces come from the canon's libraries (DITreneris/uptimez `pic_hands/`). **Still open:** people with sound.
 
 ### Office Noir: Seven Lives — [`office-noir-4/`](office-noir-4/)
 

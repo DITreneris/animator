@@ -1,0 +1,89 @@
+{
+ "fps": 24,
+ "clips": {
+  "side": {
+   "view": "side, walking right",
+   "frames": 32,
+   "source_loop": [
+    20,
+    52
+   ],
+   "size": [
+    514,
+    767
+   ],
+   "anchor": [
+    261.7,
+    755.5
+   ],
+   "speed_px_per_frame": [
+    11.22,
+    0.06
+   ],
+   "figure_height": 742
+  },
+  "back_diag": {
+   "view": "from behind, diagonal away, up-left (head turned left)",
+   "frames": 63,
+   "source_loop": [
+    15,
+    78
+   ],
+   "size": [
+    555,
+    835
+   ],
+   "anchor": [
+    250.2,
+    815.0
+   ],
+   "speed_px_per_frame": [
+    -1.32,
+    0.62
+   ],
+   "figure_height": 803
+  },
+  "front_diag": {
+   "view": "from the front, diagonal toward camera",
+   "frames": 48,
+   "source_loop": [
+    12,
+    60
+   ],
+   "size": [
+    560,
+    907
+   ],
+   "anchor": [
+    333.6,
+    890.0
+   ],
+   "speed_px_per_frame": [
+    5.58,
+    0.14
+   ],
+   "figure_height": 876
+  },
+  "cain_back_diag": {
+   "view": "Cain from behind, diagonal away to the right",
+   "frames": 32,
+   "source_loop": [
+    22,
+    54
+   ],
+   "size": [
+    460,
+    906
+   ],
+   "anchor": [
+    158.2,
+    886.0
+   ],
+   "speed_px_per_frame": [
+    3.09,
+    0.17
+   ],
+   "figure_height": 872
+  }
+ }
+}

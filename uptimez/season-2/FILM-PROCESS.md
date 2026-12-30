@@ -22,6 +22,7 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 | Bubble | Lilita 30, robot bold mono 26, row up to 300, 3 rows at most (2 in `below`), tail 10–20: all in 540 units | `speech.series_look()`, `docs/rules-bubbles.md` |
 | Ruby TV caption | Inter bold 52, foot at y 1436, cream card, red bar | `uptimez/season-2/runway/reusable/live-captions/` |
 | LIVE strap inside an episode | Inter bold 44, 2 rows at most, foot at y 1440 or higher, name first unless the host speaks | `docs/rules-bubbles.md`, `strap` |
+| Drawn mouth | a gap under the nose in every frame (7–13 px of 2048), never on it | `docs/rules-lipsync.md` 1b, L324.1 |
 | Reading time | a word cut to a picture 0.45 s; a silent callback 0.7 s | L313.8, L310.5 |
 | Standing picture | over 0.5 s is measured; it stays only if the pause is the joke | L314.6 |
 | File | 1080×1920, 30 fps, BT.709, native 1080 (no upscale) | `uptimez/CLAUDE.md` G5 |
@@ -73,7 +74,9 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 - A table of all lines with the function that moves each mouth, the robot included; no empty cell (L311.3).
 - First and last drawing of every shot on one sheet; a time grid misses leftovers (L310.1, 2).
 - Runway: he approves the key frame and the exact price first; ask it with the take's own arguments (L312.7).
-- **Run:** `python3 tools/motion_gate.py FILM.mp4 --voice t0,t1,x,y,w,h` (even box sizes; it assumes 30 fps; at 12–15 drawings a second its 60 % mouth limit cannot be met, so read the number, L303, L311.7).
+- **Run first, on the first draft:** `python3 tools/motion_gate.py FILM.mp4 --cuts shots.json`, its M4 table: how much of every shot is acting, how much only a wriggle, where a pose jumps. **While M4 fails, the final 1080 is not offered** (Tomas, 28 Dec, L323). Send its worst shots with the draft.
+- **Run:** `python3 tools/motion_gate.py FILM.mp4 --voice t0,t1,x,y,w,h` (even box sizes; it assumes 30 fps; at 12–15 drawings a second its 60 % mouth limit cannot be met: draw the spoken parts at 30, L326; L303, L311.7).
+- Before each send, read the film page's own list of known faults: each is mended or named to him (L324.8).
 - **Mute test:** people who have not seen it, no sound, open question first; 4 of 5 beats. Agents who saw project notes are a weak pass: say so.
 
 ## 7. Polish round

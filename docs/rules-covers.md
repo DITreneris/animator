@@ -80,15 +80,28 @@ The test before anything is drawn, in one line each:
 22. **No face and no limb is drawn or bent by code for a cover.** First the character sheet, then the library: Cain's smile
     with his eyes up was already on `SOT_politician_v2.png`, Ruby with whole arms is R01 (lesson 319).
 23. **The painted set goes, the people stay.** Figures cut from a Gemini painting onto a plain wall: the evening colours, rails, windows and glows go by colour, an outline stays only beside what it outlines, dark hair gets its own box. Look at every edge at 2x: my trimming box had cut Ruby's elbow (`cover_e03_v1.py`, `matte`; lesson 320).
+24. **A headline the face denies.** I AM SMILING. over grinding teeth: a stranger gets the joke without the film. Look among the script's lines for the one the picture contradicts, before thinking of a new one (lesson 324).
+25. **A thing on a cover stands on something.** A money bag laid over a table's front floats. Put it on the table top or on the floor, and take away what it would cut in half.
+26. **Censorship on a cover is dark.** Squares in the colour of the skin vanish at 120 px; near-black ones with a little of the skin's variation read at once. The rest of the face, the hair and the gesture stay whole: the joke is that everyone knows her (*Anonymous* A v1 → D v2, lesson 325).
+27. **An innocent gesture beats a loud picture.** The witness who waves hello was picked over the shouting headline and over the money. Keep the waving hand whole when the figure grows.
+28. **A figure off its painted room:** flood the room's own colours from the edges up to the ink, and take the chair, the ears and the hands by the ink alone; two methods joined left no holes where one did (`cover_zoe_v1.py`, `cut`, `inked`).
+
+29. **After the last change to the film, rebuild the cover and compare it with the approved picture.** It is drawn from the film's shot, so a later lean or face changes it too (lesson 326).
+30. **A figure shares its outline with what stood behind it.** Cut off a sofa or a wall, she loses half her line. Draw an ink line all round after the cut, and look at the elbows, the hair's ends and the earrings at full size (`her-version/covers_v1.py`, `alone`).
+31. **A card in the scene goes blank, not away.** Painting the card out left a smear on the table; its words gone, the card still stands and the headline is the only thing to read.
+32. **Two parts, one kind of joke.** I STAYED CALM. over fountains of tears and I FORGIVE HER. over a scream: her own lines, and her face denies both. Two people on one, one on the other (rule 14). "Her" without a name was a known exception to rule 20: Tomas chose it.
+33. **Cover the words: is it still funny?** The act is finished in the picture, not begun. *NOT THE HAIR!* v1: the wig raised a little, neat hair, a brush at a temple. v2: the wig off, its lining and the bald head visible, he looks up at it (lesson 333). Put the picture without its words on the checks sheet.
 
 ## 1b. Title and description (YouTube, TikTok)
 
-Written after *Follow the Money* (27 Dec) and left on its branch, so *The Terrace* broke it the same evening (lesson 320).
+Written after *Follow the Money* (27 Dec, lesson 332) and left on its branch until 30 Dec, so *The Terrace* broke it the same evening (lesson 320).
 
 - The first ~100–150 characters are all a Short shows: the hook with the keywords, in words a stranger knows (who, what, the genre: "animated office comedy"). One or two main words stand in the title and in the description.
 - **Every "he", "his", "she", "they" has its person named before it, in the same text.** "Then his employee sits down": whose? Read the text as someone who has seen neither the film nor the cover. "The boss is on a romantic date, live on TV. Then an employee shows up with a contract."
 - Accurate to the film as cut, for people first; no dialogue (one quoted line at most, only if it is the hook), and no invented line; no spoiler of the last beat.
 - Shape: hook (1–2 lines), one line of context with the genre, one link (season playlist) and a subscribe line, then 2–3 hashtags; no `#Shorts` (Tomas's rule; a vertical film under 3 min is a Short by its format).
+- **First write the news in one line: who does what, and what does it cost him?** The title says that, not the tool it is done with. *Pick a Side*: the news is that a boss makes everyone choose and loses them; the tape on the floor is only the tool (lesson 326).
+- **No "my", "I" or "our" unless somebody in the film tells it.** *My Boss Taped a Line…*: "whose boss?". A pinned comment may say "your boss": it speaks to the viewer.
 - The title: a few words that sum up and make curious; never the cover's headline again. Best when it answers the cover: PERFECT. over *Worst Date on Live TV*.
 - Kept in `<film>-release-vN.md` with the pinned comment, TikTok line and two spare titles.
 

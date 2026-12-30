@@ -1,0 +1,32 @@
+WORD OF MOUTH, THE ZOE FILM: 28 Dec 2026 (Tomas 14:31: at 0:06 Ruby's head was five times Zoe's and she had no legs; he makes the frames himself)
+A NEW Gemini chat. Two takes.
+
+======================================================================== 52a  ZOE BRINGS THE BILL
+Attach: s2-zoe/52a_downtime_bill.png        Vertical, 9:16        Save: 52a_1.png / _2.png
+
+Edit this image. It is a 2 x 2 sheet: the same cafe and the same two women, four times. A woman with long red hair sits on the chair at the round table; a young waitress with short teal hair stands on the other side of the table. A thin black bill folder lies on the table. Redraw all four cells cleanly in the same flat cartoon style: thick dark outlines, flat colours, no shading, no 3D.
+The size of the two women is right and must not change: their heads are the same size, one woman is not bigger than the other. The red-haired woman sits on the chair with her hips on the seat, her knees bent under the table and both feet in black high heels on the floor. The waitress stands with both feet on the floor. Both are seen whole, from head to shoes, in every cell.
+In all four cells they are the same people. The red-haired woman: long red hair in a side ponytail with a braid on top, plum lips, gold earring, gold necklace, gold watch on her wrist, cream blouse with a beige collar, black skirt, black high heels. The waitress: short messy teal hair, thick straight dark eyebrows, brown eyes, small rings in her ears and one in her nose, black T-shirt, green apron, dark jeans with rolled cuffs, cream sneakers, no bag.
+The table, the chairs, the lamps, the window, the building outside and the floor are the same in all four cells and stay exactly where they are. The camera does not move. The two women stay in their places; only their arms, their heads and their faces change:
+top left: the waitress holds the closed black folder in one hand above the table, on its way down. The red-haired woman has one forearm on the table and looks up at her with a polite smile.
+top right: the waitress has put the closed folder on the middle of the table and still keeps her fingertips on it. She leans a little forward and glances to the side, worried that somebody sees. The red-haired woman looks down at the folder, one eyebrow raised.
+bottom left: the waitress has taken her hand back and holds both hands together in front of her apron, lips pressed together. The red-haired woman has laid one hand flat on the closed folder and looks at the waitress.
+bottom right: the red-haired woman has lifted the front cover of the folder a little with two fingers, only she can see inside; her eyes are wide and she begins to smile. The waitress looks away to the side with an innocent face.
+There is exactly one folder in each cell: thin, black, closed with a small gold plate on the cover, and no words on it. Every hand has five fingers. Nothing covers a face. No cups, no plates, no microphone, no phone, no other people, no words, no numbers, no logo. The dark lines between the cells stay.
+
+CHECK: the two heads are the same size; Ruby's legs and shoes are there and she sits ON the chair; one folder; no bag; the table and the lamps stand still from cell to cell.
+
+RESULTS (Tomas 28 Dec 14:36): results/52a_1.jpg, 52a_2.jpg. Base: take 2 (the arms go on from cell to cell). By code (frames_52b.py): the ear Gemini gave Ruby is hair again (take 1), one watch, her feet back under the chair and the table's foot narrower ("the table stands on her feet").
+
+======================================================================== 52b  THE MOMENTS BETWEEN
+Attach: s2-zoe/52b_downtime_between.png        Vertical, 9:16        Save: 52b_1.png / _2.png
+
+Edit this image. It is a 2 x 2 sheet: the same cafe and the same two women, four times. A woman with long red hair sits at the round table; a young waitress with short teal hair stands beside it. Keep the drawing as it is: the same flat cartoon style, thick dark outlines, flat colours. Everything stays exactly where it is and exactly as big as it is: the table and its foot, the chairs, the lamps, the window, the building, the floor, both women's heads, bodies, legs and shoes. The camera does not move. The red-haired woman's shoes stay whole on the floor under her chair and never touch the foot of the table.
+Change only the arms, the hands, the eyes, the mouths and the black folder:
+top left: the waitress has just come. She holds the closed black folder flat against her apron with both hands, and looks at the red-haired woman. The table is empty. The red-haired woman looks up at her with a small polite smile, one forearm on the table.
+top right: the closed folder lies on the table. The waitress has just let go of it: her hand is in the air, half way back to her apron. The red-haired woman's hand is in the air, half way to the folder, and she looks at the folder.
+bottom left: the red-haired woman holds the edge of the cover with two fingers and has lifted it only a crack, about two fingers high; nothing inside can be seen. She looks down at the crack, curious, lips closed. The waitress holds her hands together in front of her apron and looks at the folder, worried.
+bottom right: the folder is closed again. The red-haired woman pushes it back across the table towards the waitress with her fingertips, looks at her and smiles slyly with closed lips. The waitress has laid one hand on the near edge of the folder to take it, and looks at the red-haired woman with raised eyebrows.
+There is exactly one folder in each cell: thin, black, always the same size, with a small plain gold plate on the cover and no words. The red-haired woman wears one gold watch, on the wrist nearest to us, short sleeves, one earring; her ear is covered by her hair. Every hand has five fingers. Each woman has two arms. No cups, no plates, no money, no phone, no other people, no words, no numbers, no logo. The dark lines between the cells stay.
+
+CHECK: shoes free of the table's foot; two arms each; one watch; the same folder; nothing moved but arms, eyes, mouths, folder.

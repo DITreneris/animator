@@ -5,7 +5,8 @@ From *Prompt Telephone* loop v3 (lesson 285) and the practice research of 9 Dec.
 ## Read this
 
 - Before animating any bar, and before calling a board "ready to render".
-- Run `python3 tools/motion_gate.py FILM.mp4` on every render.
+- Run `python3 tools/motion_gate.py FILM.mp4 --cuts shots.json` on every render, the first draft included, and read its **M4** table shot by shot: act / wriggle / jump / still. M4 FAIL stops the film: no "final", no 1080, no cover, and the final is not even offered (Tomas, 28 Dec, lesson 323). A pause he chose is named with `--hold NAME`.
+- The gate is the one on `origin/main` now, not the one in this checkout: `git fetch`, `git show origin/main:tools/motion_gate.py`. `--cuts` holds the film's own cut list; run it once more without, since a flash or a camera jump read as a cut hides one shot and names another (lesson 326).
 
 ## 1. A pose change is four phases, never one lerp
 
@@ -27,6 +28,14 @@ Every frame is a function of its number, so the spring is the closed-form underd
 - **Drift:** over a hold of 15 frames or more the pose eases 1–3 % further its own way.
 - A still screen in an insert needs its own life: a cursor, a blink of the face on it, a slow push-in.
 - The engine's line boil is not life (lesson 285).
+
+## 2b. Held paintings (Gemini stills): the same rule, on the picture (lesson 331)
+
+- §2 applies to every held painting with people, not only to rigs: breath, head sway, blinks, a nod on the stressed word, all as displacement fields on the still before the crop (`uptimez/season-2/episodes/inserts/follow-the-money/ftm_alive_v3.py`).
+- Size it in phone pixels in the final crop: at least ~1 px per frame on a 540 screen at the fastest point; wide shots get more (×1.6–2.6).
+- Blinks are found from the eye whites inside the eye band of each head; paint them only when both eyes are found.
+- A figure's breath goes on its plate before a passer-by is drawn over it.
+- Measure before and after on the whole film: per-second share of frames under 0.15 mean change (270×480 grey). Report it every round.
 
 ## 3. Not everything at once
 
@@ -69,6 +78,10 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - A new scene in the same room is carried in by the camera (a pan of about 0.7 s). Whoever is there is already at work, and speaks only after the camera arrives.
 - A shot whose camera moves is drawn 30 a second, its people still 12 (`dh_cam2.py`).
 
+- **A close shot of the same drawing is a new drawing** (30 Dec, lesson 333): go through all its frames. The wide had hidden a body that did not move, a ragged wrist and a scrap of another frame.
+- **Close on the joke's first word, wide again on the act.** Stay wide where the joke needs two things in the picture.
+- **A shout moves the body:** a small squash, a stretch up from the desk on the stressed word, a settle; what he leans on stays (`YELL` in `wom_04_film.py`).
+
 ## 5e. Props and hands from frame to frame (27 Dec, lesson 316)
 
 - A held thing stays in the same hand until we see it change. No cut between two pictures of the same person holding it in different hands.
@@ -86,14 +99,36 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - Before the stills, list every such line with the second at which the thing is seen. An empty cell is a missing shot.
 - A change of feeling is several faces in a row (about 30 frames for a big one), ending in the action it causes.
 
+## 5g. Figures from drawings and clips (29 Dec, lesson 325)
+
+- No code bends a painted arm, elbow, neck or head. Movement comes from another drawing or from a clip; code only shows, moves or scales a whole figure.
+- After a sway or a wobble is taken out, check that the head still lives. A head that stands over a moving hand reads as glued on.
+- **A clip on green:** the library's own pose (short sleeves, both hands whole) on one flat green, one picture and one short prompt; "head, hair and arms move together, the feet stay, the background stays flat green". Our set goes behind her in code, sharp and still.
+- The key: smooth the green difference before cutting (a clip's colour is half size), take the green out of the edges, keep only the largest figure, clear the specks between fingers. Look at the hands, the hair and every join at 1080.
+- Step through the whole clip first and list the bad frames (a broken palm, a smear, an arm that drops). They are not shown.
+- For a loop, let one clip say the film's last line and then its first.
+
+## 5h. A film of whole drawings from sheets (30 Dec, lesson 327)
+
+- The frame stands: no shake, push or zoom to make a still look alive. Whole drawings follow each other; nothing is stretched or blended between them.
+- Before any order: a list of the drawings there are, used and unused, and why. Then one sheet for the whole scene.
+- Register every drawing by things that cannot move (table foot, rail, plate, door), never by a lamp or a person.
+- Whoever does not act in a drawing is held from one drawing, so only the actor moves.
+- One person across sheets: compare nose, irises, hair, lips and skin of every drawing with the character's library, on one contact sheet and in numbers, before the first render. Correct them once, where drawings are read. Measure again after the light is graded.
+- Look at a colour mask drawn over every drawing before using it (wine is the colour of lips, a nose's shade the colour of hair).
+
 ## 6. Checking
+
+0. The gate runs on the file that is delivered. A film split into parts is checked part by part: the whole can pass while a part fails (*Good Aim*, 39 %).
 
 1. The board of stills checks staging only.
 2. A motion test of the hardest bar at 540 px before the full render (on "render").
-3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths.
+3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths; M4 somebody acts in every shot and in 40 % of the film.
+   Declare the real shots (`--cuts`): a long take hides a stretch in which nobody moves (*The Official Photo*, first 3.5 s; lesson 333).
+   `python3 tools/animation_check.py FILM.mp4 --cuts cuts.json --out DIR` (30 Dec) runs it together with the file, the one-frame jumps, and every text on every frame against the TikTok and Shorts dead zones, and writes the sheets to look at. It does not see hands, bubble tails or faces under the buttons. Without `--voice` for every line and `--cuts` it is not finished: a NOT RUN is told to Tomas, never "no errors".
 4. The cold mute test, as before.
 5. The whole film drawn once in one process and compared with the approved drawings before a merge: a shot can leave a changed function behind for a later one.
 
 ## Where this was learned
 
-Lessons 285, 309, 311, 312, 316, 317, 318. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
+Lessons 285, 309, 311, 312, 316, 317, 318, 325, 327, 333. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).

@@ -26,6 +26,7 @@ The series about Hoody, his robot MY AI, Eva, the cat and HARV. Title bar "ME + 
 | [`deleted-my-secret/`](deleted-my-secret/) | **My AI Deleted My Secret**: Scene 08, the second cuddle, F366–404 from Eva's viewfinder. The photo stays in the visor. Source only; `v2/` rebuilds the insert. | 🛠 source |
 | [`photo-booth/`](photo-booth/) | **Photo Booth**: Hoody asks for one photo together; MY AI gives him one thumb's worth. `source-v6/` keeps the Canvas package; the series rebuild has keys locked for shots 1, 3b and 5–10, while 2a, 2b, 3a and 4 remain open. | 🛠 keys/source |
 | [`gave-my-ai-my-phone-at-2-am/`](gave-my-ai-my-phone-at-2-am/) | **I Gave My AI My Phone at 2 AM**: Hoody asks the AI to stop a 2 AM text, loses four pencils to the safe, then chooses ending A's spare-pencil courier reveal or ending B's courier surrender. `v6/` is the animation source pass with the return-heart clock and solved lockbox sleeve fixed. | 🛠 v6 source |
+| [`work-smart/`](work-smart/) | **Work Smart** (working title: I Asked My AI for a Bigger Fish): Hoody asks MY AI for a bigger catch, Eva gives the robot the presenter’s shot, and Hoody steps into the empty lift net to get his close-up back. Timing and blocking pack only; no drawings, audio or rendered episode. | 🛠 timing |
 
 ## Working on Hoodyz
 

@@ -169,6 +169,9 @@ def s21(t):
     return dict(pm_.shot_D(t), own_cam=True)
 
 
+SLAP_21B = [-2.6, -2.1, -1.6, 0.5, 1.0]                      # the slap's strokes; ps_cast_canon drops the two that cross its face
+
+
 def s21b(t):
     """the robot rolls in to the throne, the card in its claw; SLAP on the throne's side; it rolls off, pleased."""
     base = BOARD["2.1b"]
@@ -193,7 +196,7 @@ def s21b(t):
         if ph == "slap" and 0.36 <= t < 0.48:                # SLAP
             c = k.c; c.set_source_rgb(*INK); c.set_line_width(2.6); c.set_line_cap(1)
             cx_, cy_ = CARD_21B
-            for ang in (-2.6, -2.1, -1.6, 0.5, 1.0):
+            for ang in SLAP_21B:
                 r0, r1 = 66 * ps.SC["robot"] * 1.3, 84 * ps.SC["robot"] * 1.3
                 c.move_to(cx_ + math.cos(ang) * r0, cy_ + math.sin(ang) * r0 * 0.7); c.line_to(cx_ + math.cos(ang) * r1, cy_ + math.sin(ang) * r1 * 0.7); c.stroke()
             c.set_line_cap(0)

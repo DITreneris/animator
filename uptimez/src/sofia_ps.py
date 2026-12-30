@@ -151,6 +151,7 @@ CV_FONT, CV_AT = [None], ["top"]                            # opt-in (25 Nov, 5.
 
 
 INVITE = [False]                                            # opt-in (Tomas 26 Nov, /grill-me: "a guard brings a CV? what logic?"): what
+FROM = [None]
 INVITE_NAME = ["SOFÍA"]                                     # he brings is Father's INVITATION (the meeting Don is left out of, 1.4; "Invite
 PURPLE_INV = (0.55, 0.16, 0.46)                             # her.", 4.3; the same card as Pam's phone, 5.7), her name written in gold (5.2)
 
@@ -167,7 +168,9 @@ def invite_card(k, x, y, s=1.0, ang=-0.06, n=None):
     c.select_font_face("Inter"); c.set_font_size(5.4); c.set_source_rgb(0.40, 0.40, 0.44)
     e = c.text_extents("from"); c.move_to(-e.x_advance / 2, -11); c.show_text("from")
     c.select_font_face("Lilita One"); c.set_font_size(16); c.set_source_rgb(*INK)
-    e = c.text_extents("DAD"); c.move_to(-e.x_advance / 2, 4); c.show_text("DAD")
+    if FROM[0]:                                              # opt-in (Pick a Side v10): whose dad
+        c.set_font_size(8.4); e = c.text_extents(FROM[0]); c.move_to(-e.x_advance / 2, -2.6); c.show_text(FROM[0]); c.set_font_size(15)
+    y_ = 10 if FROM[0] else 4; e = c.text_extents("DAD"); c.move_to(-e.x_advance / 2, y_); c.show_text("DAD")
     c.select_font_face("Inter"); c.set_font_size(5.4); c.set_source_rgb(0.40, 0.40, 0.44); c.move_to(-21, 18); c.show_text("to:")
     c.set_source_rgb(*INK); c.set_line_width(0.8); c.move_to(-12, 25); c.line_to(22, 25); c.stroke()
     nm = INVITE_NAME[0] if n is None else INVITE_NAME[0][:n]

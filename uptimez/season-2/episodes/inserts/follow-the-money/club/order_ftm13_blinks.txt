@@ -1,0 +1,8 @@
+Follow the Money, order FTM-13: blinks for the club report (beats 5-6)
+Attach: club/06_good_glass_picked.png (one image only)
+
+Edit this image. Change only the eyes and mouths of two men; everything else stays exactly as it is: the camera, the room, the TV and its picture, the neon, the bench, the lamp, the cash stack, the glasses, every hand, the raised wine glass, both bodies, the eyebrows, and the guard in sunglasses.
+1. The man on the left (olive-green jacket): both eyes closed in a blink (a curved lid line each), mouth closed in a small calm smile.
+2. The grey-haired man in the middle (dark-red jacket): both eyes closed in a slow blink (heavy lids, a straight lid line each), mouth closed, flat.
+Flat 2D cartoon, thick dark outlines. No new text, no speech bubble.
+Please generate 3 takes.

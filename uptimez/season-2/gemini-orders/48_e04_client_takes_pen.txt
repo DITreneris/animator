@@ -1,0 +1,23 @@
+ORDER 48 — E04 7.1: the Client takes the pen without looking (23 Dec)
+Shot list 7.1: MCU, the Client and the TV's edge; his eyes on Ruby (the TV behind him, over his shoulder), open,
+away from the page; he takes the pen without looking down. Work frame: a 2x crop of the picked office plate
+(47_take2, crop x 330-870, y 620-1580 at 1080) -> s2-e04/71_client_work.png.
+Attach, in this order:
+ 1. episodes/04-first-contract/s2-e04/71_client_work.png      (the crop: composition)
+ 2. episodes/04-first-contract/set/set_gemini/office/47_take2.jpg  (the full office: the same two men, the style)
+ 3. characters/gemini_hand_examples/don_S_signing.png          (the series pen, held between thumb and fingers)
+
+PROMPT
+"Repaint the first image as a sharp, clean close-up in exactly the style of the second image (the same office, the
+same two men). Keep the camera and the composition of the first image: the big man in the white T-shirt in the tall
+dark chair, his head still turned up and back over his shoulder, eyes wide open looking at the TV behind him (its
+bottom edge at the top of the picture); the bald man with the headset at the right.
+Change only this: the bald man has put the paper roll down and holds out a dark pen toward the big man. The big man,
+without looking, reaches out his near hand and takes the pen between his thumb and fingers, like the hand in the third
+image. Both men's eyes stay where they are: the big man on the TV, the bald man on the big man.
+One hand per arm, five fingers. No text, no logos."
+
+CHECK
+- the Client's eyes up/back on the TV, open (not on the pen); his hand on the pen, fingers round it (not floating)
+- Don's hand still touching the pen's other end, or just letting go
+- the Client's face and the pen left of x 940 and above y 1440 (at 1080)

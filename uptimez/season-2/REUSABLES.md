@@ -105,6 +105,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Mike Cain walks (8), smiles (6), turns (8) | cut | `S2/characters/politician/` | gag: `S2/gags/politician_pass.py` | walking right is blue, left is red |
 | Mike burning, also as a loop | clip | `S2/episodes/inserts/word-of-mouth/runway_cain/mike_burning.webm`, `mike_burning_loop.webm` there | | wet Mike exists only at the table |
 | Mike walks away with the bag | clip | `S2/episodes/running-gags/client_walks/cain_back_diag/` @act-1 | as the Client's walks | **not in main** |
+| Mike and Suzan at the terrace table: 32 emotions, any Suzan with any Mike (01–24); Ruby's hand on his shoulder (C1–C4); his foot and the bag (B1–B6) | paint | `S2/episodes/inserts/next-table/` `emotions/`, `c/`, `b/` | `pic('E20')` in `film.py` there | never two Suzans in a row in one shot (her hair does not turn); 26–28 have scribbled fingers |
+| A table that reacts: glasses hop at a kick or a fist, wine trembles, a drop on Mike's temple | code | the same folder, `heads.py` `shake`, `thump`, `wine`, `sweat` | on those pictures | places are typed for this table |
 | Mike Cain bald, hugging the bag; his wig alone; the bag with YES. | cut | `PH/cain_gemini/debate_v1/` | `C/src/cain_gags.py` `cut(name)`, `put(…)` | bald only with the bag in his arms, cut at the shins |
 | Suzan walks with the suitcase, both ways | clip | `S2/runway/reusable/suzan-walk/` | ground moves 12.27 px a frame at 720 wide | no stop, no turn; Suzan seated and the voters: `S2/ruby-tv/02-suzan/film/gemini/` |
 | DJ Jay: poses, faces, mouths, set, props | paint + code | `S2/dj-jay/01-corporate-paradise/film/` | list in its README; comments are Lithuanian | his moving clips are with Tomas |
@@ -165,6 +167,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Name strap on a live call or a TV in a room | `S2/episodes/01-breaking/e01_bubbles.py` | `strap`, `tv_caption`; live pictures only |
 | Lips by drawn shapes | `A/src/iwry_mouths.py`; `docs/rules-lipsync.md` | shapes M C E A O U F |
 | Lips from the voice's own sound times, Ruby and Otto | `S2/ruby-tv/01-otto/film/lips.py`, `times.py` beside it | `Say(…).pose(t)` |
+| Mike and Suzan speak on Tomas's pictures: 13 mouths in their style, a nod of head and hair, blinks | `S2/episodes/inserts/next-table/heads.py` | `speak(k, picture, Line(…), t)`; pictures S1 S4 S26, M1 M2 M20 only; a new picture needs its `G`, `NOSE`, `EYES` |
+| Ruby's head nods with hair and earring | the same, `turn_ruby` | her terrace pictures (RC) only |
 | Mouths on a painted still | `S2/episodes/01-breaking/e01_lips.py`; `S2/episodes/running-gags/gemini_talk.py` @act-1 | the second **not in main** |
 | Gates | `A/src/speech_gate.py`, `A/src/set_gate.py`, `A/src/hand_gate.py`, `A/src/phone_gate.py`, `S2/runway/reusable/live-captions/zonegate.py`, `S2/split/ruby_season_gate.py`; animator `tools/motion_gate.py`, `tools/loop_gate.py` | a fault is a stop |
 
@@ -191,14 +195,19 @@ A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. Never on 
 |---|---|---|
 | Ruby's theme A | `S2/music-bank/ruby/good-morning-ruby-theme-a.mp3` | loops 4.0-12.0 s; turn it down first |
 | Three E17 beds | `S2/music-bank/e17/`, facts in `index.json` one folder up | fade at the end: loop inside `body` |
+| Teaser theme | `S2/music-bank/teaser/uptimez-s2-teaser-theme.mp3`; cut on its bars by `C/src/trailer_sounds.py` `bars` | the full band enters at 16 s |
 | Vale's podcast theme · the Cain ad | `S2/location-pack/vale/music/vale_podcast_theme.mp3` · `S2/episodes/inserts/word-of-mouth/music/vote_for_cain_A.mp3` | not listed in the music bank |
 | Jingles: "Water your plants!" (kept for later films), "He plays!" (film 1) | `S2/dj-jay/01-corporate-paradise/film/jingle/` | |
 | Effects made in code | `A/src/blp_sfx.py`, `A/payday/src/garsas.py`, `A/src/sound_xmas.py` | real things are recorded by Tomas |
+| Boom, thud, crack, splash, spray, squeak, click, whoosh, TV off and on | `C/src/trailer_sounds.py` `Sounds().lay(track, name, t)` | measured, not listened to |
 
 ## 7. Stings and letters
 | Need | Kind | Where | Limit |
 |---|---|---|---|
 | UPTIMEZ letters: pop-in, explosion, one word | cut | `A/bloopers/letters/` | Tomas's own drawing; one file per letter: `S2/split/s2_letters/` @act-1, **not in main** |
+| The neon UPTIMEZ title over SEASON 2, or any words | code | `C/src/neon_title.py` `title(last, i)` | approved 30 Dec in the teasers |
+| The TV goes off and on (a loop's join); punch, shake, dutch shot | code | `C/src/trailer_cut.py` | trailers and recaps only: elsewhere the camera stands still |
+| Season cover: rays, gold headline, lockup, cut-out, phone check | code | `C/src/cover_kit.py` | |
 | Letters in the middle of a film, four ways | code | `A/src/blp_letters_in.py` | |
 | Letters blow up and open the next film | code | `A/src/blp_sting.py` | waits for Tomas's word; needs his clip |
 | Vale's four stings: microphone, dust, phone, welcome | code + clip | `S2/location-pack/vale/vale_stings_v1.py`, `vale_sting_phone_v1.py` beside it | sponsor on the TV is a setting; takes with Tomas, the phone needs none |

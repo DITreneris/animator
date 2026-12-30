@@ -1,0 +1,27 @@
+ORDER 42 — E04 5.2: Don walks out screen-left, the contract trailing (23 Dec)
+Exit screen-left (board plan default, 5.2 -> 6.1 same direction). Benny has signed (5.1).
+Gemini paints Don mid-step at the left edge with the ribbon trailing behind him; the ribbon's slide after he has gone
+is code (s2_contract trail) on a later plate without Don.
+Attach, in this order:
+ 1. episodes/04-first-contract/set/set_gemini/ic/40_take2.jpg   (4.4: the kiosk, Benny, Don from behind)
+ 2. characters/gemini_hand_examples/don_W_walk.png              (canon side walk, copied from uptimez main
+                                                                   the-blueprint/.../don_library_W_walk.png)
+
+PROMPT
+"Edit the first image. Keep the camera, the kiosk, the BAGELS sign, the shelves, the counter and the floor exactly as
+they are, except:
+1. The bald man with the headset has turned and is walking away to the LEFT, seen exactly from the side (profile,
+facing the left edge of the picture), mid-step like the walking man in the second image but mirrored: front foot
+forward toward the left edge, back foot on its toes. He is near the left edge of the picture, his front shoe and
+front arm already going out of frame. Same man, same headset, navy vest, white shirt, beige trousers, dark shoes,
+no badge. In his back hand (the one toward the kiosk) he holds the small folded paper card behind him, and the long
+ribbon of paper runs from it back along the floor to the right, in loose curves, to the bottom right of the picture.
+2. The baker behind the counter turns his head to the left and watches the man go, eyebrows up, mouth closed in a
+small worried line. Same baker, same clothes, both hands on the counter.
+One hand per arm, five fingers. No text, no logos."
+
+CHECK
+- Don in profile facing screen-left, mid-step, partly out of the left edge; whole headset, no badge
+- the card in the trailing hand, fingers on it; the ribbon unbroken from the card to the bottom right
+- Benny's face above y 1440 and left of x 940 (at 1080), eyes to screen-left
+- the ribbon may cross the caption zone; the card and Don's face must not

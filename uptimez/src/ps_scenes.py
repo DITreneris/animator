@@ -587,6 +587,9 @@ SPRING_HALO = [False]
 SPRING_61B = [1.0]                                           # motion test I: the spring's height (overshoot), 1.0 = the board
 
 
+JUMP_61B = [True]                                            # Pick a Side v9: off (a stroke lay over Pam's hand)
+
+
 def fg_61b(k):
     """6.1b (Tomas 24 Nov, Office Noir 1's startle as the model: the cat hisses, his eyes go round, the hat jumps): the
     phone behind him buzzes; eyes round and over to it, his one hair sprung straight up (no hat), two jump strokes."""
@@ -608,7 +611,7 @@ def fg_61b(k):
         c.set_source_rgb(0.98, 0.95, 0.86); c.set_line_width(lw_ * 2.6); c.stroke_preserve()
         c.set_source_rgb(*kit.INK); c.set_line_width(lw_)
     c.stroke()
-    for sd in (-1, 1):                                     # the jump: strokes either side of it
+    for sd in (-1, 1) if JUMP_61B[0] else ():              # the jump: strokes either side of it
         c.move_to(sd * 16 * hs, -50 - 30 * hs * sp_); c.line_to(sd * 26 * hs, -50 - 38 * hs * sp_); c.stroke()
     c.set_line_cap(0); c.set_line_join(0)
     c.restore()
@@ -830,6 +833,8 @@ def _booth_guards(k, seat, tbl):
         c.save(); c.rectangle(-200, -200, 1400, tbl + 200); c.clip()          # behind the bench: nothing of them under the table
         pu_ = PINCH_43[0] if not isinstance(PINCH_43[0], tuple) else PINCH_43[0][i]
         gb = GUARD_B[0] if i == 1 else None
+        if FLAT_43[0] is not None and i == 1:                # v20: the second one stands with the library's clasp until the cut
+            gb, pu_ = None, 0.0
         c.translate(gx, tbl); c.rotate(sgn * (0.13 + (gb["lean"] if gb else 0.0)) * pu_); c.translate(-gx, -tbl)
         was_fh, was_t = dc.FRONT_HAND[0], dc.GUARD_TURN[0]
         dc.NOSE_PINCH[0] = bool(NOSE_43[0]) and i == 0 and pu_ > 0.85   # the face state, once his fingers are on it
@@ -837,13 +842,15 @@ def _booth_guards(k, seat, tbl):
         if gb:
             dc.GUARD_TURN[0] = (gb["turn"][0] * pu_, gb["turn"][1] * pu_)
             dc.FRONT_HAND[0] = gb.get("hand")
-        dc.ARM_FRONT[0] = 1 if not gb or gb.get("pose") else None                                  # the pinching arm is HIS OWN, drawn after his head (dh_cast, opt-in):
+        dc.ARM_FRONT[0] = 1 if (not gb and not (FLAT_43[0] is not None and pu_ < .02)) or (gb and gb.get("pose")) else None                                  # the pinching arm is HIS OWN, drawn after his head (dh_cast, opt-in):
         try:                                                 # one hand per wrist (179, 208). A second hand drawn on top of the
-            pu = PINCH_43[0] if not isinstance(PINCH_43[0], tuple) else PINCH_43[0][i]   # ps_film: 0 = arms down .. 1 = the
+            pu = pu_ if FLAT_43[0] is not None else PINCH_43[0] if not isinstance(PINCH_43[0], tuple) else PINCH_43[0][i]   # ps_film: 0 = arms down .. 1 = the
                                                              # board's pinch (a pair: each guard his own, the second later)
             ea, eb = PINCH_POSE[0] if not gb else (gb.get("pose") or (dc.GUARD_POSE[2], dc.GUARD_POSE[3]))
             pz = (dc.GUARD_POSE[0], dc.GUARD_POSE[1], dc.GUARD_POSE[2] + (ea - dc.GUARD_POSE[2]) * pu,
                   dc.GUARD_POSE[3] + (eb - dc.GUARD_POSE[3]) * min(1.0, pu * PINCH_LEAD[0]))
+            if FLAT_43[0] is not None and i == 0 and pu_ >= .02:   # v20: nothing stands before him now: his other arm down at his side (guard library D, cell 9)
+                w_ = min(1.0, pu_ * 3); pz = tuple(p + (q - p) * w_ for p, q in zip(pz[:2], (5, 5))) + pz[2:]
             o = dc.guard(k, gx, seat + 10, gs, pose=pz, flip=flip)
         finally:                                             # rig's hidden one failed hand_gate ("two at one wrist", 4.5 px apart)
             dc.ARM_FRONT[0] = None
@@ -869,6 +876,7 @@ def _booth_guards(k, seat, tbl):
     return heads
 
 
+FLAT_HAND = [(58, -40)]
 PHOTO_43 = [False]                                            # film (review 26 Nov, opt-in): the table phone shows 3.1's team photo, the
 FATHER_SPOT = [0.0]                                           # same one as 4.1 and 4.2 (it was four coloured bars: "a bar chart" 2/2)
 HAND_OFF43 = [(60, 38)]
@@ -890,6 +898,20 @@ def _phone_photo(k, x, y, s):
     PHOTO_PT["rect"] = (x - 38 * s, y - 62 * s, 76 * s)
 
 
+FLAT_43 = [None]                                              # opt-in (v20, Tomas 28 Dec 20:54 "a phone as big as a man between them"): x of a phone of a
+                                                              # real size lying flat on the table, its screen only light; the post is seen in the inserts
+
+
+def flat_phone(k, x, tbl):
+    """a phone lying on the table's top (26 deep): about half of Father's head long"""
+    c = k.c
+    def quad(a, b, y0, y1, col, lw=0):
+        c.new_path(); c.move_to(x - a, y0); c.line_to(x + a, y0); c.line_to(x + b, y1); c.line_to(x - b, y1); c.close_path(); c.set_source_rgb(*col)
+        if lw: c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.set_line_join(1); c.stroke()
+        else: c.fill()
+    c.save(); quad(37, 37, tbl + 19, tbl + 24, (.05, .05, .06), 2.0); quad(31, 37, tbl + 4, tbl + 20, (.10, .10, .12), 2.0); quad(26.5, 31, tbl + 7, tbl + 17, (.86, .93, .98)); c.restore()
+
+
 def _booth_43(k):
     import dh_cast as dc
     c = k.c
@@ -898,7 +920,9 @@ def _booth_43(k):
     guards = _booth_guards(k, seat, tbl) if GAGS_V5[0] else {}
     cps.handprint(k, 430, seat - 150, 1.6, 0.2)
     del AVOID_43[:]
-    if SHOT43_V8[0]:
+    if FLAT_43[0] is not None:
+        pass
+    elif SHOT43_V8[0]:
         ps_ = PHONE_S43[0]
         if PHOTO_43[0]:
             _phone_photo(k, PHONE_X43[0], tbl + 1 - 76 * ps_, ps_)
@@ -915,12 +939,14 @@ def _booth_43(k):
     of = dc.father(k, 110, seat + 170, fs_, face="hard", look=(0.6, 0.5))
     import client_on3 as co
     cx, s = (424 if FIX_V4[0] else 400), 1.15                    # v4: 24 px right, room for his bubble beside his hand
-    if FIX_V4[0] and PART[0] == 1:                           # round 1 fix: 4.3b is Father's line; the Client's pointing arm at
+    if FIX_V4[0] and (PART[0] == 1 or FLAT_43[0] is not None):   # v20: no pointing over a flat phone, 4.2 has just shown his finger on her; round 1 fix: 4.3b is Father's line; the Client's pointing arm at
         tg = [(cx - 40, tbl - 6), (cx + 40, tbl - 6)]        # the frame's edge made the speaker a guess: his hands down here
         oc_ = cps.cast_client(k, cx, seat - co.HIP * s, s, look=(-1.2, 1.4), targets=tg, clip_hip=True)
     else:
         tgt, aim_ = ((POINT_43[0], AIM43[0]) if SHOT43_V8[0] else ((265, tbl - 128), (230, tbl - 122)))
-        if SHOT43_V8[0] and PHOTO_43[0]:                     # his index on Sofía in the photo (184-unit photo: she stands at 158, 128)
+        if FLAT_43[0] is not None:
+            aim_ = (FLAT_43[0] + 14, tbl + 8); tgt = (aim_[0] + FLAT_HAND[0][0], aim_[1] + FLAT_HAND[0][1])
+        elif SHOT43_V8[0] and PHOTO_43[0]:                   # his index on Sofía in the photo (184-unit photo: she stands at 158, 128)
             rx_, ry_, rw_ = PHOTO_PT["rect"]
             aim_ = (rx_ + 158 / 184.0 * rw_, ry_ + 128 / 184.0 * rw_)
             tgt = (aim_[0] + HAND_OFF43[0][0], aim_[1] + HAND_OFF43[0][1])
@@ -930,6 +956,8 @@ def _booth_43(k):
             hx_, hy_ = k.c.user_to_device(*tgt)
             AVOID_43.append((hx_ - 90, hy_ - 50, hx_ + 40, hy_ + 50))
     cps.table(k, W, tbl)
+    if FLAT_43[0] is not None:
+        flat_phone(k, FLAT_43[0], tbl)
     return dict({"father": of["head"] + (50 * fs_,), "client": oc_["head"] + (56 * s,)}, **guards)
 
 

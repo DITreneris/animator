@@ -1,0 +1,2 @@
+# E04 4.3: the contract round Don's shoes, from behind (Tomas, 25 Dec: pick 2B; his three Gemini takes)
+`4.3_take3_picked.jpg` is the pick (cleanest shoes, floor and seal kept). Take 1 lost the seal's magnifier and moved the floor lines; take 2 has extra seams on the shoes. `4.3_final.png` = USE: take 3 at 1080x1920 (offset vs the work frame under 0.05 px) with our own drawn seal laid back on (Gemini lost the green tick).

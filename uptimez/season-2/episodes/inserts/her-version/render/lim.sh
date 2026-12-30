@@ -1,0 +1,1 @@
+cd /tmp/cv; I=$(ffmpeg -hide_banner -i mix.wav -af loudnorm=I=-15:TP=-1.7:print_format=json -f null - 2>&1 | grep input_i | tr -dc '0-9.-'); G=$(python3 -c "print(round(-11.8-($I),2))"); ffmpeg -v error -y -i mix.wav -af "volume=${G}dB,alimiter=limit=0.62:level=disabled:attack=3:release=60" -c:a pcm_s16le lim.wav

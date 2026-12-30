@@ -1,0 +1,88 @@
+WORD OF MOUTH #4, THE OFFICIAL PHOTO: 28 Dec 2026 (Tomas, 06:19: Vale paints with a brush)
+A NEW Gemini chat for each picture. Two takes each. Order: 50a (the hug), then 50b (Vale's hand with the brush; gets its work frame after 50a).
+
+======================================================================== 50a  CAIN HUGS VALE
+Attach: s2-wom04/50a_hug.png        Square, 1:1        Save: 50a_hug_1.png / _2.png        Better: 16 phases, as for Benny and Cain
+
+Edit this image. It is a 2 x 2 sheet: the same two men side by side, four times, seen from the front down to the hips. Redraw it cleanly in the same flat cartoon style: thick dark outlines, flat colours, no shading, no 3D. In all four cells they are the same two men with the same heads, the same clothes and the same size as now.
+Man on the left side of the picture: slicked black hair with grey sides, tired half-closed eyes, black coat, teal scarf with yellow dots. In all four cells his arms hang straight down, his mouth is closed, and his face never changes: bored, cold, no smile. He never hugs back.
+Man on the right side of the picture: giant silver hair wave that swings to the right side of the picture, suit blue on the left side of the picture and red on the right side, white shirt, purple tie. Only he acts:
+top left: he opens both arms wide towards the man on the left, a huge happy smile with teeth, looking at him.
+top right: he has stepped close and put both arms around the other man's shoulders: the blue arm behind his back with the hand on his far shoulder, the red arm across his chest with the hand on the same shoulder. Big smile.
+bottom left: he squeezes him hard, cheek pressed against cheek, his own eyes shut with joy. The man on the left is tilted a little by the squeeze, his face still bored.
+bottom right: a photo pose. Side by side, heads close but not touching, both look straight at us. The blue arm lies around the other man's shoulders, the hand on his far shoulder. The red hand gives a thumbs up in front of his own chest. Wide public smile. The man on the left stands stiff and bored.
+Every hand has five fingers. The teal scarf stays visible in every cell. The silver hair never touches the other man's face. The grey background stays plain, the dark lines between the cells stay. No words, no numbers, no logo, no other people, no other objects.
+
+CHECK: heads the same width in every cell; blue on the left, red on the right; two arms each; Vale's face the same four times; the scarf is there.
+
+RESULT 50a, 28 Dec 06:41: 32 phases (wom04/hug/hug_01-32.png). USED: 01, 06, 09-26, 29-32, cropped above y 1135 (the waist is a seam in all 32).
+NOT USED: 02-05 (a step in the blue sleeve at x 572), 07, 08, 27, 28 (a code-drawn red arm, a broken tie, bits of the scarf on the hand). 26 -> 29 is hidden by the photo flash.
+
+======================================================================== 50b  VALE'S HAND WITH THE BRUSH
+Attach: s2-wom04/50b_brush.png        Square, 1:1        Save: 50b_brush_1.png / _2.png        No in-between phases needed: the film moves the hand
+
+Edit this image. It is a 2 x 2 sheet: the same man's right arm, four times. The arm comes in from the right edge of each cell and reaches to the left. Redraw it cleanly in the same flat cartoon style: thick dark outlines, flat colours, no shading, no 3D. In all four cells keep the same black coat sleeve, the same skin colour, the same size and the same place of the wrist. Only the hand and what it holds change:
+top left: the hand holds a wide flat paint brush by its wooden handle, like a house painter. The brush points to the left, its bristles are clean and straight.
+top right: the same hand and the same brush, now pressed against an invisible wall on the left: the bristles are bent and spread, with thick black paint on them.
+bottom left: the same hand and the same brush lifted away and held still in the air, the brush tilted a little upwards, the bristles straight again, black paint on the tips, no drips.
+bottom right: no brush. The thumb and the first finger pinch together, as if they hold the corner of a thin sheet, but nothing is in them. The other three fingers are folded.
+The brush is the same in the three cells: light wooden handle, grey metal band, cream bristles, about as wide as the hand. Every hand has four fingers and one thumb. The whole brush stays inside its cell. The sleeve always runs out of the right edge of the cell. The grey background stays plain, the dark lines between the cells stay. No wall, no paint strokes on the background, no words, no numbers, no logo, no face, no other hand.
+
+CHECK: the same brush three times; the thumb is on the right side of the hand; nothing in the pinch; the wrist in the same place.
+
+RESULT 50b, 28 Dec 06:45: REJECTED by Tomas: a house painter's brush, not an artist's (the prompt itself asked for one). KEPT: cell 4, the empty pinch, for tearing the paint off.
+
+======================================================================== 50c  VALE'S HAND WITH AN ARTIST'S BRUSH
+Attach: s2-wom04/50c_artist_brush.png        Square, 1:1        Save: 50c_brush_1.png / _2.png
+
+Edit this image. It is a 2 x 2 sheet: the same man's hand, four times. The arm comes in from the right edge of each cell and reaches to the left. Keep the same flat cartoon style: thick dark outlines, flat colours, no shading, no 3D. In all four cells keep the same black coat sleeve, the same skin colour, the same size and the same place of the wrist.
+In every cell the hand now holds one thin artist's paint brush, the kind used for painting a portrait on canvas. He holds it the way you hold a pencil: between the thumb and the first finger, resting on the middle finger, the other two fingers folded. The brush is long and slim: a thin dark red wooden handle, thinner than a finger, a short narrow silver metal ring, and a small soft round tip that ends in a point. The tip points to the left, the long handle passes above the hand and sticks out to the upper right. It is not a wide flat brush and not a house painter's brush.
+Only the tip changes:
+top left: the tip is clean, cream coloured and pointed.
+top right: the tip has black paint on it and is pressed against an invisible canvas on the left, so it is bent a little.
+bottom left: the tip has black paint on it, straight again; the hand has stopped in the air and the brush is tilted a little more upwards.
+bottom right: the tip has teal blue-green paint on it, straight and pointed.
+It is the same brush in all four cells, with the same length and the same thickness. Every hand has four fingers and one thumb. The whole brush stays inside its cell. The sleeve always runs out of the right edge of the cell. The grey background stays plain, the dark lines between the cells stay. No canvas, no paint strokes on the background, no drips, no palette, no words, no numbers, no logo, no face, no other hand.
+
+CHECK: a thin brush, held like a pencil; the same brush four times; black, black, teal.
+
+RESULT 50c, 28 Dec 06:48: PICKED, results/50c_1_picked.jpg (all four cells).
+
+======================================================================== 54a  VALE STANDS AND PAINTS, a still (29 Dec; v2 of the frame, library cell with the pen)
+Attach: "Vale tapo.png" (frame_54a_vale_paints.py)        9:16, 10 s
+The prompt is in the chat of 29 Dec 09:59; paste it here with the result.
+RESULT 54a, 29 Dec 10:04: Tomas's Gemini, results/54a_1_picked.jpg (his own file is 1512x2688). The brush is the one of 50c, the marker and the box are gone, the arm and both hands whole. The hair's top is a little flat, as in the library cell. Next: 54b, the 10 s clip from this picture.
+
+======================================================================== 54b  VALE PAINTS, a 10 s clip (29 Dec)
+Attach: results/54a_1_picked.jpg        9:16, 10 s, Tomas's Gemini
+The prompt was given in the chat of 29 Dec and was not kept: write it anew from what the clip does.
+RESULT 54b, 29 Dec: USED, 720x1280, 24 fps, 240 frames. He paints with one arm, stops at the hair (31), looks at his scarf, talks (mouths of all sounds are in it), blinks (217-227). Our lines, his own mouths: wom_04_mouths.py.
+
+======================================================================== 54c  CAIN AT THE DESK, a 10 s clip (29 Dec)
+Attach: "Cain klipui.png" (frame_54c_cain.py, library pose politician/bow/04)        9:16, 10 s, Tomas's Gemini
+
+Animate this picture. Flat 2D cartoon, thick dark outlines, flat colours, no shading. Locked camera. The background and the desk stay plain flat green, nothing else appears. His hands stay on the desk, his suit stays blue on the left and red on the right.
+0 to 1 s: he smiles nervously, then his eyes turn to the right side of the picture and go wide with fear.
+1 to 3 s: he leans forward and shouts in panic, looking to the right: "Not the hair!"
+3 to 5 s: he closes his mouth, sits back and gives a small nervous smile.
+5 to 7 s: he frowns, deeply offended, lifts his chin and says proudly to the right: "It's REAL!"
+7 to 8 s: his mouth is closed. His whole white hair is a wig: it jumps straight up off his head in one piece and flies out of the top of the picture.
+8 to 10 s: he is completely bald, a smooth head in the same skin colour. He freezes, his eyes look up, his mouth is closed.
+His head and shoulders move together. No other person, no extra hands, no props, no text, no music.
+
+RESULT 54c, 29 Dec: USED, 720x1280, 240 frames. 24-80 "Not the hair!", 77-84 fear turns into a grin (used after Vale's "OK."), 88-117 flattered, 118-183 offended, 144-148 the mouth is a knot of lines (other mouths laid over it), 184 the wig is off and its lining shows, 192-204 bald, looks up (cover A2).
+
+======================================================================== 54d  BALD CAIN PUSHES THE BAG, a 10 s clip (30 Dec)
+Attach: "Mike stumia krepsi.png" (frame_54d_cain_bag.py)        16:9, 10 s, Tomas's Gemini. To be kept as a reusable.
+
+Animate this picture. Flat 2D cartoon, thick dark outlines, flat colours, no shading. Locked camera, no zoom. The background and the desk stay plain flat pink, nothing else appears. The man stays bald, his suit stays blue on the left and red on the right.
+0 to 1 s: he looks up at his bald head, frozen. Then his eyes go down to the green bag of money beside him.
+1 to 2 s: he gets an idea and gives a small sly smile. He turns his shoulders to the bag and puts both hands flat on its side.
+2 to 4 s: he pushes the bag along the desk to the right with both hands, away from himself. The bag slides only while his hands touch it. It stops at the right, rocks once and stands still. The money stays in the bag.
+4 to 5 s: he takes his hands off the bag, sits back and looks to the right with an innocent smile, mouth closed.
+5 to 6 s: the smile drops, his eyes go to the left.
+6 to 7 s: he slips away fast to the left, out of the picture, all of him in one piece.
+7 to 10 s: only the bag stands on the desk. Nothing moves.
+Two arms, two hands, four fingers and a thumb on each. No other person, no extra hands, no wig, no new props, no text, no talking, no music.
+
+RESULT 54d, 30 Dec: USED and KEPT as a reusable, 1280x720, 240 frames. Good: 1-36, 40-60, 98-127, 146-160. After about 66 the arms and the bag grow; 128-145 he only stares; Gemini added a chair: it goes with the key (wom_04_bag_clip.py).
