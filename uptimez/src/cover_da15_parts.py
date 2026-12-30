@@ -1,7 +1,7 @@
 """Covers for the two parts of 15a "The Double Agent" (1080x1920; docs/rules-covers.md 0-2, 1.14 two parts, two pictures; the wall and
 the gold title of episode 16's cover). Every headline is a line of its film. Drawn with the film's own shots on a plain wall.
   1   I PAY YOU!                  part 1: Don, furious, pulls his $49,999 throne from the smiling HR robot (outrage; person v robot; the throne)
-  2A  NOBODY CROSSES THIS LINE.   part 2: Don has stepped on his own tape and its roll hits him on the chin (the picture contradicts him)
+  2A  NOBODY CROSSES THIS LINE.   (not used: at 120 px the roll reads as a pacifier) part 2: Don has stepped on his own tape and its roll hits him on the chin (the picture contradicts him)
   2B  PAM. WE NEED YOU.           part 2: a fist from off the frame drags Pam away, both coffees with her (shock; person v hand)
 Usage, in a process where da_split is set up as for build(): cover(key) -> a picture; checks(paths, out)."""
 import math
@@ -61,7 +61,10 @@ def _shot(D, sid, seg, i, fn, face):
         del C15.FUNC[:]
 
 
-def one(D, face=(40, None, 0), cam=(1.035, -.0155, .0), i=24):
+def one(D, face=(40, None, 0), cam=(1.08, -.009, .012), i=24, robot=0, don=-14, tag=1.45):
+    """(v2, 30 Dec, after a review) Don stands closer to the throne than in the film (the robot not: its elbow folds onto its own body), the camera nearer;
+    the price ticket hangs nearer to us from the same ring (tag: its size here), or its number is lost at 120 px"""
+    import dh_props as P
     import da_frame15 as FR
     import da_s8r as R
     D._closer("15a1"); keep, ref, pan = R.room, FR.REF["1.1h"], D.cam11h
@@ -70,6 +73,12 @@ def one(D, face=(40, None, 0), cam=(1.035, -.0155, .0), i=24):
     def plain(k):
         c = k.c; c.save(); c.scale(.5, .5); room(c, HZ * 2, (560, 760)); c.restore()
         c.set_source_rgb(*WALL); c.rectangle(-900, -900, 2400, 900); c.fill(); R.tape(k)
+    lay = R.LAYOUTS["v4"]; old = dict(lay); rx, ry, rs = lay["ROBOT"]; price = P._price_tag
+    lay.update(ROBOT=(rx + robot, ry, rs), DON_X=old["DON_X"] + don); R._SOLVED.clear()
+
+    def big(k, style, seed):
+        k.c.save(); k.c.translate(-52, -404); k.c.scale(tag, tag); k.c.translate(52, 404); price(k, style, seed); k.c.restore()
+    P._price_tag = big; roll = R.roll_on_floor; R.roll_on_floor = lambda k: None                  # (the tape roll says nothing here)
     R.room, FR.REF["1.1h"], D.cam11h = plain, [(0,) + tuple(cam)], lambda t: (270, 480, 1.0)      # the whole tug, without the shot's own push
     try:
         with da_hd15.on():
@@ -80,6 +89,7 @@ def one(D, face=(40, None, 0), cam=(1.035, -.0155, .0), i=24):
         return s
     finally:
         R.room, FR.REF["1.1h"], D.cam11h = keep, ref, pan
+        P._price_tag = price; R.roll_on_floor = roll; lay.update(old); R._SOLVED.clear()
 
 
 def two_a(D, face=(60, 37, 0), cam=(1.275, -.207, -.0946), n=2):
@@ -107,19 +117,22 @@ def two_a(D, face=(60, 37, 0), cam=(1.275, -.207, -.0946), n=2):
         FR.REF["0.1t"] = ref
 
 
-def two_b(D, frame=29, at=(-545, 560), z=1.62):
+def two_b(D, frame=29, at=(-612, 512), z=1.80):
     import cv2
     import numpy as np
     import da_snatch15 as SN
     su, _ = SN._frame(frame); px = SN._T[frame][1].astype(np.float32); U = 3
     big = cv2.resize(px, None, fx=U, fy=U, interpolation=cv2.INTER_CUBIC); big = cv2.GaussianBlur(big, (0, 0), 1.7)
     big = np.clip(big + 1.6 * (big - cv2.GaussianBlur(big, (0, 0), 3.2)), 0, 255); big[..., :3] = np.minimum(big[..., :3], big[..., 3:])
+    yy, xx = np.mgrid[:big.shape[0], :big.shape[1]] / float(U); lum = big[..., :3].mean(2)                      # the coffee in the air, lighter: it must read on blue
+    air = (big[..., 2] > big[..., 0] + 6) & (lum > 14) & (lum < 120) & (big[..., 3] > 120) & (yy > 268) & (yy < 361) & ((xx < 455) | ((xx < 517) & (yy < 345)))
+    air = cv2.GaussianBlur(air.astype(np.float32), (0, 0), 1.2)[..., None]; big[..., :3] = big[..., :3] * (1 - air) + np.array((44, 92, 150.)) * air
     al = big[..., 3:] / 255; inner = cv2.erode((al[..., 0] > .97).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
     k_ = cv2.GaussianBlur(inner, (0, 0), 1.5)[..., None]; ink = np.array(INK[::-1]) * 255                     # the key's olive rim -> the film's ink
     a2 = np.clip((al - .35) / .45, 0, 1); big = np.dstack([(big[..., :3] / np.maximum(al, .02) * k_ + ink * (1 - k_)).clip(0, 255) * a2, a2 * 255])
     big[..., :3] = np.minimum(big[..., :3], big[..., 3:])
     b = np.ascontiguousarray(big.round().astype(np.uint8)); pic = cairo.ImageSurface.create_for_data(b, cairo.FORMAT_ARGB32, b.shape[1], b.shape[0])
-    s = cairo.ImageSurface(cairo.FORMAT_RGB24, 1080, 1920); c = cairo.Context(s); room(c, 1560, (560, 950))
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, 1080, 1920); c = cairo.Context(s); room(c, 1640, (560, 950))
     c.save(); c.translate(at[0] + 690 * z, at[1] + 652 * z); c.scale(1, .16); c.set_source_rgba(0, 0, 0, .28); c.arc(0, 0, 120 * z, 0, 2 * math.pi); c.fill(); c.restore()
     c.save(); c.translate(*at); c.scale(z / U, z / U); c.set_source_surface(pic, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore()
     cloth = [float(v) / 255 for v in np.median(px[272:285, 578:590, :3].reshape(-1, 3), 0)[::-1]]             # what the video smeared on her cardigan
@@ -130,11 +143,14 @@ def two_b(D, frame=29, at=(-545, 560), z=1.62):
         a = q * 2 * math.pi / 5 - math.pi / 2; c.arc(7.5 * math.cos(a), 7.5 * math.sin(a), 6.2, 0, 2 * math.pi); c.set_source_rgb(.72, .60, .90); c.fill_preserve()
         c.set_source_rgb(.45, .33, .66); c.set_line_width(1.1); c.stroke()
     c.arc(0, 0, 4.2, 0, 2 * math.pi); c.set_source_rgb(.89, .67, .15); c.fill(); c.restore()
+    c.set_source_rgb(*INK); c.set_line_width(11); c.set_line_cap(1)                                    # where he has her
+    for x0, y0, x1, y1 in ((722, 258, 714, 236), (757, 252, 760, 226), (792, 262, 806, 241)):
+        c.new_path(); c.move_to(at[0] + x0 * z, at[1] + y0 * z); c.line_to(at[0] + x1 * z, at[1] + y1 * z); c.stroke()
     s.flush(); cover._keep = b
     return s
 
 
-COVERS = {"1": (one, ("I PAY YOU!",), 450), "2A": (two_a, ("NOBODY CROSSES", "THIS LINE."), 370), "2B": (two_b, ("PAM.", "WE NEED YOU."), 400)}
+COVERS = {"1": (one, ("I PAY YOU!",), 450), "2A": (two_a, ("NOBODY CROSSES", "THIS LINE."), 370), "2B": (two_b, ("PAM.", "WE NEED YOU."), 385)}
 
 
 def cover(key, D, title=True, **kw):
