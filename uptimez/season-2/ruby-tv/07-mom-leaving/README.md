@@ -7,7 +7,7 @@ Guards carry Mom out of the live show; the tape rewinds and she is back: one mor
 | File | What it does |
 |---|---|
 | `film.py` | the whole film, picture and sound; `cuts.json` is written by it |
-| `build.sh` | rebuilds it from Tomas's four Gemini clips and his guards' picture (not in git) |
+| `build.sh` | rebuilds it from Tomas's four Gemini clips and his guards' picture. They are in DITreneris/uptimez: `gags/library_v1/` `mom_carried`, `ruby_carried`, `chair_shake`, `mom_hand` (`take.mp4`), `pic_hands/big_men_gemini/carry_v1/guards_carry_mom.png` |
 | `shake.py` | the opening armchair shake (clip drawings 8-32), her whole hand, three mouths (`clench.png`) |
 | `mictug.py` | the microphone clip: only Mom reaching (8-18), falling back (105-126) and the hand (from 148) are shown |
 | `reach.py` | one microphone, one long pull: take 3 of the shelf, Ruby's arms get longer, faces and bodies stay |
