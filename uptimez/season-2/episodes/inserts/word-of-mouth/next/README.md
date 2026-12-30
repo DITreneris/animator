@@ -9,7 +9,7 @@ The order is Tomas's. Every page here is a **proposal**, except what it quotes f
 | 2 | *Crisis Management* | **`3-crisis-management-v3.md`** | `3-crisis-management-v2.md`, `-v1.md` | E06-E07 | 50.0 s | **the film is made** (27 Dec, 1080, 50.0 s, cover B); open: the title; *Follow the Money* out first |
 | - | *Anonymous* (Zoe) | [`../README.md`](../README.md), "Anonymous" | - | after *Follow the Money*, before *The Official Photo* | 34.0 s | **the film is made** (29 Dec, 1080, cover D); open: the title |
 | - | *BAGELS* | `../scripts/wom-03-bagels-script-v1.md` | - | after E08 | 31 s | his pick of the lines |
-| - | *The Official Photo* | [`../README.md`](../README.md), "The Official Photo" | `4-the-photo-v1.md`, `4-the-photo-v2.md` | after *Anonymous*, before *The Fifth Floor* | 33.6 s | **the film is made** (30 Dec, 1080); open: the cover, A or A2 |
+| - | *The Official Photo* | [`../README.md`](../README.md), "The Official Photo" | `4-the-photo-v1.md`, `4-the-photo-v2.md` | after *Anonymous*, before *The Fifth Floor* | 33.6 s | **the film is made** (30 Dec, 1080); cover A2 picked |
 | 4 | *The Fifth Floor* (with *At Three*) | **`5-the-fifth-floor-v1.md`** | outline in `5-the-wrong-floor-v2.md` | E14-E15 proposed, before the vote | 28.4 s | 42a, Cain with scissors, Suzan's hand |
 | 5 | *The Wrong Floor*, the finale | **`6-the-wrong-floor-v3.md`** | `5-the-wrong-floor-v2.md`; its sources and risks in `5-the-wrong-floor-v1.md` | after E18 | 28.8 s | the portrait of *The Fifth Floor*, 42a, Cain waving, Cain and Zoe with the strip, Zoe's voice |
 
