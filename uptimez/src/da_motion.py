@@ -88,9 +88,10 @@ def shaken(surf, since):
     if not (0 <= since < 0.2):
         return surf
     dx, dy = ((7, -5), (-5, 4), (2, -2))[min(2, int(since * DRAW))]
-    out = cairo.ImageSurface(cairo.FORMAT_RGB24, surf.get_width(), surf.get_height())
+    w_, h_ = [int(round(v / z)) for v, z in zip((surf.get_width(), surf.get_height()), surf.get_device_scale())]
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, w_, h_)
     c = cairo.Context(out)
-    c.scale(1.03, 1.03); c.translate(-surf.get_width() * 0.015 + dx, -surf.get_height() * 0.015 + dy)   # (a little in: no bare edge)
+    c.scale(1.03, 1.03); c.translate(-w_ * 0.015 + dx, -h_ * 0.015 + dy)   # (a little in: no bare edge)
     c.set_source_surface(surf, 0, 0); c.paint()
     return out
 

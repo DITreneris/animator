@@ -38,7 +38,7 @@ REF = {
 # a named card's corner, as speech's SAFE: next to whoever speaks (cold test 2 of 2: they lay over somebody else)
 CARDS = {}                                                  # (30 Dec: no named cards left; da_parts15.BUBBLES)
 # a bubble kept off somebody's hands: its box given (speech.draw's pin)
-PIN = {"L6": (285, 350, 467, 398), "L5": (196, 460, 371, 508)}
+PIN = {"L6": (285, 350, 470, 398), "L5": (196, 460, 371, 508)}
 # a line shown on these frames of its segment only (30 Dec: L7 hung over the mug's close insert, its tail at nobody)
 SPAN = {"L7": ("2.4", 29, 77), "L11": ("3.3", 18, 51), "L12": ("3.4", 32, 63)}     # L11, L12: before the head moves under it
 # (line, which of the row: 6 head, 7 mouth, 8 above, "aim") -> where it was measured on the new frame
@@ -55,6 +55,12 @@ def crop(seg, i):
         return None
     r = [q for q in rows if q[0] <= i][-1]
     return None if tuple(r[1:]) == (1.0, 0, 0) else r[1:]
+
+
+def size(s):
+    """a surface's size in film units (a 1080 one with a device scale of 2 is 540x960, da_hd15)"""
+    z = s.get_device_scale()
+    return int(round(s.get_width() / z[0])), int(round(s.get_height() / z[1]))
 
 
 def matrix(cr):
@@ -99,7 +105,7 @@ def draw(seg, i, fn):
 
         def Context(s):
             c = real(s)
-            if not done and isinstance(s, cairo.ImageSurface) and (s.get_width(), s.get_height()) == (W, H):
+            if not done and isinstance(s, cairo.ImageSurface) and size(s) == (W, H):
                 done.append(1); c.transform(matrix(NOW[0]))
             return c
         import da_layouts as dl
@@ -107,7 +113,7 @@ def draw(seg, i, fn):
 
         def TextRec(s):                                         # (the office drawn in frame units: L.render("2.2"))
             c = rec(s); done.append(1)
-            if (s.get_width(), s.get_height()) == (W, H):
+            if size(s) == (W, H):
                 c.transform(matrix(NOW[0]))
             return c
         cairo.Context, dl.TextRec = Context, TextRec

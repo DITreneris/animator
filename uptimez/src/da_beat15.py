@@ -38,7 +38,11 @@ def tables(on):
     FR.REF["3.4"] = [(r[0] + (a if r[0] else 0),) + tuple(r[1:]) for r in _K["ref"]]
     if on:
         FR.REF["3.4"][0] = OPEN34
-    FR.SPAN["L12"] = (_K["span"][0], _K["span"][1] + a, _K["span"][2] + a)
+    FR.SPAN["L12"] = (_K["span"][0], _K["span"][1] + a, _K["span"][2] + a - (2 if on else 0))      # gone before his head moves under it
+    for d, q, v in ((FR.PIN, "L12", (296, 228, 522, 307)), (FR.MOVED, ("L12", "aim"), (279, 268))):   # under his wet eye, at the cheek by the mouth
+        d.pop(q, None)
+        if on:
+            d[q] = v
     F5.DON.update(DON if on else _K["don"])
     ON[0] = on
 

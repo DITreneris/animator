@@ -1170,7 +1170,7 @@ def s52_surface(t):
     e = seg(t, *WHIP52) ** 2                                         # the whip down: the picture runs up out of the frame,
     out = cairo.ImageSurface(cairo.FORMAT_RGB24, dl.W, dl.H)         # smeared along its way; under it the floor's colour
     c = cairo.Context(out)
-    px = cairo.ImageSurface.create_for_data(surf.get_data(), cairo.FORMAT_RGB24, dl.W, dl.H, surf.get_stride())
+    px = surf if surf.get_device_scale()[0] != 1 else cairo.ImageSurface.create_for_data(surf.get_data(), cairo.FORMAT_RGB24, dl.W, dl.H, surf.get_stride())
     c.set_source_surface(px, 0, 0); c.rectangle(0, dl.H - 2, dl.W, 2); c.fill()
     pat = cairo.SurfacePattern(px); pat.set_extend(cairo.EXTEND_PAD)  # the floor at the frame's bottom runs on below
     n_ = 5
@@ -2143,7 +2143,7 @@ def build(ep, tag="v1"):
                     faults += ["%s %.2fs  %s" % (sid, i / 30.0, f) for f in found]
                 elif CANON15[0]:
                     del __import__("da_canon15").FUNC[:]
-                if surf.get_width() != 540:                         # (S8r and the insert draw at 1x already)
+                if FR.size(surf)[0] != 540:                         # (S8r and the insert draw at 1x already)
                     raise SystemExit("%s: %dx%d" % (sid, surf.get_width(), surf.get_height()))
                 surf.write_to_png(os.path.join(tmp, "%05d.png" % n)); n += 1
         cu_.LABEL[0] = None
