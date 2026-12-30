@@ -1,0 +1,42 @@
+{
+ "mthing": {
+  "text": "One more thing.",
+  "heard": "One more thing",
+  "dur": 1.16
+ },
+ "mcoat": {
+  "text": "Take a coat.",
+  "heard": "Take a coat.",
+  "dur": 1.21
+ },
+ "mcall": {
+  "text": "Call your mother!",
+  "heard": "Call your mother.",
+  "dur": 1.36
+ },
+ "dout": {
+  "text": "Take her out.",
+  "heard": "Take her take her take her take her take her take her take",
+  "dur": 1.35
+ },
+ "dnot": {
+  "text": "Not her.",
+  "heard": "Not her.",
+  "dur": 1.0
+ },
+ "down": {
+  "text": "Put me down!",
+  "heard": "Put me down!",
+  "dur": 1.13
+ },
+ "stay": {
+  "text": "I'm not leaving!",
+  "heard": "I'm not leaving.",
+  "dur": 1.24
+ },
+ "finally": {
+  "text": "Finally.",
+  "heard": "Finally",
+  "dur": 0.79
+ }
+}
