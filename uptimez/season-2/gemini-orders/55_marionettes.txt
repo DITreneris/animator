@@ -1,0 +1,28 @@
+55a, 30 Dec 2026: Dad with two marionettes, Don and Sofia, on green. A NEW Gemini chat. One picture, one prompt.
+Attach: s2-puppets/55a_dad_marionettes.png        9:16        Save: 55a_dad_marionettes_1.png / _2.png
+--- PROMPT
+Redraw this exact picture as one clean finished drawing. Flat 2D cartoon, thick dark outlines, flat colours, no shading. Vertical 9:16.
+A calm older man with grey hair, a wine-red jacket, a black shirt and a gold chain holds two wooden marionette control bars, one in each hand. Fists closed around the bars, four fingers and a thumb on each hand, one gold ring with a red square stone on his left hand. The sleeves end neatly at the wrists. The two wooden bars do not touch each other.
+Left marionette: the small bald man with the headset, navy vest, white shirt and beige trousers. Right marionette: the small blonde woman with the high ponytail, red drop earrings and dark suit. Make both clearly wooden puppets: small round joints at the elbows, wrists and knees, feet hanging free in the air. Three thin white strings on each one: head, left wrist, right wrist, straight and tight up to its own bar.
+Keep his face exactly: tired half-closed eyes, straight closed mouth, no smile. Keep the faces, hair, clothes, sizes and places of all three as they are.
+Background: one flat pure green, nothing else. No table, no shadow, no text.
+---
+Hands and bars: Don's sheet E, cell 16 (gemini_hand_examples/don_E_ceo.png). Dad: father_library B6. Don: don_library_W cell 14. Sofia: sofia_library_T cell 1.
+
+RESULTS 55a, 30 Dec (Tomas, three pictures): s2-puppets/results/. _2 used: both thumbs, clean sleeves, strings to the wrists. _1: a green mark on Don's badge, joints on both arms alike. _3: canon green and Sofia's right skin, but bare forearms inside the sleeves, no red stain on Don, Sofia's head string ends in the air.
+Fixed by code (frame_55b_clip_start.py): Sofia's skin; the ring, which my own work frame had put on the back of his hand.
+
+55b, the clip. Attach: s2-puppets/55b_clip_start_16x9.png as the first frame, 16:9 (Tomas 12:23: better clips than 9:16; 55b_clip_start.png is the 9:16 one).
+--- PROMPT
+Widescreen 16:9. Flat 2D cartoon, thick dark outlines, no shading. Locked camera, no zoom. The background stays flat green.
+The old man works two marionettes. His body and head stay almost still, his face stays cold and bored.
+1. He looks down at the bald puppet and slowly lifts the left wooden bar. The strings pull: the bald puppet raises one arm and waves, its legs swing. He says flatly: "One."
+2. He lowers that bar. He looks at the blonde puppet and lifts the right wooden bar. The strings pull: she raises one arm like a star on a stage, her ponytail swings. He says flatly: "Two."
+3. He lowers that bar. Both puppets hang still, and he looks straight ahead, exactly as in the first picture.
+The strings are always straight and tight, tied to the bars and to the puppets' wrists and heads. The puppets move only when their own bar moves, and their faces never change. His hands stay closed around the bars. No smile. No new objects, no text, no music.
+---
+
+RESULTS 55b, 30 Dec (Tomas; clips not in git):
+gemini_generated_video_3ddca209.mp4: 1280x720, 24 fps, 10 s, another pose: arms wide, a puppet on each side of him. USED: 1-140 (Don up 22-60, "One." 38-48; Sofia up 78-130, both arms, "Two." about 101). Arms bend as arms. 140-215 he only stands; 216-240 Sofia goes up again, cut before the end. No ring on his hand.
+Marionettes.mp4: 1920x1080, 8 fps, 32 frames, 4 s, a clean loop, exactly our start frame. Fault: when a bar goes up (7-11, 22-27) the fist leaves its sleeve and floats. Kept for close shots of a puppet.
+Trial still in the club: episodes/inserts/word-of-mouth/wom_puppets_still_v1.py.
