@@ -1,0 +1,6 @@
+Follow the Money, order FTM-14: beat 1, the hall, the Client leaves with the bag
+Attach: hall/hall_0_mom_record_picked.png, hall/ref_client_walk_bag.png
+
+Edit the first image. Keep the camera, the room, the TV and the picture on it, the plant, the glass door on the left, Mom (grey curls, glasses, teal suit, pointing up at the TV and shouting) and the small white robot with the round dark face exactly as they are.
+Add one man stepping out through the glass door on the left, walking to the right behind Mom (Mom stays in front of him): the man from the second image (stocky, short dark hair grey at the sides, olive-green jacket with a brown collar over a white shirt, a brown watch on his left wrist, no name badge). He carries the green bag from the second image in his right hand, low by his leg. He looks straight ahead where he is going, calm, never down at the bag. His face shows (three-quarter view), the same size as Mom. One hand per arm, five fingers. No other people. No speech bubble, no new text. Flat 2D cartoon, thick dark outlines.
+Please generate 4 takes.

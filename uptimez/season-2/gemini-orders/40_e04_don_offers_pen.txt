@@ -1,0 +1,21 @@
+ORDER 40 — E04 4.4: Don offers Benny the pen across the counter (23 Dec)
+After the Sales Bubble POPs, the contract card is in Don's hand and its paper has unrolled round his shoes (4.3).
+Attach, in this order:
+ 1. episodes/04-first-contract/set/set_gemini/ic/39_take2.jpg       (the 2.1 frame: Don from behind, phone lowered)
+ 2. characters/gemini_hand_examples/don_S_signing.png              (Don's hand holding the series pen)
+
+PROMPT
+"Edit the first image. Keep the camera, the kiosk, the BAGELS sign, the shelves, the counter, the floor and the bald
+man seen from behind exactly as they are, except:
+1. The bald man's phone is gone (put away). He reaches his right arm forward over the counter toward the baker and
+offers him a pen, held between thumb and fingers like in the second image, the pen's tip pointing back at himself,
+the clip end toward the baker. His other hand holds a folded paper card down by his hip, a long ribbon of paper
+running from it down to the floor out of frame.
+2. The baker leans back a little and looks DOWN at the floor in front of the counter (at the paper), eyebrows up,
+mouth a small open 'o'. Same baker, same clothes.
+One hand per arm, five fingers. No text, no logos."
+
+CHECK
+- the pen in Don's hand, fingers on it (not floating), arm over the counter, the hand well left of x 940 at 1080
+- the baker looks down, his face above y 1440
+- the wall above Don's head still clear (no bubble here, but keep it clean)

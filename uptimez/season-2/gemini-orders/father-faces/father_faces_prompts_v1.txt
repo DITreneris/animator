@@ -1,0 +1,107 @@
+Father's faces: library v1 order (24 Dec, Tomas: "paruosk prompt, padarom biblioteka")
+Five sheets of 16 = F001-F080, made the way Mom's library was (canon uptimez docs/mom-faces-library-v1.md).
+Attach to EVERY sheet (two images, Gemini's limit):
+  1. father_head_neutral.png        (his head, the one to repeat)
+  2. ref_layout_mom_M065-M080.png   (the layout to copy: 4 x 4 equal cells on black, one head per cell)
+
+=== The same text at the top of every sheet ===
+Make one square picture, a 4 x 4 grid of 16 equal cells on a plain black background, laid out exactly like the second
+image. In every cell draw the head from the first image: the same grey-haired old man, the same size, the same place in
+the cell, facing straight to us, the same hair, ears, head shape, shine on the forehead, dark-red collar and gold chain,
+the same flat cartoon style with thick dark-brown outlines and no shading. The head must be identical in all 16 cells,
+pixel for pixel: ONLY his eyebrows, his eyes (lids and pupils) and his mouth change from cell to cell. Keep the soft
+wrinkle lines under his eyes and beside his nose in every cell. No nose drawn beyond what is in the first image, no
+teeth unless the cell asks for them, no tongue, no hands, no props, no text, no numbers.
+His character: a calm, old nightclub boss, heavy-lidded, never funny on purpose. Even his smiles are small.
+Eyebrows go down to the nose ONLY in the cells marked ANGRY.
+Cells, left to right, top row first:
+
+=== Sheet 1: F001-F016, gaze and lids ===
+1 neutral, heavy lids, looking straight at us (as the first image)
+2 eyes looking left (his left, our right), heavy lids
+3 eyes looking right (our left), heavy lids
+4 eyes looking up
+5 eyes looking down
+6 eyes looking up-left
+7 eyes looking up-right
+8 eyes looking down at a table in front of him (counting)
+9 side-eye to our left, lids lower, one brow slightly up: suspicious
+10 side-eye to our right, lids lower: suspicious
+11 blink: both eyes closed, straight lid lines
+12 half blink: lids almost closed, slow
+13 one eyebrow raised high, the other flat, deadpan
+14 eyes nearly shut, bored
+15 eyes a little wider than usual, lids up: paying attention
+16 deadpan stare, mouth a flat line
+
+=== Sheet 2: F017-F032, pleased (small) ===
+17 a thin closed smile, one corner higher
+18 a satisfied closed smile, eyes half closed
+19 smirk to our left
+20 smirk to our right
+21 approving: small smile, slight nod of the brows
+22 a rare open smile, a few top teeth
+23 a short laugh, mouth open, eyes squeezed
+24 a quiet chuckle, mouth closed, cheeks up
+25 warm small smile, eyes soft
+26 proud, chin feel, lips pressed in a small smile
+27 knowing look: one brow up, small smile
+28 wink with his left eye, small smile
+29 wink with his right eye, small smile
+30 lips pursed as if about to sip wine
+31 relaxed, content, eyes half closed, mouth soft
+32 amused but hiding it: lips pressed, eyes smiling
+
+=== Sheet 3: F033-F048, cold, stern, angry ===
+33 cold stare, mouth flat, brows level
+34 disappointed: brows a little up in the middle, mouth corners down
+35 displeased: mouth a tight line, one brow lower
+36 unimpressed: lids low, mouth to one side
+37 warning look: eyes straight at us, brows level and low (not to the nose)
+38 contempt: one side of the mouth up, lids low
+39 ANGRY: brows down to the nose, eyes narrow, mouth flat
+40 ANGRY: brows down to the nose, teeth together, a grimace
+41 ANGRY: brows down to the nose, mouth open, shouting
+42 jaw set: mouth pressed hard, nostrils still, brows low
+43 sneer: upper lip up on one side
+44 tired of this: eyes closed, brows up, mouth flat (a sigh)
+45 threat whispered: mouth small and open, eyes narrow, brows level
+46 suspicious squint, both eyes narrow
+47 bored, looking up and away, mouth flat
+48 ANGRY: brows down to the nose, a cold stare, no mouth movement
+
+=== Sheet 4: F049-F064, surprised, worried, tired ===
+49 mild surprise: both brows up, eyes a little wider, mouth closed
+50 surprised: brows up, eyes wide, mouth a small o
+51 shocked: brows high, eyes wide, mouth open
+52 confused: one brow up, one down, mouth to one side
+53 worried: brows up in the middle, mouth flat
+54 sad: brows up in the middle, eyes down, mouth corners down
+55 relieved: eyes closed, small smile, brows relaxed
+56 sleepy: eyes almost closed, mouth slightly open
+57 yawn: mouth wide open, eyes closed
+58 sick, queasy: eyes half closed, mouth wavy
+59 doubtful: lips pushed to one side, one brow up
+60 thinking: eyes up to one side, mouth pressed
+61 startled: eyes wide, brows high, mouth pressed
+62 embarrassed: eyes to the side, small tight smile
+63 tired: lids very heavy, brows down at the outer ends, mouth flat
+64 resigned: eyes closed, brows level, a small sigh mouth
+
+=== Sheet 5: F065-F080, mouths for talking (neutral heavy-lidded eyes, neutral brows in all 16) ===
+65 mouth closed (m b p)
+66 lips pressed
+67 mouth slightly open
+68 mouth: e
+69 mouth: l, tongue tip hidden
+70 mouth: ee, s (teeth together, lips apart)
+71 mouth: f v (top teeth on the lower lip)
+72 mouth: wide, dark
+73 mouth: small smile with teeth
+74 mouth: open smile
+75 mouth: ah
+76 mouth: o
+77 mouth: oo
+78 mouth: th
+79 mouth: big ah
+80 mouth: barely open

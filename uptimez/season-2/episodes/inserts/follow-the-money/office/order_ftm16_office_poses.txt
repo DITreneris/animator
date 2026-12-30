@@ -1,0 +1,42 @@
+Follow the Money, order FTM-16: the office as poses cut on action (26 Dec /grill-me: Gemini poses + cutting, version A)
+Six shots, 0.4-1.0 s each, a shot size change at every cut. One image per order, 2 takes each; attach the named
+picture (and the reference where said). The style line ends every prompt: "Flat 2D cartoon, thick dark outlines,
+no shading. No new text, no speech bubble. One hand per arm, five fingers."
+Who: Father = "the grey-haired man in the dark-red velvet jacket (left)"; the Client = "the man in the olive-green
+jacket with the brown collar (right)". The bag = "the green bag with the yellow lion badge".
+
+16a  MS  "Visit him."   attach office/02_be_polite_lifted.png
+     Edit this image. Keep the camera, the room, the window, the TV and its picture, the desk, the chair, the bag and
+     the Client exactly as they are. Change only Father: he lets go of the Client's hand and raises his right arm,
+     pointing his index finger up at the man's face on the TV screen (the arm along the line to the screen, the
+     other fingers curled, the thumb on top), his head turned to the Client, eyes on him, mouth closed in a flat dry
+     line. Calm, eyebrows level. The Client looks up at the TV.
+
+16b  CU  the Client's eyes go to the TV            no order: a crop of 16a (the Client's head), eyes by code (ftm_blinks_v1)
+
+16c  MS  "Be polite."   attach office/02_be_polite_lifted.png
+     Edit this image. Keep everything exactly as it is except the two men's arms and hands: they have not touched yet.
+     Father reaches his right hand out across the desk toward the Client, palm side-on, fingers together, thumb up,
+     ready for a handshake; the Client's right hand is just coming up off the desk to meet it, a hand's width apart.
+     Father looks the Client in the eye, mouth closed. The Client's eyebrows level, slightly surprised.
+
+16d  CU  the handshake insert       attach office/02_be_polite_lifted.png, office/ref_client_father_bag.png
+     A close-up of the handshake in the first image, filling the frame: two right hands clasped over the light-brown
+     desk top, seen from the side. On the left, Father's hand coming out of a dark-red velvet sleeve with a black
+     shirt cuff and a gold ring on the ring finger; on the right, the Client's hand coming out of an olive-green
+     sleeve with a white shirt cuff and a brown watch on the wrist. Both sleeves enter from the frame edges. The
+     green bag with the yellow lion badge sits on the desk just below the hands. Plain blurred office wall behind.
+
+16e  CU  Father's other hand pushes the bag        attach 16d's picked take
+     Edit this image. Keep the clasped hands and both sleeves exactly as they are. Add Father's left hand (dark-red
+     velvet sleeve, gold ring) coming in from the left edge, flat on top of the bag's handle side, pushing the bag
+     across the desk toward the Client's side, the bag moved a hand's width to the right. Four short motion lines
+     behind the bag.
+
+16f  MS  the Client takes the bag and stands       attach office/02_be_polite_lifted.png
+     Edit this image. Keep the camera, the room, the TV, the desk and Father exactly as they are, Father now sitting
+     back with both hands resting on the desk, watching. The Client is halfway up out of the chair, knees bent, his
+     right hand gripping the bag's two handles and lifting the bag off the desk, his left hand on the desk pushing
+     himself up, eyes on Father, a small serious nod. The bag is in front of him, not behind his arm.
+
+Talk mouths (the FTM-15 prompt): 16a Father has closed -> order half, open; 16c Father has closed -> order half, open.

@@ -1,0 +1,13 @@
+ORDER 39 — E04 2.1 "Want to be found?": Don has lowered his phone (23 Dec)
+Why: the line's bubble sits overhead (rules-bubbles `overhead`, tail on Don's bald scalp, he is seen from behind),
+and his raised phone fills the only wall above his head. In 2.1 he has watched Zoe walk past and turns to Benny.
+Attach: episodes/04-first-contract/set/set_gemini/ic/30a4_ic_don_tilt.jpg
+
+PROMPT
+"Edit this image. Keep everything exactly the same (the kiosk, the BAGELS sign, the shelves, the baker, the counter,
+the floor, the camera), except the bald man seen from behind in the foreground: he has LOWERED his phone. His right
+arm hangs down relaxed at his side, the phone held loosely in that hand by his hip, its screen facing down, out of
+view. He leans his head and shoulders slightly toward the baker. Same clothes, same headset, same size and place.
+No new text, no logos."
+CHECK: nothing in the air above his head (the wall there is clear); one right hand, the phone by his hip; the baker
+and the kiosk unchanged.

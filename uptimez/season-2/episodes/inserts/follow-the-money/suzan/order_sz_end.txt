@@ -1,0 +1,13 @@
+S1 — Suzan's last close-up: 3 variants (one picture each, same frame)
+
+Attach: ftm_sz_base_sad.png (BASE) + ftm_sz_ref_suzan.png (who she is)
+
+Prompt (send once per variant, change only the last line):
+Edit the first image only. Keep EVERYTHING exactly as drawn: the same woman (Suzan, from the second image),
+same framing, size and position, same hair, hoop earrings, necklace, green top, the red "GOOD MORNING, RUBY!"
+bar, the grey LIVE badge, the background. Flat 2D cartoon, thick dark-brown outlines, no shading changes.
+Change ONLY her face as described, nothing else moves. No text added, no tears unless asked.
+- Variant A: her eyes look down to the lower left, lids lowered halfway, mouth closed in the same sad line.
+- Variant B: her eyes closed (soft, not squeezed), the brows a little higher in the middle, mouth closed.
+- Variant C: her eyes look back up at the viewer, a single small tear on her lower right lash, the lower lip pressed
+  slightly up (trying not to cry), mouth closed.

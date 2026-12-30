@@ -27,7 +27,8 @@ them. Method: the `runway-shot-from-canon` skill and lesson 300 (E17: eleven tak
 | 3 | P3 | Ruby's on-air life (sip, laugh, lean to a guest) | E01 | all 18 (TV texture on every screen) | 2–3 | 384 |
 | 4 | P7 | Walk-ins on the building set (Ruby arrives) | E03 | E04, E06 (neighbours), E10, E14 | 1–2 per character | 256 |
 | 5 | P8 | The wine arc onto Ruby's dress (terrace) | E03 (0:01) | — (one-off, listed for E03) | 1 + 1 | 256 |
-| 6 | P1 | The signature (Client's hand, pen, page turns) | E04 | E05–E09, E15, E18 | 1 + 1 | 256 |
+| 6 | P1 | The signature (Client's hand, pen) — **made** (23 Dec, 1 take, 128): overhead insert, the flourish 1.45–2.85 s, no page turn | E04 7.2 | E05–E09, E15, E18 (`runway/reusable/sign-and-pen/`) | done | 128 |
+| — | **P10** | **The pen handover** (the Client takes Don's pen without looking, eyes on the TV) — **made** (23 Dec, 1 take, 128) | E04 7.1 | every contract: with P1 it is the 3.2 s signing piece per client, seal by client (`build_library_v1.py`) | done | 128 |
 | 7 | P2 | Paper flies (the contract unrolls, pages lift) | E04 (0:01) | E09, E11, E15 | 2 | 256 |
 | 8 | P6 | Coffee splashes the screen glass (from inside a TV) | first split bridge use | every TV, every set | 1 | 128 |
 | — | **P9** | **The throne ride** (Pam and the robot ride the gold throne; two loop takes, green screen) — **made** (bloopers, 22 Dec) | the bloopers | **D84:** background crossings E05, E09, E14; payoff E18 (`runway/reusable/throne-ride/`; D81 card fix and 9:16 fit first) | done | 0 |

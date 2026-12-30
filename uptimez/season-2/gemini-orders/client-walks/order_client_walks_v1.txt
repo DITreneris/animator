@@ -1,0 +1,36 @@
+ORDER CLIENT-WALKS (25 Dec, Tomas: "the Client walking with the money bag, twice (the hall, the Cain poster);
+Runway, reusable, forward, back and diagonal"). These are the KEYS (first frames) for three Runway walks.
+Background flat magenta #FF00FF (nothing magenta on him; his jacket is green), so the walk can be keyed out and laid
+over any set (the hall behind the robot, the street at the poster, later episodes). Gemini takes 2 images.
+
+--- W1: side walk (mirrored in code for the other way) ---
+Attach image 1: ref1_client_and_bag.png
+Prompt:
+The man from image 1 (the Client: dark hair with a grey streak, green work jacket with a brown collar, white shirt,
+dark jeans, brown boots), full body, walking to the right in profile, mid-stride, carrying the green bag with the
+yellow lion badge from image 1 in his right hand by its handle, the bag hanging at his side, arm straight. Flat 2D
+cartoon, paper cut-out style, thick dark-brown outlines, no shading gradients. The whole figure in frame with room
+around him, his feet at the lower third. Vertical 9:16. The background is one flat solid magenta colour (#FF00FF),
+no floor, no shadow, no other objects, no text.
+
+--- W2: diagonal away from the camera (his back, toward the poster) ---
+Attach image 1: ref1_client_and_bag.png, image 2: ref2_pose_back_diagonal.png
+Prompt:
+The man from image 1, full body, in the pose and view of image 2: seen from behind and a little to the side,
+walking away from the camera diagonally to the upper right, mid-stride, the green lion bag in his right hand at his
+side. Same style as image 1: flat 2D cartoon, thick dark-brown outlines, no shading gradients. The whole figure in
+frame, feet at the lower third. Vertical 9:16. The background is one flat solid magenta colour (#FF00FF), no floor,
+no shadow, no other objects, no text.
+
+--- W3: diagonal toward the camera ---
+Attach image 1: ref1_client_and_bag.png
+Prompt:
+The man from image 1, full body, walking toward the camera diagonally from the upper left to the lower right,
+three-quarter front view, mid-stride, calm face looking ahead, the green lion bag in his right hand at his side.
+Flat 2D cartoon, thick dark-brown outlines, no shading gradients. The whole figure in frame, feet at the lower third.
+Vertical 9:16. The background is one flat solid magenta colour (#FF00FF), no floor, no shadow, no other objects,
+no text.
+
+Check each before Runway: his face and grey streak as image 1, the bag green with the lion and held by the handle
+in ONE hand (five fingers, the hand round the handle), the background flat magenta with no shadow, the whole figure
+inside the frame. Then Runway: 4 s Seedance 2.6 720p, 128 credits each (384 for three), only on Tomas's yes.
