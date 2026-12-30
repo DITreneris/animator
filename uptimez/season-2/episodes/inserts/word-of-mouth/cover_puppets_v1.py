@@ -5,12 +5,12 @@ C  Dad points at you, the guards behind him  BE POLITE."""
 import sys, os, cv2, numpy as np
 CAN = sys.argv[1]; WHO = sys.argv[2:] or list("ABC"); sys.argv = [sys.argv[0], CAN]
 import wom_puppets_still_v1 as P, wom_puppets_tv_shake as S
-F = P.F; sys.argv = sys.argv[:1]; import cover_otto_v1 as K
-W, H, OUT = 1080, 1920, K.OUT; Q = os.path.join(P.S2, "gemini-orders/s2-puppets"); L = CAN + "/the-blueprint/rough_work/pic_hands/"
+F = P.F; sys.path.insert(0, os.path.join(P.S2, "ruby-tv")); sys.argv = [sys.argv[0], "/tmp", "/tmp", "/tmp"]; import cover_hero_v1 as HC
+W, H, OUT = 1080, 1920, os.path.join(P.H, "covers"); HC.OUT = OUT; Q = os.path.join(P.S2, "gemini-orders/s2-puppets"); L = CAN + "/the-blueprint/rough_work/pic_hands/"
 def glow(o, x, y, r, c, k): Y, X = np.mgrid[0:H, 0:W]; a = np.clip(1 - np.hypot(X - x, (Y - y) * .9) / r, 0, 1)[..., None] ** 1.5 * k; return np.uint8(o * (1 - a) + np.float32(c) * a)
 def wall(c, g, y=1050): o = np.zeros((H, W, 3), np.uint8); o[:] = c; return glow(o, 540, y, 980, g, .75)
 def put(o, i, a, x, y): F.put(o, i, a, int(x), int(y))
-def title(o, *t): [o := K.T(np.ascontiguousarray(o), s, size=z, y=y) for s, z, y in t]; return np.ascontiguousarray(o[..., :3])
+def title(o, *t): [o := HC.title(np.ascontiguousarray(o), s, size=z, y=y) for s, z, y in t]; return np.ascontiguousarray(o[..., :3])
 def down(o, i, a, x, y):                                                                                         # a straight coat goes on to the picture's edge
     put(o, i, a, x, y); y1 = int(y) + i.shape[0]
     if y1 < H: r = i[-6:-5]; q = a[-6:-5]; put(o, np.repeat(r, H - y1 + 6, 0), np.repeat(q, H - y1 + 6, 0), x, y1 - 6)
@@ -28,4 +28,4 @@ def c_():
     o = wall((88, 40, 16), (160, 88, 36)); g, ga = F.cut(F.cell(L + "big_men_gemini/library_v1/guard_library_D_basic.png", 0, 1, m=4), 2.7, pockets=True); ga = ink(ga, 1)
     x = -75; down(o, g[:, ::-1], ga[:, ::-1], x - 105, 660); down(o, g, ga, W - x + 105 - g.shape[1], 660); d, a = F.cut(F.cell(L + "father_gemini/library_v1/father_library_B_gestures.png", 1, 0, m=4), 3.55); a = ink(a); put(o, d, a, 540 - d.shape[1] / 2, H - int(np.where(a.max(1) > .5)[0].max())); return title(o, ("BE", 200, 392), ("POLITE.", 200, 560))
 if __name__ == "__main__":
-    for n in WHO: im = dict(A=a_, B=b_, C=c_)[n](); cv2.imwrite(os.path.join(OUT, "cover_puppets_%s_v1.png" % n), im); K.C.HC.checks("puppets_%s_v1" % n, im)
+    for n in WHO: im = dict(A=a_, B=b_, C=c_)[n](); cv2.imwrite(os.path.join(OUT, "cover_puppets_%s_v1.png" % n), im); HC.checks("puppets_%s_v1" % n, im)
