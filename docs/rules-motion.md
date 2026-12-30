@@ -5,7 +5,7 @@ From *Prompt Telephone* loop v3 (lesson 285) and the practice research of 9 Dec.
 ## Read this
 
 - Before animating any bar, and before calling a board "ready to render".
-- Run `python3 tools/motion_gate.py FILM.mp4 --cuts shots.json` on every render, the first draft included, and read its **M4** table shot by shot: act / wriggle / jump / still. M4 FAIL stops the film: no "final", no 1080, no cover, and the final is not even offered (Tomas, 28 Dec, lesson 323). A pause he chose is named with `--hold NAME`.
+- Run `python3 tools/motion_gate.py FILM.mp4 --cuts shots.json` on every render, the first draft included, and read its **M4** table shot by shot: act / wriggle / jump / still / sway. M4 FAIL stops the film: no "final", no 1080, no cover, and the final is not even offered (Tomas, 28 Dec, lesson 323). A pause he chose is named with `--hold NAME`.
 - The gate is the one on `origin/main` now, not the one in this checkout: `git fetch`, `git show origin/main:tools/motion_gate.py`. `--cuts` holds the film's own cut list; run it once more without, since a flash or a camera jump read as a cut hides one shot and names another (lesson 326).
 
 ## 1. A pose change is four phases, never one lerp
@@ -102,6 +102,7 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 ## 5g. Figures from drawings and clips (29 Dec, lesson 325)
 
 - No code bends a painted arm, elbow, neck or head. Movement comes from another drawing or from a clip; code only shows, moves or scales a whole figure.
+- The gate sees it: `motion_gate.py` **M5** (30 Dec, lesson 334). Bent frames are not acting, a shot that sways in 25 % of its frames or a film in 8 % fails, from 10 % a shot is named to be looked at. It does not see a bend under about 5 px in a sixth of a second, a head alone (too small), nor a sleeve hidden behind an arm: look at the film too.
 - After a sway or a wobble is taken out, check that the head still lives. A head that stands over a moving hand reads as glued on.
 - **A clip on green:** the library's own pose (short sleeves, both hands whole) on one flat green, one picture and one short prompt; "head, hair and arms move together, the feet stay, the background stays flat green". Our set goes behind her in code, sharp and still.
 - The key: smooth the green difference before cutting (a clip's colour is half size), take the green out of the edges, keep only the largest figure, clear the specks between fingers. Look at the hands, the hair and every join at 1080.
@@ -123,7 +124,7 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 
 1. The board of stills checks staging only.
 2. A motion test of the hardest bar at 540 px before the full render (on "render").
-3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths; M4 somebody acts in every shot and in 40 % of the film.
+3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths; M4 somebody acts in every shot and in 40 % of the film; M5 no painted figure bent by code (5g).
    Declare the real shots (`--cuts`): a long take hides a stretch in which nobody moves (*The Official Photo*, first 3.5 s; lesson 333).
    `python3 tools/animation_check.py FILM.mp4 --cuts cuts.json --out DIR` (30 Dec) runs it together with the file, the one-frame jumps, and every text on every frame against the TikTok and Shorts dead zones, and writes the sheets to look at. It does not see hands, bubble tails or faces under the buttons. Without `--voice` for every line and `--cuts` it is not finished: a NOT RUN is told to Tomas, never "no errors".
 4. The cold mute test, as before.

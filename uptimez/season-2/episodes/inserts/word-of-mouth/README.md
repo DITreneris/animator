@@ -1,6 +1,6 @@
 # Word of Mouth: Ruby and Mr. Vale's spin-off (UptimeZ season 2)
 
-How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Nine films are finished (30 Dec 2026).**
+How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Ten films are finished (30 Dec 2026).**
 New here? This page, then [`next/README.md`](next/README.md) (what comes now), then
 [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (the story).
 
