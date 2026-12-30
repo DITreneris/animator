@@ -28,7 +28,8 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 |---|---|---|
 | *Get Me This Client* (#0) · *Vote for Cain* · *A Star for You* · *Be My Guest* · *Dr. Otto* (#1) | **closed**, all five | its `README.md` and `scripts/` |
 | *Toothgate* (#2) | **closed** | its `README.md` |
-| *Crisis Management* · *The Official Photo* · *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | `next/` |
+| *Crisis Management* (#3) · *Anonymous* · *The Official Photo* (#4) | **closed** (30 Dec; the last one not published, its cover to be picked) | its `README.md` |
+| *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | `next/` |
 | *BAGELS* | script v1 | `scripts/wom-03-bagels-script-v1.md` |
 | *Flora* · *Golden Lion* · *Found.* · *Lucky Cat* | script v1, **no place** in the new order | `scripts/wom-02-flora…`, `-04-…`, `-05-…`, `-06-…` |
 

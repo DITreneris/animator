@@ -90,6 +90,7 @@ The test before anything is drawn, in one line each:
 30. **A figure shares its outline with what stood behind it.** Cut off a sofa or a wall, she loses half her line. Draw an ink line all round after the cut, and look at the elbows, the hair's ends and the earrings at full size (`her-version/covers_v1.py`, `alone`).
 31. **A card in the scene goes blank, not away.** Painting the card out left a smear on the table; its words gone, the card still stands and the headline is the only thing to read.
 32. **Two parts, one kind of joke.** I STAYED CALM. over fountains of tears and I FORGIVE HER. over a scream: her own lines, and her face denies both. Two people on one, one on the other (rule 14). "Her" without a name was a known exception to rule 20: Tomas chose it.
+33. **Cover the words: is it still funny?** The act is finished in the picture, not begun. *NOT THE HAIR!* v1: the wig raised a little, neat hair, a brush at a temple. v2: the wig off, its lining and the bald head visible, he looks up at it (lesson 333). Put the picture without its words on the checks sheet.
 
 ## 1b. Title and description (YouTube, TikTok)
 

@@ -78,6 +78,10 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - A new scene in the same room is carried in by the camera (a pan of about 0.7 s). Whoever is there is already at work, and speaks only after the camera arrives.
 - A shot whose camera moves is drawn 30 a second, its people still 12 (`dh_cam2.py`).
 
+- **A close shot of the same drawing is a new drawing** (30 Dec, lesson 333): go through all its frames. The wide had hidden a body that did not move, a ragged wrist and a scrap of another frame.
+- **Close on the joke's first word, wide again on the act.** Stay wide where the joke needs two things in the picture.
+- **A shout moves the body:** a small squash, a stretch up from the desk on the stressed word, a settle; what he leans on stays (`YELL` in `wom_04_film.py`).
+
 ## 5e. Props and hands from frame to frame (27 Dec, lesson 316)
 
 - A held thing stays in the same hand until we see it change. No cut between two pictures of the same person holding it in different hands.
@@ -120,10 +124,11 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 1. The board of stills checks staging only.
 2. A motion test of the hardest bar at 540 px before the full render (on "render").
 3. `tools/motion_gate.py`: M1 no frozen stretch over 30 frames; M3 mouths; M4 somebody acts in every shot and in 40 % of the film.
-   `python3 tools/animation_check.py FILM.mp4 --cuts cuts.json --out DIR` (30 Dec) runs it together with the file, the one-frame jumps, and every text on every frame against the TikTok and Shorts dead zones, and writes the sheets to look at. It does not see hands, bubble tails or faces under the buttons.
+   Declare the real shots (`--cuts`): a long take hides a stretch in which nobody moves (*The Official Photo*, first 3.5 s; lesson 333).
+   `python3 tools/animation_check.py FILM.mp4 --cuts cuts.json --out DIR` (30 Dec) runs it together with the file, the one-frame jumps, and every text on every frame against the TikTok and Shorts dead zones, and writes the sheets to look at. It does not see hands, bubble tails or faces under the buttons. Without `--voice` for every line and `--cuts` it is not finished: a NOT RUN is told to Tomas, never "no errors".
 4. The cold mute test, as before.
 5. The whole film drawn once in one process and compared with the approved drawings before a merge: a shot can leave a changed function behind for a later one.
 
 ## Where this was learned
 
-Lessons 285, 309, 311, 312, 316, 317, 318, 325, 327. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
+Lessons 285, 309, 311, 312, 316, 317, 318, 325, 327, 333. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).

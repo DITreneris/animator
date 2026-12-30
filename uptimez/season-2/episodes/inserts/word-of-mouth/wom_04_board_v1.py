@@ -43,7 +43,7 @@ def hand(n):
     s, (r, c) = (_p, (1, 1)) if n == "pinch" else (_h, divmod(n, 2)); z = s.shape[0] / 1932.; q = lambda v: int(v * z); i = s[q(8 + r * 966):q(954 + r * 966), q(8 + c * 966):q(954 + c * 966)]; i = cv2.resize(i, (946, 946), interpolation=cv2.INTER_AREA)
     return nogrey(i, 26, ((20, 20), (930, 20), (20, 930), (930, 930)))
 _v = cv2.imread(os.path.join(S2, "characters/new_faces_library/bodies_v2/vale_01-08.jpg"))[6:718, 652:1284]
-SHO = (232, 296)
+SHO = (232, 296); VX = 352
 def vale_arm():
     """pose 2 of his library, his arm off (the joint on the shoulder is black on black), and the sleeve alone."""
     b = nogrey(_v, 16, ((160, 60), (620, 60), (60, 500), (620, 600), (120, 20))); b[:90, :90, 3] = 0; arm = b.copy(); arm[..., 3] = 0; arm[240:352, 100:246, 3] = b[240:352, 100:246, 3]; body = b.copy(); body[236:352, :214, 3] = 0; body[250:340, 210:216, :3] = (30, 22, 20); return body, arm
@@ -76,7 +76,7 @@ def easel(k, n, at, cain=4, up=False, film=None):
     room = K.R.load(("podcast", 1)); o = room.copy(); wall = cv2.resize(room[790:1110, 240:850], (1920 * 610 // 320 // 1, 1920), interpolation=cv2.INTER_CUBIC)[:E, :1080]; o[:E] = wall
     Z = 1.42; X0, Y0 = 268 - 735 * Z, 250 - 1010 * Z; pic = ST[k] if not callable(k) else k(); t = cv2.warpAffine(pic, np.float32([[Z, 0, X0], [0, Z, Y0]]), (W, HH), flags=cv2.INTER_CUBIC); x1, y0, y1 = 905, 176, 1310
     cv2.rectangle(o, (-40, y0 - 34), (x1 + 34, y1 + 34), INK, -1); cv2.rectangle(o, (-40, y0 - 22), (x1 + 22, y1 + 22), (44, 36, 40), -1); o[y0:y1, :x1] = t[y0:y1, :x1]
-    P = lambda q: (q[0] * Z + X0, q[1] * Z + Y0); at = P(at); body, arm = vale_arm(); kv = 1.52; vx, vy = 352, 398; S = (vx + SHO[0] * kv, vy + SHO[1] * kv); put(o, body, kv, vx, vy)
+    P = lambda q: (q[0] * Z + X0, q[1] * Z + Y0); at = P(at); body, arm = vale_arm(); kv = 1.52; vx, vy = VX, 398; S = (vx + SHO[0] * kv, vy + SHO[1] * kv); put(o, body, kv, vx, vy)
     h = hand(n); kh = .56; tipq = (290, 408) if n == "pinch" else (166, 536); wr = (640, 480); d = math.hypot(at[0] - S[0], at[1] - S[1]); v = np.float64([tipq[0] - 640, tipq[1] - 480]) * kh
     # the arm turns at the shoulder until the tip lies on its place; the sleeve is as long as the distance asks
     L = math.sqrt(max(1., d * d - v[1] ** 2)) + v[0]; a = math.degrees(math.atan2(S[1] - at[1], S[0] - at[0])) - math.degrees(math.atan2(-v[1], L - v[0])); u = np.float64([math.cos(math.radians(a)), math.sin(math.radians(a))]); wx, wy = S[0] - u[0] * L, S[1] - u[1] * L
