@@ -158,6 +158,7 @@ def repo_gate(repo, name, args, tag):
 
 
 full = []
+def even(h): t = [float(v) for v in h.split(",")]; return ",".join(["%g" % t[0], "%g" % t[1]] + ["%d" % (2 * (int(v) // 2)) for v in t[2:]])     # an odd box is cropped by ffmpeg to an even one and motion_gate stops half way
 
 
 def sheets(path, out, fps, n, marks, z, worst):
@@ -187,7 +188,7 @@ def audit(a):
     fps = f1(a.film); g = grays(a.film); flash, snap, known = f2(g, fps, cuts); worst = f3(a.film, fps, a.ocr_every, z, src, a.set_text)
     if not a.no_repo_gates:
         x = ["--cuts", os.path.abspath(a.cuts)] if a.cuts else []
-        repo_gate(a.repo, "motion_gate", [os.path.abspath(a.film)] + x + [v for h in a.hold for v in ("--hold", h)] + [v for h in a.voice for v in ("--voice", h)], "M1-M4")
+        repo_gate(a.repo, "motion_gate", [os.path.abspath(a.film)] + x + [v for h in a.hold for v in ("--hold", h)] + [v for h in a.voice for v in ("--voice", even(h))], "M1-M4")
         if a.loop: repo_gate(a.repo, "loop_gate", [os.path.abspath(a.film)], "L1-L6")
     sheets(a.film, a.out, fps, len(g), sorted(set(flash + snap + known)), z, worst)
     say("eyes", "LOOK", "hands and arms, bubble tails, faces and props under the buttons, props across cuts: frames_*.jpg, zones.jpg, jumps.jpg in " + a.out)
