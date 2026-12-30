@@ -1,0 +1,734 @@
+{
+ "30": {
+  "name": "RAGE",
+  "sheet": "don_faces_30-41.png",
+  "box": {
+   "cx": 183.5,
+   "cy": 131.0,
+   "w": 221.0,
+   "h": 236.0
+  },
+  "angry_brows": true,
+  "talk": null
+ },
+ "31": {
+  "name": "SEETHING",
+  "sheet": "don_faces_30-41.png",
+  "box": {
+   "cx": 184.0,
+   "cy": 131.0,
+   "w": 222.0,
+   "h": 236.0
+  },
+  "angry_brows": true,
+  "talk": null
+ },
+ "33": {
+  "name": "SUSPICION",
+  "sheet": "don_faces_30-41.png",
+  "box": {
+   "cx": 184.0,
+   "cy": 131.0,
+   "w": 222.0,
+   "h": 236.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "37": {
+  "name": "BUSTED",
+  "sheet": "don_faces_30-41.png",
+  "box": {
+   "cx": 183.5,
+   "cy": 131.0,
+   "w": 221.0,
+   "h": 236.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "38": {
+  "name": "DENIAL",
+  "sheet": "don_faces_30-41.png",
+  "box": {
+   "cx": 183.5,
+   "cy": 131.0,
+   "w": 221.0,
+   "h": 236.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "40": {
+  "name": "COMMAND",
+  "sheet": "don_faces_30-41.png",
+  "box": {
+   "cx": 183.5,
+   "cy": 131.0,
+   "w": 221.0,
+   "h": 236.0
+  },
+  "angry_brows": true,
+  "talk": null
+ },
+ "45": {
+  "name": "RELIEF",
+  "sheet": "don_faces_42-53.png",
+  "box": {
+   "cx": 186.0,
+   "cy": 129.5,
+   "w": 226.0,
+   "h": 229.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "47": {
+  "name": "LOVESTRUCK",
+  "sheet": "don_faces_42-53.png",
+  "box": {
+   "cx": 186.5,
+   "cy": 129.5,
+   "w": 225.0,
+   "h": 229.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "48": {
+  "name": "SUPPRESS",
+  "sheet": "don_faces_42-53.png",
+  "box": {
+   "cx": 186.5,
+   "cy": 129.5,
+   "w": 225.0,
+   "h": 229.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "49": {
+  "name": "FAKE SMILE",
+  "sheet": "don_faces_42-53.png",
+  "box": {
+   "cx": 186.5,
+   "cy": 129.5,
+   "w": 225.0,
+   "h": 229.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "50": {
+  "name": "GUILT",
+  "sheet": "don_faces_42-53.png",
+  "box": {
+   "cx": 186.5,
+   "cy": 129.5,
+   "w": 225.0,
+   "h": 229.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "52": {
+  "name": "BEGGING",
+  "sheet": "don_faces_42-53.png",
+  "box": {
+   "cx": 186.5,
+   "cy": 129.5,
+   "w": 225.0,
+   "h": 229.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "53": {
+  "name": "HEARTBROKEN",
+  "sheet": "don_faces_42-53.png",
+  "box": {
+   "cx": 186.5,
+   "cy": 130.0,
+   "w": 225.0,
+   "h": 228.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "57": {
+  "name": "DIZZY",
+  "sheet": "don_faces_54-65.png",
+  "box": {
+   "cx": 187.5,
+   "cy": 134.5,
+   "w": 227.0,
+   "h": 233.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "60": {
+  "name": "SOUR",
+  "sheet": "don_faces_54-65.png",
+  "box": {
+   "cx": 188.0,
+   "cy": 134.0,
+   "w": 228.0,
+   "h": 234.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "62": {
+  "name": "PRE SNEEZE",
+  "sheet": "don_faces_54-65.png",
+  "box": {
+   "cx": 188.5,
+   "cy": 134.0,
+   "w": 227.0,
+   "h": 232.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "69": {
+  "name": "CAUGHT closed (mild)",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   69,
+   70,
+   71
+  ]
+ },
+ "70": {
+  "name": "CAUGHT half",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   69,
+   70,
+   71
+  ]
+ },
+ "71": {
+  "name": "CAUGHT open",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   69,
+   70,
+   71
+  ]
+ },
+ "72": {
+  "name": "BEGGING closed",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   72,
+   73,
+   74
+  ]
+ },
+ "73": {
+  "name": "BEGGING half",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   72,
+   73,
+   74
+  ]
+ },
+ "74": {
+  "name": "BEGGING open",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   72,
+   73,
+   74
+  ]
+ },
+ "75": {
+  "name": "PROUD closed",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   75,
+   76,
+   77
+  ]
+ },
+ "76": {
+  "name": "PROUD half",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   75,
+   76,
+   77
+  ]
+ },
+ "77": {
+  "name": "PROUD open",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   75,
+   76,
+   77
+  ]
+ },
+ "78": {
+  "name": "SMITTEN closed",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   78,
+   79,
+   80
+  ]
+ },
+ "79": {
+  "name": "SMITTEN half",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   78,
+   79,
+   80
+  ]
+ },
+ "80": {
+  "name": "SMITTEN open",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   78,
+   79,
+   80
+  ]
+ },
+ "87": {
+  "name": "SCHEMING Q closed",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   87,
+   88,
+   89
+  ]
+ },
+ "88": {
+  "name": "SCHEMING Q half",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   87,
+   88,
+   89
+  ]
+ },
+ "89": {
+  "name": "SCHEMING Q open",
+  "sheet": "don_faces_69-89_redo_v1.png",
+  "box": {
+   "cx": 175.5,
+   "cy": 178.5,
+   "w": 303.0,
+   "h": 309.0
+  },
+  "angry_brows": false,
+  "talk": [
+   87,
+   88,
+   89
+  ]
+ },
+ "91": {
+  "name": "LOOK DOWN",
+  "sheet": "don_faces_90-101_v1a.png",
+  "box": {
+   "cx": 209.5,
+   "cy": 212.5,
+   "w": 299.0,
+   "h": 311.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "92": {
+  "name": "DISAPPROVING LEFT",
+  "sheet": "don_faces_90-101_v1a.png",
+  "box": {
+   "cx": 209.5,
+   "cy": 212.5,
+   "w": 299.0,
+   "h": 311.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "93": {
+  "name": "BUSTED LEFT",
+  "sheet": "don_faces_C2_v2.png",
+  "box": {
+   "cx": 161.0,
+   "cy": 168.5,
+   "w": 274.0,
+   "h": 289.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "94": {
+  "name": "SUSPICION DOWN RIGHT",
+  "sheet": "don_faces_90-101_v1a.png",
+  "box": {
+   "cx": 210.0,
+   "cy": 213.5,
+   "w": 300.0,
+   "h": 317.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "95": {
+  "name": "SUSPICION UP RIGHT",
+  "sheet": "don_faces_90-101_v1a.png",
+  "box": {
+   "cx": 209.0,
+   "cy": 213.5,
+   "w": 300.0,
+   "h": 317.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "96": {
+  "name": "RELIEF WATCHING",
+  "sheet": "don_faces_C2_v1.png",
+  "box": {
+   "cx": 160.5,
+   "cy": 168.0,
+   "w": 273.0,
+   "h": 288.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "97": {
+  "name": "PLEASED DOWN",
+  "sheet": "don_faces_C2_v1.png",
+  "box": {
+   "cx": 160.5,
+   "cy": 168.0,
+   "w": 273.0,
+   "h": 288.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "98": {
+  "name": "PLEASED UP",
+  "sheet": "don_faces_C2_v1.png",
+  "box": {
+   "cx": 160.0,
+   "cy": 168.0,
+   "w": 272.0,
+   "h": 288.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "99": {
+  "name": "SHOCK READING up right",
+  "sheet": "don_faces_C2_v2.png",
+  "box": {
+   "cx": 163.5,
+   "cy": 170.5,
+   "w": 277.0,
+   "h": 293.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "100": {
+  "name": "CONCENTRATE",
+  "sheet": "don_faces_C2_v1.png",
+  "box": {
+   "cx": 160.0,
+   "cy": 168.0,
+   "w": 272.0,
+   "h": 288.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "101": {
+  "name": "THAT'S ME? (up right)",
+  "sheet": "don_faces_90-101_v1a.png",
+  "box": {
+   "cx": 209.0,
+   "cy": 213.5,
+   "w": 300.0,
+   "h": 317.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "103": {
+  "name": "blink: shut, flat",
+  "sheet": "don_faces_102-113_v1.png",
+  "box": {
+   "cx": 182.0,
+   "cy": 165.0,
+   "w": 248.0,
+   "h": 262.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "105": {
+  "name": "blink: shut, soft smile",
+  "sheet": "don_faces_C2_v2.png",
+  "box": {
+   "cx": 162.5,
+   "cy": 170.0,
+   "w": 277.0,
+   "h": 292.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "109": {
+  "name": "blink: shut, sly",
+  "sheet": "don_faces_102-113_v1.png",
+  "box": {
+   "cx": 182.0,
+   "cy": 165.0,
+   "w": 248.0,
+   "h": 262.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "110": {
+  "name": "blink: shut, sad",
+  "sheet": "don_faces_102-113_v1.png",
+  "box": {
+   "cx": 182.0,
+   "cy": 165.5,
+   "w": 248.0,
+   "h": 261.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "111": {
+  "name": "blink: shut, wide smile",
+  "sheet": "don_faces_102-113_v1.png",
+  "box": {
+   "cx": 182.0,
+   "cy": 165.5,
+   "w": 248.0,
+   "h": 261.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "115": {
+  "name": "DOUBLE TAKE",
+  "sheet": "don_faces_extra_114-117.png",
+  "box": {
+   "cx": 227.0,
+   "cy": 237.5,
+   "w": 406.0,
+   "h": 427.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "116": {
+  "name": "FAKE CONFIDENCE",
+  "sheet": "don_faces_extra_114-117.png",
+  "box": {
+   "cx": 226.5,
+   "cy": 238.5,
+   "w": 405.0,
+   "h": 429.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "117": {
+  "name": "DEADPAN CAMERA",
+  "sheet": "don_faces_extra_114-117.png",
+  "box": {
+   "cx": 227.0,
+   "cy": 238.5,
+   "w": 406.0,
+   "h": 429.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "118": {
+  "name": "PLEASED GLANCE LEFT",
+  "sheet": "don_faces_90-101_v1a.png",
+  "box": {
+   "cx": 209.5,
+   "cy": 212.5,
+   "w": 299.0,
+   "h": 311.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "119": {
+  "name": "SHOCK DOWN RIGHT",
+  "sheet": "don_faces_90-101_v1a.png",
+  "box": {
+   "cx": 209.5,
+   "cy": 213.5,
+   "w": 301.0,
+   "h": 317.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "120": {
+  "name": "RISEN",
+  "sheet": "don_faces_120-123_v1.png",
+  "box": {
+   "cx": 282.0,
+   "cy": 254.0,
+   "w": 406.0,
+   "h": 432.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "121": {
+  "name": "APPROVED",
+  "sheet": "don_faces_120-123_v1.png",
+  "box": {
+   "cx": 283.0,
+   "cy": 254.0,
+   "w": 408.0,
+   "h": 432.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "122": {
+  "name": "FATHER IMPRESSION",
+  "sheet": "don_faces_120-123_v2.png",
+  "box": {
+   "cx": 268.0,
+   "cy": 241.5,
+   "w": 386.0,
+   "h": 409.0
+  },
+  "angry_brows": false,
+  "talk": null
+ },
+ "1161": {
+  "name": "FAKE CONFIDENCE, one eye twitching",
+  "sheet": "don_faces_extra_114-117.png",
+  "box": {
+   "cx": 226.5,
+   "cy": 238.5,
+   "w": 405.0,
+   "h": 429.0
+  },
+  "angry_brows": false,
+  "talk": null
+ }
+}

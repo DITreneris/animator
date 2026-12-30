@@ -798,6 +798,10 @@ def father_step(k, cam):
         c.new_path(); c.move_to(tx + sx * 140, 100); c.curve_to(tx + sx * 148, 140, tx + sx * 144, 180, tx + sx * 132, 206)
         c.stroke()
     c.set_line_cap(0)
+    CA = __import__("sys").modules.get("da_canon_arms")
+    if CA and CA.gem():                                        # (29 Dec) his hanging hands, D1
+        import da_canon_father as CF
+        c.save(); c.rectangle(-400, 88, 1400, 400); c.clip(); CF.walk(k, tx - 6, 212); c.restore()
 
 
 def s13b(k):

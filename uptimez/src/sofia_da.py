@@ -260,6 +260,42 @@ def binder(k, cx, cy, s=1.0, seed=4450):
     c.restore()
 
 
+def canon_box():
+    """her painted hands and the box prop (episode 15's hands of 29 Dec) are on"""
+    import da_canon_arms as CA
+    return CA.gem()
+
+
+def _with_board_canon(k, x, feet, s, board, face_kind, look, lag, bt, full):
+    global _canon_arm, gold_bead
+    import da_canon_sofia as CS
+    keep, old = _canon_arm, HANDS[0]; n = []
+    if board == "binder":
+        feet -= 9 * s                                          # at the desk: her whole hands above its edge
+
+    def unseen(k_, *a, **kw):                                  # (the rig's own arms run for the points, unseen; at the
+        k_.c.push_group()                                      # second her painted sleeves, under the head and the earrings)
+        try:
+            return keep(k_, *a, **kw)
+        finally:
+            k_.c.pop_group(); n.append(1)
+            if len(n) == 2:
+                k_.c.save(); k_.c.translate(0, bt + CS.TOP[0]); CS.lay(k_, "sleeves", SUIT[0], sf.SKIN); k_.c.restore()
+    bead, gold_bead = gold_bead, lambda *a, **kw: None         # (her bracelet is on the painted wrist)
+    _canon_arm, HANDS[0] = unseen, (None, None)
+    try:
+        if board == "box":                                     # the unseen wrist where the box is, so the string of the
+            from cand_bc import ik                             # rig's bracelet lies behind the box
+            sbc.POSES["_board"] = ik(-39, bt + 14, -8, bt + 70, 48, 48, -1) + tuple(sbc.POSES["_board"][2:])
+        o = sofia(k, x, feet, s, pose="_board", face_kind=face_kind, look=look, lag=lag, tablet_kind="none")
+    finally:
+        _canon_arm, HANDS[0] = keep, old; gold_bead = bead
+    if board == "box":
+        o = dict(o, box=CS.carries(k, x, feet, s, bt, int(round(32 * max(0.0, min(1.0, full)))), SUIT[0], sf.SKIN)); return o
+    CS.holds(k, x, feet, s, bt, board, lambda k_, w: clip_box(k_, 0, w * 0.27, w / 60.0, full=full), lambda k_, w: binder(k_, 0, 4, w / 72.0), SUIT[0], sf.SKIN)
+    return o
+
+
 def with_board(k, x, feet, s, board, face_kind="smile", look=(0, 0), lag=(0, 0), lift=110, bw=72, bh=52, full=1.0):
     """The row board_two (the canon: a board, tablet, card or printout in two hands, 2/2 in its silhouette test): her
     arms by IK to the board's upper corners, her own hands not drawn, then the board, then a clutch at each corner.
@@ -272,6 +308,9 @@ def with_board(k, x, feet, s, board, face_kind="smile", look=(0, 0), lag=(0, 0),
     tl = [(side * (bw / 2 - 0.42 * w), cy_l - bh / 2) for side in (-1, 1)]
     pose = ik(-39, bt + 14, tl[0][0], tl[0][1], 48, 48, -1) + ik(39, bt + 14, tl[1][0], tl[1][1], 48, 48, 1)
     sbc.POSES["_board"] = pose
+    CA = __import__("sys").modules.get("da_canon_arms")
+    if CA and CA.gem():                                        # opt-in (The Double Agent, 29 Dec): the library's own two hands
+        return _with_board_canon(k, x, feet, s, board, face_kind, look, lag, bt, full)
     old = HANDS[0]; HANDS[0] = (None, None)
     try:
         o = sofia(k, x, feet, s, pose="_board", face_kind=face_kind, look=look, lag=lag, tablet_kind="none")

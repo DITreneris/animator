@@ -66,6 +66,20 @@ def _self_portrait(k, x, y, s):
     c.restore()
 
 
+def _sofia_in(k, x, feet, s):
+    """Sofía behind the glass. Opt-in (The Double Agent with the canon's arms, 29 Dec, Tomas: "kostiumėlis turi būti filme
+    vienodas"): the same charcoal suit as at the desk; default: sofia_ps, as locked."""
+    CA = sys.modules.get("da_canon_arms")
+    if CA and CA.gem():
+        import sofia_da as sd
+        keep = sd.LOOK_V5[0]; sd.LOOK_V5[0] = True
+        try:
+            return sd.with_board(k, x, feet, s, "binder", face_kind="smile", look=(-1, 0))
+        finally:
+            sd.LOOK_V5[0] = keep
+    return sp.sofia(k, x, feet, s, "hold", "smile", look=(-1, 0))
+
+
 INSIDE_QUIET = [True]   # 28 Nov (the scene 3 hand gate): the people behind the glass rest their hands in the canon's
                         # 'quiet', not the legacy 'relax'; they are the other space's state, not this shot's cast, so the
                         # gate's job list doesn't count them (paused). False draws them as before.
@@ -108,7 +122,7 @@ def _office_inside(k, cast=True):
         heads["client"] = o["head"]
         o = dc.father(k, cx, 590, S_IN * 0.92 * 1.19, face="hard", look=(0, 0.3))           # in Don's chair (seated: lower);
         heads["father"] = o["head"]                                                       # 1.19x the Client, as in 14's booth
-        o = sp.sofia(k, x + w - 34, 556, S_IN * 0.95, "hold", "smile", look=(-1, 0))
+        o = _sofia_in(k, x + w - 34, 556, S_IN * 0.95)
         heads["sofia"] = o["head"]
     # Don's desk across the bottom of the glass: it hides everyone from the waist down
     rect(k, x - 4, y + h - 112, w + 8, 14, DESK, 5320, shadow=False, lw=2)
@@ -144,7 +158,7 @@ def _inside_state(k, st, x, y, w, h, cx, heads):
         o = cps.client(k, x + 50, 600, S_IN * 0.92, pose="open", face="bored", look=(1, 0.3)); heads["client"] = o["head"]
     o = dc.father(k, cx, 590, S_IN * 0.92 * 1.19, face="hard", look=(0, 0.3)); heads["father"] = o["head"]
     if st.get("sofia", True):
-        o = sp.sofia(k, x + w - 34, 556, S_IN * 0.95, "hold", "smile", look=(-1, 0)); heads["sofia"] = o["head"]
+        o = _sofia_in(k, x + w - 34, 556, S_IN * 0.95); heads["sofia"] = o["head"]
     if st.get("pam"):
         o = pm.pam(k, cx + 70, 572, S_IN, "stand", "neutral", look=(-1, 0.4), mug=False); heads["pam"] = o["head"]
     rect(k, x - 4, y + h - 112, w + 8, 14, DESK, 5320, shadow=False, lw=2)

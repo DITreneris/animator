@@ -198,6 +198,12 @@ INS_W = [30, 0]
 INS = (2.5, 3.25)            # (Tomas 29 Nov) the take, cut in close: cold test v13 saw the wide-shot take 0/3
 
 
+def _gem7():
+    """(28 Dec) the canon's painted arms are on"""
+    import sys as _s
+    CA = _s.modules.get("da_canon_arms"); return CA if CA and CA.gem() else None
+
+
 def s73_insert(u_t):
     """7.3i, 0.75 s close on the desk: Pam's hand on the big mug's handle draws it away from Father's hand, to her."""
     import hand_lib_v4 as hl
@@ -318,7 +324,7 @@ def s73_surface(t):
         def draw(k_):
             if mug_:
                 keep_m = L.S8_MUG[0]
-                L.S8_MUG[0] = lambda kk, x_, y_, s__: cu.mug(kk, x_, y_, s__, handle=-1, state="rest")
+                L.S8_MUG[0] = lambda kk, x_, y_, s__: cu.mug(kk, x_, y_, s__ * (0.80 if _gem7() else 1.0), handle=-1, state="rest")
                 try:
                     hh = L.s8_compose(k_, pam_in=True, plan="open", client="over", outside=OUTS[wave], mug=True, mug_at=mug_)
                 finally:

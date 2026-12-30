@@ -188,7 +188,8 @@ def s22_surface(t):
     tip = ease(seg(td, 0.53, 0.73))                                    # on the photo's top, tips it onto its face (clack at
     z = L.PHOTO_AT[2]                                                  # 0.73), sits back; then "I paid for it."
     top = L.PHOTO_AT[1] - 50 * z * (max(0.10, math.cos(tip * math.pi)) if tip < 0.5 else 0.0)
-    L.PHOTO22.update(reach=reach, tip=tip, feet=706 + 16 * reach, top=top)
+    CA = __import__("sys").modules.get("da_canon_arms"); gem = CA and CA.gem()   # (29 Dec: D7 reaches it from where he sits)
+    L.PHOTO22.update(reach=reach, tip=tip, feet=706 + 16 * reach * (0 if gem else 1), top=top)
     L.PHOTO22_MODE[0] = "finger"
     dc.father = lambda k, x, feet, s=1.0, pose="stand", face="hard", look=(0, 0), seed=1500: keep_father(
         k, x, feet, s, pose, "talk" if talk else face, look, seed)

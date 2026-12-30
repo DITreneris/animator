@@ -127,13 +127,22 @@ def s61_parts(t):
 
 
 # ---- 6.2 / 6.4 / 6.8: the two at his counter ---------------------------------------------------------------------------------
+ROOM6 = 21                                                     # (28 Dec) 6.2, 6.4: Pam this far from the page she holds out, her elbow
+                                                               # under her shoulder and not in her cardigan (the page stays in place)
+
+
+def _room6():
+    import sys as _s
+    CA = _s.modules.get("da_canon_arms"); return ROOM6 if CA and CA.gem() else 0
+
+
 def s62_cast(t):
     td = drawn(t)
 
     def cast(k_):
         h = {}
         dx_, df_ = MARKS["don_counter"][0] + 24, MARKS["don_counter"][1]; L.DON_FEET[0] = (dx_, df_)
-        px, pf = 626, F + 60
+        px, pf = 626 + _room6(), F + 60
         declare((("pam", "L", "pinch", "PINCH: the page held out to him"), ("pam", "R", "quiet", "quiet"),
                  ("don", "L", "quiet", "quiet"), ("don", "R", "quiet", "quiet")), k_)
         shadow(k_, dx_, df_ + 2, 40)
@@ -141,7 +150,7 @@ def s62_cast(t):
         o = rig_hands(k_, don_rig(dx_, df_, "hard" if narrow else "confused", (1, 0.1)), SC["don"], {})
         h["don"] = _head(o, "don")
         shadow(k_, px, pf + 2, 32)
-        reach = ease(seg(td, 0.0, 0.33))                               # the page comes out to him
+        reach = 1.0 if _room6() else ease(seg(td, 0.0, 0.33))                               # the page comes out to him
         T = (px - 40 - 30 * reach, pf - 132 - 6 * reach)                # (below his headset: the cold test lost it behind the page)
         if L.ELBOW_RULE[0]:                                            # option 1: held out with a bent elbow, a little lower
             T = (px - 40 - 16 * reach, pf - 122 - 4 * reach)
@@ -154,6 +163,17 @@ def s62_cast(t):
     return cast
 
 
+def _over(k, at):
+    """(28 Dec) his painted hand over the thing it has just put its finger on, where the canon's whole arms are on"""
+    import sys
+    CA, GH = sys.modules.get("da_canon_arms"), sys.modules.get("da_gem_hands")
+    if CA and GH and GH.ON[0]:
+        CA.top(k, *at)
+
+
+POCKET64 = [None]   # opt-in (28 Dec): the strip comes from his own right side, no arm across his body
+
+
 def s64_cast(t):
     """v2 (Tomas 28 Nov /grill-me: a gag for 6.1-6.7, "the tape medal"): suspicion -> delight, and he decorates her: a
     strip of his own yellow tape out of his vest pocket, pressed onto her cardigan like a medal, one pat. She looks down
@@ -164,7 +184,7 @@ def s64_cast(t):
         h = {}
         x0, f = MARKS["don_counter"][0] + 24, MARKS["don_counter"][1]
         s_ = SC["don"]
-        px, pf = 626, F + 60
+        px, pf = 626 + _room6(), F + 60
         M = medal_at(px, pf)
         joy = td >= 0.47
         step = ease(seg(td, 0.8, 1.13))                                # a half step in to her with it
@@ -181,7 +201,7 @@ def s64_cast(t):
                 ("pam", "L", "pinch", "PINCH: the page"), ("pam", "R", "quiet", "quiet")]
         declare(tuple(rows), k_)
         rig = don_rig(x, f, "hard" if not joy else ("grin" if td < 1.4 else "happy"), (1, 0.1 if td < 0.87 else 0.5))
-        pocket = (x + 16, f - 108)
+        pocket = (x + 16, f - 108) if POCKET64[0] is None else (x + POCKET64[0][0], f + POCKET64[0][1])
         u = ease(seg(td, 0.87, 1.2))
         tgt = (pocket[0] + (M[0] - pocket[0]) * u, pocket[1] - 26 * math.sin(math.pi * min(1, seg(td, 0.6, 0.87))) * (1 - u)
                + (M[1] - pocket[1]) * u)
@@ -208,6 +228,8 @@ def s64_cast(t):
             medal(k_, *M)
         if has:
             medal(k_, tgt[0], tgt[1], prop=True)                       # in his fingertips, over everything
+        if has or pat:
+            _over(k_, tgt if has else M)
         return h
     return cast
 
@@ -448,6 +470,11 @@ def s68h_cast(t):
         v = ease(seg(td, T["out"], T["out"] + T["out_t"]))
         u = ease(seg(td, T["lift"], T["lift"] + T["lift_t"]))
         want = (chest[0] + (hold[0] - chest[0]) * v, chest[1] + (hold[1] - chest[1]) * v)
+        import sys as _s
+        CA_ = _s.modules.get("da_canon_arms"); CA_ = CA_ if CA_ and CA_.gem() else None
+        if CA_:                                                         # (28 Dec) the page swings out on a long arm, low: the hand
+            CA_.AS_HELD[("6.8", 1)] = v > 0                             # stays on it, the elbow under his shoulder
+            v_ = 0.0 if v <= 0 else 0.12 if v < 0.15 else SWING68[0] + (1 - SWING68[0]) * v; want = (chest[0] + (hold[0] - chest[0]) * v_, chest[1] + (hold[1] - chest[1]) * v_ + SWING68[1] * math.sin(math.pi * v_))
         want = (want[0] + (face_c[0] - hold[0]) * u, want[1] + (face_c[1] - hold[1]) * u - T["arc"] * math.sin(math.pi * u))
         ang = T["ang0"] + (T["ang1"] - T["ang0"]) * u
         n = 0 if td < 0.8 else (1 if td < 1.07 else 2)
@@ -479,6 +506,8 @@ def s68h_cast(t):
         finally:
             kit.MOUTH[0] = None
         h["don"] = _head(o, "don")
+        if 0.67 <= td < 1.13:
+            _over(k_, tgt)
         if jab > 0.6:
             c.set_source_rgb(*kit.INK); c.set_line_width(1.6); c.set_line_cap(1)
             for a2 in (-2.4, -1.57, -0.7):
@@ -491,6 +520,7 @@ def s68h_cast(t):
 
 
 DBG68 = []
+SWING68 = [0.90, 18.0]
 PEEK68 = [None]
 HOLD68 = [None, 0.0, (1.0, 0.0), 1]
 HO68 = dict(out=1.27, out_t=0.33, lift=1.9, lift_t=0.4, chest=(8.0, -70.0), hold=(81.0, -113.0), face=(0.0, 0.0),
@@ -508,6 +538,13 @@ def s63_surface(t):
     g.jobs(("pam", "L", "pinch", "PINCH: her fingers on the page's corner"))
     g.prop(k_, "page", 60, 250, 460, 470)
     c.set_source_rgb(0.72, 0.63, 0.50); c.paint()
+    import sys as _s
+    CA = _s.modules.get("da_canon_arms"); CA = CA if CA and CA.gem() else None
+    if CA:                                                             # (28 Dec) H1's hand, big: four fingers on its front
+        import da_canon_mug as CM
+        L.dpr.minutes(k_, 290, 470, 2.9, -0.04)
+        CA.big(k_, "psheet", (186, 600), -45, 3.5, CARDI, FEMALE)
+        return surf
     if MIN63[0]:
         import da_minutes as M_
         d_ = M_._unit((0.7, -0.7)); off = M_.centre_from_hand((0.0, 0.0), d_, 58, 2.9)
@@ -542,6 +579,7 @@ def s63_surface(t):
     return surf
 
 
+CARDI = (0.40, 0.27, 0.57)
 MIN63 = [None]
 
 
@@ -602,8 +640,17 @@ def s67_cast(t):
             jobs[1] = pinch_at(corner, rig, SC["pam"], 1, 1, sex="f", skin=FEMALE)   # her own side's hand cannot reach a badge
             jobs[1]["elbow"] = "down"                                  # under its own shoulder) her other hand, from below: the
                                                                        # elbow hangs by her side, the forearm up, not across
+        import sys as _s
+        CA = _s.modules.get("da_canon_arms"); CA = CA if CA and CA.gem() else None
+        if CA:                                                         # (28 Dec) S63's hand: her fingertip on its corner
+            CA.want(k_, 1, None); jobs = {}
+            tip = (M[0] + 9 * math.cos(ang), M[1] + 9 * math.sin(ang))
+            if on:
+                CA.want(k_, 1, "PSTAR", at=tip)
         o = rig_hands(k_, rig, SC["pam"], jobs, sex="f", skin=FEMALE)
         medal(k_, M[0], M[1], ang=ang)
+        if CA and on:
+            CA.top(k_, *tip, who="pam")
         return {"pam": _head(o, "pam")}
     return cast
 

@@ -154,8 +154,8 @@
   "who": "FATHER",
   "line": "An expense.",
   "gain": 1.0,
-  "pick": "R",
-  "len": 1.52,
+  "pick": "E",
+  "len": 1.37,
   "ok": 3,
   "takes": {
    "A": {
@@ -215,7 +215,8 @@
    "Who's this? On X-Men's.",
    "Who's this? On X-Men's.",
    "Who's this? On X-Men's."
-  ]
+  ],
+  "note": "30 Dec: 'An, expense.' at 1.12, a semitone and a half up: two recognisers hear \"An expense.\" in the mix (R and the first E: \"X-Men's\", \"on expense\")"
  },
  "a5": {
   "ep": "15a",
@@ -1008,6 +1009,162 @@
      "Double means to sweetheart.",
      "Double means two sweetheart",
      "Double means to sweetheart."
+    ]
+   }
+  }
+ },
+ "n1": {
+  "ep": "15a2",
+  "shot": "0.2",
+  "who": "DON",
+  "line": "Nobody crosses this line.",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 2.0,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 2.12,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody crosses this line.",
+     "Nobody crosses this line.",
+     "Nobody crosses this line."
+    ]
+   },
+   "B": {
+    "len": 2.0,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody crosses this line.",
+     "Nobody crosses this line.",
+     "Nobody crosses this line."
+    ]
+   },
+   "C": {
+    "len": 1.85,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody crosses this line.",
+     "Nobody crosses this line.",
+     "Nobody crosses this line."
+    ]
+   },
+   "D": {
+    "len": 1.79,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody crosses this line.",
+     "Nobody crosses this line.",
+     "Nobody crosses this line."
+    ]
+   }
+  }
+ },
+ "n2": {
+  "ep": "15a2",
+  "shot": "0.2",
+  "who": "ROBOT",
+  "line": "Nobody?",
+  "gain": 1.0,
+  "pick": "B",
+  "len": 0.67,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.7,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody.",
+     "Nobody",
+     "Nobody."
+    ]
+   },
+   "B": {
+    "len": 0.67,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody.",
+     "Nobody.",
+     "Nobody."
+    ]
+   },
+   "C": {
+    "len": 0.61,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody.",
+     "Nobody.",
+     "Nobody."
+    ]
+   },
+   "D": {
+    "len": 0.6,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody.",
+     "Nobody.",
+     "Nobody."
+    ]
+   }
+  }
+ },
+ "n3": {
+  "ep": "15a2",
+  "shot": "0.2",
+  "who": "DON",
+  "line": "Nobody!",
+  "gain": 1.0,
+  "pick": "A",
+  "len": 0.85,
+  "ok": 3,
+  "takes": {
+   "A": {
+    "len": 0.85,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody.",
+     "Nobody",
+     "Nobody."
+    ]
+   },
+   "B": {
+    "len": 0.77,
+    "ok": 3,
+    "exact": 2,
+    "asr": [
+     "No body.",
+     "Nobody",
+     "Nobody."
+    ]
+   },
+   "C": {
+    "len": 0.76,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody.",
+     "Nobody",
+     "Nobody."
+    ]
+   },
+   "D": {
+    "len": 0.76,
+    "ok": 3,
+    "exact": 3,
+    "asr": [
+     "Nobody.",
+     "Nobody",
+     "Nobody."
     ]
    }
   }

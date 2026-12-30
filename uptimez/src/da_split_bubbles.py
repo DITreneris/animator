@@ -156,7 +156,7 @@ def reframed():
 
 # each line's take (for how long its bubble stays): the picks as played (sp_takes, runner) or v21's take B
 TAKE_OF = {"L1": "r1a_DON", "L2": "r1b_ROBOT", "L3": "a1", "L4": "a2", "L5": "a3", "L6": "a4", "L7": "a5", "L8": "a6",
-           "L9": "a7", "L10": "3.1_B", "L11": "3.3_B", "L12": "a8", "L13": "3.4_B", "L14": "a9", "L15": "b1", "L16": "b2",
+           "L9": "a7", "L10": "3.1_B", "L11": "3.3_B", "L12": "a8", "L13": "3.4_A", "L14": "a9", "L15": "b1", "L16": "b2",
            "L17": "b3", "L18": "6.2_B", "L19": "b4", "L20": "7.2_B", "L21": "7.3a_B", "L22": "7.3b_B", "L23": "r3a_ROBOT",
            "L24": "c3", "L25": "8.1_B", "L26": "c1", "L27": "c2", "L28": "c4",
            "L29": "d1", "L30": "d2"}
@@ -186,6 +186,9 @@ def take_len(lid):
 def windows(ep, marks):
     """(row as drawn, first frame, last frame) per line of the episode; rows moved by the reframes; 8.1's line on its
     new clock (marks: the builder's (frame, label) per segment)."""
+    P15 = __import__("da_parts15")
+    if ep in P15.KEEP:
+        return P15.windows(ep, marks)
     D = _D()
     cm = cams()
     rows = [r for r in LINES if r[1] == ep]
@@ -237,13 +240,36 @@ def cuts(ep, n, jump=14.0):
     return [f for f in range(1, n) if d[f] > jump and all(d[g] < jump / 2 for g in range(max(1, f - 3), min(n, f + 4)) if g != f)]
 
 
+def cropped(row, marks, f):
+    """(29 Dec) the row where da_frame15's closer framing puts it on frame f; heads left outside the crop drop out."""
+    import da_frame15 as FR
+    f_, seg = [(g, lab) for g, lab in marks if g <= f][-1]
+    cr = FR.crop(seg, f - f_)
+    if cr is None or row[0] in __import__("da_parts15").BUBBLES:    # (those are measured on the new frames)
+        return row
+    r = list(row); lid = r[0]
+    r[6], r[7], r[8] = (FR.point(cr, p) for p in r[6:9])
+    r[9] = [o for o in (FR.point(cr, p) for p in r[9]) if -o[2] < o[0] < 540 + o[2] and -o[2] < o[1] < 960 + o[2]]
+    if lid in AIM:
+        AIM[lid] = FR.point(cr, AIM[lid])
+    r[6:9] = [FR.MOVED.get((lid, i), v) for i, v in zip((6, 7, 8), r[6:9])]
+    if (lid, "aim") in FR.MOVED:
+        AIM[lid] = FR.MOVED[(lid, "aim")]
+    return tuple(r)
+
+
 def overlay(ep, marks, n):
     """the bubbles drawn on the built frames (/tmp/da_split_<ep>/%05d.png), each frame checked by speech_gate. A bubble
     stays inside its shot (the cut that holds the line's middle); a named card may run over a cut."""
     faults = []
     cs = cuts(ep, n)
+    import da_frame15 as FR
+    if FR.ON[0]:                                                    # (30 Dec) the closer framing's own cuts too
+        cs = sorted(set(cs) | {g + r[0] for g, lab in marks for r in FR.REF.get(lab, ())[1:]})
     for row, f0, f1 in windows(ep, marks):
         lid = row[0]
+        if FR.ON[0] and lid in FR.SPAN:
+            seg, a_, b_ = FR.SPAN[lid]; s_ = [g for g, lab in marks if lab == seg][0]; f0, f1 = s_ + a_, s_ + b_
         if row[6] is not None:
             mid = (f0 + f1) // 2 if lid != "L25" else f0 + 10
             f0 = max([f0] + [c for c in cs if c <= mid])
@@ -278,6 +304,15 @@ def overlay(ep, marks, n):
                 r_[6], r_[7], r_[8] = _tr(r_[6], old, new), _tr(r_[7], old, new), _tr(r_[8], old, new)
                 r_[9] = [_tr(o, old, new) for o in r_[9]]
             return tuple(r_)
+        _row_at = row_at
+        aim0 = AIM.get(lid)
+
+        def row_at(f):
+            if aim0 is not None:
+                AIM[lid] = aim0
+            return cropped(_row_at(f), marks, f)
+        if not (pushed or lid in MOVE):
+            row = cropped(row, marks, (f0 + f1) // 2)
         riding = pushed or lid in MOVE                              # drawn afresh on the moved head each frame: the box may
         prev = None                                                 # only slide with it (or hold at the safe edge), never hop
         for f in range(f0, f1 + 1):
@@ -311,7 +346,10 @@ def _dx74(t):
 
 def place(row, src=None, pin=None):
     lid, ep, t, sid, who, text, head, mouth, above, others, mono = row
+    import da_frame15 as FR_
     src = src or "/tmp/da_split_%s/%05d.png" % (ep, int(t * 30))
+    if pin is None and FR_.ON[0]:
+        pin = FR_.PIN.get(lid) or (__import__("da_parts15").BUBBLES.get(lid) or (None,))[-1]
     im = cairo.ImageSurface.create_from_png(src)
     before = speech_gate.snapshot(im)
     c = cairo.Context(im)
@@ -327,7 +365,8 @@ def place(row, src=None, pin=None):
     speech.TOP_FIRST[0] = lid in TOP
     try:
         box, tip = speech.draw(k, text, head, mouth=mouth, above=above, mono=mono, name=NAMES.get(who),
-                               others=others, avoid=[speech_gate.RAIL], aim=AIM.get(lid), pin=pin)
+                               others=others, avoid=[speech_gate.RAIL], aim=AIM.get(lid), pin=pin,
+                               **({"safe": FR_.CARDS[lid]} if FR_.ON[0] and lid in FR_.CARDS else {}))
     finally:
         speech._paint = keep
         speech.ROBOT[0] = False
