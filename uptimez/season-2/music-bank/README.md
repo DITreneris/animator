@@ -18,3 +18,4 @@ bed. `index.json` holds each bed's source, loudness, peak and **body** (the span
 | ruby-theme-a | Runway, 19 Dec | 24 s | -14.0 | Ruby's show theme: an opening hit, then a 120 BPM groove (4.0-12.0 s loops on the bar), then softer. Peaks at +0.6 dBTP: turn it down before mixing |
 | terrace-romance-b | Runway, 27 Dec | 16 s | -13.8 | E03's love theme (Tomas's pick): over-sweet strings and Spanish guitar, 120 BPM, loops at 16.0 s |
 | terrace-romance-a | Runway, 27 Dec | 16 s | -13.8 | reusable, not used yet: accordion waltz, 90 BPM in 3/4, 8 bars, the last bar quieter |
+| s2-teaser-theme | Runway, 30 Dec | 24 s | -13.5 | the season 2 teasers: 120 BPM; sly groove 0-16 s, full band 16-22 s, a rise 22-24 s with no last hit. Cut it on the bars: `C/src/trailer_sounds.py` `bars` |

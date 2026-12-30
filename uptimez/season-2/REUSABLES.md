@@ -195,14 +195,19 @@ A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. Never on 
 |---|---|---|
 | Ruby's theme A | `S2/music-bank/ruby/good-morning-ruby-theme-a.mp3` | loops 4.0-12.0 s; turn it down first |
 | Three E17 beds | `S2/music-bank/e17/`, facts in `index.json` one folder up | fade at the end: loop inside `body` |
+| Teaser theme | `S2/music-bank/teaser/uptimez-s2-teaser-theme.mp3`; cut on its bars by `C/src/trailer_sounds.py` `bars` | the full band enters at 16 s |
 | Vale's podcast theme · the Cain ad | `S2/location-pack/vale/music/vale_podcast_theme.mp3` · `S2/episodes/inserts/word-of-mouth/music/vote_for_cain_A.mp3` | not listed in the music bank |
 | Jingles: "Water your plants!" (kept for later films), "He plays!" (film 1) | `S2/dj-jay/01-corporate-paradise/film/jingle/` | |
 | Effects made in code | `A/src/blp_sfx.py`, `A/payday/src/garsas.py`, `A/src/sound_xmas.py` | real things are recorded by Tomas |
+| Boom, thud, crack, splash, spray, squeak, click, whoosh, TV off and on | `C/src/trailer_sounds.py` `Sounds().lay(track, name, t)` | measured, not listened to |
 
 ## 7. Stings and letters
 | Need | Kind | Where | Limit |
 |---|---|---|---|
 | UPTIMEZ letters: pop-in, explosion, one word | cut | `A/bloopers/letters/` | Tomas's own drawing; one file per letter: `S2/split/s2_letters/` @act-1, **not in main** |
+| The neon UPTIMEZ title over SEASON 2, or any words | code | `C/src/neon_title.py` `title(last, i)` | approved 30 Dec in the teasers |
+| The TV goes off and on (a loop's join); punch, shake, dutch shot | code | `C/src/trailer_cut.py` | trailers and recaps only: elsewhere the camera stands still |
+| Season cover: rays, gold headline, lockup, cut-out, phone check | code | `C/src/cover_kit.py` | |
 | Letters in the middle of a film, four ways | code | `A/src/blp_letters_in.py` | |
 | Letters blow up and open the next film | code | `A/src/blp_sting.py` | waits for Tomas's word; needs his clip |
 | Vale's four stings: microphone, dust, phone, welcome | code + clip | `S2/location-pack/vale/vale_stings_v1.py`, `vale_sting_phone_v1.py` beside it | sponsor on the TV is a setting; takes with Tomas, the phone needs none |

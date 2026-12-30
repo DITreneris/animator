@@ -25,7 +25,8 @@ python3 <here>/src/covers.py            # A1-A4.png, needs only git
 
 - The films are found by the start of their names (`src/paths.py`).
 - The voices are the films' own dry takes from `season-2/` (`src/lines.json` says where each one sits). The old sound of the films is not used. Four new takes for teaser 1 are in `vo/` (af_sarah).
-- `assets/uptimez-s2-teaser-theme.mp3`: Tomas's theme from Runway.
+- The theme: `season-2/music-bank/teaser/uptimez-s2-teaser-theme.mp3` (Runway).
+- For the next teaser take the reusable parts from the canon repo: DITreneris/uptimez `docs/reuse-s2-teasers-v1.md`.
 - The letters: `../letters/word_h.png` in the neon of `uptimez/payday/src/raides.py`, laid by `src/neon.py`.
 - Rebuilt from this folder on 30 Dec against the approved files: the covers are pixel for pixel the same, the sound is the same, the picture differs only at the level of compression (at least 56 dB in every frame).
 
