@@ -7,7 +7,7 @@ import e04_talk_v1 as T, gemini_talk as GT
 M, BH, DF = T.M, T.BH, T.DF; W, H, XX, YY = M.W, M.H, M.XX, M.YY; once, keys, spring, ss = T.once, M.keys, M.spring, M.ss
 
 # ---------------------------------------------------------------- lines: file, words, seconds into the shot
-SAY = {"1.1": [("b_fresh", "Fresh bagels!", .05)], "b1": [("b_hello", "Hello?", .27)], "d1": [("don", "Want to be found?", .22)], "b2": [("b_right", "I'm right here!", .16)], "d2": [("d_nothere", "Not here.", .14), ("d_online2", "Online.", 1.400)], "b3": [("b_all", "All of them?", .14), ("b_me", "For me?", 1.10)],
+SAY = {"1.1": [("b_fresh", "Fresh bagels!", .62)], "b1": [("b_hello", "Hello?", .27)], "d1": [("don", "Want to be found?", .22)], "b2": [("b_right", "I'm right here!", .16)], "d2": [("d_nothere", "Not here.", .14), ("d_online2", "Online.", 1.400)], "b3": [("b_all", "All of them?", .14), ("b_me", "For me?", 1.10)],
        "b4": [("b_long", "The contract is so long!", .22)], "d3": [("d_std", "That's standard.", .18)], "4.4": [("d_sign", "Sign here.", .10)], "c1": [("c_found", "Is he found?", .32)], "d4": [("d_signed", "He signed.", .14)], "b5": [("b_hello", "Hello?", .14), ("b_right2", "I'm right here.", 1.12)], "5.4": [("passer", "Did you hear about UptimeZ?", M.SAY["passer"][1])]}
 @once
 def wav(f): a, r = sf.read(os.path.join(HERE, "voices", f + ".wav")); n = int(len(a) * GT.SR / r); return np.interp(np.arange(n) / GT.SR, np.arange(len(a)) / r, a)
@@ -126,6 +126,25 @@ def c1(u, d):
     if not on("c1", u): return im
     a = math.radians(deg); px, py = 566 - 420, 655 - 700; p = (270 + (420 + px * math.cos(a) - py * math.sin(a) + lx - cx) * z / 2 + 1, 480 + (700 + px * math.sin(a) + py * math.cos(a) + dy - cy) * z / 2); t = TIPS.setdefault(("c1", "x"), {}); t[d] = p; v = list(t.values()); tip = (min(q[0] for q in v) - 1, float(np.mean([q[1] for q in v])))
     return im if DRY[0] else T.say(im, "c1 %02d" % d, "Is he found?", "right", tip, (270 + (440 + lx - cx) * .85, 296, 85), at=335, w=130)
+def tone(g):
+    """his picture's colours brought to the shot before it: one linear map, fitted on the same man in 48 take 1"""
+    k = 1.0348; o = cv2.warpAffine(T.office(1), np.float32([[k, 0, 960 - 430 * k], [0, k, 1080 - 1357 * k]]), (1920, 1080), flags=cv2.INTER_AREA).astype(np.float32); m = (g[..., 1] - np.maximum(g[..., 0], g[..., 2]) < 8); m[:60] = 0; m[900:, 1040:] = 0; m[:, 1250:] = 0; m &= np.abs(g - o).max(2) < 45; X = np.c_[g[m], np.full(int(m.sum()), 255.)]; A = np.linalg.lstsq(X, o[m], rcond=None)[0]; q = np.concatenate([g, np.full(g.shape[:2] + (1,), 255.)], 2) @ A; keep = (g[..., 1] - np.maximum(g[..., 0], g[..., 2]) >= 8)[..., None]; return np.where(keep, g, q).clip(0, 255).astype(np.float32)
+@once
+def rock():
+    """the Client alone, Tomas's clean picture (50_client_green_clean.png), keyed and laid over the office at his own place"""
+    g = cv2.imread(os.path.join(M.HERE if hasattr(M, "HERE") else os.path.dirname(os.path.abspath(__file__)), "set/set_gemini/office/50_client_green_clean.png")); g = cv2.resize(g, (1920, 1080), interpolation=cv2.INTER_AREA).astype(np.float32); g = tone(g); ex = g[..., 1] - np.maximum(g[..., 0], g[..., 2]); a = 1 - np.clip((cv2.GaussianBlur(ex, (0, 0), .8) - 8) / 70, 0, 1); g[..., 1] = np.minimum(g[..., 1], np.maximum(g[..., 0], g[..., 2]) + 2); L = np.dstack([g * a[..., None], a * 255])
+    k = 1 / 1.0348; A = np.float32([[k, 0, 430 - 960 * k], [0, k, 1357 - 1080 * k]]); L = cv2.warpAffine(L, A, (W, H), flags=cv2.INTER_AREA); L[1356:] = 0; im = T.office(1).copy(); wall = seat()[0]; flat = np.median(im[700:840, 850:875].reshape(-1, 3), 0); im[:1356] = wall[:1356]; im[990:1356] = flat; im[840:990, 640:] = flat; return M.comp(im, L)
+def c1s(u, d):
+    """he does not move: the lips, one brow, one slow blink; Don has let go of the pen"""
+    cx, cy, z = 465, 789, 1.7; b = rock().copy(); up = keys(u, (.28, 0), (.42, -11), (1.15, -11), (1.28, 0)); w = M.poly([(392, 545), (400, 505), (470, 490), (520, 500), (520, 535), (470, 546), (410, 562)], 8); b = cv2.remap(b, XX, (YY - w * up).astype(np.float32), cv2.INTER_CUBIC) if up else b
+    lid = {2: .55, 3: 1., 4: .5}.get(d, 0)
+    if lid:
+        s, c = M.surf(); sk = np.median(b[596:602, 440:470].reshape(-1, 3), 0) / 255.; c.save(); c.translate(462, 571); c.rotate(-.12); c.scale(28, 24); c.arc(0, 0, 1, 0, 7); c.restore(); c.save(); c.clip(); c.rectangle(420, 530, 90, 17 + 52 * lid); c.set_source_rgb(*[float(q) for q in sk[::-1]]); c.fill(); c.restore(); y = 547 + 41 * lid; h = 27 * math.sqrt(max(0, 1 - ((y - 566) / 26.) ** 2)) if lid < 1 else 25; y = min(y, 584); c.move_to(462 - h, y - 1); c.curve_to(455, y + 5, 472, y + 5, 462 + h, y - 5); c.set_source_rgb(.13, .07, .07); c.set_line_width(5); c.set_line_cap(1); c.stroke(); b = M.over(b, s)
+    keep = T.office; T.office = lambda take=2: b
+    try: im = T.client_cu(z, mk("c1", d), cx, cy)
+    finally: T.office = keep
+    if not on("c1", u): return im
+    tip = (270 + (566 - cx) * z / 2, 480 + (655 - cy) * z / 2); return im if DRY[0] else T.say(im, "c1 %02d" % d, "Is he found?", "right", tip, (270 + (440 - cx) * .85, 296, 85), at=335, w=130)
 @once
 def c1w(): return ss((742 - YY) / 40) * ss((XX - 150) / 40) * ss((640 - XX) / 40) * hairmask()
 @once
@@ -206,9 +225,11 @@ def crowd(fn, *people):
 p13 = crowd(M.d1_3, ("suit", 215, 430, 20, 640, 1590, True), ("zoe",) + (0,) * 6)
 p101 = crowd(M.d10_1, ("green", 150, 430, 40, 640, 1440, True), ("hipster", 985, 470, 60, 668, 1482, False))
 p102 = crowd(M.d10_2, ("mustard", 1010, 210, 0, 215, 1084, False), ("red", 40, 440, 40, 335, 1181, True), ("biker", 1090, 330, 20, 470, 1290, False))
+import e04_open_v1 as OP       # the first second: the phone at the glass, the drop (Tomas 30 Dec)
+import e04_strip_v2 as ST      # the contract's tail: it jams in the CEO door and lands in the office (Tomas 30 Dec)
 #        name: function, drawings, the drawing of the source it starts from
-S_ = [("1.1", pov_line(M.d1_1, 0, "1.1"), 8, 0), ("1.2", pov_line(p12, 8 / 15., "1.2"), 15, 0), ("1.3", p13, 22, 0), ("b1", b1, 17, 0), ("d1", d1, 24, 0), ("b2", b2, 20, 0), ("d2", d2, 37, 0), ("4.1", b41, 39, 0), ("b3", b3, 29, 0), ("4.1b", M.d4_1, 6, 39), ("4.2", M.d4_2, 15, 0), ("4.3", M.d4_3, 28, 0),
-      ("b4", b4, 32, 0), ("d3", d3, 22, 0), ("4.4", s44, 16, 0), ("5.1", M.d5_1, 14, 0), ("5.1s", M.d5_1s, 14, 0), ("5.2", M.d5_2, 15, 0), ("5.3", M.d5_3, 8, 0), ("5.4", M.d5_4, 30, 0), ("6.1", M.d6_1, 14, 0), ("6.2", o62, 17, 0), ("7.1", M.d7_1, 21, 0), ("c1", c1, 20, 0), ("d4", d4, 19, 0), ("7.2", M.d7_2, 14, 0), ("7.3", M.d7_3, 15, 0), ("8.2", M.d8_2, 15, 0), ("10.1", p101, 16, 0), ("b5", b5, 38, 0), ("10.2", p102, 30, 0)]
+S_ = [("1.1", OP.d11, 8, 0), ("1.2", OP.d12, 18, 0), ("1.3", p13, 22, 0), ("b1", b1, 17, 0), ("d1", d1, 24, 0), ("b2", b2, 20, 0), ("d2", d2, 37, 0), ("4.1", b41, 39, 0), ("b3", b3, 29, 0), ("4.1b", M.d4_1, 6, 39), ("4.2", M.d4_2, 15, 0), ("4.3", M.d4_3, 28, 0),
+      ("b4", b4, 32, 0), ("d3", d3, 22, 0), ("4.4", s44, 16, 0), ("5.1", M.d5_1, 14, 0), ("5.1s", M.d5_1s, 14, 0), ("5.2", ST.d52, 15, 0), ("5.3", ST.d53, 8, 0), ("5.4", M.d5_4, 30, 0), ("6.1", ST.d61, ST.N61, 0), ("6.2", ST.d62, ST.N62, 0), ("7.1", ST.d71, 21, 0), ("c1", c1s, 20, 0), ("d4", d4, 19, 0), ("7.2", M.d7_2, 14, 0), ("7.3", M.d7_3, 15, 0), ("8.2", M.d8_2, 15, 0), ("10.1", p101, 16, 0), ("b5", b5, 38, 0), ("10.2", OP.closing(p102), 30, 0)]
 AT, n_ = {}, 0
 for q in S_: AT[q[0]] = n_ / 15.; n_ += q[2]
 N, DUR = n_, n_ / 15.

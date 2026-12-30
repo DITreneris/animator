@@ -32,7 +32,7 @@ def build(parts=False):
         """v: the effect's loudness over its loudest 60 ms, dB"""
         w = int(.06 * SR); e = np.sqrt(np.convolve(x ** 2, np.ones(w) / w, mode="same").max()); x = x / (e + 1e-9) * 10 ** (v / 20); i = np.arange(len(x)) + int(t * SR); np.add.at(b, i % N_, x); log.append((round(t, 3), len(x) / SR, v))
     A = AT
-    add(fx, shutter(), A["1.1"] + 6 * D, -20); add(fx, nope(), A["1.2"] + 3 * D, -23)
+    add(fx, shutter(), A["1.1"] + (2 if TAIL else 6) * D, -20); add(fx, nope(), A["1.1"] + 4 * D if TAIL else A["1.2"] + 3 * D, -19 if TAIL else -23)
     for shot, first, gap, num in (("1.3", .04, .50, 3), ("10.1", .0, .488, 3 if "b5" in A else 4)): [add(fx, X.step(), A[shot] + first + gap * i, -27) for i in range(num)]
     [add(fx, X.step(), A["10.2"] + .03 + .265 * i, -34) for i in range(7)]
     add(fx, X.whoosh(.22), A["2.1"] + .16, -32)
@@ -46,10 +46,10 @@ def build(parts=False):
     add(fx, X.whoosh(.3), A["5.1s"] + .06, -28); add(fx, slap(), A["5.1s"] + 5 * D, -15); add(fx, thud(130, .2), A["5.1s"] + 5 * D, -19); add(fx, bell(1760, .5), A["5.1s"] + 5 * D + .02, -26)
     [add(fx, X.step(), A["5.2"] + .05 + .31 * i, -23) for i in range(3)]; add(fx, paper(1.0, 14, 2), A["5.2"], -29); add(fx, paper(.62, 34, 3), A["5.3"] - .15, -24); add(fx, X.whoosh(.35), A["5.3"] + .12, -28)
     [add(fx, X.step(), A["5.4"] + t, -26) for t in (.05, .13, .32, .38, 1.84, 1.92)]
-    add(fx, paper(.72, 22, 4), A["6.1"] + .10, -24); add(fx, X.tap(150), A["6.1"] + .84, -24)
+    if not TAIL: add(fx, paper(.72, 22, 4), A["6.1"] + .10, -24); add(fx, X.tap(150), A["6.1"] + .84, -24)
     x = n(1.5); mur = lp(x - lp(x, 40), 14) * (.45 + .55 * np.clip(np.sin(2 * np.pi * 3.1 * tt(1.5)) + .4 * np.sin(2 * np.pi * 5.3 * tt(1.5) + 1), 0, 1)); add(fx, mur * np.minimum(1, tt(1.5) / .05) * np.minimum(1, (1.5 - tt(1.5)) / .1), A["6.2"], -38)        # the TV: a murmur, no words
-    [add(fx, paper(.16, 26, 5 + i), A["6.2"] + .15 + .385 * i, -31) for i in range(3)]
-    add(fx, X.rustle(.3), A["7.1"] + .52, -31); add(fx, X.key(), A["7.1"] + .86, -23)
+    [add(fx, paper(.16, 26, 5 + i), A["6.2"] + .15 + .385 * i, -31) for i in range(0 if TAIL else 3)]
+    if not TAIL: add(fx, X.rustle(.3), A["7.1"] + .52, -31); add(fx, X.key(), A["7.1"] + .86, -23)
     add(fx, X.whoosh(.24), A["7.3"] + .14, -30); add(fx, thud(110, .3), A["7.3"] + 6 * D, -17); add(fx, X.key(), A["7.3"] + 6 * D, -19); add(fx, np.concatenate([X.beep(659, .09), X.beep(988, .2)]), A["7.3"] + 8 * D, -25)
     add(fx, thud(85, .3), A["8.2"] + 6 * D, -16); add(fx, slap(), A["8.2"] + 6 * D, -20); add(fx, bell(1568, .8), A["8.2"] + 7 * D, -21); add(fx, bell(2093, .8), A["8.2"] + 8 * D, -22)
     t = tt(.5); add(fx, np.sin(2 * np.pi * np.cumsum(430 - 170 * t / .5) / SR) * np.minimum(1, t / .03) * np.minimum(1, (.5 - t) / .15), A["10.1f"] + 1.42, -29)          # the wave falls
@@ -66,6 +66,7 @@ def build(parts=False):
     mix = vo + mus * lp(np.pad(duck * hold, 1200, mode="wrap"), 2400)[1200:-1200] + fx * lp(np.pad(fd, 600, mode="wrap"), 1200)[600:-600] + room2; return (mix, vo, fx, mus * duck * hold, spans, log) if parts else mix
 MORE = lambda add, A: None
 LONG = lambda m: m
+TAIL = False       # v2: the contract's tail has its own sounds (e04_sound_v2.tail)
 BED = ("e17/e17-bed-2.mp3", 6.0, 1.5)
 
 
