@@ -2190,4 +2190,8 @@ Film: `uptimez/season-2/episodes/inserts/her-version/`, two loops of 23.5 s and 
 11. **Rebuild a segment whole.** Two of the four scenes in a render segment were drawn again, the film after them slid by 1.7 s and still had 706 frames; only the comparison with the approved file, frame by frame, showed it (404 frames changed where 42 should). Compare before anything goes out.
 12. **`tools/animation_check.py`** (30 Dec) found what my own zone check had passed: "She attacked me!" stood 17 px under the app's buttons. Made a touch smaller. Its F2 "jumps" fail on this kind of film: every new drawing is one. Those opened (the first 12 of each part) were changes of drawing, no fault.
 
+13. **A median over a mask is only as good as the mask.** The library's lip colour I first wrote down (143, 24, 48) had her nails in it; read on the upper lip it is 158, 40, 74. The new check in uptimez, `src/same_person.py`, also shows the lips are still not quite alike in the film: 5–10 from the library in most drawings, about 15 (darker) in `l1` and `r4`; the hair is within 3 everywhere measured (8 drawings).
+
+What went to uptimez for the next film: `docs/reuse-her-version-v1.md` there (Ruby and Mr. Vale on the sofa, the terrace, two checks).
+
 Reference numbers (M4, act / wriggle / jump / still): *Her Version* 51 / 24 / 8 / 17; *Good Aim* 39 / 34 / 8 / 19 (it fails), after the two drawings 41 / 35 / 7 / 18.
