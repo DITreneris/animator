@@ -1,0 +1,33 @@
+57 and 58, 30 Dec 2026: Dad acts, to the waist, on green (Tomas: grill pick A, "reusable"). Two clips, each its own NEW Gemini chat: one picture, one prompt, 16:9, 1080p if offered.
+Both start and end in the same rest pose, and Dad returns to it after every action, so each action can be cut out and used in any film. No set, no table, no puppets in the picture.
+
+57, orders by hand.   Attach: s2-dad-acting/57_dad_orders_start.png as the first frame   Save: s2-dad-acting/results/57_1.mp4 ...
+--- PROMPT
+Widescreen 16:9. Flat 2D cartoon, thick dark outlines, flat colours, no shading. Locked camera, no zoom. The background stays one flat pure green.
+An old boss gives quiet orders with his hands. His face is like stone: heavy eyelids, flat grey eyebrows, he never smiles and never gets angry. Only his mouth moves when he speaks. His head stays in the same place and his body stays still. Every hand has four fingers and a thumb. The red ring stays on the hand on the right side of the picture.
+1. He holds still, hands flat in front of him, as in the first picture. He blinks once.
+2. The hand on the left side of the picture lifts, turns, and points one finger straight at the viewer. He says slowly: "Visit him." The hand goes back down, flat, as in the first picture.
+3. The same hand rises beside his shoulder with one finger up and wags it slowly, left and right, two times. He says slowly: "Be polite." The hand goes back down, flat, as in the first picture.
+4. He gives one small slow nod with his mouth closed.
+5. He holds still, exactly as in the first picture.
+The arm bends naturally at the elbow and the sleeve moves with it. Each action is quick and clear, with a short pause after it. No new objects, no table, no text, no music.
+---
+
+58, coffee.   Attach: s2-dad-acting/58_dad_coffee_start.png as the first frame   Save: s2-dad-acting/results/58_1.mp4 ...
+--- PROMPT
+Widescreen 16:9. Flat 2D cartoon, thick dark outlines, flat colours, no shading. Locked camera, no zoom. The background stays one flat pure green.
+An old boss calmly drinks coffee. His face is like stone: heavy eyelids, flat grey eyebrows, he never smiles. Only his mouth moves when he speaks. His head stays in the same place. The hand on the left side of the picture holds the white saucer and does not move. The hand on the right side, with the red ring, holds the small white cup by its handle the whole time. Every hand has four fingers and a thumb.
+1. He holds still, as in the first picture. He blinks once.
+2. He lifts the cup to his mouth and takes a slow sip. The cup covers his mouth.
+3. He lowers the cup back to where it was in the first picture. He says calmly: "Good."
+4. He lifts the cup again and takes a second sip.
+5. He lowers the cup back to where it was in the first picture.
+6. He holds still, exactly as in the first picture.
+The arm bends naturally at the elbow and the sleeve moves with it. No steam, no spilling, no new objects, no table, no text, no music.
+---
+Sources: father_library_B_gestures cell (1,1), father_library_C_personal cell (0,0), laid by the eyes and the mouth on the same place (frame_57_58_dad_clips.py).
+Our voices stay ours (Father's takes in follow-the-money/office/father_rec): the words are in the prompt only for the mouth.
+
+RESULTS, 30 Dec: 57 took at the first try (1280x720, 24 fps, 240 frames, gemini_generated_video_32e336c8). Frames: 13 blink; 25-33 the arm rises; 37-73 points (the finger reads small, the film takes the library's B_gestures (1,0) from there); 75-85 down; 97-109 the finger rises; 109-163 up, wagging to 140; 169-181 down; 205-217 a nod with a blink; mouths 49 teeth, 55 open, 61 closed.
+58 NOT NEEDED (Tomas 13:46: "we already have the coffee"): canon gags/library_v1/dad_spill/take.mp4, frames 3-25 the cup rises to his lips, 25-49 he sips, backwards it comes down.
+Used by episodes/inserts/word-of-mouth/wom_puppets_film_v4.py.

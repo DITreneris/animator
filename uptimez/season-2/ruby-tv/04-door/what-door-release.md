@@ -10,7 +10,7 @@ How old is Benny? Ask the man with the bill.
 Good Morning, Ruby! · from the world of UptimeZ Inc.
 Corporate life. System failure.
 
-#UptimeZ #birthday #parody #animation #shorts
+#UptimeZ #birthday #parody #animation
 
 ## Pinned comment
 Where is Benny now? Wrong answers only. 🚪

@@ -17,12 +17,18 @@ M4 acting    shot by shot, the camera's move taken out: how much of the time som
              --hold NAME lets one shot stand still because Tomas chose the pause: it is printed, never silent.
              It joins the per-shot check of hoodyz/motion.py (18 Nov) and two that were written in chats and lost
              (25 and 28 Dec). A green M1 is not animation: a film with 32 % acting passed it six times (lesson 323).
+M5 sway      a painted figure that code BENDS (rules-motion 5g): the whole figure slides along one smooth curve, its feet stay, nothing
+             comes out from behind anything. A drawn or filmed move never does that. Such frames are not ACT in M4 any more:
+             *Mom Is Leaving* passed M4 at 0 of 14 shots while Tomas saw "labai daug lingavimo" (30 Dec).
+             FAIL a shot that sways in 25 % of its frames or a film that sways in 8 %; from 10 % a shot is named: look at it.
+             Measured: the refused cut 46 and 42 % in its worst two shots, 10 % of the film; the approved one 1 %; ten live clips 0-3 %.
 Exit 1 on any FAIL. Self-test: python3 tools/motion_gate_test.py. Validate on a known failure: uptimez_pt_loop_v3.mp4 fails M1 and M2."""
 import subprocess
 import sys
 import numpy as np
 
 ACT_PX, ACT_AREA, JUMP_AREA = 9, 1.0, 1.5              # px of 1080 in 1/6 s; per cent of the picture; per cent of the picture
+SWAY_SHOT, SWAY_FILM, SWAY_LOOK = .25, .08, .10            # share of the frames in which a figure is bent
 SHOT_MIN, ACT_RUN, FILM_ACT = 1.0, .25, .40                 # s; s (one changed drawing alone already reads as .17); of the film
 
 
@@ -42,16 +48,53 @@ def _shots(g, cuts):
     return [("%02d" % (k + 1), a, b) for k, (a, b) in enumerate(zip(at, at[1:]))]
 
 
+def bent(p, q):
+    """M5: is some figure in picture q the one of picture p, only bent? Both 540x960 grey, 1/6 s apart.
+    The camera is taken out; in every changed patch the corners are followed there and back. Bent: 88 % of them lie on ONE smooth curve (second degree in x and y),
+    under 45 % on a plain shift (then it is carried or walks), under 20 % are lost (a real move hides and uncovers), and they go more than 4.4 px of 1080."""
+    import cv2
+    H, W = p.shape; K = lambda im, n, mask=None, gap=5, ql=.005: cv2.goodFeaturesToTrack(im, n, ql, gap, mask=mask); LK = lambda a, b, k, lv: cv2.calcOpticalFlowPyrLK(a, b, k, None, winSize=(21, 21), maxLevel=lv)
+    k = K(p, 400, gap=10, ql=.01)
+    if k is None: return False
+    w, s, _ = LK(p, q, k, 3); ok = s[:, 0] == 1
+    if ok.sum() >= 12:
+        M, _ = cv2.estimateAffinePartial2D(k[ok], w[ok], ransacReprojThreshold=1.)
+        if M is not None and abs(M[0, 0] - 1) < .12: p = cv2.warpAffine(p, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
+    m = cv2.morphologyEx((cv2.absdiff(p, q) > 13).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); m[:125] = 0; m[:8] = m[-8:] = 0; m[:, :8] = m[:, -8:] = 0          # the top: a show's band
+    n, lab, _, _ = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((25, 25), np.uint8)))
+    for j in range(1, n):
+        here = lab == j
+        if m[here].sum() < .008 * W * H: continue
+        k = K(p, 500, here.astype(np.uint8) * 255)
+        if k is None or len(k) < 80: continue
+        w, s, _ = LK(p, q, k, 4); r, s2, _ = LK(q, p, w, 4); good = (s[:, 0] == 1) & (s2[:, 0] == 1) & (np.hypot(*(r - k)[:, 0].T) < 1)
+        if good.mean() < .8: continue
+        A, V = k[good][:, 0], (w - k)[good][:, 0]; u = np.hypot(*V.T) > .8
+        if u.sum() < 80: continue
+        A, V = A[u], V[u]; amp = np.percentile(np.hypot(*V.T), 90)
+        if amp < 2.2: continue
+        x, y = ((A - A.mean(0)) / 100).T; B = np.stack([np.ones_like(x), x, y, x * y, x * x, y * y], 1); tol = max(.6, .12 * amp)
+
+        def fit(B):
+            t = np.ones(len(B))
+            for _ in range(12): r = np.hypot(*(V - B @ np.linalg.lstsq(B * t[:, None], V * t[:, None], rcond=None)[0]).T); t = np.maximum(r, .3) ** -.5
+            return (r < tol).mean()
+        if fit(B) >= .88 and fit(B[:, :1]) < .45: return True
+    return False
+
+
 def acting(path, cuts=None):
     """M4: what each frame does, shot by shot, with the camera's own move taken out (against 1/6 s earlier, so 12, 15 or 30 drawings a second read the same):
     ACT      a body, an arm, a head goes somewhere: more than ACT_AREA of the picture travels more than ACT_PX
     WRIGGLE  only something small: a mouth, eyes, breath, a bob, a pen
     JUMP     one picture replaced by another in a single drawing, nothing between them (a pose that snaps)
-    STILL    nothing"""
+    STILL    nothing
+    SWAY     a painted figure bent by code (bent()): it looks like ACT to any count of moving pixels, and is not"""
     import cv2
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "fps=30,scale=270:480:flags=area", "-pix_fmt", "bgr24", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
     c = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270, 3); g = [cv2.GaussianBlur(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY), (0, 0), .8) for x in c]
     white = [cv2.morphologyEx(np.uint8((x.min(2) > 222)) * 255, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)) > 0 for x in c]                    # bubbles and captions are not acting
+    big = frames(path, "fps=30,scale=540:960:flags=area", 540, 960).astype(np.uint8)
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
 
     def unmoved(p, q):
@@ -74,23 +117,27 @@ def acting(path, cuts=None):
         for i in range(1, n):
             p = max(0, i - 5); r, d = change(a + p, a + i); f = dis.calc(r, g[a + i], None); m = np.hypot(f[..., 0], f[..., 1]); go = ((m > ACT_PX * 270 / 1080) & (cv2.dilate(d, np.ones((5, 5), np.uint8)) > 0)).mean() * 100
             kind[i] = 3 if any(p < j <= i for j in jumps) else 2 if go > ACT_AREA else 1 if d.mean() * 100 > .05 else 0
+            if kind[i] in (1, 2) and i >= 5 and bent(big[a + i - 5], big[a + i]): kind[i] = 4
         if n > 1: kind[0] = kind[1]
         run = best = 0
         for k in kind: run = run + 1 if k == 2 else 0; best = max(best, run)
-        rows.append((name, a, b, [float((kind == k).mean()) for k in range(4)], best, [(a + j) / 30 for j in jumps]))
+        rows.append((name, a, b, [float((kind == k).mean()) for k in range(5)], best, [(a + j) / 30 for j in jumps]))
     return rows
 
 
 def acting_report(rows, holds=()):
     """FAIL a shot of SHOT_MIN s or more whose longest stretch of ACT is under ACT_RUN s; FAIL the film when ACT is under FILM_ACT of it"""
-    bad = []; tot = sum(b - a for _, a, b, *_ in rows); S = [sum(r[3][k] * (r[2] - r[1]) for r in rows) / tot for k in range(4)]
-    print("M4_acting   shot        time            act  wriggle  jump  still   longest act")
+    bad = []; tot = sum(b - a for _, a, b, *_ in rows); S = [sum(r[3][k] * (r[2] - r[1]) for r in rows) / tot for k in range(5)]
+    print("M4_acting   shot        time            act  wriggle  jump  still  sway   longest act")
     for name, a, b, s, run, jumps in rows:
         f = (b - a) / 30 >= SHOT_MIN and run / 30 < ACT_RUN; held = f and name in holds; f = f and not held; bad += [name] * f
-        print("            %-10s %5.2f-%5.2f s  %4.0f %%  %4.0f %%  %3.0f %%  %3.0f %%   %.2f s%s%s" % (name, a / 30, b / 30, 100 * s[2], 100 * s[1], 100 * s[3], 100 * s[0], run / 30, "  FAIL nobody moves" if f else "  HELD on his word" if held else "", "  snaps at " + ", ".join("%.2f" % j for j in jumps) if jumps else ""))
+        print("            %-10s %5.2f-%5.2f s  %4.0f %%  %4.0f %%  %3.0f %%  %3.0f %%  %3.0f %%   %.2f s%s%s" % (name, a / 30, b / 30, 100 * s[2], 100 * s[1], 100 * s[3], 100 * s[0], 100 * s[4], run / 30, "  FAIL nobody moves" if f else "  HELD on his word" if held else "", "  snaps at " + ", ".join("%.2f" % j for j in jumps) if jumps else ""))
     film = S[2] >= FILM_ACT; ok = film and not bad
     print("M4_acting   %s  the film: act %.0f %% (%.0f needed), wriggle %.0f %%, jumps %.0f %%, still %.0f %%; %d of %d shots fail" % ("OK  " if ok else "FAIL", 100 * S[2], 100 * FILM_ACT, 100 * S[1], 100 * S[3], 100 * S[0], len(bad), len(rows)))
-    return ok
+    share = [(r[0], r[1], r[2], r[3][4]) for r in rows]; sw = [q for q in share if q[3] >= SWAY_SHOT and q[3] * (q[2] - q[1]) >= 8 and q[0] not in holds]; look = [q for q in share if q[3] >= SWAY_LOOK and q not in sw]; good = not sw and S[4] < SWAY_FILM
+    names = lambda w: ", ".join("%s %.2f s %.0f %%" % (n, a / 30, 100 * v) for n, a, b, v in w)
+    print("M5_sway     %s  a figure is bent by code in %.0f %% of the film (under %.0f)%s%s" % ("OK  " if good else "FAIL", 100 * S[4], 100 * SWAY_FILM, "; it sways: " + names(sw) if sw else "", "; look at: " + names(look) if look else ""))
+    return ok and good
 
 
 def main(argv):

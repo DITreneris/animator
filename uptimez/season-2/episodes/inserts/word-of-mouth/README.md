@@ -1,6 +1,6 @@
 # Word of Mouth: Ruby and Mr. Vale's spin-off (UptimeZ season 2)
 
-How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Nine films are finished (30 Dec 2026).**
+How a TV host and an ad man turn a falling house into money. Vertical loops, 20-50 s. **Ten films are finished (30 Dec 2026).**
 New here? This page, then [`next/README.md`](next/README.md) (what comes now), then
 [`concepts/wom-series-arc-concept-v2.md`](concepts/wom-series-arc-concept-v2.md) (the story).
 
@@ -17,6 +17,7 @@ New here? This page, then [`next/README.md`](next/README.md) (what comes now), t
 | *Crisis Management* (#3, E06 to E07, after *Follow the Money*; a loop) | 50.0 s | `wom_03_film_v1.py` | `next/3-crisis-management-v3.md` | `voices03/` | `covers/cover_crisis_B_v1.png` | `scripts/wom-03-crisis-management-release-v1.md` |
 | *Anonymous* (Zoe; after *Follow the Money*, before *The Official Photo*; a loop) | 34.0 s | `wom_zoe_film_v1.py` | "Anonymous" below | `voices_zoe/` | `covers/cover_zoe_D_v2.png` | `scripts/wom-zoe-anonymous-release-v1.md` |
 | *The Official Photo* (#4, after *Anonymous*; a loop) | 33.6 s | `wom_04_film.py`, then `wom_04_sound.py`, `wom_04_master_v1.py` | "The Official Photo" below | `voices04/` | **A2** `covers/cover_photo_A_v2.png` | `scripts/wom-04-the-official-photo-release-v1.md` |
+| *Good Investment* (Dad's marionettes; after *DJ Jay 2*, before E11, proposed; a loop) | 18.5 s | `wom_puppets_film_v5.py` | "Good Investment" below | `voices_puppets/` | **A** `covers/cover_puppets_A_v1.png` | `good-investment-release.md` |
 
 The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
 first lines say how. `board/` is made by scripts and is not in git either.
@@ -124,3 +125,8 @@ The story as filmed (it replaces the plans in `next/4-the-photo-*`): Ruby, close
 Parts: `wom_04_mouths.py` a mouth for every sound from the clips' own frames, `wom_04_dive.py` the camera into and out of Ruby, `wom_04_hop.py` the wig, `wom_04_strip.py` the news strip and LIVE, `wom_04_scene.py` and `wom_04_vale_*.py` the painting shot, `wom_04_bag_clip.py` the bag, `wom_04_open.py` the room with the TV.
 **Reusable:** clip 54d, bald Cain pushes a bag and slips away (good frames 1–36, 40–60, 98–127, 146–160; between them the arms and the bag grow); Vale paints (54b); Cain frightened, relieved, offended, his wig flies off, bald (54c); `wom_04_mouths.py` as a method (`docs/rules-lipsync.md` 3c).
 **Known:** `tools/animation_check.py` ends in FAIL: F2 on bubbles and the wig's flight (opened, no fault), M3 on 2 of 14 lines only at 30 fps, M4 on 1.2–3.5 s (Ruby talks small, Cain starts). Not tested on anyone who has not seen it.
+
+## Good Investment (Dad's marionettes): how to rebuild the film
+`./build_puppets.sh <clips folder> <uptimez checkout> <out.mp4>` (about 4 minutes; the clips' names are in its head, they are not in git). The film is a stack: `wom_puppets_draft_v1.py` (the opening) -> `_film_v2` (the shaking, the loop through the television) -> `_v3` (the quicker table) -> `_v4` (clip 57's arm, our coffee clip, wide television pictures, bubbles) -> `_v5` (the blows, "Good investment.", the sounds); run only v5, keep all five. `wom_tv_wide.py`: Jay's and Sofia's vertical films on a 16:9 television. `wom_jay_studio_wide.py`: Jay's studio as a wide picture, any scale.
+Covers: `python3 cover_puppets_v1.py <uptimez checkout>` after the build (it reads clip 55b's frames in /tmp/m/a). Voices: `wom_jay_shouts.py`, `wom_father_orders.py`, `wom_good_investment.py` (Kokoro); the takes in use are in `voices_puppets/`.
+Checked: motion gate (acting 69 %), loop gate, bubbles, words heard by Whisper; "Two." under Sofia's song is heard only in part of the windows. The sounds are made by code. Not tested on viewers.

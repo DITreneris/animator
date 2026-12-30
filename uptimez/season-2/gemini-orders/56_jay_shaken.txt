@@ -1,0 +1,24 @@
+56a, 30 Dec 2026: two guards hold DJ Jay upside down, a leg each (Tomas: A, both guards in the picture). A NEW Gemini chat. One picture, one prompt.
+Attach: s2-puppets/56a_jay_shaken.png        16:9        Save: s2-puppets/results/56a_1.png ...
+--- PROMPT
+Redraw this rough collage as one clean finished drawing. Widescreen 16:9. Flat 2D cartoon, thick dark outlines, flat colours, no shading.
+Two big bodyguards in black suits stand and hold a thin man upside down between them. Each guard grips one of his ankles in his fist: four thick fingers around the front of the ankle, the thumb behind it. Join each fist to its white cuff and black sleeve with one natural bent arm. Each guard's other arm hangs down with a complete hand. Draw both guards complete, down to their black shoes.
+The man in the middle hangs head down, one single complete body: brown shoes above the fists, blue jeans, legs apart in a V, hips, open dark green jacket, cream T-shirt, both arms hanging down past his head with complete hands. His orange headphones are still on his head, curly brown hair hanging down, thin moustache, eyes wide, mouth wide open. No leaf on his head.
+Keep the guards' faces exactly: sunglasses, straight mouths, no emotion, a white coiled earpiece wire. Keep the faces, hair, clothes, sizes and places of all three as they are.
+Background: one flat pure green, nothing else. No shadow, no text, no other people.
+---
+Guards: guard_library D cells 10 (arm) and 15 (fist), legs from the series' rig. Jay: dj-jay film 1, bib/v2_04 with the face and the arm of DJ_Jay_kadras_1_moja. Legs: Benny's (benny_W_walk cell 15): Jay had none drawn. No leaf: Flora cut it off in DJ Jay 2.
+
+RESULTS 56a, 30 Dec (Tomas, six files, three pictures): s2-puppets/results/. _2 used: four fingers on both fists, everything inside the picture. _1: three fingers. _3: Jay's hands cut by the lower edge. All three kept grey bits at his armpits: they were in my work frame (his old microphone stand), painted out in frame_56b_clip_start.py.
+
+56b, the clip. Attach: s2-puppets/56b_clip_start.png as the first frame, 16:9, 1080p if offered.
+--- PROMPT
+Widescreen 16:9. Flat 2D cartoon, thick dark outlines, no shading. Locked camera, no zoom. The background stays flat green.
+Two bodyguards shake the man they hold upside down by the ankles. The guards stand still like statues: only their two holding arms move up and down together, their faces never change.
+1. A sharp shake: both arms jerk him up and drop him. His arms, hair and jacket fly up and fall a moment later. He shouts: "Two!"
+2. A harder shake. He shouts: "Three!"
+3. A harder shake. He shouts: "Four!"
+4. The hardest shake, then they stop. He hangs still, swings a little, spreads both arms wide and shouts: "FIVE OUT OF FIVE!"
+5. Everyone holds still, exactly as in the first picture. He breathes hard.
+Between the shakes there is a short pause. He stays upside down the whole time, and the fists stay closed around his ankles, four fingers each. His headphones stay on. Feet of the guards never leave the ground. No new objects, no text, no music.
+---

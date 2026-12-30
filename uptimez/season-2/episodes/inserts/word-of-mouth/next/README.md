@@ -1,6 +1,6 @@
 # Word of Mouth: the next films (24 Dec 2026, revised 26 Dec)
 
-Finished since the first plan: *Be My Guest* (25 Dec), *Dr. Otto* (26 Dec) and *Toothgate* (27 Dec). Finished films: [`../README.md`](../README.md).
+Finished since the first plan: *Be My Guest* (25 Dec), *Dr. Otto* (26 Dec), *Toothgate* and *Crisis Management* (27 Dec), *Anonymous* (29 Dec), *The Official Photo* (30 Dec). Finished films: [`../README.md`](../README.md).
 The order is Tomas's. Every page here is a **proposal**, except what it quotes from him.
 
 | Order | Film | Newest page | Before it | Slot | Length | Blocked by |
