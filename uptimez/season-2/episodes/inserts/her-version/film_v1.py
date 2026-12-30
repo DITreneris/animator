@@ -243,6 +243,8 @@ def run(d, *k):
     for t, m in k:
         if d >= t: n = m
     return SH.frame(n)
+import face_v1 as FC; SH.frame = FC.frame                                                # 30 Dec, 06:46: one nose, brown eyes on every sofa drawing
+import colour_v1 as CO; SH.frame = CO.frame                                              # 30 Dec, 07:32: one hair, one lip colour, as in the library
 import life_v1 as LF                                                                       # 29 Dec, 07:42: earrings, lids, wine, one reaction of whoever listens
 def which(d, *k): return [m for t, m in k if d >= t][-1]
 def live(im, n, d, ring=(), wine=(), lids=()):
@@ -251,11 +253,11 @@ def live(im, n, d, ring=(), wine=(), lids=()):
 def vlive(n, d, lids=()): return LF.vblink(SH.frame(n), n, LF.shut(d, *lids, slow=True))
 def s_shh(d):
     """she starts to tell him; his finger goes up, for the her on the screen; she pulls back and cannot believe it (Tomas's drawings b1-b8)"""
-    K = ((0, "b1"), (2, "b2"), (4, "b3"), (6, "b4"), (10, "b5"), (12, "b6"), (22, "b7"), (24, "b8")); im = run(d, *K); n = [m for t, m in K if d >= t][-1]; im = shush(im, n, d) if d >= 17 else im; im = TABLE(live(im, n, d, ((10, 7), (12, -7), (22, 14), (24, -10)), ((2, 6), (4, -5), (22, 7), (24, -7)), (28, 31)))
+    K = ((0, "b1"), (2, "b2"), (4, "b3"), (6, "b4"), (10, "b5"), (12, "b6"), (22, "b7"), (24, "b8")); im = run(d, *K); n = [m for t, m in K if d >= t][-1]; im = shush(im, n, d) if d >= 17 else im; q = which(d, (0, n), (30, "b5"), (33, "b4")); im = live(im, n, d, ((10, 7), (12, -7), (22, 14), (24, -10)), ((2, 6), (4, -5), (22, 7), (24, -7)), (27,)) if q == n else pair(im, live(SH.frame(q), q, d, ((30, 8),), ((30, 5),))); im = TABLE(im)          # she shouts, then her mouth closes while he still talks
     return M.bubble(im, "shh %d" % d, TXT["shh"], (400, 1028, 130), (360, 1108), [(860, 985, 150)], below=True, chin=(184, 562), pin=(56, 592, 192, 678)) if on("shh", d) else im
 def s_did(d):
     """she drinks on it; "Is that true?"; she turns away, puts the glass down, folds her arms: that is her answer, and he smiles (d3-d8)"""
-    n = which(d, (0, "d3"), (2, "d4"), (4, "r1"), (17, "r2"), (22, "r3"), (24, "r4"), (26, "r5"), (30, "r6"), (32, "r7"), (34, "r8")); im = live(vlive(n, d, (0,)), n, d, ((4, 6), (17, 11), (22, -14), (34, 9)), ((2, 6), (17, -7), (22, 7), (26, -7))); im = vlips(TABLE(im), "true", d)
+    n = which(d, (0, "d3"), (3, "r1"), (15, "r2"), (22, "r3"), (24, "r4"), (26, "r5"), (30, "r6"), (32, "r7"), (34, "r8")); im = live(vlive(n, d, (0,)), n, d, ((3, 6), (15, 11), (22, -14), (34, 9)), ((3, 6), (15, -7), (22, 7), (26, -7)), (9,)); im = vlips(TABLE(im), "true", d)
     return M.bubble(im, "true %d" % d, TXT["true"], (376, 1028, 130), (LIPS[0], LIPS[1]), [(860, 985, 150)], below=True, chin=(196, 574), pin=(84, 594, 274, 646)) if on("true", d) else im
 LIPS = (402, 1108)
 def vpatch(name, d):
@@ -289,12 +291,13 @@ def s_love(d):
     n = which(d, (0, "l1"), (2, "p2"), (4, "p1"), (17, "l3"), (24, "p3"), (26, "p4")); im = vlips(live(SH.frame(n), n, d, ((2, 7), (17, 9), (24, -9), (26, 6)), ((2, -6), (4, 7), (17, -5), (24, 7)), (20,)).copy(), "love", d); im = TABLE(im)
     return M.bubble(im, "love %d" % d, TXT["love"], (376, 1028, 130), LIPS, [(840, 985, 150)], below=True, chin=(196, 574), pin=(98, 594, 262, 672)) if on("love", d) else im
 def s_camera(d):
-    """she puts it down, sighs; "The camera does."; and there she is, the smile off the poster (l4-l6, l1, l8; l7 with the loose hair is out)"""
-    e = int(AT["camera"][1] + dur("camera")) + 1; n = which(d, (0, "p4"), (2, "p6"), (4, "p7"), (6, "p8"), (15, "p7"), (17, "l6"), (e + 6, "p6"), (e + 8, "s2"), (e + 10, "s3"), (e + 12, "s4"), (e + 14, "l8")); r = SH.frame(n)
-    if 17 <= d <= e: r = rubylips(r, "camera", d)
-    r = live(r, n, d, ((2, 8), (4, -9), (6, 8), (15, -6), (17, 14), (e + 6, -10), (e + 8, 12), (e + 10, 6), (e + 14, -12)), ((2, 6), (6, -7), (e + 6, 7), (e + 8, -7), (e + 12, 7), (e + 14, -5)), (e + 2, e + 19))
-    v = which(d, (0, "p4"), (4, "p8"), (23, "p5"), (e + 4, "p8"), (e + 8, "s2")); im = TABLE(pair(vlive(v, d, (10, e + 4)), r))                                             # he hears "the camera", and one eyebrow goes up
-    return M.bubble(im, "camera %d" % d, TXT["camera"], (811, 1010, 150), RLIPS, [(376, 1000, 130)], below=True, chin=(405, 572), pin=(288, 592, 466, 670)) if on("camera", d) and d <= e else im
+    """she lowers the glass and sighs; "The camera does."; she hears what she has said, looks down, looks up into the lens, and there is the smile off the poster. He moves after her, never with her
+    (30 Dec, polish: the line is over at 33, so she acts from 35, not from 42; quick into a pose, slow out of it)"""
+    n = which(d, (0, "p4"), (1, "p6"), (3, "p7"), (6, "p8"), (13, "p7"), (15, "p6"), (17, "l6"), (35, "p7"), (39, "p6"), (40, "s1"), (45, "s2"), (46, "s3"), (48, "s4"), (50, "l8")); r = SH.frame(n)
+    if n == "l6": r = rubylips(r, "camera", d)
+    r = live(r, n, d, ((1, 8), (3, -9), (6, 8), (13, -6), (17, 14), (35, -10), (40, 12), (46, 6), (50, -12)), ((1, 6), (3, -7), (40, 7), (45, -7), (48, 7), (50, -5)), (27, 55))
+    v = which(d, (0, "p4"), (7, "p8"), (29, "p5"), (43, "p8"), (48, "s2")); im = TABLE(pair(vlive(v, d, (11, 27)), r))          # he hears "the camera", blinks, and one eyebrow goes up
+    return M.bubble(im, "camera %d" % d, TXT["camera"], (811, 1010, 150), RLIPS, [(376, 1000, 130)], below=True, chin=(405, 572), pin=(288, 592, 466, 670)) if on("camera", d) and d < 35 else im
 SEAM = 524
 def pair(vale, ruby):
     """he from one drawing, she from another: they never touch, the seam runs between his cheek and her glass"""
@@ -302,13 +305,13 @@ def pair(vale, ruby):
 def s_her(d):
     """the show smile still on; he puts his chin on his fist: "And her?"; the smile goes stiff, then it goes, and the glass with it (m1-m3, his n1)"""
     v = run(d, (0, "q1"), (4, "n1")).copy(); v = vlips(v, "her", d, at=N1L) if d >= 4 else v
-    n = which(d, (0, "q1"), (10, "q2"), (13, "m2"), (17, "q3"), (19, "q4"), (21, "q5"), (23, "q6"), (25, "q7"), (27, "q8")); im = TABLE(pair(v, live(SH.frame(n), n, d, ((10, 7), (23, -14), (27, 7)), ((21, 6), (23, -7)))))
+    n = which(d, (0, "q1"), (10, "q2"), (12, "m2"), (15, "q3"), (17, "m3"), (19, "q4"), (21, "q5"), (23, "q6"), (25, "q7"), (27, "q8")); im = TABLE(pair(v, live(SH.frame(n), n, d, ((10, 7), (23, -14), (27, 7)), ((21, 6), (23, -7)))))
     return M.bubble(im, "her %d" % d, TXT["her"], (420, 1040, 130), N1L, [(840, 985, 150)], below=True, chin=(222, 590), pin=(112, 612, 260, 664)) if on("her", d) and d >= 3 else im
 N1L = (440, 1144)
 def s_aim(d):
     """she looks away, remembers the wine; "Good aim."; the first smile that is not for the camera, and he laughs (m4, m5, m7, m8, his n2)"""
     e = int(AT["aim"][1] + dur("aim")) + 1; L = ((e + 1, "s1"), (e + 3, "m6"), (e + 5, "s2"), (e + 7, "s3"), (e + 9, "s4"), (e + 11, "s5"), (e + 15, "s6"), (e + 17, "s7"), (e + 19, "s8"), (e + 21, "s7"), (e + 23, "s6"), (e + 25, "s7"), (e + 27, "s8"))
-    n = which(d, (0, "q8"), (6, "q7"), (13, "q6"), (15, "m5c"), *L); r = live(SH.frame(n), n, d, ((0, 5), (15, 14), (e + 7, 8), (e + 11, -7), (e + 17, 11), (e + 23, -9)), ((15, 6), (e + 5, 5), (e + 7, -7), (e + 17, 6), (e + 21, -6), (e + 25, 5)), (e + 2,))
+    n = which(d, (0, "q8"), (4, "q7"), (10, "q6"), (13, "s2"), (15, "m5c"), *L); r = live(SH.frame(n), n, d, ((0, 5), (15, 14), (e + 7, 8), (e + 11, -7), (e + 17, 11), (e + 23, -9)), ((15, 6), (e + 5, 5), (e + 7, -7), (e + 17, 6), (e + 21, -6), (e + 25, 5)), (e + 2,))
     v = SH.frame("n1") if d < 21 else vlive("s1", d, (25,)) if d < e + 7 else SH.frame("n2") if e + 15 <= d < 54 else SH.frame(n)               # at the word "aim" his chin comes off his fist
     im = TABLE(pair(v, r))
     if 15 <= d <= e: im = rubylips(im, "aim", d, at=(821, 1111))
@@ -334,7 +337,7 @@ def shut8():
     im = SH.frame("o8"); r = im[1080:1152, 700:850]; sk = np.median(im[1150:1160, 740:780].reshape(-1, 3), 0); m = np.uint8(np.abs(r.astype(int) - sk).max(2) > 46); k, L, S, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_CLOSE, EL(5))); m = np.uint8(L == 1 + S[1:, 4].argmax()); return r.copy(), cv2.GaussianBlur(np.float32(m), (0, 0), .8)
 def s_again(d):
     """"Again."; he raises the remote and presses; she holds her breath, and the wine flies again (o3, o5-o7)"""
-    n = which(d, (0, "o3"), (2, "w1"), (4, "w2"), (6, "w3"), (8, "o5"), (22, "w4"), (24, "w5"), (26, "w6"), (28, "w7"), (33, "w8")); im = vlive(n, d, (11,))
+    n = which(d, (0, "o3"), (2, "w1"), (4, "w2"), (6, "w3"), (8, "o5"), (22, "w4"), (24, "w5"), (26, "w6"), (28, "w7"), (31, "w6"), (33, "w8")); im = vlive(n, d, (12,)); im = pair(SH.frame("w4"), im) if 14 <= d < 22 else im          # he is ready before she is
     if 8 <= d < 22:
         o = again_lips(SH.frame(n), d); im = im.copy(); im[1060:1190, 640:830] = o[1060:1190, 640:830]
     im = live(im, n, d, ((2, -9), (6, 6), (8, 7), (22, 8), (28, -13), (33, 12)), ((2, 5), (6, -5), (28, 6), (33, -7)), (23,))

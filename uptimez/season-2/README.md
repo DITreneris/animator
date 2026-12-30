@@ -37,7 +37,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 |---|---|---|
 | *Hero Saves Two* (the prequel to E01) | **closed** | `ruby-tv/ruby-tv-hero-plan-v1.md` |
 | 1 *Dr. Otto's commercial* · 2 *How to Be a Politician's Wife* · 3 *LOST COUNT* (v2) · 4 *WHAT DOOR?* · 5 *Every Alpha Male Has a Mom* | **closed**, all five | `ruby-tv/README.md`, `01-otto/` … `05-alpha/` |
-| The terrace, Ruby's version (ends on "I forgive her.") | **in work** (draft v2, waits for his notes) | local, not on GitHub |
+| *Her Version* (the terrace, Ruby's version) and *Good Aim*, two loops of 23.5 s and 20.2 s | finals and covers made (30 Dec); both pass the acting gate, 51 % and 41 %; the last 18 changed frames of *Good Aim* wait for his look | `episodes/inserts/her-version/README.md` |
 | 6 *The Debate* | **closed** (27 Dec, 28.9 s loop) | `ruby-tv/06-debate/the-debate-release.md` |
 | Election night (working title *One Vote*) | idea, his picks written down | `ruby-tv/election-night-notes-v1.md` |
 | *Now the Weather* · *Nothing* | idea | one line in `ruby-tv/README.md` |

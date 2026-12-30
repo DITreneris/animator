@@ -20,8 +20,8 @@ def sound(out):
         if a >= CUT * D: a, b = a - CUT * D + HIT * D, b - CUT * D + HIT * D; duck[int((a - .08) * SR):int((b + .1) * SR)] = 10 ** (-7 / 20); print("%-8s %.2f-%.2f" % (f, a, b))
     k = 2400; duck = np.convolve(np.pad(duck, k, mode="edge"), np.ones(k) / k, "same")[k:k + N]; v *= duck; print("theme %.2f-%.2f, brass from %.2f, the press %.2f, end %.2f" % (back - 24 * B, back, press - 3 * B, press, N / SR)); sf.write(out, (vo + fx + tv + v + air).astype(np.float32), SR, subtype="FLOAT")
 def evening():
-    """the room later at night: one warm lamp on the two of them, the corners go dark. It stands still"""
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((x - 600) / 760) ** 2 + ((y - 900) / 800) ** 2); k = np.clip((r - .45) / .95, 0, 1); k = (k * k * (3 - 2 * k))[..., None]; return np.float32([.80, .93, 1.03]) * (1 - k) + np.float32([.50, .47, .50]) * k
+    """the room later at night: one lamp on the two of them, the corners go dark; her skin and hair stay as in part 1 (30 Dec, 07:32). It stands still"""
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((x - 600) / 760) ** 2 + ((y - 900) / 800) ** 2); k = np.clip((r - .45) / .95, 0, 1); k = (k * k * (3 - 2 * k))[..., None]; return np.float32([.92, .96, 1.0]) * (1 - k) + np.float32([.50, .47, .50]) * k
 def picture(film, out):
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", film, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE); enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "%dx%d" % (W, H), "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE)
     L = evening(); f = 0; dark = lambda d: d >= CUT and not A["forgive"] <= d < A["again"]; prev = None
