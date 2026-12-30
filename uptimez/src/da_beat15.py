@@ -32,6 +32,7 @@ def tables(on):
         _K.update(ref33=FR.REF["3.3"], span33=FR.SPAN["L11"], ref=FR.REF["3.4"], span=FR.SPAN["L12"], don={k: F5.DON[k] for k in DON})
     a = int(round(ADD34 * 30)) if on else 0
     __import__("da_snatch15").ON[0] = on
+    RK = __import__("da_rake15"); RK.ON[0] = on; FR.REF["0.1t"] = RK.REF; F5.DON["0.1t"] = RK.DON
     FR.REF["3.3"] = [REF33] if on else _K["ref33"]
     FR.SPAN["L11"] = SPAN33 if on else _K["span33"]
     FR.REF["3.4"] = [(r[0] + (a if r[0] else 0),) + tuple(r[1:]) for r in _K["ref"]]

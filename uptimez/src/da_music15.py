@@ -17,8 +17,8 @@ FILMS = {
                  talk=[(.1, 1.78), (1.78, 3.0), (5.25, 6.2), (6.2, 7.5), (8.85, 9.85), (9.85, 11.0)]),
     # ... and here at the door's stop: nothing but the room under "That's for THEM!" and "Your rule, sweetheart."
     # (v16) the bed breaks off on the chord as his shoe hits the wall on his own line
-    "15a2": dict(lift=1.4, bars=14, cells=[("A", 0, 2), ("B", 2, 4), ("A", 4, 6), ("C", 6, 7.6), ("E", 7.6, 10), ("A", 10, 12), ("B", 12, 14)],
-                 talk=[(.7, 2.7), (2.7, 4.35), (5.25, 6.95), (6.95, 7.95), (7.95, 9.4), (9.43, 10.83), (13.0, 14.1), (16.82, 19.62), (27.27, 28.57)]),
+    "15a2": dict(lift=1.4, bars=14, cells=[("A", 0, 2), ("B", 2, 4), ("A", 4, 6), ("C", 6, 7.71), ("E", 7.71, 10), ("A", 10, 12), ("B", 12, 14)],
+                 talk=[(1.13, 3.13), (3.13, 4.78), (5.68, 7.38), (7.38, 8.38), (8.38, 9.83), (9.86, 11.26), (13.43, 14.53), (17.25, 20.05), (27.7, 29.0)]),
 }
 UNDER, GAP = -12.0, -8.0                                     # dB against the voices, on a phone's band: under talk, between lines
 

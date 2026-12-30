@@ -38,6 +38,9 @@ def ins_52e(k, t, dur=0.6):
     c.set_source_rgba(0, 0, 0, 0.06)
     c.rectangle(0, 0, W, 210); c.fill()
     fl = 700
+    RK, up = __import__("da_rake15"), None                          # (30 Dec) part 2: the roll swings up like a rake
+    if RK.ON[0]:
+        t, up = RK.heel(t, 262 + 104, fl, 492, 2.6)
     land = _ease(t / 0.35)
     stuck = t >= 0.35
     lift = _ease((t - 0.42) / 0.18) if t > 0.42 else 0.0            # the roll starts up after the heel
@@ -49,11 +52,14 @@ def ins_52e(k, t, dur=0.6):
         tail = [(rx - 46, ry - 6), (hx + 6, fl - 10 - 6 * lift)]
     else:
         tail = [(rx - 46, fl - 1), (330, fl - 1), (240, fl - 1), (150, fl - 1)]
+    if up:
+        rx, ry, th_, u_ = up; g_ = math.atan2(fl - 8 - ry, hx - rx)     # the tape runs into the roll's rim, one piece
+        tail = [(rx + 45 * math.cos(g_), ry + 45 * math.sin(g_)), (hx + 6, fl - 8)]; ry += 18 * rs
     c.save(); c.translate(rx, ry); c.scale(rs, rs)
-    dl.roll_at(k, 0, 0, rot=0.6 - 0.5 * lift)
+    dl.roll_at(k, 0, 0, rot=0.6 - 0.5 * lift - (up[2] if up else 0))
     c.restore()
     dl.tape_strip(k, tail, w=14.0)
-    drop = (1 - land) * 150
+    drop = (1 - land) * (RK.DROP if RK.ON[0] else 150)
     c.save(); c.translate(tx, fl - 28 - drop); c.scale(-1, 1)       # don_foot_55b draws toes right: mirrored, toes left
     pe.don_foot_55b(k, ax=0, ay=0, s=1.9)
     c.scale(1.9, 1.9)                                               # (12 Dec, Tomas: the shin stopped in mid-air) the
@@ -632,6 +638,10 @@ def _s34_fn():
         _S34["fn"] = ns["s34_cast"]
         _S34["ns"] = ns
     return _S34["fn"]
+
+
+def s01t_surface(t):
+    return __import__("da_rake15").surface(t)
 
 
 def s02_surface(t):
@@ -1818,7 +1828,7 @@ CAM_OF = {"1.4": "1.4", "2.4": "2.4", "3.4": "3.4"}
 CAMS6 = {"6.2": (557.0035992801439, 785.5946010797841, 1.667)}     # da_anim_s6.build's own camera for 6.2 (13 Dec)
 CANON15 = [False]                                                   # (13 Dec, Tomas "A": the hands canon, da_canon15)
 EPISODES.update(__import__("da_parts15").episodes(EPISODES["15a"]))         # (30 Dec, Tomas: 15a in two parts)
-GATE_AS = {"0.2": "3.4"}                                                    # the new shot stands in 3.4's place
+GATE_AS = {"0.2": "3.4", "0.1t": "3.4"}                                                    # the new shot stands in 3.4's place
 CANON_EPS = ("15a", "15a1", "15a2", "15b")                                                # (15b now; 15a right after)
 
 
@@ -1976,6 +1986,9 @@ _CAM = {}
 
 def _fx(word):
     import da_animatic as AN
+    RK = __import__("da_rake15")
+    if word in RK.FX:
+        return RK.FX[word]()
     if word == "boing":
         return __import__("da_beat15").boing()
     return dict(AN.FX)[word]()

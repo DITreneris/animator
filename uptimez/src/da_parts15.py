@@ -64,7 +64,7 @@ BUBBLES = {
 }
 
 KEEP = {"15a1": ("1.1h", "s1 1.1 from 0.6 s - 1.3", "s1 1.3b-1.3b", "s2 2.1-2.1", "2.2"),
-        "15a2": ("0.0", "0.2", "2.4", "3.1", "s3 3.2-3.2", "3.2b", "3.3", "s3 3.3r-3.3r", "3.4", "4.1", "5.1", "s4 4.2-4.2", "5.2")}
+        "15a2": ("0.0", "0.1t", "0.2", "2.4", "3.1", "s3 3.2-3.2", "3.2b", "3.3", "s3 3.3r-3.3r", "3.4", "4.1", "5.1", "s4 4.2-4.2", "5.2")}
 LEN22 = 3.4                                                  # part 1's last shot: he runs back to his throne
 
 
@@ -91,7 +91,9 @@ def episodes(all15a):
     SN = __import__("da_snatch15"); q = by["2.4"]                                             # (30 Dec) Pam is taken; one mug in the gift
     new["3.3 snatch"] = ("new", "3.3", SN.LEN, "s33_surface", SN.CUES, {"s3:3.3": 0.45})
     new["2.4 one"] = q[:4] + ([],) + q[5:]
-    v16 = {"3.3": "3.3 snatch", "2.4": "2.4 one"}
+    RK = __import__("da_rake15")                                                              # (30 Dec) the tape hits his chin at 0:00
+    new["0.0 rake"] = ("new", "0.0", RK.LEN0, "ins_52e", RK.CUES0, {}); new["0.1t"] = ("new", "0.1t", RK.LEN1, "s01t_surface", RK.CUES1, {})
+    v16 = {"3.3": "3.3 snatch", "2.4": "2.4 one", "0.0": "0.0 rake"}
     return {ep: [new[v16[l]] if ep == "15a2" and l in v16 else new["3.4 wall"] if (ep, l) == ("15a2", "3.4") else new["4.1 cup"] if (ep, l) == ("15a2", "4.1") else new.get("2.2 loop") if (ep, l) == ("15a1", "2.2") else new["1.1h loop"] if (ep, l) == ("15a1", "1.1h") else new.get(l) or by[l] for l in labs] for ep, labs in KEEP.items()}
 
 
