@@ -16,7 +16,7 @@ New here? This page, then [`next/README.md`](next/README.md) (what comes now), t
 | *Toothgate* (#2, E05 to E06; a seamless loop) | 27.3 s | `wom_02_cut_v1.py` | `next/2-toothgate-v3.md` | `voices02/` | `covers/cover_toothgate_A_v2.png` | `scripts/wom-02-toothgate-release-v1.md` |
 | *Crisis Management* (#3, E06 to E07, after *Follow the Money*; a loop) | 50.0 s | `wom_03_film_v1.py` | `next/3-crisis-management-v3.md` | `voices03/` | `covers/cover_crisis_B_v1.png` | `scripts/wom-03-crisis-management-release-v1.md` |
 | *Anonymous* (Zoe; after *Follow the Money*, before *The Official Photo*; a loop) | 34.0 s | `wom_zoe_film_v1.py` | "Anonymous" below | `voices_zoe/` | `covers/cover_zoe_D_v2.png` | `scripts/wom-zoe-anonymous-release-v1.md` |
-| *The Official Photo* (#4, after *Anonymous*; a loop) | 33.6 s | `wom_04_film.py`, then `wom_04_sound.py`, `wom_04_master_v1.py` | "The Official Photo" below | `voices04/` | `covers/cover_photo_A_v1.png` or `_v2.png`: Tomas has not picked | `scripts/wom-04-the-official-photo-release-v1.md` |
+| *The Official Photo* (#4, after *Anonymous*; a loop) | 33.6 s | `wom_04_film.py`, then `wom_04_sound.py`, `wom_04_master_v1.py` | "The Official Photo" below | `voices04/` | **A2** `covers/cover_photo_A_v2.png` | `scripts/wom-04-the-official-photo-release-v1.md` |
 
 The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
 first lines say how. `board/` is made by scripts and is not in git either.

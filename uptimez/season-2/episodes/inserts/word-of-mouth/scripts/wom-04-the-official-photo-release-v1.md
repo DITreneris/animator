@@ -28,4 +28,4 @@ The news has a photo of a politician with a bag full of cash. He has one commerc
 - One Commercial Break to Repaint the News
 
 ## Cover
-NOT THE HAIR! Tomas has not picked yet: `covers/cover_photo_A_v1.png` (the wig raised, Cain screams) or `covers/cover_photo_A_v2.png` (after an outside audit: the wig is off, he looks up at it; recommended).
+NOT THE HAIR! **A2, `covers/cover_photo_A_v2.png`**: the wig is off, he looks up at it. Picked and put up by Tomas, 30 Dec. Not used: `covers/cover_photo_A_v1.png` (the wig raised, Cain screams).
