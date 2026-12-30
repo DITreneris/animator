@@ -87,6 +87,9 @@ The test before anything is drawn, in one line each:
 28. **A figure off its painted room:** flood the room's own colours from the edges up to the ink, and take the chair, the ears and the hands by the ink alone; two methods joined left no holes where one did (`cover_zoe_v1.py`, `cut`, `inked`).
 
 29. **After the last change to the film, rebuild the cover and compare it with the approved picture.** It is drawn from the film's shot, so a later lean or face changes it too (lesson 326).
+30. **A figure shares its outline with what stood behind it.** Cut off a sofa or a wall, she loses half her line. Draw an ink line all round after the cut, and look at the elbows, the hair's ends and the earrings at full size (`her-version/covers_v1.py`, `alone`).
+31. **A card in the scene goes blank, not away.** Painting the card out left a smear on the table; its words gone, the card still stands and the headline is the only thing to read.
+32. **Two parts, one kind of joke.** I STAYED CALM. over fountains of tears and I FORGIVE HER. over a scream: her own lines, and her face denies both. Two people on one, one on the other (rule 14). "Her" without a name was a known exception to rule 20: Tomas chose it.
 
 ## 1b. Title and description (YouTube, TikTok)
 
