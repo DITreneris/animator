@@ -11,7 +11,7 @@ Free candy with every visit.
 Good Morning, Ruby! · from the world of UptimeZ Inc.
 Corporate life. System failure.
 
-#UptimeZ #dentist #parody #animation #shorts
+#UptimeZ #dentist #parody #animation
 
 ## Pinned comment
 Would you trust a dentist who gives out free candy? 🍬

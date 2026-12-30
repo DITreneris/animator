@@ -2,8 +2,10 @@
 
 > **27 Dec: E07 is finished** ([release](07-the-counter/e07-the-counter-release-v1.md)). Its section and its rows in the lists below are history. The spoon flick became its own short; only picture 6 may still be needed, for it.
 
+> **30 Dec: E06's concept v3 was rejected by Tomas on 28 Dec** and the film is being made in its own chat from another idea (Flora cuts pieces off Don). The E06 section below is history. E08 and E09 stand.
+
 Paper only. The concepts stand (`06-same-again/…-v3.md`, `07-the-counter/…-v3.md`, `08-good-judgement/…-v3.md`, `09-popular/…-v4.md`); this page lists what changed after 22 Dec and what is missing.
-**Closed** = Tomas picked it. *Proposal* = mine. **Mem** = his picks in memory (file name). **[A1]** = only on branch `origin/uptimez-s2-act-1`. **[SL]** = only on the canon repo's unmerged branch `sofia-s2-hands-looks`. **PH** = canon `the-blueprint/rough_work/pic_hands/`. A cell "D r4c2" = sheet D, row 4, column 2. Paths start at `uptimez/season-2/`.
+**Closed** = Tomas picked it. *Proposal* = mine. **Mem** = his picks in memory (file name). **[A1]**, **[SL]** = came from the branches `uptimez-s2-act-1` and canon `sofia-s2-hands-looks`; both are on main now (30 Dec). **PH** = canon `the-blueprint/rough_work/pic_hands/`. A cell "D r4c2" = sheet D, row 4, column 2. Paths start at `uptimez/season-2/`.
 
 ## 0. For all four
 
@@ -17,7 +19,7 @@ Paper only. The concepts stand (`06-same-again/…-v3.md`, `07-the-counter/…-v
 | the cash is under the CEO desk | the Client carried it to Cain after E03; the desk is empty | Mem follow-the-money |
 | (nothing) | every sale contract carries the client's guarantee seal: `split/s2_guarantee_seal.py`, `flowers` is drawn | Mem season-2, 23 Dec |
 
-**Do first: merge Sofía's library.** `PH/sofia_gemini/library_v3/` (hands 201-248, faces, SEAT1-4) is not on canon main [SL]. `sofia_season_v2.py` reads it and skips its check in silence when it is missing. Her 24 painted S2 poses are here: `gemini-orders/s2-hands-cut/`.
+**Sofía's library is on canon main** (30 Dec): `PH/sofia_gemini/library_v3/` (hands 201-248, faces, SEAT1-4). Pull the canon first: `sofia_season_v2.py` reads it and skips its check in silence when it is missing. Her 24 painted S2 poses are here: `gemini-orders/s2-hands-cut/`.
 **Badges:** the D, E, F, S, T, H sheets still show them (D81). Orders 22-24 to remove them (`gemini-orders/22-25_cast_s2_sheets.txt`) have no result in the repo. Take arms only, as `characters/gemini_arms_s2.py` does; whole figures need the badge painted out.
 **Dad report runner** (the Client reports at the club): no pick puts it in E06-E09. *Proposal:* keep it out, all four are full.
 

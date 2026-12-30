@@ -18,7 +18,7 @@ Then his dad asks who they are.
 UptimeZ Inc., season 2, episode 7: The Counter.
 Corporate life. System failure.
 
-#UptimeZ #AIcomedy #officecomedy #animation #shorts
+#UptimeZ #AIcomedy #officecomedy #animation
 
 ## Pinned comment
 Be honest: how many of your followers are real? 👇

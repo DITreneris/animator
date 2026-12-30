@@ -13,7 +13,7 @@ Watch what the ad promises, then watch the chair.
 Word of Mouth: an UptimeZ Inc. story.
 Corporate life. System failure.
 
-#UptimeZ #AIcomedy #officecomedy #animation #shorts
+#UptimeZ #AIcomedy #officecomedy #animation
 
 ## Pinned comment
 Would you trust a dentist you saw in an ad? 👀

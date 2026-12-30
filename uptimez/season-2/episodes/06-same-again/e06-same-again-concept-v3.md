@@ -1,5 +1,7 @@
 # E06 *Same Again*: concept v3 (22 Dec 2026)
 
+> **Rejected by Tomas, 28 Dec 2026** ("bureaucracy with no comedy"). Kept as history; the film is made from another idea: Flora is Don's client.
+
 **The decision that costs her:** Don hands Sofía a gold pen to make seventeen pencilled "sales" official. Signing
 would buy his favour; she draws one gold line under the three real ones and hands it back. Only the Client, behind
 the glass, sees the refusal (S3). Don reads the line as approval.
