@@ -6,7 +6,7 @@ Don raps, a fly wants his microphone, a million goes into the slot machine and b
 
     cd film && sh build.sh        # film and cover, about 6 minutes on 2 cores
 
-Four files are not in git: [`film/local/README.md`](film/local/README.md). Needs DITreneris/uptimez beside animator, or `UPTIMEZ=<path>`. Python: numpy, scipy, opencv, pycairo, Pillow, soundfile; font Lilita One; ffmpeg.
+Lessons: [335](../../../../../docs/lessons.md). Four files are not in git: [`film/local/README.md`](film/local/README.md). Needs DITreneris/uptimez beside animator, or `UPTIMEZ=<path>`. Python: numpy, scipy, opencv, pycairo, Pillow, soundfile; font Lilita One; ffmpeg.
 
 | s | Shot | Code |
 |---|---|---|
