@@ -14,21 +14,24 @@ from s02_locations.shared import bagel
 
 T_FOUND, T_QUEUE, T_POP, T_END = 0.6, 1.3, 2.6, 3.2
 QUEUE_LINE = "Did you hear about UptimeZ?"     # spoken (sound), not painted: the picture passes the WORD instead
-LETTERS = "UPTIMEZ"
+LETTERS, LETTERS_DIR, LETTER_H = "UPTIMEZ", "", 22.0
+# E04 (Tomas 30 Dec, "A"): SB.LETTERS, SB.LETTERS_DIR, SB.LETTER_H = "BAGELS", "bagels", 28.0. The promise is his bagels' fame;
+# the street then talks about UptimeZ (5.4).
 T_HOP0, T_HOP = 1.75, 0.09                       # the letters leave the mouths one after another; the last lands at 2.47 s
 
 
 def _letter(L, _cache={}):
-    if L not in _cache:
+    key = (LETTERS_DIR, L)
+    if key not in _cache:
         import cv2, numpy as np
-        a = cv2.imread(os.path.join(HERE, "s2_letters", f"{L}.png"), -1)
+        a = cv2.imread(os.path.join(HERE, "s2_letters", LETTERS_DIR, f"{L}.png"), -1)
         b = cv2.cvtColor(a, cv2.COLOR_BGRA2RGBA)
         pre = (b[..., :3].astype(np.float32) * (b[..., 3:4] / 255.)).astype(np.uint8)   # cairo wants premultiplied
         bgra = np.dstack([pre[..., 2], pre[..., 1], pre[..., 0], b[..., 3]]).copy()
         import cairo as _c
         s = _c.ImageSurface.create_for_data(memoryview(bgra), _c.FORMAT_ARGB32, bgra.shape[1], bgra.shape[0], bgra.strides[0])
-        _cache[L] = (s, bgra)
-    return _cache[L][0]
+        _cache[key] = (s, bgra)
+    return _cache[key][0]
 INK = (0.16, 0.11, 0.09)
 
 
@@ -84,9 +87,9 @@ def paint(c, box, t, shop="bagel"):
         n = min(4, 1 + int((t - T_QUEUE) / 0.13))
         for i in range(n):
             _person(c, kx - 44 - i * 22, ky, 1.0, cols[i])
-        # word of mouth: each letter of UPTIMEZ leaves a mouth in the queue and hops up into the word above them
+        # word of mouth: each letter of the word leaves a mouth in the queue and hops up into the word above them
         mouths = [(kx - 44 - i * 22, ky - 33) for i in range(4)]
-        row_y, lh = y0 + 26, 22.0
+        row_y, lh = y0 + 26, LETTER_H
         widths = []
         for L in LETTERS:
             s_ = _letter(L); widths.append(s_.get_width() * lh / s_.get_height())

@@ -1,0 +1,158 @@
+{
+ "b_fresh": {
+  "text": "Fresh bagels!",
+  "voice": "im_nicola",
+  "give": "Fresh bagels!",
+  "speed": 1.08,
+  "len": 1.02,
+  "heard": [
+   "fresh bagels",
+   "fresh bagels"
+  ],
+  "score": 1.0
+ },
+ "b_hello": {
+  "text": "Hello?",
+  "voice": "im_nicola",
+  "give": "Hello?",
+  "speed": 1.0,
+  "len": 0.62,
+  "heard": [
+   "Hello",
+   "Hello"
+  ],
+  "score": 1.0
+ },
+ "b_right": {
+  "text": "I'm right here!",
+  "voice": "im_nicola",
+  "give": "I'm right here!",
+  "speed": 1.0,
+  "len": 0.97,
+  "heard": [
+   "I'm right here.",
+   "I'm right here."
+  ],
+  "score": 1.0
+ },
+ "b_all": {
+  "text": "All of them?",
+  "voice": "im_nicola",
+  "give": "All of them?",
+  "speed": 1.05,
+  "len": 0.75,
+  "heard": [
+   "All of them.",
+   "All of them."
+  ],
+  "score": 1.0
+ },
+ "b_me": {
+  "text": "For me?",
+  "voice": "im_nicola",
+  "give": "For me?",
+  "speed": 0.95,
+  "len": 0.63,
+  "heard": [
+   "For me",
+   "For me."
+  ],
+  "score": 1.0
+ },
+ "b_long": {
+  "text": "The contract is so long!",
+  "voice": "im_nicola",
+  "give": "The contract is so long!",
+  "speed": 1.0,
+  "len": 1.57,
+  "heard": [
+   "The contract is so long.",
+   "The contract is so long."
+  ],
+  "score": 1.0
+ },
+ "b_right2": {
+  "text": "I'm right here.",
+  "voice": "im_nicola",
+  "give": "I'm right here.",
+  "speed": 0.82,
+  "len": 1.16,
+  "heard": [
+   "I'm right here.",
+   "I'm right here"
+  ],
+  "score": 1.0
+ },
+ "d_sign": {
+  "text": "Sign here.",
+  "voice": "am_onyx",
+  "give": "Sign here.",
+  "speed": 1.0,
+  "len": 0.83,
+  "heard": [
+   "Sign here.",
+   "Sign here."
+  ],
+  "score": 1.0
+ },
+ "d_std": {
+  "text": "That's standard.",
+  "voice": "am_onyx",
+  "give": "That's standard,",
+  "speed": 1.0165,
+  "len": 0.97,
+  "heard": [
+   "That's standard.",
+   "That's standard."
+  ],
+  "score": 1.0
+ },
+ "d_signed": {
+  "text": "He signed.",
+  "voice": "am_onyx",
+  "give": "He signed.",
+  "speed": 0.95,
+  "len": 0.83,
+  "heard": [
+   "He signed",
+   "He signed"
+  ],
+  "score": 1.0
+ },
+ "c_found": {
+  "text": "Is he found?",
+  "voice": "client",
+  "give": "Is he found?",
+  "speed": 1.0,
+  "len": 0.86,
+  "heard": [
+   "Is he found?",
+   "Is he found?"
+  ],
+  "score": 1.0
+ },
+ "d_nothere": {
+  "text": "Not here.",
+  "voice": "am_onyx",
+  "give": "Not here.",
+  "speed": 0.95,
+  "len": 0.73,
+  "heard": [
+   "not here",
+   "Not here."
+  ],
+  "score": 1.0
+ },
+ "d_online2": {
+  "text": "Online.",
+  "voice": "am_onyx",
+  "give": "Online!",
+  "speed": 0.9416000000000001,
+  "len": 0.76,
+  "heard": [
+   "Online",
+   "Online"
+  ],
+  "score": 1.0
+ }
+}

@@ -18,17 +18,28 @@ PALM_X, CLEAR_X = 484, 462 # palm edge at y 380-430 (540) and where it must land
 SEAL_AT = (400, 548, 36)   # the guarantee seal (split/s2_guarantee_seal.py), right of the line, on the body text
 
 
-def overlay(img, x_mark=True, seal=None):
+def head_word(c, x, y, h, gap=2.0):
+    """UPTIMEZ in Tomas's own letters: the contract's head (30 Dec: nobody knew whose contract it was)"""
+    import s2_sales_bubble as SB; keep = SB.LETTERS_DIR; SB.LETTERS_DIR = ""
+    try: L = [SB._letter(q) for q in "UPTIMEZ"]
+    finally: SB.LETTERS_DIR = keep
+    for s in L:
+        k = h / s.get_height(); c.save(); c.translate(x, y); c.scale(k, k); c.set_source_surface(s, 0, 0); c.paint(); c.restore(); x += s.get_width() * k + gap
+    return x
+
+
+def overlay(img, x_mark=True, seal=None, head=False):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(surf); c.scale(S, S)
     c.set_line_cap(1)
     ink = K.OUTLINE
     # title block at the sheet's head, between the forearms: two boxes with a bar in each (sale.py paper())
-    for x in (206, 278):
+    if head: print("head to x", round(head_word(c, 128, 180, 34)))
+    for x in () if head else (206, 278):
         c.rectangle(x, 184, 62, 26); c.set_source_rgb(1, 0.99, 0.95); c.fill_preserve()
         c.set_source_rgb(*ink); c.set_line_width(2.2); c.stroke()
         c.move_to(x + 9, 197); c.line_to(x + 53, 197); c.set_source_rgb(*K.TEXT); c.set_line_width(4); c.stroke()
-    c.move_to(214, 228); c.line_to(334, 228); c.set_source_rgb(*K.TEXT); c.set_line_width(2.4); c.stroke()
+    c.move_to(*((130, 228) if head else (214, 228))); c.line_to(*((300, 228) if head else (334, 228))); c.set_source_rgb(*K.TEXT); c.set_line_width(2.4); c.stroke()
     # the X before the signature line
     c.set_source_rgb(*ink); c.set_line_width(3.4)
     for a, b in () if not x_mark else (((96, 470), (114, 488)), ((114, 470), (96, 488))):

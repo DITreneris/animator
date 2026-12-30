@@ -37,7 +37,7 @@ def foreground(base):
     """What stands in front of the hall: the kiosk posts, the counter, the phone, his hand and sleeve."""
     hsv = cv2.cvtColor(base, cv2.COLOR_BGR2HSV)
     f = np.zeros((H, W), np.uint8)
-    f[:, :72] = 1; f[:, 1008:] = 1; f[1470:] = 1; f[:175] = 1                       # posts, counter, awning
+    f[:, :67] = 1; f[:, 1019:] = 1; f[1470:] = 1; f[:175] = 1                       # posts, counter, awning
     tl, tr, bl = B.CORNERS
     cv2.fillConvexPoly(f, np.int32([tl - (12, 14), tr + (14, -14), tr + bl - tl + (14, 14), bl + (-14, 14)]), 1)
     skin = (hsv[..., 0] < 25) & (hsv[..., 1] > 50) & (hsv[..., 2] > 110)
