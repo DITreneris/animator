@@ -12,7 +12,7 @@ F2 jumps     every frame against the one before: a flash of one frame FAILS; a j
 F3 zones     every word on every frame (read by OCR) against the one area that is free on TikTok and on YouTube Shorts: a caption or a
              bubble in it FAILS, a sign on the set is LOOK
 F4 reading   each caption stays long enough to be read
-M1-M4        tools/motion_gate.py of origin/main (stillness, silence, mouths, acting shot by shot)
+M1-M4        tools/motion_gate.py of origin/main (stillness, silence, mouths, acting shot by shot, and since 30 Dec M5: a figure bent by code)
 L1-L6        tools/loop_gate.py of origin/main, with --loop
 Not looked at by any code here, so always listed as LOOK: hands and arms, bubble tails, faces and props under the app's buttons, continuity of props. The pictures for that are written to --out.
 Exit 1 on any FAIL. PASS / FAIL / LOOK / NOT RUN; NOT RUN is never a pass. Needs ffmpeg, numpy, opencv, tesseract."""

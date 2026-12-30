@@ -2294,3 +2294,13 @@ The bag travels from the club, through the office, to a man hiding behind his ow
 15. **A cover's test: cover the words with a hand.** My first one had a neat wig a little raised: with the words away, a man touching a man's temple. In the second the wig is off, its lining shows and the bald man looks up at it (rules-covers 33).
 16. **Memory:** two render workers were killed near frame 412 and the pool hung in silence. `maxtasksperchild=12`; after a crash count the frames.
 
+## 334. *Mom Is Leaving* (Ruby TV 7): the motion gate counted swaying as acting (30 Dec)
+
+**What happened.** The draft passed M4 with 79 % acting and 0 of 14 shots failing. Tomas: "labai daug liko lingavimo". Code bent the painted figures (`GG.bend`) in 89 % of the microphone scene and 71 % of the next one. Rule 5g forbade it since the day before; nothing checked it, and the gate rewarded it, because it counts how much of the picture moves.
+
+1. **A gate that counts movement rewards the cheapest movement.** Before trusting a green number, ask what would raise it without being better.
+2. **A bend has its own mark.** The whole figure slides along one smooth curve, the feet stay, nothing is hidden or uncovered. A drawing, a clip, a walk or a swinging arm breaks that. M5 fits the curve to the corners it follows.
+3. **Measured:** the refused cut 46 and 42 % in the two worst shots and 10 % of the film; the approved one 1 %; ten live clips from the gag library 0-3 %; *The Counter* 0 %, *The spoon flick* 1 %. *Every Alpha Male Has a Mom* 6 %, one shot 23 %: approved on 27 Dec, before the rule, and named only as "look at".
+4. **Validate on what Tomas refused, not only on planted films.** The refused draft was still there; keep one of every refusal until its fault can be measured.
+5. **In a generated clip count the handles, not the heads:** taking one of two microphones off left its handle in her fist. Drop those drawings.
+6. **"Dirty" sound passed every check.** Shouts clipped at drive 5, hiss for age, a 9 ms echo, `tanh` over the mix; speech recognition heard every word. Now `clean_voice.py` in DITreneris/uptimez.
