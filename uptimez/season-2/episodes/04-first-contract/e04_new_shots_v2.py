@@ -168,7 +168,8 @@ def text(c, t, x, y, size, col, font="Inter", bold=1):
 
 def s73(hand=True):
     im = desk(); s, c = F.surf(); paper(c, 110, 130, 900, 2000)
-    for k, y in enumerate(range(300, 480, 44)): c.move_to(180, y); c.line_to(820 - (150 if k == 3 else 0), y); c.set_source_rgb(*K.TEXT); c.set_line_width(7); c.stroke()
+    import e04_sign_insert_v1 as SI_; SI_.head_word(c, 180, 246, 84, 5)
+    for k, y in enumerate(range(376, 480, 44)): c.move_to(180, y); c.line_to(820 - (150 if k == 3 else 0), y); c.set_source_rgb(*K.TEXT); c.set_line_width(7); c.stroke()
     c.move_to(540, 684); c.line_to(600, 684); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke(); SEAL.seal(c, 760, 640, 82, "bagel")
     F.U.rr(c, 180, 830, 640, 210, 34); c.set_source_rgb(.10, .62, .38); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke(); text(c, "APPROVE", 500, 968, 104, (1, 1, 1))
     for y in (1140, 1184, 1228, 1272): c.move_to(180, y); c.line_to(820, y); c.set_source_rgb(*K.TEXT); c.set_line_width(7); c.stroke()

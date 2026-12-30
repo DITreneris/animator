@@ -11,6 +11,7 @@ from kit import Ctx
 import e04_want_found_v1 as WF
 import e04_frames_v1 as F
 
+SB.LETTERS, SB.LETTERS_DIR, SB.LETTER_H = "BAGELS", "bagels", 28.0     # Don promises: they will talk about your bagels (Tomas 30 Dec)
 BOX = (42, 347, 242, 497)                 # 200 x 150, centred over the scalp, a 15-unit tail
 TIMES = [("empty", 0.3), ("found", 1.0), ("hops", 2.0), ("word", 2.55), ("pop", 2.62)]
 

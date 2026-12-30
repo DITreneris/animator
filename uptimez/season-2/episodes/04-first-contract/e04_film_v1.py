@@ -80,6 +80,15 @@ def codes(name, text):
     return GT.viseme_codes(a, text, SAY[name][1], int(LEN[SAY[name][0]] * 30))
 
 
+# ---------------------------------------------------------------- Don's one hair: his front cut-outs and the TV have it, so he has it from every side (Tomas 30 Dec)
+def curl(L, x, y, k=1., flip=False):
+    """(x, y): where the hair grows out of the scalp; k 1 = a head 230 px wide; L a frame or a premultiplied layer"""
+    s, c = surf(); c.translate(x, y); c.scale(-k if flip else k, k); c.move_to(7, 13); c.curve_to(-9, -8, -15, -40, 1, -58); c.curve_to(14, -72, 41, -66, 38, -46); c.curve_to(36, -31, 17, -33, 20, -46); c.set_source_rgb(.12, .07, .09); c.set_line_width(5.6); c.set_line_cap(1); c.stroke(); s.flush(); m = (np.ndarray((H, W, 4), np.uint8, s.get_data())[..., 3:] / 255.).astype(np.float32)
+    o = L.astype(np.float32).copy(); o[..., :3] = o[..., :3] * (1 - m) + np.float32([24, 18, 30]) * m
+    if L.shape[2] == 4: o[..., 3:] = np.maximum(o[..., 3:], m * 255); return o
+    return o.clip(0, 255).astype(np.uint8)
+
+
 # ---------------------------------------------------------------- the kiosk
 BANNER = (570, 1040, 850, 1140)
 @once
@@ -90,7 +99,7 @@ def kiosk(which):
     if which == 40: z[:1092, 430:] = 0
     m = diffmask(p, rd("ic/43_take2.jpg"), 42, z); e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (268, 1150), (116, 130), 0, 0, 360, 255, -1, cv2.LINE_AA); m = np.maximum(m, e.astype(np.float32) / 255); m = np.maximum(m, poly([(140, 1160), (396, 1175), (394, 1215), (145, 1200)])); e[:] = 0; cv2.ellipse(e, (142, 1164), (19, 42), 6, 0, 360, 255, -1, cv2.LINE_AA); m = np.maximum(m, e.astype(np.float32) / 255)
     if which == 40: m = np.maximum(m, diffmask(p, rd("ic/43_take2.jpg"), 24, poly([(440, 1330), (440, 1170), (500, 1120), (585, 1106), (640, 1105), (640, 1190), (600, 1270), (500, 1330)]), 3, 9))
-    u = under(K, q, m); return u, layer(p, m), m
+    u = under(K, q, m); return u, curl(layer(p, m), 288, 1016), m
 @once
 def benny43():
     """the approved Benny of 5.2-5.3 (hands on the counter, watching left), as a layer; and the kiosk of plate 43 without him"""
@@ -100,7 +109,7 @@ def sad(base, rotd=0., dx=0., dy=0., drop=0.):
     L = benny43()[1]; L = bend(L, ss((965 - YY) / 40), 672, 960, rotd, dx, dy); L = bend(L, ss((1085 - YY) / 160), 672, 1100, 0, 0, drop) if drop else L; return comp(base, L)
 @once
 def pose(name, mirror=False):
-    P = dict(BH.POSES, small=("bodies/benny_E_moods.jpg", 1, 3), shrug=("bodies/benny_E_moods.jpg", 1, 2), laugh=("bodies/benny_E_moods.jpg", 3, 0), wipe=("bodies/benny_F_bagels.jpg", 3, 3, 4, 4, True), chest=("bodies/benny_D_basic.jpg", 2, 0), clasp=("bodies/benny_D_basic.jpg", 0, 1))
+    P = dict(BH.POSES, small=("bodies/benny_E_moods.jpg", 1, 3), shrug=("bodies/benny_E_moods.jpg", 1, 2), laugh=("bodies/benny_E_moods.jpg", 3, 0), wipe=("bodies/benny_F_bagels.jpg", 3, 3, 4, 4, True), chest=("bodies/benny_D_basic.jpg", 2, 0), bagelup=("bodies/benny_F_bagels.jpg", 0, 1), clasp=("bodies/benny_D_basic.jpg", 0, 1))
     a = P[name]; return BH.cut(*a, mirror=mirror)
 def nod(z, deg=0., dx=0., dy=0.):
     """a library pose with only its head moved, about the neck (sprite pixels)"""
@@ -133,15 +142,18 @@ WALK = {"zoe": dict(prog=(0, 46, 103, 219), step=219, heel=118, body=566), "man"
 def cells(who, cup=False):
     """four walk drawings facing left, premultiplied, each on its own cell grid, feet line at the bottom row"""
     out = []
-    if who == "zoe":
+    if who in ("zoe", "mustard"):
         for i in range(1, 5):
-            z = cv2.imread(os.path.join(S2, "characters/npc_walkers/waitress", ("cup_walk_L_%02d.png" if cup else "walk_L_%02d.png") % i), -1); z[..., 3] = cv2.erode(z[..., 3], np.ones((3, 3), np.uint8)); out.append((pm(z), 1.0))
+            z = cv2.imread(os.path.join(S2, "characters/npc_walkers", "waitress" if who == "zoe" else "mustard_man", ("cup_walk_L_%02d.png" if cup else "walk_L_%02d.png") % i), -1); z[..., 3] = cv2.erode(z[..., 3], np.ones((3, 3), np.uint8)); out.append((pm(z), 1.0))
     else:
-        sheet, row = dict(man=(1, 0), woman=(3, 0))[who]
+        sheet, row = CROWD[who]
         for k in range(4):
-            q, x0, y1 = crowd_cell(sheet, row, k); h = 520 * 3; c = np.zeros((h, 295 * 3, 4), np.float32); p = pm(q); yb = h - (int(FEET[who] * 3) - y1); a = max(0, yb - p.shape[0]); c[a:yb, x0:x0 + p.shape[1]] = p[p.shape[0] - (yb - a):][:, :c.shape[1] - x0]; out.append((c, 3.0))
+            q, x0, y1 = crowd_cell(sheet, row, k); q = q.copy(); q[..., 3] = cv2.GaussianBlur(cv2.erode(q[..., 3], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))), (3, 3), 0); h = 520 * 3; c = np.zeros((h, 295 * 3, 4), np.float32); p = pm(q); yb = h - (int(FEET[who] * 3) - y1); a = max(0, yb - p.shape[0]); c[a:yb, x0:x0 + p.shape[1]] = p[p.shape[0] - (yb - a):][:, :c.shape[1] - x0]; out.append((c, 3.0))
     return out
-FEET = dict(man=501, woman=501)
+CROWD = dict(man=(1, 0), woman=(3, 0), green=(2, 1), red=(2, 2), gym=(3, 1), suit=(4, 0), hipster=(4, 1), biker=(4, 2))      # sheet, row; the pink girl and the mother with a baby have holes in the cut
+FEET = dict(man=501, woman=501, green=500, red=500, gym=500, suit=500, hipster=500, biker=500)
+WALK["mustard"] = dict(WALK["zoe"], heel=122)
+for _w, _h, _b in (("green", 104, 460), ("red", 114, 480), ("gym", 102, 461), ("suit", 103, 470), ("hipster", 104, 468), ("biker", 117, 474)): WALK[_w] = dict(prog=(0, 33, 82, 179), step=179, heel=_h, body=_b)
 def crowd_cell(sheet, row, k):
     """V.crowd (soles whole) with its place in the cell: x0, y1 at 3x"""
     q = V.crowd(sheet, row, k); g = (np.abs(q[..., :3].astype(int) - (205, 216, 224)).max(2) < 13).astype(np.uint8); g = cv2.morphologyEx(g, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); n, l, st, _ = cv2.connectedComponentsWithStats(g); g = np.isin(l, [i for i in range(1, n) if st[i, 4] > 260]).astype(np.uint8); q[..., 3] = np.minimum(q[..., 3], 255 - cv2.GaussianBlur(cv2.dilate(g, np.ones((3, 3), np.uint8)) * 255, (3, 3), 0))
@@ -219,7 +231,7 @@ def d1_1(u, d):
     return im
 def flash(im, k):
     tl, tr, bl = C10; m = poly([tl, tr, tr + bl - tl, bl])[..., None] * k; s = im.astype(np.float32); return (s * (1 - m) + 255 * m).astype(np.uint8)
-def d1_2(u, d): return result(pov_wave(2, 9 * math.sin(2 * math.pi * 2.2 * u) * (1 if u < .95 else 0)), d, 103, 174, None)
+def d1_2(u, d): return result(pov_wave(2, 17 * math.sin(2 * math.pi * 2.0 * u) * (1 if u < .95 else 0)), d, 103, 174, None)
 @once
 def hall102(): b = PB.plate(); return b, PB.foreground(b)
 def d10_2(u, d):
@@ -240,7 +252,9 @@ def d2_1(u, d):
     im = kiosk(39)[0].copy(); l = loud("don", u + .06); lean = keys(u, (0, 0), (.12, -8), (.3, 16), (1.3, 12), (1.5, 6)); dy = 9 * l + keys(u, (0, -2), (.12, 4)) - 3
     if u < .20: im = sad(im, rotd=-2, drop=4)
     elif u < .34: im = sad(im, rotd=5, dx=8, dy=-6)
+    elif u >= .87: im = benny(im, "chest", top=700 + 34 * (1 - spring(u - .87, .45, 17)), deg=keys(u, (.87, 7), (1.0, -5), (1.17, 5), (1.33, -3), (1.5, 1)), dy=-12 * abs(math.sin(max(0, u - 1.0) * 10)))      # "me?"
     else: im = benny(im, "lean", top=700 + (1 - spring(u - .34, .5, 20)) * 26, deg=keys(u, (.34, 5), (.5, 0), (1.0, 0), (1.2, -5)), dy=-10 * max(0, math.sin(max(0, u - 1.0) * 14)) * (u < 1.3))
+    if u < 1.0: im = walk(im, "zoe", 545 * (1.5 + u) + 20, 1010, 660, 1632)                      # the cut keeps the camera: she comes out on his other side (Tomas 30 Dec)
     rotd = 4 * l * (1 if int(u * 5) % 2 else -1); im = don_back(im, 39, deg=rotd, dx=2, dy=dy, lean=lean, sway=-5 * l); s0, tl = SAY["don"][1], talk_len("don")
     if u < s0 - .07: return im
     tipx, tipy = WF.SCALP[0] + (lean + 2 + 260 * math.sin(math.radians(rotd)) * .0) / 2, WF.SCALP[1] + (dy - 5 * l) / 2 + 1; hd = (WF.DON_HEAD[0] + (lean + 2) / 2, WF.DON_HEAD[1] + dy / 2, WF.DON_HEAD[2])
@@ -250,11 +264,15 @@ def METRIC(k): r, s, f, _, _ = speech._metrics(k, WF.LINE, False, 200); return r
 @once
 def roll():
     """the contract's rolled end, from the hall take (order 45)"""
-    p, c = DR.load(), DR.load_clean(); x0, y0, x1, y1 = DR.ROLL_BOX; a = DR.paper_alpha(p, c)[y0:y1, x0:x1].copy(); yy, xx = np.mgrid[y0:y1, x0:x1]; a[(xx < 760) & (yy < 1300)] = 0; a[yy > 1400 - (xx - 780) * 25. / 145 + 7] = 0; a[(xx > 952)] = 0; a = solid(big(a > .5)).astype(np.float32); a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3))), (3, 3), 0); return pm(np.dstack([p[y0:y1, x0:x1], a * 255]))
+    p, c = DR.load(), DR.load_clean(); x0, y0, x1, y1 = DR.ROLL_BOX; a = DR.paper_alpha(p, c)[y0:y1, x0:x1].copy(); yy, xx = np.mgrid[y0:y1, x0:x1]; a[(xx < 760) & (yy < 1300)] = 0; a[yy > 1400 - (xx - 780) * 25. / 145 + 7] = 0; a[(xx > 952)] = 0; a = solid(big(a > .5)).astype(np.float32); a = cv2.erode(a, np.ones((3, 3)))
+    # its whole round end and nothing of the table (30 Dec: it is looked at on the counter now)
+    big4 = np.zeros((a.shape[0] * 4, a.shape[1] * 4), np.uint8); cv2.ellipse(big4, (217, 442), (207, 266), -3, 0, 360, 255, -1, cv2.LINE_AA); und = np.zeros(big4.shape + (3,), np.uint8); und[:] = (196, 214, 228); cv2.ellipse(und, (217, 442), (197, 256), -3, 0, 360, (28, 24, 44), 20, cv2.LINE_AA); cv2.ellipse(und, (217, 442), (160, 212), -3, 0, 360, (60, 60, 84), 7, cv2.LINE_AA)
+    cv2.fillPoly(big4, [np.int32([(215, 172), (612, 90), (665, 92), (735, 135), (800, 215), (846, 350), (846, 430), (822, 520), (765, 602), (600, 640), (250, 712)])], 255, cv2.LINE_AA); sz = (a.shape[1], a.shape[0]); m4 = cv2.resize(big4, sz, interpolation=cv2.INTER_AREA) / 255.; und = cv2.resize(und, sz, interpolation=cv2.INTER_AREA)
+    a = cv2.GaussianBlur(a, (3, 3), 0)[..., None]; rgb = p[y0:y1, x0:x1] * a + und * (1 - a); return pm(np.dstack([rgb, m4 * 255]))
 def rolled(base, x, y, z=1., deg=0., sy=1.):
     L = roll(); h, q = L.shape[:2]; a = math.radians(deg); c, s = math.cos(a) * z, math.sin(a) * z; A = np.float32([[c, -s * sy], [s, c * sy]]); t = np.float32([x, y]) - A @ np.float32([q * .42, h * .5]); return comp(base, cv2.warpAffine(L, np.hstack([A, t[:, None]]), (W, H), flags=cv2.INTER_AREA))
 def d4_1(u, d):
-    im = kiosk(39)[0].copy(); t = u; hop = [1.75 + .09 * j for j in range(7)]; tick = sum(max(0, 1 - abs(u - h - .09) / .07) for h in hop)
+    im = kiosk(39)[0].copy(); t = u; hop = [1.75 + .09 * j for j in range(len(SBK.SB.LETTERS))]; tick = sum(max(0, 1 - abs(u - h - .09) / .07) for h in hop)
     if u < 1.40: im = benny(im, "lean", deg=keys(u, (0, 0), (.25, -4), (.6, -4), (.72, 4), (.9, -3)), dy=keys(u, (.6, 0), (.7, -16), (.85, 0)), dx=keys(u, (0, 0), (.25, -8)))
     elif u < 2.55: im = benny(im, "oh", cx=655, top=703 - 20 * spring(u - 1.4, .4, 18) + 14 - 5 * tick, deg=-3 + 2 * tick, dx=-6)
     else: im = benny(im, "lean", top=700 + 22 * (1 - spring(u - 2.55, .4, 20)), deg=keys(u, (2.55, 6), (2.8, -4)), dx=-6, dy=-8 * tick)
@@ -265,7 +283,8 @@ def d4_1(u, d):
     if v < .15:
         for i in range(10): a = i * .628 + .2; r0, r1 = 120 + 260 * v, 170 + 620 * v; c.move_to(cx + r0 * math.cos(a), cy + r0 * .75 * math.sin(a)); c.line_to(cx + r1 * math.cos(a), cy + r1 * .75 * math.sin(a))
         c.set_source_rgb(*INK); c.set_line_width(9); c.set_line_cap(1); c.stroke(); im = over(im, s)
-    y = min(1106, 830 - 420 * v + 3600 * v * v); hit = v > .335; return rolled(im, cx + 330 * min(v, .34), y, 1.05 if v > .06 else 1.35, -200 * min(v, .34) * 2, .86 if hit and v < .4 else 1)
+    q = min(1, v / .13); return rolled(im, cx + (ROLL[0] - cx) * q, 830 + (ROLL[1] - 830) * q ** 2 - 330 * q * (1 - q), 1.25 - .25 * q, -230 * (1 - q), .78 if .12 < v < .19 else 1.07 if .19 <= v < .25 else 1)
+ROLL = (652, 1086)                                       # on the counter, between his hands: it lies there through 4.2
 @once
 def bg42():
     b = cv2.resize(cv2.imread(F.PLATE), (W, H)); s, c = surf(); F.sign(c); return over(b, s)
@@ -274,11 +293,11 @@ def joy(): z = pose("up"); return np.vstack([z, np.repeat(z[-3:-2], 420, 0)])   
 def d4_2(u, d):
     """crouch, jump, land, a second hop: the whole man"""
     top = keys(u, (0, 742), (.12, 806), (.20, 800)) if u < .2 else 0
-    if u < .2: z, tp, cw = nod(pose("lean"), 0, 0, (top - 742) * 1.5), 700, BH.CAP * 1.0
+    if u < .2: z, tp, cw = nod(pose("lean"), 0, 0, (top - 742) * 1.5), 700, BH.CAP * 1.0; z = z.copy(); z[..., 3] = np.minimum(z[..., 3], cv2.morphologyEx(z[..., 3], cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)))
     else:
         v = u - .2; h1 = 150 * max(0, 1 - ((v - .17) / .17) ** 2) if v < .34 else 62 * max(0, 1 - ((v - .46) / .12) ** 2) if v < .58 else 0; land = 16 * max(0, 1 - abs(v - .36) / .06) + 10 * max(0, 1 - abs(v - .62) / .06); z, tp, cw = joy(), 760 - h1 + land, BH.CAP * (1 + .02 * (land > 5))
         z = nod(z, 6 * math.sin(v * 15) * (v > .1), 0, -14 if h1 > 90 else 0)
-    im = BH.put(bg42(), z, 655, tp, cw, hands_to=1165 if u < .2 else None); k = 1.9; sh = 5 * (1 if d % 2 else -1) if .54 <= u < .64 else 0; x0, y0 = 650 - W / k / 2, 905 - H / k / 2 - 14 * ss((u - .2) / .2) * 0 + sh
+    im = BH.put(bg42(), z, 655, tp, cw, hands_to=1165 if u < .2 else None); im = rolled(im, ROLL[0], ROLL[1] - (26 * max(0, 1 - abs(u - .62) / .07)), 1.0, 0, .8 if .52 <= u < .56 else 1); k = 1.9; sh = 5 * (1 if d % 2 else -1) if .54 <= u < .64 else 0; x0, y0 = 650 - W / k / 2, 532 + sh                    # under the sign: it was cut to GELS (30 Dec)
     return cv2.warpAffine(im, np.float32([[k, 0, -x0 * k], [0, k, -y0 * k]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
@@ -302,11 +321,19 @@ def wrap():
     for x, y in ((390, 905), (640, 900), (400, 1080), (660, 1070)): c.move_to(x, y); c.curve_to(x + 15, y + 14, x + 40, y + 14, x + 58, y + 2); c.set_source_rgba(.35, .26, .16, .8); c.set_line_width(4); c.stroke()
     s.flush(); q = im.copy(); side0 = (YY > 826) & (YY < 1192) & (XX < 346) & (XX > 300); yy, xx = np.nonzero(side0); q[yy, xx] = im[yy, (850 + (352 - xx) * .62).astype(int)]; gap = (YY > 826) & (YY < 1192) & (XX > 495) & (XX < 590); yy, xx = np.nonzero(gap); q[yy, xx] = im[yy, (900 + (xx - 495)).clip(0, 1079)]; side = (YY > 826) & (YY < 1192) & (XX > 736); yy, xx = np.nonzero(side); q[yy, xx] = im[yy, (xx + 150).clip(0, 1079)]; q = over(q, s); ts = (cv2.GaussianBlur(T.astype(np.float32), (5, 5), 0) * ss((YY - 826) / 34))[..., None]; bg = (bg * (1 - ts) + q * ts).astype(np.uint8)
     fl = ((hole > 0) | (poly([(140, 1192), (330, 1192), (330, 1262), (840, 1262), (860, 1360), (700, 1470), (560, 1450), (430, 1390), (200, 1390), (150, 1300)]) > .5)) & (YY >= 1192); sho = (poly([(316, 1190), (326, 1165), (482, 1165), (485, 1252), (400, 1261), (345, 1250), (320, 1228)]) > .5) | (poly([(598, 1165), (745, 1165), (769, 1195), (767, 1225), (735, 1244), (700, 1260), (688, 1250), (650, 1240), (600, 1240)]) > .5); fl = cv2.dilate(fl.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) & (YY >= 1192); bad = sho & (cv2.dilate(m, np.ones((9, 9), np.uint8)) > 0) & (YY > 1172); bg[bad] = (36, 34, 32); fl &= ~sho; yy, xx = np.nonzero(fl); bg[yy, xx] = im[yy, (905 + (xx - 140) * .2).astype(int).clip(0, 1079)]; bg = np.where(cv2.dilate(fl.astype(np.uint8), np.ones((5, 5), np.uint8))[..., None] > 0, cv2.medianBlur(bg, 5), bg)
+    wall = lambda pts, src: bg.__setitem__(np.nonzero(poly(pts) > .5), bg[np.nonzero(poly(pts) > .5)[0], src]); wall([(326, 380), (341, 380), (341, 520), (344, 560), (344, 660), (322, 660), (326, 510)], 150); wall([(300, 1130), (322, 1130), (330, 1160), (326, 1177), (313, 1192), (300, 1192)], 240)
+    side = (poly([(339, 380), (520, 380), (520, 826), (343, 826), (343, 545), (338, 512)]) > .5); bg[side] = im[side]; bh = hand43(); bg = comp(bg, bh)
     # each paper pixel's place along the path (nearest point; the two crossings keep apart by zone)
     P = np.float32(PATH43); seg = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; S = np.full((H, W), 1e9, np.float32); best = np.full((H, W), 1e9, np.float32); n = 700; ys, xs = np.nonzero(m); pts = np.stack([xs, ys], 1).astype(np.float32); val = np.zeros(len(pts), np.float32); bd = np.full(len(pts), 1e9, np.float32)
     for t in np.linspace(0, seg[-1], n):
         i = min(np.searchsorted(seg, t, side="right") - 1, len(P) - 2); q0 = P[i] + (P[i + 1] - P[i]) * (t - seg[i]) / (seg[i + 1] - seg[i]); dd = ((pts - q0) ** 2).sum(1); k = dd < bd; bd[k] = dd[k]; val[k] = t
     S[ys, xs] = val; S = np.where(m > 0, S, 1e9); return im, bg, layer(im, cv2.GaussianBlur(m.astype(np.float32), (3, 3), 0)), S, seg, P, m
+@once
+def hand43():
+    """his hand, cuff and side as painted: they stand before the paper"""
+    im = rd("wrap_back/4.3_final.png"); hs = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); z = poly([(240, 482), (333, 482), (341, 610), (330, 622), (318, 648), (300, 660), (285, 657), (258, 640), (243, 600), (238, 520)])
+    sk = ((z > .5) & (hs[..., 0] < 16) & (hs[..., 1] > 78) & (hs[..., 2] > 170)).astype(np.uint8); sk = solid(big(cv2.morphologyEx(sk, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)))); m = cv2.dilate(sk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) * (z > .5); m[:494] = 0
+    m = np.maximum(m, (poly([(244, 380), (336, 380), (333, 494), (246, 494)]) > .5) & ((hs[..., 1] < 26) | (hs[..., 2] < 90))).astype(np.uint8); return layer(im, cv2.GaussianBlur(m.astype(np.float32), (3, 3), 0))
 def along43(t):
     _, _, _, _, seg, P, _ = wrap(); i = min(np.searchsorted(seg, t, side="right") - 1, len(P) - 2); return P[i] + (P[i + 1] - P[i]) * (t - seg[i]) / (seg[i + 1] - seg[i])
 def d4_3(u, d):
@@ -315,6 +342,7 @@ def d4_3(u, d):
         # the reveal is a window on the finished paper; its end is the roll, hidden while it is behind a leg
         k = ss((r - S) / 14.); a = cv2.dilate((m > 0).astype(np.uint8), np.ones((3, 3), np.uint8)); lay = L * k[..., None]; out = comp(bg, lay); x, y = along43(min(r, T)); behind = 960 <= r + 0 <= 1075 or 1160 <= r <= 1345 or False
         if not (352 < x < 498 and 940 < y < 1010) and not (584 < x < 735 and 905 < y < 1000 and r < 1400): out = rolled(out, x, y, .62, -r * .55)
+    if u < 1.24 and y < 800: out = comp(out, hand43())                                       # the paper runs behind his hand, and so does its roll
     cinch = 1.0 * (spring(u - 1.26, .35, 22) if u > 1.26 else 0) + .55 * (spring(u - 1.62, .35, 24) if u > 1.62 else 0); jerk = (1 - spring(u - 1.26, .3, 20)) * (u > 1.26) + .6 * (1 - spring(u - 1.62, .3, 22)) * (u > 1.62); sway = 7 * math.sin(2 * math.pi * 1.1 * u) * (u < 1.26) + 20 * jerk
     if u > 1.26:                                                                       # it pulls tight: the shins come together, the bunched cloth rides up
         w = np.exp(-((YY - 1040) / 105.) ** 2) * ss((XX - 235) / 90) * ss((815 - XX) / 70); mx = XX + w * (XX - 545) * .13 * cinch; my = YY + np.exp(-((YY - 1000) / 80.) ** 2) * ss((XX - 300) / 60) * ss((800 - XX) / 60) * 6 * cinch; out = cv2.remap(out, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR)
@@ -342,14 +370,14 @@ def signset(which):
     paperc = np.median(p[1040:1090, 300:800].reshape(-1, 3), 0); bg = p.copy(); edge = lambda y: np.interp(y, [340, 840, 1100], [890, 950, 962])
     zone = poly([(925, 0), (880, 90), (900, 120), (872, 260), (900, 320), (862, 400), (800, 560), (690, 640), (636, 730), (630, 840), (650, 860), (596, 960), (606, 976), (632, 976), (700, 948), (790, 958), (870, 960), (925, 925), (962, 852), (966, 640), (1000, 590), (1079, 445), (1079, 0)]); big_ = cv2.dilate(poly([(900, 0), (850, 90), (850, 260), (850, 400), (780, 560), (660, 640), (600, 730), (600, 840), (590, 985), (700, 985), (880, 985), (1079, 930), (1079, 0)]), np.ones((3, 3)))
     e = edge(YY[:, 0])[:, None]; on = (big_ > .5); wood = p[np.minimum(YY.astype(int) + 760, H - 1), np.clip(1032 + (XX.astype(int) - 885) * 47 // 195, 0, W - 1)]; top = p[YY.astype(int), np.clip(XX.astype(int) - 420, 0, W - 1)]
-    fill = np.where((YY < 340)[..., None], top, np.where((XX < e)[..., None], paperc.astype(np.uint8), wood)); fill = np.where((XX > 885)[..., None] & (YY < 340)[..., None], top, fill); bg = np.where(on[..., None], fill, bg).astype(np.uint8); ln = np.int32([(np.interp(y, [340, 840, 1100], [890, 950, 962]), y) for y in range(340, 1000, 20)]); t = bg.copy(); cv2.polylines(t, [ln], False, (48, 70, 102), 5, cv2.LINE_AA); cv2.line(t, (850, 341), (890, 341), (48, 70, 102), 5, cv2.LINE_AA); bg = np.where(on[..., None], t, bg)
+    fill = np.where((YY < 340)[..., None], top, np.where((XX < e)[..., None], paperc.astype(np.uint8), wood)); fill = np.where((XX > 885)[..., None] & (YY < 340)[..., None], top, fill); bg = np.where(on[..., None], fill, bg).astype(np.uint8); ln = np.int32([(np.interp(y, [340, 840, 1100], [890, 950, 962]), y) for y in range(340, 1000, 20)]); t = bg.copy(); cv2.polylines(t, [ln], False, (48, 70, 102), 5, cv2.LINE_AA); cv2.line(t, (850, 341), (890, 341), (48, 70, 102), 5, cv2.LINE_AA); bg = np.where(on[..., None], t, bg); ramp = (np.clip((XX - 765) / 85, 0, 1) * (YY < 328))[..., None]; bg = np.where((XX > 765)[..., None] & (YY < 328)[..., None], (p * (1 - ramp) + top * ramp).astype(np.uint8), bg); bg = np.where((XX > 1040)[..., None] & (YY < 328)[..., None], top, bg)      # no seam in the wood beside the narrower sleeve
     # his signature off the empty sheet, and as an ink layer; the ruled line stays
     x0, x1, y0, y1 = (322, 616, 890, 1000) if which == "benny" else (190, 612, 850, 1070); box = np.zeros((H, W), np.float32); box[y0:y1, x0:x1] = 1; dk = np.clip((205 - cv2.cvtColor(p, cv2.COLOR_BGR2GRAY).astype(np.float32)) / 90, 0, 1) * box; line = (np.abs(YY - 978) <= 3.5) & (XX > 246) & (XX < 832); ink = dk * (1 - line); ink[(zone > .5)] = 0
-    pp = np.where((cv2.dilate(dk, np.ones((5, 5))) > .05)[..., None], paperc, bg).astype(np.uint8); ls = np.median(p[974:983, 640:800], axis=1).astype(np.uint8) if False else None; cv2.line(pp, (247, 978), (832, 978), (52, 44, 40), 4, cv2.LINE_AA); keep = (box < .5) & (big_ < .5); pp = np.where(keep[..., None], p, pp); hm = cv2.GaussianBlur(cv2.erode((zone > .5).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (3, 3), 0); d = np.abs(p.astype(int) - bg).max(2); near = cv2.dilate((d > 40).astype(np.uint8), np.ones((3, 3), np.uint8)); hm *= cv2.GaussianBlur(np.maximum(solid(big(near & (zone > .5))), cv2.erode((zone > .5).astype(np.uint8), np.ones((25, 25), np.uint8), borderValue=1)).astype(np.float32), (3, 3), 0)
+    pp = np.where((cv2.dilate(dk, np.ones((5, 5))) > .05)[..., None], paperc, bg).astype(np.uint8); ls = np.median(p[974:983, 640:800], axis=1).astype(np.uint8) if False else None; cv2.line(pp, (247, 978), (832, 978), (52, 44, 40), 4, cv2.LINE_AA); keep = (box < .5) & (big_ < .5) & ~((XX > 765) & (YY < 328)); pp = np.where(keep[..., None], p, pp); hm = cv2.GaussianBlur(cv2.erode((zone > .5).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (3, 3), 0); d = np.abs(p.astype(int) - bg).max(2); near = cv2.dilate((d > 40).astype(np.uint8), np.ones((3, 3), np.uint8)); hm *= cv2.GaussianBlur(np.maximum(solid(big(near & (zone > .5))), cv2.erode((zone > .5).astype(np.uint8), np.ones((25, 25), np.uint8), borderValue=1)).astype(np.float32), (3, 3), 0)
     hand = layer(p, hm); wide = np.zeros((H, W + 460, 4), np.float32); wide[:, :W] = hand
     for e_ in range(460): sy = np.arange(H) + 2.5 * e_; ok = sy < H - 1; wide[ok, W + e_] = hand[sy[ok].astype(int), W - 3]
-    e2 = np.arange(460)[None, :]; y2 = np.arange(H)[:, None]; sl = (y2 < 296 + .2 * e2) & (y2 < 438 - 2.5 * e2); ed = sl & ((y2 > 420 - 2.5 * e2) | (y2 > 288 + .2 * e2)); wide[:, W:][sl] = (246, 248, 247, 255); wide[:, W:][ed] = (24, 28, 42, 255)
-    up = SI.overlay(pp, x_mark=which == "benny", seal="bagel"); final = SI.overlay(p, x_mark=which == "benny", seal="bagel"); c = ink > .4; cols = np.arange(x0, x1); mid = [float(np.nonzero(c[:, x])[0].mean()) if c[:, x].any() else np.nan for x in cols]; mid = np.array(mid); good = ~np.isnan(mid); mid = np.interp(cols, cols[good], mid[good]); return up, final, wide, ink, (x0, x1), mid
+    e2 = np.arange(460)[None, :]; y2 = np.arange(H)[:, None]; sl = (y2 < 296 + .2 * e2) & (y2 < 438 - 2.5 * e2); ed = sl & ((y2 > 420 - 2.5 * e2) | (y2 > 288 + .2 * e2)); wide[:, W:][sl] = (246, 248, 247, 255); wide[:, W:][ed] = (24, 28, 42, 255); import e04_sleeve_v1 as SLV; wide = SLV.whole(wide, p)
+    up = SI.overlay(pp, x_mark=which == "benny", seal="bagel", head=True); final = SI.overlay(p, x_mark=which == "benny", seal="bagel", head=True); c = ink > .4; cols = np.arange(x0, x1); mid = [float(np.nonzero(c[:, x])[0].mean()) if c[:, x].any() else np.nan for x in cols]; mid = np.array(mid); good = ~np.isnan(mid); mid = np.interp(cols, cols[good], mid[good]); return up, final, wide, ink, (x0, x1), mid
 def signing(which, u, t0, t1, rest):
     up, final, wide, ink, (x0, x1), mid = signset(which); v = np.clip((u - t0) / (t1 - t0), 0, 1)
     if v >= 1 and u > rest: return SI.nudge(final)
@@ -367,7 +395,7 @@ def sign51():
 def d5_1s(u, d):
     im, (x, y) = sign51(); hit = .333; r0 = N.STICK[2] * N.Z51 * 1.15; v = u - hit; ring = 0 if v < 0 else math.exp(-v * 9) * math.sin(v * 46)
     if v >= 0: w = poly([(-40, 580), (750, 560), (770, 900), (-30, 920)], 16); im = bend(im, w, 60, 610, -1.5 * ring, 0, 5 * ring)
-    if v < 0: k = 1 - (u / hit) ** 2.4; X, Y, z, sq = x + 300 * k, y + 640 * k, 1.18, 1.
+    if v < 0: k = 1 - (u / hit) ** 2.4; X, Y, z, sq = x + 40 * k, y + 1010 * k, 1.18, 1.
     else: X, Y, z, sq = x, y, 1. + .0 * v, {0: (1.22, .80), 1: (.95, 1.06), 2: (1.03, .98)}.get(round(v * 15), (1, 1))
     s, c = surf(); c.translate(X, Y)
     c.scale(*(sq if isinstance(sq, tuple) else (1, 1))); c.scale(z, z); N.find_sticker(c, 0, 0, r0); im = over(im, s)
@@ -377,43 +405,51 @@ def d5_1s(u, d):
 
 
 # ---------------------------------------------------------------- 5.2 - 5.4
+def joined(S, r=75):
+    """the ribbon's two drawings met in a corner: the stretch between them is drawn again as one curve that leaves and arrives at their own slopes"""
+    ed = lambda x: (lambda y: np.float32([y[0], y[-1]]))(np.nonzero(S[1640:1800, x, 3] > 128)[0] + 1640); x0, x1 = W - r, W + r; a, b = ed(x0), ed(x1); sa, sb = (a - ed(x0 - 24)) / 24, (ed(x1 + 24) - b) / 24; t = np.linspace(0, 1, 60)[:, None]; L = x1 - x0
+    e = (2 * t ** 3 - 3 * t ** 2 + 1) * a + (t ** 3 - 2 * t ** 2 + t) * L * sa + (-2 * t ** 3 + 3 * t ** 2) * b + (t ** 3 - t ** 2) * L * sb; xs = x0 + L * t[:, 0]; col = S[int(a.mean()), x0 - 6, :3]; S = S.copy(); col = np.float32([226, 236, 238])
+    for x in range(x0, x1): q = ed(x); S[int(q[0]) - 4:int(q[1]) + 5, x] = 0
+    m = np.zeros(S.shape[:2], np.uint8); ln = m.copy(); top = np.stack([xs, e[:, 0] + 2.4], 1); bot = np.stack([xs, e[:, 1] - 2.8], 1); fx = lambda q: np.int32(np.round(q * 16)); cv2.fillPoly(m, [fx(np.r_[top, bot[::-1]])], 255, cv2.LINE_AA, 4); [cv2.polylines(ln, [fx(q)], False, 255, 3, cv2.LINE_AA, 4) for q in (top, bot)]
+    for q, c in ((m, col), (ln, np.float32([28, 20, 40]))): q = q.copy(); q[:, :x0 - 1] = 0; q[:, x1 + 1:] = 0; k = q[..., None] / 255.; S = S * (1 - k) + np.concatenate([np.broadcast_to(c, S.shape[:2] + (3,)), np.full(S.shape[:2] + (1,), 255.)], 2) * k
+    return S.astype(np.float32)
 @once
 def leaver():
     """42 take 2 in parts: Don above the belt with the fist and the ribbon; his drawn legs; the ribbon 42 -> 44 as one long strip"""
     p, e = SX.load("42_take2.jpg"), SX.load("43_take2.jpg"); z = np.ones((H, W), np.float32); z[:870] = 0; z[:1140, 340:] = 0; z[1100:, 470:] = 0; z[1690:, 380:] = 0; m = diffmask(p, e, 30, z, 5); m[1000:, :3] = m[1000:, 3:4]; legs = np.maximum(poly([(130, 1440), (175, 1452), (300, 1448), (306, 1470), (345, 1580), (420, 1690), (400, 1790), (-20, 1790), (-20, 1660), (100, 1540)]), 0); legs *= (YY > 1436); fist = poly([(325, 1390), (440, 1390), (475, 1440), (470, 1530), (335, 1525)]); legs *= 1 - fist
-    body = m * (1 - legs); lz = m * legs; a, al = SX.load("42_take2.jpg").astype(np.float32), None; zr = poly([(436, 1395), (520, 1395), (560, 1620), (1080, 1620), (1080, 1800), (440, 1800)]); d = np.abs(a - e).max(2); r1 = np.clip((d - 10) / 40, 0, 1) * zr; r1[(XX < 470) & (YY > 1560)] = 0; col2, r2 = SX.ribbon_layer()
-    strip = np.zeros((H, 2 * W, 4), np.float32); strip[:, :W] = layer(p, r1); q = layer(col2.astype(np.uint8), r2[..., 0]); band = lambda im_, x: (lambda y: (y[0], y[-1]))(np.nonzero((im_[1640:1800, x].min(1) > 175))[0] + 1640); (a1, a2), (b1, b2) = band(a, W - 3), band(col2, 3); e_ = ss((230 - XX) / 230); m1 = (b1 + b2) / 2; tgt = (a1 + a2) / 2; sc = 1 + ((b2 - b1) / (a2 - a1) - 1) * e_; q = cv2.remap(q, XX, (m1 * e_ + YY * (1 - e_) + (YY - tgt) * sc * e_).astype(np.float32), cv2.INTER_LINEAR); print("ribbon join", (a1, a2), (b1, b2)); strip[:, W:] = q
+    heel = poly([(374, 1684), (409, 1684), (401, 1706), (392, 1714), (385, 1709), (380, 1726), (374, 1740)]); body = m * (1 - legs); lz = np.maximum(m * legs, heel); a, al = SX.load("42_take2.jpg").astype(np.float32), None; zr = poly([(436, 1395), (520, 1395), (560, 1620), (1080, 1620), (1080, 1800), (440, 1800)]); d = np.abs(a - e).max(2); r1 = np.clip((d - 10) / 40, 0, 1) * zr; r1[(XX < 452) & (YY > 1500)] = 0; col2, r2 = SX.ribbon_layer()
+    strip = np.zeros((H, 2 * W, 4), np.float32); strip[:, :W] = layer(p, r1); q = layer(col2.astype(np.uint8), r2[..., 0]); band = lambda im_, x: (lambda y: (y[0], y[-1]))(np.nonzero((im_[1640:1800, x].min(1) > 175))[0] + 1640); (a1, a2), (b1, b2) = band(a, W - 3), band(col2, 3); e_ = ss((230 - XX) / 230); m1 = (b1 + b2) / 2; tgt = (a1 + a2) / 2; sc = 1 + ((b2 - b1) / (a2 - a1) - 1) * e_; q = cv2.remap(q, XX, (m1 * e_ + YY * (1 - e_) + (YY - tgt) * sc * e_).astype(np.float32), cv2.INTER_LINEAR); print("ribbon join", (a1, a2), (b1, b2)); strip[:, W:] = q; strip = joined(strip)
     # his legs from his own walk sheet (S1 cells, below the vest only: no badge there), mirrored, by the head's size
     sh = cv2.imread(os.path.join(V.CANON, "the-blueprint/rough_work/pic_hands/don_gemini/library_v2/don_library_W_walk.png")); L = [layer(p, lz)]; s = 2.98
     for r, c in ((0, 1), (0, 2), (0, 3), (1, 0)):
-        k = sh[r * 256 + 3:(r + 1) * 256 - 3, c * 256 + 3:(c + 1) * 256 - 3]; k = cv2.resize(k, None, fx=6, fy=6, interpolation=cv2.INTER_CUBIC)[:, ::-1]; hs = cv2.cvtColor(k, cv2.COLOR_BGR2HSV); blue = (k[..., 0].astype(int) - k[..., 2] > 4) & (k.min(2) > 170); fg = ~blue; fg[:172 * 6] = False; hsk = (hs[..., 1] > 60) & (hs[..., 2] > 225) & (hs[..., 0] < 16); whi = k.min(2) > 215; navy = (k[..., 0].astype(int) - k[..., 2] > 25); fg &= ~cv2.dilate((hsk | whi | navy).astype(np.uint8), np.ones((19, 19), np.uint8)).astype(bool); fg[243 * 6 + 3:] = False
+        k = sh[r * 256 + 3:(r + 1) * 256 - 3, c * 256 + 3:(c + 1) * 256 - 3]; k = cv2.resize(k, None, fx=6, fy=6, interpolation=cv2.INTER_CUBIC)[:, ::-1]; hs = cv2.cvtColor(k, cv2.COLOR_BGR2HSV); blue = (k[..., 0].astype(int) - k[..., 2] > 4) & (k.min(2) > 170); fg = ~blue; fg[:172 * 6] = False; hsk = (hs[..., 1] > 60) & (hs[..., 2] > 225) & (hs[..., 0] < 16); whi = k.min(2) > 215; navy = (k[..., 0].astype(int) - k[..., 2] > 25); fg &= ~cv2.dilate((hsk | whi | navy).astype(np.uint8), np.ones((19, 19), np.uint8)).astype(bool); under_ = cv2.dilate(fg[241 * 6:242 * 6].any(0).astype(np.uint8)[None], np.ones((1, 9), np.uint8))[0] > 0; fg[242 * 6:] &= under_; fg[248 * 6 + 2:] = False; fg[243 * 6:] &= k[243 * 6:].max(2) < 130
         f = solid(big(cv2.morphologyEx(fg.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)))).astype(np.float32); kk = np.median(k[215 * 6:222 * 6][f[215 * 6:222 * 6] > .5], 0); z_ = np.zeros(f.shape, np.uint8)
         for y in range(168 * 6, (203 if (r, c) in ((0, 2), (0, 3)) else 187) * 6): h_ = np.nonzero(f[max(y, 178 * 6)] > .5)[0]; z_[y, h_[0]:h_[-1] + 1] = 1
         add = (z_ > 0) & ((f < .5) | (cv2.erode(z_, np.ones((25, 25), np.uint8)) > 0)); k = np.where(cv2.dilate(add.astype(np.uint8), np.ones((5, 5), np.uint8))[..., None] > 0, kk, k).astype(np.uint8); f = np.maximum(f, z_.astype(np.float32)); L.append((pm(np.dstack([k, cv2.GaussianBlur(f, (0, 0), 3.2) * 255])), s / 6))
-    return layer(p, body), L, strip
+    return curl(layer(p, body), 168, 893, 1.05), L, strip
 def d5_2(u, d):
     """he walks off screen-left on his own legs, the paper after him, then faster than him"""
     body, L, strip = leaver(); e = benny43()[0]; go = 505 * u; im = e.copy(); im = sad(im, rotd=keys(u, (0, 1), (.6, -3), (1, -2)), dx=keys(u, (0, 0), (.7, -8)), drop=0); im = comp(im, cv2.warpAffine(strip, np.float32([[1, 0, -rib(u)], [0, 1, 0]]), (W, H)))
     k = int(go / 79); pose_ = k % 4; bob = (0, 9, -3, -7)[pose_]
     if k == 0: im = comp(im, L[0], [[1, 0, -go], [0, 1, 0]])
     else:
-        q, s = L[1 + (pose_ - 1) % 4]; h, w = q.shape[:2]; foot = {1: 271, 2: 228, 3: 184, 0: 138}[pose_] / 2 - 3; fx = w - foot * 6 if False else w - (foot * 6); x = 215 - go + 0; hip = w - (118 * 6 if False else HIP[pose_] * 6); im = comp(im, cv2.warpAffine(q, np.float32([[3.5 / 6, 0, x - hip * 3.5 / 6], [0, 4.75 / 6, 1754 - 243 * 4.75]]), (W, H), flags=cv2.INTER_AREA))
+        q, s = L[1 + (pose_ - 1) % 4]; h, w = q.shape[:2]; foot = {1: 271, 2: 228, 3: 184, 0: 138}[pose_] / 2 - 3; fx = w - foot * 6 if False else w - (foot * 6); x = 215 - go + 0; hip = w - (118 * 6 if False else HIP[pose_] * 6); im = comp(im, cv2.warpAffine(q, np.float32([[3.5 / 6, 0, x - hip * 3.5 / 6], [0, 4.75 / 6, 1754 - 243 * 4.75]]), (W, H), flags=cv2.INTER_AREA) * (1 - ((YY < 1442) & (XX > 304 - go)))[..., None])      # no trousers above the vest's hem beside it
     B = bend(body, ss((1300 - YY) / 300), 215, 1300, 1.2 * math.sin(u * 12)); im = comp(im, B, [[1, 0, -go], [0, 1, bob]]); return SX.lift(N.stuck(im, False))
 HIP = {1: 128, 2: 128, 3: 133, 0: 124}
 def rib(u): return 505 * u if u < .8 else 404 + 505 * (u - .8) + 1500 * (u - .8) ** 2
 def d5_3(u, d):
     body, L, strip = leaver(); im = benny43()[0].copy(); im = sad(im, rotd=keys(u, (0, -2), (.3, -6), (.5, -4)), dx=keys(u, (0, -4), (.3, -12)), dy=keys(u, (.3, 0), (.42, 7)), drop=keys(u, (.25, 0), (.45, 9))); im = comp(im, cv2.warpAffine(strip, np.float32([[1, 0, -rib(1 + u)], [0, 1, 0]]), (W, H))); return SX.crop_ms(SX.lift(N.stuck(im, False)))
 def d5_4(u, d):
-    """they walk in, stop right in front of him, gossip, walk on"""
-    im = benny43()[0].copy(); t_in, t_out = .33, 1.78; f = lambda v: 560 * (t_in - v) if v < t_in else -470 * max(0, v - t_out) ** 1.0
+    """they walk past him gossiping and never stop (30 Dec); quicker in and out, a stroll while he talks"""
+    im = benny43()[0].copy(); t_in, t_out = .33, 1.78; SP = 165.; f = lambda v: SP * (t_out - t_in) + 420 * (t_in - v) if v < t_in else SP * (t_out - v) if v < t_out else -470 * (v - t_out)
     if u < .95: im = benny(im, "lean", cx=672, top=700, deg=keys(u, (0, 5), (.4, 2), (.9, -2)), dy=-9 * abs(math.sin(u * 7)) * (u < .5))
     else: im = sad(im, rotd=keys(u, (.95, 4), (1.2, 1), (1.6, 0), (2, -5)), drop=keys(u, (.95, -4), (1.3, 7)))
-    im = N.stuck(SX.lift(im), True); l = loud("passer", u + .05); cd = codes("passer", "Did you hear about UptimeZ?") if os.path.exists(os.path.join(VO, "passer.wav")) else [""] * 60; c = cd[min(len(cd) - 1, int(u * 30))]; stop = t_in <= u < t_out
+    im = N.stuck(SX.lift(im), True); l = loud("passer", u + .05); cd = codes("passer", "Did you hear about UptimeZ?") if os.path.exists(os.path.join(VO, "passer.wav")) else [""] * 60; c = cd[min(len(cd) - 1, int(u * 30))]; stop = t_in <= u < t_out; g0 = f(u) / 2
     for who, x, h, ft, dl, n in (("woman", 845, 690, 1478, .05, 5 * math.sin(max(0, u - 1.2) * 13) * (1.2 < u < 1.7)), ("man", 610, 650, 1500, 0, 5 * l - 3)):
-        w = WALK[who]; s = h / w["body"]; v = u - dl; gone = -f(v); still = 1 if stop else None; base_ = w["prog"][1] * s; im = walk(im, who, base_ + gone + 40 * w["step"] * s, x - (w["body"] * 0) + 0 + 40 * w["step"] * s + (w["heel"] - w["prog"][1] * 0 - 147) * s * 0 + PX[who], h, ft, head=n if stop else 0, mouth=c if who == "man" and c else None, still=still)
+        w = WALK[who]; s = h / w["body"]; v = u - dl; gone = -f(v); still = None; base_ = w["prog"][1] * s; im = walk(im, who, base_ + gone + 40 * w["step"] * s, x - (w["body"] * 0) + 0 + 40 * w["step"] * s + (w["heel"] - w["prog"][1] * 0 - 147) * s * 0 + PX[who], h, ft, head=n if stop else 0, mouth=c if who == "man" and c else None, still=still)
     s0 = SAY["passer"][1]
     if u < s0 - .07 or u >= t_out: return im
-    pin = (22, 452, 258, 539); return bubble(im, "5.4 %02d" % d, lambda k: (speech.TOP_FIRST.__setitem__(0, False), speech.draw(k, "Did you hear about UptimeZ?", (302, 512, 30), (284, 530), others=[(350, 337, 46), (402, 492, 34)], avoid=[(48, 96, 286, 185), speech_gate.RAIL], aim=(277, 529), pin=pin))[1], [(302, 512, 30), (350, 337, 46), (402, 492, 34)], aim=(277, 529), avoid=[(48, 96, 286, 185)])
+    pin = (22 + g0, 486, 258 + g0, 573); return bubble(im, "5.4 %02d" % d, lambda k: (speech.TOP_FIRST.__setitem__(0, False), speech.draw(k, "Did you hear about UptimeZ?", (302 + g0, 512, 30), (284 + g0, 530), others=[(350, 337, 46), (402 + g0, 492, 34)], avoid=[(48, 96, 286, 185), speech_gate.RAIL], aim=(277 + g0, 529), pin=pin))[1], [(302 + g0, 512, 30), (350, 337, 46), (402 + g0, 492, 34)], aim=(277 + g0, 529), avoid=[(48, 96, 286, 185)])
 PX = dict(man=0, woman=0)
 
 
@@ -423,8 +459,9 @@ def door(): c = DR.load_clean(); return DR.erase_tail(DR.load(), c), c
 def d6_1(u, d): img, c = door(); v = keys(u, (0, 0), (.10, .0), (.80, 1.0)); return cam(DR.frame(min(.995, v ** 1.25), img, c), 1 + .05 * eio(u), 560, 1180)
 @once
 def office():
-    im = G62(); hs = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); don = poly([(735, 1300), (735, 1060), (800, 1040), (905, 1050), (905, 1270), (925, 1330), (905, 1470), (890, 1770), (690, 1790), (700, 1500), (640, 1400), (630, 1290), (690, 1270)], 9); return im, don
-def G62(): return OT.frame()
+    im = G62(); hs = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); don = poly([(735, 1300), (735, 1060), (750, 1010), (840, 1005), (905, 1050), (905, 1270), (925, 1330), (905, 1470), (890, 1770), (690, 1790), (700, 1500), (640, 1400), (630, 1290), (690, 1270)], 9); return im, don
+@once
+def G62(): return curl(OT.frame(), 776, 1078, .66)
 def d6_2(u, d):
     """Ruby and Don talk on the TV; the Client does not take his eyes off it; Don winds the contract in"""
     im, don = office(); out = im.copy(); a = math.sin(2 * math.pi * 2.0 * u); b = math.sin(2 * math.pi * 1.5 * u + 1)
@@ -434,7 +471,7 @@ def d6_2(u, d):
     fl = ss((YY - 1690) / 40) * ss((XX - 730) / 80) * ss((1850 - YY) / 40); out = cv2.remap(out, (XX + fl * 0).astype(np.float32), (YY + fl * 12 * np.sin(XX / 58. + u * 13)).astype(np.float32), cv2.INTER_LINEAR); return cam(out, 1 + .06 * eio(u / 1.5), 520, 880)
 @once
 def hand71():
-    A = cv2.resize(cv2.imread(os.path.join(S2, "runway/reusable/sign-and-pen/p10_first.jpg")), (W, H), interpolation=cv2.INTER_CUBIC); B = rd("office/48_take1.jpg"); z = poly([(395, 1085), (420, 1040), (560, 1020), (640, 985), (790, 975), (815, 1040), (800, 1105), (760, 1126), (625, 1128), (600, 1150), (560, 1185), (470, 1185), (430, 1120)]); m = diffmask(B, A, 24, z, 5, 9); rest = under(B, A, np.where(XX < 648, m, 0)); r = m.copy(); bgm = cv2.dilate((m > .02).astype(np.uint8), np.ones((5, 5), np.uint8))
+    A = cv2.resize(cv2.imread(os.path.join(S2, "runway/reusable/sign-and-pen/p10_first.jpg")), (W, H), interpolation=cv2.INTER_CUBIC); B = rd("office/48_take1.jpg"); z = poly([(395, 1085), (420, 1040), (560, 1020), (640, 985), (790, 975), (815, 1040), (812, 1110), (780, 1142), (700, 1152), (625, 1146), (600, 1160), (560, 1185), (470, 1185), (430, 1120)]); m = diffmask(B, A, 24, z, 5, 9); rest = under(B, A, np.where(XX < 648, m, 0)); r = m.copy(); bgm = cv2.dilate((m > .02).astype(np.uint8), np.ones((5, 5), np.uint8))
     bg = B.copy(); q = (cv2.dilate((np.maximum(z, np.maximum(poly([(372, 1062), (480, 1050), (480, 1192), (372, 1192)]), poly([(560, 1090), (656, 1090), (656, 1165), (560, 1195)]))) > .02).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0) & (XX < 656); bg[q] = A[q]; s, c = surf(); c.move_to(652, 1060); c.line_to(800, 1050); c.line_to(800, 1108); c.line_to(764, 1146); c.line_to(652, 1148); c.close_path(); w_ = B[1150, 690]; c.set_source_rgb(*[float(v) / 255 for v in w_[::-1]]); c.fill(); c.move_to(652, 985); c.line_to(712, 975); c.line_to(706, 1058); c.line_to(660, 1062); c.close_path(); w_ = B[960, 700]; c.set_source_rgb(*[float(v) / 255 for v in w_[::-1]]); c.fill(); bg = over(bg, s); return A, B, bg, layer(B, m)
 def d7_1(u, d):
     """the near hand leaves the armrest, finds the pen blind"""
@@ -457,10 +494,12 @@ def d7_3(u, d):
 def d8_2(u, d):
     hit = .40; v = u - hit; a, b = N.s82(0), N.s82(1); im = a.copy(); s = 0
     if v >= 0:
-        q = round(v * 15); f = {0: .25, 1: 1.14}.get(q, 1.); y0, y1, x0, x1 = 560, 930, 330, 710; bg = np.median(a[545:556, 330:710].reshape(-1, 3), 0); im[y0:y1, x0:x1] = bg; src = b[y0:y1, x0:x1]; h = int((y1 - y0) * f); r = cv2.resize(src, (x1 - x0, h), interpolation=cv2.INTER_AREA); oy = y0 + (y1 - y0 - h) // 2; oy = max(540, oy); im[oy:oy + h, x0:x1] = r[:max(0, H - oy)]
+        q = round(v * 15); f = {0: .5, 1: 1.14}.get(q, 1.); y0, y1, x0, x1 = 560, 930, 330, 710; bg = np.median(a[545:556, 330:710].reshape(-1, 3), 0); im[y0:y1, x0:x1] = bg; src = b[y0:y1, x0:x1]; h = int((y1 - y0) * f); r = cv2.resize(src, (x1 - x0, h), interpolation=cv2.INTER_AREA); oy = y0 + (y1 - y0 - h) // 2; oy = max(540, oy); im[oy:oy + h, x0:x1] = r[:max(0, H - oy)]
         m = np.zeros((H, W), np.float32); cv2.circle(m, (262, 1110), 60, 1, -1, cv2.LINE_AA); z = {0: 1.55, 1: .92, 2: 1.05}.get(q, 1.); im = comp(im, layer(b, m), rot(262, 1110, {0: -14}.get(q, 0), z)); s = {0: 12, 1: -7, 2: 3}.get(q, 0)
         if q < 3: S_, c = surf(); [(c.move_to(262 + (82 + 14 * q) * math.cos(t), 1110 + (82 + 14 * q) * math.sin(t)), c.line_to(262 + (106 + 26 * q) * math.cos(t), 1110 + (106 + 26 * q) * math.sin(t))) for t in np.arange(.3, 6.3, .785)]; c.set_source_rgb(.82, .56, .06); c.set_line_width(9); c.set_line_cap(1); c.stroke(); im = over(im, S_)
-    else: q = 0; s = 0; im = bend(im, np.ones((H, W), np.float32), 520, 300, 1.4 * math.exp(-u * 7) * math.cos(u * 26))
+    else:
+        q = 0; s = 0; im = bend(im, np.ones((H, W), np.float32), 520, 300, 1.4 * math.exp(-u * 7) * math.cos(u * 26))
+    k = 1 - eio(u / hit) if v < 0 else max(0, (v - .14) / .46) ** 1.5 * 1.05; im = V.don_press(im, 286 + 560 * k, 1128 + 520 * k + (10 if 0 <= v < .1 else 0) - 26 * math.sin(math.pi * np.clip((u - .20) / .16, 0, 1)), -.45, 1.75)      # his finger sets the tick (30 Dec)
     return cam(im, 1 + .04 * eio(u), 520, 900, 0, s)
 def d10_1(u, d):
     """she comes back, he waves with everything he has; the wave slows, stops, falls"""

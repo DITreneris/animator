@@ -1,0 +1,22 @@
+"""E04 film v2, sound: v1's effects on their own drawings, the twelve new lines, small foley under the talking shots.
+  python3 e04_sound_v2.py <out.wav>"""
+import os, sys, numpy as np, soundfile as sf
+import e04_film_v2 as F, e04_sound_v1 as S
+A = dict(F.AT); A["2.1"] = A["d1"] - .02; A["4.1p"] = A["4.1b"] - 2.6; A["10.1f"] = A["b5"] + .96 - 1.42
+S.BED = ("e17/e17-bed-2.mp3", .35, 1.0); S.AT = A; S.DUR = F.DUR; S.N_ = int(round(S.SR * F.DUR)); S.VOICES = [(f, shot, at, {"passer": -19.5}.get(f, -19.0)) for shot, L in F.SAY.items() for f, t, at in L]
+def more(add, A):
+    X = S.X; W = lambda d, t, v: add_(X.whoosh(d), t, v)
+    add_ = lambda x, t, v: add(FX[0], x, t, v)
+    W(.16, A["b1"] + .18, -31); add_(X.rustle(.2), A["b1"] + .30, -33); add_(X.pop(620), A["d1"] + .20, -25); add_(S.thud(170, .14), A["b2"] + .20, -25); W(.2, A["d2"] + .08, -33); W(.24, A["d2"] + F.SAY["d2"][1][2] - .10, -29); W(.2, A["b3"] + .08, -29); add_(S.thud(170, .14), A["b3"] + 1.08, -27)
+    add_(X.rustle(.25), A["b4"] + .66, -31); add_(X.key(), A["d3"] + 1.16, -31); add_(X.rustle(.2), A["d4"] + .02, -33); add_(S.thud(170, .14), A["b5"] + 1.0, -28)
+FX = [None]
+def longer(m, out=38.0, lo=6.0, hi=30.0):
+    """the bed goes back once where it sounds the same: the best match of the 1.5 s before `out`, joined over 60 ms"""
+    k = 8; a = m[::k]; r = S.SR // k; q = a[int((out - 1.5) * r):int(out * r)]; w = a[int(lo * r):int(hi * r)]; import scipy.signal as sg; c = sg.fftconvolve(w, q[::-1], mode="valid"); e = np.sqrt(np.convolve(w ** 2, np.ones(len(q)), mode="valid") + 1e-9); i = int(np.argmax(c / e)); back = int(lo * S.SR) + i * k + len(q) * k; o = int(out * S.SR); f = int(.06 * S.SR); t = np.linspace(0, np.pi / 2, f)
+    print("bed: %.2f s goes back to %.2f s, match %.2f" % (out, back / S.SR, float((c / e)[i] / np.sqrt((q ** 2).sum())))); return np.r_[m[:o], m[o:o + f] * np.cos(t) + m[back:back + f] * np.sin(t), m[back + f:int(42.4 * S.SR)]]
+S.LONG = longer
+if __name__ == "__main__":
+    def M_(add, A_):
+        import inspect; fr = inspect.currentframe().f_back; FX[0] = fr.f_locals["fx"]; more(add, A_)
+    S.MORE = M_; mix, vo, fx, mus, spans, log = S.build(True); sf.write(sys.argv[1], mix.astype(np.float32), S.SR, subtype="FLOAT"); L = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+    for f, a, b in spans: i, j = int(a * S.SR), int(b * S.SR); print("%-8s %.2f-%.2f voice %.1f music %.1f effects %.1f" % (f, a, b, L(vo[i:j]), L(mus[i:j]), L(fx[i:j])))
