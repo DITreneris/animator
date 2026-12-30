@@ -119,7 +119,7 @@ The story as filmed (it replaces the plans in `next/4-the-photo-*`): Ruby, close
 | 3. Pictures | `CLIP=<Crisis Management clip frames> python3 wom_04_film.py`: 805 frames, 24 fps, in `/tmp/v54/film`; `--only 10,11` some of them; `JOBS=1` if memory runs out |
 | 4. Sound | `MUSIC=both python3 wom_04_sound.py DRAFT.mp4` |
 | 5. Final | `python3 wom_04_film.py --master`, `python3 wom_04_master_v1.py OUT.mp4`: 1080x1920, 30 fps, 1008 frames |
-| 6. Covers | `cover_photo_v1.py` (the wig raised), `cover_photo_v2.py` (the wig off) |
+| 6. Covers | `cover_photo_v1.py` (the wig raised), `cover_photo_v2.py` (the wig off); first `wom_00_ruby_v1.py` and `wom_00_ruby_v2.py`, which make `board/ruby/` (not in git) |
 
 Parts: `wom_04_mouths.py` a mouth for every sound from the clips' own frames, `wom_04_dive.py` the camera into and out of Ruby, `wom_04_hop.py` the wig, `wom_04_strip.py` the news strip and LIVE, `wom_04_scene.py` and `wom_04_vale_*.py` the painting shot, `wom_04_bag_clip.py` the bag, `wom_04_open.py` the room with the TV.
 **Reusable:** clip 54d, bald Cain pushes a bag and slips away (good frames 1–36, 40–60, 98–127, 146–160; between them the arms and the bag grow); Vale paints (54b); Cain frightened, relieved, offended, his wig flies off, bald (54c); `wom_04_mouths.py` as a method (`docs/rules-lipsync.md` 3c).
