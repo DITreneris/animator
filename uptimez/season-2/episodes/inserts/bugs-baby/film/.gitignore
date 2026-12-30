@@ -1,0 +1,11 @@
+pov/
+mz/
+grp/
+rep/
+view/
+__pycache__/
+*.mp4
+*.wav
+!sfx/crowd.wav
+local/*
+!local/README.md
