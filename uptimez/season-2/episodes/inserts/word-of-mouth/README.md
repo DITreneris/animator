@@ -114,6 +114,7 @@ The story as filmed (it replaces the plans in `next/4-the-photo-*`): Ruby, close
 | Step | Command (in this folder) |
 |---|---|
 | 1. Clips to frames | Tomas's three Gemini clips, not in git, as `%04d.png`: Vale 54b in `/tmp/v54/f`, Cain 54c in `/tmp/v54c/f`, bald Cain with the bag 54d in `/tmp/v54d/f` (`gemini_generated_video_fa718e93`, `_f5977316`, `_3ba6678d.mp4`); orders and results in `../../../gemini-orders/50_official_photo.txt` |
+| 1b. Ruby | Tomas's clip `gemini_generated_video_ff3d4ba3.mp4` (not in git) as `%04d.png`, then `python3 wom_zoe_ruby_sleeves.py <those frames> wom_zoe/ruby_clip 15 108`: her canon short sleeves; without `wom_zoe/ruby_clip/` the film does not start |
 | 2. Voices | `wom_04_voices.py`, `wom_04_phones.py`; the wavs in `voices04/` are the picked ones |
 | 3. Pictures | `CLIP=<Crisis Management clip frames> python3 wom_04_film.py`: 805 frames, 24 fps, in `/tmp/v54/film`; `--only 10,11` some of them; `JOBS=1` if memory runs out |
 | 4. Sound | `MUSIC=both python3 wom_04_sound.py DRAFT.mp4` |
