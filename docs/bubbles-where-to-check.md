@@ -8,7 +8,7 @@ The picture of the place table is [`uptimez/the-blueprint/rough_work/canon/bp_ca
 
 | Question | Open |
 |---|---|
-| Which place (`side`, `reframe`, `overhead`, `above`, `card`) | [`rules-bubbles.md`](rules-bubbles.md), the place table. Reply with the row before drawing. A place that is not in the table stops the work |
+| Which place (`side`, `reframe`, `overhead`, `above`, `below`, `strap`, `card`, `shout`, `pitch`) | [`rules-bubbles.md`](rules-bubbles.md), the place table. Reply with the row before drawing. A place that is not in the table stops the work |
 | The pixels (tail 10–20, safe rects, rail, type 26, `MAX_W` 220) | `uptimez/src/speech_gate.py`. A 1920×1080 review is device pixels. Divide by 2 |
 | Draw a new episode | `speech.draw` in `uptimez/src/speech.py` |
 | Did the drawing pass | `speech_gate.check` on the pixels. Coordinates the drawer just returned do not count |
@@ -39,7 +39,7 @@ The search was 2D animation speech bubbles, Python, GitHub, best practices. High
 | [miya805843/ComfyUI-Speech-Bubble](https://github.com/miya805843/ComfyUI-Speech-Bubble), created 23 Oct 2026 | Pillow on a finished image. Ellipse, rounded rectangle, thought, shout. Drawn at 2× and scaled down with Lanczos |
 | [ahmet360/manga-studio](https://github.com/ahmet360/manga-studio) | A script line `speaker \| text \| position \| type`. The image model is told not to paint the words |
 | [andfrom/diletteri](https://github.com/andfrom/diletteri) | SVG letters flowed inside an oval, a cloud, or a rectangle |
-| `speech.draw` | The words are already Cairo on the frame. Lilita One, size 26, widest row 220 |
+| `speech.draw` | The words are already Cairo on the frame. Lilita One; a new film calls `speech.series_look()` first: size 30, widest row 300 |
 
 ### Where the box sits
 
@@ -72,7 +72,7 @@ A search for `speech bubble python github` returns the finders. A search for `ma
 1. Name the place from [`rules-bubbles.md`](rules-bubbles.md) and reply with the row.
 2. Measure the wall beside the mouth, in user pixels, against the other heads as they were drawn.
 3. Measure the mouth under the hair crown. More than 20 px and `above` is not available on that camera. On Blueprint PUSH, Sofía's mouth is 53 px under the crown.
-4. If that wall cannot hold the line in at most three rows at size 26 and `MAX_W` 220, the place is `reframe`. A painted size under 26 is that squeeze.
+4. If that wall cannot hold the line in at most three rows at the film's size (30 and `MAX_W` 300 with `series_look()`), the place is `reframe`. A painted size under it is that squeeze.
 5. One still, full size, and a crop of the joint between the box and the tail, before any render. In that crop the tip is on skin.
 6. `speech_gate.check` on the pixels. A clear gate is not a pass while the tip sits on a prop on the cheek, a named card sits on hair outside the face circle, or the painted size is under 26.
 

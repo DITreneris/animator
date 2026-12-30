@@ -8,23 +8,27 @@ A map of every document in `uptimez/`, so a person, worker or agent can find the
 |---|---|---|---|
 | 0 | [`CANON.md`](CANON.md) | **Where the current canon is:** scenes (the set pages and locked stills), character looks, the hand class sheet with how a row changes, and speech bubbles | Map. The page it links wins |
 | 0b | [`HANDS.md`](HANDS.md) | **One-screen hands on-ramp for agents:** name the job row, `canon_enforce.setup()`, still before render, picture pass. Stops the “copy the episode drawer / skip setup” path | Process. Rules page wins on shapes |
-| 1 | [`STORYLINE.md`](STORYLINE.md) | **The series bible (v3.5).** Premise, world rules (why Find returns 0), the four leads (want, private lie, contradiction, silent reaction, moral line), the supporting cast, relationships, Season 1 in four acts (including physical *Civil War*), episode rules, canon locks | **Canon.** Overrides anything older |
+| 1 | [`STORYLINE.md`](STORYLINE.md) | **The series bible (v4.1).** Premise, world rules (why Find returns 0), the four leads (want, private lie, contradiction, silent reaction, moral line), the supporting cast, relationships, Season 1 in four acts (including physical *Civil War*), episode rules, canon locks | **Canon.** Overrides anything older |
 | — | [`series/production-process.md`](series/production-process.md) | v1, current (22 Nov): how an episode goes from script to final film; stages, checks, Tomas's five stops, version budgets | Process |
 | — | [`gates-v2-plan.md`](gates-v2-plan.md) | v1 (23 Nov): the four measured gates (`src/gates_os.py`) — **GV** shot variety, **GP** proportions, **GD** depth and volume, **GH** hands | Gates |
 | 2 | [`CLAUDE.md`](CLAUDE.md) | **How to work here:** gates, production rules, QA, rules for bubbles and tails, how Tomas wants decisions asked | Process |
 | 3 | [`README.md`](README.md) | Cast table, brand, every episode (synopsis + files + how it's built) | Episode facts |
 | 4 | [`../docs/rules-hands-and-phones.md`](../docs/rules-hands-and-phones.md) | The hand for every film: one job table (`quiet`, `point`, `grab`, `clutch`, `pinch`, `phone_grip`, …), then the drawing rules. History stays at the bottom. A new job is a new row on this page. New scripts enter through `src/canon_enforce.py` | Craft rules |
-| 4b | [`../docs/rules-bubbles.md`](../docs/rules-bubbles.md) | The speech bubble for a new episode: one place table (`side`, `reframe`, `overhead`, `above`, `card`), then the drawing. `speech.draw` and `speech_gate`. A new place is a new row on this page | Craft rules |
+| 4b | [`../docs/rules-bubbles.md`](../docs/rules-bubbles.md) | The speech bubble for a new episode: one place table (`side`, `reframe`, `overhead`, `above`, `below`, `strap`, `card`, `shout`, `pitch`), then the drawing. `speech.draw` and `speech_gate`. A new place is a new row on this page | Craft rules |
 | 4c | [`../docs/bubbles-where-to-check.md`](../docs/bubbles-where-to-check.md) | Where an agent checks a bubble: the rules page, `speech.draw`, `speech_gate`, then the 27 Nov outside sources. The rules page wins | Map |
 | 4d | [`../docs/rules-legs.md`](../docs/rules-legs.md) | The legs for a UptimeZ walk: one job table (`stand`, `front`, `side`, `onto a mark`, `under`, `off the frame`), then the picture in [`the-blueprint/rough_work/pic_legs/`](the-blueprint/rough_work/pic_legs/). A new job is a new row on this page. The pass is the PNG and a stance foot at 0 px of slide | Craft rules |
 | 5 | [`../docs/lessons.md`](../docs/lessons.md) | What went wrong before and the rule it produced, by episode | Craft rules |
 | 6 | [`../docs/sessions.md`](../docs/sessions.md) | Work log for the whole repo: what each session made and what's in the repo | History |
 
+## Season 2, *On the House*
+
+Start at [`season-2/README.md`](season-2/README.md): every film, its state, the order, which page to trust. What already exists to reuse: [`season-2/REUSABLES.md`](season-2/REUSABLES.md). How a film is made: [`season-2/FILM-PROCESS.md`](season-2/FILM-PROCESS.md). Teasers: [`bloopers/s2-teasers/README.md`](bloopers/s2-teasers/README.md).
+
 ## Series development
 
 | Document | Contents |
 |---|---|
-| [`STORYLINE.md`](STORYLINE.md) | v3.5, current (28 Nov): only the sitting CEO can hand over the throne, row 16 *Approved.*; v3.4 (23 Nov): *Civil War* made physical ($49,999 throne, floor tape line, 0:01 physical joke); v3.3 (22 Nov): Act D *Civil War* (episodes 13–17); v3.2 (17 Nov): Act B around the blueprint |
+| [`STORYLINE.md`](STORYLINE.md) | **v4.1, current (22 Dec):** the shorts between the season 2 episodes and their people; v4.0 (21 Dec): season 2; v3.5 (28 Nov): only the sitting CEO can hand over the throne, row 16 *Approved.*; v3.4 (23 Nov): *Civil War* made physical ($49,999 throne, floor tape line, 0:01 physical joke); v3.3 (22 Nov): Act D *Civil War* (episodes 13–17); v3.2 (17 Nov): Act B around the blueprint |
 | [`series/front-desk-set.md`](series/front-desk-set.md) | The front desk set v4: zones A/B/C, depth, home positions, the way out from behind the counter, camera setups S1–S6; the room from episode 10 on. **9:16 only** |
 | [`bloopers/README.md`](bloopers/README.md) | The four throne bloopers after E17 (window, TV, carousel, armrest): scripts, covers, what is not in git |
 | [`payday/README.md`](payday/README.md) | *Payday* with the UptimeZ cast (23 Dec): one loop in two versions, the whole building and the walking camera; plus *Payday POV* (24 Dec), Sofía's lift; code, build, what is not in git |

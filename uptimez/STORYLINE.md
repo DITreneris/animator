@@ -207,7 +207,7 @@ the press room, the terrace, the ring (in the Pam-Cat room), the cell and the ca
 | 01 | *Breaking* (released) | Ruby reports Don dead live; the restored Don waves behind her |
 | 02 | *Risen* | her interview makes Don a star (the halo slips); Mom sees him alive on the hall TV: "DONNIE!" |
 | 03 | *The Terrace* | the terrace war; Ruby's soaked return; she pours to camera |
-| 04 | *The First Contract* | the sale in full, once (the template); Father sees Sofía rehearse the spoon flick |
+| 04 | *The First Contract* | the sale in full, once (the template). Father seeing Sofía rehearse the spoon flick is a short of its own after E07 (D109) |
 | 05 | *Mentioned* | MENTIONED 0 → 1; Don stamps his own forehead |
 | 06 | *Same Again* | sale two; the handshake holds while Pam stands by Don; the Client sees Sofía hand back the sheet blank |
 | 07 | *The Counter* | *THE CUSTOMER*: a thousand mentions, one person |

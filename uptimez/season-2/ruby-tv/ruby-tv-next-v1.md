@@ -1,6 +1,8 @@
 # Ruby TV: the next three films (v1)
 
-> *The Debate* is now made in its own chat from another concept, with the money bag (Tomas, 27 Dec; branch `uptimez-s2-ruby-tv-debate`). §4 here is history; films 1 and 2 stand as proposals.
+> **30 Dec: *Mom Is Leaving* is finished** ([release](07-mom-leaving/mom-leaving-release.md)), with guards who carry her out, not as in §2, which is history. Only film 2, *But.*, is still a proposal.
+
+> *The Debate* is now made in its own chat from another concept, with the money bag (Tomas, 27 Dec; branch `uptimez-s2-ruby-tv-debate`). It is finished too; §4 here is history.
 
 Paper only. **Every title, line and beat here is a proposal** unless it says **his** (Tomas's pick). Nothing is drawn yet; the pictures named were looked at.
 Paths start at `uptimez/season-2/`. `R/` = `runway/reusable/`. `[MG]` = in `R/ruby-mom/`, on main since 27 Dec. `[P]` = Project doc, folder `claude/`.
