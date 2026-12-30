@@ -73,7 +73,7 @@ def d61(u, d):
 # ---------------------------------------------------------------- the office: it lands, the Client does not look
 HIT, LAND, N62 = 8, 14, 23
 def d62(u, d):
-    import e04_film_v2 as F; bg, L = F.don62(); keep, kc = M.office, M.cam; M.office = lambda: (bg, np.zeros((H, W), np.float32)); M.cam = lambda im, *a, **k: im; kb = M.bend; M.bend = lambda b, w, px, py, *a: b if (px, py) == (520, 1010) else kb(b, w, px, py, *a)      # the Client is a rock (Tomas 30 Dec: his sway threw him out)
+    import e04_film_v2 as F, e04_tv_live_v1 as TV; bg, L = F.don62(); bg = TV.screen(bg, d); bg[1392:1452, 850:914] = bg[1392:1452, 914:915]; keep, kc = M.office, M.cam; M.office = lambda: (bg, np.zeros((H, W), np.float32)); M.cam = lambda im, *a, **k: im; kb = M.bend; M.bend = lambda b, w, px, py, *a: b if (px, py) in ((520, 1010), (330, 600), (590, 600)) else kb(b, w, px, py, *a)      # the Client is a rock (Tomas 30 Dec: his sway threw him out); the TV plays a real clip, no still is swayed
     try: im = M.d6_2(u, d)
     finally: M.office, M.cam, M.bend = keep, kc, kb
     t = d; q = keys(t, (0, 70), (1, 78), (2, 66), (3, 84), (4, 104), (6, 30), (HIT, 14), (HIT + 1, 74), (HIT + 3, 40), (HIT + 6, 0), (LAND, -2), (LAND + 1, 14), (LAND + 3, 0)); nod = keys(t, (HIT, 0), (HIT + 1, 26), (HIT + 3, 8), (HIT + 5, 0)); w = ss((1462 - YY) / 400); wn = ss((1230 - YY) / 40)
