@@ -17,4 +17,6 @@ Four 9:16 loops set after *The Big Bang* (E17), round Don's throne with the REVI
 
 **Not in git, needed for a full rebuild:** the Runway takes A, B, C (`.mp4`), the song, Tomas's letter clips and the office photo (read from `/mnt/user-data/uploads`), the unpacked frames of `UptimeZ_sting_9x16_alpha.mov` (`/tmp/t/sa`). The covers, stills and boards rebuild from git plus a DITreneris/uptimez checkout; `cover_blp.py` and `blp_3r.py` also take the three takes as arguments.
 
+Season 2 teasers (30 Dec), which end on bloopers and use the same letters: `s2-teasers/README.md`.
+
 Next: Sofía in the lift (postponed by Tomas, 22 Dec).
