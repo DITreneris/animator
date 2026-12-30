@@ -8,6 +8,7 @@
 | Acting gate (40 needed) | 51 % | 41 % |
 | Cover | `covers/cover_her_version_1A.png`, I STAYED CALM. | `covers/cover_good_aim_2C.png`, I FORGIVE HER. |
 
+- **`tools/animation_check.py`:** F1, F3, M1, M2, M4 and L pass on both. F2 fails: it counts every change of drawing as a jump (15 drawings a second); the ones opened were no fault.
 - **Not done:** a person who has not seen the films; the mouth gate (M3) was not run.
 - **Order:** after *The Terrace*; part 1 first, then part 2.
 

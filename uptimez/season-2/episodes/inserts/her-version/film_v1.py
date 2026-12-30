@@ -120,7 +120,12 @@ def vmouth(name, d):
 @once
 def base24(): return cv2.imread(LIB + "ruby_library/ruby_R24.png")
 def host_(name, d): a = base24().copy(); a[:1300] = rlid(rlips(a[:1300].copy(), name, d), bl(d, 1, 19)); e = M.code(name, d)[1]; dy = 0.; a = cv2.warpAffine(a, np.float32([[1, 0, 0], [0, 1, dy]]), (W, H), borderMode=cv2.BORDER_REPLICATE); return cv2.resize(a[20:790, 60:830], (372, 372), interpolation=cv2.INTER_AREA)
-def narr(im, name, d): x, y = 40, 1064; im = im.copy(); im[y - 10:y + 382, x - 10:x + 382] = (28, 14, 176); im[y:y + 372, x:x + 372] = host_(name, d); w = BV.rtvcap_w(TXT[name]); dx = int(434 + w / 2 - 540); return np.roll(rtvcap.cap(np.roll(im, -dx, 1).copy(), "", TXT[name]), dx, 1)
+def narr(im, name, d): x, y = 40, 1064; im = im.copy(); im[y - 10:y + 382, x - 10:x + 382] = (28, 14, 176); im[y:y + 372, x:x + 372] = host_(name, d); w = BV.rtvcap_w(TXT[name]); dx = int(434 + w / 2 - 540); o = np.roll(rtvcap.cap(np.roll(im, -dx, 1).copy(), "", TXT[name]), dx, 1); return o if name == "there" else clear(im, o)      # "there" is made smaller with its TV
+def clear(bare, im, end=936):
+    """a card that reaches the app's buttons (x > 940) is made a touch smaller, its left foot stays (30 Dec: "She attacked me!" was 17 px over)"""
+    y, x = np.where(np.abs(im.astype(int) - bare).max(2) > 0); x0, x1, y0, y1 = x.min(), x.max() + 1, y.min(), y.max() + 1
+    if x1 <= end: return im
+    k = (end - x0) / (x1 - x0); q = cv2.resize(im[y0:y1, x0:x1], (end - x0, round((y1 - y0) * k)), interpolation=cv2.INTER_AREA); o = bare.copy(); o[y1 - len(q):y1, x0:end] = q; return o
 # the takes' old white contract is wiped off the table (E03's folder says CEO: SIGN HERE)
 def _wipe_shout():
     a = TV.base("shout"); m = cv2.dilate(cv2.fillPoly(np.zeros((H, W), np.uint8), [np.int32([(107, 1234), (160, 1193), (396, 1280), (322, 1334)])], 1), EL(21)); m = cv2.GaussianBlur(np.float32(m), (0, 0), 2); t = cv2.GaussianBlur(np.median(a[:, 425:455], 1).astype(np.float32), (1, 15), 0); f = a.copy(); f[:, :460] = t[:, None].astype(np.uint8); a[:] = mix(a, f, m)
