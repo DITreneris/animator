@@ -28,7 +28,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 |---|---|---|
 | *Get Me This Client* (#0) · *Vote for Cain* · *A Star for You* · *Be My Guest* · *Dr. Otto* (#1) | **closed**, all five | its `README.md` and `scripts/` |
 | *Toothgate* (#2) | **closed** | its `README.md` |
-| *Good Investment* (Dad and his marionettes, 18.5 s loop) | **closed** (30 Dec, cover A), **not on main yet**: PR #357 | branch `uptimez-s2-good-investment`, `good-investment-release.md` in this folder there |
+| *Good Investment* (Dad and his marionettes, 18.5 s loop; after DJ Jay 2, *proposal*) | **closed** (30 Dec, cover A) | `good-investment-release.md` |
 | *Crisis Management* (#3) · *Anonymous* · *The Official Photo* (#4) | **closed** (30 Dec; the last one with cover A2) | its `README.md` |
 | *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | `next/` |
 | *BAGELS* | script v1 | `scripts/wom-03-bagels-script-v1.md` |
@@ -117,9 +117,7 @@ A later pick by Tomas beats every page here. After that:
 
 Compared by content, not by commit count: a squash merge leaves an old branch looking ahead.
 
-| Branch | What main lacks | State |
-|---|---|---|
-| `uptimez-s2-good-investment` | *Good Investment* | finished, PR #357, waits for Tomas's word |
+No season 2 branch holds finished work that main lacks (30 Dec, evening).
 
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.
 Every other `uptimez-s2-*` and `uptimez-season-2*` branch, and `uptimez-payday*`, is fully in main.
