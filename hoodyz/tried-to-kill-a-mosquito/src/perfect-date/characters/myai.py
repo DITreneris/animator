@@ -13,14 +13,14 @@ import eva as E
 EYE = hx('33bfff'); VISOR = hx('0b1020'); EARS = (.62, .65, .72); CHEST = (.82, .86, .93); PINK = hx('ff5c8a')
 SHOULDER = (72, 112); L1 = L2 = 68; ARM_W = 24; HAND_R = 21
 NECK = (0, 85)                       # the head tilts about this point
-LIMITS = dict(shoulder=(0, 165), elbow=(-140, 140), tilt=(-15, 15))
+LIMITS = dict(shoulder=(0, 165), elbow=(0, 140), tilt=(-15, 15))
 # pose = (shoulder angle, elbow bend) in degrees. Shoulder: 0 = arm straight down, 90 = straight out to the side,
-# 180 = straight up. Elbow: bend relative to the upper arm; + lifts the forearm outward/up, - folds it back across the body.
+# 180 = straight up. Elbow: bend relative to the upper arm; + lifts the forearm outward/up. Inward folds are refused.
 POSES = {
     'down':  (10, 4),     'hold':  (34, 8),     'hold2': (100, 10),
     'offer': (78, 22),    'give':  (52, 58),    'wave':  (100, 78),
-    'wait':  (68, 74),    'up':    (150, 18),   'hip':   (42, -104),
-    'chest': (34, -128),
+    'wait':  (68, 74),    'up':    (150, 18),   'hip':   (42, 104),
+    'chest': (34, 128),
 }
 
 def arm_points(q, pose):
@@ -56,13 +56,26 @@ def eyes(c, mode, look=(0, 0)):
             c.move_to(0, 18); c.curve_to(-30, -2, -18, -30, 0, -12); c.curve_to(18, -30, 30, -2, 0, 18); c.close_path()
             c.set_source_rgb(*PINK); c.fill(); c.restore()
 
+LOG = None
+
+
 def hand(c, x, y, t2, q, open_=False):
-    """Round mitt; the thumb nub sits off the forearm's line, so it turns with the wrist."""
-    if open_: ell(c, x, y, HAND_R + 3, HAND_R + 7)
-    else: ell(c, x, y, HAND_R, HAND_R)
-    fs(c, WHITE, 6)
-    tx, ty = x + q * math.cos(t2) * 18 - q * math.sin(t2) * 6, y - math.sin(t2) * 18 * q * q - math.cos(t2) * 6
-    ell(c, tx, ty, 9, 9); fs(c, WHITE, 5)
+    """Fist or open palm with a thumb. A plain disc is not a hand."""
+    kind = 'open' if open_ else 'fist'
+    if LOG: LOG('ai', kind)
+    c.save(); c.translate(x, y); c.rotate(t2)
+    if open_:
+        for i, yy in enumerate((-12, -4, 4, 12)):
+            rr(c, 6, yy - 3.4, 16 - abs(i - 1.5) * 2, 7, 3); fs(c, WHITE, 4)
+        rr(c, -16, -16, 28, 32, 10); fs(c, WHITE, 5)
+        c.save(); c.translate(-2, q * 16); c.rotate(q * .9); rr(c, -3, -4, 18, 8, 4); fs(c, WHITE, 4); c.restore()
+    else:
+        rr(c, -16, -15, 32, 30, 11); fs(c, WHITE, 5)
+        c.set_source_rgb(*INK); c.set_line_width(3)
+        for yy in (-6, 1, 8):
+            c.move_to(6, yy); c.line_to(14, yy); c.stroke()
+        ell(c, -3, q * 14, 8, 6); fs(c, WHITE, 4)
+    c.restore()
 
 def arm(c, q, pose, prop=None):
     s_, e_, h_, t2 = arm_points(q, pose)

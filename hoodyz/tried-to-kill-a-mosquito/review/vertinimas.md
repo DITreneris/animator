@@ -97,6 +97,14 @@ Both call F435 a deliberate hit. Viewer E kept 5 of 5 beats. Viewer F kept 4 of 
 
 The idle blink now sits at F059–F064, after “Get it.” The cheek-show finger reaches the slap print and leaves the mark clear. After the shared grip the paddle rides Hoody’s breath, except on the swing and F435. The torso scales from the hem. `continuity.py` declares the story snaps and the README command exits 0 on the shipped Clean. Loop, named hold, and F435 stay locked.
 
+## Anatomy repair
+
+Hoody and MY AI hands are now fists, open palms, points, grips or the slap. Elbows stay outward. MY AI elbow keys stay at or above zero. `src/anatomy.py` fails closed on inward elbows, blob hands, crushed inner angles and over-reach. The named hold drawing changed with the new hands. F000 still matches F479. F435 still lands on the visor. G7 remains Tomas’s watch of Clean, sound off, phone upright.
+
+## Anatomy review repairs
+
+Hand keys now stay outside the shoulder fold, so the huddle and the cheek-show no longer pop when a runtime clamp used to push them. The free hand rises over the far shoulder and points at the slap print on F418. The swing stays inside reach on F433–F434 and still lands on F435. The paddle grip is drawn once. MY AI spin arms keep outward elbows and readable fists. `src/anatomy.py` now checks both Hoody hands, knuckle ink on the drawn fists, a minimum reach of 80, and the spin. The named hold drawing changed with the single grip. F000 still matches F479. F435 still lands on the visor. G7 remains Tomas’s watch of Clean, sound off, phone upright.
+
 ## Kur pritaikytos ankstesnių filmų pamokos
 
 - [Perfect Date](https://github.com/DITreneris/animator/blob/2c2d618f2ad83e033c075eb4f15d6cd9e264b60c/hoodyz/perfect-date/README.md#L50) padėjo pasirinkti akių judesį kaip sprendimo ženklą.

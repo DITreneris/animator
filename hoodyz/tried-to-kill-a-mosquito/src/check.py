@@ -61,16 +61,18 @@ def report(out, video_dir=None):
     assert g.look(406)[1]<-16 and g.look(414)==(17,0) and g.look(419)==(17,0)
     assert g.manpose(406)[2]<-8 and g.manpose(414)[2]>12 and g.manpose(425)[2]>14
     assert g.manpose(418)[2]>20 and 70<math.dist(g.farhand(419),g.cheek(419))<86
-    tip=g.farhand(419)
-    cheek=g.cheek(419)
-    reach=(tip[0]+48*(cheek[0]-tip[0])/math.dist(tip,cheek),tip[1]+48*(cheek[1]-tip[1])/math.dist(tip,cheek))
-    assert math.dist(reach,cheek)<36
+    assert math.dist(g.farhand(417),g.cheek(417))>100
+    assert math.dist(g.point_tip(419),g.cheek(419))<36
     assert g.farhand(414)[1]>1280 and g.farhand(425)[1]>1280
     assert g.lids(49)<.1 and g.lids(61)>.9
     assert all(g.life(f)==0.0 for f in list(range(0,36))+list(range(425,433))+list(range(465,480)))
     assert g.hoodyhand(292)==T.tail(292) and g.carry(435)==0
-    for f in range(298,433):
+    for f in range(298,435):
         assert abs(g.hoodyhand(f)[1]-(T.tail(f)[1]+g.carry(f)))<1e-6
+    for f in (433,434):
+        xx,yy,_=g.manpose(f)
+        reach=math.dist((xx+72,yy+172),g.hoodyhand(f))
+        assert 80<=reach<=g.HOODY_REACH
     assert g.blade(414,-1)[1][1]-g.blade(425,-1)[1][1]>90
     assert g.bugxy(406)==(714,642) and all(g.bugxy(f)[0]>=780 for f in range(414,436))
     assert abs(g.blade(425,-1)[1][0]-T.X)<40

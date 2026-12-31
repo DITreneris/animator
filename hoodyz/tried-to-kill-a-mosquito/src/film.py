@@ -14,6 +14,15 @@ W,H=1080,1920
 ink='12152C';nav='1A2A4C';cold='101633';white='FFFFFF';cream='FFF2D7';skin='FFDCB9';hair='402219';blue='32C0FF'
 gold='FFCC35';teal='46BDB6';red='FF242F';light='E5F5FF'
 C=None
+FRAME=0
+HANDLOG=[]
+ARMLOG=[]
+HOODY_REACH=248
+AI_REACH=136*T.S+2
+def note_hand(who,kind):
+ HANDLOG.append((FRAME,who,kind))
+def note_arm(who,sh,hd,maxlen):
+ ARMLOG.append((FRAME,who,hypot(hd[0]-sh[0],hd[1]-sh[1]),maxlen,sh,hd))
 def col(c,a=1):C.set_source_rgba(*K.hx(c),a)
 def finish(c=None,w=0,st=ink,a=1):
  if c:
@@ -388,7 +397,11 @@ def bones(p,q,u,v,bend):
  d=min(u+v-.01,max(abs(u-v)+.01,r));nx,ny=dx/r,dy/r
  a=(d*d+u*u-v*v)/(2*d);h=sqrt(max(0,u*u-a*a))*bend
  return p[0]+nx*a-ny*h,p[1]+ny*a+nx*h
-def sleeve(p,q,bend=1):
+def outward_bend(p,q,bodyx):
+ e1=bones(p,q,108,109,1);e2=bones(p,q,108,109,-1)
+ return 1 if abs(e1[0]-bodyx)>=abs(e2[0]-bodyx) else -1
+def sleeve(p,q,bend=None,bodyx=None):
+ if bend is None:bend=outward_bend(p,q,p[0] if bodyx is None else bodyx)
  a=atan2(q[1]-p[1],q[0]-p[0]);wrist=(q[0]-19*cos(a),q[1]-19*sin(a))
  elbow=bones(p,wrist,107,105,bend);u=atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])
  wrist=(q[0]-14*cos(u),q[1]-14*sin(u))
@@ -400,26 +413,49 @@ def sleeve(p,q,bend=1):
  rr(-56,-30,42,60,10,'293D69',7)
  line([(-44,-19),(-44,19)],4,'455A86')
  pop()
- return m.degrees(u)
-def wrap(x,y,d,f,strength=1):
- # An overlapping thumb and fingertips encompass the shaft as a single hand.
- grip=pulse(f,351,358,368) if strength>=.5 else 0
- put(x,y,d,1+.11*grip,1-.10*grip)
- if strength<.5:
-  path([(-24,17),(-42,-3,-23,-38,-2,-27),(9,-43,26,-32,23,-19),(36,-26,45,-8,32,1),(26,16,5,39,-24,17)],skin,6)
- else:
-  rr(-34,-26,66,54,23,skin,7)
-  for xx in (-10,6,20):
-   path([(xx-7,24),(xx-10,15,xx-7,10,xx-6,9)],None,4)
-  path([(-30,-1),(-47,-16,-31,-36,-12,-30),(2,-29,17,-13,7,-4),(-1,4,-12,-8,-18,-7)],skin,6)
+ note_arm('hoody',p,q,HOODY_REACH)
+ return m.degrees(u),elbow
+def fist(x,y,d,sc=1):
+ note_hand('hoody','fist')
+ put(x,y,d,sc)
+ rr(-22,-18,40,36,13,skin,6)
+ for yy in (-7,1,9):
+  line([(8,yy),(18,yy)],3.2)
+ put(-3,16,18)
+ rr(-4,-5,22,10,5,skin,5)
+ pop();pop()
+def open_palm(x,y,d,sc=1):
+ note_hand('hoody','open')
+ put(x,y,d,sc)
+ for i,yy in enumerate((-14,-5,5,14)):
+  rr(6,yy-4,22-abs(i-1.5)*3,8,4,skin,5)
+ rr(-16,-18,32,36,12,skin,6)
+ put(-2,18,20)
+ rr(-3,-5,20,10,5,skin,5)
+ pop();pop()
+def grip(x,y,d,f,strength=1):
+ # Fist around the shaft: knuckles on the far side, thumb across the near side.
+ note_hand('hoody','grip')
+ k=pulse(f,351,358,368) if strength>=.5 else 0
+ put(x,y,d,1+.11*k,1-.10*k)
+ rr(-24,-20,46,40,14,skin,6)
+ for yy in (-8,1,10):
+  line([(10,yy),(20,yy)],3.2)
+ path([(-8,-16),(-28,-28,-34,-8,-22,4),(-8,8,6,2,8,-8)],skin,5)
  pop()
+def wrap(x,y,d,f,strength=1):
+ if strength<.5:open_palm(x,y,d)
+ else:grip(x,y,d,f,strength)
 def hoodyhand(f):
  if f>=292:
   x,y=T.tail(f)
-  return x,y+carry(f)
- return V(f,(0,373,1179),(34,373,1179),(40,434,1039),(45,422,1014),(55,422,1014),(63,386,1175),(118,386,1175),
- (126,415,1118),(143,381,1141),(168,355,1168),(195,341,1160),(211,339,1117),(218,340,1117),(224,340,1149),
- (229,329,1168),(240,349,1155),(258,368,1192),(278,357,1170),(282,335,1178),(285,332,1147),(288,383,1044),(290,418,1071),(292,*T.TWO))
+  return (x,y+carry(f))
+ # Keys stay outside the shoulder fold. A runtime clamp used to pop the huddle hand.
+ return V(f,(0,373,1179),(34,373,1179),(36,402,1162),(37,435,1122),(38,441,1071),(40,434,1039),(45,422,1014),(55,422,1014),
+ (58,434,1054),(59,442,1096),(60,425,1144),(61,403,1166),(63,386,1175),(118,386,1176),(120,396,1179),(123,419,1142),
+ (126,415,1118),(139,395,1143),(144,389,1147),(168,355,1168),(184,352,1172),(195,346,1178),(199,350,1188),(205,392,1185),
+ (211,398,1188),(218,406,1196),(224,392,1212),(227,386,1220),(229,378,1216),(240,379,1170),(249,368,1182),(258,368,1192),
+ (278,357,1170),(282,335,1178),(285,332,1147),(286,351,1132),(287,403,1069),(288,383,1044),(290,418,1071),(292,*T.TWO))
 def boyarm(f,top):
  xx,yy,d=manpose(f)
  q=hoodyhand(f)
@@ -427,27 +463,32 @@ def boyarm(f,top):
   if f<36 or f>=465:return
   sh=(xx+72,yy+172)
   if 165<=f<227:
-   # Back arm hidden by the near pillow.
-   line([sh,(xx+117,yy+228),q],63,ink);line([sh,(xx+117,yy+228),q],49,nav)
-  else:a=sleeve(sh,q)
+   # Back arm stays behind the near pillow, with the same outward elbow.
+   sleeve(sh,q,bodyx=xx)
+  else:sleeve(sh,q,bodyx=xx)
   if 165<=f<227:return
   if f<292:
    if f<64:
     put(*q,-58*E(f,35,41)*(1-E(f,55,64)))
-    el(0,0,29,30,skin,7)
     if 37<=f<=60:
+     note_hand('hoody','point')
      path([(-21,18),(-33,4,-21,-8,-14,-18),(-13,-71),(-13,-86,9,-86,10,-71),(10,-23),
            (25,-27,33,-16,31,-4),(39,10,24,31,9,30),(-7,32,-14,28,-21,18)],skin,6)
      path([(-26,12),(-36,4,-28,-14,-17,-15),(-13,-15,6,-13,7,-4), (7,4,-8,7,-14,4)],skin,5)
      line([(15,-21),(14,-11)],4)
      line([(24,-17),(23,-9)],3.5)
+    else:
+     note_hand('hoody','fist')
+     rr(-22,-18,40,36,13,skin,6)
+     for yy in (-7,1,9):
+      line([(8,yy),(18,yy)],3.2)
     pop()
    elif f<284:wrap(*q,10,f,.4)
-   else:el(*q,22,22,skin,5)
-  else:el(*q,33,30,skin,6)
+   # F284+ draws the open reach or the paddle grip on the top pass.
  elif 284<=f<292:
   # Reach from a clear position above and to the left of the striped grip.
   put(*q,F(f,(284,11),(288,30),(291,43)),.88)
+  note_hand('hoody','open')
   path([(-22,20),(-37,-6,-19,-25,-14,-30),(-3,-48,12,-38,5,-25),(-1,-16),
         (29,-30),(45,-36,49,-21,37,-17),(20,-10),(44,-14),(58,-16,62,1,46,3),
         (24,6),(44,7),(53,8,56,22,42,22),(19,20),(29,25),(43,32,31,43,21,39),
@@ -477,32 +518,40 @@ def pillow(f):
   line([(-89,-6),(-58,23),(-7,39)],6,'B5CEE5')
  pop()
 def farhand(f):
- # Free hand. F416-F422 presents the slap print, then drops before the named hold.
+ # Free hand. The cheek-show rises over the far shoulder, points on F418, then drops before the hold.
  return V(f,(0,88,1163),(160,88,1163),(175,79,1164),(189,59,1187),(197,59,1187),(211,59,1119),(219,59,1119),(227,59,1187),(233,82,1239),(255,94,1233),
  (282,96,1237),(288,72,1098),(294,90,1157),(302,90,1325),(317,86,1315),(414,86,1315),
- (416,154,1248),(418,228,1161),(422,228,1161),(424,86,1315),(442,86,1315),(465,120,1319))
+ (415,90,1240),(416,88,1140),(417,170,1078),(418,204,1088),(422,204,1088),(423,96,1148),(424,86,1315),(442,86,1315),(465,120,1319))
+def point_tip(f):
+ q=farhand(f);cx,cy=cheek(f)
+ d=atan2(cy-q[1],cx-q[0])
+ # Matches pointcheek: local index tip (74, 2) at scale 1.2.
+ return q[0]+1.2*(74*cos(d)-2*sin(d)),q[1]+1.2*(74*sin(d)+2*cos(d))
 def pointcheek(x,y,d):
- put(x,y,d)
- # Open palm left of the cheek. The index stays aimed at the slap print and leaves it clear.
- el(-4,12,16,14,skin,6)
- path([(4,-4),(28,-12),(46,-8),(48,-1),(30,4),(8,6)],skin,5)
- path([(-10,4),(-20,-6,-10,-14,0,-8)],skin,5)
- path([(-6,12),(-18,8,-14,-2,-4,2)],skin,5)
+ note_hand('hoody','point')
+ put(x,y,d,1.2)
+ # Palm sits left of the cheek. A long index aims at the slap print and leaves the mark clear.
+ rr(-22,-16,36,34,12,skin,6)
+ path([(8,-10),(28,-12),(28,-4),(10,-2)],skin,5)
+ path([(8,-2),(26,-3),(26,5),(10,6)],skin,5)
+ path([(8,6),(24,6),(24,14),(8,14)],skin,5)
+ path([(12,-8),(48,-10),(72,-6),(74,2),(50,6),(14,4)],skin,5)
+ path([(-8,10),(-4,22,8,24,14,16),(10,8,-2,6,-8,10)],skin,5)
+ line([(0,-8),(8,-8)],3)
+ line([(0,0),(8,0)],3)
  pop()
 def fararm(f):
  if f<36 or f>=465:return
  x,y,r=manpose(f)
  q=farhand(f)
- # The elbow bends toward the outside of the quilt.
- a=sleeve((x-76,y+158),q,-1)
- if 416<=f<=422:
+ sleeve((x-76,y+158),q,bodyx=x)
+ if 418<=f<=422:
   cx,cy=cheek(f)
   pointcheek(*q,m.degrees(atan2(cy-q[1],cx-q[0])))
  elif (f<165 or f>=227) and not 288<=f<=299:wrap(*q,14,f,.9)
 def pillowed(f):
  if 165<=f<227:
-  pill=V(f,(0,88,1163),(160,88,1163),(175,79,1164),(189,59,1187),(197,59,1187),(211,59,1119),(219,59,1119),(227,59,1187),(233,82,1239))
-  wrap(*pill,15,f)
+  wrap(*farhand(f),15,f)
 def aiarm(f,q):
  return T.interp(f,T.LEFT if q<0 else T.RIGHT)[:2]
 def ai_hand(f,q):
@@ -585,6 +634,7 @@ def open_mitt(f):
    rr(-6,-21,17,42,6,'BED4EA',5)
    pop()
  put(px,py,d,s*(1+.14*pulse(f,119,120,125)),s*(1-.12*pulse(f,119,120,125)))
+ note_hand('ai','slap')
  # A connected palm, four fanned fingers and a separate thumb profile.
  path([(-31,5),(-33,-9,-41,-28,-47,-40),(-52,-53,-37,-61,-30,-49),(-17,-28),
        (-25,-59),(-29,-73,-12,-77,-8,-64),(0,-33),(1,-70),(1,-85,20,-86,21,-69),(20,-31),
@@ -601,18 +651,37 @@ def botgrips(f):
   if 177<=f<release:
    x,y=ai_hand(f,q);d=T.lever(f,q)[2]
    put(x,y,d)
-   rr(-25,-26,49,54,18,white,6)
-   path([(-23,-10),(-30,-25,-6,-37,8,-27),(24,-24,24,-15,14,-10),(6,-13,-2,-12,-6,-6)],white,5)
-   line([(-7,12),(-7,25)],4)
+   note_hand('ai','grip')
+   rr(-20,-18,40,36,12,white,5)
+   for yy in (-7,1,9):
+    line([(8,yy),(17,yy)],2.8)
+   path([(-6,-14),(-24,-24,-28,-6,-18,4),(-6,8,8,2,8,-8)],white,5)
    pop()
   elif release<=f<release+11:
    x,y=ai_hand(f,q);open_=pulse(f,release-1,release+3,release+11)
    put(x,y,(12 if q==-1 else -55))
-   el(0,0,22,22,white,5)
+   note_hand('ai','open')
+   rr(-16,-16,30,32,10,white,5)
    for t in (-1,1):
     path([(0,14*t),(-14,28*t,-26,(18+17*open_)*t,-36,(5+18*open_)*t)],None,17)
     path([(0,14*t),(-14,28*t,-26,(18+17*open_)*t,-36,(5+18*open_)*t)],None,8,white)
    pop()
+def spin_arm(f,q):
+ # Two-link spin arms. Fists stay outside the torso and elbows bend outward.
+ yaw=rad(F(f,(437,0),(438,16),(440,97),(443,209),(446,307),(450,382),(454,348),(459,365),(463,360)))
+ sn,cs=sin(yaw),cos(yaw)
+ t=E(f,437,440)*(1-E(f,449,458))
+ sx=cs*q*66
+ if abs(sx)<24:
+  sx=24 if (q if abs(cs)<.08 else cs*q)>=0 else -24
+ side=1 if sx>=0 else -1
+ hx=cs*q*(86+46*t)
+ if hx*side<abs(sx)+28:hx=side*(abs(sx)+28+18*t)
+ hy=-108-36*t+q*sn*8
+ sh,hd=(sx,-163),(hx,hy)
+ e1=bones(sh,hd,52,50,1);e2=bones(sh,hd,52,50,-1)
+ bend=1 if abs(e1[0])>=abs(e2[0]) else -1
+ return sh,bones(sh,hd,52,50,bend),hd
 def spin(f):
  # Feet trace shallow ellipses about the fixed axis, with the body leading the head.
  yaw=rad(F(f,(437,0),(438,16),(440,97),(443,209),(446,307),(450,382),(454,348),(459,365),(463,360)))
@@ -624,12 +693,15 @@ def spin(f):
   dx=q*37*cs;lift=(abs(sn)*16 if q<0 else 0)* (1-E(f,449,454))
   rod((dx,-75),(dx+sn*17,-lift),32,white,7)
  def arm(q):
-  t=E(f,437,440)*(1-E(f,449,458))
-  dist=(80+80*t)
-  x=cs*dist*q+sn*20
-  y=-90-59*t+q*sn*17
-  a=(cs*q*66,-163);b=(cs*q*(dist-.15*dist)-sn*21,y-20);d=(x,y)
-  line([a,b,d],44,ink);line([a,b,d],28,white);el(x,y,23,23,white,6)
+  a,b,d=spin_arm(f,q)
+  line([a,b,d],44,ink);line([a,b,d],28,white)
+  note_arm('ai',a,d,220)
+  note_hand('ai','fist')
+  put(*d,0,1.2)
+  rr(-16,-15,32,30,11,white,5)
+  for yy in (-6,1,8):
+   line([(6,yy),(14,yy)],2.6)
+  pop()
  arm(-1 if sn>0 else 1)
  rr(-72,-195,144,135,44,white,8)
  if cs>.08:el(29*sn,-130,30*cs,30,'D3DEEF',6)
@@ -694,6 +766,9 @@ def blade(f,q):
  if q<0 and f>=292:
   dy=carry(f)
   g=(g[0],g[1]+dy);h=(h[0],h[1]+dy)
+  if 433<=f<=434:
+   g=hoodyhand(f)
+   h=T.pt(g,(T.TAIL+T.ARM)*m.cos(m.radians(T.pitch(f,-1))),d)
  if q<0 and 438<=f<=449:
   # Clear the visor promptly so that the full turn remains readable.
   k=E(f,437,441)*(1-E(f,441,450))
@@ -940,9 +1015,8 @@ def world(f):
  head(f)
  bed(f,True)
  if sunk:
-  h=V(f,(288,72,1098),(294,90,1157),(302,90,1325))
   # Hands stay on top of the hem while both sleeves pass behind the face.
-  wrap(*h,14,f,.9)
+  wrap(*farhand(f),14,f,.9)
   # The shorter visible segment stays outside the cheek. The quilt hides the elbow.
   qx,qy=hoodyhand(f)
   put(qx,qy,0)
@@ -980,9 +1054,13 @@ def world(f):
  insect(f);rings(f)
 def cam(f):return T.cam(f)
 def draw(c,f):
- global C;C=c
+ global C,FRAME;C=c
+ FRAME=f
+ HANDLOG.clear();ARMLOG.clear()
+ AI.LOG=note_hand
  # Hold a single cel, including the flying insect's legs, wings and every feather.
  if 425<=f<=432:f=425
+ FRAME=f
  c.save();c.set_line_cap(cairo.LINE_CAP_ROUND);c.set_line_join(cairo.LINE_JOIN_ROUND)
  z,cx,cy=cam(f);c.translate(540,960);c.scale(z,z);c.translate(-cx,-cy)
  if f<36 or f>=465:nose(f)

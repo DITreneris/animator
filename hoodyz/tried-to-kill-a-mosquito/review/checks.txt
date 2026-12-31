@@ -11,7 +11,7 @@ F282 | blade centre (708.7, 1309.7) | 0.42 px from planned stage mark
 F435 | blade centre (676.0, 896.4) | 0.00 px from planned stage mark
 Raw 1080 x 1920 BGRA, before lossy encoding
 F000 = F479 | SHA256 343d078b7bb84903b8da47aaa3d009fc4069afe8533f296d7279a8a7471cb3dc
-F425 through F432 identical | SHA256 cb152c7c39ba045d5a5e5fff95f2028fe54a0c3cb63ec9f48755c6605d173fc6
+F425 through F432 identical | SHA256 8fdd7285e07cae7a2c74644db6fb56d515ffc6f5bf3be900ec7ad0925ef31d89
 F424 and F433 both differ from the held drawing.
 Clean edition | F000 = F479 | F425 through F432 identical
 Main label changes at F351 and F475
@@ -19,9 +19,9 @@ mix.wav | digital silence from 10.00 to 11.50 and 13.00 to 14.50 seconds
 effects_only.wav | digital silence from 10.00 to 11.50 and 13.00 to 14.50 seconds
 HOODYZ_Mosquito_V3.mp4 | 480 decoded frames | 16.00 s | 1080x1920 | 30 fps | H.264 | yuv420p | bt709 | AAC 48 kHz stereo
 Peak absolute sample across both quiet intervals in AAC decode: 0.00003980 (full scale = 1)
-SHA256 2a17b162f410c6fdd7a45b4d4bea14e5cad69bad779548550f1541bee9e3d36a
+SHA256 0158b668402e9d717392e12e08cbe7ed7e7476fef12563d0039de426e1b532f3
 HOODYZ_Mosquito_V3_Clean.mp4 | 480 decoded frames | 16.00 s | 1080x1920 | 30 fps | H.264 | yuv420p | bt709 | AAC 48 kHz stereo
 Peak absolute sample across both quiet intervals in AAC decode: 0.00003980 (full scale = 1)
-SHA256 b9376973a5c5bd6c3ea702e9d004185f86e5f6352ff5033519a3db4c06aaccbe
+SHA256 379e2d681263c007ff9339eeb93dd160a9f0718e2bb665a469896ad1c1813743
 Key drawings | 53 full-resolution PNG files
 Geometry tests cover joint centres. Inspect finger occlusion visually. Audience interpretation requires a separate viewing.

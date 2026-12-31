@@ -17,9 +17,9 @@ Watch the clean cut once with sound off and the phone upright. The action should
 | `edit/HOODYZ_Mosquito_V3_VO.mp4` | Ready for a voice take in an editor. The main picture with its labels and the effects-only audio, copied without transcoding. Place one whispered “Get it.” at 1.420 s. |
 | `audio/mix.wav`, `audio/effects_only.wav` | Stereo 48 kHz masters, frame zero aligned. Use one track and mute the MP4 audio when replacing it. |
 
-SHA256 `HOODYZ_Mosquito_V3.mp4` `2a17b162f410c6fdd7a45b4d4bea14e5cad69bad779548550f1541bee9e3d36a`
+SHA256 `HOODYZ_Mosquito_V3.mp4` `0158b668402e9d717392e12e08cbe7ed7e7476fef12563d0039de426e1b532f3`
 
-SHA256 `HOODYZ_Mosquito_V3_Clean.mp4` `b9376973a5c5bd6c3ea702e9d004185f86e5f6352ff5033519a3db4c06aaccbe`
+SHA256 `HOODYZ_Mosquito_V3_Clean.mp4` `379e2d681263c007ff9339eeb93dd160a9f0718e2bb665a469896ad1c1813743`
 
 ## Rebuild
 
@@ -32,6 +32,7 @@ python3 src/check.py --out new-review --videos render
 python3 src/safe.py
 python3 src/verify_export.py render
 python3 src/continuity.py HOODYZ_Mosquito_V3_Clean.mp4
+python3 src/anatomy.py
 python3 src/decision.py
 ```
 
@@ -73,6 +74,7 @@ The two included stereo WAV masters also work directly in an editor. The effects
 
 - `src/film.py` draws articulated actors, the room, the insect, contact effects and the composite. The eye movement, idle breath, and planned eight-frame freeze are part of the picture.
 - `src/continuity.py` flags a neighbour-frame spike that is not a declared camera cut, impact, or story snap.
+- `src/anatomy.py` fails if an elbow bends inward, a hand is a blob, a knuckle cut is missing, a Hoody arm sits inside the shoulder fold, or a drawn arm exceeds its reach. Key sheets go to `review/anatomy/`.
 - `src/Mosquito_Timing.py` controls the clock, prop ownership, camera and two-joint arm geometry. Deployment and destruction share one uninterrupted wide shot.
 - `src/lettering.py` draws the main version's status and one balloon. The clean version skips both.
 - `src/perfect-date/` includes the shared [HOODYZ character code and drawing kit](https://github.com/DITreneris/animator/tree/2c2d618f2ad83e033c075eb4f15d6cd9e264b60c/hoodyz/perfect-date) from the V1 source. MY AI uses the original rig before its pivot turn. The seated Hoody uses custom poses. The room, tools and mosquito were drawn for this short.

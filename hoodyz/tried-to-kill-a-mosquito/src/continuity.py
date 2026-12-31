@@ -4,9 +4,9 @@ usage: continuity.py video.mp4 [--cuts 36,66,...]  exit 1 on any undeclared spik
 import sys, subprocess, numpy as np
 
 # Camera cuts, planned impacts, and declared story snaps for this episode.
-# Story snaps: wake 10, lamp/rail 259-261, reach 284-285, grip transfer 287-294,
+# Story snaps: wake 10-11, lamp/rail 259-261, reach 284-285, grip transfer 287-294,
 # settle 299-300, turn 438-440, spin settle 449/452/453.
-DEFAULT = '36,66,165,339,465,120,227,258,282,435,10,259,260,261,284,285,287,288,289,290,291,292,293,294,299,300,438,439,440,449,452,453'
+DEFAULT = '36,66,165,339,465,120,227,258,282,435,10,11,259,260,261,284,285,287,288,289,290,291,292,293,294,299,300,438,439,440,449,452,453'
 if len(sys.argv) < 2 or sys.argv[1].startswith('-'):
     print('usage: continuity.py video.mp4 [--cuts 36,66,...]', file=sys.stderr)
     sys.exit(2)
