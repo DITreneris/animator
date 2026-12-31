@@ -1,0 +1,15 @@
+ORDER 62: Mom, the robot and Pam from behind, watching the television (Vote for Her, the song). One picture, 16:9.
+Attach: gemini-orders/s2-vote/62_three_backs.png
+
+PROMPT
+"Redraw this exact picture, 16:9. The three characters now all stand with their backs to us, watching something in front of them that we do not see. Full back view: no faces, no eyes, no glasses, no mouths visible.
+Left, the grandmother: turned around, seen straight from behind. The same grey curls all over the back of her head, the same purple hair roller, the pearl chain hanging a little at both sides of her neck, the plain back of her teal jacket with a thin yellow line at its hem, the dark teal skirt, brown shoes. No buttons, no pockets, no lapels, no flower from behind.
+Middle, the robot: turned around, seen straight from behind. The round back of its white head, plain, no screen, the yellow ball on the antenna, the dark grey neck, the thin red band of the bow tie around the neck, the plain white round body, grey arms with round ends, one black wheel.
+Right, the woman with brown hair: she is already drawn from behind. Keep her exactly as she is, with clean outlines.
+Keep everyone's place, size, height, colours and arms. Arms hang relaxed, the grandmother and the woman have five fingers on each hand.
+Flat 2D cartoon, thick dark outlines, no shading. The background stays one flat solid green (#00FF00), no floor, no shadows. No television, no furniture, no text, no new people."
+
+CHECK
+- three backs, no face or screen seen, the robot has no eyes at the back
+- sizes and places as in the attached picture, nobody cut or touching
+- the green is flat, also between arms and bodies

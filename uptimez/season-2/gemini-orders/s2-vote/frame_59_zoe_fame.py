@@ -1,0 +1,4 @@
+"""Order 59: Zoe's walker sheet, first pose, on flat magenta (her apron is green and her hair teal: green would eat her). 1920x1080, head to just under the apron's hem, air on the left where her hair will fly.  UPTIMEZ_CANON=.. python3 frame_59_zoe_fame.py <out.png>"""
+import sys, os; out = os.path.abspath(sys.argv[1]); H = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(H, "../../episodes/inserts/word-of-mouth"); sys.path.insert(0, W); sys.argv = ["x", "/tmp", "/tmp", "/tmp"]
+import wom_vote_stills_v1 as S, cv2, numpy as np
+z = S.zoe(0).astype(np.float32); k = 1.02; M = np.float32([[k, 0, 1010 - z.shape[1] * k / 2], [0, k, 165]]); a = z[..., 3:] / 255; q = cv2.warpAffine(np.dstack([z[..., :3] * a, a]), M, (1920, 1080), flags=cv2.INTER_AREA); o = np.full((1080, 1920, 3), (255, 0, 255), np.float32); cv2.imwrite(out, np.uint8((o * (1 - q[..., 3:]) + q[..., :3]).clip(0, 255)))

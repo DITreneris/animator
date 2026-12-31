@@ -1,0 +1,19 @@
+ORDER 63: Dad, one palm on the notes, on magenta (Vote for Her, first and last shot). One picture, 16:9, then one Runway clip.
+Attach: gemini-orders/s2-vote/63_dad_slams.png
+
+GEMINI
+"Redraw this exact picture, 16:9, as one clean finished cartoon drawing. Flat 2D cartoon, thick dark-brown outlines, flat colours, no shading.
+Keep the man exactly as he is: same face, tired half-closed eyes, straight mouth, grey hair, gold chain, black shirt, burgundy coat, same size and place.
+He leans on a tall stack of green banknotes with ONE hand: the arm on the right side of the picture comes forward in its burgundy sleeve with a black cuff, the sleeve and cuff are complete and in front of the notes, the palm lies flat on top of the stack, four fingers pointing down at us, one gold ring with a red stone. His other arm hangs straight down at his side inside its sleeve, that hand is below the picture and not seen. Only one hand is visible in the whole picture.
+The coat continues straight down to the bottom edge of the picture. The stack of notes stands in front of him and also reaches the bottom edge, plain green paper edges, no text, no numbers, no symbols.
+The background is one flat solid magenta (#FF00FF). No table, no shadow, no other objects, no text."
+
+RUNWAY (first frame = the picked Gemini picture; Seedance 2.6, 720p, 16:9, 4 s, sound off, 128 credits)
+"Flat 2D cartoon, thick dark outlines, no shading. Locked static camera, no zoom, no pan. The background stays flat solid magenta.
+The man stands behind the stack of banknotes. At 0.4 s he lifts his hand with its whole forearm and sleeve up from the notes, to the height of his chest, palm facing down. At 1.2 s he slams the palm down flat on the notes: the stack squashes a little and springs back. The hand stays pressed on the notes from 1.4 s to 2.6 s, he looks straight at us and blinks once. From 2.6 s he slowly lifts the same hand to chest height again and holds it there until the end.
+His head and shoulders move a little with the arm. The mouth stays closed. Only one hand is ever visible, always the same one with the red ring, always four fingers. His other arm stays down and does not move. Keep his face, clothes and the notes exactly as drawn. No new objects, no text."
+
+CHECK
+- one hand, one ring, the sleeve joined to the shoulder in every frame
+- the hand is up at the start of the lift, flat on the notes at the slam, up at the end (the loop's join)
+- magenta flat, the notes without letters
