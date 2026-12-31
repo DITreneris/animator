@@ -37,6 +37,8 @@ Checked with tools/mouth_grid.py; motion_gate M3: 5 of the 7 lines with a mouth 
 **A third review (31 Dec):** the word DELETE is whole on every ray (a grip under it, the arm behind it); the list has two lines and air round them; the sweat sits on his hair; a push on each year card (motion_gate now passes E: 73 %, longest action 0.33 s).
 Not done, on purpose: the 1.3 s turn at the end is not cut (Tomas's loop); the insult stays on New Year's night.
 
+**The video is not in git** (`.gitignore`, 24 Nov: rendered videos stay local). `./build.sh` makes `thank_you_2027.mp4` again; the released file is with Tomas.
+
 **Files:** `film.py` (the New Year changes, old faces), `film2.py` (the released film), `toaster2.py`, `toaster_faces/order.py` (the Gemini order), `check.py`, `build.sh` (everything), `cover.png`.
 
 **Gates (31 Dec):** check.py, loop_gate.py and qa.py pass, speech recognition included (8 of 8 lines, 100 %); animation_check.py F3 (TikTok and Shorts zones) finds no real text covered; motion_gate.py: silence passes, acting 72 % of the film (40 needed).
