@@ -2324,3 +2324,21 @@ The bag travels from the club, through the office, to a man hiding behind his ow
 Not known: nobody has listened yet to the lips, the shout or the seven gag sounds.
 
 Reusable: DITreneris/uptimez [`docs/reuse-bugs-baby-v1.md`](https://github.com/DITreneris/uptimez/blob/main/docs/reuse-bugs-baby-v1.md); the code is in [`uptimez/season-2/episodes/inserts/bugs-baby/`](../uptimez/season-2/episodes/inserts/bugs-baby/).
+
+## 336. S2 E04 *The First Contract*: a still that was swayed while the clip existed, a microphone left in the air, and two audits that agreed on one second (30–31 Dec)
+
+Film: [`uptimez/season-2/episodes/04-first-contract/`](../uptimez/season-2/episodes/04-first-contract/). 42.5 s, a loop. It was sent as final more than once; each time, a fault or a better idea came from Tomas or from an outside audit.
+
+1. **Before a still is moved by code, look for the moving one.** Ruby and Don on the office TV were one picture swayed to and fro. Tomas: "mes juk turime kur juda". His own Runway take from E02 was in the uploads; it fitted at once, and its gag (Don shouts, her hair flies) runs into the next one. A television in a room plays a clip.
+2. **The still man is the joke; his neighbour moves.** The Client swayed "for life" and it threw Tomas out of the scene. He is a rock now: lips, one brow, one blink. Where that left two seconds nearly dead, Don beside him got a blink and a glance at the TV.
+3. **Cut a figure off its plate, then move it 40 px and look at the plate.** Don's microphone had stayed in the kiosk plate and hung in the air whenever his head moved, doubled in "Sign here.". It was in every version; neither audit nor I had named it.
+4. **Two audits: work where they agree.** One said FAIL, the other 8.2. They disagreed on the ending, and both were wrong on some points (a sticker "without setup" that a hand puts up on screen). Both complained about the tempo; looking for the place gave the stretch after "He signed.": three cards in a row that say it again. One second (APPROVE) came out. Nothing was added.
+5. **A promise is drawn in the film's own thing.** Don's pitch was a white board with icons, and an audit took it for a slide. Now it is FIND, the app of the first second: 0 RESULTS, 1 RESULT, real passers-by, BAGELS in the search field. The film ends on 0 RESULTS, so the same screen shows that he lied.
+6. **The first second: the thing itself fills the screen and springs back.** A phone at the glass, 0 RESULTS, and behind it the man it cannot find. The last drawings bring a phone to the glass again, and that is the loop.
+7. **A weak link becomes an obstacle.** The contract's tail only rolled through the hall. Jammed in the CEO's door, popped through, off Don's head and onto the desk, it is a gag in four beats.
+8. **One shot is replaced without rendering the film.** x264 puts a keyframe at every hard cut: `tools/splice_shot.py` swaps or cuts one shot and proves that all other frames are identical. A plain concat had put two frames on one time stamp.
+9. **Search for the place where the bed goes back.** Fixed at 38.0 s the match was 0.53. Searched over 30–41 s it was 0.77 at 34.75 s, under a spoken line.
+10. **Look at whose drawing it is before calling it wrong.** I offered Tomas another hand for the SALES card. It was Don's own Gemini hand, the one from "Want to be found?". It needed a shadow, not a replacement.
+11. **Memory:** four render processes, one killed without a word in its log. Count the files, draw the missing shots alone.
+
+**Open.** `motion_gate` M5 is newer than the film's checks and fails two shots: 5.3 (0.5 s, 50 %) and 6.2 (1.5 s, 30 %); the film is at 5 % (limit 8). In both Don is bent by code while he hauls the contract. Told to Tomas on 31 Dec. Nobody has listened to the final mix.

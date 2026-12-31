@@ -88,6 +88,7 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 ## 8. Final
 **In:** the approved cut. **Shown:** the 1080 file and what was not checked. **Opens next:** "tinka" on the film.
 - Text, faces and story props are out of the zones on every frame, not a sample (L292, L313.9).
+- One shot changes after the final: draw it, then `python3 tools/splice_shot.py FILM.mp4 OUT.mp4 --from F0 --to F1 --shot NEW.mp4`. The rest of the film is not encoded again (L336.8).
 - The seam is a story beat, with sound running through it (L313.7). A hard-cut loop is judged by eye. Every line is recognised in the final mix (L314.5).
 - **Run:** `python3 tools/loop_gate.py FILM.mp4 --bpm B --beats 4 --bars N` (needs cv2, ffmpeg; the default is 3 beats); `motion_gate.py` again; `uptimez/src/qa_ob_speech.py FILM.mp4 timing.json` (from `uptimez/src`; needs sherpa-onnx, its model, and a timing file with `shots[].line`); the film's own `gate.py`, as `uptimez/season-2/ruby-tv/05-alpha/film/gate.py`.
 

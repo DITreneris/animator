@@ -21,6 +21,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 ### Ruby
 | Need | Kind | Where | How to call | Limit |
 |---|---|---|---|---|
+| On a TV in a room: Don shouts into her microphone, her hair flies, WANT TO BE FOUND? | clip | `S2/episodes/04-first-contract/set/tv_live/` (23 pictures), `e04_tv_live_v1.py` | `pic(d)`, 15 a second; `screen(im, d)` for the CEO office TV | 1.5 s; the whole take is with Tomas |
 | Talks into the microphone | clip | `S2/runway/reusable/ruby-talk/` | `ruby_talk.read()`; lips by `rp()` in `S2/ruby-tv/04-door/film.py` | pictures 0-31 only; cover her own lips |
 | Holds the microphone out | code + clip | `S2/runway/reusable/ruby-mic/` | `Rig().frame(t, im, target=…, talk=…, hold=…, lips=…)` | **only with the arm out**: the folded arm is deleted (Tomas, 27 Dec), the code refuses it |
 | Both in one hand; empty arm; a finger pushing | code | `S2/ruby-tv/03-dad/work/film.py` | `talk_`, `arm_down`, `push_off` | |
@@ -67,6 +68,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Need | Kind | Where | How to call | Limit |
 |---|---|---|---|---|
 | Walks with the money bag: side, away, toward us | clip | `S2/episodes/running-gags/client_walks/` | `client_walks.over(img, clip, t, foot, height, mirror=…)` | |
+| Sits like a rock and speaks: lips, one brow, one blink | cut + code | `S2/episodes/04-first-contract/set/set_gemini/office/50_client_green_clean.png` | `rock()`, `c1s` in `e04_film_v2.py` there | never swayed (Tomas, 30 Dec) |
 | Takes the pen without looking; signs | clip | `S2/runway/reusable/sign-and-pen/` | `takes.py`; per customer `build_library_v1.py [client]` | takes with Tomas |
 | Takes a bagel, never pays | clip | `S2/runway/reusable/bagel-sale/` | hold on frames 68-96 | the zoom is for the end of the season (Tomas) |
 | Walks into the office; types with both thumbs | clip | `C/the-blueprint/rough_work/gags/library_v1/client_walk_in/`, `client_thumbs_typing/` there | `gags.Take("client_walk_in")` | season 1 look; the first only whole |
@@ -152,7 +154,11 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Kiosk gags K1-K6 | paint + code | `S2/gags/kiosk-gags-v1.md`, `S2/gags/kiosk_gags_v1.py` | K3 weak; K5 belongs to E10 |
 | CCTV of the money bag; a bulging lens, clock, rewind | code | `S2/episodes/02-risen/e02_cctv_v1.py` `cctv`; `A/src/blp_3r.py` `lens`, `clock` | the first is the money recording's |
 | Seven shots cut from E05, drawn and voiced | code | `S2/reusable/e05-cut-shots/` | meant for the money recording |
-| The sales bubble: Don's promise as a picture | code | `S2/split/s2_sales_bubble.py` `draw(k, box, tip, t, shop=…)` | |
+| The sales bubble: Don's promise as a picture | code | `S2/split/s2_sales_bubble.py` `draw(k, box, tip, t, shop=…)` | flat, reads as a slide: take the next row |
+| The same promise in FIND: 0 RESULTS, the glass, 1 RESULT, real passers-by, a word hops into the search field | code | `S2/episodes/04-first-contract/e04_polish_v1.py` `app(c, box, t)`; `SB.paint = app` puts it into the bubble | another shop: change `shop()` and `SB.LETTERS` |
+| First second: a phone fills the frame, 0 RESULTS, springs back; the end brings a phone to the glass | code | `S2/episodes/04-first-contract/e04_open_v1.py` `d11`, `d12`, `closing(fn)` | typed for the kiosk's point of view |
+| A contract that rolls, jams in the CEO door, pops through, hits Don, lands on the desk | code | `S2/episodes/04-first-contract/e04_strip_v2.py` `ribbon`, `roll`, `d61`, `d62` | Don is bent by code there (M5) |
+| SALES card 0 to 1 with the coin; light and shadow on Don's pressing hand | code | `S2/episodes/04-first-contract/e04_polish_v1.py` `d82`, `card(n)`, `press(…)` | |
 | A still kept alive: head, fingers, eyes, blink; a smile's sparkle | code | `C/src/alive.py` `move`, `pupils`, `blink`; `S2/fx/sparkle.py` | head 1-3 degrees |
 | Bow, front walk, blow, lean of the whole figure | code | `C/docs/acting-v1.md`; `A/src/acting.py`, `C/src/lean.py` | |
 | Handing over a page: how to order the take | recipe | `C/docs/handover-runway-recipe.md` | price to Tomas first |

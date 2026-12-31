@@ -22,6 +22,8 @@ From *Prompt Telephone* loop v3 (lesson 285): "skamba kaip klaida". If a lesson 
 
 A whole number of frames and of bars: choose the tempo so a bar is whole frames (56 frames = 128.57 BPM; 128 BPM is 56.25). Tails wrap the seam (`add()` wraps; reverbs are circular over the loop).
 
+A bed shorter than the film goes back once. Search for the place (`longer()` in `uptimez/season-2/episodes/04-first-contract/e04_sound_v2.py` joins two spots; try every 0.05 s for the best match of 1.5 s) and put it under a spoken line. E04: 0.53 at a fixed place, 0.77 found (lesson 336).
+
 ## 4. Voices and effects
 
 - One small room for every voice in a scene (decay about 0.45 s, low: noticed only when muted).
