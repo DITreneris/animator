@@ -2342,3 +2342,18 @@ Film: [`uptimez/season-2/episodes/04-first-contract/`](../uptimez/season-2/episo
 11. **Memory:** four render processes, one killed without a word in its log. Count the files, draw the missing shots alone.
 
 **Open.** `motion_gate` M5 is newer than the film's checks and fails two shots: 5.3 (0.5 s, 50 %) and 6.2 (1.5 s, 30 %); the film is at 5 % (limit 8). In both Don is bent by code while he hauls the contract. Told to Tomas on 31 Dec. Nobody has listened to the final mix.
+
+## 337. *DJ Jay 3* (Bugs, Baby): a threat nobody saw, a cloth that jumped, and a man pushed aside by his own finger (30–31 Dec)
+
+Film: [`uptimez/season-2/dj-jay/03-bugs-baby/film/`](../uptimez/season-2/dj-jay/03-bugs-baby/film/). 29.4 s, nine drafts in a day; one Gemini clip and three pictures were new, the rest came from the library.
+
+1. **Cause and effect in one frame.** Father said "Boo." in one shot and Jay jumped in another: nobody read it. Now Jay is on the television above Father's head and jumps in the same picture, without a cut.
+2. **A threat is an object, not a face.** Father with his hands on the desk was a man at a desk. Polishing a revolver, he needs two words. The barrel never points at the viewer or at Jay, and nothing is fired.
+3. **A thing never leaves a hand unseen.** In the clip the cloth jumped from his hand to under the revolver. A folded mat lies on the desk from 0:00 and the cloth stays in his hand (`skuduras.py`).
+4. **A prop of threat is in every shot of its desk.** The revolver was missing only in the guards' shot, and Tomas felt it was gone "from the start". Count the prop in every frame of the place, not in the frames you changed.
+5. **One man at a desk stands in the centre.** He had been moved 80 px so that his pointing finger fitted. If a gesture does not fit, the figure gets smaller; it is not pushed aside.
+6. **Lips from an old clip do not say new words.** The shaken Jay moved the mouth of another film. The words now sit in a close-up of a library face driven by the voice; the wide shot has only the scream.
+7. **One word is not heard.** Speech recognition missed "Six?!" and "One?!". "Six out of five?!" and "One! One out of five!" it hears. The same check found nothing wrong with the final mix; it does not replace a listener.
+8. **The way in is the way out.** The film opens on a television in Father's room, so the last shot pulls back into that television, a little snow, and 0:00 follows with his hands still polishing.
+9. **A match cut needs the same head.** The zoom goes into Father's face on the slot machine's reel and comes out of his real one: found by template matching (0.94), not by eye.
+10. **Give a renderer an absolute path.** The code changes folder to film 1, and the halves of the film landed there. Tests and a render at the same time ran out of 8 GB.
