@@ -113,6 +113,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Mike Cain bald, hugging the bag; his wig alone; the bag with YES. | cut | `PH/cain_gemini/debate_v1/` | `C/src/cain_gags.py` `cut(name)`, `put(…)` | bald only with the bag in his arms, cut at the shins |
 | Suzan walks with the suitcase, both ways | clip | `S2/runway/reusable/suzan-walk/` | ground moves 12.27 px a frame at 720 wide | no stop, no turn; Suzan seated and the voters: `S2/ruby-tv/02-suzan/film/gemini/` |
 | DJ Jay: poses, faces, mouths, set, props | paint + code | `S2/dj-jay/01-corporate-paradise/film/` | list in its README; comments are Lithuanian | his moving clips are with Tomas |
+| DJ Jay beaten up: black eye and plaster on any of his faces | code | `S2/dj-jay/03-bugs-baby/film/veidas3.py` | one Gemini picture, registered by his headphones | the eye is on the leaf's side |
+| Father polishes a revolver, looks up, lays it down, points | clip | `C/src/dad_revolver.py` | `polish`, `look_up`, `lay_down`, `point`, `put` | the barrel never at the viewer; use `mended.mp4` |
 | Passers-by: Zoe, the yoga teacher, Mr. Mustard, 12 more | cut | `S2/characters/npc_walkers/` | `walk_L_01..04`, `walk_R_01..04`, feet on the last row | Zoe with a cup: `waitress/cup_walk_*` |
 
 ## 2. Rooms and sets

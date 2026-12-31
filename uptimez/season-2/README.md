@@ -53,6 +53,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | *The Next Table* (Suzan and Cain on the terrace) | **closed** (29 Dec, 29.9 s loop, cover A); out after *Follow the Money*, before *The Debate* | `episodes/inserts/next-table/next-table-release-v1.md` |
 | DJ Jay 1, *Corporate Paradise* | **closed** | `dj-jay/01-corporate-paradise/` |
 | DJ Jay 2, Flora is jealous | **closed** (27 Dec, v7, 40.4 s loop, cover A v2) | `dj-jay/02-bug-in-my-sobriety/`, text `dj-jay-release.md` there |
+| DJ Jay 3, *Bugs, Baby* (Father watches) | **closed** (31 Dec, v9, 29.4 s loop, cover A) | `dj-jay/03-bugs-baby/`, text `dj-jay-release.md` there |
 | Sofía's clip, *Bug in My Sobriety* | **closed** (27 Dec, 25.25 s loop, cover A v2); no release text yet | `dj-jay/sofia-bug-in-my-sobriety/README.md` |
 | Ruby and Mom: four gags, blooper reel | made; for the season's second half | `runway/reusable/ruby-mom/` |
 | *The spoon flick* (Sofía, Father; after E07) | **made** (28 Dec, 22.1 s); title not confirmed | `episodes/inserts/spoon-flick/spoon-flick-release-v1.md` |
@@ -87,7 +88,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 - *Follow the Money* before *Crisis Management* (the open bag), *The Next Table* and *The Official Photo*.
 - *The Next Table* before *The Debate*: Ruby invites Mike to her show there (Tomas, 27 Dec).
 - *Dr. Otto* before *Toothgate* (the tooth); *The Official Photo* before *The Fifth Floor*; that before *The Wrong Floor*.
-- *Hero Saves Two* before DJ Jay 1 (its blast is on his TV); Sofía's clip before DJ Jay 2, which reviews it.
+- *Hero Saves Two* before DJ Jay 1 (its blast is on his TV); Sofía's clip before DJ Jay 2, which reviews it; *Good Investment* and *Bugs Baby* before DJ Jay 3 (the black eye, the song).
 - *LOST COUNT* and *WHAT DOOR?* before E12, while the club is still the Golden Lion (plan).
 
 Finished order is not release order.
