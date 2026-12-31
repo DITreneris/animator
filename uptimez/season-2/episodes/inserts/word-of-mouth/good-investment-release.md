@@ -7,11 +7,9 @@ How to make a pop star
 
 ## Description
 A TV star. A pop star. One man holding the strings.
-Then DJ Jay reviews Sofía's new song. Badly.
+Then a critic gives the new song a bad review, and the investor protects his money.
 
-"Visit him." "Be polite."
-
-The song: "Bug in My Sobriety" by Sofía.
+Song: Bug in My Sobriety.
 From the world of UptimeZ Inc.
 Corporate life. System failure.
 

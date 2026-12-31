@@ -1,0 +1,16 @@
+ORDER 61: the bar of DOWNTIME, alone on magenta (Vote for Her, the shot where Zoe pours). One picture, 16:9.
+Attach: gemini-orders/s2-vote/61_downtime_bar.png
+
+PROMPT
+"Redraw this exact picture, 16:9, as a finished cartoon cafe bar counter. Flat 2D cartoon, thick dark-brown outlines, warm flat colours, only very light flat shading.
+Keep every part in the same place and size: the straight wooden counter top across the whole width, its thick front edge, the teal wooden planks, the three wooden posts, the brass foot rail, the dark kick board, the white cake stand with bagels, the stack of three white cups.
+Make them richer: gentle wood grain and a few small scratches on the counter, a rounded front edge, carved panels on the posts, small knots and nail heads in the teal planks, round brass brackets under the rail, golden bagels with sesame seeds, cups with clean round handles.
+The counter stays perfectly straight and level and runs off both sides of the picture. Straight front view, no perspective change, no zoom.
+Everything above the counter, around the stand and the cups, stays one flat solid magenta (#FF00FF): no wall, no shadow, no glow on it. No people, no hands, no text, no logo, no new objects."
+
+CHECK
+- the counter's back edge is level and in the same place, it touches both sides
+- the magenta is flat, also between the bagels and in the cups' handles
+- no lettering, no new objects, nothing taller than the bagels
+
+PICKED (30 Dec 20:08): Tomas's Gemini picture -> 61_downtime_bar_gemini.png, used as it is

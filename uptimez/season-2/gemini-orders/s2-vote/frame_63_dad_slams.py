@@ -1,0 +1,13 @@
+"""Order 63: Dad with his palm on the notes, one hand, for the slam (Vote for Her, first and last shot; Tomas 31 Dec 06:36: "tevas turi dviguba ranka").
+From his own library: father_library_fix_v1, fourth picture (palm on a table). On magenta: the notes are green.
+UPTIMEZ_CANON=.. python3 frame_63_dad_slams.py <out.png> <the film's own arguments>"""
+import sys, os; out = os.path.abspath(sys.argv[1]); H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "../../episodes/inserts/word-of-mouth")); sys.argv = ["x"] + sys.argv[2:]
+import wom_vote_film_v1 as V, cv2, numpy as np
+S = V.S; c = cv2.imread(S.C + "father_gemini/library_v1/father_library_fix_v1.png")[633:1248, 633:1248]; c = cv2.resize(c, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4); c = cv2.copyMakeBorder(c, 0, 90, 0, 0, cv2.BORDER_REPLICATE); h, w = c.shape[:2]; T = 1010      # T: just over the table's edge
+x = c.astype(int); g = np.zeros((h, w), np.uint8); d = np.abs(x - np.median(c[20:60, 20:200].reshape(-1, 3), 0)).max(2) < 16; n, l, st, _ = cv2.connectedComponentsWithStats(np.uint8(d), connectivity=4); bg = np.isin(l, list(set(np.unique(np.r_[l[2], l[:T, 2], l[:T, -3]])) - {0})); body = ~cv2.dilate(np.uint8(bg), np.ones((3, 3))).astype(bool); body[T:] = False
+sk = (x[..., 2] > 215) & (x[..., 2] - x[..., 0] > 60) & (x[..., 1] > 150); sk[:780] = False; sk[885:1075, 640:850] |= ((x[..., 2] > 130) & (x[..., 1] < x[..., 2] * .9))[885:1075, 640:850]; sk[1150:] &= (np.arange(w) < 1000); sk &= ~((x[..., 2] < 130)); n, l, st, _ = cv2.connectedComponentsWithStats(np.uint8(sk)); hand = np.uint8(np.isin(l, [i for i in range(1, n) if st[i, 4] > 1200])); hand = cv2.morphologyEx(hand, cv2.MORPH_CLOSE, cv2.getStructuringElement(2, (37, 37))); cn, _ = cv2.findContours(hand, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); hand[:] = 0; cv2.drawContours(hand, cn, -1, 1, -1); hand = cv2.morphologyEx(hand, cv2.MORPH_CLOSE, np.ones((41, 41))); hand = cv2.dilate(hand, cv2.getStructuringElement(2, (21, 21)))
+k = .80; ox, oy = 960 - w * k / 2, 40; o = np.full((1080, 1920, 3), (255, 0, 255), np.uint8)
+def lay(p, m):
+    global o; M = np.float32([[k, 0, ox], [0, k, oy]]); m = cv2.warpAffine(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2), M, (1920, 1080), flags=cv2.INTER_AREA)[..., None]; q = cv2.warpAffine(p, M, (1920, 1080), flags=cv2.INTER_AREA); o = np.uint8(o * (1 - m) + q * m)
+lo = c.copy(); mb = body.copy(); row = T - 14; ln = c[row].copy(); dk = np.nonzero(sk[row])[0]; ln[dk[0] - 14:dk[-1] + 14] = np.median(c[600:640, 300:330].reshape(-1, 3), 0); lo[row:] = ln; mb[row:] = body[row]                     # the coat goes on down to the picture's edge
+lay(lo, mb); S.money(o, int(ox + 655 * k), 1078, 9, 1.95); lay(c, hand); cv2.imwrite(out, o)

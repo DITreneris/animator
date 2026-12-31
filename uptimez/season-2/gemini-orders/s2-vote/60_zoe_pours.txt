@@ -1,0 +1,26 @@
+ORDER 60: Zoe with the coffee pot beside Father (Vote for Her, the last office shot). One picture, 16:9. It becomes the first frame of a Runway clip.
+Attach: gemini-orders/s2-vote/60_zoe_pours.png
+
+PROMPT
+"Redraw this exact picture, 16:9, and change only the girl's arms and what she holds.
+The girl with teal hair no longer has the bag. She holds a round glass coffee pot, half full of black coffee, with a black handle and a black lid. Her hand on the right side of the picture grips the handle, all five fingers wrapped round it. She reaches across to the man, and the pot is held level, its spout just above and to the left of his empty white cup. She is not pouring yet: no stream of coffee, the cup stays empty. Her other arm hangs relaxed at her side.
+Her head turns a little toward the cup. Her face stays calm and bored, mouth closed.
+Keep the man exactly as he is: same face, same eyes, same hands, same red ring, same empty cup and saucer, same place and size. Keep the girl's place, size, face, hair, earrings, nose ring, black t-shirt and green apron.
+Flat 2D cartoon, thick dark outlines, no shading. The background stays one flat solid magenta. Two arms per person, five fingers per hand, no new people, no text, no steam."
+
+CHECK
+- the pot's handle is in her hand, five fingers, no third arm
+- the spout is over the cup, Father's ring hand is not covered
+- Father unchanged, the cup empty, no bag
+- the magenta is flat, also between her arm and his sleeve
+
+PICKED (30 Dec 19:46): the first Gemini picture; the second one's spout points away from the cup. Cleaned with clean_60.py -> 60_zoe_pours_first_frame.png
+
+RUNWAY (Seedance 2.6, 4 s, 720p, 16:9, no audio, 128 credits; first frame 60_zoe_pours_first_frame.png)
+"Animate this exact picture. Flat 2D cartoon, thick dark outlines, no shading. Locked camera, no zoom, no pan. The background stays one flat solid magenta the whole time.
+0 to 0.6 seconds: both stand still.
+From 0.6 seconds: the girl tilts the glass coffee pot forward with her wrist. A thin stream of black coffee runs from the spout straight down into the white cup, and the cup fills with black coffee. The coffee level in the pot sinks a little.
+At 2.6 seconds: she tilts the pot back level and the stream stops. She keeps holding the pot.
+At 3 seconds: she blinks once, slowly, bored.
+The man stands completely still, holds the cup and the saucer still and only blinks once at the end. Her mouth stays closed, his mouth stays closed.
+Keep both faces, hair, hands, ring, clothes, cup, saucer and pot exactly as drawn. Nothing spills. No steam, no new objects, no other people, no text, no sound."

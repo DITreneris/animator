@@ -1,0 +1,297 @@
+{
+ "dad_star": {
+  "avoid": [
+   [
+    90,
+    860,
+    440,
+    1230
+   ]
+  ],
+  "say": "Make her a star.",
+  "head": [
+   786,
+   877,
+   169
+  ],
+  "mouth": [
+   786,
+   978
+  ],
+  "chin": [
+   786,
+   1029
+  ],
+  "place": "below",
+  "w": 170
+ },
+ "vale_sofia": {
+  "avoid": [],
+  "say": "Sofía? Obviously.",
+  "head": [
+   304,
+   1006,
+   144
+  ],
+  "mouth": [
+   304,
+   1101
+  ],
+  "chin": [
+   304,
+   1139
+  ],
+  "place": "side",
+  "w": 170
+ },
+ "sofia_coffee": {
+  "avoid": [
+   [
+    0,
+    985,
+    430,
+    1500
+   ]
+  ],
+  "say": "Just a coffee. Like normal people.",
+  "head": [
+   668,
+   750,
+   185
+  ],
+  "mouth": [
+   668,
+   885
+  ],
+  "chin": [
+   668,
+   945
+  ],
+  "place": "side",
+  "w": 170
+ },
+ "zoe_selfie": {
+  "avoid": [],
+  "say": "Selfie! For the show!",
+  "head": [
+   362,
+   1113,
+   300
+  ],
+  "mouth": [
+   362,
+   1280
+  ],
+  "chin": [
+   362,
+   1360
+  ],
+  "place": "side",
+  "w": 105
+ },
+ "vale_vote": {
+  "avoid": [],
+  "say": "Two faces. One star. Vote!",
+  "head": [
+   455,
+   854,
+   190
+  ],
+  "mouth": [
+   455,
+   940
+  ],
+  "chin": [
+   455,
+   1000
+  ],
+  "place": "side",
+  "w": 130
+ },
+ "dad_vote": {
+  "avoid": [],
+  "say": "Vote for her.",
+  "head": [
+   725,
+   1087,
+   230
+  ],
+  "mouth": [
+   725,
+   1240
+  ],
+  "chin": [
+   725,
+   1310
+  ],
+  "place": "side",
+  "w": 170
+ },
+ "pam_which": {
+  "avoid": [],
+  "say": "Which one?",
+  "head": [
+   192,
+   1500,
+   190
+  ],
+  "mouth": [
+   181,
+   1622
+  ],
+  "chin": [
+   181,
+   1710
+  ],
+  "place": "side",
+  "w": 170
+ },
+ "dad_free": {
+  "avoid": [
+   [
+    40,
+    560,
+    545,
+    1175
+   ]
+  ],
+  "say": "It's a free vote.",
+  "head": [
+   849,
+   1004,
+   290
+  ],
+  "mouth": [
+   570,
+   1180
+  ],
+  "chin": [
+   640,
+   1250
+  ],
+  "place": "below",
+  "w": 220
+ },
+ "vale_and": {
+  "avoid": [],
+  "say": "And the star is...",
+  "head": [
+   525,
+   719,
+   115
+  ],
+  "mouth": [
+   525,
+   788
+  ],
+  "chin": [
+   525,
+   815
+  ],
+  "place": "side",
+  "w": 130
+ },
+ "vale_zoe": {
+  "avoid": [],
+  "say": "Zoe.",
+  "head": [
+   525,
+   719,
+   115
+  ],
+  "mouth": [
+   525,
+   788
+  ],
+  "chin": [
+   525,
+   815
+  ],
+  "place": "side",
+  "w": 170
+ },
+ "zoe_coffee": {
+  "avoid": [
+   [
+    380,
+    980,
+    1080,
+    1330
+   ]
+  ],
+  "say": "Your coffee.",
+  "head": [
+   222,
+   960,
+   190
+  ],
+  "mouth": [
+   243,
+   1047
+  ],
+  "chin": [
+   232,
+   1094
+  ],
+  "place": "below",
+  "w": 170
+ },
+ "dad_other": {
+  "avoid": [
+   [
+    163,
+    868,
+    476,
+    1172
+   ]
+  ],
+  "say": "Not her. The other one.",
+  "head": [
+   801,
+   851,
+   169
+  ],
+  "mouth": [
+   801,
+   952
+  ],
+  "chin": [
+   801,
+   1001
+  ],
+  "place": "below",
+  "w": 170
+ },
+ "robot_hum": {
+  "say": "You are a bug in my sobriety.",
+  "place": "overhead",
+  "w": 110,
+  "at": [
+   283,
+   452
+  ],
+  "ball": [
+   440,
+   860,
+   720,
+   1000
+  ],
+  "faces": [
+   [
+    250,
+    840,
+    190
+   ],
+   [
+    880,
+    900,
+    165
+   ],
+   [
+    572,
+    1090,
+    150
+   ]
+  ]
+ }
+}
