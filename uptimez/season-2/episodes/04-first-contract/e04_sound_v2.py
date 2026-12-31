@@ -22,7 +22,7 @@ def tail(add_, W, A):
     add_(creak(.22, 40, 70), f("6.2", .4), -30); W(.22, f("6.2", 5), -26); add_(X.pop(300), f("6.2", 8), -11); add_(S.slap(), f("6.2", 8), -11); W(.3, f("6.2", 9.5), -31); add_(S.thud(140, .2), f("6.2", 14), -17); add_(S.paper(.12, 28, 60), f("6.2", 14), -26); add_(S.thud(140, .1), f("6.2", 16), -28)
     add_(X.rustle(.2), f("7.1", 5.6), -30); add_(X.key(), f("7.1", 8), -23)
 FX = [None]
-def longer(m, out=38.0, lo=6.0, hi=30.0):
+def longer(m, out=34.75, lo=3.0, hi=28.0):       # 34.75 (31 Dec): under "He signed.", match .77; 38.0 was .53
     """the bed goes back once where it sounds the same: the best match of the 1.5 s before `out`, joined over 60 ms"""
     k = 8; a = m[::k]; r = S.SR // k; q = a[int((out - 1.5) * r):int(out * r)]; w = a[int(lo * r):int(hi * r)]; import scipy.signal as sg; c = sg.fftconvolve(w, q[::-1], mode="valid"); e = np.sqrt(np.convolve(w ** 2, np.ones(len(q)), mode="valid") + 1e-9); i = int(np.argmax(c / e)); back = int(lo * S.SR) + i * k + len(q) * k; o = int(out * S.SR); f = int(.06 * S.SR); t = np.linspace(0, np.pi / 2, f)
     print("bed: %.2f s goes back to %.2f s, match %.2f" % (out, back / S.SR, float((c / e)[i] / np.sqrt((q ** 2).sum())))); return np.r_[m[:o], m[o:o + f] * np.cos(t) + m[back:back + f] * np.sin(t), m[back + f:int(45.6 * S.SR)]]

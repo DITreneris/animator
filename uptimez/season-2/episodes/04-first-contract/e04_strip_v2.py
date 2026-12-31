@@ -2,7 +2,7 @@
 One ribbon function for the hall and the office; the roll is drawn in the same paper and turns. d61, d62, d71: (u, d) at 15 a second.
   python3 e04_strip_v2.py <dir>    eight stills"""
 import os, sys, math, cv2, numpy as np
-import e04_film_v1 as M, e04_door_strip_v1 as DR
+import e04_film_v1 as M, e04_door_strip_v1 as DR, e04_polish_v1 as PO
 from e04_film_v1 import once, keys, eio, ss, XX, YY, W, H
 INK, CREAM, SHADE = (.13, .08, .09), (.965, .945, .885), (.86, .82, .745)
 
@@ -108,8 +108,8 @@ def d71(u, d):
     if t < G - 2: im = A
     elif t < G: q = {-2: (-64, .84, -46, -20), -1: (-34, .94, -24, -8)}[t - G]; im = M.comp(M.comp(bg, arm, M.rot(785, 1050, *q)), cuff)
     else: im = B
-    im = M.curl(im.copy(), 925, 906, 1.2);
-    dw = ss((XX - 800) / 40) * ss((1240 - YY) / 60) * ss((YY - 770) / 30); im = M.bend(im, dw, 960, 1240, keys(t, (0, 3), (5, -3), (G, -3), (G + 1, 3), (G + 4, 0), (20, 2)), 0, keys(t, (0, 0), (G, 0), (G + 1, -10), (G + 3, 0)))
+    im = PO.eye(im, t); im = M.curl(im.copy(), 925, 906, 1.2);
+    dw = ss((XX - 800) / 40) * ss((1240 - YY) / 60) * ss((YY - 770) / 30); im = M.bend(im, dw, 960, 1240, keys(t, (0, 3), (5, -3), (G, -3), (G + 1, 3), (G + 4, 0), (13, 4), (16, 4), (18, -2), (20, 0)), 0, keys(t, (0, 0), (G, 0), (G + 1, -10), (G + 3, 0)))
     im = roll(im, 210, 1440, 1.25, -2.1, deg=2); return im
 if __name__ == "__main__":
     o = sys.argv[1]; os.makedirs(o, exist_ok=True)

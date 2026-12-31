@@ -226,10 +226,11 @@ p13 = crowd(M.d1_3, ("suit", 215, 430, 20, 640, 1590, True), ("zoe",) + (0,) * 6
 p101 = crowd(M.d10_1, ("green", 150, 430, 40, 640, 1440, True), ("hipster", 985, 470, 60, 668, 1482, False))
 p102 = crowd(M.d10_2, ("mustard", 1010, 210, 0, 215, 1084, False), ("red", 40, 440, 40, 335, 1181, True), ("biker", 1090, 330, 20, 470, 1290, False))
 import e04_open_v1 as OP       # the first second: the phone at the glass, the drop (Tomas 30 Dec)
+import e04_polish_v1 as PO     # 4.1 the FIND app, 7.1 Don's eye, 8.2 and 5.1s light and shadow (Tomas 31 Dec)
 import e04_strip_v2 as ST      # the contract's tail: it jams in the CEO door and lands in the office (Tomas 30 Dec)
-#        name: function, drawings, the drawing of the source it starts from
+#        name: function, drawings, the drawing of the source it starts from  (7.3, APPROVE, is out since 31 Dec, Tomas: after "He signed." three cards in a row said the same)
 S_ = [("1.1", OP.d11, 8, 0), ("1.2", OP.d12, 18, 0), ("1.3", p13, 22, 0), ("b1", b1, 17, 0), ("d1", d1, 24, 0), ("b2", b2, 20, 0), ("d2", d2, 37, 0), ("4.1", b41, 39, 0), ("b3", b3, 29, 0), ("4.1b", M.d4_1, 6, 39), ("4.2", M.d4_2, 15, 0), ("4.3", M.d4_3, 28, 0),
-      ("b4", b4, 32, 0), ("d3", d3, 22, 0), ("4.4", s44, 16, 0), ("5.1", M.d5_1, 14, 0), ("5.1s", M.d5_1s, 14, 0), ("5.2", ST.d52, 15, 0), ("5.3", ST.d53, 8, 0), ("5.4", M.d5_4, 30, 0), ("6.1", ST.d61, ST.N61, 0), ("6.2", ST.d62, ST.N62, 0), ("7.1", ST.d71, 21, 0), ("c1", c1s, 20, 0), ("d4", d4, 19, 0), ("7.2", M.d7_2, 14, 0), ("7.3", M.d7_3, 15, 0), ("8.2", M.d8_2, 15, 0), ("10.1", p101, 16, 0), ("b5", b5, 38, 0), ("10.2", OP.closing(p102), 30, 0)]
+      ("b4", b4, 32, 0), ("d3", d3, 22, 0), ("4.4", s44, 16, 0), ("5.1", M.d5_1, 14, 0), ("5.1s", PO.d51s, 14, 0), ("5.2", ST.d52, 15, 0), ("5.3", ST.d53, 8, 0), ("5.4", M.d5_4, 30, 0), ("6.1", ST.d61, ST.N61, 0), ("6.2", ST.d62, ST.N62, 0), ("7.1", ST.d71, 21, 0), ("c1", c1s, 20, 0), ("d4", d4, 19, 0), ("7.2", M.d7_2, 14, 0), ("8.2", PO.d82, 15, 0), ("10.1", p101, 16, 0), ("b5", b5, 38, 0), ("10.2", OP.closing(p102), 30, 0)]
 AT, n_ = {}, 0
 for q in S_: AT[q[0]] = n_ / 15.; n_ += q[2]
 N, DUR = n_, n_ / 15.

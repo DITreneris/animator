@@ -98,6 +98,9 @@ def kiosk(which):
     z = np.ones((H, W), np.float32); z[:1000] = 0; z[:, 545 if which == 39 else 720:] = 0
     if which == 40: z[:1092, 430:] = 0
     m = diffmask(p, rd("ic/43_take2.jpg"), 42, z); e = np.zeros((H, W), np.uint8); cv2.ellipse(e, (268, 1150), (116, 130), 0, 0, 360, 255, -1, cv2.LINE_AA); m = np.maximum(m, e.astype(np.float32) / 255); m = np.maximum(m, poly([(140, 1160), (396, 1175), (394, 1215), (145, 1200)])); e[:] = 0; cv2.ellipse(e, (142, 1164), (19, 42), 6, 0, 360, 255, -1, cv2.LINE_AA); m = np.maximum(m, e.astype(np.float32) / 255)
+    if which in (39, 40):                                                                    # his microphone and the breaks of his outline, off the plate and on him (31 Dec: the mic stayed in the air when his head moved)
+        Q = lambda r: poly([(x / 1.8 + 90, y / 1.8 + 970) for x, y in r], 1); e[:] = 0; cv2.circle(e, (153, 1019), 17, 255, -1, cv2.LINE_AA); cv2.polylines(e, [np.int32([(134, 1126), (134.5, 1108), (136, 1088), (141, 1062), (150, 1034)])], False, 255, 19, cv2.LINE_AA); m = np.maximum(m, e.astype(np.float32) / 255)
+        for r in ([(500, 200), (524, 208), (534, 242), (512, 242)], [(98, 212), (126, 212), (116, 280), (94, 270)], [(166, 496), (190, 503), (207, 527), (183, 522)], [(553, 343), (565, 352), (568, 388), (553, 388)]): m = np.maximum(m, Q(r))
     if which == 40: m = np.maximum(m, diffmask(p, rd("ic/43_take2.jpg"), 24, poly([(440, 1330), (440, 1170), (500, 1120), (585, 1106), (640, 1105), (640, 1190), (600, 1270), (500, 1330)]), 3, 9))
     u = under(K, q, m); return u, curl(layer(p, m), 288, 1016), m
 @once
