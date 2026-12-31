@@ -2304,3 +2304,23 @@ The bag travels from the club, through the office, to a man hiding behind his ow
 4. **Validate on what Tomas refused, not only on planted films.** The refused draft was still there; keep one of every refusal until its fault can be measured.
 5. **In a generated clip count the handles, not the heads:** taking one of two microphones off left its handle in her fist. Drop those drawings.
 6. **"Dirty" sound passed every check.** Shouts clipped at drive 5, hiss for age, a 9 ms echo, `tanh` over the mix; speech recognition heard every word. Now `clean_voice.py` in DITreneris/uptimez.
+
+## 335. *Bugs Baby* (New Year rap clip): a whole draft without its main gag, a price that was not the price, and a sound mix nobody can build again (30 Dec)
+
+**What happened.** From the brief to the final file in one day, on one song. Tomas stopped it three times: "I do not see the main gag", "Don is too small and too low", "it needs lip sync". The first two could have been found here before he looked.
+
+1. **The main gag is in the first draft, or it is not a draft.** Version 1 ran the full 28 s with a stand-in where Don pulls the microphone, because the Runway clip could not be downloaded here. The way round had been there all along: Runway's `extract_frame` gives single pictures. Twenty of them, cut out and laid on our own stage, made the gag. The project's note counts them as free; look at the credits yourself the first time.
+2. **The app's dead zone is checked before the first send, not after "too small and too low".** The tool was in this repo. The fix was large: Don 42 % bigger, the camera's shake and pans gone.
+3. **A Runway price is asked with the clip's own first and last frame.** 128 credits quoted, 160 charged, although lesson 312 (7) already said it. `estimate_cost` with the real arguments, then the question to Tomas.
+4. **A clip to a song runs on the song's grid.** One picture is 1/16 of a beat (94 BPM = 376/15 a second, 64 pictures a bar), and every cut, gag and sound is named by its picture. Nothing had to be timed twice. At the very end 704 pictures are spread over 842 at 30 fps; at 60 the eye sees the same small unevenness as before.
+5. **Rap cuts go where the shot is slow, and the gags stay whole.** Measure each shot in beats first: only the mirror (5), the slot machine (7.5) and the finale (8) needed cutting. Fixed frames, cut on the beat, no moving camera.
+6. **A freeze "sticker" instead of a white flash** (lessons 114, 157): the figure with a thick white edge, a bright ground, speed lines, 8 to 24 pictures. The ground must turn evenly: tilted to and fro every fourth picture it was named as a jump by `animation_check`.
+7. **Who is dragged out of the picture is explained when he is back.** RUSH was pulled away by his watch, stood on the greeting card a moment later and was missing again after it. Two viewers called it a slip. Now he is back in the group after the card.
+8. **Half a sentence on a sign reads as unfinished work.** WE TAKE over the casino door was a joke only for us. WE TAKE ALL.
+9. **An end that goes black is no loop.** The seam measured 77.9; with the opening stage growing in the fly's throat 37.2, and it passes.
+10. **Every sound mix is a script in the film's folder.** The song without its voice and the crowd's shout were mixed in a one-off command. The command is gone; the film now depends on a file that is not in git.
+11. **Before the commit, build once from a clean folder** and compare the result with the file Tomas has. Here: every path pointed into the session and had to move; then sound and cover came out the same, pictures within 2 levels of 255.
+
+Not known: nobody has listened yet to the lips, the shout or the seven gag sounds.
+
+Reusable: DITreneris/uptimez [`docs/reuse-bugs-baby-v1.md`](https://github.com/DITreneris/uptimez/blob/main/docs/reuse-bugs-baby-v1.md); the code is in [`uptimez/season-2/episodes/inserts/bugs-baby/`](../uptimez/season-2/episodes/inserts/bugs-baby/).
