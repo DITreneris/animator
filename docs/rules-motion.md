@@ -91,6 +91,7 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - A thing gets from A to B on screen, and we see what moved it. A tooth in his mouth and then in a bagel is a mistake to the viewer (lesson 317).
 - What the story changed stays changed in every later picture (the gap in his teeth, on the television too).
 - An action happens once across a cut: the wide shot ends before the bite that the close shot shows.
+- **Everything a figure wears leaves the plate with it** (microphone, headset, cord). After a cut-out move the figure 40 px and look at the plate alone; whatever is left hangs in the air as soon as he moves (31 Dec, lesson 336).
 - A rig's body drawn without its moving arm is a body with a stump: every shot has both arms, or the frame's edge or a table hides them.
 
 ## 5f. A line and its picture (27 Dec, lesson 318)
@@ -103,6 +104,8 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 
 - No code bends a painted arm, elbow, neck or head. Movement comes from another drawing or from a clip; code only shows, moves or scales a whole figure.
 - The gate sees it: `motion_gate.py` **M5** (30 Dec, lesson 334). Bent frames are not acting, a shot that sways in 25 % of its frames or a film in 8 % fails, from 10 % a shot is named to be looked at. It does not see a bend under about 5 px in a sixth of a second, a head alone (too small), nor a sleeve hidden behind an arm: look at the film too.
+- **Before a still is moved by code, look for the moving picture:** Tomas's uploads, the reusables, the last films. A television in a room plays a clip, never a swayed still (31 Dec, lesson 336).
+- A character whose joke is that he does not react does not sway: lips, a brow, one blink. If the shot goes dead, his neighbour moves.
 - After a sway or a wobble is taken out, check that the head still lives. A head that stands over a moving hand reads as glued on.
 - **A clip on green:** the library's own pose (short sleeves, both hands whole) on one flat green, one picture and one short prompt; "head, hair and arms move together, the feet stay, the background stays flat green". Our set goes behind her in code, sharp and still.
 - The key: smooth the green difference before cutting (a clip's colour is half size), take the green out of the edges, keep only the largest figure, clear the specks between fingers. Look at the hands, the hair and every join at 1080.

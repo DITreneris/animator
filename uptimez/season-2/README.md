@@ -14,7 +14,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 01 | *Breaking* | **closed**, frozen | `01-breaking/e01-breaking-production-v1.md` |
 | 02 | *Risen* | **closed** | `02-risen/e02-risen-release-v1.md` |
 | 03 | *The Terrace* | **closed** (27 Dec, 34 s) | `03-the-terrace/`: `e03-the-terrace-as-built-v1.md`, `e03-the-terrace-release-v1.md` |
-| 04 | *The First Contract* | **closed** (30 Dec, film v2, 43.5 s loop, cover B) | `04-first-contract/e04-first-contract-release-v1.md` |
+| 04 | *The First Contract* | **closed** (31 Dec, film v2, 42.5 s loop, cover B) | `04-first-contract/e04-first-contract-release-v1.md` |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
 | 06 | *Same Again* | **in work** in its own chat: Flora cuts pieces off Don; an animatic exists, not in git | the folder holds only concepts v1–v3; **v3 was rejected by Tomas on 28 Dec**, do not build from it |
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
