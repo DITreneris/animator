@@ -10,4 +10,6 @@ The scripts of the working session, as they were run. They still hold the sessio
 5. 1080: `mkhd.py` writes `xhd.py` and `whd.py` from the 540 ones; `jhd.py` draws, `bldhd.py` adds the bubbles with the 540 film's box sizes; `cmp.py` and `cmpF.py` hold every frame against the 540 film.
 6. Music and mux: `src/da_music15.py music/double-agent-theme-a.mp3 15b1|15b2 dry.mp4 dry.f32 out.mp4`.
 7. Gates: `tools/motion_gate.py FILM --cuts cuts_15b1.json`, `tools/loop_gate.py FILM`.
+`cx.py`, `list.py` and `list2.py` are read by the scripts of steps 3 and 5.
+
 8. Covers: `src/cover_da15b_parts.py`, run by `jcov.py` in the server after step 3's setup.
