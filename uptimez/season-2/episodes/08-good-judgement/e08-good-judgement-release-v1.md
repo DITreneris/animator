@@ -14,7 +14,7 @@
 ## Sources
 Tomas's Gemini pictures (`film/art/`): P1 both in their chairs, P4 Sofía with the remote, P5 the Client with the remote, P5b his six faces; their orders are beside them. Ruby: the library's poses R11, R18, R20 and the take `ruby_phone_lipstick`. Sofía's faces: uptimez `library_v3`. The room: E04's office. Music: `music-bank/teaser`. Voices: Kokoro (af_sarah, af_bella, am_fenrir four semitones down).
 
-## YouTube (a proposal, not yet approved)
+## YouTube (approved by Tomas, 1 Jan 09:35)
 **Title:** This TV Remote Controls the Presenter
 
 **Description:**
