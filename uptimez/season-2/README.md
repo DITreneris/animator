@@ -18,7 +18,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
 | 06 | *Same Again* | **in work** in its own chat: Flora cuts pieces off Don; an animatic exists, not in git | the folder holds only concepts v1–v3; **v3 was rejected by Tomas on 28 Dec**, do not build from it |
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
-| 08 | *Good Judgement* | concept | `08-good-judgement/`, concept v3 |
+| 08 | *Good Judgement* | **film and cover C made** (1 Jan, 22 s loop); YouTube text waits for Tomas | `08-good-judgement/e08-good-judgement-release-v1.md`; the concepts v1–v3 are not the film |
 | 09 | *Popular* | concept | `09-popular/`, concept **v4** (the standee, not the portrait) |
 | 10 | *Pity* | concept; cold open in stills | `10-pity/e10-cold-open-v1.md`; the rest is a sheet row |
 | 11–18 | *The Best Candidate, Again* · *Pam-Cat* · *Fight Night* · *Replaced* · *Signed* · *All In* · *The House Loses* · *Approved* | sheet rows, no folder | [`season-2-sheet-v2.md`](season-2-sheet-v2.md) |

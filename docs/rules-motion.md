@@ -77,6 +77,10 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - A changed camera is compared with both neighbours, not only looked at alone.
 - A new scene in the same room is carried in by the camera (a pan of about 0.7 s). Whoever is there is already at work, and speaks only after the camera arrives.
 - A shot whose camera moves is drawn 30 a second, its people still 12 (`dh_cam2.py`).
+- **A film that stays in one wide shot needs a camera plan too** (lesson 340): it goes near for what must be read and for the face that turns, and stands while the joke is a difference between two figures.
+- **The way back shows something new:** what changed while the camera was near (he has sunk, she is watching) is the second joke.
+- **After a cut the effect waits about 0.3 s,** so that its cause is seen first.
+- **Heavy things rise and sink once, smoothly:** no overshoot, tremble or lean on furniture (Tomas, E08).
 
 - **A close shot of the same drawing is a new drawing** (30 Dec, lesson 333): go through all its frames. The wide had hidden a body that did not move, a ragged wrist and a scrap of another frame.
 - **Close on the joke's first word, wide again on the act.** Stay wide where the joke needs two things in the picture.
