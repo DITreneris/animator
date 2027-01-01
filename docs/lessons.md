@@ -2357,3 +2357,22 @@ Film: [`uptimez/season-2/dj-jay/03-bugs-baby/film/`](../uptimez/season-2/dj-jay/
 8. **The way in is the way out.** The film opens on a television in Father's room, so the last shot pulls back into that television, a little snow, and 0:00 follows with his hands still polishing.
 9. **A match cut needs the same head.** The zoom goes into Father's face on the slot machine's reel and comes out of his real one: found by template matching (0.94), not by eye.
 10. **Give a renderer an absolute path.** The code changes folder to film 1, and the halves of the film landed there. Tests and a render at the same time ran out of 8 GB.
+
+## 338. *My Turn* (S2 insert): the stars open the film, one thing grows in a frame that stands still, and a face that hides the loop's join (30 Dec – 1 Jan)
+
+Film: [`uptimez/season-2/episodes/inserts/my-turn/`](../uptimez/season-2/episodes/inserts/my-turn/). 34.5 s, a loop. Mr. Vale charges Dad per tap of his finger; the money goes into Don on the TV.
+
+1. **The first picture belongs to the people the film is about.** I opened on a giant finger, because the finger is the gag. Tomas: "atidarymui tinka Don ir Ruby, čia gi žvaigždės". The gag needs them first: without the stars nobody knows what Vale wants to copy.
+2. **To show that something grows, keep everything round it still.** The first ending made the whole TV bigger with each payment, and two audits called it unclear. Now the TV's frame and Ruby stay and only Don grows, until he pushes her out. One thing changes per payment.
+3. **A line does not say what the picture shows.** "Don got bigger." under a bigger Don was a caption. "I said Sofía." is what Dad wanted, and the picture shows what he got.
+4. **Cause and payment need a close shot between them.** Vale coughs in Dad's smoke, his hand falls on the table, Dad pays for it. Viewers saw a cough and then money. A close shot of the hand hitting the table joined the two.
+5. **A pile that is paid into never shrinks.** The stack was drawn by several shots, each with its own number, and was smaller after a cut. All shots now take it from one function (`bank(n)`), and the numbers only rise.
+6. **Two clips in one frame: measure the heads.** Dad's and Vale's clips were drawn at different sizes, and Dad came out a giant beside him. Each clip has its own scale; set it once per pair, not per shot.
+7. **A clip of a man at a table brings a piece of that table.** Vale's cut-out carried a strip of wood over Dad's hand. Draw it in this order: people, table, then the hands and things that lie on it. And when a table shakes, shake the whole frame: a bobbing body came apart from his hand on the table.
+8. **A face that fills the frame hides the join.** Don comes out of the TV until only his face is seen; behind it the room is swapped for the first set, and one eased move pulls back into frame 0 (`pull_out`). Ease the end of the move: one that stops dead is seen as the join. The last 40 ms of sound run into the song's own sample at frame 0, or it clicks.
+9. **On a song, time is added in whole beats.** Don's answer needed a pause. Three beats went in, and every later cut stayed on the beat.
+10. **A cut-out from a frame where two people touch carries a piece of the other one.** On the cover a thin dark line stood on Ruby's forehead (her own hair, stuck to Don's half), and her hair ended in a straight cut. It had gone to Tomas like that in the A/B/C sheet. Take the frame of the clip where they stand apart (`apart(k)` in `cover_v1.py`) and look at 2x.
+11. **"Cold" viewers were not cold.** Both agents had seen project notes. They read the story and the loop; what a stranger will miss is the FIND sticker and "People sign and get mentioned."
+12. **Memory, again:** a killed worker left the render hanging without a word. One process per shot, one at a time.
+
+Measured on the finished file with the gates of 1 Jan: motion gate PASS (acting 69 %, sway 2 %, no failing shot), loop gate PASS, -15.5 LUFS. **Open:** nobody has listened yet; M3 (mouths) was not run; speech recognition hears "You pay per time" instead of "tap"; the cough is made in code; the rights to the song are not settled.
