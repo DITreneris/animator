@@ -8,7 +8,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 4. The last film with that person in that room: its folder, `gemini/`, `voices/`, and the files Tomas uploaded for it.
 5. The open pull requests of both repos (`gh pr list`) and the unmerged branches: `git ls-tree -r --name-only origin/<branch> | grep <word>`. Only then order or draw.
 
-**Short paths.** `S2/` = animator `uptimez/season-2/` · `A/` = animator `uptimez/` · `C/` = canon repo DITreneris/uptimez · `PH/` = `C/the-blueprint/rough_work/pic_hands/`. Every row here is on `main` (checked 30 Dec; rows of *DJ Jay 3*, *My Turn* and *Vote for Her* on 1 Jan). **Pull the canon first**: old checkouts lack `alive.py`, Otto's cut-outs and two gag takes.
+**Short paths.** `S2/` = animator `uptimez/season-2/` · `A/` = animator `uptimez/` · `C/` = canon repo DITreneris/uptimez · `PH/` = `C/the-blueprint/rough_work/pic_hands/`. Every row here is on `main` (checked 30 Dec; rows of *DJ Jay 3*, *My Turn*, *Vote for Her* and *Coming to the Meeting* on 1 Jan). **Pull the canon first**: old checkouts lack `alive.py`, Otto's cut-outs and two gag takes.
 **Kinds.** **clip** moving pictures, ready · **cut** see-through still · **paint** whole Gemini picture or sheet, not cut · **code** a function · **sound**.
 
 **Four limits that apply to every row**
@@ -64,6 +64,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Points, hangs his arm, holds a cord | cut | `PH/father_gemini/cuts_v1/` | | |
 | Behind the office glass, watching two people; the blinds slam | code | `S2/episodes/07-the-counter/e07_mid.py` `in_window`, `e07_shot6_clip.py` `glass` there | works over a finished clip | |
 | Folded hands at the club table | cut | `S2/split/gemini/father_hands_cut.png` | `s2_hands.paste_father` | |
+| His two bodyguards turn their heads from three quarters to the front; a guard at a door pushes (3 keys) | clip + paint | `PH/big_men_gemini/heads_turn_v1/` | `C/src/green_clip.py` `frames("guards_turn")`, `lay` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
 | Business, gestures, personal props, pen, walk, turn | paint | `PH/father_gemini/library_v1/`, `PH/father_gemini/library_v2/` | | |
 ### The Client
 | Need | Kind | Where | How to call | Limit |
@@ -77,6 +78,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Toothache: five faces, tooth in the bagel, on the phone | paint | `PH/client_gemini/toothache_v1/` | 1-5 are one shot | rooms included |
 | Bites, crack, furious | paint + code | `S2/episodes/inserts/word-of-mouth/wom_02_bite.py` | `clench`, `crack`, `stare` | |
 | Rest hands, basics, pen, walk, turn, in-shot cuts | cut + paint | `PH/big_men_gemini/client_hands_cut.png`, `PH/client_gemini/library_v1/`, `PH/client_gemini/library_v2/` | `s2_hands.install` | walk sheet: his face drifts; ring gear: `PH/client_gemini/library_v3/` |
+| Hand in pocket: smirk, tilts his head and frowns, smirk again; six standing faces | clip + paint | `PH/client_gemini/doubt_v1/` | `C/src/green_clip.py` `frames("client_doubt")`, head zone as `A/src/ctm_act50.py` `key25v` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
 ### Sofía
 | Need | Kind | Where | How to call | Limit |
 |---|---|---|---|---|
@@ -84,6 +86,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Her face, driven by numbers (Tomas's route B) | code | `S2/characters/sofia_faces_s2.py` | `face(…)`, `install()` | the Gemini faces stay a reference |
 | Hands 201-248, faces 300-371 and 500-510, CEO and seated looks | cut + paint | `PH/sofia_gemini/library_v3/` | IDs in `C/docs/sofia-library-v3.md` | |
 | Presses a button, close, four nail colours | cut | `PH/sofia_gemini/lift_press_v1/` | | season 2 nails are dark red |
+| Lowers her compact, blinks, a cool look aside; points or lifts a finger with the red bag | clip + paint | `PH/sofia_gemini/compact_look_v1/` | `C/src/green_clip.py` `frames("sofia_compact_look")`, whole figure as `A/src/ctm_act50.py` `key21v` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
 | 32 poses with a spoon, any canon expression on any of them, a tear, a coffee stain | cut + code | `C/src/sofia_poses.py` | `cut(n)`, `act(pose, face, …)`, `turned(a)` | the hand on the heart only on poses 18-25 and 29-31 |
 | Phone, beauty, fashion, basics | paint | `PH/sofia_gemini/library_v1/`; `C/docs/sofia-pose-library-v1.md` | | season 1 clothes |
 ### Pam and the robot
@@ -91,6 +94,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 |---|---|---|---|---|
 | Pam sheets: basics, office, hobbies, moods, walk, turn | paint | `PH/pam_gemini/library_v1/`, `PH/pam_gemini/library_v2/` | arms: `gemini_arms_s2.pam` | badges |
 | Pam's pointing left hand, put right | cut | `PH/pam_gemini/point_left_v1/` | | the sheet's own is a turned right hand: do not use it |
+| Pam on a stool wipes the glass in circles | paint | `PH/pam_gemini/wipe_glass_v1/` `wipe_1..4` | 4 drawings each, round; laid as `A/src/ctm_act50.py` `key36b` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
 | Pam close: a look aside, a slow blink, a button in her glasses | code | `S2/episodes/07-the-counter/e07_shot8_clip.py` `glasses`, `FAST` | | |
 | A big hand pulls Pam out of the picture, throws her back, grabs her again | clip | `C/the-blueprint/rough_work/gags/library_v1/pam_snatch/` | `gags.Take("pam_snatch").key(i)`, pieces in `gags.SNATCH` | PAM on the mug turns to scribble in flight: play it fast or lay the label back |
 | Mom, the robot, Pam from behind, watching something | cut | `C/src/vote_clips.py` | `back("mom")`, `"robot"`, `"pam"` | painted together as three |
@@ -154,6 +158,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Contract, long as a carpet; guarantee seal per customer | code | `S2/split/s2_contract.py`; `S2/split/s2_guarantee_seal.py` `seal(c, x, y, r, client)` |
 | Money bag with the lion, bundles; a tower of notes | code | `S2/props/bag_sheet_v3.py`; `S2/ruby-tv/03-dad/money_tower.py` `tower`, `slip`, `Fall` |
 | Party hat, cake with 99 candles, $99 bill, door, handle, coin | code | `S2/ruby-tv/04-door/props_door.py` |
+| The office coffee machine gives up: its light red, dark smoke out of the top | code | `A/src/ctm_animatic.py` `smoke22`; at cover scale `A/src/thumb_ctm.py` `smoke` |
+| Lift call button close: a cuffed hand presses it twice, the dome gives way | code | `A/src/ctm_insert15.py` (the hand is Payday's `ranka_v3`: not Sofía's bracelet) |
 | Falling ceiling, crumbs, lens, coffin | code | `S2/ruby-tv/01-otto/film/otto_props.py` |
 | Otto's 26 small things: jar, diploma, cracks, forceps, teeth | cut | `S2/location-pack/dentist/props/` |
 | Bagel icon; bagel, tooth, EVIDENCE tag | code | `S2/location-code/s02_locations/shared.py` `bagel`; `S2/episodes/inserts/word-of-mouth/wom_02_props_v1.py` |
@@ -163,6 +169,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Gag | Kind | Where | Limit |
 |---|---|---|---|
 | Seat drops, machine pops, filter lands, Mom wipes, Sofía jumps, throne wiped, mugs smash, throne rides and spin, armrest snaps, throne in the lift | clip | `C/the-blueprint/rough_work/gags/library_v1/`; `gags.Take(name).over(i)`, green ones `.key(i)` | takes are in git here; clothes, throne and badges are season 1 |
+| A Gemini clip on green laid over a painted shot (a head only, or the whole figure), mouths after it | code | `C/src/green_clip.py` `key`, `register`, `lay`, `lips`, `retime`; how: `C/docs/reuse-coming-to-the-meeting-v1.md` | check the joins on the rendered film, not the clip; in canon PR #94 until merged |
 | The robot draws a paperclip out of Don's throne, the seat falls, he points; Don and the gold throne alone in 13 poses, on any background | cut + code | `C/src/clip_pull.py`, `C/the-blueprint/rough_work/gags/library_v1/clip_pull/` | `frame(i)`, `PARTS`, `throne("84_finger")`, `put(…)` | our ticket REVIEW TOMORROW is on it; without it: `_no_ticket` in `A/src/cover_da15b_parts.py` |
 | Pam pours coffee and looks up (Tomas's clip) | clip | `C/the-blueprint/rough_work/gags/library_v1/pam_pour/` | `gags.Take("pam_pour").key(i)` | her mug hangs in the air: a table under it |
 | Through the eye holes of a page into the first picture; a match cut on the gold star | code | `A/src/da_acts15b.py` | `through`, `star_wipe` | both end a loop |
