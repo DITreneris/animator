@@ -50,9 +50,10 @@ E16 is not shortened for it. Budget: concept 3, **v1 used**.
 | # | Must read (three cold viewers) |
 |---|---|
 | P1 | Father leaves Sofía outside: no room, his men first |
-| P2 | Sofía and the Client are rivals who respect each other |
+| P2 | Sofía and the Client: banter with a flirt and a distance, she keeps him at arm's length (reworded 1 Jan, Tomas, after three cold viewers read it so; was "rivals who respect each other") |
 | P3 | The bodyguards did something to the coffee machine |
 | P4 | Pam stayed; Don sleeps; the meeting is coming to him |
+| P5 | Sofía knows who he is: she names him "the Client", and they compete for the lift (added 1 Jan, Tomas) |
 
 ## 6. Open (Tomas)
 
