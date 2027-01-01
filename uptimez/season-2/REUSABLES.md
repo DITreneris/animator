@@ -114,6 +114,9 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Suzan walks with the suitcase, both ways | clip | `S2/runway/reusable/suzan-walk/` | ground moves 12.27 px a frame at 720 wide | no stop, no turn; Suzan seated and the voters: `S2/ruby-tv/02-suzan/film/gemini/` |
 | DJ Jay: poses, faces, mouths, set, props | paint + code | `S2/dj-jay/01-corporate-paradise/film/` | list in its README; comments are Lithuanian | his moving clips are with Tomas |
 | DJ Jay beaten up: black eye and plaster on any of his faces | code | `S2/dj-jay/03-bugs-baby/film/veidas3.py` | one Gemini picture, registered by his headphones | the eye is on the leaf's side |
+| Father presses a stack of cash; the stack alone, 1 to 29 bundles; he smokes a cigar; the smoke alone | clip | `C/src/dad_cash.py` | `press(k)`, `stack(n)`, `cigar(k)`, `smoke(k)` | man, your table, then the pile; scale by the heads |
+| Don sings, Ruby sways beside him, later her finger | clip | `C/src/don_ruby.py` | `apart(k)`, `both(k)`, `on_beat(t, bpm)` | his lips are Gemini's: lay ours; never split by a straight cut |
+| Mr. Vale's fingers drum or tap on any beat | clip | `C/src/vale_taps.py` | `drum(i)`, `tap(i, close)`, `on_beat` | his brown table stays in the cut-out |
 | Father polishes a revolver, looks up, lays it down, points | clip | `C/src/dad_revolver.py` | `polish`, `look_up`, `lay_down`, `point`, `put` | the barrel never at the viewer; use `mended.mp4` |
 | Passers-by: Zoe, the yoga teacher, Mr. Mustard, 12 more | cut | `S2/characters/npc_walkers/` | `walk_L_01..04`, `walk_R_01..04`, feet on the last row | Zoe with a cup: `waitress/cup_walk_*` |
 
