@@ -126,6 +126,9 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Passers-by: Zoe, the yoga teacher, Mr. Mustard, 12 more | cut | `S2/characters/npc_walkers/` | `walk_L_01..04`, `walk_R_01..04`, feet on the last row | Zoe with a cup: `waitress/cup_walk_*` |
 | Zoe with her bag, calm, then wind in her hair; Zoe fills Dad's cup | clip | `C/src/vote_clips.py` | `wind(i)`, `pours(i)` | no legs: a counter in front, `bar()` |
 | Filipe the thief: 208 poses (door, window, rope, reactions, run, falls) | paint | `S2/episodes/inserts/money-heist/01-were-closed/` | `sheets.py` `cell(name, n)`, `run_v1.py` `run(n)`, `f6.py` `get(n)` | no name spoken in season 2 |
+| Mr. Mustard the detective: 16 poses, his clips (magnifier walk, pistol) | paint | `S2/episodes/inserts/money-heist/work/serijos/s4/lapas` `fk_201` to `fk_218`, `serijos/s4/mustard` | cut cells, keyed frames | approved 1 Jan |
+| The five-storey house at night, 15 windows, lift, lights, 25 empty rooms | paint + code | `S2/episodes/inserts/money-heist/work/namas/` | `H/going_up.py` `house2(...)`, `E/namas5x5_v3.py`, `G/kambariai` | run `work/setup.sh` first |
+| Cain 16, Pam 16, Suzan 8, Dr. Otto full body 8 poses | paint | `S2/episodes/inserts/money-heist/work/namas/H/poz`, `serijos/s4/lapas` `fk_221` to `fk_228` | PNG with alpha | |
 
 ## 2. Rooms and sets
 | Place | Kind | Where | Limit |

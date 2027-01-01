@@ -58,7 +58,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | Sofía's clip, *Bug in My Sobriety* | **closed** (27 Dec, 25.25 s loop, cover A v2); no release text yet | `dj-jay/sofia-bug-in-my-sobriety/README.md` |
 | Ruby and Mom: four gags, blooper reel | made; for the season's second half | `runway/reusable/ruby-mom/` |
 | *My Turn* (Ruby has Don on her show; Vale charges Dad per tap) | **closed** (1 Jan, 34.5 s loop, cover C); place in the order not picked; the song's rights are open | `episodes/inserts/my-turn/README.md`, text `my-turn-release.md` there |
-| The money heist 1, *We're Closed* (a thief breaks into the same casino three times) | **closed** (1 Jan, 24 s loop, cover A); 4, 2, 3 and 5 follow; place: before E10 | `episodes/inserts/money-heist/README.md` |
+| The money heist 1, *We're Closed* (a thief breaks into the same casino three times) | **closed** (1 Jan, 24 s loop, cover A); 2 and 4 moving drafts, 3 and 5 old boards, all in `work/`; place: before E10 | `episodes/inserts/money-heist/README.md` |
 | *The spoon flick* (Sofía, Father; after E07) | **made** (28 Dec, 22.1 s); title not confirmed | `episodes/inserts/spoon-flick/spoon-flick-release-v1.md` |
 | *Don Sells* #1–#3 · *Make it pop.* + *The Ad* #1–#3 · *Sofía Sells* #1–#3 · the AI bagel | concept | concept v4 D86–D96; `gags/g8-ai-bagel-chain-v1.md` |
 | *Don Sells: Open.* (Don in Dr. Otto's chair) | paper, older than the finished E05 and *Dr. Otto* | `inserts/don-sells-open-v1.md` |
