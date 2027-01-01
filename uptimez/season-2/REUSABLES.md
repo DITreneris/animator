@@ -125,6 +125,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Father polishes a revolver, looks up, lays it down, points | clip | `C/src/dad_revolver.py` | `polish`, `look_up`, `lay_down`, `point`, `put` | the barrel never at the viewer; use `mended.mp4` |
 | Passers-by: Zoe, the yoga teacher, Mr. Mustard, 12 more | cut | `S2/characters/npc_walkers/` | `walk_L_01..04`, `walk_R_01..04`, feet on the last row | Zoe with a cup: `waitress/cup_walk_*` |
 | Zoe with her bag, calm, then wind in her hair; Zoe fills Dad's cup | clip | `C/src/vote_clips.py` | `wind(i)`, `pours(i)` | no legs: a counter in front, `bar()` |
+| Filipe the thief: 208 poses (door, window, rope, reactions, run, falls) | paint | `S2/episodes/inserts/money-heist/01-were-closed/` | `sheets.py` `cell(name, n)`, `run_v1.py` `run(n)`, `f6.py` `get(n)` | no name spoken in season 2 |
 
 ## 2. Rooms and sets
 | Place | Kind | Where | Limit |
@@ -143,6 +144,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Flora's shop; the Cains' flat | paint; code | `S2/episodes/inserts/r1-roses/set_gemini/flora_shop_clean_v2.png`; `S2/location-pack/politician-flat/flat_work_v1.py` | the flat is only a work frame |
 | The counter of DOWNTIME with bagels and cups, to stand in front of people | paint | `C/src/vote_clips.py` `bar()` | wall to wall, 1920 wide |
 | Terrace | code | `A/src/tr_set.py`, `A/series/terrace-set.md` | E03's evening version and its clips are not in any repo yet |
+| The closed club as a casino: five sets, flip sign, neon, 37 props, five guests in four states, Dad with cards and revolver | paint + clips + code | `S2/location-pack/club/` (`club_kit.py`) | Tomas, 31 Dec; the revolver only in *We're Closed* |
 | Club door, cell, convertible, coaster table, sale counters | code | `S2/location-code/` (`python -m s02_locations list`) | **proposals**, Tomas has not approved them |
 
 ## 3. Props

@@ -2416,3 +2416,17 @@ Film: [`uptimez/season-2/episodes/08-good-judgement/`](../uptimez/season-2/episo
 12. **A picture shown on a screen in the scene is drawn at the size of the nearest camera.** The figures were large enough for a 1.6x camera; the television was not, and is drawn at double size where the camera comes near.
 
 Measured on the delivered file: loop gate PASS, −16.0 LUFS, acting 42 %, zones and reading PASS. **Open:** M3 fails on "Stay with me!" (50 %, 60 needed); `animation_check` still fails on jumps at 11.58, 15.79, 16.92 and 18.00 s (a giggling mouth and three channel changes, looked at); the version with the camera has not been shown to cold viewers; lips were measured, not listened to.
+
+## 341. *We're Closed* (money heist 1): a film that looked like a computer game, a head that jumped, and a loop that found its cause when the order changed (31 Dec – 1 Jan)
+
+1. **"Like a computer game, not animation" has measurable causes.** 26 new pictures a second, a camera that always drifted, glows and gradients, 3D doors, and a hero who was one tilted cut-out. Cure: a new drawing every second frame, held poses with sudden changes, a still camera that jolts only on a hit, two or three flat tones with a hard edge, and sixteen real poses for one door.
+2. **When the pose changes, the head stays, not the shoes.** Poses laid by the body made the face jump 73 px in a close doorway shot. Laid by the hair, 17 px. The landing spring and the camera's push on the same frames went out too.
+3. **Code cannot draw the pose between two poses.** Arms and legs become ghosts. Order a sheet of in-betweens: one example picture, one prompt.
+4. **An effect ending belongs to a cause.** The film first ended on a lift that opened onto its own first picture; every viewer called it odd. Tomas moved the shot to the front: the last line ("...Per favore?") now causes the first picture (the shot), the seam lies inside one shot, and the film is six seconds shorter.
+5. **Draw on the old time line, roll at the end.** The order changed without touching a shot: `np.roll` on the sound, `(m+START) % N` on the pictures. The music's lead-in and tail stayed right.
+6. **Before ordering new pictures, lay out every pose that exists.** The new arrival shot (runs, skids, looks back, wipes his brow) came whole from unused cells.
+7. **A rope passes beside the head.** Look at every rope, strap and cable against the face at full size. A fall is slow, then faster, then braked, then it springs.
+8. **A cold viewer finds the small physics.** A strip of light that went on and off under a pushed door, a suit so dark from behind that it seemed another man, a bullet hole of 12 px, and a run past the door he then opened from the left: all fixed before the 1080.
+9. **A small hole with cracks is a spider.** At phone size a dark spot with thin lines reads as an insect; a torn rim around it reads as a hole.
+10. **A temporary sound made from the hero's own voice is named in every hand-over** until it is replaced; the guests screamed with Filipe's voice until the last day.
+
