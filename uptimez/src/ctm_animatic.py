@@ -68,6 +68,8 @@ def nocard(im, box, cloth="purple"):
 
 
 ONE44 = [False]     # v44: one music and a room tone
+LIFE50 = [False]    # v50 (1 Jan 2027, fix process step 2): breath and nods on the held paintings (ctm_life50)
+SHOT_LINES = {}     # sid -> the shot's lines, for ctm_life50's nods
 SOUND49 = [False]   # v49: 1.3 back (Father into the lift), its steps (ctm_sound.EVENTS49, DROP49, DUCK49)
 SOUND48 = [False]   # v48: rec97's slam on the hit, rec96 her press on the glass (ctm_sound.EVENTS48)
 SOUND47 = [False]   # v47: the door from Tomas's own recordings (ctm_sound.EVENTS47)
@@ -78,6 +80,26 @@ SHIFT44 = {}        # v44: sid -> px left (the right button rail): the frame mov
 NOLANY44 = {}       # v44: sid -> box: Pam's green lanyard inpainted
 NOSIGN44 = {}       # v44: sid -> raw box: the UPTIMEZ plate the zoom cuts at the right edge, painted out (wall)
 LIGHT44 = {}        # v44: sid -> (t0, t1): a light band sliding down the lift's walls (it climbs)
+
+
+EDGECOL50 = {}                  # v50 (1 Jan): sid -> the column whose copy fills the shifted edge (2.3b: the Client's sleeve runs
+#                                 off the clip's edge; its last column, reworked by ctm_act50.key23b, was black or half faded)
+EDGE50 = {}                     # v50 (1 Jan): sid -> the act clip's edge strip (ctm_act50.EDGE), laid where SHIFT44 repeated
+_edge = {}                      # the last column
+
+
+def edge50(sid, t_in):
+    import cv2
+    if sid not in _edge:
+        cap = cv2.VideoCapture(EDGE50[sid]); fr = []
+        while True:
+            ok, im_ = cap.read()
+            if not ok:
+                break
+            fr.append(im_[..., ::-1])                                 # RGB, as the PIL frame
+        _edge[sid] = fr
+    fr = _edge[sid]
+    return fr[min(len(fr) - 1, max(0, int(round(t_in * 30))))] if fr else None
 
 
 def post44(im, sid, t_in):
@@ -98,8 +120,20 @@ def post44(im, sid, t_in):
             a = cv2.inpaint(np.ascontiguousarray(a), mk, 9, cv2.INPAINT_TELEA)    # the wall's own gradient
     if sid in SHIFT44:
         d = SHIFT44[sid]
+        if sid in EDGECOL50:                                          # repeat a clean column, not the clip's last one:
+            x0c, x1c, y0c, y1c = EDGECOL50[sid]                       # per frame, the rightmost column where the
+            for xc in range(x1c, x0c - 1, -1):                        # sleeve is whole (not faded at the clip's edge)
+                col = a[y0c:y1c, xc].astype(int)                      # and only its outlines are dark (a button
+                ol = (col[:, 1] > col[:, 2] + 15) & (col[:, 1] < 140)  # repeated made a black bar; RGB here)
+                if ol.sum() >= 55 and (col.sum(1) < 150).sum() <= 6 and col[ol].max(1).mean() <= 110:
+                    a[:, xc + 1:] = a[:, xc:xc + 1]
+                    break
         M = np.float32([[1, 0, -d], [0, 1, 0]])
         a = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if sid in EDGE50:                                             # the rig's own strip past the edge, not a repeat
+            e = edge50(sid, t_in)
+            if e is not None:
+                a[:, W - d:] = e[:, :d]
     if sid in LIGHT44:
         t0, t1 = LIGHT44[sid]
         if t0 <= t_in <= t1:
@@ -129,6 +163,20 @@ def frame(png, sid, t_film):
             z = 1.0 + (z - 1.0) * u
         M = np.float32([[z, 0, ax - ax * z], [0, z, ay - ay * z]])
         im = Image.fromarray(cv2.warpAffine(np.asarray(im), M, (W, H), flags=cv2.INTER_LINEAR))
+    if LIFE50[0] and sid in SHOT_T0:                                   # v50: life on the held paintings
+        import ctm_life50
+        t0 = SHOT_T0[sid]
+
+        def zoom_at(s_in, sid=sid):
+            if sid not in PUNCH or s_in < PUNCH[sid][0] - 1e-6:
+                return 1.0, 270.0, 480.0
+            _, z_, (ax_, ay_) = PUNCH[sid][:3]
+            if len(PUNCH[sid]) > 3:
+                u_ = min(1.0, (s_in - PUNCH[sid][0]) / PUNCH[sid][3]); u_ = u_ * u_ * (3 - 2 * u_)
+                z_ = 1.0 + (z_ - 1.0) * u_
+            return z_, float(ax_), float(ay_)
+        lines = [dict(l, rel=l["start"] - t0) for l in SHOT_LINES.get(sid, [])]
+        im = Image.fromarray(ctm_life50.apply(np.asarray(im), sid, t_film - t0, lines, VOX, zoom_at))
     d = ImageDraw.Draw(im)
     lab = "%s  %05.2f" % (sid, t_film)
     d.rectangle((6, 6, 12 + d.textlength(lab, font=TAG), 28), fill=(0, 0, 0))
@@ -857,6 +905,54 @@ def v43_setup():
     OUTNAME[0] = "v43"
 
 
+def v50_setup():
+    """v50 (1 Jan 2027, fix process step 2, Tomas "darom"): the working version of the fix round. Breath and a nod on
+    the stressed syllable on every held painting with people (ctm_life50, rules-motion §2/§2b/§7). Picture only."""
+    v49_setup()
+    LIFE50[0] = True
+    import ctm_lips                                                    # step 2, acting in the rigs (Tomas "Vaidyba riguose")
+    ACT50 = ["1.5b", "2.2b", "2.3c"]                                                   # shots re-drawn by ctm_act50 (the canon lean)
+    for sid in ACT50:
+        MOTION6[sid] = ("ctm_motion_%s_act" % sid.replace(".", "_"), [sid])
+        ctm_lips.OFFS[sid] = os.path.join(OUT, "ctm_motion_%s_act_faces.json" % sid.replace(".", "_"))
+        import ctm_life50
+        ctm_life50.PEOPLE.pop(sid, None)                               # its breath is in the rig now
+    # head boxes acted over the approved clips (ctm_act50.composite_14b, head_composite): 1.4b Father, 2.5 the Client
+    # found 1 Jan: since v49 cut 1.4a, the watch clip (keyed to 1.4a) was skipped, so 1.4b showed a still: no pocket
+    # watch, no doors closing. 1.4b now plays its own part of the clip (frames 15-86, acted)
+    MOTION6["1.4b"] = ("ctm_motion_1_4b_act", ["1.4b"])
+    BUBOFF6["1.4b"] = 2.25                                             # the bubble off as his line ends (it stood on the shut doors)
+    MOTION6["2.5"] = ("ctm_motion_2_5_act", ["2.5"])
+    for sid in ("1.4b", "2.5"):
+        ctm_lips.OFFS[sid] = os.path.join(OUT, "ctm_motion_%s_act_faces.json" % sid.replace(".", "_"))
+        ctm_life50.PEOPLE.pop(sid, None)
+    # step 3 (1 Jan): 1.3 from Tomas's four paints with Father carried between them (ctm_act50.key13); 36 frames as before
+    MOTION6["1.3"] = ("ctm_motion_1_3_act", ["1.3"])
+    ctm_life50.PEOPLE.pop("1.3", None)
+    # step 3: 2.3b, the Client's arm comes in to meet her finger, then goes again and presses 6 (ctm_act50.key23b)
+    MOTION6["2.3b"] = ("ctm_motion_2_3b_act", ["2.3b"])
+    # step 3: 1.7, the guards dip and snap up onto their head turn, whole figures (ctm_act50.key17)
+    MOTION6["1.7"] = ("ctm_motion_1_7_act", ["1.7"])
+    # 1.5 (Tomas "A"): the wide shot 0.6 s, then her finger on the call button close up (ctm_insert15, Payday's hand)
+    MOTION6["1.5"] = ("ctm_motion_1_5_insert", ["1.5"])
+    ctm_life50.PEOPLE.pop("1.5", None)
+    # 3.6b: Pam's four wipe keys, pose to pose (ctm_act50.key36b); the print on the glass fades as she wipes
+    MOTION6["3.6b"] = ("ctm_motion_3_6b_act", ["3.6b"])
+    ctm_life50.PEOPLE.pop("3.6b", None)
+    # step 4: the mouths open with the voice frame by frame inside each 12 fps code (ctm_lips.LOUD30)
+    ctm_lips.LOUD30[0] = True
+    STILLS6["3.2b"] = (STILLS6["3.2b"][0], os.path.join(STL, "ctm_3.2bnb_talk_tail.png"))   # polish 2 (K12): the tail on his cheek
+    MOTION6["2.1a"] = ("ctm_motion_2_1a_look", ["2.1a"])                # after G4: her sideways look on her line
+    ctm_lips.OFFS["2.1a"] = os.path.join(OUT, "ctm_motion_2_1a_look_faces.json")
+    EDGECOL50["2.3b"] = (470, 539, 490, 600)                             # the sleeve solid to the edge (columns, rows searched)
+    EDGE50["2.3c"] = os.path.join(OUT, "ctm_motion_2_3c_act_edge.mp4")
+    EDGE50["2.2b"] = os.path.join(OUT, "ctm_motion_2_2b_act_edge.mp4")   # the same smear, 75 px   # the Client's shoulder drawn, not smeared
+    ctm_lips.MOUTH30[0] = True                                          # polish 1: spoken parts at 30 a second
+    # 3.2b: the guard's rig nod (rig_nod standard, twice) instead of the code bow at the hip (ctm_act50.nod32)
+    MOTION6["3.2b"] = ("ctm_motion_3_2b_nod", ["3.2b"])
+    SFX18[0] = os.path.join(OUT, "ctm_sound_v50.wav"); OUTNAME[0] = "v50"
+
+
 def v49_setup():
     """v49 (17 Dec, Tomas: "there is a shot where Dad goes into the lift"): 1.3 (ctm_motion_1_3_enter_v2, his five
     Gemini paints, 1.2 s) back after 1.2n, in place of the 0.5 s still 1.4a (1.3 ends on 1.4a's picture). v42 had cut
@@ -1134,6 +1230,7 @@ def main():
     for sh in ([] if REMUX45 else tm["shots"]):
         sid = sh["id"] if "id" in sh else sh["shot"]
         SHOT_T0[sid] = sh["start"]
+        SHOT_LINES[sid] = sh["lines"]
         if UPTO[0] and sh["start"] >= UPTO[0]:                        # CTM_UPTO: only the head of the film (a preview)
             continue
         plain = os.path.join(ST, sid + "_plain.png")
@@ -1184,7 +1281,7 @@ def main():
                 off = VER[0] == "v6" and sid in BUBOFF6 and t - sh["start"] >= BUBOFF6[sid]
                 if t_on is not None and t >= t_on and not off:
                     bk = sid
-                    if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
+                    if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
                         bk = sid + "#1"
                     if bk not in bub:
                         bub[bk] = bubble(sid, first=(bk != sid))
@@ -1209,7 +1306,7 @@ def main():
                 frame(tmp, sid, t).save(os.path.join(fdir, "f%05d.png" % f))
             else:
                 src = talk if (t_on is not None and t >= t_on) else plain
-                if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
+                if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50") and sid in TALK7 and len(sh["lines"]) > 1 and t < sh["lines"][1]["start"]:
                     src = TALK7[sid] if src == talk else src
                 pushed = push20(sid, t - sh["start"], sh["lines"], plain) if sid in PUSH20 else None
                 if sid in GEN22:
@@ -1241,9 +1338,9 @@ def main():
             if OUTNAME[0] in ("v7", "v8", "v9", "v10", "v11") and l["key"] in CUT7 else ""
         flt.append("[%d:a]aresample=48000%s,adelay=%d|%d[a%d]" % (i + 1, cut, ms, ms, i))
     nin = len(lines)
-    if OUTNAME[0] in ("v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") and SFX18[0]:
+    if OUTNAME[0] in ("v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50") and SFX18[0]:
         import ctm_sound
-        ctm_sound.build(tm, SFX18[0], SPANS23 or None, (list(ctm_sound.EVENTS25) + (ctm_sound.EVENTS49 if SOUND49[0] else ctm_sound.EVENTS48 if SOUND48[0] else ctm_sound.EVENTS47 if SOUND47[0] else ctm_sound.EVENTS46 if SOUND46[0] else ctm_sound.EVENTS45 if SOUND45[0] else [])) if OUTNAME[0] in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49") else (), one=ONE44[0],
+        ctm_sound.build(tm, SFX18[0], SPANS23 or None, (list(ctm_sound.EVENTS25) + (ctm_sound.EVENTS49 if SOUND49[0] else ctm_sound.EVENTS48 if SOUND48[0] else ctm_sound.EVENTS47 if SOUND47[0] else ctm_sound.EVENTS46 if SOUND46[0] else ctm_sound.EVENTS45 if SOUND45[0] else [])) if OUTNAME[0] in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v35", "v36", "v37", "v38", "v39", "v40", "v41", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50") else (), one=ONE44[0],
                          drop=ctm_sound.DROP49 if SOUND49[0] else ctm_sound.DROP45 if SOUND45[0] else (),
                          fxduck=ctm_sound.DUCK49 if SOUND49[0] else ctm_sound.DUCK46 if SOUND46[0] else ())
         ins += ["-i", SFX18[0]]
@@ -1280,6 +1377,8 @@ if __name__ == "__main__":
         VER[0] = sys.argv[1]
     if len(sys.argv) > 1 and sys.argv[1] == "v7":
         VER[0] = "v6"; v7_setup()
+    if len(sys.argv) > 1 and sys.argv[1] == "v50":
+        VER[0] = "v6"; v50_setup()
     if len(sys.argv) > 1 and sys.argv[1] == "v49":
         VER[0] = "v6"; v49_setup()
     if len(sys.argv) > 1 and sys.argv[1] == "v48":
