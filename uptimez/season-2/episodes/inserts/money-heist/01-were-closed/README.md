@@ -2,7 +2,7 @@
 
 Filipe hangs on a rope over the card table: "...Per favore?" Dad shoots the sign OPEN, it flips to CLOSED. He runs, finds a door, sighs with relief, picks it, "Perfetto.", and it is the same casino. Door, window, rope, and the shot again. 720 frames, 24.0 s, 1080x1920, 30 fps, a seamless loop.
 
-**State:** closed (Tomas, 1 Jan 2027: "tinka"). `We_Closed_1080_v3.mp4` is not in git (md5 4ce06470ddcbc7f21d63b70d7bb38760). Cover A, ARE YOU OPEN?. Texts: [`were-closed-release.md`](were-closed-release.md). Lesson: [341](../../../../../../docs/lessons.md).
+**State:** closed (Tomas, 1 Jan 2027: "tinka"). The film: `We_Closed_1080_v3.mp4` (md5 4ce06470ddcbc7f21d63b70d7bb38760). Cover A, ARE YOU OPEN?. Texts: [`were-closed-release.md`](were-closed-release.md). Lesson: [341](../../../../../../docs/lessons.md).
 
 | s | Shot | Code in `film_v13.py` |
 |---|---|---|
@@ -18,13 +18,13 @@ The film is drawn on the old time line (the door first) and rolled: `START` is t
 
 ## Rebuild
 
-    TAKES=<folder with the clips> bash build.sh We_Closed_1080.mp4      # about 5 min; OW=540 CRF=17 for a draft
+    bash build.sh We_Closed_1080.mp4      # about 5 min; OW=540 CRF=17 for a draft
     python3 film_v13.py sheet.png 0,60,186                              # single frames, after setup.sh
     python3 cover_v1.py                                                 # covers A, B, C and the checks sheet
 
 **Proven (1 Jan):** built from a clean checkout of this branch, picture and sound are byte for byte the delivered film.
 
-| Not in git (`TAKES`) | What | md5 |
+| In `takes/` | What | md5 |
 |---|---|---|
 | `v3.mp4` | the street, running, first person (a copy: `clips/street_run.webm`) | 3d3e50cac7769909351e3f0f62c04efc |
 | `v6_ieina.mp4` | he opens a door and walks in | 118803aeeb8f1dcd49b25ca2d466cc81 |
@@ -34,7 +34,7 @@ The film is drawn on the old time line (the door first) and rolled: `START` is t
 | `dad_shot.mp4` | Dad's shot from the side | 17c141bfc9af2dad08aa6240cd93d0d8 |
 
 ## Files
-`film_v13.py` the film and its sound; `duru_v6.py` the door in perspective; `f6.py`, `sheets.py`, `window_split.py`, `run_v1.py` cut the pose sheets; the other modules are earlier steps the film still imports. `lapai/`, `begimas/` the sheets; `sveciai/` the guests in full pictures (lossless); `voices/`: Filipe is Domenico (Runway), the guests' screams are Runway (1 Jan), the music is the bolero of *The Terrace*'s bank (Tomas: it stays). `gemini-orders/` what was ordered. The room, sign, neon, props and guests as a kit: [`location-pack/club/`](../../../../location-pack/club/README.md).
+`film_v13.py` the film and its sound; `duru_v6.py` the door in perspective; `f6.py`, `sheets.py`, `window_split.py`, `run_v1.py` cut the pose sheets; the other modules are earlier steps the film still imports. `lapai/`, `begimas/` the sheets; `sveciai/` the guests in full pictures (lossless); `voices/`: Filipe is Domenico (Runway), the guests' screams are Runway (1 Jan), the music is the bolero of *The Terrace*'s bank (Tomas: it stays). `gemini-orders/` what was ordered, with the example pictures. `takes/` all of Tomas's clips, also the unused ones; `boards/` the boards and club sheets he was shown; `sources/` the Dad, noir guest, prop, set and first-person source pictures and the first concept papers. The room, sign, neon, props and guests as a kit: [`location-pack/club/`](../../../../location-pack/club/README.md).
 
 ## Known
 - The general check (`animation_check`, F2) lists sudden pose changes as jumps: they are the style.
