@@ -29,7 +29,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | *Get Me This Client* (#0) · *Vote for Cain* · *A Star for You* · *Be My Guest* · *Dr. Otto* (#1) | **closed**, all five | its `README.md` and `scripts/` |
 | *Toothgate* (#2) | **closed** | its `README.md` |
 | *Good Investment* (Dad and his marionettes, 18.5 s loop; after DJ Jay 2, *proposal*) | **closed** (30 Dec, cover A) | `good-investment-release.md` |
-| *Vote for Her* (Dad pays, the people vote; after *Good Investment*, *proposal*) | **made** and merged (31 Dec, 41.0 s loop, cover A) | `vote-for-her-release.md` |
+| *Vote for Her* (Dad pays, the people vote; after *Good Investment*, *proposal*) | **closed** (1 Jan, 41.0 s loop, cover A) | `vote-for-her-release.md` |
 | *Crisis Management* (#3) · *Anonymous* · *The Official Photo* (#4) | **closed** (30 Dec; the last one with cover A2) | its `README.md` |
 | *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | `next/` |
 | *BAGELS* | script v1 | `scripts/wom-03-bagels-script-v1.md` |
