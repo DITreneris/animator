@@ -56,6 +56,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | DJ Jay 3, *Bugs, Baby* (Father watches) | **closed** (31 Dec, v9, 29.4 s loop, cover A) | `dj-jay/03-bugs-baby/`, text `dj-jay-release.md` there |
 | Sofía's clip, *Bug in My Sobriety* | **closed** (27 Dec, 25.25 s loop, cover A v2); no release text yet | `dj-jay/sofia-bug-in-my-sobriety/README.md` |
 | Ruby and Mom: four gags, blooper reel | made; for the season's second half | `runway/reusable/ruby-mom/` |
+| *My Turn* (Ruby has Don on her show; Vale charges Dad per tap) | **in work**: 1080 file made (31 Dec, 34.5 s loop), cover C picked; waits for Tomas's listen and his yes to the texts; place in the order not picked | `episodes/inserts/my-turn/README.md` |
 | *The spoon flick* (Sofía, Father; after E07) | **made** (28 Dec, 22.1 s); title not confirmed | `episodes/inserts/spoon-flick/spoon-flick-release-v1.md` |
 | *Don Sells* #1–#3 · *Make it pop.* + *The Ad* #1–#3 · *Sofía Sells* #1–#3 · the AI bagel | concept | concept v4 D86–D96; `gags/g8-ai-bagel-chain-v1.md` |
 | *Don Sells: Open.* (Don in Dr. Otto's chair) | paper, older than the finished E05 and *Dr. Otto* | `inserts/don-sells-open-v1.md` |
