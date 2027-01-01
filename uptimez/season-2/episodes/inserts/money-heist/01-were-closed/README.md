@@ -2,7 +2,7 @@
 
 Filipe hangs on a rope over the card table: "...Per favore?" Dad shoots the sign OPEN, it flips to CLOSED. He runs, finds a door, sighs with relief, picks it, "Perfetto.", and it is the same casino. Door, window, rope, and the shot again. 720 frames, 24.0 s, 1080x1920, 30 fps, a seamless loop.
 
-**State:** closed (Tomas, 1 Jan 2027: "tinka"). The film: `We_Closed_1080_v3.mp4` (md5 4ce06470ddcbc7f21d63b70d7bb38760). Cover A, ARE YOU OPEN?. Texts: [`were-closed-release.md`](were-closed-release.md). Lesson: [341](../../../../../../docs/lessons.md).
+**State:** closed (Tomas, 1 Jan 2027: "tinka"). `We_Closed_1080_v3.mp4` is not in git (md5 4ce06470ddcbc7f21d63b70d7bb38760); `build.sh` makes it. Cover A, ARE YOU OPEN?. Texts: [`were-closed-release.md`](were-closed-release.md). Lesson: [341](../../../../../../docs/lessons.md).
 
 | s | Shot | Code in `film_v13.py` |
 |---|---|---|

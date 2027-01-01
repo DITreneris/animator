@@ -7,8 +7,8 @@ Film 1, *We're Closed*, is finished: [`../01-were-closed/`](../01-were-closed/RE
 ## State
 | Film | Folder | State | Next |
 |---|---|---|---|
-| 2 *Going Up* | `serijos/s2` | moving draft v5, 27.6 s, 540, sound: `serijos/siusti/Going_Up_juodrastis_v5.mp4` | Tomas has not commented yet; then the mute test, motion gate, 1080, cover, texts |
-| 4 *Going Down* | `serijos/s4` | stills v4 accepted (audit 8.6, GREENLIGHT: do not redraw them); moving draft v1, 23.1 s, 540, sound: `serijos/siusti/Going_Down_juodrastis_v1.mp4` | Tomas's notes in one wave; then the same |
+| 2 *Going Up* | `serijos/s2` | moving draft v5, 27.6 s, 540, sound (the mp4 is not in git: rebuild it, below) | Tomas has not commented yet; then the mute test, motion gate, 1080, cover, texts |
+| 4 *Going Down* | `serijos/s4` | stills v4 accepted (audit 8.6, GREENLIGHT: do not redraw them); moving draft v1, 23.1 s, 540, sound (not in git either) | Tomas's notes in one wave; then the same |
 | 3 *One Sip* | `serijos/s3` | old board v1 only (`build.py`, `kadrai.png`, `lentele.md`); older stills in `ep4/` | stills v2. Must end with the bag on Cain's sill and the rope in Pam's fist, scissors in the same hand as in film 4 |
 | 5 *Not Mine* | `serijos/s5` | old board v1 only | stills v2. Opens with Mr. Mustard cleaning his pistol; a shot goes off into a street lamp, his cap jumps, all empty windows go dark, nobody is hurt; "Who saw this?" / Filipe "Me." Street lamp still to be drawn |
 
