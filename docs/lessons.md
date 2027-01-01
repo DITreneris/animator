@@ -2377,3 +2377,23 @@ Film: [`uptimez/season-2/episodes/inserts/my-turn/`](../uptimez/season-2/episode
 13. **Before a clip goes into the library, look at the open pull requests.** I put in two of Tomas's clips that another film's request already held under other names, and broke that request's merge. Compare `md5sum` of the clip with every `take.mp4` on `main` and in the open requests. One clip, one folder; a second film adds code.
 
 Measured on the finished file with the gates of 1 Jan: motion gate PASS (acting 69 %, sway 2 %, no failing shot), loop gate PASS, -15.5 LUFS. Tomas approved the film on 1 Jan. **Open:** M3 (mouths) was not run; speech recognition hears "You pay per time" instead of "tap"; the cough is made in code; the rights to the song are not settled.
+
+## 339. *The Double Agent* 15b in two parts: two loops that were only matched, hands that hung, and a cover lost at 120 px (31 Dec – 1 Jan)
+
+Film: [`uptimez/the-double-agent/`](../uptimez/the-double-agent/). 23.2 s and 16.7 s, both loops, v11 to v14 in one day. Code: `src/da_15b_parts.py`, `da_acts15b.py`, `da_gest15.py`, `da_throne15.py`, `da_drop15.py`; how it was built: `build_15b/README.md`.
+
+1. **A cut that the story survives is not a seamless loop.** Tomas on v12: "kaip jie abu yra seamless, aš nesuprantu". Part 1 now blinks and the camera goes through the eye holes of the page into frame 0 (the last and the first picture are identical). Part 2 is a match cut on the gold star. Say which kind of loop it is, and prove "seamless" by comparing the two pictures.
+2. **Hands that hang through a whole film read as glued on.** Every gate was green and Don stood "kaip stagaras". Give a speaker one gesture per line out of the sheets we already have (a hand on the chest, a raised finger, a thumb back over the shoulder), then let it rest. A gate that only asks whether an arm is drawn right does not ask whether it does anything.
+3. **Steam, a shadow, a glow: look at what stands behind it.** The mug's steam rose in front of Father and read as his. Off in every shot, not only in the one named.
+4. **The other room is seen through the glass as it is now.** The office window looked like closed blinds because nothing behind it was the hall. The same shots had a clip, a star and a flower in different states over the cuts: one list, prop by shot, before the render.
+5. **Four gates were missing, and each was written after a person saw the fault:** every arm measured (`da_arm_gate`), an arm through a page or another person's arm (`da_cross_gate`), a prop carried before it is taken (`da_prop_gate`), the size of a face on a phone (`da_size_gate`). They are this film's modules, not shared tools yet.
+6. **A smaller movement can fail a green film.** Pam's lean was made smaller on a review and the last shot became "nobody acts". A toast with the mug on the line brought it back. Run the motion gate again after every calming fix.
+7. **1080 is checked against the approved 540, every frame.** It found a star in the wrong place (a device scale counted twice) and one drawing with another hand (the first draw of a fresh process; the second was right). Both looked plausible alone.
+8. **Bubble boxes at 1080 take the 540 film's text measures.** Measured at 1080 they came out 2–3 px different.
+9. **The first cover of part 2 was a film's wide shot:** a throne, feet, a floor, a ticket nobody could read at 120 px. I had seen in the checks sheet that the faces were small and sent it; the outside review said the same. Closer by a third, no floor, the robot's head at his chin, the clip moved to the robot's free side, where nothing is behind it.
+10. **A painted take brings its wall's shadow.** On another wall the throne had a pale strip with a line round it. Painting over the finished cover ate the outlines; cleaning the wall and its shadow out of the take BEFORE it is cut left a clean edge at once (`cover_da15b_parts._no_ticket`).
+11. **A broken gold armrest in a fist looks like a chip.** A prop that is clear in the film, because we saw it break, is not clear on a still. Left as approved.
+
+Part 15a was drawn again with the changed shared modules (all 1246 pictures, 1 Jan): the drawings are those of its approved 1080 files; at 540 one bubble breaks its line elsewhere.
+
+Measured on the finished files with the gates of 31 Dec: motion gate PASS (acting 51 % and 53 %, sway 1 % and 5 %), loop gate PASS, -15.8 and -15.5 LUFS. Tomas approved both on 31 Dec and the covers on 1 Jan. **Open:** M3 (mouths) not run; `animation_check` still fails on undeclared pose jumps and on words near the buttons, the edge or the caption; nobody has reported listening to the final mix; the film was not rebuilt from a clean checkout.

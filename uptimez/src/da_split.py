@@ -1343,7 +1343,7 @@ def s73_insert_tug(u_t):
     if _gem() and held_his and not CAf:                             # (28 Dec) his fingers on the mug's front
         cu.thumb_on_body(k_, mx, my, s_, 1, 66, dl.MALE)
     c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(5); c.set_line_cap(1)
-    for dx in (-24, 6, 32):
+    for dx in (-24, 6, 32) if __import__("da_s8").HOT[0] else ():
         c.new_path(); c.move_to(mx + dx, my - 150)
         c.curve_to(mx + dx - 14, my - 175, mx + dx + 14, my - 200, mx + dx, my - 228); c.stroke()
     c.set_line_cap(0)
@@ -1608,11 +1608,12 @@ def _s81_stills():
 # (13 Dec) 15b's ending with the throne's ticket: 8.1's pull, the held still and 9.1's push drawn again by
 # da_split_end.py (v21's own route, da_roughcut.frames_89, inside review_front()), in two processes
 END15B = "/tmp/da_15b_end"
+LOW81 = [False]                                                    # opt-in (30 Dec, 15b in two parts): the seat stays down after the clip is gone
 
 
 def _end_dir():
     import da15_canon_shots as CS
-    return END15B + ("_canon" if CANON15[0] else "") + ("_desk" if CS.ON[0] else "") + ("_gem" if _gem() else "")
+    return END15B + ("_canon" if CANON15[0] else "") + ("_desk" if CS.ON[0] else "") + ("_gem" if _gem() else "") + ("_low_seat" if LOW81[0] else "")
 
 
 def _gem():
@@ -1627,7 +1628,7 @@ def _end15b():
            ([] if os.path.exists(os.path.join(d, "pam_low_talk_blink.png")) else ["pam"])
     for step in todo:
         subprocess.run([sys.executable, os.path.join(HERE, "da_split_end.py"), step, d] + (["canon"] if CANON15[0] else [])
-                       + (["desk"] if __import__("da15_canon_shots").ON[0] else []) + (["gem"] if _gem() else []),
+                       + (["desk"] if __import__("da15_canon_shots").ON[0] else []) + (["gem"] if _gem() else []) + (["low", "seat"] if LOW81[0] else []),
                        check=True, cwd=HERE)
 
 
@@ -1646,7 +1647,9 @@ def s91_push(t):
 
 def s81_cam(u):
     from da_motion import ease, seg
-    e = ease(seg(u, *S81_PUSH)) * (1 - ease(seg(u, *S81_BACK)))
+    if LOW81[0]:                                                    # (31 Dec) her line close from its first frame: her face, the plan, her mug
+        return 255.0, 639.0, 2.55
+    e = ease(seg(u, *S81_PUSH)) * (1 if LOW81[0] else 1 - ease(seg(u, *S81_BACK)))
     cx, cy, z = S81_CAM
     return (270 + (cx - 270) * e, 480 + (cy - 480) * e, z ** e)
 
@@ -1668,9 +1671,12 @@ def _env81():
     return _ENV["pam81"]
 
 
-def s81_hold(u):
-    from PIL import Image
-    _end15b()
+# her line in poses, one a drawing from 0.8 s: in to us on "take sides", held; on "Others take notes" back, and the mug goes up
+LEAN81 = ["a0", "a1", "a2", "a3", "a3"] + ["a2"] * 8 + ["a1", "a0", "c1", "c2", "c3", "c4", "c5", "c5"]
+
+
+def s81_name(u):
+    """the still of 8.1's hold at u"""
     shut = any(a_ <= u < b_ for a_, b_ in S81_BLINKS)
     # (13 Dec, Tomas /grill-me: "Pam owns the last line"; the audit gave it to her "about 80 %": the mug at her chin, her
     # mouth still) the mug goes out to her side before the line and comes back after it; her mouth moves with the take
@@ -1682,6 +1688,18 @@ def s81_hold(u):
     else:
         env = _env81(); n_ = int((u - S81_LINE) * 15)
         name = "pam_low%s%s.png" % ("_talk" if (0 <= n_ < len(env) and env[n_] and n_ % 2 == 0) else "", "_blink" if shut else "")
+    if LOW81[0] and int(u * 15) >= 4 and not name.startswith("pam_low"):
+        name = "pam_low.png"
+    if LOW81[0]:                                                    # (31 Dec) her two moves, pose to pose, then still
+        k_ = int(u * 15); lv = (LEAN81[k_ - 12] if 12 <= k_ < 12 + len(LEAN81) else "c6" if k_ > 12 else None)
+        if lv:
+            name = ("pam_low_talk_%s.png" if "_talk" in name else "pam_low_%s.png") % lv
+    return name
+
+
+def s81_hold(u):
+    from PIL import Image
+    _end15b(); name = s81_name(u)
     if name not in _S81:
         _S81[name] = Image.open(os.path.join(_end_dir(), name)).convert("RGB")
     cx, cy, z = s81_cam(u)

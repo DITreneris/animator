@@ -41,6 +41,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Season 2 rig, no badge | code | `S2/characters/don_s2.py` | `don(k, x, feet, s, pose, face_no, cut_dir)` | its hands are code: use the next row |
 | Arms from Gemini on the rig (Don, Pam, robot) | code | `S2/characters/gemini_arms_s2.py` | `don(k, x, feet, s, pose, face, cut_dir)`; names in `DON`, `PAM`, `ROBOT` | |
 | Cut hands: hanging, give, fist, chest, wave, press | cut | `PH/daddys_home_gemini/library_v2/` | `bank.json`; `A/src/dh_gem_hands2.py` | also has Father's, the guard's, Pam's, Sofía's |
+| One gesture per line for a standing Don: hand on the chest, raised finger, thumb back, palm, shaking an armrest | code + cut | `A/src/da_gest15.py`; cells `A/the-double-agent/canon_arms/` | `KEYS` by shot and second, `gate()` | season 1 rig, with the badge |
 | From behind, one arm rising | cut | `PH/don_gemini/library_v2/back/` | 5 pictures, same body | cut at the waist |
 | Alone with the bump; Mom rubs it, licks her thumb | cut + clip | `S2/runway/reusable/mom-don/` | `fig()`, `don()`, `frame()` | studio light and scale |
 | Seated, waist up, no badge: point, calm, worry, shock | code | `S2/episodes/inserts/word-of-mouth/don_seat_cut.py` | `don("point")` | faces left |
@@ -160,6 +161,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Gag | Kind | Where | Limit |
 |---|---|---|---|
 | Seat drops, machine pops, filter lands, Mom wipes, Sofía jumps, throne wiped, mugs smash, throne rides and spin, armrest snaps, throne in the lift | clip | `C/the-blueprint/rough_work/gags/library_v1/`; `gags.Take(name).over(i)`, green ones `.key(i)` | takes are in git here; clothes, throne and badges are season 1 |
+| The seat drop on any set: Don and the gold throne cut off the take, with his arm pointing or a raised finger, or sulking after the fall | code + clip | `A/src/da_drop15.py` | `draw(k, n, x, feet, s, arm)`, `settled(…)`; n 62-88 is the take's picture; the robot with the paperclip: `A/src/da_throne15.py` `clip74` | our ticket REVIEW TOMORROW is drawn on it; on a wall of another colour take the ticket and the wall's shadow off first: `_no_ticket` in `A/src/cover_da15b_parts.py` |
+| Through the eye holes of a page into the first picture; a match cut on the gold star | code | `A/src/da_acts15b.py` | `through`, `star_wipe` | both end a loop |
 | Two of him (Mike blue, then red); rules for it and for the Invisible customer: `S2/episodes/running-gags/` | code | `S2/gags/politician_pass.py` `passes(before, after, out)`, `turns(…)` | once per film |
 | Dad's report through the club TV | code | `S2/episodes/running-gags/dad_report_tv.py`, `report(club_a, club_b, tv_frames, rect)` | |
 | Kiosk gags K1-K6 | paint + code | `S2/gags/kiosk-gags-v1.md`, `S2/gags/kiosk_gags_v1.py` | K3 weak; K5 belongs to E10 |

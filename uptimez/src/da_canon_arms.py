@@ -25,6 +25,8 @@ CELLS = {("don", "rest", -1): ((93, 131), [(95, 180)], [(93, 258)]),
          ("don", "press", 1): ((219, 1071), [(214, 1110), (225, 1135)], [(247, 1118)]),
          ("don", "mug", -1): ((406, 1071), [(405, 1100), (400, 1130)], [(437, 1110)]),
          ("don", "grip", 1): ((846, 1071), [(843, 1095), (858, 1122)], [(882, 1110)]),
+         ("don", "chest", -1): ((103, 758), [(95, 790), (125, 806)], [(160, 787)]),
+         ("don", "thumb", -1): ((1044, 758), [(1034, 790), (1052, 808)], [(1092, 803)]),
          ("pam", "rest", -1): ((106, 152), [(97, 200)], [(86, 272)]), ("pam", "rest", 1): ((209, 152), [(216, 200)], [(229, 272)]),
          ("pam", "palm", -1): ((1047, 467), [(1040, 480), (1020, 520)], [(988, 531)]),
          ("pam", "grip", 1): ((834, 1093), [(840, 1110), (855, 1140)], [(887, 1118), (900, 1130)])}
@@ -32,7 +34,8 @@ CELLS = {("don", "rest", -1): ((93, 131), [(95, 180)], [(93, 258)]),
 BONES = {"rest": ((92, 185), (92, 236), (92, 258)), "flat": ((1030, 1125), (1014, 1178), (1010, 1203)), "point": ((395, 443), (366, 441), (345, 440)),
          "palm": ((1033, 500), (1003, 513), (978, 514)), "wave": ((386, 814), (377, 774), (376, 742)),
          "finger": ((698, 814), (690, 782), (690, 758)), "press": ((214, 1135), (238, 1124), (256, 1110)),
-         "mug": ((394, 1132), (424, 1120), (441, 1110)), "grip": ((841, 1125), (872, 1119), (890, 1110))}
+         "mug": ((394, 1132), (424, 1120), (441, 1110)), "grip": ((841, 1125), (872, 1119), (890, 1110)),
+         "chest": ((96, 820), (140, 797), (165, 786)), "thumb": ((1030, 820), (1072, 806), (1092, 802))}
 # an arm the shot needs for something else (it holds the throne's armrest, the sheet): not a resting arm, waits for its own cell
 BUSY = {("1.1", "don", -1), ("1.1h", "don", -1), ("0.1", "don", -1), ("0.1b", "don", -1), ("8", "don", -1), ("6.8", "don", 1), ("6.8b", "don", 1)}
 
@@ -297,6 +300,10 @@ def big_palm(k, hand, ang, z, col, skin, flip=True):
 
 
 CLIENT = {}                                                 # (shot, side) -> dict(p=, turn=): his cell where the rig's style does not say it
+BEND = [None]                                               # opt-in (31 Dec, 15b): degrees his pointing hand may turn from its forearm
+NOFING = set()                                              # opt-in: (shot, side) her fingers not over the plan's edge (another hand is there)
+DESK = [False]                                              # opt-in (31 Dec, 15b): behind the desk her elbows hang by her sides, not over her shoulders
+PHI = [None]                                                # opt-in (31 Dec, 15b): her arm with the mug by its own bones (the upper arm's angle), no stretch to a typed place
 LIMIT = 26                                                  # degrees: a hand flat on a desk turns this far with its forearm, no more
 
 
@@ -308,6 +315,8 @@ def chand(k, hx, hy, w, skin, seed, d, side):
     q = math.hypot(*d) or 1; W = (hx - d[0] / q * 8, hy - d[1] / q * 8); a = math.degrees(math.atan2(d[1], d[0])); aim = cps._STYLE.get("aim_dev") if n == "cdown" else None
     if aim:
         ax, ay = c.device_to_user(*aim); a = math.degrees(math.atan2(ay - W[1], ax - W[0])) + 6
+        if BEND[0] is not None:
+            fa = math.degrees(math.atan2(d[1], d[0])); a = fa + max(-BEND[0], min(BEND[0], (a - fa + 180) % 360 - 180))
     elif n == "cflat":
         a = 90 + max(-LIMIT, min(LIMIT, (a - 90 + 180) % 360 - 180))
     c.save(); c.translate(*W); c.rotate(math.radians(a - 90)); c.scale(-1 if fl else 1, 1); z = 1 / e["s"]
@@ -337,20 +346,37 @@ def _pam(k, p, w, side, sx, sy, a1, a2, col, skin, ln, W0=17):
             t_ = math.radians(E["ang"] + kw["turn"]); dx, dy = -math.cos(t_), -math.sin(t_); up = w.get("l1", ln)
             bb = W[0] * dx + W[1] * dy; cc = W[0] ** 2 + W[1] ** 2 - up * up; di = bb * bb - cc; l2 = -bb + math.sqrt(di) if di > 0 else 40
             l2 = min(max(l2, 18), 62); Eb = (W[0] + dx * l2, W[1] + dy * l2); kw.pop("turn"); t = W
+            if PHI[0] is not None and w.get("on", "base") == "base":
+                p_ = math.radians(PHI[0]); l2 = max(30.0, math.hypot(*[b_ - a_ for a_, b_ in zip(q(*E["E"]), W_)])); Eb = (ln * math.sin(p_), ln * math.cos(p_)); W = t = (Eb[0] - dx * l2, Eb[1] - dy * l2)
             fn = lambda k_, over=False: M.bent(k_, "pmug", fl, sx, sy, col, skin, W=W, E=Eb, over=over, **kw)
         fn(k); return (sx + t[0] * q_, sy + t[1]), (p, side, fn)
     if p in ("PSHEET", "PSTAR"):
         if p == "PSHEET":
             if at is None:
                 hd = (el[0] + f[0] * (ln - 6), el[1] + f[1] * (ln - 6)); e0 = el; el = _out((sx, sy), el, hd, side, ln, ln - 6); kept = hd[0] < e0[0]
-            else:                                           # `at`: the sheet's edge between her fingers and her palm, 20 past the cuff
-                l2 = ln + 14; el = _elbow((sx, sy), at, ln, l2, (sx + side * 14, sy + 90) if not w.get("whole") else (sx + side * 60, sy - 5)); g = (l2 - 20) / l2; hd = (el[0] + (at[0] - el[0]) * g, el[1] + (at[1] - el[1]) * g)
+            else:
+                if DESK[0] and w.get("whole"):
+                    at = (at[0] + side * DESK[0][2], at[1] + DESK[0][3])                                           # `at`: the sheet's edge between her fingers and her palm, 20 past the cuff
+                l2 = ln + 14; el = _elbow((sx, sy), at, ln, l2, (sx + side * 14, sy + 90) if not w.get("whole") else (sx + side * DESK[0][0], sy + DESK[0][1]) if DESK[0] else (sx + side * 60, sy - 5)); g = (l2 - 20) / l2; hd = (el[0] + (at[0] - el[0]) * g, el[1] + (at[1] - el[1]) * g)
             n, fl = "psheet", (kept if at is None else hd[0] < el[0])
         else:
             l2 = ln - 14 + 51; el = _elbow((sx, sy), at, ln, l2, (sx + side * 40, sy + 60)); g = (ln - 14) / l2; hd = (el[0] + (at[0] - el[0]) * g, el[1] + (at[1] - el[1]) * g); n, fl = "pstar", hd[0] > el[0]
         q_ = -1 if fl else 1; E_ = ((el[0] - sx) * q_, el[1] - sy); W_ = ((hd[0] - sx) * q_, hd[1] - sy)
         fn = lambda k_, over=False: M.bent(k_, n, fl, sx, sy, col, skin, W=W_, E=E_, over=over and not w.get("whole"))   # (whole: the arm comes over the edge)
-        fn(k); return hd, (p, side, fn)
+        fn(k)
+        if DESK[0] and w.get("whole") and at is not None:   # the arm stays behind the plan; over its top edge her four fingers alone (da_gem_hands.over_plan's canon)
+            import da_gem_hands as GH
+
+            def fn(k_, over=False):
+                if (GH.SHOT[0], side) in NOFING:
+                    return
+                was, GH.BARE[0] = GH.BARE[0], False
+                try:
+                    GH.lay(k_, "pam", "sheet", at[0], at[1] + DESK[0][4], DESK[0][5], (0.12 * side, 1), side, back=0, flip=side > 0)
+                finally:
+                    GH.BARE[0] = was
+            return at, (p, side, fn)
+        return hd, (p, side, fn)
     if p == "rest":
         lay(k, "pam", "rest", side, sx, sy, col, skin, W0); return None
     n = DRAWN[p]; hd = (el[0] + f[0] * (ln + PALM), el[1] + f[1] * (ln + PALM)); m_ = AIM_PAM.get((w.get("sid"), side))
@@ -363,6 +389,22 @@ def _pam(k, p, w, side, sx, sy, a1, a2, col, skin, ln, W0=17):
 
 
 AIM_PAM = {}
+# (31 Dec, Tomas: "kodėl Don visą laiką rankos priklijuotos, turime aibę pozų") opt-in: (shot, side) -> what Don's arm does in this drawing:
+# dict(whole=cell, turn=) the sheet's arm as painted, or dict(p=cell, a=(upper, fore) degrees from straight down) an in-between;
+# under=fn(k, hand, forearm's angle): the thing in his fist, drawn before the arm. Set by da_gest15
+ACT = {}
+
+
+def lay_side(k, who, cell, side, sx, sy, col, skin, turn=0.0):
+    """the painted arm whole, turned over for his other side"""
+    n = DRAWN.get(cell, -1); c = k.c; c.save(); c.translate(sx, sy)
+    if n != side:
+        c.scale(-1, 1)
+    c.rotate(turn); lay(k, who, cell, n, 0, 0, col, skin)
+    e = _B["%s_%s_%s" % (who, cell, "L" if n < 0 else "R")]
+    if e.get("bones"):
+        q = [((b[0] - e["p"][0]) / e["s"], (b[1] - e["p"][1]) / e["s"]) for b in e["bones"][:2]]; _seen(k, (0, 0), *q)
+    c.restore()
 DRAWN = {"hang": -1, "flat": -1, "point": -1, "palm": -1, "wave": -1, "finger": -1, "press": 1, "mug": -1, "grip": 1}
 
 
@@ -476,7 +518,10 @@ def install():
                 finally:
                     k.c.pop_group()
                 LAID.append((who, CF.arm(k, side, sx, sy, a1, a2), side)); return out
-            p = pose_of(who, side, a1, a2)
+            act = ACT.get((GH.SHOT[0], side)) if who == "don" and math.hypot(k.c.get_matrix().xx, k.c.get_matrix().yx) > .9 else None   # (not his portrait on the wall)
+            p = pose_of(who, side, a1, a2) if not act else act.get("whole") or act["p"]
+            if act and "a" in act:
+                a1, a2 = act["a"][0], act["a"][1] - act["a"][0]
             if p is None:
                 if who in ("don", "pam"):
                     BARE_NOW.append((GH.SHOT[0], side, round(a1), round(a2)))
@@ -519,20 +564,24 @@ def install():
                     TOP.append((q.transform_point(sx + W_[0] * q_, sy + W_[1]), q, (p, side, lambda k_: fn_(k_, over=True))))
                 else:
                     TOP.append((q.transform_point(sx, sy), q, (p, side, fn_)))
+            elif act and act.get("whole"):
+                lay(k, who, p, side, sx, sy, col, skin, w, act.get("turn", 0.0)) if p == "rest" else lay_side(k, who, p, side, sx, sy, col, skin, act.get("turn", 0.0))
             elif p == "rest":
                 lay(k, who, p, side, sx, sy, col, skin, w)
             else:
                 d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a))); u, f = d(a1), d(a1 + a2)
                 el = (sx + u[0] * ln, sy + u[1] * ln); hd = (el[0] + f[0] * (ln + PALM), el[1] + f[1] * (ln + PALM)); n = DRAWN[p]
-                m_ = AIM.get((GH.SHOT[0], side)); t_ = DON_AT.get((GH.SHOT[0], side))
+                m_ = AIM.get((GH.SHOT[0], side)) if not act else None; t_ = DON_AT.get((GH.SHOT[0], side))
                 if t_:                                      # the shot says where the hand is (under a saucer)
                     hd = k.c.device_to_user(*t_); el = _elbow((sx, sy), hd, ln, ln + PALM, (sx - side * 30, sy + 90)); m_ = None
                 if m_:                                      # the elbow found again for the moved hand, bent the same way
                     hd = (hd[0] + m_[0], hd[1] + m_[1]); el = _elbow((sx, sy), hd, ln, ln + PALM, el if p != "grip" else (sx + side * 60, sy + 40))   # (on the armrest: the elbow out, never in)
-                if p not in ("finger", "wave"):
+                if p not in ("finger", "wave") and not act:
                     el = _out((sx, sy), el, hd, side, ln, ln + PALM)
                 el, hd = _keep((sx, sy), el, hd, side, ln)
                 nm = "%s_%s_%s" % (who, "rest" if p == "hang" else p, "L" if n < 0 else "R"); fl = n != side
+                if act and act.get("under"):
+                    act["under"](k, hd, math.atan2(hd[1] - el[1], hd[0] - el[0]))
                 lay_to(k, nm, fl, sx, sy, el, hd, col, skin); q = k.c.get_matrix()
                 TOP.append((q.transform_point(*hd), q, (nm, fl, sx, sy, el, hd, col, skin))); 
             LAID.append((who, p, side)); return out
