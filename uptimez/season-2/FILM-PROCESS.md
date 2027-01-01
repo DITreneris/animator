@@ -38,7 +38,7 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 
 ## 2. Look for reusables
 **In:** the idea's list of rooms, people, props, moves. **Shown:** a table: need, file found, or "not found, looked in …". **Opens next:** his yes to anything new.
-- Look in this order: `uptimez/season-2/runway/reusable/README.md`, his uploads and takes, canon `CANON.md`, canon `docs/gags-library-v1.md`, `docs/cast-pose-library-v1.md`, `docs/don-faces-library-v2.md`, canon `docs/reuse-*.md`, `uptimez/season-2/voice-bank/`, `uptimez/season-2/music-bank/`.
+- Look in this order: `uptimez/season-2/runway/reusable/README.md`, his uploads and takes, canon `CANON.md`, canon `docs/gags-library-v1.md`, `docs/cast-pose-library-v1.md`, `docs/don-faces-library-v2.md`, canon `docs/reuse-*.md`, the open pull requests of both repos (`gh pr list`, L338.13), `uptimez/season-2/voice-bank/`, `uptimez/season-2/music-bank/`.
 - Open the last film as built, not its plan or an imported module (L251). Trace what it really calls (L315.1).
 - Before "it does not exist": read the drop lists and ledgers too (L302.4).
 - New prop, or a known one in a new state: its own sheet with a silhouette first.

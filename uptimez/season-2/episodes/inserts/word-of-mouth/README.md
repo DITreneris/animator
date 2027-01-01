@@ -133,7 +133,7 @@ Covers: `python3 cover_puppets_v1.py <uptimez checkout>` after the build (it rea
 Checked: motion gate (acting 69 %), loop gate, bubbles, words heard by Whisper; "Two." under Sofia's song is heard only in part of the windows. The sounds are made by code. Not tested on viewers.
 
 ## Vote for Her (Dad pays, the people vote): how to rebuild the film
-`./build_vote.sh <uptimez checkout> <Bug_in_My_Sobriety_FINAL_1080.mp4> <work folder> <out.mp4>`; `COVERS=1` gives the covers. The five takes (Dad's palm and cigar, his growing money, Zoe in the wind, Zoe pours, Vale's fingers) are in the uptimez gag library; until uptimez branch `reuse-vote-for-her` is merged, use that branch. Sofía's clip is not in git, its own folder makes it.
+`./build_vote.sh <uptimez checkout> <Bug_in_My_Sobriety_FINAL_1080.mp4> <work folder> <out.mp4>`; `COVERS=1` gives the covers. The five takes (Dad's palm and cigar, his growing money, Zoe in the wind, Zoe pours, Vale's fingers) are in the uptimez gag library (on `main` since 1 Jan). Sofía's clip is not in git, its own folder makes it.
 Parts: `wom_vote_sofia.py` Sofía's frames in her own rig (gag, song, talk, look), `wom_vote_fan_test.py` the fan and the key of Zoe's take, `wom_vote_robot.py` the humming robot, `wom_vote_robot_clean.py` its cleaned takes, `wom_vote_voices.py` the voices, `wom_vote_lips.py` their mouths, `vote_parts/` the ready backgrounds and faces, `voices_vote/fan.wav` the motor. Orders: `gemini-orders/s2-vote/` 59-63.
 **Reusable:** see uptimez `docs/reuse-vote-for-her-v1.md`, also for what the film did not use.
 **Known:** Dad's clip has one good hand on frames 1-18 and 62-121 only. The sounds are made by code. Not tested on viewers.
