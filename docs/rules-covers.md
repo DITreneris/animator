@@ -104,8 +104,11 @@ Written after *Follow the Money* (27 Dec, lesson 332) and left on its branch unt
 - **No "my", "I" or "our" unless somebody in the film tells it.** *My Boss Taped a Line…*: "whose boss?". A pinned comment may say "your boss": it speaks to the viewer.
 - The title: a few words that sum up and make curious; never the cover's headline again. Best when it answers the cover: PERFECT. over *Worst Date on Live TV*.
 - Kept in `<film>-release-vN.md` with the pinned comment, TikTok line and two spare titles.
-34. **A figure for a cover is cut from a frame where it stands alone.** Where two people touch, each cut-out keeps a piece of the other: a hair line on Ruby's
-    forehead, her hair cut off straight (lesson 338). Look at every face and every outer edge at 2x before the A/B/C sheet goes out, not after the pick.
+34. **Figures from one clip are split by their shapes, not by a straight line.** A cut down the middle took a strip of Ruby's hair and
+    left it on Don's half: a dark line on her forehead on the cover (lesson 338). Look at every face and every outer edge at 2x before the A/B/C sheet goes out, not after the pick.
+35. **Small faces on the checks sheet are a fail, not a note.** If at 120 px you look for the face, move the camera before sending. Take away the floor and the feet; without a floor in the picture a short character can stand as high as the other's chin (*The Double Agent* 15b part 2, lesson 339).
+36. **The story object goes where nothing is behind it.** The clip between two people covered a face and a hand; on the robot's free side, against the plain wall, it reads at once.
+37. **Clean a painted take before cutting it, not after.** The wall's shadow comes along as a pale strip on a wall of another colour. Take the wall AND its shadow (the same hue, darker, joined to the wall) out of the take first.
 
 ## 2. Measure before showing
 

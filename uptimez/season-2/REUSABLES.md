@@ -6,9 +6,9 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 2. The shelf `S2/runway/reusable/README.md`, then Tomas's gag takes `C/docs/gags-library-v1.md`: clips already paid for.
 3. The Gemini libraries `PH/<who>_gemini/` (canon repo) and `S2/characters/`: hands, faces, poses.
 4. The last film with that person in that room: its folder, `gemini/`, `voices/`, and the files Tomas uploaded for it.
-5. The unmerged branches: `git ls-tree -r --name-only origin/<branch> | grep <word>`. Only then order or draw.
+5. The open pull requests of both repos (`gh pr list`) and the unmerged branches: `git ls-tree -r --name-only origin/<branch> | grep <word>`. Only then order or draw.
 
-**Short paths.** `S2/` = animator `uptimez/season-2/` · `A/` = animator `uptimez/` · `C/` = canon repo DITreneris/uptimez · `PH/` = `C/the-blueprint/rough_work/pic_hands/`. Every row here is on `main` (checked 30 Dec). **Pull the canon first**: old checkouts lack `alive.py`, Otto's cut-outs and two gag takes.
+**Short paths.** `S2/` = animator `uptimez/season-2/` · `A/` = animator `uptimez/` · `C/` = canon repo DITreneris/uptimez · `PH/` = `C/the-blueprint/rough_work/pic_hands/`. Every row here is on `main` (checked 30 Dec; rows of *DJ Jay 3*, *My Turn* and *Vote for Her* on 1 Jan). **Pull the canon first**: old checkouts lack `alive.py`, Otto's cut-outs and two gag takes.
 **Kinds.** **clip** moving pictures, ready · **cut** see-through still · **paint** whole Gemini picture or sheet, not cut · **code** a function · **sound**.
 
 **Four limits that apply to every row**
@@ -41,6 +41,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Season 2 rig, no badge | code | `S2/characters/don_s2.py` | `don(k, x, feet, s, pose, face_no, cut_dir)` | its hands are code: use the next row |
 | Arms from Gemini on the rig (Don, Pam, robot) | code | `S2/characters/gemini_arms_s2.py` | `don(k, x, feet, s, pose, face, cut_dir)`; names in `DON`, `PAM`, `ROBOT` | |
 | Cut hands: hanging, give, fist, chest, wave, press | cut | `PH/daddys_home_gemini/library_v2/` | `bank.json`; `A/src/dh_gem_hands2.py` | also has Father's, the guard's, Pam's, Sofía's |
+| Whole painted arms in any colour (12 of Don, 4 of Pam), 29 hands of six people, one gesture per line | cut + code | `C/src/canon_arms.py`, `PH/canon_arms_v1/`; page `C/docs/reuse-double-agent-v1.md` | `lay(c, "don_chest_L", x, y, k)`, `gesture(td, keys)` | the film's own version on the season 1 rig: `A/src/da_gest15.py` |
 | From behind, one arm rising | cut | `PH/don_gemini/library_v2/back/` | 5 pictures, same body | cut at the waist |
 | Alone with the bump; Mom rubs it, licks her thumb | cut + clip | `S2/runway/reusable/mom-don/` | `fig()`, `don()`, `frame()` | studio light and scale |
 | Seated, waist up, no badge: point, calm, worry, shock | code | `S2/episodes/inserts/word-of-mouth/don_seat_cut.py` | `don("point")` | faces left |
@@ -83,6 +84,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Her face, driven by numbers (Tomas's route B) | code | `S2/characters/sofia_faces_s2.py` | `face(…)`, `install()` | the Gemini faces stay a reference |
 | Hands 201-248, faces 300-371 and 500-510, CEO and seated looks | cut + paint | `PH/sofia_gemini/library_v3/` | IDs in `C/docs/sofia-library-v3.md` | |
 | Presses a button, close, four nail colours | cut | `PH/sofia_gemini/lift_press_v1/` | | season 2 nails are dark red |
+| 32 poses with a spoon, any canon expression on any of them, a tear, a coffee stain | cut + code | `C/src/sofia_poses.py` | `cut(n)`, `act(pose, face, …)`, `turned(a)` | the hand on the heart only on poses 18-25 and 29-31 |
 | Phone, beauty, fashion, basics | paint | `PH/sofia_gemini/library_v1/`; `C/docs/sofia-pose-library-v1.md` | | season 1 clothes |
 ### Pam and the robot
 | Need | Kind | Where | How to call | Limit |
@@ -90,6 +92,8 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Pam sheets: basics, office, hobbies, moods, walk, turn | paint | `PH/pam_gemini/library_v1/`, `PH/pam_gemini/library_v2/` | arms: `gemini_arms_s2.pam` | badges |
 | Pam's pointing left hand, put right | cut | `PH/pam_gemini/point_left_v1/` | | the sheet's own is a turned right hand: do not use it |
 | Pam close: a look aside, a slow blink, a button in her glasses | code | `S2/episodes/07-the-counter/e07_shot8_clip.py` `glasses`, `FAST` | | |
+| A big hand pulls Pam out of the picture, throws her back, grabs her again | clip | `C/the-blueprint/rough_work/gags/library_v1/pam_snatch/` | `gags.Take("pam_snatch").key(i)`, pieces in `gags.SNATCH` | PAM on the mug turns to scribble in flight: play it fast or lay the label back |
+| Mom, the robot, Pam from behind, watching something | cut | `C/src/vote_clips.py` | `back("mom")`, `"robot"`, `"pam"` | painted together as three |
 | Pam fires the extinguisher, foam on Ruby | clip | key `S2/runway/p5_key_gemini_v1.png`, studio `S2/runway/p5_redress.py` | | take with Tomas; E01's gag |
 | Robot close-up, any words on his screen | code + paint | `S2/episodes/running-gags/robot_screen.py` | `frame("RECORDING", dot=True)`, `face()` | on the rig: `S2/split/s2_closeups_v1.py` |
 | Robot blinks | code | `S2/episodes/05-mentioned/e05_rough_v1.py` | `blink6` | |
@@ -114,8 +118,14 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Suzan walks with the suitcase, both ways | clip | `S2/runway/reusable/suzan-walk/` | ground moves 12.27 px a frame at 720 wide | no stop, no turn; Suzan seated and the voters: `S2/ruby-tv/02-suzan/film/gemini/` |
 | DJ Jay: poses, faces, mouths, set, props | paint + code | `S2/dj-jay/01-corporate-paradise/film/` | list in its README; comments are Lithuanian | his moving clips are with Tomas |
 | DJ Jay beaten up: black eye and plaster on any of his faces | code | `S2/dj-jay/03-bugs-baby/film/veidas3.py` | one Gemini picture, registered by his headphones | the eye is on the leaf's side |
+| Father presses a stack of cash; the stack alone, 1 to 29 bundles; he smokes a cigar; the smoke alone | clip | `C/src/dad_cash.py` | `press(k)`, `stack(n)`, `cigar(k)`, `smoke(k)` | man, your table, then the pile; scale by the heads |
+| Dad slams his palm on the money, smokes and riffles the notes, half a smile; a pile grows beside him | clip | `C/src/vote_clips.py` | `dad(i)` with the stretches in `DAD`, `grows(i)`, `tower(i)` | only those stretches: between them ring, watch and hands change; 15 % smaller beside others |
+| Don sings, Ruby sways beside him, later her finger | clip | `C/src/don_ruby.py` | `apart(k)`, `both(k)`, `on_beat(t, bpm)` | his lips are Gemini's: lay ours; never split by a straight cut |
+| Mr. Vale's fingers drum or tap on any beat | clip | `C/src/vale_taps.py` | `drum(i)`, `tap(i, close)`, `on_beat` | his brown table stays in the cut-out |
 | Father polishes a revolver, looks up, lays it down, points | clip | `C/src/dad_revolver.py` | `polish`, `look_up`, `lay_down`, `point`, `put` | the barrel never at the viewer; use `mended.mp4` |
 | Passers-by: Zoe, the yoga teacher, Mr. Mustard, 12 more | cut | `S2/characters/npc_walkers/` | `walk_L_01..04`, `walk_R_01..04`, feet on the last row | Zoe with a cup: `waitress/cup_walk_*` |
+| Zoe with her bag, calm, then wind in her hair; Zoe fills Dad's cup | clip | `C/src/vote_clips.py` | `wind(i)`, `pours(i)` | no legs: a counter in front, `bar()` |
+| Filipe the thief: 208 poses (door, window, rope, reactions, run, falls) | paint | `S2/episodes/inserts/money-heist/01-were-closed/` | `sheets.py` `cell(name, n)`, `run_v1.py` `run(n)`, `f6.py` `get(n)` | no name spoken in season 2 |
 
 ## 2. Rooms and sets
 | Place | Kind | Where | Limit |
@@ -132,7 +142,9 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Vale's podcast and living room, six stages | paint + code | `S2/location-pack/vale/vale_plates_v1.py` | `scene("podcast", people, tv)` |
 | Building, lobby, landing, lift; from inside the lift; office and hall after the blast | code; paint | `A/src/bld_set.py`, `A/src/bld_rooms.py`; `A/payday/src/pov_board.py` `pov(floor, open, …)`; `A/bloopers/office_after_blast_v2.png`, `A/bloopers/hall_far_wall_soot_v1.png` | |
 | Flora's shop; the Cains' flat | paint; code | `S2/episodes/inserts/r1-roses/set_gemini/flora_shop_clean_v2.png`; `S2/location-pack/politician-flat/flat_work_v1.py` | the flat is only a work frame |
+| The counter of DOWNTIME with bagels and cups, to stand in front of people | paint | `C/src/vote_clips.py` `bar()` | wall to wall, 1920 wide |
 | Terrace | code | `A/src/tr_set.py`, `A/series/terrace-set.md` | E03's evening version and its clips are not in any repo yet |
+| The closed club as a casino: five sets, flip sign, neon, 37 props, five guests in four states, Dad with cards and revolver | paint + clips + code | `S2/location-pack/club/` (`club_kit.py`) | Tomas, 31 Dec; the revolver only in *We're Closed* |
 | Club door, cell, convertible, coaster table, sale counters | code | `S2/location-code/` (`python -m s02_locations list`) | **proposals**, Tomas has not approved them |
 
 ## 3. Props
@@ -151,6 +163,9 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Gag | Kind | Where | Limit |
 |---|---|---|---|
 | Seat drops, machine pops, filter lands, Mom wipes, Sofía jumps, throne wiped, mugs smash, throne rides and spin, armrest snaps, throne in the lift | clip | `C/the-blueprint/rough_work/gags/library_v1/`; `gags.Take(name).over(i)`, green ones `.key(i)` | takes are in git here; clothes, throne and badges are season 1 |
+| The robot draws a paperclip out of Don's throne, the seat falls, he points; Don and the gold throne alone in 13 poses, on any background | cut + code | `C/src/clip_pull.py`, `C/the-blueprint/rough_work/gags/library_v1/clip_pull/` | `frame(i)`, `PARTS`, `throne("84_finger")`, `put(…)` | our ticket REVIEW TOMORROW is on it; without it: `_no_ticket` in `A/src/cover_da15b_parts.py` |
+| Pam pours coffee and looks up (Tomas's clip) | clip | `C/the-blueprint/rough_work/gags/library_v1/pam_pour/` | `gags.Take("pam_pour").key(i)` | her mug hangs in the air: a table under it |
+| Through the eye holes of a page into the first picture; a match cut on the gold star | code | `A/src/da_acts15b.py` | `through`, `star_wipe` | both end a loop |
 | Two of him (Mike blue, then red); rules for it and for the Invisible customer: `S2/episodes/running-gags/` | code | `S2/gags/politician_pass.py` `passes(before, after, out)`, `turns(…)` | once per film |
 | Dad's report through the club TV | code | `S2/episodes/running-gags/dad_report_tv.py`, `report(club_a, club_b, tv_frames, rect)` | |
 | Kiosk gags K1-K6 | paint + code | `S2/gags/kiosk-gags-v1.md`, `S2/gags/kiosk_gags_v1.py` | K3 weak; K5 belongs to E10 |
@@ -168,6 +183,11 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Two guards carry Mom or Ruby out; the armchair jumps in their hands; Mom falls back and takes Ruby's hand; the tape rewinds; an arm that gets longer | clip + code | `C/the-blueprint/rough_work/gags/library_v1/` `mom_carried`, `ruby_carried`, `chair_shake`, `mom_hand`; `C/src/carried.py`, `tape_rewind.py`, `long_arm.py` there | how to call: `C/docs/reuse-mom-is-leaving-v1.md` |
 | Mike's wig jumps; the tug over the money bag; he kicks the bag twice; the wig as a wipe | clip + code | `C/the-blueprint/rough_work/gags/library_v1/` `wig_jump`, `bag_tug`; `C/src/cain_gags.py` `bag_kick`, `wig_wipe`, `tug` | in both clips lay our own Ruby's head on; the wig jumps only at a lie |
 | Loop through a pair of glasses; a button that is felt; confetti, curls, smoke | code | `C/src/tricks.py` `through`, `button`, `spray`, `flake`, `curl`, `puff` | |
+| Don grows on a TV with every payment while its frame and Ruby stand still | code | `S2/episodes/inserts/my-turn/film_v1.py` `tv`, `don_width`, `GROW_AT` | tied to that film's beats: copy, do not import |
+| The loop through a face: it fills the frame, the set behind it is swapped, one eased move back into 0:00 | code | the same, `pull_out`, `opening` | the move slows down before the join; `docs/rules-loops.md` |
+| The FIND sticker on Ruby, held by the red flag of her microphone | code | the same, `badge`, `find_sticker` | needs the flag in the picture |
+| Smoke reaches a man, he coughs, his hand hits the table | code | the same, `s_cough`, `s_slam` | the close shot of the hand carries the cause |
+| A vote: a face in a gold ring with a green tick; the fan; the robot's secret screen; a phone with two faces | code | `C/src/vote_clips.py` `badge(…)`; `S2/episodes/inserts/word-of-mouth/` `wom_vote_fan_test.py`, `wom_vote_film_v1.py` `rscreen`, `votescreen` | list in `C/docs/reuse-vote-for-her-v1.md` |
 
 ## 5. Words and mouths
 | Need | Where | Call and limit |
@@ -180,6 +200,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Mike and Suzan speak on Tomas's pictures: 13 mouths in their style, a nod of head and hair, blinks | `S2/episodes/inserts/next-table/heads.py` | `speak(k, picture, Line(…), t)`; pictures S1 S4 S26, M1 M2 M20 only; a new picture needs its `G`, `NOSE`, `EYES` |
 | Ruby's head nods with hair and earring | the same, `turn_ruby` | her terrace pictures (RC) only |
 | Mouths on a painted still | `S2/episodes/01-breaking/e01_lips.py`; `S2/episodes/running-gags/gemini_talk.py` | |
+| A clip's lips under our own voice | `tools/clip_lips.py` (its twin: `C/src/clip_lips.py`) | prints the table "second of our line, second of the clip"; 60 ms on average, 150 at worst |
 | Gates | `A/src/speech_gate.py`, `A/src/set_gate.py`, `A/src/hand_gate.py`, `A/src/phone_gate.py`, `S2/runway/reusable/live-captions/zonegate.py`, `S2/split/ruby_season_gate.py`; animator `tools/motion_gate.py`, `tools/loop_gate.py` | a fault is a stop |
 
 ## 6. Sound
@@ -199,7 +220,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Fast side-effects voice · the laptop | `am_adam` 1.3 · `af_nicole` 1.0, small speaker, both picked | `S2/ruby-tv/01-otto/film/voices.py` · `A/src/sound_pt_loop.py` |
 | Zoe · Flora | B `af_nova` 0.92, picked · `af_heart` in *DJ Jay 2* | `S2/episodes/inserts/word-of-mouth/wom_zoe_voices.py` · `FL` in `balsas_f1.py` |
 
-A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. Never on Tomas's own recordings. Finished lines lie in each film's `voices/` with `takes.json`.
+A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. A shout that is loud and clean, and the limiter for the mix: `C/src/clean_voice.py` `shout`, `limit`. The robot hums a melody: `S2/episodes/inserts/word-of-mouth/wom_vote_robot.py`. Never on Tomas's own recordings. Finished lines lie in each film's `voices/` with `takes.json`.
 
 | Music and effects | Where | Limit |
 |---|---|---|
@@ -223,4 +244,4 @@ A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. Never on 
 | Vale's four stings: microphone, dust, phone, welcome | code + clip | `S2/location-pack/vale/vale_stings_v1.py`, `vale_sting_phone_v1.py` beside it | sponsor on the TV is a setting; takes with Tomas, the phone needs none |
 | A shared set of openings and endings | | not made; on the work list since 22 Dec | loops take none |
 
-**Adding a thing.** Tomas's yes first. Clips and rigs: a folder with a README in `S2/runway/reusable/`. Hands, faces, gag takes: the canon repo. Then one row here.
+**Adding a thing.** Tomas's yes first. Then the open pull requests of both repos and the clip's `md5sum` against every `take.mp4` there: one clip, one folder (L338.13). Clips and rigs: a folder with a README in `S2/runway/reusable/`. Hands, faces, gag takes: the canon repo. Then one row here.

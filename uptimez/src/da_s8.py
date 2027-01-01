@@ -443,7 +443,7 @@ def props(k):
     mx_, my_ = MUG_AT[0] or (378, 702)
     if not PAM_HOLD[0]:                                        # (v17: the mug is in her hand, no mug on the desk)
         prop_shadow(k, mx_ + 6, my_, 18); (MUG_FN[0] or ds.pam_mug)(k, mx_, my_, 1.15)
-    if PAM_HOLD[0] and HOLD_GOT.get("base"):                   # (29 Nov) the mug she holds up before her, hot
+    if PAM_HOLD[0] and HOT[0] and HOLD_GOT.get("base"):                   # (29 Nov) the mug she holds up before her, hot
         bx_, by_ = HOLD_GOT["base"]
         c = k.c; c.set_source_rgba(1, 1, 1, 0.6); c.set_line_width(1.8); c.set_line_cap(1)
         for dx in (-6, 2, 9):                                  # (short: not across her glasses)
@@ -592,6 +592,8 @@ def _pam_pose():
     return pose
 
 
+HOT = [True]      # opt-out (31 Dec, Tomas on 15b part 2: "virš puoduko garas tampa prikabintas prie DAD"): no steam over the mug in her hand
+PAM_HALL = [False]  # opt-in (31 Dec): her flower at the desk too, as on the floor a minute before
 PAM_V4 = [False]   # opt-in (Tomas's deep audit 28 Nov: "Pam's hands not by the canon"): her hands drawn with the
                    # canon's v4 hands (hands_v4 on), as Father's and Sofía's already are in V5; default: as locked
 
@@ -599,7 +601,7 @@ PAM_V4 = [False]   # opt-in (Tomas's deep audit 28 Nov: "Pam's hands not by the 
 def pam_taking(k):
     import pm_ps as pm
     x, feet, s = PAM_AT
-    kw = dict(lips="rose", brooch=False) if V6[0] else {}
+    kw = dict(lips="rose", brooch=PAM_HALL[0]) if V6[0] else {}
     if PAM_V4[0]:
         return _pam_lib(k, kw)
     return pm.pam(k, x, feet, s, _pam_pose(), "neutral", (0.1, 1.0), mug=False, **kw)

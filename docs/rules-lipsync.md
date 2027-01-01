@@ -48,7 +48,8 @@ Before the first video, list every line of the film: who, which shot, which func
 
 1. **The repo's method** (`tg_visemes.py`, from `day1_visemes.py`; lessons 85, 256): the line's phonemes from Kokoro's own phonemizer, spread over the take's voiced span (from its loudness), vowels given more time, every m/b/p and f/v kept as a drawing, sampled on the 12 fps drawing grid. Measured takes, never typed times.
 2. Rhubarb Lip Sync (MIT, command line, `--dialogFile`) where a line's spread is visibly off: it finds each sound in the audio instead of spreading them evenly. Not yet tried in this repo.
-3. The loudness envelope, for background characters only.
+3. The loudness envelope alone, for background characters only. On top of the letters of 1 it is for everybody: each open mouth is drawn 0.55–1.27 times its height by the loudness of that frame, a closed one is never scaled (E08, lesson 340: M3 from 3 to 9 lines of 10, no bob).
+4. **The timings belong to the finished take.** A voice lowered by resampling gets longer (four semitones: 1.26 times): time the mouths after it, or stretch them by the same factor. Check every line: the last open mouth against the last loud frame (lesson 340).
 
 The 2-frame lead in section 2 is new to this repo (the old films placed mouths on the voiced span itself): try it on one bar's motion test before it becomes the rule.
 

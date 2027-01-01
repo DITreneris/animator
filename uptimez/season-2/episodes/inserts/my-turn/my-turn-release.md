@@ -1,6 +1,6 @@
 # My Turn: release text (31 Dec 2026)
 
-Cover picked by Tomas, 31 Dec 15:18: C, MY TURN (`covers/my_turn_C.png`). The texts are a *proposal*.
+Cover picked by Tomas, 31 Dec 15:18: C, MY TURN (`covers/my_turn_C.png`). The film was approved on 1 Jan; the texts were shown with it and not changed.
 
 ## Title
 This Is How You Buy a Star

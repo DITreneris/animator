@@ -19,6 +19,12 @@ FILMS = {
     # (v16) the bed breaks off on the chord as his shoe hits the wall on his own line
     "15a2": dict(lift=1.4, bars=14, cells=[("A", 0, 2), ("B", 2, 4), ("A", 4, 6), ("C", 6, 7.71), ("E", 7.71, 10), ("A", 10, 12), ("B", 12, 14)],
                  talk=[(1.13, 3.13), (3.13, 4.78), (5.68, 7.38), (7.38, 8.38), (8.38, 9.83), (9.86, 11.26), (13.43, 14.53), (17.25, 20.05), (27.7, 29.0)]),
+    # (31 Dec) 15b in two parts. Part 1: the bed breaks off on its chord with the star on her cardigan, back as she tries to peel it off
+    "15b1": dict(lift=2.4, bars=12, cells=[("A", 0, 2), ("B", 2, 4), ("A", 4, 6), ("C", 6, 8.75), ("E", 8.75, 9.5), ("A", 9.5, 11), ("D", 11, 12)],
+                 talk=[(1.5, 2.5), (2.62, 3.6), (3.72, 4.52), (6.73, 8.4), (8.58, 10.5), (12.47, 13.7), (15.22, 16.85)]),
+    # part 2: nothing under the clip's click and the fall; back under "I will kill you!"
+    "15b2": dict(lift=1.6, bars=8, cells=[("D", 0, 2), ("A", 2, 3.25), ("E", 3.25, 4.5), ("B", 4.5, 6.5), ("C", 6.5, 8)],
+                 talk=[(.63, 1.4), (1.93, 2.87), (4.9, 6.38), (8.15, 9.55), (9.7, 10.77), (10.85, 11.6), (13.53, 16.0)]),
 }
 UNDER, GAP = -12.0, -8.0                                     # dB against the voices, on a phone's band: under talk, between lines
 

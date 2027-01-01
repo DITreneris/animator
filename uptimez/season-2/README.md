@@ -18,7 +18,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
 | 06 | *Same Again* | **in work** in its own chat: Flora cuts pieces off Don; an animatic exists, not in git | the folder holds only concepts v1–v3; **v3 was rejected by Tomas on 28 Dec**, do not build from it |
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
-| 08 | *Good Judgement* | concept | `08-good-judgement/`, concept v3 |
+| 08 | *Good Judgement* | **closed** (1 Jan, 22 s loop, cover C) | `08-good-judgement/e08-good-judgement-release-v1.md`; the concepts v1–v3 are not the film |
 | 09 | *Popular* | concept | `09-popular/`, concept **v4** (the standee, not the portrait) |
 | 10 | *Pity* | concept; cold open in stills | `10-pity/e10-cold-open-v1.md`; the rest is a sheet row |
 | 11–18 | *The Best Candidate, Again* · *Pam-Cat* · *Fight Night* · *Replaced* · *Signed* · *All In* · *The House Loses* · *Approved* | sheet rows, no folder | [`season-2-sheet-v2.md`](season-2-sheet-v2.md) |
@@ -29,6 +29,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | *Get Me This Client* (#0) · *Vote for Cain* · *A Star for You* · *Be My Guest* · *Dr. Otto* (#1) | **closed**, all five | its `README.md` and `scripts/` |
 | *Toothgate* (#2) | **closed** | its `README.md` |
 | *Good Investment* (Dad and his marionettes, 18.5 s loop; after DJ Jay 2, *proposal*) | **closed** (30 Dec, cover A) | `good-investment-release.md` |
+| *Vote for Her* (Dad pays, the people vote; after *Good Investment*, *proposal*) | **closed** (1 Jan, 41.0 s loop, cover A) | `vote-for-her-release.md` |
 | *Crisis Management* (#3) · *Anonymous* · *The Official Photo* (#4) | **closed** (30 Dec; the last one with cover A2) | its `README.md` |
 | *The Fifth Floor* · *The Wrong Floor* | plans, *proposals* | `next/` |
 | *BAGELS* | script v1 | `scripts/wom-03-bagels-script-v1.md` |
@@ -56,7 +57,8 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | DJ Jay 3, *Bugs, Baby* (Father watches) | **closed** (31 Dec, v9, 29.4 s loop, cover A) | `dj-jay/03-bugs-baby/`, text `dj-jay-release.md` there |
 | Sofía's clip, *Bug in My Sobriety* | **closed** (27 Dec, 25.25 s loop, cover A v2); no release text yet | `dj-jay/sofia-bug-in-my-sobriety/README.md` |
 | Ruby and Mom: four gags, blooper reel | made; for the season's second half | `runway/reusable/ruby-mom/` |
-| *My Turn* (Ruby has Don on her show; Vale charges Dad per tap) | **in work**: 1080 file made (31 Dec, 34.5 s loop), cover C picked; waits for Tomas's listen and his yes to the texts; place in the order not picked | `episodes/inserts/my-turn/README.md` |
+| *My Turn* (Ruby has Don on her show; Vale charges Dad per tap) | **closed** (1 Jan, 34.5 s loop, cover C); place in the order not picked; the song's rights are open | `episodes/inserts/my-turn/README.md`, text `my-turn-release.md` there |
+| The money heist 1, *We're Closed* (a thief breaks into the same casino three times) | **closed** (1 Jan, 24 s loop, cover A); 4, 2, 3 and 5 follow; place: before E10 | `episodes/inserts/money-heist/README.md` |
 | *The spoon flick* (Sofía, Father; after E07) | **made** (28 Dec, 22.1 s); title not confirmed | `episodes/inserts/spoon-flick/spoon-flick-release-v1.md` |
 | *Don Sells* #1–#3 · *Make it pop.* + *The Ad* #1–#3 · *Sofía Sells* #1–#3 · the AI bagel | concept | concept v4 D86–D96; `gags/g8-ai-bagel-chain-v1.md` |
 | *Don Sells: Open.* (Don in Dr. Otto's chair) | paper, older than the finished E05 and *Dr. Otto* | `inserts/don-sells-open-v1.md` |

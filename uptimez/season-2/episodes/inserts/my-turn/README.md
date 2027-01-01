@@ -2,7 +2,7 @@
 
 Vale, jealous in front of the TV, charges Dad per tap of his finger. Dad pays for Sofía and gets Don: with every payment Don grows on the screen, until he comes out of it and the film starts again. 54 beats of 94 BPM, 1034 frames, 34.47 s, 1080x1920, 30 fps, a seamless loop.
 
-**State, 1 Jan 2027:** `My_Turn_FINAL_1080.mp4` is made (not in git). Cover C, MY TURN, picked by Tomas on 31 Dec. Waiting for him: a listen with the sound on, the texts in [`my-turn-release.md`](my-turn-release.md), a private YouTube test for a claim on the song.
+**State:** closed (Tomas, 1 Jan 2027). `My_Turn_FINAL_1080.mp4` is not in git. Cover C, MY TURN; texts in [`my-turn-release.md`](my-turn-release.md). Before posting: a private YouTube test for a claim on the song.
 
 Lessons: [338](../../../../../docs/lessons.md).
 
@@ -42,9 +42,9 @@ Lessons: [338](../../../../../docs/lessons.md).
 
 `film_v1.py` the film · `ending_v2.py`, `flow3_stills_v1.py`, `stills_v1.py`, `don_sings.py`, `voices_v1.py` are loaded by it or made its voices · `cover_v1.py` covers A, B, C · `voices/` the ten lines of the film and a few unused takes · `gemini-orders/` what Tomas was asked to generate. Older steps, kept as history: `opening_stills_v1.py`, `key_v1.py`, `key_v2.py`, `green_*_v1.py`, `ending_v1.py`, `art/`, `stills/`.
 
-## Could be reused (not in REUSABLES.md: Tomas has not said yes)
+## Reusables
 
-His clips of Dad (cash, growing stack, cigar) and of Don with Ruby; `bank(n)` a stack of 1 to 29 bundles; `fumes(k)` smoke alone; `tv(im, t, cx, cy, k)` Don who grows on a TV; `pull_out(t)` the loop through a face; `badge` the FIND sticker on Ruby.
+In DITreneris/uptimez (Tomas, 1 Jan): `src/don_ruby.py` (Don and Ruby, the clip `DUO`), `src/dad_cash.py` (`CASH`, `GROW`, `CIGAR`; the stack of 1 to 29 bundles; the smoke alone). Only here, in `film_v1.py`: `tv(im, t, cx, cy, k)` Don who grows on a TV, `pull_out(t)` the loop through a face, `badge` the FIND sticker on Ruby.
 
 ## Rules Tomas set here
 
