@@ -1,0 +1,16 @@
+# taken out of clips/ by frames.py
+dc/
+jc/
+sg/
+burn/
+g1/
+ht/
+# built
+m/
+f/
+st/
+cuts.json
+voices/mix.wav
+E09_*.mp4
+E09_*.png
+__pycache__/
