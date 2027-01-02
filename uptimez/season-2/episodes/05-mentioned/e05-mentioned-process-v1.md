@@ -1,5 +1,7 @@
 # E05 *Mentioned*: working process v1 (23 Dec 2026, evening)
 
+> **History (2 Jan 2027):** this page describes draft v3 (28 s) on `uptimez-s2-e05`. The released film is master v12 (26 s): [`e05-mentioned-release-v1.md`](e05-mentioned-release-v1.md).
+
 Governs E05 from moving draft v3 to the release. Built on `series/production-process-v2.md` and E02's process as it was really run.
 Text of record: `e05-mentioned-script-v1.md` (words, all picked) and §1 below (shots and times as built; they replace the script's table).
 Branch `uptimez-s2-e05`. Last pushed commit `6295c837` (draft v1); everything after it is local and waits for Tomas's word.

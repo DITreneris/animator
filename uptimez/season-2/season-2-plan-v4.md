@@ -1,5 +1,7 @@
 # Season 2 (*On the House*) · production plan v4 (21 Dec 2026, evening)
 
+> **History (2 Jan 2027):** §1–2 ("where we are", the order) are done. How a film is made now: [`FILM-PROCESS.md`](FILM-PROCESS.md); state and order: [`README.md`](README.md).
+
 Paper. **v4 keeps plan v3's eight rules** (no new device before E02 has a board; the load rule; the secrets ledger;
 the season sheet as the one place; STORYLINE v4; looks first; the E01 → E02 handoff; picks written before the next
 grill). It records what changed today and adds a season 2 **process addendum** (§4) and a **reuse list** (§3).

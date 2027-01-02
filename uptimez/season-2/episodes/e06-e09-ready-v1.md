@@ -1,5 +1,7 @@
 # E06-E09: what each needs before its board (v1)
 
+> **History (2 Jan 2027):** E06–E09 closed with films other than the ones prepared here. Their state is in each film's release page and in [`../README.md`](../README.md) §1.
+
 > **27 Dec: E07 is finished** ([release](07-the-counter/e07-the-counter-release-v1.md)). Its section and its rows in the lists below are history. The spoon flick became its own short; only picture 6 may still be needed, for it.
 
 > **30 Dec: E06's concept v3 was rejected by Tomas on 28 Dec** and the film is being made in its own chat from another idea (Flora cuts pieces off Don). The E06 section below is history. E08 and E09 stand.
