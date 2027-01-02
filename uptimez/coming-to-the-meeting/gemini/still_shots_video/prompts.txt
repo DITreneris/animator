@@ -1,0 +1,18 @@
+TWO STEPS PER SHOT. Step 1 is an image (Gemini image), step 2 is a video made from the step 1 image. Bodies stay still in
+the video: only the part named moves. Mouths stay closed (the lips are added later). Camera still, green stays green.
+
+=== 1.5 Sofia in the lift (1_5_sofia_work.png) ===
+Step 1: Put only the blonde woman on a flat green background (RGB 0,177,64). Same size, same place, same pose, style, colours and line weight; her finger stays raised at the height of the button, the button and wall are removed. Keep her handbag. Complete anything hidden. No text.
+Step 2 (video, about 2 s): She presses the lift button twice, impatiently: her raised hand taps forward twice, and her eyes roll up to look above her, then back. Her body, head, hair and handbag stay completely still. Mouth closed. Camera still, flat green background.
+
+=== 3.6b Pam on the stool (3_6b_pam_work.png) ===
+Step 1: Put only the woman in the purple cardigan, standing on the stool, on a flat green background (RGB 0,177,64). Same size, same place, same pose, style, colours and line weight; keep the pink cloth in her raised hand and the stool under her. Remove the bodyguards, the machine and the wall. Complete anything hidden. No text.
+Step 2 (video, about 2 s): She wipes with the pink cloth in two small circles, as if polishing glass in front of her. Only her raised arm and hand with the cloth move. Her head, body, legs and the stool stay completely still. Mouth closed. Camera still, flat green background.
+
+=== 2.5 the Client (2_5_client_work.png) ===
+Step 1: Put only the man in the green jacket on a flat green background (RGB 0,177,64). Same size, same place, same pose, style, colours and line weight; his hand stays in his pocket. Remove the blonde woman, the bench, the portrait, the screen and the wall. Complete anything hidden. No text.
+Step 2 (video, about 2 s): He tilts his head slightly to one side and raises one eyebrow, doubtful, then holds. Only his head and brow move. His body, arms and the hand in the pocket stay completely still. Mouth closed. Camera still, flat green background.
+
+=== 2.1a Sofia with the compact (2_1a_sofia_work.png), added 1 Jan after G4 ===
+Step 1: Put only the blonde woman on a flat green background (RGB 0,177,64). Same size, same place, same pose, style, colours and line weight; keep the gold compact open in her raised hand and the handbag in her other hand. Remove the man in the green jacket behind her, the plant, the lamp and the wall. Complete anything hidden. No text.
+Step 2 (video, about 2 s): She lowers the compact a little and turns her eyes and head slightly to her right (the left of the picture), giving a cool, knowing sideways look at someone standing behind her, then holds the look. Only her eyes, head and the hand with the compact move. Her body, hair and the handbag stay completely still. Mouth closed. Camera still, flat green background.

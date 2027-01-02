@@ -45,7 +45,30 @@ FACES = {
 import os
 TRACK = {sid: os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "coming-to-the-meeting", "stills",
                            "ctm_track_%s.png" % sid) for sid in ("0.1", "1.1c", "1.4a", "1.4b", "3.6", "2.1a")}
-TRACK_MIN = [0.6]          # match score under this: the face is covered, no mouth that frame
+OFFS = {}                  # 1 Jan 2027 (CtM step 2): sid -> ctm_act50's *_faces.json: each drawing's mouth offset through
+#                            the canon lean (the face is bent with the body; template matching missed the tilted face)
+TRACK_MIN = [0.6]
+LOUD30 = [False]           # 1 Jan 2027 (CtM step 4, opt-in): inside each 12 fps mouth code the opening follows the
+                           # take's loudness frame by frame (30 fps), so the mouth moves with the voice, not in steps
+MOUTH30 = [False]          # 1 Jan 2027 (CtM polish 1, opt-in, with LOUD30): the spoken part drawn at 30 a second: a
+                           # closed code (M) where the take is loud at that very frame opens to U, sized by the voice
+                           # (the 12 fps grid closed the mouth on loud frames: Don's 0.1 line moved on 33 % of them)
+_env = {}
+
+
+def loudness(key, take, t):
+    """the take's loudness at t s from its first sample, 0..1 (20 ms RMS, the line's loudest = 1)"""
+    k = (key, take)
+    if k not in _env:
+        a, sr = sf.read("ctm_voices/%s_%s.wav" % (key, take))
+        if a.ndim > 1:
+            a = a.mean(1)
+        n = int(0.02 * sr)
+        e = np.sqrt(np.convolve(a ** 2, np.ones(n) / n, mode="same"))
+        _env[k] = (e / max(e.max(), 1e-9), sr)
+    e, sr = _env[k]
+    i = int(t * sr)
+    return float(e[i]) if 0 <= i < len(e) else 0.0          # match score under this: the face is covered, no mouth that frame
 _ref = {}
 
 
@@ -133,6 +156,13 @@ def _draw_mouth(c, f, code, skin):
         c.move_to(x - w * 1.1, y); c.curve_to(x - w * 0.4, y + w * 0.15, x + w * 0.4, y + w * 0.15, x + w * 1.1, y); c.stroke()
         return
     sx, sy = SIZES[code]
+    if "open" in f:                                              # LOUD30: the opening with the voice
+        if MOUTH30[0]:                                           # no clamp: /0.6 held every loud frame at the same size
+            k = min(1.0, f["open"])
+            sx, sy = sx * (0.72 + 0.36 * k), sy * (0.35 + 0.85 * k)
+        else:
+            k = min(1.0, f["open"] / 0.6)
+            sx, sy = sx * (0.82 + 0.22 * k), sy * (0.45 + 0.7 * k)
     rw, rh = w * sx, w * sy
     _ellipse(c, x, y, rw, rh)
     c.set_source_rgb(0.40, 0.07, 0.08); c.fill_preserve()
@@ -180,7 +210,15 @@ def apply(arr, sid, t_in, lines):
     surf.mark_dirty()
     c = cairo.Context(surf)
     for who, f in FACES[sid].items():
-        if sid in TRACK:
+        if sid in OFFS:
+            import json
+            if OFFS[sid] not in _ref:
+                _ref[OFFS[sid]] = json.load(open(OFFS[sid]))
+            j = _ref[OFFS[sid]]; i = min(len(j["offs"]) - 1, max(0, int(math.floor(t_in * j["drawings"]))))
+            dx, dy = j["offs"][i].get(who, (0.0, 0.0))
+            f = dict(f, mouth=(f["mouth"][0] + dx, f["mouth"][1] + dy),
+                     eyes=[(x + dx, y + dy, rx, ry) for x, y, rx, ry in f["eyes"]])
+        elif sid in TRACK:
             d = track(arr, sid, who, f)
             if d is None:
                 continue
@@ -195,6 +233,10 @@ def apply(arr, sid, t_in, lines):
                 i = math.floor((t_in - l["at"]) * 12)          # floor: int() opened the mouth a frame before the line
                 if 0 <= i < len(seq):
                     code = seq[i] or "M"
+                    if LOUD30[0]:
+                        f = dict(f, open=loudness(l["key"], l["take"], t_in - l["at"]))
+                        if MOUTH30[0] and code == "M" and f["open"] > 0.22:
+                            code = "U"
         if code and code != "M":
             if f.get("inpaint"):                                   # 17 Dec (CtM v40): the old mouth's dark line
                 import cv2                                         # inpainted from its own face, not a flat skin oval
@@ -215,6 +257,9 @@ def apply(arr, sid, t_in, lines):
                 buf[y0:y0 + sub.shape[0], x0:x0 + sub.shape[1], :3] = cv2.inpaint(sub, dark, 4, cv2.INPAINT_TELEA)
                 surf.mark_dirty()
             draw_mouth(c, f, code, skin)
+            if os.environ.get("CTM_MOUTHLOG"):                     # 1 Jan (CtM polish 1): where each mouth was drawn,
+                with open(os.environ["CTM_MOUTHLOG"], "a") as lg:    # for the mouth gate's boxes
+                    lg.write("%s %.4f %s %.1f %.1f %.1f\n" % (sid, t_in, who, f["mouth"][0], f["mouth"][1], f["w"]))
         if f["eyes"] and f.get("blink", True) and blinking(sid, who, t_in):   # 1.7: the motion test has his own blink
             eskin = f.get("eskin") or _skin(arr, f["eyes"][0][0], f["eyes"][0][1] + f["eyes"][0][3] * 1.6,
                                              f["eyes"][0][2], f["eyes"][0][3] * 0.6)

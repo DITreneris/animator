@@ -1,0 +1,179 @@
+"""We're Closed, whole film draft (31 Dec 17:24). bash fetch.sh; python3 film_v2.py OUT.mp4 [stills: comma list of frames]"""
+import sys,subprocess,math,cv2,numpy as np,soundfile as sf,scipy.signal as sg
+import run_film_v3 as R, scene_v2 as X, club_v3 as V, club_v1 as K, neon_v1 as NV, props_in as P, guests as G, board_v5 as Y, board_v3 as B3, board_v4 as Q, neon_uptimez as NU, we_closed_stills_v1 as A
+from board_v3 import bub,face,pose,sweat,zoom as zm,club,night,wall
+from we_closed_stills_v1 import W,H,OUT,surf,over,fs
+FPS=30; S=48000; ease=lambda u:(lambda u:u*u*(3-2*u))(min(max(u,0),1)); eo=lambda u:1-(1-min(max(u,0),1))**3
+def rd(n): a,s=sf.read(OUT+"voices/"+n); a=a if a.ndim==1 else a.mean(1); a=sg.resample_poly(a,S,s) if s!=S else a; return a/np.abs(a).max()
+VO={k:rd(v+".wav") for k,v in dict(perf="A1_perfetto",ciao="A2_ciao",open="A3_are_you_open",now="A4_and_now",fav="A5_per_favore",perf2="A7_perfetto_2",no="dad_no").items()}
+def lev(k,t):
+    """how open the mouth is t seconds into line k"""
+    a=VO[k]; i=int(t*S)
+    if t<0 or i>=len(a): return 0.
+    r=np.sqrt((a[max(0,i-700):i+1200]**2).mean()); return float(np.clip((r-.03)/.26,0,.72))
+def pm(a):
+    al=a[...,3:]/255; return np.dstack([a[...,:3]*al,al]).astype(np.float32)
+def place(im,q,s,x,y,rot=0.,piv=(0,0),sx=1.,sy=1.):
+    """premultiplied layer q: its (0,0) lands on x,y at scale s; turned and squashed about piv (its own px)"""
+    c,n=math.cos(math.radians(rot)),math.sin(math.radians(rot)); M=np.array([[c*sx,-n*sy],[n*sx,c*sy]])*s; p=np.array(piv,float); t=np.array([x,y])+p*s-M@p; r=cv2.warpAffine(q,np.float32([[M[0,0],M[0,1],t[0]],[M[1,0],M[1,1],t[1]]]),(W,H),flags=cv2.INTER_AREA if s<.8 else cv2.INTER_LINEAR); return im*(1-r[...,3:])+r[...,:3]
+def cam(im,z,cx=540,cy=960,dx=0,dy=0): return cv2.warpAffine(im.astype(np.float32),np.float32([[z,0,cx*(1-z)+dx],[0,z,cy*(1-z)+dy]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+def mouth(a,x,y,w,o,rot=0,er=(1.25,.2),teeth=True):
+    """a talking mouth over the drawn one; a: BGRA drawing"""
+    if o<.06: return a
+    a=a.copy(); b=a[...,:3].astype(np.uint8).copy(); sk=np.median(b[int(y+w*.36):int(y+w*.44),int(x-w*.12):int(x+w*.12)].reshape(-1,3),0).tolist(); h=w*(.10+.26*o); ww=w*(.40-.07*o); k=8
+    E=lambda rx,ry,c,th=-1,dy=0:cv2.ellipse(b,(int(x*k),int((y+dy)*k)),(int(rx*k),int(ry*k)),rot,0,360,c,th,cv2.LINE_AA,3)
+    E(w*.5*er[0],w*er[1],sk); E(ww,h,(30,18,60)); m=np.zeros(b.shape[:2],np.uint8); cv2.ellipse(m,(int(x*k),int(y*k)),(int(ww*k),int(h*k)),rot,0,360,255,-1,cv2.LINE_AA,3)
+    if teeth and o>.25: t=b.copy(); cv2.ellipse(t,(int(x*k),int((y-h*1.05)*k)),(int(ww*k),int(h*.62*k)),rot,0,360,(240,244,250),-1,cv2.LINE_AA,3); cv2.ellipse(t,(int(x*k),int((y+h*.95)*k)),(int(ww*.7*k),int(h*.55*k)),rot,0,360,(92,92,226),-1,cv2.LINE_AA,3); f=m[...,None]/255.; b=(b*(1-f)+t*f).astype(np.uint8)
+    cv2.ellipse(b,(int(x*k),int(y*k)),(int(ww*k),int(h*k)),rot,0,360,(24,20,34),max(3,int(w*.045)),cv2.LINE_AA,3); a[...,:3]=b; return a
+DA=Y.dad("dad_A"); FC={i:face(i) for i in (0,1,3)}; MP={0:(577,522,190,0),1:(553,517,200,-21)}
+def dadA(o=0,blink=False):
+    a=mouth(DA,1292,642,150,o*.8,0,(1.0,.10),False) if o>.06 else DA
+    if blink:
+        a=a.copy(); b=a[...,:3].astype(np.uint8).copy(); sk=b[570,1330].tolist()
+        for x in (1197,1388): cv2.ellipse(b,(x,503),(60,38),0,0,360,sk,-1,cv2.LINE_AA); cv2.line(b,(x-58,512),(x+58,512),(24,20,34),11,cv2.LINE_AA)
+        a[...,:3]=b
+    return pm(a)
+D_={}
+def dq(o,bl):
+    k=(round(o*5)/5,bl)
+    if k not in D_: D_[k]=dadA(*k)
+    return D_[k]
+F_={}
+def fq(i,o=0):
+    k=(i,round(o*6)/6)
+    if k not in F_: x=FC[i]; F_[k]=pm(mouth(x,MP[i][0],MP[i][1],MP[i][2],k[1],MP[i][3]) if i in MP else x)
+    return F_[k]
+def head(im,i,o,t,s=1.06,x=-88,y=809,lean=0): return place(im,fq(i,o),s,x,y-10*o,lean+1.2*math.sin(t*3.1)+2.2*o,(590,1048),1.,1+.006*math.sin(t*4.4)+.02*o)
+# ---- 1 the pick
+BG1=night(zm(club(),1.75,430,860),.8); P01=pm(pose("01_Visraktis"))
+def s1(t):
+    o=lev("perf",t-.12); im=place(BG1,P01,3.05,-560,560,-1.1*math.sin(t*3)+2.4*o,(330,440),1.,1+.008*math.sin(t*5)+.012*o)
+    g=max(0,1-abs(t-.18)/.14)
+    if g>0: c0=surf(); s,c=c0; c.translate(272,1062); [ (c.move_to if i==0 else c.line_to)((74 if i%2==0 else 13)*g*math.cos(i*math.pi/4+t*2),(74 if i%2==0 else 13)*g*math.sin(i*math.pi/4+t*2)) for i in range(8) ]; c.close_path(); c.set_source_rgb(1,1,.92); c.fill(); im=over(im,s)
+    if .10<t<1.15: im=bub(im,"Perfetto.",(345,250),(312,392))
+    return cam(im,1+.05*ease(t/1.25),500,1000)
+# ---- 2, 4 the door
+PF=X.Pf; LF=A.door(); CG=X.g(PF,"bar_1",0,540,1.,640,60,.20,True); _s,_c=surf(); P.prop(_c,"11_Cigar",862,1000,-90,.15); CG=over(CG,_s)
+def door(t,o=0,gap=1.,blink=False,line=None,z=1.):
+    e=.45+.30*math.sin(t*2.3)+.25*max(0,math.sin(t*1.1+1)); im=K.glow(CG,905,994,34+14*e,(1,.45,.1),.45+.4*e); im=place(im,dq(o,blink),.98,540-1288*.98,455-140*.98+2.5*math.sin(t*2.1),0,(1288,1400),1,1+.004*math.sin(t*2.1)); im=V.front(im,PF,1383,1409); im=cam(im,z,540,900); w=int(540-470*gap)
+    im[:,:w]=cv2.resize(LF[:,:540],(w,H),interpolation=cv2.INTER_AREA)*(1-.5*gap); im[:,W-w:]=cv2.resize(LF[:,540:],(w,H),interpolation=cv2.INTER_AREA)*(1-.5*gap); return bub(im,line,(56,200),(168,315)) if line else im
+def s2(t): return door(t,0,eo((t-.05)/.30),.62<t<.74,z=1+.06*eo(t/.9))
+def s4(t): o=lev("no",t-.10); return door(t+1.85,o,1.,False,"No." if t>.08 else None,1.06+.02*ease(t/.95))
+# ---- 3 the question
+BG3=night(zm(club(),2.1,540,700),.75)
+def s3(t):
+    o=max(lev("ciao",t-.05),lev("open",t-.78)); im=head(BG3,0,o,t); im=sweat(im,800,930+130*ease((t-.7)/1.1),1.3) if t>.5 else im
+    return cam(bub(im,"Ciao! Are you open?",(60,290),(222,424)) if t>.04 else im,1+.03*ease(t/1.85),540,1150)
+# ---- 5 the window; 6 inside it
+WIN=[]
+def inside(t,o=0,z=1.):
+    if not WIN: b=V.shade(NV.neon(28),540,700,560,900,.34); WIN.append(b); a=G.cut("bar_1"); WIN.append(pm(np.dstack([a[:,0:540,:3]*.55,a[:,0:540,3]]))); WIN.append(pm(np.dstack([a[:,560:1010,:3]*.55,a[:,560:1010,3]])))
+    im=place(WIN[0],WIN[1],1.25,-120,-330+5*math.sin(t*2.6),.7*math.sin(t*1.7),(270,1500)); im=place(im,WIN[2],1.25,600,-420+5*math.sin(t*2.2+1),-.7*math.sin(t*1.9),(225,1500)); return place(im,dq(o,False),1.05,540-1288*1.05,500-140*1.05+2.5*math.sin(t*2.2),0,(1288,1400))
+FR,_c=surf()
+for q in ((0,0,W,44),(0,0,74,H),(W-74,0,74,H),(0,1690,W,300)): _c.rectangle(*q); fs(_c,(.17,.15,.18),11)
+h0=B3.hole; hw,hh=h0[2]-h0[0],h0[3]-h0[1]; W5=wall(); _s,_c=surf(); _c.rectangle(-20,1730,W+40,300); fs(_c,(.22,.24,.36),9); _c.set_source_rgb(.10,.10,.16); _c.set_line_width(6)
+for a,b in ((180,60),(470,400),(770,760),(1040,1110)): _c.move_to(a,1734); _c.line_to(b,1920); _c.stroke()
+for y in (70,128): A.rr(_c,-30,y,W+60,20,10); _c.set_source_rgb(.90,.20,.30); _c.fill()
+W5=over(W5,_s); _p=pose("10_Pakelia_langa").copy(); _b,_g,_r=_p[...,0],_p[...,1],_p[...,2]; _yy=np.arange(704)[:,None]; _w=(_b<78)&(_r>70)&(_r-_b>45)&(np.arange(704)[None]>(288+40*((_yy>225)&(_yy<283)))); _Y=(.11*_b+.59*_g+.3*_r)[...,None]; _p[...,:3]=np.where(_w[...,None],np.clip(_Y*np.array([.42,.36,.36])+8,0,255),_p[...,:3]); P10=pm(_p); SM=[]
+def s5(t):
+    if not SM: SM.append(cv2.resize(np.clip(inside(0)[360:360+int(W*hh/hw)],0,255),(hw,hh),interpolation=cv2.INTER_AREA))
+    u=eo((t-.06)/.34); im=W5.copy(); im[h0[1]:h0[3],h0[0]:h0[2]]=SM[0]; y=int(hh*(1-u))
+    if y>2: g=np.zeros((hh,hw,3),np.float32)+np.float32((60,34,30)); g[:,::]+=0; im[h0[1]:h0[1]+y,h0[0]:h0[2]]=g[:y]
+    o=lev("now",t-.22); im=place(im,P10,2.25,-215,330+16*(1-u)-6*o,1.*o,(150,690)); return cam(bub(im,"And now?",(150,150),(150,262)) if t>.18 else im,1+.04*ease(t/1.15),620,900)
+def s6(t): o=lev("no",t-.10); im=over(inside(t+.4,o),FR); im=cam(im,1+.05*ease(t/1.),540,900); return bub(im,"No.",(56,120),(172,335)) if t>.08 else im
+# ---- 7, 9-11 Tomas's take
+TK=[]
+def take(i):
+    if not TK:
+        c=cv2.VideoCapture(OUT+"klipai/v11_dad_casino.mp4")
+        while 1:
+            ok,a=c.read()
+            if not ok: break
+            TK.append(a)
+    return TK[int(min(max(i,0),62))].astype(np.float32)
+def s7(t): return cam(take(8*ease(t/.7)*.95),1.10-.10*eo(t/.55),540,800)
+BG8=cv2.GaussianBlur(V.shade(V.plate("4_suvis"),540,700,700,900,.42),(0,0),9)
+def s8(t):
+    sw=8*math.sin(t*3.4); im=BG8; s,c=surf(); c.set_line_width(1); c.save(); c.translate(842,-20); c.rotate(-math.radians(sw*.25)); c.rectangle(-22,0,44,H+80); fs(c,(.85,.64,.34),9); c.set_source_rgb(.55,.36,.16); c.set_line_width(6)
+    for y in range(-20,H+60,52): c.move_to(-18,y+34); c.line_to(18,y); c.stroke()
+    c.restore(); im=over(im,s); o=lev("fav",t-.10); j=np.random.default_rng(int(t*15)).normal(size=2)*2.2; im=place(im,fq(3),1.06,-120+sw+j[0],809+j[1]-9*o,.9*math.sin(t*3.4),(590,1048),1.,1+.02*o); im=sweat(sweat(sweat(im,820+sw,930+110*ease(t/1.2),1.3),160+sw,1080+120*ease((t-.2)/1.),1.1),770+sw,1170+60*ease((t-.5)/.8),.9); return cam(bub(im,"...Per favore?",(40,300),(205,424)) if t>.06 else im,1+.07*ease(t/1.3),540,1150)
+def s9(t): i=9+t*24; im=take(i); k=max(0,1-abs(i-16.5)/3.5); r=np.random.default_rng(int(i*7)); return cam(im,1+.05*eo((i-9)/5)*(i<15)+.03*k,540,500,26*k*(r.random()*2-1),26*k*(r.random()*2-1))
+# ---- 12 the sign, 13 the bar, 14 the neon
+SG=V.shade(V.plate("5_zenklas"),540,880,620,700,.40); SI={}
+def s12(t):
+    t-=.17; u=min(1,max(0,t)/.33); k=int(round(17+u*9)); 
+    if k not in SI: SI.clear(); SI[k]=P.sign(SG,540,880,2.05,(k-17)/9,hole=k>=26)
+    w=4*math.exp(-(t-.33)*9)*math.sin((t-.33)*46) if t>.33 else 0; return cam(SI[k],1.04+.0*w,540,880,0,w*3)
+BR={}
+def s13(t):
+    n="bar_2" if t<.10 else "bar_3"
+    if n not in BR: BR.clear(); BR[n]=V.shade(X.full(n),540,1000,800,900,.75)
+    r=np.random.default_rng(int(t*15)+5); return cam(BR[n],1+.10*eo(t/.45),540,1000,9*(r.random()*2-1),9*(r.random()*2-1))
+NE={}
+def s14(t):
+    k=int(min(92,[74,78,83,88][sum(t>=x for x in (.14,.42,.70))]+(0 if t<.98 else (t-.98)*24)))
+    if k not in NE:
+        for j in [j for j in NE if not isinstance(j,str)]: del NE[j]
+        NE[k]=V.shade(NV.neon(k),540,860,700,760,.42 if k>74 else .30)
+    if "L" not in NE: a=G.cut("bar_4"); NE["L"]=pm(np.dstack([a[:,:540,:3]*.8,a[:,:540,3]])); NE["R"]=pm(np.dstack([a[:,540:,:3]*.8,a[:,540:,3]]))
+    q=math.sin(t*19)*2.5; im=place(NE[k],NE["L"],1.12,-250,420+q,0); im=place(im,NE["R"],1.12,745,420-q,0); return cam(place(im,dq(0,1.04<t<1.15),.80,540-1288*.80,1175-140*.80,0),1+.03*ease(t/1.3),540,900)
+# ---- 15 the run (run_film_v3), OPEN on the same leaf as in the walk-in
+_u=NU.u
+def s15(t):
+    n=int(round(t*FPS))
+    if R.ST[0] is None: im=A.street("r5.png"); im=B3.put(im,np.zeros((4,4,4),np.float32),1,0,0); R.ST[0]=_u(Q.opn(im,652,985,.80))
+    for f,d in R.CUT:
+        if n<d: return f(n)
+        n-=d
+    return R.s11(15)
+WK={}
+def s16(t):
+    i=int(min(47,t*24*1.03)); 
+    if i not in WK: WK.clear(); WK[i]=V.enter(i)
+    im=WK[i]; L=1.
+    for a in (.34,.40,1.22): L*=.45 if a<=t<a+.045 else 1
+    yy=np.linspace(1,0,H)[:,None,None]**3; return im+yy*np.float32((58,44,16))*L
+LB=X.V.shade(cv2.GaussianBlur(np.zeros((H,W,3),np.float32),(0,0),1),0,0,1,1,1); _l=cv2.imread(A.K+"lob.png"); _h,_w0=_l.shape[:2]; _cw=int(_h*9/16*.62); _ch=int(_h*.62); _x=(_w0-_cw)//2; LB=cv2.resize(_l[int(_h*.2):int(_h*.2)+_ch,_x:_x+_cw],(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+def s17(t):
+    o=lev("perf2",t-.42); i=0 if t<.34 else 1; im=place(LB,fq(i,o),1.06,-88,809-9*o+(-22*math.sin(math.pi*min(1,(t-.34)/.2)) if t>.34 else 0),1.0*math.sin(t*2.6),(590,1048),1.,1+.006*math.sin(t*3.6)+.015*o); return cam(bub(im,"...Perfetto.",(20,270),(180,470)) if t>.38 else im,1+.05*ease(t/1.7),540,1100)
+RUN=sum(d for _,d in R.CUT)
+CUT=[(s1,38),(s2,27),(s3,54),(s4,29),(s5,35),(s6,30),(s7,21),(s8,39),(s9,28),(s12,25),(s13,14),(s14,39),(s15,RUN),(s16,57),(s17,50)]; N=sum(d for _,d in CUT); T0=[sum(d for _,d in CUT[:i])/FPS for i in range(len(CUT)+1)]
+# ---------------- sound
+tt=R.tt; bp=R.bp; rng=np.random.default_rng(11)
+def click(f=2600,d=.05): t=tt(d); return (np.sin(2*np.pi*f*t)*.5+np.sin(2*np.pi*f*1.53*t)*.3+rng.normal(size=len(t))*.35)*np.exp(-t*140)
+def clack(): t=tt(.16); return (np.sin(2*np.pi*420*t)*.7+np.sin(2*np.pi*1180*t)*.4)*np.exp(-t*45)+np.pad(click(1700),(0,len(t)-int(.05*S)))
+def creak(d): t=tt(d); f=170+90*t/d; s=sg.sawtooth(2*np.pi*np.cumsum(f)/S); return bp(s*(.5+.5*np.sin(2*np.pi*23*t))**2,350,2600)*np.sin(np.pi*t/d)*.8
+def ring(fr,d,k): t=tt(d); return sum(np.sin(2*np.pi*f*t)*g for f,g in fr)*np.exp(-t*k)
+def sound():
+    run=R.sound(R.temp_voice); fx=np.zeros(int(N/FPS*S)+3*S); vo=np.zeros_like(fx)
+    def add(b,t,a,g=1.): i=int(t*S); a=a[:max(0,len(b)-i)]; b[i:i+len(a)]+=a*g
+    for k,s,t,g in (("perf",0,.12,1.0),("ciao",2,.05,.86),("open",2,.78,.86),("no",3,.10,.70),("now",4,.22,.86),("no",5,.10,.70),("fav",7,.10,.86),("perf2",14,.42,.86)): add(vo,T0[s]+t,VO[k],g)
+    for t,g in ((.04,.30),(.16,.22),(1.12,.34)): add(fx,t,click(2300+900*rng.random()),g*.7)
+    add(fx,T0[1]-.02,clack(),.42); add(fx,T0[1]+.04,creak(.36),.16); add(fx,T0[4]+.04,R.whoosh(.3),.16); add(fx,T0[4]+.36,clack(),.34); add(fx,T0[6],R.whoosh(.4),.20); add(fx,T0[7]+.05,creak(.5),.05); add(fx,T0[7]+.75,creak(.4),.05)
+    c=T0[8]; add(fx,c+.10,clack(),.36); add(fx,c+(15-9)/24,R.gun(1.),1.0)
+    for d,p in ((.27,1.),(.34,1.13),(.43,.9)): add(fx,T0[9]+d-.05,R.whoosh(.10),.22)
+    add(fx,T0[9]+.12,R.ric(3300,1000,.5),.16); add(fx,T0[9]+.50,clack(),.55); add(fx,T0[9]+.50,ring(((540,.5),(910,.3)),.4,12),.16)
+    f0,_=sf.read(OUT+"voices/filipe_riksmai.wav")
+    for a,b,p,t,g in ((.10,1.0,.74,.0,.22),(.12,.9,1.55,.03,.26)): v=f0[int(a*S):int(b*S)]; v=v/np.abs(v).max(); v=np.interp(np.arange(0,len(v)-1,p),np.arange(len(v)),v); n=len(v); v*=np.minimum(1,(n-np.arange(n))/(.25*S)); add(fx,T0[10]+t,v,g)          # the guests: his own scream, other pitches, far
+    for x,p in ((.14,1.),(.42,1.12),(.70,1.26)): q=tt(.5); add(fx,T0[11]+x,(np.sign(np.sin(2*np.pi*120*p*q))*.35*np.exp(-q*5)+ring(((880*p,.5),(1320*p,.3)),.5,9)[:len(q)]),.16); add(fx,T0[11]+x,click(1700*p),.40)
+    w=T0[13]; add(fx,w+.10,click(1300),.2); add(fx,w+.22,creak(.5),.06); [add(fx,w+x,R.step(),.30) for x in (.45,.78,1.08,1.36)]; add(fx,w+1.52,clack(),.40); add(fx,T0[14]+.02,ring(((1318.5,.6),(1975.5,.35),(2637,.15)),1.3,4.2),.22)
+    # the club's music (temporary bed): dull through a shut door, open when he looks in, dead on the shot
+    subprocess.run(["ffmpeg","-v","error","-y","-ss","6","-t","20","-i",OUT+"voices/temp_bolero.mp3","-ac","1","-ar","48000","/dev/shm/k/bol.wav"],check=True); m,_=sf.read("/dev/shm/k/bol.wav"); e=T0[8]+.25; m=m[:int(e*S)]; m/=np.abs(m).max(); lo=sg.sosfilt(sg.butter(4,300,fs=S,output='sos'),m); x=np.arange(len(m))/S; o=np.zeros(len(m))
+    for a,b in ((T0[1]+.05,T0[2]),(T0[3],T0[4]),(T0[5],T0[7])): o=np.maximum(o,np.clip((x-a)/.08+1e-9,0,1)*np.clip((b-x)/.05,0,1))
+    o=np.maximum(o,np.clip((x-T0[8])/.04,0,1)); o=np.maximum(o,.45*((x>=T0[4]+.1)&(x<T0[5]))); o=np.maximum(o,.55*((x>=T0[7])&(x<T0[8]))); bed=(lo*1.5*(1-o)+m*o)*.20; z=int(.02*S); bed[-z:]*=np.linspace(1,0,z)
+    v=sg.sosfiltfilt(sg.butter(1,14,fs=S,output="sos"),np.abs(vo)).clip(0); fx[:len(bed)]+=bed; d=1-.55*np.clip(v/.08,0,1); mix=fx*d+vo; i=int(T0[12]*S); mix[i:i+len(run)]+=run*.92; q=tt(N/FPS); mix[:len(q)]+=bp(rng.normal(size=len(q)),70,300)*.006
+    sf.write("/dev/shm/k/fvo.wav",vo,S); sf.write("/dev/shm/k/ffx.wav",fx*d,S); return np.tanh(mix[:int(N/FPS*S)]*1.15)/1.05
+if __name__=="__main__":
+    print("N",N,round(N/FPS,2),[round(x,2) for x in T0])
+    def frame(n):
+        for f,d in CUT:
+            if n<d: return f(n/FPS)
+            n-=d
+    if len(sys.argv)>2: 
+        T=[cv2.resize(np.clip(frame(int(n)),0,255).astype(np.uint8),(300,533),interpolation=cv2.INTER_AREA) for n in sys.argv[2].split(",")]; T+=[T[0]*0]*(-len(T)%8); cv2.imwrite(sys.argv[1],np.vstack([np.hstack(T[i:i+8]) for i in range(0,len(T),8)])); sys.exit()
+    sf.write("/dev/shm/k/film.wav",sound(),S); p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s","540x960","-r","30","-i","-","-i","/dev/shm/k/film.wav","-af","volume=1.5dB,alimiter=limit=0.72:level=0:attack=1:release=40","-ar","48000","-c:v","libx264","-crf","17","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-c:a","aac","-b:a","192k","-movflags","+faststart",sys.argv[1]],stdin=subprocess.PIPE)
+    for n in range(N):
+        if n==int(T0[13]*FPS): R.CL.clear(); D_.clear(); TK.clear()
+        if n==int(T0[12]*FPS): TK.clear(); F_.clear(); NE.clear(); BR.clear(); SI.clear(); WIN.clear(); G._c.clear()
+        p.stdin.write(cv2.resize(np.clip(frame(n),0,255).astype(np.uint8),(540,960),interpolation=cv2.INTER_AREA).tobytes())
+    p.stdin.close(); p.wait()
