@@ -20,7 +20,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
 | 08 | *Good Judgement* | **closed** (1 Jan, 22 s loop, cover C) | `08-good-judgement/e08-good-judgement-release-v1.md`; the concepts v1–v3 are not the film |
 | 09 | *Popular* | **closed** (2 Jan, 40 s loop, cover B) | `09-popular/e09-popular-release-v1.md`; the concepts v1–v4 are not the film |
-| 10 | *Pity* | **made** (2 Jan, v10, 35 s loop, cover B), on the branch `uptimez-s2-e10`, not merged | `10-pity/e10-pity-release-v1.md`, code in `10-pity/film/`; `e10-cold-open-v1.md` (22 Dec, the bagel opening) is not the film |
+| 10 | *Pity* | **closed** (2 Jan, film v10, 35 s loop, cover B); merged 2 Jan | `10-pity/e10-pity-release-v1.md`, code in `10-pity/film/`; `e10-cold-open-v1.md` (22 Dec, the bagel opening) is not the film |
 | 11–18 | *The Best Candidate, Again* · *Pam-Cat* · *Fight Night* · *Replaced* · *Signed* · *All In* · *The House Loses* · *Approved* | sheet rows, no folder | [`season-2-sheet-v2.md`](season-2-sheet-v2.md) |
 
 ### Word of Mouth, Ruby and Mr. Vale (`episodes/inserts/word-of-mouth/`)
