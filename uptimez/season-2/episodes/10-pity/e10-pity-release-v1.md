@@ -2,8 +2,9 @@
 
 - **The film:** `E10_Pity_FINAL_1080.mp4` (v10, not in git): 1080×1920, 30 fps, 1052 frames (35.07 s, a loop), BT.709, −15.0 LUFS, peak −1.8 dB, md5 `c5590e2a03bd0e222cb12c21dfd5e32b`.
 - **Build:** `sh film/build.sh OUT.mp4`, with the song's two stems in `film/local/` (see [`film/README.md`](film/README.md)). The cover: `cd film && mkdir -p build && python3 cover_final.py`.
-- **Cover:** `covers/cover_e10_B.png`, I EARNED THIS. (version B of three).
+- **Cover:** `covers/cover_e10_B.png`, I EARNED THIS. (version B of three). Redrawn on 2 Jan after Tomas's note that the keys were bigger than the hand and weighed nothing: Don holds the ring up between two fingers, the keys hang straight down and are smaller than his hand. Dad is drawn in one piece.
 - **The 22 Dec bagel cold open in this folder (`e10-cold-open-*`, `e10_cold_open_v*.py`, `client_chew_v1.py`) is not this film.** It is to be a short of its own before Benny's AI bagel.
+- **Reusable parts:** uptimez `docs/reuse-pity-v1.md`, `src/pity.py`.
 
 ## As built
 The club lets in Don's cardboard and keeps the real Don outside. Dad, out of pity, gives him the keys; Don's first act as owner is to keep Dad outside.
@@ -36,11 +37,11 @@ The club lets in Don's cardboard and keeps the real Don outside. Dad, out of pit
 ## Sources
 Tomas's Gemini pictures (`film/`): `g1_1920.png` the car with two Dons, `don_*.png` four poses of the star Don, `g4c_*.png` driving and climbing out, `g567/` the keys, the page and the cup, `g8.jpg` the lady, `g9.png` the open palm. uptimez: `big_men_gemini/library_v1` and `carry_v1` (the guards), `father_gemini` (library_v1, v2, coffee_v1, the front reference), `canon_arms_v1`, `npc_walkers`. This repo: `location-code/layers/club_door`, `location-pack/club/` (the front, guests, neon, glass). Voices: Kokoro, Don `am_onyx`, Dad by our `father_line`, the guard `am_michael`, lowered. Effects by `film/mix.py`; the song's vocals and music were parted with sherpa-onnx (`film/made_with/song_split.py`). Runway: 0 credits.
 
-## YouTube (sent to Tomas on 2 Jan; he has not said yes or no to the text)
-**Title:** A Star Lost His VIP Spot to His Own Cardboard
+## YouTube (sent to Tomas on 2 Jan, 15:09; he has not said yes or no to the text)
+**Title:** A Dad Gave His Son a Nightclub. Out of Pity.
 
 **Description:**
-A music star arrives at a nightclub. The guards bow to his cardboard cutout and stop him at the rope.
+A music star arrives at a nightclub. The guards bow to his cardboard cutout and stop the real man at the rope.
 Then his dad comes out with the keys.
 
 An animated comedy about fame, fathers and one very thin VIP.
@@ -54,4 +55,4 @@ Subscribe before the cardboard does.
 
 **TikTok:** The club let in the cardboard star. Not the real one. 🔑 #UptimeZ #comedy #animation
 
-**Other titles:** The Club Let In the Cardboard, Not the Star · A Dad Gave His Son a Nightclub. Out of Pity.
+**Spare titles:** A Star Lost His VIP Spot to His Own Cardboard · The Club Let In the Cardboard, Not the Star

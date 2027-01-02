@@ -9,7 +9,7 @@ the sound must be built again (--audio). It proves its work: every frame outside
 (a plain concat put two frames on one time stamp, and players and ffprobe's frame count did not show it)."""
 import argparse, os, subprocess as sp, sys, tempfile
 
-def run(*a): return sp.run([str(x) for x in a], check=True, capture_output=True, text=True).stdout
+def run(*a): return sp.run([str(x) for x in a], check=True, capture_output=True, text=True, stdin=sp.DEVNULL).stdout
 def times(p, key=False):
     o = run("ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time,flags", "-of", "csv=p=0", p).split()
     return sorted(float(l.split(",")[0]) for l in o if not key or "K" in l.split(",")[1])

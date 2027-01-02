@@ -22,6 +22,8 @@ From *Prompt Telephone* loop v3 (lesson 285): "skamba kaip klaida". If a lesson 
 
 A whole number of frames and of bars: choose the tempo so a bar is whole frames (56 frames = 128.57 BPM; 128 BPM is 56.25). Tails wrap the seam (`add()` wraps; reverbs are circular over the loop).
 
+**A song sets the cut if the lengths are close.** Count its bars against the film first: 14 bars of the song were 1.9 % longer than *Pity*, and sped up by that much it loops and its downbeat falls on a cut. **New music makes the old movement wrong:** everything that moves on a beat (crowd, lights, steps) takes the tempo from one number, and after a change of music that number is changed and those shots are drawn again. *Pity*'s crowd went on nodding at 117 to a song of 96 (lesson 344).
+
 A bed shorter than the film goes back once. Search for the place (`longer()` in `uptimez/season-2/episodes/04-first-contract/e04_sound_v2.py` joins two spots; try every 0.05 s for the best match of 1.5 s) and put it under a spoken line. E04: 0.53 at a fixed place, 0.77 found (lesson 336).
 
 ## 4. Voices and effects

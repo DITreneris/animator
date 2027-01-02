@@ -64,7 +64,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Points, hangs his arm, holds a cord | cut | `PH/father_gemini/cuts_v1/` | | |
 | Behind the office glass, watching two people; the blinds slam | code | `S2/episodes/07-the-counter/e07_mid.py` `in_window`, `e07_shot6_clip.py` `glass` there | works over a finished clip | |
 | Folded hands at the club table | cut | `S2/split/gemini/father_hands_cut.png` | `s2_hands.paste_father` | |
-| His two bodyguards turn their heads from three quarters to the front; a guard at a door pushes (3 keys) | clip + paint | `PH/big_men_gemini/heads_turn_v1/` | `C/src/green_clip.py` `frames("guards_turn")`, `lay` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
+| His two bodyguards turn their heads from three quarters to the front; a guard at a door pushes (3 keys) | clip + paint | `PH/big_men_gemini/heads_turn_v1/` | `C/src/green_clip.py` `frames("guards_turn")`, `lay` |  |
 | Business, gestures, personal props, pen, walk, turn | paint | `PH/father_gemini/library_v1/`, `PH/father_gemini/library_v2/` | | |
 ### The Client
 | Need | Kind | Where | How to call | Limit |
@@ -74,11 +74,11 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Takes the pen without looking; signs | clip | `S2/runway/reusable/sign-and-pen/` | `takes.py`; per customer `build_library_v1.py [client]` | takes with Tomas |
 | Takes a bagel, never pays | clip | `S2/runway/reusable/bagel-sale/` | hold on frames 68-96 | the zoom is for the end of the season (Tomas) |
 | Walks into the office; types with both thumbs | clip | `C/the-blueprint/rough_work/gags/library_v1/client_walk_in/`, `client_thumbs_typing/` there | `gags.Take("client_walk_in")` | season 1 look; the first only whole |
-| Lifts the dome, eats, chews | paint | `S2/kiosk-pay-library/client_grab/`, `client_chew/` there | code `S2/episodes/10-pity/client_chew_v1.py` | promised to E10's cold open |
+| Lifts the dome, eats, chews | paint | `S2/kiosk-pay-library/client_grab/`, `client_chew/` there | code `S2/episodes/10-pity/client_chew_v1.py` | made for E10, which opens without it; to be a short of its own |
 | Toothache: five faces, tooth in the bagel, on the phone | paint | `PH/client_gemini/toothache_v1/` | 1-5 are one shot | rooms included |
 | Bites, crack, furious | paint + code | `S2/episodes/inserts/word-of-mouth/wom_02_bite.py` | `clench`, `crack`, `stare` | |
 | Rest hands, basics, pen, walk, turn, in-shot cuts | cut + paint | `PH/big_men_gemini/client_hands_cut.png`, `PH/client_gemini/library_v1/`, `PH/client_gemini/library_v2/` | `s2_hands.install` | walk sheet: his face drifts; ring gear: `PH/client_gemini/library_v3/` |
-| Hand in pocket: smirk, tilts his head and frowns, smirk again; six standing faces | clip + paint | `PH/client_gemini/doubt_v1/` | `C/src/green_clip.py` `frames("client_doubt")`, head zone as `A/src/ctm_act50.py` `key25v` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
+| Hand in pocket: smirk, tilts his head and frowns, smirk again; six standing faces | clip + paint | `PH/client_gemini/doubt_v1/` | `C/src/green_clip.py` `frames("client_doubt")`, head zone as `A/src/ctm_act50.py` `key25v` |  |
 ### Sofía
 | Need | Kind | Where | How to call | Limit |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Her face, driven by numbers (Tomas's route B) | code | `S2/characters/sofia_faces_s2.py` | `face(…)`, `install()` | the Gemini faces stay a reference |
 | Hands 201-248, faces 300-371 and 500-510, CEO and seated looks | cut + paint | `PH/sofia_gemini/library_v3/` | IDs in `C/docs/sofia-library-v3.md` | |
 | Presses a button, close, four nail colours | cut | `PH/sofia_gemini/lift_press_v1/` | | season 2 nails are dark red |
-| Lowers her compact, blinks, a cool look aside; points or lifts a finger with the red bag | clip + paint | `PH/sofia_gemini/compact_look_v1/` | `C/src/green_clip.py` `frames("sofia_compact_look")`, whole figure as `A/src/ctm_act50.py` `key21v` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
+| Lowers her compact, blinks, a cool look aside; points or lifts a finger with the red bag | clip + paint | `PH/sofia_gemini/compact_look_v1/` | `C/src/green_clip.py` `frames("sofia_compact_look")`, whole figure as `A/src/ctm_act50.py` `key21v` |  |
 | 32 poses with a spoon, any canon expression on any of them, a tear, a coffee stain | cut + code | `C/src/sofia_poses.py` | `cut(n)`, `act(pose, face, …)`, `turned(a)` | the hand on the heart only on poses 18-25 and 29-31 |
 | Phone, beauty, fashion, basics | paint | `PH/sofia_gemini/library_v1/`; `C/docs/sofia-pose-library-v1.md` | | season 1 clothes |
 ### Pam and the robot
@@ -94,7 +94,7 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 |---|---|---|---|---|
 | Pam sheets: basics, office, hobbies, moods, walk, turn | paint | `PH/pam_gemini/library_v1/`, `PH/pam_gemini/library_v2/` | arms: `gemini_arms_s2.pam` | badges |
 | Pam's pointing left hand, put right | cut | `PH/pam_gemini/point_left_v1/` | | the sheet's own is a turned right hand: do not use it |
-| Pam on a stool wipes the glass in circles | paint | `PH/pam_gemini/wipe_glass_v1/` `wipe_1..4` | 4 drawings each, round; laid as `A/src/ctm_act50.py` `key36b` | in canon PR #94 (`reuse-coming-to-the-meeting`) until it is merged |
+| Pam on a stool wipes the glass in circles | paint | `PH/pam_gemini/wipe_glass_v1/` `wipe_1..4` | 4 drawings each, round; laid as `A/src/ctm_act50.py` `key36b` |  |
 | Pam close: a look aside, a slow blink, a button in her glasses | code | `S2/episodes/07-the-counter/e07_shot8_clip.py` `glasses`, `FAST` | | |
 | A big hand pulls Pam out of the picture, throws her back, grabs her again | clip | `C/the-blueprint/rough_work/gags/library_v1/pam_snatch/` | `gags.Take("pam_snatch").key(i)`, pieces in `gags.SNATCH` | PAM on the mug turns to scribble in flight: play it fast or lay the label back |
 | Mom, the robot, Pam from behind, watching something | cut | `C/src/vote_clips.py` | `back("mom")`, `"robot"`, `"pam"` | painted together as three |
@@ -172,13 +172,13 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Gag | Kind | Where | Limit |
 |---|---|---|---|
 | Seat drops, machine pops, filter lands, Mom wipes, Sofía jumps, throne wiped, mugs smash, throne rides and spin, armrest snaps, throne in the lift | clip | `C/the-blueprint/rough_work/gags/library_v1/`; `gags.Take(name).over(i)`, green ones `.key(i)` | takes are in git here; clothes, throne and badges are season 1 |
-| A Gemini clip on green laid over a painted shot (a head only, or the whole figure), mouths after it | code | `C/src/green_clip.py` `key`, `register`, `lay`, `lips`, `retime`; how: `C/docs/reuse-coming-to-the-meeting-v1.md` | check the joins on the rendered film, not the clip; in canon PR #94 until merged |
+| A Gemini clip on green laid over a painted shot (a head only, or the whole figure), mouths after it | code | `C/src/green_clip.py` `key`, `register`, `lay`, `lips`, `retime`; how: `C/docs/reuse-coming-to-the-meeting-v1.md` | check the joins on the rendered film, not the clip |
 | The robot draws a paperclip out of Don's throne, the seat falls, he points; Don and the gold throne alone in 13 poses, on any background | cut + code | `C/src/clip_pull.py`, `C/the-blueprint/rough_work/gags/library_v1/clip_pull/` | `frame(i)`, `PARTS`, `throne("84_finger")`, `put(…)` | our ticket REVIEW TOMORROW is on it; without it: `_no_ticket` in `A/src/cover_da15b_parts.py` |
 | Pam pours coffee and looks up (Tomas's clip) | clip | `C/the-blueprint/rough_work/gags/library_v1/pam_pour/` | `gags.Take("pam_pour").key(i)` | her mug hangs in the air: a table under it |
 | Through the eye holes of a page into the first picture; a match cut on the gold star | code | `A/src/da_acts15b.py` | `through`, `star_wipe` | both end a loop |
 | Two of him (Mike blue, then red); rules for it and for the Invisible customer: `S2/episodes/running-gags/` | code | `S2/gags/politician_pass.py` `passes(before, after, out)`, `turns(…)` | once per film |
 | Dad's report through the club TV | code | `S2/episodes/running-gags/dad_report_tv.py`, `report(club_a, club_b, tv_frames, rect)` | |
-| Kiosk gags K1-K6 | paint + code | `S2/gags/kiosk-gags-v1.md`, `S2/gags/kiosk_gags_v1.py` | K3 weak; K5 belongs to E10 |
+| Kiosk gags K1-K6 | paint + code | `S2/gags/kiosk-gags-v1.md`, `S2/gags/kiosk_gags_v1.py` | K3 weak; K5 left E10 and is to be a short of its own |
 | CCTV of the money bag; a bulging lens, clock, rewind | code | `S2/episodes/02-risen/e02_cctv_v1.py` `cctv`; `A/src/blp_3r.py` `lens`, `clock` | the first is the money recording's |
 | Seven shots cut from E05, drawn and voiced | code | `S2/reusable/e05-cut-shots/` | meant for the money recording |
 | The sales bubble: Don's promise as a picture | code | `S2/split/s2_sales_bubble.py` `draw(k, box, tip, t, shop=…)` | flat, reads as a slide: take the next row |
@@ -270,3 +270,17 @@ A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. A shout t
 | The room with two figures cut from Tomas's pictures, their eyes, the TV's place | code | `S2/episodes/08-good-judgement/film/stage.py` | E08's remote scene |
 | A cardboard figure burns, the curl left on the ash | clip | `S2/episodes/09-popular/film/burn.py` | Tomas's green clip, 240 pictures, keyed; foot of the board at (960, 1010) |
 | Night comes: blind, sleep, one who still grins | code | `S2/episodes/09-popular/film/night.py`, `nightmove.py` | the bridge into the night, stills and motion |
+
+## From E10 *Pity* (added 2 Jan 2027)
+
+The cut-outs are in the canon repo: page `C/docs/reuse-pity-v1.md`, `C/src/pity.py`.
+
+| Need | Kind | Where | Note |
+|---|---|---|---|
+| Star Don without a microphone: points at himself, a coin, an open hand, arms wide, "hey?", under a rope, driving, climbing out | cut | `C/src/pity.py` `pic` | something falls into his hand: `don_rope_palm_up`, never a palm turned down |
+| The red car with the dented bonnet, empty or with anybody in it | cut + code | `C/src/pity.py` `car(who, head, k, pitch, roll)` | drives left; no shadow |
+| Father's hand close: keys, empty, a cup; his pity face; Sofía's application for CLUB MANAGER | cut | `C/src/pity.py` `pic` | no ring: it is his right hand |
+| The lady in red straightens a collar, lays her cheek on somebody | cut | `C/src/pity.py` `lady` | cut at the hip |
+| Somebody is hidden by a car that drives up, and it is the first picture again | code | `S2/episodes/10-pity/film/motion3.py` `lastw` | a loop without a cut |
+| A queue and club guests dip on a song's beat | code | `S2/episodes/10-pity/film/people10.py`, `top10.py` `beat` | one number for the tempo |
+| A song laid on a film's bars so that it loops | code | `S2/episodes/10-pity/film/mix_song.py` | the song itself is not in git |
