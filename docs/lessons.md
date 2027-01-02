@@ -2304,3 +2304,76 @@ The bag travels from the club, through the office, to a man hiding behind his ow
 4. **Validate on what Tomas refused, not only on planted films.** The refused draft was still there; keep one of every refusal until its fault can be measured.
 5. **In a generated clip count the handles, not the heads:** taking one of two microphones off left its handle in her fist. Drop those drawings.
 6. **"Dirty" sound passed every check.** Shouts clipped at drive 5, hiss for age, a 9 ms echo, `tanh` over the mix; speech recognition heard every word. Now `clean_voice.py` in DITreneris/uptimez.
+
+## 335. *Bugs Baby* (New Year rap clip): a whole draft without its main gag, a price that was not the price, and a sound mix nobody can build again (30 Dec)
+
+**What happened.** From the brief to the final file in one day, on one song. Tomas stopped it three times: "I do not see the main gag", "Don is too small and too low", "it needs lip sync". The first two could have been found here before he looked.
+
+1. **The main gag is in the first draft, or it is not a draft.** Version 1 ran the full 28 s with a stand-in where Don pulls the microphone, because the Runway clip could not be downloaded here. The way round had been there all along: Runway's `extract_frame` gives single pictures. Twenty of them, cut out and laid on our own stage, made the gag. The project's note counts them as free; look at the credits yourself the first time.
+2. **The app's dead zone is checked before the first send, not after "too small and too low".** The tool was in this repo. The fix was large: Don 42 % bigger, the camera's shake and pans gone.
+3. **A Runway price is asked with the clip's own first and last frame.** 128 credits quoted, 160 charged, although lesson 312 (7) already said it. `estimate_cost` with the real arguments, then the question to Tomas.
+4. **A clip to a song runs on the song's grid.** One picture is 1/16 of a beat (94 BPM = 376/15 a second, 64 pictures a bar), and every cut, gag and sound is named by its picture. Nothing had to be timed twice. At the very end 704 pictures are spread over 842 at 30 fps; at 60 the eye sees the same small unevenness as before.
+5. **Rap cuts go where the shot is slow, and the gags stay whole.** Measure each shot in beats first: only the mirror (5), the slot machine (7.5) and the finale (8) needed cutting. Fixed frames, cut on the beat, no moving camera.
+6. **A freeze "sticker" instead of a white flash** (lessons 114, 157): the figure with a thick white edge, a bright ground, speed lines, 8 to 24 pictures. The ground must turn evenly: tilted to and fro every fourth picture it was named as a jump by `animation_check`.
+7. **Who is dragged out of the picture is explained when he is back.** RUSH was pulled away by his watch, stood on the greeting card a moment later and was missing again after it. Two viewers called it a slip. Now he is back in the group after the card.
+8. **Half a sentence on a sign reads as unfinished work.** WE TAKE over the casino door was a joke only for us. WE TAKE ALL.
+9. **An end that goes black is no loop.** The seam measured 77.9; with the opening stage growing in the fly's throat 37.2, and it passes.
+10. **Every sound mix is a script in the film's folder.** The song without its voice and the crowd's shout were mixed in a one-off command. The command is gone; the film now depends on a file that is not in git.
+11. **Before the commit, build once from a clean folder** and compare the result with the file Tomas has. Here: every path pointed into the session and had to move; then sound and cover came out the same, pictures within 2 levels of 255.
+
+Not known: nobody has listened yet to the lips, the shout or the seven gag sounds.
+
+Reusable: DITreneris/uptimez [`docs/reuse-bugs-baby-v1.md`](https://github.com/DITreneris/uptimez/blob/main/docs/reuse-bugs-baby-v1.md); the code is in [`uptimez/season-2/episodes/inserts/bugs-baby/`](../uptimez/season-2/episodes/inserts/bugs-baby/).
+
+## 336. S2 E04 *The First Contract*: a still that was swayed while the clip existed, a microphone left in the air, and two audits that agreed on one second (30–31 Dec)
+
+Film: [`uptimez/season-2/episodes/04-first-contract/`](../uptimez/season-2/episodes/04-first-contract/). 42.5 s, a loop. It was sent as final more than once; each time, a fault or a better idea came from Tomas or from an outside audit.
+
+1. **Before a still is moved by code, look for the moving one.** Ruby and Don on the office TV were one picture swayed to and fro. Tomas: "mes juk turime kur juda". His own Runway take from E02 was in the uploads; it fitted at once, and its gag (Don shouts, her hair flies) runs into the next one. A television in a room plays a clip.
+2. **The still man is the joke; his neighbour moves.** The Client swayed "for life" and it threw Tomas out of the scene. He is a rock now: lips, one brow, one blink. Where that left two seconds nearly dead, Don beside him got a blink and a glance at the TV.
+3. **Cut a figure off its plate, then move it 40 px and look at the plate.** Don's microphone had stayed in the kiosk plate and hung in the air whenever his head moved, doubled in "Sign here.". It was in every version; neither audit nor I had named it.
+4. **Two audits: work where they agree.** One said FAIL, the other 8.2. They disagreed on the ending, and both were wrong on some points (a sticker "without setup" that a hand puts up on screen). Both complained about the tempo; looking for the place gave the stretch after "He signed.": three cards in a row that say it again. One second (APPROVE) came out. Nothing was added.
+5. **A promise is drawn in the film's own thing.** Don's pitch was a white board with icons, and an audit took it for a slide. Now it is FIND, the app of the first second: 0 RESULTS, 1 RESULT, real passers-by, BAGELS in the search field. The film ends on 0 RESULTS, so the same screen shows that he lied.
+6. **The first second: the thing itself fills the screen and springs back.** A phone at the glass, 0 RESULTS, and behind it the man it cannot find. The last drawings bring a phone to the glass again, and that is the loop.
+7. **A weak link becomes an obstacle.** The contract's tail only rolled through the hall. Jammed in the CEO's door, popped through, off Don's head and onto the desk, it is a gag in four beats.
+8. **One shot is replaced without rendering the film.** x264 puts a keyframe at every hard cut: `tools/splice_shot.py` swaps or cuts one shot and proves that all other frames are identical. A plain concat had put two frames on one time stamp.
+9. **Search for the place where the bed goes back.** Fixed at 38.0 s the match was 0.53. Searched over 30–41 s it was 0.77 at 34.75 s, under a spoken line.
+10. **Look at whose drawing it is before calling it wrong.** I offered Tomas another hand for the SALES card. It was Don's own Gemini hand, the one from "Want to be found?". It needed a shadow, not a replacement.
+11. **Memory:** four render processes, one killed without a word in its log. Count the files, draw the missing shots alone.
+
+**Open.** `motion_gate` M5 is newer than the film's checks and fails two shots: 5.3 (0.5 s, 50 %) and 6.2 (1.5 s, 30 %); the film is at 5 % (limit 8). In both Don is bent by code while he hauls the contract. Told to Tomas on 31 Dec. Nobody has listened to the final mix.
+
+## 337. *DJ Jay 3* (Bugs, Baby): a threat nobody saw, a cloth that jumped, and a man pushed aside by his own finger (30–31 Dec)
+
+Film: [`uptimez/season-2/dj-jay/03-bugs-baby/film/`](../uptimez/season-2/dj-jay/03-bugs-baby/film/). 29.4 s, nine drafts in a day; one Gemini clip and three pictures were new, the rest came from the library.
+
+1. **Cause and effect in one frame.** Father said "Boo." in one shot and Jay jumped in another: nobody read it. Now Jay is on the television above Father's head and jumps in the same picture, without a cut.
+2. **A threat is an object, not a face.** Father with his hands on the desk was a man at a desk. Polishing a revolver, he needs two words. The barrel never points at the viewer or at Jay, and nothing is fired.
+3. **A thing never leaves a hand unseen.** In the clip the cloth jumped from his hand to under the revolver. A folded mat lies on the desk from 0:00 and the cloth stays in his hand (`skuduras.py`).
+4. **A prop of threat is in every shot of its desk.** The revolver was missing only in the guards' shot, and Tomas felt it was gone "from the start". Count the prop in every frame of the place, not in the frames you changed.
+5. **One man at a desk stands in the centre.** He had been moved 80 px so that his pointing finger fitted. If a gesture does not fit, the figure gets smaller; it is not pushed aside.
+6. **Lips from an old clip do not say new words.** The shaken Jay moved the mouth of another film. The words now sit in a close-up of a library face driven by the voice; the wide shot has only the scream.
+7. **One word is not heard.** Speech recognition missed "Six?!" and "One?!". "Six out of five?!" and "One! One out of five!" it hears. The same check found nothing wrong with the final mix; it does not replace a listener.
+8. **The way in is the way out.** The film opens on a television in Father's room, so the last shot pulls back into that television, a little snow, and 0:00 follows with his hands still polishing.
+9. **A match cut needs the same head.** The zoom goes into Father's face on the slot machine's reel and comes out of his real one: found by template matching (0.94), not by eye.
+10. **Give a renderer an absolute path.** The code changes folder to film 1, and the halves of the film landed there. Tests and a render at the same time ran out of 8 GB.
+
+## 338. *My Turn* (S2 insert): the stars open the film, one thing grows in a frame that stands still, and a face that hides the loop's join (30 Dec – 1 Jan)
+
+Film: [`uptimez/season-2/episodes/inserts/my-turn/`](../uptimez/season-2/episodes/inserts/my-turn/). 34.5 s, a loop. Mr. Vale charges Dad per tap of his finger; the money goes into Don on the TV.
+
+1. **The first picture belongs to the people the film is about.** I opened on a giant finger, because the finger is the gag. Tomas: "atidarymui tinka Don ir Ruby, čia gi žvaigždės". The gag needs them first: without the stars nobody knows what Vale wants to copy.
+2. **To show that something grows, keep everything round it still.** The first ending made the whole TV bigger with each payment, and two audits called it unclear. Now the TV's frame and Ruby stay and only Don grows, until he pushes her out. One thing changes per payment.
+3. **A line does not say what the picture shows.** "Don got bigger." under a bigger Don was a caption. "I said Sofía." is what Dad wanted, and the picture shows what he got.
+4. **Cause and payment need a close shot between them.** Vale coughs in Dad's smoke, his hand falls on the table, Dad pays for it. Viewers saw a cough and then money. A close shot of the hand hitting the table joined the two.
+5. **A pile that is paid into never shrinks.** The stack was drawn by several shots, each with its own number, and was smaller after a cut. All shots now take it from one function (`bank(n)`), and the numbers only rise.
+6. **Two clips in one frame: measure the heads.** Dad's and Vale's clips were drawn at different sizes, and Dad came out a giant beside him. Each clip has its own scale; set it once per pair, not per shot.
+7. **A clip of a man at a table brings a piece of that table.** Vale's cut-out carried a strip of wood over Dad's hand. Draw it in this order: people, table, then the hands and things that lie on it. And when a table shakes, shake the whole frame: a bobbing body came apart from his hand on the table.
+8. **A face that fills the frame hides the join.** Don comes out of the TV until only his face is seen; behind it the room is swapped for the first set, and one eased move pulls back into frame 0 (`pull_out`). Ease the end of the move: one that stops dead is seen as the join. The last 40 ms of sound run into the song's own sample at frame 0, or it clicks.
+9. **On a song, time is added in whole beats.** Don's answer needed a pause. Three beats went in, and every later cut stayed on the beat.
+10. **Two people in one clip are split by their shapes, never by a straight line.** On the cover a thin dark line stood on Ruby's forehead and her hair ended in a straight cut. I first wrote that she and Don touch in that frame; measured on all 240 frames, they never do. I had cut the picture at x 707, and in nine frames her hair swings over that line. Connected shapes split them cleanly (`don_ruby.apart(k)` in DITreneris/uptimez). It had gone to Tomas like that in the A/B/C sheet: look at 2x before sending. In the film the same cut takes a few pixels off the edge of her hair in the opening (about 27 frames); seen only enlarged, left as approved.
+11. **"Cold" viewers were not cold.** Both agents had seen project notes. They read the story and the loop; what a stranger will miss is the FIND sticker and "People sign and get mentioned."
+12. **Memory, again:** a killed worker left the render hanging without a word. One process per shot, one at a time.
+13. **Before a clip goes into the library, look at the open pull requests.** I put in two of Tomas's clips that another film's request already held under other names, and broke that request's merge. Compare `md5sum` of the clip with every `take.mp4` on `main` and in the open requests. One clip, one folder; a second film adds code.
+
+Measured on the finished file with the gates of 1 Jan: motion gate PASS (acting 69 %, sway 2 %, no failing shot), loop gate PASS, -15.5 LUFS. Tomas approved the film on 1 Jan. **Open:** M3 (mouths) was not run; speech recognition hears "You pay per time" instead of "tap"; the cough is made in code; the rights to the song are not settled.

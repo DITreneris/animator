@@ -1,0 +1,8 @@
+Repaint this picture cleanly. Keep the 16:9 size, the four cells, the white lines between them and the flat green background (#00FF00) in every cell. Nothing else in the picture: no table, no shadow, no text.
+
+Flat 2D cartoon, thick dark outlines, flat colours. The same man in all four cells: pale pink skin, a dark charcoal jacket sleeve. Every hand has four fingers and a thumb. The same size, place and colours as in the picture.
+
+Top left: his hand from the right lies flat and relaxed, all fingertips down on an invisible table.
+Top right: the same hand in the same place, the wrist and the other fingers stay down, only the index finger is lifted high and straight, ready to tap.
+Bottom left: his other hand comes from the left and presses down hard on top of the first hand, covering its fingers completely.
+Bottom right: the same two hands, but the index finger of the lower hand has escaped and sticks straight up between the fingers of the upper hand.

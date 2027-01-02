@@ -18,6 +18,7 @@ New here? This page, then [`next/README.md`](next/README.md) (what comes now), t
 | *Anonymous* (Zoe; after *Follow the Money*, before *The Official Photo*; a loop) | 34.0 s | `wom_zoe_film_v1.py` | "Anonymous" below | `voices_zoe/` | `covers/cover_zoe_D_v2.png` | `scripts/wom-zoe-anonymous-release-v1.md` |
 | *The Official Photo* (#4, after *Anonymous*; a loop) | 33.6 s | `wom_04_film.py`, then `wom_04_sound.py`, `wom_04_master_v1.py` | "The Official Photo" below | `voices04/` | **A2** `covers/cover_photo_A_v2.png` | `scripts/wom-04-the-official-photo-release-v1.md` |
 | *Good Investment* (Dad's marionettes; after *DJ Jay 2*, before E11, proposed; a loop) | 18.5 s | `wom_puppets_film_v5.py` | "Good Investment" below | `voices_puppets/` | **A** `covers/cover_puppets_A_v1.png` | `good-investment-release.md` |
+| *Vote for Her* (after *Good Investment*, proposed; a loop) | 41.0 s | `wom_vote_film_v1.py` | "Vote for Her" below | `voices_vote/` | **A** `covers/cover_vote_A_v2.png` | `vote-for-her-release.md` |
 
 The films are not in git. Render with `RW=/tmp/rw E02_CUT=<E02 rough cut v15.mp4>` and an output name, one at a time; `FULL=1` gives 1080 for *Dr. Otto*. Each script's
 first lines say how. `board/` is made by scripts and is not in git either.
@@ -130,3 +131,9 @@ Parts: `wom_04_mouths.py` a mouth for every sound from the clips' own frames, `w
 `./build_puppets.sh <clips folder> <uptimez checkout> <out.mp4>` (about 4 minutes; the clips' names are in its head, they are not in git). The film is a stack: `wom_puppets_draft_v1.py` (the opening) -> `_film_v2` (the shaking, the loop through the television) -> `_v3` (the quicker table) -> `_v4` (clip 57's arm, our coffee clip, wide television pictures, bubbles) -> `_v5` (the blows, "Good investment.", the sounds); run only v5, keep all five. `wom_tv_wide.py`: Jay's and Sofia's vertical films on a 16:9 television. `wom_jay_studio_wide.py`: Jay's studio as a wide picture, any scale.
 Covers: `python3 cover_puppets_v1.py <uptimez checkout>` after the build (it reads clip 55b's frames in /tmp/m/a). Voices: `wom_jay_shouts.py`, `wom_father_orders.py`, `wom_good_investment.py` (Kokoro); the takes in use are in `voices_puppets/`.
 Checked: motion gate (acting 69 %), loop gate, bubbles, words heard by Whisper; "Two." under Sofia's song is heard only in part of the windows. The sounds are made by code. Not tested on viewers.
+
+## Vote for Her (Dad pays, the people vote): how to rebuild the film
+`./build_vote.sh <uptimez checkout> <Bug_in_My_Sobriety_FINAL_1080.mp4> <work folder> <out.mp4>`; `COVERS=1` gives the covers. The five takes (Dad's palm and cigar, his growing money, Zoe in the wind, Zoe pours, Vale's fingers) are in the uptimez gag library (on `main` since 1 Jan). Sofía's clip is not in git, its own folder makes it.
+Parts: `wom_vote_sofia.py` Sofía's frames in her own rig (gag, song, talk, look), `wom_vote_fan_test.py` the fan and the key of Zoe's take, `wom_vote_robot.py` the humming robot, `wom_vote_robot_clean.py` its cleaned takes, `wom_vote_voices.py` the voices, `wom_vote_lips.py` their mouths, `vote_parts/` the ready backgrounds and faces, `voices_vote/fan.wav` the motor. Orders: `gemini-orders/s2-vote/` 59-63.
+**Reusable:** see uptimez `docs/reuse-vote-for-her-v1.md`, also for what the film did not use.
+**Known:** Dad's clip has one good hand on frames 1-18 and 62-121 only. The sounds are made by code. Not tested on viewers.

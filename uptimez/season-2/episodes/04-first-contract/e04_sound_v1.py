@@ -50,7 +50,7 @@ def build(parts=False):
     x = n(1.5); mur = lp(x - lp(x, 40), 14) * (.45 + .55 * np.clip(np.sin(2 * np.pi * 3.1 * tt(1.5)) + .4 * np.sin(2 * np.pi * 5.3 * tt(1.5) + 1), 0, 1)); add(fx, mur * np.minimum(1, tt(1.5) / .05) * np.minimum(1, (1.5 - tt(1.5)) / .1), A["6.2"], -38)        # the TV: a murmur, no words
     [add(fx, paper(.16, 26, 5 + i), A["6.2"] + .15 + .385 * i, -31) for i in range(0 if TAIL else 3)]
     if not TAIL: add(fx, X.rustle(.3), A["7.1"] + .52, -31); add(fx, X.key(), A["7.1"] + .86, -23)
-    add(fx, X.whoosh(.24), A["7.3"] + .14, -30); add(fx, thud(110, .3), A["7.3"] + 6 * D, -17); add(fx, X.key(), A["7.3"] + 6 * D, -19); add(fx, np.concatenate([X.beep(659, .09), X.beep(988, .2)]), A["7.3"] + 8 * D, -25)
+    if "7.3" in A: add(fx, X.whoosh(.24), A["7.3"] + .14, -30); add(fx, thud(110, .3), A["7.3"] + 6 * D, -17); add(fx, X.key(), A["7.3"] + 6 * D, -19); add(fx, np.concatenate([X.beep(659, .09), X.beep(988, .2)]), A["7.3"] + 8 * D, -25)
     add(fx, thud(85, .3), A["8.2"] + 6 * D, -16); add(fx, slap(), A["8.2"] + 6 * D, -20); add(fx, bell(1568, .8), A["8.2"] + 7 * D, -21); add(fx, bell(2093, .8), A["8.2"] + 8 * D, -22)
     t = tt(.5); add(fx, np.sin(2 * np.pi * np.cumsum(430 - 170 * t / .5) / SR) * np.minimum(1, t / .03) * np.minimum(1, (.5 - t) / .15), A["10.1f"] + 1.42, -29)          # the wave falls
     [add(fx, X.key(), A["10.2"] + q, -31) for q in (.0, .10)]; add(fx, nope(), A["10.2"] + 5 * D, -21)

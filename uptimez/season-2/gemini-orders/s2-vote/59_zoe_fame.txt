@@ -1,0 +1,9 @@
+ORDER 59: Zoe in the fan's wind (Vote for Her, the fame gag). One clip, 16:9.
+Attach: gemini-orders/s2-vote/59_zoe_fame.png
+
+PROMPT
+"Animate this exact picture. Flat 2D cartoon, thick dark outlines, no shading. Locked camera, no zoom, no pan. The background stays one flat solid magenta the whole time.
+0 to 2 seconds: she stands still, calm, and blinks once.
+From 2 seconds: a strong steady wind blows from the right side of the picture to the left. Her short teal hair lifts and streams to the left, and the edge of her green apron flutters to the left. The wind keeps blowing until the end.
+Her face does not react: the same calm look and closed mouth, she looks straight ahead and blinks once more near the end. Her head, body, arms, hands and bag stay exactly where they are.
+Keep her face, hair colour, earrings, clothes, hands and bag exactly as drawn. No new objects, no other people, no text, no wind lines, no sound."

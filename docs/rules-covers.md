@@ -104,6 +104,8 @@ Written after *Follow the Money* (27 Dec, lesson 332) and left on its branch unt
 - **No "my", "I" or "our" unless somebody in the film tells it.** *My Boss Taped a Line…*: "whose boss?". A pinned comment may say "your boss": it speaks to the viewer.
 - The title: a few words that sum up and make curious; never the cover's headline again. Best when it answers the cover: PERFECT. over *Worst Date on Live TV*.
 - Kept in `<film>-release-vN.md` with the pinned comment, TikTok line and two spare titles.
+34. **Figures from one clip are split by their shapes, not by a straight line.** A cut down the middle took a strip of Ruby's hair and
+    left it on Don's half: a dark line on her forehead on the cover (lesson 338). Look at every face and every outer edge at 2x before the A/B/C sheet goes out, not after the pick.
 
 ## 2. Measure before showing
 
