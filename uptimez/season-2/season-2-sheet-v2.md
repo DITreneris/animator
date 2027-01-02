@@ -1,5 +1,7 @@
 # Season 2 · The season sheet v2 (21 Dec 2026): one row per episode, the load check
 
+> **Behind (2 Jan 2027):** rows 03, 06, 08, 09 and 10 describe earlier concepts (E03 now ends on the hug; E06 is Flora cutting Don, not the handshake; E08 is the TV remote, not the throne and chair; E09 burns the cardboard Don; E10 opens on the cardboard bought in E09). For E01–E09 trust the release pages; the rows for E11–E18 still stand.
+
 **v2:** the balance grill of 21 Dec (D69–D77) applied; no episode is OVER. v1 is kept.
 
 **The one place to read what each episode is.** Built from concept v4 (D1–D68), the G3 plan, the dialogue matrix v2

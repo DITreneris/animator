@@ -1,6 +1,6 @@
 # Season 2, *On the House*: start here
 
-What each film's state is, what goes out before what, which page to trust, what is on branches. Checked 30 Dec 2026, evening, against `main` (`62713dd0`), the pushed branches and Tomas's picks. It decides nothing: *proposal* = not picked by him.
+What each film's state is, what goes out before what, which page to trust, what is on branches. Checked 2 Jan 2027, afternoon, against `main` (`b7b00759`), every pushed branch, the films' own pages and Tomas's picks (five read-only audits). Before that: 30 Dec (`62713dd0`). It decides nothing: *proposal* = not picked by him.
 
 **States:** *closed* = he approved the finished film · *in work* = a draft or board exists · *concept* = paper, latest version named · *idea*. Closed says nothing about posting. Nothing of season 2 was public on 30 Dec (Tomas); only the New Year greeting was up. Films (.mp4) are never in git.
 
@@ -16,11 +16,11 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 03 | *The Terrace* | **closed** (27 Dec, 34 s) | `03-the-terrace/`: `e03-the-terrace-as-built-v1.md`, `e03-the-terrace-release-v1.md` |
 | 04 | *The First Contract* | **closed** (31 Dec, film v2, 42.5 s loop, cover B) | `04-first-contract/e04-first-contract-release-v1.md` |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
-| 06 | *Same Again* | **in work** in its own chat: Flora cuts pieces off Don; an animatic exists, not in git | the folder holds only concepts v1–v3; **v3 was rejected by Tomas on 28 Dec**, do not build from it |
+| 06 | *Same Again* | **closed** (2 Jan, 29.3 s loop, cover A); on branch `uptimez-s2-e06-board` until Tomas says merge | `06-same-again/e06-same-again-release-v1.md`, code in `06-same-again/film/`; the concepts v1–v4 are not the film (v3 was rejected 28 Dec); why it took four days: lesson 343 |
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
 | 08 | *Good Judgement* | **closed** (1 Jan, 22 s loop, cover C) | `08-good-judgement/e08-good-judgement-release-v1.md`; the concepts v1–v3 are not the film |
 | 09 | *Popular* | **closed** (2 Jan, 40 s loop, cover B) | `09-popular/e09-popular-release-v1.md`; the concepts v1–v4 are not the film |
-| 10 | *Pity* | concept; cold open in stills | `10-pity/e10-cold-open-v1.md`; the rest is a sheet row |
+| 10 | *Pity* | **a film exists outside git**: Tomas approved it on 2 Jan 12:44 and reopened it at 13:02 for ten changes (its own chat). Commit the approved cut to a branch before changing it | `10-pity/e10-cold-open-v1.md` is the 22 Dec bagel cold open and is older than the film; the newer concept is in the Project doc `claude/e10-pity-concept-v1.md`, not in the repo |
 | 11–18 | *The Best Candidate, Again* · *Pam-Cat* · *Fight Night* · *Replaced* · *Signed* · *All In* · *The House Loses* · *Approved* | sheet rows, no folder | [`season-2-sheet-v2.md`](season-2-sheet-v2.md) |
 
 ### Word of Mouth, Ruby and Mr. Vale (`episodes/inserts/word-of-mouth/`)
@@ -81,6 +81,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | E08, then | *BAGELS*, *Don Sells #3* | Tomas (*BAGELS* after E08, D100) / plan |
 | E09, then | *Make it pop.*, *The Ad*, *The Official Photo* | D89, D95 / plan |
 | E10, then | the AI bagel (AI-2, AI-3), *Sofía Sells* | D87, D96 |
+| not placed yet | *My Turn*, *We're Closed* (money heist 1) and heist 2–5, the money recording. E09's release page puts *Bugs, Baby* and *My Turn* before E09 and *Pity* after; memory puts the heist before E10 | Tomas |
 | E14–E15 | *The Fifth Floor*, then election night on Ruby TV | Tomas (D107) |
 | after E18 | *The Wrong Floor* | plan |
 
@@ -103,29 +104,29 @@ A later pick by Tomas beats every page here. After that:
 | Question | Current | Superseded, kept as history |
 |---|---|---|
 | What a decision says (D numbers) | [`season-2-concept-v4.md`](season-2-concept-v4.md) §0, D31–D108 | concept v1, v2. **v3: only its D1–D28 still stand** |
-| One episode in one row | [`season-2-sheet-v2.md`](season-2-sheet-v2.md); the newest episode concept wins over its row | sheet v1 |
-| E03–E09 at a glance | [`episodes/act-1-concepts-index-v2.md`](episodes/act-1-concepts-index-v2.md) (behind on E04, E05, E09: use §1) | index v1 |
+| One episode in one row | [`season-2-sheet-v2.md`](season-2-sheet-v2.md) for E11–E18 only; for E01–E09 the film's release page wins (rows 03, 06, 08, 09 and 10 describe earlier concepts) | sheet v1 |
+| E03–E09 at a glance | §1 of this page | [`episodes/act-1-concepts-index-v2.md`](episodes/act-1-concepts-index-v2.md) (22 Dec, history), index v1 |
 | Who knows what | [`secrets-ledger-v1.md`](secrets-ledger-v1.md) | none |
-| How the season is run | [`season-2-plan-v4.md`](season-2-plan-v4.md) + the eight rules in plan v3 §1; its "where we are" and order are done | plan v2 (its work packages WP2–WP8 stand), audit-and-plan v1 |
+| How the season is run | [`FILM-PROCESS.md`](FILM-PROCESS.md) (from 2 Jan with lesson 343: motion source per shot, prop table, cover picked at the script, one render per round) | [`season-2-plan-v4.md`](season-2-plan-v4.md) (22 Dec, history) + plan v3 §1, plan v2, audit-and-plan v1 |
 | Bible | [`../STORYLINE.md`](../STORYLINE.md) v4.1; DITreneris/uptimez holds a copy | v4.0 and older |
 | Line bank, voices of the cast | [`dialogue/dialogue-matrix-v2.md`](dialogue/dialogue-matrix-v2.md) | matrix v1 |
 | *Word of Mouth*: order and story | `concepts/wom-series-arc-concept-v2.md`, `next/README.md` | STORYLINE's six-short table, `wom-process-v1.md` "where it stands", `wom-house-arc-concept-v1.md` |
 | Sets | `split/`, `location-pack/`; map in [`season-2-locations.md`](season-2-locations.md) | `location-kit/` (geometry only) |
 | What we already have | [`REUSABLES.md`](REUSABLES.md) | none |
 | How a film is made, step by step | [`FILM-PROCESS.md`](FILM-PROCESS.md) | none |
-| What is prepared next | [`episodes/e06-e09-ready-v1.md`](episodes/e06-e09-ready-v1.md), [`ruby-tv/ruby-tv-next-v1.md`](ruby-tv/ruby-tv-next-v1.md) (*proposals*) | none |
+| What is prepared next | [`ruby-tv/ruby-tv-next-v1.md`](ruby-tv/ruby-tv-next-v1.md) (*proposals*) | [`episodes/e06-e09-ready-v1.md`](episodes/e06-e09-ready-v1.md) (30 Dec, history: E06–E09 closed with other films) |
 
-**Known differences:** concept v4 D66 (the spoon flick in E04) is amended by D109: it is a short of its own after E07 · E03 now ends on the hug for the camera, not the wrung napkin · pages written before 30 Dec may use old numbers from `uptimez-s2-act-1`: its lessons 307–311 are now 328–332, its D94 is D109.
+**Known differences:** the tag `uptimez-s2e01-v1` that E01's production page §9 and plan v4 name does not exist on GitHub · E05's process page still describes draft v3; the released film is master v12 · E04's checks ran on the 30 Dec 43.5 s cut, not the released 42.5 s · concept v4 D66 (the spoon flick in E04) is amended by D109: it is a short of its own after E07 · E03 now ends on the hug for the camera, not the wrung napkin · pages written before 30 Dec may use old numbers from `uptimez-s2-act-1`: its lessons 307–311 are now 328–332, its D94 is D109.
 
 ## 4. Branches
 
 Compared by content, not by commit count: a squash merge leaves an old branch looking ahead.
 
-No season 2 branch holds finished work that main lacks (30 Dec, evening).
+**Holds work main lacks (2 Jan):** `uptimez-s2-e06-board` (E06 film code, release page, cover A, lesson 343, the FILM-PROCESS rules from it), merge on Tomas's word · `uptimez-remix` (season 1 remixes, 6 commits, last 9 Dec), Tomas to decide. The other 72 season 2 branches are fully in main and can be deleted on his word.
 
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.
 Every other `uptimez-s2-*` and `uptimez-season-2*` branch, and `uptimez-payday*`, is fully in main.
 
-**Local only, not on GitHub:** E06's animatic (its own chat).
+**Local only, not on GitHub:** E10 *Pity*'s approved film (its own chat) · E06's clip frame sequences (620 MB, listed in `06-same-again/film/SEQUENCES-NOT-IN-GIT.sha1`).
 
 **Keep this page true:** when a film closes or a branch merges, change its row here in the same commit.

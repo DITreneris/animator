@@ -5,7 +5,8 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 **How each stage runs**
 - One stage, one thing to look at, his word, then the next stage. "Tinka" is for the thing he was shown: if two are open, ask which (L313.10).
 - His question gets an answer and no work. Before a change, one line: "Keičiu: X. Visa kita lieka." (canon `docs/rules-work-order.md` 1, 2)
-- His notes live on one open list. A version that leaves one undone says so.
+- His notes live on one open list. A version that leaves one undone says so. A round's notes are fixed together and rendered once, not one render per note (L343.2).
+- Every picture, cover or file named in a reply is sent in that reply (L343.6).
 - A failed gate stops the send. A passed gate is not a reason to send: look at the whole frame, full size and 270 px (work order 4, 5).
 - Two failed tries at one spot: stop, say so, show other routes with pictures (work order 7).
 - Budgets: script 4, board 3, motion test 3, film from the rough cut 5, outside reviews 2. Over budget needs a written reason first (`uptimez/series/production-process-v2.md`, rule 5).
@@ -34,6 +35,7 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 ## 1. Idea
 **In:** his idea, `uptimez/STORYLINE.md`, `uptimez/season-2/secrets-ledger-v1.md`. **Shown:** one page: whose want against whose, the 0:01 joke, the ending, five protected things. **Opens next:** his pick on each open decision.
 - The first joke lands by 0:01, physical, readable without sound (G0, L141).
+- **What later films already show is true here too:** grep the season's later scripts and released films for this film's places and people, and list it (Word of Mouth showed the FIND sticker on Flora's door; E06 got it on its last day, L343.4).
 - Nothing rests on sound; the kind of loop is named now (`docs/rules-loops.md` 2, 0). The films before and after are checked on their own branches (E05 process 5: `uptimez/season-2/episodes/05-mentioned/e05-mentioned-process-v1.md`).
 
 ## 2. Look for reusables
@@ -50,6 +52,9 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 - Who must see what, and who must not (L306). Both speakers are in the frame (L266).
 - Each shot is named LIVE (captions) or VIDEO (bubbles), never both (L303).
 - Every hand of every shot has a row in canon `docs/rules-hands-and-phones.md`.
+- **Every shot names where its motion comes from:** a green clip (his or Runway, priced now), a rig, or a still that is allowed to stay still. A film of single paintings with a mouth added is a slide show, and no later swing, breath or face swap fixes it (L343.1, L342.5).
+- **A prop table:** each story prop and its state in every shot (cut, held, on the floor, stained), written now and checked at every board and cut (L343.3).
+- **The cover's picture is chosen now:** which key, which figures, what overlaps them; in a film with no rigs the cover can only be cut from its keys (L343.6).
 
 ## 4. Board stills
 **In:** the script, the set's own page. **Shown:** one still per shot, full size and a 270 px sheet, with the work-order 4 checklist. **Opens next:** "tinka" on the stills. No video before it.
@@ -125,7 +130,7 @@ For every season 2 short: episode, insert, *Word of Mouth*, *Ruby TV*, *DJ Jay*.
 1. No redraw, restaging or new design he did not ask for; no second hand over a rig's hand; no crossed or broken elbow.
 2. No hand, face, prop, room, logo or caption invented where the repo has one.
 3. No video while its stills are waiting. No still that a gate fails.
-4. No sway to cure a frozen shot. No slide show of held stills.
+4. No sway to cure a frozen shot. No slide show of held stills: a shot whose motion source is missing goes back to stage 3 (L343.1).
 5. No bubble or caption on a face, and no change of how a character's lines are shown without asking.
 6. No approved film reopened for a newer rule; only a fault he sees himself reopens it (`uptimez/CLAUDE.md`).
 7. No credits spent, no commit, push or merge without his word for that one thing.

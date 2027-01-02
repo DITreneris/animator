@@ -255,3 +255,18 @@ A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. A shout t
 | A shared set of openings and endings | | not made; on the work list since 22 Dec | loops take none |
 
 **Adding a thing.** Tomas's yes first. Then the open pull requests of both repos and the clip's `md5sum` against every `take.mp4` there: one clip, one folder (L338.13). Clips and rigs: a folder with a README in `S2/runway/reusable/`. Hands, faces, gag takes: the canon repo. Then one row here.
+
+## From E06, E08, E09 (added 2 Jan 2027)
+
+| Need | Kind | Where | Note |
+|---|---|---|---|
+| Cut figures off a wide key painting | code | `S2/episodes/06-same-again/film/cover_e06_v1.py` `cut` | by their difference to the empty set at the same framing (`e06_shop_empty_v1.png`); a part the colour of the floor is flood-filled from inside within a box; props that are in the set too (the counter) by their rectangle |
+| A piece hidden behind another figure | code | the same file, `antenna` | taken from another key of the same film where it stands on plain wall (Don's antenna from k07) |
+| Don's eyes and brows follow the beat on a painting | code | `S2/episodes/06-same-again/film/don_faces_e06.py` | from `PH/don_gemini/library_v2/faces/cut`; clean a taller oval than the eye whites suggest, skin from between the eyes, before the bubbles; hold the face to the shot's last frame |
+| An insert into a finished cut without retiming anything | code | `S2/episodes/06-same-again/film/animatic_v16.py` `film_frame` | old frames, the insert, old frames shifted; later sound events shifted, the music runs longer |
+| The FIND sticker slapped on a door or sign | code | `S2/episodes/06-same-again/film/sticker_find.py` | E04's `find_sticker` and Don's `don_back_4` hand (mirrored for his left); insert 0.5 s, E04's slap sound |
+| Flora's shop: empty plate, code-drawn door that swings | paint + code | `S2/episodes/06-same-again/film/e06_shop_empty_v1.png`, `door.py` | the door closed, opening (the buyer's push) or open at the angle of k12 |
+| Mouth check against the lines of a film's script | code | `S2/episodes/08-good-judgement/film/lips_gate.py` | reads the lines from the film's `ending.py` |
+| The room with two figures cut from Tomas's pictures, their eyes, the TV's place | code | `S2/episodes/08-good-judgement/film/stage.py` | E08's remote scene |
+| A cardboard figure burns, the curl left on the ash | clip | `S2/episodes/09-popular/film/burn.py` | Tomas's green clip, 240 pictures, keyed; foot of the board at (960, 1010) |
+| Night comes: blind, sleep, one who still grins | code | `S2/episodes/09-popular/film/night.py`, `nightmove.py` | the bridge into the night, stills and motion |

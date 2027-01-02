@@ -1,5 +1,7 @@
 # Season 2, Act I (E03–E09): concept index v2 (22 Dec 2026)
 
+> **History (2 Jan 2027):** behind on E04–E09. What was built is in each film's release page; the season's state is [`../README.md`](../README.md) §1.
+
 This version replaces index v1. These are the latest concepts:
 
 | Episode | File |
