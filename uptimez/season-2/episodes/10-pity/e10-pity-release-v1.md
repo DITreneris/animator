@@ -4,7 +4,7 @@
 - **Build:** `sh film/build.sh OUT.mp4`, with the song's two stems in `film/local/` (see [`film/README.md`](film/README.md)). The cover: `cd film && mkdir -p build && python3 cover_final.py`.
 - **Cover:** `covers/cover_e10_B.png`, I EARNED THIS. (version B of three). Redrawn on 2 Jan after Tomas's note that the keys were bigger than the hand and weighed nothing: Don holds the ring up between two fingers, the keys hang straight down and are smaller than his hand. Dad is drawn in one piece.
 - **The 22 Dec bagel cold open in this folder (`e10-cold-open-*`, `e10_cold_open_v*.py`, `client_chew_v1.py`) is not this film.** It is to be a short of its own before Benny's AI bagel.
-- **Reusable parts:** uptimez `docs/reuse-pity-v1.md`, `src/pity.py` (branch `reuse-pity` until it is merged).
+- **Reusable parts:** uptimez `docs/reuse-pity-v1.md`, `src/pity.py`.
 
 ## As built
 The club lets in Don's cardboard and keeps the real Don outside. Dad, out of pity, gives him the keys; Don's first act as owner is to keep Dad outside.

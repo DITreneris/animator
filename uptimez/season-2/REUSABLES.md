@@ -273,7 +273,7 @@ A made voice that must rise into a word: `C/src/voice_lift.py` `lift`. A shout t
 
 ## From E10 *Pity* (added 2 Jan 2027)
 
-The cut-outs are in the canon repo on branch `reuse-pity` until it is merged: page `C/docs/reuse-pity-v1.md`, `C/src/pity.py`.
+The cut-outs are in the canon repo: page `C/docs/reuse-pity-v1.md`, `C/src/pity.py`.
 
 | Need | Kind | Where | Note |
 |---|---|---|---|
