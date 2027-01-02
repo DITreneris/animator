@@ -160,6 +160,9 @@ For anyone about to draw, order, voice or buy a shot. If a linked README disagre
 | Season 2 TV on any picture; one look for all TVs | code | `S2/split/s2_tv.py` `on_plate`; `S2/episodes/05-mentioned/e05_tv_v1.py` `dress`, `replay` |
 | Contract, long as a carpet; guarantee seal per customer | code | `S2/split/s2_contract.py`; `S2/split/s2_guarantee_seal.py` `seal(c, x, y, r, client)` |
 | Money bag with the lion, bundles; a tower of notes | code | `S2/props/bag_sheet_v3.py`; `S2/ruby-tv/03-dad/money_tower.py` `tower`, `slip`, `Fall` |
+| The Golden Lion hoop sign → PAM-CAT: hangs, falls round Pam, lion flies off, the cat hoop rises, neon flickers on (one eye late); layers behind/in front of a character | Gemini pieces + code | `S2/props/pam-cat-sign/` (`sign_anim_v3.py`, `export_layer_v1.py`, README) | Tomas, 2 Jan; Pity's door; the pink is reserved for the company car |
+| The pink company car fob (press, LED) and the car's double blink (body bounce, wheels still, synth beep) | code | `S2/props/company-car/fob_sheet_v2.py`, `car_blink_v2.py` | locked 2 Jan; the stand-in car is the location-code curb car recoloured (a proposal, not approved); the real car is Pity's |
+| "I saw it" faces: Pam and Sofía ON / TO / BACK in the glass close-up, with the eye gate and the costume gate | code | `S2/reactions/saw_it_v1.py` (`close`, `measure`, `continuity`) | 2 Jan; Pam's `peer` brows stay under the fringe (canon) |
 | Party hat, cake with 99 candles, $99 bill, door, handle, coin | code | `S2/ruby-tv/04-door/props_door.py` |
 | The office coffee machine gives up: its light red, dark smoke out of the top | code | `A/src/ctm_animatic.py` `smoke22`; at cover scale `A/src/thumb_ctm.py` `smoke` |
 | Lift call button close: a cuffed hand presses it twice, the dome gives way | code | `A/src/ctm_insert15.py` (the hand is Payday's `ranka_v3`: not Sofía's bracelet) |
