@@ -212,8 +212,8 @@ the press room, the terrace, the ring (in the Pam-Cat room), the cell and the ca
 | 06 | *Same Again* | sale two; the handshake holds while Pam stands by Don; the Client sees Sofía hand back the sheet blank |
 | 07 | *The Counter* | *THE CUSTOMER*: a thousand mentions, one person |
 | 08 | *Good Judgement* | the CEO mirror: his throne up, her chair down |
-| 09 | *Popular* | Father sees Don play Father, then bow alone to the empty hall |
-| 10 | *Pity* | the VIP rope opens for Father, shuts on Don (he never paid *Word of Mouth* #4's bill), opens after the keys |
+| 09 | *Popular* | Father has Don's cardboard star burned, sees what it meant to him, and pays for a new one |
+| 10 | *Pity* | the club lets in Don's cardboard and keeps Don outside; Father gives him the keys out of pity, and the rope shuts on Father |
 | 11 | *The Best Candidate, Again* | Sofía's CV as Father's coaster; she sees Father give Ruby her orders |
 | 12 | *Pam-Cat* | the sign falls around Pam, untouched; the car pitch |
 | 13 | *Fight Night* | the approval delay: three blows, then Don's pat rolls the robot off; Pam's first bet |

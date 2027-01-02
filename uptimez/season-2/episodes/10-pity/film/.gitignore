@@ -1,0 +1,11 @@
+build/
+local/*.wav
+local/*.mp3
+*.mp4
+film_*.wav
+t.wav
+dn.png
+st.png
+v1.png
+s_*.png
+__pycache__/
