@@ -2449,6 +2449,7 @@ Film: [`uptimez/season-2/episodes/09-popular/`](../uptimez/season-2/episodes/09-
 12. **A picture that passes at 540 can fail at 1080:** Father growing towards the camera passed as acting on the draft and failed on the master. He now moves his head.
 13. **Importing another film's module moved the working folder,** and files were written into E08's checkout twice. Every path absolute (`film/where.py`), and look at `git status` of the folder you import from.
 14. **The notes in the session make a cold viewer warm.** Both said they had seen the episode's name there. Say so next to the result.
+15. **The film's code lived outside the repo with typed-in folders,** and packing it took longer than the last round of fixes: 30 files of paths, five clips and five sheets to trace back to their uploads. Start the film in its episode folder, with one file of paths and the clips under plain names, from the first still. Proof at the end: the film built from that folder has the same md5 as the one delivered.
 
 Measured on the delivered file: motion gate PASS (acting 52 %, 0 of 27 shots fail), loop gate PASS, −15.3 LUFS. **Open:** neither viewer knows who the Client is; the money and the new cardboard are linked by a guess; nobody has reported listening to the mix.
 
