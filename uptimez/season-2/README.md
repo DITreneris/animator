@@ -16,7 +16,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 03 | *The Terrace* | **closed** (27 Dec, 34 s) | `03-the-terrace/`: `e03-the-terrace-as-built-v1.md`, `e03-the-terrace-release-v1.md` |
 | 04 | *The First Contract* | **closed** (31 Dec, film v2, 42.5 s loop, cover B) | `04-first-contract/e04-first-contract-release-v1.md` |
 | 05 | *Mentioned* | **closed** (master v12) | `05-mentioned/e05-mentioned-release-v1.md` |
-| 06 | *Same Again* | **closed** (2 Jan, 29.3 s loop, cover A); on branch `uptimez-s2-e06-board` until Tomas says merge | `06-same-again/e06-same-again-release-v1.md`, code in `06-same-again/film/`; the concepts v1–v4 are not the film (v3 was rejected 28 Dec); why it took four days: lesson 343 |
+| 06 | *Same Again* | **closed** (2 Jan, 29.3 s loop, cover A); merged 2 Jan (PR #387) | `06-same-again/e06-same-again-release-v1.md`, code in `06-same-again/film/`; the concepts v1–v4 are not the film (v3 was rejected 28 Dec); why it took four days: lesson 343 |
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
 | 08 | *Good Judgement* | **closed** (1 Jan, 22 s loop, cover C) | `08-good-judgement/e08-good-judgement-release-v1.md`; the concepts v1–v3 are not the film |
 | 09 | *Popular* | **closed** (2 Jan, 40 s loop, cover B) | `09-popular/e09-popular-release-v1.md`; the concepts v1–v4 are not the film |
@@ -122,7 +122,7 @@ A later pick by Tomas beats every page here. After that:
 
 Compared by content, not by commit count: a squash merge leaves an old branch looking ahead.
 
-**Holds work main lacks (2 Jan):** `uptimez-s2-e06-board` (E06 film code, release page, cover A, lesson 343, the FILM-PROCESS rules from it), merge on Tomas's word · `uptimez-remix` (season 1 remixes, 6 commits, last 9 Dec), Tomas to decide. The other 72 season 2 branches are fully in main and can be deleted on his word.
+**Holds work main lacks (2 Jan):** `uptimez-remix` (season 1 remixes, 6 commits, last 9 Dec), Tomas to decide. The other 73 season 2 branches (with `uptimez-s2-e06-board`, merged as PR #387) are fully in main and can be deleted on his word.
 
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.
 Every other `uptimez-s2-*` and `uptimez-season-2*` branch, and `uptimez-payday*`, is fully in main.
