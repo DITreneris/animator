@@ -81,6 +81,9 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - **The way back shows something new:** what changed while the camera was near (he has sunk, she is watching) is the second joke.
 - **After a cut the effect waits about 0.3 s,** so that its cause is seen first.
 - **Heavy things rise and sink once, smoothly:** no overshoot, tremble or lean on furniture (Tomas, E08).
+- **Name the height of every camera** (lesson 342): all the shots on one sheet, each marked eye level, from above, from below, tilted or insert. Five in a row at eye level before one wall read as "something is missing", and faster cutting does not cure it.
+- **A height belongs to a person:** who is small is seen from above, who has the power from below, until that changes in the story.
+- **Time passing gets its own shot** (lesson 342): a clock that runs, the light that goes, in the same place. Evening and then two men in the dark is a jump, not a night.
 
 - **A close shot of the same drawing is a new drawing** (30 Dec, lesson 333): go through all its frames. The wide had hidden a body that did not move, a ragged wrist and a scrap of another frame.
 - **Close on the joke's first word, wide again on the act.** Stay wide where the joke needs two things in the picture.
@@ -115,6 +118,8 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 - The key: smooth the green difference before cutting (a clip's colour is half size), take the green out of the edges, keep only the largest figure, clear the specks between fingers. Look at the hands, the hair and every join at 1080.
 - Step through the whole clip first and list the bad frames (a broken palm, a smear, an arm that drops). They are not shown.
 - For a loop, let one clip say the film's last line and then its first.
+- **An action that must end on our own drawing is ordered backwards** (lesson 342): the clip starts from the drawing and undoes the action (a guard climbs down), the film plays it in reverse (he leaps into the other's arms). Check smoke, sparks and light beams: in reverse they give it away.
+- **Somebody who watches, acts:** several faces in a row and something he does (runs the tape back), never a stare at a screen.
 
 ## 5h. A film of whole drawings from sheets (30 Dec, lesson 327)
 
@@ -139,4 +144,4 @@ A working pose moves the hip: `uptimez/src/acting.py` (`bowed`, `rocked`, `squas
 
 ## Where this was learned
 
-Lessons 285, 309, 311, 312, 316, 317, 318, 325, 327, 333. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
+Lessons 285, 309, 311, 312, 316, 317, 318, 325, 327, 333, 342. Practice: Richard Williams, *The Animator's Survival Kit* (twos and ones, mechanical inbetweens); Bloop Animation on blinks (https://www.bloopanimation.com/blinking-animation/); AWN, *The Advanced Art of Stop-Motion Animation* (holds of 6 frames or more, https://www.awn.com/animationworld/advanced-art-stop-motion-animation-character-animation-part-1); game-feel practice for hit-stop and decaying shake (https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback).
