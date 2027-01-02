@@ -2430,3 +2430,24 @@ Measured on the delivered file: loop gate PASS, −16.0 LUFS, acting 42 %, zones
 9. **A small hole with cracks is a spider.** At phone size a dark spot with thin lines reads as an insect; a torn rim around it reads as a hole.
 10. **A temporary sound made from the hero's own voice is named in every hand-over** until it is replaced; the guests screamed with Filipe's voice until the last day.
 
+
+## 342. S2 E09 *Popular*: one hall at eye level, a night nobody saw come, and a figure that could only sway (1–2 Jan)
+
+Film: [`uptimez/season-2/episodes/09-popular/`](../uptimez/season-2/episodes/09-popular/), 40 s, a loop: Father has Don's life-size cardboard burned, and pays for a new one.
+
+1. **"Something is missing from 0:24" was the camera, not the speed.** Every shot after it stood at eye level, before one wall, in one hall. Eleven cameras (from above, from the floor, tilted, an insert, two eyes) and about two seconds less cured it; the acting share went from 44 to 51 % with no new drawing of a person. Lay all the shots on one sheet and name the height of each camera before the draft.
+2. **Each camera belongs to somebody.** Don is seen from above and Father from below until the money; then it is over.
+3. **Time passing is an event, not a cut.** The film went from evening to two guards in the dark, and Tomas asked when the night had come. A clock on the set's own television, a blind that falls like an eyelid, and the cardboard's teeth going out last: 1.5 s, and a joke of its own.
+4. **A scare needs its steps:** the dark, the torch, what it finds, the giant shadow, and only then the leap. Before, the guard was simply already in the other's arms.
+5. **Leaning a painted figure by code is swaying, again.** It was tried on Don, looked bad and was taken back. One 10 s clip from Tomas made three shots act.
+6. **An action too hard to order forwards is ordered backwards.** The leap was made as a guard climbing down and standing; played in reverse, it ends exactly on our own drawing.
+7. **A watcher must act.** The Client only stared at his screen: "he plays nothing in this film". Now he is dull, curious, shocked, in love, runs it back, and the camera goes through his screen into the next scene. Three seconds, five faces that already existed.
+8. **A gag loved too much comes back too often.** The curl was touched six times; Tomas: "labai užciklintas". Each later use has to change something: on the cardboard, out of the fire, in his fingers, off the real head.
+9. **A prop that appears in a hand is a fault even when the pose is right.** Don copied the cardboard's pose and had its microphone. He now holds his phone like one.
+10. **I named a cause without looking.** I told Tomas that the jump at 6.7 s was Father's blink. It was a bubble that vanished in one picture. Open the two pictures before naming anything.
+11. **A mouth is a layer of its own.** Stretching the drawn mouth by loudness left a mark under the chin, seen only at 1080. The skin under it is filled first, then the mouth alone is laid on.
+12. **A picture that passes at 540 can fail at 1080:** Father growing towards the camera passed as acting on the draft and failed on the master. He now moves his head.
+13. **Importing another film's module moved the working folder,** and files were written into E08's checkout twice. Every path absolute (`film/where.py`), and look at `git status` of the folder you import from.
+14. **The notes in the session make a cold viewer warm.** Both said they had seen the episode's name there. Say so next to the result.
+
+Measured on the delivered file: motion gate PASS (acting 52 %, 0 of 27 shots fail), loop gate PASS, −15.3 LUFS. **Open:** neither viewer knows who the Client is; the money and the new cardboard are linked by a guess; nobody has reported listening to the mix.
