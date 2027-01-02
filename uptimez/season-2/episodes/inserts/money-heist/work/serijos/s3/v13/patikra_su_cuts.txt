@@ -1,0 +1,15 @@
+M1_holds    OK    longest still run 18 frames at 9.23 s (limit 30); 36 % of all frames still
+M2_silence  OK    0 of 342 windows under -60 dB; quietest -46.7 dB at 16.75 s
+M3_mouths   FAIL  0.10-0.90 s: the mouth box changes in 35 % of frames (60 needed)
+M3_mouths   OK    10.85-11.40 s: the mouth box changes in 100 % of frames (60 needed)
+M4_acting   shot        time            act  wriggle  jump  still  sway   longest act
+            A1          0.00- 7.80 s    67 %    13 %    2 %    4 %   15 %   1.27 s  snaps at 6.47
+            C1          7.80- 8.53 s    91 %     0 %    0 %    0 %    9 %   0.67 s
+            C2          8.53- 8.87 s     0 %    30 %   60 %   10 %    0 %   0.00 s  snaps at 8.57
+            A2          8.87-10.77 s    42 %    16 %    9 %   30 %    4 %   0.40 s  snaps at 9.87
+            E          10.77-12.13 s    61 %    12 %   27 %    0 %    0 %   0.53 s  snaps at 10.80, 11.87
+            A3         12.13-13.23 s    76 %    24 %    0 %    0 %    0 %   0.50 s
+            D          13.23-17.17 s    54 %    35 %    4 %    7 %    0 %   1.27 s  snaps at 15.67
+M4_acting   OK    the film: act 61 % (40 needed), wriggle 19 %, jumps 6 %, still 7 %; 0 of 7 shots fail
+M5_sway     OK    a figure is bent by code in 7 % of the film (under 8); look at: A1 0.00 s 15 %
+MOTION GATE: FAIL

@@ -1,44 +1,39 @@
-# Handover: the money heist, films 2 to 5 (1 Jan 2027, 21:30)
+# The money heist, films 2 to 5: working folder (2 Jan 2027)
 
-Film 1, *We're Closed*, is finished: [`../01-were-closed/`](../01-were-closed/README.md). The night club as a kit: [`location-pack/club/`](../../../../location-pack/club/README.md). This folder is the working folder of films 2 to 5.
+All five films are finished. Film 1, *We're Closed*: [`../01-were-closed/`](../01-were-closed/README.md). The night club as a kit: [`location-pack/club/`](../../../../location-pack/club/README.md).
 
-**Read first:** `doc/procesas.md` (matrix: what is done, rules, state of every prop) and `doc/kadrai.md` (stills, decisions, audits), both Lithuanian. The full story with all of Tomas's decisions is in the claude.ai project "Visualizer", doc `claude/pinigu-vagyste-brief-v1.md`; it is not copied here. Newest text wins; the table in `../README.md` is the current order.
+**Read first:** `doc/procesas.md` (log of every step, rules, lessons; Lithuanian). The full story with all of Tomas's decisions is in the claude.ai project "Visualizer", doc `claude/pinigu-vagyste-brief-v1.md`; it is not copied here.
 
 ## State
-| Film | Folder | State | Next |
-|---|---|---|---|
-| 2 *Going Up* | `serijos/s2` | moving draft v5, 27.6 s, 540, sound (the mp4 is not in git: rebuild it, below) | Tomas has not commented yet; then the mute test, motion gate, 1080, cover, texts |
-| 4 *Going Down* | `serijos/s4` | stills v4 accepted (audit 8.6, GREENLIGHT: do not redraw them); moving draft v1, 23.1 s, 540, sound (not in git either) | Tomas's notes in one wave; then the same |
-| 3 *One Sip* | `serijos/s3` | old board v1 only (`build.py`, `kadrai.png`, `lentele.md`); older stills in `ep4/` | stills v2. Must end with the bag on Cain's sill and the rope in Pam's fist, scissors in the same hand as in film 4 |
-| 5 *Not Mine* | `serijos/s5` | old board v1 only | stills v2. Opens with Mr. Mustard cleaning his pistol; a shot goes off into a street lamp, his cap jumps, all empty windows go dark, nobody is hurt; "Who saw this?" / Filipe "Me." Street lamp still to be drawn |
+| Film | Length | Picture | Sound | Cover, texts |
+|---|---|---|---|---|
+| 2 *Going Up* | 20.3 s, 609 frames | `serijos/patikra_2/v17/film17.py` | `garsas17.py` | texts are drafts, `serijos/bendri/tekstai_2-5.md` |
+| 3 *One Sip* | 17.2 s, 515 frames | `serijos/s3/v15/os15_film.py` | `os15_garsas.py` | `serijos/virseliai/One_Sip_A.png`, `one_sip_release.md` |
+| 4 *Going Down* | 19.6 s, 588 frames | `serijos/patikra_4/v14/gd14_film.py` | `gd14_garsas.py` | drafts |
+| 5 *Not Mine* | 21.9 s, 658 frames | `serijos/s5/v16/nm16_film.py` | `garsas.sh` -> `nm16.wav` | drafts |
 
-Shown 1, 2, 3, 4, 5; made 2, 4, 3, 5.
+Each film file imports its earlier versions, so the older `v*` folders here are part of the build. Folders and files no finished film reads were left out. The mp4s are not in git.
 
-**Open with Tomas**
-- Filipe's "Safe?" in film 4 is a stand-in voice. Runway, same voice as "Perfetto." (Domenico), about 1 credit: asked, not answered.
-- "Me." for film 5, about 1 credit: agreed, not recorded.
-- Nobody but Tomas can judge the sound; Claude only measured it (both drafts about -16.5 LUFS).
-
-**Not done on films 2 and 4:** cold mute test, `tools/motion_gate.py`, 1080 render.
+**Checked:** `tools/animation_check.py` gives no FAIL on any of the four (real cuts, `--loop`, a voice box per line). The snip (*One Sip*, *Going Down*) and the landing on the car are declared as impacts in `planai_smugis.json`; without them F2 names exactly those places. Two cold viewers each told back 7 to 8 beats of 7 to 8 (before the two last fixes in *One Sip* 7.3-8.0 s and the club television in *Not Mine* 17.7 s).
+**Not checked by Claude:** the sound was measured, never heard.
+**Known, drawings are missing:** Cain letting go of Filipe's hand, Otto lowering the drill, Cain in three-quarter view, Ruby lowering the lipstick.
 
 ## Rebuild
-    bash setup.sh                                   # links /home/claude/ag/heist and /home/claude/animator to this checkout
-    cd serijos/s4
-    python3 gd_film.py /tmp/sheet.png 0.9,2.6,14.95   # single moments
-    OW=540 python3 gd_film.py /tmp/a.mkv 0-346        # picture, frames a to b (693 in all); OW=1080 for the final
-    python3 gd_garsas.py /tmp/g.wav                   # sound
-    cd ../s2
-    OW=540 python3 film.py /tmp/b.mkv 0-414           # 828 frames in all
-    python3 garsas.py /tmp/g2.wav
-Render in two halves (about 7 GB of memory). `gd_garsas.py` and both sound scripts take their music and effects from `uptimez/src` and load Kokoro from `KOKORO_DIR`.
+    bash setup.sh                                  # links /home/claude/ag/heist and /home/claude/animator to this checkout
+    cd serijos/vartai
+    bash film.sh gu /tmp/gu.mp4                    # gu, os, gd or nm: sound, picture in two halves, mux; 2 to 4 minutes, about 7 GB of memory
+    bash ../s5/v16/garsas.sh                       # only if the sound of Not Mine changes
+    python3 render.py os /tmp/a.mkv 218-240        # a span of frames
 
-**Proven (1 Jan):** both drafts built from a clean checkout of this branch are frame for frame and sample for sample the same as the working folder's. `PYTHONDONTWRITEBYTECODE=1` keeps the tree clean. The separate stills `st*/`, scratch and the unused frames of the clips were left out on purpose; the clips are all here.
+**Proven (2 Jan):** built from this checkout alone, *One Sip*, *Going Down* and *Not Mine* have the same picture and sound, bit for bit, as the delivered files; *Going Up* has the same sound, its picture differs by at most 52 dB PSNR, which is not visible.
 
 ## Where things are
 | Path | What |
 |---|---|
-| `serijos/s2/film.py`, `laikas.py`, `garsas.py` | film 2: picture, timing, sound. `film_v1` to `film_v7`, `laikas_v*`, `garsas_v*` are earlier versions |
-| `serijos/s4/gd_film.py`, `gd_garsas.py` | film 4: picture (times in `T`, lines in `LINES`), sound. `gd_v2` to `gd_v4` are the stills it imports |
+| `serijos/vartai` | build (`film.sh`, `render.py`, `po.py`) and checks (`suoliai.py` jumps, `balsai.py` every line through Whisper, `gu_check.sh`; *Not Mine*: `s5/v16/patikra.sh`) |
+| `serijos/nauji`, `nauji/src` | the drawings Tomas ordered on 2 Jan, and the sheets they are cut from (`iskirpti*.py`) |
+| `garsai`, `serijos/bendri/misa.py` | bought voices and effects, the bolero theme, the shared mix |
+| `serijos/s2`, `serijos/s4` | the first drafts of films 2 and 4, which the finished ones still import |
 | `serijos/s2/lapas`, `serijos/s4/lapas` | cut pose cells `fk_*`: Filipe, Cain, Otto, Mr. Mustard (201 to 218) |
 | `serijos/s2/rankos`, `serijos/s2/ieina`, `serijos/s4/mustard` | Tomas's clips and the keyed frames the films use |
 | `namas/H` | the house with 15 windows and the lift (`going_up.py`), empty sets, Cain, Pam, Suzan poses |
