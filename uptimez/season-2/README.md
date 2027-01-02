@@ -20,7 +20,7 @@ Before any work: [`../CLAUDE.md`](../CLAUDE.md), the film's own folder, [`secret
 | 07 | *The Counter* | **closed** (27 Dec, 24.6 s loop) | `07-the-counter/e07-the-counter-release-v1.md`; Father's spoon-flick is not in it, it is a short of its own |
 | 08 | *Good Judgement* | **closed** (1 Jan, 22 s loop, cover C) | `08-good-judgement/e08-good-judgement-release-v1.md`; the concepts v1–v3 are not the film |
 | 09 | *Popular* | **closed** (2 Jan, 40 s loop, cover B) | `09-popular/e09-popular-release-v1.md`; the concepts v1–v4 are not the film |
-| 10 | *Pity* | **a film exists outside git**: Tomas approved it on 2 Jan 12:44 and reopened it at 13:02 for ten changes (its own chat). Commit the approved cut to a branch before changing it | `10-pity/e10-cold-open-v1.md` is the 22 Dec bagel cold open and is older than the film; the newer concept is in the Project doc `claude/e10-pity-concept-v1.md`, not in the repo |
+| 10 | *Pity* | **closed** (2 Jan, film v10, 35 s loop, cover B); merged 2 Jan | `10-pity/e10-pity-release-v1.md`, code in `10-pity/film/`; `e10-cold-open-v1.md` (22 Dec, the bagel opening) is not the film |
 | 11–18 | *The Best Candidate, Again* · *Pam-Cat* · *Fight Night* · *Replaced* · *Signed* · *All In* · *The House Loses* · *Approved* | sheet rows, no folder | [`season-2-sheet-v2.md`](season-2-sheet-v2.md) |
 
 ### Word of Mouth, Ruby and Mr. Vale (`episodes/inserts/word-of-mouth/`)
@@ -127,6 +127,6 @@ Compared by content, not by commit count: a squash merge leaves an old branch lo
 **Look ahead, already contained** (nothing to take): `uptimez-s2-e05`, `uptimez-s2-ruby-tv-otto`, `uptimez-s2-ruby-tv-suzan`, `lesson-313-ruby-tv-otto`, and the season 2 files on `uptimez-daddys-home-docs`, `uptimez-daddys-home-two-loops`, `uptimez-one-star-v32`. Do not merge them: they only bring older README and lesson text back.
 Every other `uptimez-s2-*` and `uptimez-season-2*` branch, and `uptimez-payday*`, is fully in main.
 
-**Local only, not on GitHub:** E10 *Pity*'s approved film (its own chat) · E06's clip frame sequences (620 MB, listed in `06-same-again/film/SEQUENCES-NOT-IN-GIT.sha1`).
+**Local only, not on GitHub:** E06's clip frame sequences (620 MB, listed in `06-same-again/film/SEQUENCES-NOT-IN-GIT.sha1`).
 
 **Keep this page true:** when a film closes or a branch merges, change its row here in the same commit.

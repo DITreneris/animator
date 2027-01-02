@@ -2471,3 +2471,20 @@ Film: [`uptimez/season-2/episodes/06-same-again/`](../uptimez/season-2/episodes/
    - *An insert into a finished cut* without retiming any module: one frame map (`film_frame`: old frames, the insert, old frames shifted), sound events after it shifted, the music simply runs longer (`animatic_v16.py`, `sticker_find.py`: E04's FIND sticker and Don's `don_back_4` hand, mirrored to the sleeved arm).
 
 Measured on the delivered file: 1080×1920, 879 frames, −15.4 LUFS, −1.5 dBFS, loop gate PASS, motion gate M1–M3 OK, M4 fails only k07b (kept by Tomas's word). **Open:** no cold viewer has seen the final cut; the cover is A *SATISFIED CUSTOMER.*, not yet confirmed.
+
+
+## 344. S2 E10 *Pity*: a coin that fell beside the hand, a crowd on the wrong beat, and a polish list that was worth more than the polish (1–2 Jan)
+
+Film: [`uptimez/season-2/episodes/10-pity/`](../uptimez/season-2/episodes/10-pity/), 35 s, a loop: the club lets in Don's cardboard and keeps Don outside; Father gives him the keys out of pity.
+
+1. **The hand decides whether a catch reads.** The coin was aimed at the hand and every gate was green, but the drawn palm faced down, so it hung under the fingers through nine versions. For every thing that is caught, held or put down, crop the contact at full size and ask: which way does the palm face, and is the thing on it? One Gemini picture (palm up; palm up with the coin) cured it.
+2. **One fault of a prop is looked for in every shot of that prop.** The same coin lay on the wrist in four other shots.
+3. **New music makes the old movement wrong.** The song (96 beats a minute) replaced a groove of 117, and the crowd went on nodding to the old one. I had written "the picture is unchanged" as good news. Everything that moves on a beat takes the beat from one place.
+4. **A song sets the cut if the lengths agree.** 14 bars were 1.9 % longer than the film: sped up by that much, it loops, and the cut into the club falls on a downbeat.
+5. **The pity was not seen until the cup stopped.** A sad face alone read as tired. A movement that breaks off (the cup in the air), then the brows, a slow blink, the shoulders, and only then the cup goes down.
+6. **Ask for ideas after the gates pass.** They were green at 50 % acting, and the best joke of the film (the cardboard falls on Father's cheek while he praises it) came after that, from looking for the shot that acted least (21 %, now 53 %).
+7. **Who has the microphone?** The real Don held the same one as his cardboard, so nothing told them apart, and nobody drives with a microphone. Two of a kind need one difference that can be said in a word.
+8. **A splice loop that failed looked finished.** Four of five shots were not put in (one was no keyframe, the rest were lost because ffmpeg swallowed the loop's input: use `-nostdin`), and the gates passed on the old pictures. Look at the changed seconds of the delivered file, not of the shot.
+9. **A cache of full-size heads filled the memory** (130 MB each) and the render was killed in the middle. Keep two.
+
+Measured on the delivered file: motion gate PASS (acting 57 %, 0 of 18 shots fail), loop gate PASS, −15.0 LUFS. **Open:** the song's rights; nobody cold has seen it after draft v3; nobody has reported listening to the mix.
