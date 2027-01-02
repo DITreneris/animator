@@ -1,0 +1,32 @@
+HOODYZ_Mosquito_V3.mp4 | 216 x 384 RGB decode, 480 frames
+F479 to F000 mean absolute difference 0.1278/255 | max difference from F425 over hold 0.0144/255
+Red patch observed in 36 of 36 frames F000–035 | minimum 234 connected pixels
+Red patch observed in 74 of 74 frames F036–109 | minimum 25 connected pixels
+Red patch observed in 107 of 107 frames F110–216 | minimum 53 connected pixels
+Red patch observed in 32 of 32 frames F217–248 | minimum 60 connected pixels
+Red patch observed in 25 of 25 frames F249–273 | minimum 96 connected pixels
+Red patch observed in 71 of 71 frames F274–344 | minimum 92 connected pixels
+Red patch observed in 55 of 55 frames F345–399 | minimum 108 connected pixels
+Red patch observed in 6 of 6 frames F400–405 | minimum 117 connected pixels
+Red patch observed in 30 of 30 frames F406–435 | minimum 131 connected pixels
+Red patch observed in 44 of 44 frames F436–479 | minimum 51 connected pixels
+Frames with no tracked red patch []
+Integrated loudness -15.7 LUFS | True peak -2.0 dBTP
+
+HOODYZ_Mosquito_V3_Clean.mp4 | 216 x 384 RGB decode, 480 frames
+F479 to F000 mean absolute difference 0.0815/255 | max difference from F425 over hold 0.0187/255
+Red patch observed in 36 of 36 frames F000–035 | minimum 234 connected pixels
+Red patch observed in 74 of 74 frames F036–109 | minimum 25 connected pixels
+Red patch observed in 107 of 107 frames F110–216 | minimum 53 connected pixels
+Red patch observed in 32 of 32 frames F217–248 | minimum 58 connected pixels
+Red patch observed in 25 of 25 frames F249–273 | minimum 96 connected pixels
+Red patch observed in 71 of 71 frames F274–344 | minimum 92 connected pixels
+Red patch observed in 55 of 55 frames F345–399 | minimum 111 connected pixels
+Red patch observed in 6 of 6 frames F400–405 | minimum 117 connected pixels
+Red patch observed in 30 of 30 frames F406–435 | minimum 131 connected pixels
+Red patch observed in 44 of 44 frames F436–479 | minimum 51 connected pixels
+Frames with no tracked red patch []
+Integrated loudness -15.5 LUFS | True peak -2.0 dBTP
+
+Recording guide and local exports use different encoded streams. Encoder and font versions may change hashes.
+The preview checks for a local red area and for visual consistency. Red area alone cannot measure identification, intent or laughter.

@@ -28,6 +28,7 @@ The series about Hoody, his robot MY AI, Eva, the cat and HARV. Title bar "ME + 
 | [`gave-my-ai-my-phone-at-2-am/`](gave-my-ai-my-phone-at-2-am/) | **I Gave My AI My Phone at 2 AM**: Hoody asks the AI to stop a 2 AM text, loses four pencils to the safe, then chooses ending A's spare-pencil courier reveal or ending B's courier surrender. `v6/` is the animation source pass with the return-heart clock and solved lockbox sleeve fixed. | 🛠 v6 source |
 | [`work-smart/`](work-smart/) | **Work Smart** (working title: I Asked My AI for a Bigger Fish): Hoody asks MY AI for a bigger catch, Eva gives the robot the presenter’s shot, and Hoody steps into the empty lift net to get his close-up back. Timing and blocking pack only; no drawings, audio or rendered episode. | 🛠 timing |
 | [`asked-my-ai-to-wake-me-up/`](asked-my-ai-to-wake-me-up/) | **I Asked My AI to Wake Me Up**: Hoody makes MY AI promise to wake him at 7; he sleeps through the alarm, hugs the robot as a toy, and both are still asleep at 11:47. V7 source with Gemini hands on a shoulder IK chain. Masters stay local. | 🛠 v7 source |
+| [`tried-to-kill-a-mosquito/`](tried-to-kill-a-mosquito/) | **My AI Tried to Kill a Mosquito**: Hoody asks MY AI to swat the mosquito; the robot hits him, wrecks the bedroom and wears the bug on its visor. HIS ENEMY → THEIR ENEMY. V3 source after Round 3 craft, review repairs, and anatomy repairs. Masters and review stills stay local. | 🛠 V3 source |
 
 ## Working on Hoodyz
 
