@@ -109,6 +109,9 @@ Written after *Follow the Money* (27 Dec, lesson 332) and left on its branch unt
 35. **Small faces on the checks sheet are a fail, not a note.** If at 120 px you look for the face, move the camera before sending. Take away the floor and the feet; without a floor in the picture a short character can stand as high as the other's chin (*The Double Agent* 15b part 2, lesson 339).
 36. **The story object goes where nothing is behind it.** The clip between two people covered a face and a hand; on the robot's free side, against the plain wall, it reads at once.
 37. **Clean a painted take before cutting it, not after.** The wall's shadow comes along as a pale strip on a wall of another colour. Take the wall AND its shadow (the same hue, darker, joined to the wall) out of the take first.
+38. **A held thing obeys the hand and its own weight.** Before sending: is it smaller than the hand that holds it (or as big as it is in the film), what holds it up, and which way does it hang? Pity's keys were
+    drawn larger than the hand and lay on the air beside it, so that they could be seen at 120 px; Tomas saw it at once. Now two fingers hold the ring and the keys hang straight down, smaller than the hand. Rule 16 already said that the hand grows with the object, and I had not checked it (lesson 344).
+39. **A head joined to a body in the film shows its joint on a cover.** The step at the jaw and the pale line under it are not seen in motion. Draw the figure in one piece, and look at the neck, the sleeves and the shirt at 3x.
 
 ## 2. Measure before showing
 
